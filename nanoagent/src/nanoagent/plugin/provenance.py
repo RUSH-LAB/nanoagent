@@ -26,7 +26,8 @@ Its edges are only what the run recorded, never inferred:
 - ``continued``: a reply carried on the conversation of the one before it, so it read all that
   one read too;
 - ``copied``: a field of a value is a copy of a field of an earlier value (a decide task's copied
-  field, asked or forced), from ``fromPath`` to ``toPath``;
+  field, asked or forced, or an argument of a call NanoAgent made from an agent task's input),
+  from ``fromPath`` to ``toPath``;
 - ``chose``: a decision chose ``option`` for the field ``toPath`` of a value, or chose the next
   call; a copied field a decision picked the source of has both edges, its option the source's path.
 
@@ -304,8 +305,9 @@ class LoopRecorder:
     it made; each tool call's run (of the type ``runs(name)``) and its result, which the next reply
     uses; and what the last reply wrote, the agent's response. Node ids start with ``prefix``.
 
-    Feed it the loop's events: :meth:`delta`, :meth:`tool_started`, :meth:`tool_done`,
-    :meth:`step_done` after each request with tool calls, and :meth:`finish` once it ends.
+    Feed it the loop's events: :meth:`delta`, :meth:`tool_started` (:meth:`harness_started` for a
+    call the harness makes itself), :meth:`tool_done`, :meth:`step_done` after each step that goes
+    on, and :meth:`finish` once the loop ends.
     """
 
     def __init__(self, graph: Provenance, inputs: list[str], *, prefix: str = "", runs: Callable[[str], NodeType] = lambda _name: NodeType.TOOL) -> None:
@@ -317,6 +319,8 @@ class LoopRecorder:
         self._last: str | None = None
         self._steps = 0
         self._calls: dict[str, str] = {}  # a tool call's id -> its node's id
+        self._made = 0  # the tool calls drawn so far
+        self._harness: set[str] = set()  # the calls the harness made itself that have no time yet
         self._streamed: set[str] = set()  # the thinking and content nodes made so far
         self.arguments: dict[str, str] = {}  # a tool's name -> its last call's arguments node
 
@@ -343,12 +347,31 @@ class LoopRecorder:
             self._graph.edge(step, at, "generated")
         self._graph.append(at, "value", text)
 
+    def _call(self, call_id: str) -> str:
+        """The node of a new tool call, ``call_id`` being its id from here on. Calls are numbered
+        as they start, so one whose id an earlier call had gets a node of its own."""
+        at = f"{self._prefix}calls[{self._made}]"
+        self._made += 1
+        self._calls[call_id] = at
+        return at
+
     def tool_started(self, call_id: str, name: str) -> None:
         step = self._open()
-        at = f"{self._prefix}calls[{len(self._calls)}]"
-        self._calls[call_id] = at
+        at = self._call(call_id)
         self._graph.building(f"{at}.arguments", NodeType.TOOL_CALL, f"{name} call")
         self._graph.edge(step, f"{at}.arguments", "generated")
+        self._graph.call(at, self._runs(name), name, running=True)
+        self._graph.edge(f"{at}.arguments", at, "used")
+
+    def harness_started(self, call_id: str, name: str, source: str, arguments: dict[str, Any]) -> None:
+        """A tool call the harness makes itself before any request: no request generated its
+        ``arguments``, each copied from the value ``source``. It ends as any call does
+        (:meth:`tool_done`), and the step it ran in, which made no request, gives its time."""
+        at = self._call(call_id)
+        self._harness.add(call_id)
+        self._graph.value(f"{at}.arguments", NodeType.TOOL_CALL, f"{name} call", arguments)
+        for key in arguments:
+            self._graph.edge(source, f"{at}.arguments", "copied", fromPath=key, toPath=key)
         self._graph.call(at, self._runs(name), name, running=True)
         self._graph.edge(f"{at}.arguments", at, "used")
 
@@ -370,7 +393,8 @@ class LoopRecorder:
     def step_done(self, step: dict[str, Any] | None) -> None:
         """The request open now ended: ``step`` is its step's profile JSON, whose own model
         requests (not those of the tools it called) become its ``modelCalls``, and whose tool
-        calls' times their calls' ``duration_s``."""
+        calls' times their calls' ``duration_s``. With no request open, only the harness's own
+        calls (see :meth:`harness_started`) that have no time yet are given theirs."""
         if self._step is not None:
             calls = [call for call in (step or {}).get("model_calls", []) if call["kind"] != "tool"]
             self._graph.update(self._step, running=False, modelCalls=calls)
@@ -378,6 +402,11 @@ class LoopRecorder:
                 if call["id"] in self._calls:
                     self._graph.update(self._calls[call["id"]], duration_s=call["duration_s"])
             self._last, self._step = self._step, None
+        else:
+            for call in (step or {}).get("tool_calls", []):
+                if call["id"] in self._harness:
+                    self._harness.remove(call["id"])
+                    self._graph.update(self._calls[call["id"]], duration_s=call["duration_s"])
 
     def finish(self, answer: str | None, step: dict[str, Any] | None) -> None:
         """The loop ended: ``answer`` is what its last request wrote, None when it failed, which is

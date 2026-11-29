@@ -372,6 +372,7 @@ class InteractiveSession:
         events: EventWriter | None = None,
         tree: SessionTree | None = None,
         options: ReplOptions | None = None,
+        tables: bool = False,
     ) -> None:
         opts = options or ReplOptions()
         self._console = console or Console(
@@ -389,6 +390,7 @@ class InteractiveSession:
         self._context_window = context_window
         self._hooks = hooks
         self._events = events
+        self._tables = tables
         self._system_prompt = system_prompt
         self._narrator = _Narrating(model, self._console)
         # Unwrapped, for human mode: a command YOU typed is not gated on your own confirmation.
@@ -487,6 +489,7 @@ class InteractiveSession:
             compact=True,
             hooks=self._hooks,
             events=self._events,
+            tables=self._tables,
         )
         # Agent.run re-raises after emitting an ERROR snapshot, and a Ctrl-C (a BaseException)
         # skips even that — so keep the latest snapshot and fold whatever ran into the session
@@ -684,6 +687,7 @@ def run_and_save(
         events=EventWriter(cfg.agent.events) if cfg.agent.events else None,
         tree=load_session(resume) if resume else None,
         options=options,
+        tables=cfg.agent.tables,
     )
     logs = log_capture.start_capture()
     try:

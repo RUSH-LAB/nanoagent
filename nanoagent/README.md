@@ -182,6 +182,29 @@ only to its workspace, which NanoAgent passes as `NANOAGENT_WORKSPACE`.
   `{"media_type": "image/png", "data": <base64>}`) is shown to the model as
   images, not text. Only the Bedrock backend supports this; the OpenAI-
   compatible backends refuse it.
+- **Prefetch.** `prefetch: true` in a `nanoagent plugin agent` config (off by
+  default) starts an agent task from its first tool call. NanoAgent makes the
+  call before the agent's first request, which already reads its result, so
+  the task takes one request fewer. In the transcript the call is the first
+  assistant turn, its reasoning a line that says NanoAgent made it (sent
+  where the backend replays reasoning). The call is the one the task's input
+  fixes: the task has one tool and declares every field of that tool's input
+  as the tool does (`nanoagent.plugin.tasks.first_call`). Set it for a task
+  whose instructions start with that call; a task with no such call is
+  refused.
+- **Tables.** `harness.tables: true` (off by default; `agent.tables` in the
+  web, chat, batch and benchmark configs) rewrites each tool result that is
+  exactly Python's `json.dumps` of an object or list, as a plugin tool's or
+  task's result is; any other result, JSON in another form included, goes to
+  the model as it is. The model is sent such a result without insignificant
+  whitespace. Where that makes the result shorter, each list of two or more
+  objects with the same keys in the same order becomes one table,
+  `{"columns": [...], "rows": [[...], ...]}`, with the keys that are null in
+  every row named once in `null_columns`, and a one-line note ahead of the
+  JSON explains the form (`nanoagent.core.tables`). A result that holds an
+  object with both `columns` and `rows`, or nests more than 64 levels deep,
+  gets no tables. The verifier, the call log and events keep the tool's own
+  text, and a decide task's state is unchanged.
 
 ### Plugin front ends
 

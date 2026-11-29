@@ -82,6 +82,10 @@ class PluginAgentConfig(Config):
     arguments: str = MISSING
     inputs: list[str] = MISSING
     timeout: float = MISSING
+    # Start an agent task from the call of its one tool that its input fixes: NanoAgent makes
+    # the call before the agent's first request (nanoagent.plugin.tasks.first_call). Refused
+    # for a task with no such call. Off unless set, so a config written before it loads as it did.
+    prefetch: bool = False
     # The model, and the agent loop's limits (a decide task's decider keeps to max_steps,
     # cost_limit and token_limit).
     llm: BedrockConfig = field(default_factory=BedrockConfig)
@@ -253,6 +257,7 @@ class PluginAgent(Run):
                 timeout=self.config.timeout,
                 on_event=_print_event,
                 stage=lambda folder: stage_inputs(self.config.inputs, folder),
+                prefetch=self.config.prefetch,
             )
         )
         self.layout.result = PluginResult(plugin=manifest.id, task=task.id, output=outcome.output)

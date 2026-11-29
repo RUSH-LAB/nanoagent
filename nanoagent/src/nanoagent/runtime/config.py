@@ -242,6 +242,10 @@ class AgentConfig(Config):
     # NDJSON event stream: one line per streamed fragment / step / tool call / run end, for a UI
     # or a log tailer to consume live (see :mod:`nanoagent.execution.events`). null = don't write one.
     events: str | None = MISSING
+    # The model is sent each JSON tool result as nanoagent.core.tables writes it: without
+    # insignificant whitespace, its lists of same-keyed objects as tables where that is shorter.
+    # Off unless set, so a config written before it loads as it did.
+    tables: bool = False
 
     def __post_init__(self) -> None:
         # max_steps caps the rollout loop's turns; a non-positive value makes the loop

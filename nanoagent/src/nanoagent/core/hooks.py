@@ -28,7 +28,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 # The four moments, in the order a step visits them. A hook module defines the ones it cares
-# about and omits the rest.
+# about and omits the rest. The calls a run is started from (``Agent.run(prefetch=...)``) come
+# before its first request: their tool triggers fire ahead of the first before_llm, with the
+# step number 0 that the first request's triggers carry too.
 TRIGGERS = ("session_start", "before_llm", "before_tool", "after_tool")
 
 
