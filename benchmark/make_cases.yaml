@@ -152,6 +152,7 @@ system_prompt: |-
 
   The resources: when the agent needs data too big for a message (such as a whole flight network of tens of thousands of flights, where any valid route is accepted), list the plugin files that hold it (paths in the plugin's files, such as a data module), else []. The task ships each in its skill's folder verbatim (a Python data module as its constants in JSON), the skill tells the agent it is there, and the message gives only the question. Never list data a few data calls give.
 
+  The calls may also name any other tool of the plugin (not the reference) that only reads, as the plugin's files show; code checks it leaves no file and answers the same twice.
   The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
   The input:

@@ -427,7 +427,9 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
         trace.parent.mkdir()
         trace.touch()
         try:
-            output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, data_tools(task))))
+            # A data call's own reads are traced too, so the reference's reads it covers count.
+            traced_tools = sorted(set(data_tools(task)) | ({tool} if pure else set()))
+            output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, traced_tools)))
         except (RuntimeError, ValueError) as error:
             raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}: {error}") from error
         left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get())
@@ -441,11 +443,17 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
 
 
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """The output of one call the model named, and what it read."""
-    if call["tool"] not in data_tools(task):
-        raise ValueError(f"{call['tool']} is no data tool of {task.id}; its data tools, the pure reads, are {data_tools(task)}")
+    """The output of one call the model named, and what it read: a call to any tool of the plugin but the
+    task's reference that is a pure read (it leaves no file in its workspace, and gives the same output when
+    made again)."""
+    tools = {tool.name for tool in manifest.tools}
+    if call["tool"] not in tools or call["tool"] == task.reference:
+        raise ValueError(f"{call['tool']} is no tool of the plugin that a data call may name (its tools, but the reference: {sorted(tools - {task.reference})})")
     build_output(call["arguments"], manifest.tool(call["tool"]).input_type)
-    return traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
+    output, reads = traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
+    if traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)[0] != output:
+        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read")
+    return output, reads
 
 
 def call_key(call: dict[str, Any]) -> str:
