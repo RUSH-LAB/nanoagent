@@ -124,8 +124,10 @@ class Proxy:
                 data = None if body is None else json.dumps(body).encode()
                 headers = {name: value for name, value in self.headers.items() if name.lower() not in HOP_BY_HOP}
                 upstream = http.client.HTTPSConnection(proxy.host, timeout=600)
+                sent = None
                 try:
                     upstream.request(self.command, self.path, body=data, headers=headers)
+                    sent = time.time()
                     response = upstream.getresponse()
                     self.send_response(response.status)
                     for name, value in response.getheaders():
@@ -142,6 +144,15 @@ class Proxy:
                     self.wfile.write(b"0\r\n\r\n")
                 except Exception as error:
                     if body is not None:
+                        failed = time.time()
+                        # What the failed request was, for finding why: its size and headers (no credentials),
+                        # and how long its upstream connection sat waiting since the request went out.
+                        proxy.record({
+                            "t": started, "path": self.path, "failed": f"{type(error).__name__}: {error}", "seconds": failed - started,
+                            "bytes": len(data), "idle_seconds": None if sent is None else failed - sent,
+                            "headers": {name: value for name, value in headers.items() if name.lower() != "authorization"},
+                            "body": {name: value for name, value in body.items() if name not in BULK},
+                        })
                         proxy.fail(f"POST {self.path} failed in the proxy: {type(error).__name__}: {error}")
                     raise
                 finally:
