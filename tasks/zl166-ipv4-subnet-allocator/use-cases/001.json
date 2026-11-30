@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you fit these host requirements into the base IPv4 block 10.20.30.0/24? Use your allocate-ipv4-subnets skill and save the result to answer.json. We need subnets for api with 60 hosts, batch with 20, db with 14, cache with 6, admin with 2, vpn with 2, dns with 1, and ntp with 1.",
+  "verifier": "verifiers/verifier_001.py"
+}
