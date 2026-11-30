@@ -952,6 +952,7 @@ def unnamed(schema: Any, names: Sequence[str]) -> Any:
 
 def skill_text(
     task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None, names: Sequence[str] = (), decline: bool = False,
+    name: str | None = None,
 ) -> str:
     """The task's SKILL.md: its ``description``, ``body`` (what to do, in plain English), then the answer's
     shape (its output's ``fields``, or all of them, without descriptions naming any of ``names``), the order
@@ -961,9 +962,9 @@ def skill_text(
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     rules = [order_rule(name, key) for name, key in (orders or {}).items()]
     return SKILL.format(
-        name=task.id,
+        name=name or task.id,
         description=check_description(task, description),
-        title=task.id.replace("-", " ").capitalize(),
+        title=(name or task.id).replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
@@ -1029,6 +1030,21 @@ def use_cases(plugin: str) -> list[UseCase]:
     return cases
 
 
+def _skill_read(name: ast.Name, parent: dict[ast.AST, ast.AST]) -> bool:
+    """Whether the name __file__ stands in Path(__file__).parents[1] / "skill": the task's own skill folder."""
+    call = parent.get(name)
+    attribute = parent.get(call)
+    subscript = parent.get(attribute)
+    division = parent.get(subscript)
+    return (
+        isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "Path" and call.args == [name] and not call.keywords
+        and isinstance(attribute, ast.Attribute) and attribute.attr == "parents" and isinstance(subscript, ast.Subscript) and subscript.value is attribute
+        and isinstance(subscript.slice, ast.Constant) and subscript.slice.value == 1
+        and isinstance(division, ast.BinOp) and isinstance(division.op, ast.Div) and division.left is subscript
+        and isinstance(division.right, ast.Constant) and division.right.value == "skill"
+    )
+
+
 def _main_guard(node: ast.stmt) -> bool:
     """Whether ``node`` is ``if __name__ == "__main__":`` with no else."""
     test = node.test if isinstance(node, ast.If) else None
@@ -1052,6 +1068,14 @@ def load_verifier(path: Path) -> Any:
             raise ValueError(f"{path} imports {', '.join(outside)}: a verifier imports only the standard library")
         if isinstance(node, ast.Attribute) and node.attr == "path" and isinstance(node.value, ast.Name) and node.value.id == "sys":
             raise ValueError(f"{path} touches sys.path: a verifier imports only the standard library")
+    # A check may read the task's own skill resources, only as Path(__file__).parents[1] / "skill" / ...; no
+    # absolute path and no "..".
+    parent = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == "__file__" and not _skill_read(node, parent):
+            raise ValueError(f"{path} line {node.lineno}: a verifier names __file__ only as Path(__file__).parents[1] / \"skill\" / ..., its task's skill folder")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and (re.match(r"^/[A-Za-z]", node.value) or ".." in node.value.split("/")):
+            raise ValueError(f"{path} line {node.lineno}: a verifier reads nothing outside its task: no absolute path and no ..")
     body = tree.body[1:] if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str) else tree.body
     expected = [node for node in body if isinstance(node, ast.Assign) and [type(target) for target in node.targets] == [ast.Name] and node.targets[0].id == "EXPECTED"]
     checks = [node for node in body if isinstance(node, ast.FunctionDef) and node.name == "check"]
