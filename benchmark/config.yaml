@@ -20,6 +20,10 @@ openrouter > run.OpenRouter:
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY
   provider: nebius
+  # The most request bodies uploading to OpenRouter at once, across every run on this machine, however
+  # many a sweep runs in parallel (lock files in outputs/upload-slots/). Large uploads from here sometimes
+  # arrive corrupted, more often the more go at once (proxy.py).
+  max_uploads: 4
 
 # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
 reasoning_effort: medium

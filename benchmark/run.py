@@ -95,6 +95,8 @@ class OpenRouter(Config):
     base_url: str = MISSING
     api_key_env: str = MISSING
     provider: str = MISSING
+    # The most request bodies uploading to OpenRouter at once, across every run on this machine (proxy.py).
+    max_uploads: int = MISSING
 
 
 @dataclass
@@ -247,7 +249,7 @@ async def work(config: RunConfig, harness: str, model: str, workspace: Path, pro
     """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
     before it is put in the standard's terms."""
     route = config.openrouter
-    with Proxy(route.base_url, route.provider, config.reasoning_effort, workspace.parent / "requests.jsonl") as proxy:
+    with Proxy(route.base_url, route.provider, config.reasoning_effort, workspace.parent / "requests.jsonl", route.max_uploads, OUTPUTS / "upload-slots") as proxy:
         done = await harnessed(config, harness, model, workspace, prompt, skill, proxy.base_url)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
