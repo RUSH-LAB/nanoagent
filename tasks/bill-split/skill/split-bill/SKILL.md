@@ -1,6 +1,6 @@
 ---
 name: split-bill
-description: How to split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest. Use it when you are asked to do this.
+description: Splits a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest, whenever you are asked to divide one.
 ---
 
 # Split bill
@@ -129,4 +129,6 @@ Its fields:
   - `person` (text): A person's name, exactly as the receipt writes it
   - `owes` (text): Dollars with exactly two decimals
 
-If the task cannot be done for the case you are given (for example, the day or window has not ended, the market was closed, or no data covers it), write `{"refused": "<why>"}` to `answer.json` instead.
+List the shares sorted by person name, A to Z.
+
+If the task cannot be done for the case you are given (for example, the bill is missing a price, a rate or who shared an item), write `{"refused": "<why>"}` to `answer.json` instead.
