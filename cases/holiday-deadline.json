@@ -3,7 +3,7 @@
   "plugin": "holiday-deadline",
   "task": "find-deadline",
   "version": "0.1.1",
-  "bug": "depends on live data, so runs are not reproducible",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: holiday-deadline case 001: EXPECTED holds the text '{\"call\": 1, \"country\": \"DE\", \"list_sha256\": \"7fa31d427f87c0c288ee39d9bef8f95c24ba6a9fef27fabe6fb8623dc347a2b6\", \"prev\": \"\", \"sha256\": \"ba1ea04d0ca52ecf3ff010d6566aca4a804914a593c8caeaf557def11c815735\", \"year\": 2025}\\n', which neither the case's data nor the task's rules give, so no agent can be expected to write it",
   "context": null,
   "answer": [],
   "refuse": []
