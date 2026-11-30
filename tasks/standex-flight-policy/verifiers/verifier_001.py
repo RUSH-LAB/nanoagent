@@ -22,9 +22,6 @@ EXPECTED = {'decision': 'BOOK',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     # Path to the answer file
     answer_path = Path(workspace) / "answer.json"
 
