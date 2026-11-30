@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi, could you use the group-sessions skill to split these app events into sessions, with a gap of 10 minutes? Times are in minutes. The events are: b3 for bob at 120, a5 for alice at 21, c1 for carol at 50, b4 for bob at 141, a1 for alice at 0, c4 for carol at 80, b1 for bob at 100, a4 for alice at 10, c3 for carol at 60, b5 for bob at 150, a2 for alice at 0, c2 for carol at 50, b2 for bob at 110, and a3 for alice at 5. Please save the sessions to cases/alpha.json and also write them to answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

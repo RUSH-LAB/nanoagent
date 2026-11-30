@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "vc-graph-builder",
   "task": "build-graph",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: saved-file: no graphs/graph.json in the workspace",
+  "version": "0.1.0",
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: saved-file: no graphs/graph.json in the workspace (the reference writes no file)",
   "context": null,
   "answer": [],
   "refuse": []

@@ -6,7 +6,7 @@ only: null
 model: deepseek/deepseek-v4-flash-0731
 input_price: 0.059
 output_price: 0.3
-max_tokens: 32000
+max_tokens: 64000
 read_timeout: 300.0
 reasoning_effort: null
 # Proposals per task, tasks worked (or made, by move) at once, seconds the reference tool may take, and readying a plugin may take.
@@ -37,6 +37,8 @@ case_prompt: |-
 
   The case's data:
   {data}
+
+  When the background names data files of the task, they are in the skill's own folder, which the skill describes: never say where they are or name them; give only the question.
 
   The case's background, which the skill gives only as general rules: every fact of this case in it (such as an object's position, a record's text, an id or an address) must be in your message too, written as here.
   {background}
@@ -96,7 +98,7 @@ others_prompt: |-
 check_prompt: |-
   Write the Python function `def check(workspace):` that judges a coding agent's answer to one case of this task. The case has several correct answers, so it must decide by the task's rules, exactly as the task's own verifier (below) does, not by equality with one answer.
 
-  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. When EXPECTED maps file paths (answer.json among them) to their contents, the agent writes each of those files and check reads and judges each one from the workspace (a .json file as JSON). Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
+  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. When the answer holds code, check judges it by running the task's tests on it, never by comparing its text: write the code and a test script to a temporary folder (tempfile), and run it with subprocess.run([sys.executable, "-I", <script>], cwd=<that folder>, timeout=<seconds>, env={{}}, capture_output=True); any other correct code must pass, and code whose body does nothing must fail. When EXPECTED maps file paths (answer.json among them) to their contents, the agent writes each of those files and check reads and judges each one from the workspace (a .json file as JSON). Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
 
   The task: {description}
 
@@ -144,10 +146,13 @@ system_prompt: |-
 
   Reply with exactly one JSON object and nothing else:
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
-  with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [].
+  with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [] and "inputs": [].
+
+  The inputs: when the task works on files that must be in the workspace before it starts (a log a seeded generator writes, a fixture file the input names by path), list what makes them: {{"tool": <a tool of the plugin>, "arguments": {{...}}}} calls (a generator with a seed) and {{"file": <a plugin file's path>}} copies (to the same path), else []. Code makes them, the same way every time, in every workspace of the case, and the coding agent finds them in its workspace; your context names their paths, and never restates their content.
 
   The resources: when the agent needs data too big for a message (such as a whole flight network of tens of thousands of flights, where any valid route is accepted), list the plugin files that hold it (paths in the plugin's files, such as a data module), else []. The task ships each in its skill's folder verbatim (a Python data module as its constants in JSON), the skill tells the agent it is there, and the message gives only the question. Never list data a few data calls give.
 
+  The calls may also name any other tool of the plugin (not the reference) that only reads, as the plugin's files show; code checks it leaves no file and answers the same twice. A call's argument may be {{"$from": [<index of an earlier call in "calls">, "<field>", ...]}}: that field of the earlier call's output (such as a run id).
   The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
   The input:

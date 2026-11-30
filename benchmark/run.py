@@ -36,6 +36,7 @@ import asyncio
 import json
 import os
 import resource
+import shutil
 from datetime import datetime
 import sys
 import time
@@ -367,6 +368,10 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
+    for name, stored in case.files:
+        # The case's inputs: the files its workspace starts with.
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill, case.skill.parent)))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)

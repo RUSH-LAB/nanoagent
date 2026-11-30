@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "triage-blast-radius",
   "task": "largest-blast-radius",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: traffic/traffic-0-1000.csv is not in the workspace",
+  "version": "0.1.1",
+  "bug": "no proposal of 5 was kept; their failures: JSONDecodeError: Unterminated string starting at: line 12 column 35 (char 1448) | ValueError: the verifier rejected the proposed answer and files: traffic/traffic-1-1000.csv holds 3017 requests, not 1000 | ValueError: the verifier rejected the proposed answer and files: traffic/traffic-1-1000.csv holds 232 requests, not 1000 | JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 269 (char 270) | JSONDecodeError: Unterminated string starting at: line 12 column 35 (char 967)",
   "context": null,
   "answer": [],
   "refuse": []

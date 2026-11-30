@@ -22,6 +22,7 @@ different verdicts fail the run.
 from __future__ import annotations
 
 import ast
+import contextvars
 import dataclasses
 import enum
 import hashlib
@@ -65,6 +66,9 @@ MANIFEST = f"{LEGACY}.yaml"
 SPEC = f"{LEGACY}.plugin/v0001"
 # A manifest's type tags name the spec's classes under LEGACY_TAG; they are this module's.
 LEGACY_TAG = f"{LEGACY}.plugin.v0001."
+# The host's older manifest format names the same classes under OLDER_TAG and has no spec line; it is read as
+# SPEC. A manifest in neither format fails.
+OLDER_TAG = f"{LEGACY}.plugin.manifest."
 TAG = f"{__name__}."
 CONTRACT = "contract.py"
 REQUIRED = (MANIFEST, CONTRACT, "pyproject.toml", "uv.lock", ".env", "verifier/__init__.py")
@@ -75,7 +79,6 @@ INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.g
 WORKSPACE_ENV = f"{LEGACY.upper()}_WORKSPACE"
 # What make_cases.py loads into a plugin's server to trace what a call reads.
 TRACER = Path(__file__).resolve().parent / "tracer"
-PREFLIGHT_TIMEOUT = 60.0
 VERIFIER_TIMEOUT = 60.0
 ANSWER_MAX_BYTES = 1 << 20
 
@@ -223,7 +226,15 @@ def load_manifest(source: Path) -> PluginManifest:
     violations += verifier_problems(root / "verifier")
     spec = importlib.util.spec_from_file_location("contract", root / CONTRACT)
     contract = importlib.util.module_from_spec(spec)
-    text = (root / MANIFEST).read_text(encoding="utf-8").replace(LEGACY_TAG, TAG)
+    text = (root / MANIFEST).read_text(encoding="utf-8")
+    if OLDER_TAG in text:
+        if LEGACY_TAG in text or re.search(r"^spec:", text, re.M):
+            raise PluginError(root, [*violations, f"{MANIFEST} mixes the older manifest format ({OLDER_TAG}*) with {SPEC}"])
+        # Its top-level `nanoagent:` line pins the host's version, which no field holds.
+        text = re.sub(rf"^{LEGACY}:.*\n", "", text, count=1, flags=re.M).lstrip("\n")
+        header, _, rest = text.partition("\n")
+        text = f"{header}\nspec: {SPEC}\n{rest}".replace(OLDER_TAG, LEGACY_TAG)
+    text = text.replace(LEGACY_TAG, TAG)
     with _LOADING, tempfile.TemporaryDirectory(prefix="taskbench-manifest-") as folder:
         previous = sys.modules.get("contract")
         sys.modules["contract"] = contract
@@ -256,7 +267,9 @@ def load_manifest(source: Path) -> PluginManifest:
         tools.append(ToolDefinition(key.value, entry.description.strip(), given.__name__, output.__name__, output_schema(given), output_schema(output), given, output))
     tasks = []
     for key, task in config.tasks.items():
-        given, output = tables["TASKS"][key]
+        entry = tables["TASKS"][key]
+        # The host's older contract maps a task to its input class alone: the answer is the agent's files.
+        given, output = (entry, NoAnswer) if isinstance(entry, type) else entry
         tasks.append(
             TaskDefinition(
                 key.value, task.description.strip(), task.runner.value, tuple(task.tools), task.reference, task.instructions.strip(),
@@ -295,6 +308,20 @@ FORBIDDEN_ATTRIBUTES = frozenset(
     }
 )
 SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
+# The host's older verify_task interfaces, read by name and nothing else: OLDER_TASK judges the agent's workspace
+# files (no output argument), TRACED_TASK also takes the agent's action trace (it reads the agent's own trace
+# file, so it is given none). Either may return a verdict string, "PASS" or "FAIL\n<errors>".
+OLDER_TASK = ("task", "arguments", "reference", "workspace")
+TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
+
+
+def task_interface(folder: Path) -> str:
+    """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
+    workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    [found] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "verify_task"]
+    names = tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+    return "older" if names == OLDER_TASK else "traced" if names == TRACED_TASK else "current"
 
 
 def verifier_problems(folder: Path) -> list[str]:
@@ -330,13 +357,20 @@ def verifier_problems(folder: Path) -> list[str]:
             functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
             for function, count in SIGNATURES.items():
                 found = functions.get(function)
-                if found is None or len(found.args.posonlyargs + found.args.args) != count:
+                names = None if found is None else tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+                if names is None or (len(names) != count and not (function == "verify_task" and names in (OLDER_TASK, TRACED_TASK))):
                     problems.append(f"{name}: defines no {function}() of {count} positional arguments")
     return problems
 
 
 # ---------------------------------------------------------------------------------------------------
 # A plugin task's cases, and pinning a case's right answer.
+
+
+@dataclass
+class NoAnswer(Output):
+    """The answer of a task whose older contract names no output class: nothing (an empty answer.json); the
+    agent's answer is the files it writes, which the task's verifier judges."""
 
 
 @dataclass
@@ -385,6 +419,19 @@ def reference_tool(task: TaskDefinition) -> str | None:
     raise ValueError(f"task {task.id!r}: the benchmark cannot pin a {task.runner} task without a reference tool")
 
 
+# The files a case's workspace starts with (its inputs, such as a seeded log a generator wrote), by relative
+# path: set while a case is made, and written into every workspace made for it (seeded).
+CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
+
+
+def seeded(workspace: Path) -> Path:
+    """``workspace`` holding the case's inputs (CASE_FILES)."""
+    for name, content in CASE_FILES.get().items():
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        (workspace / name).write_bytes(content)
+    return workspace
+
+
 async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, Any], refusal: Refusal | None, timeout: float) -> tuple[dict[str, Any] | None, str | None]:
     """``tool``'s answer to a case to answer, or its rejection of a case to refuse, which must hold the
     text the cases file names; (None, None) for a task with no tool to pin it."""
@@ -392,7 +439,7 @@ async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, A
         return None, None
     with tempfile.TemporaryDirectory() as scratch:
         try:
-            output = await call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout)
+            output = await call_tool(manifest, tool, arguments, workspace=seeded(Path(scratch)), timeout=timeout)
         except (RuntimeError, ValueError) as error:
             if refusal is None:
                 raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}, a case to answer: {error}") from error
@@ -616,6 +663,11 @@ def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
         sync = [*SYNC, "--python", str(_python), "--quiet"]
         with launch(sync, root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
             subprocess.run(argv, cwd=root, env=env, check=True, timeout=timeout)
+        # Its uv.lock must match its pyproject.toml: checked here, where a git source can be reached.
+        with launch(["uv", "lock", "--check", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+            completed = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+        if completed.returncode:
+            raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
         yield root
 
 
@@ -656,10 +708,6 @@ async def call_tool(
     missing = [name for name in manifest.env if not env.get(name)]
     if missing:
         raise RuntimeError(f"{manifest.id}: this environment cannot run the plugin: {', '.join(missing)} not set (declared in .env)")
-    with launch(["uv", "lock", "--check", "--offline", "--quiet"], root=manifest.root, env=env) as (argv, launch_env):
-        completed = subprocess.run(argv, cwd=manifest.root, env=launch_env, capture_output=True, text=True, timeout=PREFLIGHT_TIMEOUT)
-    if completed.returncode:
-        raise RuntimeError(f"{manifest.id}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
     readable, writable = [], [workspace]
     if trace is not None:
         readable, writable = [TRACER], [workspace, trace[0].parent]
@@ -810,6 +858,12 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
+    if isinstance(result, str) and function == "verify_task" and task_interface(root / "verifier") != "current":
+        # An older verifier's verdict string: valid exactly when it is PASS.
+        result = {"valid": result.strip() == "PASS", "message": result.strip()}
+    elif function in ("verify_input", "verify_output") and (result is None or isinstance(result, str)):
+        # The host's older value checks: None when the value is valid, else the problem as text.
+        result = {"valid": result is None, "message": "valid" if result is None else result}
     if not isinstance(result, dict) or not isinstance(result.get("valid"), bool) or not isinstance(result.get("message"), str):
         raise TypeError(f"{function}() must return a mapping with a bool valid and a str message")
     return result
@@ -819,6 +873,13 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
     """The plugin's verdict on ``output`` for the task's ``arguments``, against its pinned ``reference``."""
     definition = manifest.task(task)
     pinned = None if definition.reference is None else manifest.tool(definition.reference).output_class
+    interface = task_interface(manifest.root / "verifier")
+    if interface == "older":
+        # It judges the agent's files in the workspace; the output is not one of its arguments.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve())], [None, definition.input_class, pinned, None], workspace)
+    if interface == "traced":
+        # It reads the agent's own action trace file from the workspace; the argument trace is empty.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve()), []], [None, definition.input_class, pinned, None, None], workspace)
     return verify(
         manifest,
         "verify_task",
@@ -1038,16 +1099,28 @@ class UseCase:
     def skill(self) -> Path:
         [path] = (TASKS / self.plugin / "skill").glob("*/SKILL.md")
         return path
+    # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
+    files: tuple[tuple[str, Path], ...] = ()
 
 
 def use_cases(plugin: str) -> list[UseCase]:
-    """A task's cases, each with exactly the keys prompt and verifier."""
+    """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
+    stored file under use-cases/files/}, both relative and inside the workspace and the task."""
+    folder = task_folder(plugin)
     cases = []
-    for path in sorted((task_folder(plugin) / "use-cases").glob("*.json")):
+    for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) != {"prompt", "verifier"} or not all(isinstance(text, str) for text in value.values()):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"])))
+        if not isinstance(value, dict) or set(value) - {"files"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\"")
+        files = value.get("files", {})
+        if not isinstance(files, dict) or not all(isinstance(name, str) and isinstance(stored, str) for name, stored in files.items()):
+            raise ValueError(f"{path}: files must map workspace paths to stored files")
+        for name, stored in files.items():
+            if Path(name).is_absolute() or ".." in Path(name).parts or not Path(stored).parts[:2] == ("use-cases", "files"):
+                raise ValueError(f"{path}: files maps {name!r} to {stored!r}; a workspace path is relative, and a stored file is under use-cases/files/")
+            if not (folder / stored).resolve().is_relative_to(folder.resolve()) or not (folder / stored).is_file():
+                raise ValueError(f"{path}: {stored} is no file of the task")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items()))))
     return cases
 
 

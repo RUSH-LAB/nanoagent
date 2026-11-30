@@ -56,6 +56,7 @@ import threading
 from decimal import Decimal, InvalidOperation
 from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -91,8 +92,14 @@ REFERENCE_CHARS = 20000
 # then each line a plugin file (a path in its source) that the task ships, verbatim, as a file of its skill's
 # folder (a Python data module as its literal constants in JSON).
 RESOURCE_HEADING = "The task's resource files, which its skill folder carries: each line below a plugin file it ships."
+# What a case's context holds, before DATA_HEADING, when its workspace starts with files: the JSON list of what
+# makes them, each {"tool", "arguments"} (a call made in a fresh workspace, such as a seeded generator) or
+# {"file": <plugin path>} (copied to the same path).
+INPUTS_HEADING = "The files this case's workspace starts with, made by these calls and copies (JSON):"
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
+# Text that is code: it starts with a definition or an import.
+CODE = re.compile(r"\s*(def |class |import |from \w+ import )")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -192,7 +199,8 @@ def source_text(root: Path, config: MakeCasesConfig) -> str:
         and not any(part.startswith(".") or part in {"ui", "product"} for part in path.relative_to(root).parts[:-1])
     )
     rest.sort(key=lambda path: path.relative_to(root).parts[0] == "tests")
-    parts, total = [], 0
+    listing = sorted(path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in path.relative_to(root).parts))
+    parts, total = ["=== the plugin's files (every path; only these exist) ===\n" + "\n".join(listing) + "\n"], 0
     for path in [path for path in first if path.is_file()] + rest:
         try:
             text = path.read_text(encoding="utf-8")
@@ -215,13 +223,15 @@ def proposal(text: str, keys: set[str]) -> dict[str, Any]:
     value = json.loads(fenced.group(1) if fenced else text)
     if not isinstance(value, dict) or set(value) != keys:
         raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}")
-    for key in keys - {"context", "calls", "runs", "resources"}:
+    for key in keys - {"context", "calls", "runs", "resources", "inputs"}:
         if not isinstance(value[key], dict):
             raise ValueError(f'"{key}" must be a JSON object')
     for key in keys & {"calls", "runs"}:
         calls = value[key]
         if not isinstance(calls, list) or not all(isinstance(call, dict) and set(call) == {"tool", "arguments"} and isinstance(call["arguments"], dict) for call in calls):
             raise ValueError(f'"{key}" must be a list of objects with exactly the keys "tool" and "arguments" (an object)')
+    if "inputs" in keys and (not isinstance(value["inputs"], list) or not all(isinstance(entry, dict) for entry in value["inputs"])):
+        raise ValueError('"inputs" must be a list of {"tool", "arguments"} calls and {"file"} copies')
     if "resources" in keys and (not isinstance(value["resources"], list) or not all(isinstance(path, str) for path in value["resources"])):
         raise ValueError('"resources" must be a list of the plugin\'s file paths')
     if not isinstance(value["context"], str) or not value["context"].strip():
@@ -239,6 +249,8 @@ def mutations(value: Any) -> Iterator[Any]:
         yield value * 2 + 1  # beyond a tolerance, such as within 5%
     elif isinstance(value, str):
         yield value + " (wrong)"
+        if CODE.match(value) and "\n" in value.strip():
+            yield value.strip().splitlines()[0] + "\n    pass\n"  # code whose body does nothing
     elif isinstance(value, list):
         if value:
             yield value[:-1]
@@ -252,12 +264,21 @@ def mutations(value: Any) -> Iterator[Any]:
 
 
 def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> Path:
-    """``workspace`` holding the files and the answer as answer.json, as an agent writes them."""
+    """``workspace`` holding the case's inputs, then the files and the answer as answer.json, as an agent writes them."""
+    plugins.seeded(workspace)
     for name, content in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_text(content, encoding="utf-8")
     (workspace / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
     return workspace
+
+
+def structured(text: str) -> bool:
+    """Whether ``text`` is a JSON object or list: a record built by rules, not prose."""
+    try:
+        return isinstance(json.loads(text), dict | list)
+    except ValueError:
+        return False
 
 
 def json_keys(value: Any) -> set[str]:
@@ -344,10 +365,11 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
                 if run["tool"] not in allowed:
                     raise ValueError(f"{run['tool']} is no tool of this task; its tools are {sorted(allowed)}")
                 try:
-                    outputs.append(asyncio.run(plugins.call_tool(manifest, run["tool"], run["arguments"], workspace=Path(scratch), timeout=timeout)))
+                    outputs.append(asyncio.run(plugins.call_tool(manifest, run["tool"], run["arguments"], workspace=plugins.seeded(Path(scratch)), timeout=timeout)))
                 except (RuntimeError, ValueError, TypeError) as error:
                     raise ValueError(f"the run {call_key(run)} failed: {error}") from error
-            made.append((outputs, workspace_files(Path(scratch))))
+            inputs = plugins.CASE_FILES.get()
+            made.append((outputs, {name: content for name, content in workspace_files(Path(scratch)).items() if inputs.get(name) != content.encode("utf-8")}))
     if variants:
         return (*made[0], None if made[0] == made[1] else made[1])
     if made[0] != made[1]:
@@ -413,13 +435,19 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
     with tempfile.TemporaryDirectory() as scratch:
         workspace, trace = Path(scratch) / "workspace", Path(scratch) / "trace" / "reads.jsonl"
         workspace.mkdir()
+        plugins.seeded(workspace)
         trace.parent.mkdir()
         trace.touch()
         try:
-            output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, data_tools(task))))
+            # A data call's own reads are traced too, so the reference's reads it covers count.
+            traced_tools = sorted(set(data_tools(task)) | ({tool} if pure else set()))
+            output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, traced_tools)))
         except (RuntimeError, ValueError) as error:
             raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}: {error}") from error
-        left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*"))
+        left = sorted(
+            str(path.relative_to(workspace)) for path in workspace.rglob("*")
+            if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+        )
         if pure and left:
             raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
@@ -429,12 +457,37 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
     return output, reads
 
 
+def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
+    """``arguments`` with each {"$from": [i, "field", ...]} replaced by that field of earlier call i's output."""
+    if isinstance(arguments, dict) and set(arguments) == {"$from"}:
+        index, *path = arguments["$from"]
+        if not isinstance(index, int) or not 0 <= index < len(earlier):
+            raise ValueError(f'{{"$from": {arguments["$from"]}}} names no earlier call')
+        value = earlier[index]
+        for key in path:
+            if not isinstance(value, dict | list) or (isinstance(value, dict) and key not in value):
+                raise ValueError(f'{{"$from": {arguments["$from"]}}}: the output has no {key!r}')
+            value = value[key]
+        return value
+    if isinstance(arguments, dict):
+        return {key: chained(value, earlier) for key, value in arguments.items()}
+    if isinstance(arguments, list):
+        return [chained(value, earlier) for value in arguments]
+    return arguments
+
+
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """The output of one call the model named, and what it read."""
-    if call["tool"] not in data_tools(task):
-        raise ValueError(f"{call['tool']} is no data tool of {task.id}; its data tools, the pure reads, are {data_tools(task)}")
+    """The output of one call the model named, and what it read: a call to any tool of the plugin but the
+    task's reference that is a pure read (it leaves no file in its workspace, and gives the same output when
+    made again)."""
+    tools = {tool.name for tool in manifest.tools}
+    if call["tool"] not in tools or call["tool"] == task.reference:
+        raise ValueError(f"{call['tool']} is no tool of the plugin that a data call may name (its tools, but the reference: {sorted(tools - {task.reference})})")
     build_output(call["arguments"], manifest.tool(call["tool"]).input_type)
-    return traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
+    output, reads = traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
+    if traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)[0] != output:
+        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read")
+    return output, reads
 
 
 def call_key(call: dict[str, Any]) -> str:
@@ -490,7 +543,9 @@ def not_covered(
         raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
-    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs)])
+    # The case's inputs are in the agent's workspace: what they hold is shown too.
+    inputs = [content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()]
+    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
@@ -508,7 +563,7 @@ def not_covered(
     if strings:
         data_files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
         stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in data_files)
-        given = "\n".join((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set()))
+        given = "\n".join([*((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set())), *inputs])
         missing += [f"the answer's {json.dumps(leaf, ensure_ascii=False)[:80]}, which a plugin data file holds" for leaf in sorted(strings) if leaf in stored and leaf not in given]
     return f"{len(missing)} things the reference uses that the case's data does not give: {'; '.join(missing[:8])}" if missing else None
 
@@ -566,10 +621,46 @@ def resource_file(root: Path, name: str) -> tuple[str, str]:
     return f"{path.stem}.json", json.dumps(constants, ensure_ascii=False, default=list)
 
 
-def context_parts(context: str) -> tuple[str, str, list[str]]:
-    """A case's context as its rules (before any reference data, resources and data calls), its reference
-    data and its resource files."""
+def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float) -> dict[str, bytes]:
+    """The files a case's workspace starts with: each call of ``spec`` made in order in one fresh workspace
+    (any tool of the plugin; made twice, it must write the same), and each plugin file copied to its path."""
+    made = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as scratch:
+            for entry in spec:
+                if set(entry) == {"file"} and isinstance(entry["file"], str):
+                    source = (root / entry["file"]).resolve()
+                    if not source.is_relative_to(root.resolve()) or not source.is_file() or source.stat().st_size > RESOURCE_BYTES:
+                        raise ValueError(f"the input {entry['file']} is no plugin file of at most {RESOURCE_BYTES} bytes")
+                    (Path(scratch) / entry["file"]).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, Path(scratch) / entry["file"])
+                elif set(entry) == {"tool", "arguments"} and isinstance(entry["arguments"], dict):
+                    if entry["tool"] not in {tool.name for tool in manifest.tools}:
+                        raise ValueError(f"{entry['tool']} is no tool of the plugin")
+                    try:
+                        asyncio.run(plugins.call_tool(manifest, entry["tool"], entry["arguments"], workspace=Path(scratch), timeout=timeout))
+                    except (RuntimeError, ValueError, TypeError) as error:
+                        raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
+                else:
+                    raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
+            made.append({path.relative_to(scratch).as_posix(): path.read_bytes() for path in sorted(Path(scratch).rglob("*")) if path.is_file()})
+    if made[0] != made[1]:
+        raise ValueError("the inputs differ when made twice (unseeded), so no case can be pinned on them")
+    if not made[0]:
+        raise ValueError("the inputs leave no file in the workspace")
+    return made[0]
+
+
+def inputs_spec(context: str) -> list[dict[str, Any]]:
+    """The inputs a case's context names (INPUTS_HEADING), or none."""
     head = context.split(DATA_HEADING, 1)[0]
+    return json.loads(head.split(INPUTS_HEADING, 1)[1].strip().splitlines()[0]) if INPUTS_HEADING in head else []
+
+
+def context_parts(context: str) -> tuple[str, str, list[str]]:
+    """A case's context as its rules (before any reference data, resources, inputs and data calls), its
+    reference data and its resource files."""
+    head = context.split(DATA_HEADING, 1)[0].split(INPUTS_HEADING, 1)[0]
     head, _, resources = head.partition(RESOURCE_HEADING)
     rules, _, data = head.partition(REFERENCE_HEADING)
     return rules.strip(), data.strip(), [line.strip() for line in resources.strip().splitlines() if line.strip()]
@@ -597,7 +688,7 @@ def tools_needed(manifest, task, tool: str, arguments: dict[str, Any], timeout: 
     except (TypeError, ValueError):
         return UNCHECKABLE
     with tempfile.TemporaryDirectory() as scratch:
-        verdict = verify_task(manifest, task.id, arguments, answer, reference, Path(scratch))
+        verdict = verify_task(manifest, task.id, arguments, answer, reference, plugins.seeded(Path(scratch)))
     return None if verdict["valid"] else NEEDS_TOOLS + verdict["message"]
 
 
@@ -627,20 +718,20 @@ def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
         return None
 
 
-def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str) -> dict[str, Any]:
+def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str, ready: Path | None = None) -> dict[str, Any]:
     """Propose and check one task's case; write its cases file, with the case kept or the bug."""
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
     path = cases_file(plugin)
     try:
-        with plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
+        with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
             manifest = plugins.load_manifest(folder)
             task = manifest.task(task_id)
             tool = reference_tool(task)
-            answering = {"context", "input", "calls", "answer", "files", "runs", "resources"}
+            answering = {"context", "input", "calls", "answer", "files", "runs", "resources", "inputs"}
             if tool is None:
                 keys, pinning = answering, f"{config.unpinned}\n{config.answer_files}"
             elif answered(manifest, task, tool):
-                keys, pinning = {"context", "input", "calls", "resources"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+                keys, pinning = {"context", "input", "calls", "resources", "inputs"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
             else:
                 pinned = config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
                 keys, pinning = answering, f"{pinned}\n{config.unanswered}\n{config.answer_files}"
@@ -682,13 +773,21 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         raise ValueError(f"the reply was empty (finish reason {choice.finish_reason}): think less, then reply")
                     value = proposal(text, keys)
                     arguments, context = value["input"], value["context"]
+                    # The case's inputs, made by code, seed every workspace of this proposal from here on.
+                    plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     build_output(arguments, task.input_type)
-                    new = [call for call in value["calls"] if call_key(call) not in outputs]
-                    for call in new:
-                        try:
-                            outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
-                        except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                            raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                    # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
+                    new, made = [], []
+                    for call in value["calls"]:
+                        call = {"tool": call["tool"], "arguments": chained(call["arguments"], [outputs[call_key(earlier)] for earlier in made])}
+                        if call_key(call) not in outputs:
+                            try:
+                                outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
+                            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
+                                raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                            new.append(call)
+                        made.append(call)
+                    value["calls"] = made
                     if new:
                         shown = "\n\n".join(call_text(new, outputs))
                         print(f"{plugin} · {task_id}: proposal {attempt} made {len(new)} data calls", flush=True)
@@ -710,6 +809,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     written_context = context
                     if general:
                         context = "\n\n".join([context, reference_text(folder, general)])
+                    if value["inputs"]:
+                        context = "\n\n".join([context, INPUTS_HEADING, json.dumps(value["inputs"], ensure_ascii=False)])
                     if value["resources"]:
                         if RESOURCE_HEADING in context:
                             raise ValueError("the reference's data files are resources already: name no other")
@@ -725,11 +826,23 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             outputs_now, runs, variant = tool_runs(manifest, set(task.tools), value["runs"], config.timeout, variants=True)
                             answer, moved = variant_answer(answer, files, run_files, run_outputs, (outputs_now, runs))
                             files = {name: content for name, content in moved.items() if name not in runs}
+                            # When the last run's output is a whole answer (a save tool's receipt summary), code takes it, not the model.
+                            last = {key: outputs_now[-1][key] for key in output_schema(task.output_type)["properties"] if key in outputs_now[-1]}
+                            if set(last) == set(output_schema(task.output_type)["properties"]):
+                                answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         record["answer"] = (answer, runs | files, reference)
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
+                        reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
+                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False)])
+                        absent = sorted(
+                            text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
+                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text)
+                        )
+                        if absent:
+                            raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
                         if needs == UNCHECKABLE:
                             record["check"] = needs
@@ -740,12 +853,19 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             answer = {key: value for key, value in reference.items() if key in fields}
                             files = reference_files(manifest, task, tool, arguments, reference, config.timeout)
                             if not files or not plugin_accepts(manifest, task, arguments, reference, answer, files):
-                                record["reason"] = needs + (" (and with the files the reference writes too)" if files else " (the reference writes no file)")
-                                break
+                                if keys == answering:
+                                    record["reason"] = needs + (" (and with the files the reference writes too)" if files else " (the reference writes no file)")
+                                    break
+                                # The files the verifier reads are the agent's to write: the model proposes them with the answer.
+                                keys = answering
+                                messages.append({"role": "user", "content": f"The verifier needs more than the reference's answer: {needs}\n\n{config.unanswered}\n{config.answer_files}\n\nPropose again, with those keys."})
+                                errors.append(needs)
+                                continue
                             record["answer"] = (answer, files)
                 except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
                     error = f"{type(failure).__name__}: {failure}"
-                    errors.append(error)
+                    # A reply cut at the length limit is no proposal: it does not count against attempts.
+                    errors += [] if choice.finish_reason == "length" else [error]
                     print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
                     messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
                     continue
@@ -924,7 +1044,7 @@ def case_data(manifest, task, arguments: dict[str, Any], context: str, timeout: 
         except (TypeError, ValueError):
             continue
         with tempfile.TemporaryDirectory() as scratch:
-            found.setdefault(tool, []).append(asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout)))
+            found.setdefault(tool, []).append(asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=plugins.seeded(Path(scratch)), timeout=timeout)))
     data = dict(arguments)
     for tool, given in found.items():
         output = given[0] if len(given) == 1 else {tool: given}
@@ -1039,6 +1159,7 @@ def free_objects(schema: Any) -> bool:
 
 def case_prompt(
     config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
+    shipped: dict[str, str], tools: set[str],
 ) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
@@ -1061,7 +1182,9 @@ def case_prompt(
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         given = f"{text}\n{rules}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
-        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and name not in rules})] if found]
+        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
+        # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
+        problems += [f"it names {found}: the data is in the skill's own file(s) {sorted(shipped.values())}, which the skill describes; say only the question" for found in [named(prompt, set(shipped) | {Path(path).name for path in shipped})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
         fence = "```" in prompt and "```" not in text
         # Whether a case can be done is the agent's to find: the prompt never says it.
@@ -1257,8 +1380,9 @@ def rules_check(
             for resource, content in resources.items():
                 (path.parents[1] / "skill" / name / resource).write_text(content, encoding="utf-8")
             try:
-                if not code.startswith("def check(workspace):"):
-                    raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
+                head = code.split("def check(workspace):", 1)[0]
+                if "def check(workspace):" not in code or not all(re.match(r"(import|from) \w", line) for line in head.splitlines() if line.strip()):
+                    raise ValueError("the reply must be one function, `def check(workspace):`, with everything it needs inside it (standard-library imports may come before it)")
                 linted(path)
                 found = verdicts(path, [answer for answer, _ in judged], with_files)
                 wrong = [(answer, accepted) for (answer, accepted), given in zip(judged, found) if given != accepted]
@@ -1351,6 +1475,7 @@ def file_contents(files: dict[str, str]) -> dict[str, Any]:
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     """``expected`` written into ``workspace`` as an agent writes it: the answer as answer.json, or, for a
     files verifier, each file (a .json file as JSON, any other as its text)."""
+    plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_text(json.dumps(content) if name.endswith(".json") else str(content), encoding="utf-8")
@@ -1384,7 +1509,7 @@ def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) 
 
 def move(
     config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple[dict[str, Any], dict[str, str]] | None] | None = None,
-    variants: list[list[tuple[dict[str, Any], dict[str, str]]]] | None = None,
+    variants: list[list[tuple[dict[str, Any], dict[str, str]]]] | None = None, ready: Path | None = None,
 ) -> None:
     """Make tasks/<plugin>/ from submissions/<plugin>/ and its kept cases: skill/, use-cases/ and verifiers/,
     each verifier proven; then cases/<plugin>.json is removed. Nothing is written unless all of it is made.
@@ -1398,7 +1523,7 @@ def move(
     cases = load_output(str(cases_file(plugin)), Cases)
     if cases.bug is not None:
         raise ValueError(f"{plugin} has no cases to make a task of: {cases.bug}")
-    with plugins.prepared_plugin(plugin, config.sync_timeout) as root:
+    with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
         tool = reference_tool(task)
@@ -1423,7 +1548,7 @@ def move(
                     full = {key: value for key, value in reference.items() if key in properties}
                     # The plugin's own verifier must accept the reference answer as the agent's, as when the case was kept.
                     with tempfile.TemporaryDirectory() as scratch:
-                        verdict = verify_task(manifest, task.id, arguments, full, reference, Path(scratch))
+                        verdict = verify_task(manifest, task.id, arguments, full, reference, plugins.seeded(Path(scratch)))
                     if not verdict["valid"]:
                         # It may read files the reference writes: they join EXPECTED, if it then accepts.
                         files = reference_files(manifest, task, tool, arguments, reference, config.timeout)
@@ -1449,7 +1574,10 @@ def move(
         # What the skill may say: the words of the task's instructions and of the cases' rules (the context before
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
         rules, reference_data, resource_names = context_parts(cases.context)
+        inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
+        plugins.CASE_FILES.set(inputs)
         resources = dict(resource_file(root, name) for name in resource_names)
+        shipped = {name: resource_file(root, name)[0] for name in resource_names}
         if len(resources) != len(resource_names) or "SKILL.md" in resources:
             raise ValueError(f"{plugin}: two resources export to one file name, or one is named SKILL.md: {resource_names}")
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
@@ -1482,7 +1610,9 @@ def move(
                 pairs += [(answer, files) for answer in tolerant_copies(expected) + enum_swaps(expected, schema)]
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
-                if any(accepted for _, accepted in judged[1:]):
+                # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
+                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and "\n" in text.strip() and text not in json.dumps(data, ensure_ascii=False)]
+                if written_code or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
                         answer, own = (wrong["answer.json"], {name: json.dumps(content) if name.endswith(".json") else str(content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
@@ -1516,6 +1646,10 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join(str(value) for value in leaves(data))
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if structured(text):
+                    # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
+                    terms |= json_keys(json.loads(text))
+                    continue
                 if check is None and text not in stated:
                     raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
                 if text in stated:
@@ -1539,7 +1673,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as, shipped, tools),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
@@ -1559,6 +1693,11 @@ def move(
             verifier.write_text(source, encoding="utf-8")
             proven(verifier, expected, with_files and expected is not None, check[1] if check else [])
             case = {"prompt": prompt, "verifier": f"verifiers/verifier_{number}.py"}
+            for name, content in inputs.items():
+                (draft / "use-cases" / "files" / number / name).parent.mkdir(parents=True, exist_ok=True)
+                (draft / "use-cases" / "files" / number / name).write_bytes(content)
+            if inputs:
+                case["files"] = {name: f"use-cases/files/{number}/{name}" for name in sorted(inputs)}
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
     cases_file(plugin).unlink()
@@ -1581,13 +1720,19 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
     """A plugin made again under these rules: a fresh case (make_case, ignoring its cases file: a bug or kept
     cases), then its task (move). When either cannot be made, the cases file gets the new reason."""
     _, version, task_id = plugin_row(plugins.SUBMISSIONS / plugin)
-    record = make_case(config, client, spend, plugin, version, task_id)
-    if "file" not in record:
-        raise ValueError(f"no fresh case: {record['reason']}")
+    # The plugin is readied once, for its case and its task.
     try:
-        move(config, client, plugin, [record.get("answer")], [record.get("variants", [])])
-    except Exception as failure:  # any failure of the task is the plugin's new bug
-        enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
+        with plugins.prepared_plugin(plugin, config.sync_timeout) as ready:
+            record = make_case(config, client, spend, plugin, version, task_id, ready)
+            if "file" not in record:
+                raise ValueError(f"no fresh case: {record['reason']}")
+            try:
+                move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
+            except Exception as failure:  # any failure of the task is the plugin's new bug
+                enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
+                raise
+    except subprocess.SubprocessError as failure:
+        enter_bug(plugin, task_id, version, f"the plugin could not be readied: {type(failure).__name__}: {str(failure)[-300:]}")
         raise
 
 
