@@ -53,7 +53,7 @@ import sys
 import tempfile
 import threading
 from decimal import Decimal, InvalidOperation
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -323,9 +323,10 @@ def workspace_files(workspace: Path) -> dict[str, str]:
     return files
 
 
-def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: float) -> tuple[list[dict[str, Any]], dict[str, str]]:
+def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: float, variants: bool = False) -> tuple[list[dict[str, Any]], dict[str, str]] | tuple[list[dict[str, Any]], dict[str, str], tuple | None]:
     """The outputs of ``runs``, tool calls made in order in one fresh workspace, and the files they leave
-    there. They are made twice, and must give the same both times: what they write is pinned as EXPECTED."""
+    there. They are made twice: they must give the same both times, or, with ``variants``, the second
+    making is returned too (a run id or digest that differs each time: another answer as correct)."""
     made = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as scratch:
@@ -338,9 +339,43 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
                 except (RuntimeError, ValueError, TypeError) as error:
                     raise ValueError(f"the run {call_key(run)} failed: {error}") from error
             made.append((outputs, workspace_files(Path(scratch))))
+    if variants:
+        return (*made[0], None if made[0] == made[1] else made[1])
     if made[0] != made[1]:
         raise ValueError("the runs give different outputs or files when made twice (they are nondeterministic), so nothing they write can be pinned")
     return made[0]
+
+
+def swapped(value: Any, mapping: dict[str, str]) -> Any:
+    """``value`` with each text of ``mapping`` replaced by its counterpart, wherever it occurs in a string."""
+    if isinstance(value, str):
+        for old, new in mapping.items():
+            value = value.replace(old, new)
+        return value
+    if isinstance(value, list):
+        return [swapped(entry, mapping) for entry in value]
+    if isinstance(value, dict):
+        return {swapped(key, mapping): swapped(entry, mapping) for key, entry in value.items()}
+    return value
+
+
+def variant_answer(answer: dict[str, Any], files: dict[str, str], run_files: dict[str, str], first: list[Any], second: tuple) -> tuple[dict[str, Any], dict[str, str]]:
+    """The answer and files for the runs' second making: each text the runs gave differently (a run id, a
+    digest) swapped for its second value, the second making's files in place of the first's."""
+    one, two = [leaf for leaf in json_leaves(first)], [leaf for leaf in json_leaves(second[0])]
+    if len(one) != len(two):
+        raise ValueError("the runs' two makings give outputs of different shapes, so no second answer can be derived")
+    mapping = {str(a): str(b) for a, b in zip(one, two) if a != b and isinstance(a, str) and isinstance(b, str)}
+    return swapped(answer, mapping), second[1] | swapped({name: content for name, content in files.items() if name not in run_files}, mapping)
+
+
+def json_leaves(value: Any) -> list[Any]:
+    """The leaves of a JSON value in document order."""
+    if isinstance(value, dict):
+        return [leaf for entry in value.values() for leaf in json_leaves(entry)]
+    if isinstance(value, list):
+        return [leaf for entry in value for leaf in json_leaves(entry)]
+    return [value]
 
 
 def reference_files(manifest, task, tool: str, arguments: dict[str, Any], reference: dict[str, Any], timeout: float) -> dict[str, str]:
@@ -583,7 +618,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     ),
                 },
             ]
-            error, errors, outputs, reads, seen, run_files = None, [], {}, {}, None, {}
+            error, errors, outputs, reads, seen, run_files, run_outputs, variant = None, [], {}, {}, None, {}, [], None
             # Only rejected proposals count against attempts; a turn that shows the model its calls' outputs does not.
             for attempt in range(1, 3 * config.attempts + 1):
                 if len(errors) >= config.attempts:
@@ -614,9 +649,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         error = f"proposal {attempt} named data calls the model had not seen"
                         continue
                     if "runs" in keys and value["runs"] and json.dumps(value["runs"], sort_keys=True) != seen:
-                        run_outputs, run_files = tool_runs(manifest, set(task.tools), value["runs"], config.timeout)
+                        run_outputs, run_files, variant = tool_runs(manifest, set(task.tools), value["runs"], config.timeout, variants=True)
                         seen = json.dumps(value["runs"], sort_keys=True)
                         shown = json.dumps({"outputs": run_outputs, "files": run_files}, ensure_ascii=False)[:20000]
+                        if variant is not None:
+                            shown += "\n\nMade a second time they give other values (such as a run id or a digest): answer from the first making above; the second is taken as another correct answer."
                         messages.append({"role": "user", "content": f"Your runs, made in order in a fresh workspace, gave these outputs and left these files:\n{shown}\n\nPropose again, the same JSON object, now that you have seen them."})
                         error = f"proposal {attempt} named runs the model had not seen"
                         continue
@@ -633,6 +670,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         runs = run_files if value["runs"] else {}
                         record["check"] = check_answer(manifest, task, arguments, value["answer"], value["files"], reference, written_context, runs)
                         record["answer"] = (value["answer"], runs | value["files"])
+                        if runs and variant is not None:
+                            record["variants"] = [variant_answer(value["answer"], value["files"], run_files, run_outputs, variant)]
                     else:
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
                         if needs == UNCHECKABLE:
@@ -908,12 +947,13 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     return missing
 
 
-def background_values(rules: str, prompt: str, skill: str) -> list[str]:
+def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset()) -> list[str]:
     """The value-like words of the case's rules that neither the prompt nor the skill gives: each word holding
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
-    sentence (such as a name or a title); a number matched by value, any other word as written."""
+    sentence (such as a name or a title); a number matched by value, any other word as written. A formula
+    fragment (a word with _, +, *, = or ^, such as rsi_period+1) and an answer's value (``computed``) are not data."""
     given = f"{prompt}\n{skill}"
-    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", given)}
+    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e-?\d+)?", given)}
     words = {word.rstrip(".,:;") for word in re.findall(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules)}
     for found in re.finditer(r"(?<![\w'-])[A-Z][\w'-]*", rules):
         before = rules[: found.start()].rstrip()
@@ -922,6 +962,8 @@ def background_values(rules: str, prompt: str, skill: str) -> list[str]:
     missing = []
     for word in sorted(words - {""}):
         word = word.lstrip("+")
+        if re.search(r"[_+*=^]", word) or word in computed:
+            continue
         try:
             found = Decimal(word) in numbers
         except InvalidOperation:
@@ -938,7 +980,7 @@ def free_objects(schema: Any) -> bool:
     return isinstance(schema, list) and any(free_objects(value) for value in schema)
 
 
-def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str]) -> str:
+def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str] = ()) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
     ``skill``; no answer value or plugin name, no code block and no braces (each unless the case's data holds
@@ -955,9 +997,10 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         prompt = (reply.choices[0].message.content or "").strip()
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
-        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill)] if missing]
-        # Only a computed value leaks: one the case's input, data and rules do not hold (whatever its case).
-        given = f"{text}\n{rules}".lower()
+        computed = {str(value) for value in leaves(answer)}
+        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed)] if missing]
+        # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
+        given = f"{text}\n{rules}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
@@ -967,6 +1010,7 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         problems += [f"it says whether the case can be done ({', '.join(verdicts)}): that is the agent's to find"] if verdicts else []
         problems += [f"it has {what}" for what, found in (("a code block", fence), ("braces", braces), ("a machine path", "/Users/" in prompt)) if found]
         problems += [f"it never names {name}" for name in (task.id, "answer.json") if name not in prompt]
+        problems += [f"it never names the file {name} the agent writes, which the skill does not name" for name in paths if name not in skill and name not in prompt]
         if not problems:
             return prompt
         print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
@@ -996,9 +1040,9 @@ def skill_body(
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
     if files:
         keys = sorted(set().union(*(json_keys(json.loads(content)) for name, content in files.items() if name.endswith(".json"))))
-        wanted += [*files, *keys]
+        wanted += keys
         described += (
-            "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: each one's path, and for a JSON file"
+            "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: how each one's path is formed, and for a JSON file"
             f" its shape and every key ({', '.join(keys)}). One case's files, for their shape only (never copy their values):\n"
             + "\n".join(f"{name}:\n{content}" for name, content in files.items())
         )
@@ -1263,10 +1307,14 @@ def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) 
             raise ValueError(f"{path} accepts an answer with one value changed: {json.dumps(changed)[:200]}")
 
 
-def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple[dict[str, Any], dict[str, str]] | None] | None = None) -> None:
+def move(
+    config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple[dict[str, Any], dict[str, str]] | None] | None = None,
+    variants: list[list[tuple[dict[str, Any], dict[str, str]]]] | None = None,
+) -> None:
     """Make tasks/<plugin>/ from submissions/<plugin>/ and its kept cases: skill/, use-cases/ and verifiers/,
     each verifier proven; then cases/<plugin>.json is removed. Nothing is written unless all of it is made.
-    ``given`` holds, by case, an answer and its files already proven when the case was made (or None)."""
+    ``given`` holds, by case, an answer and its files already proven when the case was made (or None), and
+    ``variants`` other answers with their files as correct (a receipt under another run id)."""
     folder = plugins.TASKS / plugin
     if folder.exists():
         raise FileExistsError(f"tasks/{plugin}/ exists already")
@@ -1310,6 +1358,7 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
                 fields = fields or [key for key in properties if key not in handles(full, banned)]
                 if pinned or (given and given[index] is not None):
                     others = pinned_others(config, client, task, cases.context, data, {key: full[key] for key in fields}, files)
+                others += (variants or [[]] * (index + 1))[index] if variants and index < len(variants) else []
                 free, not_free = free_orders(manifest, task, arguments, full, files, reference, fields)
                 if clash := sorted(name for name, key in free.items() if orders.get(name, key) != key):
                     raise ValueError(f"{plugin}: the lists {clash} are named by different fields in different cases, so no one order fits every case")
@@ -1326,7 +1375,10 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
         tools = {tool.name for tool in manifest.tools}
-        banned -= words - tools
+        # An ordinary word may be written, even one that names a file or a one-word tool (validation, compute),
+        # when the task's own description or rules use it; a tool name with _ or - never.
+        prose = set(re.findall(r"[\w.-]+", f"{task.description}\n{rules}"))
+        banned -= (words - tools) | {name for name in tools & prose if re.fullmatch(r"[a-z]+", name)}
         made, forbidden, data_fields, example = [], set(), set(), {}
         for number, (arguments, reference, data, full, files, others) in enumerate(found, 1):
             expected, check = None, None
@@ -1395,7 +1447,7 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"]),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files), check[1]),
             )
             for number, expected, data, check in made
@@ -1430,7 +1482,7 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
     if "file" not in record:
         raise ValueError(f"no fresh case: {record['reason']}")
     try:
-        move(config, client, plugin, [record.get("answer")])
+        move(config, client, plugin, [record.get("answer")], [record.get("variants", [])])
     except Exception as failure:  # any failure of the task is the plugin's new bug
         enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
         raise
