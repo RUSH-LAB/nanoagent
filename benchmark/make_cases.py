@@ -12,8 +12,12 @@ The model sees the task's manifest entry, schemas, instructions, README and the 
 proposal is kept only when the input builds as the task's input type and, for a task a tool pins, that
 tool answers it, pinned exactly as run.py pins it. For an agent task no tool pins, the model also
 proposes an answer, kept only when the plugin's verifier accepts it and rejects a copy of it code made
-wrong. Otherwise the error goes back to the model, up to `attempts` proposals; a task with none kept, or
-a plugin that cannot be readied, gets a cases.json with its bug instead, and is never tried again.
+wrong. The model may also name calls to the task's data tools (its tools other than its reference) on its
+input: code makes each call as it pins the reference and shows the model their outputs; once the model
+keeps only calls it has seen, code appends each with its verbatim JSON output to the case's context
+under DATA_HEADING. The model never writes that data; a call that fails, or to a tool that is no data
+tool, rejects the proposal. Otherwise the error goes back to the model, up to `attempts` proposals; a
+task with none kept, or a plugin that cannot be readied, gets a cases.json with its bug instead, and is never tried again.
 
 A task a tool pins also needs an answer a coding agent can give without the plugin's tools: the
 verifier must accept the pinned answer itself, kept to the task's output fields, in a fresh, empty
@@ -52,6 +56,9 @@ NOT_SOURCE = {"uv.lock", ".env", "LICENSE", "cases.json"}
 NEEDS_TOOLS = "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: "
 # Why a pinned task is not checked: its reference's output, kept to the task's output fields, is no task output.
 UNCHECKABLE = "unchecked: the reference's output is not a task output"
+# What a case's context ends with when it carries data tool outputs: then each call as `<tool> <arguments>:`
+# and its output on the next line, both JSON.
+DATA_HEADING = "The data for this case: each call below, with its arguments, and its output, verbatim JSON."
 
 
 @dataclass
@@ -70,12 +77,14 @@ class MakeCasesConfig(Config):
     sync_timeout: float = MISSING
     file_chars: int = MISSING
     source_chars: int = MISSING
-    # The model's instructions, with {today} filled in, and its request, with the task filled in and
-    # {pinning}: pinned_by, with the tool that pins the answer, or unpinned, for a task no tool pins.
+    # The model's instructions, with {today} filled in, and its request, with the task filled in, its
+    # {data_tools}, and {pinning}: pinned_by, with the tool that pins the answer, or unpinned, for a task no tool pins.
     system_prompt: str = MISSING
     prompt: str = MISSING
     pinned_by: str = MISSING
     unpinned: str = MISSING
+    # Told to the model with the outputs of the data calls it named for the first time.
+    data_shown: str = MISSING
 
 
 def cases_file(plugin: str) -> Path:
@@ -141,9 +150,12 @@ def proposal(text: str, keys: set[str]) -> dict[str, Any]:
     value = json.loads(fenced.group(1) if fenced else text)
     if not isinstance(value, dict) or set(value) != keys:
         raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}")
-    for key in keys - {"context"}:
+    for key in keys - {"context", "calls"}:
         if not isinstance(value[key], dict):
             raise ValueError(f'"{key}" must be a JSON object')
+    calls = value["calls"]
+    if not isinstance(calls, list) or not all(isinstance(call, dict) and set(call) == {"tool", "arguments"} and isinstance(call["arguments"], dict) for call in calls):
+        raise ValueError('"calls" must be a list of objects with exactly the keys "tool" and "arguments" (an object)')
     if not isinstance(value["context"], str) or not value["context"].strip():
         raise ValueError('"context" must be a nonempty string')
     return value | {"context": value["context"].strip()}
@@ -188,6 +200,29 @@ def check_unpinned(manifest, task, arguments: dict[str, Any], answer: dict[str, 
     raise ValueError("the verifier accepted every wrong copy of the proposed answer, so it cannot tell a wrong answer here")
 
 
+def data_tools(task) -> list[str]:
+    """The task's data tools: the tools its agent is given, other than its reference."""
+    return [tool for tool in task.tools if tool != task.reference]
+
+
+def data_call(manifest, task, call: dict[str, Any], timeout: float) -> dict[str, Any]:
+    """The output of one call the model named, made as the reference is pinned."""
+    if call["tool"] not in data_tools(task):
+        raise ValueError(f"{call['tool']} is no data tool of {task.id}; its data tools are {data_tools(task)}")
+    build_output(call["arguments"], manifest.tool(call["tool"]).input_type)
+    output, _ = asyncio.run(pin(manifest, call["tool"], call["arguments"], None, timeout))
+    return output
+
+
+def call_key(call: dict[str, Any]) -> str:
+    return f"{call['tool']} {json.dumps(call['arguments'], ensure_ascii=False, sort_keys=True)}"
+
+
+def call_text(calls: list[dict[str, Any]], outputs: dict[str, dict[str, Any]]) -> list[str]:
+    """Each call as `<tool> <arguments>:` and its verbatim output on the next line."""
+    return [f"{call_key(call)}:\n{json.dumps(outputs[call_key(call)], ensure_ascii=False)}" for call in calls]
+
+
 def tools_needed(manifest, task, tool: str, arguments: dict[str, Any], timeout: float) -> str | None:
     """Pin ``tool``'s answer and verify it, kept to the task's output fields, in a fresh, empty workspace:
     None when the verifier accepts it, UNCHECKABLE when it is no task output, else why the task needs the plugin's tools."""
@@ -225,9 +260,12 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
             task = manifest.task(task_id)
             tool = reference_tool(task)
             if tool is None:
-                keys, pinning = {"context", "input", "answer"}, config.unpinned
+                keys, pinning = {"context", "input", "calls", "answer"}, config.unpinned
             else:
-                keys, pinning = {"context", "input"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+                keys, pinning = {"context", "input", "calls"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+            tools = "\n".join(
+                f"- {name}: {manifest.tool(name).description}\n  input JSON Schema: {json.dumps(manifest.tool(name).input)}" for name in data_tools(task)
+            )
             messages = [
                 {"role": "system", "content": config.system_prompt.format(today=subprocess.check_output(["date", "-u", "+%Y-%m-%d"], text=True).strip())},
                 {
@@ -241,11 +279,12 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         output_schema=json.dumps(output_schema(task.output_type), indent=2),
                         runner=task.runner,
                         pinning=pinning,
+                        data_tools=tools or "(none: calls must be empty)",
                         source=source_text(folder, config),
                     ),
                 },
             ]
-            error = None
+            error, outputs = None, {}
             for attempt in range(1, config.attempts + 1):
                 record["attempts"] = attempt
                 extra = {} if config.reasoning_effort is None else {"reasoning": {"effort": config.reasoning_effort}}
@@ -260,6 +299,20 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     value = proposal(text, keys)
                     arguments, context = value["input"], value["context"]
                     build_output(arguments, task.input_type)
+                    new = [call for call in value["calls"] if call_key(call) not in outputs]
+                    for call in new:
+                        try:
+                            outputs[call_key(call)] = data_call(manifest, task, call, config.timeout)
+                        except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
+                            raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                    if new:
+                        shown = "\n\n".join(call_text(new, outputs))
+                        print(f"{plugin} · {task_id}: proposal {attempt} made {len(new)} data calls", flush=True)
+                        messages.append({"role": "user", "content": f"The outputs of your new calls:\n{shown}\n\n{config.data_shown}"})
+                        error = f"proposal {attempt} named data calls the model had not seen"
+                        continue
+                    if value["calls"]:
+                        context = "\n\n".join([context, DATA_HEADING, *call_text(value["calls"], outputs)])
                     if tool is None:
                         record["check"] = check_unpinned(manifest, task, arguments, value["answer"])
                     else:
