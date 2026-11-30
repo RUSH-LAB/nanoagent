@@ -22,9 +22,6 @@ EXPECTED = {'decision': 'BOOK',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     path = Path(workspace) / "answer.json"
     try:
         raw = path.read_text(encoding="utf-8")
