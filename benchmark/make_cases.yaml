@@ -66,7 +66,7 @@ answer_prompt: |-
 
   Reply with exactly one JSON object and nothing else: {{"answer": <the answer, following the schema exactly>, "files": {{"<relative path>": "<exact content>"}}, "others": [<other answers>]}}.
   "files" holds every file the verifier reads from the agent's workspace beside answer.json (such as a report the answer names), each with its exact content (a JSON file as its JSON text), or {{}} when it reads none; the background must name each path.
-  "others" holds up to three other answers that are just as correct by the task's rules for this input (for example another set of coins as few as the fewest), each following the schema, or [] when the right answer is unique. Do not list the same answer with its lists in another order.
+  "others" holds up to three other answers that are just as correct by the task's rules for this input (for example another set of coins as few as the fewest, or another run id for a receipt), each following the schema, or [] when the right answer is unique; when the files would differ too, write the entry as {{"answer": <it>, "files": {{<its files>}}}}. Do not list the same answer with its lists in another order.
   Code writes your answer and files into a fresh workspace: the verifier must accept them, and reject them with any one value changed.
 
   The plugin's files:
@@ -89,14 +89,14 @@ others_prompt: |-
 
   The right answer: {answer}
 
-  Reply with exactly one JSON object and nothing else: {{"others": [<up to three other answers, each a complete answer of the same shape>]}}, or {{"others": []}} when the right answer is unique. Do not list the same answer with its lists in another order.
+  Reply with exactly one JSON object and nothing else: {{"others": [<up to three other answers, each a complete answer of the same shape>]}}, or {{"others": []}} when the right answer is unique. When the answer comes with files and another answer's files would differ too (such as a receipt under another run id), write that entry as {{"answer": <it>, "files": {{<its files, each path to its exact text>}}}}. Do not list the same answer with its lists in another order.
 
 # The model's request for check(workspace) of a case with several correct answers: code keeps it only when it
 # agrees with the plugin's verifier on EXPECTED, the other answers and every copy with one value changed.
 check_prompt: |-
   Write the Python function `def check(workspace):` that judges a coding agent's answer to one case of this task. The case has several correct answers, so it must decide by the task's rules, exactly as the task's own verifier (below) does, not by equality with one answer.
 
-  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
+  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. When EXPECTED maps file paths (answer.json among them) to their contents, the agent writes each of those files and check reads and judges each one from the workspace (a .json file as JSON). Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
 
   The task: {description}
 
