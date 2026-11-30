@@ -1,8 +1,7 @@
 """The plugins in tasks/: loading one, its cases, its Python environment, its sandbox, its tools and its verifier.
 
-Each tasks/<plugin>/ is a plugin's source folder, with its cases in cases.json. install.sh readies
-its Python environment there once (``uv sync`` from its uv.lock, in the sandbox); a run loads its
-manifest and uses that environment as it is. The
+Each tasks/<plugin>/ is a plugin's source folder, with its cases in cases.json. A run copies it out of the checkout, readies its
+Python environment (``uv sync`` from its uv.lock, in the sandbox) and loads its manifest. The
 plugins were written for the plugin host this benchmark split from, so their files carry that
 host's name (:data:`LEGACY`): the manifest file, its ``spec`` and the type tags naming the spec's
 classes, which are read here as this module's.
@@ -548,8 +547,7 @@ def launch(argv: Sequence[str], *, root: Path, env: dict[str, str], readable: Se
     with egress(hosts) as port, tempfile.TemporaryDirectory(prefix="taskbench-sandbox-") as folder:
         home = Path(folder).resolve()
         # uv, the git it builds a git source (slimconfig) with, and the Python plugins run on. Only the
-        # binaries and git's exec path are readable: never a parent folder, which can be the home. uv,
-        # finding the plugin's project, also reads the checkout's pyproject.toml above it.
+        # binaries and git's exec path are readable: never a parent folder, which can be the home.
         git = shutil.which("git")
         binaries = [Path(found).resolve() for found in [shutil.which("uv"), git] if found]
         git_exec = [Path(subprocess.run([git, "--exec-path"], capture_output=True, text=True, check=True).stdout.strip())] if git else []
@@ -566,7 +564,7 @@ def launch(argv: Sequence[str], *, root: Path, env: dict[str, str], readable: Se
                 "(allow process-info* (target self))",
                 "(allow file-read-metadata)",
                 '(allow file-read* (literal "/") '
-                + " ".join([*(f"(subpath {quoted(path)})" for path in reads), *(f"(literal {quoted(path)})" for path in [*binaries, ROOT / "pyproject.toml"])])
+                + " ".join([*(f"(subpath {quoted(path)})" for path in reads), *(f"(literal {quoted(path)})" for path in binaries)])
                 + ")",
                 '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {quoted(path)})" for path in [*writable, home]) + ")",
                 '(allow sysctl-read (sysctl-name-prefix "hw.") (sysctl-name-prefix "machdep.") (sysctl-name-prefix "kern.os") '
@@ -595,18 +593,19 @@ def launch(argv: Sequence[str], *, root: Path, env: dict[str, str], readable: Se
         yield ["/usr/bin/sandbox-exec", "-p", profile, "/bin/sh", "-c", 'cd -- "$0" && exec "$@"', str(root), *argv], inside
 
 
-def prepare(root: Path) -> None:
-    """Ready the Python environment of the plugin at ``root`` (install.sh), in the sandbox."""
-    with launch([*SYNC, "--python", str(_python), "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
-        subprocess.run(argv, cwd=root, env=env, check=True)
-
-
-def plugin_folder(plugin: str) -> Path:
-    """tasks/<plugin>/, whose Python environment install.sh readied."""
-    root = TASKS / plugin
-    if not (root / ".venv/pyvenv.cfg").is_file():
-        raise FileNotFoundError(f"{root} has no Python environment: run install.sh")
-    return root
+@contextmanager
+def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
+    """tasks/<plugin>/ copied out of the checkout (so uv cannot find the benchmark's project), its
+    Python environment readied in the sandbox, while the block runs."""
+    if not (TASKS / plugin).is_dir():
+        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
+    with tempfile.TemporaryDirectory(prefix="taskbench-plugin-") as directory:
+        root = Path(directory).resolve() / plugin
+        shutil.copytree(TASKS / plugin, root, symlinks=True)
+        sync = [*SYNC, "--python", str(_python), "--quiet"]
+        with launch(sync, root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+            subprocess.run(argv, cwd=root, env=env, check=True, timeout=timeout)
+        yield root
 
 
 # ---------------------------------------------------------------------------------------------------

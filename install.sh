@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The only setup step: the benchmark's environment, pi's runner, the harnesses' pinned npx packages,
-# and every task's own Python environment (tasks/<plugin>/.venv).
+# The only setup step, for the benchmark's side: its Python environment, pi's runner and the harnesses'
+# pinned npx packages. Each run readies its plugin's own environment, in a copy of tasks/<plugin>/.
 set -euo pipefail
 cd "$(dirname "$0")"
 

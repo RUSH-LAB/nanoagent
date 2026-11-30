@@ -3,13 +3,14 @@
     ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731
 
 A task is a plugin in tasks/ whose tasks/<plugin>/cases.json (made by make_cases.py) has cases. The run
-works each of them in turn: it pins the case's right answer with the plugin's own reference tool, gives
+readies a copy of the plugin (its Python environment, by `uv sync` in the sandbox, off the clock), then
+works each case in turn: it pins the case's right answer with the plugin's own reference tool, gives
 the harness the case, and writes outputs/<task>/<case>/<model>/<harness>/: result.json,
 transcript.json and workspace/ (what the harness wrote). A case with a result.json is skipped, so
 running again resumes. sweep.py runs many at once; summary.py sums them up.
 
-`run.py prepare` (install.sh) fetches the pinned npx packages of every harness and readies every
-plugin's Python environment; a run does neither, and fails when they are missing.
+`run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
+fails when they are missing.
 
 Setup that fails (the plugin, the reference, launching the harness) fails the run with
 no result. Once the harness has its work, the run always has a result: a harness that fails, for any
@@ -106,8 +107,10 @@ class RunConfig(Config):
     task: str | None = MISSING
     harness: Harness | None = MISSING
     model: Model | None = MISSING
-    # Seconds the harness, and the reference tool, may take before the run fails.
+    # Seconds the harness, and the reference tool, may take before the run fails; and readying the
+    # plugin's Python environment, off the clock.
     timeout: float = MISSING
+    sync_timeout: float = MISSING
     openrouter: OpenRouter = field(default_factory=OpenRouter)
     prices: dict[Model, Prices] = MISSING
     # The coding agent's prompt, with {description}, {context}, {arguments}, {input_schema},
@@ -345,31 +348,29 @@ def main(config: RunConfig) -> int:
         raise FileNotFoundError(f"{package} was not fetched: run install.sh")
     cases = cases_of(config.task)
     plugins.isolate()
-    manifest = plugins.load_manifest(plugins.plugin_folder(config.task))
+    todo = [case for case in cases.ids() if not (folder_of(config.task, case, config.model.value, config.harness.value) / "result.json").is_file()]
+    for case_id in sorted(set(cases.ids()) - set(todo)):
+        print(f"{config.harness.value} · {config.model.value} · {case_id}: skipped, it has a result.json")
+    if not todo:
+        return 0
     errors = 0
-    for case_id in cases.ids():
-        name = f"{config.harness.value} · {config.model.value} · {case_id}"
-        if (folder_of(config.task, case_id, config.model.value, config.harness.value) / "result.json").is_file():
-            print(f"{name}: skipped, it has a result.json")
-            continue
-        result = run_case(config, manifest, cases, case_id)
-        errors += result.error is not None
-        print(f"{name}: {'right' if result.correct else 'wrong'} · {result.latency_seconds:.1f}s · ${result.cost:.4f}" + ("" if result.correct else f" · {result.verdict}"), flush=True)
+    with plugins.prepared_plugin(config.task, config.sync_timeout) as root:
+        manifest = plugins.load_manifest(root)
+        for case_id in todo:
+            result = run_case(config, manifest, cases, case_id)
+            errors += result.error is not None
+            print(
+                f"{config.harness.value} · {config.model.value} · {case_id}: {'right' if result.correct else 'wrong'} · {result.latency_seconds:.1f}s · ${result.cost:.4f}"
+                + ("" if result.correct else f" · {result.verdict}"),
+                flush=True,
+            )
     return 1 if errors else 0
 
 
 def prepare(config: RunConfig) -> int:
-    """install.sh: fetch every harness's pinned npx package, and ready every plugin's Python environment."""
-    roots = sorted(path for path in plugins.TASKS.iterdir() if path.is_dir())
-    missing = [root.name for root in roots if not ((root / "pyproject.toml").is_file() and (root / "uv.lock").is_file())]
-    if missing:
-        raise FileNotFoundError(f"{len(missing)} folders in {plugins.TASKS} have no pyproject.toml and uv.lock, so no Python environment: {', '.join(missing)}")
+    """install.sh: fetch every harness's pinned npx package."""
     for package in sorted({options.package for options in config.harness_options.values()} - {None}):
         fetch_npm(package, npm_package_cache(OUTPUTS, package))
-    plugins.isolate()
-    for root in roots:
-        print(f"readying {root.name}", flush=True)
-        plugins.prepare(root)
     return 0
 
 

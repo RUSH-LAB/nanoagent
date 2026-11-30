@@ -5,8 +5,10 @@ _ > run.RunConfig:
 task: null
 harness: null
 model: null
-# Seconds the harness, and the reference tool, may take before the run fails.
+# Seconds the harness, and the reference tool, may take before the run fails; and readying the plugin's
+# Python environment (uv sync), off the clock.
 timeout: 900.0
+sync_timeout: 600.0
 
 # Where every harness reaches its model: OpenRouter's API root (Claude Code gets the same server's
 # Anthropic-compatible API, the root without /v1), and the variable holding its key (run.sh loads it from .env).

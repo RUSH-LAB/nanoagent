@@ -9,10 +9,11 @@ output_price: 0.3
 max_tokens: 32000
 read_timeout: 300.0
 reasoning_effort: null
-# Proposals per task, tasks worked at once, and seconds the reference tool may take.
+# Proposals per task, tasks worked at once, seconds the reference tool may take, and readying a plugin may take.
 attempts: 3
 workers: 3
 timeout: 300.0
+sync_timeout: 600.0
 # Characters of each plugin file, and of all of them, the model reads.
 file_chars: 20000
 source_chars: 120000

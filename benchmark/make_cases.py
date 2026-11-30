@@ -13,7 +13,7 @@ proposal is kept only when the input builds as the task's input type and, for a 
 tool answers it, pinned exactly as run.py pins it. For an agent task no tool pins, the model also
 proposes an answer, kept only when the plugin's verifier accepts it and rejects a copy of it code made
 wrong. Otherwise the error goes back to the model, up to `attempts` proposals; a task with none kept, or
-a plugin that cannot be loaded, gets a cases.json with its bug instead, and is never tried again.
+a plugin that cannot be readied, gets a cases.json with its bug instead, and is never tried again.
 
 A task a tool pins also needs an answer a coding agent can give without the plugin's tools: the
 verifier must accept the pinned answer itself, kept to the task's output fields, in a fresh, empty
@@ -67,6 +67,7 @@ class MakeCasesConfig(Config):
     attempts: int = MISSING
     workers: int = MISSING
     timeout: float = MISSING
+    sync_timeout: float = MISSING
     file_chars: int = MISSING
     source_chars: int = MISSING
     # The model's instructions, with {today} filled in, and its request, with the task filled in and
@@ -204,82 +205,83 @@ def tools_needed(manifest, task, tool: str, arguments: dict[str, Any], timeout: 
 
 def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
     """The first verdict of an existing cases file's cases to answer that is not None, else None."""
-    manifest = plugins.load_manifest(plugins.plugin_folder(cases.plugin))
-    task = manifest.task(cases.task)
-    tool = reference_tool(task)
-    for arguments in cases.answer if tool is not None else []:
-        if (needs := tools_needed(manifest, task, tool, arguments, config.timeout)) is not None:
-            return needs
-    return None
+    with plugins.prepared_plugin(cases.plugin, config.sync_timeout) as folder:
+        manifest = plugins.load_manifest(folder)
+        task = manifest.task(cases.task)
+        tool = reference_tool(task)
+        for arguments in cases.answer if tool is not None else []:
+            if (needs := tools_needed(manifest, task, tool, arguments, config.timeout)) is not None:
+                return needs
+        return None
 
 
 def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str) -> dict[str, Any]:
     """Propose and check one task's case; write its cases file, with the case kept or the bug."""
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
     path = cases_file(plugin)
-    folder = plugins.plugin_folder(plugin)
     try:
-        manifest = plugins.load_manifest(folder)
-        task = manifest.task(task_id)
-        tool = reference_tool(task)
-        if tool is None:
-            keys, pinning = {"context", "input", "answer"}, config.unpinned
-        else:
-            keys, pinning = {"context", "input"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
-        messages = [
-            {"role": "system", "content": config.system_prompt.format(today=subprocess.check_output(["date", "-u", "+%Y-%m-%d"], text=True).strip())},
-            {
-                "role": "user",
-                "content": config.prompt.format(
-                    plugin=plugin,
-                    task=task.id,
-                    description=task.description,
-                    instructions=task.instructions,
-                    input_schema=json.dumps(output_schema(task.input_type), indent=2),
-                    output_schema=json.dumps(output_schema(task.output_type), indent=2),
-                    runner=task.runner,
-                    pinning=pinning,
-                    source=source_text(folder, config),
-                ),
-            },
-        ]
-        error = None
-        for attempt in range(1, config.attempts + 1):
-            record["attempts"] = attempt
-            extra = {} if config.reasoning_effort is None else {"reasoning": {"effort": config.reasoning_effort}}
-            reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens, extra_body=extra)
-            spend.add(reply.usage)
-            choice = reply.choices[0]
-            text = choice.message.content or ""
-            messages.append({"role": "assistant", "content": text})
-            try:
-                if not text.strip():
-                    raise ValueError(f"the reply was empty (finish reason {choice.finish_reason}): think less, then reply")
-                value = proposal(text, keys)
-                arguments, context = value["input"], value["context"]
-                build_output(arguments, task.input_type)
-                if tool is None:
-                    record["check"] = check_unpinned(manifest, task, arguments, value["answer"])
-                else:
-                    needs = tools_needed(manifest, task, tool, arguments, config.timeout)
-                    if needs == UNCHECKABLE:
-                        record["check"] = needs
-                    elif needs is not None:
-                        record["reason"] = needs
-                        break
-            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                error = f"{type(failure).__name__}: {failure}"
-                print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
-                messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
-                continue
-            write_output(str(path), Cases(plugin=plugin, task=task.id, version=version, bug=None, context=context, answer=[arguments], refuse=[]))
-            record["file"] = str(path)
-            print(f"{plugin} · {task_id}: made {path} on proposal {attempt}", flush=True)
-            return record
-        else:
-            record["reason"] = f"no proposal of {config.attempts} was kept; the last: {error}"
+        with plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
+            manifest = plugins.load_manifest(folder)
+            task = manifest.task(task_id)
+            tool = reference_tool(task)
+            if tool is None:
+                keys, pinning = {"context", "input", "answer"}, config.unpinned
+            else:
+                keys, pinning = {"context", "input"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+            messages = [
+                {"role": "system", "content": config.system_prompt.format(today=subprocess.check_output(["date", "-u", "+%Y-%m-%d"], text=True).strip())},
+                {
+                    "role": "user",
+                    "content": config.prompt.format(
+                        plugin=plugin,
+                        task=task.id,
+                        description=task.description,
+                        instructions=task.instructions,
+                        input_schema=json.dumps(output_schema(task.input_type), indent=2),
+                        output_schema=json.dumps(output_schema(task.output_type), indent=2),
+                        runner=task.runner,
+                        pinning=pinning,
+                        source=source_text(folder, config),
+                    ),
+                },
+            ]
+            error = None
+            for attempt in range(1, config.attempts + 1):
+                record["attempts"] = attempt
+                extra = {} if config.reasoning_effort is None else {"reasoning": {"effort": config.reasoning_effort}}
+                reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens, extra_body=extra)
+                spend.add(reply.usage)
+                choice = reply.choices[0]
+                text = choice.message.content or ""
+                messages.append({"role": "assistant", "content": text})
+                try:
+                    if not text.strip():
+                        raise ValueError(f"the reply was empty (finish reason {choice.finish_reason}): think less, then reply")
+                    value = proposal(text, keys)
+                    arguments, context = value["input"], value["context"]
+                    build_output(arguments, task.input_type)
+                    if tool is None:
+                        record["check"] = check_unpinned(manifest, task, arguments, value["answer"])
+                    else:
+                        needs = tools_needed(manifest, task, tool, arguments, config.timeout)
+                        if needs == UNCHECKABLE:
+                            record["check"] = needs
+                        elif needs is not None:
+                            record["reason"] = needs
+                            break
+                except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
+                    error = f"{type(failure).__name__}: {failure}"
+                    print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
+                    messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
+                    continue
+                write_output(str(path), Cases(plugin=plugin, task=task.id, version=version, bug=None, context=context, answer=[arguments], refuse=[]))
+                record["file"] = str(path)
+                print(f"{plugin} · {task_id}: made {path} on proposal {attempt}", flush=True)
+                return record
+            else:
+                record["reason"] = f"no proposal of {config.attempts} was kept; the last: {error}"
     except (subprocess.SubprocessError, RuntimeError, ValueError, OSError) as failure:
-        record["reason"] = f"the plugin or its task could not be loaded: {type(failure).__name__}: {failure}"
+        record["reason"] = f"the plugin or its task could not be readied: {type(failure).__name__}: {failure}"
     enter_bug(plugin, task_id, version, record["reason"])
     return record
 

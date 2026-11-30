@@ -14,4 +14,4 @@ All config comes from YAML files (`benchmark/*.yaml`), read with slimconfig, wit
 
 ## Run
 
-Always run commands from the project root. One environment for all the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up (each task keeps its own environment, which install.sh readies). Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.
+Always run commands from the project root. One environment for the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up. Each plugin keeps its own environment, readied by each run in a copy of its folder. Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.

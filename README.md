@@ -11,12 +11,12 @@ Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agen
 | `benchmark/plugins.py` | Loads a plugin from `tasks/<plugin>/`: its manifest, sandbox, tools and verifier. |
 | `benchmark/harnesses.py`, `benchmark/pi-runner/` | Runs a harness: the runners of claude, codex, hermes and dsh, and pi's. |
 | `benchmark/profiler.py` | The profile every harness is measured by: model time, tool time, tokens. |
-| `tasks/<plugin>/` | Each student's plugin repo, with its own Python environment and its `cases.json`: its cases, or the bug that leaves it none. |
+| `tasks/<plugin>/` | Each student's plugin repo, with its `cases.json`: its cases, or the bug that leaves it none. |
 
 ## Setup (macOS)
 
 ```bash
-bash install.sh     # the benchmark's environment, pi's runner, the pinned npx harnesses, every task's environment
+bash install.sh     # the benchmark's Python environment, pi's runner, the pinned npx harnesses
 ```
 
 Put `OPENROUTER_API_KEY=...` in `.env`.
