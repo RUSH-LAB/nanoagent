@@ -1,6 +1,6 @@
 ---
 name: book-carters-flight
-description: Decides one traveller's flight booking under a children's apparel company's travel handbook: the offer, cabin, reason, approver and clause. Use when asked to book such a trip.
+description: Decides one traveller's flight booking under a children's apparel company's travel handbook, choosing the offer, cabin, reason, approver and clause. Use when asked to book such a trip.
 ---
 
 # Book carters flight
