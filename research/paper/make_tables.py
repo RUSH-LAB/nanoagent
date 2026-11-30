@@ -6,19 +6,12 @@ Every number the text states, as a macro, from tasks/, benchmark/ and its config
 """
 
 import json
-import re
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = Path(__file__).resolve().parent / "tables"
-
-
-def field(mapping: dict, name: str):
-    """A slimconfig YAML entry by name: its key may carry a type, as in `tasks > dict[...]`."""
-    [value] = [value for key, value in mapping.items() if key.split(" > ")[0] == name]
-    return value
 
 
 def number(name: str, value) -> str:
@@ -31,42 +24,20 @@ def counts() -> dict[str, object]:
     if sorted(sources) != [path.name for path in tasks]:
         raise ValueError("tasks/sources.json does not name exactly the folders in tasks/")
     made = [json.loads((path / "cases.json").read_text()) for path in tasks if (path / "cases.json").is_file()]
-    kept = [cases for cases in made if cases["bug"] is None]
-    network = sum(
-        bool(field(field(yaml.safe_load((ROOT / "tasks" / cases["plugin"] / "nanoagent.yaml").read_text()), "permissions"), "network")["hosts"])
-        for cases in kept
-    )
     return {
         "NumTasks": len(tasks),
         "NumAccounts": len({source["repo"].split("/")[3].lower() for source in sources.values()}),
-        "NumNotMade": len(tasks) - len(made),
-        "NumKept": len(kept),
-        "NumBugs": len(made) - len(kept),
-        "NumAnswerCases": sum(len(cases["answer"]) for cases in kept),
-        "NumRefuseCases": sum(len(cases["refuse"]) for cases in kept),
-        "NumNetwork": network,
+        "NumKept": sum(cases["bug"] is None for cases in made),
     }
 
 
 def settings() -> dict[str, object]:
     run = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
-    make = yaml.safe_load((ROOT / "benchmark/make_cases.yaml").read_text())
-    [model] = sweep["models"]
-    prices = field(run, "prices")[model]
-    verifier_timeout = re.search(r"^VERIFIER_TIMEOUT = ([\d.]+)$", (ROOT / "benchmark/plugins.py").read_text(), re.M).group(1)
     return {
-        "Model": model.replace("_", r"\_"),
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
         "Timeout": f"{run['timeout']:g}",
-        "SyncTimeout": f"{run['sync_timeout']:g}",
-        "VerifierTimeout": f"{float(verifier_timeout):g}",
-        "PriceInput": f"{prices['input']:g}",
-        "PriceOutput": f"{prices['output']:g}",
-        "CaseAttempts": make["attempts"],
-        "CaseFileChars": f"{make['file_chars']:,}".replace(",", "{,}"),
-        "CaseSourceChars": f"{make['source_chars']:,}".replace(",", "{,}"),
     }
 
 
