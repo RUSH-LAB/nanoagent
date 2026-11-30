@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you work out the minimum monthly college savings? I have 1 month until enrollment, current savings of 5000 cents. The annual college cost is 10000 cents in today's money, and I'll need it for 3 years. The investment return is 1200 basis points, and cost inflation is 0 basis points. I have no monthly budget. Use the plan-college-savings skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
