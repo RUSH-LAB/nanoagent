@@ -553,24 +553,22 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
 # per case (EXPECTED and check(workspace), standard-library Python). The submission is read only here: to
 # pin each case's answer, to learn the rules, and to prove the verifier right.
 
-VERIFIER = '''\
-"""Use case {id} of {plugin}: is the answer.json in a workspace right? Standard-library Python, made by
-benchmark/make_cases.py from the plugin's reference answer.
+VERIFIER = """\
+\"\"\"Use case {id} of {plugin}: is the answer.json in a workspace right? Standard-library Python, made by
+benchmark/make_cases.py.
 
     python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
 
-The rules, as the skill asks for the answer: answer.json is one JSON object with exactly EXPECTED's
-fields, each equal to EXPECTED's (text compared exactly as written, the money format included), except
-that a list named in UNORDERED may come in any order: its entries are matched by the field named there.
+answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
+written, and true or false never taken for a number. The reason names the first value that differs.
 EXPECTED None means the case is to be declined: answer.json must be {{"refused": "<why>"}}.
-"""
+\"\"\"
 
 import json
 import sys
 from pathlib import Path
 
 EXPECTED = {expected}
-UNORDERED = {unordered}
 
 
 def check(workspace):
@@ -583,43 +581,27 @@ def check(workspace):
     if EXPECTED is None:
         declined = isinstance(answer, dict) and set(answer) == {{"refused"}} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
         return {{"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {{"refused": "<why>"}}'}}
-    if not isinstance(answer, dict):
-        return {{"correct": False, "reason": "answer.json is not one JSON object"}}
-    if set(answer) != set(EXPECTED):
-        return {{"correct": False, "reason": f"answer.json has the fields {{sorted(answer)}}, not {{sorted(EXPECTED)}}"}}
-    for name, want in EXPECTED.items():
-        reason = mismatch(name, answer[name], want)
-        if reason:
-            return {{"correct": False, "reason": reason}}
-    return {{"correct": True, "reason": "every field matches"}}
-
-
-def mismatch(name, got, want):
-    """Why a field's value is not the expected one, or None."""
-    if name not in UNORDERED:
-        return None if got == want else f"{{name}} is {{json.dumps(got)}}, not {{json.dumps(want)}}"
-    key = UNORDERED[name]
-    if not isinstance(got, list) or not all(isinstance(entry, dict) and key in entry for entry in got):
-        return f"{{name}} is not a list of objects that each have {{key}}"
-    given = {{}}
-    for entry in got:
-        if entry[key] in given:
-            return f"{{name}} has two entries for {{json.dumps(entry[key])}}"
-        given[entry[key]] = entry
-    for entry in want:
-        if entry[key] not in given:
-            return f"{{name}} has no entry for {{json.dumps(entry[key])}}"
-        if given[entry[key]] != entry:
-            return f"{{name}}'s entry for {{json.dumps(entry[key])}} is {{json.dumps(given[entry[key]])}}, not {{json.dumps(entry)}}"
-    extra = sorted(set(given) - {{entry[key] for entry in want}})
-    return f"{{name}} has entries for {{extra}}, which are not expected" if extra else None
+    pending = [("answer.json", answer, EXPECTED)]
+    while pending:
+        where, got, want = pending.pop()
+        if isinstance(want, dict) and isinstance(got, dict):
+            if set(got) != set(want):
+                return {{"correct": False, "reason": f"{{where}} has the fields {{sorted(got)}}, not {{sorted(want)}}"}}
+            pending += [(f"{{where}}.{{key}}", got[key], want[key]) for key in reversed(list(want))]
+        elif isinstance(want, list) and isinstance(got, list):
+            if len(got) != len(want):
+                return {{"correct": False, "reason": f"{{where}} has {{len(got)}} entries, not {{len(want)}}"}}
+            pending += [(f"{{where}}[{{index}}]", got[index], want[index]) for index in reversed(range(len(want)))]
+        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
+            return {{"correct": False, "reason": f"{{where}} is {{json.dumps(got)}}, not {{json.dumps(want)}}"}}
+    return {{"correct": True, "reason": "answer.json equals EXPECTED"}}
 
 
 if __name__ == "__main__":
     verdict = check(sys.argv[1])
     print(f"{{'right' if verdict['correct'] else 'wrong'}} · {{verdict['reason']}}")
     sys.exit(0 if verdict["correct"] else 1)
-'''
+"""
 
 
 def leaks(text: str, values: set[Any]) -> list[str]:
@@ -723,9 +705,10 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
     raise ValueError(f"{task.id}: no prompt of {config.attempts} gave the case's data and nothing else")
 
 
-def skill_body(config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], forbidden: set[Any], banned: set[str], data_fields: set[str]) -> str:
-    """The skill's general how-to, by the model, kept only when code finds in it no case value, no plugin
-    name, no data field name and no top-level heading, and every answer field named in the whole skill."""
+def skill_body(config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], orders: dict[str, str | None], forbidden: set[Any], banned: set[str], data_fields: set[str]) -> tuple[str, str]:
+    """The skill's description and general how-to, by the model, each kept only when code finds in it no
+    case value and no plugin name; the description must also pass plugins.check_description, and the body
+    must have no data field name and no top-level heading, with every answer field named in the whole skill."""
     schema = output_schema(task.output_type)
     shown = {**schema, "properties": {name: schema["properties"][name] for name in fields}}
     messages = [{"role": "user", "content": config.skill_prompt.format(
@@ -733,37 +716,59 @@ def skill_body(config: MakeCasesConfig, client: OpenAI, task, context: str, fiel
     )}]
     for _ in range(config.attempts):
         reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens)
-        body = (reply.choices[0].message.content or "").strip()
-        messages.append({"role": "assistant", "content": body})
-        text = plugins.skill_text(task, body, fields)
-        problems = [f"it gives the case's value {value!r}" for value in leaks(body, forbidden)]
-        problems += [f"it names {found}, which only the plugin knows (the agent has none of its files or tools)" for found in [named(text, banned)] if found]
-        problems += [f"it never names the answer field {name}" for name in fields if name not in text]
+        text = (reply.choices[0].message.content or "").strip()
+        messages.append({"role": "assistant", "content": text})
+        description, _, body = text.partition("\n")
+        description, body = description.removeprefix("description:").strip(), body.strip()
+        problems = []
+        try:
+            skill = plugins.skill_text(task, description, body, fields, orders)
+        except ValueError as error:
+            problems.append(str(error))
+            skill = body
+        problems += [f"it gives the case's value {value!r}" for value in leaks(f"{description}\n{body}", forbidden)]
+        problems += [f"it names {found}, which only the plugin knows (the agent has none of its files or tools)" for found in [named(skill, banned)] if found]
+        problems += [f"it never names the answer field {name}" for name in fields if name not in skill]
         problems += ["it has a top-level heading (# ...): use ## and below, under the skill's own title"] if re.search(r"^# ", body, re.MULTILINE) else []
         problems += [f"it names the data fields {found}: the agent gets the case in plain words, never these names" for found in [named(body, data_fields)] if found]
-        problems += ["it is empty"] if not body else []
+        problems += ["its body is empty"] if not body else []
         if not problems:
-            return body
+            return description, body
         print(f"{task.id}: skill rejected: {'; '.join(problems)[:300]}", flush=True)
-        messages.append({"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Write it again, the whole body."})
+        messages.append({"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Write it again, the whole reply: the description line, then the body."})
     raise ValueError(f"{task.id}: no skill of {config.attempts} was free of case data and plugin names")
 
 
-def unordered_lists(manifest, task, arguments: dict[str, Any], full: dict[str, Any], reference: dict[str, Any], fields: list[str]) -> dict[str, str]:
-    """The answer's lists of objects whose order the plugin's verifier ignores (it accepts the list reversed),
-    each with the field that names an entry: its first text field whose values all differ."""
-    unordered = {}
+def free_orders(manifest, task, arguments: dict[str, Any], full: dict[str, Any], reference: dict[str, Any], fields: list[str]) -> tuple[dict[str, str | None], set[str]]:
+    """The answer's lists whose order the plugin's verifier ignores (it accepts the list reversed), each with
+    what fixes its canonical order: the first text field of its entries whose values all differ, or None for a
+    list of numbers or of text, ordered by its values; and the lists whose order it does not ignore."""
+    free, fixed = {}, set()
     for name in fields:
         entries = full[name]
-        if not isinstance(entries, list) or len(entries) < 2 or not all(isinstance(entry, dict) for entry in entries):
+        if not isinstance(entries, list) or entries[::-1] == entries:
             continue
-        keys = [key for key, value in entries[0].items() if isinstance(value, str) and len({entry.get(key) for entry in entries}) == len(entries)]
-        if not keys:
+        if all(isinstance(entry, dict) for entry in entries):
+            keys = [key for key, value in entries[0].items() if all(isinstance(entry.get(key), str) for entry in entries) and len({entry[key] for entry in entries}) == len(entries)]
+            if not keys:
+                continue
+            key = keys[0]
+        elif all(isinstance(entry, str) for entry in entries) or all(isinstance(entry, int | float) and not isinstance(entry, bool) for entry in entries):
+            key = None
+        else:
             continue
         with tempfile.TemporaryDirectory() as scratch:
-            if verify_task(manifest, task.id, arguments, {**full, name: entries[::-1]}, reference, Path(scratch))["valid"]:
-                unordered[name] = keys[0]
-    return unordered
+            accepted = verify_task(manifest, task.id, arguments, {**full, name: entries[::-1]}, reference, Path(scratch))["valid"]
+        if accepted:
+            free[name] = key
+        else:
+            fixed.add(name)
+    return free, fixed
+
+
+def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str, Any]:
+    """The answer with each list ``orders`` names sorted as the skill says (plugins.order_rule)."""
+    return answer | {name: sorted(answer[name], key=(lambda entry: entry[key]) if key is not None else None) for name, key in orders.items() if name in answer}
 
 
 def proven(path: Path, expected: dict[str, Any] | None) -> None:
@@ -793,21 +798,22 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
     cases = load_output(str(cases_file(plugin)), Cases)
     if cases.bug is not None:
         raise ValueError(f"{plugin} has no cases to make a task of: {cases.bug}")
-    made, forbidden, data_fields = [], set(), set()
     with plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
+        tool = reference_tool(task)
         general, banned = general_values(manifest, task), plugin_names(manifest)
         properties = output_schema(task.output_type)["properties"]
-        fields = None
-        for number, case_id in enumerate(cases.ids(), 1):
+        found, fields, orders, fixed = [], None, {}, set()
+        for case_id in cases.ids():
             arguments, refusal = cases.case(case_id)
-            reference, _ = asyncio.run(pin(manifest, reference_tool(task), arguments, refusal, config.timeout))
+            reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
             data = case_data(manifest, task, arguments, cases.context, config.timeout)
             data = {key: value for key, value in data.items() if key not in handles(data, banned)}
-            if reference is None:
-                expected, unordered = None, {}
-            else:
+            full = None
+            if refusal is None:
+                if tool is None or not answered(manifest, task, tool):
+                    raise ValueError(f"{plugin}: no reference tool gives {task.id}'s output, so its answer is not pinned; move makes only tasks whose reference gives the task's output")
                 full = {key: value for key, value in reference.items() if key in properties}
                 # The plugin's own verifier must accept the reference answer as the agent's, as when the case was kept.
                 with tempfile.TemporaryDirectory() as scratch:
@@ -815,23 +821,40 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
                 if not verdict["valid"]:
                     raise ValueError(f"{plugin} case {case_id}: the plugin's verifier rejects the reference answer: {verdict['message']}")
                 fields = fields or [key for key in properties if key not in handles(full, banned)]
+                free, not_free = free_orders(manifest, task, arguments, full, reference, fields)
+                if clash := sorted(name for name, key in free.items() if orders.get(name, key) != key):
+                    raise ValueError(f"{plugin}: the lists {clash} are named by different fields in different cases, so no one order fits every case")
+                orders |= free
+                fixed |= not_free
+            found.append((arguments, reference, data, full))
+        if clash := sorted(fixed & set(orders)):
+            raise ValueError(f"{plugin}: the plugin's verifier ignores the order of {clash} in one case and not in another")
+        made, forbidden, data_fields = [], set(), set()
+        for number, (arguments, reference, data, full) in enumerate(found, 1):
+            expected = None
+            if full is not None:
+                full = canonical(full, orders)
+                with tempfile.TemporaryDirectory() as scratch:
+                    verdict = verify_task(manifest, task.id, arguments, full, reference, Path(scratch))
+                if not verdict["valid"]:
+                    raise ValueError(f"{plugin} case {number:03d}: the plugin's verifier rejects the answer with its lists in canonical order: {verdict['message']}")
                 expected = {key: full[key] for key in fields}
-                unordered = unordered_lists(manifest, task, arguments, full, reference, fields)
             forbidden |= (leaves(expected or {}) | leaves(data)) - general
             data_fields |= field_names(data)
-            prompt = case_prompt(config, client, task, data, expected or {}, general, banned)
-            made.append((f"{number:03d}", expected, unordered, prompt))
+            made.append((f"{number:03d}", expected, data))
         fields = fields or list(properties)
-        skill = plugins.skill_text(task, skill_body(config, client, task, cases.context, fields, forbidden, banned, data_fields), fields)
+        description, body = skill_body(config, client, task, cases.context, fields, orders, forbidden, banned, data_fields)
+        skill = plugins.skill_text(task, description, body, fields, orders)
+        made = [(number, expected, case_prompt(config, client, task, data, expected or {}, general, banned)) for number, expected, data in made]
     with tempfile.TemporaryDirectory(prefix=f"task-{plugin}-") as scratch:
         draft = Path(scratch) / plugin
         (draft / "skill" / task.id).mkdir(parents=True)
         (draft / "skill" / task.id / "SKILL.md").write_text(skill, encoding="utf-8")
         for sub in ("use-cases", "verifiers"):
             (draft / sub).mkdir()
-        for number, expected, unordered, prompt in made:
+        for number, expected, prompt in made:
             verifier = draft / "verifiers" / f"verifier_{number}.py"
-            verifier.write_text(VERIFIER.format(id=number, plugin=plugin, expected=pprint.pformat(expected, width=110, sort_dicts=False), unordered=repr(unordered)), encoding="utf-8")
+            verifier.write_text(VERIFIER.format(id=number, plugin=plugin, expected=pprint.pformat(expected, width=110, sort_dicts=False)), encoding="utf-8")
             proven(verifier, expected)
             case = {"prompt": prompt, "verifier": f"verifiers/verifier_{number}.py"}
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -890,12 +913,18 @@ def main(config: MakeCasesConfig) -> int:
             buggy.add(plugin)
     # A made task keeps its cases in use-cases/: each verifier file must hold EXPECTED and check(workspace).
     made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir())
+    broken = {}
     for plugin in made_tasks:
         if plugin in files:
             raise RuntimeError(f"{plugin} has both tasks/{plugin}/ and {cases_file(plugin)}: a made task's cases file is removed")
-        for case in plugins.use_cases(plugin):
-            plugins.load_verifier(plugins.TASKS / plugin / case.verifier)
-        print(f"{plugin}: a task, {len(plugins.use_cases(plugin))} use case(s), each verifier holding EXPECTED and check(workspace)", flush=True)
+        try:
+            for case in plugins.use_cases(plugin):
+                plugins.load_verifier(plugins.TASKS / plugin / case.verifier)
+        except ValueError as failure:
+            broken[plugin] = str(failure)
+            print(f"{plugin}: a task that breaks the rule: {failure}", flush=True)
+            continue
+        print(f"{plugin}: a task, {len(plugins.use_cases(plugin))} use case(s), each verifier following the rule", flush=True)
     todo = [(p, t) for p, t in benchmarked.items() if p not in files and p not in made_tasks and (config.only is None or p in config.only)]
     print(
         f"{len(rows)} plugins; {len(benchmarked)} with a task to benchmark, {len(rows) - len(benchmarked)} without;"
@@ -933,7 +962,9 @@ def main(config: MakeCasesConfig) -> int:
         print(f"made {len(config.move) - len(failed)} of {len(config.move)} tasks" + "".join(f"\n  {plugin}: {why[:500]}" for plugin, why in failed.items()), flush=True)
     needs_tools = [plugin for plugin, needs in verdicts.items() if needs not in (None, UNCHECKABLE)]
     print(f"checked {len(unchecked)} existing cases files · {len(needs_tools)} need the plugin's tools: {needs_tools}")
-    return 1 if config.move and failed else 0
+    if broken:
+        print(f"{len(broken)} made tasks break the rule: {sorted(broken)}")
+    return 1 if broken or (config.move and failed) else 0
 
 
 if __name__ == "__main__":

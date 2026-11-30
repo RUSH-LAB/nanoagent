@@ -852,7 +852,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
 Its fields:
 
 {fields}
-
+{order}
 If the task cannot be done for the case you are given (for example, the day or window has not ended, the market was closed, or no data covers it), write `{{"refused": "<why>"}}` to `answer.json` instead.
 """
 
@@ -899,33 +899,43 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
     return lines
 
 
-def skill_description(task: TaskDefinition) -> str:
-    """The skill's description: one line of what it does (the first sentence of the task's description) and
-    when to use it, at most 200 characters, with no run of four words said twice."""
-    what = re.split(r"(?<=[.!?])\s+", task.description.strip(), maxsplit=1)[0].rstrip(".")
-    text = f"How to {what[:1].lower() + what[1:]}. Use it when you are asked to do this."
-    words = re.findall(r"[\w']+", text.lower())
+def check_description(task: TaskDefinition, description: str) -> str:
+    """The skill's description, which must be one line of what it does and when to use it, at most 200
+    characters, with no run of four words said twice."""
+    words = re.findall(r"[\w']+", description.lower())
     runs = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
-    if len(text) > 200 or len(runs) != len(set(runs)):
-        raise ValueError(f"{task.id}: the skill's description must be one line of at most 200 characters that does not repeat itself: {text!r}")
-    return text
+    problems = [f"it is {len(description)} characters, over 200"] if len(description) > 200 else []
+    problems += ["it is not one line"] if "\n" in description or not description.strip() else []
+    problems += ["it repeats a run of four words"] if len(runs) != len(set(runs)) else []
+    if problems:
+        raise ValueError(f"{task.id}: the skill's description {description!r} is rejected: {'; '.join(problems)}")
+    return description
 
 
-def skill_text(task: TaskDefinition, body: str, fields: Sequence[str] | None = None) -> str:
-    """The task's SKILL.md: ``body`` (what to do, in plain English), then the answer's shape (its output's
-    ``fields``, or all of them) and how to decline."""
+def order_rule(name: str, key: str | None) -> str:
+    """The sentence fixing the order of the answer's list ``name``: by the text of its entries' ``key``, or
+    by its own values (numbers smallest first, text A to Z)."""
+    if key is not None:
+        return f"List `{name}` sorted by `{key}`, A to Z (plain character order, as Python's sorted() gives)."
+    return f"List `{name}` sorted from smallest to largest (numbers by value, text A to Z in plain character order)."
+
+
+def skill_text(task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None) -> str:
+    """The task's SKILL.md: its ``description``, ``body`` (what to do, in plain English), then the answer's
+    shape (its output's ``fields``, or all of them), the order of each list ``orders`` names, and how to decline."""
     schema = output_schema(task.output_type)
     if fields is not None:
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
+    rules = [order_rule(name, key) for name, key in (orders or {}).items()]
     return SKILL.format(
         name=task.id,
-        description=skill_description(task),
+        description=check_description(task, description),
         title=task.id.replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
+        order="".join(f"\n{rule}\n" for rule in rules),
     )
-
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -985,10 +995,20 @@ def use_cases(plugin: str) -> list[UseCase]:
     return cases
 
 
+def _main_guard(node: ast.stmt) -> bool:
+    """Whether ``node`` is ``if __name__ == "__main__":`` with no else."""
+    test = node.test if isinstance(node, ast.If) else None
+    return (
+        isinstance(test, ast.Compare) and isinstance(test.left, ast.Name) and test.left.id == "__name__" and len(test.ops) == 1
+        and isinstance(test.ops[0], ast.Eq) and isinstance(test.comparators[0], ast.Constant) and test.comparators[0].value == "__main__" and not node.orelse
+    )
+
+
 def load_verifier(path: Path) -> Any:
-    """A case's verifier file, imported, once it is shown to be standalone (it imports only the standard
-    library and never touches sys.path) and to define a module-level EXPECTED and ``def check(workspace)``;
-    otherwise a clear failure. Its check is called through :func:`run_check`."""
+    """A case's verifier file, imported, once it is shown to follow the rule: at module level only a
+    docstring, standard-library imports (none relative, and nothing touching sys.path), the one assignment
+    of EXPECTED, the one ``def check(workspace):`` and ``if __name__ == "__main__":``; nothing else.
+    Otherwise a clear failure. Its check is called through :func:`run_check`."""
     tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and (node.level or node.module is None):
@@ -998,14 +1018,21 @@ def load_verifier(path: Path) -> Any:
             raise ValueError(f"{path} imports {', '.join(outside)}: a verifier imports only the standard library")
         if isinstance(node, ast.Attribute) and node.attr == "path" and isinstance(node.value, ast.Name) and node.value.id == "sys":
             raise ValueError(f"{path} touches sys.path: a verifier imports only the standard library")
-    assigned = {target.id for node in tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) for target in (node.targets if isinstance(node, ast.Assign) else [node.target]) if isinstance(target, ast.Name)}
-    if "EXPECTED" not in assigned:
-        raise ValueError(f"{path} defines no module-level EXPECTED: a verifier holds the case's expected answer")
-    checks = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "check"]
+    body = tree.body[1:] if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str) else tree.body
+    expected = [node for node in body if isinstance(node, ast.Assign) and [type(target) for target in node.targets] == [ast.Name] and node.targets[0].id == "EXPECTED"]
+    checks = [node for node in body if isinstance(node, ast.FunctionDef) and node.name == "check"]
+    guards = [node for node in body if _main_guard(node)]
+    others = [node for node in body if not isinstance(node, (ast.Import, ast.ImportFrom)) and node not in expected + checks + guards]
+    if others:
+        raise ValueError(f"{path} line {others[0].lineno}: a verifier holds at module level only imports, EXPECTED, def check(workspace) and the __main__ guard")
+    if len(expected) != 1:
+        raise ValueError(f"{path} must assign EXPECTED once at module level: a verifier holds the case's expected answer")
     if len(checks) != 1:
-        raise ValueError(f"{path} defines no module-level `def check(workspace):`")
+        raise ValueError(f"{path} must define one module-level `def check(workspace):`")
+    if len(guards) > 1:
+        raise ValueError(f"{path} has more than one `if __name__ == \"__main__\":`")
     args = checks[0].args
-    if [arg.arg for arg in args.posonlyargs + args.args] != ["workspace"] or args.vararg or args.kwarg or args.kwonlyargs:
+    if [arg.arg for arg in args.posonlyargs + args.args] != ["workspace"] or args.vararg or args.kwarg or args.kwonlyargs or args.defaults:
         raise ValueError(f"{path}: check must take exactly one argument, workspace: `def check(workspace):`")
     spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)

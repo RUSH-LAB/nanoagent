@@ -36,11 +36,13 @@ case_prompt: |-
   The case's data:
   {data}
 
-# The model's request for a moved task's SKILL.md body: a general how-to, which code checks holds no case value.
+# The model's request for a task's SKILL.md description and body: a general how-to, which code checks holds no case value.
 skill_prompt: |-
   Write the body of a SKILL.md: the general instructions a coding agent follows to do this task for any case it is given, in plain English Markdown (short headings and lists are fine).
 
-  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or how to decline: that is added after your text, along with the answer's fields listed below. The case's data reaches the agent in plain English sentences, so never name data fields (such as shared_by or food_tax); say "the people who shared the item". Use ## headings and below, never #. Reply with the body only: no frontmatter, no title.
+  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or how to decline: that is added after your text, along with the answer's fields listed below. The case's data reaches the agent in plain English sentences, so never name data fields (such as shared_by or food_tax); say "the people who shared the item". Use ## headings and below, never #. The answer's lists come in a fixed order that is added after your text; do not state any other order for them.
+
+  Reply with the skill's description on the first line, then the body: no frontmatter, no title. The description is one line of at most 200 characters, in plain words: what the skill does, then when to use it (for example "Splits a group dinner bill to the cent, with shared dishes, coupons, tax and tip. Use it when asked who owes what for a meal."), with no value of this case and never the same four words twice.
 
   The task: {description}
 
