@@ -3,7 +3,7 @@
   "plugin": "telecommunications-flight-booking",
   "task": "telecommunications-flight-booking",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: proposal 5 named data calls the model had not seen",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the reply was empty (finish reason length): think less, then reply",
   "context": null,
   "answer": [],
   "refuse": []

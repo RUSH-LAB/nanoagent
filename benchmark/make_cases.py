@@ -75,6 +75,8 @@ DATA_HEADING = "The data for this case: each call below, with its arguments, and
 # The data tools: pure reads, by name prefix (ending in "_") or whole name.
 DATA_TOOLS = ("get_", "read_", "list_", "search_", "find_", "probe", "connect", "exact_lookup", "bloom_query")
 NOT_COVERED = "case data does not cover what the reference uses: "
+# A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
+TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
 
 class Untraceable(Exception):
@@ -343,6 +345,12 @@ def enums(schema: Any) -> set[Any]:
     return set()
 
 
+def evidence(text: str, tokens: set[str]) -> bool:
+    """Whether a string of the answer can show data the plugin holds: not a single character, and not made
+    only of words of the task's input."""
+    return len(text) > 1 and not set(TOKEN.findall(text)) <= tokens
+
+
 def not_covered(
     manifest, task, tool: str, arguments: dict[str, Any], context: str, calls: list[dict[str, Any]], outputs: dict, reads: dict, timeout: float
 ) -> str | None:
@@ -350,10 +358,10 @@ def not_covered(
 
     Each read the reference's call makes must be one a data call made too, or, for a function call, have
     every string of its arguments in what the agent is shown (in the context, input, calls or outputs);
-    numbers are taken as worked out. And every string of its answer (the task's output fields), other than
-    an enum value of the output schema, that the plugin stores in a data file (a file under src/ other than
-    code) must be in the case's data (its input, call arguments and outputs): that catches data the
-    reference reads from a loaded object without a call."""
+    numbers are taken as worked out. And every string of its answer (the task's output fields) that is
+    evidence of plugin data (see evidence(); not an enum value of the output schema) and that the plugin
+    stores in a data file (a file under src/ other than code) must be in the case's data (its input, call
+    arguments and outputs): that catches data the reference reads from a loaded object without a call."""
     answer, reference = traced(manifest, task, tool, arguments, timeout, pure=False)
     if data_tools(task) and not reference:
         raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
@@ -367,7 +375,10 @@ def not_covered(
         and (read["values"] is None or not all(leaf in shown for leaf in leaves(read["values"]) if isinstance(leaf, str)))
     ]
     schema = output_schema(task.output_type)
-    strings = {leaf for key, value in answer.items() if key in schema["properties"] for leaf in leaves(value) if isinstance(leaf, str)} - known - enums(schema)
+    tokens = {token for leaf in leaves(arguments) if isinstance(leaf, str) for token in TOKEN.findall(leaf)}
+    strings = {
+        leaf for key, value in answer.items() if key in schema["properties"] for leaf in leaves(value) if isinstance(leaf, str) and evidence(leaf, tokens)
+    } - known - enums(schema)
     if strings:
         files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
         stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in files)

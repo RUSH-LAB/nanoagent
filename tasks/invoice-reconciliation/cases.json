@@ -3,7 +3,7 @@
   "plugin": "invoice-reconciliation",
   "task": "reconcile-invoices",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the context does not name the file reports/result-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.json the agent must write",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the call save_balances {\"balances\": [{\"balance_cents\": 5000, \"invoice_id\": \"INV-A\"}, {\"balance_cents\": 0, \"invoice_id\": \"INV-B\"}, {\"balance_cents\": 0, \"invoice_id\": \"INV-C\"}, {\"balance_cents\": -1200, \"invoice_id\": \"INV-D\"}], \"batch\": \"mixed\"} failed: ValueError: save_balances is no data tool of reconcile-invoices; its data tools, the pure reads, are ['read_invoice_batch']",
   "context": null,
   "answer": [],
   "refuse": []

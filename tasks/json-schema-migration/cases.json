@@ -3,7 +3,7 @@
   "plugin": "json-schema-migration",
   "task": "migrate-users",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the context does not name the file reports/result-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json the agent must write",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: invalid report digest",
   "context": null,
   "answer": [],
   "refuse": []

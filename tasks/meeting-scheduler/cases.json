@@ -3,7 +3,7 @@
   "plugin": "meeting-scheduler",
   "task": "schedule-week",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the reply was empty (finish reason stop): think less, then reply",
+  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Expecting ',' delimiter: line 1 column 2207 (char 2206)",
   "context": null,
   "answer": [],
   "refuse": []

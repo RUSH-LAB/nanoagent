@@ -3,7 +3,7 @@
   "plugin": "log-failure-detection",
   "task": "detect-failed-jobs",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: \"answer\" must be a JSON object",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the reply was empty (finish reason length): think less, then reply",
   "context": null,
   "answer": [],
   "refuse": []

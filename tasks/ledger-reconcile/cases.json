@@ -3,7 +3,7 @@
   "plugin": "ledger-reconcile",
   "task": "reconcile-month",
   "version": "0.2.0",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the context does not name the file ledger-reconcile/0123456789abcdef/case-137.json the agent must write",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: digest-matches: The output's digest is the receipt's: 911ce3c9cf3fab2ae0e424ec6a4d812dfe97d9ceedf0abc6eedf1b6d7b0ccc56",
   "context": null,
   "answer": [],
   "refuse": []

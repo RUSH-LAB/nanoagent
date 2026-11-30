@@ -3,7 +3,7 @@
   "plugin": "ce52-subtitle-gap-planner",
   "task": "repair-timeline",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Expecting ',' delimiter: line 1 column 6625 (char 6624)",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the call pin_case {\"case_id\": \"overlap\", \"duration_ms\": 10000, \"gap_ms\": 1400, \"offset_ms\": -700} failed: ValueError: pin_case is no data tool of repair-timeline; its data tools, the pure reads, are ['read_cues']",
   "context": null,
   "answer": [],
   "refuse": []

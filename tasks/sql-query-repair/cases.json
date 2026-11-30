@@ -3,7 +3,7 @@
   "plugin": "sql-query-repair",
   "task": "repair-sql",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Unterminated string starting at: line 1 column 1871 (char 1870)",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: report digest does not match file",
   "context": null,
   "answer": [],
   "refuse": []
