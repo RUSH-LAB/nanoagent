@@ -923,9 +923,12 @@ def skill_description(task: TaskDefinition) -> str:
     return text
 
 
-def skill_text(task: TaskDefinition, body: str) -> str:
-    """The task's SKILL.md: ``body`` (what to do, in plain English), then the answer's shape and how to decline."""
+def skill_text(task: TaskDefinition, body: str, fields: Sequence[str] | None = None) -> str:
+    """The task's SKILL.md: ``body`` (what to do, in plain English), then the answer's shape (its output's
+    ``fields``, or all of them) and how to decline."""
     schema = output_schema(task.output_type)
+    if fields is not None:
+        schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     return SKILL.format(
         name=task.id,
         description=skill_description(task),
@@ -948,38 +951,40 @@ def render_skill(task: TaskDefinition, cases: Cases, case_id: str) -> str:
 # The two task layouts, read here and nowhere else while the skill layout is piloted on bill-split.
 #
 #   old:   tasks/<plugin>/ is the plugin's source, its cases in tasks/<plugin>/cases.json.
-#   skill: tasks/<plugin>/plugin/ is the source (moved unchanged); skill/<task>/SKILL.md the general how-to;
-#          use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-#          "verifiers/verifier_NNN.py"}; and that verifier, holding EXPECTED and check(workspace).
-#   A task is in the skill layout when tasks/<plugin>/plugin/ exists.
+#   skill: a self-contained task. skill/<task>/SKILL.md the general how-to; use-cases/NNN.json each case,
+#          {"prompt": the whole message the agent gets, "verifier": "verifiers/verifier_NNN.py"}; and that
+#          verifier, standard-library Python holding EXPECTED and check(workspace). plugin/ is the source it
+#          was made from (moved unchanged): make_cases.py reads it, a run never does.
+#   A task is in the skill layout when tasks/<plugin>/use-cases/ exists.
+
+
+def moved(plugin: str) -> bool:
+    if not (TASKS / plugin).is_dir():
+        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
+    return (TASKS / plugin / "use-cases").is_dir()
+
+
+def plugin_root(plugin: str) -> Path:
+    """The plugin's source folder: plugin/ once moved there, else the task's folder itself."""
+    folder = TASKS / plugin
+    return folder / "plugin" if (folder / "plugin").is_dir() else folder
 
 
 def codehash(plugin: str) -> str:
-    """Which code and cases a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked
-    files under tasks/<plugin>/ (``git ls-files``), each as its relative path and its working-tree bytes,
-    in sorted order. Untracked files (.env, .venv, __pycache__) cannot change it."""
+    """Which task a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked files of
+    the task (``git ls-files``; for a skill-layout task, all but plugin/, which a run never reads), each as
+    its relative path and its working-tree bytes, in sorted order. Untracked files cannot change it."""
     folder = TASKS / plugin
-    if not folder.is_dir():
-        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
+    skill_layout = moved(plugin)
     listed = subprocess.run(["git", "ls-files", "-z", "--", str(folder.relative_to(ROOT))], cwd=ROOT, capture_output=True, check=True).stdout
     paths = sorted(Path(name.decode()).relative_to(folder.relative_to(ROOT)).as_posix() for name in listed.split(b"\0") if name)
+    paths = [name for name in paths if not (skill_layout and name.startswith("plugin/"))]
     if not paths:
         raise ValueError(f"tasks/{plugin}/ has no git-tracked files to hash")
     digest = hashlib.sha256()
     for name in paths:
         digest.update(name.encode() + b"\0" + (folder / name).read_bytes() + b"\0")
     return digest.hexdigest()[:8]
-
-
-def moved(plugin: str) -> bool:
-    if not (TASKS / plugin).is_dir():
-        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
-    return (TASKS / plugin / "plugin").is_dir()
-
-
-def plugin_root(plugin: str) -> Path:
-    """The plugin's source folder."""
-    return TASKS / plugin / "plugin" if moved(plugin) else TASKS / plugin
 
 
 def load_cases(plugin: str) -> Cases | None:
@@ -1015,9 +1020,18 @@ def use_cases(plugin: str) -> list[UseCase]:
 
 
 def load_verifier(path: Path) -> Any:
-    """A case's verifier file, imported, once it is shown to define a module-level EXPECTED and
-    ``def check(workspace)``; otherwise a clear failure. Its check is called through :func:`run_check`."""
+    """A case's verifier file, imported, once it is shown to be standalone (it imports only the standard
+    library and never touches sys.path) and to define a module-level EXPECTED and ``def check(workspace)``;
+    otherwise a clear failure. Its check is called through :func:`run_check`."""
     tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and (node.level or node.module is None):
+            raise ValueError(f"{path} uses a relative import: a verifier imports only the standard library")
+        names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) else []
+        if outside := [name for name in names if name.split(".")[0] not in sys.stdlib_module_names]:
+            raise ValueError(f"{path} imports {', '.join(outside)}: a verifier imports only the standard library")
+        if isinstance(node, ast.Attribute) and node.attr == "path" and isinstance(node.value, ast.Name) and node.value.id == "sys":
+            raise ValueError(f"{path} touches sys.path: a verifier imports only the standard library")
     assigned = {target.id for node in tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) for target in (node.targets if isinstance(node, ast.Assign) else [node.target]) if isinstance(target, ast.Name)}
     if "EXPECTED" not in assigned:
         raise ValueError(f"{path} defines no module-level EXPECTED: a verifier holds the case's expected answer")
@@ -1039,12 +1053,3 @@ def run_check(verifier: Any, workspace: Path) -> tuple[bool, str]:
     if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
         raise TypeError(f'{verifier.__file__}: check(workspace) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
     return verdict["correct"], verdict["reason"]
-
-
-def check_answer(plugin: str, task: str, arguments: dict[str, Any], expected: dict[str, Any] | None, workspace: Path) -> dict[str, Any]:
-    """A verifier file's check: workspace/answer.json judged by the plugin's own verifier against
-    ``expected`` (None for a case to decline), as the student's verifier is told the case's ``arguments``."""
-    isolate()
-    manifest = load_manifest(plugin_root(plugin))
-    correct, reason = judge(manifest, manifest.task(task), arguments, expected is None, expected, Path(workspace).resolve(strict=True))
-    return {"correct": correct, "reason": reason}

@@ -1,60 +1,36 @@
-# Student plugin benchmark
+# The rule for a task
 
-Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agents (`claude`, `codex`, `hermes`, `pi`, `dsh`) on any model OpenRouter serves. Each plugin's own verifier judges every answer.
+Every task is self-contained, in `tasks/<plugin>/`:
 
-| Where | What |
-|---|---|
-| `benchmark/run.py`, `benchmark/config.yaml` | One run: one task, one harness, one model. |
-| `benchmark/sweep.py`, `benchmark/sweep.yaml` | Every task × harness × model, each run its own process, then the summary. |
-| `benchmark/summary.py` | Sums every run in `outputs/` up into `outputs/summary.json`. |
-| `benchmark/view.py`, `benchmark/viewer/` | `./run.sh view [outputs=<folder>]`: a local page of every run in `outputs/`, live (task / use case × model × harness, the latest run of a cell with a count to pick another), with each run's task (system prompt, prompt, skill), trace, output, check (verifier, EXPECTED beside the output) and efficiency. The page is React with Meta's Astryx design system, built into `benchmark/viewer/dist/` by `install.sh`; a run opens by link (`#run=<folder>&section=trace`). |
-| `benchmark/make_cases.py`, `benchmark/make_cases.yaml` | Makes each task's case into `tasks/<plugin>/cases.json`, and checks the existing ones. |
-| `benchmark/plugins.py` | Loads a plugin from `tasks/<plugin>/`: its manifest, sandbox, tools and verifier. |
-| `benchmark/harnesses.py`, `benchmark/pi-runner/` | Runs a harness: the runners of claude, codex, hermes and dsh, and pi's. |
-| `benchmark/profiler.py` | The profile every harness is measured by: model time, tool time, tokens. |
-| `tasks/<plugin>/` | Each student's plugin repo, with its `cases.json`: its cases, or the bug that leaves it none. `tasks/bill-split/` pilots the skill layout (below). |
-| `research/paper/` | Our paper on how the benchmark is run (ICML 2026 style), its numbers made by `make_tables.py`. |
-
-## Setup (macOS)
-
-```bash
-bash install.sh     # the benchmark's Python environment, pi's runner, the pinned npx harnesses
+```
+tasks/<plugin>/
+  plugin/                    the student's source
+  skill/<name>/SKILL.md      how to do the task
+  use-cases/NNN.json         one case each
+  verifiers/verifier_NNN.py  one per case
 ```
 
-Put `OPENROUTER_API_KEY=...` in `.env`.
+**plugin/** is the student's source. It is used only to make a case: to compute EXPECTED and to learn the rules. It is never used at run or judge time. The skill, use cases and verifiers assume nothing inside it exists.
 
-## Run
+**SKILL.md** has frontmatter with `name` and `description`: one sentence of what the skill does and when to use it, at most 200 characters, with no repetition. The body gives the general rules in plain English, then the shape of `answer.json`, with placeholders such as `<dollars with two decimals>`, and how to decline. It holds no case data, no answer values, and no plugin file, tool or path names.
 
-`run.sh` loads `.env`, then runs a script of `benchmark/` with any field of its config as `key=value`. Only a sweep takes lists:
+**use-cases/NNN.json** is exactly `{"prompt": ..., "verifier": ...}`. The prompt is what a real user would type: plain English with all the case's data, no JSON. It names the skill and `answer.json`. The verifier is the path of its verifier file, relative to the task's folder (`verifiers/verifier_NNN.py`).
 
-```bash
-./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731   # one run
-./run.sh sweep 'tasks=[bill-split]' 'harnesses=[pi,claude]'                    # many, up to max_parallel at once
-./run.sh summary
-./run.sh make_cases
-```
+**verifiers/verifier_NNN.py** is standard-library Python. It has a module-level `EXPECTED` (the answer's fields only) and `def check(workspace)`, which returns `{"correct": bool, "reason": str}`. It compares `workspace/answer.json` to `EXPECTED` under rules it states: exactly EXPECTED's fields, each value equal (text compared exactly as written), and any list it names as unordered matched by the field that names each entry. The reason names the first mismatch. `python3 tasks/<plugin>/verifiers/verifier_NNN.py <workspace>` prints the verdict and exits 0 or 1.
 
-## The task as a skill
+**A case is proven when it is made.** The student's verifier accepts the reference answer, and `check` accepts `EXPECTED` and rejects every copy of it with one value changed.
 
-Every harness gets the system prompt `You are a helpful assistant.` and the case's prompt. The task is a skill: a `SKILL.md` in plain English, whose only formatted part is the answer, `answer.json` in the current directory. The run installs it in the harness's private home, where the harness reads skills (`skills` in `config.yaml`'s `harness_options`, following [SkillsBench](https://github.com/benchflow-ai/skillsbench)), and records the system prompt, user message and `SKILL.md` in `result.json`.
+**A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSS>/`. The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/` except `plugin/`, which a run never reads.
 
-| Harness | Skill folder | Our system prompt |
-|---|---|---|
-| claude | `~/.claude/skills/` | replaces Claude Code's (`--system-prompt`) |
-| codex | `~/.agents/skills/` | replaces Codex's base instructions (`model_instructions_file`); Codex still adds its developer messages |
-| hermes | `~/.hermes/skills/` | replaces only Hermes's identity line (`SOUL.md`); the rest of its prompt stays |
-| pi | `~/.pi/agent/skills/` | is the whole prompt, with the skills PI lists (pi-runner) |
-| dsh | `~/.agents/skills/` | replaces dsh's identity and persona (`personaPrefix`, no harness identity); its guidance stays |
+**No absolute paths** appear anywhere: not in a task's files, not in what a harness is given, and not in anything committed.
 
-The skill layout, piloted on `tasks/bill-split/`:
+## What code enforces
 
-| Path | What |
-|---|---|
-| `plugin/` | The student's repo, moved unchanged. |
-| `skill/<task>/SKILL.md` | The general how-to: the job and every rule, the answer's shape by placeholders, how to decline. No case data. |
-| `use-cases/NNN.json` | `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`: the prompt is the whole message the agent gets, with the case's data. |
-| `verifiers/verifier_NNN.py` | `EXPECTED` (the reference tool's answer, computed once) and `check(workspace)`, which returns `{"correct": bool, "reason": str}` from the student's verifier. `.venv/bin/python tasks/bill-split/verifiers/verifier_001.py <workspace>` prints it and exits 0 or 1. |
-
-`./run.sh make_cases 'move=[<plugin>]'` moves a task with kept cases there: its source into `plugin/`, the reference answers pinned once, the prompts from each case's data, and the skill's prose written by the model and kept only when code finds no case value, no plugin tool and every answer field in it. Every verifier file must define `EXPECTED` and `def check(workspace)` (`plugins.load_verifier`), checked by `make_cases.py` and by every run. Old-layout tasks keep `cases.json` and get a skill rendered per case; `plugins.py` reads both layouts in one marked place.
-
-Each run gets its own folder, `outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/` (`result.json`, `transcript.json`, `workspace/`), where codehash is `plugins.codehash`, the first 8 hex digits of a SHA-256 over every file of `tasks/<plugin>/`; a sweep's logs go to `outputs/logs/<task>/<model>/<harness>/run.log`, and the summary to `outputs/summary.json`. A run makes only the runs missing for `repeats=N` (default 1) of the same code, case, harness and model.
+- `plugins.load_verifier`, run by `make_cases.py` and by every run, checks each verifier file. It imports only the standard library, with no relative import and no `sys.path`. It defines a module-level `EXPECTED` and exactly `def check(workspace)`. `plugins.run_check` requires check to return exactly `{"correct": bool, "reason": str}`.
+- `plugins.use_cases` requires each use case to be exactly `{"prompt", "verifier"}`.
+- `make_cases.py move=[<plugin>]` makes the three files from a task's cases.
+  - It keeps the model's prompt only if it gives every value of the case's data (numbers matched numerically), no answer value, no plugin file, path or tool name, no code block, braces or machine path, and names the skill and `answer.json`.
+  - It keeps the model's skill body only if it has no case value, no plugin name, no data field name and no top-level heading, and the whole skill names every answer field.
+  - `plugins.skill_description` rejects a description over 200 characters or one that repeats a run of four words.
+  - It proves each verifier as above.
+- Not enforced by code: that a run reads nothing of `plugin/`. The run path for these tasks never opens it, and a run with `plugin/` renamed away still works. Also not enforced: absolute paths outside a prompt.
