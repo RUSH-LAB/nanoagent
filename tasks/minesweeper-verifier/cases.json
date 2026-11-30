@@ -3,7 +3,7 @@
   "plugin": "minesweeper-verifier",
   "task": "play-game",
   "version": "0.1.10",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:139",
+  "bug": "case data does not cover what the reference uses: play_game is no data tool of play-game; its data tools, the pure reads, are []",
   "context": null,
   "answer": [],
   "refuse": []

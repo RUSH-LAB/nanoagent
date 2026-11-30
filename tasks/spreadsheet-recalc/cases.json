@@ -3,7 +3,7 @@
   "plugin": "spreadsheet-recalc",
   "task": "recalc-cells",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:76, verifier/checks.py:78, verifier/checks.py:80",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 8 things the reference uses that the case's data does not give: file src/plugin/data/workbooks.json; the answer's \"\", which a plugin data file holds; the answer's \"=B8/B11\", which a plugin data file holds; the answer's \"=B8>750\", which a plugin data file holds; the answer's \"=ROUND(B12,2)\", which a plugin data file holds; the answer's \"=SUM(B2:B6)\", which a plugin data file holds; the answer's \"Flights\", which a plugin data file holds; the answer's \"TRUE\", which a plugin data file holds. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

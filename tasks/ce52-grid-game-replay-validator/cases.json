@@ -3,7 +3,7 @@
   "plugin": "ce52-grid-game-replay-validator",
   "task": "replay-grid",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:143",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the call pin_level {\"actions\": [\"R\", \"D\", \"D\", \"L\", \"U\", \"D\", \"R\", \"R\", \"R\", \"U\", \"U\", \"L\", \"L\", \"R\", \"D\", \"U\", \"L\", \"L\", \"R\", \"R\", \"R\", \"D\", \"W\", \"L\"], \"case_id\": \"doors\"} failed: ValueError: pin_level is no data tool of replay-grid; its data tools, the pure reads, are ['read_level']",
   "context": null,
   "answer": [],
   "refuse": []

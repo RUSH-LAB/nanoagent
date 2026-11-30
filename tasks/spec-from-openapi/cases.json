@@ -3,7 +3,7 @@
   "plugin": "spec-from-openapi",
   "task": "spec-from-openapi",
   "version": "0.1.2",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/ledger.py:13, verifier/ledger.py:16, verifier/spec.py:70, verifier/spec.py:73",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 1 things the reference uses that the case's data does not give: file src/plugin/fixtures/aqua-metrics.json. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

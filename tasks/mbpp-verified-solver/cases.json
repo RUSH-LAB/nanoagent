@@ -3,7 +3,7 @@
   "plugin": "mbpp-verified-solver",
   "task": "solve-problem",
   "version": "0.1.1",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/run.py:29, verifier/run.py:32",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: the submitted code was never run with run_tests (submit exactly the code you ran)",
   "context": null,
   "answer": [],
   "refuse": []

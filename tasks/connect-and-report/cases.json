@@ -3,7 +3,7 @@
   "plugin": "connect-and-report",
   "task": "connect-and-report",
   "version": "0.1.2",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:67, verifier/checks.py:72",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 23 things the reference uses that the case's data does not give: file src/plugin/fixtures/sources.json; file src/plugin/fixtures/credentials.json; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_API_KEY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_API_KEY\"}. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

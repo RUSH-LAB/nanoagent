@@ -3,7 +3,7 @@
   "plugin": "json-schema-migration",
   "task": "migrate-users",
   "version": "0.1.1",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:29, verifier/checks.py:31, verifier/checks.py:33",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the context does not name the file reports/result-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json the agent must write",
   "context": null,
   "answer": [],
   "refuse": []

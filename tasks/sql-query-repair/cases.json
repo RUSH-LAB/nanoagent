@@ -3,7 +3,7 @@
   "plugin": "sql-query-repair",
   "task": "repair-sql",
   "version": "0.1.1",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:29, verifier/checks.py:31, verifier/checks.py:33",
+  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Unterminated string starting at: line 1 column 1871 (char 1870)",
   "context": null,
   "answer": [],
   "refuse": []

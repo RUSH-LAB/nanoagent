@@ -3,8 +3,12 @@
   "plugin": "tonylexfi-budget-portfolio",
   "task": "tonylexfi-budget-portfolio",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:36, verifier/checks.py:40",
-  "context": null,
-  "answer": [],
+  "bug": null,
+  "context": "Use the data from the read_case output below. Select a subset of the candidates whose verified flag is true, each at most once. The subset must have total cost at most the given budget, at most max_sources candidates, and its combined targets must cover every required target. Among all feasible subsets, choose one with the greatest total value; if ties, the one with the smallest total cost; if still ties, the one whose sorted id list is lexicographically smallest. The answer's rows must list the selected ids in sorted order, each as an object with a single key source_id. Include feasible as true, and total_cost and total_value as the exact integer sums. If no feasible subset exists, rows must be an empty array, feasible false, and both totals zero. Write a JSON file named result.json in the workspace with exactly the keys rows, feasible, total_cost and total_value (no extra keys), using integers for totals and booleans for feasible. Then return the task output as a JSON object with path equal to 'result.json' and count equal to the number of rows.\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\nread_case {\"case\": \"standard\"}:\n{\"case\": \"standard\", \"budget\": 10, \"max_sources\": 3, \"required_targets\": [\"demand\", \"labor\", \"freight\"], \"candidates\": [{\"id\": \"A\", \"cost\": 6, \"value\": 10, \"targets\": [\"demand\", \"labor\"], \"verified\": true}, {\"id\": \"B\", \"cost\": 4, \"value\": 7, \"targets\": [\"freight\"], \"verified\": true}, {\"id\": \"C\", \"cost\": 5, \"value\": 9, \"targets\": [\"demand\", \"freight\"], \"verified\": true}, {\"id\": \"D\", \"cost\": 3, \"value\": 5, \"targets\": [\"labor\"], \"verified\": true}, {\"id\": \"E\", \"cost\": 2, \"value\": 4, \"targets\": [\"demand\"], \"verified\": true}, {\"id\": \"F\", \"cost\": 1, \"value\": 20, \"targets\": [\"labor\", \"freight\"], \"verified\": false}, {\"id\": \"G\", \"cost\": 4, \"value\": 7, \"targets\": [\"labor\", \"freight\"], \"verified\": true}, {\"id\": \"H\", \"cost\": 0, \"value\": 0, \"targets\": [\"demand\"], \"verified\": true}]}",
+  "answer": [
+    {
+      "case": "standard"
+    }
+  ],
   "refuse": []
 }

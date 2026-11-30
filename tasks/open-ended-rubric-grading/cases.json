@@ -3,7 +3,7 @@
   "plugin": "open-ended-rubric-grading",
   "task": "grade-student",
   "version": "0.8.5",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/grading.py:88",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the call record_grades {\"responses\": [{\"grades\": [{\"criterion\": 1, \"justification\": \"Traversal and looping advantages stated\", \"score\": 3}, {\"criterion\": 2, \"justification\": \"Comparison with doubly linked list implicit\", \"score\": 3}, {\"criterion\": 3, \"justification\": \"Uses relevant terminology correctly\", \"score\": 3}, {\"criterion\": 4, \"justification\": \"Logical flow of traversal is coherent\", \"score\": 3}, {\"criterion\": 5, \"justification\": \"No explicit use case provided\", \"score\": 2}], \"question_id\": \"NQ001\"}], \"selection\": {\"question_id\": \"NQ001\", \"student_id\": \"S1\"}} failed: ValueError: record_grades is no data tool of grade-student; its data tools, the pure reads, are ['get_grading_question']",
   "context": null,
   "answer": [],
   "refuse": []

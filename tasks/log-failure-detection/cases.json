@@ -3,7 +3,7 @@
   "plugin": "log-failure-detection",
   "task": "detect-failed-jobs",
   "version": "0.1.1",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:29, verifier/checks.py:31, verifier/checks.py:33",
+  "bug": "no proposal of 5 was kept; the last: ValueError: \"answer\" must be a JSON object",
   "context": null,
   "answer": [],
   "refuse": []

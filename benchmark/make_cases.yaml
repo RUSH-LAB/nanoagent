@@ -26,7 +26,7 @@ system_prompt: |-
 
   Reply with exactly one JSON object and nothing else:
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
-  with a fourth key, "answer", when the request asks for one.
+  with the keys "answer" and "files" too when the request asks for them.
 
   The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
@@ -64,6 +64,10 @@ prompt: |-
 pinned_by: |-
   The reference tool, whose answer to the input is the case's right answer: {tool}: {description}
 unpinned: |-
-  No tool pins this task's right answer: the plugin's verifier judges an output by itself. Add a fourth key, "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
+  No tool pins this task's right answer: the plugin's verifier judges an output by itself. Add the key "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
+unanswered: |-
+  That reference's output is not the task's output (the verifier checks the reference against the task's output). Add the key "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
+answer_files: |-
+  Add the key "files": {"<relative path>": "<exact content>"} for every file the verifier reads from the agent's workspace beside its answer (for example a report or receipt the output names, which the plugin's tools would have written), or {} when it reads none. The coding agent has no plugin tools and writes those files itself, so the context must name each path and say exactly what goes in it (every key of a JSON file). Code writes your files and the answer into a fresh workspace: the verifier must accept them, and reject them with any one value changed.
 data_shown: |-
   Propose again, the same JSON object, now that you have seen these outputs: list in "calls" every call whose output the agent needs (add calls when these outputs show you need more, drop calls it does not need), and write the context and input to match them.

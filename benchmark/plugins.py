@@ -185,8 +185,6 @@ class PluginManifest:
     command: tuple[str, ...]
     hosts: tuple[str, ...]
     env: tuple[str, ...]
-    # Where its tools may write: (WriteScope.WORKSPACE,) or ().
-    writes: tuple[WriteScope, ...]
     tools: tuple[ToolDefinition, ...]
     tasks: tuple[TaskDefinition, ...]
 
@@ -264,7 +262,6 @@ def load_manifest(source: Path) -> PluginManifest:
         command=tuple(config.runtime.command),
         hosts=tuple(config.permissions.network.hosts),
         env=env,
-        writes=tuple(config.permissions.filesystem.write),
         tools=tuple(tools),
         tasks=tuple(tasks),
     )

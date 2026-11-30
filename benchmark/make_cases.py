@@ -10,9 +10,11 @@ and the `context` a coding agent without the plugin's tools needs; code decides 
 
 The model sees the task's manifest entry, schemas, instructions, README and the plugin's source. Its
 proposal is kept only when the input builds as the task's input type and, for a task a tool pins, that
-tool answers it, pinned exactly as run.py pins it. For an agent task no tool pins, the model also
-proposes an answer, kept only when the plugin's verifier accepts it and rejects a copy of it code made
-wrong. The model may also name calls to the task's data tools (its tools, other than its reference, that
+tool answers it, pinned exactly as run.py pins it. For a task no tool pins, or whose reference's output
+is not the task's output, the model also proposes the answer and the files the agent writes beside it
+({relative path: exact content}, such as a report the output names). Code writes them into a fresh
+workspace with answer.json: the verifier must accept that, and reject a copy with one value changed (in
+the answer or in a file); and the context must name each file's path and every key of a JSON file. The model may also name calls to the task's data tools (its tools, other than its reference, that
 DATA_TOOLS names: pure reads) on its input: code makes each call as it pins the reference and shows the
 model their outputs; once the model keeps only calls it has seen, code appends each with its verbatim JSON
 output to the case's context under DATA_HEADING. The model never writes that data. A call that fails,
@@ -28,9 +30,6 @@ rejected; when the plugin's reads cannot be traced, the task is entered as havin
 Otherwise the error goes back to the model, up to `attempts` proposals; a task with none kept, or a
 plugin that cannot be readied, gets a cases.json with its bug instead, and is never tried again.
 
-A task whose verifier, when it checks the task's output, reads a file in the workspace of a plugin
-whose tools may write there, needs the plugin's tools: it is entered as having a bug (RECEIPT).
-
 A task a tool pins also needs an answer a coding agent can give without the plugin's tools: the
 verifier must accept the pinned answer itself, kept to the task's output fields, in a fresh, empty
 workspace. When it rejects it, the task is entered as having a bug: it needs the plugin's tools. When
@@ -40,7 +39,6 @@ Each cases.json keeps the plugin version it was checked at, and is not checked a
 unless `recheck` is set. A case with data is checked by the same rules as a new one.
 """
 
-import ast
 import asyncio
 import gzip
 import json
@@ -77,17 +75,10 @@ DATA_HEADING = "The data for this case: each call below, with its arguments, and
 # The data tools: pure reads, by name prefix (ending in "_") or whole name.
 DATA_TOOLS = ("get_", "read_", "list_", "search_", "find_", "probe", "connect", "exact_lookup", "bloom_query")
 NOT_COVERED = "case data does not cover what the reference uses: "
-RECEIPT = "needs the plugin's tools: the verifier checks a file a plugin tool writes: "
-# Path methods that read a file or folder.
-FILE_READS = {"read_text", "read_bytes", "open", "exists", "is_file", "is_dir", "iterdir", "glob", "rglob", "stat", "lstat"}
 
 
 class Untraceable(Exception):
     """The plugin's reads cannot be traced."""
-
-
-class Bug(Exception):
-    """A task's bug, found before any proposal; its reason is the message."""
 
 
 @dataclass
@@ -114,6 +105,10 @@ class MakeCasesConfig(Config):
     prompt: str = MISSING
     pinned_by: str = MISSING
     unpinned: str = MISSING
+    # Added to pinned_by when the reference's output is not the task's output.
+    unanswered: str = MISSING
+    # Added when the model proposes the answer: the files it writes beside it.
+    answer_files: str = MISSING
     # Told to the model with the outputs of the data calls it named for the first time.
     data_shown: str = MISSING
 
@@ -213,22 +208,75 @@ def mutations(value: Any) -> Iterator[Any]:
                 yield value | {key: wrong}
 
 
-def check_unpinned(manifest, task, arguments: dict[str, Any], answer: dict[str, Any]) -> str:
-    """For a task no tool pins: the verifier must accept the proposed answer and reject a wrong copy of it."""
+def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> Path:
+    """``workspace`` holding the files and the answer as answer.json, as an agent writes them."""
+    for name, content in files.items():
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        (workspace / name).write_text(content, encoding="utf-8")
+    (workspace / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
+    return workspace
+
+
+def json_keys(value: Any) -> set[str]:
+    if isinstance(value, dict):
+        return set(value).union(*map(json_keys, value.values()))
+    if isinstance(value, list):
+        return set().union(*map(json_keys, value))
+    return set()
+
+
+def file_copies(files: dict[str, str]) -> Iterator[dict[str, str]]:
+    """Copies of ``files`` each with one value of one file made wrong: a JSON file's leaf, else its text."""
+    for name, content in files.items():
+        try:
+            parsed = json.loads(content)
+        except ValueError:
+            yield files | {name: content + " (wrong)"}
+            continue
+        for wrong in mutations(parsed):
+            yield files | {name: json.dumps(wrong, ensure_ascii=False)}
+
+
+def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str) -> str:
+    """The proposed answer and files: the context names each path and every key of a JSON file; the
+    verifier accepts them in a fresh workspace and rejects a copy with one value changed."""
     build_output(answer, task.output_type)
-    with tempfile.TemporaryDirectory() as scratch:
-        verdict = verify_task(manifest, task.id, arguments, answer, None, Path(scratch))
-        if not verdict["valid"]:
-            raise ValueError(f"the verifier rejected the proposed answer: {verdict['message']}")
-        for wrong in mutations(answer):
-            try:
-                build_output(wrong, task.output_type)
-            except (TypeError, ValueError):
-                continue
-            verdict = verify_task(manifest, task.id, arguments, wrong, None, Path(scratch))
-            if not verdict["valid"]:
-                return f"accepted the answer and rejected a wrong copy ({verdict['message']})"
-    raise ValueError("the verifier accepted every wrong copy of the proposed answer, so it cannot tell a wrong answer here")
+    for name, content in files.items():
+        parts = Path(name).parts
+        if not isinstance(content, str) or Path(name).is_absolute() or ".." in parts or not parts or name == "answer.json":
+            raise ValueError(f'"files" maps relative paths (not answer.json) to their text; {name!r} is not one')
+        if name not in context:
+            raise ValueError(f"the context does not name the file {name} the agent must write")
+        try:
+            missing = sorted(key for key in json_keys(json.loads(content)) if key not in context)
+        except ValueError:
+            missing = []
+        if missing:
+            raise ValueError(f"the context does not describe what goes in {name}: it never names {missing[:10]}")
+
+    def verdict(answer: dict[str, Any], files: dict[str, str]) -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as scratch:
+            return verify_task(manifest, task.id, arguments, answer, reference, written(Path(scratch), answer, files))
+
+    if not (accepted := verdict(answer, files))["valid"]:
+        raise ValueError(f"the verifier rejected the proposed answer and files: {accepted['message']}")
+    for wrong in mutations(answer):
+        try:
+            build_output(wrong, task.output_type)
+        except (TypeError, ValueError):
+            continue
+        if not (rejected := verdict(wrong, files))["valid"]:
+            return f"accepted the answer and rejected a wrong copy ({rejected['message']})"
+    for wrong in file_copies(files):
+        if not (rejected := verdict(answer, wrong))["valid"]:
+            return f"accepted the answer and rejected a wrong copy of a file ({rejected['message']})"
+    raise ValueError("the verifier accepted every wrong copy of the proposed answer and files, so it cannot tell a wrong answer here")
+
+
+def answered(manifest, task, tool: str) -> bool:
+    """Whether the reference's output holds the task's output: each task output field, as its schema."""
+    given = output_schema(manifest.tool(tool).output_type)["properties"]
+    return all(given.get(name) == schema for name, schema in output_schema(task.output_type)["properties"].items())
 
 
 def data_tools(task) -> list[str]:
@@ -327,120 +375,6 @@ def not_covered(
     return f"{len(missing)} things the reference uses that the case's data does not give: {'; '.join(missing[:8])}" if missing else None
 
 
-def receipt_reads(manifest, task) -> list[str]:
-    """Where the verifier's check of ``task`` reads a file in the workspace (verifier/<file>:<line>),
-    when the plugin's tools may write there; else []. Follows the workspace argument through the
-    verifier's own functions."""
-    if plugins.WriteScope.WORKSPACE not in manifest.writes:
-        return []
-    folder = manifest.root / "verifier"
-    trees = {path.relative_to(folder).with_suffix("").as_posix().replace("/", "."): ast.parse(path.read_text(encoding="utf-8")) for path in folder.rglob("*.py")}
-    trees = {name.removesuffix(".__init__") if name != "__init__" else "": tree for name, tree in trees.items()}
-
-    def scope(module: str) -> dict[str, tuple[str, str]]:
-        """The names a module binds to a verifier function or module: name -> (module, function or "")."""
-        names, package = {}, module if module in trees and any(m.startswith(f"{module}.") for m in trees) or module == "" else module.rpartition(".")[0]
-        for node in trees[module].body:
-            if isinstance(node, ast.FunctionDef):
-                names[node.name] = (module, node.name)
-            elif isinstance(node, ast.ImportFrom) and node.level:
-                base = package
-                for _ in range(node.level - 1):
-                    base = base.rpartition(".")[0]
-                source = ".".join(part for part in (base, node.module or "") if part)
-                for alias in node.names:
-                    child = ".".join(part for part in (source, alias.name) if part)
-                    names[alias.asname or alias.name] = (child, "") if child in trees else (source, alias.name)
-        return names
-
-    functions = {(module, node.name): node for module, tree in trees.items() for node in tree.body if isinstance(node, ast.FunctionDef)}
-    # From verify_task(task, arguments, output, reference, workspace); TASKS[task] is the entry of its TASKS
-    # table, if any, that the contract's Task member (or the task's id) keys.
-    members = {
-        assign.value.value: target.id
-        for node in ast.parse((manifest.root / plugins.CONTRACT).read_text(encoding="utf-8")).body
-        if isinstance(node, ast.ClassDef) and node.name == "Task"
-        for assign in node.body
-        if isinstance(assign, ast.Assign) and isinstance(assign.value, ast.Constant)
-        for target in assign.targets
-        if isinstance(target, ast.Name)
-    }
-    tables = [
-        node.value
-        for node in trees[""].body
-        if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "TASKS" for target in node.targets) and isinstance(node.value, ast.Dict)
-    ]
-    entry = None
-    if tables:
-        found = [
-            value
-            for key, value in zip(tables[0].keys, tables[0].values, strict=True)
-            if (isinstance(key, ast.Attribute) and key.attr == members.get(task.id)) or (isinstance(key, ast.Constant) and key.value == task.id)
-        ]
-        if not found:
-            raise ValueError(f"verifier/__init__.py's TASKS names no check for {task.id}")
-        entry = found[0]
-
-    def table(expression: ast.expr) -> bool:
-        return isinstance(expression, ast.Subscript) and isinstance(expression.value, ast.Name) and expression.value.id == "TASKS" and entry is not None
-
-    def resolve(module: str, expression: ast.expr) -> tuple[str, str] | None:
-        names = scope(module)
-        if table(expression):
-            return resolve("", entry)
-        if isinstance(expression, ast.Attribute) and table(expression.value):
-            holder = scope("").get(entry.id) if isinstance(entry, ast.Name) else None
-            found = (holder[0], expression.attr) if holder and not holder[1] else None
-        elif isinstance(expression, ast.Name):
-            found = names.get(expression.id)
-        elif isinstance(expression, ast.Attribute) and isinstance(expression.value, ast.Name):
-            holder = names.get(expression.value.id)
-            found = (holder[0], expression.attr) if holder and not holder[1] else None
-        else:
-            found = None
-        return found if found in functions else None
-
-    def mentions(expression: ast.AST, tainted: set[str]) -> bool:
-        return any(isinstance(node, ast.Name) and node.id in tainted for node in ast.walk(expression))
-
-    evidence, seen = [], set()
-
-    def visit(target: tuple[str, str], positions: frozenset[int]) -> None:
-        if (target, positions) in seen:
-            return
-        seen.add((target, positions))
-        module, name = target
-        node = functions[target]
-        parameters = [argument.arg for argument in node.args.posonlyargs + node.args.args]
-        tainted = {parameters[index] for index in positions if index < len(parameters)}
-        grew = True
-        while grew:
-            grew = False
-            for inner in ast.walk(node):
-                if isinstance(inner, ast.Assign | ast.AnnAssign | ast.AugAssign | ast.For | ast.withitem | ast.NamedExpr | ast.comprehension):
-                    value = getattr(inner, "value", None) or getattr(inner, "iter", None) or getattr(inner, "context_expr", None)
-                    targets = getattr(inner, "targets", None) or [getattr(inner, "target", None) or getattr(inner, "optional_vars", None)]
-                    if value is not None and mentions(value, tainted):
-                        for bound in targets:
-                            for leaf in ast.walk(bound) if bound is not None else []:
-                                if isinstance(leaf, ast.Name) and leaf.id not in tainted:
-                                    tainted.add(leaf.id)
-                                    grew = True
-        for inner in ast.walk(node):
-            if not isinstance(inner, ast.Call):
-                continue
-            if isinstance(inner.func, ast.Attribute) and inner.func.attr in FILE_READS and mentions(inner.func.value, tainted):
-                evidence.append(f"verifier/{module.replace('.', '/') or '__init__'}.py:{inner.lineno}")
-            callee = resolve(module, inner.func)
-            if callee is not None:
-                visit(callee, frozenset(index for index, argument in enumerate(inner.args) if mentions(argument, tainted)))
-
-    if ("", "verify_task") not in functions:
-        raise ValueError("verifier/__init__.py defines no verify_task")
-    visit(("", "verify_task"), frozenset({4}))
-    return sorted(set(evidence))
-
-
 def stored_calls(context: str) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     """The data calls a case's context ends with, and their outputs."""
     calls, outputs = [], {}
@@ -472,8 +406,6 @@ def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
     with plugins.prepared_plugin(cases.plugin, config.sync_timeout) as folder:
         manifest = plugins.load_manifest(folder)
         task = manifest.task(cases.task)
-        if evidence := receipt_reads(manifest, task):
-            return RECEIPT + ", ".join(evidence)
         tool = reference_tool(task)
         for arguments in cases.answer if tool is not None else []:
             if (needs := tools_needed(manifest, task, tool, arguments, config.timeout)) not in (None, UNCHECKABLE):
@@ -503,13 +435,14 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
         with plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
             manifest = plugins.load_manifest(folder)
             task = manifest.task(task_id)
-            if evidence := receipt_reads(manifest, task):
-                raise Bug(RECEIPT + ", ".join(evidence))
             tool = reference_tool(task)
             if tool is None:
-                keys, pinning = {"context", "input", "calls", "answer"}, config.unpinned
-            else:
+                keys, pinning = {"context", "input", "calls", "answer", "files"}, f"{config.unpinned}\n{config.answer_files}"
+            elif answered(manifest, task, tool):
                 keys, pinning = {"context", "input", "calls"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+            else:
+                pinned = config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+                keys, pinning = {"context", "input", "calls", "answer", "files"}, f"{pinned}\n{config.unanswered}\n{config.answer_files}"
             tools = "\n".join(
                 f"- {name}: {manifest.tool(name).description}\n  input JSON Schema: {json.dumps(manifest.tool(name).input)}" for name in data_tools(task)
             )
@@ -560,10 +493,12 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         continue
                     if tool is not None and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout)):
                         raise ValueError(NOT_COVERED + missing + ". Add the data calls that give these")
+                    written_context = context
                     if value["calls"]:
                         context = "\n\n".join([context, DATA_HEADING, *call_text(value["calls"], outputs)])
-                    if tool is None:
-                        record["check"] = check_unpinned(manifest, task, arguments, value["answer"])
+                    if "answer" in keys:
+                        reference = None if tool is None else asyncio.run(pin(manifest, tool, arguments, None, config.timeout))[0]
+                        record["check"] = check_answer(manifest, task, arguments, value["answer"], value["files"], reference, written_context)
                     else:
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
                         if needs == UNCHECKABLE:
@@ -582,8 +517,6 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                 return record
             else:
                 record["reason"] = f"no proposal of {config.attempts} was kept; the last: {error}"
-    except Bug as bug:
-        record["reason"] = str(bug)
     except Untraceable as why:
         record["reason"] = f"{NOT_COVERED}its reads cannot be traced: {why}"
     except (subprocess.SubprocessError, RuntimeError, ValueError, OSError) as failure:

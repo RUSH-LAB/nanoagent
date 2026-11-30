@@ -3,7 +3,7 @@
   "plugin": "meeting-scheduler",
   "task": "schedule-week",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/rules.py:345",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the reply was empty (finish reason stop): think less, then reply",
   "context": null,
   "answer": [],
   "refuse": []

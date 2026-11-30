@@ -3,8 +3,13 @@
   "plugin": "sportsbrief-budget",
   "task": "pack-briefing",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:39, verifier/checks.py:41",
-  "context": null,
-  "answer": [],
+  "bug": null,
+  "context": "The nine candidate snippets of the morning-brief briefing, each with its id, importance (1 to 10) and tokens (its whitespace-separated word count), are: s01 importance 10, tokens 31, text \"The Harbor Lynx beat the Bayou Herons 104-97 on opening night behind 31 points from Mara Okafor, who also grabbed 9 rebounds and hit the go-ahead jumper with 48 seconds left.\"; s02 importance 7, tokens 19, text \"Summit Foxes beat the Prairie Bison 88-80 as Teo Lindqvist scored 24 points and hit four three-pointers after halftime.\"; s03 importance 7, tokens 19, text \"Delta Otters guard Rosa Quintero is questionable for Friday with a sore left ankle, the team said on Wednesday.\"; s04 importance 4, tokens 11, text \"The Ridge Wolves signed center Dmitri Achebe to a two-year contract.\"; s05 importance 6, tokens 21, text \"Lakeside Cranes forward Noor Halvorsen was named player of the week after averaging 24 points and 13 rebounds over three wins.\"; s06 importance 3, tokens 15, text \"Ticket sales for the Canyon Hawks home opener passed 9,000 on Tuesday, the club said.\"; s07 importance 5, tokens 18, text \"Prairie Bison coach Ines Varga said rookie guard Luca Marsh will start on Friday after a 0-3 start.\"; s08 importance 2, tokens 14, text \"The league will test a 14-second shot clock reset in preseason games next year.\"; s09 importance 8, tokens 21, text \"Canyon Hawks traded forward Kofi Brennan to the Lakeside Cranes for two future second-round picks, both clubs confirmed on Tuesday afternoon.\" Choose a set whose tokens add up to at most 60 and whose importance adds up to the most any set within 60 tokens can reach; any set reaching that most passes. The most important snippet, or the best importance per token, is not always in the best set. Submit selected as the chosen ids each once in id order ([] for none), and total_tokens and total_importance as the chosen snippets' sums. The workspace must contain the file budget/morning-brief.json, a JSON object with exactly the keys briefing, briefing_sha256, snippets and written_at: briefing 'morning-brief', briefing_sha256 '41101b149e503ccbd552603c7881fa7b5f2c0fc105c9042c1bfee718be653f58', snippets the same nine objects shown above (each with id, importance, tokens and text), and written_at a UTC time of the form YYYY-MM-DDTHH:MM:SSZ later than 2026-11-30 (exactly '2099-12-31T23:59:59Z').",
+  "answer": [
+    {
+      "briefing": "morning-brief",
+      "budget_tokens": 60
+    }
+  ],
   "refuse": []
 }

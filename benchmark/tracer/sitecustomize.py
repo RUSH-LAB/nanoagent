@@ -11,6 +11,7 @@ import enum
 import hashlib
 import inspect
 import json
+import numbers
 import os
 import re
 import sys
@@ -38,6 +39,8 @@ def plain(value, depth=0):
         return value
     if value is None or isinstance(value, bool | int | float):
         return value
+    if isinstance(value, numbers.Number):
+        return float(value)
     if isinstance(value, dict):
         return {str(plain(key, depth + 1)): plain(item, depth + 1) for key, item in value.items()}
     if isinstance(value, list | tuple):

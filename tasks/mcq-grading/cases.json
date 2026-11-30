@@ -3,7 +3,7 @@
   "plugin": "mcq-grading",
   "task": "grade-exam",
   "version": "0.2.4",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/__init__.py:47",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 1 things the reference uses that the case's data does not give: file src/plugin/materials/Expected_MCQ_Grades.csv. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

@@ -3,7 +3,7 @@
   "plugin": "git-bisect-forensics",
   "task": "bisect",
   "version": "0.1.2",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:59, verifier/checks.py:66, verifier/checks.py:68",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 1 things the reference uses that the case's data does not give: file src/plugin/data/dateparse.json. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

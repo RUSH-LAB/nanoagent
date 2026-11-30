@@ -3,7 +3,7 @@
   "plugin": "ledger-reconcile",
   "task": "reconcile-month",
   "version": "0.2.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:92, verifier/checks.py:95",
+  "bug": "no proposal of 5 was kept; the last: ValueError: the context does not name the file ledger-reconcile/0123456789abcdef/case-137.json the agent must write",
   "context": null,
   "answer": [],
   "refuse": []

@@ -3,7 +3,7 @@
   "plugin": "gap-backtest",
   "task": "find-emerged-gaps",
   "version": "0.1.2",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:31, verifier/checks.py:33",
+  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 10 things the reference uses that the case's data does not give: file src/plugin/data/edge-cases.json; src/plugin/bundle.py:gaps_in_range {\"dataset\": \"edge-cases\", \"first_year\": 2018, \"last_year\": 2019, \"min_papers\": 4, \"threshold\": \"Fraction:Fraction(4, 5)\", \"max_jaccard\": \"Fraction:Fraction(1, 4)\"}; src/plugin/rule.py:is_gap {\"intersection\": 0, \"union\": 8, \"max_jaccard\": \"Fraction:Fraction(1, 4)\"}; src/plugin/rule.py:is_gap {\"intersection\": 2, \"union\": 8, \"max_jaccard\": \"Fraction:Fraction(1, 4)\"}; src/plugin/rule.py:is_gap {\"intersection\": 3, \"union\": 11, \"max_jaccard\": \"Fraction:Fraction(1, 4)\"}; src/plugin/rule.py:is_gap {\"intersection\": 1, \"union\": 9, \"max_jaccard\": \"Fraction:Fraction(1, 4)\"}; the answer's \"ceiling-a\", which a plugin data file holds; the answer's \"ceiling-b\", which a plugin data file holds. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

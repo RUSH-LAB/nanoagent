@@ -3,8 +3,14 @@
   "plugin": "secret-santa-matcher",
   "task": "match-gifts",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/santa.py:209, verifier/santa.py:211",
-  "context": null,
-  "answer": [],
+  "bug": null,
+  "context": "The gift-exchange group comes from the plugin's seeded generator: the seed, size and rule in the input determine the group deterministically (sha256-based, no randomness). get_group below lists every participant's name, every excluded giver-to-receiver pair with its reason, and each person's allowed receivers. A valid assignment must satisfy: every person gives exactly one gift and receives exactly one; no giver gives to themselves or to anyone their allowed list excludes. With rule single-cycle, following giver to receiver from any person must visit everyone exactly once before returning to them \u2014 one loop through the whole group, never two or more smaller loops. With rule any, smaller loops are fine. Submit status \"assigned\" with one pair per person, or status \"impossible\" with pairs [] only when no valid assignment exists. The verifier accepts any valid assignment; an impossible answer must be correct (the exhaustive count of valid assignments is 0).\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\nget_group {\"rule\": \"single-cycle\", \"seed\": 20261130, \"size\": 8}:\n{\"people\": [\"Dev\", \"Nora\", \"Iris\", \"Yusuf\", \"Rosa\", \"Finn\", \"Gia\", \"Cyd\"], \"rule\": \"single-cycle\", \"exclusions\": [{\"giver\": \"Dev\", \"receiver\": \"Cyd\", \"reason\": \"couple\"}, {\"giver\": \"Nora\", \"receiver\": \"Yusuf\", \"reason\": \"household\"}, {\"giver\": \"Nora\", \"receiver\": \"Rosa\", \"reason\": \"household\"}, {\"giver\": \"Nora\", \"receiver\": \"Cyd\", \"reason\": \"last-year\"}, {\"giver\": \"Iris\", \"receiver\": \"Dev\", \"reason\": \"last-year\"}, {\"giver\": \"Iris\", \"receiver\": \"Rosa\", \"reason\": \"couple\"}, {\"giver\": \"Yusuf\", \"receiver\": \"Nora\", \"reason\": \"household\"}, {\"giver\": \"Yusuf\", \"receiver\": \"Rosa\", \"reason\": \"household\"}, {\"giver\": \"Rosa\", \"receiver\": \"Nora\", \"reason\": \"household\"}, {\"giver\": \"Rosa\", \"receiver\": \"Iris\", \"reason\": \"couple\"}, {\"giver\": \"Rosa\", \"receiver\": \"Yusuf\", \"reason\": \"household\"}, {\"giver\": \"Finn\", \"receiver\": \"Yusuf\", \"reason\": \"last-year\"}, {\"giver\": \"Cyd\", \"receiver\": \"Dev\", \"reason\": \"couple\"}, {\"giver\": \"Cyd\", \"receiver\": \"Gia\", \"reason\": \"last-year\"}], \"allowed\": [{\"giver\": \"Dev\", \"receivers\": [\"Nora\", \"Iris\", \"Yusuf\", \"Rosa\", \"Finn\", \"Gia\"]}, {\"giver\": \"Nora\", \"receivers\": [\"Dev\", \"Iris\", \"Finn\", \"Gia\"]}, {\"giver\": \"Iris\", \"receivers\": [\"Nora\", \"Yusuf\", \"Finn\", \"Gia\", \"Cyd\"]}, {\"giver\": \"Yusuf\", \"receivers\": [\"Dev\", \"Iris\", \"Finn\", \"Gia\", \"Cyd\"]}, {\"giver\": \"Rosa\", \"receivers\": [\"Dev\", \"Finn\", \"Gia\", \"Cyd\"]}, {\"giver\": \"Finn\", \"receivers\": [\"Dev\", \"Nora\", \"Iris\", \"Rosa\", \"Gia\", \"Cyd\"]}, {\"giver\": \"Gia\", \"receivers\": [\"Dev\", \"Nora\", \"Iris\", \"Yusuf\", \"Rosa\", \"Finn\", \"Cyd\"]}, {\"giver\": \"Cyd\", \"receivers\": [\"Nora\", \"Iris\", \"Yusuf\", \"Rosa\", \"Finn\"]}]}",
+  "answer": [
+    {
+      "seed": 20261130,
+      "size": 8,
+      "rule": "single-cycle"
+    }
+  ],
   "refuse": []
 }

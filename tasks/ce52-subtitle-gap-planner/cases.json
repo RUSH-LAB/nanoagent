@@ -3,7 +3,7 @@
   "plugin": "ce52-subtitle-gap-planner",
   "task": "repair-timeline",
   "version": "0.1.0",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:58, verifier/checks.py:61",
+  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Expecting ',' delimiter: line 1 column 6625 (char 6624)",
   "context": null,
   "answer": [],
   "refuse": []

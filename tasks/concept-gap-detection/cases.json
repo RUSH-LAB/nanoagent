@@ -3,7 +3,7 @@
   "plugin": "concept-gap-detection",
   "task": "find-concept-gaps",
   "version": "0.1.3",
-  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:36, verifier/checks.py:38",
+  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Unterminated string starting at: line 1 column 13 (char 12)",
   "context": null,
   "answer": [],
   "refuse": []
