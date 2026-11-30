@@ -1031,13 +1031,15 @@ def free_objects(schema: Any) -> bool:
     return isinstance(schema, list) and any(free_objects(value) for value in schema)
 
 
-def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str] = ()) -> str:
+def case_prompt(
+    config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
+) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
     ``skill``; no answer value or plugin name, no code block and no braces (each unless the case's data holds
     it) and no machine path; and the skill and answer.json named."""
     messages = [{"role": "user", "content": config.case_prompt.format(
-        skill=task.id, description=task.description, data=json.dumps(data, indent=2, ensure_ascii=False), background=rules,
+        skill=name, description=task.description, data=json.dumps(data, indent=2, ensure_ascii=False), background=rules,
     )}]
     # The task's input holds free-form JSON (an object with no declared fields): the prompt may quote it, braces and all.
     free_json = '"type": "object"' in json.dumps(task_input := output_schema(task.input_type)) and free_objects(task_input)
@@ -1053,15 +1055,15 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         given = f"{text}\n{rules}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
-        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text})] if found]
+        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and name not in rules})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
         fence = "```" in prompt and "```" not in text
         # Whether a case can be done is the agent's to find: the prompt never says it.
         verdicts = sorted({found.lower() for found in OUTCOME_WORDS.findall(prompt)} - {found.lower() for found in OUTCOME_WORDS.findall(text)})
         problems += [f"it says whether the case can be done ({', '.join(verdicts)}): that is the agent's to find"] if verdicts else []
         problems += [f"it has {what}" for what, found in (("a code block", fence), ("braces", braces), ("a machine path", "/Users/" in prompt)) if found]
-        problems += [f"it never names {name}" for name in (task.id, "answer.json") if name not in prompt]
-        problems += [f"it never names the file {name} the agent writes, which the skill does not name" for name in paths if name not in skill and name not in prompt]
+        problems += [f"it never names {needed}" for needed in (name, "answer.json") if needed not in prompt]
+        problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt]
         if not problems:
             return prompt
         print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
@@ -1071,7 +1073,7 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
 
 def skill_body(
     config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], orders: dict[str, str | None], files: dict[str, str], terms: set[str], decline: bool,
-    forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str], resources: dict[str, str],
+    forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str], resources: dict[str, str], name: str,
 ) -> tuple[str, str]:
     """The skill's description and general how-to, by the model, each kept only when code finds in it no
     case value and no plugin name; the description must also pass plugins.check_description, and the body
@@ -1112,7 +1114,7 @@ def skill_body(
         description, body = description.removeprefix("description:").strip(), body.strip()
         problems = []
         try:
-            skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline)
+            skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, name)
         except ValueError as error:
             problems.append(str(error))
             skill = body
@@ -1220,7 +1222,7 @@ def verdicts(path: Path, answers: list[Any], with_files: bool) -> list[bool]:
 
 def rules_check(
     config: MakeCasesConfig, client: OpenAI, task, number: str, plugin: str, verifier_source: str, context: str, data: dict[str, Any], expected: dict[str, Any], judged: list[tuple[Any, bool]], with_files: bool,
-    resources: dict[str, str],
+    resources: dict[str, str], name: str,
 ) -> str:
     """A case's verifier file whose check decides by the task's rules, by the model: kept when it follows the
     rule (plugins.load_verifier) and agrees with the plugin's verifier on every answer in ``judged`` (EXPECTED,
@@ -1231,7 +1233,7 @@ def rules_check(
         description=task.description, instructions=task.instructions, verifier=verifier_source, context=context, data=json.dumps(data, indent=2, ensure_ascii=False),
         expected=json.dumps(expected, ensure_ascii=False), others=json.dumps(others, ensure_ascii=False),
     ) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
-        f'Path(__file__).parents[1] / "skill" / "{task.id}" / "{name}"' for name in sorted(resources)
+        f'Path(__file__).parents[1] / "skill" / "{name}" / "{resource}"' for resource in sorted(resources)
     ) + ". Their start: " + "; ".join(f"{name}: {content[:600]}" for name, content in sorted(resources.items())))}]
     error = None
     for _ in range(config.attempts):
@@ -1245,9 +1247,9 @@ def rules_check(
             path = Path(scratch) / plugin / "verifiers" / f"verifier_{number}.py"
             path.parent.mkdir(parents=True)
             path.write_text(source, encoding="utf-8")
-            (path.parents[1] / "skill" / task.id).mkdir(parents=True)
-            for name, content in resources.items():
-                (path.parents[1] / "skill" / task.id / name).write_text(content, encoding="utf-8")
+            (path.parents[1] / "skill" / name).mkdir(parents=True)
+            for resource, content in resources.items():
+                (path.parents[1] / "skill" / name / resource).write_text(content, encoding="utf-8")
             try:
                 if not code.startswith("def check(workspace):"):
                     raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
@@ -1265,11 +1267,14 @@ def rules_check(
     raise ValueError(f"{task.id} case {number}: no check of {config.attempts} agreed with the plugin's verifier; the last: {error}")
 
 
-def free_orders(manifest, task, arguments: dict[str, Any], full: dict[str, Any], files: dict[str, str], reference: dict[str, Any] | None, fields: list[str]) -> tuple[dict[str, str | None], set[str]]:
-    """The answer's lists whose order the plugin's verifier ignores (it accepts the list reversed), each with
-    what fixes its canonical order: the first text field of its entries whose values all differ, or None for a
-    list of numbers or of text, ordered by its values; and the lists whose order it does not ignore."""
-    free, fixed = {}, set()
+def free_orders(
+    manifest, task, arguments: dict[str, Any], full: dict[str, Any], files: dict[str, str], reference: dict[str, Any] | None, fields: list[str],
+) -> tuple[dict[str, str | None], set[str], set[str]]:
+    """The answer's lists whose order the plugin's verifier ignores (it accepts the list reversed and sorted),
+    each with what fixes its canonical order: the first text field of its entries whose values all differ, or
+    None for a list of numbers or of text, ordered by its values; the lists whose order it does not ignore; and
+    among those, the lists it accepts reversed but not sorted (a tour: kept in order, reversed another answer)."""
+    free, fixed, turned = {}, set(), set()
     for name in fields:
         entries = full[name]
         if not isinstance(entries, list) or entries[::-1] == entries:
@@ -1283,11 +1288,14 @@ def free_orders(manifest, task, arguments: dict[str, Any], full: dict[str, Any],
             key = None
         else:
             continue
-        if plugin_accepts(manifest, task, arguments, reference, {**full, name: entries[::-1]}, files):
+        if not plugin_accepts(manifest, task, arguments, reference, {**full, name: entries[::-1]}, files):
+            fixed.add(name)
+        elif (ordered := canonical({name: entries}, {name: key})[name]) == entries or plugin_accepts(manifest, task, arguments, reference, {**full, name: ordered}, files):
             free[name] = key
         else:
             fixed.add(name)
-    return free, fixed
+            turned.add(name)
+    return free, fixed, turned
 
 
 def enum_swaps(answer: dict[str, Any], schema: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1392,7 +1400,7 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
-        found, fields, orders, fixed = [], None, {}, set()
+        found, fields, orders, fixed, turned = [], None, {}, set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
@@ -1420,7 +1428,8 @@ def move(
                 if pinned or (given and given[index] is not None):
                     others = pinned_others(config, client, task, cases.context, data, {key: full[key] for key in fields}, files)
                 others += (variants or [[]] * (index + 1))[index] if variants and index < len(variants) else []
-                free, not_free = free_orders(manifest, task, arguments, full, files, reference, fields)
+                free, not_free, reversible = free_orders(manifest, task, arguments, full, files, reference, fields)
+                turned |= reversible
                 if clash := sorted(name for name, key in free.items() if orders.get(name, key) != key):
                     raise ValueError(f"{plugin}: the lists {clash} are named by different fields in different cases, so no one order fits every case")
                 orders |= free
@@ -1438,6 +1447,7 @@ def move(
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
+        named_as = skill_name(task, plugin)
         tools = {tool.name for tool in manifest.tools}
         # An ordinary word may be written, even one that names a file or a one-word tool (validation, compute),
         # when the task's own description or rules use it; a tool name with _ or - never.
@@ -1462,6 +1472,7 @@ def move(
                 pairs = [(answer, files if own is None else own) for answer, own in others]
                 pairs = [(answer, own) for answer, own in pairs if (canonical(answer, orders), own) != (expected, files)]
                 pairs += [(answer, files) for answer in tolerant_copies(expected) + enum_swaps(expected, schema)]
+                pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 if any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
@@ -1505,7 +1516,7 @@ def move(
         decline = any(expected is None for _, expected, _, _ in made)
         # A field's description never shows an answer's value (an enum's options are shown anyway).
         hidden = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if len(str(value)) > 1} - {str(value) for value in general}
-        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources)
+        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as)
         if resources:
             body += "\n\n## Resource files\n\nThis skill's folder holds these files beside this SKILL.md, the task's own data, the same for every case; read them from there:\n\n" + "\n".join(
                 f"- `{name}`" for name in sorted(resources)
@@ -1514,23 +1525,23 @@ def move(
             body += "\n\n## Reference data\n\nThe task's own data, the same for every case; use these values exactly:\n\n" + "\n\n".join(
                 f"`{name.rsplit('/', 1)[-1]}`:\n\n```\n{content.strip()}\n```" for name, content in re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", reference_data, re.M | re.S)
             )
-        skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline)
+        skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, named_as)
         verifier_source = "\n".join(f"=== {path.relative_to(root)} ===\n{path.read_text(encoding='utf-8')}" for path in sorted((root / "verifier").rglob("*.py")))
         made = [
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"]),
-                None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources), check[1]),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as),
+                None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
         ]
     with tempfile.TemporaryDirectory(prefix=f"task-{plugin}-") as scratch:
         draft = Path(scratch) / plugin
-        (draft / "skill" / task.id).mkdir(parents=True)
-        (draft / "skill" / task.id / "SKILL.md").write_text(skill, encoding="utf-8")
+        (draft / "skill" / named_as).mkdir(parents=True)
+        (draft / "skill" / named_as / "SKILL.md").write_text(skill, encoding="utf-8")
         for name, content in resources.items():
-            (draft / "skill" / task.id / name).write_text(content, encoding="utf-8")
+            (draft / "skill" / named_as / name).write_text(content, encoding="utf-8")
         for sub in ("use-cases", "verifiers"):
             (draft / sub).mkdir()
         for number, expected, prompt, check in made:
@@ -1544,6 +1555,18 @@ def move(
         shutil.copytree(draft, folder)
     cases_file(plugin).unlink()
     print(f"{plugin}: made tasks/{plugin}/, {len(made)} use case(s), each verifier standalone and proven on EXPECTED", flush=True)
+
+
+def skill_name(task, plugin: str) -> str:
+    """The skill's name: the task's id, or, when that is the plugin's name, the first words of the job (the
+    task's description) as a slug."""
+    if task.id != plugin:
+        return task.id
+    words = re.findall(r"[a-z0-9]+", task.description.lower())
+    name = "-".join(words[:4])
+    if not name or name == plugin:
+        raise ValueError(f"{plugin}: its task is named after it, and its description gives no other name for the skill")
+    return name
 
 
 def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -> None:

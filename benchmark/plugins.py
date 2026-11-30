@@ -952,6 +952,7 @@ def unnamed(schema: Any, names: Sequence[str]) -> Any:
 
 def skill_text(
     task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None, names: Sequence[str] = (), decline: bool = False,
+    name: str | None = None,
 ) -> str:
     """The task's SKILL.md: its ``description``, ``body`` (what to do, in plain English), then the answer's
     shape (its output's ``fields``, or all of them, without descriptions naming any of ``names``), the order
@@ -961,9 +962,9 @@ def skill_text(
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     rules = [order_rule(name, key) for name, key in (orders or {}).items()]
     return SKILL.format(
-        name=task.id,
+        name=name or task.id,
         description=check_description(task, description),
-        title=task.id.replace("-", " ").capitalize(),
+        title=(name or task.id).replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
