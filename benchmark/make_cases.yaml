@@ -146,10 +146,13 @@ system_prompt: |-
 
   Reply with exactly one JSON object and nothing else:
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
-  with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [].
+  with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [] and "inputs": [].
+
+  The inputs: when the task works on files that must be in the workspace before it starts (a log a seeded generator writes, a fixture file the input names by path), list what makes them: {{"tool": <a tool of the plugin>, "arguments": {{...}}}} calls (a generator with a seed) and {{"file": <a plugin file's path>}} copies (to the same path), else []. Code makes them, the same way every time, in every workspace of the case, and the coding agent finds them in its workspace; your context names their paths, and never restates their content.
 
   The resources: when the agent needs data too big for a message (such as a whole flight network of tens of thousands of flights, where any valid route is accepted), list the plugin files that hold it (paths in the plugin's files, such as a data module), else []. The task ships each in its skill's folder verbatim (a Python data module as its constants in JSON), the skill tells the agent it is there, and the message gives only the question. Never list data a few data calls give.
 
+  The calls may also name any other tool of the plugin (not the reference) that only reads, as the plugin's files show; code checks it leaves no file and answers the same twice.
   The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
   The input:
