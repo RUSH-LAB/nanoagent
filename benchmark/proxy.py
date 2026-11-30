@@ -17,8 +17,12 @@ connection breaks before any byte of a response arrives was never answered, so i
 connection, up to :data:`RESENDS` times, each one logged (``resent``). A break after a response began
 is never re-sent.
 
-Every model request is logged to ``requests.jsonl`` as sent (its body without the conversation, tools
-and instructions), with OpenRouter's status and generation id. A model request OpenRouter does not answer with success,
+Every model request is logged to ``raw/requests.jsonl`` as sent (its body without the conversation, tools
+and instructions), with OpenRouter's status and generation id, and kept whole: ``raw/requests/NNN.request.json``,
+the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
+the order the requests came. The first model request's system prompt and tools, as sent, are
+:attr:`Proxy.sent`, and the turns the harness put in its requests (:meth:`Proxy.injected`) are read from
+them as sent. A model request OpenRouter does not answer with success,
 or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path is
 refused. Other requests (a GET of the model list) pass through unchanged.
 """
@@ -30,6 +34,7 @@ import fcntl
 import gzip
 import http.client
 import json
+import os
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -82,6 +87,67 @@ def slot(slots: Path, count: int) -> Iterator[None]:
         time.sleep(0.05)
 
 
+def texts(content: Any) -> list[str]:
+    """A message's or system field's texts: a string, or its text parts (no tool result's)."""
+    return [content] if isinstance(content, str) else [part["text"] for part in content or [] if part.get("type") in {"text", "input_text"}]
+
+
+def text(content: Any) -> str:
+    return "\n\n".join(texts(content))
+
+
+def bare(value: Any) -> Any:
+    """``value`` without its cache markers, which a harness moves from request to request, and with a text
+    content as its one text part, which a harness may send either way."""
+    if isinstance(value, dict):
+        return {name: bare([{"type": "text", "text": item}] if name == "content" and isinstance(item, str) else item) for name, item in value.items() if name != "cache_control"}
+    return [bare(item) for item in value] if isinstance(value, list) else value
+
+
+def conversation(path: str, body: dict[str, Any], prompt: str) -> list[tuple[str, str, str]]:
+    """A request's conversation, message by message: its key (what it is, to find the beginning two requests
+    share), its role, and the text of a turn the harness put there: a user, system or developer message's
+    text parts but the case's ``prompt`` (empty when it has none: tool results, or the system prompt).
+    """
+    found = []
+    for index, item in enumerate(conversation := items(path, body)):
+        role = item.get("role", "")
+        turn = role in {"user", "system", "developer"} and item.get("type", "message") == "message" and not (index == 0 and system_first(path, conversation))
+        said = "\n\n".join(part for part in texts(item.get("content")) if part.strip() != prompt.strip()) if turn else ""
+        found.append((json.dumps(bare(item), sort_keys=True), role, said))
+    return found
+
+
+def shared(one: list[str], other: list[str]) -> int:
+    """How many messages two conversations begin with alike."""
+    count = 0
+    for a, b in zip(one, other):
+        if a != b:
+            break
+        count += 1
+    return count
+
+
+def items(path: str, body: dict[str, Any]) -> list[dict[str, Any]]:
+    """A request's conversation: the Responses API's input, the others' messages."""
+    found = body["input"] if path.endswith(RESPONSES) else body["messages"]
+    return [{"type": "message", "role": "user", "content": found}] if isinstance(found, str) else found
+
+
+def system_first(path: str, conversation: list[dict[str, Any]]) -> bool:
+    """Whether the conversation's first message is its system prompt: on chat completions and the Responses
+    API (with no ``instructions``, Codex sends its own as a developer message), a system or developer one."""
+    return not path.endswith(MESSAGES) and bool(conversation) and conversation[0].get("role") in {"system", "developer"}
+
+
+def sent_prompt(path: str, body: dict[str, Any]) -> dict[str, Any]:
+    """The system prompt and tools a model request carries, as sent: the Messages API's ``system``, the
+    Responses API's ``instructions``, and a first system or developer message (:func:`system_first`)."""
+    conversation = items(path, body)
+    parts = [text(body.get("system")), body.get("instructions") or "", text(conversation[0]["content"]) if system_first(path, conversation) else ""]
+    return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or []}
+
+
 def pinned(path: str, body: dict[str, Any], provider: str, effort: str) -> dict[str, Any]:
     """``body`` with the provider and the reasoning effort set for ``path``'s API."""
     body = {**body, "provider": {"order": [provider], "allow_fallbacks": False}}
@@ -109,11 +175,18 @@ class Server(ThreadingHTTPServer):
 class Proxy:
     """Serves on 127.0.0.1 while in its ``with``; ``base_url`` is OpenRouter's ``upstream`` API root through it."""
 
-    def __init__(self, upstream: str, provider: str, effort: str, log: Path, max_uploads: int, slots: Path) -> None:
+    def __init__(self, upstream: str, provider: str, effort: str, raw: Path, max_uploads: int, slots: Path) -> None:
         parts = urlsplit(upstream)
         if parts.scheme != "https":
             raise ValueError(f"OpenRouter's base_url must be https: {upstream}")
-        self.host, self.root, self.provider, self.effort, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, log
+        self.host, self.root, self.provider, self.effort, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, raw / "requests.jsonl"
+        self.bodies = raw / "requests"
+        self.bodies.mkdir()
+        self.count = 0
+        # The first model request's system prompt and tools, as sent (sent_prompt).
+        self.sent: dict[str, Any] | None = None
+        # Every model request in arrival order: when it came, its path and its body as sent.
+        self.requests: list[tuple[float, str, dict[str, Any]]] = []
         if max_uploads < 1:
             raise ValueError(f"max_uploads must be at least 1, not {max_uploads}")
         self.max_uploads, self.slots = max_uploads, slots
@@ -133,6 +206,31 @@ class Proxy:
     def fail(self, message: str) -> None:
         with self.lock:
             self.failure = self.failure or message
+
+    def number(self, path: str, body: dict[str, Any], data: bytes) -> Path:
+        """Numbers a model request in arrival order and keeps its body as sent; the stem its response is kept under."""
+        with self.lock:
+            self.count += 1
+            if self.sent is None:
+                self.sent = sent_prompt(path, body)
+            self.requests.append((time.time(), path, body))
+            stem = self.bodies / f"{self.count:03d}"
+        stem.with_suffix(".request.json").write_bytes(data)
+        return stem
+
+    def injected(self, prompt: str) -> list[dict[str, Any]]:
+        """The turns the harness put in its requests, each once, when it first sent it: a request's turns
+        after the beginning it shares with the earlier request it shares the most with (its conversation
+        so far, which the harness may have rewritten). ``prompt`` is the case's prompt as the harness got it."""
+        seen: list[list[str]] = []
+        turns = []
+        for at, path, body in self.requests:
+            messages = conversation(path, body, prompt)
+            keys = [key for key, _, _ in messages]
+            start = max((shared(keys, earlier) for earlier in seen), default=0)
+            seen.append(keys)
+            turns += [{"at": at, "source": role, "text": said} for _, role, said in messages[start:] if said]
+        return turns
 
     def record(self, entry: dict[str, Any]) -> None:
         with self.lock, self.log.open("a", encoding="utf-8") as log:
@@ -174,7 +272,9 @@ class Proxy:
 
             def forward(self, body: dict[str, Any] | None) -> None:
                 started = time.time()
-                data = None if body is None else gzip.compress(json.dumps(body).encode())
+                encoded = None if body is None else json.dumps(body).encode()
+                stem = None if body is None else proxy.number(self.path.split("?")[0], body, encoded)
+                data = None if encoded is None else gzip.compress(encoded)
                 headers = {name: value for name, value in self.headers.items() if name.lower() not in HOP_BY_HOP | {"content-encoding"}}
                 if body is not None:
                     headers["Content-Encoding"] = "gzip"
@@ -218,10 +318,12 @@ class Proxy:
                     self.send_header("Transfer-Encoding", "chunked")
                     to_client(self.end_headers)
                     excerpt = b""
-                    while chunk := response.read1(65536):
-                        to_client(lambda: self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk)))  # noqa: B023
-                        if response.status >= 300 and len(excerpt) < 2000:
-                            excerpt += chunk
+                    with open(os.devnull if stem is None else stem.with_suffix(".response"), "wb") as kept:
+                        while chunk := response.read1(65536):
+                            kept.write(chunk)
+                            to_client(lambda: self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk)))  # noqa: B023
+                            if response.status >= 300 and len(excerpt) < 2000:
+                                excerpt += chunk
                     to_client(lambda: self.wfile.write(b"0\r\n\r\n"))
                 except Exception as error:
                     if body is not None:

@@ -2,9 +2,11 @@
 
     ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731
 
-Each case runs in a folder of its own, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/:
-result.json, transcript.json, requests.jsonl (every model request as sent) and workspace/ (what the
-harness wrote, its working directory). The harness gets the config's system prompt, the use case's prompt
+Each case runs in a folder of its own, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, laid
+out as :class:`RunFolder`: result.json, transcript.json (the trace, our normalized view of raw/), workspace/
+(what the harness wrote, its working directory) and raw/, the ground truth: every model request and its
+response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
+The harness gets the config's system prompt, the use case's prompt
 verbatim and the task's SKILL.md, installed in the folder of its private home it reads skills from; the
 use case's verifier file judges the workspace against its stored EXPECTED. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this code
@@ -33,20 +35,21 @@ The figures, measured alike for every harness:
 """
 
 import asyncio
-import json
 import os
 import resource
 from datetime import datetime
 import sys
 import time
 import traceback
+from collections.abc import Callable
 from enum import Enum
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from omegaconf import MISSING
-from slimconfig import Config, Output, load_config, write_output
+from slimconfig import Config, Layout, Output, Workspace, load_config
+from slimconfig.layouts import close_layout, open_layout
 
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, fetch_npm, npm_package_cache
@@ -182,11 +185,13 @@ class Result(Output):
     reported: dict[str, Any] | None
     # Every progress event but streamed text, stamped with seconds since the harness got its work.
     timeline: list[dict[str, Any]]
-    # The run's input beyond the case: the system prompt and the prompt it gave the harness's runner (the
-    # runner's own wrapping of it is the timeline's prompt event), the skill's name and the SKILL.md it got,
-    # the use case, what judged the answer (the case's verifier file, relative to the task's folder), its
-    # timeout, the model's prices and the harness's options.
-    system_prompt: str
+    # The run's input beyond the case: the system prompt, as configured and as the harness sent it to the
+    # model in the run's first request (null when it made none), and the tools that request offered; the
+    # prompt it gave the harness's runner (the runner's own wrapping of it is the timeline's prompt event), the
+    # skill's name and the SKILL.md it got, the use case, what judged the answer (the case's verifier file,
+    # relative to the task's folder), its timeout, the model's prices and the harness's options.
+    system_prompt: dict[str, str | None]
+    tools: list[dict[str, Any]]
     prompt: str
     skill_name: str
     skill: str
@@ -195,6 +200,28 @@ class Result(Output):
     timeout_seconds: float
     prices: dict[str, float]
     harness_options: dict[str, str]
+
+
+@dataclass
+class Transcript(Output):
+    """The run's trace, one entry per message: ``user`` (the case's prompt), ``assistant`` (one per model call:
+    its ``reasoning``, ``content`` and ``tool_calls``), ``tool`` (a call's result), and what the harness did
+    besides: ``injected`` (a user, system or developer turn the harness added, its ``source``), ``error`` and
+    ``retry`` (a failed model or API request, and one tried again) and ``compaction`` (the context compacted
+    or summarized). Each has ``t``, seconds since the harness got its work, and a subagent's its ``parent``,
+    the id of the tool call that started it."""
+
+    messages: list[dict[str, Any]]
+
+
+@dataclass
+class RunFolder(Layout):
+    result: Result
+    transcript: Transcript
+    workspace: Workspace
+    # The ground truth, byte for byte: the proxy's requests and responses, and the harness's own records.
+    # A Workspace, as what it holds is the harnesses' formats, not the run's records.
+    raw: Workspace
 
 
 def run_prefix(plugin: str, codehash: str, case: str, harness: str, model: str) -> str:
@@ -246,54 +273,87 @@ def cost(tokens: dict[str, int], prices: Prices) -> float:
     return (uncached * prices.input + tokens["cached_tokens"] * prices.cached_input + tokens["cache_write_tokens"] * prices.cache_write + tokens["completion_tokens"] * prices.output) / 1e6
 
 
-async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str]) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
     before it is put in the standard's terms."""
     route = config.openrouter
-    with Proxy(route.base_url, route.provider, config.reasoning_effort, workspace.parent / "requests.jsonl", route.max_uploads, OUTPUTS / "upload-slots") as proxy:
-        done = await harnessed(config, harness, model, workspace, prompt, skill, proxy.base_url)
+    with Proxy(route.base_url, route.provider, config.reasoning_effort, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy:
+        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
+    done["sent"] = proxy.sent
+    # The turns the harness injected, as its requests carried them (the prompt it was handed is the case's).
+    if proxy.requests:
+        handed = next(event["text"] for event in done["timeline"] if event["type"] == "prompt")
+        for turn in proxy.injected(handed):
+            done["messages"].append({"role": "injected", "t": turn["at"] - done["wall"], "content": turn["text"], "source": turn["source"]})
+    # Entries reported after the fact join the others in the order they happened.
+    done["messages"].sort(key=lambda message: message["t"])
+    done["timeline"].sort(key=lambda event: event["t"])
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str], base_url: str) -> dict[str, Any]:
+def transcript_builder(prompt: str) -> tuple[list[dict[str, Any]], Callable[[dict[str, Any], float], None]]:
+    """The run's transcript (:class:`Transcript`), and what adds each progress event to it at ``t``.
+
+    A ``call`` event opens the assistant message of a model call, to which its ``delta`` and ``tool`` events
+    belong (a subagent's, those with its ``parent``, to its own); a tool's result follows it. A ``note`` is an
+    entry of its own kind."""
+    messages: list[dict[str, Any]] = [{"role": "user", "t": 0.0, "content": prompt}]
+    current: dict[str | None, dict[str, Any]] = {}
+
+    def add(event: dict[str, Any], t: float) -> None:
+        kind, parent = event["type"], event.get("parent")
+        nested = {} if parent is None else {"parent": parent}
+        if kind == "call":
+            current[parent] = {"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": [], **nested}
+            messages.append(current[parent])
+        elif kind == "note":
+            source = {"source": event["source"]} if "source" in event else {}
+            messages.append({"role": event["kind"], "t": t, "content": event["text"], **source, **nested})
+        elif kind in {"delta", "tool"}:
+            if parent not in current:
+                raise RuntimeError(f"the runner sent a {kind} event before any call event" + (f" of subagent {parent}" if parent else ""))
+            message = current[parent]
+            if kind == "delta":
+                message["reasoning" if event["kind"] == "reasoning" else "content"] += event["text"]
+                return
+            message["tool_calls"].append({"id": event["id"], "type": "function", "function": {"name": event["name"], "arguments": event["arguments"]}})
+            exit_code = {"exit_code": event["exit_code"]} if "exit_code" in event else {}
+            messages.append({"role": "tool", "t": t, "tool_call_id": event["id"], "name": event["name"], "content": event["output"], "is_error": event["is_error"], **exit_code, **nested})
+
+    return messages, add
+
+
+async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str], base_url: str) -> dict[str, Any]:
     """``skill`` is the skill's name and its SKILL.md."""
+    workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, **given}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw), **given}
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")
     timeline: list[dict[str, Any]] = []
-    messages: list[dict[str, Any]] = [{"role": "user", "content": prompt}]
-    started = used = None
+    messages, add = transcript_builder(prompt)
+    started = wall = used = None
     result: RunnerResult | None = None
     version = None
 
     def stamped(event: dict[str, Any]) -> None:
-        t = time.monotonic() - started
+        # An event a runner reports after the fact, from the harness's own record, carries when it happened (``at``).
+        t = time.monotonic() - started if "at" not in event else event["at"] - wall
         if event["type"] != "delta":
             timeline.append({"t": t, **event})
-        if event["type"] == "delta":
-            # Streamed text and reasoning build up the turn's assistant message; one after a tool result starts the next.
-            if messages[-1]["role"] != "assistant" or messages[-1]["tool_calls"]:
-                messages.append({"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": []})
-            messages[-1]["reasoning" if event["kind"] == "reasoning" else "content"] += event["text"]
-        elif event["type"] == "tool":
-            if messages[-1]["role"] != "assistant":
-                messages.append({"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": []})
-            call = {"id": event["id"], "type": "function", "function": {"name": event["name"], "arguments": event["arguments"]}}
-            messages[-1]["tool_calls"].append(call)
-            messages.append({"role": "tool", "t": t, "tool_call_id": event["id"], "name": event["name"], "content": event["output"], "is_error": event["is_error"]})
+        add(event, t)
 
     try:
-        with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None) as (prefix, env):
+        with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None, raw=raw) as (prefix, env):
             name, text = skill
-            folder = Path(env["HOME"]) / given["skills"] / name
-            folder.mkdir(parents=True)
-            (folder / "SKILL.md").write_text(text, encoding="utf-8")
+            installed = Path(env["HOME"]) / given["skills"] / name
+            installed.mkdir(parents=True)
+            (installed / "SKILL.md").write_text(text, encoding="utf-8")
             runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
-            started, used = time.monotonic(), cpu()
+            started, wall, used = time.monotonic(), time.time(), cpu()
             try:
                 result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
             finally:
@@ -310,26 +370,26 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
         return {
             "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": finished_steps(timeline, seconds), "timeline": timeline,
             "stop_reason": "timeout" if timeout else "error", "answer": "", "output": None, "refused": None,
-            "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "messages": messages,
+            "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "messages": messages, "wall": wall,
         }
     output, refused, failure = plugins.read_answer(workspace) if result.error is None else (None, None, None)
     return {
         "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline, "stop_reason": result.stop_reason,
-        "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "messages": messages,
+        "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "messages": messages, "wall": wall,
     }
 
 
 
-def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tuple[Path, Path, str]:
-    """A new run's folder, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, its workspace and its start."""
+def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tuple[Path, RunFolder, str]:
+    """A new run's folder, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, its layout (its
+    folders made) and its start."""
     started = datetime.now().strftime("%Y%m%dT%H%M%S")
     home = OUTPUTS / f"{run_prefix(plugin, codehash, case, harness, model)}-{started}"
-    workspace = home / "workspace"
-    workspace.mkdir(parents=True)
-    return home, workspace.resolve(), started
+    home.mkdir(parents=True)
+    return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, done: dict[str, Any], check: dict[str, Any] | None, **case: Any) -> Result:
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, **case: Any) -> Result:
     """The run's result, in the standard's terms, written with its transcript. ``case`` holds the fields
     the case gives: plugin, task, plugin_version, case, arguments, expected_outcome, expected, reference_error,
     prompt, skill_name, skill, use_case and verifier."""
@@ -347,11 +407,13 @@ def record(config: RunConfig, home: Path, done: dict[str, Any], check: dict[str,
         ttft_seconds=own["ttft_s"], generation_seconds=own["generation_s"], cpu_seconds=done["cpu_seconds"],
         steps=len(steps), model_calls=sum(len(step["model_calls"]) for step in steps), tool_calls=sum(len(step["tool_calls"]) for step in steps),
         stop_reason=done["stop_reason"], harness_version=done["version"], answer=done["answer"], output=done["output"], refused=done["refused"],
-        error=done["error"], profile=own, reported=reported, timeline=done["timeline"], system_prompt=config.system_prompt,
+        error=done["error"], profile=own, reported=reported, timeline=done["timeline"],
+        system_prompt={"configured": config.system_prompt, "sent": None if done["sent"] is None else done["sent"]["system"]},
+        tools=[] if done["sent"] is None else done["sent"]["tools"],
         timeout_seconds=config.timeout, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(), **case,
     )
-    (home / "transcript.json").write_text(json.dumps(done["messages"], indent=2) + "\n", encoding="utf-8")
-    write_output(str(home / "result.json"), result)
+    folder.result, folder.transcript = result, Transcript(done["messages"])
+    close_layout(str(home), folder)
     return result
 
 
@@ -360,12 +422,12 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
-    home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
+    home, folder, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
     skill = case.skill.read_text(encoding="utf-8")
-    done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill)))
-    check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
+    done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill)))
+    check = None if done["error"] is not None else plugins.run_check(verifier, folder.workspace.resolve())
     return record(
-        config, home, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
+        config, home, folder, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
         expected_outcome="refuse" if verifier.EXPECTED is None else "answer", expected=verifier.EXPECTED, reference_error=None, prompt=case.prompt,
         skill_name=case.skill.parent.name, skill=skill, use_case=f"use-cases/{case.id}.json", verifier=str(case.verifier),
     )

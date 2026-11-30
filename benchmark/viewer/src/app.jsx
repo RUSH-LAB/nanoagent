@@ -212,7 +212,9 @@ function Run({id, section, skill, onSkill, onClose}) {
       </div>
       <div className="dbody">
         {fold('task', <>
-          <Block title="System prompt" value={d.system_prompt} />
+          <Block title="System prompt · as sent to the model" value={d.system_prompt.sent ?? 'the harness made no model request'} />
+          <Block title={`Tools · ${d.tools.length} as sent to the model`} value={d.tools} />
+          <Block title="System prompt · as configured" value={d.system_prompt.configured} />
           <Block title="User prompt" value={d.prompt} />
           <Skill text={d.skill} isOpen={skill} onOpenChange={onSkill} />
         </>)}
@@ -299,21 +301,52 @@ function parsed(args) {
   }
 }
 
+// The trace: one assistant message per model call, a tool's result after it, and what the harness did besides
+// (injected turns, errors, retries, compactions), each labelled. A subagent's entries (those with a `parent`)
+// sit under the call that started it, collapsed.
 function Trace({messages}) {
   if (!messages.length) return <Text color="secondary">The harness recorded no turns.</Text>;
+  const nested = Map.groupBy(messages.filter((m) => m.parent), (m) => m.parent);
+  return <Entries messages={messages.filter((m) => !m.parent)} nested={nested} />;
+}
+
+function Entries({messages, nested}) {
   return (
     <div className="timeline">
-      {messages.map((m, i) => (m.role === 'assistant' ? (
-        <div key={i} className="ev assistant">
-          {m.reasoning && <Block title="reasoning" value={m.reasoning} />}
-          {m.content && <Block title="text" value={m.content} />}
-          {m.tool_calls?.map((c) => <Block key={c.id} title={`call · ${c.function.name}`} value={parsed(c.function.arguments)} language="json" />)}
-        </div>
-      ) : (
-        <div key={i} className={`ev tool${m.is_error ? ' failed' : ''}`}>
-          <Block title={`result · ${m.name ?? ''}${m.is_error ? ' · failed' : ''}`} value={m.content} />
-        </div>
-      )))}
+      {messages.map((m, i) => {
+        if (m.role === 'assistant') {
+          return (
+            <div key={i} className="ev assistant">
+              {m.reasoning && <Block title="reasoning" value={m.reasoning} />}
+              {m.content && <Block title="text" value={m.content} />}
+              {m.tool_calls.map((c) => (
+                <div key={c.id} className="call">
+                  <Block title={`call · ${c.function.name}`} value={parsed(c.function.arguments)} language="json" />
+                  {nested.has(c.id) && (
+                    <Collapsible trigger={<Text size="sm" color="secondary">subagent · {nested.get(c.id).length} entries</Text>}>
+                      <div className="subagent"><Entries messages={nested.get(c.id)} nested={nested} /></div>
+                    </Collapsible>
+                  )}
+                </div>
+              ))}
+            </div>
+          );
+        }
+        if (m.role === 'tool') {
+          const exit = m.exit_code == null ? '' : ` · exit ${m.exit_code}`;
+          return (
+            <div key={i} className={`ev tool${m.is_error ? ' failed' : ''}`}>
+              <Block title={`result · ${m.name}${exit}${m.is_error ? ' · failed' : ''}`} value={m.content} />
+            </div>
+          );
+        }
+        return (
+          <div key={i} className={`ev note ${m.role}`}>
+            <span className="kind">{m.role}{m.source ? ` · ${m.source}` : ''}</span>
+            <Block value={m.content} />
+          </div>
+        );
+      })}
     </div>
   );
 }
