@@ -446,7 +446,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}: {error}") from error
         left = sorted(
             str(path.relative_to(workspace)) for path in workspace.rglob("*")
-            if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+            if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
             raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
