@@ -49,6 +49,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from decimal import Decimal, InvalidOperation
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -91,6 +92,10 @@ class MakeCasesConfig(Config):
     # general how-to, with the task's {description}, {instructions}, a case's {context} and the answer's {fields}.
     move: list[str] = MISSING
     skill_prompt: str = MISSING
+    # Moved tasks whose use cases' prompts to write again, and the model's request for a case's prompt,
+    # with the task's {skill} name and {description} and the case's {data}.
+    reprompt: list[str] = MISSING
+    case_prompt: str = MISSING
     model: str = MISSING
     input_price: float = MISSING
     output_price: float = MISSING
@@ -606,6 +611,67 @@ def case_data(manifest, task, arguments: dict[str, Any], context: str, timeout: 
     return data
 
 
+NUMBER_WORDS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), range(1, 13)))
+
+
+def general_values(manifest, task) -> set[Any]:
+    """Values any case may name: the enums of the task's schemas and of its data tools' outputs."""
+    general = enums(output_schema(task.input_type)) | enums(output_schema(task.output_type))
+    return general | set().union(*(enums(manifest.tool(tool).output) for tool in data_tools(task)))
+
+
+def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
+    """The case data's values the prompt does not give: a number matched numerically (a quantity may be a
+    word, such as "two"), any other value as a whole phrase, whatever its case."""
+    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", prompt)}
+    numbers |= {Decimal(value) for word, value in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", prompt, re.IGNORECASE)}
+    missing = []
+    for value in sorted(map(str, leaves(data))):
+        try:
+            given = Decimal(value) in numbers
+        except InvalidOperation:
+            given = re.search(rf"(?<!\w){re.escape(value)}(?!\w)", prompt, re.IGNORECASE) is not None
+        if not given:
+            missing.append(value)
+    return missing
+
+
+def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], answer: dict[str, Any], general: set[Any]) -> str:
+    """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
+    case's data in it, no answer value, no JSON, code block, braces or machine path, and the skill and answer.json named."""
+    messages = [{"role": "user", "content": config.case_prompt.format(skill=task.id, description=task.description, data=json.dumps(data, indent=2, ensure_ascii=False))}]
+    for _ in range(config.attempts):
+        reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens)
+        prompt = (reply.choices[0].message.content or "").strip()
+        messages.append({"role": "assistant", "content": prompt})
+        problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
+        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, leaves(answer) - leaves(data) - general)] if leaked]
+        problems += [f"it has {what}" for what, found in (("a code block", "```" in prompt), ("braces", "{" in prompt or "}" in prompt), ("a machine path", "/Users/" in prompt)) if found]
+        problems += [f"it never names {name}" for name in (task.id, "answer.json") if name not in prompt]
+        if not problems:
+            return prompt
+        print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
+        messages.append({"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Write the whole message again."})
+    raise ValueError(f"{task.id}: no prompt of {config.attempts} gave the case's data and nothing else")
+
+
+def reprompt(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
+    """Write each use case's prompt of a moved task again, from its verifier's ARGUMENTS and the data its
+    data tools give; the verifiers and the skill stay."""
+    folder = plugins.TASKS / plugin
+    plugins.isolate()
+    with plugins.prepared_plugin(plugin, config.sync_timeout) as root:
+        manifest = plugins.load_manifest(root)
+        for case in plugins.use_cases(plugin):
+            verifier = plugins.load_verifier(folder / case.verifier)
+            task = manifest.task(verifier.TASK)
+            data = case_data(manifest, task, verifier.ARGUMENTS, "", config.timeout)
+            answer = {key: value for key, value in (verifier.EXPECTED or {}).items() if key in output_schema(task.output_type)["properties"]}
+            prompt = case_prompt(config, client, task, data, answer, general_values(manifest, task))
+            (folder / "use-cases" / f"{case.id}.json").write_text(json.dumps({"prompt": prompt, "verifier": str(case.verifier)}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"{plugin}: wrote use case {case.id}'s prompt", flush=True)
+
+
 def skill_body(config: MakeCasesConfig, client: OpenAI, task, context: str, forbidden: set[Any]) -> str:
     """The skill's general how-to, by the model, kept only when code finds in it no case value, no tool name of the plugin, and every output field named."""
     fields = list(output_schema(task.output_type)["properties"])
@@ -644,9 +710,7 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
     with plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
-        # Values any case may name: the enums of the task's schemas and of its data tools' outputs.
-        general = enums(output_schema(task.input_type)) | enums(output_schema(task.output_type))
-        general |= set().union(*(enums(manifest.tool(tool).output) for tool in data_tools(task)))
+        general = general_values(manifest, task)
         forbidden: set[Any] = set()
         made = []
         for number, case_id in enumerate(cases.ids(), 1):
@@ -654,9 +718,7 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
             expected, _ = asyncio.run(pin(manifest, reference_tool(task), arguments, refusal, config.timeout))
             data = case_data(manifest, task, arguments, cases.context, config.timeout)
             answer = {key: value for key, value in (expected or {}).items() if key in output_schema(task.output_type)["properties"]}
-            prompt = f"Use the {task.id} skill on this case:\n\n```json\n{json.dumps(data, indent=2, ensure_ascii=False)}\n```\n\nWrite answer.json in the current directory."
-            if leaked := leaks(prompt, leaves(answer) - leaves(data) - general):
-                raise ValueError(f"{plugin} case {case_id}: the prompt gives answer values {leaked}")
+            prompt = case_prompt(config, client, task, data, answer, general)
             forbidden |= (leaves(answer) | leaves(data)) - general
             made.append((f"{number:03d}", arguments, expected, prompt))
         skill = plugins.skill_text(task, skill_body(config, client, task, cases.context, forbidden))
@@ -754,6 +816,12 @@ def main(config: MakeCasesConfig) -> int:
         client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], timeout=config.read_timeout, max_retries=2)
         for plugin in config.move:
             move(config, client, plugin)
+    if config.reprompt:
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            raise RuntimeError("OPENROUTER_API_KEY is not set: run through run.sh, which loads .env")
+        client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], timeout=config.read_timeout, max_retries=2)
+        for plugin in config.reprompt:
+            reprompt(config, client, plugin)
     needs_tools = [plugin for plugin, needs in verdicts.items() if needs not in (None, UNCHECKABLE)]
     print(f"checked {len(unchecked)} existing cases files · {len(needs_tools)} need the plugin's tools: {needs_tools}")
     return 0

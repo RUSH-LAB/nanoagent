@@ -846,7 +846,7 @@ def judge(manifest: PluginManifest, task: TaskDefinition, arguments: dict[str, A
 SKILL = """\
 ---
 name: {name}
-description: {description}. Use it when asked to {use}.
+description: {description}
 ---
 
 # {title}
@@ -911,14 +911,24 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
     return lines
 
 
+def skill_description(task: TaskDefinition) -> str:
+    """The skill's description: one line of what it does and when to use it, at most 200 characters,
+    with no run of four words said twice."""
+    what = task.description.rstrip(".")
+    text = f"How to {what[:1].lower() + what[1:]}. Use it when you are asked to do this."
+    words = re.findall(r"[\w']+", text.lower())
+    runs = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
+    if len(text) > 200 or len(runs) != len(set(runs)):
+        raise ValueError(f"{task.id}: the skill's description must be one line of at most 200 characters that does not repeat itself: {text!r}")
+    return text
+
+
 def skill_text(task: TaskDefinition, body: str) -> str:
     """The task's SKILL.md: ``body`` (what to do, in plain English), then the answer's shape and how to decline."""
-    description = task.description.rstrip(".")
     schema = output_schema(task.output_type)
     return SKILL.format(
         name=task.id,
-        description=description,
-        use=description[:1].lower() + description[1:],
+        description=skill_description(task),
         title=task.id.replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),

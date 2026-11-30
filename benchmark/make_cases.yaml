@@ -21,6 +21,23 @@ file_chars: 20000
 source_chars: 120000
 # Tasks with kept cases to move to the skill layout: plugin/, skill/, use-cases/, verifiers/ (see plugins.py).
 move: []
+# Moved tasks whose use cases' prompts to write again (the verifiers and skill stay).
+reprompt: []
+# The model's request for a case's prompt: what a user would type, which code checks gives every value of
+# the case's data and no answer value.
+case_prompt: |-
+  Write the message a real person would type to a coding agent to get this done, in plain English, as they would say it: no JSON, no code block, no braces, no lists of fields.
+
+  The task: {description}
+  The agent has a skill named {skill} that says how to do it and how to write the answer.
+
+  The message must give every value of the case's data below, worked into natural sentences: every name, item (named exactly as written), price, quantity (a number or a word such as "one" or "two"), kind, rate, coupon (with its kind) and anything else, including any file name. Never label values with the data's field names ("price 16.00, quantity 1, kind food"); say them the way a person talks. Say nothing of the answer: no totals or amounts anyone owes. Ask the agent to use the {skill} skill and to put the result in answer.json. Reply with the message only.
+
+  The style, for some other dinner: "Can you split our lunch bill? It's on lunch-7.json. There were three of us, Ana, Ben and Cy. Ana had one Salad, food, for 9.50, and Ben and Cy shared two Lemonades at 3.00 each, food too. Food tax is 8%, alcohol tax 12%, and we tip 18%. We have a percent coupon, 10 off the Salad. Nobody's treated. Use the split-bill skill and put the result in answer.json."
+
+  The case's data:
+  {data}
+
 # The model's request for a moved task's SKILL.md body: a general how-to, which code checks holds no case value.
 skill_prompt: |-
   Write the body of a SKILL.md: the general instructions a coding agent follows to do this task for any case it is given, in plain English Markdown (short headings and lists are fine).

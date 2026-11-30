@@ -1,6 +1,6 @@
 ---
 name: split-bill
-description: Split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest. Use it when asked to split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest.
+description: How to split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest. Use it when you are asked to do this.
 ---
 
 # Split bill
