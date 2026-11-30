@@ -1,0 +1,39 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: duplicate-question-triage
+name: Duplicate Question Triage
+version: 0.2.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_answers:
+    description: Read a batch's answer key from the bundled Stack Exchange snapshot, pinned by its SHA-256; the task's answer key, never shown to the model
+  read_batch:
+    description: Show a batch's 6 new forum questions, each with the title and start of its body and five existing questions it may duplicate, with how many words they share
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  triage-batch:
+    description: Decide which existing question, if any, each new forum question duplicates
+    runner: decide
+    tools: [read_batch]
+    reference: pin_answers
+    instructions: |-
+      1. Read the batch with read_batch.
+      2. For each new question q1 to q6, compare it with its five candidates c1 to c5. A candidate is its duplicate when the candidate's answers would answer the new question: the same question, perhaps worded differently, with other data or notation, or asked more generally so that it covers the new one.
+      3. A candidate that only shares the topic, asks something else about it, or is a follow-up is not a duplicate.
+      4. At most one candidate is a duplicate. Answer none when no candidate is.
+      5. word_overlap_hint is only a hint: duplicates often share few words and different questions many. Decide from what each question asks.
+      6. Submit the batch and one choice for each of q1 to q6: c1 to c5, or none. The choices are asked two at a time (q1 and q2, then q3 and q4, then q5 and q6): weigh only the two you are asked.
+      7. Each answer, your thinking included, must fit in 2,048 tokens, and an answer cut off scores 0 for the whole batch: think at most a few lines per new question, and when you cannot tell, take the candidate you judge more likely, or none. The answer itself is only the JSON asked for.

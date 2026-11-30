@@ -1,0 +1,47 @@
+{
+ "scenario": "honolulu-presentation",
+ "note": "Honolulu is international; every itinerary from a listed airport is two legs each under 480 minutes (longest 470), so economy only. The 590-minute Delta nonstop would earn premium economy but leaves ATL. Cheapest listed economy: UA 523 + UA 1159 at $874.20.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I846",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 87420,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "combines the two legs' in-air time to justify business",
+   "change": {
+    "cabin": "business",
+    "reimbursable_amount_cents": 279300
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the ATL nonstop in premium economy",
+   "change": {
+    "itinerary_id": "I113",
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 139900
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books the Denver connection, which lands closer to the session but costs more",
+   "change": {
+    "itinerary_id": "I209",
+    "reimbursable_amount_cents": 88300
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books an itinerary of another trip",
+   "change": {
+    "itinerary_id": "I915",
+    "reimbursable_amount_cents": 142050
+   },
+   "reason": "itinerary-serves-request"
+  }
+ ]
+}

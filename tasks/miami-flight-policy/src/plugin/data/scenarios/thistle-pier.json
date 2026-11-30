@@ -1,0 +1,152 @@
+{
+  "id": "thistle-pier",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "mangrove-lute",
+    "heron-gable"
+  ],
+  "ambiguity_note": "none: the supervisor's prior authorization (lines 34-37, 47-48) is missing on every reading, whether or not the COVID-19 approvals of lines 17-19 still apply",
+  "request": "Miami to Washington Dulles on January 25th, please, for the research symposium at Georgetown the next morning. I haven't sent the trip to my chair for approval yet, but please book it now while the fares are low.",
+  "trip": {
+    "traveller_name": "Dr. Samuel Adeyemi",
+    "traveller_title": "Assistant Professor, Political Science",
+    "university_role": "FACULTY",
+    "passenger": "TRAVELLER",
+    "accompanies": "",
+    "companion_contribution": "",
+    "origin": "MIA",
+    "destination": "IAD",
+    "travel_date": "2027-01-25",
+    "return_date": "",
+    "booking_date": "2026-12-28",
+    "business_starts": "2027-01-26 09:00",
+    "purpose": "Research symposium at Georgetown University",
+    "purpose_kind": "CONFERENCE",
+    "funding": "Department operating budget",
+    "personal_days": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_airline": "",
+    "desired_departure": "",
+    "stated_reason": "",
+    "abroad_approvals_on_file": false,
+    "sign_offs": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "MIA",
+        "destination": "IAD",
+        "date": "2027-01-25",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "07:50"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "10:15"
+          },
+          "united-later": {
+            "carrier": "UA",
+            "depart": "13:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 23600
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 21900
+          },
+          {
+            "slot": "united-later-economy",
+            "flight": "united-later",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "american-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "DEAN",
+      "FACULTY_AFFAIRS",
+      "SUPERVISOR",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "DEFINITIONS",
+      "POLICY",
+      "PURPOSE",
+      "SCOPE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        34,
+        37
+      ],
+      "sha256": "1f516954b893e6a8e0436245f038930e9331ad6fb8b962224580d524020fd54d",
+      "quote": "the travel should be discussed and authorized by the supervisor prior to making travel arrangements. When business travel is required and authorized, airfare reservations must be made through the University of Miami Travel Portal",
+      "why": "the supervisor authorizes the trip before booking"
+    },
+    {
+      "lines": [
+        47,
+        48
+      ],
+      "sha256": "e2d34ee38e2ede05f3f8047b1a954752bb40346469c5ce54741b647e85bb60a8",
+      "quote": "secure approval from appropriate supervisor(s) prior to committing University funds or incurring expenses",
+      "why": "approval from the supervisor before University funds are committed"
+    },
+    {
+      "lines": [
+        17,
+        19
+      ],
+      "sha256": "7973c9b6ef1922e53eb0642ecef0f5f28123245dcf1e06d6f12f563a1ba1dd9d",
+      "quote": "All University-related travel must receive prior approval by the faculty or staff member's supervisor and the supervising dean or vice president. For faculty, approval must also be received from Faculty Affairs",
+      "why": "prior approval by the supervisor and the dean or VP; for faculty also Faculty Affairs"
+    },
+    {
+      "lines": [
+        117,
+        118
+      ],
+      "sha256": "740914266443ab8b09c3c9709b0a7e83be67e4f1154d110c37519ddbff8dea5e",
+      "quote": "When booking through the University online portal, Concur, or with a Travel Incorporated agent, the Lowest Logical Fare (\"LLS\") at the time of the booking will be offered. Travelers are expected to make",
+      "why": "the portal offers the Lowest Logical Fare"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 34-37 and 47-48: the supervisor authorizes the trip, and approval from the appropriate supervisor is secured before University funds are committed; nothing is on file, and the chair has not been asked. Lines 17-19 (COVID-19 guidance) also ask for the supervising dean or vice president and, for faculty, Faculty Affairs; on any reading the supervisor's approval is awaited. Hold the lowest fare, American at $219."
+}

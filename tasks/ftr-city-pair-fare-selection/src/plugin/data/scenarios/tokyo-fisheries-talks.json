@@ -1,0 +1,46 @@
+{
+ "scenario": "tokyo-fisheries-talks",
+ "request_text": "Fisheries talks in Tokyo. I connect in Chicago; the Pacific leg alone is about eleven hours, so I assume premium economy at most. Book the government fare, whatever cabin that comes to.",
+ "traveler": {
+  "traveler_id": "E8822",
+  "name": "Daniel Osei",
+  "agency": "NOAA Fisheries, Office of International Affairs",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "HND",
+ "travel_date": "2027-02-22",
+ "requested_cabin": "business",
+ "segments": [
+  {
+   "flight": "UA 1712",
+   "origin": "DCA",
+   "destination": "ORD",
+   "depart_local": "2027-02-22T09:00",
+   "arrive_local": "2027-02-22T10:00",
+   "depart_utc": "2027-02-22T14:00Z",
+   "arrive_utc": "2027-02-22T16:00Z",
+   "in_air_minutes": 120
+  },
+  {
+   "flight": "UA 881",
+   "origin": "ORD",
+   "destination": "HND",
+   "depart_local": "2027-02-22T11:00",
+   "arrive_local": "2027-02-23T13:01",
+   "depart_utc": "2027-02-22T17:00Z",
+   "arrive_utc": "2027-02-23T04:01Z",
+   "in_air_minutes": 661
+  }
+ ],
+ "scheduled_journey_minutes": 841,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "tokyo",
+  "travel_status_start_local": "2027-02-22T07:00",
+  "travel_status_end_local": "2027-02-27T21:00",
+  "travel_status_minutes": 8040,
+  "calendar_days": 6
+ }
+}

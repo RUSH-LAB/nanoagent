@@ -1,0 +1,13 @@
+{
+  "meals": [
+    {"recipe": "custard", "servings": "2"},
+    {"recipe": "pancakes", "servings": "2"},
+    {"recipe": "lentil stew", "servings": "1"}
+  ],
+  "pantry": [
+    {"ingredient": " Milk ", "amount": "1", "unit": "cup"},
+    {"ingredient": "butter", "amount": "1", "unit": "count"},
+    {"ingredient": "lentil", "amount": "0.25", "unit": "kg"},
+    {"ingredient": "carrots", "amount": "5", "unit": "count"}
+  ]
+}

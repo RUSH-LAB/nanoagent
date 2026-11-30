@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "series": "jobs",
+      "period": "2026-08",
+      "observation_id": "R9",
+      "value": 97
+    },
+    {
+      "series": "jobs",
+      "period": "2026-09",
+      "observation_id": "R6",
+      "value": 0
+    },
+    {
+      "series": "permits",
+      "period": "2026-08",
+      "observation_id": "R1",
+      "value": 10
+    },
+    {
+      "series": "permits",
+      "period": "2026-09",
+      "observation_id": "R3",
+      "value": 7
+    }
+  ]
+}

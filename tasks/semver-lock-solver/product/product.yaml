@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Pick package versions that actually work together"
+summary: "Give it a case number and an agent reads a small package registry, then saves the one lockfile that meets every version constraint and ranks highest. A brute-force check of every combination decides whether it got there."
+highlights:
+  - "Every case has exactly one right lock, proven by trying every combination"
+  - "Simply taking the newest of everything never works"
+  - "Judged on the saved lockfile, not on what the agent says it did"
+steps:
+  - "Ask for a case by number, such as case 7"
+  - "The agent reads the registry and works out the lock"
+  - "It saves the lockfile, and the verdict shows whether it is the right one"

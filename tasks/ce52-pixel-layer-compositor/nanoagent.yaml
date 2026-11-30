@@ -1,0 +1,36 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: ce52-pixel-layer-compositor
+name: Pixel Layer Compositor
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_canvas:
+    description: Privately pin the original canvas dimensions and rectangle layers before the agent starts
+  read_layers:
+    description: Read the canvas size and clipped rectangles in paint order; does not compute the final color grid
+  save_canvas:
+    description: Save the agent's proposed color grid unchanged; does not compose or correct the answer
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  compose-canvas:
+    description: Choose each pixel's final opaque color after painting ordered clipped rectangle layers
+    runner: agent
+    tools: [read_layers, save_canvas]
+    reference: pin_canvas
+    instructions: |-
+      Call read_layers once with the exact task input. It returns run, task, width, height and layers already clipped and put in the requested paint order. Do not reverse them again.
+      Select a Color for each pixel. Coordinates are (x, y), x increases right, y increases down, and (0, 0) is top left. A layer covers x0 <= x < x1 and y0 <= y < y1. Empty rectangles cover nothing. The last covering layer in the returned list wins; a pixel covered by no layer has task.background. All colors are opaque, including .; there is no transparency or blending.
+      Build grid as exactly height rows, each exactly width color strings, row 0 first. Every entry must be one of ., R, G, B, Y. Work briefly row by row; do not return an image, color counts or strings containing a whole row.
+      Call save_canvas with run and task unchanged and your chosen grid. The tool saves your proposal exactly. Then call submit with the complete save_canvas output unchanged. Use only read_layers and save_canvas before submit. The hidden reference tool is not available to you.

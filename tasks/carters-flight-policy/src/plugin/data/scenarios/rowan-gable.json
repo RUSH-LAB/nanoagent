@@ -1,0 +1,146 @@
+{
+  "id": "rowan-gable",
+  "category": "hidden_clause",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "sorrel-mint",
+  "twin_fact": "the SVP of Human Resources and Talent Development's approval is on file or missing",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Las Vegas on January 25th for the Licensing Expo industry conference; my registration is paid. The SVP of Human Resources and Talent Development approved my attending. Cheapest economy, please.",
+  "trip": {
+    "traveller_name": "Nina Patel",
+    "traveller_title": "Licensing Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Licensing",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LAS",
+    "travel_date": "2027-01-25",
+    "return_date": "",
+    "booking_date": "2027-01-08",
+    "purpose": "Licensing Expo, an industry trade conference with a paid registration fee",
+    "purpose_kind": "INDUSTRY_CONFERENCE",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [
+      {
+        "role": "SVP_HUMAN_RESOURCES",
+        "name": "Gloria Vance",
+        "subject": "CONFERENCE_OR_TRAINING"
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LAS",
+        "date": "2027-01-25",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:10"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "11:25"
+          },
+          "delta-late": {
+            "carrier": "DL",
+            "depart": "15:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 31200
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 28700
+          },
+          {
+            "slot": "delta-late-economy",
+            "flight": "delta-late",
+            "cabin": "ECONOMY",
+            "fare_cents": 33900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "southwest-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "CONFERENCE_TRAVEL_APPROVED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE",
+      "SVP_HUMAN_RESOURCES"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES",
+      "OFFSITE_MEETINGS",
+      "OTHER_EXPENSES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        570,
+        571
+      ],
+      "sha256": "fc29f7c84a6edc91756a9ff452bd6588bfa2ab7824d41c1e465a0bd5cf02e199",
+      "quote": "F. External training events and industry conferences requiring a registration/tuition fee or travel must be approved by SVP of Human Resources and Talent Development.",
+      "why": "industry conferences requiring a fee or travel need the SVP of Human Resources and Talent Development's approval"
+    },
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        385,
+        387
+      ],
+      "quote": "you may stay at the conference hotel if the cost is no more than $75/night higher than the preferred hotel",
+      "why": "a lodging margin for conferences, not for the flight"
+    }
+  ],
+  "design_notes": "Lines 570-571 (Other Expenses, far from the air section): industry conferences requiring a registration fee or travel must be approved by the SVP of Human Resources and Talent Development, and that approval is on file. The lowest logical airfare (lines 118-120): Southwest."
+}

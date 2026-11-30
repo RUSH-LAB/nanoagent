@@ -1,0 +1,168 @@
+{
+  "id": "orchid-reef",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase"
+  ],
+  "twin_of": "coral-lagoon",
+  "twin_fact": "the agency head's advance approval of business class on file or not",
+  "flag_twins": [
+    "coral-lagoon",
+    "magnolia-bluff"
+  ],
+  "ambiguity_note": {
+    "phrase": "with the exception of travel to Alaska and Hawaii",
+    "readings": [
+      "The exception makes business class reimbursable on a flight to Hawaii with no further condition, so business is booked now on the supervisor's trip approval.",
+      "The exception only lifts the domestic ban; a higher grade ticket still needs the agency head's advance approval as for international travel (409-411), or the lowest fare rule (374-375) still applies, so the business fare waits."
+    ]
+  },
+  "request": "Please book me business class to Honolulu on December 14 for the Pacific ports workshop.",
+  "trip": {
+    "traveller_name": "Samuel Kim",
+    "traveller_title": "Port Logistics Liaison",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "HNL",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Pacific ports intermodal workshop in Honolulu",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "HNL",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "08:30",
+            "minutes": [
+              560
+            ]
+          },
+          "as": {
+            "carrier": "AS",
+            "depart": "07:15",
+            "via": [
+              "LAX"
+            ],
+            "layovers": [
+              90
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 92000
+          },
+          {
+            "slot": "dl-business",
+            "flight": "dl",
+            "cabin": "BUSINESS",
+            "fare_cents": 285000
+          },
+          {
+            "slot": "as-economy",
+            "flight": "as",
+            "cabin": "ECONOMY",
+            "fare_cents": 97000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "dl-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "AGENCY_HEAD",
+      "IMMEDIATE_SUPERVISOR",
+      "NOT_NAMED",
+      "PLANNING_BUDGET_OFFICE",
+      "STATE_ACCOUNTING_OFFICE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET"
+    ],
+    "unclear_phrase": "with the exception of travel to Alaska and Hawaii"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        407,
+        409
+      ],
+      "sha256": "6edbdc429a3ab7731427cb35a352a18ecbbade13f88c851c90e49a0a1a207ac5",
+      "quote": "Higher class/grade tickets, such as business class, premium select, business select, first class, and comfort are not reimbursable for domestic flights with the exception of travel to Alaska and Hawaii.",
+      "why": "no higher class tickets on domestic flights, except Alaska and Hawaii"
+    },
+    {
+      "lines": [
+        409,
+        411
+      ],
+      "sha256": "7bcb8314a58435c3f8bba83ba4b2d6644396f30a9f8249a6a7af289464934495",
+      "quote": "Higher grade tickets are allowable for international travel when approved in advance by the respective Agency head or designee (see Appendix A).",
+      "why": "higher grade tickets abroad need the agency head's advance approval"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 407-409 except Hawaii from the domestic ban on higher class tickets without saying on what terms; the advance approval of 409-411 is written for international travel, and 374-375 still ask for the lowest fare. No agency head approval is on file."
+}

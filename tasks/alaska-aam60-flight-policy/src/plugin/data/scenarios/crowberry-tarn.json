@@ -1,0 +1,174 @@
+{
+  "id": "crowberry-tarn",
+  "category": "flag",
+  "overlays": [
+    "date_arithmetic",
+    "month_end",
+    "unclear_phrase"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "caribou-fell",
+    "vole-ridge"
+  ],
+  "ambiguity_note": {
+    "phrase": "no more than one per month",
+    "readings": [
+      "A calendar month: the November trip does not count against December, so the trip home is booked.",
+      "Any month-long period: a trip home left a week ago, so the state buys no second one."
+    ]
+  },
+  "request": "I'm on the Seattle assignment from November 16 to December 18. I flew home the weekend of November 27, and my director has signed off on another trip home for the weekend of December 4; please book it, out Friday the 4th and back Sunday the 6th.",
+  "trip": {
+    "traveller_name": "Ivan Mayac",
+    "traveller_title": "Bridge Inspection Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Transportation and Public Facilities",
+    "duty_station": "Anchorage, AK",
+    "origin": "SEA",
+    "destination": "ANC",
+    "travel_date": "2026-12-04",
+    "return_date": "2026-12-06",
+    "booking_date": "2026-12-01",
+    "purpose": "Trip home to Anchorage on days off during a bridge inspection assignment in Seattle, November 16 through December 18",
+    "purpose_kind": "TRIP_HOME_DAYS_OFF",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 33,
+    "trips_home_taken": [
+      "2026-11-27"
+    ],
+    "costs_avoided_cents": 52000,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-10"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-10"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-10"
+      },
+      {
+        "approver_name": "Lewis Okpik",
+        "approver_title": "Division Director, the traveller's division",
+        "relation": "DIVISION_DIRECTOR",
+        "subject": "TRIP_HOME",
+        "wording": "Authorized: a trip home on the weekend of December 4-6.",
+        "given_on": "2026-11-30"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "home",
+        "origin": "SEA",
+        "destination": "ANC",
+        "date": "2026-12-04",
+        "return_date": "2026-12-06",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "18:30",
+            "return": {
+              "depart": "17:00"
+            }
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "19:10",
+            "return": {
+              "depart": "18:30"
+            }
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-round",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 41000
+          },
+          {
+            "slot": "delta-round",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 43500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "alaska-round"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "COMMISSIONER_OR_DESIGNEE",
+      "DEPARTMENT_OF_ADMINISTRATION",
+      "DIVISION_DIRECTOR",
+      "NOT_NAMED"
+    ],
+    "clauses": [
+      "GENERAL_APPROVAL_POLICIES",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": "no more than one per month"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        316,
+        321
+      ],
+      "sha256": "3d105311274cdc1ba67dfa60f37180d7568e7845703c49fdc72f4454c42baa32",
+      "quote": "• When the required travel period exceeds 15 consecutive days, division directors may authorize employees to return home on days off at state expense. Such trips shall not curtail productive work time and shall be limited to no more than one per month. Authorized costs for such trips are limited to the amount of avoided Per Diem and rental car expense.",
+      "why": "trips home on days off when the travel period exceeds 15 days, one per month, capped at the avoided costs"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The last trip home left on November 27 and this one on December 4: a different calendar month, but only a week apart. Lines 318-319 say 'no more than one per month' without saying which month: hold the lowest round trip."
+}

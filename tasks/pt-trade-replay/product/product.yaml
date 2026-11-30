@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Replay a trade log and get the book right"
+summary: "Pick a fixed trade log and the agent replays it in date order: it rejects trades that overspend or oversell, then reports final positions, cash, FIFO realized profit, fees, turnover, concentration and cash exposure. A program replays the same log and compares every number."
+highlights:
+  - "Out-of-order logs, trades that cannot be executed and partial FIFO lots"
+  - "Edge cases built in: every trade rejected, same-day trades, malformed rows, duplicate trade ids"
+  - "Each field is checked on its own, so a LIFO or fee mistake is pinpointed"
+steps:
+  - "Choose a case: main, all-rejected, same-day, bad-rows or duplicate-ids"
+  - "The agent reads the trades, the starting cash and the final prices"
+  - "It reports the book and the verdict names every wrong field"

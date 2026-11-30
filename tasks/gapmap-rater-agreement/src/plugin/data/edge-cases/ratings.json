@@ -1,0 +1,16 @@
+{
+  "labels": ["novel", "partly_novel", "not_novel"],
+  "raters": ["R1", "R2", "R3", "R4"],
+  "gaps": [
+    {"gap_id": "G01", "pair": ["prompt tuning", "legal contracts"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "novel"}},
+    {"gap_id": "G02", "pair": ["graph transformer", "citation recommendation"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "not_novel"}},
+    {"gap_id": "G03", "pair": ["contrastive learning", "historical newspapers"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "novel"}},
+    {"gap_id": "G04", "pair": ["mixture of experts", "dialogue state tracking"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "not_novel"}},
+    {"gap_id": "G05", "pair": ["word embeddings", "sentiment analysis"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R4": "not_novel"}},
+    {"gap_id": "G06", "pair": ["active learning", "machine translation"], "ratings": {"R1": "novel", "R3": "partly_novel", "R4": "not_novel"}},
+    {"gap_id": "G07", "pair": ["topic modeling", "social media"], "ratings": {"R3": "novel", "R4": "not_novel"}},
+    {"gap_id": "G08", "pair": ["neural retrieval", "patent search"], "ratings": {"R1": "novel", "R3": "novel"}},
+    {"gap_id": "G09", "pair": ["seq2seq", "text summarization"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R4": "novel"}},
+    {"gap_id": "G10", "pair": ["bert", "named entity recognition"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R4": "not_novel"}}
+  ]
+}

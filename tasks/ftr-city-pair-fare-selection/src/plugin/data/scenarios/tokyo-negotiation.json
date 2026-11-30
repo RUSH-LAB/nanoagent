@@ -1,0 +1,46 @@
+{
+ "scenario": "tokyo-negotiation",
+ "request_text": "Trade negotiation round in Tokyo. I'd love business class if it's allowed, but neither of my two flights is anywhere near 14 hours (the long one is under 13), so I assume premium economy at best.",
+ "traveler": {
+  "traveler_id": "E8815",
+  "name": "Grace Nakamura",
+  "agency": "Office of the U.S. Trade Representative",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "HND",
+ "travel_date": "2027-02-08",
+ "requested_cabin": "business",
+ "segments": [
+  {
+   "flight": "UA 1712",
+   "origin": "DCA",
+   "destination": "ORD",
+   "depart_local": "2027-02-08T09:00",
+   "arrive_local": "2027-02-08T10:00",
+   "depart_utc": "2027-02-08T14:00Z",
+   "arrive_utc": "2027-02-08T16:00Z",
+   "in_air_minutes": 120
+  },
+  {
+   "flight": "UA 881",
+   "origin": "ORD",
+   "destination": "HND",
+   "depart_local": "2027-02-08T11:00",
+   "arrive_local": "2027-02-09T14:50",
+   "depart_utc": "2027-02-08T17:00Z",
+   "arrive_utc": "2027-02-09T05:50Z",
+   "in_air_minutes": 770
+  }
+ ],
+ "scheduled_journey_minutes": 950,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "tokyo",
+  "travel_status_start_local": "2027-02-08T07:00",
+  "travel_status_end_local": "2027-02-14T21:00",
+  "travel_status_minutes": 9480,
+  "calendar_days": 7
+ }
+}

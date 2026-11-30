@@ -1,0 +1,54 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: dependency-order-analyzer
+name: Dependency Order and Cycle Analyzer
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: []
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  inspect_component:
+    description: List a declared component's immediate prerequisites and dependents in the supplied graph
+  analyze_dependencies:
+    description: Calculate an installation order or a directed cycle for offline regression runs
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  plan-installation:
+    description: Produce a valid installation order for every component, or identify a dependency cycle preventing installation
+    runner: agent
+    tools: [inspect_component]
+    reference: null
+    instructions: |-
+      Treat each dependency as a directed edge prerequisite -> dependent: the
+      prerequisite must precede the dependent in an installation order. All IDs
+      are case-sensitive and must be copied exactly, without normalization.
+      If installation is possible, submit kind=order, order containing every
+      declared component exactly once with every prerequisite before its
+      dependent, and cycle=[]. Any valid order is accepted, including [] for
+      an empty graph. The supplied component and edge list order is irrelevant.
+      If installation is impossible, submit kind=cycle, order=[], and cycle
+      containing a simple directed cycle closed by repeating its first ID last.
+      Every consecutive pair, including the closing edge, must be an actual
+      prerequisite -> dependent edge. Internal IDs must be distinct. A self-loop
+      is [A,A] when A -> A exists. Any one actual cycle is sufficient, including
+      in a disconnected graph; blocked downstream components alone are not a cycle.
+      inspect_component optionally checks immediate neighbors in a graph you
+      supply. Use the original graph unchanged. You must construct the order or
+      cycle yourself; the full analyzer tool is unavailable to this agent task.
+      Duplicate or blank component IDs, surrounding whitespace, unknown edge
+      endpoints and duplicate edges are invalid input, not dependency cycles.
+  analyze-dependencies:
+    description: Deterministically calculate an installation order or cycle from a fixed directed graph
+    runner: tool
+    tools: [analyze_dependencies]
+    reference: null
+    instructions: Follow the graph and certificate rules in README.md; fail explicitly on invalid input.

@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: ledger-reconcile
+name: Ledger Reconcile
+version: 0.2.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  get_statement:
+    description: Show a case's bank statement for its month, each line with its id, posting date, the bank's descriptor and amount, and for a card processor's payout the processor; with each processor's fee rule
+  get_books:
+    description: Show the case's book entries for the same month, each with its id, booking date, memo, vendor or customer, and amount
+  save_reconciliation:
+    description: Check a reconciliation against the rules (every id used once, one or two entries per match and at most one split, the bank date 0 to 3 days after each entry, the amount equal to the entries' total less any processor fee) and refuse it listing every problem, or save it as this run's receipt and return its summary
+  pin_reconciliation:
+    description: Generate a case's true matching from its case number with the pinned generator, with each item's counterparty; the task's answer key, never shown to the model
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  reconcile-month:
+    description: Reconcile a small business's bank statement for one month against its books, deciding which bank line pays which book entries
+    runner: agent
+    tools: [get_statement, get_books, save_reconciliation]
+    reference: pin_reconciliation
+    instructions: |-
+      1. Call get_statement and get_books with the task's case, both in one step.
+      2. Match by counterparty: for each bank line, find the book entries it pays, the same vendor or customer. Read the descriptor's merchant name, abbreviation or processor (AMZN MKTP US* is Amazon's store, SQ * a shop paid through Square) against each entry's vendor and memo. Several entries share an amount and a date, so never match on amount and date alone. One short line per bank line, no prose.
+      3. A payout (its processor is set) pays the card payments the books record as "paid by card, <that processor>". A MOBILE DEPOSIT pays a customer's check the books record as deposited. CHECK <number> pays the entry with that check number.
+      4. Rules: a bank line's date is 0 to 3 days after each entry it pays. Its amount is its entries' total; for a payout, the total of each entry less the processor's fee in fee_rules (its percent of the payment rounded half up to the cent, plus its fixed part). Each case has exactly one split, one bank line paying two entries (a customer paying two invoices, one store receipt booked in two lines, or one payout of two card payments); every other match pays one entry.
+      5. Leave unmatched what has no counterpart: bank lines the books lack (bank fees, interest, an autopay nobody booked) in unmatched_bank, and entries the bank lacks (a check not yet cleared, a deposit or charge after the statement) in unmatched_books.
+      6. Call save_reconciliation once with case, matches ({bank, entries}), unmatched_bank and unmatched_books, using every id exactly once. If it refuses, fix exactly the problems it lists and call it again.
+      7. Call submit with the output of your last successful save_reconciliation call in this task, exactly as returned.
+      8. Each of your replies, your thinking included, must fit in 2,048 tokens, and a reply cut off ends the task with 0: think at most a line per bank line, and make the call.

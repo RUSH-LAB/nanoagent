@@ -1,0 +1,136 @@
+{
+  "id": "linden-wharf",
+  "category": "boundary_twin",
+  "overlays": [
+    "date_arithmetic",
+    "month_end"
+  ],
+  "twin_of": "sorrel-dune",
+  "twin_fact": "the review opens at 09:00 on the morning the red-eye lands (Feb 1) or the next morning (Feb 2)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm taking the red-eye to Boston on Sunday night, January 31, for the review that opens Tuesday morning at 9. Please book business so I can sleep on the plane.",
+  "trip": {
+    "traveller_name": "Dr. Hana Sato",
+    "traveller_title": "Professor of Economics",
+    "traveller_kind": "EMPLOYEE",
+    "campus": "UC Berkeley",
+    "accompanying": "",
+    "companions": [],
+    "origin": "SFO",
+    "destination": "BOS",
+    "depart_date": "2027-01-31",
+    "return_date": "",
+    "booking_date": "2027-01-11",
+    "purpose": "external review of a partner research center",
+    "fund_source": "campus general funds",
+    "sponsor_travel_terms": "",
+    "union_contract_terms": "",
+    "open_skies_covers_route": false,
+    "authorizations": [],
+    "meeting_starts_local": "2027-02-02 09:00",
+    "meeting_timing_documented": true,
+    "medical_note_on_file": "",
+    "unused_tickets": [],
+    "campus_local_policy": "",
+    "interview_round": 0,
+    "interview_is_final": false,
+    "tickets_bought_this_round": 0,
+    "other_notes": [
+      "Campus file: review agenda (opens 2027-02-02 09:00) and the host's note that no other date or time is available."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "SFO",
+        "destination": "BOS",
+        "date": "2027-01-31",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ua": {
+            "carrier": "UA",
+            "depart": "22:30",
+            "minutes": [
+              335
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 46200
+          },
+          {
+            "slot": "ua-business",
+            "flight": "ua",
+            "cabin": "BUSINESS",
+            "fare_cents": 138000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "ua-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "NO_LISTED_CIRCUMSTANCE",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "COMMERCIAL_AIRLINES",
+      "TRANSPORTATION_EXPENSES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        567,
+        569
+      ],
+      "sha256": "68e704eec4fb65e5c82ba2a6a0f0231da5518bf20d7baf575569a2fbf34c35df",
+      "quote": "Coach class or any discounted class shall be used in the interest of cost-efficiency. This policy applies to all travel (domestic or foreign, or any combination thereof) regardless of the purpose or fund source.",
+      "why": "coach is the rule for every trip, however long"
+    },
+    {
+      "lines": [
+        570,
+        572
+      ],
+      "sha256": "6f3bd3d0cde5947fdb4e1f893fe49f42e31c00084ce6d81c1f9da619117764b4",
+      "quote": "Use of business or first-class may be authorized under the circumstances listed below.",
+      "why": "business only under a listed circumstance"
+    },
+    {
+      "lines": [
+        578,
+        579
+      ],
+      "sha256": "3eb346fca71453e129bdc49c1524df801ffae492c90404fc0f644f3f116ebc90",
+      "quote": "An itinerary involves overnight travel without an opportunity for normal rest before the commencement of working hours.",
+      "why": "third listed circumstance"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The same red-eye lands February 1 at 07:05, a full day and night before the review on February 2: there is an opportunity for normal rest, so no listed circumstance; coach.",
+  "answer_key_inputs": {
+    "wish": "business",
+    "federal": false
+  }
+}

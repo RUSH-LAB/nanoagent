@@ -1,0 +1,164 @@
+{
+  "id": "marigold-sill",
+  "category": "multi_rule",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "nettle-bay",
+  "twin_fact": "the T&E Manager's approval is on file or missing",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to LaGuardia on December 15th for the account review at our New York office. The buyer may move the meeting at short notice, so I need a refundable ticket. My supervisor Dana Price and Catherine Newbill in T&E both approved a refundable fare last week.",
+  "trip": {
+    "traveller_name": "Leah Brooks",
+    "traveller_title": "Senior Account Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Wholesale",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LGA",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-27",
+    "purpose": "Account review at the New York office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": true,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [
+      {
+        "role": "SUPERVISOR",
+        "name": "Dana Price",
+        "subject": "REFUNDABLE_FARE"
+      },
+      {
+        "role": "TE_MANAGER",
+        "name": "Catherine Newbill",
+        "subject": "REFUNDABLE_FARE"
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LGA",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "early": {
+            "carrier": "DL",
+            "depart": "06:30"
+          },
+          "mid": {
+            "carrier": "DL",
+            "depart": "09:00"
+          },
+          "noon": {
+            "carrier": "AA",
+            "depart": "11:15"
+          },
+          "afternoon": {
+            "carrier": "AA",
+            "depart": "13:00"
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "17:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "mid-economy",
+            "flight": "mid",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "noon-economy",
+            "flight": "noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "afternoon-flex",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 34500,
+            "refundable": true
+          },
+          {
+            "slot": "late-flex",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 31800,
+            "refundable": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "late-flex"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "REFUNDABLE_FARE_APPROVED"
+    ],
+    "approvers": [
+      "NONE",
+      "SUPERVISOR",
+      "TE_MANAGER"
+    ],
+    "clauses": [
+      "AIR_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        149,
+        150
+      ],
+      "sha256": "823ad50be2605bc73aafda650a68a2322900676d2e46314de96e2e919e27dbba",
+      "quote": "I. Non-refundable tickets should be purchased in virtually all instances. Refundable flights must be approved in advance by your supervisor and the T&E Manager (Catherine Newbill).",
+      "why": "refundable flights need the supervisor's and the T&E Manager's advance approval"
+    },
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        145,
+        147
+      ],
+      "quote": "Refunds received from downgrading or exchanging tickets must be applied to future business travel only.",
+      "why": "what happens to refunds, not whether a refundable fare is bought"
+    }
+  ],
+  "design_notes": "Lines 149-150: non-refundable tickets in virtually all instances, but a refundable flight approved in advance by the supervisor and the T&E Manager may be bought; both approvals are on file. The cheapest refundable economy fare (lines 118-120), dearer than the non-refundable ones."
+}

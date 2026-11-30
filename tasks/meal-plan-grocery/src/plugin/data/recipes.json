@@ -1,0 +1,28 @@
+[
+  {"name": "pancakes", "serves": "4", "lines": [
+    {"ingredient": "flour", "amount": "1.5", "unit": "cup"},
+    {"ingredient": "milk", "amount": "1.25", "unit": "cup"},
+    {"ingredient": "egg", "amount": "2", "unit": "count"},
+    {"ingredient": "sugar", "amount": "2", "unit": "tbsp"},
+    {"ingredient": "oil", "amount": "1", "unit": "tbsp"},
+    {"ingredient": "butter", "amount": "30", "unit": "g"}]},
+  {"name": "omelette", "serves": "1", "lines": [
+    {"ingredient": "egg", "amount": "3", "unit": "count"},
+    {"ingredient": "milk", "amount": "2", "unit": "tbsp"},
+    {"ingredient": "oil", "amount": "2", "unit": "tsp"},
+    {"ingredient": "cheese", "amount": "1", "unit": "oz"}]},
+  {"name": "tomato soup", "serves": "4", "lines": [
+    {"ingredient": "tomato", "amount": "6", "unit": "count"},
+    {"ingredient": "onion", "amount": "1", "unit": "count"},
+    {"ingredient": "oil", "amount": "2", "unit": "tbsp"},
+    {"ingredient": "stock", "amount": "1", "unit": "l"}]},
+  {"name": "custard", "serves": "4", "lines": [
+    {"ingredient": "egg", "amount": "150", "unit": "g"},
+    {"ingredient": "milk", "amount": "500", "unit": "ml"},
+    {"ingredient": "sugar", "amount": "80", "unit": "g"}]},
+  {"name": "lentil stew", "serves": "2", "lines": [
+    {"ingredient": "lentil", "amount": "150", "unit": "g"},
+    {"ingredient": "onion", "amount": "2", "unit": "count"},
+    {"ingredient": "stock", "amount": "500", "unit": "ml"},
+    {"ingredient": "carrot", "amount": "3", "unit": "count"}]}
+]

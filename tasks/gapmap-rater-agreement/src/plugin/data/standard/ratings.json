@@ -1,0 +1,16 @@
+{
+  "labels": ["novel", "partly_novel", "not_novel"],
+  "raters": ["R1", "R2", "R3", "R4"],
+  "gaps": [
+    {"gap_id": "G01", "pair": ["retrieval augmented generation", "low resource languages"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "partly_novel"}},
+    {"gap_id": "G02", "pair": ["large language model", "question answering"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R3": "not_novel", "R4": "not_novel"}},
+    {"gap_id": "G03", "pair": ["chain of thought", "code generation"], "ratings": {"R1": "partly_novel", "R2": "partly_novel", "R3": "novel", "R4": "partly_novel"}},
+    {"gap_id": "G04", "pair": ["instruction tuning", "sign language"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "novel"}},
+    {"gap_id": "G05", "pair": ["dense retrieval", "open domain qa"], "ratings": {"R1": "not_novel", "R2": "partly_novel", "R3": "not_novel", "R4": "not_novel"}},
+    {"gap_id": "G06", "pair": ["reinforcement learning from human feedback", "summarization"], "ratings": {"R1": "novel", "R2": "novel", "R3": "partly_novel"}},
+    {"gap_id": "G07", "pair": ["knowledge distillation", "speech recognition"], "ratings": {"R1": "partly_novel", "R2": "not_novel", "R3": "partly_novel", "R4": "partly_novel"}},
+    {"gap_id": "G08", "pair": ["multimodal pretraining", "scientific figures"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel", "R4": "novel"}},
+    {"gap_id": "G09", "pair": ["named entity recognition", "biomedical text"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R4": "not_novel"}},
+    {"gap_id": "G10", "pair": ["in context learning", "tabular data"], "ratings": {"R1": "partly_novel", "R2": "novel", "R3": "partly_novel", "R4": "partly_novel"}}
+  ]
+}

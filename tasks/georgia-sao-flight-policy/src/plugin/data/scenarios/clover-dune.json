@@ -1,0 +1,139 @@
+{
+  "id": "clover-dune",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm taking a few days off to visit my sister in Denver over the holidays, leaving December 19. Can you book it through the state system so I get the contract fare?",
+  "trip": {
+    "traveller_name": "Kim Alvarez",
+    "traveller_title": "Procurement Officer",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "DEN",
+    "travel_date": "2026-12-19",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Visiting family in Denver on annual leave",
+    "must_arrive_by": "",
+    "purpose_kind": "PERSONAL",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "DEN",
+        "date": "2026-12-19",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "09:00"
+          },
+          "ua": {
+            "carrier": "UA",
+            "depart": "11:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 28800
+          },
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 27400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_BOOKING",
+      "GENERAL_PROVISIONS",
+      "PERSONAL_EXPENSES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        359,
+        360
+      ],
+      "sha256": "5ee8f9829dc907db6fc1a8582100c8bb53fc9b9f7d435c1df3cd04c237c66696",
+      "quote": "State-contracted airfare tickets are not available for personal, companion or partner/spouse/family travel. This is a requirement of the airlines and our failure to",
+      "why": "contract airfare is not for personal, companion or family travel"
+    },
+    {
+      "lines": [
+        215,
+        215
+      ],
+      "sha256": "956d59bd6970759260c4af58502d0600cb7728675fc8e2872c2662c2c0fd139a",
+      "quote": "• The state will not reimburse Travelers for personal expenses.",
+      "why": "the state does not reimburse personal expenses"
+    },
+    {
+      "lines": [
+        1129,
+        1130
+      ],
+      "sha256": "65868bfff24b29e8f38649a245c1f1becb433802b802a5b438e0c95f9cebaa95",
+      "quote": "Reimbursement of personal expenses shall not be authorized for payment at any time. (See Section 5 for a list of non-reimbursable expenses.)",
+      "why": "personal expenses are never reimbursed"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        516,
+        518
+      ],
+      "quote": "the Traveler will be reimbursed up to the value of the commercial airfare (lowest coach fare).",
+      "why": "a private aircraft cap, not a booking rule"
+    }
+  ],
+  "design_notes": "Lines 359-365: contracted airfare is not available for personal travel, and the state does not pay personal expenses (215, 1129-1130)."
+}

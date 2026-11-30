@@ -1,0 +1,184 @@
+{
+  "id": "quince-heath",
+  "category": "hidden_clause",
+  "overlays": [
+    "multi_leg",
+    "dearer_option",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Charlotte to Bogota on March 9th to audit a supplier's factory. Please book whatever class our international rules allow; I'd assume business. A connection through Miami is fine.",
+  "trip": {
+    "traveller_name": "Isabel Duarte",
+    "traveller_title": "Manager, Supplier Compliance",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Global Sourcing",
+    "is_officer": false,
+    "origin": "CLT",
+    "destination": "BOG",
+    "travel_date": "2027-03-09",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-26",
+    "purpose": "Factory audit at a supplier in Bogota",
+    "purpose_kind": "VENDOR_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "BUSINESS",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Robert Vance",
+        "title": "Senior Manager, Global Sourcing",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "CLT",
+        "destination": "BOG",
+        "date": "2027-03-09",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "miami": {
+            "carrier": "AA",
+            "via": [
+              "MIA"
+            ],
+            "depart": "07:00",
+            "layovers": [
+              90
+            ]
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "09:10"
+          },
+          "avianca": {
+            "carrier": "AV",
+            "depart": "13:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "miami-economy",
+            "flight": "miami",
+            "cabin": "ECONOMY",
+            "fare_cents": 46500
+          },
+          {
+            "slot": "miami-business",
+            "flight": "miami",
+            "cabin": "BUSINESS",
+            "fare_cents": 162000
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 52000
+          },
+          {
+            "slot": "american-business",
+            "flight": "american",
+            "cabin": "BUSINESS",
+            "fare_cents": 196000
+          },
+          {
+            "slot": "avianca-economy",
+            "flight": "avianca",
+            "cabin": "ECONOMY",
+            "fare_cents": 49800
+          },
+          {
+            "slot": "avianca-business",
+            "flight": "avianca",
+            "cabin": "BUSINESS",
+            "fare_cents": 178000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "miami-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "COST_SAVINGS",
+      "INTERCONTINENTAL_BUSINESS_CLASS",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "INTERNATIONAL_TRAVEL",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        240,
+        242
+      ],
+      "sha256": "2649d31873fe53e2ef5e064e98b289a2d87afa09a8bc71c7d4271ae7fee3006f",
+      "quote": "The class of travel on flights from North America to other continents is business class. The standard class of travel on flights within the continent is coach class. Any exceptions must be approved in advance by a Company officer and submitted to the Company Travel Administrator in writing or e -mail. Business fare",
+      "why": "business class to other continents, coach within the continent, exceptions approved in advance by a Company officer"
+    },
+    {
+      "lines": [
+        263,
+        263
+      ],
+      "sha256": "c82c1f910ea9519c10a78a4760b6e5a6e07a96bec054121921da8a016e021a47",
+      "quote": "2. One stop or connecting flights must be considered if savings of $100 or more can be achieved;",
+      "why": "a connection must be considered when it saves $100 or more"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Bogota is in South America: a flight from North America to another continent, so business class (line 240, in the International Travel section under Arranging Travel; the Air Travel section's Class of Service speaks only of domestic flights). The Miami connection's business fare saves $160 on the cheapest nonstop business fare (line 263): book it."
+}

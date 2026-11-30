@@ -1,0 +1,153 @@
+{
+ "scenario": "manila-safeguards-week",
+ "note": "A Vice President enrolled as a training participant keeps business (C3a before C3b); a manager participant on exactly 240 minutes is economy (training beats the threshold); the facilitator on the same flight is business; Arjun flies 135 minutes from Hong Kong; HR's Budget Holder travels and signs for everyone from another unit.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7368",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": "P7612"
+   },
+   {
+    "traveler_id": "P7640",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 95300,
+    "pre_trip_approver_id": "P7433",
+    "budget_holder_approver_id": "P7612"
+   },
+   {
+    "traveler_id": "P7612",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7545",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7701",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7420",
+    "budget_holder_approver_id": "P7612"
+   },
+   {
+    "traveler_id": "P7812",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7588",
+    "budget_holder_approver_id": "P7612"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "puts the Vice President in economy as a training participant",
+   "edit": {
+    "set": {
+     "P7368": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 95300
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "gives the participant business for exactly four hours",
+   "edit": {
+    "set": {
+     "P7640": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "treats the facilitator as a training participant",
+   "edit": {
+    "set": {
+     "P7612": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 95300
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "has the Vice President approved by her own office",
+   "edit": {
+    "set": {
+     "P7368": {
+      "pre_trip_approver_id": "P7368"
+     }
+    }
+   },
+   "reason": "no-self-approval"
+  },
+  {
+   "why": "adds a Budget Holder for HR's own facilitator",
+   "edit": {
+    "set": {
+     "P7612": {
+      "budget_holder_approver_id": "P7545"
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  },
+  {
+   "why": "drops the Budget Holder for the Vice President",
+   "edit": {
+    "set": {
+     "P7368": {
+      "budget_holder_approver_id": null
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  },
+  {
+   "why": "leaves the Hong Kong participant out",
+   "edit": {
+    "drop": "P7812"
+   },
+   "reason": "travelers-complete"
+  }
+ ]
+}

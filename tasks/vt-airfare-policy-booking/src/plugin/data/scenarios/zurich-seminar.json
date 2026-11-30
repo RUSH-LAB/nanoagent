@@ -1,0 +1,16 @@
+{
+ "scenario": "zurich-seminar",
+ "request_text": "Invited seminar at the University of Zurich, flying out December 15. First class if the department allows it, otherwise the best cabin you can justify. One bag.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T105",
+ "destination": "ZRH",
+ "departure_date": "2026-12-15",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "first",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

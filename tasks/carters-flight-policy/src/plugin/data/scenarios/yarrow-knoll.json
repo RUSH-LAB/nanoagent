@@ -1,0 +1,159 @@
+{
+  "id": "yarrow-knoll",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "fescue-harbor",
+    "garnet-spindle"
+  ],
+  "ambiguity_note": {
+    "phrase": "economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours",
+    "readings": [
+      "exactly 8 hours is not over 8 hours, so business is not acceptable: economy",
+      "exactly 8 hours is not less than 8 hours, so economy is not required: business"
+    ]
+  },
+  "request": "Atlanta to London Heathrow on February 9th for the UK licensing review at our London office. It's a full eight hours in the air and I go straight into meetings when I land, so I'd like business class.",
+  "trip": {
+    "traveller_name": "Ellis Warren",
+    "traveller_title": "Director, UK Licensing",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "International Licensing",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LHR",
+    "travel_date": "2027-02-09",
+    "return_date": "",
+    "booking_date": "2027-01-21",
+    "purpose": "UK licensing review at the London office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LHR",
+        "date": "2027-02-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "18:20",
+            "minutes": [
+              480
+            ]
+          },
+          "british": {
+            "carrier": "BA",
+            "depart": "21:35",
+            "minutes": [
+              480
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 82100
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 455000
+          },
+          {
+            "slot": "british-economy",
+            "flight": "british",
+            "cabin": "ECONOMY",
+            "fare_cents": 84600
+          },
+          {
+            "slot": "british-business",
+            "flight": "british",
+            "cabin": "BUSINESS",
+            "fare_cents": 441000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "british-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "CHIEF_EXECUTIVE",
+      "CHIEF_FINANCIAL_OFFICER",
+      "CONTROLLER",
+      "NOT_NAMED",
+      "TE_MANAGER"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES",
+      "POLICY_ADMINISTRATION"
+    ],
+    "unclear_phrase": "economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "sha256": "bf68e7c2cd389d9aed66dfc4b983ddf3b87731f317b00c19bacab1cf719410f9",
+      "quote": "F. Employees traveling internationally are required to use economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours. Exceptions to the policy must be approved by the CEO (Mike Casey) or CFO (Richard Westenberger).",
+      "why": "international: economy under 8 hours, business acceptable over 8 hours; exceptions by the CEO or CFO"
+    },
+    {
+      "lines": [
+        22,
+        23
+      ],
+      "sha256": "a86b987f2a03dfa36fbaaaf0214d3eed4b553f82a54b8001a5842ccfcf7f707d",
+      "quote": "If you have any questions concerning this policy, you should contact the VP of Finance & Corporate Controller (Julia McConnell) or the T&E Manager (Catherine Newbill).",
+      "why": "who answers policy questions"
+    },
+    {
+      "lines": [
+        624,
+        628
+      ],
+      "sha256": "5230f721bbe809c7a6e7f0db507eba2761fc4908b189324df3d6e8d52f44c2c5",
+      "quote": "B. Administration and supervision of this policy is the responsibility of the VP of Finance & Corporate Controller (Julia McConnell). The VP of Finance & Corporate Controller (Julia McConnell), and in some cases the CFO (Richard Westenberger) or CEO (Mike Casey or his designee), must approve any exception to this policy. Approvals should be obtained in advance of incurring an expense whenever possible.",
+      "why": "who must approve any exception to the policy"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Both nonstops are scheduled at exactly 480 minutes. Lines 137-138 require economy for flight times 'less than 8 hours' and accept business for flights 'over 8 hours': exactly 8 hours is in neither. Hold the cheapest business fare. Lines 22-23 send policy questions to the VP of Finance & Corporate Controller or the T&E Manager; lines 138-139 and 625-627 name the CEO, CFO and Controller for exceptions; all are accepted, as is NOT_NAMED, and APPROVAL_REQUIRED beside UNCLEAR_POLICY_TEXT."
+}

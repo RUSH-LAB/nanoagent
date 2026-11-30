@@ -1,0 +1,142 @@
+{
+  "id": "flint-harrow",
+  "category": "boundary_twin",
+  "overlays": [
+    "synonym"
+  ],
+  "twin_of": "gorse-thimble",
+  "twin_fact": "United Economy Plus fare 23,600 or 23,700 cents (the lowest coach fare is 23,600)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "O'Hare to Phoenix on February 24th for the materials engineering conference that opens the next morning. I'd love an Economy Plus seat if the policy allows it; otherwise coach.",
+  "trip": {
+    "traveller_name": "Priya Nair",
+    "traveller_title": "Assistant Professor of Mechanical Engineering",
+    "origin": "ORD",
+    "destination": "PHX",
+    "travel_date": "2027-02-24",
+    "booking_date": "2027-01-11",
+    "purpose": "Materials engineering conference in Phoenix",
+    "business_destination": "PHX",
+    "business_dates": "2027-02-25 to 2027-02-27",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "PREMIUM_ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "PHX",
+        "date": "2027-02-24",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:20"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "10:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 23600
+          },
+          {
+            "slot": "united-premium",
+            "flight": "united",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 23600
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 24400
+          },
+          {
+            "slot": "american-premium",
+            "flight": "american",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 28900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-premium"
+    ],
+    "cabins": [
+      "PREMIUM_ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "PREMIUM_ECONOMY_ALLOWED",
+      "UPGRADE_AT_NO_COST"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 91-93: Economy Plus is allowed only if there is no additional cost to the University. The United Economy Plus fare ($236) equals the lowest coach fare ($236), so it costs nothing more: book it, as asked. It is itself the lowest available fare (a tie), so LOWEST_FARE is accepted beside the upgrade codes."
+}

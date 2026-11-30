@@ -1,0 +1,37 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: ce52-dungeon-replay-checker
+name: Dungeon Replay Checker
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_level:
+    description: Privately pin the original grid, task and prior run tokens before the agent starts
+  read_level:
+    description: Read the original grid and actions and create a run receipt; does not simulate any action
+  save_replay:
+    description: Save the agent's proposed final state unchanged without replaying or correcting actions
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  replay-grid:
+    description: Replay a deterministic dungeon action sequence and report exact final state and invalid-action indices
+    runner: agent
+    tools: [read_level, save_replay]
+    reference: pin_level
+    instructions: |-
+      Call read_level once with the exact task input. Copy run and task unchanged. It returns the ORIGINAL grid as rows top to bottom. Coordinates are zero-based: x increases right, y increases down. Find S for the initial position. Begin with keys 0, coins 0, escaped false. Replace S with . in the final grid; do not draw the player on the grid.
+      Replay task.actions in order with zero-based action indices. U moves (0,-1), D moves (0,1), L moves (-1,0), R moves (1,0). W waits in place and is valid unless escaped is already true. Moving outside the rectangle or into # is invalid. A D TILE is a locked door, distinct from a D action. Entering a closed door requires at least one key: consume one key, enter it and permanently change that tile to .. Without a key the move is invalid. An opened door is ordinary . and costs nothing on later visits.
+      After a valid move, entering K adds one key and changes that tile to .; entering C adds one coin and changes that tile to .. Pickups happen automatically and only once per tile. Entering E sets escaped true; E remains E. No key or coin requirement to enter E. Once escaped, EVERY later action, including W, is invalid. Invalid actions leave all state unchanged and are appended to invalid_actions; continue processing the remaining actions.
+      Build the exact final x, y, keys, coins, escaped, grid and invalid_actions. Grid rows preserve their original dimensions, walls and unvisited tiles; use . for S, collected items and opened doors. Do not keep S or add a player marker. invalid_actions lists precisely the invalid zero-based indices in ascending order. No actions means initial position, zero inventory, escaped false, only S replaced by ., and invalid_actions [].
+      Call save_replay with run, task and your final state. It saves the proposal without correcting it. Then call submit with the entire save_replay output unchanged. Keep reasoning brief. Use only read_level and save_replay before submit.

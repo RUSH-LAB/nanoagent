@@ -1,0 +1,51 @@
+{
+ "scenario": "olympia-honolulu-reef",
+ "request_text": "Coral-reef monitoring workshop in Honolulu. I flew Rainier Air 210 to San Francisco and RA 1187 on to Honolulu, both in business; the actual flying was only about seven and a half hours, but the business approval was signed on February 20 and agency miles are exhausted. I drove my own car to Sea-Tac and back (61 miles each way). Hawaii lodging is on a separate voucher.",
+ "traveler_id": "W203",
+ "departure_date": "2025-03-16",
+ "return_date": "2025-03-21",
+ "overnight": true,
+ "travel_status_minutes": null,
+ "air": {
+  "origin": "SEA",
+  "destination": "HNL",
+  "segments": [
+   {
+    "flight": "RA 210",
+    "origin": "SEA",
+    "destination": "SFO",
+    "depart_local": "2025-03-16T07:00",
+    "arrive_local": "2025-03-16T09:05",
+    "in_air_minutes": 125
+   },
+   {
+    "flight": "RA 1187",
+    "origin": "SFO",
+    "destination": "HNL",
+    "depart_local": "2025-03-16T11:55",
+    "arrive_local": "2025-03-16T14:25",
+    "in_air_minutes": 330
+   }
+  ],
+  "scheduled_one_way_minutes": 625,
+  "cabin_flown": "business",
+  "booking_date": "2025-02-21",
+  "business_approval_date": "2025-02-20",
+  "unused_state_miles": 0
+ },
+ "pov_drives": [
+  {
+   "date": "2025-03-16",
+   "from_place": "Olympia",
+   "to_place": "Sea-Tac Airport",
+   "miles": 61
+  },
+  {
+   "date": "2025-03-21",
+   "from_place": "Sea-Tac Airport",
+   "to_place": "Olympia",
+   "miles": 61
+  }
+ ],
+ "lodging": null
+}

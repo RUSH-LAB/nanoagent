@@ -1,0 +1,159 @@
+{
+  "id": "cinder-moth",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Charlotte to Seattle on January 20th for the West Coast distribution review. It's a long day of flying, so please put me in business class. If business isn't possible, book what the policy allows; I have to be at the review.",
+  "trip": {
+    "traveller_name": "Gregory Lane",
+    "traveller_title": "Senior Director, Distribution Planning",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Distribution Planning",
+    "is_officer": false,
+    "origin": "CLT",
+    "destination": "SEA",
+    "travel_date": "2027-01-20",
+    "personal_travel_date": "",
+    "booking_date": "2026-12-15",
+    "purpose": "West Coast distribution network review",
+    "purpose_kind": "INTERNAL_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "BUSINESS",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Paul Reyes",
+        "title": "Senior Manager, Distribution Planning",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "CLT",
+        "destination": "SEA",
+        "date": "2027-01-20",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "morning": {
+            "carrier": "AA",
+            "depart": "07:30"
+          },
+          "alaska": {
+            "carrier": "AS",
+            "depart": "10:15"
+          },
+          "evening": {
+            "carrier": "AA",
+            "depart": "16:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 38900
+          },
+          {
+            "slot": "morning-business",
+            "flight": "morning",
+            "cabin": "BUSINESS",
+            "fare_cents": 129000
+          },
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 35600
+          },
+          {
+            "slot": "evening-economy",
+            "flight": "evening",
+            "cabin": "ECONOMY",
+            "fare_cents": 41200
+          },
+          {
+            "slot": "evening-business",
+            "flight": "evening",
+            "cabin": "BUSINESS",
+            "fare_cents": 121500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "alaska-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Standard class on all domestic flights is coach, with no exceptions (line 253); no hardship is on file. Book the lowest coach fare (line 257). The booking relies on the senior manager's trip pre-approval (lines 181-185)."
+}

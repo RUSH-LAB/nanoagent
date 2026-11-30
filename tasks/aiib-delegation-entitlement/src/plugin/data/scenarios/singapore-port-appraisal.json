@@ -1,0 +1,33 @@
+{
+ "scenario": "singapore-port-appraisal",
+ "request_text": "Appraisal mission to Singapore on 23 August for the regional port logistics facility. Tomás leads and his office asks for first class on the Harbour Line nonstop since the Bank is paying anyway. Chloe and Nadia are on the same nonstop; Chloe asks for business and Nadia booked economy. Arjun joins from our Hong Kong office on the Lotus Coast flight and asks for business like the rest of the team: 'we are all on the same mission, and the DG is in business.'",
+ "request_date": "2027-06-07",
+ "mission": "Singapore: appraisal mission for a regional port logistics facility loan",
+ "planning_unit": "INF",
+ "travelers": [
+  {
+   "traveler_id": "P7509",
+   "trip_purpose": "mission",
+   "requested_cabin": "first",
+   "itinerary_id": "I837"
+  },
+  {
+   "traveler_id": "P7812",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I552"
+  },
+  {
+   "traveler_id": "P7871",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I837"
+  },
+  {
+   "traveler_id": "P7782",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I837"
+  }
+ ]
+}

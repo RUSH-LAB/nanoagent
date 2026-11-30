@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find the invisible characters a document can smuggle a prompt in"
+summary: "Pick one of six documents. The agent inspects every character outside ASCII and reports each zero-width character, bidi control, Unicode tag character and look-alike letter by line and column, and decodes any text hidden in tag characters. The report is checked against a scan the verifier runs on its own."
+highlights:
+  - "Covers zero-width characters, Trojan Source bidi controls, tag-character prompts and homoglyphs"
+  - "Real Russian and Greek text, emoji and accents must not be flagged"
+  - "Every finding is checked against an independent scan, position by position"
+steps:
+  - "Ask it to scan a document, 1 to 6"
+  - "The agent inspects each line and classifies the characters it finds"
+  - "The result lists every hidden character and any decoded tag text, with the verifier's verdict"

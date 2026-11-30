@@ -1,0 +1,134 @@
+{
+  "id": "willow-strand",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "nutmeg-bluff",
+    "elder-moss"
+  ],
+  "ambiguity_note": "none: an approval is required and missing; the text is clear",
+  "request": "I'm in Dallas and need to fly to Austin on the morning of March 2nd to testify before the House Higher Education Committee on our request for state funding of the new science building, at 1 pm. It's on state funds. Economy please.",
+  "trip": {
+    "traveller_name": "Dr. Luis Garza",
+    "traveller_title": "Provost and Vice President for Academic Affairs",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "DFW",
+    "destination": "AUS",
+    "travel_date": "2027-03-02",
+    "booking_date": "2027-02-08",
+    "must_arrive_by": "2027-03-02 11:30",
+    "purpose": "Testify before the Texas House Higher Education Committee on the university's request for state funding of a new science building",
+    "purpose_kind": "HEARING",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-02-03",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Thomas Reyes, Chief of Staff",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DFW",
+        "destination": "AUS",
+        "date": "2027-03-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "american-early": {
+            "carrier": "AA",
+            "depart": "07:00"
+          },
+          "american-noon": {
+            "carrier": "AA",
+            "depart": "12:00"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "13:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-early-economy",
+            "flight": "american-early",
+            "cabin": "ECONOMY",
+            "fare_cents": 13900
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 11800
+          },
+          {
+            "slot": "american-noon-economy",
+            "flight": "american-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 15200
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "american-early-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "PRESIDENT_CEO"
+    ],
+    "clauses": [
+      "APPROVAL_REQUIREMENTS",
+      "AUSTIN_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        132,
+        135
+      ],
+      "sha256": "91d6a5eb83fc2f96cc77e4c8d083c2217c8f1b4583fb6c01224cf8c33f32800c",
+      "quote": "1) Austin, TX Travel If traveling on state funds, state agency personnel that travel to Austin, TX for activities that involve obtaining or spending federal or State funds, or that impact federal or State policies, must obtain prior approval from the President/CEO or designee.",
+      "why": "state-funded Austin trips of this kind need the President/CEO's prior approval"
+    },
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "A state-funded Austin trip to obtain State funds must have the President/CEO's prior approval (lines 132-135); only the chief of staff's sign-off is on file. Hold the fare the state-fund rules pick: the STMP contract airline American's 07:00 fare (line 477)."
+}

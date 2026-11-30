@@ -1,0 +1,64 @@
+{
+ "scenario": "east-coast-recruiter",
+ "note": "NYC at exactly 33300 per night is fine; DC at 33301 with no comparison pays 33300 + taxes; Boston is the conference hotel; the theatre ticket is personal.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L04",
+    "reason": "personal_expense"
+   },
+   {
+    "line_id": "L05",
+    "reason": "lodging_over_cap"
+   }
+  ],
+  "total_reimbursable_cents": 294566
+ },
+ "broken": [
+  {
+   "why": "lets the one-cent-over DC hotel through",
+   "edit": {
+    "drop_flag": [
+     "L05"
+    ],
+    "set_total": 294567
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "believes the theatre ticket was recruiting",
+   "edit": {
+    "drop_flag": [
+     "L04"
+    ],
+    "set_total": 309466
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "caps the conference hotel at 333 too",
+   "edit": {
+    "add_flag": [
+     [
+      "L08",
+      "lodging_over_cap"
+     ]
+    ],
+    "set_total": 277366
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "flags a line that does not exist",
+   "edit": {
+    "add_flag": [
+     [
+      "L99",
+      "personal_expense"
+     ]
+    ]
+   },
+   "reason": "flag-lines-known"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: commit-semver-bump
+name: Commit Semver Bump
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  parse_commit:
+    description: Parse a commit message as a conventional commit and say what kind of change it is
+  bump_version:
+    description: Raise a MAJOR.MINOR.PATCH version by one level
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  parse-commit:
+    description: Read a commit message as a conventional commit
+    runner: tool
+    tools: [parse_commit]
+    reference: null
+    instructions: Parse the commit message's header and footers and report its type, scope, description and change.
+  bump-version:
+    description: Raise a version by one level
+    runner: tool
+    tools: [bump_version]
+    reference: null
+    instructions: Raise the version by the level, resetting the lower parts.
+  next-release:
+    description: Work out the next version and changelog from the commits
+    runner: agent
+    tools: [parse_commit, bump_version]
+    reference: null
+    instructions: |-
+      Work out the next release from the commits since the last one.
+      Call parse_commit on every commit, oldest first. A breaking change needs a major release, a feature a minor one and a fix a patch; other and not_conventional commits need none. The release level is the highest any commit needs, but while the current major version is 0 a breaking change needs only a minor release.
+      Call bump_version with the current version and that level, and submit its next_version and the level.
+      Group the descriptions, exactly as parse_commit returned them and oldest first: breaking commits in breaking, other feature commits in features, other fix commits in fixes. Leave every other commit out.

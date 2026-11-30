@@ -1,0 +1,38 @@
+{
+  "width": 4,
+  "height": 3,
+  "layers": [
+    {
+      "id": "base",
+      "x": 0,
+      "y": 0,
+      "width": 4,
+      "height": 3,
+      "color": "R"
+    },
+    {
+      "id": "middle",
+      "x": 1,
+      "y": 0,
+      "width": 2,
+      "height": 3,
+      "color": "G"
+    },
+    {
+      "id": "stripe",
+      "x": 0,
+      "y": 1,
+      "width": 4,
+      "height": 1,
+      "color": "B"
+    },
+    {
+      "id": "erase",
+      "x": 2,
+      "y": 1,
+      "width": 1,
+      "height": 1,
+      "color": "."
+    }
+  ]
+}

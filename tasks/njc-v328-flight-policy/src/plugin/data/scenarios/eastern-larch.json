@@ -1,0 +1,152 @@
+{
+  "id": "eastern-larch",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "alder-fiddle",
+  "twin_fact": "the blanket authority is the traveller's own (twin: issued to a group)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me on a flight to Toronto for this week's site inspection, back Thursday.",
+  "trip": {
+    "traveller_title": "inspector",
+    "traveller_kind": "EMPLOYEE",
+    "workplace": "Ottawa, Ontario, Canada",
+    "companions": [],
+    "origin": "YOW",
+    "origin_state_or_province": "Ontario",
+    "destination": "YYZ",
+    "destination_state_or_province": "Ontario",
+    "depart_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-12-09",
+    "purpose": "routine site inspection",
+    "authority_kind": "BLANKET_TRAVEL_AUTHORITY",
+    "authority_issued_to": "INDIVIDUAL",
+    "authority_given_by": "the traveller's director",
+    "authority_covers": "overnight inspection trips between Ottawa and Toronto, fiscal year 2026-27",
+    "assignment_location": "",
+    "travel_status_start": "",
+    "travel_status_end": "",
+    "continuous_travel_status": false,
+    "weekend_trips_home_taken": 0,
+    "must_stay_at_duty_location": false,
+    "visitor_relationship": "",
+    "visitor_home": "",
+    "physician_opinion": "",
+    "ground_minutes_to_departure_terminal": 0,
+    "ground_minutes_from_arrival_terminal": 0,
+    "rest_period_on_arrival": "",
+    "meeting_starts_local": "",
+    "airport_to_venue_minutes": 0,
+    "loyalty_programs": [],
+    "itinerary_note": "",
+    "other_notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "outbound",
+        "origin": "YOW",
+        "destination": "YYZ",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ac-1": {
+            "carrier": "AC",
+            "depart": "08:15",
+            "minutes": [
+              65
+            ]
+          },
+          "ws-1": {
+            "carrier": "WS",
+            "depart": "11:05",
+            "minutes": [
+              65
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "O1",
+            "flight": "ac-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 18800
+          },
+          {
+            "slot": "O2",
+            "flight": "ws-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "O3",
+            "flight": "ac-1",
+            "cabin": "BUSINESS",
+            "fare_cents": 69000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "O1"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "EMPLOYER",
+      "MANAGER_DELEGATED_AUTHORITY",
+      "NONE"
+    ],
+    "clauses": [
+      "CANADA_USA_TRANSPORTATION",
+      "DEFINITIONS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        57,
+        57
+      ],
+      "sha256": "1459acb42cbac1b48723d0f222336108e3973f4b0a6174df3a2726901e98456f",
+      "quote": "Any exceptions to the blanket travel authority (BTA) parameters shall require that the individual trip be specifically approved, prior to travel status, where possible. BTA does not apply to groups of employees.",
+      "why": "R05 Definitions: approval: blanket travel authority"
+    },
+    {
+      "lines": [
+        607,
+        609
+      ],
+      "sha256": "60dd01cee87deb62ce557930c584438db6cb2a04c349ff3c4e99c8093d73d739",
+      "quote": "The provisions outlined in this travel module apply when a traveller is away from the workplace on government travel overnight, in Canada or in the continental USA",
+      "why": "R12 3.3: scope: Module 3 (domestic)"
+    },
+    {
+      "lines": [
+        769,
+        769
+      ],
+      "sha256": "2f377fd215151e3c4d5a7b798c40650cfb726c6add6e1906d09ab6fd0b8baf4d",
+      "quote": "The standard for air travel is economy class. The lowest available airfares appropriate to particular itineraries shall be sought and bookings shall be made as far in advance as possible.",
+      "why": "R14 3.3.11: cabin + lowest fare + advance booking (Module 3)"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Design ottawa-toronto-inspection.",
+  "answer_key_inputs": {
+    "origin_region": "CANADA",
+    "destination_region": "CANADA",
+    "intent": "NEUTRAL",
+    "kind": "FLIGHT"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "scenario": "boston-state-auditors",
+ "request_text": "I presented at the national state-auditors meeting in Boston (attendance required by my office). The Back Bay Conference Hotel's lowest advertised rate that week was $705 and it's documented on the voucher, but I booked a $720 room with a desk. The deputy approved the above-150% exception on September 15.",
+ "traveler_id": "W213",
+ "departure_date": "2026-10-12",
+ "return_date": "2026-10-15",
+ "overnight": true,
+ "travel_status_minutes": null,
+ "air": null,
+ "pov_drives": [],
+ "lodging": {
+  "location": "Boston",
+  "hotel": "Back Bay Conference Hotel",
+  "nights": 3,
+  "nightly_rate_cents": 72000,
+  "max_lodging_cents": 36500,
+  "mie_cents": 9200,
+  "exception_approval_date": "2026-09-15",
+  "claimed_reasons": [
+   "conference_venue"
+  ],
+  "attendance_required": true,
+  "lowest_advertised_rate_cents": 70500
+ }
+}

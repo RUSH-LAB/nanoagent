@@ -1,0 +1,250 @@
+{
+  "id": "juniper-crag",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_traveller",
+    "dearer_option"
+  ],
+  "twin_of": "kestrel-mire",
+  "twin_fact": "a fourth colleague on the 08:05 flight is from Real Estate, or from Merchandising",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to Atlanta on February 17th for the merchandising line review with the vendor. A few of us are going; Karen approved the team travel. Cheapest economy please.",
+  "trip": {
+    "traveller_name": "Simon Grady",
+    "traveller_title": "Buyer",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Merchandising",
+    "is_officer": false,
+    "origin": "ORD",
+    "destination": "ATL",
+    "travel_date": "2027-02-17",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-20",
+    "purpose": "Merchandising line review at a vendor's Atlanta office",
+    "purpose_kind": "VENDOR_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Karen Holt",
+        "title": "Senior Manager, Merchandising Operations",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      },
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Karen Holt",
+        "title": "Senior Manager, Merchandising Operations",
+        "subject": "GROUP_TRAVEL",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": [
+      {
+        "name": "Maya Lopez",
+        "title": "Buyer",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 1857",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Ryan Hart",
+        "title": "Buyer",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 1857",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Ellen Shaw",
+        "title": "Senior Buyer",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 1857",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Victor Huang",
+        "title": "Merchandising Analyst",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 1857",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Erin Walsh",
+        "title": "Buyer",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 580",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Jacob Stone",
+        "title": "Senior Buyer",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 580",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Priya Nair",
+        "title": "Merchandising Analyst",
+        "department": "Merchandising",
+        "is_officer": false,
+        "flight_number": "DL 580",
+        "date": "2027-02-17"
+      },
+      {
+        "name": "Tom Becker",
+        "title": "Assistant Buyer",
+        "department": "Real Estate",
+        "is_officer": false,
+        "flight_number": "DL 580",
+        "date": "2027-02-17"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "ATL",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "dawn": {
+            "carrier": "DL",
+            "depart": "06:20"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "08:05"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "09:30"
+          },
+          "afternoon": {
+            "carrier": "DL",
+            "depart": "14:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dawn-economy",
+            "flight": "dawn",
+            "cabin": "ECONOMY",
+            "fare_cents": 20900
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 22400
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          },
+          {
+            "slot": "afternoon-economy",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 25300
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "TRAVELLER_LIMIT_PER_FLIGHT"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVELING_TOGETHER",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        296,
+        299
+      ],
+      "sha256": "0ead0c4d35781dc86bf8a4baea2b75b76e1f93cd679ec654052b02534bf2c7ee",
+      "quote": "The number of Dollar General employees traveling together on the same flight must not exceed three Company officers or four employees from the same department. It is the responsibility of the individual approving the trip to review and approve team travel arrangements requiring multiple employees traveling together on the same flight. A combination of no more than three of the following officers should fly on",
+      "why": "at most three officers or four employees of one department on one flight; the trip's approver approves team travel"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        310,
+        311
+      ],
+      "quote": "for up to three bags for extended trips (two weeks or longer)",
+      "why": "a count of bags, not of colleagues on a flight"
+    }
+  ],
+  "design_notes": "Four Merchandising colleagues are on the cheapest flight, the 06:20 Delta: the traveller would be a fifth, exceeding four (lines 296-297). Three Merchandising colleagues and one from Real Estate are on the 08:05 Delta flight. With the traveller that is four employees from the same department, which does not exceed four, and no officers; the senior manager approved the team travel (lines 297-299). Book the 08:05, dearer than the 06:20."
+}

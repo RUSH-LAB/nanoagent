@@ -1,0 +1,48 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: meal-plan-grocery
+name: Grocery Scaler
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: []
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  load_week:
+    description: "The answer key: a bundled week, its recipes, the unit table, and the shopping list and flags under the rules"
+  read_week:
+    description: Read a bundled week, giving its meals (recipe and planned servings) and its pantry, exactly as written
+  read_recipes:
+    description: Read recipes by name, giving each one's base servings and its ingredient lines (name, amount, unit) as written
+  read_units:
+    description: Look up units in the unit table, giving each one's family and its exact factor to the family's standard unit
+  convert_any:
+    description: Convert amounts between any two units, rounded to 6 decimals; volume and weight convert as water does (1 ml = 1 g)
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  shop-week:
+    description: Build a week's shopping list from its meal plan, recipes and pantry, in ml, g and count, flagging ingredients that cannot be combined
+    runner: agent
+    tools: [read_week, read_recipes, read_units, convert_any]
+    reference: load_week
+    instructions: |-
+      You build one week's shopping list. Plan: (1) read_week with the task input copied exactly; (2) read_recipes once, with every recipe the week plans; (3) read_units once, with every unit the recipes and the pantry use; (4) apply the rules below yourself, in exact arithmetic (fractions, never rounding until rule 7); (5) submit.
+      Rules.
+      1. Scale. Multiply each recipe line's amount by (planned servings / the recipe's serves), exactly. A meal planned for 0 servings adds nothing at all.
+      2. Units. Convert each scaled amount to its family's standard unit with read_units's factor: volume to ml, weight to g, count to count. The table is the only authority.
+      3. Never convert between families: no volume to weight, no densities.
+      4. Names. An ingredient's name is lowercased and trimmed; names match only when equal after that ("Milk " is milk, but carrots is not carrot).
+      5. Sum each ingredient's amounts per family across the week. An ingredient needed in two or more families is flagged.
+      6. Pantry. Sum the pantry per ingredient and family the same way; a pantry ingredient no meal needs is ignored. An ingredient whose pantry holds it in a family it is not needed in is flagged. Otherwise subtract the pantry from the need; if nothing is left (zero or less), leave it off the list.
+      7. Round. Only now, round what is left up to the next whole number (12.25 ml becomes 13, 2.2 count becomes 3); a whole number stays.
+      Submit week (as given); items (ingredient, amount, unit: ml, g or count), one per ingredient to buy; and flags (ingredient; needed, the week's total in each family it is needed in; pantry, the pantry's stock in each family it holds, [] if none), with every flag amount rounded up as in rule 7 and nothing subtracted. A flagged ingredient is never an item. Amounts are whole-number strings such as "33". Order does not matter.

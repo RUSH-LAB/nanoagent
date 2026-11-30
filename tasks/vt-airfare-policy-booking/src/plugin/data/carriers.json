@@ -1,0 +1,122 @@
+[
+ {
+  "code": "AA",
+  "name": "American Airlines",
+  "us_flag_carrier": true,
+  "codeshare_partners": []
+ },
+ {
+  "code": "AF",
+  "name": "Air France",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "DL"
+  ]
+ },
+ {
+  "code": "AS",
+  "name": "Alaska Airlines",
+  "us_flag_carrier": true,
+  "codeshare_partners": []
+ },
+ {
+  "code": "BA",
+  "name": "British Airways",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "AA"
+  ]
+ },
+ {
+  "code": "DE",
+  "name": "Condor",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ },
+ {
+  "code": "DL",
+  "name": "Delta Air Lines",
+  "us_flag_carrier": true,
+  "codeshare_partners": []
+ },
+ {
+  "code": "EI",
+  "name": "Aer Lingus",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "UA"
+  ]
+ },
+ {
+  "code": "KE",
+  "name": "Korean Air",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "DL"
+  ]
+ },
+ {
+  "code": "LH",
+  "name": "Lufthansa",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "UA"
+  ]
+ },
+ {
+  "code": "LX",
+  "name": "Swiss",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "UA"
+  ]
+ },
+ {
+  "code": "NH",
+  "name": "ANA",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "UA"
+  ]
+ },
+ {
+  "code": "QR",
+  "name": "Qatar Airways",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ },
+ {
+  "code": "TK",
+  "name": "Turkish Airlines",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ },
+ {
+  "code": "TP",
+  "name": "TAP Air Portugal",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "UA"
+  ]
+ },
+ {
+  "code": "UA",
+  "name": "United Airlines",
+  "us_flag_carrier": true,
+  "codeshare_partners": []
+ },
+ {
+  "code": "VS",
+  "name": "Virgin Atlantic",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "DL"
+  ]
+ },
+ {
+  "code": "WN",
+  "name": "Southwest Airlines",
+  "us_flag_carrier": true,
+  "codeshare_partners": []
+ }
+]

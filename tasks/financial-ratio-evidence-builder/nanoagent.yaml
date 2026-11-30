@@ -1,0 +1,28 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: financial-ratio-evidence-builder
+name: Financial Ratio Evidence Builder
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: []
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_financial_facts:
+    description: List value-free metadata for fictional financial facts
+  read_financial_fact:
+    description: Read one fictional financial fact excerpt by source ID
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  calculate-ratio:
+    description: Build cited evidence and calculate one supported financial ratio
+    runner: agent
+    tools: [list_financial_facts, read_financial_fact]
+    reference: null
+    instructions: |-
+      Support only current_ratio and return_on_assets_percent. Current ratio uses target-year-end current assets / current liabilities. ROA uses target full-year net income / average(previous-year-end total assets, target-year-end total assets) * 100. Read every component, require one currency, normalize scales to currency units, and round only the final result to two decimals using ROUND_HALF_UP.
+      Submit components in formula order. If any component is absent or currencies differ, submit missing_components with [] and empty ratio_value. If current liabilities or average assets are nonpositive, submit undefined_denominator with all components and empty ratio_value. Negative net income is valid.

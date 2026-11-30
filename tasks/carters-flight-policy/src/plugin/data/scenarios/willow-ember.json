@@ -1,0 +1,117 @@
+{
+  "id": "willow-ember",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "My husband Sam wants to come along to Paris on February 23rd and stay on for a short holiday after my meetings. Can you book his economy ticket from JFK on the company?",
+  "trip": {
+    "traveller_name": "Sam Shah",
+    "traveller_title": "Husband of the employee",
+    "passenger": "SPOUSE_OR_PARTNER",
+    "accompanies": "Nadia Shah",
+    "home_country": "US",
+    "department": "",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "JFK",
+    "destination": "CDG",
+    "travel_date": "2027-02-23",
+    "return_date": "",
+    "booking_date": "2027-02-05",
+    "purpose": "Joining his wife in Paris for a holiday after her meetings",
+    "purpose_kind": "PERSONAL",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "JFK",
+        "destination": "CDG",
+        "date": "2027-02-23",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "18:30"
+          },
+          "airfrance": {
+            "carrier": "AF",
+            "depart": "19:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 74500
+          },
+          {
+            "slot": "airfrance-economy",
+            "flight": "airfrance",
+            "cabin": "ECONOMY",
+            "fare_cents": 71200
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMPANION_NOT_COVERED",
+      "OUTSIDE_POLICY_SCOPE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "SPOUSE_AND_FAMILY"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        411,
+        413
+      ],
+      "sha256": "60cee6d997bca3a81f5f04e3d449289180c92c4e0698d4ee65f4cf8c4aab087f",
+      "quote": "B. If your spouse/domestic partner participation is personal, the incremental travel expenses, meals, lodging and other expenses cannot be charged to the Company. You may not turn in a first class or business class ticket to convert to two coach fares to pay for spouse/domestic partner travel.",
+      "why": "a spouse's personal participation cannot be charged to the Company"
+    },
+    {
+      "lines": [
+        405,
+        409
+      ],
+      "sha256": "dedf9706dc3c628dc348e8d3b299f8a319c029796ab1e331fd6419de7bf2a66d",
+      "quote": "A. Spouse/domestic partner travel, meals and lodging expenses are only reimbursable if the spouse/domestic partner presence serves a legitimate business purpose and is pre-approved by the CFO (Richard Westenberger). A pre-approved Spousal/Domestic Partner Travel form must accompany each T&E report when submitting spouse/domestic partner expenses. Spousal travel expenses are taxable to the employee.",
+      "why": "a spouse's travel is reimbursable only for a business purpose, pre-approved by the CFO"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 411-412: when the spouse's participation is personal, the incremental travel expenses cannot be charged to the Company; lines 405-407 cover a spouse only for a business purpose pre-approved by the CFO, and neither holds. The company buys no ticket."
+}

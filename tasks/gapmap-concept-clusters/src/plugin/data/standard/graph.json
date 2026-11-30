@@ -1,0 +1,122 @@
+{
+  "concepts": [
+    "bert",
+    "contrastive learning",
+    "dense retrieval",
+    "few shot learning",
+    "in context learning",
+    "instruction tuning",
+    "knowledge distillation",
+    "large language model",
+    "machine translation",
+    "model compression",
+    "prompt engineering",
+    "question answering",
+    "retrieval augmented generation",
+    "rlhf",
+    "sentence embedding",
+    "summarization"
+  ],
+  "edges": [
+    {
+      "a": "bert",
+      "b": "sentence embedding",
+      "score": 84
+    },
+    {
+      "a": "contrastive learning",
+      "b": "sentence embedding",
+      "score": 87
+    },
+    {
+      "a": "dense retrieval",
+      "b": "question answering",
+      "score": 80
+    },
+    {
+      "a": "dense retrieval",
+      "b": "retrieval augmented generation",
+      "score": 91
+    },
+    {
+      "a": "dense retrieval",
+      "b": "sentence embedding",
+      "score": 76
+    },
+    {
+      "a": "few shot learning",
+      "b": "in context learning",
+      "score": 93
+    },
+    {
+      "a": "in context learning",
+      "b": "prompt engineering",
+      "score": 89
+    },
+    {
+      "a": "instruction tuning",
+      "b": "large language model",
+      "score": 72
+    },
+    {
+      "a": "instruction tuning",
+      "b": "rlhf",
+      "score": 86
+    },
+    {
+      "a": "knowledge distillation",
+      "b": "large language model",
+      "score": 55
+    },
+    {
+      "a": "knowledge distillation",
+      "b": "model compression",
+      "score": 95
+    },
+    {
+      "a": "large language model",
+      "b": "prompt engineering",
+      "score": 70
+    },
+    {
+      "a": "large language model",
+      "b": "rlhf",
+      "score": 78
+    },
+    {
+      "a": "machine translation",
+      "b": "large language model",
+      "score": 45
+    },
+    {
+      "a": "machine translation",
+      "b": "summarization",
+      "score": 62
+    },
+    {
+      "a": "question answering",
+      "b": "retrieval augmented generation",
+      "score": 85
+    },
+    {
+      "a": "rlhf",
+      "b": "instruction tuning",
+      "score": 68
+    },
+    {
+      "a": "sentence embedding",
+      "b": "bert",
+      "score": 90
+    },
+    {
+      "a": "summarization",
+      "b": "question answering",
+      "score": 69
+    },
+    {
+      "a": "summarization",
+      "b": "summarization",
+      "score": 99
+    }
+  ]
+}

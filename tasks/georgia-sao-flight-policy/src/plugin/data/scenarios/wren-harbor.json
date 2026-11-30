@@ -1,0 +1,146 @@
+{
+  "id": "wren-harbor",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "oriole-shoal",
+  "twin_fact": "layover in Dallas 80 or 81 minutes (adds 120 or 121 minutes)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need to get to Los Angeles on December 15 for the federal-state freeway design review. Nonstop please, if that's allowed; the time of day doesn't matter.",
+  "trip": {
+    "traveller_name": "Marco Ruiz",
+    "traveller_title": "Roadway Design Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "LAX",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Freeway design review with California transportation staff",
+    "must_arrive_by": "",
+    "purpose_kind": "MEETING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": true,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "LAX",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "10:00",
+            "minutes": [
+              285
+            ]
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "09:30",
+            "via": [
+              "DFW"
+            ],
+            "minutes": [
+              125,
+              200
+            ],
+            "layovers": [
+              80
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-nonstop",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 52000
+          },
+          {
+            "slot": "aa-connection",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 26000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "aa-connection"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "CONNECTION_SAVINGS_REQUIRED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "CONNECTING_FLIGHTS",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        445,
+        448
+      ],
+      "sha256": "d2687a3d4e4f01f3a2b79693484a55e452cad7644c0e7c0571d1ff214205bf54",
+      "quote": "Connecting flights should be chosen over nonstop flights when the connection does not add more than two hours to travel time and the connection saves $200.00 or more. Travelers are not required to take a lower fare if a change of airline at the connection point is required.",
+      "why": "when a connection should be chosen over a nonstop"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The American connection via Dallas saves 26000 cents and takes 405 minutes from first departure to last arrival against the nonstop's 285: it adds 120. Lines 445-446: 'does not add more than two hours to travel time' (inclusive, elapsed time). At 120 it must be chosen; at 121 the nonstop asked for is allowed and so is the lower fare."
+}

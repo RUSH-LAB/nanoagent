@@ -1,0 +1,30 @@
+{
+ "students": [
+  {
+   "student": "Tess",
+   "items": [
+    {
+     "category": "homework",
+     "name": "h1",
+     "earned": "5",
+     "possible": "6",
+     "days_late": 0
+    },
+    {
+     "category": "project",
+     "name": "p1",
+     "earned": "5",
+     "possible": "6",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "7999",
+     "possible": "8000",
+     "days_late": 0
+    }
+   ]
+  }
+ ]
+}

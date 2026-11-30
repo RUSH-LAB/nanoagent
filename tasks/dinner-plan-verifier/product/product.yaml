@@ -1,0 +1,16 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: Find the latest time you can start cooking and still serve everything together.
+summary: |-
+  Dinner at Six gives you one timeline for prep, oven changes, and cooking.
+
+  Choose one of two menus. Roast chicken comes with roasted vegetables and rice. Baked pasta comes with garlic bread and green beans.
+
+  Either menu works with one oven and two burners or two ovens and two burners. Try serving at 6:00 p.m. or 7:00 p.m.
+
+  For example, ask “Plan roast chicken, roasted vegetables, and rice for 6:00 p.m. using one oven and two burners. Tell me the latest I can start and what to do when.”
+highlights:
+  - See recipe timings and kitchen equipment before planning.
+  - Check whether dinner can start any later.
+steps:
+  - Choose a menu, kitchen, and serving time.
+  - Run the planner and review the verified timeline.

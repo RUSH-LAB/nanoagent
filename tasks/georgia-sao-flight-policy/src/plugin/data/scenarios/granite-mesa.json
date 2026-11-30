@@ -1,0 +1,171 @@
+{
+  "id": "granite-mesa",
+  "category": "multi_rule",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me business class to Amsterdam on December 16 for the international ports and waterways summit. I signed my own international travel form, and the Board chair approved the trip and business class too.",
+  "trip": {
+    "traveller_name": "Victor Lang",
+    "traveller_title": "Executive Director (agency head)",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": true,
+    "accompanies": "",
+    "agency": "Georgia Ports and Waterways Authority",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "AMS",
+    "travel_date": "2026-12-16",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "International ports and waterways summit in Amsterdam",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Victor Lang",
+        "approver_title": "Executive Director",
+        "relation": "TRAVELLER_THEMSELF",
+        "subject": "INTERNATIONAL_TRIP",
+        "wording": "Approved: my travel to Amsterdam.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Helen Marsh",
+        "approver_title": "Chair of the Authority's Board of Directors, to whom the Executive Director reports",
+        "relation": "GOVERNING_BOARD_CHAIR",
+        "subject": "INTERNATIONAL_TRIP",
+        "wording": "Approved in advance: the Executive Director's travel to Amsterdam.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Helen Marsh",
+        "approver_title": "Chair of the Authority's Board of Directors, to whom the Executive Director reports",
+        "relation": "GOVERNING_BOARD_CHAIR",
+        "subject": "PREMIUM_CABIN",
+        "wording": "Approved in advance: business class for the Executive Director's flight to Amsterdam.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "AMS",
+        "date": "2026-12-16",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "17:10"
+          },
+          "kl": {
+            "carrier": "KL",
+            "depart": "18:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 83500
+          },
+          {
+            "slot": "dl-business",
+            "flight": "dl",
+            "cabin": "BUSINESS",
+            "fare_cents": 398000
+          },
+          {
+            "slot": "kl-economy",
+            "flight": "kl",
+            "cabin": "ECONOMY",
+            "fare_cents": 87000
+          },
+          {
+            "slot": "kl-business",
+            "flight": "kl",
+            "cabin": "BUSINESS",
+            "fare_cents": 412000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "HIGHER_CLASS_APPROVED"
+    ],
+    "approvers": [
+      "HIGHER_LEVEL_AUTHORITY",
+      "NONE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET",
+      "INTERNATIONAL_APPENDIX"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        1231,
+        1237
+      ],
+      "sha256": "bede8e5fdd4b383931b55246c0c8531628cef690358a3a73ed9ece71d704f5a1",
+      "quote": "In addition to all other policies set forth in this Statewide Travel Policy, the following policies must be adhered to when traveling internationally. The following approvals must be obtained in advance, dated and submitted with the traveler's expense report. If the traveler is... Then, approval must be made in advance by... A State employee The respective agency head or designee An agency head A higher level authority",
+      "why": "international travel: approval in advance by the agency head, or a higher authority"
+    },
+    {
+      "lines": [
+        409,
+        411
+      ],
+      "sha256": "7bcb8314a58435c3f8bba83ba4b2d6644396f30a9f8249a6a7af289464934495",
+      "quote": "Higher grade tickets are allowable for international travel when approved in advance by the respective Agency head or designee (see Appendix A).",
+      "why": "higher grade tickets abroad need the agency head's advance approval"
+    },
+    {
+      "lines": [
+        1241,
+        1242
+      ],
+      "sha256": "249d771ecbbe2be5854bb6a9ba01d66ab9e65ed51717c41288d61dd227a950cd",
+      "quote": "Business class travel is allowed for international flights. (Any flight seat class above business class is prohibited.)",
+      "why": "business class at most on international flights"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Appendix A (1235-1237): an agency head's international travel needs approval in advance by a higher level authority, not the agency head, and lines 409-411 ask the same advance approval for a higher grade ticket. The Board chair approved both; the self-signed form is not a valid approval (so AGENCY_HEAD is not accepted). The lowest business fare."
+}

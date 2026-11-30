@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find films by their Oscar results"
+summary: "Search films from 1928–2025 by awards won, not won, or nominated for but lost. Get every matching film, checked against Academy records."
+highlights:
+  - "25 competitive awards across 98 ceremonies"
+  - "Distinguishes no win from a nomination that lost"
+  - "Lists each title and film year"
+  - "Checks for missing or incorrect films"
+steps:
+  - "Ask: Which films from 2000 to 2024 won Best Picture and Best Director but not Best Actor?"
+  - "The agent checks nominations and wins"
+  - "View matching films and verification"

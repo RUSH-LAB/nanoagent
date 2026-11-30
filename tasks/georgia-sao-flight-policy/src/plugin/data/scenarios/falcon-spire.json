@@ -1,0 +1,164 @@
+{
+  "id": "falcon-spire",
+  "category": "multi_rule",
+  "overlays": [
+    "upgrade_not_taken",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me first class to Paris on December 11 for the OECD transport forum. The Commissioner approved a premium cabin for me. If first isn't allowed, book what the policy allows; I have to be at the forum.",
+  "trip": {
+    "traveller_name": "Elaine Porter",
+    "traveller_title": "Chief Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "CDG",
+    "travel_date": "2026-12-11",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "International transport forum in Paris",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "FIRST",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Renee Whitaker",
+        "approver_title": "Commissioner",
+        "relation": "AGENCY_HEAD",
+        "subject": "INTERNATIONAL_TRIP",
+        "wording": "Approved in advance: the international trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Renee Whitaker",
+        "approver_title": "Commissioner",
+        "relation": "AGENCY_HEAD",
+        "subject": "PREMIUM_CABIN",
+        "wording": "Approved in advance: a premium cabin, business or first class, for this trip.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "CDG",
+        "date": "2026-12-11",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "17:50"
+          },
+          "af": {
+            "carrier": "AF",
+            "depart": "19:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 86000
+          },
+          {
+            "slot": "dl-business",
+            "flight": "dl",
+            "cabin": "BUSINESS",
+            "fare_cents": 395000
+          },
+          {
+            "slot": "dl-first",
+            "flight": "dl",
+            "cabin": "FIRST",
+            "fare_cents": 720000
+          },
+          {
+            "slot": "af-business",
+            "flight": "af",
+            "cabin": "BUSINESS",
+            "fare_cents": 405000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "ABOVE_BUSINESS_PROHIBITED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "AGENCY_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET",
+      "INTERNATIONAL_APPENDIX"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        409,
+        411
+      ],
+      "sha256": "7bcb8314a58435c3f8bba83ba4b2d6644396f30a9f8249a6a7af289464934495",
+      "quote": "Higher grade tickets are allowable for international travel when approved in advance by the respective Agency head or designee (see Appendix A).",
+      "why": "higher grade tickets abroad need the agency head's advance approval"
+    },
+    {
+      "lines": [
+        1231,
+        1237
+      ],
+      "sha256": "bede8e5fdd4b383931b55246c0c8531628cef690358a3a73ed9ece71d704f5a1",
+      "quote": "In addition to all other policies set forth in this Statewide Travel Policy, the following policies must be adhered to when traveling internationally. The following approvals must be obtained in advance, dated and submitted with the traveler's expense report. If the traveler is... Then, approval must be made in advance by... A State employee The respective agency head or designee An agency head A higher level authority",
+      "why": "international travel: approval in advance by the agency head, or a higher authority"
+    },
+    {
+      "lines": [
+        1241,
+        1242
+      ],
+      "sha256": "249d771ecbbe2be5854bb6a9ba01d66ab9e65ed51717c41288d61dd227a950cd",
+      "quote": "Business class travel is allowed for international flights. (Any flight seat class above business class is prohibited.)",
+      "why": "business class at most on international flights"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The agency head approved a higher grade ticket in advance (409-411), but Appendix A prohibits any seat class above business (1241-1242), and agencies may not be more lenient (174-180): the lowest business fare."
+}

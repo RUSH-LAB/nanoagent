@@ -1,0 +1,39 @@
+{
+ "scenario": "frankfurt-consultation",
+ "note": "FRA-WAS, OCONUS, 490 scheduled min > 480 but not > 840: premium-economy ceiling; business requested, so _CP $4500.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CP",
+  "fare_cents": 450000,
+  "max_authorizable_cabin": "premium_economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "business as requested",
+   "change": {
+    "fare_type": "_CB",
+    "fare_cents": 650000,
+    "max_authorizable_cabin": "business"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "business fare under a premium-economy ceiling",
+   "change": {
+    "fare_type": "_CB",
+    "fare_cents": 650000
+   },
+   "reason": "cabin-within-ceiling"
+  },
+  {
+   "why": "books the economy _CA",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 119900
+   },
+   "reason": "fare-type-correct"
+  }
+ ]
+}

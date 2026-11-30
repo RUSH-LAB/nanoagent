@@ -1,0 +1,16 @@
+{
+ "scenario": "doha-field-researcher",
+ "request_text": "USDA-funded field visit to Qatar University, departing January 6. Economy, cheapest allowed option. One checked bag. Delta has a nonstop from Atlanta if a U.S. carrier is a must.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T107",
+ "destination": "DOH",
+ "departure_date": "2027-01-06",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "economy",
+ "funding": "federal_grant",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

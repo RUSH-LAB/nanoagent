@@ -1,0 +1,171 @@
+{
+  "id": "reed-harbor",
+  "category": "distractor",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Houston to Washington National on March 2nd please; I meet our congressional delegation's staff about federal funding for the coastal research lab at 10 the next morning. It's on state funds, and I've already told the Office of State-Federal Relations and the President about the trip. Economy.",
+  "trip": {
+    "traveller_name": "Dr. Owen Black",
+    "traveller_title": "Associate Vice President for Research",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "DCA",
+    "travel_date": "2027-03-02",
+    "booking_date": "2027-02-08",
+    "must_arrive_by": "2027-03-03 09:00",
+    "purpose": "Meet the congressional delegation's staff about federal funding for the coastal research lab",
+    "purpose_kind": "HEARING",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-02-01",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Ana Ruiz, Vice President for Research and Innovation",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": [
+      "Texas Office of State-Federal Relations: timing and purpose sent, contact Dr. Owen Black",
+      "President and CEO: timing and purpose sent"
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "DCA",
+        "date": "2027-03-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-am": {
+            "carrier": "UA",
+            "depart": "07:00"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "08:30"
+          },
+          "united-pm": {
+            "carrier": "UA",
+            "depart": "12:15"
+          },
+          "delta": {
+            "carrier": "DL",
+            "via": [
+              "ATL"
+            ],
+            "depart": "07:40",
+            "layovers": [
+              70
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-am-economy",
+            "flight": "united-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800,
+            "seats": false
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 27100
+          },
+          {
+            "slot": "united-pm-economy",
+            "flight": "united-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 26200,
+            "seats": false
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 28900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "CONTRACT_EXCEPTION_DOCUMENTED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS",
+      "CONSERVATION_OF_FUNDS",
+      "WASHINGTON_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    },
+    {
+      "lines": [
+        137,
+        143
+      ],
+      "sha256": "b9c209f095bf3fa22b3735c10ebe87f1c14c5da8a5e5b14f2e1c2ad3ec1752ab",
+      "quote": "If traveling on state funds, state agency personnel that travel to Washington, D.C. for activities that involve obtaining or spending federal funds or that impact federal policies must inform the",
+      "why": "state-funded Washington trips must inform OSFR and the President/CEO"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        132,
+        135
+      ],
+      "quote": "must obtain prior approval from the President/CEO or designee",
+      "why": "the approval is for Austin trips, not Washington"
+    }
+  ],
+  "design_notes": "The Washington section asks only that OSFR and the President/CEO be informed (lines 137-143), which is done; unlike the Austin section beside it, no approval is needed. The STMP contract airline, United, is sold out, so it is not available and the exception is documented (lines 477-479): the cheapest available fare, American."
+}

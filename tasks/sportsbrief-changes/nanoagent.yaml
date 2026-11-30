@@ -1,0 +1,45 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: sportsbrief-changes
+name: Changes Since Last Visit
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_changes:
+    description: Pin the task's answer key, the whole bundled feed (with its sha256) and the brief the rules give for the followed teams after the visit
+  list_events:
+    description: List every event of a bundled feed published strictly after a UTC time, about any team, in feed order; records the whole feed it read under changes/ in the workspace
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  brief-changes:
+    description: Brief a person who follows some teams on what changed since their last visit, from a league event feed, finals, schedule changes and player availability, keeping only each game's and each player's latest word
+    runner: agent
+    tools: [list_events]
+    reference: pin_changes
+    instructions: |-
+      Plan. Exactly two tool calls: (1) list_events once, with the task's feed and since exactly as given; (2) submit. It returns every event published strictly after since (an event at exactly since is not news), about any team, in feed order, each with its seq. Work from those events alone.
+      Followed events. Keep an event when one of the task's teams is its home or away team (finals and schedule events) or its team (availability events). Drop every other event.
+      Finals. For each game with at least one kept final event, list one entry with that game's latest final (the greatest seq: a later final corrects an earlier one): game, home, away, home_score, away_score and at copied from that event. Order the entries by at ascending (earliest first), then by game id.
+      Schedule changes. For each game with at least one kept postponed or rescheduled event, take the latest such event (the greatest seq). List it only when the game has no kept final with a greater seq (a final settles the game): game, home, away, status (postponed or rescheduled), new_date (the event's new_date when rescheduled, null when postponed) and at. Order by at ascending (earliest first), then by game id.
+      Availability. For each player with at least one kept availability event, list one entry with the latest (the greatest seq): player, team, status and at. Order by the player field's full text as the feed spells it, in plain string order (first name first: "Mara Okafor" before "Priya Castellanos" before "Rosa Quintero"), not by surname.
+      Submit. feed, teams (in the given order) and since exactly as given; finals, schedule_changes and availability as above ([] where there is none); unchanged true exactly when all three lists are empty. Reason briefly: one short line per kept game or player, no prose.
+  list-events:
+    description: List every event of a bundled league feed published after a UTC time, so a person can read the raw log the brief is made from
+    runner: tool
+    tools: [list_events]
+    reference: null
+    instructions: |-
+      Call list_events with the feed (feed-a or feed-b) and the time of the last visit, a UTC time YYYY-MM-DDTHH:MM:SSZ. Use it when the person wants the raw events; the brief-changes task briefs them.

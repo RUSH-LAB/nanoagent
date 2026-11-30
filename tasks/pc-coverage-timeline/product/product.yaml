@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: Find the policy terms that applied on the event date.
+summary: Audit structured policy versions and endorsements without guessing through overlapping coverage or contradictory changes. Every resolution is checked by independent deterministic code.
+highlights:
+  - Half-open date intervals with exact category matching
+  - Conflicting endorsements remain explicitly unresolved
+  - Independent Gregorian interval verifier
+steps:
+  - Supply synthetic policies, endorsements and claim events
+  - Run the coverage resolver through MCP
+  - Inspect selected terms or a precise ambiguity status

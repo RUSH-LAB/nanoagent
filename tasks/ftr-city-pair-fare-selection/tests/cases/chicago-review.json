@@ -1,0 +1,43 @@
+{
+ "scenario": "chicago-review",
+ "note": "ORD to DCA is keyed DCA-ORD (domestic, airport codes). UA has no _CA on DCA-ORD (CSV 0), so YCA $112 although _CA seats are 'available'. BWI-ORD's YCA is $4 cheaper but is another airport's pair. M&IE: 3795 min over 3 days at $92: 69+92+69.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "YCA",
+  "fare_cents": 11200,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 23000
+ },
+ "broken": [
+  {
+   "why": "books the absent _CA as a $0 fare",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 0
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "takes the BWI-ORD pair's cheaper YCA",
+   "change": {
+    "fare_cents": 10800
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "pays 100% M&IE on all three days",
+   "change": {
+    "mie_total_cents": 27600
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "pays 75% on all three days",
+   "change": {
+    "mie_total_cents": 20700
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

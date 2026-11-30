@@ -1,0 +1,38 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: pt-trade-replay
+name: Trade Replay
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  get_trades:
+    description: Read a fixed trade log (main, all-rejected, same-day, bad-rows or duplicate-ids) in file order with the starting cash and the final price of every traded ticker
+  pin_replay:
+    description: Pin the task's answer key, the exact book and statistics that replaying the log by the rules gives, out of the model's sight
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  replay-trades:
+    description: Replay a trade log in date order and report the final positions, cash, FIFO realized profit, fees, turnover, concentration, cash exposure and the trades that could not be executed
+    runner: agent
+    tools: [get_trades]
+    reference: pin_replay
+    instructions: |-
+      Order. The file order is not date order. Process the trades sorted by date, and by id (as text) when the dates are equal.
+      Executing. A buy costs qty x price + fee: if that is more than the cash, reject the trade. A sell brings qty x price - fee: if qty is more than the shares held, reject the trade. A rejected trade changes nothing: no cash, no fees, no turnover, no profit. A row is also rejected when its side is not buy or sell, its qty is 0 or below, its price is 0 or below, or its fee is below 0.
+      Profit. realized_pnl uses FIFO lots: a sale consumes the oldest shares first, and each consumed share earns the sale price minus its purchase price. Fees are not in realized_pnl. total_fees is the sum of the fees of the executed trades.
+      Statistics. turnover = the executed traded value (sum of qty x price, buys and sells) / initial cash. A position's value is its shares x the ticker's final price. hhi = the sum over positions of (value / total position value) squared; it is null with no positions. cash_exposure = cash / (cash + total position value). positions lists only tickers with shares left.
+      Invalid logs. If two trades share an id, if initial cash is 0 or below, or if a traded ticker has no final price, set status invalid-input, positions {}, every number null and rejected_trade_ids []. Otherwise status is ok.
+      Reporting. Round money (cash, realized_pnl, total_fees) to 2 decimals and ratios (turnover, hhi, cash_exposure) to 4 decimals. Plan: exactly two steps: (1) call get_trades once, with the task input copied exactly as given; (2) submit case (copied from the task), status, positions, cash, realized_pnl, total_fees, turnover, hhi, cash_exposure and rejected_trade_ids.

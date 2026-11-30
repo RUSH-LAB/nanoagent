@@ -1,0 +1,146 @@
+{
+ "scenario": "osaka-investor-roadshow",
+ "note": "240-minute nonstop (I391) is business; 75+164 = 239 via Dalian (I427) is economy despite 434 minutes door to door; the Treasurer's DG grade and headship grant nothing; Yiming's supervisor is below Manager.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7530",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 75800,
+    "pre_trip_approver_id": "P7368",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7760",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7601",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7765",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7601",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7650",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 75800,
+    "pre_trip_approver_id": "P7540",
+    "budget_holder_approver_id": "P7601"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "gives the Treasurer business for her Director General grade",
+   "edit": {
+    "set": {
+     "P7530": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "reads the 240-minute nonstop as under four hours",
+   "edit": {
+    "set": {
+     "P7760": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 82700
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "counts Hana's 434 minutes door to door",
+   "edit": {
+    "set": {
+     "P7650": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "sends the department head's approval to the President",
+   "edit": {
+    "set": {
+     "P7530": {
+      "pre_trip_approver_id": "P7001"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "names the analyst's below-Manager supervisor",
+   "edit": {
+    "set": {
+     "P7765": {
+      "pre_trip_approver_id": "P7760"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "prices Hana's upgrade with the nonstop's fares",
+   "edit": {
+    "set": {
+     "P7650": {
+      "cost_differential_cents": 82700
+     }
+    }
+   },
+   "reason": "differential-correct"
+  },
+  {
+   "why": "forgets the Treasury Budget Holder for Hana",
+   "edit": {
+    "set": {
+     "P7650": {
+      "budget_holder_approver_id": null
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  }
+ ]
+}

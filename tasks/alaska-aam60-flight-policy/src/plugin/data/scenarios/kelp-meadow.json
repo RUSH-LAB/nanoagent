@@ -1,0 +1,183 @@
+{
+  "id": "kelp-meadow",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Before the Seattle conference on December 10 I'd like to spend a long weekend with my sister in San Francisco. My supervisor approved the detour. Please book me Anchorage to San Francisco on December 5; I'll go on to Seattle from there on the 9th.",
+  "trip": {
+    "traveller_name": "Irene Takak",
+    "traveller_title": "Fish Pathologist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-05",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Western fish health conference in Seattle, December 10-11",
+    "purpose_kind": "CONFERENCE",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "PERSONAL_ROUTING",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Dana Whitfield",
+        "approver_title": "Program Manager, the traveller's supervisor",
+        "relation": "SUPERVISOR",
+        "subject": "PERSONAL_DEVIATION",
+        "wording": "Approved: a personal stop in San Francisco on the way to the Seattle conference, with annual leave December 7-8.",
+        "given_on": "2026-11-19"
+      }
+    ],
+    "notes": [
+      "The traveller asks to fly Anchorage to San Francisco on December 5 for a personal visit, and on to Seattle on December 9."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "sfo",
+        "origin": "ANC",
+        "destination": "SFO",
+        "date": "2026-12-05",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "10:20"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "12:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 26000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 27500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "PERSONAL_TRAVEL_NOT_COVERED",
+      "TRAVELER_BUYS_PERSONAL_DEVIATION"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE",
+      "SUPERVISOR"
+    ],
+    "clauses": [
+      "TRAVELER_CONVENIENCE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        496,
+        500
+      ],
+      "sha256": "f9542c7319dadbf215a7f70159df11d509fa280baaa9a63802d76c4e13b211c0",
+      "quote": "Any interruption or deviation from the most direct and efficient means of travel for Traveler convenience requires prior approval at the agency level by the appropriate supervisor or designee. Such approvals must weigh the interests of the state as Travelers are not automatically entitled to deviations for personal convenience.",
+      "why": "a personal deviation needs prior supervisor approval"
+    },
+    {
+      "lines": [
+        503,
+        506
+      ],
+      "sha256": "3057f0200ebf139fa636b2bd3abbf7ec7c4fbafc8c337833b7bfe8a1dec4087b",
+      "quote": "are responsible for researching and purchasing air, car, and lodging for the personal portion of the travel on their own time. This is not a work function, and travel planners cannot research or purchase travel outside of the minimum itinerary required to conduct state business. The business",
+      "why": "travel planners cannot purchase travel outside the minimum business itinerary"
+    },
+    {
+      "lines": [
+        529,
+        535
+      ],
+      "sha256": "4f0609a3d229f63b21510a55d882269f9942b8de8a1029c6a71544dbfb4ab341",
+      "quote": "2. A Traveler requesting approved personal air travel deviation for an alternate routing, personal discount coupons to purchase companion travel, or travel that increases airfare, will make the transportation arrangements for the entire trip on their own time. These arrangements will be purchased by the Traveler using a personal form of payment instead of a state form of payment. Personal travel segments cannot be purchased at state-contracted rates. Exception: If",
+      "why": "an approved alternate routing is bought by the traveller, with a personal form of payment"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        256,
+        257
+      ],
+      "quote": "The Traveler is personally responsible for the change fee when the change is for personal convenience.",
+      "why": "changes after purchase"
+    }
+  ],
+  "design_notes": "An approved personal deviation for an alternate routing is arranged by the traveller for the entire trip and bought with a personal form of payment (529-535); travel planners cannot purchase travel outside the minimum business itinerary (503-506). The state buys no ticket."
+}

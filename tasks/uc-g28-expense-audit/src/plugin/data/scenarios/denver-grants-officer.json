@@ -1,0 +1,141 @@
+{
+ "scenario": "denver-grants-officer",
+ "request_text": "Systemwide development visit to the Denver and Boulder foundations. The Chancellor's office approved first class for the whole trip because of my back, so both tickets should go through; the paperwork is on file for the outbound. I stayed with my brother two nights and took him a welcome gift and a thank-you gift, together far less than two hotel nights; the first came to $75.01 only because of tax. The Boulder hotel was over $333, but I attached three comparisons from the day I booked. Noor",
+ "report_id": "TR-26-1012",
+ "traveler": {
+  "traveler_id": "U7103",
+  "name": "Noor Haddad",
+  "campus": "UC Office of the President"
+ },
+ "destination": "Denver, CO; Boulder, CO",
+ "departure_local": "2026-10-12T06:00",
+ "return_local": "2026-10-15T20:30",
+ "total_trip_minutes": 5190,
+ "federal_combined_per_diem_cents": 27800,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-10-12",
+   "category": "airfare",
+   "amount_cents": 98500,
+   "receipt_id": "R-RMA-70412",
+   "incurred_for": "business",
+   "merchant": "Rocky Mountain Air, SFO-DEN",
+   "airfare": {
+    "cabin": "first",
+    "coach_fare_cents": 31200,
+    "cabin_justification": "chancellor_written_authorization"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-10-12",
+   "category": "host_gift",
+   "amount_cents": 7501,
+   "receipt_id": "R-CBK-1012",
+   "incurred_for": "business",
+   "merchant": "Cherry Creek Bookshop (welcome gift for host)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-10-12",
+   "category": "meal",
+   "amount_cents": 3400,
+   "receipt_id": "R-LHT-1930",
+   "incurred_for": "business",
+   "merchant": "LoHi Taqueria",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-10-13",
+   "category": "lodging",
+   "amount_cents": 47150,
+   "receipt_id": "R-BFH-1013",
+   "incurred_for": "business",
+   "merchant": "Boulder Foothills Hotel",
+   "airfare": null,
+   "lodging": {
+    "nights": 1,
+    "nightly_rate_cents": 41000,
+    "taxes_and_fees_cents": 6150,
+    "conference_hotel": false,
+    "price_comparison_attached": true
+   }
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-10-13",
+   "category": "meal",
+   "amount_cents": 2800,
+   "receipt_id": "R-PSC-0745",
+   "incurred_for": "business",
+   "merchant": "Pearl Street Cafe",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-10-13",
+   "category": "meal",
+   "amount_cents": 6400,
+   "receipt_id": "R-FRB-1915",
+   "incurred_for": "business",
+   "merchant": "Flatirons Brasserie",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-10-14",
+   "category": "host_gift",
+   "amount_cents": 7500,
+   "receipt_id": "R-DBG-1014",
+   "incurred_for": "business",
+   "merchant": "Denver Botanic Gardens shop (thank-you gift for host)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L08",
+   "date": "2026-10-14",
+   "category": "meal",
+   "amount_cents": 8900,
+   "receipt_id": "R-USO-1945",
+   "incurred_for": "business",
+   "merchant": "Union Station Oyster Bar (dinner with the program officer)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L09",
+   "date": "2026-10-14",
+   "category": "incidental",
+   "amount_cents": 400,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Union Station coat check (tip)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L10",
+   "date": "2026-10-15",
+   "category": "airfare",
+   "amount_cents": 91000,
+   "receipt_id": "R-RMA-71190",
+   "incurred_for": "business",
+   "merchant": "Rocky Mountain Air, DEN-SFO",
+   "airfare": {
+    "cabin": "first",
+    "coach_fare_cents": 29800,
+    "cabin_justification": "traveler_preference"
+   },
+   "lodging": null
+  }
+ ]
+}

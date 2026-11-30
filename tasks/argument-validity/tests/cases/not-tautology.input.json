@@ -1,0 +1,13 @@
+{
+  "propositions": [
+    {
+      "name": "P",
+      "meaning": "Atomic proposition P"
+    }
+  ],
+  "premises": [],
+  "conclusion": {
+    "text": "P",
+    "formula": "P"
+  }
+}

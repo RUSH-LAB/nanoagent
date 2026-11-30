@@ -1,0 +1,15 @@
+{
+    "grid": [
+        "CATSXXX",
+        "XXXXXXX",
+        "XXXXXXX",
+        "XXXDOGX",
+        "XXXXXXX"
+    ],
+    "target_words": [
+        "CAT",
+        "DOG",
+        "TAC",
+        "BEE"
+    ]
+}

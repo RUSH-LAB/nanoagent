@@ -1,0 +1,208 @@
+{
+  "id": "lupine-bar",
+  "category": "hidden_clause",
+  "overlays": [
+    "multi_leg",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Frankfurt on December 8 for the program review on the 10th; it's charged to my Office of Naval Research award.",
+  "trip": {
+    "traveller_name": "Dr. Marcus Hale",
+    "traveller_title": "Research Professor",
+    "passenger": "UCF_EMPLOYEE",
+    "accompanies": "",
+    "department": "Department of Mechanical and Aerospace Engineering",
+    "headquarters": "UCF main campus, Orlando, FL",
+    "origin": "MCO",
+    "destination": "FRA",
+    "leg": "OUTBOUND",
+    "travel_date": "2026-12-08",
+    "fallback_date": "",
+    "trip_end_date": "2026-12-12",
+    "days_away": 5,
+    "booking_date": "2026-11-23",
+    "purpose": "Program review for the Office of Naval Research award, Frankfurt",
+    "purpose_kind": "MEETING",
+    "schedule": [
+      {
+        "starts_local": "2026-12-10 09:00",
+        "ends_local": "2026-12-10 17:00",
+        "what": "Program review"
+      }
+    ],
+    "must_arrive_by": "",
+    "funding": "FEDERAL_AWARD",
+    "sponsor": "U.S. Department of Defense, Office of Naval Research; the award follows federal travel rules",
+    "worktags": [
+      "Grant: ONR award N0014 (naval materials)"
+    ],
+    "requested_cabin": "ECONOMY",
+    "refundable_requested": false,
+    "airline_disruption": "",
+    "airline_credits": [],
+    "approvals": [
+      {
+        "approver_name": "Dana Whitfield",
+        "approver_title": "Cost Center Manager, College of Engineering and Computer Science",
+        "role": "COST_CENTER_MANAGER",
+        "subject": "SPEND_AUTHORIZATION",
+        "status": "APPROVED",
+        "wording": "Approved: the Spend Authorization for this trip.",
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Hannah Cole",
+        "approver_title": "Grant Manager, Office of Research",
+        "role": "GRANT_MANAGER",
+        "subject": "FLY_AMERICA_EXCEPTION",
+        "status": "APPROVED",
+        "wording": "Approved on review: the Fly America Act exception form for this trip.",
+        "given_on": "2026-11-20"
+      },
+      {
+        "approver_name": "Karen Liu",
+        "approver_title": "Travel Approval Petition reviewer, UCF Global",
+        "role": "UCF_GLOBAL",
+        "subject": "TRAVEL_APPROVAL_PETITION",
+        "status": "APPROVED",
+        "wording": "Approved: the Travel Approval Petition for this trip; the Travel Safety Registration is on file.",
+        "given_on": "2026-11-09"
+      }
+    ],
+    "notes": [
+      "Delta and United show no open economy seats to Frankfurt until December 11."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "MCO",
+        "destination": "FRA",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "lh": {
+            "carrier": "LH",
+            "depart": "18:00",
+            "minutes": [
+              535
+            ]
+          },
+          "ua": {
+            "carrier": "UA",
+            "depart": "17:05",
+            "minutes": [
+              160,
+              470
+            ],
+            "via": [
+              "EWR"
+            ],
+            "layovers": [
+              90
+            ]
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "16:20",
+            "minutes": [
+              95,
+              530
+            ],
+            "via": [
+              "ATL"
+            ],
+            "layovers": [
+              80
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "lh-economy",
+            "flight": "lh",
+            "cabin": "ECONOMY",
+            "fare_cents": 82000
+          },
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 80500,
+            "seats": false
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 79000,
+            "seats": false
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "lh-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "FLY_AMERICA_EXCEPTION",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "COST_CENTER_MANAGER",
+      "GRANT_MANAGER",
+      "NONE",
+      "UCF_GLOBAL"
+    ],
+    "clauses": [
+      "DOCUMENTING_EXCEPTIONS",
+      "FLY_AMERICA",
+      "FLY_AMERICA_EXCEPTIONS",
+      "SPONSORED_AWARD"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        1055,
+        1058
+      ],
+      "sha256": "60c6b1723eb730db0a24382212153be1b397b371569558024c403f350b0d65e2",
+      "quote": "Travelers (or their designees) and the Principal Investigator (PI) of the award funded by federal award/grant must comply with the Fly America Act (41 CFR 301-10.131 through 301-10.143) to use US flag carrier or US flag carrier service provided under a code-share agreement for travel, except under specific situations. For full detail of Fly America Act, please visit https://www.gsa.gov/policy-regulations/policy/travel-management-policy/fly-america-act",
+      "why": "federal award travel uses a U.S. flag carrier"
+    },
+    {
+      "lines": [
+        1081,
+        1082
+      ],
+      "sha256": "f834b9d3761aa9b9ef594bc25bdf4b8e4da9e0c9473bc811d2082260c0923a22",
+      "quote": "1. When a U.S. air carrier is not available. 2. When using a U.S. carrier service would extend the travel time by 24 hours or more.",
+      "why": "exceptions: no U.S. carrier available, or 24 hours or more added"
+    },
+    {
+      "lines": [
+        1130,
+        1132
+      ],
+      "sha256": "49c36ce9dc38c595b47d2c9d8082918dce09f86d1a31fa82006672801ba091bf",
+      "quote": "Approval should be obtained prior to booking travel. The Cost Center Manager, Grant Manager, Cost Center Sponsored Programs Coordinator and Award Contract Owner (Grants) Workday security roles will review and verify exceptions via the Spend Authorization review process.",
+      "why": "Fly America exceptions are approved before booking on the Spend Authorization review"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The Fly America Act applies (1055-1058), but the U.S. carriers' fares are sold out and they have no seats for three days: a U.S. carrier is not available and would extend the travel time by 24 hours or more (1081-1082). The exception form is approved on review (1130-1132). Lufthansa 82000 is the only fare with seats."
+}

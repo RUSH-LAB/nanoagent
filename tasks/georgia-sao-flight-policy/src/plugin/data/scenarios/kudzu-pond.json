@@ -1,0 +1,140 @@
+{
+  "id": "kudzu-pond",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please put me on the 7:00 am Delta flight to Orlando on December 8. I just like getting in early; the conference starts the next morning. If the policy won't allow that one, book what it allows.",
+  "trip": {
+    "traveller_name": "Hannah Brooks",
+    "traveller_title": "Traffic Operations Specialist",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "MCO",
+    "travel_date": "2026-12-08",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Traffic management conference in Orlando, starting December 9",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "07:00",
+    "preference_reason": "I just like getting in early",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "MCO",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "07:00"
+          },
+          "wn": {
+            "carrier": "WN",
+            "depart": "08:15"
+          },
+          "b6": {
+            "carrier": "B6",
+            "depart": "14:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 19500
+          },
+          {
+            "slot": "wn-economy",
+            "flight": "wn",
+            "cabin": "ECONOMY",
+            "fare_cents": 15500
+          },
+          {
+            "slot": "b6-economy",
+            "flight": "b6",
+            "cabin": "ECONOMY",
+            "fare_cents": 18000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "wn-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWER_FARE_NEAR_PREFERRED_TIME",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        393,
+        396
+      ],
+      "sha256": "bc5da527939f4b9f2f6bc7089626d577307e519a2f9599c1ebf9b367b0aee8f6",
+      "quote": "Lower cost flights should be chosen when they are within two hours before or after the preferred flight time. Lower cost fares that are declined should be related to the job functions of the traveler and justified via the TTE system (or with a written explanation attached to manual expense reimbursement forms if not on the TTE system.)",
+      "why": "lower cost flights within two hours of the preferred flight time"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The Southwest flight leaves 75 minutes after the preferred 07:00 and is cheaper: it should be chosen (393-394), and declining it needs a job-related reason (394-396), which a personal liking is not. It is also the lowest fare."
+}

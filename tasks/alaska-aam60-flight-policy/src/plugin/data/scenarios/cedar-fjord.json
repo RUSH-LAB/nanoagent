@@ -1,0 +1,171 @@
+{
+  "id": "cedar-fjord",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need to get to Vancouver for the Pacific salmon treaty working group on December 8. Economy is fine.",
+  "trip": {
+    "traveller_name": "Mara Lindgren",
+    "traveller_title": "Salmon Treaty Coordinator",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "YVR",
+    "travel_date": "2026-12-08",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Pacific salmon treaty working group in Vancouver, British Columbia",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "YVR",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:15"
+          },
+          "canada": {
+            "carrier": "AC",
+            "depart": "10:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          },
+          {
+            "slot": "canada-economy",
+            "flight": "canada",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "canada-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        341,
+        344
+      ],
+      "sha256": "d0ad136007d3a1f24d20f270a1eb231145ea67fbaafd319b3cb22c2b8cf2e2c6",
+      "quote": "The statutes require purchasing the best fare for the most direct route that meets the state's business needs. This requirement also applies to contractors traveling on behalf of the state, regardless of whether the state is paying the travel expenses directly or reimbursing the contractor. The",
+      "why": "the best fare for the most direct route, for employees and contractors"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        347,
+        349
+      ],
+      "quote": "Federally funded or reimbursed Travelers are required",
+      "why": "the trip is not federally funded"
+    }
+  ],
+  "design_notes": "British Columbia is in the Governor's Office tier (290-293) and all three approvals are on file; the trip is state funded, so the Fly America Act does not reach it: the lowest fare, Air Canada."
+}

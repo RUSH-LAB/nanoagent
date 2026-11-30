@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Group similar research concepts into clusters, checked concept by concept"
+summary: "GapMap finds pairs of research concepts that are semantically similar, and this task turns those pairs into groups. Pick a bundled similarity graph and a threshold from 0 to 100. The agent keeps every edge that scores at least the threshold, ignores self-loops, and joins concepts linked by any chain of kept edges, so if A is like B and B is like C, all three form one cluster. It submits every cluster, singletons included, in a fixed order. The check recomputes the clusters from the raw graph and scores the share of concepts placed in exactly the right cluster."
+highlights:
+  - "Deterministic rules: every graph and threshold has exactly one correct set of clusters"
+  - "Inclusive integer thresholds, self-loops and pairs listed both ways all handled by fixed rules"
+  - "Three bundled graphs: a smoke test, realistic NLP concepts, and every boundary case"
+  - "The verifier names each wrong cluster with its expected and submitted members"
+steps:
+  - "Choose a graph (small, standard or edge-cases) and a similarity threshold from 0 to 100"
+  - "The agent reads the graph, keeps the edges that meet the threshold, and works out the clusters by hand"
+  - "See every cluster and each check of the verdict, with the clusters that differ"

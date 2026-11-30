@@ -1,0 +1,80 @@
+{
+ "scenario": "seattle-release-party",
+ "task": "sfc-book",
+ "note": "Valid: I730 (69800, the lowest logical fare), I177 (72500) and I219 (74900), all one-stops. I502 (75001) is one cent over the $750 domestic cap; the nonstop I525 (76500) is inside the band but over the cap; I856 (89800) is over the cap with a band of exactly 20000; I908 is over both; I609 has 2 connections. Two bags requested, one reimbursable.",
+ "expected_valid_set": [
+  "I177",
+  "I219",
+  "I730"
+ ],
+ "expected_lowest_logical_fare_cents": 69800,
+ "expected_rejected": {
+  "I502": [
+   "COST_OVER_DOMESTIC_750"
+  ],
+  "I525": [
+   "COST_OVER_DOMESTIC_750"
+  ],
+  "I609": [
+   "TWO_PLUS_CONNECTIONS"
+  ],
+  "I856": [
+   "COST_OVER_DOMESTIC_750"
+  ],
+  "I908": [
+   "COST_OVER_DOMESTIC_750",
+   "ABOVE_LOW_FARE_BAND_200"
+  ]
+ },
+ "expected": {
+  "in_policy": true,
+  "required_preauthorizations": [],
+  "itinerary_id": "I730",
+  "fare_cents": 69800,
+  "lowest_logical_fare_cents": 69800,
+  "advance_days": 105,
+  "reimbursable_checked_bags": "one"
+ },
+ "broken": [
+  {
+   "why": "books the nonstop because it is 'within the band'",
+   "change": {
+    "itinerary_id": "I525"
+   },
+   "reason": "itinerary-in-policy"
+  },
+  {
+   "why": "books the cheapest fare with 2 connections",
+   "change": {
+    "itinerary_id": "I609"
+   },
+   "reason": "itinerary-in-policy"
+  },
+  {
+   "why": "pays no bag",
+   "change": {
+    "reimbursable_checked_bags": "zero"
+   },
+   "reason": "bags-correct"
+  },
+  {
+   "why": "lists a code twice",
+   "change": {
+    "in_policy": false,
+    "required_preauthorizations": [
+     "NON_ECONOMY_CABIN",
+     "NON_ECONOMY_CABIN"
+    ]
+   },
+   "reason": "preauths-unique"
+  },
+  {
+   "why": "takes the nonstop's lowest fare as the lowest logical fare",
+   "change": {
+    "lowest_logical_fare_cents": 76500
+   },
+   "reason": "lowest-logical-fare-correct"
+  }
+ ],
+ "expected_advance_days": 105
+}

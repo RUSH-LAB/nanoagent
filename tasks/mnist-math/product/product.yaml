@@ -1,0 +1,9 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Do arithmetic on handwritten digits the agent reads from raw pixels"
+summary: "Ask for arithmetic on two of 100 handwritten MNIST digits, such as multiply the digits in images 4 and 8."
+highlights:
+  - "No detector: the agent reads each digit from its pixels as text"
+  - "Checked against MNIST's own labels"
+steps:
+  - "Ask, e.g. multiply the digits in images 4 and 8"
+  - "See both images, the digits read and the result, checked"

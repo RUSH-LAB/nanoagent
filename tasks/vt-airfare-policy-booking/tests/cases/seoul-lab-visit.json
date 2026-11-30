@@ -1,0 +1,55 @@
+{
+ "scenario": "seoul-lab-visit",
+ "note": "Business requested, meeting at 09:00Z on 2027-01-20. UA 893 (870 minutes) lands 06:00Z, exactly 180 minutes before: within the window, so business. KE 94 (865 minutes, cheaper business) lands 05:59Z, 181 minutes before: one past the window, so premium economy at most. The IAD-SFO-ICN connection (750-minute leg, 70 minutes before) and the ROA-IAD connection also allow business but cost more; the SEA connection lands after the meeting; KE 36 leaves ATL.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I481",
+  "cabin": "business",
+  "reimbursable_amount_cents": 618000,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "takes the cheaper Korean Air business fare, which lands 181 minutes before the meeting",
+   "change": {
+    "itinerary_id": "I707",
+    "reimbursable_amount_cents": 579000
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "treats exactly 180 minutes as outside the window and books premium economy",
+   "change": {
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 262000
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the dearer SFO connection, which also qualifies",
+   "change": {
+    "itinerary_id": "I997",
+    "reimbursable_amount_cents": 641000
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the Korean Air nonstop from ATL",
+   "change": {
+    "itinerary_id": "I388",
+    "reimbursable_amount_cents": 565000
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books premium economy on the connection that lands after the meeting",
+   "change": {
+    "itinerary_id": "I651",
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 229000
+   },
+   "reason": "cabin-correct"
+  }
+ ]
+}

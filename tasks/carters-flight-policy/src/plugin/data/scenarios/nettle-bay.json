@@ -1,0 +1,142 @@
+{
+  "id": "nettle-bay",
+  "category": "flag",
+  "overlays": [
+    "approval_required"
+  ],
+  "twin_of": "marigold-sill",
+  "twin_fact": "the T&E Manager's approval is missing or on file",
+  "flag_twins": [
+    "amber-finch",
+    "marigold-sill"
+  ],
+  "ambiguity_note": "none: a second approval is required and missing; the text is clear",
+  "request": "Atlanta to LaGuardia on December 15th for the account review at our New York office. The buyer may move the meeting at short notice, so I need a refundable ticket. My supervisor Dana Price approved a refundable fare.",
+  "trip": {
+    "traveller_name": "Leah Brooks",
+    "traveller_title": "Senior Account Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Wholesale",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LGA",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-27",
+    "purpose": "Account review at the New York office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": true,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [
+      {
+        "role": "SUPERVISOR",
+        "name": "Dana Price",
+        "subject": "REFUNDABLE_FARE"
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LGA",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "early": {
+            "carrier": "DL",
+            "depart": "06:30"
+          },
+          "mid": {
+            "carrier": "DL",
+            "depart": "09:00"
+          },
+          "noon": {
+            "carrier": "AA",
+            "depart": "11:15"
+          },
+          "afternoon": {
+            "carrier": "AA",
+            "depart": "13:00"
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "17:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "mid-economy",
+            "flight": "mid",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "noon-economy",
+            "flight": "noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "afternoon-flex",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 34500,
+            "refundable": true
+          },
+          {
+            "slot": "late-flex",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 31800,
+            "refundable": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "late-flex"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "TE_MANAGER"
+    ],
+    "clauses": [
+      "AIR_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        149,
+        150
+      ],
+      "sha256": "823ad50be2605bc73aafda650a68a2322900676d2e46314de96e2e919e27dbba",
+      "quote": "I. Non-refundable tickets should be purchased in virtually all instances. Refundable flights must be approved in advance by your supervisor and the T&E Manager (Catherine Newbill).",
+      "why": "refundable flights need the supervisor's and the T&E Manager's advance approval"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 149-150: a refundable flight must be approved in advance by the supervisor AND the T&E Manager. Only the supervisor has approved: hold the cheapest refundable fare for the T&E Manager. Approval required, not 'no compliant offer'."
+}

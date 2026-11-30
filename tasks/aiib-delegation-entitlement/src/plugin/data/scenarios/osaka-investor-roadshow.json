@@ -1,0 +1,33 @@
+{
+ "scenario": "osaka-investor-roadshow",
+ "request_text": "Treasury takes the sustainable development bond roadshow to Osaka on 14 June. Fatima, our Treasurer and a Director General, stops in Dalian on the way to meet the port authority's finance team, so she is on the Harbour Line connection, and as head of department she expects business. Isabel is on the Silk Crane nonstop in business. Yiming is fine in economy on the nonstop. Hana from Communications joins Fatima on the Dalian routing for the press briefing and asks for business too: 'it is over seven hours door to door with that layover, surely that counts.'",
+ "request_date": "2027-03-29",
+ "mission": "Osaka, Japan: sustainable development bond investor roadshow",
+ "planning_unit": "TRS",
+ "travelers": [
+  {
+   "traveler_id": "P7530",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I427"
+  },
+  {
+   "traveler_id": "P7760",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I391"
+  },
+  {
+   "traveler_id": "P7765",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I391"
+  },
+  {
+   "traveler_id": "P7650",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I427"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "note": "The search shows no ladder, but a ladder is invented anyway.",
+ "task": "solve-ladder",
+ "arguments": {
+  "start": "blaw",
+  "end": "epha"
+ },
+ "steps": [
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "blaw",
+     "epha"
+    ]
+   }
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "solvable": true,
+    "ladder": [
+     "blaw",
+     "blab",
+     "epha"
+    ]
+   }
+  }
+ ],
+ "answer": "Submitted.",
+ "expect": {
+  "valid": false,
+  "score_max": 0.0,
+  "message_contains": "no ladder from"
+ }
+}

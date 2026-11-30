@@ -1,0 +1,42 @@
+{
+ "scenario": "denver-basin-briefing",
+ "request_text": "River-basin briefing in Denver, there and back in a day. Sagebrush Air matches United's $117 to the dollar on a public fare, and I have had better luck with their schedule, so book Sagebrush.",
+ "traveler": {
+  "traveler_id": "E9047",
+  "name": "Carlos Mendes",
+  "agency": "U.S. Geological Survey, Pasadena office",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "LAX",
+ "destination": "DEN",
+ "travel_date": "2027-02-23",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 2410",
+   "origin": "LAX",
+   "destination": "DEN",
+   "depart_local": "2027-02-23T08:00",
+   "arrive_local": "2027-02-23T11:25",
+   "depart_utc": "2027-02-23T16:00Z",
+   "arrive_utc": "2027-02-23T18:25Z",
+   "in_air_minutes": 145
+  }
+ ],
+ "scheduled_journey_minutes": 145,
+ "ca_seats_available": true,
+ "public_fare_offer": {
+  "carrier": "SG",
+  "carrier_name": "Sagebrush Air (fictional)",
+  "fare_cents": 11700,
+  "restricted_to_government": false,
+  "added_trip_costs_cents": 0
+ },
+ "per_diem": {
+  "location_id": "denver-aurora",
+  "travel_status_start_local": "2027-02-23T05:30",
+  "travel_status_end_local": "2027-02-23T19:30",
+  "travel_status_minutes": 840,
+  "calendar_days": 1
+ }
+}

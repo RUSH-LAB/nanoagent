@@ -1,0 +1,80 @@
+[
+ {
+  "unit_id": "CEIU",
+  "name": "Complaints-resolution, Evaluation and Integrity Unit",
+  "head_id": "P7451",
+  "budget_holder_id": "P7633"
+ },
+ {
+  "unit_id": "COM",
+  "name": "Communications Department",
+  "head_id": "P7540",
+  "budget_holder_id": "P7540"
+ },
+ {
+  "unit_id": "HRD",
+  "name": "Human Resources Department",
+  "head_id": "P7545",
+  "budget_holder_id": "P7612"
+ },
+ {
+  "unit_id": "INF",
+  "name": "Infrastructure Investment Department",
+  "head_id": "P7509",
+  "budget_holder_id": "P7588"
+ },
+ {
+  "unit_id": "OGC",
+  "name": "Office of the General Counsel",
+  "head_id": "P7420",
+  "budget_holder_id": "P7420"
+ },
+ {
+  "unit_id": "OP",
+  "name": "Office of the President",
+  "head_id": "P7001",
+  "budget_holder_id": "P7001"
+ },
+ {
+  "unit_id": "RSK",
+  "name": "Risk Management Department",
+  "head_id": "P7433",
+  "budget_holder_id": "P7433"
+ },
+ {
+  "unit_id": "SEC",
+  "name": "Corporate Secretariat",
+  "head_id": "P7466",
+  "budget_holder_id": "P7466"
+ },
+ {
+  "unit_id": "STR",
+  "name": "Strategy Department",
+  "head_id": "P7512",
+  "budget_holder_id": "P7512"
+ },
+ {
+  "unit_id": "TRS",
+  "name": "Treasury Department",
+  "head_id": "P7530",
+  "budget_holder_id": "P7601"
+ },
+ {
+  "unit_id": "VPCAO",
+  "name": "Office of the Vice President and Chief Administration Officer",
+  "head_id": "P7368",
+  "budget_holder_id": "P7368"
+ },
+ {
+  "unit_id": "VPIS",
+  "name": "Office of the Vice President, Investment Solutions",
+  "head_id": "P7315",
+  "budget_holder_id": "P7315"
+ },
+ {
+  "unit_id": "VPPS",
+  "name": "Office of the Vice President, Policy and Strategy",
+  "head_id": "P7342",
+  "budget_holder_id": "P7342"
+ }
+]

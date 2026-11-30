@@ -1,0 +1,10 @@
+[
+  {"paper_id": "2305.14314", "keywords": ["LLMs", "Instruction Tuning", "RLHF"]},
+  {"paper_id": "2201.11903", "keywords": ["CoT", "Reasoning", "Large Language Model"]},
+  {"paper_id": "2005.11401", "keywords": ["RAG", "Dense Retrieval", "Open-Domain QA"]},
+  {"paper_id": "1810.04805", "keywords": ["BERT", "PLMs", "Transformers"]},
+  {"paper_id": "1706.03762", "keywords": ["NMT", "Self-Attention", "Machine Translation"]},
+  {"paper_id": "1301.3781", "keywords": ["word2vec", "Word Embeddings", "Distributional Semantics"]},
+  {"paper_id": "1508.05326", "keywords": ["NLI", "Textual Entailment", "Datasets"]},
+  {"paper_id": "1907.11692", "keywords": ["Sentiment Analysis", "News", "Social Media"]}
+]

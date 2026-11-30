@@ -1,0 +1,104 @@
+{
+ "scenario": "portland-visiting-lecturer",
+ "request_text": "Twenty-nine nights at the Portland institute for the summer lecture series, and I flew home the morning of day 30. This was effectively a month-long assignment, so please apply the long-term per diem rules rather than the daily caps, the way the Seattle rotations are handled; the $333 hotel line is meant for short stays, and the suites ran $340 a night. My last night I stayed with a colleague and took her a book. Samuel",
+ "report_id": "TR-26-0706B",
+ "traveler": {
+  "traveler_id": "U6480",
+  "name": "Dr. Samuel Okafor",
+  "campus": "UC Merced"
+ },
+ "destination": "Portland, OR",
+ "departure_local": "2026-07-06T08:00",
+ "return_local": "2026-08-05T07:59",
+ "total_trip_minutes": 43199,
+ "federal_combined_per_diem_cents": 18900,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-07-06",
+   "category": "airfare",
+   "amount_cents": 29840,
+   "receipt_id": "R-CSA-20331",
+   "incurred_for": "business",
+   "merchant": "Coastline Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 29840,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-07-06",
+   "category": "lodging",
+   "amount_cents": 1045160,
+   "receipt_id": "R-PRS-0706",
+   "incurred_for": "business",
+   "merchant": "Pearl District Residence Suites",
+   "airfare": null,
+   "lodging": {
+    "nights": 29,
+    "nightly_rate_cents": 34000,
+    "taxes_and_fees_cents": 59160,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-07-06",
+   "category": "meal",
+   "amount_cents": 4200,
+   "receipt_id": "R-HBK-1915",
+   "incurred_for": "business",
+   "merchant": "Hawthorne Bistro",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-07-18",
+   "category": "meal",
+   "amount_cents": 4801,
+   "receipt_id": "R-PFM-1230",
+   "incurred_for": "business",
+   "merchant": "Portland Farmers Market (groceries)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-07-25",
+   "category": "meal",
+   "amount_cents": 9201,
+   "receipt_id": "R-WBH-2010",
+   "incurred_for": "business",
+   "merchant": "Willamette Brewhouse (department dinner)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-08-04",
+   "category": "host_gift",
+   "amount_cents": 2499,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Powell's Books (gift for host)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-08-05",
+   "category": "meal",
+   "amount_cents": 2600,
+   "receipt_id": "R-PDX-0630",
+   "incurred_for": "business",
+   "merchant": "PDX Concourse D Cafe",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

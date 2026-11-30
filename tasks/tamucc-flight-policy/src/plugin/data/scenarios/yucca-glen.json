@@ -1,0 +1,182 @@
+{
+  "id": "yucca-glen",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "cedar-wren",
+    "juniper-reef"
+  ],
+  "ambiguity_note": {
+    "phrase": "These additional charges may not be allowable on sponsored research accounts",
+    "readings": [
+      "the Vice President's approval is on file and nothing forbids the charge outright: book the United business fare",
+      "the business allowance is a local-funds rule and may not be allowable on a sponsored award, which follows its most restrictive guidelines: book the United economy fare"
+    ]
+  },
+  "request": "Business class please, Houston to Boston on April 12th, on my federal research grant. Our VP for Research approved business because I'll be working through the review data on the flight; the program review is at 8:30 the next morning.",
+  "trip": {
+    "traveller_name": "Dr. Daniel Kim",
+    "traveller_title": "Professor of Computational Hydrology",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "BOS",
+    "travel_date": "2027-04-12",
+    "booking_date": "2027-03-15",
+    "must_arrive_by": "2027-04-13 08:00",
+    "purpose": "Present results at the federal sponsor's program review in Boston",
+    "purpose_kind": "RESEARCH",
+    "students_recruited_from": "",
+    "funding": "FEDERAL_SPONSORED_RESEARCH",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "BUSINESS",
+    "wants_refundable": false,
+    "premium_cabin_reason": "Works through the review data on the flight before presenting the next morning",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-03-08",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Physical Sciences",
+        "subject": "TRAVEL_REQUEST"
+      },
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Dr. Ana Ruiz, Vice President for Research and Innovation",
+        "subject": "PREMIUM_CABIN"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "BOS",
+        "date": "2027-04-12",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "09:00"
+          },
+          "jetblue": {
+            "carrier": "B6",
+            "depart": "10:30"
+          },
+          "delta": {
+            "carrier": "DL",
+            "via": [
+              "ATL"
+            ],
+            "depart": "07:30",
+            "layovers": [
+              70
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 31800
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 145000
+          },
+          {
+            "slot": "jetblue-economy",
+            "flight": "jetblue",
+            "cabin": "ECONOMY",
+            "fare_cents": 33500
+          },
+          {
+            "slot": "jetblue-business",
+            "flight": "jetblue",
+            "cabin": "BUSINESS",
+            "fare_cents": 152000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 35200
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 169000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "united-business",
+      "united-economy"
+    ],
+    "cabins": [
+      "BUSINESS",
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "NOT_NAMED",
+      "SPONSORED_RESEARCH_ADMINISTRATOR"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "SPONSORED_RESEARCH"
+    ],
+    "unclear_phrase": "These additional charges may not be allowable on sponsored research accounts"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        491,
+        493
+      ],
+      "sha256": "3a0d57b1f1f3dfd5f0d26f081763817767d39a92a146110ac50723d4a3c9f6bf",
+      "quote": "If there is a benefit or cost savings, Business/First Class airfare can be approved by the appropriate Vice President prior to the trip. Approval must be attached to the expense report.",
+      "why": "local funds: business with the Vice President's prior approval"
+    },
+    {
+      "lines": [
+        495,
+        496
+      ],
+      "sha256": "3e54e307a207762dcb72a7913429e6af251f9beaa680cdd386b248878797de03",
+      "quote": "These additional charges may not be allowable on sponsored research accounts but may be absorbed by unrestricted accounts.",
+      "why": "the premium charges on sponsored accounts"
+    },
+    {
+      "lines": [
+        206,
+        209
+      ],
+      "sha256": "e032b476607bfbf974926e8855c750d947bdbde91350338120f62de57faf010d",
+      "quote": "Allowable Expenses from Sponsored Research If expenses are incurred under a sponsored research project, the expenses must follow the most restrictive guidelines applicable to the award. These restrictions can include additional receipt requirements, spending limits, etc. Please consult your sponsored research administrator prior to travel.",
+      "why": "sponsored research follows the award's most restrictive guidelines"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The Vice President's approval of business for a benefit is on file (lines 491-493), but that rule sits under local funds, and lines 495-496 say these additional charges 'may not be allowable on sponsored research accounts'; sponsored travel follows the award's most restrictive guidelines (lines 207-209). Whether the business fare may be bought on the federal award is open: hold the United business or the United economy fare (United is the STMP contract airline and the cheapest in each cabin, and every airline is a US carrier, so Fly America and the STMP reading do not split the airline)."
+}

@@ -1,0 +1,43 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: gap-backtest
+name: Gap Backtest
+version: 0.1.2
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  describe_corpus:
+    description: Give a bundled corpus's first and last publication year, its papers per year and its concept count
+  find_gaps:
+    description: Find every gap in one year range, two frequent and similar concepts whose papers in the range rarely overlap, save them as a gap set, and return its gap_set_id, the related pair count and the gaps with their intersection and union sizes in the range
+  count_cooccurrence:
+    description: For every pair of a saved gap set, count the papers of one year range that mention both concepts; the range may be any range within the corpus, or the empty range after its last year
+  exact_emerged_gaps:
+    description: Compute the gaps by the cutoff year, their co-occurrence after it and the emerged gaps exactly, the task's reference
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  find-emerged-gaps:
+    description: Backtest research gaps, count the gaps that existed by a cutoff year using only papers up to it, and find which of them were studied together at least min_growth times in the years after
+    runner: agent
+    tools: [describe_corpus, find_gaps, count_cooccurrence]
+    reference: exact_emerged_gaps
+    instructions: |-
+      Backtest research gaps in the dataset: find the gaps that existed by cutoff_year, judged only from papers published up to that year, then find which of them were studied together at least min_growth times in the years after.
+      Everything depends on a year range, from first_year to last_year inclusive: a concept's papers in a range are its papers published in those years. In a range, a concept is frequent when at least min_papers of its papers fall in the range. Two concepts are similar when the cosine of their embeddings is at least threshold, and they must not be nested (one name inside the other, as translation is in machine translation). A gap in a range is a pair of two distinct concepts, both frequent in the range, similar and not nested, whose papers in the range have Jaccard similarity |A ∩ B| / |A ∪ B| at most max_jaccard. The co-occurrence of a pair in a range is how many papers of the range mention both concepts. All of this is decided exactly, with integers and fractions.
+      The task has two stages. The before stage runs from the corpus's first year to cutoff_year: cutoff_year itself belongs to the before stage. The after stage runs from cutoff_year + 1 to the corpus's last year. A gap emerged when it is a gap in the before stage and its co-occurrence in the after stage is at least min_growth. If cutoff_year is the corpus's last year, the after stage is empty and no gap emerged. describe_corpus gives the corpus's first and last year.
+      find_gaps finds every gap in the range you pass, saves them as a gap set and returns its gap_set_id. count_cooccurrence takes a gap_set_id, never a list of pairs, and counts every pair of that gap set in the range you pass. The tools never know cutoff_year: choosing each range is up to you, and they accept any range within the corpus. The only empty range count_cooccurrence accepts is first_year one past the corpus's last year, with last_year the last year; it counts 0 for every pair. Pass min_papers, threshold and max_jaccard exactly as the task gives them.
+      The ranges are part of what is checked, from the gap sets and counts the tools save. Your answer passes only if a find_gaps call covered exactly the corpus's first year to cutoff_year with the task's dataset, min_papers, threshold and max_jaccard, gaps_at_cutoff equals that call's gap_count, and every pair you submit has a count of at least min_growth in a count_cooccurrence call on that same gap_set_id covering exactly cutoff_year + 1 to the corpus's last year. Calls with other ranges or values are allowed, for exploring, but they count for nothing. When cutoff_year is the last year, no count_cooccurrence call is needed.
+      Keep each step short: every reply is limited to about 2,000 tokens, and a reply that runs out before calling a tool ends the task, so call a tool after brief reasoning instead of computing estimates by hand.
+      Submit gaps_at_cutoff, the number of gaps in the before stage, and emerged, every emerged gap once, with a and b exactly as the tools return them. Submit no other pair: a pair that did not emerge makes the answer wrong, and so does a wrong gaps_at_cutoff. An empty emerged list is the correct answer when no gap emerged.

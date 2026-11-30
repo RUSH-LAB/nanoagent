@@ -1,0 +1,137 @@
+{
+  "id": "amber-larch",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need to get to Denver on January 20th for the chemistry society's regional meeting, which starts the next morning. Coach is fine.",
+  "trip": {
+    "traveller_name": "Lena Ortiz",
+    "traveller_title": "Associate Professor of Chemistry",
+    "origin": "ORD",
+    "destination": "DEN",
+    "travel_date": "2027-01-20",
+    "booking_date": "2026-12-02",
+    "purpose": "American Chemical Society regional meeting in Denver",
+    "business_destination": "DEN",
+    "business_dates": "2027-01-21 to 2027-01-23",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "DEN",
+        "date": "2027-01-20",
+        "return_date": "",
+        "background": 2,
+        "flights": {
+          "early": {
+            "carrier": "UA",
+            "depart": "06:30"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "08:15"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "11:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "early-economy",
+            "flight": "early",
+            "cabin": "ECONOMY",
+            "fare_cents": 18900,
+            "seats": false
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 20400
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "southwest-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Coach only (line 91) at the lowest available fare that meets the business needs (line 97). The cheaper 06:30 United seat is sold out, so the lowest fare that can be bought is Southwest at $204. The meeting starts the next morning, so every flight lands in time. The trip's workflow approval is on file (lines 82-83)."
+}

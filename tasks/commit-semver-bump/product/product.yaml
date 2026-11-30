@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Get your next version number and changelog from your commits"
+summary: "Paste the commit messages since your last release and the current version, and it reads them as conventional commits, picks the right semantic version bump and groups the changes into breaking changes, features and fixes."
+highlights:
+  - "Follows the conventional commits header and BREAKING CHANGE footer"
+  - "Knows that before 1.0.0 a breaking change bumps only the minor version"
+  - "Messages that do not follow the format are left out, not guessed at"
+steps:
+  - "Paste the current version and the commit messages, oldest first"
+  - "It reads each commit and finds the biggest change"
+  - "It gives the next version and the changelog groups"

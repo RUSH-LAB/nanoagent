@@ -1,0 +1,97 @@
+{
+ "scenario": "tashkent-delegation",
+ "note": "360-minute nonstop; two training participants fly economy; the organiser is on mission.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7612",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7545",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7790",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7633",
+    "budget_holder_approver_id": "P7612"
+   },
+   {
+    "traveler_id": "P7760",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 120200,
+    "pre_trip_approver_id": "P7601",
+    "budget_holder_approver_id": "P7612"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "gives the training participant business for a six-hour flight",
+   "edit": {
+    "set": {
+     "P7760": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "treats the organiser as a training participant",
+   "edit": {
+    "set": {
+     "P7612": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 120200
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "adds a Budget Holder for HR's own organiser",
+   "edit": {
+    "set": {
+     "P7612": {
+      "budget_holder_approver_id": "P7612"
+     }
+    }
+   },
+   "reason": "no-self-approval"
+  },
+  {
+   "why": "marks an upgrade as allowed",
+   "edit": {
+    "set": {
+     "P7760": {
+      "requested_cabin_allowed": true
+     }
+    }
+   },
+   "reason": "allowed-matches-levels"
+  }
+ ]
+}

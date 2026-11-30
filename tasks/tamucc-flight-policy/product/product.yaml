@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "One flight request, a public university's real travel guidebook: book it, refuse it, or hold it for sign-off"
+summary: "An agent handles one traveller's flight request under the Texas A&M University-Corpus Christi Travel Guidebook (revised February 2022), read verbatim. It reads the trip record, searches a simulated flight world (real airports and airlines, synthetic schedules and fares) and submits a decision with the offer, cabin, reason, approver and guidebook section. A deterministic verifier rebuilds the offers and the guidebook's answer itself and checks every field. Twenty-four cases turn on the account that pays: the state contract airline, cabins on state and local funds, Fly America on federal awards, Austin trips that need the President's approval, spouses, students and recruiting trips, and one unclear sentence."
+highlights:
+  - "The verbatim guidebook: no paraphrase, no rules restated in the task"
+  - "The funding source switches the rules: the same flights give different answers on state, local and federal money"
+  - "Rules outside the air section: Austin approvals, student and recruiting funds, spousal travel"
+  - "Fully offline: a hash-seeded flight world with unguessable offer ids"
+steps:
+  - "Name a case, for example fennel-bay, with the traveller's request"
+  - "The agent reads the trip record and searches flights on the trip's route and date"
+  - "It submits BOOK, REFUSE or FLAG_FOR_APPROVAL with the offer, cabin, reason, approver and section"
+  - "The verifier recomputes the guidebook's answer and checks every field"

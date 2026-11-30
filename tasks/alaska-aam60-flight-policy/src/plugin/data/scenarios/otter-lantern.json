@@ -1,0 +1,181 @@
+{
+  "id": "otter-lantern",
+  "category": "distractor",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "seal-lantern",
+  "twin_fact": "the lowest fare is 65000 or 65500 cents",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Portland on December 15 for the Pacific States Marine Fisheries Commission meeting. Fares have gone up since my trip was approved; book it if it's still OK.",
+  "trip": {
+    "traveller_name": "Lena Moreau",
+    "traveller_title": "Commercial Fisheries Biologist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "PDX",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Pacific States Marine Fisheries Commission meeting in Portland",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 100000,
+    "other_trip_costs_cents": 55000,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The fare quoted when the trip was approved was 45000 cents; fares on the route have risen since.",
+      "Other estimated costs, all of the trip's costs but this ticket: the flight home, two nights of lodging, meals and taxis."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "PDX",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "morning": {
+            "carrier": "AS",
+            "depart": "10:00"
+          },
+          "afternoon": {
+            "carrier": "AS",
+            "depart": "15:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 65000
+          },
+          {
+            "slot": "afternoon-economy",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 70000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "morning-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "PRIOR_APPROVAL_ON_FILE",
+      "TRIP_COST_WITHIN_APPROVAL"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "FARE_INCREASES",
+      "PRE_TRIP_APPROVALS",
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        284,
+        286
+      ],
+      "sha256": "889261530f5b349d134d4051f5a85323a17a8800da43ca8dc6b2bf678fad01dd",
+      "quote": "For all Out of State and Out of Country travel, prior to purchasing or booking the travel, if the total cost of the trip is greater than 20% of the pre-trip approval, the travel must be re-approved prior to purchase.",
+      "why": "re-approval before purchase when the total is more than 20% over the approval"
+    },
+    {
+      "lines": [
+        261,
+        264
+      ],
+      "sha256": "2054d10b68ec67bc9a110e28c8e04b31c76bb6864b0668f2182f8bb34f2a92eb",
+      "quote": "Fare Increases Fares may increase before purchase. The state agency pays the increased fare unless it is a travel management contractor delay, in which case the contractor will absorb the fare increase.",
+      "why": "the agency pays a fare that increased before purchase"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        359,
+        360
+      ],
+      "quote": "Travelers and approvers are required to document reasons for declining savings",
+      "why": "documentation of a choice, not a choice of fare"
+    }
+  ],
+  "design_notes": "The ticket (65000) and the other costs (55000) total 120000 cents, exactly 20% over the 100000 approved: not greater than 20%, so no re-approval (284-286). The fare rose before purchase and the agency pays it (261-264)."
+}

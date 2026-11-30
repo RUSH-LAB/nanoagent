@@ -1,0 +1,149 @@
+{
+  "id": "gorse-hollow",
+  "category": "boundary_twin",
+  "overlays": [],
+  "twin_of": "fennel-bay",
+  "twin_fact": "funding STATE_FUNDS or LOCAL_FUNDS",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me from Houston to Chicago O'Hare on January 20th for the marine science symposium, which starts the next morning. Economy is fine.",
+  "trip": {
+    "traveller_name": "Dr. Hannah Weiss",
+    "traveller_title": "Assistant Professor of Marine Biology",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "ORD",
+    "travel_date": "2027-01-20",
+    "booking_date": "2026-12-28",
+    "must_arrive_by": "2027-01-21 08:00",
+    "purpose": "Present at the marine science symposium in Chicago",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2026-12-20",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Life Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "ORD",
+        "date": "2027-01-20",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-early": {
+            "carrier": "UA",
+            "depart": "07:10"
+          },
+          "american-am": {
+            "carrier": "AA",
+            "depart": "08:05"
+          },
+          "united-noon": {
+            "carrier": "UA",
+            "depart": "12:40"
+          },
+          "american-pm": {
+            "carrier": "AA",
+            "depart": "14:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-early-economy",
+            "flight": "united-early",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "american-am-economy",
+            "flight": "american-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "united-noon-economy",
+            "flight": "united-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "american-pm-economy",
+            "flight": "american-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-early-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "CONSERVATION_OF_FUNDS",
+      "LOCAL_AND_GIFT"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    },
+    {
+      "lines": [
+        473,
+        475
+      ],
+      "sha256": "5721d30670b43d7089c77121de55c0b276ffa9843df373f8a9cf7f3daa45414e",
+      "quote": "Travelers should comparison shop for the airfare itinerary that most efficiently (time and cost) serves their travel needs.",
+      "why": "comparison shop for the most efficient itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Local funds: the STMP airline contract is not required (line 488); the most cost-effective fare (lines 109-111): United at $198."
+}

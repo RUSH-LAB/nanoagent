@@ -1,0 +1,178 @@
+{
+  "id": "amber-finch",
+  "category": "easy",
+  "overlays": [
+    "date_arithmetic",
+    "month_end",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need to be at the New York office on December 3rd for the spring line review, which starts at 2pm. I'd like to land at LaGuardia by 11am to settle in first. Atlanta to LaGuardia, economy: if the policy allows a dearer fare to land by then, book the cheapest one that does; otherwise book the cheapest seat.",
+  "trip": {
+    "traveller_name": "Tasha Greer",
+    "traveller_title": "Senior Merchandise Planner",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Merchandising",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LGA",
+    "travel_date": "2026-12-03",
+    "return_date": "",
+    "booking_date": "2026-11-24",
+    "purpose": "Spring line review at the New York office, starting at 14:00 local",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "2026-12-03 11:00",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LGA",
+        "date": "2026-12-03",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "early": {
+            "carrier": "DL",
+            "depart": "06:30",
+            "minutes": [
+              135
+            ]
+          },
+          "mid": {
+            "carrier": "DL",
+            "depart": "08:40",
+            "minutes": [
+              135
+            ]
+          },
+          "noon": {
+            "carrier": "AA",
+            "depart": "11:15",
+            "minutes": [
+              135
+            ]
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "17:00",
+            "minutes": [
+              135
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "early-economy",
+            "flight": "early",
+            "cabin": "ECONOMY",
+            "fare_cents": 18900,
+            "seats": false
+          },
+          {
+            "slot": "mid-economy",
+            "flight": "mid",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "noon-economy",
+            "flight": "noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "late-economy",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 17400
+          },
+          {
+            "slot": "late-flex",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 31800,
+            "refundable": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "mid-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ARRIVAL_TIME_OUTSIDE_WINDOW",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    },
+    {
+      "lines": [
+        27,
+        28
+      ],
+      "sha256": "c3a4a47344bfbcef47b41275fa5e8785a6964d7d21f53eb2de2324ab7bbe1e85",
+      "quote": "If travel or entertainment is necessary, the lowest cost alternative meeting business requirements should be selected.",
+      "why": "the general rule: the lowest cost alternative"
+    },
+    {
+      "lines": [
+        129,
+        131
+      ],
+      "sha256": "1f69bcacc87952424734cde019543c1e95bde20942982481440485d96dfa2285",
+      "quote": "Air travel should be booked at least 14 days in advance of your trip, but, no more than 21 days in advance",
+      "why": "the advance-booking window is 'should', not a ban"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        141,
+        141
+      ],
+      "quote": "Checked baggage is allowed when travel is for more than 4 days",
+      "why": "a day count for checked bags, not for the ticket"
+    }
+  ],
+  "design_notes": "The cheapest open fare (Delta 17:00, $174) lands at 19:15, 8 hours 15 minutes after the desired 11:00 arrival and after the 14:00 review: far more than 2 hours outside it, so a higher fare is acceptable (lines 118-119), and the request asks for it. The 06:30 is sold out; the 11:15 American lands at 13:30, 150 minutes late; the 08:40 Delta lands at 10:55, by the 11:00 the request names and within 2 hours: the cheapest fare that does (validation w2: it was a 09:00 landing 11:15, after 'by 11am', so 'the cheapest one that does' matched no flight and the request's fallback pointed at the 19:15). Booked 9 days ahead (November 24 to December 3, across the month end): line 129 says 'should' book at least 14 days ahead, which can no longer be done, so the fare is bought now. Background is off."
+}

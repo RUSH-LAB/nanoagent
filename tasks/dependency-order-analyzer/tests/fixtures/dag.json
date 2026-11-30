@@ -1,0 +1,13 @@
+{
+  "components": ["web", "worker", "runtime", "database", "cache", "docs", "metrics"],
+  "dependencies": [
+    {"prerequisite": "runtime", "dependent": "database"},
+    {"prerequisite": "runtime", "dependent": "cache"},
+    {"prerequisite": "database", "dependent": "web"},
+    {"prerequisite": "cache", "dependent": "web"},
+    {"prerequisite": "database", "dependent": "worker"},
+    {"prerequisite": "cache", "dependent": "worker"},
+    {"prerequisite": "web", "dependent": "metrics"},
+    {"prerequisite": "worker", "dependent": "metrics"}
+  ]
+}

@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Turn a log of LSH and naive benchmark runs into the summary table a paper reports, checked field by field"
+summary: "GapMap's LSH-optimized pipeline is benchmarked against a naive all-pairs baseline on processing time, peak memory and token count. Pick a bundled log and the fewest ok runs a method needs. For each corpus size, the agent reports each method's run count and lower-median metrics, LSH's speedup as a whole percent, and whether LSH wins on every metric. Failed runs never count, and a size whose runs all failed still gets its row. The check recomputes the table from the raw runs and scores the share of the 10 fields per row that are right."
+highlights:
+  - "Deterministic integer rules: every log and min_runs has exactly one correct table"
+  - "Failed runs, thin groups, ties and LSH losing are all handled explicitly, never guessed"
+  - "Three bundled logs: a smoke test, realistic numbers, and every boundary case"
+  - "The verifier names each wrong field with its expected and submitted values"
+steps:
+  - "Choose a log (small, standard or edge-cases) and min_runs, from 1 to 10"
+  - "The agent reads the runs and computes each corpus size's medians and speedup by hand"
+  - "See the table and every check of the verdict, with the fields that were wrong"

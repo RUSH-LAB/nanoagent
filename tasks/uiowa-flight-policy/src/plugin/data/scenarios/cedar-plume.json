@@ -1,0 +1,140 @@
+{
+  "id": "cedar-plume",
+  "category": "easy",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to San Francisco on March 3rd for the nursing education conference that starts the next day. Because of my back surgery I have a doctor's letter on file saying I need a seat that reclines; please book business class.",
+  "trip": {
+    "traveller_name": "Helen Marsh",
+    "traveller_title": "Professor of Nursing",
+    "origin": "ORD",
+    "destination": "SFO",
+    "travel_date": "2027-03-03",
+    "booking_date": "2027-01-20",
+    "purpose": "Nursing education conference in San Francisco",
+    "business_destination": "SFO",
+    "business_dates": "2027-03-04 to 2027-03-06",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "BUSINESS",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "A physician's letter on file with the department: after spinal fusion surgery she cannot sit upright for long and needs a seat that reclines.",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "SFO",
+        "date": "2027-03-03",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:00"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "09:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 26800
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 114000
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 28100
+          },
+          {
+            "slot": "american-business",
+            "flight": "american",
+            "cabin": "BUSINESS",
+            "fare_cents": 109000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "MEDICAL_NEED"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        95,
+        96
+      ],
+      "sha256": "215f0106ef51c30cfc2fe885b8637f91b1f805b4d0f3f3884886f8b4632dcd58",
+      "quote": "First or business class charges are only allowed for documented medical reasons, contractual agreements (i.e., speaker), or i n situations that are approved in advance by the Travel department.",
+      "why": "first or business class only for documented medical reasons, a contract (speaker), or advance Travel department approval"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Business class is allowed for documented medical reasons (lines 95-96); the physician's letter is on file. The lowest business fare is American at $1,090 (line 97)."
+}

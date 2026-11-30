@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Grade MCQ exams against the supplied answer key"
+summary: "Grade all 20 MCQs or one question for one student at a time, with a verifiable report."
+highlights:
+  - "Choose one student by full name"
+  - "Confirm likely name typos before grading"
+  - "Per-question marks and checked totals saved to your workspace"
+steps:
+  - "Give the student's full name and choose the full MCQ exam or one question"
+  - "The agent retrieves responses and the authoritative key and awards marks"
+  - "Review the student's score and the saved grading report"

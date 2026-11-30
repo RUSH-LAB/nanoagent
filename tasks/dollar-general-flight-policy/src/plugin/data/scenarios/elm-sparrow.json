@@ -1,0 +1,147 @@
+{
+  "id": "elm-sparrow",
+  "category": "easy",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to Toronto on February 17th for the Canadian supplier review. Economy, cheapest available.",
+  "trip": {
+    "traveller_name": "Owen Fischer",
+    "traveller_title": "Category Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Merchandising",
+    "is_officer": false,
+    "origin": "ORD",
+    "destination": "YYZ",
+    "travel_date": "2027-02-17",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-19",
+    "purpose": "Supplier review with a Canadian vendor in Toronto",
+    "purpose_kind": "VENDOR_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Karen Holt",
+        "title": "Senior Manager, Merchandising Operations",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "YYZ",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "aircanada": {
+            "carrier": "AC",
+            "depart": "08:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "10:30"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "15:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aircanada-economy",
+            "flight": "aircanada",
+            "cabin": "ECONOMY",
+            "fare_cents": 28400
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 26100
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 29900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "INTERNATIONAL_TRAVEL",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        240,
+        242
+      ],
+      "sha256": "2649d31873fe53e2ef5e064e98b289a2d87afa09a8bc71c7d4271ae7fee3006f",
+      "quote": "The class of travel on flights from North America to other continents is business class. The standard class of travel on flights within the continent is coach class. Any exceptions must be approved in advance by a Company officer and submitted to the Company Travel Administrator in writing or e -mail. Business fare",
+      "why": "business class to other continents, coach within the continent, exceptions approved in advance by a Company officer"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Chicago to Toronto stays within the continent: coach is the standard class (line 241). The lowest available airfare (line 257)."
+}

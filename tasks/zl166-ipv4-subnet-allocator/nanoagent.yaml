@@ -1,0 +1,24 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: zl166-ipv4-subnet-allocator
+name: IPv4 Subnet Allocator
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  allocate_subnets:
+    description: Allocate smallest fitting non-overlapping IPv4 subnets using deterministic largest-first placement
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  allocate-ipv4-subnets:
+    description: Fit host requirements into a base IPv4 CIDR block
+    runner: tool
+    tools: [allocate_subnets]
+    reference: null
+    instructions: Allocate the smallest power-of-two subnet for each request, largest block first and request id as the tie-break, using the first aligned addresses in the base network.

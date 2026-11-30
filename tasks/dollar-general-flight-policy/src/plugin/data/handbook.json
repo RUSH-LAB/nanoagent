@@ -1,0 +1,16 @@
+{
+  "id": "dollar-general-flight-policy",
+  "name": "Dollar General Travel Policy Flight Booking",
+  "slug": "dollar-general",
+  "title": "Dollar General Travel & Expense and Corporate Card Use Policy (2013)",
+  "frozen_file": "dollar-general_policy.txt",
+  "sha256": "8d62891b48b658d20debdcf6649da1fa5ab914c8fe98846f418f7a6ece465cf7",
+  "raw_pdf_sha256": "c995e624e89657ca225855c648cca4b7486e51c3bd89d13ea21e1105fcc6fdd7",
+  "words": 6528,
+  "lines": 632,
+  "source": "http://ctp.travelinc.com/CompanyForms/DollarGeneral/Dollar_General_Travel_Expense_Policy_2013.pdf",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 24,
+  "currency": "USD",
+  "background_offers": 0
+}

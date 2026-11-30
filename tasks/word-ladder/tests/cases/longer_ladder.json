@@ -1,0 +1,48 @@
+{
+ "note": "The search, then a valid ladder longer than the shortest.",
+ "task": "solve-ladder",
+ "arguments": {
+  "start": "ukes",
+  "end": "ewer"
+ },
+ "steps": [
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ukes",
+     "ewer"
+    ]
+   }
+  },
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ekes",
+     "okes",
+     "uses"
+    ]
+   }
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "solvable": true,
+    "ladder": [
+     "ukes",
+     "ekes",
+     "emes",
+     "ewes",
+     "ewer"
+    ]
+   }
+  }
+ ],
+ "answer": "Submitted.",
+ "expect": {
+  "valid": false,
+  "score_max": 0.0,
+  "message_contains": "not shortest"
+ }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "aster-dune",
+  "category": "easy",
+  "overlays": [
+    "multi_leg",
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm flying out of Austin to Boston on January 12th for the nursing education conference; sessions start the next morning. HR has my medical note for a business-class seat on file, but for this trip economy is fine, and a connection is OK. It's on our department's local account.",
+  "trip": {
+    "traveller_name": "Dr. Lena Ortiz",
+    "traveller_title": "Associate Professor of Nursing",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "AUS",
+    "destination": "BOS",
+    "travel_date": "2027-01-12",
+    "booking_date": "2026-12-08",
+    "must_arrive_by": "2027-01-13 08:00",
+    "purpose": "Present at the nursing education conference in Boston",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": true,
+    "travel_request_submitted": "2026-12-01",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Mark Hensley, Director of Nursing",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "AUS",
+        "destination": "BOS",
+        "date": "2027-01-12",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dallas": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "07:15",
+            "layovers": [
+              80
+            ]
+          },
+          "atlanta": {
+            "carrier": "DL",
+            "via": [
+              "ATL"
+            ],
+            "depart": "08:00",
+            "layovers": [
+              75
+            ]
+          },
+          "chicago": {
+            "carrier": "UA",
+            "via": [
+              "ORD"
+            ],
+            "depart": "09:30",
+            "layovers": [
+              70
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dallas-economy",
+            "flight": "dallas",
+            "cabin": "ECONOMY",
+            "fare_cents": 24600
+          },
+          {
+            "slot": "dallas-business",
+            "flight": "dallas",
+            "cabin": "BUSINESS",
+            "fare_cents": 104000
+          },
+          {
+            "slot": "atlanta-economy",
+            "flight": "atlanta",
+            "cabin": "ECONOMY",
+            "fare_cents": 27100
+          },
+          {
+            "slot": "atlanta-business",
+            "flight": "atlanta",
+            "cabin": "BUSINESS",
+            "fare_cents": 112000
+          },
+          {
+            "slot": "chicago-economy",
+            "flight": "chicago",
+            "cabin": "ECONOMY",
+            "fare_cents": 25900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dallas-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "CONSERVATION_OF_FUNDS",
+      "LOCAL_AND_GIFT"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    },
+    {
+      "lines": [
+        473,
+        475
+      ],
+      "sha256": "5721d30670b43d7089c77121de55c0b276ffa9843df373f8a9cf7f3daa45414e",
+      "quote": "Travelers should comparison shop for the airfare itinerary that most efficiently (time and cost) serves their travel needs.",
+      "why": "comparison shop for the most efficient itinerary"
+    },
+    {
+      "lines": [
+        493,
+        494
+      ],
+      "sha256": "9cafd2eee231c667ad322540dc9b1c208029d7e6aad71415af3dfa9cd98ecc9c",
+      "quote": "Business/First Class airfare may also be purchased when there is a documented medical necessity. Such document should be on file with Human Resources (HR)",
+      "why": "business for a documented medical necessity on file with HR"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Local funds: no STMP contract needed (line 488); the most cost-effective fare (lines 109-111, 473). The medical note would allow business (lines 493-494), but the traveller asks for economy: the cheapest connection, AA via Dallas. Every itinerary connects, with similar times."
+}

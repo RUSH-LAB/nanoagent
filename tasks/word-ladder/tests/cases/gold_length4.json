@@ -1,0 +1,47 @@
+{
+ "note": "The prescribed search on a 4-word puzzle, then its ladder.",
+ "task": "solve-ladder",
+ "arguments": {
+  "start": "ukes",
+  "end": "ewer"
+ },
+ "steps": [
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ukes",
+     "ewer"
+    ]
+   }
+  },
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ekes",
+     "okes",
+     "uses"
+    ]
+   }
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "solvable": true,
+    "ladder": [
+     "ukes",
+     "ekes",
+     "ewes",
+     "ewer"
+    ]
+   }
+  }
+ ],
+ "answer": "Submitted.",
+ "expect": {
+  "valid": true,
+  "score_min": 1.0,
+  "message_contains": "a valid shortest ladder of 4 words"
+ }
+}

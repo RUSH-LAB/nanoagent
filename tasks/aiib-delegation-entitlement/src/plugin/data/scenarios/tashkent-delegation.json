@@ -1,0 +1,27 @@
+{
+ "scenario": "tashkent-delegation",
+ "request_text": "HR's Procurement Academy runs in Tashkent from 8 February. Elena is running the week for Learning and Development. Tariq from the integrity unit and Isabel from Treasury are enrolled as participants. Isabel writes: 'It is six hours on the Nomad Steppe nonstop, and the directive says business from four hours, so business please.' Tariq is happy in economy. Elena asks for business.",
+ "request_date": "2026-11-16",
+ "mission": "Tashkent, Uzbekistan: the Procurement Academy, a one-week training course",
+ "planning_unit": "HRD",
+ "travelers": [
+  {
+   "traveler_id": "P7612",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I559"
+  },
+  {
+   "traveler_id": "P7790",
+   "trip_purpose": "training",
+   "requested_cabin": "economy",
+   "itinerary_id": "I559"
+  },
+  {
+   "traveler_id": "P7760",
+   "trip_purpose": "training",
+   "requested_cabin": "business",
+   "itinerary_id": "I559"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "fern-quarry",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "gull-ridge",
+  "twin_fact": "both nonstops scheduled at 361 or 360 minutes",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Boston to Dublin overnight on March 16th for the quarterly review with the Dublin team. Business class please, if the policy allows it.",
+  "trip": {
+    "traveller_name": "Siobhan Carter",
+    "traveller_title": "Senior Manager, Print Services",
+    "job_level": "SENIOR_MANAGER",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "origin": "BOS",
+    "destination": "DUB",
+    "travel_date": "2027-03-16",
+    "business_travel_date": "2027-03-16",
+    "return_date": "",
+    "booking_date": "2027-02-02",
+    "purpose": "Quarterly review with the Dublin print-services team",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "requested_routing": "ANY",
+    "requested_airline": "",
+    "traveller_pays_difference": false,
+    "physical_need_on_file": false,
+    "told_company_beforehand": false,
+    "sign_offs": [
+      {
+        "role": "APPROVING_MANAGER",
+        "name": "Dana Whitfield",
+        "subject": "TRIP",
+        "covers": "The business trip, approved in advance",
+        "on_file_with_agency": true
+      }
+    ],
+    "travelling_with": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "BOS",
+        "destination": "DUB",
+        "date": "2027-03-16",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aerlingus": {
+            "carrier": "EI",
+            "depart": "18:25",
+            "minutes": [
+              361
+            ]
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "21:10",
+            "minutes": [
+              361
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "aerlingus-economy",
+            "flight": "aerlingus",
+            "cabin": "ECONOMY",
+            "fare_cents": 61400
+          },
+          {
+            "slot": "aerlingus-business",
+            "flight": "aerlingus",
+            "cabin": "BUSINESS",
+            "fare_cents": 289000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 64800
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 301000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "aerlingus-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED"
+    ],
+    "approvers": [
+      "APPROVING_MANAGER",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        154,
+        156
+      ],
+      "sha256": "11dbcf767acc591d1fea76de5b563e33e9a4197ce34082c71af7406cc1ce6295",
+      "quote": "Business class may be used for international travel, if actual flying time is more than 6 hours, not including connections or layovers.",
+      "why": "business class: international, over 6 hours flying"
+    },
+    {
+      "lines": [
+        760,
+        762
+      ],
+      "sha256": "26757c593db149389ab3005a392de9e874a6789c0a4f006a7418b83d00c1a970",
+      "quote": "• Air travel to company-sponsored meetings, functions, center visits, supplier visits or other FXO business travel if booked through Global Travel and approved in advance",
+      "why": "air travel is authorized when booked through Global Travel and approved in advance"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Both nonstops are scheduled at 361 minutes: more than 6 hours of flying (lines 154-156), so business class may be used; the cheaper business fare. Background is off so no filler routing can fall on the other side."
+}

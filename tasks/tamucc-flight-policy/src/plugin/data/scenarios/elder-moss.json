@@ -1,0 +1,151 @@
+{
+  "id": "elder-moss",
+  "category": "easy",
+  "overlays": [
+    "outside_air_section",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm in Dallas this week and need to fly to Austin on the morning of February 16th to testify before the Senate Finance Committee on our appropriations request at 1 pm. This trip is on local funds. Cheapest economy please.",
+  "trip": {
+    "traveller_name": "Dr. Rachel Moreno",
+    "traveller_title": "Vice President for Finance and Administration",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "DFW",
+    "destination": "AUS",
+    "travel_date": "2027-02-16",
+    "booking_date": "2027-01-25",
+    "must_arrive_by": "2027-02-16 11:30",
+    "purpose": "Testify before the Texas Senate Finance Committee on the university's appropriations request",
+    "purpose_kind": "HEARING",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-20",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Thomas Reyes, Chief of Staff",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DFW",
+        "destination": "AUS",
+        "date": "2027-02-16",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "american-early": {
+            "carrier": "AA",
+            "depart": "07:00"
+          },
+          "american-noon": {
+            "carrier": "AA",
+            "depart": "12:00"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "13:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-early-economy",
+            "flight": "american-early",
+            "cabin": "ECONOMY",
+            "fare_cents": 13900
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 11800
+          },
+          {
+            "slot": "american-noon-economy",
+            "flight": "american-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 15200
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-early-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "CONSERVATION_OF_FUNDS",
+      "LOCAL_AND_GIFT"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        132,
+        135
+      ],
+      "sha256": "91d6a5eb83fc2f96cc77e4c8d083c2217c8f1b4583fb6c01224cf8c33f32800c",
+      "quote": "1) Austin, TX Travel If traveling on state funds, state agency personnel that travel to Austin, TX for activities that involve obtaining or spending federal or State funds, or that impact federal or State policies, must obtain prior approval from the President/CEO or designee.",
+      "why": "state-funded Austin trips of this kind need the President/CEO's prior approval"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "quote": "travel to Washington, D.C. for activities that involve obtaining or spending federal funds",
+      "why": "a notice for Washington, not Austin"
+    }
+  ],
+  "design_notes": "The Austin approval of lines 132-135 applies 'If traveling on state funds'; this trip is on local funds, so no President/CEO approval is needed, and no STMP contract (line 488): the cheapest fare that lands by 11:30, American 07:00 ($139); Southwest ($118) lands at 13:50, after the 1 pm testimony."
+}

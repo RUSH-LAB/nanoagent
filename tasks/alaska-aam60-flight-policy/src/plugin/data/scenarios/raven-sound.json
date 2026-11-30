@@ -1,0 +1,175 @@
+{
+  "id": "raven-sound",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_leg",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm going to Seoul for the North Pacific research board meeting; the trip is paid from our federal grant. Please book my flight on December 14.",
+  "trip": {
+    "traveller_name": "Hana Kim",
+    "traveller_title": "Marine Mammal Program Lead",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "ICN",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "North Pacific research board meeting in Seoul",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "FEDERAL_GRANT",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The grants office found no air agreement between governments under which this federal award may pay for Korean Air's flights."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "ICN",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "korean": {
+            "carrier": "KE",
+            "depart": "13:30"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:00",
+            "via": [
+              "SEA"
+            ],
+            "layovers": [
+              110
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "korean-economy",
+            "flight": "korean",
+            "cabin": "ECONOMY",
+            "fare_cents": 96000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 118000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "FLY_AMERICA_US_CARRIER_REQUIRED",
+      "LOWEST_FARE",
+      "NATIONAL_CARRIER_REQUIRED"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        347,
+        349
+      ],
+      "sha256": "f61cfafba5257e79f3b924b255bb6af17846287a5d0e474ae86469fa65e77d21",
+      "quote": "Federally funded or reimbursed Travelers are required by 49 U.S.C. 40118, commonly referred to as the \"Fly America Act,\" to use U.S. flag air carrier service for all air travel. However, an exception to this",
+      "why": "federally funded travellers use U.S. flag air carriers"
+    },
+    {
+      "lines": [
+        349,
+        358
+      ],
+      "sha256": "184732601d95def3a9c2385ae485300cd1d8b40c4dabf733240bb907825258b8",
+      "quote": "air carrier service for all air travel. However, an exception to this requirement is transportation provided under a bilateral or multilateral air transportation agreement to which the United States government and the government of a foreign country are parties, and which the Department of Transportation has determined meets the requirements of the Fly America Act. These agreements are called \"Open Skies\" agreements. Any international travel being reimbursed by the federal government should be booked accordingly. Failure to follow these regulations can affect travel reimbursement by the federal government.",
+      "why": "the Open Skies exception to the Fly America Act"
+    },
+    {
+      "lines": [
+        294,
+        296
+      ],
+      "sha256": "7577414b9936f0350eef20d9cd87f0f990f9f21644b99ae843c8d4b28f98b927",
+      "quote": "• Travel Outside the United States - Prior approval is required by the agency, the department's commissioner or designee, and the Governor's Office.",
+      "why": "travel outside the U.S. needs the same three approvals"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The traveller is federally funded, so U.S. flag air carrier service is required for all air travel (347-349); no Open Skies agreement covers Korean Air here (349-358): the lowest U.S. carrier fare, Delta via Seattle. Travel outside the U.S. needs the three approvals on file (294-296)."
+}

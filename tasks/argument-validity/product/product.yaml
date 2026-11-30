@@ -1,0 +1,15 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Does the conclusion really follow?"
+summary: >-
+  Describe an argument in ordinary language, including long chains of premises
+  and nested conditions. Check its propositional formalization, see a concrete
+  counterexample when it fails, and spot contradictory assumptions.
+highlights:
+  - "Handle many premises and deeply nested if/and/or/not statements."
+  - "See a counterexample when the conclusion does not follow."
+  - "Flag inconsistent premises separately from logical validity."
+  - "Inspect the interpreted argument and independently checked evidence."
+steps:
+  - "Describe your premises and the conclusion you want to test."
+  - "Check the proposition meanings and formula interpretation."
+  - "Read the result, including any counterexample or contradiction warning."

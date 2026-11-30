@@ -1,0 +1,89 @@
+{
+ "scenario": "phoenix-admissions-counselor",
+ "note": "1439 minutes, and the only lodging line has no receipt, so it fails check 3 (missing_receipt) and supports no overnight stay (C1, C4): all three meals pay 0 (mie_short_trip_no_overnight), not one shared 9200 cap. The business fare documents coach_costlier_or_longer (listed) and is paid in full; the 7499 rideshare needs no receipt; the gift-shop item is personal. Total 61200 + 7499 + 12500 = 81199.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L02",
+    "reason": "missing_receipt"
+   },
+   {
+    "line_id": "L03",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L04",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L06",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L08",
+    "reason": "personal_expense"
+   }
+  ],
+  "total_reimbursable_cents": 81199
+ },
+ "broken": [
+  {
+   "why": "counts the unreceipted hotel night as an overnight stay: one 9200 cap for the trip, so only breakfast is cut",
+   "edit": {
+    "drop_flag": [
+     "L03",
+     "L04"
+    ],
+    "set_reason": {
+     "L06": "mie_over_cap"
+    },
+    "set_total": 90599
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "cuts the documented cheaper business fare to coach",
+   "edit": {
+    "add_flag": [
+     [
+      "L01",
+      "non_coach_unjustified"
+     ]
+    ],
+    "set_total": 41899
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "asks for a receipt on the 74.99 rideshare",
+   "edit": {
+    "add_flag": [
+     [
+      "L05",
+      "missing_receipt"
+     ]
+    ],
+    "set_total": 73700
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right lines, but calls the meals over the cap",
+   "edit": {
+    "set_reason": {
+     "L03": "mie_over_cap",
+     "L04": "mie_over_cap",
+     "L06": "mie_over_cap"
+    }
+   },
+   "reason": "reasons-correct"
+  },
+  {
+   "why": "right lines, but the total forgets the gift-shop cut",
+   "edit": {
+    "set_total": 84399
+   },
+   "reason": "total-correct"
+  }
+ ]
+}

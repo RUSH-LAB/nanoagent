@@ -1,0 +1,167 @@
+{
+  "id": "heron-calyx",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "iris-mortar",
+  "twin_fact": "the business-class sign-off is from the University Travel Office or from the department chair",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to Tokyo Narita on March 8th for the neutrino physics workshop that opens on the 10th. Business class has been approved for this trip, so please book it. If business isn't allowed, book coach; I have to be at the workshop.",
+  "trip": {
+    "traveller_name": "Daniel Kim",
+    "traveller_title": "Professor of Physics",
+    "origin": "ORD",
+    "destination": "NRT",
+    "travel_date": "2027-03-08",
+    "booking_date": "2027-01-25",
+    "purpose": "Neutrino physics workshop in Tokyo",
+    "business_destination": "NRT",
+    "business_dates": "2027-03-10 to 2027-03-12",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "BUSINESS",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEAN",
+        "name": "Carla Ruiz",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      },
+      {
+        "role": "TRAVEL_DEPARTMENT",
+        "name": "University Travel Office",
+        "subject": "CABIN",
+        "covers": "Business class approved in advance for this trip",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "NRT",
+        "date": "2027-03-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "11:00"
+          },
+          "japan": {
+            "carrier": "JL",
+            "depart": "12:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 98000
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 420000
+          },
+          {
+            "slot": "japan-economy",
+            "flight": "japan",
+            "cabin": "ECONOMY",
+            "fare_cents": 104000
+          },
+          {
+            "slot": "japan-business",
+            "flight": "japan",
+            "cabin": "BUSINESS",
+            "fare_cents": 395000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "japan-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "TRAVEL_OFFICE_APPROVAL"
+    ],
+    "approvers": [
+      "DEAN",
+      "NONE",
+      "SUPERIOR",
+      "TRAVEL_DEPARTMENT"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE",
+      "FOREIGN_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        95,
+        96
+      ],
+      "sha256": "215f0106ef51c30cfc2fe885b8637f91b1f805b4d0f3f3884886f8b4632dcd58",
+      "quote": "First or business class charges are only allowed for documented medical reasons, contractual agreements (i.e., speaker), or i n situations that are approved in advance by the Travel department.",
+      "why": "first or business class only for documented medical reasons, a contract (speaker), or advance Travel department approval"
+    },
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    },
+    {
+      "lines": [
+        442,
+        442
+      ],
+      "sha256": "e8e6c6d1810ace24784d23d24806b61cca659af4cb9830d0eb921f321e9df784",
+      "quote": "Basic requirements for foreign travel are the same as those for Domestic travel.",
+      "why": "the same rules abroad"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 95-96: business class is allowed in situations approved in advance by the Travel department, and the University Travel Office's approval is on file. The lowest business fare is JAL at $3,950 (line 97)."
+}

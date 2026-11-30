@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "One flight request, a real state government travel policy: book it, refuse it, or hold it for sign-off"
+summary: "An agent handles one state employee's flight request under the State of Georgia's Statewide Travel Policy (State Accounting Office, updated February 2022), read verbatim (about 13,200 words). It reads the trip record, searches a simulated flight world (real airports and airlines, synthetic schedules and fares in US dollars) and submits a decision with the offer, cabin, reason, approver and policy section. A deterministic verifier rebuilds the offers and the policy's answer itself and checks every field. Thirty-two cases cover connections that save $200 or add two hours, refundable fares within $150, the lower fare near the preferred time, higher-class tickets at home, to Hawaii and abroad, advance approval for international travel, Fly America, airline credits, personal days added to a trip, commuting, companions, accessibility, and the policy's own unclear words."
+highlights:
+  - "The verbatim policy: no paraphrase, no rules restated in the task"
+  - "Exact boundaries: a connection saving 20000 against 19900 cents, adding 120 against 121 minutes, a refundable fare 15000 against 15100 cents dearer"
+  - "Unclear clauses become holds for approval, each once, with clear twins on both sides"
+  - "Fully offline: a hash-seeded flight world with unguessable offer ids"
+steps:
+  - "Name a case, for example pecan-hollow, with the traveller's request"
+  - "The agent reads the trip record and searches flights on each route and date it needs"
+  - "It submits BOOK, REFUSE or FLAG_FOR_APPROVAL with the offer, cabin, reason, approver and section"
+  - "The verifier recomputes the policy's answer and checks every field"

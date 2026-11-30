@@ -1,0 +1,25 @@
+{
+ "scenario": "chicago-forum-tower",
+ "request_text": "Western States Audit Forum, same hotel as the rest of our office, and my attendance was required. My tower room came to $486.01 a night, and the hotel's advertised rate sheet (attached) shows nothing cheaper that week. The deputy approved the lodging exception on September 30. I realise it is a penny over the 150% figure, so I expect you will clip it to $486.00; that is fine.",
+ "traveler_id": "W209",
+ "departure_date": "2026-10-18",
+ "return_date": "2026-10-22",
+ "overnight": true,
+ "travel_status_minutes": null,
+ "air": null,
+ "pov_drives": [],
+ "lodging": {
+  "location": "Chicago",
+  "hotel": "Lakeshore Grand Hotel",
+  "nights": 4,
+  "nightly_rate_cents": 48601,
+  "max_lodging_cents": 23200,
+  "mie_cents": 9200,
+  "exception_approval_date": "2026-09-30",
+  "claimed_reasons": [
+   "conference_venue"
+  ],
+  "attendance_required": true,
+  "lowest_advertised_rate_cents": 48601
+ }
+}

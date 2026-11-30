@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find available bike-share stations within 100 yards"
+summary: "Fetch official Citi Bike availability automatically and find every station within 100 yards of NYC coordinates. A deterministic verifier checks the answer against the saved observations."
+highlights:
+  - "An exact 100-yard search with station names, coordinates, and bike counts"
+  - "A saved feed snapshot makes each result verifiable"
+  - "Every result is checked for missing stations and incorrect details"
+steps:
+  - "Provide a New York City longitude and latitude"
+  - "Find every station within 100 yards that is open and has a bike"
+  - "Read the complete station list and its verification result"

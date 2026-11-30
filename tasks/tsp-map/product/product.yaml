@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "The traveling salesman on a map image: find the shortest tour, checked against the exact optimum"
+summary: "Pick one of 40 maps of 4 or 5 cities, or the six-city challenge map, map-41, and ask for the shortest round trip that visits every city once. The agent cannot see pixels, so a map reader finds the cities in the image and measures every distance; the agent searches for the best tour and states its length. The verifier knows where every city was drawn, computes the true optimum with Held-Karp, and checks the tour, the claimed length and how close the tour comes to the shortest."
+highlights:
+  - "Try map-41, the challenge map: six cities where the usual shortcut gets stuck 8% above the shortest tour, built for the agent to fail"
+  - "40 more maps of 4 or 5 cities, including ties, a straight line, a circle, two clusters and a plus sign"
+  - "Partial credit by how close the tour comes to the optimum, and a check that the agent's claimed length is true"
+steps:
+  - "Ask to see a map, such as show me map-07: its picture appears with every city numbered"
+  - "Ask for its shortest tour, such as find the shortest tour of map-07, or take on the challenge: find the shortest tour of map-41"
+  - "See the tour drawn on the map beside the shortest one, its length, and every check of the verdict"

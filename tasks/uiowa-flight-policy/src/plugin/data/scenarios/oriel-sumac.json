@@ -1,0 +1,158 @@
+{
+  "id": "oriel-sumac",
+  "category": "multi_rule",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to Seoul on February 15th for the Korean linguistics conference that opens on the 17th. It's a long overnight flight, so business class please if the University allows it; if not, coach. I have to be at the conference.",
+  "trip": {
+    "traveller_name": "Ana Torres",
+    "traveller_title": "Professor of Asian Languages",
+    "origin": "ORD",
+    "destination": "ICN",
+    "travel_date": "2027-02-15",
+    "booking_date": "2027-01-04",
+    "purpose": "Korean linguistics conference in Seoul",
+    "business_destination": "ICN",
+    "business_dates": "2027-02-17 to 2027-02-19",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "BUSINESS",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "ICN",
+        "date": "2027-02-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "10:45"
+          },
+          "korean": {
+            "carrier": "KE",
+            "depart": "12:20"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 118000
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 560000
+          },
+          {
+            "slot": "korean-economy",
+            "flight": "korean",
+            "cabin": "ECONOMY",
+            "fare_cents": 112000
+          },
+          {
+            "slot": "korean-business",
+            "flight": "korean",
+            "cabin": "BUSINESS",
+            "fare_cents": 520000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "korean-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COACH_ONLY",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE",
+      "FOREIGN_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        95,
+        96
+      ],
+      "sha256": "215f0106ef51c30cfc2fe885b8637f91b1f805b4d0f3f3884886f8b4632dcd58",
+      "quote": "First or business class charges are only allowed for documented medical reasons, contractual agreements (i.e., speaker), or i n situations that are approved in advance by the Travel department.",
+      "why": "first or business class only for documented medical reasons, a contract (speaker), or advance Travel department approval"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    },
+    {
+      "lines": [
+        442,
+        442
+      ],
+      "sha256": "e8e6c6d1810ace24784d23d24806b61cca659af4cb9830d0eb921f321e9df784",
+      "quote": "Basic requirements for foreign travel are the same as those for Domestic travel.",
+      "why": "the same rules abroad"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The manual grants no cabin for a long flight: only coach (line 91), and business only for documented medical reasons, a contract or advance Travel department approval (lines 95-96), none on file; foreign travel follows the same rules (line 442). Korean Air coach at $1,120."
+}

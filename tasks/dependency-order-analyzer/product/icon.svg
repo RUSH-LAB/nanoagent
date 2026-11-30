@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Directed dependency graph">
+  <rect width="128" height="128" rx="26" fill="#152b46"/>
+  <g fill="none" stroke="#72dac8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 34h37m-9-8 9 8-9 8M91 48v34m8-9-8 9-8-9M77 94H44m9 8-9-8 9-8M34 80V47m-8 9 8-9 8 9"/>
+  </g>
+  <g fill="#f3f7fb"><circle cx="34" cy="34" r="12"/><circle cx="94" cy="34" r="12"/><circle cx="94" cy="94" r="12"/><circle cx="34" cy="94" r="12"/></g>
+</svg>

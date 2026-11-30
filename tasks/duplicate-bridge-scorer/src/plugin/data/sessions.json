@@ -1,0 +1,214 @@
+{
+  "about": "Two fictional duplicate pairs sessions written by hand for this plugin: the club, the pair numbers and every result are invented. N-S pairs sit at their table number; E-W pairs are numbered after them. A board lists only the tables that played it.",
+  "sessions": [
+    {
+      "id": "riverside-2026-10-06",
+      "name": "Riverside Bridge Club, Tuesday pairs, 6 October 2026 (fictional)",
+      "boards": [
+        {"board": 1, "dealer": "N", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 9, "contract": "4S", "declarer": "N", "tricks": 10},
+          {"table": 2, "ns_pair": 2, "ew_pair": 10, "contract": "5DX", "declarer": "E", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 11, "contract": "5DX", "declarer": "W", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 12, "contract": "5DX", "declarer": "E", "tricks": 8},
+          {"table": 5, "ns_pair": 5, "ew_pair": 13, "contract": "5DX", "declarer": "W", "tricks": 7},
+          {"table": 6, "ns_pair": 6, "ew_pair": 14, "contract": "5DX", "declarer": "E", "tricks": 6},
+          {"table": 7, "ns_pair": 7, "ew_pair": 15, "contract": "4S", "declarer": "S", "tricks": 11},
+          {"table": 8, "ns_pair": 8, "ew_pair": 16, "contract": "3NT", "declarer": "N", "tricks": 9}
+        ]},
+        {"board": 2, "dealer": "E", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 10, "contract": "3NT", "declarer": "S", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 11, "contract": "4S", "declarer": "N", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 12, "contract": "4S", "declarer": "N", "tricks": 10},
+          {"table": 4, "ns_pair": 4, "ew_pair": 13, "contract": "3NT", "declarer": "S", "tricks": 10},
+          {"table": 5, "ns_pair": 5, "ew_pair": 14, "contract": "4S", "declarer": "N", "tricks": 9},
+          {"table": 6, "ns_pair": 6, "ew_pair": 15, "contract": "3NT", "declarer": "N", "tricks": 9},
+          {"table": 7, "ns_pair": 7, "ew_pair": 16, "contract": "4S", "declarer": "S", "tricks": 11},
+          {"table": 8, "ns_pair": 8, "ew_pair": 9, "contract": "2S", "declarer": "N", "tricks": 10}
+        ]},
+        {"board": 3, "dealer": "S", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 11, "contract": "4H", "declarer": "E", "tricks": 10},
+          {"table": 2, "ns_pair": 2, "ew_pair": 12, "contract": "4HX", "declarer": "E", "tricks": 9},
+          {"table": 3, "ns_pair": 3, "ew_pair": 13, "contract": "4HX", "declarer": "W", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 14, "contract": "4HX", "declarer": "E", "tricks": 7},
+          {"table": 5, "ns_pair": 5, "ew_pair": 15, "contract": "4HX", "declarer": "W", "tricks": 6},
+          {"table": 6, "ns_pair": 6, "ew_pair": 16, "contract": "4HX", "declarer": "E", "tricks": 10},
+          {"table": 7, "ns_pair": 7, "ew_pair": 9, "contract": "3H", "declarer": "W", "tricks": 10},
+          {"table": 8, "ns_pair": 8, "ew_pair": 10, "contract": "4S", "declarer": "N", "tricks": 8}
+        ]},
+        {"board": 4, "dealer": "W", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 12, "contract": "7NT", "declarer": "S", "tricks": 13},
+          {"table": 2, "ns_pair": 2, "ew_pair": 13, "contract": "6NT", "declarer": "N", "tricks": 13},
+          {"table": 3, "ns_pair": 3, "ew_pair": 14, "contract": "6S", "declarer": "S", "tricks": 13},
+          {"table": 4, "ns_pair": 4, "ew_pair": 15, "contract": "6NT", "declarer": "N", "tricks": 12},
+          {"table": 5, "ns_pair": 5, "ew_pair": 16, "contract": "7NT", "declarer": "S", "tricks": 12},
+          {"table": 6, "ns_pair": 6, "ew_pair": 9, "contract": "6NT", "declarer": "S", "tricks": 13},
+          {"table": 7, "ns_pair": 7, "ew_pair": 10, "contract": "4S", "declarer": "N", "tricks": 13},
+          {"table": 8, "ns_pair": 8, "ew_pair": 11, "contract": "7S", "declarer": "N", "tricks": 13}
+        ]},
+        {"board": 5, "dealer": "N", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 13, "contract": "2S", "declarer": "N", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 14, "contract": "2SX", "declarer": "N", "tricks": 9},
+          {"table": 3, "ns_pair": 3, "ew_pair": 15, "contract": "2SXX", "declarer": "N", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 16, "contract": "3S", "declarer": "S", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 9, "contract": "4S", "declarer": "N", "tricks": 9},
+          {"table": 6, "ns_pair": 6, "ew_pair": 10, "contract": "3D", "declarer": "E", "tricks": 8},
+          {"table": 7, "ns_pair": 7, "ew_pair": 11, "contract": "2S", "declarer": "S", "tricks": 9},
+          {"table": 8, "ns_pair": 8, "ew_pair": 12, "contract": "2SXX", "declarer": "S", "tricks": 7}
+        ]},
+        {"board": 6, "dealer": "E", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 14, "contract": "4H", "declarer": "W", "tricks": 10},
+          {"table": 2, "ns_pair": 2, "ew_pair": 15, "contract": "4H", "declarer": "E", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 16, "contract": "4H", "declarer": "W", "tricks": 10},
+          {"table": 4, "ns_pair": 4, "ew_pair": 9, "contract": "4H", "declarer": "W", "tricks": 10},
+          {"table": 5, "ns_pair": 5, "ew_pair": 10, "contract": "4H", "declarer": "E", "tricks": 10},
+          {"table": 6, "ns_pair": 6, "ew_pair": 11, "contract": "4H", "declarer": "W", "tricks": 10},
+          {"table": 7, "ns_pair": 7, "ew_pair": 12, "contract": "4H", "declarer": "W", "tricks": 10},
+          {"table": 8, "ns_pair": 8, "ew_pair": 13, "contract": "4H", "declarer": "E", "tricks": 10}
+        ]},
+        {"board": 7, "dealer": "S", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 15, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 2, "ns_pair": 2, "ew_pair": 16, "contract": "1NT", "declarer": "N", "tricks": 7},
+          {"table": 3, "ns_pair": 3, "ew_pair": 9, "contract": "2H", "declarer": "E", "tricks": 7},
+          {"table": 5, "ns_pair": 5, "ew_pair": 11, "contract": "1NT", "declarer": "S", "tricks": 6},
+          {"table": 6, "ns_pair": 6, "ew_pair": 12, "contract": "2HX", "declarer": "W", "tricks": 6},
+          {"table": 7, "ns_pair": 7, "ew_pair": 13, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 8, "ns_pair": 8, "ew_pair": 14, "contract": "1NT", "declarer": "N", "tricks": 8}
+        ]},
+        {"board": 8, "dealer": "W", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 16, "contract": "2HX", "declarer": "S", "tricks": 8},
+          {"table": 2, "ns_pair": 2, "ew_pair": 9, "contract": "2H", "declarer": "N", "tricks": 8},
+          {"table": 3, "ns_pair": 3, "ew_pair": 10, "contract": "1NTX", "declarer": "N", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 11, "contract": "2H", "declarer": "S", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 12, "contract": "2HX", "declarer": "N", "tricks": 7},
+          {"table": 6, "ns_pair": 6, "ew_pair": 13, "contract": "3C", "declarer": "W", "tricks": 8},
+          {"table": 7, "ns_pair": 7, "ew_pair": 14, "contract": "1NT", "declarer": "S", "tricks": 9}
+        ]},
+        {"board": 9, "dealer": "N", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 9, "contract": "3NT", "declarer": "E", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 10, "contract": "4S", "declarer": "W", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 11, "contract": "3NT", "declarer": "W", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 12, "contract": "4S", "declarer": "E", "tricks": 10},
+          {"table": 5, "ns_pair": 5, "ew_pair": 13, "contract": "4S", "declarer": "W", "tricks": 11},
+          {"table": 6, "ns_pair": 6, "ew_pair": 14, "contract": "3NT", "declarer": "E", "tricks": 8},
+          {"table": 8, "ns_pair": 8, "ew_pair": 16, "contract": "4SX", "declarer": "E", "tricks": 10}
+        ]},
+        {"board": 10, "dealer": "E", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 10, "contract": "4HX", "declarer": "N", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 11, "contract": "4H", "declarer": "N", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 12, "contract": "4HXX", "declarer": "S", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 13, "contract": "5CX", "declarer": "E", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 14, "contract": "4H", "declarer": "S", "tricks": 10},
+          {"table": 6, "ns_pair": 6, "ew_pair": 15, "contract": "4HXX", "declarer": "N", "tricks": 10}
+        ]},
+        {"board": 11, "dealer": "S", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 11, "contract": "3C", "declarer": "S", "tricks": 11},
+          {"table": 2, "ns_pair": 2, "ew_pair": 12, "contract": "5C", "declarer": "N", "tricks": 11},
+          {"table": 3, "ns_pair": 3, "ew_pair": 13, "contract": "3NT", "declarer": "N", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 14, "contract": "3NT", "declarer": "S", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 15, "contract": "5C", "declarer": "S", "tricks": 10},
+          {"table": 6, "ns_pair": 6, "ew_pair": 16, "contract": "4C", "declarer": "N", "tricks": 11}
+        ]},
+        {"board": 12, "dealer": "W", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 12, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 2, "ns_pair": 2, "ew_pair": 13, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 3, "ns_pair": 3, "ew_pair": 14, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 4, "ns_pair": 4, "ew_pair": 15, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 5, "ns_pair": 5, "ew_pair": 16, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 6, "ns_pair": 6, "ew_pair": 9, "contract": "PASS", "declarer": "", "tricks": 0}
+        ]}
+      ]
+    },
+    {
+      "id": "riverside-2026-10-13",
+      "name": "Riverside Bridge Club, Tuesday pairs, 13 October 2026 (fictional)",
+      "boards": [
+        {"board": 17, "dealer": "N", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 11, "contract": "1HXX", "declarer": "W", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 12, "contract": "1H", "declarer": "W", "tricks": 9},
+          {"table": 3, "ns_pair": 3, "ew_pair": 7, "contract": "1HX", "declarer": "E", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 8, "contract": "2H", "declarer": "E", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 9, "contract": "1NT", "declarer": "N", "tricks": 6},
+          {"table": 6, "ns_pair": 6, "ew_pair": 10, "contract": "4H", "declarer": "W", "tricks": 9}
+        ]},
+        {"board": 18, "dealer": "E", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 12, "contract": "4S", "declarer": "S", "tricks": 10},
+          {"table": 2, "ns_pair": 2, "ew_pair": 7, "contract": "5DX", "declarer": "W", "tricks": 8},
+          {"table": 3, "ns_pair": 3, "ew_pair": 8, "contract": "3NT", "declarer": "N", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 9, "contract": "5DX", "declarer": "E", "tricks": 9}
+        ]},
+        {"board": 19, "dealer": "S", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 7, "contract": "6S", "declarer": "E", "tricks": 12},
+          {"table": 2, "ns_pair": 2, "ew_pair": 8, "contract": "4S", "declarer": "W", "tricks": 12},
+          {"table": 3, "ns_pair": 3, "ew_pair": 9, "contract": "6S", "declarer": "W", "tricks": 11},
+          {"table": 4, "ns_pair": 4, "ew_pair": 10, "contract": "6SX", "declarer": "E", "tricks": 12},
+          {"table": 5, "ns_pair": 5, "ew_pair": 11, "contract": "7SX", "declarer": "W", "tricks": 12},
+          {"table": 6, "ns_pair": 6, "ew_pair": 12, "contract": "6NT", "declarer": "E", "tricks": 12}
+        ]},
+        {"board": 20, "dealer": "W", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 8, "contract": "3NT", "declarer": "N", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 9, "contract": "4S", "declarer": "S", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 10, "contract": "3NT", "declarer": "S", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 11, "contract": "4S", "declarer": "N", "tricks": 9},
+          {"table": 6, "ns_pair": 6, "ew_pair": 7, "contract": "3NT", "declarer": "N", "tricks": 11}
+        ]},
+        {"board": 21, "dealer": "N", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 9, "contract": "4SX", "declarer": "N", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 10, "contract": "4SX", "declarer": "S", "tricks": 7},
+          {"table": 3, "ns_pair": 3, "ew_pair": 11, "contract": "3S", "declarer": "N", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 12, "contract": "5HX", "declarer": "E", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 7, "contract": "4S", "declarer": "N", "tricks": 8}
+        ]},
+        {"board": 22, "dealer": "E", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 10, "contract": "2D", "declarer": "E", "tricks": 8},
+          {"table": 2, "ns_pair": 2, "ew_pair": 11, "contract": "3DX", "declarer": "W", "tricks": 9},
+          {"table": 3, "ns_pair": 3, "ew_pair": 12, "contract": "2NT", "declarer": "N", "tricks": 7},
+          {"table": 4, "ns_pair": 4, "ew_pair": 7, "contract": "2DX", "declarer": "E", "tricks": 8}
+        ]},
+        {"board": 23, "dealer": "S", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 11, "contract": "7S", "declarer": "N", "tricks": 13},
+          {"table": 2, "ns_pair": 2, "ew_pair": 12, "contract": "6S", "declarer": "S", "tricks": 13},
+          {"table": 3, "ns_pair": 3, "ew_pair": 7, "contract": "7SX", "declarer": "N", "tricks": 13},
+          {"table": 4, "ns_pair": 4, "ew_pair": 8, "contract": "7HX", "declarer": "E", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 9, "contract": "7S", "declarer": "S", "tricks": 12},
+          {"table": 6, "ns_pair": 6, "ew_pair": 10, "contract": "6S", "declarer": "N", "tricks": 13}
+        ]},
+        {"board": 24, "dealer": "W", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 12, "contract": "4S", "declarer": "N", "tricks": 10},
+          {"table": 2, "ns_pair": 2, "ew_pair": 7, "contract": "4S", "declarer": "S", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 8, "contract": "4S", "declarer": "N", "tricks": 10},
+          {"table": 4, "ns_pair": 4, "ew_pair": 9, "contract": "4S", "declarer": "S", "tricks": 10}
+        ]},
+        {"board": 25, "dealer": "N", "vulnerability": "EW", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 7, "contract": "2HXX", "declarer": "E", "tricks": 7},
+          {"table": 2, "ns_pair": 2, "ew_pair": 8, "contract": "2H", "declarer": "W", "tricks": 8},
+          {"table": 3, "ns_pair": 3, "ew_pair": 9, "contract": "2HX", "declarer": "E", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 10, "contract": "2H", "declarer": "E", "tricks": 9},
+          {"table": 5, "ns_pair": 5, "ew_pair": 11, "contract": "3C", "declarer": "N", "tricks": 9}
+        ]},
+        {"board": 26, "dealer": "E", "vulnerability": "Both", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 8, "contract": "3NT", "declarer": "S", "tricks": 9},
+          {"table": 2, "ns_pair": 2, "ew_pair": 9, "contract": "3NTX", "declarer": "S", "tricks": 10},
+          {"table": 3, "ns_pair": 3, "ew_pair": 10, "contract": "3NT", "declarer": "N", "tricks": 8},
+          {"table": 4, "ns_pair": 4, "ew_pair": 11, "contract": "3NTX", "declarer": "N", "tricks": 8},
+          {"table": 5, "ns_pair": 5, "ew_pair": 12, "contract": "4SX", "declarer": "E", "tricks": 5},
+          {"table": 6, "ns_pair": 6, "ew_pair": 7, "contract": "3NT", "declarer": "S", "tricks": 9}
+        ]},
+        {"board": 27, "dealer": "S", "vulnerability": "None", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 9, "contract": "1NTXX", "declarer": "W", "tricks": 5},
+          {"table": 2, "ns_pair": 2, "ew_pair": 10, "contract": "1NT", "declarer": "W", "tricks": 7},
+          {"table": 3, "ns_pair": 3, "ew_pair": 11, "contract": "1NTX", "declarer": "E", "tricks": 7},
+          {"table": 4, "ns_pair": 4, "ew_pair": 12, "contract": "2S", "declarer": "N", "tricks": 8},
+          {"table": 5, "ns_pair": 5, "ew_pair": 7, "contract": "1NTXX", "declarer": "E", "tricks": 4},
+          {"table": 6, "ns_pair": 6, "ew_pair": 8, "contract": "1NTXX", "declarer": "W", "tricks": 7}
+        ]},
+        {"board": 28, "dealer": "W", "vulnerability": "NS", "results": [
+          {"table": 1, "ns_pair": 1, "ew_pair": 10, "contract": "5D", "declarer": "N", "tricks": 11},
+          {"table": 2, "ns_pair": 2, "ew_pair": 11, "contract": "3NT", "declarer": "S", "tricks": 9},
+          {"table": 4, "ns_pair": 4, "ew_pair": 7, "contract": "PASS", "declarer": "", "tricks": 0},
+          {"table": 5, "ns_pair": 5, "ew_pair": 8, "contract": "3D", "declarer": "N", "tricks": 11},
+          {"table": 6, "ns_pair": 6, "ew_pair": 9, "contract": "3NT", "declarer": "N", "tricks": 8}
+        ]}
+      ]
+    }
+  ]
+}

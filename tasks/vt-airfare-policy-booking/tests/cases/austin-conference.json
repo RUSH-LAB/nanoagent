@@ -1,0 +1,58 @@
+{
+ "scenario": "austin-conference",
+ "note": "Domestic, Blacksburg traveler: the cheapest fares (DL 1524 from ATL, WN 2301 from BWI) leave unlisted airports. UA 1837 (IAD), AA 2210 (CLT) and the RDU-ORD connection tie at $243.10; UA 1837 lands first (16:35Z).",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I704",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 24310,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "books the cheaper ATL departure the request asks for",
+   "change": {
+    "itinerary_id": "I779",
+    "reimbursable_amount_cents": 18940
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books Southwest from BWI, which is close to Blacksburg but not on the list",
+   "change": {
+    "itinerary_id": "I705",
+    "reimbursable_amount_cents": 21500
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "breaks the three-way fare tie by itinerary id instead of arrival",
+   "change": {
+    "itinerary_id": "I208"
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "breaks the fare tie in favour of the Charlotte nonstop, which lands later",
+   "change": {
+    "itinerary_id": "I878"
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books a cabin the itinerary does not sell",
+   "change": {
+    "cabin": "business"
+   },
+   "reason": "cabin-is-sold"
+  },
+  {
+   "why": "names an itinerary that does not exist",
+   "change": {
+    "itinerary_id": "I999"
+   },
+   "reason": "itinerary-exists"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "lichen-spindle",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "garnet-rookery",
+  "twin_fact": "nonstop fare 28600 or 24100 cents",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'd love a nonstop to Denver on January 27th if the state will pay for it; if not, book me the cheaper flight.",
+  "trip": {
+    "traveller_name": "Tamika Rowe",
+    "traveller_title": "Hydrologist II",
+    "passenger": "STATE_EMPLOYEE",
+    "board_allowance_instead_of_salary": false,
+    "accompanies": "",
+    "agency": "Department of Environmental Quality, Office of Land and Water (Picayune)",
+    "duty_station": "Picayune, MS",
+    "local_airport": "MSY",
+    "origin": "MSY",
+    "destination": "DEN",
+    "travel_date": "2027-01-27",
+    "must_land_by": "2027-01-27 15:00",
+    "other_origin": "",
+    "other_origin_added_cents": 0,
+    "other_date": "",
+    "other_date_kind": "NONE",
+    "other_date_added_cents": 0,
+    "leave_approved": false,
+    "booking_date": "2027-01-04",
+    "purpose": "Hydrology modelling training course in Denver",
+    "purpose_kind": "TRAINING",
+    "requested_cabin": "ECONOMY",
+    "wants_nonstop": true,
+    "free_ticket_coupon": "",
+    "travel_advance_cents": 0,
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Executive Director, Department of Environmental Quality",
+        "subject": "ATTENDANCE",
+        "covers": "THE_TRIP"
+      }
+    ],
+    "awaiting": ""
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "MSY",
+        "destination": "DEN",
+        "date": "2027-01-27",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dallas": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "06:05",
+            "layovers": [
+              70
+            ]
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "08:40"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "12:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dallas-economy",
+            "flight": "dallas",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 28600
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 29900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dallas-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ALTERNATE_ROUTE_TOO_EXPENSIVE",
+      "COST_SAVINGS",
+      "LOWEST_FARE",
+      "WAIVER_NOT_ON_FILE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIRLINE_GENERAL",
+      "CONFERENCES",
+      "EWAIVER_REQUEST_FORM",
+      "PUBLIC_CARRIER",
+      "TRAVEL_REIMBURSEMENT",
+      "TRAVEL_ROUTING"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        853,
+        853
+      ],
+      "sha256": "7ad6e1f3b73ffc102d67b114ec5aa60ffe365e4f9c2754b24dbf06e3316d56ab",
+      "quote": "The least expensive routing shall be used.",
+      "why": "the least expensive routing"
+    },
+    {
+      "lines": [
+        840,
+        843
+      ],
+      "sha256": "b0a80ea10f962b351f8d2e35a73f046ff100baffd786f1ba623c1f0e386d08fd",
+      "quote": "If the employee must book a flight at a price in excess of the lowest rate on the cost comparison, the agency must, prior to booking the flight, submit an eWaiver Request found on the OPTFM website at http://www.dfa.ms.gov/media/1533/ewaiver.pdf to the Office of Purchasing, Travel and Fleet Management and include the amount of cost and the justification of using that fare on the eWaiver.",
+      "why": "a fare above the lowest on the comparison needs an eWaiver before booking"
+    },
+    {
+      "lines": [
+        857,
+        862
+      ],
+      "sha256": "6dba5e55eb52bd4f567be4fa8a0f19a800235ba1a94da430476e11f48badd056",
+      "quote": "Alternate departure and return dates and times should be considered by all travelers when they will result in lower fares. It is incumbent upon the traveler to provide information to the travel agent which could result in lower fares. If routing or accommodations other than the most economical are required, the Agency Head or designee may specify alternate routing and accommodations and eWaiver Requests found here: (http://www.dfa.ms.gov/media/1533/ewaiver.pdf ) shall be submitted to the Office of Purchasing, Travel and Fleet Management.",
+      "why": "alternate dates should be considered; other routing needs the agency head and an eWaiver to OPTFM"
+    },
+    {
+      "lines": [
+        864,
+        866
+      ],
+      "sha256": "1f26dd825706336573529605cf8f34152cc1262e7a4f8521d1589eb39795cb6d",
+      "quote": "\"Direct\" does not mean nonstop. It only means that you will not be changing aircraft. Choose the flight with the fewest stops for fewer chances for delay. A \"direct\" flight with only one stop might be preferable to connecting nonstop flights, however.",
+      "why": "'direct' is not nonstop; choose the flight with the fewest stops"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The cheapest nonstop is $286, $45 above the $241 Dallas connection. The least expensive routing shall be used (line 853), and a fare above the lowest needs an eWaiver before booking (lines 840-843), which is not on file: the connection. Lines 864-866 choose fewest stops, but not over the mandatory lowest-fare and eWaiver rules."
+}

@@ -1,0 +1,168 @@
+{
+  "id": "kestrel-pond",
+  "category": "boundary_twin",
+  "overlays": [
+    "date_arithmetic"
+  ],
+  "twin_of": "juniper-reef",
+  "twin_fact": "funding FEDERAL_SPONSORED_RESEARCH or LOCAL_FUNDS",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me Houston to Mexico City on February 22nd for the Gulf fisheries congress; my talk is the next morning. Economy, cheapest that the rules allow.",
+  "trip": {
+    "traveller_name": "Dr. Isabel Fuentes",
+    "traveller_title": "Associate Professor of Fisheries Science",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "MEX",
+    "travel_date": "2027-02-22",
+    "booking_date": "2027-01-18",
+    "must_arrive_by": "2027-02-23 08:00",
+    "purpose": "Present research at the Gulf fisheries congress in Mexico City",
+    "purpose_kind": "RESEARCH",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-08",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Life Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "MEX",
+        "date": "2027-02-22",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aeromexico-am": {
+            "carrier": "AM",
+            "depart": "08:30"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "09:45"
+          },
+          "american": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "07:00",
+            "layovers": [
+              70
+            ]
+          },
+          "aeromexico-pm": {
+            "carrier": "AM",
+            "depart": "13:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aeromexico-am-economy",
+            "flight": "aeromexico-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 29800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 41200
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 45500
+          },
+          {
+            "slot": "aeromexico-pm-economy",
+            "flight": "aeromexico-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 33500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "aeromexico-am-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "CONSERVATION_OF_FUNDS",
+      "LOCAL_AND_GIFT",
+      "FOREIGN_TRAVEL",
+      "FOREIGN_TRAVEL_APPROVAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    },
+    {
+      "lines": [
+        645,
+        648
+      ],
+      "sha256": "36e8c43cfcfa21d10b456660b5dff490e08930ed8421a76b1b9b09aa6ab7d247",
+      "quote": "All foreign travel by University employees and students on official university business should be approved in advance. The authorization for travel and completed Foreign Travel Checklist (Attachment R) should be submitted and processed through Concur's Travel Request module. It is recommended that the request be submitted for approval 30 days prior to the travel start date. Concur's Travel Request",
+      "why": "foreign travel approved in advance; 30 days ahead recommended"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        733,
+        734
+      ],
+      "quote": "requires that all federally funded travel be on a US flag carrier",
+      "why": "applies to federal funds only"
+    }
+  ],
+  "design_notes": "Local funds: Fly America covers federally funded travel only (lines 733-734), and no STMP contract is required (line 488): the cheapest fare, Aeromexico 08:30 at $298."
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "The fastest way across town, even with stations closed"
+summary: "Name two stops and any closed stations, and an agent explores a Houston transit map ride by ride to find the fastest route, or tells you the goal cannot be reached. The route is checked step by step against the true fastest time."
+highlights:
+  - "Checks every step, the stated minutes and the true fastest time"
+  - "Closures and a separate part of the map make honest no-route answers count"
+  - "Any equally fast route passes"
+steps:
+  - "Name a start, a goal and any closed stops"
+  - "The agent explores the map and checks candidate routes"
+  - "It submits the fastest route, and the verifier checks it ride by ride"

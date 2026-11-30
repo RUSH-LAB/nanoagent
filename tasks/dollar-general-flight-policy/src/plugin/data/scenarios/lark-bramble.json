@@ -1,0 +1,190 @@
+{
+  "id": "lark-bramble",
+  "category": "multi_rule",
+  "overlays": [
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "mallow-spire",
+  "twin_fact": "the lowest Saturday fare is 27,900 or 36,900 cents, against 32,400 on Monday",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm going to the Denver inventory summit on Monday March 15th. I'd like to fly out on Saturday the 13th instead and spend the weekend with my sister there (no hotel needed). Andrea approved mixing in the personal days. If Saturday doesn't work, book what the policy allows for the Monday. Economy.",
+  "trip": {
+    "traveller_name": "Joanna Price",
+    "traveller_title": "Inventory Planning Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Inventory Planning",
+    "is_officer": false,
+    "origin": "ATL",
+    "destination": "DEN",
+    "travel_date": "2027-03-15",
+    "personal_travel_date": "2027-03-13",
+    "booking_date": "2027-02-08",
+    "purpose": "Inventory planning summit in Denver, Monday morning",
+    "purpose_kind": "CONFERENCE",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Victor Lam",
+        "title": "Senior Manager, Inventory Planning",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      },
+      {
+        "role": "COMPANY_OFFICER",
+        "name": "Andrea Whitfield",
+        "title": "Executive Vice President, Supply Chain (a Company officer; Inventory Planning reports to her)",
+        "subject": "COMBINED_PERSONAL_TRAVEL",
+        "written_to_travel_administrator": true
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "business-day",
+        "origin": "ATL",
+        "destination": "DEN",
+        "date": "2027-03-15",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:45"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "11:20"
+          }
+        },
+        "offers": [
+          {
+            "slot": "monday-delta",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 32400
+          },
+          {
+            "slot": "monday-southwest",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 33900
+          }
+        ]
+      },
+      {
+        "name": "personal-day",
+        "origin": "ATL",
+        "destination": "DEN",
+        "date": "2027-03-13",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:10"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "13:35"
+          }
+        },
+        "offers": [
+          {
+            "slot": "saturday-delta",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 27900
+          },
+          {
+            "slot": "saturday-united",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 30500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "saturday-delta"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COMBINED_TRIP_NO_EXTRA_COST",
+      "COST_SAVINGS",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "COMPANY_OFFICER",
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "SATURDAY_STAY",
+      "SPOUSE_AND_PERSONAL",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        222,
+        225
+      ],
+      "sha256": "4713e076696be7e66b4cc203ae512cc508156369e5d1190d546dc7932375fef9",
+      "quote": "An employee wishing to combine business and personal travel must have prior written and documented approval from the Company officer responsible for the employee's department. Business travel arrangements will not be changed to accommodate personal travel plans if additional expense is incurred to the Company. Travelers who have Company officer approval for mixing business and personal travel",
+      "why": "combining business and personal travel: the officer's prior written approval, and no change that adds expense"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        289,
+        291
+      ],
+      "sha256": "cd372776c6eba1173c789b8025b0faf2199522641ff3272ab7fece2ff7faa2fb",
+      "quote": "An employee may choose to use a Saturday night fare provided it is less expensive",
+      "why": "a Saturday-night fare only when it costs less; lines 225-227 bind combined trips to this section"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Combining business and personal travel needs the prior written approval of the Company officer responsible for the department (lines 222-223), which is on file. Business arrangements are not changed if additional expense is incurred (lines 223-225): the Saturday fare (27,900 cents) is below the Monday lowest (32,400), so no extra cost; book the Saturday flight."
+}

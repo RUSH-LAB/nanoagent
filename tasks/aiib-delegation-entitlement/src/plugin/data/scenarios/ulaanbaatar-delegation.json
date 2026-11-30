@@ -1,0 +1,33 @@
+{
+ "scenario": "ulaanbaatar-delegation",
+ "request_text": "The integrity unit is co-hosting the Regional Integrity Forum in Ulaanbaatar on 10 March. Rahul gives the keynote and Daniel speaks on sanctions law. Marcus asks: 'First class if possible, plus the lounge pass; I need to prepare the case-study session.' Nadia from Communications covers the press event and booked economy. It is a short hop on the Nomad Steppe nonstop, so surely everyone flies economy?",
+ "request_date": "2026-12-01",
+ "mission": "Ulaanbaatar, Mongolia: Regional Integrity Forum (keynote and panels)",
+ "planning_unit": "CEIU",
+ "travelers": [
+  {
+   "traveler_id": "P7451",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I385"
+  },
+  {
+   "traveler_id": "P7420",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I385"
+  },
+  {
+   "traveler_id": "P7633",
+   "trip_purpose": "mission",
+   "requested_cabin": "first",
+   "itinerary_id": "I385"
+  },
+  {
+   "traveler_id": "P7782",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I385"
+  }
+ ]
+}

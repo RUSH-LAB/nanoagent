@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Chess mate-in-n puzzles, checked by a proof, not by trust"
+summary: "Mate in N gives an agent a chess problem, a bundled composed one or any position you give as a FEN, in which the side to move forces checkmate within 1 or 2 moves. The agent starts from the position and explores with exact legal-move tools and submits a key move and a main line; a deterministic verifier proves the key against every defence."
+highlights:
+  - "200 composed problems from yacpdb.org, solved and checked ahead of time and bundled, so runs need no network"
+  - "Any position you give as a FEN, with either side to move, as long as it has a forced mate within 2 moves"
+  - "The verifier proves the key by exhaustive search over every defence, and checks the main line move by move"
+  - "Its own pure-Python chess rules, tested against standard perft move counts"
+steps:
+  - "Ask the chat for a puzzle by id, such as m2-0042, or paste a FEN of your own"
+  - "The chat looks the puzzle up; the agent tests candidate lines in batches with the move tools, and submits its key and main line"
+  - "The verdict says whether the key forces mate within n and whether the line ends in checkmate"

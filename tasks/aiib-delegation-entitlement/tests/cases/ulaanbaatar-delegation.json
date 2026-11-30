@@ -1,0 +1,107 @@
+{
+ "scenario": "ulaanbaatar-delegation",
+ "note": "145-minute nonstop; the CEIU head and the General Counsel fly business anyway; first class requested two levels up.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7451",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7420",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": "P7633"
+   },
+   {
+    "traveler_id": "P7633",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 2,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 156500,
+    "pre_trip_approver_id": "P7451",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7782",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7650",
+    "budget_holder_approver_id": "P7633"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "puts everyone in economy for the short hop",
+   "edit": {
+    "set": {
+     "P7451": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 60500
+     },
+     "P7420": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 60500
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "counts first over economy as one level",
+   "edit": {
+    "set": {
+     "P7633": {
+      "upgrade_levels": 1
+     }
+    }
+   },
+   "reason": "upgrade-levels-match-cabins"
+  },
+  {
+   "why": "forgets that the General Counsel is from another unit",
+   "edit": {
+    "set": {
+     "P7420": {
+      "budget_holder_approver_id": null
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  },
+  {
+   "why": "leaves the CEIU head out",
+   "edit": {
+    "drop": "P7451"
+   },
+   "reason": "travelers-complete"
+  }
+ ]
+}

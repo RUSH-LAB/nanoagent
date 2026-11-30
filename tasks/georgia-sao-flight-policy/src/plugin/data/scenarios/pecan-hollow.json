@@ -1,0 +1,157 @@
+{
+  "id": "pecan-hollow",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need to be in Chicago on December 9 for the regional transportation planners' meeting, which starts at 9:30 at O'Hare. Economy, whatever is cheapest that gets me there in time.",
+  "trip": {
+    "traveller_name": "Alicia Grant",
+    "traveller_title": "Planning Analyst",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "ORD",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Regional transportation planners' meeting at O'Hare, 09:30 local time",
+    "must_arrive_by": "2026-12-09 09:00",
+    "purpose_kind": "MEETING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "ORD",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ua": {
+            "carrier": "UA",
+            "depart": "07:30"
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "08:10"
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "09:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 23900
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 22500
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 21500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        188,
+        189
+      ],
+      "sha256": "be3302f260cf66e70cf9282fc7cfb1a0a3b8db30fdbe14bd7477e678ac772067",
+      "quote": "The state reimburses Travelers for reasonable and necessary expenses incurred in connection with approved travel on its behalf. The state encourages Travelers to take advantage of state-contracted/preferred travel discounts whenever possible.",
+      "why": "the state pays for approved travel"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    },
+    {
+      "lines": [
+        376,
+        377
+      ],
+      "sha256": "5e4b486233a2c031be53159e54218415a7ad9c2b2b35546af190eb20aba15e9d",
+      "quote": "expected to use their best judgment to save on airfare cost s, considering points of departure and destination, flight times and schedules, ground transportation, etc.",
+      "why": "considering flight times and schedules"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        486,
+        488
+      ],
+      "quote": "the State will reimburse for that charge",
+      "why": "baggage fees do not change the ticket"
+    }
+  ],
+  "design_notes": "The American flight is cheapest but lands at 09:40, after the meeting starts; the lowest priced airfare that meets the most logical itinerary, considering flight times (374-377), is Delta's, landing 08:50."
+}

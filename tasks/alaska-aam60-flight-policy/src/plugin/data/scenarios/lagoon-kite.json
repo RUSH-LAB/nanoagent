@@ -1,0 +1,159 @@
+{
+  "id": "lagoon-kite",
+  "category": "easy",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Honolulu on December 14 for the Pacific invasive species conference. It's on our department's travel plan for the year, and the Governor's Office approved it.",
+  "trip": {
+    "traveller_name": "Keoni Albright",
+    "traveller_title": "Invasive Species Biologist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "HNL",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Pacific invasive species conference in Honolulu",
+    "purpose_kind": "CONFERENCE",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": true,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The trip is listed on the department's travel plan for the fiscal year, signed by the Commissioner on the designated template."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "HNL",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "nonstop": {
+            "carrier": "AS",
+            "depart": "10:00"
+          },
+          "sfo": {
+            "carrier": "UA",
+            "depart": "08:00",
+            "via": [
+              "SFO"
+            ],
+            "layovers": [
+              90
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "nonstop-economy",
+            "flight": "nonstop",
+            "cabin": "ECONOMY",
+            "fare_cents": 41000
+          },
+          {
+            "slot": "sfo-economy",
+            "flight": "sfo",
+            "cabin": "ECONOMY",
+            "fare_cents": 47000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "nonstop-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "PRIOR_APPROVAL_ON_FILE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PRE_TRIP_APPROVALS",
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        273,
+        275
+      ],
+      "sha256": "17e977f5a8fd7da54164a74d4b84434d8fd8ca8d0b50e1ed552acfe9b194f4b6",
+      "quote": "All travel shall be approved in advance. Travel included on an agency's commissioner approved travel plan for the fiscal year submitted on the designated template meets the pre-trip approval requirement. Requests for",
+      "why": "a trip on the commissioner-approved travel plan meets the pre-trip approval requirement"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The trip is on the commissioner-approved travel plan (273-275) and the Governor's Office approved it, so it meets the approvals for Hawaii on every reading (290-293); the lowest ticket class fare (328-330)."
+}

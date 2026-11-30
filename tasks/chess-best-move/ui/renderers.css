@@ -1,0 +1,32 @@
+/* Styles for this plugin's renderers (renderers.js): a board image with an SVG drawn over it. They
+   apply only inside each renderer's output, in its own shadow root, and use the kit's variables, so
+   they follow the host's light and dark themes; the board keeps its own colors. */
+
+.chess-card { display: grid; gap: 10px; min-width: 0; }
+.chess-move { font-size: 14px; overflow-wrap: anywhere; }
+.chess-move strong { font-size: 16px; }
+.chess-frame {
+  position: relative; width: 100%; max-width: 496px; aspect-ratio: 1;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: #fff;
+}
+.chess-img, .chess-overlay { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.chess-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; }
+.chess-key { display: inline-flex; align-items: center; gap: 6px; }
+.chess-swatch { width: 18px; height: 0; border-top: 4px solid #f08c00; }
+.chess-swatch.best { border-top: 4px dashed #2b8a3e; }
+
+.chess-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; }
+.chess-check { display: grid; grid-template-columns: 1.2em 1fr; gap: 6px; }
+.chess-check code { font-size: 12px; }
+.chess-mark { font-weight: 700; text-align: center; }
+.chess-check.ok .chess-mark { color: var(--ok); }
+.chess-check.bad .chess-mark { color: var(--bad); }
+.chess-check.skipped { color: var(--muted); }
+.chess-why { display: block; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+
+.chess-text { font-size: 13px; }
+.chess-pieces { margin: 4px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.chess-verdict { font-weight: 700; font-size: 16px; }
+.chess-verdict.ok { color: var(--ok); }
+.chess-verdict.bad { color: var(--bad); }

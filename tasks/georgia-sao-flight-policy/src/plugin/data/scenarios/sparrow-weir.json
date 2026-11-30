@@ -1,0 +1,170 @@
+{
+  "id": "sparrow-weir",
+  "category": "hidden_clause",
+  "overlays": [
+    "dearer_option",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me to Frankfurt on December 17 for the connected-vehicle research exchange, economy. The trip is paid from our USDOT research grant.",
+  "trip": {
+    "traveller_name": "Julia Mendez",
+    "traveller_title": "Research Program Manager",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "FRA",
+    "travel_date": "2026-12-17",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Connected-vehicle research exchange in Frankfurt",
+    "must_arrive_by": "",
+    "purpose_kind": "MEETING",
+    "funding": "FEDERAL_GRANT",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Renee Whitaker",
+        "approver_title": "Commissioner",
+        "relation": "AGENCY_HEAD",
+        "subject": "INTERNATIONAL_TRIP",
+        "wording": "Approved in advance: the international trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": [
+      "Each flight is sold only under the flight number of the airline that operates it; none is a codeshare."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "FRA",
+        "date": "2026-12-17",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "lh": {
+            "carrier": "LH",
+            "depart": "17:35"
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "18:10"
+          },
+          "ua": {
+            "carrier": "UA",
+            "depart": "12:30",
+            "via": [
+              "EWR"
+            ],
+            "layovers": [
+              95
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "lh-economy",
+            "flight": "lh",
+            "cabin": "ECONOMY",
+            "fare_cents": 78000
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 91000
+          },
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 96500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "FLY_AMERICA_US_CARRIER_REQUIRED",
+      "NATIONAL_CARRIER_REQUIRED"
+    ],
+    "approvers": [
+      "AGENCY_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "INTERNATIONAL_APPENDIX",
+      "INTERNATIONAL_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        417,
+        418
+      ],
+      "sha256": "ec61e567acdaf1ad675fdef90f63c0435e1c8f2135a6a8dda7597441ee6a4619",
+      "quote": "Federal regulations require that U.S. carriers be used for foreign travel for trips funded by federally sponsored programs, unless a U.S. carrier is not available.",
+      "why": "U.S. carriers for federally funded foreign travel"
+    },
+    {
+      "lines": [
+        1254,
+        1256
+      ],
+      "sha256": "036dffe10035ab9cd9fefdcd63479b3a0c3854a680fa274708d54ab6beeae310",
+      "quote": "What does this mean to you? If you are scheduling international travel that is federally funded, you must ensure that all flights, where possible, are scheduled on U.S. flag air carriers or on foreign air carriers that code share with a U. S. flag air carrier.",
+      "why": "federally funded international flights on U.S. flag carriers"
+    },
+    {
+      "lines": [
+        1231,
+        1237
+      ],
+      "sha256": "bede8e5fdd4b383931b55246c0c8531628cef690358a3a73ed9ece71d704f5a1",
+      "quote": "In addition to all other policies set forth in this Statewide Travel Policy, the following policies must be adhered to when traveling internationally. The following approvals must be obtained in advance, dated and submitted with the traveler's expense report. If the traveler is... Then, approval must be made in advance by... A State employee The respective agency head or designee An agency head A higher level authority",
+      "why": "international travel: approval in advance by the agency head, or a higher authority"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        452,
+        453
+      ],
+      "quote": "It is the Traveler's responsibility to closely examine the cancellation/exchange rules",
+      "why": "cancellation fees, not the fare choice"
+    }
+  ],
+  "design_notes": "A federally funded international trip must fly U.S. flag carriers where possible (417-418; Appendix A 1254-1256); Lufthansa's own flight carries no U.S. code (1250-1253). The lowest U.S. carrier fare is Delta's."
+}

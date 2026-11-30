@@ -1,0 +1,172 @@
+{
+  "id": "seal-lantern",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "otter-lantern",
+  "twin_fact": "the lowest fare is 65000 or 65500 cents",
+  "flag_twins": [
+    "otter-lantern",
+    "aspen-quill"
+  ],
+  "ambiguity_note": "none: re-approval of the higher cost is missing; the text is clear",
+  "request": "Please book my flight to Portland on December 15 for the Pacific States Marine Fisheries Commission meeting. Fares have gone up since my trip was approved; book it if it's still OK.",
+  "trip": {
+    "traveller_name": "Agnes Wilder",
+    "traveller_title": "Commercial Fisheries Biologist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "PDX",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Pacific States Marine Fisheries Commission meeting in Portland",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 100000,
+    "other_trip_costs_cents": 55000,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The fare quoted when the trip was approved was 45000 cents; fares on the route have risen since.",
+      "Other estimated costs, all of the trip's costs but this ticket: the flight home, two nights of lodging, meals and taxis."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "PDX",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "morning": {
+            "carrier": "AS",
+            "depart": "10:00"
+          },
+          "afternoon": {
+            "carrier": "AS",
+            "depart": "15:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 65500
+          },
+          {
+            "slot": "afternoon-economy",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 70000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "morning-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "TRIP_COST_OVER_APPROVAL"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NOT_NAMED"
+    ],
+    "clauses": [
+      "PRE_TRIP_APPROVALS",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        284,
+        286
+      ],
+      "sha256": "889261530f5b349d134d4051f5a85323a17a8800da43ca8dc6b2bf678fad01dd",
+      "quote": "For all Out of State and Out of Country travel, prior to purchasing or booking the travel, if the total cost of the trip is greater than 20% of the pre-trip approval, the travel must be re-approved prior to purchase.",
+      "why": "re-approval before purchase when the total is more than 20% over the approval"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        359,
+        360
+      ],
+      "quote": "Travelers and approvers are required to document reasons for declining savings",
+      "why": "documentation of a choice, not a choice of fare"
+    }
+  ],
+  "design_notes": "The ticket (65500) and the other costs (55000) total 120500 cents, more than 20% over the 100000 approved, so the travel must be re-approved prior to purchase (284-286): hold the lowest fare."
+}

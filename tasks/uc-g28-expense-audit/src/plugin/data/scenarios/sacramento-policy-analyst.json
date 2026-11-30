@@ -1,0 +1,93 @@
+{
+ "scenario": "sacramento-policy-analyst",
+ "request_text": "Quick in-and-out to testify before the Assembly higher-education committee. Door to door it was exactly 24 hours: out at 7 a.m., home at 7 a.m. I know trips under 24 hours are funny about meals, so cut whatever you need to. Jordan",
+ "report_id": "TR-26-0722",
+ "traveler": {
+  "traveler_id": "U4120",
+  "name": "Jordan Pike",
+  "campus": "UC Riverside"
+ },
+ "destination": "Sacramento, CA",
+ "departure_local": "2026-07-22T07:00",
+ "return_local": "2026-07-23T07:00",
+ "total_trip_minutes": 1440,
+ "federal_combined_per_diem_cents": 26100,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-07-22",
+   "category": "airfare",
+   "amount_cents": 28650,
+   "receipt_id": "R-VLA-2210",
+   "incurred_for": "business",
+   "merchant": "Valley Link Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 28650,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-07-22",
+   "category": "lodging",
+   "amount_cents": 25185,
+   "receipt_id": "R-CTH-0722",
+   "incurred_for": "business",
+   "merchant": "Capitol Tower Hotel",
+   "airfare": null,
+   "lodging": {
+    "nights": 1,
+    "nightly_rate_cents": 21900,
+    "taxes_and_fees_cents": 3285,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-07-22",
+   "category": "meal",
+   "amount_cents": 2600,
+   "receipt_id": "R-KSC-1130",
+   "incurred_for": "business",
+   "merchant": "K Street Cafe",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-07-22",
+   "category": "meal",
+   "amount_cents": 5800,
+   "receipt_id": "R-CCH-1945",
+   "incurred_for": "business",
+   "merchant": "Capitol Chophouse",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-07-22",
+   "category": "incidental",
+   "amount_cents": 600,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Capitol Tower Hotel housekeeping (tip)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-07-23",
+   "category": "meal",
+   "amount_cents": 1450,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "SMF Terminal B coffee cart",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

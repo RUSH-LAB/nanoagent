@@ -1,0 +1,145 @@
+{
+  "id": "glacier-vetch",
+  "category": "easy",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Sydney for the science forum. I'd like business class if I'm entitled to it.",
+  "trip": {
+    "traveller_title": "analyst",
+    "traveller_kind": "EMPLOYEE",
+    "workplace": "Ottawa, Ontario, Canada",
+    "companions": [],
+    "origin": "YVR",
+    "origin_state_or_province": "British Columbia",
+    "destination": "SYD",
+    "destination_state_or_province": "",
+    "depart_date": "2027-02-01",
+    "return_date": "",
+    "booking_date": "2027-01-05",
+    "purpose": "science forum",
+    "authority_kind": "WRITTEN_TRIP_AUTHORITY",
+    "authority_issued_to": "INDIVIDUAL",
+    "authority_given_by": "the traveller's director",
+    "authority_covers": "",
+    "assignment_location": "",
+    "travel_status_start": "",
+    "travel_status_end": "",
+    "continuous_travel_status": false,
+    "weekend_trips_home_taken": 0,
+    "must_stay_at_duty_location": false,
+    "visitor_relationship": "",
+    "visitor_home": "",
+    "physician_opinion": "",
+    "ground_minutes_to_departure_terminal": 0,
+    "ground_minutes_from_arrival_terminal": 0,
+    "rest_period_on_arrival": "",
+    "meeting_starts_local": "",
+    "airport_to_venue_minutes": 0,
+    "loyalty_programs": [],
+    "itinerary_note": "",
+    "other_notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "outbound",
+        "origin": "YVR",
+        "destination": "SYD",
+        "date": "2027-02-01",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ac-1": {
+            "carrier": "AC",
+            "depart": "08:15",
+            "minutes": [
+              930
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "O1",
+            "flight": "ac-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 165000
+          },
+          {
+            "slot": "O2",
+            "flight": "ac-1",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 290000
+          },
+          {
+            "slot": "O3",
+            "flight": "ac-1",
+            "cabin": "BUSINESS",
+            "fare_cents": 742000
+          },
+          {
+            "slot": "O4",
+            "flight": "ac-1",
+            "cabin": "BUSINESS",
+            "fare_cents": 798000,
+            "refundable": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "O3"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED"
+    ],
+    "approvers": [
+      "EMPLOYER",
+      "MANAGER_DELEGATED_AUTHORITY",
+      "NONE"
+    ],
+    "clauses": [
+      "INTERNATIONAL_TRANSPORTATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        849,
+        851
+      ],
+      "sha256": "2825858468b35c38e288da8de4bc65f4db15d99be09ec8088d74d619a40c45d7",
+      "quote": "The provisions outlined in this module apply when a traveller is away from the workplace on government travel overnight, outside Canada or the continental USA or when the point of departure is outside of Canada or the continental USA",
+      "why": "R15 3.4: scope: Module 4 (international)"
+    },
+    {
+      "lines": [
+        1019,
+        1019
+      ],
+      "sha256": "ba236b7b30f2d8e61755954628ddd4bfe529ec2616b1bcd28e0eab8f7715d2c2",
+      "quote": "Where available, business/executive class air travel shall be authorized where continuous air travel exceeds nine hours. Continuous air travel starts at the scheduled flight departure time and ends with the arrival at destination terminal or with an overnight stop or layover equivalent to an overnight stop. In the event that business/executive class air travel is not available, any lower fare class shall be authorized, where available.",
+      "why": "R18 3.4.11: cabin: business when continuous air travel exceeds nine hours; duration definition; lower class"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Design vancouver-sydney-science-forum.",
+  "answer_key_inputs": {
+    "origin_region": "CANADA",
+    "destination_region": "INTERNATIONAL",
+    "intent": "BEST_ALLOWED",
+    "kind": "FLIGHT"
+  }
+}

@@ -1,0 +1,12 @@
+[
+ {"location_id": "boston-cambridge", "location": "Boston / Cambridge (Suffolk, city of Cambridge)", "state_or_country": "MA", "fiscal_year": 2027, "meals_usd": 92, "oconus": false, "source": "GSA per diem API, FY2027 MA rates, downloaded 2026-11-02"},
+ {"location_id": "boulder-broomfield", "location": "Boulder / Broomfield", "state_or_country": "CO", "fiscal_year": 2027, "meals_usd": 80, "oconus": false, "source": "GSA per diem API, FY2027 CO rates, downloaded 2026-11-02"},
+ {"location_id": "chicago", "location": "Chicago (Cook / Lake)", "state_or_country": "IL", "fiscal_year": 2027, "meals_usd": 92, "oconus": false, "source": "GSA per diem API, FY2027 IL rates, downloaded 2026-11-02"},
+ {"location_id": "denver-aurora", "location": "Denver / Aurora (Denver / Adams / Arapahoe / Jefferson)", "state_or_country": "CO", "fiscal_year": 2027, "meals_usd": 92, "oconus": false, "source": "GSA per diem API, FY2027 CO rates, downloaded 2026-11-02"},
+ {"location_id": "district-of-columbia", "location": "District of Columbia (with Alexandria, Arlington, Fairfax, Montgomery, Prince George's)", "state_or_country": "DC", "fiscal_year": 2027, "meals_usd": 92, "oconus": false, "source": "GSA per diem API, FY2027 DC rates, downloaded 2026-11-02"},
+ {"location_id": "catania", "location": "Catania, Italy (OCONUS: State Department rate, not in this snapshot)", "state_or_country": "IT", "fiscal_year": 2027, "meals_usd": null, "oconus": true, "source": "not bundled: OCONUS rates are out of scope"},
+ {"location_id": "honolulu", "location": "Honolulu, Hawaii (OCONUS: Department of Defense rate, not in this snapshot)", "state_or_country": "HI", "fiscal_year": 2027, "meals_usd": null, "oconus": true, "source": "not bundled: OCONUS rates are out of scope"},
+ {"location_id": "frankfurt", "location": "Frankfurt, Germany (OCONUS: State Department rate, not in this snapshot)", "state_or_country": "DE", "fiscal_year": 2027, "meals_usd": null, "oconus": true, "source": "not bundled: OCONUS rates are out of scope"},
+ {"location_id": "london", "location": "London, United Kingdom (OCONUS: State Department rate, not in this snapshot)", "state_or_country": "GB", "fiscal_year": 2027, "meals_usd": null, "oconus": true, "source": "not bundled: OCONUS rates are out of scope"},
+ {"location_id": "tokyo", "location": "Tokyo, Japan (OCONUS: State Department rate, not in this snapshot)", "state_or_country": "JP", "fiscal_year": 2027, "meals_usd": null, "oconus": true, "source": "not bundled: OCONUS rates are out of scope"}
+]

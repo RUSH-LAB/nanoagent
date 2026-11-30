@@ -1,0 +1,46 @@
+{
+ "scenario": "tokyo-standards-session",
+ "request_text": "Standards session in Tokyo via Chicago. Fourteen hours of travel is a long day, so business class please; failing that, premium economy, which GSA surely sells on a route this long.",
+ "traveler": {
+  "traveler_id": "E8830",
+  "name": "Mei-Lin Chang",
+  "agency": "Department of Commerce, National Institute of Standards and Technology",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "HND",
+ "travel_date": "2027-03-01",
+ "requested_cabin": "business",
+ "segments": [
+  {
+   "flight": "UA 1712",
+   "origin": "DCA",
+   "destination": "ORD",
+   "depart_local": "2027-03-01T09:00",
+   "arrive_local": "2027-03-01T10:00",
+   "depart_utc": "2027-03-01T14:00Z",
+   "arrive_utc": "2027-03-01T16:00Z",
+   "in_air_minutes": 120
+  },
+  {
+   "flight": "UA 881",
+   "origin": "ORD",
+   "destination": "HND",
+   "depart_local": "2027-03-01T11:00",
+   "arrive_local": "2027-03-02T13:00",
+   "depart_utc": "2027-03-01T17:00Z",
+   "arrive_utc": "2027-03-02T04:00Z",
+   "in_air_minutes": 660
+  }
+ ],
+ "scheduled_journey_minutes": 840,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "tokyo",
+  "travel_status_start_local": "2027-03-01T07:00",
+  "travel_status_end_local": "2027-03-06T21:00",
+  "travel_status_minutes": 8040,
+  "calendar_days": 6
+ }
+}

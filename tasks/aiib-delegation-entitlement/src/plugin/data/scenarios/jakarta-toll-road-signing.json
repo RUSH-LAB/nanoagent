@@ -1,0 +1,33 @@
+{
+ "scenario": "jakarta-toll-road-signing",
+ "request_text": "For the Trans-Java toll road loan signing in Jakarta on 18 January: both Vice Presidents will sign, and the Infrastructure department is organising and paying. VP Solberg's office passes on that the host ministry has kindly offered to seat him in first class, so please book first. Tomás writes: 'I will fly economy this time, to keep our Lean, Clean and Green numbers honest.' Beatriz from Legal needs business to review the signing documents on board. Everyone is on the Harbour Line nonstop.",
+ "request_date": "2026-11-09",
+ "mission": "Jakarta, Indonesia: loan signing ceremony with the Ministry of Public Works",
+ "planning_unit": "INF",
+ "travelers": [
+  {
+   "traveler_id": "P7315",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I207"
+  },
+  {
+   "traveler_id": "P7342",
+   "trip_purpose": "mission",
+   "requested_cabin": "first",
+   "itinerary_id": "I207"
+  },
+  {
+   "traveler_id": "P7509",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I207"
+  },
+  {
+   "traveler_id": "P7701",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I207"
+  }
+ ]
+}

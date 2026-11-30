@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Replay the dungeon and check every consequence"
+summary: "Follow a short action log through a deterministic grid with keys, locked doors, coins and an exit. The agent computes the final state; independent code verifies the saved position, inventory, changed tiles and invalid-action indices."
+highlights:
+  - "Three original offline levels and arbitrary action sequences up to 24 steps"
+  - "One-time pickups, permanent door openings and terminal escape rules"
+  - "Checks the real saved JSON against a separately implemented state machine"
+steps:
+  - "Choose a level and an ordered action sequence"
+  - "The agent replays the moves and saves its proposed final state"
+  - "Inspect exact state differences and the deterministic verifier verdict"

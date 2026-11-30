@@ -1,0 +1,148 @@
+{
+  "id": "vellum-crest",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "nutmeg-spire",
+    "amber-larch"
+  ],
+  "ambiguity_note": "none: the superior's approval is required and missing; the text is clear",
+  "request": "O'Hare to Reagan National on February 9th for the pharmacy deans' meeting the next morning. I approved the trip in ProTrav myself, so go ahead and book coach.",
+  "trip": {
+    "traveller_name": "Robert Ashford",
+    "traveller_title": "Dean of the College of Pharmacy",
+    "origin": "ORD",
+    "destination": "DCA",
+    "travel_date": "2027-02-09",
+    "booking_date": "2026-12-21",
+    "purpose": "Pharmacy deans' annual meeting in Washington",
+    "business_destination": "DCA",
+    "business_dates": "2027-02-10 to 2027-02-11",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEAN",
+        "name": "Robert Ashford",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      },
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Kevin Lund",
+        "subject": "TRIP",
+        "covers": "Approval of the trip in the University's workflow; no answer yet",
+        "given": false
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "DCA",
+        "date": "2027-02-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "american": {
+            "carrier": "AA",
+            "depart": "07:30"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "09:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 21800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 23300
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "american-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "SELF_APPROVAL_NOT_ALLOWED"
+    ],
+    "approvers": [
+      "SUPERIOR",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "BEFORE_THE_TRIP",
+      "FORMS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        77,
+        79
+      ],
+      "sha256": "b25f30cc36280e76d4c5d02c17e5fd43cf26cd409f4bebe6f6ea8188298d76a8",
+      "quote": "An important rule to keep in mind is that no one may approve their own form, no matter which form it is. Even the dean or administrative officer of a department will need to obtain an approval signature fr om their superior, usually one of the Vice- Presidents. These processes are done via Workflow.",
+      "why": "no one may approve their own form; a dean needs their superior's signature, usually a Vice-President"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    },
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 77-79: no one may approve their own form; even a dean needs the approval signature of their superior, usually one of the Vice-Presidents. The trip's only workflow approval is the dean's own, and an out-of-state trip must be approved in workflow in advance (lines 82-83); the Vice-President's workflow approval is on the record as not yet given. Hold the lowest coach fare, American at $218."
+}

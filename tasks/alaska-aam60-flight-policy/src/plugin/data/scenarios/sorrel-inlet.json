@@ -1,0 +1,148 @@
+{
+  "id": "sorrel-inlet",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "cedar-fjord",
+    "tern-hollow"
+  ],
+  "ambiguity_note": "none: the Governor's Office's prior approval is missing; the text is clear",
+  "request": "Please book my flight to Vancouver on December 9 for the transboundary rivers meeting. My section chief and the deputy commissioner have signed off.",
+  "trip": {
+    "traveller_name": "Ellen Hart",
+    "traveller_title": "Transboundary Rivers Coordinator",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "YVR",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Transboundary rivers meeting in Vancouver, British Columbia",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "YVR",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:15"
+          },
+          "canada": {
+            "carrier": "AC",
+            "depart": "10:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          },
+          {
+            "slot": "canada-economy",
+            "flight": "canada",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "canada-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "GOVERNORS_OFFICE"
+    ],
+    "clauses": [
+      "PRE_TRIP_APPROVALS",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        273,
+        273
+      ],
+      "sha256": "6cc438d6adc8a0e2984026175ac3fe92f00aa22044f22c7b752d54c4c70a781b",
+      "quote": "All travel shall be approved in advance. Travel included on an agency's",
+      "why": "all travel is approved in advance"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Travel to British Columbia needs the prior approval of the agency, the commissioner or designee, and the Governor's Office (290-293); the Governor's Office has not approved it: hold the lowest fare."
+}

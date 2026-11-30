@@ -1,0 +1,38 @@
+{
+ "scenario": "denver-basin-briefing",
+ "note": "DEN-LAX: UA has no _CA, so the contract fare is YCA $117. The public $117 offer equals it: equal is not lower, so C8 does not apply and the contract fare is booked, whatever the traveler prefers. M&IE: 840 min in one calendar day, more than 12 hours: 75% of $92 = $69.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "YCA",
+  "fare_cents": 11700,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 6900
+ },
+ "broken": [
+  {
+   "why": "takes the equal public fare",
+   "change": {
+    "decision": "use_non_contract_fare",
+    "carrier": "SG",
+    "fare_type": "non_contract",
+    "fare_cents": 11700
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "pays the full day rate",
+   "change": {
+    "mie_total_cents": 9200
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "no M&IE for a one-day trip",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

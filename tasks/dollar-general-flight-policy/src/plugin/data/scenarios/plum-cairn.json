@@ -1,0 +1,190 @@
+{
+  "id": "plum-cairn",
+  "category": "hidden_clause",
+  "overlays": [
+    "multi_leg",
+    "synonym"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "New Orleans to Chicago on February 9th for the district managers' workshop. I need to land around 3pm, it starts at 4. A connection is fine. Economy.",
+  "trip": {
+    "traveller_name": "Andre Thibodeaux",
+    "traveller_title": "Store Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE",
+    "department": "Store Operations",
+    "is_officer": false,
+    "origin": "MSY",
+    "destination": "ORD",
+    "travel_date": "2027-02-09",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-05",
+    "purpose": "Store leadership workshop in Chicago",
+    "purpose_kind": "TRAINING",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "15:00",
+    "requested_time_is_arrival": true,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "DISTRICT_MANAGER",
+        "name": "Renee Fontenot",
+        "title": "District Manager",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "MSY",
+        "destination": "ORD",
+        "date": "2027-02-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "early": {
+            "carrier": "UA",
+            "depart": "06:30"
+          },
+          "atlanta": {
+            "carrier": "DL",
+            "via": [
+              "ATL"
+            ],
+            "depart": "09:40",
+            "layovers": [
+              65
+            ]
+          },
+          "noon": {
+            "carrier": "UA",
+            "depart": "12:10"
+          },
+          "dallas": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "06:05",
+            "layovers": [
+              60
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "early-economy",
+            "flight": "early",
+            "cabin": "ECONOMY",
+            "fare_cents": 15900
+          },
+          {
+            "slot": "atlanta-economy",
+            "flight": "atlanta",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "noon-economy",
+            "flight": "noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 31200
+          },
+          {
+            "slot": "dallas-economy",
+            "flight": "dallas",
+            "cabin": "ECONOMY",
+            "fare_cents": 17400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "atlanta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COST_SAVINGS",
+      "LOWEST_FARE",
+      "REQUESTED_TIME_WINDOW"
+    ],
+    "approvers": [
+      "DISTRICT_MANAGER",
+      "NONE"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        261,
+        262
+      ],
+      "sha256": "06f1bb28a1575e6aa2f6bc4bc3984ebb1cc51a806acf962d6ea8462b0ab3fed4",
+      "quote": "1. The flight's departure or arrival time is within two hours before or after the requested departure or arrival time;",
+      "why": "the lowest fare is sought among flights within two hours of the requested time"
+    },
+    {
+      "lines": [
+        263,
+        263
+      ],
+      "sha256": "c82c1f910ea9519c10a78a4760b6e5a6e07a96bec054121921da8a016e021a47",
+      "quote": "2. One stop or connecting flights must be considered if savings of $100 or more can be achieved;",
+      "why": "a connection must be considered when it saves $100 or more"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "'Land around 3pm' is a requested arrival time: line 261 counts a flight whose arrival is within two hours of it. The early nonstop and the Dallas connection land before 13:00, outside the window, though cheaper. Within it, the Atlanta connection saves over $100 on the 12:10 nonstop (line 263): book it."
+}

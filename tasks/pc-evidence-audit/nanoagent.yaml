@@ -1,0 +1,34 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: pc-evidence-audit
+name: PolicyCheck Evidence Audit
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  audit_evidence:
+    description: Calculate the complete deterministic audit from the supplied synthetic records
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  audit-evidence:
+    description: Audit the supplied synthetic records through a typed tool and submit its complete result
+    runner: agent
+    tools: [audit_evidence]
+    reference: null
+    instructions: Call audit_evidence with the complete task input. Submit the complete typed result unchanged. All arithmetic and rule decisions belong in code.
+  audit-evidence-local:
+    description: Execute the same audit directly without a model for reproducible offline validation
+    runner: tool
+    tools: [audit_evidence]
+    reference: null
+    instructions: Execute audit_evidence and return every audit result.

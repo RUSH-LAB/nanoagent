@@ -1,0 +1,36 @@
+{
+ "scenario": "boulder-instrument-review",
+ "note": "Same-day trip, 780 min of travel status (> 12 h, < 24 h), one calendar day at Boulder's $80 rate: 75% = $60. DCA-DEN UA _CA $216; BWI-DEN is another airport.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CA",
+  "fare_cents": 21600,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 6000
+ },
+ "broken": [
+  {
+   "why": "gives no M&IE for a one-day trip",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "uses the $92 Denver rate",
+   "change": {
+    "mie_total_cents": 6900
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "books Southwest's BWI-DEN _CA",
+   "change": {
+    "carrier": "WN",
+    "fare_cents": 14700
+   },
+   "reason": "carrier-known"
+  }
+ ]
+}

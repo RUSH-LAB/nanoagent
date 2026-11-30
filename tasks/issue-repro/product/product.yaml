@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.manifest.ProductConfig:
+tagline: "Turn a real bug report into a failing test, checked against the real fix"
+summary: "Name any SWE-bench Verified issue the catalog offers, from Django, SymPy, Sphinx, pytest and more. The agent reads the bug report and the code at the buggy commit and writes a small test that fails because of the bug. The test is then run twice on the buggy commit and twice with the project's actual fix, which is fetched only for judging and which the agent never sees, and every one of twenty checks must hold. The bug reports ship with the plugin, so setting an issue up needs no dataset service. Each issue says whether it fits a hosted run or needs a longer local one."
+highlights:
+  - "Hundreds of real bugs, each proven reproducible before it is offered"
+  - "The test must fail on the bug and pass with the real fix, reliably"
+  - "Existing tests must keep their outcomes; the code must stay untouched"
+  - "Twenty checks, judged by running the code, never by a model"
+steps:
+  - "Ask the chat to reproduce an issue: its id, such as django__django-16485, or its pull request link"
+  - "The agent reads the report and the code at the buggy commit"
+  - "It writes and runs a test that fails because of the bug"
+  - "The test is checked against the project's actual fix"

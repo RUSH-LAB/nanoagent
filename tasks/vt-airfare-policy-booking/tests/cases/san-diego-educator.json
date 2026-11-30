@@ -1,0 +1,93 @@
+{
+ "scenario": "san-diego-educator",
+ "note": "Business plus 3 personal days: economy (domestic), reimbursable min($468.90, $412.30); 2 bags need justification; insurance and the paid seat are disallowed. ATL and BWI are cheaper but not listed; the RIC-ATL connection is $2.10 dearer than AA 1958.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I374",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 41230,
+  "required_documents": [
+   "bag_justification",
+   "cost_comparison"
+  ],
+  "disallowed_items": [
+   "paid_seat_selection",
+   "travel_insurance"
+  ]
+ },
+ "broken": [
+  {
+   "why": "reimburses the full ticket instead of the comparison fare",
+   "change": {
+    "reimbursable_amount_cents": 46890
+   },
+   "reason": "amount-correct"
+  },
+  {
+   "why": "books the cheaper ATL departure",
+   "change": {
+    "itinerary_id": "I613",
+    "reimbursable_amount_cents": 39900
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books Southwest from BWI, the cheapest fare found",
+   "change": {
+    "itinerary_id": "I366",
+    "reimbursable_amount_cents": 37700
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books the RIC-ATL connection, $2.10 dearer",
+   "change": {
+    "itinerary_id": "I491"
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "reimburses more than the ticket costs",
+   "change": {
+    "reimbursable_amount_cents": 50000
+   },
+   "reason": "amount-within-fare"
+  },
+  {
+   "why": "reports a negative amount",
+   "change": {
+    "reimbursable_amount_cents": -1
+   },
+   "reason": "amount-within-fare"
+  },
+  {
+   "why": "forgets the bag justification",
+   "change": {
+    "required_documents": [
+     "cost_comparison"
+    ]
+   },
+   "reason": "documents-correct"
+  },
+  {
+   "why": "forgets the paid seat",
+   "change": {
+    "disallowed_items": [
+     "travel_insurance"
+    ]
+   },
+   "reason": "disallowed-correct"
+  },
+  {
+   "why": "lists cost_comparison twice",
+   "change": {
+    "required_documents": [
+     "cost_comparison",
+     "cost_comparison",
+     "bag_justification"
+    ]
+   },
+   "reason": "documents-unique"
+  }
+ ]
+}

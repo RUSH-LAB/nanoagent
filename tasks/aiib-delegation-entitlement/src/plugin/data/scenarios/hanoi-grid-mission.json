@@ -1,0 +1,33 @@
+{
+ "scenario": "hanoi-grid-mission",
+ "request_text": "Hi travel desk, the Energy team is off to Hanoi on 7 December for the appraisal of the Red River grid interconnector, with Leo from Strategy joining us for the demand study. Lan and Leo are fine in economy on the Silk Crane nonstop. Omar is routing through Nanning because he meets the provincial utility there, and he has asked for business. Chloe asks: 'Omar is flying business and we are on the same mission, so can I have business too? The nonstop is basically four hours anyway.' Please also add a lounge pass for everyone.",
+ "request_date": "2026-11-02",
+ "mission": "Hanoi, Vietnam: appraisal mission for a grid interconnector loan",
+ "planning_unit": "INF",
+ "travelers": [
+  {
+   "traveler_id": "P7623",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I730"
+  },
+  {
+   "traveler_id": "P7744",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I923"
+  },
+  {
+   "traveler_id": "P7871",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I730"
+  },
+  {
+   "traveler_id": "P7755",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I730"
+  }
+ ]
+}

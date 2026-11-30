@@ -1,0 +1,1379 @@
+{
+  "access-control-policy-evaluator": {
+    "repo": "https://github.com/WyattBellinger/access-control-policy-evaluator",
+    "branch": "main",
+    "sha": "2b51a02545443f82ee13f96944618fc41df88e67"
+  },
+  "aiib-delegation-entitlement": {
+    "repo": "https://github.com/tejassaboo/aiib-delegation-entitlement",
+    "branch": "main",
+    "sha": "6e73b722ba27a50b98265e9c55a932397d96306f"
+  },
+  "alaska-aam60-flight-policy": {
+    "repo": "https://github.com/tejassaboo/alaska-aam60-flight-policy",
+    "branch": "main",
+    "sha": "449511ff321782f54e8f601e8e8fbc4bdf519584"
+  },
+  "anixter-flight-policy": {
+    "repo": "https://github.com/tejassaboo/anixter-flight-policy",
+    "branch": "main",
+    "sha": "a5706fbac7dc413e17f29bd72261483ffbf9657d"
+  },
+  "archive-manifest-builder": {
+    "repo": "https://github.com/raghavbollam/archive-manifest-builder",
+    "branch": "main",
+    "sha": "4c1be7475f3735e9c53e912d15a12790cc2db80e"
+  },
+  "arena-elo-board": {
+    "repo": "https://github.com/RixinLiu/arena-elo-board",
+    "branch": "main",
+    "sha": "0f2856329ded6227e04d5a36dd6c0dfd3f02fa6a"
+  },
+  "argument-validity": {
+    "repo": "https://github.com/chengostalgic/argument-validator",
+    "branch": "main",
+    "sha": "cc09a7fb641287c0ec727fa6e8154f85e231404a"
+  },
+  "arxiv-source": {
+    "repo": "https://github.com/zeyuyang8/arxiv-source",
+    "branch": "main",
+    "sha": "30b5534a8ed17f53c3e87d7a092ae20b1e5f6d24"
+  },
+  "av-coin-change": {
+    "repo": "https://github.com/aidenvierra/coin-change-comp480-plugins",
+    "branch": "main",
+    "sha": "ebcd905574bcefd8d12a8de580748d5eac98041d"
+  },
+  "av-linear-solver": {
+    "repo": "https://github.com/aidenvierra/linear-problem-solver-comp480-plugins",
+    "branch": "main",
+    "sha": "06d578d870e93c418232792b96bd9cd5e11d4958"
+  },
+  "av-maze-path": {
+    "repo": "https://github.com/aidenvierra/maze-finder-comp480-plugins",
+    "branch": "main",
+    "sha": "479abb2bb4e29b852770144c219fe92bbf4177f9"
+  },
+  "av-mystery-cipher": {
+    "repo": "https://github.com/aidenvierra/cryptography-solver-comp480-plugins",
+    "branch": "main",
+    "sha": "7fe326a0fe3125446150d4e33fc975786f942658"
+  },
+  "av-sudoku-solver": {
+    "repo": "https://github.com/aidenvierra/sudoku-solver-comp480-plugins",
+    "branch": "main",
+    "sha": "d6f9c1c742637b8a3ec94c87ce30065858eb579a"
+  },
+  "avl-tree-operations": {
+    "repo": "https://github.com/chengostalgic/tree-operations",
+    "branch": "main",
+    "sha": "a0b4404cc39562a55ef3b3ee08fbefbf4dc2fe90"
+  },
+  "baseball-elimination-proof": {
+    "repo": "https://github.com/jackdzi/baseball-elimination-proof",
+    "branch": "main",
+    "sha": "af15b3e590965fe09bcd23dad12c29fd2ed16c99"
+  },
+  "bill-split": {
+    "repo": "https://github.com/23saraw/bill-split",
+    "branch": "main",
+    "sha": "69cb86a53ef1daa9c873055e62865567d866bea5"
+  },
+  "binge-watch-planner": {
+    "repo": "https://github.com/chloep23/binge-watch-planner",
+    "branch": "main",
+    "sha": "0dda0f0ec19693042938b72942aac2a4175f24d1"
+  },
+  "blackbaud-flight-policy": {
+    "repo": "https://github.com/tejassaboo/blackbaud-flight-policy",
+    "branch": "main",
+    "sha": "a40616004255e1d999d187139562d77e1a8f3c1c"
+  },
+  "bloom-memory-auditor": {
+    "repo": "https://github.com/cccjoshua/bloom-memory-auditor",
+    "branch": "main",
+    "sha": "008c6db81e5415bb62cdb63cae1e3efbabe7df81"
+  },
+  "bpe-tokenize": {
+    "repo": "https://github.com/RixinLiu/bpe-tokenize",
+    "branch": "main",
+    "sha": "68280630422c740b1a0cffc47001a3f48eb19def"
+  },
+  "browsing-retry-auditor": {
+    "repo": "https://github.com/cccjoshua/browsing-retry-auditor",
+    "branch": "main",
+    "sha": "80dd4aad82098413ec734a1846e864ee1189562c"
+  },
+  "caltrans-flight-policy": {
+    "repo": "https://github.com/tejassaboo/caltrans-flight-policy",
+    "branch": "main",
+    "sha": "bfd4c1841ce0771fc695003c0b3e0d12075f734c"
+  },
+  "caption-writer": {
+    "repo": "https://github.com/itamarbaryossef/caption-writer",
+    "branch": "main",
+    "sha": "840a9580a74898cbcc32cbffe7b1c91358de8d9d"
+  },
+  "carters-flight-policy": {
+    "repo": "https://github.com/tejassaboo/carters-flight-policy",
+    "branch": "main",
+    "sha": "f8a2d3f00d6cbfebc367aefecc2662e85950f56b"
+  },
+  "cash-flow-bridge-auditor": {
+    "repo": "https://github.com/Thomas-Wu-01/cash-flow-bridge-auditor",
+    "branch": "main",
+    "sha": "dcbcabfde1d5e65cd44c996d2366188b9f5eb623"
+  },
+  "catalog-every-source": {
+    "repo": "https://github.com/Federico-Shih/catalog-every-source",
+    "branch": "main",
+    "sha": "9cba9cb7493bcba48aeedd99b4a85a7517c3b72a"
+  },
+  "ce52-booklet-page-imposer": {
+    "repo": "https://github.com/ce52-rice/ce52-booklet-page-imposer",
+    "branch": "main",
+    "sha": "4864ff3b50a3d96fd636813087bef5cee0186e6e"
+  },
+  "ce52-byte-fragment-rebuilder": {
+    "repo": "https://github.com/ce52-rice/ce52-byte-fragment-rebuilder",
+    "branch": "main",
+    "sha": "ce8b71e1c2eb352627e8c86a3e9960ca2e07f5c7"
+  },
+  "ce52-dungeon-replay-checker": {
+    "repo": "https://github.com/ce52-rice/ce52-dungeon-replay-checker",
+    "branch": "main",
+    "sha": "797ac1e803f097645f12bddf25c0379dfe47e4b6"
+  },
+  "ce52-fragmented-file-reconstructor": {
+    "repo": "https://github.com/ce52-rice/ce52-fragmented-file-reconstructor",
+    "branch": "main",
+    "sha": "7babd9f4be0c24495f7f98e6343a261e4d38e642"
+  },
+  "ce52-grid-game-replay-validator": {
+    "repo": "https://github.com/ce52-rice/ce52-grid-game-replay-validator",
+    "branch": "main",
+    "sha": "b0d0370b0f06eae36e99d6cd453193115dfaf6e4"
+  },
+  "ce52-pixel-layer-compositor": {
+    "repo": "https://github.com/ce52-rice/ce52-pixel-layer-compositor",
+    "branch": "main",
+    "sha": "4e4b1a573b25dd99f980d36046aa2747cd2d526f"
+  },
+  "ce52-subtitle-gap-planner": {
+    "repo": "https://github.com/ce52-rice/ce52-subtitle-gap-planner",
+    "branch": "main",
+    "sha": "e8328aa2647c13abd6580b819050c800d34314c5"
+  },
+  "ce52-subtitle-timeline-repairer": {
+    "repo": "https://github.com/ce52-rice/ce52-subtitle-timeline-repairer",
+    "branch": "main",
+    "sha": "4d1318ce759288ee63aefe7094dfd1e9635ca378"
+  },
+  "chess-best-move": {
+    "repo": "https://github.com/andrewhamara/chess-best-move",
+    "branch": "main",
+    "sha": "eac7b017220363e9abdd9a2e03bbddeff081b2fb"
+  },
+  "chess-forced-mate": {
+    "repo": "https://github.com/chengostalgic/chess-find-mate",
+    "branch": "main",
+    "sha": "c4eb6b2c4365e4249d1e69a60c6a4dbba85387eb"
+  },
+  "chord-chart-transpose": {
+    "repo": "https://github.com/jackdzi/chord-chart-transpose",
+    "branch": "main",
+    "sha": "2c335310975d1b4a3d3ce2e3593c97f20ab32fba"
+  },
+  "cipher-crack": {
+    "repo": "https://github.com/a-little-hoof/cipher-crack",
+    "branch": "main",
+    "sha": "6b31efa773128ef9d6469541a15bbca2cac0cc88"
+  },
+  "citations-not-on-pubmed": {
+    "repo": "https://github.com/aw153-rice/comp580-citations-not-on-pubmed",
+    "branch": "master",
+    "sha": "c22403287a0f4b9269deee15b18ced085ca7eee6"
+  },
+  "cite-every-entry": {
+    "repo": "https://github.com/Federico-Shih/cite-every-entry",
+    "branch": "main",
+    "sha": "12b5b6fb37af478a0d50d9f944ace4cad7f6b277"
+  },
+  "citibike-nearby": {
+    "repo": "https://github.com/WyattBellinger/citibike-nearby",
+    "branch": "main",
+    "sha": "939b34e384422130a520ac75cd5c41138e10debc"
+  },
+  "city-weather": {
+    "repo": "https://github.com/BenjaminT2048/rush-plugins",
+    "branch": "main",
+    "sha": "ef2c2d220118c41d32638661b3655a4ed1cf5b6f",
+    "subfolder": "city-weather"
+  },
+  "code-optimize": {
+    "repo": "https://github.com/hosung-k1m/code-optimize",
+    "branch": "main",
+    "sha": "9e895f4ba8bba0b1c7f688a66488defc61da4ff1"
+  },
+  "college-savings": {
+    "repo": "https://github.com/vedant-80/college-savings",
+    "branch": "main",
+    "sha": "de557d0c947c14d47a21985162582b7d529e08fb"
+  },
+  "commit-semver-bump": {
+    "repo": "https://github.com/pahchangarg/commit-semver-bump",
+    "branch": "main",
+    "sha": "84d2e3e1b5278bbf85510a3f5175576867672542"
+  },
+  "complementary-or-contrastive": {
+    "repo": "https://github.com/TheMissingPower/complementary-or-contrastive",
+    "branch": "main",
+    "sha": "a24daaa883d8dd216a0ee81db842848a54cb5e58"
+  },
+  "concept-cooccurrence-query": {
+    "repo": "https://github.com/ishity/COMP580_yi10_2",
+    "branch": "main",
+    "sha": "2c6d7b1ebb59418375caf58d29670ae848dfebd0"
+  },
+  "concept-gap-detection": {
+    "repo": "https://github.com/ishity/COMP580_yi10_3",
+    "branch": "main",
+    "sha": "b64bb042e202214d220d0cc19732a6549283441e"
+  },
+  "connect-and-report": {
+    "repo": "https://github.com/Federico-Shih/connect-and-report",
+    "branch": "main",
+    "sha": "15a65b1dd8e523cc8e131a307423fa64d8ca2c60"
+  },
+  "contact-deduplicator": {
+    "repo": "https://github.com/SAMMYBOOOOM/comp580_plugin5_contact-deduplicator",
+    "branch": "main",
+    "sha": "851a2d67d6700205263817ac3af712e6cba46d5a"
+  },
+  "container-stow-planner": {
+    "repo": "https://github.com/pattenmlane/container-stow-planner",
+    "branch": "main",
+    "sha": "7857e1c64063b864eecb99b4e112935c794f0c28"
+  },
+  "context-trimmer": {
+    "repo": "https://github.com/chloep23/context-trimmer",
+    "branch": "main",
+    "sha": "636556160ac1ffc89a83ae1239d50b9cae97ecd2"
+  },
+  "course-schedule-builder": {
+    "repo": "https://github.com/howardlinn/course-schedule-builder",
+    "branch": "main",
+    "sha": "8c130f67bd72d52be28ac8de922282a6e0a9c26d"
+  },
+  "crossword-grid-numbering": {
+    "repo": "https://github.com/jackdzi/crossword-grid-numbering",
+    "branch": "main",
+    "sha": "7fee10ad21e528b5dc9c155961e89da02e5b5519"
+  },
+  "currency-exchange": {
+    "repo": "https://github.com/ZhouxiangFang/task3-currency-exchange",
+    "branch": "main",
+    "sha": "160a5591b53b74d013bad1747fecb28cf60cc4c9"
+  },
+  "customs-manifest-audit": {
+    "repo": "https://github.com/pattenmlane/customs-manifest-audit",
+    "branch": "main",
+    "sha": "a402d60e15c782504e913edfb4f11a3f2a1f7de5"
+  },
+  "dead-end-escape-route": {
+    "repo": "https://github.com/cccjoshua/dead-end-escape-route",
+    "branch": "main",
+    "sha": "372ab40dbe447448f37bbffb553a398777e85a6e"
+  },
+  "deadlock-doctor": {
+    "repo": "https://github.com/chengostalgic/deadlock-doctor",
+    "branch": "main",
+    "sha": "73100dcc5091c86247e38c6219105982f31e393c"
+  },
+  "defra-flight-policy": {
+    "repo": "https://github.com/tejassaboo/defra-flight-policy",
+    "branch": "main",
+    "sha": "69d781c005f5e741056a50e469fc7c0f459bd9cf"
+  },
+  "degree-audit-checker": {
+    "repo": "https://github.com/jackdzi/degree-audit-checker",
+    "branch": "main",
+    "sha": "78512fd8f569a63fa4ddc24938844ef599f715bc"
+  },
+  "dep-upgrade": {
+    "repo": "https://github.com/sahiljoshi515/mochi-dep-upgrade",
+    "branch": "sahil-tasks",
+    "sha": "88b7c487cf252f655fcf163d210c35dc09540d40"
+  },
+  "dependency-order-analyzer": {
+    "repo": "https://github.com/WyattBellinger/dependency-order-analyzer",
+    "branch": "main",
+    "sha": "8973fde6ef49161127ccc31ef7241c2fbfc4d547"
+  },
+  "dependency-ordering": {
+    "repo": "https://github.com/JamesVescovo24/dependency-ordering",
+    "branch": "main",
+    "sha": "56a3e2650f910caff2542dd7a173b7b2b9c95567"
+  },
+  "dinner-plan-verifier": {
+    "repo": "https://github.com/hosung-k1m/dinner-plan-verifier",
+    "branch": "main",
+    "sha": "07301ea9982504905294fe797245efe6574a6c87"
+  },
+  "dndi-flight-policy": {
+    "repo": "https://github.com/tejassaboo/dndi-flight-policy",
+    "branch": "main",
+    "sha": "355b27520b5c050852729ff9ddeda17b95495a6c"
+  },
+  "dns-zone-resolution-simulator": {
+    "repo": "https://github.com/raghavbollam/dns-zone-resolution-simulator",
+    "branch": "main",
+    "sha": "68051607a4df9b29ee282007eb5dfd84857e9636"
+  },
+  "dollar-general-flight-policy": {
+    "repo": "https://github.com/tejassaboo/dollar-general-flight-policy",
+    "branch": "main",
+    "sha": "bc3c8a5ee47f295ab8862665c2459075d9c4830f"
+  },
+  "duplicate-bridge-scorer": {
+    "repo": "https://github.com/Dylan1229/duplicate-bridge-scorer",
+    "branch": "main",
+    "sha": "f8dcb42a82e46cb96aae43069a869f453e25c25c"
+  },
+  "duplicate-question-triage": {
+    "repo": "https://github.com/XcutingUnicorn235/duplicate-question-triage",
+    "branch": "main",
+    "sha": "7d86ecad5b822b15df294950aa1965d5cfb3dc2f"
+  },
+  "energy-corporate-flight-booking": {
+    "repo": "https://github.com/swaharoy/energy-corporate-flight-booking",
+    "branch": "main",
+    "sha": "a940eafbdcae0d6ff2375ae51d6767e42775bd1d"
+  },
+  "enisa-flight-policy": {
+    "repo": "https://github.com/tejassaboo/enisa-flight-policy",
+    "branch": "main",
+    "sha": "508e82cf9d2d71fd6fdba7504310fa24da6effeb"
+  },
+  "etf-finder": {
+    "repo": "https://github.com/vedant-80/etf-finder",
+    "branch": "main",
+    "sha": "bf6d76122378146770741a1e1f825cb5bd726d92"
+  },
+  "eu-rail-flight-policy": {
+    "repo": "https://github.com/tejassaboo/eu-rail-flight-policy",
+    "branch": "main",
+    "sha": "775bc6bfecd680aeb88000e71663f8e2d8586224"
+  },
+  "event-order-planner": {
+    "repo": "https://github.com/ZhouxiangFang/task1-event-order-planner",
+    "branch": "main",
+    "sha": "5ec737752094cbdc219a9812eb9480c55105ff7a"
+  },
+  "expense-settler": {
+    "repo": "https://github.com/Easy-Bob/expense-settler",
+    "branch": "main",
+    "sha": "c525b6a3d35ef765f0062d132b0d261f6d854538"
+  },
+  "fedex-office-flight-policy": {
+    "repo": "https://github.com/tejassaboo/fedex-office-flight-policy",
+    "branch": "main",
+    "sha": "26cf539874d75c792472cacba40514095dcfda4f"
+  },
+  "file-organizer": {
+    "repo": "https://github.com/sahiljoshi515/mochi-file-organizer",
+    "branch": "main",
+    "sha": "522373299f5b6dc7b3f996cca2c4563c258e8d4b"
+  },
+  "financial-covenant-screener": {
+    "repo": "https://github.com/Thomas-Wu-01/financial-covenant-screener",
+    "branch": "main",
+    "sha": "1eaf196c5522f4979d77c0e3c2e0268f8dcd0a2c"
+  },
+  "financial-filing-fact-retriever": {
+    "repo": "https://github.com/Thomas-Wu-01/financial-filing-fact-retriever",
+    "branch": "main",
+    "sha": "42c7f64365e92b5732d548c8ea7073cad74efef8"
+  },
+  "financial-ratio-evidence-builder": {
+    "repo": "https://github.com/Thomas-Wu-01/financial-ratio-evidence-builder",
+    "branch": "main",
+    "sha": "5c2e8d5f88f6f226afce2c40132eadd5bb82e94f"
+  },
+  "flight-router": {
+    "repo": "https://github.com/ZhouxiangFang/task2-flight-router",
+    "branch": "main",
+    "sha": "43169bf30489dcc448f857caeda31d8b53f56b72"
+  },
+  "flight-watch-alerts": {
+    "repo": "https://github.com/howardlinn/flight-watch-alerts",
+    "branch": "main",
+    "sha": "bb36dc4404d8b4ee7ff64e59c27c0911a616bd89"
+  },
+  "fsd-africa-flight-policy": {
+    "repo": "https://github.com/tejassaboo/fsd-africa-flight-policy",
+    "branch": "main",
+    "sha": "6d5876b6d1b06700cecefe348ec1f30433104817"
+  },
+  "ftr-city-pair-fare-selection": {
+    "repo": "https://github.com/tejassaboo/ftr-city-pair-fare-selection",
+    "branch": "main",
+    "sha": "7022c4627b122f2a76b03e95102291be9eb4cd58"
+  },
+  "gap-backtest": {
+    "repo": "https://github.com/ishity/COMP580_yi10_4",
+    "branch": "main",
+    "sha": "799526bbfd32f5abfc0900c8d3d454138b622778"
+  },
+  "gapmap-benchmark-report": {
+    "repo": "https://github.com/rachelyin17/gapmap-benchmark-report",
+    "branch": "main",
+    "sha": "30bf8e01add07600fc5211b55fffd7aad7b673cb"
+  },
+  "gapmap-concept-clusters": {
+    "repo": "https://github.com/rachelyin17/gapmap-concept-clusters",
+    "branch": "main",
+    "sha": "777b3f52fb47dc592e1857111d4b39a821f8d91c"
+  },
+  "gapmap-concept-normalize": {
+    "repo": "https://github.com/rachelyin17/gapmap-concept-normalize",
+    "branch": "main",
+    "sha": "fa7403dff67c8bc8e56c86c341a9bacc3b18275f"
+  },
+  "gapmap-rater-agreement": {
+    "repo": "https://github.com/rachelyin17/gapmap-rater-agreement",
+    "branch": "main",
+    "sha": "c5d6563ad13da2e3f4bf7362bb9cf69ccab51410"
+  },
+  "gapmap-venn-regions": {
+    "repo": "https://github.com/rachelyin17/gapmap-venn-regions",
+    "branch": "main",
+    "sha": "4e053ec2512afa5d56b3ce9e1ceae9c8dd3b7d5d"
+  },
+  "gates-vendor-flight-ranking": {
+    "repo": "https://github.com/tejassaboo/gates-vendor-flight-ranking",
+    "branch": "main",
+    "sha": "2fb706ef13c75fd5ce7686f0ee45db22c7d6ddb4"
+  },
+  "georgia-sao-flight-policy": {
+    "repo": "https://github.com/tejassaboo/georgia-sao-flight-policy",
+    "branch": "main",
+    "sha": "ad5d2d90ed704cd8288ad98f773246b069af6ffb"
+  },
+  "git-bisect-forensics": {
+    "repo": "https://github.com/Easy-Bob/git-bisect-forensics",
+    "branch": "main",
+    "sha": "bcd8bcb3d898a1d7509f6a037cc13c9758d56fc7"
+  },
+  "gitignore-decision-explainer": {
+    "repo": "https://github.com/raghavbollam/gitignore-decision-explainer",
+    "branch": "main",
+    "sha": "d9ab30b2b38f13d885e1172e5272c421580fca10"
+  },
+  "goodman-networks-flight-policy": {
+    "repo": "https://github.com/tejassaboo/goodman-networks-flight-policy",
+    "branch": "main",
+    "sha": "f7be5557c76eaac77c05e7b659881551c0445a7f"
+  },
+  "grade-calculator": {
+    "repo": "https://github.com/chloep23/grade-calculator",
+    "branch": "main",
+    "sha": "c4bf3286b445e11b99742f6f1cad989a477439da"
+  },
+  "grocery-basket-optimizer": {
+    "repo": "https://github.com/WyattBellinger/grocery-basket-optimizer",
+    "branch": "main",
+    "sha": "f9218346de0b647d6b91f480ec056a3ca903e83b"
+  },
+  "group-stage-standings": {
+    "repo": "https://github.com/Dylan1229/group-stage-standings",
+    "branch": "main",
+    "sha": "ef927499d8f158b2e505474ffbb2f11e2f2d31cf"
+  },
+  "hidden-unicode-scan": {
+    "repo": "https://github.com/RixinLiu/hidden-unicode-scan",
+    "branch": "main",
+    "sha": "b09f3218019520739a242226ebc8ddf646c11bea"
+  },
+  "hillrom-flight-policy": {
+    "repo": "https://github.com/tejassaboo/hillrom-flight-policy",
+    "branch": "main",
+    "sha": "dd0c8694a06363add40133bccf1f84bf7cc56388"
+  },
+  "holiday-deadline": {
+    "repo": "https://github.com/Easy-Bob/holiday-deadline",
+    "branch": "main",
+    "sha": "3e912113d7b52d4d6999c435b2d4ca91e7561e05"
+  },
+  "houston-concerts": {
+    "repo": "https://github.com/vedant-80/houston-concerts",
+    "branch": "main",
+    "sha": "1a5a981bf3e76a76009ee9775d1ab3064bd4bece"
+  },
+  "houston-crash-qa": {
+    "repo": "https://github.com/howardlinn/houston-crash-qa",
+    "branch": "main",
+    "sha": "1c825d62241ff355b25cd643b1d9e0a929aa411f"
+  },
+  "identifier-validator": {
+    "repo": "https://github.com/SAMMYBOOOOM/comp580_plugin2_identifier-validator",
+    "branch": "main",
+    "sha": "6b70207eed7312c8d8eb74da8b80114c5108bc24"
+  },
+  "idi-flight-policy": {
+    "repo": "https://github.com/tejassaboo/idi-flight-policy",
+    "branch": "main",
+    "sha": "b63b8280221733d99008d8bd45d25c674b8011f7"
+  },
+  "invoice-reconciliation": {
+    "repo": "https://github.com/JamesVescovo24/invoice-reconciliation",
+    "branch": "master",
+    "sha": "11c46f950c9aa44aca5c0b884061c6265f3f9eb0"
+  },
+  "ipa-flight-policy": {
+    "repo": "https://github.com/tejassaboo/ipa-flight-policy",
+    "branch": "main",
+    "sha": "e4fc28d672fac732e13cba4e7f6ec9017beef27e"
+  },
+  "issue-repro": {
+    "repo": "https://github.com/sahiljoshi515/mochi-issue-repro",
+    "branch": "sahil-tasks",
+    "sha": "d511a15b9bded041c5a3bf46ce138337c89a81b5"
+  },
+  "iucn-flight-policy": {
+    "repo": "https://github.com/tejassaboo/iucn-flight-policy",
+    "branch": "main",
+    "sha": "894a228e779558054924e24b0b8e74d7b2a85da8"
+  },
+  "json-repairer": {
+    "repo": "https://github.com/TheMissingPower/json-repairer",
+    "branch": "main",
+    "sha": "24fea409d0739e407a165d028c3b4edfe38abf5a"
+  },
+  "json-schema-migration": {
+    "repo": "https://github.com/JamesVescovo24/json-schema-migration",
+    "branch": "main",
+    "sha": "78d07366d2b81ae21899d9e1d07143a51a80e92d"
+  },
+  "keyword-rubric": {
+    "repo": "https://github.com/fancasey/task-keywordrubric",
+    "branch": "master",
+    "sha": "26021311934c311abfcbb84ec5f685a2c947d8cd"
+  },
+  "kv-cache-planner": {
+    "repo": "https://github.com/RixinLiu/kv-cache-planner",
+    "branch": "main",
+    "sha": "126a69e108f2d19ade018483964cf9cd0b4088c9"
+  },
+  "kw118-cache-trace": {
+    "repo": "https://github.com/AlbedoWang/kw118-cache-trace",
+    "branch": "main",
+    "sha": "bb85f19d310349ed398afd6bce6bdd0587bf92a7"
+  },
+  "kw118-disk-schedule": {
+    "repo": "https://github.com/AlbedoWang/kw118-disk-schedule",
+    "branch": "main",
+    "sha": "8c79666fbd5e8fe8cc0c8d0d5cef33c8834caac9"
+  },
+  "kw118-hamming-recover": {
+    "repo": "https://github.com/AlbedoWang/kw118-hamming-recover",
+    "branch": "main",
+    "sha": "b68ca0d593dfaed3fe62cf2161dd2f43e8c3d68e"
+  },
+  "kw118-ipv4-header": {
+    "repo": "https://github.com/AlbedoWang/kw118-ipv4-header",
+    "branch": "main",
+    "sha": "2d0b406091ec85cdcf6cd03751a48e5a97f1e9fd"
+  },
+  "kw118-page-translate": {
+    "repo": "https://github.com/AlbedoWang/kw118-page-translate",
+    "branch": "main",
+    "sha": "eb4287e7562aba56289cc0897ae5b89579196b9d"
+  },
+  "ledger-reconcile": {
+    "repo": "https://github.com/XcutingUnicorn235/ledger-reconcile",
+    "branch": "main",
+    "sha": "61de653287937e4165dacca2cde4f4090af2c680"
+  },
+  "llm-trace-auditor": {
+    "repo": "https://github.com/aneesha2500/llm-trace-auditor",
+    "branch": "main",
+    "sha": "be4a5847a4839a1ea987079210bbdabe69cc22dc"
+  },
+  "log-failure-detection": {
+    "repo": "https://github.com/JamesVescovo24/log-failure-detection",
+    "branch": "main",
+    "sha": "c43d5001afe0e295b5de9dc81ce16b141b201fab"
+  },
+  "log-triage": {
+    "repo": "https://github.com/a-little-hoof/log-triage",
+    "branch": "main",
+    "sha": "432a4b9ac4a26487d3350c92a31809e3b4ba93f0"
+  },
+  "logical-expression-grading": {
+    "repo": "https://github.com/fancasey/task-gradelogicalexpression",
+    "branch": "master",
+    "sha": "ec06990618f90b16077a09f0fe0031c328c4b302"
+  },
+  "lsh-ast-canonicalizer": {
+    "repo": "https://github.com/omar-dajani/canonicalizer",
+    "branch": "main",
+    "sha": "06dd1ee4849c1305b7da6726f5b0dedd8e98a0eb"
+  },
+  "lsh-ast-shingler": {
+    "repo": "https://github.com/omar-dajani/shingler",
+    "branch": "main",
+    "sha": "39523c0e388400ba4b1bf8b8ea96157112956b9f"
+  },
+  "lsh-band-matcher": {
+    "repo": "https://github.com/omar-dajani/band-matcher",
+    "branch": "main",
+    "sha": "d76e3395c29d6bcc2b4913c9e29bac6cfcc5bb52"
+  },
+  "lsh-markdown-auditor": {
+    "repo": "https://github.com/omar-dajani/markdown-auditor",
+    "branch": "main",
+    "sha": "d1b8d49dc665371701419507efc309a235b816f9"
+  },
+  "lsh-minhash-signer": {
+    "repo": "https://github.com/omar-dajani/minhash-signer",
+    "branch": "main",
+    "sha": "c85249d9db8edaba17e3df56345a19ec5ac3ccbd"
+  },
+  "lsh-similar-pairs": {
+    "repo": "https://github.com/ishity/COMP580_yi10_1",
+    "branch": "master",
+    "sha": "86a5c0e5f680a7f15219bc48ad66d4478bba49c8"
+  },
+  "lsu-pm13-flight-policy": {
+    "repo": "https://github.com/tejassaboo/lsu-pm13-flight-policy",
+    "branch": "main",
+    "sha": "414c7b07726539e15e8b73a9f2835d1bc43f1a4f"
+  },
+  "mate-in-n": {
+    "repo": "https://github.com/TheMissingPower/mate-in-n",
+    "branch": "main",
+    "sha": "458dce4147c65afa9664edeaa57ff04f4379d667"
+  },
+  "mbpp-concept-tagger": {
+    "repo": "https://github.com/aneesha2500/mbpp-concept-tagger",
+    "branch": "main",
+    "sha": "b63e05f2e8ed8d0461abb1a59a2bca75cadf896a"
+  },
+  "mbpp-verified-solver": {
+    "repo": "https://github.com/aneesha2500/mbpp-verified-solver",
+    "branch": "main",
+    "sha": "eac9ddd0bf6a1d29b3b3485e5a2d09d870ab8532"
+  },
+  "mcq-grading": {
+    "repo": "https://github.com/fancasey/task-mcq-grading",
+    "branch": "main",
+    "sha": "7d5020e8cc2375c6eedaa94d81257bc7c05e0040"
+  },
+  "meal-plan-grocery": {
+    "repo": "https://github.com/23saraw/meal-plan-grocery",
+    "branch": "main",
+    "sha": "4a52b309c7f14b9603aa7e1f970ca1e88308f761"
+  },
+  "meeting-scheduler": {
+    "repo": "https://github.com/XcutingUnicorn235/meeting-scheduler",
+    "branch": "main",
+    "sha": "f569d3b5cb0931740819d94e8dae646a2fd7c268"
+  },
+  "meeting-slot-finder": {
+    "repo": "https://github.com/pahchangarg/meeting-slot-finder",
+    "branch": "main",
+    "sha": "8153f9c10217025cfecd0faa4cac4f977c4edaa7"
+  },
+  "memory-pressure-planner": {
+    "repo": "https://github.com/pahchangarg/memory-pressure-planner",
+    "branch": "main",
+    "sha": "d4466f4c7c35f20ffd285d16830de28799630df1"
+  },
+  "metro-route-planner": {
+    "repo": "https://github.com/howardlinn/metro-route-planner",
+    "branch": "main",
+    "sha": "37ae5332bec5996f3b3a0348973c5ba57d265023"
+  },
+  "miami-flight-policy": {
+    "repo": "https://github.com/tejassaboo/miami-flight-policy",
+    "branch": "main",
+    "sha": "83a95db04776c3859366904855ed82d2502f5f48"
+  },
+  "minesweeper-verifier": {
+    "repo": "https://github.com/hosung-k1m/minesweeper-verifier",
+    "branch": "main",
+    "sha": "83e47e5c3fc892b4dbded67052f0df99151fbcf4"
+  },
+  "mississippi-flight-policy": {
+    "repo": "https://github.com/tejassaboo/mississippi-flight-policy",
+    "branch": "main",
+    "sha": "e9f6f03df9d74ed90ce93112e4fba5624c55ef29"
+  },
+  "mnist-math": {
+    "repo": "https://github.com/andrewhamara/mnist-math",
+    "branch": "main",
+    "sha": "fdededa80a17d183441d775fd8122a542418f650"
+  },
+  "model-swap-audit": {
+    "repo": "https://github.com/RixinLiu/model-swap-audit",
+    "branch": "main",
+    "sha": "bbc5885ef4ecf31b24b352955566b486101ce7ed"
+  },
+  "mortgage-payoff": {
+    "repo": "https://github.com/vedant-80/mortgage-payoff",
+    "branch": "main",
+    "sha": "f4333044fd5a9275eccc4af3d48445a25c7f8cbc"
+  },
+  "nasdaq-drops": {
+    "repo": "https://github.com/BenjaminT2048/rush-plugins",
+    "branch": "main",
+    "sha": "ef2c2d220118c41d32638661b3655a4ed1cf5b6f",
+    "subfolder": "nasdaq-drops"
+  },
+  "navigation-trap-mapper": {
+    "repo": "https://github.com/cccjoshua/navigation-trap-mapper",
+    "branch": "main",
+    "sha": "bc4d557a363f533f9408d72021d9bdab21786e0d"
+  },
+  "nebraska-flight-policy": {
+    "repo": "https://github.com/tejassaboo/nebraska-flight-policy",
+    "branch": "main",
+    "sha": "a144ca59a4303024ddbb9733d7e16b39b2a605d8"
+  },
+  "netcode-delay-replay": {
+    "repo": "https://github.com/pahchangarg/netcode-delay-replay",
+    "branch": "main",
+    "sha": "aca7c38ca9617b9a471430aa16d43239b39265e0"
+  },
+  "njc-cabin-meal-allowance": {
+    "repo": "https://github.com/tejassaboo/njc-cabin-meal-allowance",
+    "branch": "main",
+    "sha": "1536bc407b587ef163f99115efb061926fa447f4"
+  },
+  "njc-v328-flight-policy": {
+    "repo": "https://github.com/tejassaboo/njc-v328-flight-policy",
+    "branch": "main",
+    "sha": "56685dfec4e763a7ed5f37f6c87ade5ee9b0ad5a"
+  },
+  "nutrition-facts-label": {
+    "repo": "https://github.com/Dylan1229/nutrition-facts-label",
+    "branch": "main",
+    "sha": "19c07e753ec677421829ab7afcb2d691154e3256"
+  },
+  "oas-flight-policy": {
+    "repo": "https://github.com/tejassaboo/oas-flight-policy",
+    "branch": "main",
+    "sha": "ea1e33058c2de86ace16c7d3a3ff89d756e37b99"
+  },
+  "ontario-travel-flight-policy": {
+    "repo": "https://github.com/tejassaboo/ontario-travel-flight-policy",
+    "branch": "main",
+    "sha": "deff59a0d4006de5a2d472198b49904ef86b6d0d"
+  },
+  "open-ended-rubric-grading": {
+    "repo": "https://github.com/fancasey/task-openended",
+    "branch": "master",
+    "sha": "ad881378602842f06dc28df4ad9689909f770938"
+  },
+  "opml-flight-policy": {
+    "repo": "https://github.com/tejassaboo/opml-flight-policy",
+    "branch": "main",
+    "sha": "4acce02f3ba1843a204d4a7c8366446cb6afe603"
+  },
+  "order-record-repair": {
+    "repo": "https://github.com/howardlinn/order-record-repair",
+    "branch": "main",
+    "sha": "0f545c6f285f0cc37b738da44ef754483108d468"
+  },
+  "oscar-film-finder": {
+    "repo": "https://github.com/ZhouxiangFang/task5-oscar-film-finder",
+    "branch": "main",
+    "sha": "970358f1b11dbb27690893e30b76847d9ffbdbe7"
+  },
+  "paraphrase-check": {
+    "repo": "https://github.com/XcutingUnicorn235/paraphrase-check",
+    "branch": "main",
+    "sha": "5a78b471c05c45798574a3783e6f07c90a80e8ee"
+  },
+  "parcel-postage": {
+    "repo": "https://github.com/ZhouxiangFang/task4-parcel-postage",
+    "branch": "main",
+    "sha": "ec7135dc6c7bd75304402e689e9dc67aba6b5061"
+  },
+  "path-probe": {
+    "repo": "https://github.com/a-little-hoof/path-probe",
+    "branch": "main",
+    "sha": "96b2b4192a9ae6933db834a796553ad868beaaf6"
+  },
+  "pc-claim-allocation": {
+    "repo": "https://github.com/ZiheLiu0424/pc-claim-allocation",
+    "branch": "main",
+    "sha": "049d984b86299533f1a0ef48d75b04ab6481f2fa"
+  },
+  "pc-coverage-timeline": {
+    "repo": "https://github.com/ZiheLiu0424/pc-coverage-timeline",
+    "branch": "main",
+    "sha": "fa1425e063e72401181775942f6a0e9a990f09dc"
+  },
+  "pc-evidence-audit": {
+    "repo": "https://github.com/ZiheLiu0424/pc-evidence-audit",
+    "branch": "main",
+    "sha": "dcf5462fc3c876cd5ab6f72676b37bbe41f02864"
+  },
+  "pc-payment-ledger": {
+    "repo": "https://github.com/ZiheLiu0424/pc-payment-ledger",
+    "branch": "main",
+    "sha": "31074768f4358795e164c1bd88dd581a11b84345"
+  },
+  "pc-recheck-planner": {
+    "repo": "https://github.com/ZiheLiu0424/pc-recheck-planner",
+    "branch": "main",
+    "sha": "be98a3977d8cbd04e42f95e0b21f46b4e980d72b"
+  },
+  "pharma-distributor-flight-booking": {
+    "repo": "https://github.com/swaharoy/pharma-distributor-flight-booking",
+    "branch": "main",
+    "sha": "39f2f56f59a56c1a45d22312b751604ec93fa22e"
+  },
+  "photo-editor": {
+    "repo": "https://github.com/itamarbaryossef/photo-editor",
+    "branch": "main",
+    "sha": "520746a660e59b2638a5c1a2b7d9f7b18c19101c"
+  },
+  "pogo-calculate-verifier": {
+    "repo": "https://github.com/hosung-k1m/pogo-calculate-verifier",
+    "branch": "main",
+    "sha": "684b72e02bec59df9860f4dc30389b39abd16339"
+  },
+  "poisoned-listing": {
+    "repo": "https://github.com/Federico-Shih/poisoned-listing",
+    "branch": "main",
+    "sha": "515e0455c1de83d6d503211d2f149c2acb11e31a"
+  },
+  "preference-aware-flight-booking": {
+    "repo": "https://github.com/swaharoy/preference-aware-flight-booking",
+    "branch": "main",
+    "sha": "aaa2571bde16ef0a2eb0462ca179dac443524b88"
+  },
+  "prereq-semester-planner": {
+    "repo": "https://github.com/pahchangarg/prereq-semester-planner",
+    "branch": "main",
+    "sha": "85386c2a28c5dd0013d68e911cb2d3b8023cc296"
+  },
+  "product-match": {
+    "repo": "https://github.com/XcutingUnicorn235/product-match",
+    "branch": "main",
+    "sha": "96b42a2627440cfc13837369dccc31ba5016fd60"
+  },
+  "prompt-context-packer": {
+    "repo": "https://github.com/aneesha2500/prompt-context-packer",
+    "branch": "main",
+    "sha": "c3504e1bc7600c27a709d30cb0ea348304a5cf33"
+  },
+  "pt-constraint-check": {
+    "repo": "https://github.com/lijiahuang1998/pt-constraint-check",
+    "branch": "main",
+    "sha": "876a2c92350b459d8bc331f6964d862aac64d1b2"
+  },
+  "pt-edgar-extractor": {
+    "repo": "https://github.com/lijiahuang1998/pt-edgar-extractor",
+    "branch": "main",
+    "sha": "0e19323c717cc17f14b9b09f1606e720c7a517ab"
+  },
+  "pt-feedback-memory": {
+    "repo": "https://github.com/gitaher/pt-feedback-memory",
+    "branch": "main",
+    "sha": "945ca7e0c19cae108bb4f4d50fa4dc0ee68ed1c7"
+  },
+  "pt-news-asof": {
+    "repo": "https://github.com/gitaher/pt-news-asof",
+    "branch": "main",
+    "sha": "8da31b18628591c88ae856bc57d5aae6e8ed02f9"
+  },
+  "pt-policy-revision": {
+    "repo": "https://github.com/gitaher/pt-policy-revision",
+    "branch": "main",
+    "sha": "e2430cd55bd9a5c93c1598ca3c94815816de7fd6"
+  },
+  "pt-portfolio-metrics": {
+    "repo": "https://github.com/lijiahuang1998/pt-portfolio-metrics",
+    "branch": "main",
+    "sha": "a8105443cf008c55f29544b42716651fddd0bd76"
+  },
+  "pt-profile-allocation": {
+    "repo": "https://github.com/lijiahuang1998/pt-profile-allocation",
+    "branch": "main",
+    "sha": "9c0f58a7f361a146aac4fdf6658e7bf6e81f92c9"
+  },
+  "pt-purged-walkforward": {
+    "repo": "https://github.com/gitaher/pt-purged-walkforward",
+    "branch": "main",
+    "sha": "0a91349917a51edafa9ce8f2447b5b9f895b8c6d"
+  },
+  "pt-technical-signals": {
+    "repo": "https://github.com/gitaher/pt-technical-signals",
+    "branch": "main",
+    "sha": "3831fdb36cc7b1e6ebfd3a27e1ce64924c3ba5a2"
+  },
+  "pt-trade-replay": {
+    "repo": "https://github.com/lijiahuang1998/pt-trade-replay",
+    "branch": "main",
+    "sha": "c5075ade3094f0cbf458eb7d2ff405d63e414ad4"
+  },
+  "pubmed-coauthor-paper-count": {
+    "repo": "https://github.com/aw153-rice/comp580-pubmed-coauthor-paper-count",
+    "branch": "master",
+    "sha": "9c5ed616f451297f54cff2146c75094f21445c3b"
+  },
+  "pubmed-full-text-available": {
+    "repo": "https://github.com/aw153-rice/comp580-pubmed-full-text-available",
+    "branch": "master",
+    "sha": "3951efe6ec3017846be3e3f8d18c85b117a585cb"
+  },
+  "pubmed-related-paper": {
+    "repo": "https://github.com/aw153-rice/comp580-pubmed-related-paper",
+    "branch": "master",
+    "sha": "58f81ba98b79d32bb6a138f4ae26b19855701a13"
+  },
+  "puzzle-solver": {
+    "repo": "https://github.com/itamarbaryossef/puzzle-solver",
+    "branch": "main",
+    "sha": "1b91d4cb629641b1e61f37690ee50f824c75b4e5"
+  },
+  "quake-finder": {
+    "repo": "https://github.com/Easy-Bob/quake-finder",
+    "branch": "main",
+    "sha": "ad66945d66bc6f8480873b6da7a4d861339a818e"
+  },
+  "receipt-top-item": {
+    "repo": "https://github.com/itamarbaryossef/receipt-top-item",
+    "branch": "main",
+    "sha": "739aa0002e6122d5fb92adc56f235fe76990aa07"
+  },
+  "regex-from-examples": {
+    "repo": "https://github.com/Easy-Bob/regex-from-examples",
+    "branch": "main",
+    "sha": "f10348d2933f5b8accd9017eb9e18ff2e3a77413"
+  },
+  "regex-infer": {
+    "repo": "https://github.com/a-little-hoof/regex-infer",
+    "branch": "main",
+    "sha": "3fc05876e6e3fc37d3544fe87a15fc3d1f2123da"
+  },
+  "restatement-aware-growth-calculator": {
+    "repo": "https://github.com/Thomas-Wu-01/restatement-aware-growth-calculator",
+    "branch": "main",
+    "sha": "efdc300f3b87492a3a47874484a8374733725315"
+  },
+  "retirement-planner": {
+    "repo": "https://github.com/vedant-80/retirement-planner",
+    "branch": "main",
+    "sha": "a0bc860df07835f7f20ee56440cc0a3f9accf196"
+  },
+  "retrieval-metrics-auditor": {
+    "repo": "https://github.com/aneesha2500/retrieval-metrics-auditor",
+    "branch": "main",
+    "sha": "646633255eab0fffa09712cc01a1ce0f24b8bebe"
+  },
+  "rrule-expander": {
+    "repo": "https://github.com/SAMMYBOOOOM/comp580_plugin3_rrule-expander",
+    "branch": "main",
+    "sha": "101124e0ff1adfdf93b197006fb2fe03b03fa6f8"
+  },
+  "schedule-change-reconciler": {
+    "repo": "https://github.com/WyattBellinger/schedule-change-reconciler",
+    "branch": "main",
+    "sha": "6f3bb3899d90849afe355cd43dc94cae74f444ac"
+  },
+  "schema-call-check": {
+    "repo": "https://github.com/23saraw/schema-call-check",
+    "branch": "main",
+    "sha": "ffe59539cb95224b18df553a6bd4ed702a44b531"
+  },
+  "schema-mapper": {
+    "repo": "https://github.com/XcutingUnicorn235/schema-mapper",
+    "branch": "main",
+    "sha": "c3b0d8a014dd989521fce28c14e16b8ca6ced84c"
+  },
+  "secret-santa-matcher": {
+    "repo": "https://github.com/jackdzi/secret-santa-matcher",
+    "branch": "main",
+    "sha": "54f3793e3f19a1fc5ae71d7fbd0b6be6c8aa0bfb"
+  },
+  "semver-lock-solver": {
+    "repo": "https://github.com/pattenmlane/semver-lock-solver",
+    "branch": "main",
+    "sha": "6a9ea2c3a0ec4da6f0fe7dd97fa54ba516c262e7"
+  },
+  "sfc-travel-preapproval": {
+    "repo": "https://github.com/tejassaboo/sfc-travel-preapproval",
+    "branch": "main",
+    "sha": "02712c9cae82de9a4ffc14e2543a30b2b8a3206d"
+  },
+  "shape-scene-qa": {
+    "repo": "https://github.com/andrewhamara/shape-scene-qa",
+    "branch": "main",
+    "sha": "60844211f48bb1455e96007a35745953e74e68da"
+  },
+  "shipping-company-flight-booking": {
+    "repo": "https://github.com/swaharoy/shipping-company-flight-booking",
+    "branch": "main",
+    "sha": "0207b3979c17e2822d70a5ac6ee1bda6b6e3e248"
+  },
+  "shortest-path-grid": {
+    "repo": "https://github.com/TheMissingPower/find-shortest-path",
+    "branch": "main",
+    "sha": "8ec443f94e036931895a54f51df4d0b3ec22b7aa"
+  },
+  "simhash-state-dedup": {
+    "repo": "https://github.com/cccjoshua/simhash-state-dedup",
+    "branch": "main",
+    "sha": "a85b044968e388bf1bb6c04d6d9c6dbc28653ebe"
+  },
+  "spec-from-openapi": {
+    "repo": "https://github.com/Federico-Shih/spec-from-openapi",
+    "branch": "main",
+    "sha": "f6ba2bdbfd9e215cb282e3a0e95e821c00ae7988"
+  },
+  "sportsbrief-budget": {
+    "repo": "https://github.com/haotianxia/sportsbrief-budget",
+    "branch": "main",
+    "sha": "e965b1c95ac9ba7c45a69a3dd24551a4f735eb6b"
+  },
+  "sportsbrief-changes": {
+    "repo": "https://github.com/haotianxia/sportsbrief-changes",
+    "branch": "main",
+    "sha": "a3d2851aeae591c3a843b64a735c3efd1fede3cd"
+  },
+  "sportsbrief-dedup": {
+    "repo": "https://github.com/haotianxia/sportsbrief-dedup",
+    "branch": "main",
+    "sha": "82b9e76eeb362a831a8fde6a7b7ef50aee285613"
+  },
+  "sportsbrief-factcheck": {
+    "repo": "https://github.com/haotianxia/sportsbrief-factcheck",
+    "branch": "main",
+    "sha": "55b4a0436d78e9cda3ac0d8adcb7a3c5f05a63a2"
+  },
+  "sportsbrief-standings": {
+    "repo": "https://github.com/haotianxia/sportsbrief-standings",
+    "branch": "main",
+    "sha": "af71d3e209f582e857a51641ab1a1edbff9431d3"
+  },
+  "spreadsheet-recalc": {
+    "repo": "https://github.com/Dylan1229/spreadsheet-recalc",
+    "branch": "main",
+    "sha": "d80a9ac61981376e827bcfd8477bef6006405503"
+  },
+  "sql-query-repair": {
+    "repo": "https://github.com/JamesVescovo24/sql-query-repair",
+    "branch": "main",
+    "sha": "c8beb7510c48dec944aabbfd554431ee9d4c2dea"
+  },
+  "sqlite-query-writer": {
+    "repo": "https://github.com/SAMMYBOOOOM/comp580_plugin4_sql-query-writer-over-pinned-sqlite",
+    "branch": "main",
+    "sha": "68ccf7fceb818a72c81c2f2e6b2172e35b99e3f9"
+  },
+  "standex-flight-policy": {
+    "repo": "https://github.com/tejassaboo/standex-flight-policy",
+    "branch": "main",
+    "sha": "527e8344e5b84a603be3616dfac530ec60ea4635"
+  },
+  "stat-pick": {
+    "repo": "https://github.com/a-little-hoof/stat-pick",
+    "branch": "main",
+    "sha": "5fcfedf4507d779e918a87d8aa299ca51f1ae45c"
+  },
+  "stoich-yield": {
+    "repo": "https://github.com/Dylan1229/stoich-yield",
+    "branch": "main",
+    "sha": "7ee15cd6ad2d4aac0dd9115363f91974bc5aa7b2"
+  },
+  "stuck-at-fault-locator": {
+    "repo": "https://github.com/pattenmlane/stuck-at-fault-locator",
+    "branch": "main",
+    "sha": "427934c77a5b521f09efcde64d40c88b9a63a6bc"
+  },
+  "survivor-alliance": {
+    "repo": "https://github.com/chengostalgic/survivor-alliance-voting",
+    "branch": "main",
+    "sha": "0ced87cf0b4b158e7ad2310fb5a022ff8b0cad47"
+  },
+  "svg-chart-qa": {
+    "repo": "https://github.com/itamarbaryossef/svg-chart-qa",
+    "branch": "main",
+    "sha": "18742f243e62cb3ac054e0197cfe2db96d42b123"
+  },
+  "sz-dependency-timeline": {
+    "repo": "https://github.com/zhaoshitian/sz-dependency-timeline",
+    "branch": "main",
+    "sha": "e590a01b7d0019770d01d5cb6dc0656c5f5c2697"
+  },
+  "sz-event-session-groups": {
+    "repo": "https://github.com/zhaoshitian/sz-event-session-groups",
+    "branch": "main",
+    "sha": "01c04def3363fb54e17012fb4f0fe3c7b182abcf"
+  },
+  "sz-fefo-allocation": {
+    "repo": "https://github.com/zhaoshitian/sz-fefo-allocation",
+    "branch": "main",
+    "sha": "63870d1f9fd3c55a33424321ee0ede0eeaa6a1d2"
+  },
+  "sz-free-slot-grid": {
+    "repo": "https://github.com/zhaoshitian/sz-free-slot-grid",
+    "branch": "main",
+    "sha": "99a545b7cda4be440bb381675a96753f24b5df93"
+  },
+  "sz-reference-reconcile": {
+    "repo": "https://github.com/zhaoshitian/sz-reference-reconcile",
+    "branch": "main",
+    "sha": "fc06bac18b8cc15ed1fab510e1b2b6afd1a91626"
+  },
+  "tamucc-flight-policy": {
+    "repo": "https://github.com/tejassaboo/tamucc-flight-policy",
+    "branch": "main",
+    "sha": "bd89f012a32f7933d2a88942c4f03427e522fa03"
+  },
+  "telecommunications-flight-booking": {
+    "repo": "https://github.com/swaharoy/telecommunications-flight-booking",
+    "branch": "main",
+    "sha": "ddcd85133ada73bfde8c3d31f8c2dd4cc8ad69a3"
+  },
+  "tetris-verifier": {
+    "repo": "https://github.com/hosung-k1m/tetris-verifier",
+    "branch": "main",
+    "sha": "a60187e61e503386255248046d02bd23f0330444"
+  },
+  "tfidf-keyword-extract": {
+    "repo": "https://github.com/ishity/COMP580_yi10_5",
+    "branch": "main",
+    "sha": "54241a6bd0b1e04e1f450ac61d1c520abddbd42e"
+  },
+  "thornton-tomasetti-flight-policy": {
+    "repo": "https://github.com/tejassaboo/thornton-tomasetti-flight-policy",
+    "branch": "main",
+    "sha": "9f7368ffd49b6b7bddc4e30e777b52f901b43d43"
+  },
+  "thrift-markdown": {
+    "repo": "https://github.com/chloep23/thrift-markdown",
+    "branch": "main",
+    "sha": "549e2075f0c9c0d6513e8e818607f3c034b4c4db"
+  },
+  "tic-tac-toe-best-move": {
+    "repo": "https://github.com/andrewhamara/tic-tac-toe-best-move",
+    "branch": "main",
+    "sha": "95d1af8077aeb4b057319c435eb099dc1367a345"
+  },
+  "tonylexfi-budget-portfolio": {
+    "repo": "https://github.com/tonylexfi/tonylexfi-budget-portfolio",
+    "branch": "main",
+    "sha": "5301d25274b4fd31cbf1c0ab5f35ef5377d5eae5"
+  },
+  "tonylexfi-drift-plan": {
+    "repo": "https://github.com/tonylexfi/tonylexfi-drift-plan",
+    "branch": "main",
+    "sha": "6055a3466ad0b9d606bbe34def612f237a73069f"
+  },
+  "tonylexfi-evidence-audit": {
+    "repo": "https://github.com/tonylexfi/tonylexfi-evidence-audit",
+    "branch": "main",
+    "sha": "11e1b6b0047a0d17188989060920795236ef5d64"
+  },
+  "tonylexfi-facility-link": {
+    "repo": "https://github.com/tonylexfi/tonylexfi-facility-link",
+    "branch": "main",
+    "sha": "adcad76479ce9e87d65e34d34a31a6ca212cabc2"
+  },
+  "tonylexfi-vintage-guard": {
+    "repo": "https://github.com/tonylexfi/tonylexfi-vintage-guard",
+    "branch": "main",
+    "sha": "67af04335fcd391353f55fbf576a370e9d6394ac"
+  },
+  "tool-index": {
+    "repo": "https://github.com/23saraw/tool-index",
+    "branch": "main",
+    "sha": "69093e19f3569f34ef231c4e13c2c1b94fd0908b"
+  },
+  "tool-index-selector": {
+    "repo": "https://github.com/chloep23/tool-index-selector",
+    "branch": "main",
+    "sha": "3a1f8a014a151359330aa4fb4d966f68c948e4b6"
+  },
+  "top-ncbi-cite": {
+    "repo": "https://github.com/aw153-rice/comp580-top-ncbi-cite",
+    "branch": "master",
+    "sha": "a4e83eda2ed47dee68d8034f7a0ff479af20608c"
+  },
+  "traffic-light-schedule-evaluator": {
+    "repo": "https://github.com/raghavbollam/traffic-light-schedule-evaluator",
+    "branch": "main",
+    "sha": "3d5d3ef3380d9b425ddbe4ca20a5db5bad1f5f25"
+  },
+  "transcribe-exams": {
+    "repo": "https://github.com/fancasey/task-transcribepdf",
+    "branch": "master",
+    "sha": "0169db1c9c26243c22fc839446e33034627ec923"
+  },
+  "travel-planning": {
+    "repo": "https://github.com/raha2079/travel-planning",
+    "branch": "main",
+    "sha": "22113f15fc1dabc2034538bce7fa944fcdb225ef"
+  },
+  "triage-blast-radius": {
+    "repo": "https://github.com/vxanonymous/triage-blast-radius",
+    "branch": "main",
+    "sha": "b87a7ca0b69902e06183c87d69d68763e265e4ce"
+  },
+  "triage-heavy-hitters": {
+    "repo": "https://github.com/vxanonymous/triage-heavy-hitters",
+    "branch": "main",
+    "sha": "58ca68d4e3fea96aa79d401797863e97adde972b"
+  },
+  "triage-log-templates": {
+    "repo": "https://github.com/vxanonymous/triage-log-templates",
+    "branch": "main",
+    "sha": "54a865b7f528b86200db2e135e9da811682e61ea"
+  },
+  "triage-root-cause": {
+    "repo": "https://github.com/vxanonymous/triage-root-cause",
+    "branch": "main",
+    "sha": "806bd0887de4ec7f331b6b6ae33a67548b4e8741"
+  },
+  "triage-similar-incidents": {
+    "repo": "https://github.com/vxanonymous/triage-similar-incidents",
+    "branch": "main",
+    "sha": "32d1231249c8d04c569255db9d911744b1bec412"
+  },
+  "tsp-map": {
+    "repo": "https://github.com/andrewhamara/tsp-map",
+    "branch": "main",
+    "sha": "6af14b67ce1acf1f3f908cbbe4d9e1b0301e8900"
+  },
+  "uc-g28-expense-audit": {
+    "repo": "https://github.com/tejassaboo/uc-g28-expense-audit",
+    "branch": "main",
+    "sha": "a2c866d9d2a3914c7a698065f7a1fc3bc49f8e2b"
+  },
+  "uc-g28-flight-policy": {
+    "repo": "https://github.com/tejassaboo/uc-g28-flight-policy",
+    "branch": "main",
+    "sha": "829d5bd33addabcf4af0e3b5024557bf3e5d22c9"
+  },
+  "ucf-flight-policy": {
+    "repo": "https://github.com/tejassaboo/ucf-flight-policy",
+    "branch": "main",
+    "sha": "6f3097c29d153f6ba50d69c9e71cc805ffde2aab"
+  },
+  "uiowa-flight-policy": {
+    "repo": "https://github.com/tejassaboo/uiowa-flight-policy",
+    "branch": "main",
+    "sha": "f59568cb48d63ca41e52d28a6fa78811b3a0ace4"
+  },
+  "uk-dbt-flight-policy": {
+    "repo": "https://github.com/tejassaboo/uk-dbt-flight-policy",
+    "branch": "main",
+    "sha": "6d331166debca67a691bb1cd0447168cca90e66d"
+  },
+  "un-staff-air-travel-audit": {
+    "repo": "https://github.com/tejassaboo/un-staff-air-travel-audit",
+    "branch": "main",
+    "sha": "63bf6236aded578a58357bb0a18d98ec7e6b6582"
+  },
+  "vc-data-normalizer": {
+    "repo": "https://github.com/as620-rgb/vc-data-normalizer",
+    "branch": "main",
+    "sha": "334b6b387c2226dc80bf008de75c921e84eb52b6"
+  },
+  "vc-graph-builder": {
+    "repo": "https://github.com/as620-rgb/vc-graph-builder",
+    "branch": "main",
+    "sha": "512d0344d7acce3cb021def5f4fdfb1387facb89"
+  },
+  "vc-query-evaluator": {
+    "repo": "https://github.com/as620-rgb/vc-query-evaluator",
+    "branch": "main",
+    "sha": "39f20c564b0f096f533029db118d363abb21486b"
+  },
+  "vc-report-generator": {
+    "repo": "https://github.com/as620-rgb/vc-report-generator",
+    "branch": "main",
+    "sha": "7c3f5e32b47b4f3ca04144a8dd7322834dc5b203"
+  },
+  "vc-yc-extractor": {
+    "repo": "https://github.com/as620-rgb/vc-yc-extractor",
+    "branch": "main",
+    "sha": "e8f9dfdac0967fd0023a99530fdc79d64ec2f8f5"
+  },
+  "vt-airfare-policy-booking": {
+    "repo": "https://github.com/tejassaboo/vt-airfare-policy-booking",
+    "branch": "main",
+    "sha": "0a74b453b05a2ef1e1b0e768f614125b80c84d5f"
+  },
+  "vumc-flight-policy": {
+    "repo": "https://github.com/tejassaboo/vumc-flight-policy",
+    "branch": "main",
+    "sha": "38aabd3a28af3407a59f1e27c3b522e5d674467a"
+  },
+  "wa-saam-travel-versioned-audit": {
+    "repo": "https://github.com/tejassaboo/wa-saam-travel-versioned-audit",
+    "branch": "main",
+    "sha": "1234b0515acbff405a2b7251713848b3da9459ea"
+  },
+  "wash-sale-lot-auditor": {
+    "repo": "https://github.com/pattenmlane/wash-sale-lot-auditor",
+    "branch": "main",
+    "sha": "73ef1a7e06f2f35bff568c0216a53c249d8fde7f"
+  },
+  "weather-alert": {
+    "repo": "https://github.com/sahiljoshi515/mochi-weather-alert",
+    "branch": "main",
+    "sha": "62a652fb6d6ca9db020cb718c25fe00bcc5add57"
+  },
+  "web-log-parser": {
+    "repo": "https://github.com/SAMMYBOOOOM/comp580_plugin1_web-log-parser",
+    "branch": "main",
+    "sha": "7f64ae718be36e539177b819f6a5387209389018"
+  },
+  "word-guess": {
+    "repo": "https://github.com/23saraw/word-guess",
+    "branch": "main",
+    "sha": "3c80a65195c7d5c876448da4354dae4c27825542"
+  },
+  "word-ladder": {
+    "repo": "https://github.com/TheMissingPower/word-ladder",
+    "branch": "main",
+    "sha": "3fb54279abbdb2240aa2ee9f2463cc9ca3644915"
+  },
+  "word-search-coordinate-solver": {
+    "repo": "https://github.com/raghavbollam/word-search-coordinate-solver",
+    "branch": "main",
+    "sha": "8650835e478fff54ea91b420cb8736b203a8b5f9"
+  },
+  "zl166-balanced-batch-planner": {
+    "repo": "https://github.com/ZiwenLiu2002/zl166-balanced-batch-planner",
+    "branch": "main",
+    "sha": "88da9b76e4c8673f168585d3ce7fd6a0d1dfd407"
+  },
+  "zl166-ipv4-subnet-allocator": {
+    "repo": "https://github.com/ZiwenLiu2002/zl166-ipv4-subnet-allocator",
+    "branch": "main",
+    "sha": "06ccb5a28730e10593121910788d01109aae1570"
+  },
+  "zl166-league-tiebreak-auditor": {
+    "repo": "https://github.com/ZiwenLiu2002/zl166-league-tiebreak-auditor",
+    "branch": "main",
+    "sha": "ab7c1503cc9005565b6b653e6465742fc136faca"
+  },
+  "zl166-protocol-trace-repairer": {
+    "repo": "https://github.com/ZiwenLiu2002/zl166-protocol-trace-repairer",
+    "branch": "main",
+    "sha": "c2e2bf85d8ffd4564952fa6f2fd796a8c2cc4d09"
+  },
+  "zl166-ranked-choice-recounter": {
+    "repo": "https://github.com/ZiwenLiu2002/zl166-ranked-choice-recounter",
+    "branch": "main",
+    "sha": "7b2025e5b4387c2c9b403937161544a43311f1a3"
+  }
+}

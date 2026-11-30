@@ -1,0 +1,16 @@
+{
+ "scenario": "honolulu-presentation",
+ "request_text": "I need business class to Honolulu: that's twelve hours of flying in one day, and I present at the IEEE EMBC session at 18:00 the day I arrive (January 20). Economy for 12 hours is not workable. Delta's Atlanta nonstop is nearly ten hours, if that helps the case.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T103",
+ "destination": "HNL",
+ "departure_date": "2027-01-20",
+ "meeting_start_local": "2027-01-20T18:00",
+ "meeting_start_utc": "2027-01-21T04:00Z",
+ "requested_cabin": "business",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

@@ -1,0 +1,14 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "A recipe's US Nutrition Facts panel per serving, rounded the way the FDA requires"
+summary: >-
+  Give a recipe's ingredients, amounts and number of servings. The agent weighs them against a bundled
+  table of 42 common ingredients, works out each nutrient per serving, applies the FDA rounding rules
+  and % Daily Values, and saves the label. Every label is checked against an exact answer key.
+highlights:
+  - "Exact arithmetic: ounces, pounds, cups and spoons convert without floating-point drift"
+  - "Every FDA rounding band and tie is spelled out, from \"less than 1 g\" to the nearest 10 calories"
+  - "Each saved label is checked row by row, with the reason any row is wrong"
+steps:
+  - "List the ingredients by id, with an amount and a unit, and say how many servings the recipe makes"
+  - "The agent totals the recipe, divides by the servings and declares each nutrient"
+  - "Read the saved label: serving size, calories and ten nutrient rows with their % Daily Value"

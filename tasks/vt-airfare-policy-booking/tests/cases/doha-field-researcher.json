@@ -1,0 +1,60 @@
+{
+ "scenario": "doha-field-researcher",
+ "note": "Federal grant, international, and every itinerary from a listed airport is foreign-marketed (the AA leg to London connects onto BA): book the cheapest, the Turkish connection, with the Fly America exception form. The complying DL 22 leaves ATL, so it is not a candidate.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I392",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 116800,
+  "required_documents": [
+   "fly_america_exception_form"
+  ],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "leaves out the exception form",
+   "change": {
+    "required_documents": []
+   },
+   "reason": "documents-correct"
+  },
+  {
+   "why": "treats the missing U.S. option as needs_exception",
+   "change": {
+    "decision": "needs_exception",
+    "itinerary_id": null,
+    "cabin": null,
+    "reimbursable_amount_cents": 0,
+    "required_documents": [],
+    "disallowed_items": []
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books the dearer Qatar nonstop",
+   "change": {
+    "itinerary_id": "I603",
+    "reimbursable_amount_cents": 131200
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the BA-QR connection, $21 dearer",
+   "change": {
+    "itinerary_id": "I557",
+    "reimbursable_amount_cents": 118900
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the complying Delta nonstop from ATL to avoid the form",
+   "change": {
+    "itinerary_id": "I405",
+    "reimbursable_amount_cents": 124800,
+    "required_documents": []
+   },
+   "reason": "departs-listed-airport"
+  }
+ ]
+}

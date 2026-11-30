@@ -1,0 +1,156 @@
+{
+  "id": "russet-ivy",
+  "category": "distractor",
+  "overlays": [
+    "date_arithmetic",
+    "month_end"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I know it's short notice: I've just been asked to judge the piano competition in Atlanta on December 3rd. Please book me O'Hare to Atlanta on December 2nd. I'll also ask for a small cash advance in ProTrav.",
+  "trip": {
+    "traveller_name": "Brian Hollis",
+    "traveller_title": "Professor of Music",
+    "origin": "ORD",
+    "destination": "ATL",
+    "travel_date": "2026-12-02",
+    "booking_date": "2026-11-26",
+    "purpose": "Judging the Southeastern piano competition",
+    "business_destination": "ATL",
+    "business_dates": "2026-12-03 to 2026-12-04",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "ATL",
+        "date": "2026-12-02",
+        "return_date": "",
+        "background": 2,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:45"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "09:10"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "12:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 22900
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        97,
+        98
+      ],
+      "quote": "it is important to book the flight in advance, usually 14-21 days in advance",
+      "why": "advice on getting a good price, not a condition: a later booking is still bought"
+    },
+    {
+      "lines": [
+        163,
+        164
+      ],
+      "quote": "Cash advances should be requested at least 10 days prior to trip depart date.",
+      "why": "a cash-advance timing rule, not an airfare rule"
+    }
+  ],
+  "design_notes": "Booked six days ahead (November 26 to December 2). Lines 97-98 say booking 14-21 days ahead 'usually' gets the best price: advice, not a condition, so the lowest fare is still bought (Delta $214). The cash-advance timing (lines 163-164) is not an airfare rule."
+}

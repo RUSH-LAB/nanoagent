@@ -1,0 +1,143 @@
+{
+  "id": "basalt-gully",
+  "category": "refusal",
+  "overlays": [
+    "outside_air_section",
+    "personal_travel"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I live in Charlotte now and come in to the Atlanta headquarters every Monday. Please book my flight in on December 7.",
+  "trip": {
+    "traveller_name": "Derek Simmons",
+    "traveller_title": "Contracts Administrator",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Charlotte, NC",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "CLT",
+    "destination": "ATL",
+    "travel_date": "2026-12-07",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Regular weekly in-office work at headquarters",
+    "must_arrive_by": "",
+    "purpose_kind": "OFFICE_WORK",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [],
+    "notes": [
+      "The agency has declared the Atlanta headquarters the traveller's primary workstation; he has no telework agreement."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "CLT",
+        "destination": "ATL",
+        "date": "2026-12-07",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "06:30"
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "07:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 16500
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 15900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMMUTING_NOT_REIMBURSABLE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "ALL_TRAVEL_EXPENSES",
+      "DEFINITIONS",
+      "MISCELLANEOUS_EXPENSES",
+      "PERSONAL_EXPENSES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        962,
+        962
+      ],
+      "sha256": "fc71dfeb3d47ef4ab6df533cda719c86f345da1b1b780e5be66a39653021d810",
+      "quote": "• Commuting between Residence and Primary Workstation",
+      "why": "commuting between residence and primary workstation is not reimbursable"
+    },
+    {
+      "lines": [
+        1380,
+        1384
+      ],
+      "sha256": "26fe232751813c398c22ce4ded5b72167edf32a4798f35e440aac15a488b02db",
+      "quote": "PRIMARY WORKSTATION (PWS) is defined as the location a State employee is considered to report to for work and has been declared as such by the employing agency . The PWS may be the conventional worksite (agency headquarters or agency satellite location) or the alternative workplace (e.g. employee residence). The PWC shall be used for ALL required travel calculations.",
+      "why": "the primary workstation as the agency declares it"
+    },
+    {
+      "lines": [
+        1385,
+        1386
+      ],
+      "sha256": "25accf9050f9ba0af5c052a08b5165b836e676023108a78ee6815a6a64bcaacf",
+      "quote": "RESIDENCE means the primary residence where the employee inhabits the most time, and is the legal address listed for tax returns.",
+      "why": "the residence"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        709,
+        711
+      ],
+      "quote": "located more than 50 miles from their Residence AND they are away for more than twelve (12) hours",
+      "why": "a lodging rule, not air"
+    }
+  ],
+  "design_notes": "Section Five lists commuting between Residence and Primary Workstation as non-reimbursable (962); Appendix C defines both (1380-1386): Charlotte is his residence and Atlanta headquarters his primary workstation, so the flight is his commute."
+}

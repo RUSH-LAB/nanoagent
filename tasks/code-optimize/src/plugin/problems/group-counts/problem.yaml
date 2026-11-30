@@ -1,0 +1,29 @@
+_ > contract.ProblemConfig:
+schema_version: 1
+id: group-counts
+prompt: prompt.md
+baseline: baseline.cpp
+execution:
+  runtime: wasi_project_v1
+  wasi_memory_bytes: 2147483648
+  wasi_fuel: 30000000000
+  interface: executable_directory_v1
+  per_trial_timeout_seconds: 2.0
+  total_timeout_seconds: 60.0
+  max_source_bytes: 262144
+  max_output_bytes: 1048576
+  max_log_bytes: 65536
+measurement:
+  metric: wall_time
+  warmup_pairs: 1
+  measured_pairs: 5
+  order: alternating
+policy:
+  minimum_speedup: 1.10
+  maximum_case_slowdown: 1.05
+  maximum_relative_mad: 0.10
+cases:
+  - id: uniform
+    input_dir: fixtures/uniform
+  - id: skewed
+    input_dir: fixtures/skewed

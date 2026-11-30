@@ -1,0 +1,203 @@
+{
+  "id": "iron-plover",
+  "category": "flag",
+  "overlays": [],
+  "twin_of": "heath-sculpin",
+  "twin_fact": "a cheaper routing with an overnight stop is also offered and no routing is chosen (twins: only the nonstop -> business; routing with a stop chosen -> economy)",
+  "flag_twins": [
+    "heath-sculpin",
+    "quarry-tern"
+  ],
+  "ambiguity_note": {
+    "phrase": "comprehensive review of the circumstances of each case",
+    "readings": [
+      "The lowest available airfare (line 1017) is the routing with a hotel night in London, split by the overnight stop into blocks within nine hours: economy, as Decision 1575 upheld.",
+      "Decision 1575 says 3.4.11 'should be based on a comprehensive review of the circumstances of each case' and 'the total cost should not be the only consideration'; with 1.1.1 consultation, the traveller's preferred nonstop (760 minutes) gives business."
+    ]
+  },
+  "request": "Please book me to Dubai for the energy ministers' meeting. I'd much rather go straight through than break the trip, and I'd like business class if I'm entitled to it.",
+  "trip": {
+    "traveller_title": "analyst",
+    "traveller_kind": "EMPLOYEE",
+    "workplace": "Ottawa, Ontario, Canada",
+    "companions": [],
+    "origin": "YOW",
+    "origin_state_or_province": "Ontario",
+    "destination": "DXB",
+    "destination_state_or_province": "",
+    "depart_date": "2027-02-15",
+    "return_date": "",
+    "booking_date": "2027-01-18",
+    "purpose": "energy ministers' meeting",
+    "authority_kind": "WRITTEN_TRIP_AUTHORITY",
+    "authority_issued_to": "INDIVIDUAL",
+    "authority_given_by": "the traveller's director",
+    "authority_covers": "",
+    "assignment_location": "",
+    "travel_status_start": "",
+    "travel_status_end": "",
+    "continuous_travel_status": false,
+    "weekend_trips_home_taken": 0,
+    "must_stay_at_duty_location": false,
+    "visitor_relationship": "",
+    "visitor_home": "",
+    "physician_opinion": "",
+    "ground_minutes_to_departure_terminal": 0,
+    "ground_minutes_from_arrival_terminal": 0,
+    "rest_period_on_arrival": "",
+    "meeting_starts_local": "",
+    "airport_to_venue_minutes": 0,
+    "loyalty_programs": [],
+    "itinerary_note": "The director has not yet chosen between the nonstop and the routing with a hotel night in London.",
+    "other_notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "outbound",
+        "origin": "YOW",
+        "destination": "DXB",
+        "date": "2027-02-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ek-1": {
+            "carrier": "EK",
+            "depart": "21:50",
+            "minutes": [
+              760
+            ]
+          },
+          "ba-1": {
+            "carrier": "BA",
+            "depart": "18:40",
+            "minutes": [
+              420,
+              410
+            ],
+            "via": [
+              "LHR"
+            ],
+            "layovers": [
+              1595
+            ],
+            "stopovers": [
+              true
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "O1",
+            "flight": "ek-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 135000
+          },
+          {
+            "slot": "O2",
+            "flight": "ek-1",
+            "cabin": "BUSINESS",
+            "fare_cents": 690000
+          },
+          {
+            "slot": "O3",
+            "flight": "ba-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 115000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "O2",
+      "O3"
+    ],
+    "cabins": [
+      "BUSINESS",
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "EMPLOYER",
+      "MANAGER_DELEGATED_AUTHORITY",
+      "NOT_NAMED"
+    ],
+    "clauses": [
+      "EMPLOYER_AUTHORIZATION",
+      "INTERNATIONAL_TRANSPORTATION",
+      "NJC_DECISION"
+    ],
+    "unclear_phrase": "comprehensive review of the circumstances of each case"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        119,
+        119
+      ],
+      "sha256": "251ff2668e4d5ea1d79dc290d1e26149adae73c697537605863d682a3434eaac",
+      "quote": "The employer has the responsibility to authorize and determine when government travel is necessary, and to ensure that all travel arrangements are consistent with the provisions of this directive. Following consultation between the employer and the employee, the determination of travel arrangements shall best accommodate the employee's needs and interests and the employer's operational requirements.",
+      "why": "R06 1.1.1: approval: consultation and arrangements"
+    },
+    {
+      "lines": [
+        145,
+        153
+      ],
+      "sha256": "045585c5fb463d91514c995dcf855ecfc3840ee4fd9701a859a2f64b6291c01a",
+      "quote": "ensure that the manager with delegated authority, in consultation with the employee and the employee's immediate supervisor:",
+      "why": "R09 1.5.1: approver: who authorizes"
+    },
+    {
+      "lines": [
+        1017,
+        1017
+      ],
+      "sha256": "2f377fd215151e3c4d5a7b798c40650cfb726c6add6e1906d09ab6fd0b8baf4d",
+      "quote": "The standard for air travel is economy class. The lowest available airfares appropriate to particular itineraries shall be sought and bookings shall be made as far in advance as possible.",
+      "why": "R17 3.4.11: cabin + lowest fare + advance booking (Module 4)"
+    },
+    {
+      "lines": [
+        1019,
+        1019
+      ],
+      "sha256": "ba236b7b30f2d8e61755954628ddd4bfe529ec2616b1bcd28e0eab8f7715d2c2",
+      "quote": "Where available, business/executive class air travel shall be authorized where continuous air travel exceeds nine hours. Continuous air travel starts at the scheduled flight departure time and ends with the arrival at destination terminal or with an overnight stop or layover equivalent to an overnight stop. In the event that business/executive class air travel is not available, any lower fare class shall be authorized, where available.",
+      "why": "R18 3.4.11: cabin: business when continuous air travel exceeds nine hours; duration definition; lower class"
+    },
+    {
+      "lines": [
+        3214,
+        3214
+      ],
+      "sha256": "cf5b5ef7cd903b22129c1ec25589995d9a44a94776afc0452abb3c24b4e79995",
+      "quote": "As air travel time in the second itinerary was divided and therefore less than nine continuous hours the employee would travel in economy class.",
+      "why": "Decision 1575 background: an overnight stop divides continuous air travel"
+    },
+    {
+      "lines": [
+        3236,
+        3236
+      ],
+      "sha256": "2236ad658c3c02485936eaa9c31dd0a92070451ff0ee64845ea6819470daa496",
+      "quote": "The Committee noted that the application of section 3.4.11 of the Directive should be based on a comprehensive review of the circumstances of each case. Likewise, the total cost should not be the only consideration when making arrangements.",
+      "why": "Decision 1575: the Committee's decision"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Design ottawa-dubai-energy-ministers. Port: the design's London stop was 1475 minutes but its clock times (06:40 day 1 to 09:15 day 2) are 1595 minutes apart; the clock times are kept, so the stop is 1595 minutes. Port: must_keep Decision 1575 narrowed from lines 3214-3236 to 3214 and 3236. Re-validation 2026-11-24: reason accept set widened with APPROVAL_REQUIRED (the hold waits for the director's choice of routing, line 119).",
+  "answer_key_inputs": {
+    "origin_region": "CANADA",
+    "destination_region": "INTERNATIONAL",
+    "intent": "BEST_ALLOWED",
+    "kind": "FLIGHT",
+    "itinerary_fixed": false
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>AIIB Delegation Entitlement</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a68"/>
+      <stop offset="1" stop-color="#3b5998"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#sky)"/>
+  <path d="M8 46 Q32 30 56 18" fill="none" stroke="#c9d6f0" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M44 15 l10 2 l-3 3 l2 8 l-3 1 l-4 -7 l-5 3 l0 3 l-2 1 l-1 -4 l-4 -1 l1 -2 l3 0 l3 -4 l-7 -4 l1 -3 l8 2 z" fill="#ffffff"/>
+  <g fill="#f4f6fb" stroke="#1f3a68" stroke-width="1.2">
+    <rect x="10" y="34" width="26" height="20" rx="3"/>
+    <rect x="16" y="30" width="26" height="20" rx="3"/>
+    <rect x="22" y="26" width="26" height="20" rx="3"/>
+  </g>
+  <path d="M26 32 h12 M26 36 h16 M26 40 h9" stroke="#3b5998" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="42" cy="41" r="4.5" fill="none" stroke="#d9534f" stroke-width="1.8"/>
+  <path d="M40 41 l1.5 1.5 l3 -3" fill="none" stroke="#d9534f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

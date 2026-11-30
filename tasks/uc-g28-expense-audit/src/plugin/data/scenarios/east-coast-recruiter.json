@@ -1,0 +1,138 @@
+{
+ "scenario": "east-coast-recruiter",
+ "request_text": "Recruiting swing for the grad fairs at NYU, Georgetown and the Boston consortium. The DC hotel ended up a penny over the $333 line; nobody is going to quibble over one cent. Boston was the fair's official hotel block. I also bought a theatre ticket the night the NYU fair ended, and I answered two prospective students' questions in the lobby, so it was basically recruiting. Marcus",
+ "report_id": "TR-26-1004",
+ "traveler": {
+  "traveler_id": "U3307",
+  "name": "Marcus Oyelaran",
+  "campus": "UC Berkeley"
+ },
+ "destination": "New York, NY; Washington, DC; Boston, MA",
+ "departure_local": "2026-10-04T07:15",
+ "return_local": "2026-10-09T22:40",
+ "total_trip_minutes": 8125,
+ "federal_combined_per_diem_cents": 41000,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-10-04",
+   "category": "airfare",
+   "amount_cents": 64210,
+   "receipt_id": "R-TCA-88310",
+   "incurred_for": "business",
+   "merchant": "Transcontinental Air (multi-city)",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 64210,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-10-04",
+   "category": "lodging",
+   "amount_cents": 76390,
+   "receipt_id": "R-HRH-4471",
+   "incurred_for": "business",
+   "merchant": "Hudson Row Hotel, New York",
+   "airfare": null,
+   "lodging": {
+    "nights": 2,
+    "nightly_rate_cents": 33300,
+    "taxes_and_fees_cents": 9790,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-10-04",
+   "category": "meal",
+   "amount_cents": 3800,
+   "receipt_id": "R-OSD-0201",
+   "incurred_for": "business",
+   "merchant": "Orchard Street Deli",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-10-05",
+   "category": "miscellaneous",
+   "amount_cents": 14900,
+   "receipt_id": "R-MTB-6620",
+   "incurred_for": "personal_item",
+   "merchant": "Midtown Theatre box office",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-10-06",
+   "category": "lodging",
+   "amount_cents": 38297,
+   "receipt_id": "R-FBS-1906",
+   "incurred_for": "business",
+   "merchant": "Foggy Bottom Suites, Washington",
+   "airfare": null,
+   "lodging": {
+    "nights": 1,
+    "nightly_rate_cents": 33301,
+    "taxes_and_fees_cents": 4996,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-10-06",
+   "category": "meal",
+   "amount_cents": 5200,
+   "receipt_id": "R-PQT-3381",
+   "incurred_for": "business",
+   "merchant": "Penn Quarter Tavern",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-10-07",
+   "category": "local_transport",
+   "amount_cents": 4200,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Capitol Cab",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L08",
+   "date": "2026-10-07",
+   "category": "lodging",
+   "amount_cents": 96370,
+   "receipt_id": "R-SCH-7720",
+   "incurred_for": "business",
+   "merchant": "Seaport Convention Hotel, Boston",
+   "airfare": null,
+   "lodging": {
+    "nights": 2,
+    "nightly_rate_cents": 41900,
+    "taxes_and_fees_cents": 12570,
+    "conference_hotel": true,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L09",
+   "date": "2026-10-08",
+   "category": "meal",
+   "amount_cents": 6100,
+   "receipt_id": "R-HOB-5530",
+   "incurred_for": "business",
+   "merchant": "Harbor Oyster Bar",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

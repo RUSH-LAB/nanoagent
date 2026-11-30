@@ -1,0 +1,27 @@
+{
+  "links": [
+    {"a": "Northline", "b": "Downtown", "minutes": 12, "line": "Red"},
+    {"a": "Downtown", "b": "Midtown", "minutes": 5, "line": "Red"},
+    {"a": "Midtown", "b": "Museum District", "minutes": 4, "line": "Red"},
+    {"a": "Museum District", "b": "Medical Center", "minutes": 5, "line": "Red"},
+    {"a": "Medical Center", "b": "NRG Park", "minutes": 6, "line": "Red"},
+    {"a": "NRG Park", "b": "Fannin South", "minutes": 4, "line": "Red"},
+    {"a": "Downtown", "b": "EaDo", "minutes": 4, "line": "Green"},
+    {"a": "EaDo", "b": "Magnolia Park", "minutes": 8, "line": "Green"},
+    {"a": "EaDo", "b": "UH Central", "minutes": 6, "line": "Purple"},
+    {"a": "UH Central", "b": "Palm Center", "minutes": 9, "line": "Purple"},
+    {"a": "Palm Center", "b": "Medical Center", "minutes": 12, "line": "Bus 87"},
+    {"a": "Northline", "b": "Heights", "minutes": 9, "line": "Bus 40"},
+    {"a": "Heights", "b": "Downtown", "minutes": 10, "line": "Bus 40"},
+    {"a": "Heights", "b": "Montrose", "minutes": 11, "line": "Bus 40"},
+    {"a": "Midtown", "b": "Montrose", "minutes": 6, "line": "Bus 25"},
+    {"a": "Montrose", "b": "Greenway", "minutes": 7, "line": "Bus 25"},
+    {"a": "Greenway", "b": "Uptown", "minutes": 8, "line": "Bus 25"},
+    {"a": "Uptown", "b": "Galleria", "minutes": 5, "line": "Silver"},
+    {"a": "Museum District", "b": "Rice Village", "minutes": 9, "line": "Bus 41"},
+    {"a": "Rice Village", "b": "Greenway", "minutes": 12, "line": "Bus 41"},
+    {"a": "Medical Center", "b": "Rice Village", "minutes": 7, "line": "Bus 65"},
+    {"a": "Rice Village", "b": "Galleria", "minutes": 14, "line": "Bus 65"},
+    {"a": "Clear Lake", "b": "Webster", "minutes": 6, "line": "Bus 249"}
+  ]
+}

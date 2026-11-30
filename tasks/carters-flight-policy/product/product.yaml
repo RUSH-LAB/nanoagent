@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "One flight request, the company's real travel handbook: book it, refuse it, or hold it for sign-off"
+summary: "An agent handles one traveller's flight request under The William Carter Company's Travel and Entertainment Policy (revised October 2014), read verbatim. It reads the trip record, searches a simulated flight world (real airports and airlines, synthetic schedules and fares) and submits a decision with the offer, cabin, reason, approver and handbook section. A deterministic verifier rebuilds the offers and the handbook's answer itself and checks every field. Twenty-four cases cover fare differences to the cent, scheduled and arrival minutes on both sides of each limit, alternate airports, executives who may not share an aircraft, missing second approvals, family members, and a flight time the handbook's words leave open."
+highlights:
+  - "The verbatim handbook: no paraphrase, no rules restated in the task"
+  - "Exact boundaries: 19999 against 20000 cents, 479, 480 and 481 scheduled minutes, 120 against 121 minutes"
+  - "Unclear clauses become holds for approval, each once, with clear twins on both sides"
+  - "Fully offline: a hash-seeded flight world with unguessable offer ids"
+steps:
+  - "Name a case, for example amber-finch, with the traveller's request"
+  - "The agent reads the trip record and searches flights on the trip's route and date"
+  - "It submits BOOK, REFUSE or FLAG_FOR_APPROVAL with the offer, cabin, reason, approver and section"
+  - "The verifier recomputes the handbook's answer and checks every field"

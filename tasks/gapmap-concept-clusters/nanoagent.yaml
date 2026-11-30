@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: gapmap-concept-clusters
+name: GapMap Concept Clusters
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+# The graphs are bundled: no network. The tools never write, but every plugin may write its workspace.
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_clusters:
+    description: Pin the task's answer key, a bundled graph's concepts and similarity edges with the threshold, and the clusters the rules give; refuses an invalid graph or a threshold outside 0 to 100
+  get_graph:
+    description: Get a bundled graph exactly as stored, its concepts (normalized, unique, sorted) and its similarity edges {a, b, score} with integer scores from 0 to 100, sorted by (a, b, score); no edge is filtered and no cluster computed
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  cluster-concepts:
+    description: Group a graph's concepts into clusters, the connected components of the similarity edges whose score meets the threshold, so that concepts linked by a chain of similar pairs count as one cluster
+    runner: agent
+    tools: [get_graph]
+    reference: pin_clusters
+    instructions: |-
+      Task. Group the graph's concepts into clusters by the similarity edges get_graph returns, applying the rules below by hand. No tool computes clusters for you.
+      Plan. Exactly two tool calls, nothing else: (1) get_graph with the task's dataset; (2) submit.
+      Rules.
+      R1. An edge is kept if score >= threshold. The comparison is inclusive: a score equal to the threshold is kept.
+      R2. A self-loop (a equals b) is ignored, whatever its score.
+      R3. A pair listed more than once, in either direction, is linked if any of its listings is kept.
+      R4. Clusters are the connected components under the kept edges. Linking is transitive: A~B and B~C put A, B and C in one cluster even with no kept A~C edge. A concept with no kept edge is a cluster of its own. Every concept is in exactly one cluster.
+      R5. A cluster's members are sorted ascending in Python's default string order ("gpt 35" comes before "gpt 4", "llama 13b" before "llama 7b"). Its name is its first member.
+      R6. The clusters are sorted by name ascending.
+      Output. Submit {dataset, threshold, clusters}. dataset and threshold are the task input's, copied unchanged. clusters lists every cluster as {name, members}, singletons included.
+      Do not restate the rules. In your thinking, list only the kept edges, then the clusters. Then immediately call submit with the full output.

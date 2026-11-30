@@ -1,0 +1,97 @@
+{
+ "scenario": "dhaka-flood-resilience-mission",
+ "note": "190 + 115 = 305 cumulative minutes via Kunming, each leg under four hours; Leo is from Strategy.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7744",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7623",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7871",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7623",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7755",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7512",
+    "budget_holder_approver_id": "P7588"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "judges each leg separately, so economy for all",
+   "edit": {
+    "set": {
+     "P7744": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 103600
+     },
+     "P7871": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 103600
+     },
+     "P7755": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 103600
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "routes Chloe's approval to her below-Manager supervisor",
+   "edit": {
+    "set": {
+     "P7871": {
+      "pre_trip_approver_id": "P7744"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "sends Leo's Budget Holder approval to his own DG",
+   "edit": {
+    "set": {
+     "P7755": {
+      "budget_holder_approver_id": "P7512"
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  }
+ ]
+}

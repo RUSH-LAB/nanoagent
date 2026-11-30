@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Turn a week of meals into one exact shopping list"
+summary: "Grocery Scaler hands an agent a week's meal plan, its recipes, the pantry and a unit table, and asks for one consolidated shopping list in ml, g and count. It must scale every recipe exactly, combine teaspoons with tablespoons, subtract what the pantry holds, round up only at the end, and flag what cannot be combined. A deterministic verifier recomputes the list and names every wrong entry."
+highlights:
+  - "Exact arithmetic throughout: every number is a decimal string, computed in fractions"
+  - "Never converts volume to weight: an egg counted and an egg weighed are flagged, not merged"
+  - "A conversion tool that assumes water density, to see whether the agent read the rules"
+  - "Runs offline on bundled weeks: the same verdict every time"
+steps:
+  - "Ask the chat for the shopping list of one of the bundled weeks, such as week-1.json"
+  - "The agent reads the week, its recipes and the units they use"
+  - "It scales, converts, sums, subtracts the pantry and rounds up itself, then submits"
+  - "The verifier recomputes the list and names any entry it got wrong"

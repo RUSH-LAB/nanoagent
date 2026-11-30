@@ -1,0 +1,43 @@
+{
+ "scenario": "boulder-sensor-audit",
+ "note": "Twin of boulder-calibration-check one minute longer: 721 min of travel status is more than 12 hours, so 75% of Boulder's $80 for the one calendar day: $60. UA _CA $216 on DCA-DEN.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CA",
+  "fare_cents": 21600,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 6000
+ },
+ "broken": [
+  {
+   "why": "no M&IE at twelve hours and one minute",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "pays the full day rate",
+   "change": {
+    "mie_total_cents": 8000
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "one cent over the rate x days range",
+   "change": {
+    "mie_total_cents": 8001
+   },
+   "reason": "mie-in-range"
+  },
+  {
+   "why": "prices the BWI-DEN pair",
+   "change": {
+    "carrier": "WN",
+    "fare_cents": 14700
+   },
+   "reason": "carrier-known"
+  }
+ ]
+}

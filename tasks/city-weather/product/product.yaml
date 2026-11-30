@@ -1,0 +1,9 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "See which of the world's major cities were hottest, coldest or wettest on any past day"
+summary: "City Weather screens 40 major world cities for a day's highest or lowest temperature or rainfall, from Open-Meteo's historical weather. Name the day, the measure and a threshold: every city it lists is checked against a fresh screen of the same weather."
+highlights:
+  - "Every result is checked against Open-Meteo's weather by code, not by a model"
+  - "Highest or lowest temperature, or precipitation, at or above or at or below any threshold"
+steps:
+  - "Ask: which cities had 10 mm of rain or more yesterday?"
+  - "Get each city with its value, most extreme first"

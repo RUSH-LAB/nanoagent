@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "source_id": "B"
+    },
+    {
+      "source_id": "E"
+    },
+    {
+      "source_id": "G"
+    }
+  ],
+  "feasible": true,
+  "total_cost": 10,
+  "total_value": 18
+}

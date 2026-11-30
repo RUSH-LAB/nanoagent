@@ -1,0 +1,183 @@
+{
+  "id": "hazel-tarn",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "ivory-wick",
+  "twin_fact": "the connection saves 10,000 or 9,900 cents over the nonstop",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Denver to Boston on March 3rd for the Northeast pricing workshop. I'd much prefer the nonstop, economy is fine.",
+  "trip": {
+    "traveller_name": "Rachel Kim",
+    "traveller_title": "Pricing Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Pricing",
+    "is_officer": false,
+    "origin": "DEN",
+    "destination": "BOS",
+    "travel_date": "2027-03-03",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-27",
+    "purpose": "Pricing workshop with the Northeast region",
+    "purpose_kind": "INTERNAL_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "NONSTOP",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Monica Hale",
+        "title": "Senior Manager, Pricing",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DEN",
+        "destination": "BOS",
+        "date": "2027-03-03",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "nonstop": {
+            "carrier": "UA",
+            "depart": "08:20"
+          },
+          "chicago": {
+            "carrier": "UA",
+            "via": [
+              "ORD"
+            ],
+            "depart": "07:05",
+            "layovers": [
+              70
+            ]
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "12:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "nonstop-economy",
+            "flight": "nonstop",
+            "cabin": "ECONOMY",
+            "fare_cents": 41800
+          },
+          {
+            "slot": "chicago-economy",
+            "flight": "chicago",
+            "cabin": "ECONOMY",
+            "fare_cents": 31800
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 44500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "chicago-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ALTERNATE_ROUTE_TOO_EXPENSIVE",
+      "ALTERNATE_ROUTE_WITHIN_MARGIN",
+      "COST_SAVINGS",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        263,
+        263
+      ],
+      "sha256": "c82c1f910ea9519c10a78a4760b6e5a6e07a96bec054121921da8a016e021a47",
+      "quote": "2. One stop or connecting flights must be considered if savings of $100 or more can be achieved;",
+      "why": "a connection must be considered when it saves $100 or more"
+    },
+    {
+      "lines": [
+        264,
+        264
+      ],
+      "sha256": "49901fa87163030674798a34d1f80e6492e6cc57fa220627d41343894e620d87",
+      "quote": "3. Employees may not specify a preferred carrier;",
+      "why": "no preferred carrier may be specified"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        186,
+        186
+      ],
+      "quote": "Changes to existing reservations that incur an additional cost of $100 or more to the Company",
+      "why": "a $100 rule for changing a reservation, not for choosing one"
+    }
+  ],
+  "design_notes": "The connection through Chicago saves exactly $100.00 (41,800 - 31,800 cents) over the cheapest nonstop: 'savings of $100 or more' (line 263) is inclusive, so the connection must be considered and is the lowest available airfare; the nonstop preference gives way."
+}

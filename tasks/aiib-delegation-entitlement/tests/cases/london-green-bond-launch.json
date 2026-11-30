@@ -1,0 +1,110 @@
+{
+ "scenario": "london-green-bond-launch",
+ "note": "The brief's section 11 itinerary: 360 + 420 = 780 in-air minutes (90-minute layover); every traveler is entitled to business.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7601",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7530",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7760",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7601",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7765",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7601",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7782",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7650",
+    "budget_holder_approver_id": "P7601"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "applies an eight-hour single-leg rule from another policy",
+   "edit": {
+    "set": {
+     "P7765": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 242300
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "names the analyst's below-Manager supervisor",
+   "edit": {
+    "set": {
+     "P7765": {
+      "pre_trip_approver_id": "P7760"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "records Nadia's economy choice as her entitlement",
+   "edit": {
+    "set": {
+     "P7782": {
+      "entitled_cabin": "economy"
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "names an unknown traveler",
+   "edit": {
+    "add": "P9999"
+   },
+   "reason": "travelers-known"
+  },
+  {
+   "why": "invents a differential where there is no upgrade",
+   "edit": {
+    "set": {
+     "P7601": {
+      "cost_differential_cents": 242300
+     }
+    }
+   },
+   "reason": "differential-matches-levels"
+  }
+ ]
+}

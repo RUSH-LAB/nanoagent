@@ -1,0 +1,29 @@
+.tetris-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, 16rem);
+  padding: 3px;
+  border: 1px solid #60748a;
+  background: #172439;
+  border-radius: 4px;
+}
+.tetris-grid span { aspect-ratio: 1; border-radius: 2px; }
+.tetris-grid .empty { background: #2d4057; }
+.tetris-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tetris-moves { list-style: none; padding: 0; }
+.tetris-moves > li { margin-block: 1.25rem; }
+.tetris-grid .filled { background: #71849a; }
+.tetris-grid .ai-drop { background: #ffbe6b; }
+.tetris-grid .best-drop { background: #65ddc6; }
+.tetris-move-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.tetris-move-heading h4, .tetris-boards h5 { margin: 0; }
+.tetris-badge { padding: .2rem .55rem; border-radius: 1rem; font-size: .8rem; }
+.tetris-badge.ai-drop, h5.ai-drop { background: #ffbe6b; color: #30200a; }
+.tetris-badge.best-drop, h5.best-drop { background: #65ddc6; color: #102e29; }
+.tetris-boards h5 { display: inline-block; padding: .2rem .45rem; border-radius: .25rem; }
+.tetris-summary { font-size: 1.2rem; font-weight: 700; }

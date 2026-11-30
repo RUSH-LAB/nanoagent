@@ -1,0 +1,160 @@
+{
+  "id": "willow-ford",
+  "category": "multi_rule",
+  "overlays": [
+    "dearer_option",
+    "date_arithmetic"
+  ],
+  "twin_of": "ember-brook",
+  "twin_fact": "the credit usable through December 31 or November 30",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Denver on December 2 for the grantee site visit. Whatever the policy wants.",
+  "trip": {
+    "traveller_name": "Monica Reyes",
+    "traveller_title": "Transit Grants Coordinator",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "DEN",
+    "travel_date": "2026-12-02",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-18",
+    "late_booking_explanation": "",
+    "purpose": "Rural transit grantee site visit in Denver",
+    "must_arrive_by": "",
+    "purpose_kind": "SITE_VISIT",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [
+      {
+        "airline": "Delta Air Lines",
+        "amount_cents": 18000,
+        "usable_through": "2026-12-31",
+        "source": "A cancelled state trip to Denver in October; it pays only for flights that depart on or before the usable_through date"
+      }
+    ],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "DEN",
+        "date": "2026-12-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ua": {
+            "carrier": "UA",
+            "depart": "08:00"
+          },
+          "wn": {
+            "carrier": "WN",
+            "depart": "09:20"
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "10:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "ua-economy",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          },
+          {
+            "slot": "wn-economy",
+            "flight": "wn",
+            "cabin": "ECONOMY",
+            "fare_cents": 27500
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 31000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "AIRLINE_CREDIT_MUST_BE_USED",
+      "COST_SAVINGS"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "EXCHANGES",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        477,
+        481
+      ],
+      "sha256": "73104a375a05b4d80d542dddceeb749a96b424db861bb089a960dd0ae057387d",
+      "quote": "Unused tickets that are not used prior to their expiration lose their value. It is the Traveler's responsibility to use airline credits prior to expiration. Credits for cancelled tickets should be used as soon as possible. Most airlines require tickets to be exchanged and used within one year from original purchase date. Credits shall be used for the Traveler's next trip if the airline serves the destination. See Appendix D:",
+      "why": "credits shall be used for the next trip if the airline serves the destination"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        479,
+        480
+      ],
+      "quote": "Most airlines require tickets to be exchanged and used within one year from original purchase date.",
+      "why": "airline practice; the credit's own date decides"
+    }
+  ],
+  "design_notes": "The traveller holds an 18000-cent Delta credit usable for flights through December 31. Lines 479-481: credits shall be used for the next trip if the airline serves the destination; Delta flies to Denver. With the credit the Delta fare costs the state 13000 cents, less than the 26500 United fare, so lines 374-375 agree."
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Duplicate bridge boards scored and matchpointed, then checked line by line"
+summary: "Pick a board from a fictional club pairs session. The agent reads every table's contract, declarer and tricks, works out each North-South score under the Law 77 scoring table and the matchpoints that follow, and saves them; a rule-based check scores the board again with its own code and compares every row."
+highlights:
+  - "The whole Law 77 table: part-scores, games, slams, doubled and redoubled contracts, the undertrick ladder"
+  - "Matchpoints with half points for ties, on boards played at 4 to 8 tables"
+  - "Every row checked against an independent rescoring, with how the right score is made up"
+steps:
+  - "Choose a session and a board"
+  - "The agent reads the board's results and saves each table's score and matchpoints"
+  - "See the scores, the matchpoints and whether every check held"

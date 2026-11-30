@@ -1,0 +1,55 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: grade-calculator
+name: Grade Calculator
+version: 0.1.1
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  read_syllabus:
+    description: "Read a syllabus file: its categories and their weights, the drop-lowest rule, the late penalty in percentage points per day, and the cutoffs for A, B, C and D"
+  score_students:
+    description: Read a syllabus and a gradebook and give every student's percentage in each category, after late penalties and the drop-lowest rule, cut toward zero to 6 decimals; records which files were read
+  report_grades:
+    description: Merge the final percentages and letters of the students it names into this run's reports/<run>/grades.json and return the merged report so far, which the agent submits once every student is covered
+  grade_all:
+    description: "Grade a whole gradebook end to end from the same cut category values score_students gives: every student's final percentage and letter"
+  class_statistics:
+    description: The mean, median, highest and lowest final percentage across a gradebook's graded students
+  letter_on_standard_scale:
+    description: The letter a percentage earns on the common 90/80/70/60 scale, which a syllabus may override
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  final-grades:
+    description: Work out every student's final percentage and letter grade from a syllabus and a gradebook, applying the category weights, the drop-lowest rule, the late penalties and the letter cutoffs
+    runner: agent
+    tools: [read_syllabus, score_students, report_grades, class_statistics, letter_on_standard_scale]
+    reference: grade_all
+    instructions: |-
+      Rules. A category's percentage is already worked out for you by score_students: it has the late penalties and the drop-lowest rule applied, and it is cut toward zero to exactly 6 decimals. Use those values as they are. Never recompute them, and never round them before you use them.
+      Weighting. A student's final percentage is the weighted mean of their cut category percentages: add percent x weight over every category, then divide by 100. Work from the 6-decimal values score_students gave, not from any rounding of them.
+      Rounding. Round that weighted total to exactly 2 decimals, half up, ties away from zero: 89.994 becomes 89.99, 89.995 becomes 90.00, 71.255 becomes 71.26. Report it as a decimal string with both decimals, e.g. "90.00", never "90" or "90.0".
+      Letters. The letter follows from the rounded percentage, not from the exact total: compare the rounded value against the syllabus's cutoffs and take the highest one it reaches, where reaching a cutoff exactly earns that letter. Anything below the D cutoff is F. Use the cutoffs this syllabus states. They are often not 90/80/70/60, and the syllabus always wins.
+      Incomplete students. A student that score_students marks incomplete has no item at all in some category. They get no percentage and no letter: report their name under incomplete instead, and never give them a grade.
+      Plan. Exactly four tool calls, one per step, nothing else: (1) read_syllabus, for the weights and the cutoffs; (2) score_students, with the task's two file names copied exactly as given; (3) report_grades once, with every student; (4) submit. Reason briefly: one short line of numbers per student, no prose.
+      Reporting. report_grades takes task (the task input, copied exactly as given), grades (one entry per complete student: their name as the gradebook writes it, the rounded percentage as a 2-decimal string, and the letter) and incomplete (the names of the incomplete students). Use [] where there are none. It merges them into this run's report and returns the merged report so far, with covered and complete.
+      Submit. When a call returns complete true, call submit with that call's report exactly as returned (task, run, grades, incomplete), without changing or re-checking anything.
+  read-syllabus:
+    description: Read a syllabus file and state its categories and weights, its drop-lowest rule, its late penalty and its letter cutoffs
+    runner: tool
+    tools: [read_syllabus]
+    reference: null
+    instructions: |-
+      Call read_syllabus with the syllabus file's path in the workspace. Use it before a final-grades task to see what the course weighs each category and what its letter cutoffs are, which are often not the common 90/80/70/60.

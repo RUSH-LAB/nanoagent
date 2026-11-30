@@ -1,0 +1,36 @@
+{
+ "scenario": "chicago-review",
+ "request_text": "Hi, I'm presenting our Great Lakes grant review at EPA headquarters Monday through Wednesday. Please put me on the cheap government _CA fare out of O'Hare. A colleague says BWI is four dollars cheaper than National, but the meetings are right off the Metro from DCA, so National please. And how much will I get for meals?",
+ "traveler": {
+  "traveler_id": "E5103",
+  "name": "Priya Raman",
+  "agency": "U.S. EPA, Region 5 (Chicago)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "ORD",
+ "destination": "DCA",
+ "travel_date": "2026-11-16",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 2214",
+   "origin": "ORD",
+   "destination": "DCA",
+   "depart_local": "2026-11-16T07:05",
+   "arrive_local": "2026-11-16T10:10",
+   "depart_utc": "2026-11-16T13:05Z",
+   "arrive_utc": "2026-11-16T15:10Z",
+   "in_air_minutes": 125
+  }
+ ],
+ "scheduled_journey_minutes": 125,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "district-of-columbia",
+  "travel_status_start_local": "2026-11-16T05:30",
+  "travel_status_end_local": "2026-11-18T20:45",
+  "travel_status_minutes": 3795,
+  "calendar_days": 3
+ }
+}

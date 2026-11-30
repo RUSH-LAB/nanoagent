@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Order events after their prerequisites"
+summary: "Choose a graph from g01 to g20. The agent checks its prerequisites and returns a valid event order, or explains why no order is possible. Every answer is checked against the graph."
+highlights:
+  - "Accepts any order that satisfies every prerequisite"
+  - "Includes 20 graphs with chains, cycles, and missing prerequisites"
+  - "Reports unknown graphs and impossible orders"
+steps:
+  - "Ask: Order the events of graph g18"
+  - "The agent looks up the events and their prerequisites"
+  - "View the result and its verification verdict"

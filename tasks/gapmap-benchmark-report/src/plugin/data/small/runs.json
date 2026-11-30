@@ -1,0 +1,14 @@
+{
+  "runs": [
+    {"run_id": "R01", "method": "naive", "corpus_size": 500, "status": "ok", "wall_ms": 1840, "peak_mb": 412, "tokens": 9100},
+    {"run_id": "R02", "method": "lsh", "corpus_size": 1000, "status": "ok", "wall_ms": 1300, "peak_mb": 450, "tokens": 13900},
+    {"run_id": "R03", "method": "lsh", "corpus_size": 500, "status": "ok", "wall_ms": 620, "peak_mb": 300, "tokens": 7000},
+    {"run_id": "R04", "method": "naive", "corpus_size": 1000, "status": "ok", "wall_ms": 7200, "peak_mb": 820, "tokens": 18200},
+    {"run_id": "R05", "method": "naive", "corpus_size": 500, "status": "ok", "wall_ms": 1900, "peak_mb": 420, "tokens": 9100},
+    {"run_id": "R06", "method": "lsh", "corpus_size": 500, "status": "ok", "wall_ms": 600, "peak_mb": 310, "tokens": 7050},
+    {"run_id": "R07", "method": "naive", "corpus_size": 1000, "status": "ok", "wall_ms": 7400, "peak_mb": 840, "tokens": 18300},
+    {"run_id": "R08", "method": "lsh", "corpus_size": 1000, "status": "ok", "wall_ms": 1250, "peak_mb": 460, "tokens": 14000},
+    {"run_id": "R09", "method": "naive", "corpus_size": 500, "status": "ok", "wall_ms": 1790, "peak_mb": 405, "tokens": 9200},
+    {"run_id": "R10", "method": "lsh", "corpus_size": 500, "status": "ok", "wall_ms": 650, "peak_mb": 295, "tokens": 6980}
+  ]
+}

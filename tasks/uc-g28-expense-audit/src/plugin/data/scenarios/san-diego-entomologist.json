@@ -1,0 +1,148 @@
+{
+ "scenario": "san-diego-entomologist",
+ "request_text": "Hi! Receipts attached for everything that matters. The sushi at the airport on the last night came to $66.01. I know that nudges the day a hair over, but San Diego's federal per diem is way above $92 and I stayed well under the hotel cap, so it should net out. The bell desk and shuttle tips are just tips, not meals. Thanks! Priya",
+ "report_id": "TR-26-0914",
+ "traveler": {
+  "traveler_id": "U2041",
+  "name": "Dr. Priya Raman",
+  "campus": "UC Davis"
+ },
+ "destination": "San Diego, CA",
+ "departure_local": "2026-09-14T06:30",
+ "return_local": "2026-09-16T21:10",
+ "total_trip_minutes": 3760,
+ "federal_combined_per_diem_cents": 27500,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-09-14",
+   "category": "airfare",
+   "amount_cents": 31840,
+   "receipt_id": "R-PCA-55102",
+   "incurred_for": "business",
+   "merchant": "Pacific Crest Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 31840,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-09-14",
+   "category": "lodging",
+   "amount_cents": 64736,
+   "receipt_id": "R-EBH-2207",
+   "incurred_for": "business",
+   "merchant": "Embarcadero Bay Hotel",
+   "airfare": null,
+   "lodging": {
+    "nights": 2,
+    "nightly_rate_cents": 28900,
+    "taxes_and_fees_cents": 6936,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-09-14",
+   "category": "registration",
+   "amount_cents": 59500,
+   "receipt_id": "R-ESA-0091",
+   "incurred_for": "business",
+   "merchant": "Entomological Society annual meeting",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-09-14",
+   "category": "incidental",
+   "amount_cents": 1000,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Embarcadero Bay Hotel bell desk (tip)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-09-14",
+   "category": "meal",
+   "amount_cents": 4650,
+   "receipt_id": "R-HFH-7781",
+   "incurred_for": "business",
+   "merchant": "Harborline Fish House",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-09-15",
+   "category": "meal",
+   "amount_cents": 1850,
+   "receipt_id": "R-GBC-1032",
+   "incurred_for": "business",
+   "merchant": "Gaslamp Bagel Co.",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-09-15",
+   "category": "meal",
+   "amount_cents": 2400,
+   "receipt_id": "R-CCD-4410",
+   "incurred_for": "business",
+   "merchant": "Convention Center Deli",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L08",
+   "date": "2026-09-15",
+   "category": "meal",
+   "amount_cents": 4950,
+   "receipt_id": "R-CGR-0915",
+   "incurred_for": "business",
+   "merchant": "Coronado Grill",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L09",
+   "date": "2026-09-16",
+   "category": "meal",
+   "amount_cents": 2100,
+   "receipt_id": "R-GBC-1188",
+   "incurred_for": "business",
+   "merchant": "Gaslamp Bagel Co.",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L10",
+   "date": "2026-09-16",
+   "category": "incidental",
+   "amount_cents": 500,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Airport shuttle driver (tip)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L11",
+   "date": "2026-09-16",
+   "category": "meal",
+   "amount_cents": 6601,
+   "receipt_id": "R-SKY-3012",
+   "incurred_for": "business",
+   "merchant": "Skyline Sushi, SAN Terminal 2",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

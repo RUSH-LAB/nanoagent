@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Tell which offers from different shops sell the same product"
+summary: "Product Match shows a model ten pairs of real product offers from different web shops, with their titles, brands, prices and descriptions, and asks which pairs are the same product. Its answer is graded against the hand-checked WDC product matching gold standard, which the model never sees."
+highlights:
+  - "Real offers from thousands of web shops, labelled by hand"
+  - "The model only chooses which pairs match, so it cannot invent a value"
+  - "Scored so that marking nothing, everything or at random earns nothing"
+steps:
+  - "Ask for a batch, from 0 to 389"
+  - "The model reads its 10 offer pairs and marks the ones that are the same product"
+  - "The verifier compares the marks with the gold standard and shows what was missed or wrong"

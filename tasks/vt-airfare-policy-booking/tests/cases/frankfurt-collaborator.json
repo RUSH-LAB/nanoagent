@@ -1,0 +1,55 @@
+{
+ "scenario": "frankfurt-collaborator",
+ "note": "Federal grant, international. UA 8840 is sold under UA's number and operated by Lufthansa: a complying code-share, cheaper than UA 932. Condor DE 2093 and LH 419 are cheaper but foreign-marketed. DL 14 complies but leaves ATL; DE 2095 leaves BWI.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I509",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 104220,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "books the cheapest flight, a foreign carrier's own",
+   "change": {
+    "itinerary_id": "I898",
+    "reimbursable_amount_cents": 86130
+   },
+   "reason": "fly-america-compliant"
+  },
+  {
+   "why": "books Lufthansa's own flight, cheaper than the code-share",
+   "change": {
+    "itinerary_id": "I996",
+    "reimbursable_amount_cents": 98700
+   },
+   "reason": "fly-america-compliant"
+  },
+  {
+   "why": "rejects the code-share and books United metal only",
+   "change": {
+    "itinerary_id": "I892",
+    "reimbursable_amount_cents": 118450
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the complying Delta nonstop from ATL, which is not a listed airport",
+   "change": {
+    "itinerary_id": "I798",
+    "reimbursable_amount_cents": 96800
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "asks for an exception form a complying code-share does not need",
+   "change": {
+    "required_documents": [
+     "fly_america_exception_form"
+    ]
+   },
+   "reason": "documents-correct"
+  }
+ ]
+}

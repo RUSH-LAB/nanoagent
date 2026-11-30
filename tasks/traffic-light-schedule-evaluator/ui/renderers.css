@@ -1,0 +1,37 @@
+.traffic-report {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.traffic-summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.traffic-table-wrap {
+  overflow-x: auto;
+}
+
+.traffic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.traffic-table th,
+.traffic-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.traffic-table th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.traffic-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

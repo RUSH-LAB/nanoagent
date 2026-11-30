@@ -1,0 +1,54 @@
+{
+ "scenario": "san-diego-entomologist",
+ "note": "Day 2 M&IE is exactly 9200 (not over). Day 3 is 2100 + 500 tip + 6601 = 9201: the sushi line pays 6600. Tips are incidentals and count.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L11",
+    "reason": "mie_over_cap"
+   }
+  ],
+  "total_reimbursable_cents": 180126
+ },
+ "broken": [
+  {
+   "why": "leaves tips out of the M&IE cap, so day 3 looks like 8701",
+   "edit": {
+    "drop_flag": [
+     "L11"
+    ],
+    "set_total": 180127
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "flags the day that is exactly at 9200",
+   "edit": {
+    "add_flag": [
+     [
+      "L08",
+      "mie_over_cap"
+     ]
+    ],
+    "set_total": 180125
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right flag, but the total forgets the one-cent cut",
+   "edit": {
+    "set_total": 180127
+   },
+   "reason": "total-consistent-with-flags"
+  },
+  {
+   "why": "calls the over-cap meal a long-term per diem overrun",
+   "edit": {
+    "set_reason": {
+     "L11": "subsistence_over_per_diem"
+    }
+   },
+   "reason": "reasons-correct"
+  }
+ ]
+}

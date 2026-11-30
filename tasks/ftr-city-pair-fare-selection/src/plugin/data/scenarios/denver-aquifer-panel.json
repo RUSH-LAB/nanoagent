@@ -1,0 +1,42 @@
+{
+ "scenario": "denver-aquifer-panel",
+ "request_text": "Aquifer panel in Denver, most of the week. Sagebrush Air has a $96 public fare but its late arrival adds about twenty dollars of extra costs, so the difference is a wash and I would rather just fly United, the contract carrier.",
+ "traveler": {
+  "traveler_id": "E9061",
+  "name": "Samuel Okoro",
+  "agency": "U.S. Geological Survey, Pasadena office",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "LAX",
+ "destination": "DEN",
+ "travel_date": "2027-03-02",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 2410",
+   "origin": "LAX",
+   "destination": "DEN",
+   "depart_local": "2027-03-02T08:00",
+   "arrive_local": "2027-03-02T11:25",
+   "depart_utc": "2027-03-02T16:00Z",
+   "arrive_utc": "2027-03-02T18:25Z",
+   "in_air_minutes": 145
+  }
+ ],
+ "scheduled_journey_minutes": 145,
+ "ca_seats_available": true,
+ "public_fare_offer": {
+  "carrier": "SG",
+  "carrier_name": "Sagebrush Air (fictional)",
+  "fare_cents": 9600,
+  "restricted_to_government": false,
+  "added_trip_costs_cents": 2099
+ },
+ "per_diem": {
+  "location_id": "denver-aurora",
+  "travel_status_start_local": "2027-03-02T05:30",
+  "travel_status_end_local": "2027-03-07T20:00",
+  "travel_status_minutes": 8070,
+  "calendar_days": 6
+ }
+}

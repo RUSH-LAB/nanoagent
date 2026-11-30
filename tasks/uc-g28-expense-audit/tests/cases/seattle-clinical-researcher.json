@@ -1,0 +1,47 @@
+{
+ "scenario": "seattle-clinical-researcher",
+ "note": "Exactly 43200 minutes is 30 days: per diem 16600 minus the 11800 room leaves 4800 of M&IE on nights; 3900 + 900 = 4800 is fine, 4801 and 8800 are cut to 4800. The return day has no night, so 2400 is fine.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L05",
+    "reason": "subsistence_over_per_diem"
+   },
+   {
+    "line_id": "L06",
+    "reason": "subsistence_over_per_diem"
+   }
+  ],
+  "total_reimbursable_cents": 456930
+ },
+ "broken": [
+  {
+   "why": "keeps the 92-dollar cap for a 30-day trip",
+   "edit": {
+    "drop_flag": [
+     "L05",
+     "L06"
+    ],
+    "set_total": 460931
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right lines, short-trip reason code",
+   "edit": {
+    "set_reason": {
+     "L05": "mie_over_cap",
+     "L06": "mie_over_cap"
+    }
+   },
+   "reason": "reasons-correct"
+  },
+  {
+   "why": "right lines, total a cent high",
+   "edit": {
+    "set_total": 456931
+   },
+   "reason": "total-correct"
+  }
+ ]
+}

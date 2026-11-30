@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Check the code in a Markdown explanation"
+summary: "Give it a Markdown explanation and it pulls out every Python code block and every section heading, then checks that each block is valid Python. Invalid blocks are reported with the reason instead of being dropped."
+highlights:
+  - "Finds fenced blocks with backticks or tildes, indented or not"
+  - "Ignores headings and fence lookalikes inside other code blocks"
+  - "Reports an unterminated block rather than hiding it"
+steps:
+  - "Paste a Markdown document"
+  - "It lists the headings and the Python blocks with their line numbers"
+  - "Each block shows whether it parses, and why not if it does not"

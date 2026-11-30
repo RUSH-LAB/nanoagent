@@ -1,0 +1,104 @@
+{
+ "scenario": "seattle-clinical-researcher",
+ "request_text": "Thirty-day clinical rotation at the Seattle partner hospital. It was exactly 30 days, so I assume the usual $92 daily meal cap and $333 hotel cap apply; the extended-stay was way under. Hana",
+ "report_id": "TR-26-0706",
+ "traveler": {
+  "traveler_id": "U6219",
+  "name": "Dr. Hana Sato",
+  "campus": "UC San Francisco"
+ },
+ "destination": "Seattle, WA",
+ "departure_local": "2026-07-06T08:00",
+ "return_local": "2026-08-05T08:00",
+ "total_trip_minutes": 43200,
+ "federal_combined_per_diem_cents": 16600,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-07-06",
+   "category": "airfare",
+   "amount_cents": 31260,
+   "receipt_id": "R-CSA-20014",
+   "incurred_for": "business",
+   "merchant": "Coastline Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 31260,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-07-06",
+   "category": "lodging",
+   "amount_cents": 408870,
+   "receipt_id": "R-LUX-0706",
+   "incurred_for": "business",
+   "merchant": "Lake Union Extended Stay",
+   "airfare": null,
+   "lodging": {
+    "nights": 30,
+    "nightly_rate_cents": 11800,
+    "taxes_and_fees_cents": 54870,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-07-06",
+   "category": "meal",
+   "amount_cents": 3900,
+   "receipt_id": "R-EFH-1902",
+   "incurred_for": "business",
+   "merchant": "Eastlake Fish House",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-07-06",
+   "category": "incidental",
+   "amount_cents": 900,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Lake Union Extended Stay porter (tip)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-07-18",
+   "category": "meal",
+   "amount_cents": 4801,
+   "receipt_id": "R-BMG-1840",
+   "incurred_for": "business",
+   "merchant": "Ballard Market (groceries)",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-07-25",
+   "category": "meal",
+   "amount_cents": 8800,
+   "receipt_id": "R-PPC-2005",
+   "incurred_for": "business",
+   "merchant": "Pike Place Chowder House",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-08-05",
+   "category": "meal",
+   "amount_cents": 2400,
+   "receipt_id": "R-SCC-0615",
+   "incurred_for": "business",
+   "merchant": "SEA Concourse C Cafe",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

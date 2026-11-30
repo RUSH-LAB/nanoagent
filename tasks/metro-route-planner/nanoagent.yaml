@@ -1,0 +1,45 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: metro-route-planner
+name: Metro Route Planner
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_stops:
+    description: List every stop in the bundled transit network
+  neighbors:
+    description: List the stops one ride from a stop, with each ride's minutes and line, shortest first
+  route_minutes:
+    description: Check a route stop by stop and total its minutes, or say why it is invalid
+  shortest_route:
+    description: The fastest route's minutes and the network's rides (the reference, never shown to the agent)
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  list-stops:
+    description: List the network's stops
+    runner: tool
+    tools: [list_stops]
+    reference: null
+    instructions: List every stop in the transit network.
+  plan-route:
+    description: Find the fastest route between two stops, avoiding closed ones
+    runner: agent
+    tools: [list_stops, neighbors, route_minutes]
+    reference: shortest_route
+    instructions: |-
+      Find the fastest route from start to goal that does not pass through any closed stop.
+      Explore the network with neighbors, which gives each stop's rides and their minutes. Search systematically, as Dijkstra's algorithm does: the route with fewer stops is not always the faster one. Check a candidate with route_minutes before submitting it.
+      Submit reachable true, the route's stops from start to goal and its total minutes. When start and goal are the same stop, the route is that stop alone, 0 minutes. When no route avoids the closed stops, submit reachable false, an empty route and 0 minutes.

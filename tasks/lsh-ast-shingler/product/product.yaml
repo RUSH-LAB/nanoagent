@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Turn Python code into AST shingles"
+summary: "Give it a Python snippet and a length k and it lists the syntax tree's node types in order, then counts every run of k consecutive node types. The counts are what similarity search compares."
+highlights:
+  - "Works on structure, so renaming variables changes nothing"
+  - "Every shingle is counted once per occurrence, in order of first appearance"
+  - "A snippet shorter than k simply has no shingles"
+steps:
+  - "Paste a Python snippet and choose k"
+  - "It walks the syntax tree and lists the node types"
+  - "It shows each distinct shingle with its count"

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Compress a shingle set into a MinHash signature"
+summary: "Give it the shingles of a document, a signature length m and a seed. It applies m linear hash functions to the shingles and keeps each function's minimum, so two documents' signatures agree about as often as their shingle sets overlap."
+highlights:
+  - "The same shingles, m and seed always give the same signature"
+  - "Repeated shingles count once, as in a set"
+  - "Signatures have a fixed length however large the document is"
+steps:
+  - "Provide the shingle strings, how many hash functions and a seed"
+  - "Each shingle is turned into an integer and hashed m times"
+  - "The minimum of each hash function is returned as the signature"

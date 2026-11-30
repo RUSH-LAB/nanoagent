@@ -1,0 +1,142 @@
+{
+ "scenario": "san-francisco-archivist",
+ "request_text": "Four days in the SF Historical Archive reading room. I stayed with my sister in the Mission, so no hotel, and I brought her flowers as a thank-you. A few small receipts went missing, nothing big. I may have entered one of the Valencia Roasters coffees twice; I had two there that day. I also treated my sister to dim sum. Rafael",
+ "report_id": "TR-26-0928",
+ "traveler": {
+  "traveler_id": "U3754",
+  "name": "Rafael Ortiz",
+  "campus": "UCLA"
+ },
+ "destination": "San Francisco, CA",
+ "departure_local": "2026-09-28T08:20",
+ "return_local": "2026-10-01T18:05",
+ "total_trip_minutes": 4905,
+ "federal_combined_per_diem_cents": 39800,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-09-28",
+   "category": "airfare",
+   "amount_cents": 19870,
+   "receipt_id": "R-VLA-3391",
+   "incurred_for": "business",
+   "merchant": "Valley Link Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 19870,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-09-28",
+   "category": "meal",
+   "amount_cents": 7499,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Market Street Bistro",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-09-28",
+   "category": "host_gift",
+   "amount_cents": 2500,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Mission Florist",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-09-29",
+   "category": "meal",
+   "amount_cents": 650,
+   "receipt_id": "R-VRS-0929A",
+   "incurred_for": "business",
+   "merchant": "Valencia Roasters",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-09-29",
+   "category": "meal",
+   "amount_cents": 650,
+   "receipt_id": "R-VRS-0929A",
+   "incurred_for": "business",
+   "merchant": "Valencia Roasters",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-09-29",
+   "category": "meal",
+   "amount_cents": 650,
+   "receipt_id": "R-VRS-0929B",
+   "incurred_for": "business",
+   "merchant": "Valencia Roasters",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-09-30",
+   "category": "meal",
+   "amount_cents": 7500,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "North Beach Trattoria",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L08",
+   "date": "2026-09-30",
+   "category": "meal",
+   "amount_cents": 6200,
+   "receipt_id": "R-CDS-0930",
+   "incurred_for": "companion",
+   "merchant": "Chinatown Dim Sum House",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L09",
+   "date": "2026-09-30",
+   "category": "miscellaneous",
+   "amount_cents": 7500,
+   "receipt_id": "R-SFA-4410",
+   "incurred_for": "business",
+   "merchant": "SF Historical Archive photo reproductions",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L10",
+   "date": "2026-10-01",
+   "category": "local_transport",
+   "amount_cents": 1060,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "BART",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L11",
+   "date": "2026-10-01",
+   "category": "meal",
+   "amount_cents": 2300,
+   "receipt_id": "R-FBD-1220",
+   "incurred_for": "business",
+   "merchant": "Ferry Building Deli",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

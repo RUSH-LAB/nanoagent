@@ -1,0 +1,24 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: zl166-protocol-trace-repairer
+name: Protocol Trace Repairer
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  repair_trace:
+    description: Find the canonical zero- or one-edit repair that makes a finite-state protocol trace accepted
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  repair-protocol-trace:
+    description: Repair one missing, extra, or wrong protocol event
+    runner: tool
+    tools: [repair_trace]
+    reference: null
+    instructions: Replay the deterministic state machine. If needed, find an accepted trace using one deletion, insertion, or replacement; choose lowest edit index, then delete before insert before replace, then lexicographically smallest event.

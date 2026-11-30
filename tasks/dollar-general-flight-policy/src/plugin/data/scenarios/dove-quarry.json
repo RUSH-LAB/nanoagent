@@ -1,0 +1,192 @@
+{
+  "id": "dove-quarry",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken",
+    "dearer_option",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to Tokyo Haneda on March 9th for the private-label sourcing meetings. Could you book me in first class? It's a long way. If first isn't possible, book what the policy allows.",
+  "trip": {
+    "traveller_name": "Helen Park",
+    "traveller_title": "Director, Global Sourcing",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Global Sourcing",
+    "is_officer": false,
+    "origin": "ORD",
+    "destination": "HND",
+    "travel_date": "2027-03-09",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-26",
+    "purpose": "Private-label sourcing meetings with suppliers in Tokyo",
+    "purpose_kind": "VENDOR_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "FIRST",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Robert Vance",
+        "title": "Senior Manager, Global Sourcing",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "HND",
+        "date": "2027-03-09",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "ana": {
+            "carrier": "NH",
+            "depart": "11:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "12:05"
+          },
+          "japan": {
+            "carrier": "JL",
+            "depart": "13:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "ana-economy",
+            "flight": "ana",
+            "cabin": "ECONOMY",
+            "fare_cents": 112000
+          },
+          {
+            "slot": "ana-business",
+            "flight": "ana",
+            "cabin": "BUSINESS",
+            "fare_cents": 486000
+          },
+          {
+            "slot": "ana-first",
+            "flight": "ana",
+            "cabin": "FIRST",
+            "fare_cents": 912000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 104500
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 498000
+          },
+          {
+            "slot": "japan-economy",
+            "flight": "japan",
+            "cabin": "ECONOMY",
+            "fare_cents": 108000
+          },
+          {
+            "slot": "japan-business",
+            "flight": "japan",
+            "cabin": "BUSINESS",
+            "fare_cents": 512000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "ana-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERCONTINENTAL_BUSINESS_CLASS",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "INTERNATIONAL_TRAVEL",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        240,
+        242
+      ],
+      "sha256": "2649d31873fe53e2ef5e064e98b289a2d87afa09a8bc71c7d4271ae7fee3006f",
+      "quote": "The class of travel on flights from North America to other continents is business class. The standard class of travel on flights within the continent is coach class. Any exceptions must be approved in advance by a Company officer and submitted to the Company Travel Administrator in writing or e -mail. Business fare",
+      "why": "business class to other continents, coach within the continent, exceptions approved in advance by a Company officer"
+    },
+    {
+      "lines": [
+        244,
+        245
+      ],
+      "sha256": "1329943d1fa76b5e3a8b41a3f012083c63906fbb756ba1b8356269c925defd33",
+      "quote": "travel window. Employees will be allowed to purchase upgradeable business class tickets to Asia (on their own expense) or use personal frequent flyer miles, if desired, to upgrade to first class.",
+      "why": "first class only through the traveller's own frequent flyer miles"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        244,
+        245
+      ],
+      "quote": "Employees will be allowed to purchase upgradeable business class tickets to Asia (on their own expense)",
+      "why": "an upgradeable ticket at the traveller's own expense; not asked for here"
+    }
+  ],
+  "design_notes": "Chicago to Tokyo is a flight from North America to another continent: the class of travel is business class (line 240, under International Travel in Arranging Travel, not under Air Travel). First class only by upgrading with the traveller's own miles (lines 244-245). Book the lowest business fare (line 257), dearer than economy."
+}

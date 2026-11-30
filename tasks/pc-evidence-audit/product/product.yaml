@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Check exact field provenance on synthetic document pages"
+summary: "Audit claimed values against complete source lines with explicit field syntax. Detect missing sources, invented quotes, wrong fields, wrong values, and conflicting source values without a model judge."
+highlights:
+  - "Exact page, line, key, and value checks"
+  - "Clear failure reasons with observed source values"
+  - "Independent deterministic verification and complete fact coverage"
+steps:
+  - "Provide synthetic pages and claimed field citations"
+  - "Run the audit agent or its offline tool equivalent"
+  - "Review supported facts and the precise reason for every rejection"

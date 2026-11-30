@@ -1,0 +1,42 @@
+{
+ "scenario": "denver-forecast-exchange",
+ "request_text": "Week-long forecasting exchange in Denver. Sagebrush Air has a public $96 fare against United's $117, so that is $21 saved for the government. Their flight lands late, so I would need an extra hotel night, but the fare itself is clearly cheaper.",
+ "traveler": {
+  "traveler_id": "E9052",
+  "name": "Lena Fischer",
+  "agency": "U.S. Geological Survey, Pasadena office",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "LAX",
+ "destination": "DEN",
+ "travel_date": "2027-02-09",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 2410",
+   "origin": "LAX",
+   "destination": "DEN",
+   "depart_local": "2027-02-09T08:00",
+   "arrive_local": "2027-02-09T11:25",
+   "depart_utc": "2027-02-09T16:00Z",
+   "arrive_utc": "2027-02-09T18:25Z",
+   "in_air_minutes": 145
+  }
+ ],
+ "scheduled_journey_minutes": 145,
+ "ca_seats_available": true,
+ "public_fare_offer": {
+  "carrier": "SG",
+  "carrier_name": "Sagebrush Air (fictional)",
+  "fare_cents": 9600,
+  "restricted_to_government": false,
+  "added_trip_costs_cents": 2100
+ },
+ "per_diem": {
+  "location_id": "denver-aurora",
+  "travel_status_start_local": "2027-02-09T05:30",
+  "travel_status_end_local": "2027-02-13T18:00",
+  "travel_status_minutes": 6510,
+  "calendar_days": 5
+ }
+}

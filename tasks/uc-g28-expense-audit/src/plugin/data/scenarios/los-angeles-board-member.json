@@ -1,0 +1,82 @@
+{
+ "scenario": "los-angeles-board-member",
+ "request_text": "Overnight for the ocean-sciences advisory board at UCLA. It spanned two calendar days, so that is two days' worth of meal allowance, and my meals were well under $92 on each day. Aisha",
+ "report_id": "TR-26-0805",
+ "traveler": {
+  "traveler_id": "U2876",
+  "name": "Dr. Aisha Kamara",
+  "campus": "UC Santa Cruz"
+ },
+ "destination": "Los Angeles, CA",
+ "departure_local": "2026-08-05T10:15",
+ "return_local": "2026-08-06T10:14",
+ "total_trip_minutes": 1439,
+ "federal_combined_per_diem_cents": 30200,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-08-05",
+   "category": "airfare",
+   "amount_cents": 24480,
+   "receipt_id": "R-PCA-60317",
+   "incurred_for": "business",
+   "merchant": "Pacific Crest Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 24480,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-08-05",
+   "category": "lodging",
+   "amount_cents": 30935,
+   "receipt_id": "R-WLH-5806",
+   "incurred_for": "business",
+   "merchant": "Westwood Lantern Hotel",
+   "airfare": null,
+   "lodging": {
+    "nights": 1,
+    "nightly_rate_cents": 26900,
+    "taxes_and_fees_cents": 4035,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-08-05",
+   "category": "meal",
+   "amount_cents": 2350,
+   "receipt_id": "R-BRK-1215",
+   "incurred_for": "business",
+   "merchant": "Bruin Kitchen",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-08-05",
+   "category": "meal",
+   "amount_cents": 5400,
+   "receipt_id": "R-SMG-2010",
+   "incurred_for": "business",
+   "merchant": "Sawtelle Miso Grill",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-08-06",
+   "category": "meal",
+   "amount_cents": 2050,
+   "receipt_id": "R-WLH-0730",
+   "incurred_for": "business",
+   "merchant": "Westwood Lantern Hotel cafe",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

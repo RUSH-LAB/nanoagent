@@ -1,0 +1,342 @@
+{
+  "about": "Nutrients per 100 g and portion weights in grams for the Nutrition Facts Label plugin. Adapted from USDA FoodData Central, SR Legacy (public domain): values rounded to at most 2 decimals and simplified as the plugin README lists. This table, not USDA, is the authority for every task; its sha256 names the version a label was computed from.",
+  "nutrients": ["calories_kcal", "total_fat_g", "saturated_fat_g", "trans_fat_g", "cholesterol_mg", "sodium_mg", "total_carbohydrate_g", "dietary_fiber_g", "total_sugars_g", "added_sugars_g", "protein_g"],
+  "ingredients": [
+    {
+      "id": "all_purpose_flour",
+      "name": "Wheat flour, white, all-purpose, enriched",
+      "per_100g": {"calories_kcal": 364, "total_fat_g": 0.98, "saturated_fat_g": 0.16, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 2, "total_carbohydrate_g": 76.31, "dietary_fiber_g": 2.7, "total_sugars_g": 0.27, "added_sugars_g": 0, "protein_g": 10.33},
+      "portions": {"cup": 125, "tbsp": 7.81},
+      "piece": "",
+      "note": "cup spooned and leveled"
+    },
+    {
+      "id": "whole_wheat_flour",
+      "name": "Wheat flour, whole-grain",
+      "per_100g": {"calories_kcal": 340, "total_fat_g": 2.5, "saturated_fat_g": 0.43, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 2, "total_carbohydrate_g": 71.97, "dietary_fiber_g": 10.7, "total_sugars_g": 0.41, "added_sugars_g": 0, "protein_g": 13.21},
+      "portions": {"cup": 120, "tbsp": 7.5},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "cornstarch",
+      "name": "Cornstarch",
+      "per_100g": {"calories_kcal": 381, "total_fat_g": 0.05, "saturated_fat_g": 0.01, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 9, "total_carbohydrate_g": 91.27, "dietary_fiber_g": 0.9, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0.26},
+      "portions": {"cup": 128, "tbsp": 8},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "granulated_sugar",
+      "name": "Sugar, granulated",
+      "per_100g": {"calories_kcal": 387, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 1, "total_carbohydrate_g": 99.98, "dietary_fiber_g": 0, "total_sugars_g": 99.8, "added_sugars_g": 99.8, "protein_g": 0},
+      "portions": {"cup": 200, "tbsp": 12.5, "tsp": 4.2},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "brown_sugar",
+      "name": "Sugar, brown",
+      "per_100g": {"calories_kcal": 380, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 28, "total_carbohydrate_g": 98.09, "dietary_fiber_g": 0, "total_sugars_g": 97.02, "added_sugars_g": 97.02, "protein_g": 0.12},
+      "portions": {"cup": 220, "tbsp": 13.8, "tsp": 4.6},
+      "piece": "",
+      "note": "cup, tbsp and tsp packed"
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "per_100g": {"calories_kcal": 304, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 4, "total_carbohydrate_g": 82.4, "dietary_fiber_g": 0.2, "total_sugars_g": 82.12, "added_sugars_g": 82.12, "protein_g": 0.3},
+      "portions": {"cup": 339, "tbsp": 21, "tsp": 7},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "butter_salted",
+      "name": "Butter, salted",
+      "per_100g": {"calories_kcal": 717, "total_fat_g": 81.11, "saturated_fat_g": 51.37, "trans_fat_g": 3.28, "cholesterol_mg": 215, "sodium_mg": 643, "total_carbohydrate_g": 0.06, "dietary_fiber_g": 0, "total_sugars_g": 0.06, "added_sugars_g": 0, "protein_g": 0.85},
+      "portions": {"cup": 227, "tbsp": 14.2, "tsp": 4.7},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "butter_unsalted",
+      "name": "Butter, unsalted",
+      "per_100g": {"calories_kcal": 717, "total_fat_g": 81.11, "saturated_fat_g": 51.37, "trans_fat_g": 3.28, "cholesterol_mg": 215, "sodium_mg": 11, "total_carbohydrate_g": 0.06, "dietary_fiber_g": 0, "total_sugars_g": 0.06, "added_sugars_g": 0, "protein_g": 0.85},
+      "portions": {"cup": 227, "tbsp": 14.2, "tsp": 4.7},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "olive_oil",
+      "name": "Oil, olive",
+      "per_100g": {"calories_kcal": 884, "total_fat_g": 100, "saturated_fat_g": 13.81, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 2, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"cup": 216, "tbsp": 13.5, "tsp": 4.5},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "canola_oil",
+      "name": "Oil, canola",
+      "per_100g": {"calories_kcal": 884, "total_fat_g": 100, "saturated_fat_g": 7.37, "trans_fat_g": 0.39, "cholesterol_mg": 0, "sodium_mg": 0, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"cup": 218, "tbsp": 14, "tsp": 4.67},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "egg",
+      "name": "Egg, whole, raw",
+      "per_100g": {"calories_kcal": 143, "total_fat_g": 9.51, "saturated_fat_g": 3.13, "trans_fat_g": 0.04, "cholesterol_mg": 372, "sodium_mg": 142, "total_carbohydrate_g": 0.72, "dietary_fiber_g": 0, "total_sugars_g": 0.37, "added_sugars_g": 0, "protein_g": 12.56},
+      "portions": {"cup": 243, "piece": 50},
+      "piece": "1 large egg",
+      "note": "cup of beaten egg"
+    },
+    {
+      "id": "whole_milk",
+      "name": "Milk, whole, 3.25% fat",
+      "per_100g": {"calories_kcal": 61, "total_fat_g": 3.25, "saturated_fat_g": 1.87, "trans_fat_g": 0, "cholesterol_mg": 10, "sodium_mg": 43, "total_carbohydrate_g": 4.8, "dietary_fiber_g": 0, "total_sugars_g": 4.8, "added_sugars_g": 0, "protein_g": 3.15},
+      "portions": {"cup": 244, "tbsp": 15.25},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "heavy_cream",
+      "name": "Cream, heavy whipping",
+      "per_100g": {"calories_kcal": 340, "total_fat_g": 36.08, "saturated_fat_g": 23.03, "trans_fat_g": 0, "cholesterol_mg": 113, "sodium_mg": 27, "total_carbohydrate_g": 2.84, "dietary_fiber_g": 0, "total_sugars_g": 2.84, "added_sugars_g": 0, "protein_g": 2.84},
+      "portions": {"cup": 238, "tbsp": 15},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "cream_cheese",
+      "name": "Cheese, cream",
+      "per_100g": {"calories_kcal": 342, "total_fat_g": 34.24, "saturated_fat_g": 19.29, "trans_fat_g": 0, "cholesterol_mg": 110, "sodium_mg": 321, "total_carbohydrate_g": 4.07, "dietary_fiber_g": 0, "total_sugars_g": 3.21, "added_sugars_g": 0, "protein_g": 5.93},
+      "portions": {"cup": 232, "tbsp": 14.5},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "plain_yogurt",
+      "name": "Yogurt, plain, whole milk",
+      "per_100g": {"calories_kcal": 61, "total_fat_g": 3.25, "saturated_fat_g": 2.1, "trans_fat_g": 0, "cholesterol_mg": 13, "sodium_mg": 46, "total_carbohydrate_g": 4.66, "dietary_fiber_g": 0, "total_sugars_g": 4.66, "added_sugars_g": 0, "protein_g": 3.47},
+      "portions": {"cup": 245},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "cheddar_cheese",
+      "name": "Cheese, cheddar",
+      "per_100g": {"calories_kcal": 403, "total_fat_g": 33.14, "saturated_fat_g": 21.09, "trans_fat_g": 0, "cholesterol_mg": 105, "sodium_mg": 621, "total_carbohydrate_g": 1.28, "dietary_fiber_g": 0, "total_sugars_g": 0.52, "added_sugars_g": 0, "protein_g": 24.9},
+      "portions": {"cup": 113, "piece": 28},
+      "piece": "1 slice (1 oz)",
+      "note": "cup shredded"
+    },
+    {
+      "id": "parmesan_cheese",
+      "name": "Cheese, parmesan, grated",
+      "per_100g": {"calories_kcal": 431, "total_fat_g": 28.61, "saturated_fat_g": 17.3, "trans_fat_g": 0, "cholesterol_mg": 88, "sodium_mg": 1529, "total_carbohydrate_g": 4.06, "dietary_fiber_g": 0, "total_sugars_g": 0.07, "added_sugars_g": 0, "protein_g": 38.46},
+      "portions": {"cup": 100, "tbsp": 5},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "salt",
+      "name": "Salt, table",
+      "per_100g": {"calories_kcal": 0, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 38758, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"tbsp": 18, "tsp": 6},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "baking_soda",
+      "name": "Baking soda",
+      "per_100g": {"calories_kcal": 0, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 27360, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"tbsp": 13.8, "tsp": 4.6},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "baking_powder",
+      "name": "Baking powder, double-acting",
+      "per_100g": {"calories_kcal": 53, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 10600, "total_carbohydrate_g": 27.7, "dietary_fiber_g": 0.2, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"tbsp": 13.8, "tsp": 4.6},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "active_dry_yeast",
+      "name": "Yeast, baker's, active dry",
+      "per_100g": {"calories_kcal": 325, "total_fat_g": 7.61, "saturated_fat_g": 1, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 51, "total_carbohydrate_g": 41.22, "dietary_fiber_g": 26.9, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 40.44},
+      "portions": {"tbsp": 12, "tsp": 4, "piece": 7},
+      "piece": "1 packet",
+      "note": ""
+    },
+    {
+      "id": "vanilla_extract",
+      "name": "Vanilla extract",
+      "per_100g": {"calories_kcal": 288, "total_fat_g": 0.06, "saturated_fat_g": 0.01, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 9, "total_carbohydrate_g": 12.65, "dietary_fiber_g": 0, "total_sugars_g": 12.65, "added_sugars_g": 12.65, "protein_g": 0.06},
+      "portions": {"tbsp": 13, "tsp": 4.2},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "cocoa_powder",
+      "name": "Cocoa powder, unsweetened",
+      "per_100g": {"calories_kcal": 228, "total_fat_g": 13.7, "saturated_fat_g": 8.07, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 21, "total_carbohydrate_g": 57.9, "dietary_fiber_g": 37, "total_sugars_g": 1.75, "added_sugars_g": 0, "protein_g": 19.6},
+      "portions": {"cup": 86, "tbsp": 5.4},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "chocolate_chips",
+      "name": "Chocolate chips, semisweet",
+      "per_100g": {"calories_kcal": 480, "total_fat_g": 30, "saturated_fat_g": 17.75, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 11, "total_carbohydrate_g": 63.9, "dietary_fiber_g": 5.9, "total_sugars_g": 54.5, "added_sugars_g": 54.5, "protein_g": 4.2},
+      "portions": {"cup": 168, "tbsp": 10.5},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut butter, smooth, salted",
+      "per_100g": {"calories_kcal": 588, "total_fat_g": 50.39, "saturated_fat_g": 10.29, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 459, "total_carbohydrate_g": 19.56, "dietary_fiber_g": 6, "total_sugars_g": 9.22, "added_sugars_g": 5, "protein_g": 25.09},
+      "portions": {"cup": 258, "tbsp": 16},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "per_100g": {"calories_kcal": 579, "total_fat_g": 49.93, "saturated_fat_g": 3.8, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 1, "total_carbohydrate_g": 21.55, "dietary_fiber_g": 12.5, "total_sugars_g": 4.35, "added_sugars_g": 0, "protein_g": 21.15},
+      "portions": {"cup": 143, "piece": 1.2},
+      "piece": "1 almond",
+      "note": "cup of whole almonds"
+    },
+    {
+      "id": "rolled_oats",
+      "name": "Oats, rolled, dry",
+      "per_100g": {"calories_kcal": 379, "total_fat_g": 6.52, "saturated_fat_g": 1.11, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 6, "total_carbohydrate_g": 67.7, "dietary_fiber_g": 10.1, "total_sugars_g": 0.99, "added_sugars_g": 0, "protein_g": 13.15},
+      "portions": {"cup": 81, "tbsp": 5.06},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "white_rice",
+      "name": "Rice, white, long-grain, raw",
+      "per_100g": {"calories_kcal": 365, "total_fat_g": 0.66, "saturated_fat_g": 0.18, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 5, "total_carbohydrate_g": 79.95, "dietary_fiber_g": 1.3, "total_sugars_g": 0.12, "added_sugars_g": 0, "protein_g": 7.13},
+      "portions": {"cup": 185},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "dry_pasta",
+      "name": "Pasta, dry, enriched",
+      "per_100g": {"calories_kcal": 371, "total_fat_g": 1.51, "saturated_fat_g": 0.28, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 6, "total_carbohydrate_g": 74.67, "dietary_fiber_g": 3.2, "total_sugars_g": 2.67, "added_sugars_g": 0, "protein_g": 13.04},
+      "portions": {"cup": 105},
+      "piece": "",
+      "note": "cup of elbow macaroni"
+    },
+    {
+      "id": "whole_wheat_bread",
+      "name": "Bread, whole-wheat",
+      "per_100g": {"calories_kcal": 247, "total_fat_g": 3.42, "saturated_fat_g": 0.75, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 450, "total_carbohydrate_g": 41.29, "dietary_fiber_g": 6.8, "total_sugars_g": 5.57, "added_sugars_g": 4, "protein_g": 12.95},
+      "portions": {"piece": 32},
+      "piece": "1 slice",
+      "note": ""
+    },
+    {
+      "id": "chicken_breast",
+      "name": "Chicken breast, meat only, raw",
+      "per_100g": {"calories_kcal": 120, "total_fat_g": 2.62, "saturated_fat_g": 0.56, "trans_fat_g": 0.01, "cholesterol_mg": 73, "sodium_mg": 45, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 22.5},
+      "portions": {"piece": 174},
+      "piece": "1 boneless, skinless half breast",
+      "note": ""
+    },
+    {
+      "id": "ground_beef",
+      "name": "Beef, ground, 85% lean, raw",
+      "per_100g": {"calories_kcal": 215, "total_fat_g": 15, "saturated_fat_g": 5.88, "trans_fat_g": 0.9, "cholesterol_mg": 68, "sodium_mg": 66, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 18.59},
+      "portions": {},
+      "piece": "",
+      "note": "by weight only"
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon, Atlantic, farmed, raw",
+      "per_100g": {"calories_kcal": 208, "total_fat_g": 13.42, "saturated_fat_g": 3.05, "trans_fat_g": 0, "cholesterol_mg": 55, "sodium_mg": 59, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 20.42},
+      "portions": {},
+      "piece": "",
+      "note": "by weight only"
+    },
+    {
+      "id": "banana",
+      "name": "Banana, raw",
+      "per_100g": {"calories_kcal": 89, "total_fat_g": 0.33, "saturated_fat_g": 0.11, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 1, "total_carbohydrate_g": 22.84, "dietary_fiber_g": 2.6, "total_sugars_g": 12.23, "added_sugars_g": 0, "protein_g": 1.09},
+      "portions": {"cup": 150, "piece": 118},
+      "piece": "1 medium banana",
+      "note": "cup sliced"
+    },
+    {
+      "id": "apple",
+      "name": "Apple, raw, with skin",
+      "per_100g": {"calories_kcal": 52, "total_fat_g": 0.17, "saturated_fat_g": 0.03, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 1, "total_carbohydrate_g": 13.81, "dietary_fiber_g": 2.4, "total_sugars_g": 10.39, "added_sugars_g": 0, "protein_g": 0.26},
+      "portions": {"cup": 125, "piece": 182},
+      "piece": "1 medium apple",
+      "note": "cup chopped"
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot, raw",
+      "per_100g": {"calories_kcal": 41, "total_fat_g": 0.24, "saturated_fat_g": 0.04, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 69, "total_carbohydrate_g": 9.58, "dietary_fiber_g": 2.8, "total_sugars_g": 4.74, "added_sugars_g": 0, "protein_g": 0.93},
+      "portions": {"cup": 128, "piece": 61},
+      "piece": "1 medium carrot",
+      "note": "cup chopped"
+    },
+    {
+      "id": "onion",
+      "name": "Onion, raw",
+      "per_100g": {"calories_kcal": 40, "total_fat_g": 0.1, "saturated_fat_g": 0.04, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 4, "total_carbohydrate_g": 9.34, "dietary_fiber_g": 1.7, "total_sugars_g": 4.24, "added_sugars_g": 0, "protein_g": 1.1},
+      "portions": {"cup": 160, "tbsp": 10, "piece": 110},
+      "piece": "1 medium onion",
+      "note": "cup and tbsp chopped"
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic, raw",
+      "per_100g": {"calories_kcal": 149, "total_fat_g": 0.5, "saturated_fat_g": 0.09, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 17, "total_carbohydrate_g": 33.06, "dietary_fiber_g": 2.1, "total_sugars_g": 1, "added_sugars_g": 0, "protein_g": 6.36},
+      "portions": {"tsp": 2.8, "piece": 3},
+      "piece": "1 clove",
+      "note": "tsp minced"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato, red, raw",
+      "per_100g": {"calories_kcal": 18, "total_fat_g": 0.2, "saturated_fat_g": 0.03, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 5, "total_carbohydrate_g": 3.89, "dietary_fiber_g": 1.2, "total_sugars_g": 2.63, "added_sugars_g": 0, "protein_g": 0.88},
+      "portions": {"cup": 180, "piece": 123},
+      "piece": "1 medium tomato",
+      "note": "cup chopped"
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach, raw",
+      "per_100g": {"calories_kcal": 23, "total_fat_g": 0.39, "saturated_fat_g": 0.06, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 79, "total_carbohydrate_g": 3.63, "dietary_fiber_g": 2.2, "total_sugars_g": 0.42, "added_sugars_g": 0, "protein_g": 2.86},
+      "portions": {"cup": 30},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "lemon_juice",
+      "name": "Lemon juice, raw",
+      "per_100g": {"calories_kcal": 22, "total_fat_g": 0.24, "saturated_fat_g": 0.04, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 1, "total_carbohydrate_g": 6.9, "dietary_fiber_g": 0.3, "total_sugars_g": 2.52, "added_sugars_g": 0, "protein_g": 0.35},
+      "portions": {"cup": 244, "tbsp": 15.25, "tsp": 5.08},
+      "piece": "",
+      "note": ""
+    },
+    {
+      "id": "water",
+      "name": "Water, tap",
+      "per_100g": {"calories_kcal": 0, "total_fat_g": 0, "saturated_fat_g": 0, "trans_fat_g": 0, "cholesterol_mg": 0, "sodium_mg": 4, "total_carbohydrate_g": 0, "dietary_fiber_g": 0, "total_sugars_g": 0, "added_sugars_g": 0, "protein_g": 0},
+      "portions": {"cup": 237, "tbsp": 14.79, "tsp": 4.93},
+      "piece": "",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "quince-ledge",
+  "category": "hidden_clause",
+  "overlays": [
+    "multi_traveller",
+    "dearer_option",
+    "outside_air_section",
+    "date_arithmetic",
+    "month_end"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm flying Atlanta to Boston on January 2nd for the investor meetings. Just book me the cheapest economy flight. Our chairman and the CFO are already ticketed on the early Delta, if that helps.",
+  "trip": {
+    "traveller_name": "Adrienne Coles",
+    "traveller_title": "President",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Executive Office",
+    "key_officer": "PRESIDENT",
+    "executive_officer": true,
+    "board_member": false,
+    "vp_rank": true,
+    "origin": "ATL",
+    "destination": "BOS",
+    "travel_date": "2027-01-02",
+    "return_date": "",
+    "booking_date": "2026-12-20",
+    "purpose": "Investor meetings in Boston",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": [
+      {
+        "name": "Martin Hale",
+        "title": "Chairman and Chief Executive Officer",
+        "key_officer": "CHAIRMAN_AND_CEO",
+        "executive_officer": true,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Executive Office",
+        "flight_number": "DL 2284",
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Sylvia Grant",
+        "title": "Chief Financial Officer",
+        "key_officer": "CFO",
+        "executive_officer": true,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Finance",
+        "flight_number": "DL 2284",
+        "date": "2027-01-02"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "BOS",
+        "date": "2027-01-02",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:00"
+          },
+          "jetblue": {
+            "carrier": "B6",
+            "depart": "09:30"
+          },
+          "delta-noon": {
+            "carrier": "DL",
+            "depart": "12:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "jetblue-economy",
+            "flight": "jetblue",
+            "cabin": "ECONOMY",
+            "fare_cents": 21500
+          },
+          {
+            "slot": "delta-noon-economy",
+            "flight": "delta-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 23900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "jetblue-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "KEY_EXECUTIVES_SAME_AIRCRAFT",
+      "LOWEST_FARE",
+      "TRAVELLER_LIMIT_PER_FLIGHT"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES",
+      "EXECUTIVE_AIR_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        165,
+        166
+      ],
+      "sha256": "87432f636c0b6aac87cc79252106cc33381708e89cc972817d5a2643fd7650a0",
+      "quote": "A. The Chairman and Chief Executive Officer, President, and Chief Financial Officer may not travel aboard the same aircraft, whether for business or personal trips.",
+      "why": "the Chairman and CEO, President and CFO may not travel aboard the same aircraft"
+    },
+    {
+      "lines": [
+        168,
+        174
+      ],
+      "sha256": "a7bd3411f19fa85c4c9fb9749872810642eb0cb5a3da8ccc8b71162bd74406c8",
+      "quote": "B. Individuals holding the following positions at the Company or its subsidiaries will adhere to stated limits applicable to their travel aboard the same aircraft, whether for business or personal trips: Position(s) Limit Member of the Board of Directors Not more than 3 on the same aircraft Executive Officers Not more than 3 on the same aircraft Vice President or above in the same department Not more than 5 on the same aircraft",
+      "why": "per-aircraft limits: board 3, executive officers 3, VPs of one department 5"
+    },
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 165-166: the Chairman and Chief Executive Officer, President and Chief Financial Officer may not travel aboard the same aircraft. The chairman and CEO and the CFO are on the cheapest 07:00 Delta, so the President would make all three: every reading of the clause rules it out. Three executive officers would be within 'not more than 3' (line 173), so only the key-officer rule moves her. The next cheapest flight, JetBlue at 09:30. Booked 13 days ahead across the month and year end (line 129 'should' does not stop the booking)."
+}

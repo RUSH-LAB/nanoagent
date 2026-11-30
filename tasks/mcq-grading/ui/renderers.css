@@ -1,0 +1,17 @@
+.grades {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.grade-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.grade-summary h4 { color: var(--text); font-size: 15px; letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
+.grade-score { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.grade-path { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.grade-path .icon { margin-inline-end: 6px; }
+.grades table { border-collapse: collapse; width: 100%; }
+.grades th, .grades td { padding: 6px; text-align: left; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }

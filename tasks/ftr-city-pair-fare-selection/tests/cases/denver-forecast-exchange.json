@@ -1,0 +1,38 @@
+{
+ "scenario": "denver-forecast-exchange",
+ "note": "The $96 offer is lower than UA's YCA $117, but its schedule adds $21 of trip costs: 9600 + 2100 = 11700 is not lower than 11700, so C8 fails on its third condition and the contract fare is booked. M&IE: 6510 min over 5 calendar days: 69 + 92 + 92 + 92 + 69 = $414.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "YCA",
+  "fare_cents": 11700,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 41400
+ },
+ "broken": [
+  {
+   "why": "compares fares alone and takes the offer",
+   "change": {
+    "decision": "use_non_contract_fare",
+    "carrier": "SG",
+    "fare_type": "non_contract",
+    "fare_cents": 9600
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "pays 100% on all five days",
+   "change": {
+    "mie_total_cents": 46000
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "pays 75% on all five days",
+   "change": {
+    "mie_total_cents": 34500
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

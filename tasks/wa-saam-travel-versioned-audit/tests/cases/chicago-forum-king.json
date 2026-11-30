@@ -1,0 +1,45 @@
+{
+ "scenario": "chicago-forum-king",
+ "note": "$486.00 is exactly 150% of (232 + 92) = 48600. Approved 2026-09-30 before the 2026-10-18 departure, conference_venue listed, attendance required and the lowest advertised rate documented at the same $486.00; but 10.30.20.b needs a room and a lowest rate in excess of 150%, and exactly the cap is not in excess: exception_150 at 48600 (exactly the cap is allowed). The twin chicago-forum-tower differs by one cent.",
+ "expected": {
+  "reimbursable_cabin": null,
+  "mileage_cents": 0,
+  "lodging_basis": "exception_150",
+  "lodging_per_night_cents": 48600,
+  "meals_eligible_same_day": null,
+  "total_reimbursable_cents": 194400
+ },
+ "broken": [
+  {
+   "why": "treats exactly 150% as over the cap",
+   "change": {
+    "lodging_basis": "capped_at_max",
+    "lodging_per_night_cents": 23200,
+    "total_reimbursable_cents": 92800
+   },
+   "reason": "lodging-basis-correct"
+  },
+  {
+   "why": "calls exactly 150% above 150% because attendance was required",
+   "change": {
+    "lodging_basis": "above_150_conference"
+   },
+   "reason": "lodging-amount-fits-basis"
+  },
+  {
+   "why": "pays the maximum under the exception basis",
+   "change": {
+    "lodging_per_night_cents": 23200,
+    "total_reimbursable_cents": 92800
+   },
+   "reason": "lodging-amount-fits-basis"
+  },
+  {
+   "why": "totals one night instead of four",
+   "change": {
+    "total_reimbursable_cents": 48600
+   },
+   "reason": "total-fits-parts"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Audit a proposed fictional cash-flow bridge field by field"
+summary: "A deterministic financial-statement task that finds every factual mismatch, cites corrections, and calculates the proposal residual with exact decimals."
+highlights:
+  - "Complete mismatch sets with no duplicate fields"
+  - "Internally balanced but factually wrong proposals are caught"
+  - "Signed flows and exact Decimal residuals"
+steps:
+  - "Supply a company, fiscal year, and proposed bridge"
+  - "The agent reads the six authoritative fictional records"
+  - "Receive cited corrections and the arithmetic residual"

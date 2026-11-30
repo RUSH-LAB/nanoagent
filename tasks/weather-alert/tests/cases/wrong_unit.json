@@ -1,0 +1,250 @@
+{
+  "note": "Values left in \u00b0C, km/h and mm although \u00b0F, mph and in were requested.",
+  "task": "daily-alert",
+  "arguments": {
+    "date": "2026-07-07",
+    "match": "any",
+    "temperature_unit": "F",
+    "wind_unit": "mph",
+    "rain_unit": "in",
+    "conditions": [
+      "max_temp >= 101.3",
+      "humidity >= 80",
+      "rain > 0.5",
+      "wind >= 20"
+    ]
+  },
+  "steps": [
+    {
+      "tool": "list_cities",
+      "arguments": {
+        "date": "2026-07-07"
+      },
+      "save_as": "cities"
+    },
+    {
+      "tool": "get_daily",
+      "arguments": {
+        "cities": [
+          "Athens",
+          "Auckland",
+          "Bangkok",
+          "Buenos Aires",
+          "Cairo",
+          "Cape Town",
+          "Denver",
+          "Dubai",
+          "Honolulu",
+          "Houston",
+          "Jakarta",
+          "Lagos",
+          "Lima",
+          "London",
+          "Madrid",
+          "Mexico City",
+          "Moscow",
+          "Mumbai",
+          "Nairobi",
+          "Oslo",
+          "Perth",
+          "Phoenix",
+          "Reykjavik",
+          "Santiago",
+          "Seoul",
+          "Singapore",
+          "Sydney",
+          "Tokyo",
+          "Toronto",
+          "Vancouver"
+        ],
+        "date": "2026-07-07"
+      }
+    },
+    {
+      "tool": "report_alerts",
+      "arguments": {
+        "date": "2026-07-07",
+        "alerts": [
+          {
+            "city": "Auckland",
+            "values": {
+              "max_temp": 14.1,
+              "rain": 4.2,
+              "wind": 24.4,
+              "humidity": 85.9
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Cape Town",
+            "values": {
+              "max_temp": 17.2,
+              "rain": 0.0,
+              "wind": 7.0,
+              "humidity": 95.8
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Dubai",
+            "values": {
+              "max_temp": 38.5,
+              "rain": 0.0,
+              "wind": 15.1,
+              "humidity": 50.7
+            },
+            "matched": [
+              "max_temp >= 101.3"
+            ]
+          },
+          {
+            "city": "Lagos",
+            "values": {
+              "max_temp": 28.5,
+              "rain": 6.6,
+              "wind": 14.0,
+              "humidity": 83.7
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Lima",
+            "values": {
+              "max_temp": 22.0,
+              "rain": 0.1,
+              "wind": 12.4,
+              "humidity": 80.0
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Madrid",
+            "values": {
+              "max_temp": 39.1,
+              "rain": 3.3,
+              "wind": 14.5,
+              "humidity": 27.0
+            },
+            "matched": [
+              "max_temp >= 101.3"
+            ]
+          },
+          {
+            "city": "Mumbai",
+            "values": {
+              "max_temp": 28.1,
+              "rain": 55.4,
+              "wind": 26.5,
+              "humidity": 87.6
+            },
+            "matched": [
+              "humidity >= 80",
+              "rain > 0.5"
+            ]
+          },
+          {
+            "city": "Perth",
+            "values": {
+              "max_temp": 19.2,
+              "rain": 0.0,
+              "wind": 8.5,
+              "humidity": 83.3
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Phoenix",
+            "values": {
+              "max_temp": 44.6,
+              "rain": 0.0,
+              "wind": 12.6,
+              "humidity": 17.2
+            },
+            "matched": [
+              "max_temp >= 101.3"
+            ]
+          },
+          {
+            "city": "Reykjavik",
+            "values": {
+              "max_temp": 13.3,
+              "rain": 20.6,
+              "wind": 41.0,
+              "humidity": 88.1
+            },
+            "matched": [
+              "humidity >= 80",
+              "rain > 0.5",
+              "wind >= 20"
+            ]
+          },
+          {
+            "city": "Seoul",
+            "values": {
+              "max_temp": 29.6,
+              "rain": 8.4,
+              "wind": 11.4,
+              "humidity": 86.5
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Singapore",
+            "values": {
+              "max_temp": 31.4,
+              "rain": 8.8,
+              "wind": 13.7,
+              "humidity": 80.8
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Sydney",
+            "values": {
+              "max_temp": 15.7,
+              "rain": 3.9,
+              "wind": 21.6,
+              "humidity": 85.2
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          },
+          {
+            "city": "Toronto",
+            "values": {
+              "max_temp": 23.8,
+              "rain": 0.0,
+              "wind": 13.1,
+              "humidity": 85.3
+            },
+            "matched": [
+              "humidity >= 80"
+            ]
+          }
+        ],
+        "unavailable": []
+      }
+    }
+  ],
+  "answer": "14 alert(s): Auckland (max_temp 14.1, rain 4.2, wind 24.4, humidity 85.9; humidity >= 80); Cape Town (max_temp 17.2, rain 0.0, wind 7.0, humidity 95.8; humidity >= 80); Dubai (max_temp 38.5, rain 0.0, wind 15.1, humidity 50.7; max_temp >= 101.3); Lagos (max_temp 28.5, rain 6.6, wind 14.0, humidity 83.7; humidity >= 80); Lima (max_temp 22.0, rain 0.1, wind 12.4, humidity 80.0; humidity >= 80); Madrid (max_temp 39.1, rain 3.3, wind 14.5, humidity 27.0; max_temp >= 101.3); Mumbai (max_temp 28.1, rain 55.4, wind 26.5, humidity 87.6; humidity >= 80, rain > 0.5); Perth (max_temp 19.2, rain 0.0, wind 8.5, humidity 83.3; humidity >= 80); Phoenix (max_temp 44.6, rain 0.0, wind 12.6, humidity 17.2; max_temp >= 101.3); Reykjavik (max_temp 13.3, rain 20.6, wind 41.0, humidity 88.1; humidity >= 80, rain > 0.5, wind >= 20); Seoul (max_temp 29.6, rain 8.4, wind 11.4, humidity 86.5; humidity >= 80); Singapore (max_temp 31.4, rain 8.8, wind 13.7, humidity 80.8; humidity >= 80); Sydney (max_temp 15.7, rain 3.9, wind 21.6, humidity 85.2; humidity >= 80); Toronto (max_temp 23.8, rain 0.0, wind 13.1, humidity 85.3; humidity >= 80).",
+  "expect": {
+    "valid": false,
+    "message_contains": "with a wrong value",
+    "score_max": 0.5
+  }
+}

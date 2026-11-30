@@ -1,0 +1,41 @@
+{
+ "scenario": "boston-records-conference",
+ "note": "DC Courts are the carve-out from the DC-government exclusion. DCA to BOS is keyed BOS-DCA: AA _CA $82. BOS-BWI's $80 _CA is another airport. M&IE 4 days in Boston at $92: 69+92+92+69.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "AA",
+  "fare_type": "_CA",
+  "fare_cents": 8200,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 32200
+ },
+ "broken": [
+  {
+   "why": "treats DC Courts like the DC government",
+   "change": {
+    "decision": "not_eligible",
+    "carrier": null,
+    "fare_type": null,
+    "fare_cents": 0,
+    "max_authorizable_cabin": null,
+    "mie_total_cents": null
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books Southwest's BWI fare, $2 cheaper",
+   "change": {
+    "carrier": "WN",
+    "fare_cents": 8000
+   },
+   "reason": "carrier-known"
+  },
+  {
+   "why": "pays 75% on all four days",
+   "change": {
+    "mie_total_cents": 27600
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

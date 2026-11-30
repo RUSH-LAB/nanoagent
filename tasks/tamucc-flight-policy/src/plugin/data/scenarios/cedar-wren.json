@@ -1,0 +1,151 @@
+{
+  "id": "cedar-wren",
+  "category": "easy",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me business class from Houston to Frankfurt on March 3rd, on our local account. Our Vice President for Research has approved it: I land and go straight into signing the partnership agreement with the partner university's board at 1 pm.",
+  "trip": {
+    "traveller_name": "Dr. Samuel Brandt",
+    "traveller_title": "Director of International Partnerships",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "FRA",
+    "travel_date": "2027-03-03",
+    "booking_date": "2027-01-27",
+    "must_arrive_by": "2027-03-04 11:00",
+    "purpose": "Sign the joint-degree partnership agreement in Frankfurt",
+    "purpose_kind": "MEETING",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "BUSINESS",
+    "wants_refundable": false,
+    "premium_cabin_reason": "Lands the morning of the signing with the partner university's board and must be ready to negotiate on arrival",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-15",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Karen Liu, Associate Vice President for Global Engagement",
+        "subject": "TRAVEL_REQUEST"
+      },
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Dr. Ana Ruiz, Vice President for Research and Innovation",
+        "subject": "PREMIUM_CABIN"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "FRA",
+        "date": "2027-03-03",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "14:10"
+          },
+          "lufthansa": {
+            "carrier": "LH",
+            "depart": "15:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 89200
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 498000
+          },
+          {
+            "slot": "lufthansa-economy",
+            "flight": "lufthansa",
+            "cabin": "ECONOMY",
+            "fare_cents": 86400
+          },
+          {
+            "slot": "lufthansa-business",
+            "flight": "lufthansa",
+            "cabin": "BUSINESS",
+            "fare_cents": 462000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "lufthansa-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "PREMIUM_CABIN_APPROVED",
+      "PRIOR_APPROVAL_ON_FILE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "LOCAL_AND_GIFT",
+      "FOREIGN_TRAVEL",
+      "FOREIGN_TRAVEL_APPROVAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        491,
+        493
+      ],
+      "sha256": "3a0d57b1f1f3dfd5f0d26f081763817767d39a92a146110ac50723d4a3c9f6bf",
+      "quote": "If there is a benefit or cost savings, Business/First Class airfare can be approved by the appropriate Vice President prior to the trip. Approval must be attached to the expense report.",
+      "why": "local funds: business with the Vice President's prior approval"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        645,
+        648
+      ],
+      "sha256": "36e8c43cfcfa21d10b456660b5dff490e08930ed8421a76b1b9b09aa6ab7d247",
+      "quote": "All foreign travel by University employees and students on official university business should be approved in advance. The authorization for travel and completed Foreign Travel Checklist (Attachment R) should be submitted and processed through Concur's Travel Request module. It is recommended that the request be submitted for approval 30 days prior to the travel start date. Concur's Travel Request",
+      "why": "foreign travel approved in advance; 30 days ahead recommended"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Local funds: business can be approved by the appropriate Vice President prior to the trip when there is a benefit (lines 491-493); the approval is on file: the cheapest business fare, Lufthansa. Fly America applies only to federal funds; the travel request went in 47 days ahead."
+}

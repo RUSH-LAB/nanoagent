@@ -1,0 +1,107 @@
+{
+ "3.10": {
+  "builds": {
+   "linux-x86_64": {
+    "bytes": 29306655,
+    "sha256": "260dfddbb52f238f0a8023c95141a28ae110d9a91946a326a4400cefb3e84118",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.10.22%2B20261001-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+   },
+   "macos-arm64": {
+    "bytes": 25749693,
+    "sha256": "db4da061df5234f5734e6a7934f5797d28d2811f402c4f72c6939910ab25c936",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.10.22%2B20261001-aarch64-apple-darwin-install_only_stripped.tar.gz"
+   },
+   "macos-x86_64": {
+    "bytes": 25474280,
+    "sha256": "4e3a1e6d915dd93f6c17cfe2832f6cb78e8cee64d116a94052ecfc95151168c6",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.10.22%2B20261001-x86_64-apple-darwin-install_only_stripped.tar.gz"
+   }
+  },
+  "release": "20261001",
+  "version": "3.10.22"
+ },
+ "3.11": {
+  "builds": {
+   "linux-x86_64": {
+    "bytes": 30796057,
+    "sha256": "7086a336e6ea0a49595cf891066ab6517156c85116f77fbc23b62c1d9e9b7d92",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.11.17%2B20261001-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+   },
+   "macos-arm64": {
+    "bytes": 26975013,
+    "sha256": "7fa8ccd24b93b2feacd08bfc4d2b2d0f5864a0105d90919c0644042ff9f2219d",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.11.17%2B20261001-aarch64-apple-darwin-install_only_stripped.tar.gz"
+   },
+   "macos-x86_64": {
+    "bytes": 26890937,
+    "sha256": "7db03f4cc322f4cd0ad8fc71fecee6e474226e3fc5a0d60e042f61220f6f6da6",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.11.17%2B20261001-x86_64-apple-darwin-install_only_stripped.tar.gz"
+   }
+  },
+  "release": "20261001",
+  "version": "3.11.17"
+ },
+ "3.12": {
+  "builds": {
+   "linux-x86_64": {
+    "bytes": 34289539,
+    "sha256": "7bb1659e3235077b7f63d5b6eb6ce653c6fcd6c5041e9d5f73b42ce10421464d",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.12.15%2B20261001-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+   },
+   "macos-arm64": {
+    "bytes": 25023573,
+    "sha256": "10cab8f6ed6202fdd81637aa6eda4af8d5b7eaa8fc42f9df3c6bea4923de0d93",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.12.15%2B20261001-aarch64-apple-darwin-install_only_stripped.tar.gz"
+   },
+   "macos-x86_64": {
+    "bytes": 24736583,
+    "sha256": "d101ac54bc34afff54741406261325dc896b7b646a36a58fff4845ef0a00b2ce",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261001/cpython-3.12.15%2B20261001-x86_64-apple-darwin-install_only_stripped.tar.gz"
+   }
+  },
+  "release": "20261001",
+  "version": "3.12.15"
+ },
+ "3.8": {
+  "builds": {
+   "linux-x86_64": {
+    "bytes": 20852474,
+    "sha256": "a3a75094545912d4e9413673441b3f0d2e58ce9b264477f910800148801ccf11",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+   },
+   "macos-arm64": {
+    "bytes": 17424339,
+    "sha256": "30ba44af64e599bde7307908393374bdcd99e185bf9b3c9de3f697f3fbe6bf8f",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-aarch64-apple-darwin-install_only_stripped.tar.gz"
+   },
+   "macos-x86_64": {
+    "bytes": 17738861,
+    "sha256": "375b6eead6c852cabbf3ccfd43dc4f6dd4c36381bf74c9a7910acb839fd5c57f",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-x86_64-apple-darwin-install_only_stripped.tar.gz"
+   }
+  },
+  "release": "20241002",
+  "version": "3.8.20"
+ },
+ "3.9": {
+  "builds": {
+   "linux-x86_64": {
+    "bytes": 28338050,
+    "sha256": "fe04e8b27bd69ca2144fc542428f8b9b5287b6a2e45516a4acfe2c2bc3102773",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+   },
+   "macos-arm64": {
+    "bytes": 18428350,
+    "sha256": "1dca0e37d56b7da3ec6a7d2f75cc72a2df3bd05751606300934b2dc6fd7026ea",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-aarch64-apple-darwin-install_only_stripped.tar.gz"
+   },
+   "macos-x86_64": {
+    "bytes": 18236578,
+    "sha256": "ae1f63f9597a9c29c83a550bc34a6a0f6e1e4d380244557d803e6d3aace31069",
+    "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-x86_64-apple-darwin-install_only_stripped.tar.gz"
+   }
+  },
+  "release": "20251031",
+  "version": "3.9.25"
+ }
+}

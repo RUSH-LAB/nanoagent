@@ -1,0 +1,46 @@
+{
+ "scenario": "tokyo-standards-session",
+ "note": "Exactly 840 scheduled min is not more than 14 hours: premium-economy ceiling, not business. UA sells no _CP on TYO-WAS, so step down to economy; _CA seats are available: UA _CA $1127. The ceiling stays premium_economy. M&IE null (OCONUS).",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CA",
+  "fare_cents": 112700,
+  "max_authorizable_cabin": "premium_economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "business at exactly fourteen hours",
+   "change": {
+    "fare_type": "_CB",
+    "fare_cents": 473900,
+    "max_authorizable_cabin": "business"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "reports the booked cabin as the ceiling",
+   "change": {
+    "max_authorizable_cabin": "economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "books a _CP fare UA does not sell here",
+   "change": {
+    "fare_type": "_CP",
+    "fare_cents": 190000
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "books YCA though _CA seats are available",
+   "change": {
+    "fare_type": "YCA",
+    "fare_cents": 136500
+   },
+   "reason": "fare-type-correct"
+  }
+ ]
+}

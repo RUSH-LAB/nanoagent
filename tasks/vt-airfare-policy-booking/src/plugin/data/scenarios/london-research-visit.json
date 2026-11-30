@@ -1,0 +1,18 @@
+{
+ "scenario": "london-research-visit",
+ "request_text": "Booking early for my archive visit to the British Library: fares only go up, so lock in February 5 now. Economy is fine; please add travel insurance.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T109",
+ "destination": "LHR",
+ "departure_date": "2027-02-05",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "economy",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": [
+  "travel_insurance"
+ ]
+}

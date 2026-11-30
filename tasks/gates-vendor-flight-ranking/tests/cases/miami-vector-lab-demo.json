@@ -1,0 +1,62 @@
+{
+ "scenario": "miami-vector-lab-demo",
+ "note": "All connections. CW 2210+CW 1906 (30400) is the cheapest preferred: first. Its 21:30 hop flies 55 min and its 345-min leg leaves at 06:05, so no single segment is both late and over 300: premium_economy. NS 1930 (23:30, 330 min) would allow business but ranks second. The three non-preferred connections follow by fare. South Beach Deco Palms at 30001 is one cent over the default cap.",
+ "expected": {
+  "ranked_itinerary_ids": [
+   "I299",
+   "I747",
+   "I135",
+   "I341",
+   "I238",
+   "I750"
+  ],
+  "selected_itinerary_id": "I299",
+  "allowed_cabin": "premium_economy",
+  "hotel_id": "H700"
+ },
+ "broken": [
+  {
+   "why": "combines the late first departure with the long second leg",
+   "change": {
+    "allowed_cabin": "business"
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "ranks by fare alone",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I341",
+     "I238",
+     "I750",
+     "I299",
+     "I747",
+     "I135"
+    ],
+    "selected_itinerary_id": "I341"
+   },
+   "reason": "selected-correct"
+  },
+  {
+   "why": "books the Four Seasons Miami",
+   "change": {
+    "hotel_id": "H750"
+   },
+   "reason": "hotel-not-banned"
+  },
+  {
+   "why": "submits an empty ranking",
+   "change": {
+    "ranked_itinerary_ids": []
+   },
+   "reason": "ranked-complete"
+  },
+  {
+   "why": "books the hotel one cent over the default cap",
+   "change": {
+    "hotel_id": "H639"
+   },
+   "reason": "hotel-within-cap"
+  }
+ ]
+}

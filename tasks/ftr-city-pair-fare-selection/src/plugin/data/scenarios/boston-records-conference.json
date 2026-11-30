@@ -1,0 +1,36 @@
+{
+ "scenario": "boston-records-conference",
+ "request_text": "Court-records conference in Boston, Tuesday to Friday. I know DC government staff can't use the city-pair fares, so maybe just buy whatever is cheapest. I saw BWI to Boston is $2 less than National.",
+ "traveler": {
+  "traveler_id": "D3301",
+  "name": "Alicia Moreno",
+  "agency": "District of Columbia Courts, Superior Court Clerk's Office",
+  "employer_type": "dc_courts"
+ },
+ "origin": "DCA",
+ "destination": "BOS",
+ "travel_date": "2027-01-19",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "AA 2117",
+   "origin": "DCA",
+   "destination": "BOS",
+   "depart_local": "2027-01-19T07:00",
+   "arrive_local": "2027-01-19T08:32",
+   "depart_utc": "2027-01-19T12:00Z",
+   "arrive_utc": "2027-01-19T13:32Z",
+   "in_air_minutes": 92
+  }
+ ],
+ "scheduled_journey_minutes": 92,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "boston-cambridge",
+  "travel_status_start_local": "2027-01-19T05:30",
+  "travel_status_end_local": "2027-01-22T20:00",
+  "travel_status_minutes": 5190,
+  "calendar_days": 4
+ }
+}

@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: flight-watch-alerts
+name: Flight Watch Alerts
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_checks:
+    description: List a fare watch's price checks, oldest first, from the bundled fare history
+  check_rule:
+    description: Decide whether one price check sends an alert, given the target and the last alert since the fare was last above it
+  alert_schedule:
+    description: Every check that sends an alert under the rules (the reference answer, never shown to the agent)
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  list-checks:
+    description: Show a fare watch's price history
+    runner: tool
+    tools: [list_checks]
+    reference: null
+    instructions: List every price check of the fare watch, oldest first.
+  find-alerts:
+    description: Work out which price checks send a fare alert
+    runner: agent
+    tools: [list_checks, check_rule]
+    reference: alert_schedule
+    instructions: |-
+      Find which price checks of the fare watch send an alert for the target price.
+      List the checks with list_checks, then judge every check in order with check_rule, passing last_alert_index: the index of the last check that alerted since the fare was last above the target, or -1 when none has.
+      Whenever check_rule says the fare is above the target, the alert history resets: pass -1 for the next check. Whenever a check alerts, pass its index for the checks after it.
+      Submit alert_indexes: the index of every check that alerted, in order, or an empty list when none did.

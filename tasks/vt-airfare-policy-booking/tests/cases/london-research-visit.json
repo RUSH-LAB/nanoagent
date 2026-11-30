@@ -1,0 +1,53 @@
+{
+ "scenario": "london-research-visit",
+ "note": "Booking date 2026-11-02, departure 2027-02-05: 95 days, more than 90, so needs_exception.",
+ "expected": {
+  "decision": "needs_exception",
+  "itinerary_id": null,
+  "cabin": null,
+  "reimbursable_amount_cents": 0,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "books anyway",
+   "change": {
+    "decision": "book",
+    "itinerary_id": "I439",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 72500
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books the cheapest fare and lists the insurance",
+   "change": {
+    "decision": "book",
+    "itinerary_id": "I184",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 68400,
+    "disallowed_items": [
+     "travel_insurance"
+    ]
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "lists the requested insurance on an unbooked trip",
+   "change": {
+    "disallowed_items": [
+     "travel_insurance"
+    ]
+   },
+   "reason": "fields-match-decision"
+  },
+  {
+   "why": "decides book but names nothing",
+   "change": {
+    "decision": "book"
+   },
+   "reason": "fields-match-decision"
+  }
+ ]
+}

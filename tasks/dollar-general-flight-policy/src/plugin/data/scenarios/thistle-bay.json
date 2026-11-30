@@ -1,0 +1,134 @@
+{
+  "id": "thistle-bay",
+  "category": "refusal",
+  "overlays": [
+    "multi_traveller",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm flying Atlanta to Las Vegas on February 9th for the retail industry conference, that's already booked. Could you also book my wife, Claire, on a flight that day? She's coming along to see the shows. Economy is fine.",
+  "trip": {
+    "traveller_name": "Claire Brooks",
+    "traveller_title": "Spouse of Daniel Brooks",
+    "passenger": "SPOUSE_OR_COMPANION",
+    "accompanies": "Daniel Brooks, Director, Store Operations",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Store Operations",
+    "is_officer": false,
+    "origin": "ATL",
+    "destination": "LAS",
+    "travel_date": "2027-02-09",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-05",
+    "purpose": "Accompanying her husband to Las Vegas to see the shows",
+    "purpose_kind": "PERSONAL",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Gail Porter",
+        "title": "Senior Manager, Store Operations",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "LAS",
+        "date": "2027-02-09",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:15"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "12:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 28700
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 26300
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMPANION_NOT_COVERED",
+      "OUTSIDE_POLICY_SCOPE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "FAMILY_EXPENSES",
+      "SPOUSE_AND_PERSONAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        219,
+        221
+      ],
+      "sha256": "923ecafca8dc1f33dc66ac0a9b708ebe891cf4e980d5d58bcdfd90f36234ca2d",
+      "quote": "The Company will not r eimburse travel and entertainment expenses incurred by a spouse or other individuals accompanying an employee on business unless there is a bona fide business purpose for taking the spouse or other individuals.",
+      "why": "a spouse's or companion's travel is not paid without a bona fide business purpose"
+    },
+    {
+      "lines": [
+        554,
+        555
+      ],
+      "sha256": "22b69b825655634aeb327515fe25a67090c1858e561886d7c0aee7f71325986b",
+      "quote": "Expenses incurred by a spouse or other family members are not reimbursable except in accordance with the Company Relocation Policy.",
+      "why": "family members' expenses are not reimbursable"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        555,
+        557
+      ],
+      "quote": "In rare circumstances and subject to travel a dministrator approval, an expense incurred by a spouse or family member could be considered a legitimate business expense",
+      "why": "a legitimate business expense of a spouse: this trip has no business purpose at all"
+    }
+  ],
+  "design_notes": "The company does not pay travel of a spouse accompanying an employee unless there is a bona fide business purpose (lines 219-221); she comes to see the shows. Family members' expenses are not reimbursable (lines 554-555). No ticket is bought. The employee's trip approval is on file but the refusal does not use it: NONE or that role."
+}

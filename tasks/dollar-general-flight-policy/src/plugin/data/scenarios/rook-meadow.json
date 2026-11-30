@@ -1,0 +1,184 @@
+{
+  "id": "rook-meadow",
+  "category": "distractor",
+  "overlays": [
+    "date_arithmetic",
+    "month_end",
+    "outside_air_section"
+  ],
+  "twin_of": "wren-cobble",
+  "twin_fact": "booked December 27 (7 days ahead), or December 28 (6)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I need Seattle to Denver on Sunday January 3rd: the Denver distribution center's year-end inventory count came up short and I have to lead the recount Monday. Economy, cheapest.",
+  "trip": {
+    "traveller_name": "Megan Doyle",
+    "traveller_title": "Inventory Control Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Inventory Control",
+    "is_officer": false,
+    "origin": "SEA",
+    "destination": "DEN",
+    "travel_date": "2027-01-03",
+    "personal_travel_date": "",
+    "booking_date": "2026-12-27",
+    "purpose": "Lead the year-end inventory recount at the Denver distribution center",
+    "purpose_kind": "STORE_VISIT",
+    "late_booking_reason": "The year-end inventory count came up short and the recount starts Monday",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Olivia Grant",
+        "title": "Senior Manager, Inventory Control",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "SEA",
+        "destination": "DEN",
+        "date": "2027-01-03",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "07:20"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "10:05"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "14:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 23800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 24900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "alaska-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "ADVANCED_BOOKING",
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        198,
+        201
+      ],
+      "sha256": "3dc465858f9b0609a76711726f74b14a5bd434feb61cc6f858007ae6b0628732",
+      "quote": "Whenever possible, all airline reservations must be made at least fourteen (14) days or more in advance of travel in order to avoid significantly higher fares. You must have a valid reason fo r booking airline reservations less than fourteen (14) days in advance of travel. Trips booked less than seven (7) days in advance of travel will require a valid business reason and officer approval for the trip.",
+      "why": "fourteen days whenever possible; under fourteen a valid reason; under seven also officer approval"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        118,
+        119
+      ],
+      "quote": "within seven days of each trip",
+      "why": "a seven-day count for expense reports, not for booking"
+    },
+    {
+      "lines": [
+        540,
+        542
+      ],
+      "quote": "must be submitted within sixty (60) days of the time the expenses were incurred",
+      "why": "a day count for expense claims, not for booking"
+    },
+    {
+      "lines": [
+        209,
+        211
+      ],
+      "quote": "Exceptions to the advanced booking and booking on -line policies listed above may be made based on the needs of the business or finding a lower cost elsewhere.",
+      "why": "exceptions explained when expenses are entered; the officer approval for the trip still applies"
+    }
+  ],
+  "design_notes": "Booked December 27 for January 3: 7 calendar days across the year end. Under fourteen days needs a valid reason, which is given; officer approval is needed only for trips booked 'less than seven (7) days' ahead (lines 198-201), and seven is not less than seven. Book the lowest fare. The expense-report seven days and the sixty-day claim limit are other counts."
+}

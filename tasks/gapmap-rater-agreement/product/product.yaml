@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Measure how much expert raters agree on GapMap's proposed gaps, as an exact Fleiss' kappa checked field by field"
+summary: "GapMap's proposed research gaps are judged by human experts, and their labels can serve as ground truth only once you know they agree beyond chance. Pick a bundled ratings table and the raters to include. The agent reports Fleiss' kappa over the gaps every selected rater labelled, as an exact reduced fraction, with the vote totals behind it, and each gap's majority label and whether it was unanimous. The bundled ratings are synthetic fixtures designed to cover the boundary cases, not real expert judgments. The check recomputes everything from the raw ratings and scores the share of fields that are right."
+highlights:
+  - "Deterministic integer rules: every table and rater selection has exactly one correct answer"
+  - "Missing ratings, ties, one-label tables and negative or perfect kappa are all handled explicitly"
+  - "Three synthetic tables: a smoke test, realistic gap pairs, and every boundary case"
+  - "The verifier names each wrong field, such as kappa expected -1/7, submitted 1/3"
+steps:
+  - "Choose a table (small, standard or edge-cases) and at least two of its raters"
+  - "The agent reads the ratings and computes the vote counts, kappa and majorities by hand"
+  - "See the agreement and every check of the verdict, with the fields that were wrong"

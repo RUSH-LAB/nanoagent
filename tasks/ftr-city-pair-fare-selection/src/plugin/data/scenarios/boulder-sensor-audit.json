@@ -1,0 +1,36 @@
+{
+ "scenario": "boulder-sensor-audit",
+ "request_text": "Boulder day trip for a sensor audit, out on the early United flight and back the same evening. Door to door it is twelve hours and a minute, give or take, so I suppose no meal money.",
+ "traveler": {
+  "traveler_id": "E3382",
+  "name": "Fatima Haddad",
+  "agency": "NOAA, Oceanic and Atmospheric Research (Silver Spring)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "DEN",
+ "travel_date": "2026-12-02",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 455",
+   "origin": "DCA",
+   "destination": "DEN",
+   "depart_local": "2026-12-02T06:00",
+   "arrive_local": "2026-12-02T08:10",
+   "depart_utc": "2026-12-02T11:00Z",
+   "arrive_utc": "2026-12-02T15:10Z",
+   "in_air_minutes": 250
+  }
+ ],
+ "scheduled_journey_minutes": 250,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "boulder-broomfield",
+  "travel_status_start_local": "2026-12-02T05:15",
+  "travel_status_end_local": "2026-12-02T17:16",
+  "travel_status_minutes": 721,
+  "calendar_days": 1
+ }
+}

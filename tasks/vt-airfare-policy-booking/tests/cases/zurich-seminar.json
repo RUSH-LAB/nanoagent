@@ -1,0 +1,66 @@
+{
+ "scenario": "zurich-seminar",
+ "note": "First requested; the LX 73 nonstop is 485 in-air minutes, so premium economy; first class is disallowed. UA 9731 is the same 485-minute flight sold under UA's number at a dearer premium economy fare. The cheaper connections allow only economy; the 525-minute Delta leaves ATL.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I467",
+  "cabin": "premium_economy",
+  "reimbursable_amount_cents": 171880,
+  "required_documents": [],
+  "disallowed_items": [
+   "first_class"
+  ]
+ },
+ "broken": [
+  {
+   "why": "treats 485 minutes as not qualifying and books the cheapest economy",
+   "change": {
+    "itinerary_id": "I559",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 79990
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the dearer UA code-share of the same flight",
+   "change": {
+    "itinerary_id": "I471",
+    "reimbursable_amount_cents": 178500
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books business with no meeting",
+   "change": {
+    "cabin": "business",
+    "reimbursable_amount_cents": 455000
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the ATL nonstop in premium economy",
+   "change": {
+    "itinerary_id": "I436",
+    "reimbursable_amount_cents": 151000
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "forgets that first class was requested",
+   "change": {
+    "disallowed_items": []
+   },
+   "reason": "disallowed-correct"
+  },
+  {
+   "why": "lists first_class twice",
+   "change": {
+    "disallowed_items": [
+     "first_class",
+     "first_class"
+    ]
+   },
+   "reason": "disallowed-unique"
+  }
+ ]
+}

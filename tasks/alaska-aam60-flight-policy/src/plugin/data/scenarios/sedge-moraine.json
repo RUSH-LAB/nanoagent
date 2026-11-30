@@ -1,0 +1,180 @@
+{
+  "id": "sedge-moraine",
+  "category": "multi_rule",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Seattle on December 9 for the groundwater model review with the department.",
+  "trip": {
+    "traveller_name": "Victor Haines",
+    "traveller_title": "Consulting hydrologist under contract with the Department of Natural Resources",
+    "passenger": "CONTRACTOR",
+    "accompanies": "",
+    "agency": "Department of Natural Resources",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Groundwater model review in Seattle under the consulting contract",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [
+      "Alaska Airlines"
+    ],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "Under the consulting contract the department buys the consultant's airfare through E-Travel."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "first": {
+            "carrier": "AS",
+            "depart": "08:00"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:00"
+          },
+          "second": {
+            "carrier": "AS",
+            "depart": "13:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "first-economy",
+            "flight": "first",
+            "cabin": "ECONOMY",
+            "fare_cents": 26000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 29500
+          },
+          {
+            "slot": "second-economy",
+            "flight": "second",
+            "cabin": "ECONOMY",
+            "fare_cents": 27500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "CONTRACT_FARE_NOT_AVAILABLE",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "CONTRACTS",
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        377,
+        378
+      ],
+      "sha256": "74e97d9e2043a1cd1b8ac29ff816c216abcc45b8ec091a11849d24679d3f14b3",
+      "quote": "State contract airfares are not available for travel by consultants and contractors, even if their travel is reimbursed by the state.",
+      "why": "state contract airfares are not available to consultants and contractors"
+    },
+    {
+      "lines": [
+        341,
+        344
+      ],
+      "sha256": "d0ad136007d3a1f24d20f270a1eb231145ea67fbaafd319b3cb22c2b8cf2e2c6",
+      "quote": "The statutes require purchasing the best fare for the most direct route that meets the state's business needs. This requirement also applies to contractors traveling on behalf of the state, regardless of whether the state is paying the travel expenses directly or reimbursing the contractor. The",
+      "why": "the best fare for the most direct route, for employees and contractors"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        149,
+        151
+      ],
+      "quote": "The agency must generally apply the same travel policies for nonemployees",
+      "why": "the same policies apply; the contract fare clause decides"
+    }
+  ],
+  "design_notes": "State contract airfares are not available for travel by consultants and contractors, even if the state pays (377-378); both Alaska fares are contract fares: the lowest other fare, Delta. The best-fare rule also binds contractors (341-344)."
+}

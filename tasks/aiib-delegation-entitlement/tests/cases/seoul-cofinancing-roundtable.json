@@ -1,0 +1,124 @@
+{
+ "scenario": "seoul-cofinancing-roundtable",
+ "note": "125-minute nonstop and a 80+85 = 165-minute Qingdao connection (315 elapsed); the CRO is ExCo; the Corporate Secretary is not.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7433",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7466",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 59200,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": "P7433"
+   },
+   {
+    "traveler_id": "P7640",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 55800,
+    "pre_trip_approver_id": "P7433",
+    "budget_holder_approver_id": null
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "gives the Corporate Secretary business because she reports to the President",
+   "edit": {
+    "set": {
+     "P7466": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "puts the CRO in economy on a short flight",
+   "edit": {
+    "set": {
+     "P7433": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 59200
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "counts Yusuf's door-to-door 315 minutes",
+   "edit": {
+    "set": {
+     "P7640": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "routes the Corporate Secretary's approval to the CRO",
+   "edit": {
+    "set": {
+     "P7466": {
+      "pre_trip_approver_id": "P7433"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "omits the upgrade approver for Yusuf",
+   "edit": {
+    "set": {
+     "P7640": {
+      "upgrade_approver_role": null
+     }
+    }
+   },
+   "reason": "upgrade-approver-matches-levels"
+  },
+  {
+   "why": "prices Yusuf's upgrade with the nonstop's fares instead of his own connection's",
+   "edit": {
+    "set": {
+     "P7640": {
+      "cost_differential_cents": 59200
+     }
+    }
+   },
+   "reason": "differential-correct"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Repair one broken protocol event"
+summary: "Replay a finite-state protocol and find the first canonical insertion, deletion, or replacement that reaches an accepting state."
+highlights:
+  - "Replays deterministic transitions"
+  - "Enumerates every one-edit repair"
+  - "Reports when one edit cannot fix the trace"
+steps:
+  - "Describe states and transitions"
+  - "Provide the observed event trace"
+  - "Inspect the verified canonical repair"

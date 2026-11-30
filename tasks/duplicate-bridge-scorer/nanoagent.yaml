@@ -1,0 +1,65 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: duplicate-bridge-scorer
+name: Duplicate Bridge Scorer
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_sessions:
+    description: List the bundled fictional pairs sessions, each board's number and how many tables played it
+  get_board:
+    description: "One board's dealer, vulnerability (None, NS, EW or Both) and every table's result in table order: t table, ns/ew pair numbers, c contract (PASS or e.g. 3NT, 4SX, 6HXX), by declarer (empty if PASS), tk tricks won by declarer"
+  save_scores:
+    description: Save a board's scores (top and one row per table in table order with ns_score, ns_mp, ew_mp) to scores/<session>-board<N>.json and return them with their path; it checks their shape only, never their values
+  pin_board_scores:
+    description: The answer key, never an agent's tool; every table's Law 77 North-South score and matchpoints, the results they came from and the data's sha256
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  score-board:
+    description: Score one board of a duplicate bridge pairs session under Law 77 and matchpoint it
+    runner: agent
+    tools: [list_sessions, get_board, save_scores]
+    reference: pin_board_scores
+    instructions: |-
+      Plan (3 tool turns, 1 spare; do not call list_sessions):
+      Turn 1: get_board(session, board).
+      Turn 2: score every table, then call save_scores with session, board, top and rows.
+      Turn 3: submit exactly what save_scores returned. If it refused, fix what it says, save again, then submit.
+      Think briefly: one short line of arithmetic per table, e.g. "t3 4HX by E -2 vul: 200+300=500 -> +500", then one line of matchpoints. No prose.
+
+      Scoring (Law 77). A contract is level (1-7) + strain (C, D, H, S, NT), then X if doubled or XX if redoubled; PASS means passed out. Declarer N or S plays for N-S, E or W for E-W. That side is vulnerable when vul is Both or names it (NS or EW). Needed tricks = level + 6.
+      Made (tk >= needed): the declaring side scores the sum of
+      - trick score, for the level's tricks only: C/D 20 each, H/S 30 each, NT 40 for the first and 30 for each after; times 2 if X, times 4 if XX;
+      - each overtrick (tk - needed): undoubled 20 for C/D, 30 for H/S/NT; X 100 (vul 200); XX 200 (vul 400);
+      - game bonus 300 (vul 500) if the trick score is 100 or more, otherwise part-score bonus 50 (overtricks never count toward game);
+      - slam bonus: level 6 500 (vul 750), level 7 1000 (vul 1500);
+      - 50 for making an X contract, 100 for making an XX contract.
+      Defeated (u = needed - tk undertricks): the defenders score
+      - undoubled: 50 per undertrick (vul 100);
+      - X not vul: 100 for the 1st, 200 each for the 2nd and 3rd, 300 each from the 4th (u = 1 to 5: 100, 300, 500, 800, 1100);
+      - X vul: 200 for the 1st, 300 each after (u = 1 to 4: 200, 500, 800, 1100);
+      - XX: twice the X amount.
+      ns_score = the points when N-S score them, minus the points when E-W score them; PASS is 0.
+      Examples: 3NT= 400 (vul 600); 4S= 420 (vul 620); 2S+2 vul 60+60+50 = 170; 2HX= not vul 120+300+50 = 470; 1NTX+2 not vul 80+50+200+50 = 380; 6S+1 vul 180+30+500+750 = 1460; 7NT= vul 220+500+1500 = 2220; 4H= by E with EW vul: ns_score -620; 4S by N 2 down not vul: ns_score -100.
+
+      Matchpoints: n = the number of results (tables that played the board), top = n - 1. A table's ns_mp = 1 for each other table with a lower ns_score + 0.5 for each other table with an equal ns_score; ew_mp = top - ns_mp. The ns_mp of all tables add up to n * top / 2.
+      rows: one {table, ns_score, ns_mp, ew_mp} per result, in the order get_board lists them (increasing table number; a missing number is a table that did not play the board).
+  get-board:
+    description: Show one board's dealer, vulnerability and every table's contract, declarer and tricks
+    runner: tool
+    tools: [get_board]
+    reference: null
+    instructions: Return the board's dealer, vulnerability and every table's result, in table order, as the bundled data holds them.

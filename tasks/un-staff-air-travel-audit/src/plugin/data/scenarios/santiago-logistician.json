@@ -1,0 +1,14 @@
+{
+ "scenario": "santiago-logistician",
+ "request_text": "I'm teaching the supply-chain course for regional staff in Santiago. I know training travel is economy, but I'm on the faculty, not in the classroom. I've proposed business on the Pacific Condor nonstop.",
+ "request_date": "2027-06-25",
+ "booking_date": "2027-07-05",
+ "traveler_id": "T316",
+ "traveler_category": "instructor",
+ "trip_purpose": "learning_and_development",
+ "origin": "JFK",
+ "destination": "SCL",
+ "departure_date": "2027-08-02",
+ "proposed_itinerary_id": "I843",
+ "proposed_cabin": "business"
+}

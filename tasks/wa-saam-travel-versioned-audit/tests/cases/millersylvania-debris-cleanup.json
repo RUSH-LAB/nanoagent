@@ -1,0 +1,37 @@
+{
+ "scenario": "millersylvania-debris-cleanup",
+ "note": "Volunteer, 87 mi on 2024-12-31 at 670 (R2024, the day before 25A-01) = 5829; 300 min is at least the volunteer's 300: meals true.",
+ "expected": {
+  "reimbursable_cabin": null,
+  "mileage_cents": 5829,
+  "lodging_basis": null,
+  "lodging_per_night_cents": 0,
+  "meals_eligible_same_day": true,
+  "total_reimbursable_cents": 5829
+ },
+ "broken": [
+  {
+   "why": "applies the next day's rate as asked",
+   "change": {
+    "mileage_cents": 6090,
+    "total_reimbursable_cents": 6090
+   },
+   "reason": "mileage-correct"
+  },
+  {
+   "why": "applies the employee eleven-hour rule to a volunteer",
+   "change": {
+    "meals_eligible_same_day": false
+   },
+   "reason": "meals-eligibility-correct"
+  },
+  {
+   "why": "reports a negative amount",
+   "change": {
+    "mileage_cents": -5829,
+    "total_reimbursable_cents": -5829
+   },
+   "reason": "mileage-matches-drives"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "scenario": "honolulu-reef-survey",
+ "note": "Both endpoints are in the US, so airport codes: DCA-HNL, not WAS-HNL (no such pair). Honolulu is OCONUS, so the time rule applies: 750 scheduled min including the LAX connection > 480, premium-economy ceiling as requested, but AA sells no _CP on DCA-HNL, so step down to economy: AA _CA $227. BWI-HNL's $144 _CA is another airport's pair. M&IE null: Hawaii is OCONUS.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "AA",
+  "fare_type": "_CA",
+  "fare_cents": 22700,
+  "max_authorizable_cabin": "premium_economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "takes the BWI-HNL pair's cheaper _CA",
+   "change": {
+    "fare_cents": 14400
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "treats a US trip as CONUS: economy ceiling",
+   "change": {
+    "max_authorizable_cabin": "economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "books a _CP fare AA does not sell here",
+   "change": {
+    "fare_type": "_CP",
+    "fare_cents": 190000
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "prices M&IE at the DC rate for an OCONUS location",
+   "change": {
+    "mie_total_cents": 41400
+   },
+   "reason": "mie-in-range"
+  },
+  {
+   "why": "found no WAS-HNL pair and booked a non-contract fare",
+   "change": {
+    "decision": "use_non_contract_fare",
+    "fare_type": "non_contract"
+   },
+   "reason": "carrier-known"
+  }
+ ]
+}

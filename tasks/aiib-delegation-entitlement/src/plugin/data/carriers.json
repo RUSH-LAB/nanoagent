@@ -1,0 +1,28 @@
+[
+ {
+  "code": "H2",
+  "name": "Harbour Line Air",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ },
+ {
+  "code": "N8",
+  "name": "Nomad Steppe Airways",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ },
+ {
+  "code": "Q3",
+  "name": "Silk Crane Airlines",
+  "us_flag_carrier": false,
+  "codeshare_partners": [
+   "V6"
+  ]
+ },
+ {
+  "code": "V6",
+  "name": "Lotus Coast Air",
+  "us_flag_carrier": false,
+  "codeshare_partners": []
+ }
+]

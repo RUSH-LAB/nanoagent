@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "One flight request, a real state government travel manual: book it, refuse it, or hold it for sign-off"
+summary: "An agent handles one Anchorage-based traveller's flight request under the State of Alaska Administrative Manual, chapter 60 (Travel), read verbatim (about 10,600 words). It reads the trip record, searches a simulated flight world (real airports and airlines, synthetic schedules and fares in US dollars) and submits a decision with the offer, cabin, reason, approver and manual section. A deterministic verifier rebuilds the offers and the manual's answer itself and checks every field. Thirty-two cases cover the lowest ticket class and its statutory exemptions, upgrades only when complimentary, the approval chain for travel outside Alaska, re-approval when costs rise, flying the day before or the day after, trips home during long assignments, larger travellers and wheelchairs, Fly America and Open Skies, contract fares for contractors, e-certificates, refundable tickets, companions, personal detours, and the manual's own unclear words."
+highlights:
+  - "The verbatim manual: no paraphrase, no rules restated in the task"
+  - "Exact boundaries: a 06:55 against a 07:00 flight, a 22:00 against a 22:05 landing, 299 against 301 pounds, 15 against 16 days, 20% over to the cent"
+  - "Unclear clauses become holds for approval, each once, with clear twins on both sides"
+  - "Fully offline: a hash-seeded flight world with unguessable offer ids"
+steps:
+  - "Name a case, for example spruce-harbor, with the traveller's request"
+  - "The agent reads the trip record and searches flights on each route and date it needs"
+  - "It submits BOOK, REFUSE or FLAG_FOR_APPROVAL with the offer, cabin, reason, approver and section"
+  - "The verifier recomputes the manual's answer and checks every field"

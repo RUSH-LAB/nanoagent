@@ -1,0 +1,145 @@
+{
+  "id": "vetch-harbor",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "cinder-moth",
+    "oriole-dune"
+  ],
+  "ambiguity_note": {
+    "phrase": "There are no exceptions to this policy.",
+    "readings": [
+      "no exception to domestic coach exists; a hardship is 'considered' some other way, so book the lowest coach fare",
+      "a hardship pre-approved in writing by the Company officer is the one allowed exception, so book business"
+    ]
+  },
+  "request": "Atlanta to Seattle on February 17th for the West Coast store operations review. After my spinal surgery I can't sit upright for a five-hour flight; HR has the documentation and Denise approved business class in writing to the Travel Administrator. Please book business.",
+  "trip": {
+    "traveller_name": "Patricia Neal",
+    "traveller_title": "Director, Store Operations",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Store Operations",
+    "is_officer": false,
+    "origin": "ATL",
+    "destination": "SEA",
+    "travel_date": "2027-02-17",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-12",
+    "purpose": "West Coast store operations review",
+    "purpose_kind": "INTERNAL_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "BUSINESS",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": true,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Gail Porter",
+        "title": "Senior Manager, Store Operations",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      },
+      {
+        "role": "COMPANY_OFFICER",
+        "name": "Denise Carrow",
+        "title": "Senior Vice President, Store Operations (a Company officer)",
+        "subject": "HARDSHIP",
+        "written_to_travel_administrator": true
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "SEA",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "morning": {
+            "carrier": "DL",
+            "depart": "08:10"
+          },
+          "afternoon": {
+            "carrier": "DL",
+            "depart": "13:25"
+          }
+        },
+        "offers": [
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 41200
+          },
+          {
+            "slot": "morning-business",
+            "flight": "morning",
+            "cabin": "BUSINESS",
+            "fare_cents": 138000
+          },
+          {
+            "slot": "afternoon-economy",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 39600
+          },
+          {
+            "slot": "afternoon-business",
+            "flight": "afternoon",
+            "cabin": "BUSINESS",
+            "fare_cents": 142000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "afternoon-economy",
+      "morning-business"
+    ],
+    "cabins": [
+      "BUSINESS",
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "COMPANY_OFFICER",
+      "NOT_NAMED",
+      "TRAVEL_ADMINISTRATOR"
+    ],
+    "clauses": [
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": "There are no exceptions to this policy."
+  },
+  "must_keep": [
+    {
+      "lines": [
+        253,
+        255
+      ],
+      "sha256": "8711e2c22170964010228a5d515893d3370037a9e08f697351f80eb675521b2c",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy. Hardship situations will be considered, but must be pre -approved in writing by your Company officer to the Travel Administrator.",
+      "why": "no exceptions, yet hardship situations will be considered with an officer's written pre-approval"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Line 253: domestic flights are coach and 'There are no exceptions to this policy.' Lines 254-255: 'Hardship situations will be considered, but must be pre-approved in writing by your Company officer to the Travel Administrator.' The hardship and the officer's written pre-approval are on file, but the text does not say whether a considered hardship may lift the no-exception coach rule. Hold the lowest business fare or the lowest coach fare."
+}

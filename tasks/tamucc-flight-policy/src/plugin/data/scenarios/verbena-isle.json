@@ -1,0 +1,147 @@
+{
+  "id": "verbena-isle",
+  "category": "flag",
+  "overlays": [
+    "approval_required",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "cedar-wren",
+    "basil-cove"
+  ],
+  "ambiguity_note": "none: an approval is required and missing; the text is clear",
+  "request": "Business class from Houston to London on February 24th please, on our local account. I land and go straight into the keynote at the partner university's research summit at 11, so I need to arrive rested. I'll ask our VP for Research to sign off on it.",
+  "trip": {
+    "traveller_name": "Dr. Grace Holloway",
+    "traveller_title": "Director, Institute for Water Research",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "LHR",
+    "travel_date": "2027-02-24",
+    "booking_date": "2027-01-27",
+    "must_arrive_by": "2027-02-25 09:30",
+    "purpose": "Keynote at the partner university's research summit in London",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "BUSINESS",
+    "wants_refundable": false,
+    "premium_cabin_reason": "Lands the morning of the keynote at the partner university's research summit and must arrive rested to give it",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-15",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Karen Liu, Associate Vice President for Global Engagement",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "LHR",
+        "date": "2027-02-24",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "british": {
+            "carrier": "BA",
+            "depart": "16:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "17:20"
+          }
+        },
+        "offers": [
+          {
+            "slot": "british-economy",
+            "flight": "british",
+            "cabin": "ECONOMY",
+            "fare_cents": 81500
+          },
+          {
+            "slot": "british-business",
+            "flight": "british",
+            "cabin": "BUSINESS",
+            "fare_cents": 438000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 84200
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 469000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "british-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "LOCAL_AND_GIFT",
+      "FOREIGN_TRAVEL",
+      "FOREIGN_TRAVEL_APPROVAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        491,
+        493
+      ],
+      "sha256": "3a0d57b1f1f3dfd5f0d26f081763817767d39a92a146110ac50723d4a3c9f6bf",
+      "quote": "If there is a benefit or cost savings, Business/First Class airfare can be approved by the appropriate Vice President prior to the trip. Approval must be attached to the expense report.",
+      "why": "local funds: business with the Vice President's prior approval"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    },
+    {
+      "lines": [
+        645,
+        648
+      ],
+      "sha256": "36e8c43cfcfa21d10b456660b5dff490e08930ed8421a76b1b9b09aa6ab7d247",
+      "quote": "All foreign travel by University employees and students on official university business should be approved in advance. The authorization for travel and completed Foreign Travel Checklist (Attachment R) should be submitted and processed through Concur's Travel Request module. It is recommended that the request be submitted for approval 30 days prior to the travel start date. Concur's Travel Request",
+      "why": "foreign travel approved in advance; 30 days ahead recommended"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Local funds: business can be approved by the appropriate Vice President prior to the trip when there is a benefit (lines 491-493). The benefit is stated but no approval is on file: hold the cheapest business fare (British Airways) for the Vice President. Approval required, not 'no compliant offer'."
+}

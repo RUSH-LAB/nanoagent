@@ -1,0 +1,14 @@
+/* Styles for this plugin's renderers (renderers.js), the Nutrition Facts panel, over the kit's
+   (kit/kit.css). They apply only inside each renderer's output, in its own shadow root, and use only
+   the kit's variables, so they follow the host's light and dark themes. */
+
+.facts {
+  display: grid; gap: 6px; padding: 12px 14px; min-width: 0;
+  border: 2px solid var(--text); border-radius: var(--radius-sm); background: var(--surface-2);
+}
+.facts-title { font-size: 20px; font-weight: 800; letter-spacing: normal; text-transform: none; color: var(--text); }
+.facts-recipe { font-size: 14px; font-weight: 620; overflow-wrap: anywhere; }
+.facts-serving { font-size: 13px; border-bottom: 6px solid var(--text); padding-bottom: 6px; }
+.facts-calories { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 700; }
+.facts-calories strong { font-size: 24px; }
+.facts-path { font-size: 12px; overflow-wrap: anywhere; }

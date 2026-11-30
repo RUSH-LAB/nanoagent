@@ -1,0 +1,40 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: tetris-verifier
+name: "Tetris: No Peek"
+version: 0.2.12
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  legal_placements:
+    description: Show the resulting board, cleared rows, and top-out status for each drop on a supplied turn.
+  play_prefix:
+    description: Open the requested puzzle and show up to eight distinct drops. Append one committed move per call to reveal the next turn.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  play-puzzle:
+    description: >-
+      Play a puzzle when the user says "play the game" or asks to watch the AI play.
+      Use stack by default, or split if requested. Show each drop and its optimality
+      verdict in Result. Call once per request and report a task error if it fails.
+    runner: agent
+    tools: [play_prefix]
+    reference: null
+    instructions: |-
+      Open with play_prefix and moves: [].
+      Each drop is [orientation, column, clears, holes, height]. A two-number drop tops out.
+      Pick quickly using those numbers. Append the first two numbers as orientation and column.
+      If more pieces remain, call play_prefix. On the last piece, call submit directly.
+      If turn is null, submit the moves already committed.
+  choose-optimal-move:
+    description: Choose and verify one AI drop for a custom board and bag supplied by the user.
+    runner: agent
+    tools: [legal_placements]
+    reference: null
+    instructions: Submit one placement that minimizes the worst terminal cell count over unknown reveals. Ties pass.

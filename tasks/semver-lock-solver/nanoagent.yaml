@@ -1,0 +1,39 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: semver-lock-solver
+name: Semver Lock Solver
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_registry:
+    description: Pin the task's answer key, the registry and the highest valid lock, out of the agent's sight
+  read_registry:
+    description: Read the project's requirements and every release of every package for a case
+  write_lockfile:
+    description: Save the chosen version of each package as locks/<seed>.json in the workspace
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  solve-lockfile:
+    description: Choose one version of every package so that every requirement holds, the highest such lock
+    runner: agent
+    tools: [read_registry, write_lockfile]
+    reference: pin_registry
+    instructions: |-
+      Plan. Exactly three tool calls: read_registry with the seed, write_lockfile with your lock, then submit. Reason briefly.
+      Constraints. ^x.y.z allows versions at or above x.y.z with the same major. ~x.y.z allows versions at or above x.y.z with the same major and minor. =x.y.z allows only x.y.z. Compare versions as numbers: 1.10.0 is above 1.9.0.
+      A lock picks exactly one version of every package in the registry, even a package nothing requires. It is valid when the project's requirements hold, every requirement of every chosen release holds, and no chosen release is yanked. A requirement of a release you did not choose does not count.
+      Highest. Of all valid locks, choose the one that is highest: go through the packages in alphabetical order; the first package gets its highest version that still allows a valid lock, then the next package, and so on. An earlier package always outranks a later one.
+      Submit seed, path and pins exactly as write_lockfile returned them.

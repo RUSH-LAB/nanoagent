@@ -1,0 +1,16 @@
+{
+  "id": "opml-flight-policy",
+  "name": "OPM Travel Policy Flight Booking",
+  "slug": "opml",
+  "title": "OPM Travel Policy (Oxford Policy Management, March 2024, version 4.0)",
+  "frozen_file": "opml_policy.txt",
+  "sha256": "923ed41097a1af1aaaee8f87a7590f743309e2d9838df9847d48f77aa4d9414f",
+  "raw_pdf_sha256": "a7baa69793fb24f12dcd01c43d4f19f7ad5abf3aa21382442e9b0fcab2238c5a",
+  "words": 3403,
+  "lines": 413,
+  "source": "https://www.opml.co.uk/sites/default/files/2024-03/travel-policy-v4-0-march-2024.pdf; byte-identical to the pinned raw PDF (sha256 checked 2026-11-25)",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 24,
+  "currency": "GBP",
+  "background_offers": 0
+}

@@ -1,0 +1,86 @@
+{
+  "case": "boundary",
+  "budget": 0,
+  "max_sources": 1,
+  "required_targets": [
+    "freight"
+  ],
+  "candidates": [
+    {
+      "id": "A",
+      "cost": 6,
+      "value": 10,
+      "targets": [
+        "demand",
+        "labor"
+      ],
+      "verified": true
+    },
+    {
+      "id": "B",
+      "cost": 4,
+      "value": 7,
+      "targets": [
+        "freight"
+      ],
+      "verified": true
+    },
+    {
+      "id": "C",
+      "cost": 5,
+      "value": 9,
+      "targets": [
+        "demand",
+        "freight"
+      ],
+      "verified": true
+    },
+    {
+      "id": "D",
+      "cost": 3,
+      "value": 5,
+      "targets": [
+        "labor"
+      ],
+      "verified": true
+    },
+    {
+      "id": "E",
+      "cost": 2,
+      "value": 4,
+      "targets": [
+        "demand"
+      ],
+      "verified": true
+    },
+    {
+      "id": "F",
+      "cost": 1,
+      "value": 20,
+      "targets": [
+        "labor",
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "id": "G",
+      "cost": 4,
+      "value": 7,
+      "targets": [
+        "labor",
+        "freight"
+      ],
+      "verified": true
+    },
+    {
+      "id": "H",
+      "cost": 0,
+      "value": 0,
+      "targets": [
+        "demand"
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "scenario": "tokyo-meeting",
+ "request_text": "Business class to Tokyo please: it's a 14-hour flight and I'm meeting our Toyota research partners at their Haneda office the evening I land (January 13, 18:55 Tokyo time). Leaving January 12. The Chicago connection has the better business fare if you can make it work.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T102",
+ "destination": "HND",
+ "departure_date": "2027-01-12",
+ "meeting_start_local": "2027-01-13T18:55",
+ "meeting_start_utc": "2027-01-13T09:55Z",
+ "requested_cabin": "business",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

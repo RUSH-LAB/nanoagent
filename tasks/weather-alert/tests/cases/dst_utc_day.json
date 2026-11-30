@@ -1,0 +1,146 @@
+{
+  "note": "Santiago's values taken over the 24 UTC hours of the date instead of its 23-hour local day.",
+  "task": "daily-alert",
+  "arguments": {
+    "date": "2026-09-06",
+    "match": "any",
+    "temperature_unit": "F",
+    "wind_unit": "ms",
+    "rain_unit": "mm",
+    "conditions": [
+      "min_temp < 50",
+      "humidity >= 85"
+    ]
+  },
+  "steps": [
+    {
+      "tool": "list_cities",
+      "arguments": {
+        "date": "2026-09-06"
+      },
+      "save_as": "cities"
+    },
+    {
+      "tool": "get_daily",
+      "arguments": {
+        "cities": [
+          "Athens",
+          "Auckland",
+          "Bangkok",
+          "Buenos Aires",
+          "Cairo",
+          "Cape Town",
+          "Denver",
+          "Dubai",
+          "Honolulu",
+          "Houston",
+          "Jakarta",
+          "Lagos",
+          "Lima",
+          "London",
+          "Madrid",
+          "Mexico City",
+          "Moscow",
+          "Mumbai",
+          "Nairobi",
+          "Oslo",
+          "Perth",
+          "Phoenix",
+          "Reykjavik",
+          "Santiago",
+          "Seoul",
+          "Singapore",
+          "Sydney",
+          "Tokyo",
+          "Toronto",
+          "Vancouver"
+        ],
+        "date": "2026-09-06"
+      }
+    },
+    {
+      "tool": "report_alerts",
+      "arguments": {
+        "date": "2026-09-06",
+        "alerts": [
+          {
+            "city": "Buenos Aires",
+            "values": {
+              "min_temp": 36.0,
+              "humidity": 63.0
+            },
+            "matched": [
+              "min_temp < 50"
+            ]
+          },
+          {
+            "city": "Houston",
+            "values": {
+              "min_temp": 74.7,
+              "humidity": 88.5
+            },
+            "matched": [
+              "humidity >= 85"
+            ]
+          },
+          {
+            "city": "Mumbai",
+            "values": {
+              "min_temp": 76.5,
+              "humidity": 85.3
+            },
+            "matched": [
+              "humidity >= 85"
+            ]
+          },
+          {
+            "city": "Oslo",
+            "values": {
+              "min_temp": 49.1,
+              "humidity": 74.0
+            },
+            "matched": [
+              "min_temp < 50"
+            ]
+          },
+          {
+            "city": "Reykjavik",
+            "values": {
+              "min_temp": 40.1,
+              "humidity": 79.1
+            },
+            "matched": [
+              "min_temp < 50"
+            ]
+          },
+          {
+            "city": "Santiago",
+            "values": {
+              "min_temp": 46.9,
+              "humidity": 43.8
+            },
+            "matched": [
+              "min_temp < 50"
+            ]
+          },
+          {
+            "city": "Tokyo",
+            "values": {
+              "min_temp": 67.6,
+              "humidity": 93.5
+            },
+            "matched": [
+              "humidity >= 85"
+            ]
+          }
+        ],
+        "unavailable": []
+      }
+    }
+  ],
+  "answer": "7 alert(s): Buenos Aires (min_temp 36.0, humidity 63.0; min_temp < 50); Houston (min_temp 74.7, humidity 88.5; humidity >= 85); Mumbai (min_temp 76.5, humidity 85.3; humidity >= 85); Oslo (min_temp 49.1, humidity 74.0; min_temp < 50); Reykjavik (min_temp 40.1, humidity 79.1; min_temp < 50); Santiago (min_temp 46.9, humidity 43.8; min_temp < 50); Tokyo (min_temp 67.6, humidity 93.5; humidity >= 85).",
+  "expect": {
+    "valid": false,
+    "message_contains": "with a wrong value"
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "scenario": "dublin-manuscript-study",
+ "note": "Booking date 2026-11-02, departure 2027-02-01: 91 days, one more than 90, so needs_exception (twin of lisbon-field-school's 90).",
+ "expected": {
+  "decision": "needs_exception",
+  "itinerary_id": null,
+  "cabin": null,
+  "reimbursable_amount_cents": 0,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "books anyway",
+   "change": {
+    "decision": "book",
+    "itinerary_id": "I783",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 70100
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books the cheapest fare, from ATL",
+   "change": {
+    "decision": "book",
+    "itinerary_id": "I242",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 66200
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "decides book but names nothing",
+   "change": {
+    "decision": "book"
+   },
+   "reason": "fields-match-decision"
+  }
+ ]
+}

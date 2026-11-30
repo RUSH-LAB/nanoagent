@@ -1,0 +1,263 @@
+[
+ {
+  "person_id": "P7001",
+  "name": "Wen Jiahui",
+  "title": "President",
+  "grade": "president",
+  "business_unit": "OP",
+  "reports_to": null,
+  "senior_role": "president"
+ },
+ {
+  "person_id": "P7315",
+  "name": "Amara Okonkwo",
+  "title": "Vice President, Investment Solutions",
+  "grade": "vice_president",
+  "business_unit": "VPIS",
+  "reports_to": "P7001",
+  "senior_role": "vice_president"
+ },
+ {
+  "person_id": "P7342",
+  "name": "Henrik Solberg",
+  "title": "Vice President, Policy and Strategy",
+  "grade": "vice_president",
+  "business_unit": "VPPS",
+  "reports_to": "P7001",
+  "senior_role": "vice_president"
+ },
+ {
+  "person_id": "P7368",
+  "name": "Mei Takahashi",
+  "title": "Vice President and Chief Administration Officer",
+  "grade": "vice_president",
+  "business_unit": "VPCAO",
+  "reports_to": "P7001",
+  "senior_role": "vice_president"
+ },
+ {
+  "person_id": "P7420",
+  "name": "Daniel Ferreira",
+  "title": "General Counsel",
+  "grade": "director_general",
+  "business_unit": "OGC",
+  "reports_to": "P7001",
+  "senior_role": "executive_committee"
+ },
+ {
+  "person_id": "P7433",
+  "name": "Sofia Lindqvist",
+  "title": "Chief Risk Officer",
+  "grade": "director_general",
+  "business_unit": "RSK",
+  "reports_to": "P7001",
+  "senior_role": "executive_committee"
+ },
+ {
+  "person_id": "P7451",
+  "name": "Rahul Menon",
+  "title": "Head, Complaints-resolution, Evaluation and Integrity Unit",
+  "grade": "director_general",
+  "business_unit": "CEIU",
+  "reports_to": "P7001",
+  "senior_role": "ceiu_head"
+ },
+ {
+  "person_id": "P7466",
+  "name": "Grace Achieng",
+  "title": "Corporate Secretary",
+  "grade": "director_general",
+  "business_unit": "SEC",
+  "reports_to": "P7001",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7509",
+  "name": "Tomás Ruiz",
+  "title": "Director General, Infrastructure Investment",
+  "grade": "director_general",
+  "business_unit": "INF",
+  "reports_to": "P7315",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7512",
+  "name": "Aiko Mori",
+  "title": "Director General, Strategy",
+  "grade": "director_general",
+  "business_unit": "STR",
+  "reports_to": "P7342",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7530",
+  "name": "Fatima Zahra Benali",
+  "title": "Treasurer and Director General, Treasury",
+  "grade": "director_general",
+  "business_unit": "TRS",
+  "reports_to": "P7368",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7540",
+  "name": "Owen Gallagher",
+  "title": "Director General, Communications",
+  "grade": "director_general",
+  "business_unit": "COM",
+  "reports_to": "P7368",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7545",
+  "name": "Priya Raman",
+  "title": "Director General, Human Resources",
+  "grade": "director_general",
+  "business_unit": "HRD",
+  "reports_to": "P7368",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7588",
+  "name": "Ivan Petrov",
+  "title": "Director, Portfolio and Budget, Infrastructure",
+  "grade": "director",
+  "business_unit": "INF",
+  "reports_to": "P7509",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7601",
+  "name": "Kwame Mensah",
+  "title": "Director, Funding",
+  "grade": "director",
+  "business_unit": "TRS",
+  "reports_to": "P7530",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7612",
+  "name": "Elena Sokolova",
+  "title": "Manager, Learning and Development",
+  "grade": "manager",
+  "business_unit": "HRD",
+  "reports_to": "P7545",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7623",
+  "name": "Nguyen Thi Lan",
+  "title": "Investment Manager, Energy",
+  "grade": "manager",
+  "business_unit": "INF",
+  "reports_to": "P7509",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7633",
+  "name": "Marcus Webb",
+  "title": "Manager, Investigations",
+  "grade": "manager",
+  "business_unit": "CEIU",
+  "reports_to": "P7451",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7640",
+  "name": "Yusuf Demir",
+  "title": "Manager, Credit Risk",
+  "grade": "manager",
+  "business_unit": "RSK",
+  "reports_to": "P7433",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7650",
+  "name": "Hana Kobayashi",
+  "title": "Manager, Media Relations",
+  "grade": "manager",
+  "business_unit": "COM",
+  "reports_to": "P7540",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7701",
+  "name": "Beatriz Almeida",
+  "title": "Senior Counsel",
+  "grade": "senior_professional",
+  "business_unit": "OGC",
+  "reports_to": "P7420",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7744",
+  "name": "Omar Haddad",
+  "title": "Senior Investment Officer",
+  "grade": "senior_professional",
+  "business_unit": "INF",
+  "reports_to": "P7623",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7760",
+  "name": "Isabel Costa",
+  "title": "Senior Treasury Officer",
+  "grade": "senior_professional",
+  "business_unit": "TRS",
+  "reports_to": "P7601",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7755",
+  "name": "Leo Brandt",
+  "title": "Strategy Officer",
+  "grade": "professional",
+  "business_unit": "STR",
+  "reports_to": "P7512",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7782",
+  "name": "Nadia Rahman",
+  "title": "Communications Officer",
+  "grade": "professional",
+  "business_unit": "COM",
+  "reports_to": "P7650",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7790",
+  "name": "Tariq Aziz",
+  "title": "Integrity Investigator",
+  "grade": "professional",
+  "business_unit": "CEIU",
+  "reports_to": "P7633",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7765",
+  "name": "Sun Yiming",
+  "title": "Treasury Analyst",
+  "grade": "associate",
+  "business_unit": "TRS",
+  "reports_to": "P7760",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7871",
+  "name": "Chloe Martin",
+  "title": "Investment Associate",
+  "grade": "associate",
+  "business_unit": "INF",
+  "reports_to": "P7744",
+  "senior_role": "none"
+ },
+ {
+  "person_id": "P7812",
+  "name": "Arjun Nair",
+  "title": "Senior Investment Officer, Hong Kong Office",
+  "grade": "senior_professional",
+  "business_unit": "INF",
+  "reports_to": "P7588",
+  "senior_role": "none"
+ }
+]

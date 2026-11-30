@@ -1,0 +1,60 @@
+{
+ "scenario": "oakland-budget-analyst",
+ "note": "945 minutes and no lodging line: no M&IE at all. The return rideshare is exactly 7500 with no receipt, and 7500 or more needs one.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L03",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L04",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L05",
+    "reason": "mie_short_trip_no_overnight"
+   },
+   {
+    "line_id": "L06",
+    "reason": "missing_receipt"
+   }
+  ],
+  "total_reimbursable_cents": 28280
+ },
+ "broken": [
+  {
+   "why": "pays the meals because the day was long",
+   "edit": {
+    "drop_flag": [
+     "L03",
+     "L04",
+     "L05"
+    ],
+    "set_total": 36020
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "reads $75 as below the receipt threshold",
+   "edit": {
+    "drop_flag": [
+     "L06"
+    ],
+    "set_total": 35780
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right lines, but calls the meals over the cap",
+   "edit": {
+    "set_reason": {
+     "L03": "mie_over_cap",
+     "L04": "mie_over_cap",
+     "L05": "mie_over_cap"
+    }
+   },
+   "reason": "reasons-correct"
+  }
+ ]
+}

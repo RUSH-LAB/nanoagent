@@ -1,0 +1,149 @@
+{
+  "id": "juniper-creek",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "sassafras-dell",
+  "twin_fact": "refundable fare 36000 or 36100 cents against a 21000-cent nonrefundable fare",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me to Philadelphia on December 10 for the administrative hearing. The hearing date may still move, so I need a refundable ticket; if a refundable one isn't allowed, just book the cheapest regular fare.",
+  "trip": {
+    "traveller_name": "Grace Holloway",
+    "traveller_title": "Right-of-Way Acquisition Specialist",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "PHL",
+    "travel_date": "2026-12-10",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Administrative hearing on a right-of-way acquisition",
+    "must_arrive_by": "",
+    "purpose_kind": "HEARING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "DATE_NOT_FINAL",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": [
+      "The hearing date is not final; the agency's travel coordinator requires a refundable ticket."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "PHL",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "07:45"
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "10:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 21000
+          },
+          {
+            "slot": "dl-refundable",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 36000,
+            "refundable": true
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 24000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-refundable"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "REFUNDABLE_DIFFERENCE_WITHIN_LIMIT"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        385,
+        386
+      ],
+      "sha256": "ab7e06e6f9210c8914d4970baae056e5d03d72025e0bb7b28728c51d1da8e99b",
+      "quote": "Due to the lower cost of such fares, Travelers should use penalty or nonrefundable fares whenever feasible. If the travel plan is subsequently cancelled, the Traveler will",
+      "why": "nonrefundable fares whenever feasible"
+    },
+    {
+      "lines": [
+        390,
+        391
+      ],
+      "sha256": "be278559193220a17b469a9dba2da49f6e9154892c54d1b787f8785b6b774e52",
+      "quote": "tickets. If a refundable fare must be used, the difference in the cost of the flight must not exceed $150.",
+      "why": "a refundable fare's difference must not exceed $150"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "A refundable ticket must be used (the hearing date may move). Lines 390-391: the difference must not exceed $150 (inclusive). The refundable Delta fare is 15000 cents over the nonrefundable fare on the same flight, which is also the lowest fare, so every reading of the difference agrees: within at 15000, over at 15100, when the traveller asked for the cheapest regular fare."
+}

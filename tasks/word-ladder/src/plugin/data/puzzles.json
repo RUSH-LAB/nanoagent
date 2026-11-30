@@ -1,0 +1,92 @@
+[
+  {
+    "start": "jaws",
+    "end": "vars",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "vamp",
+    "end": "lame",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "mole",
+    "end": "sone",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "sods",
+    "end": "rows",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "duke",
+    "end": "joke",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "brin",
+    "end": "bree",
+    "solvable": true,
+    "optimal_length": 3
+  },
+  {
+    "start": "ukes",
+    "end": "ewer",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "carp",
+    "end": "gain",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "fins",
+    "end": "pubs",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "clam",
+    "end": "plew",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "aper",
+    "end": "eves",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "baby",
+    "end": "gaps",
+    "solvable": true,
+    "optimal_length": 4
+  },
+  {
+    "start": "blaw",
+    "end": "epha",
+    "solvable": false,
+    "optimal_length": null
+  },
+  {
+    "start": "aqua",
+    "end": "hurl",
+    "solvable": false,
+    "optimal_length": null
+  },
+  {
+    "start": "snye",
+    "end": "souk",
+    "solvable": false,
+    "optimal_length": null
+  }
+]

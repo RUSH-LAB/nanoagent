@@ -1,0 +1,35 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: nasdaq-drops
+name: Nasdaq Drops
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: [api.nasdaq.com]
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  price_changes:
+    description: Price every current Nasdaq-100 stock's change over the trading days ending on a closed trading day, from Nasdaq's daily closes
+  screen_drops:
+    description: List the current Nasdaq-100 stocks that fell at least a given percent over the trading days ending on a closed trading day
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  find-drops:
+    description: Find the Nasdaq-100 stocks that fell a given percent or more over a window of trading days
+    runner: agent
+    tools: [price_changes]
+    reference: screen_drops
+    instructions: |-
+      The request names a window of trading days ending on as_of and how far a stock must have fallen, min_drop_percent. A week is 5 trading days.
+      Call price_changes once with as_of and days. If it fails because as_of is not a trading day or has not closed, call no tool again and end without submitting.
+      Submit as_of, days and min_drop_percent as given, and drops: every change from price_changes whose change_percent is -min_drop_percent or lower, its fields copied exactly as price_changes returned them, largest drop first (lowest change_percent), ties by symbol.

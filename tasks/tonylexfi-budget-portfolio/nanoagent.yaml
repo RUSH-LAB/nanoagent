@@ -1,0 +1,28 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: tonylexfi-budget-portfolio
+name: Source Budget Portfolio
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  read_case:
+    description: Read the selected immutable synthetic case
+  write_result:
+    description: Write the complete proposed answer into result.json
+  reference:
+    description: Pin the hidden ground-truth snapshot before the agent starts
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  tonylexfi-budget-portfolio:
+    description: "Choose the best verified source portfolio under a budget, source limit and target-coverage constraints."
+    runner: agent
+    tools: [read_case, write_result]
+    reference: reference
+    instructions: "Call read_case with the task case. Use only verified candidates, once each. Total cost <= budget; selected count <= max_sources; union of targets must cover all required_targets. Maximize total value, then minimize total cost, then choose the lexicographically smallest sorted id list. Return selected ids in sorted order and exact totals. If no feasible subset exists return rows [], feasible false and both totals zero. Call write_result with the complete answer. Then submit its returned path and count. Do not claim a live connection: all data is explicitly synthetic."

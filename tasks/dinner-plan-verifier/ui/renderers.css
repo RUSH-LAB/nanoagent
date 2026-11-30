@@ -1,0 +1,26 @@
+.dinner-setup {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.dinner-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+}
+.dinner-card, .dinner-lane {
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.dinner-card h3, .dinner-lane h4 { margin: 0 0 .5rem; }
+.dinner-card :last-child, .dinner-lane :last-child { margin-bottom: 0; }
+.dinner-track {
+  display: grid;
+  height: .55rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.dinner-bar { background: var(--accent); }
+.dinner-bar.transition { background: var(--warn); }

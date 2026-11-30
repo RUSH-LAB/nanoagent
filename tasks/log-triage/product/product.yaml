@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Tell the cause in a log apart from everything it caused"
+summary: "Each case is a short incident log where most lines are consequences and one is the cause. A full disk makes writes slow and sockets time out; a process killed for memory stops answering health checks. Every log carries lines that honestly point at the wrong fault. The agent reads it, names what actually went wrong, and cites the line that shows it."
+highlights:
+  - "Every log carries a decoy: true lines that point at a different fault"
+  - "The loudest line is rarely the first one, and never the one that explains the rest"
+  - "The fault and the cited line are scored separately, and an invented citation scores lowest"
+  - "Runs offline: no network, no files, nothing to set up"
+steps:
+  - "Pick a case: night-batch, api-gateway, report-worker or edge-proxy"
+  - "The agent reads the log in order"
+  - "It decides which single line would leave the others unexplained"
+  - "The card shows the fault it named, the line it cited, and whether both were right"

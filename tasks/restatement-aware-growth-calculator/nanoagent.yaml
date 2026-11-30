@@ -1,0 +1,28 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: restatement-aware-growth-calculator
+name: Restatement Aware Growth Calculator
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: []
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_revenue_filings:
+    description: List fictional annual revenue filing metadata without values
+  read_revenue_filing:
+    description: Read one complete fictional annual revenue excerpt by source ID
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  calculate-growth:
+    description: Calculate restatement-aware annual revenue growth as of a cutoff date
+    runner: agent
+    tools: [list_revenue_filings, read_revenue_filing]
+    reference: null
+    instructions: |-
+      Select, for each requested fiscal year, the applicable filing with the latest unique published_date on or before as_of_date. Read both selected sources. Normalize thousand and million scales to currency units only when currencies match. Calculate (later - earlier) / earlier * 100 and round to two decimals with decimal ROUND_HALF_UP.
+      Submit calculated with both sources, normalized values, currency, and growth_percent. If either year lacks applicable evidence or currencies differ, submit missing_evidence with every string empty. If the selected earlier value is zero or negative, submit undefined_base with both sources, normalized values, and currency, but an empty growth_percent. Never use a filing published after the cutoff.

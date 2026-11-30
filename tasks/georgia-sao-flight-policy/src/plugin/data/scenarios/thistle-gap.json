@@ -1,0 +1,198 @@
+{
+  "id": "thistle-gap",
+  "category": "boundary_twin",
+  "overlays": [
+    "personal_travel",
+    "date_arithmetic",
+    "outside_air_section"
+  ],
+  "twin_of": "bramble-cove",
+  "twin_fact": "Monday-return round trip 61000 or 61500 cents against 61000 for the business dates",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm at the transportation finance forum in San Diego December 9 to 11. I'd like to stay through the weekend and fly back Monday the 14th; I'll pay my own hotel for those nights. If flying back Monday costs the state more, just book me back Friday instead.",
+  "trip": {
+    "traveller_name": "Nadia Coleman",
+    "traveller_title": "Budget Analyst",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "SAN",
+    "travel_date": "2026-12-09",
+    "return_date": "2026-12-14",
+    "business_return_date": "2026-12-11",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Transportation finance forum in San Diego, December 9-11",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "ADDED_PERSONAL_DAYS",
+        "wording": "Approved: personal days December 12-13, return December 14, at no added airfare to the state.",
+        "in_writing": true,
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The traveller pays her own hotel and meals for December 11-13."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "with-weekend",
+        "origin": "ATL",
+        "destination": "SAN",
+        "date": "2026-12-09",
+        "return_date": "2026-12-14",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "09:00",
+            "return": {
+              "depart": "13:00"
+            }
+          },
+          "as": {
+            "carrier": "AS",
+            "depart": "12:40",
+            "return": {
+              "depart": "08:10"
+            }
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-weekend",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 61500
+          },
+          {
+            "slot": "as-weekend",
+            "flight": "as",
+            "cabin": "ECONOMY",
+            "fare_cents": 66000
+          }
+        ]
+      },
+      {
+        "name": "business-only",
+        "origin": "ATL",
+        "destination": "SAN",
+        "date": "2026-12-09",
+        "return_date": "2026-12-11",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "09:00",
+            "return": {
+              "depart": "13:00"
+            }
+          },
+          "as": {
+            "carrier": "AS",
+            "depart": "12:40",
+            "return": {
+              "depart": "08:10"
+            }
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-business-dates",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 61000
+          },
+          {
+            "slot": "as-business-dates",
+            "flight": "as",
+            "cabin": "ECONOMY",
+            "fare_cents": 65500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-business-dates"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COMBINED_TRIP_ADDED_COST"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_BOOKING",
+      "COMBINING_PERSONAL_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        354,
+        357
+      ],
+      "sha256": "e7980e845885edb0b6c29810627537c9fce68cd29770dec49ff55abb4cd1ef06",
+      "quote": "Travelers who are combining personal travel with business travel may only do so when the personal portion does not add any cost to the state. Travel arrangements must be made to accommodate the business duties of the Traveler and not their personal preference (See Section 7 regarding reimbursement for personal travel).",
+      "why": "personal travel combined only when it adds no cost"
+    },
+    {
+      "lines": [
+        1147,
+        1149
+      ],
+      "sha256": "3564103fd2dff2e30801988d1962b93fc701a9130b23c8d8a2f913fdcdadf6ee",
+      "quote": "When combining business and personal travel that includes air travel, the air travel costs cannot exceed t he cost fo r the business air travel cost and requires documentation and written approval by a supervisor prior to booking the travel.",
+      "why": "the air cost cannot exceed the business air cost; written approval before booking"
+    },
+    {
+      "lines": [
+        1152,
+        1153
+      ],
+      "sha256": "372f480c96c7948826692c1eed96142e9f0dc6fb48a35d9fd934ce40333e1a9b",
+      "quote": "Note: The Traveler is responsible for any additional costs incurred in booking personal travel combined with business travel.",
+      "why": "the traveller pays any added cost"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The round trip back on Monday costs 500 cents more than the business-dates round trip. Lines 354-357: personal travel may be combined only when it adds no cost to the state; lines 1147-1149: the air cost cannot exceed the business air cost, with the supervisor's written approval before booking (on file). Equal fares: book the Monday return; 500 cents more: book the Friday return, as the traveller asked."
+}

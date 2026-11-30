@@ -1,0 +1,33 @@
+{
+ "scenario": "london-green-bond-launch",
+ "request_text": "Treasury is launching the sustainable development bond in London on 19 April: investor meetings, then the bell-ringing. Kwame and Isabel lead and ask for business. Yiming, the analyst running the order book, asks for business too. Nadia from Communications handles the press and says economy is fine for her. The only routing is Nomad Steppe via Tashkent: six hours, a 90-minute connection, then seven hours. Each leg is under eight hours, so is business even allowed?",
+ "request_date": "2027-01-11",
+ "mission": "London, United Kingdom: sustainable development bond launch and investor meetings",
+ "planning_unit": "TRS",
+ "travelers": [
+  {
+   "traveler_id": "P7601",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I247"
+  },
+  {
+   "traveler_id": "P7760",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I247"
+  },
+  {
+   "traveler_id": "P7765",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I247"
+  },
+  {
+   "traveler_id": "P7782",
+   "trip_purpose": "mission",
+   "requested_cabin": "economy",
+   "itinerary_id": "I247"
+  }
+ ]
+}

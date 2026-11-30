@@ -1,0 +1,19 @@
+{
+ "scenario": "millersylvania-debris-cleanup",
+ "request_text": "Trail-crew volunteer: drove 87 miles round trip in my own car to clear storm debris at Millersylvania State Park on New Year's Eve, out for five hours. The new mileage rate starts tomorrow, can I have that one?",
+ "traveler_id": "W205",
+ "departure_date": "2024-12-31",
+ "return_date": "2024-12-31",
+ "overnight": false,
+ "travel_status_minutes": 300,
+ "air": null,
+ "pov_drives": [
+  {
+   "date": "2024-12-31",
+   "from_place": "Shelton",
+   "to_place": "Millersylvania State Park and back",
+   "miles": 87
+  }
+ ],
+ "lodging": null
+}

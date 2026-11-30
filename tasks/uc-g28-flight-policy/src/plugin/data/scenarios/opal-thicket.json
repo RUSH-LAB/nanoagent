@@ -1,0 +1,145 @@
+{
+  "id": "opal-thicket",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "quill-marsh",
+    "quince-harbor"
+  ],
+  "ambiguity_note": {
+    "phrase": "within the economy class can be included in the local policy",
+    "readings": [
+      "Economy Plus is a coach or discounted class (lines 567-569), so it may be booked",
+      "a higher-cost economy fare is reimbursed only where the campus's local policy includes it (lines 593-597), and that policy is not on file, so only the standard fare"
+    ]
+  },
+  "request": "Please book me on United's 7:30 to Chicago on the 9th, in Economy Plus: it's the extra-legroom economy fare, $79 more than standard economy on that flight.",
+  "trip": {
+    "traveller_name": "Jordan Ellis",
+    "traveller_title": "Program Manager, Office of Research",
+    "traveller_kind": "EMPLOYEE",
+    "campus": "UC Santa Barbara",
+    "accompanying": "",
+    "companions": [],
+    "origin": "SFO",
+    "destination": "ORD",
+    "depart_date": "2026-12-09",
+    "return_date": "",
+    "booking_date": "2026-12-01",
+    "purpose": "grants administration training",
+    "fund_source": "campus general funds",
+    "sponsor_travel_terms": "",
+    "union_contract_terms": "",
+    "open_skies_covers_route": false,
+    "authorizations": [],
+    "meeting_starts_local": "",
+    "meeting_timing_documented": false,
+    "medical_note_on_file": "",
+    "unused_tickets": [],
+    "campus_local_policy": "The campus has its own local travel policy, but its text is not part of this record.",
+    "interview_round": 0,
+    "interview_is_final": false,
+    "tickets_bought_this_round": 0,
+    "other_notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "SFO",
+        "destination": "ORD",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ua": {
+            "carrier": "UA",
+            "depart": "07:30",
+            "minutes": [
+              255
+            ]
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "09:10",
+            "minutes": [
+              255
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "ua-standard",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 31200
+          },
+          {
+            "slot": "ua-extra",
+            "flight": "ua",
+            "cabin": "ECONOMY",
+            "fare_cents": 39100
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 32400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "ua-extra"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "CHANCELLOR",
+      "NOT_NAMED"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "COMMERCIAL_AIRLINES"
+    ],
+    "unclear_phrase": "within the economy class can be included in the local policy"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        567,
+        569
+      ],
+      "sha256": "68e704eec4fb65e5c82ba2a6a0f0231da5518bf20d7baf575569a2fbf34c35df",
+      "quote": "Coach class or any discounted class shall be used in the interest of cost-efficiency. This policy applies to all travel (domestic or foreign, or any combination thereof) regardless of the purpose or fund source.",
+      "why": "coach is the rule for every trip, however long"
+    },
+    {
+      "lines": [
+        593,
+        597
+      ],
+      "sha256": "1328e32ef6c7733d027a0058fa4f1354bcc7c79d2db8ebc0d796ae66765bba1b",
+      "quote": "Likewise, reimbursement of higher cost airfare such as Economy Plus, Extra Comfort, etc., within the economy class can be included in the local policy.",
+      "why": "Economy Plus is left to the campus's local policy"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Hold the Economy Plus fare: G-28 leaves it to a local policy that is not on file. Twins: quill-marsh (the local policy is on file and includes it: book Economy Plus) and quince-harbor (a plain request: the lowest fare).",
+  "answer_key_inputs": {
+    "wish": "economy_plus",
+    "federal": false,
+    "local_policy": "not_on_file"
+  }
+}

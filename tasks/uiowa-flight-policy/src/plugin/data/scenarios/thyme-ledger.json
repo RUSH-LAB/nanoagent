@@ -1,0 +1,119 @@
+{
+  "id": "thyme-ledger",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "The data science conference is in Las Vegas, February 22-24. I'd like to fly O'Hare to Los Angeles on February 20th, spend a couple of days with my sister, and drive over to Vegas. Please book the Los Angeles flight.",
+  "trip": {
+    "traveller_name": "Sofia Mendes",
+    "traveller_title": "Assistant Professor of Statistics",
+    "origin": "ORD",
+    "destination": "LAX",
+    "travel_date": "2027-02-20",
+    "booking_date": "2027-01-06",
+    "purpose": "Data science conference in Las Vegas",
+    "business_destination": "LAS",
+    "business_dates": "2027-02-22 to 2027-02-24",
+    "personal_plans": "Two days with her sister in Los Angeles before driving to the Las Vegas conference",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "LAX",
+        "date": "2027-02-20",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "american": {
+            "carrier": "AA",
+            "depart": "08:05"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "10:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 23400
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "PERSONAL_LEG_SELF_PAID",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "AIRFARE_PAYMENT",
+      "PROCUREMENT_CARD"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        129,
+        133
+      ],
+      "sha256": "63dd95dce7c73ac8f955d2fdb64a744aee442ea78a1ecef3de53a48d49e786de",
+      "quote": "o Note: Airfare for employees that contain any personal legs of travel (i.e. a destination other than the primary business destination) may not be purchased on a departmental PCard. The employee must pay for airfare containing a personal leg of travel themselves and then can claim only the business portion of the flight as an out of pocket expense on their Travel Voucher. An airfare quote needs to be provided from one of the preferred vendors, using the business dates of travel to determine the amount to be reimbursed to UI for personal travel.",
+      "why": "airfare with a personal leg (a destination other than the primary business destination) is paid by the employee, who claims only the business portion"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        195,
+        196
+      ],
+      "quote": "Anytime the mileage claim exceeds $300 or the round trip travel time exceeds eight hours, an airfare quote from a preferred travel agency must be attached to the TEV.",
+      "why": "a rule for a driving claim; this traveller flies"
+    }
+  ],
+  "design_notes": "Lines 129-133: the ticket goes to Los Angeles, a destination other than the primary business destination (Las Vegas), for a family visit: airfare with a personal leg is paid by the employee, who claims only the business portion from a quote for the business dates. The University buys no ticket."
+}

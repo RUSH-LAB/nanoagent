@@ -1,0 +1,12 @@
+{
+  "labels": ["novel", "not_novel"],
+  "raters": ["R1", "R2", "R3"],
+  "gaps": [
+    {"gap_id": "G01", "pair": ["contrastive learning", "legal nlp"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel"}},
+    {"gap_id": "G02", "pair": ["graph neural network", "drug discovery"], "ratings": {"R1": "novel", "R2": "novel", "R3": "not_novel"}},
+    {"gap_id": "G03", "pair": ["bert", "sentiment analysis"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R3": "not_novel"}},
+    {"gap_id": "G04", "pair": ["diffusion model", "music generation"], "ratings": {"R1": "novel", "R2": "not_novel", "R3": "novel"}},
+    {"gap_id": "G05", "pair": ["transformer", "machine translation"], "ratings": {"R1": "not_novel", "R2": "not_novel", "R3": "novel"}},
+    {"gap_id": "G06", "pair": ["federated learning", "clinical notes"], "ratings": {"R1": "novel", "R2": "novel", "R3": "novel"}}
+  ]
+}

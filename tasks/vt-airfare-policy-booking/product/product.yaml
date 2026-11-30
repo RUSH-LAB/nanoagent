@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Book a Virginia Tech trip that follows the university's air-travel rules"
+summary: "An agent books one Virginia Tech trip under a toy handbook paraphrased from Procedure 20335e: cabin by single-flight hours, the seven airports within 300 miles, Fly America code-shares, the 90-day purchase window, and business-plus-personal reimbursement. A deterministic verifier checks the booking and gives partial credit per part. Ask it to run a scenario: austin-conference, tokyo-meeting, honolulu-presentation, munich-workshop, zurich-seminar, frankfurt-collaborator, doha-field-researcher, san-diego-educator, london-research-visit, paris-colloquium, seoul-lab-visit, lisbon-field-school or dublin-manuscript-study."
+highlights:
+  - "One correct booking per scenario, checked by a pure-Python oracle with no LLM judge"
+  - "Every trap is a real policy edge, faced in twin scenarios: 480 vs 481 minutes, a meeting 180 vs 181 minutes after landing, 90 vs 91 days"
+  - "Fully offline: a fixed, dated flight inventory with precomputed UTC times"
+steps:
+  - "Name a scenario, for example tokyo-meeting"
+  - "The agent reads the trip request and searches the seven allowed airports"
+  - "It submits the itinerary, cabin, reimbursable amount, documents and disallowed items"
+  - "The verifier explains the verdict with a reason code"

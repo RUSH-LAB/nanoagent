@@ -1,0 +1,36 @@
+{
+ "scenario": "frankfurt-consultation",
+ "request_text": "Logistics consultation in Frankfurt. The nonstop is over eight hours, so business class please. The business city-pair fare is right there in GSA's list.",
+ "traveler": {
+  "traveler_id": "E6042",
+  "name": "Thomas Reyes",
+  "agency": "Defense Logistics Agency (civilian)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "IAD",
+ "destination": "FRA",
+ "travel_date": "2027-01-12",
+ "requested_cabin": "business",
+ "segments": [
+  {
+   "flight": "UA 932",
+   "origin": "IAD",
+   "destination": "FRA",
+   "depart_local": "2027-01-12T17:40",
+   "arrive_local": "2027-01-13T07:50",
+   "depart_utc": "2027-01-12T22:40Z",
+   "arrive_utc": "2027-01-13T06:50Z",
+   "in_air_minutes": 490
+  }
+ ],
+ "scheduled_journey_minutes": 490,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "frankfurt",
+  "travel_status_start_local": "2027-01-12T15:00",
+  "travel_status_end_local": "2027-01-16T18:00",
+  "travel_status_minutes": 5940,
+  "calendar_days": 5
+ }
+}

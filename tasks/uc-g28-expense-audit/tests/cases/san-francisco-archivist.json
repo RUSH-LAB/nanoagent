@@ -1,0 +1,84 @@
+{
+ "scenario": "san-francisco-archivist",
+ "note": "L05 repeats L04's receipt R-VRS-0929A (L06 has its own receipt). The 7499 dinner needs no receipt; the 7500 dinner and the 2500 host gift do. The sister's dim sum is a companion expense.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L03",
+    "reason": "missing_receipt"
+   },
+   {
+    "line_id": "L05",
+    "reason": "duplicate_line"
+   },
+   {
+    "line_id": "L07",
+    "reason": "missing_receipt"
+   },
+   {
+    "line_id": "L08",
+    "reason": "personal_expense"
+   }
+  ],
+  "total_reimbursable_cents": 39529
+ },
+ "broken": [
+  {
+   "why": "keeps the double-entered coffee",
+   "edit": {
+    "drop_flag": [
+     "L05"
+    ],
+    "set_total": 40179
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "flags the second, real coffee instead of the repeat",
+   "edit": {
+    "drop_flag": [
+     "L05"
+    ],
+    "add_flag": [
+     [
+      "L06",
+      "duplicate_line"
+     ]
+    ]
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "reads $75 as below the receipt threshold",
+   "edit": {
+    "drop_flag": [
+     "L07"
+    ],
+    "set_total": 47029
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "flags the 74.99 dinner as missing a receipt too",
+   "edit": {
+    "add_flag": [
+     [
+      "L02",
+      "missing_receipt"
+     ]
+    ],
+    "set_total": 32030
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "lists the duplicate twice",
+   "edit": {
+    "duplicate_flag": [
+     "L05"
+    ]
+   },
+   "reason": "flag-lines-unique"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "nettle-brook",
+  "category": "multi_rule",
+  "overlays": [
+    "date_arithmetic"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Sorry for the short notice: the customer moved the drive test to Monday afternoon, the 15th, so I'd like to leave Dallas for Denver around 8 that morning. Karen already okayed the late request. Cheapest economy.",
+  "trip": {
+    "traveller_name": "Tyler Brandt",
+    "traveller_title": "Drive Test Engineer",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "DFW",
+    "destination": "DEN",
+    "travel_date": "2027-02-15",
+    "booking_date": "2027-02-10",
+    "purpose": "Drive test for a carrier's network launch",
+    "purpose_kind": "CUSTOMER_SITE_WORK",
+    "requested_cabin": "ECONOMY",
+    "requested_departure": "08:00",
+    "wants_nonstop": false,
+    "loyalty_airline": "",
+    "trip_estimate_cents": 44000,
+    "sign_offs": [
+      {
+        "role": "MANAGER",
+        "name": "Karen Ostrowski",
+        "subject": "TRIP"
+      },
+      {
+        "role": "MANAGER",
+        "name": "Karen Ostrowski",
+        "subject": "LATE_REQUEST"
+      }
+    ],
+    "travelling_with": [],
+    "group_size": 1,
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DFW",
+        "destination": "DEN",
+        "date": "2027-02-15",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "07:20"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "09:05"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "12:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 19400
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 17900
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 16900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "southwest-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LATE_REQUEST_APPROVED",
+      "LOWEST_FARE",
+      "OUTSIDE_REQUESTED_TIME_WINDOW"
+    ],
+    "approvers": [
+      "NONE",
+      "MANAGER"
+    ],
+    "clauses": [
+      "AIR_REQUIREMENTS",
+      "AIR_TRAVEL",
+      "LOWEST_LOGICAL_AIRFARE",
+      "ADVANCE_PLANNING"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        683,
+        683
+      ],
+      "sha256": "37c68fcabe67c48942d3e036777fd03f701a6b032b48ca1997e0e50bc2d60900",
+      "quote": "Requests for air travel reservations are required at least seven (7) days prior to the planned departure date. However, based on the nature of Goodman Networks' business, if these requirements cannot be met, an out of policy notification will be sent to the approving manager, who will either provide justification and approve the travel request or disapprove the request. The approving manager will make the exception to the out of policy notification and approve the travel request.",
+      "why": "requests at least seven days ahead, or the approving manager's exception"
+    },
+    {
+      "lines": [
+        635,
+        635
+      ],
+      "sha256": "67a4b7d3d5973458c94dfc26b8b91aa64f2282ea27d404d664a94ffb09a962a0",
+      "quote": "Within travel policy, the lowest logical airfare is always required.",
+      "why": "the default: the lowest logical airfare"
+    },
+    {
+      "lines": [
+        697,
+        705
+      ],
+      "sha256": "2054a5fbf57887c94b906c55efd2d02bcafd4ba724a9d6d635b3dbd2f172d500",
+      "quote": "Travelers are required to book the lowest logical airfare that is determined using the following search criteria: • Routing requires no more than one additional interim stop each way. • Time Window: Departure/arrival must be no more than 2 hours before and 2 hours after the requested time. One stop and single connection flights are treated the same as non-stops for itinerary purposes, fare calculations, and lowest fare identification.",
+      "why": "the lowest logical airfare: at most one interim stop, within two hours of the requested time"
+    },
+    {
+      "lines": [
+        355,
+        355
+      ],
+      "sha256": "755c9e58f807b6ebf080abb41f27e8ed96302ff951e33444d42a70da9a3c14d0",
+      "quote": "Employees must obtain authorization for all travel prior to booking any travel arrangements.",
+      "why": "every trip needs its sign-off before booking"
+    },
+    {
+      "lines": [
+        383,
+        407
+      ],
+      "sha256": "8ac229e4ac23855dec7410944afbb8008f8b1e128b1ac9ab50d3aaf630fa0ac0",
+      "quote": "TABLE 2: TRAVEL APPROVAL HIERARCHY Dollar Range Approver $1 - $500 Manager Approval $501-$750 Director Approval $751 - $1,100 Vice President and/or Division General Manager Approval $1,101 + Executive Vice President / President-COO Approval $1,200 + or first class tickets Chief Executive Officer Notification",
+      "why": "Table 2: the approval each dollar range of travel expenses needs"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Requested on February 10 for February 15: 5 days, under the seven of line 683. The approving manager made the exception and approved the request, which is on file, so the ticket is bought at the lowest logical airfare. The traveller asks to leave around 08:00: the 12:10 fare is cheaper but leaves 250 minutes later, outside the two-hour window (line 705); the 09:05 is the cheapest inside it. The drive test starts in the afternoon, so no arrival deadline separates the morning flights."
+}

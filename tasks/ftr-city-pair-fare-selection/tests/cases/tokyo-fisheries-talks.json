@@ -1,0 +1,45 @@
+{
+ "scenario": "tokyo-fisheries-talks",
+ "note": "Twin of tokyo-standards-session one minute later: 841 scheduled min including the ORD connection is more than 14 hours (no single flight is), so business: UA _CB $4739 on TYO-WAS. M&IE null (OCONUS).",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CB",
+  "fare_cents": 473900,
+  "max_authorizable_cabin": "business",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "reads the Pacific leg alone (661 min): premium-economy ceiling, no _CP, steps down to _CA",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 112700,
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "business fare under a premium-economy ceiling",
+   "change": {
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-within-ceiling"
+  },
+  {
+   "why": "right ceiling, but books the _CA instead of the business fare",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 112700
+   },
+   "reason": "fare-type-correct"
+  },
+  {
+   "why": "prices M&IE for an OCONUS location",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-in-range"
+  }
+ ]
+}

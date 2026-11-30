@@ -1,0 +1,46 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: mbpp-concept-tagger
+name: MBPP Concept Tagger
+version: 0.1.1
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  get_snippet:
+    description: Return the problem statement and MBPP reference solution for a test-split task id
+  tag_snippets:
+    description: Label snippets with the concept rules, decided on Python's AST (the tag-concepts reference)
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  tag-concepts:
+    description: Label MBPP solutions with the programming concepts they use, by fixed syntactic rules
+    runner: agent
+    tools: [get_snippet]
+    reference: tag_snippets
+    instructions: |-
+      For each task id, call get_snippet and read its code. Label it with every concept whose rule the code meets, and no other:
+      - loop: a for or while statement (comprehensions do not count).
+      - comprehension: a list, set or dict comprehension, or a generator expression.
+      - conditional: an if/elif statement or a conditional expression `a if c else b` (an if clause inside a comprehension does not count).
+      - recursion: a function that calls itself by its plain name inside its own def (self.name(...) does not count).
+      - dict_or_set: a dict or set literal ({}, {k: v}, {a, b}), a dict or set comprehension, or a call to dict, set, frozenset, Counter, defaultdict or OrderedDict (also as an attribute, e.g. collections.Counter).
+      - lambda: a lambda expression.
+      - regex: the code imports the re module (import re, import re as x, or from re import ...).
+      - class_def: a class statement.
+      - exception: a try or raise statement.
+      - import: any import or from ... import statement.
+      A snippet may meet none of the rules; then its concepts list is empty.
+      Submit one label per task id, in the order given, each concept at most once.
+      Work out every value yourself, then end by calling the submit tool with them. Never write the answer as a chat message instead: a run that ends without a submit call fails, whatever it wrote.

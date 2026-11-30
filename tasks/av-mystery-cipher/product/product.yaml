@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Can an AI agent crack a secret message nobody explains?"
+summary: "Each puzzle is an English message encoded with a classical cipher, from affine and random substitution to Vigenere and progressive shifts, but the agent is never told which one. With only 12 tool calls it has to study the letters, test its guesses, and recover the method and the exact original text. A fixed answer key checks every character."
+highlights:
+  - "The agent must discover the cipher on its own"
+  - "Every answer is checked character by character against a fixed answer key"
+  - "Partial credit shows how close a wrong answer came"
+steps:
+  - "Pick a puzzle, cipher-01 to cipher-08"
+  - "The agent reads the encoded message and tests its ideas with the tools"
+  - "It submits the method and the original message"
+  - "The verdict shows whether every part matches the answer key"

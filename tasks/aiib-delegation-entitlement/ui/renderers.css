@@ -1,0 +1,11 @@
+/* Approval slips for DelegationOutput (renderers.js), over the kit's styles; kit variables only, so they
+   follow the host's light and dark themes. */
+.slips { gap: 10px; }
+.slip { border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: var(--radius-sm); }
+.slip-head { gap: 10px; align-items: center; justify-content: space-between; }
+.slip-id { font-family: var(--mono); font-weight: 600; color: var(--text); }
+.slip-cabin { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--muted); }
+.slip-cabin.cabin-business { background: var(--accent-soft); color: var(--accent-strong); }
+.slip-grid { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 0; font-size: 0.9rem; }
+.slip-grid dt { color: var(--muted); }
+.slip-grid dd { margin: 0; color: var(--text); }

@@ -1,0 +1,201 @@
+{
+  "id": "sorrel-ledge",
+  "category": "distractor",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "LaGuardia to Atlanta on February 17th for the vendor summit. Delta is one of our negotiated airlines and I'm a SkyMiles member, so please put me on Delta. If Delta isn't possible, book what the policy allows. Economy.",
+  "trip": {
+    "traveller_name": "Kevin Marsh",
+    "traveller_title": "Senior Buyer",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Merchandising",
+    "is_officer": false,
+    "origin": "LGA",
+    "destination": "ATL",
+    "travel_date": "2027-02-17",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-12",
+    "purpose": "Vendor summit in Atlanta",
+    "purpose_kind": "CONFERENCE",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "Delta Air Lines",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Karen Holt",
+        "title": "Senior Manager, Merchandising Operations",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "LGA",
+        "destination": "ATL",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "american": {
+            "carrier": "AA",
+            "depart": "07:30"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "08:00"
+          },
+          "noon": {
+            "carrier": "DL",
+            "depart": "12:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 22400
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 26900
+          },
+          {
+            "slot": "noon-economy",
+            "flight": "noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 24800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "LOYALTY_PROGRAM_PREFERENCE"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "FREQUENT_FLYER",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        213,
+        214
+      ],
+      "sha256": "be02efe97c87cd48f261c59cae13bacdf98b07dd5779f3d7d57b0d263e3c1cc0",
+      "quote": "Employees must travel using the lowest airfares available to be in compliance with Dollar General's air travel agreement and volume commitments.",
+      "why": "the lowest airfares, restated"
+    },
+    {
+      "lines": [
+        264,
+        264
+      ],
+      "sha256": "49901fa87163030674798a34d1f80e6492e6cc57fa220627d41343894e620d87",
+      "quote": "3. Employees may not specify a preferred carrier;",
+      "why": "no preferred carrier may be specified"
+    },
+    {
+      "lines": [
+        281,
+        282
+      ],
+      "sha256": "f91fede945df62b5742e19067337090a3a23b50e9f42802c0664144906a92f8a",
+      "quote": "Travelers must accept the lowest fares and cannot select airlines based on their reward programs.",
+      "why": "a reward programme does not choose the airline"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        214,
+        216
+      ],
+      "quote": "Airlines with Dollar General's ne gotiated rates are indicated in Concur.",
+      "why": "negotiated airlines are shown in Concur; the lowest fare still decides"
+    },
+    {
+      "lines": [
+        366,
+        366
+      ],
+      "quote": "The use of Dollar General's preferred hotels is mandatory (when available).",
+      "why": "preferred hotels are mandatory; preferred airlines are not"
+    },
+    {
+      "lines": [
+        317,
+        319
+      ],
+      "quote": "reservations must be made with the preferred agencies",
+      "why": "preferred car agencies are mandatory; airlines are chosen by the lowest fare"
+    }
+  ],
+  "design_notes": "Negotiated airlines are only indicated in Concur (lines 214-216); employees must travel at the lowest airfares (lines 213-214), may not specify a preferred carrier (line 264) and cannot select airlines by reward programme (lines 281-282). The preferred-vendor mandates for hotels (line 366) and rental cars (lines 317-319) do not reach airlines. Book the lowest fare, American."
+}

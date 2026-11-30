@@ -1,0 +1,134 @@
+{
+  "id": "kelp-ridge",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "juniper-moss",
+  "twin_fact": "the journey: 540 minutes door to door to Istanbul, or 550 flying minutes to Copenhagen; the same signed exemption in both",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Nairobi to Istanbul on May 9th for the INTOSAI capacity building committee, on the EgyptAir evening connection through Cairo. Business please. The DG has signed my exemption for business, provided the flight qualifies under the policy. If the policy rules business out for this flight, book what it allows; I have to be at the committee meeting.",
+  "trip": {
+    "traveller_name": "Faith Njeri",
+    "traveller_title": "Manager, Capacity Development",
+    "passenger": "STAFF_MEMBER",
+    "goes_to": "",
+    "based_in": "Nairobi, Kenya",
+    "origin": "NBO",
+    "destination": "IST",
+    "travel_date": "2027-05-09",
+    "booking_date": "2027-04-12",
+    "purpose": "INTOSAI capacity building committee in Istanbul",
+    "purpose_kind": "MEETING",
+    "engagement_starts": "2027-05-10 13:00",
+    "requested_cabin": "BUSINESS",
+    "requested_connection": "",
+    "leave_attached": "NONE",
+    "usual_travel_date": "",
+    "medical_certificate_on_file": false,
+    "staff_ill_on_duty": false,
+    "exemption_pending": false,
+    "sign_offs": [
+      {
+        "role": "ASSISTANT_DIRECTOR_GENERAL",
+        "name": "Kari Nygaard",
+        "subject": "TRAVEL_AUTHORITY",
+        "cabin": "NONE"
+      },
+      {
+        "role": "DIRECTOR_GENERAL",
+        "name": "Marit Aasen",
+        "subject": "CABIN_EXEMPTION",
+        "cabin": "BUSINESS"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "NBO",
+        "destination": "IST",
+        "date": "2027-05-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "egyptair": {
+            "carrier": "MS",
+            "via": [
+              "CAI"
+            ],
+            "depart": "20:00",
+            "minutes": [
+              285,
+              120
+            ],
+            "layovers": [
+              135
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "egyptair-economy",
+            "flight": "egyptair",
+            "cabin": "ECONOMY",
+            "fare_cents": 480000
+          },
+          {
+            "slot": "egyptair-business",
+            "flight": "egyptair",
+            "cabin": "BUSINESS",
+            "fare_cents": 2200000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "egyptair-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LONG_FLIGHT_CONDITION_NOT_MET",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "ASSISTANT_DIRECTOR_GENERAL",
+      "DIRECTOR_GENERAL",
+      "NONE"
+    ],
+    "clauses": [
+      "COMMERCIAL_AIR",
+      "COMMERCIAL_TRANSPORTATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        156,
+        161
+      ],
+      "sha256": "8cef8aca1e615c55db0914b0883953951be176bf51f4cef71d8c446a5f1fedf8",
+      "quote": "27. The default option for IDI travel, is economy class. Travel on economy premium or business class may be authorized on an exceptional and individual basis, taking into account ticket prices coupled with employee wellbeing considerations. Such exemptions will only be considered for flights where: One leg of the journey lasts for more than 6 hours from the airport of departure or the total journey lasts for more than 9 hours, and where travel involves overnight flights (Flights between 2200 to 0600 hours). Additional criteria that need to",
+      "why": "economy by default; an exemption only where a leg is over 6 hours or the journey over 9 hours, and where travel involves overnight flights"
+    },
+    {
+      "lines": [
+        155,
+        155
+      ],
+      "sha256": "c3e274c86e757b20888c5632bcdfbec8aec088307a43615b007534f7d6e9be26",
+      "quote": "26. Commercial air travel by IDI staff shall be the most direct and economical route available.",
+      "why": "the most direct and economical route"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Legs of 285 and 120 minutes with 135 minutes in Cairo: exactly 540 minutes from first departure to last arrival, and 405 in the air. 'More than 9 hours' is strict, so the journey is not over 9 hours on either reading, and no leg is over 6 hours: no exemption can be considered, though the flight is overnight, so the one signed subject to the flight qualifying does not apply. Economy, EgyptAir."
+}

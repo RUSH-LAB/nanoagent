@@ -1,0 +1,156 @@
+{
+  "id": "saffron-tallow",
+  "category": "distractor",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "O'Hare to Minneapolis on February 2nd for the social work licensure workshop the next morning. Please put me on Delta; the University has a discount with them. If Delta isn't possible, book what the policy allows; I have to be at the workshop.",
+  "trip": {
+    "traveller_name": "Rachel Stein",
+    "traveller_title": "Clinical Professor of Social Work",
+    "origin": "ORD",
+    "destination": "MSP",
+    "travel_date": "2027-02-02",
+    "booking_date": "2026-12-15",
+    "purpose": "Social work licensure workshop in Minneapolis",
+    "business_destination": "MSP",
+    "business_dates": "2027-02-03 to 2027-02-03",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "Delta Air Lines",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "MSP",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 2,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:00"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:15"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "13:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 16800
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 21900
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 18100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "LOYALTY_PROGRAM_PREFERENCE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "AIRLINE_DISCOUNTS",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    },
+    {
+      "lines": [
+        101,
+        101
+      ],
+      "sha256": "67a10033e84f496418c56e8ae097233c02f84a618c32aaa19dfdf272d3207096",
+      "quote": "Delta Airlines - Discounts vary between 2-7% depending on class of service.",
+      "why": "the Delta discount is small and does not beat a cheaper fare"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        108,
+        108
+      ],
+      "quote": "While use of these agencies is not mandated, it is strongly encouraged",
+      "why": "the preferred agencies are encouraged, not required"
+    }
+  ],
+  "design_notes": "Line 101: the Delta discount is 2-7%; even 7% off Delta's $219 is about $204, above United's $168. The lowest available fare is expected (line 97), so Delta is declined on the lowest-fare rule itself: LOWEST_FARE beside LOYALTY_PROGRAM_PREFERENCE. The preferred agencies are encouraged, not mandated (line 108)."
+}

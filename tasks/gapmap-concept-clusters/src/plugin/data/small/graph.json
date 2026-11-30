@@ -1,0 +1,76 @@
+{
+  "concepts": [
+    "cnn",
+    "computer vision",
+    "convolution",
+    "gru",
+    "image classification",
+    "lstm",
+    "object detection",
+    "rnn",
+    "sequence modeling",
+    "speech recognition"
+  ],
+  "edges": [
+    {
+      "a": "cnn",
+      "b": "computer vision",
+      "score": 80
+    },
+    {
+      "a": "cnn",
+      "b": "convolution",
+      "score": 95
+    },
+    {
+      "a": "cnn",
+      "b": "image classification",
+      "score": 88
+    },
+    {
+      "a": "computer vision",
+      "b": "image classification",
+      "score": 75
+    },
+    {
+      "a": "computer vision",
+      "b": "object detection",
+      "score": 90
+    },
+    {
+      "a": "gru",
+      "b": "lstm",
+      "score": 100
+    },
+    {
+      "a": "gru",
+      "b": "rnn",
+      "score": 85
+    },
+    {
+      "a": "image classification",
+      "b": "object detection",
+      "score": 82
+    },
+    {
+      "a": "lstm",
+      "b": "rnn",
+      "score": 92
+    },
+    {
+      "a": "lstm",
+      "b": "sequence modeling",
+      "score": 78
+    },
+    {
+      "a": "rnn",
+      "b": "sequence modeling",
+      "score": 70
+    },
+    {
+      "a": "sequence modeling",
+      "b": "speech recognition",
+      "score": 65
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "scenario": "atlanta-site-visit",
+ "request_text": "Book me the flexible Y fare, the YCA one, in case the hearing runs long and I need to change. I don't want the restrictive capacity-controlled ticket. Two days on the Hill, home Thursday night.",
+ "traveler": {
+  "traveler_id": "E2210",
+  "name": "Marcus Bell",
+  "agency": "CDC, Office of Readiness and Response (Atlanta)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "ATL",
+ "destination": "DCA",
+ "travel_date": "2026-12-02",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "DL 1530",
+   "origin": "ATL",
+   "destination": "DCA",
+   "depart_local": "2026-12-02T06:00",
+   "arrive_local": "2026-12-02T07:52",
+   "depart_utc": "2026-12-02T11:00Z",
+   "arrive_utc": "2026-12-02T12:52Z",
+   "in_air_minutes": 112
+  }
+ ],
+ "scheduled_journey_minutes": 112,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "district-of-columbia",
+  "travel_status_start_local": "2026-12-02T04:30",
+  "travel_status_end_local": "2026-12-03T22:10",
+  "travel_status_minutes": 2500,
+  "calendar_days": 2
+ }
+}

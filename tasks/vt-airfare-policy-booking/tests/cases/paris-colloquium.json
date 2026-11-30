@@ -1,0 +1,55 @@
+{
+ "scenario": "paris-colloquium",
+ "note": "Premium economy requested; the UA 915 nonstop is 481 in-air minutes, one more than 480, so it qualifies (twin of munich-workshop's 480). AF 55 and its DL code-share are 475 minutes, so economy only, though AF's premium economy fare is cheaper. The RDU-ATL-CDG connection (505-minute leg) also qualifies but costs more; AF 689 from ATL alone is not a candidate.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I525",
+  "cabin": "premium_economy",
+  "reimbursable_amount_cents": 172400,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "treats 481 minutes as not qualifying and books the cheapest economy",
+   "change": {
+    "itinerary_id": "I884",
+    "cabin": "economy",
+    "reimbursable_amount_cents": 84700
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books premium economy on the 475-minute Air France flight because it is cheaper",
+   "change": {
+    "itinerary_id": "I677",
+    "reimbursable_amount_cents": 158000
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the dearer RDU-ATL-CDG connection, which also qualifies",
+   "change": {
+    "itinerary_id": "I662",
+    "reimbursable_amount_cents": 176800
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books Air France from ATL in premium economy",
+   "change": {
+    "itinerary_id": "I332",
+    "reimbursable_amount_cents": 142000
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books economy on the right flight",
+   "change": {
+    "cabin": "economy",
+    "reimbursable_amount_cents": 96500
+   },
+   "reason": "cabin-correct"
+  }
+ ]
+}

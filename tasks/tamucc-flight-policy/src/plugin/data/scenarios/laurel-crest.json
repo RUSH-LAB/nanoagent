@@ -1,0 +1,143 @@
+{
+  "id": "laurel-crest",
+  "category": "multi_rule",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Houston to Seattle on March 9th for the ocean sciences meeting, which opens the next morning. HR has my medical documentation for a business-class seat on file, so business please. It's on local funds.",
+  "trip": {
+    "traveller_name": "Dr. Peter Okafor",
+    "traveller_title": "Professor of Physical Oceanography",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "SEA",
+    "travel_date": "2027-03-09",
+    "booking_date": "2027-02-15",
+    "must_arrive_by": "2027-03-10 08:00",
+    "purpose": "Ocean sciences meeting in Seattle",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "BUSINESS",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": true,
+    "travel_request_submitted": "2027-02-08",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Physical Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "SEA",
+        "date": "2027-03-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "11:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 28900
+          },
+          {
+            "slot": "alaska-business",
+            "flight": "alaska",
+            "cabin": "BUSINESS",
+            "fare_cents": 118000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 30100
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 132000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "alaska-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "MEDICAL_NEED"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "HUMAN_RESOURCES",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "LOCAL_AND_GIFT"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        493,
+        494
+      ],
+      "sha256": "9cafd2eee231c667ad322540dc9b1c208029d7e6aad71415af3dfa9cd98ecc9c",
+      "quote": "Business/First Class airfare may also be purchased when there is a documented medical necessity. Such document should be on file with Human Resources (HR)",
+      "why": "business for a documented medical necessity on file with HR"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        489,
+        490
+      ],
+      "quote": "employees may be reimbursed for additional airline fees such as charges for aisle seating or extra legroom with the Department Head or Dean's approval",
+      "why": "a seat-fee rule, not a cabin rule"
+    }
+  ],
+  "design_notes": "Local funds: business may also be purchased for a documented medical necessity on file with HR (lines 493-494), with no Vice President approval needed (that is for a benefit or cost saving, lines 491-492), and no STMP contract (line 488): the cheapest business fare, Alaska."
+}

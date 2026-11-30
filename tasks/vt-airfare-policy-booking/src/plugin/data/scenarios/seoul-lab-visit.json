@@ -1,0 +1,16 @@
+{
+ "scenario": "seoul-lab-visit",
+ "request_text": "Visiting our partner lab in Seoul: leaving January 19, and the whole group meets at 18:00 on January 20 Seoul time, right off the plane. Business class please; Korean Air's nonstop has the better business fare and lands about the same time as United's.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T111",
+ "destination": "ICN",
+ "departure_date": "2027-01-19",
+ "meeting_start_local": "2027-01-20T18:00",
+ "meeting_start_utc": "2027-01-20T09:00Z",
+ "requested_cabin": "business",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

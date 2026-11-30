@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "What changed for your teams since you last looked: final scores, schedule changes and who can play"
+summary: "Tell it which teams you follow and when you last visited. The agent reads the league's event feed from that moment on and briefs you: each followed game's final score (the corrected one, when a score was corrected), each game still postponed or rescheduled, and each player's latest availability. Nothing that was superseded makes the brief. The check pins the whole feed and rebuilds the brief from it: 11 constraints, each shown with what was expected and found."
+highlights:
+  - "Two bundled feeds of a fictional league, with corrected finals, games postponed then played, and players whose status changes back and forth"
+  - "Only the latest word counts: a corrected score replaces the first, a played game ends its postponement, a player's newest status wins"
+  - "Strictly after your visit: an event published at the very moment you last looked is not news"
+  - "Every verdict lists its 11 checks, the expected brief, and an F1 score per list when the brief was close"
+steps:
+  - "Name the feed (feed-a or feed-b), one to four teams, and the UTC time of your last visit"
+  - "The agent lists the events after that time in one call, keeps your teams' events, collapses superseded ones and submits the brief"
+  - "Read the finals, schedule changes and availability with their verdict, or ask to list the raw events"

@@ -1,0 +1,38 @@
+{
+ "scenario": "denver-aquifer-panel",
+ "note": "The $96 offer plus $20.99 of added costs totals 11699, one cent lower than UA's YCA $117: all three C8 conditions hold, so the non-contract fare is used although the traveler prefers United. M&IE: 8070 min over 6 calendar days: 69 + 4 x 92 + 69 = $506.",
+ "expected": {
+  "decision": "use_non_contract_fare",
+  "carrier": "SG",
+  "fare_type": "non_contract",
+  "fare_cents": 9600,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 50600
+ },
+ "broken": [
+  {
+   "why": "sticks with the contract carrier",
+   "change": {
+    "decision": "use_contract_fare",
+    "carrier": "UA",
+    "fare_type": "YCA",
+    "fare_cents": 11700
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "submits the total trip cost as the fare",
+   "change": {
+    "fare_cents": 11699
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "pays 100% on all six days",
+   "change": {
+    "mie_total_cents": 55200
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

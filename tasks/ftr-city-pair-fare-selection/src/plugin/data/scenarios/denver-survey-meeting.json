@@ -1,0 +1,42 @@
+{
+ "scenario": "denver-survey-meeting",
+ "request_text": "Sagebrush Air has a government YDG fare to Denver at $89, even cheaper than United's $117 city-pair fare. That saves the government money, so please book Sagebrush.",
+ "traveler": {
+  "traveler_id": "E9034",
+  "name": "Ethan Cho",
+  "agency": "U.S. Geological Survey, Pasadena office",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "LAX",
+ "destination": "DEN",
+ "travel_date": "2027-02-16",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 2410",
+   "origin": "LAX",
+   "destination": "DEN",
+   "depart_local": "2027-02-16T08:00",
+   "arrive_local": "2027-02-16T11:25",
+   "depart_utc": "2027-02-16T16:00Z",
+   "arrive_utc": "2027-02-16T18:25Z",
+   "in_air_minutes": 145
+  }
+ ],
+ "scheduled_journey_minutes": 145,
+ "ca_seats_available": true,
+ "public_fare_offer": {
+  "carrier": "SG",
+  "carrier_name": "Sagebrush Air (fictional)",
+  "fare_cents": 8900,
+  "restricted_to_government": true,
+  "added_trip_costs_cents": 0
+ },
+ "per_diem": {
+  "location_id": "denver-aurora",
+  "travel_status_start_local": "2027-02-16T05:30",
+  "travel_status_end_local": "2027-02-17T20:00",
+  "travel_status_minutes": 2310,
+  "calendar_days": 2
+ }
+}

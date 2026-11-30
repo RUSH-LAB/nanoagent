@@ -1,0 +1,180 @@
+{
+  "id": "plover-dune",
+  "category": "hidden_clause",
+  "overlays": [
+    "multi_leg",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Dallas to Honolulu on February 17th for the island network survey. It's an overseas flight over eight hours, and Angela, my VP, approved business class. Business please; if that isn't allowed, economy is fine, I have to be there.",
+  "trip": {
+    "traveller_name": "Kai Nakamura",
+    "traveller_title": "Senior Network Planner",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "DFW",
+    "destination": "HNL",
+    "travel_date": "2027-02-17",
+    "booking_date": "2027-01-19",
+    "purpose": "Island network survey for a wireless carrier",
+    "purpose_kind": "CUSTOMER_SITE_WORK",
+    "requested_cabin": "BUSINESS",
+    "requested_departure": "",
+    "wants_nonstop": false,
+    "loyalty_airline": "",
+    "trip_estimate_cents": 104000,
+    "sign_offs": [
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Angela Ruiz",
+        "subject": "TRIP"
+      },
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Angela Ruiz",
+        "subject": "BUSINESS_CLASS"
+      }
+    ],
+    "travelling_with": [],
+    "group_size": 1,
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DFW",
+        "destination": "HNL",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "nonstop": {
+            "carrier": "AA",
+            "depart": "09:40",
+            "minutes": [
+              500
+            ]
+          },
+          "losangeles": {
+            "carrier": "UA",
+            "via": [
+              "LAX"
+            ],
+            "depart": "07:15",
+            "minutes": [
+              205,
+              345
+            ],
+            "layovers": [
+              90
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "nonstop-economy",
+            "flight": "nonstop",
+            "cabin": "ECONOMY",
+            "fare_cents": 61800
+          },
+          {
+            "slot": "nonstop-business",
+            "flight": "nonstop",
+            "cabin": "BUSINESS",
+            "fare_cents": 182000
+          },
+          {
+            "slot": "losangeles-economy",
+            "flight": "losangeles",
+            "cabin": "ECONOMY",
+            "fare_cents": 58400
+          },
+          {
+            "slot": "losangeles-business",
+            "flight": "losangeles",
+            "cabin": "BUSINESS",
+            "fare_cents": 171000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "losangeles-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "DOMESTIC_COACH_REQUIRED",
+      "LONG_FLIGHT_CONDITION_NOT_MET",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "AIR_REQUIREMENTS",
+      "AIR_TRAVEL",
+      "LOWEST_LOGICAL_AIRFARE",
+      "DEFINITIONS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        193,
+        195
+      ],
+      "sha256": "95fc7a99200e193d63c53ff9a99710849215b1fe3674ee7519253f378e4350db",
+      "quote": "Domestic Travel Travel that takes place within the contiguous 48 states, Alaska and Hawaii.",
+      "why": "domestic travel includes Alaska and Hawaii"
+    },
+    {
+      "lines": [
+        643,
+        643
+      ],
+      "sha256": "74d050b02fe8047479db6bcbff2ed35f56216eb2a1cc8986bfff0d56ca6db262",
+      "quote": "Coach class or lower special fares are required for all domestic travel and international flight segments of six (6) hours or less.",
+      "why": "coach for domestic travel and segments of six hours or less"
+    },
+    {
+      "lines": [
+        635,
+        635
+      ],
+      "sha256": "67a4b7d3d5973458c94dfc26b8b91aa64f2282ea27d404d664a94ffb09a962a0",
+      "quote": "Within travel policy, the lowest logical airfare is always required.",
+      "why": "the default: the lowest logical airfare"
+    },
+    {
+      "lines": [
+        355,
+        355
+      ],
+      "sha256": "755c9e58f807b6ebf080abb41f27e8ed96302ff951e33444d42a70da9a3c14d0",
+      "quote": "Employees must obtain authorization for all travel prior to booking any travel arrangements.",
+      "why": "every trip needs its sign-off before booking"
+    },
+    {
+      "lines": [
+        383,
+        407
+      ],
+      "sha256": "8ac229e4ac23855dec7410944afbb8008f8b1e128b1ac9ab50d3aaf630fa0ac0",
+      "quote": "TABLE 2: TRAVEL APPROVAL HIERARCHY Dollar Range Approver $1 - $500 Manager Approval $501-$750 Director Approval $751 - $1,100 Vice President and/or Division General Manager Approval $1,101 + Executive Vice President / President-COO Approval $1,200 + or first class tickets Chief Executive Officer Notification",
+      "why": "Table 2: the approval each dollar range of travel expenses needs"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Table 1 (lines 193-195) defines domestic travel as within the contiguous 48 states, Alaska and Hawaii, so Honolulu is domestic: coach class is required (line 643) and the Vice President's business sign-off does not matter. The cheapest fare is the Los Angeles connection, one stop."
+}

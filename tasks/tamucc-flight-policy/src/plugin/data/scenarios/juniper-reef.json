@@ -1,0 +1,159 @@
+{
+  "id": "juniper-reef",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option",
+    "date_arithmetic"
+  ],
+  "twin_of": "kestrel-pond",
+  "twin_fact": "funding FEDERAL_SPONSORED_RESEARCH or LOCAL_FUNDS",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me Houston to Mexico City on February 22nd for the Gulf fisheries congress; my talk is the next morning. Economy, cheapest that the rules allow.",
+  "trip": {
+    "traveller_name": "Dr. Isabel Fuentes",
+    "traveller_title": "Associate Professor of Fisheries Science",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "MEX",
+    "travel_date": "2027-02-22",
+    "booking_date": "2027-01-18",
+    "must_arrive_by": "2027-02-23 08:00",
+    "purpose": "Present research at the Gulf fisheries congress in Mexico City",
+    "purpose_kind": "RESEARCH",
+    "students_recruited_from": "",
+    "funding": "FEDERAL_SPONSORED_RESEARCH",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-08",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Life Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "MEX",
+        "date": "2027-02-22",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aeromexico-am": {
+            "carrier": "AM",
+            "depart": "08:30"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "09:45"
+          },
+          "american": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "07:00",
+            "layovers": [
+              70
+            ]
+          },
+          "aeromexico-pm": {
+            "carrier": "AM",
+            "depart": "13:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aeromexico-am-economy",
+            "flight": "aeromexico-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 29800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 41200
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 45500
+          },
+          {
+            "slot": "aeromexico-pm-economy",
+            "flight": "aeromexico-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 33500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "FLY_AMERICA_US_CARRIER_REQUIRED",
+      "NATIONAL_CARRIER_REQUIRED"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "FLY_AMERICA_ACT",
+      "FOREIGN_TRAVEL",
+      "SPONSORED_RESEARCH"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        733,
+        734
+      ],
+      "sha256": "535de8d819f8e1fe5a44b24fb65711ffd211063efdd1116cf7a79d174808a1af",
+      "quote": "The Fly America Act (41 CFR 301-10.131 through 301-10.143) requires that all federally funded travel be on a US flag carrier or US flag carrier service provided under a code-share agreement*.",
+      "why": "federally funded travel on a US flag carrier"
+    },
+    {
+      "lines": [
+        762,
+        764
+      ],
+      "sha256": "718efc81288b8723f34ba29f91f0ab590ab67b4e988057bd5cf9f10a221d184f",
+      "quote": "Please note that lower cost and personal convenience are not acceptable criteria for justifying the non-availability of a U.S.-flag air carrier.",
+      "why": "a lower fare is no exception"
+    },
+    {
+      "lines": [
+        645,
+        648
+      ],
+      "sha256": "36e8c43cfcfa21d10b456660b5dff490e08930ed8421a76b1b9b09aa6ab7d247",
+      "quote": "All foreign travel by University employees and students on official university business should be approved in advance. The authorization for travel and completed Foreign Travel Checklist (Attachment R) should be submitted and processed through Concur's Travel Request module. It is recommended that the request be submitted for approval 30 days prior to the travel start date. Concur's Travel Request",
+      "why": "foreign travel approved in advance; 30 days ahead recommended"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Federally funded travel must be on a US flag carrier (lines 733-734); the cheaper Aeromexico fares are not an exception (lower cost is no criterion, lines 762-764): the cheapest US carrier fare, United at $412. The request went in 45 days ahead (lines 645-648)."
+}

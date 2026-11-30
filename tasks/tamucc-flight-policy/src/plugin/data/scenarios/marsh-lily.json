@@ -1,0 +1,164 @@
+{
+  "id": "marsh-lily",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_leg",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm booking this one through the conference's own travel agency rather than Concur. Austin to Seattle on April 6th for the sampling cruise; the start may slip with the weather, so I need a refundable fare. My department head has already approved a refundable ticket. Local funds.",
+  "trip": {
+    "traveller_name": "Dr. Nadia Petrov",
+    "traveller_title": "Research Associate, Marine Chemistry",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "AUS",
+    "destination": "SEA",
+    "travel_date": "2027-04-06",
+    "booking_date": "2027-03-08",
+    "must_arrive_by": "2027-04-07 08:00",
+    "purpose": "Join the partner lab's sampling cruise out of Seattle",
+    "purpose_kind": "RESEARCH",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "OTHER_TRAVEL_AGENT",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": true,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-03-01",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Physical Sciences",
+        "subject": "TRAVEL_REQUEST"
+      },
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Physical Sciences",
+        "subject": "REFUNDABLE_FARE"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "AUS",
+        "destination": "SEA",
+        "date": "2027-04-06",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "saltlake": {
+            "carrier": "DL",
+            "via": [
+              "SLC"
+            ],
+            "depart": "07:15",
+            "layovers": [
+              70
+            ]
+          },
+          "denver": {
+            "carrier": "UA",
+            "via": [
+              "DEN"
+            ],
+            "depart": "08:00",
+            "layovers": [
+              75
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "saltlake-economy",
+            "flight": "saltlake",
+            "cabin": "ECONOMY",
+            "fare_cents": 26800
+          },
+          {
+            "slot": "saltlake-flex",
+            "flight": "saltlake",
+            "cabin": "ECONOMY",
+            "fare_cents": 46200,
+            "refundable": true
+          },
+          {
+            "slot": "denver-economy",
+            "flight": "denver",
+            "cabin": "ECONOMY",
+            "fare_cents": 27900
+          },
+          {
+            "slot": "denver-flex",
+            "flight": "denver",
+            "cabin": "ECONOMY",
+            "fare_cents": 49800,
+            "refundable": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "saltlake-flex"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "PRIOR_APPROVAL_ON_FILE",
+      "REFUNDABLE_FARE_APPROVED"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "LOCAL_AND_GIFT",
+      "TRAVEL_AGENT"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        498,
+        500
+      ],
+      "sha256": "ee94b03237fec9455d52a866b968d0f570787e1e533b95a4172143ec50e4d684",
+      "quote": "The CTP contract allows some level of refundability and/or transfer of airfare. Travelers who book outside of CTP and want refundable airfare, should obtain prior approval from department head or their designee.",
+      "why": "outside CTP, a refundable fare needs the department head's prior approval"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        370,
+        373
+      ],
+      "quote": "Corporate Travel Planners (CTP) is TAMU-CC's contracted and preferred travel agent.",
+      "why": "the preferred agent; booking elsewhere is allowed"
+    }
+  ],
+  "design_notes": "Booked outside CTP with a refundable fare: the department head's prior approval is needed and on file (lines 498-500); local funds need no STMP contract (line 488): the cheapest refundable fare, Delta via Salt Lake City. Both itineraries connect with similar times."
+}

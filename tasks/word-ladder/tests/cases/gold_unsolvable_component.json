@@ -1,0 +1,40 @@
+{
+ "note": "The start word sits in a small component: its side runs out first.",
+ "task": "solve-ladder",
+ "arguments": {
+  "start": "snye",
+  "end": "souk"
+ },
+ "steps": [
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "snye",
+     "souk"
+    ]
+   }
+  },
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "stye"
+    ]
+   }
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "solvable": false,
+    "ladder": []
+   }
+  }
+ ],
+ "answer": "Submitted.",
+ "expect": {
+  "valid": true,
+  "score_min": 1.0,
+  "message_contains": "correctly reports that no ladder"
+ }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "cobalt-ferry",
+  "category": "distractor",
+  "overlays": [
+    "date_arithmetic",
+    "month_end"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "The court just set my testimony in Washington for December 3. Please book me down there on the 3rd; I've already sent my supervisor the note about the short notice.",
+  "trip": {
+    "traveller_name": "Brian Toler",
+    "traveller_title": "Legislative Liaison",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "DCA",
+    "travel_date": "2026-12-03",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-24",
+    "late_booking_explanation": "The federal court set the testimony date on November 23; no earlier booking was possible.",
+    "purpose": "Testimony before a federal court in Washington",
+    "must_arrive_by": "",
+    "purpose_kind": "HEARING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-23"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "DCA",
+        "date": "2026-12-03",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "07:15"
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "09:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 24000
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LATE_BOOKING_EXPLAINED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "ADVANCE_BOOKING",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        433,
+        434
+      ],
+      "sha256": "11ef32d0b3f5dcd4eb4800a1d0b766e8006c25026b9e5d13dbf3c1349eeae388",
+      "quote": "Flights booked with less than 14 days advanced purchase are more expensive and require that a written explanation for the booking delay be provided to the approver.",
+      "why": "a late booking needs a written explanation to the approver"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        429,
+        430
+      ],
+      "quote": "all flights should be booked at least 14 days, but no more than 30 days in advance, when practical.",
+      "why": "a soft booking window, not a bar on a late booking"
+    },
+    {
+      "lines": [
+        1087,
+        1089
+      ],
+      "quote": "except when meal per diem travel allowances are claimed or where airline tickets are purchased through the TTE system",
+      "why": "receipts, not booking"
+    }
+  ],
+  "design_notes": "Booked 9 days ahead (November 24 to December 3). Lines 429-430 ask for at least 14 days 'when practical' (soft); lines 433-434 ask for a written explanation to the approver, which is on file: no sign-off to wait for. The lowest fare."
+}

@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Price a federal trip the way the FTR and GSA's City Pair Program say, from real FY2027 contract fares"
+summary: "An agent prices one federal trip under a toy handbook paraphrased from the Federal Travel Regulation (41 CFR 301-10, 301-11): who may use contract fares, _CA before YCA, the public-fare exception, premium economy over 8 and business over 14 scheduled hours, and 75% first-and-last-day M&IE. Fares come from a dated snapshot of real GSA FY2027 City Pair awards. A deterministic verifier checks the answer. The verifier scores partial credit for the fare, the cabin ceiling and the M&IE. Ask it to run a scenario: chicago-review, atlanta-site-visit, atlanta-hill-briefing, boston-modernization-lead, boston-records-conference, boston-climate-meeting, london-briefing, london-standards-meeting, frankfurt-consultation, tokyo-negotiation, tokyo-fisheries-talks, tokyo-standards-session, catania-port-visit, honolulu-reef-survey, boulder-instrument-review, boulder-calibration-check, boulder-sensor-audit, denver-water-workshop, denver-survey-meeting, denver-basin-briefing, denver-forecast-exchange or denver-aquifer-panel."
+highlights:
+  - "Real GSA FY2027 City Pair rows, columns kept verbatim, pinned by sha256"
+  - "One correct answer per scenario, checked by a pure-Python oracle with no LLM judge"
+  - "Every trap is a real rule edge: 8 hours against 8 hours and a minute, stopovers that count, an expired award, the DC Courts carve-out, a public fare that only equals the contract fare"
+steps:
+  - "Name a scenario, for example tokyo-negotiation"
+  - "The agent reads the trip request and looks the route up in the City Pair snapshot"
+  - "It submits the decision, carrier, fare type, fare, cabin ceiling and M&IE total"
+  - "The verifier explains the verdict with a reason code and the numbers behind it"

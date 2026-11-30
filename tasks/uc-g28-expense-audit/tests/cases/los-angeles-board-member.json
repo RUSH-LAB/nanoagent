@@ -1,0 +1,52 @@
+{
+ "scenario": "los-angeles-board-member",
+ "note": "1439 minutes with a receipted hotel night: one 9200 cap for the whole trip, 2350 + 5400 + 2050 = 9800, so breakfast pays 1450.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L05",
+    "reason": "mie_over_cap"
+   }
+  ],
+  "total_reimbursable_cents": 64615
+ },
+ "broken": [
+  {
+   "why": "gives each calendar day its own 9200 cap",
+   "edit": {
+    "drop_flag": [
+     "L05"
+    ],
+    "set_total": 65215
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "ignores the overnight stay and pays no M&IE",
+   "edit": {
+    "add_flag": [
+     [
+      "L03",
+      "mie_short_trip_no_overnight"
+     ],
+     [
+      "L04",
+      "mie_short_trip_no_overnight"
+     ]
+    ],
+    "set_reason": {
+     "L05": "mie_short_trip_no_overnight"
+    },
+    "set_total": 55415
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right flag, total a cent short",
+   "edit": {
+    "set_total": 64614
+   },
+   "reason": "total-correct"
+  }
+ ]
+}

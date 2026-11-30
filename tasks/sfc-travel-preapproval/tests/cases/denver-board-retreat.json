@@ -1,0 +1,54 @@
+{
+ "scenario": "denver-board-retreat",
+ "task": "sfc-audit",
+ "note": "Domestic fare 75001: one cent over the $750 cap. Band 13001 (75001 - 62000) is fine.",
+ "expected": {
+  "in_policy": false,
+  "required_preauthorizations": [
+   "COST_OVER_DOMESTIC_750"
+  ],
+  "itinerary_id": null,
+  "fare_cents": 75001,
+  "lowest_logical_fare_cents": 62000,
+  "advance_days": 37,
+  "reimbursable_checked_bags": "one"
+ },
+ "broken": [
+  {
+   "why": "waves the one-cent overage through",
+   "change": {
+    "in_policy": true,
+    "required_preauthorizations": []
+   },
+   "reason": "in-policy-correct"
+  },
+  {
+   "why": "applies the international cap code",
+   "change": {
+    "in_policy": false,
+    "required_preauthorizations": [
+     "COST_OVER_INTL_1500"
+    ]
+   },
+   "reason": "preauths-correct"
+  },
+  {
+   "why": "lists the code twice",
+   "change": {
+    "in_policy": false,
+    "required_preauthorizations": [
+     "COST_OVER_DOMESTIC_750",
+     "COST_OVER_DOMESTIC_750"
+    ]
+   },
+   "reason": "preauths-unique"
+  },
+  {
+   "why": "rounds the fare to $750.00",
+   "change": {
+    "fare_cents": 75000
+   },
+   "reason": "fare-correct"
+  }
+ ]
+}

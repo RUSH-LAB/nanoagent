@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Tell which forum question a new one duplicates, or that none does"
+summary: "Duplicate Question Triage shows a model six new questions from the Cross Validated statistics forum, each with five existing questions on the same topic, and asks which one each new question duplicates, or none. Its answers are graded against the forum's own duplicate links, which the model never sees."
+highlights:
+  - "Real questions and the community's own duplicate decisions, bundled and pinned by hash"
+  - "Look-alike candidates found by MinHash and LSH, so shared words do not give the answer away"
+  - "Scored so that answering none, one slot or at random earns nothing"
+steps:
+  - "Ask for a batch, from 0 to 149"
+  - "The model reads its six new questions and picks each one's duplicate, or none"
+  - "The verifier compares the picks with the forum's duplicate links and shows what was wrong"

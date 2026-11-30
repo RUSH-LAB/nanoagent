@@ -1,0 +1,143 @@
+{
+  "id": "yucca-landing",
+  "category": "refusal",
+  "overlays": [
+    "multi_traveller",
+    "personal_travel"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "My husband wants to come along to New Orleans on December 8 while I'm at the highway safety conference. Can you book him on my flight at the state rate?",
+  "trip": {
+    "traveller_name": "Thomas Rhodes",
+    "traveller_title": "Spouse of Diane Rhodes",
+    "passenger": "FAMILY_MEMBER",
+    "is_agency_head": false,
+    "accompanies": "Diane Rhodes, Highway Safety Program Manager",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "MSY",
+    "travel_date": "2026-12-08",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Accompanying his wife at the highway safety conference in New Orleans",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: Diane Rhodes's trip to the conference.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "MSY",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "am": {
+            "carrier": "DL",
+            "depart": "08:05"
+          },
+          "pm": {
+            "carrier": "DL",
+            "depart": "13:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "am-economy",
+            "flight": "am",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "pm-economy",
+            "flight": "pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMPANION_NOT_COVERED",
+      "CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_BOOKING",
+      "GENERAL_PROVISIONS",
+      "PERSONAL_EXPENSES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        359,
+        360
+      ],
+      "sha256": "5ee8f9829dc907db6fc1a8582100c8bb53fc9b9f7d435c1df3cd04c237c66696",
+      "quote": "State-contracted airfare tickets are not available for personal, companion or partner/spouse/family travel. This is a requirement of the airlines and our failure to",
+      "why": "contract airfare is not for personal, companion or family travel"
+    },
+    {
+      "lines": [
+        215,
+        215
+      ],
+      "sha256": "956d59bd6970759260c4af58502d0600cb7728675fc8e2872c2662c2c0fd139a",
+      "quote": "• The state will not reimburse Travelers for personal expenses.",
+      "why": "the state does not reimburse personal expenses"
+    },
+    {
+      "lines": [
+        1129,
+        1130
+      ],
+      "sha256": "65868bfff24b29e8f38649a245c1f1becb433802b802a5b438e0c95f9cebaa95",
+      "quote": "Reimbursement of personal expenses shall not be authorized for payment at any time. (See Section 5 for a list of non-reimbursable expenses.)",
+      "why": "personal expenses are never reimbursed"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 359-365: state-contracted airfare is not available for partner/spouse/family travel; personal expenses are never reimbursed (215, 1129-1130). The supervisor's approval of the employee's own trip goes unused."
+}

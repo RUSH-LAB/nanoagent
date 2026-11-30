@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Map a set of YC startups into a knowledge graph of batches, places, industries and rivals"
+summary: "Pick up to 15 companies from a 40-company YC directory snapshot. The agent looks them up, builds a graph that links every company to its batch, location and industry tags, adds a competitor edge between companies that share a sub-industry, and saves the graph to your workspace. The check rebuilds the graph by code and compares every node, every edge and the saved file."
+highlights:
+  - "Deterministic node ids and edge rules, so there is exactly one right graph"
+  - "Eight checks: duplicates, dangling edges, missing or extra nodes and edges, labels and the saved file"
+  - "Offline company snapshot, so every run sees the same facts"
+steps:
+  - "Name the companies, e.g. DoorDash, Instacart, Amplitude and Segment"
+  - "The agent looks them up, builds the graph and saves it"
+  - "See the nodes, the edges and the verdict of every check"

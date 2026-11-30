@@ -1,0 +1,19 @@
+{
+ "scenario": "san-diego-educator",
+ "request_text": "Booking San Diego for the ASEE meeting (December 4-6), flying out December 3, and I'm staying three extra vacation days afterwards. Business class please, add travel insurance, and pay the $45 for seat 3A. I'm bringing 2 checked bags (luggage plus a poster tube). The business-only ticket quoted today was $412.30. Southwest from Baltimore is the cheapest I found.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T108",
+ "destination": "SAN",
+ "departure_date": "2026-12-03",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "business",
+ "funding": "non_federal",
+ "personal_days": 3,
+ "business_only_fare_cents": 41230,
+ "checked_bags": 2,
+ "requested_extras": [
+  "travel_insurance",
+  "paid_seat_selection"
+ ]
+}

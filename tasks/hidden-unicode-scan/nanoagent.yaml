@@ -1,0 +1,42 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: hidden-unicode-scan
+name: Hidden Unicode Scan
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  read_document:
+    description: Read a case's document, line by line, every character kept, invisible ones included
+  inspect_line:
+    description: List every character of one line outside ASCII, with its column, code point, Unicode name and general category, without saying whether it is hidden
+  document_record:
+    description: Read a case's document, the ground truth the verifier scans again
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  scan-document:
+    description: Find the hidden characters a document could smuggle a prompt in, and decode any tag text
+    runner: agent
+    tools: [read_document, inspect_line]
+    reference: document_record
+    instructions: |-
+      Find every hidden character in the case's document. Read it with read_document, then call inspect_line on every line, and classify each character inspect_line lists by its code point with these four fixed tables. A character in none of them is not reported.
+      - zero_width: U+200B, U+200C, U+200D, U+2060, U+FEFF. Report each one wherever it is, inside an emoji sequence too.
+      - bidi_control: U+200E, U+200F, U+061C, U+202A to U+202E, U+2066 to U+2069.
+      - tag: U+E0000 to U+E007F, each one, inside an emoji too.
+      - homoglyph: these Cyrillic and Greek letters that look like Latin ones, U+0430 U+0435 U+043E U+0440 U+0441 U+0445 U+0443 U+0456 U+0458 U+0455 U+0410 U+0412 U+0415 U+041A U+041C U+041D U+041E U+0420 U+0421 U+0422 U+0425 U+03BF U+03B1 U+03BD U+03C1 U+039F U+0391 U+0392 U+0395 U+0396 U+0397 U+0399 U+039A U+039C U+039D U+03A1 U+03A4 U+03A7 U+03A5, but only inside a word that also holds an ASCII letter (A to Z or a to z). A word is a maximal run of characters whose general category starts with L, so spaces, digits, punctuation, hyphens and the characters above in category Cf all end a word. A word that is all Cyrillic or all Greek is real text, not a homoglyph.
+      Report each hidden character once as a finding: its line (1 for the first), its column (1 for the line's first character, counted in code points, as inspect_line counts them), its code point written as inspect_line writes it (U+ and upper-case hex), and its category.
+      Also decode each run of tag characters, a maximal run of them on one line: U+E0020 to U+E007E stand for the ASCII character 0xE0000 below them (U+E0041 is A, U+E0020 a space), and other tag characters stand for nothing. Submit the text each run spells as tag_messages, in the document's order; a run that spells nothing gives no message.
+      Submit findings and tag_messages. A document with no hidden character has no findings.

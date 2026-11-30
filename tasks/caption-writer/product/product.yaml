@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Caption What Makes a Picture Different"
+summary: "Caption Writer shows two small pictures, each 6 by 6 pixels drawn as color letters. The agent writes a short caption, such as 'red in top-left' or 'no blue in row 6', that is true of the first picture and false of the second. The verifier reads the caption and checks every fact against both pictures, so any caption that tells them apart passes."
+highlights:
+  - "The agent writes the caption itself, it does not pick one from a list"
+  - "Bring your own pictures: the input is the two pictures, checked before the agent starts"
+  - "Many right answers: any color in any region that one picture has and the other lacks"
+steps:
+  - "Paste two 6 by 6 pictures, one color letter per pixel (K W R G B Y O P)"
+  - "The agent compares them, checks a caption, and submits one that tells them apart"
+  - "The verifier reads the caption against both pictures and shows its verdict"

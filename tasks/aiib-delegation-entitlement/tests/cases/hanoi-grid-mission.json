@@ -1,0 +1,157 @@
+{
+ "scenario": "hanoi-grid-mission",
+ "note": "239-minute nonstop vs 150+90 = 240 via Nanning; Chloe's supervisor Omar is below Manager; Leo is from Strategy.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7623",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7509",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7744",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7623",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7871",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 87600,
+    "pre_trip_approver_id": "P7623",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7755",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7512",
+    "budget_holder_approver_id": "P7588"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "reads the 239-minute nonstop as 'basically four hours'",
+   "edit": {
+    "set": {
+     "P7623": {
+      "entitled_cabin": "business"
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "counts only the longest leg of Omar's Nanning routing",
+   "edit": {
+    "set": {
+     "P7744": {
+      "entitled_cabin": "economy",
+      "upgrade_levels": 1,
+      "requested_cabin_allowed": false,
+      "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+      "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+      "cost_differential_cents": 82500
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "names Chloe's direct supervisor, who is below Manager grade",
+   "edit": {
+    "set": {
+     "P7871": {
+      "pre_trip_approver_id": "P7744"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "forgets the Infrastructure Budget Holder for Leo",
+   "edit": {
+    "set": {
+     "P7755": {
+      "budget_holder_approver_id": null
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  },
+  {
+   "why": "leaves Leo out",
+   "edit": {
+    "drop": "P7755"
+   },
+   "reason": "travelers-complete"
+  },
+  {
+   "why": "lists Chloe twice",
+   "edit": {
+    "duplicate": "P7871"
+   },
+   "reason": "travelers-unique"
+  },
+  {
+   "why": "adds the manager's boss as a traveler",
+   "edit": {
+    "add": "P7509"
+   },
+   "reason": "travelers-known"
+  },
+  {
+   "why": "lets Chloe's upgrade be paid by the Bank",
+   "edit": {
+    "set": {
+     "P7871": {
+      "funding_restriction": null
+     }
+    }
+   },
+   "reason": "funding-correct"
+  },
+  {
+   "why": "charges Chloe the whole business fare instead of the difference",
+   "edit": {
+    "set": {
+     "P7871": {
+      "cost_differential_cents": 128800
+     }
+    }
+   },
+   "reason": "differential-correct"
+  },
+  {
+   "why": "leaves the differential of Chloe's upgrade null",
+   "edit": {
+    "set": {
+     "P7871": {
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "differential-matches-levels"
+  }
+ ]
+}

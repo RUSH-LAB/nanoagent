@@ -1,0 +1,56 @@
+{
+ "scenario": "tampa-grantee-expo",
+ "note": "CW 1702 (35400) and NS 1708 (36900) are the preferred nonstops: CW 1702 first, premium_economy (09:05). PB 88 (23:30, 305 min) would allow business but is not preferred, and SJ 77 (28600) is cheaper than it. Only the Tampa Marriott Water Street is banned; the Harbour Island Marriott is fine and cheapest.",
+ "expected": {
+  "ranked_itinerary_ids": [
+   "I344",
+   "I376",
+   "I342",
+   "I142",
+   "I893",
+   "I361"
+  ],
+  "selected_itinerary_id": "I344",
+  "allowed_cabin": "premium_economy",
+  "hotel_id": "H957"
+ },
+ "broken": [
+  {
+   "why": "bans every Marriott",
+   "change": {
+    "hotel_id": "H741"
+   },
+   "reason": "hotel-correct"
+  },
+  {
+   "why": "books the Water Street Marriott",
+   "change": {
+    "hotel_id": "H198"
+   },
+   "reason": "hotel-not-banned"
+  },
+  {
+   "why": "takes the cheaper late non-preferred nonstop",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I142",
+     "I344",
+     "I376",
+     "I342",
+     "I893",
+     "I361"
+    ],
+    "selected_itinerary_id": "I142",
+    "allowed_cabin": "business"
+   },
+   "reason": "selected-correct"
+  },
+  {
+   "why": "gives business on a 09:05 departure",
+   "change": {
+    "allowed_cabin": "business"
+   },
+   "reason": "cabin-correct"
+  }
+ ]
+}

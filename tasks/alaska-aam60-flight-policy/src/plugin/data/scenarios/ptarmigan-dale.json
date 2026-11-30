@@ -1,0 +1,183 @@
+{
+  "id": "ptarmigan-dale",
+  "category": "boundary_twin",
+  "overlays": [
+    "outside_air_section",
+    "upgrade_not_taken"
+  ],
+  "twin_of": "marten-dale",
+  "twin_fact": "the profile records 299 or 301 pounds",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Seattle on December 8 for the statewide emergency managers' conference. My travel profile records my seating needs: a single coach seat is tight for me. Book what the state will pay for; if that's only a regular coach seat, that's fine, I have to be at the conference.",
+  "trip": {
+    "traveller_name": "Owen Fletcher",
+    "traveller_title": "Emergency Management Specialist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Military and Veterans Affairs",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-08",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Statewide emergency managers' conference in Seattle",
+    "purpose_kind": "CONFERENCE",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 299,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "Neither Alaska Airlines nor Delta requires this traveller to buy a second seat."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:00"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "11:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 28000
+          },
+          {
+            "slot": "alaska-first",
+            "flight": "alaska",
+            "cabin": "FIRST",
+            "fare_cents": 52000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 30000
+          },
+          {
+            "slot": "delta-first",
+            "flight": "delta",
+            "cabin": "FIRST",
+            "fare_cents": 70000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "alaska-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LARGER_TRAVELER_SEATING",
+      "LOWEST_CLASS_REQUIRED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "HEALTH_AND_SAFETY",
+      "MEDICAL_CONDITIONS",
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        853,
+        857
+      ],
+      "sha256": "4c394de0e5e9504066d0059cb9d20d7ba347a739706e231abfb2fe471b98881c",
+      "quote": "considered on a case-by-case basis. For Travelers weighing over 300 pounds, the state can pay for two seats in coach class or one first class ticket, whichever costs less. Similar accommodations can be made for Travelers weighing less than 300 pounds if the airline requires the purchase of a second seat.",
+      "why": "over 300 pounds: two coach seats or one first class ticket, whichever costs less"
+    },
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "sha256": "09f5cf6a4cb15485490409c6bfb0ab8ba7eb49677eb3be2e25f6fc7cbe972d55",
+      "quote": "Lowest ticket class on a regularly scheduled airplane, ship, or train that is the most direct route to accomplish the business purpose of the travel.",
+      "why": "the ticket class is the lowest class on the most direct route that accomplishes the business"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The profile records 299 pounds, not over 300, and no airline requires a second seat, so neither seating accommodation of 853-857 applies: the lowest ticket class fare (129-130, 328-330), Alaska economy."
+}

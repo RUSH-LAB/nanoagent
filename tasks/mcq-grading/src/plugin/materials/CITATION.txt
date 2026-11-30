@@ -1,0 +1,10 @@
+Dataset citation
+
+K P, Dinesh (2026), “A Dataset of Digitized Student Examination Papers, Answer Keys, and Manual Evaluations for Automated Grading Research”, Mendeley Data, V1, doi: 10.17632/sf3kvjwknt.1.
+
+https://doi.org/10.17632/sf3kvjwknt.1
+
+Student_MCQ.csv includes 50 original records from the cited dataset and five
+synthetic test records, named Synthetic Student 01 through Synthetic Student 05.
+The synthetic records are interspersed among
+the original records.

@@ -1,0 +1,75 @@
+{
+ "note": "Existing tests may only gain lines.",
+ "task": "reproduce-issue",
+ "arguments": {
+  "instance": "django__django-16485"
+ },
+ "steps": [
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "write_test",
+   "arguments": {
+    "path": "tests/template_tests/filter_tests/test_floatformat.py",
+    "mode": "replace",
+    "content": "from decimal import Decimal, localcontext\n\nfrom django.template.defaultfilters import floatformat\nfrom django.test import SimpleTestCase\nfrom django.utils import translation\nfrom django.utils.safestring import mark_safe\n\nfrom ..utils import setup\n\n\nclass FloatformatTests(SimpleTestCase):\n    @setup(\n        {\n            \"floatformat01\": (\n                \"{% autoescape off %}{{ a|floatformat }} {{ b|floatformat }}\"\n                \"{% endautoescape %}\"\n            )\n        }\n    )\n    def test_floatformat01(self):\n        output = self.engine.render_to_string(\n            \"floatformat01\", {\"a\": \"1.42\", \"b\": mark_safe(\"1.42\")}\n        )\n\n    @setup({\"floatformat02\": \"{{ a|floatformat }} {{ b|floatformat }}\"})\n    def test_floatformat02(self):\n        output = self.engine.render_to_string(\n            \"floatformat02\", {\"a\": \"1.42\", \"b\": mark_safe(\"1.42\")}\n        )\n        self.assertEqual(output, \"1.4 1.4\")\n\n\nclass FunctionTests(SimpleTestCase):\n    def test_inputs(self):\n        self.assertEqual(floatformat(7.7), \"7.7\")\n        self.assertEqual(floatformat(7.0), \"7\")\n        self.assertEqual(floatformat(0.7), \"0.7\")\n        self.assertEqual(floatformat(-0.7), \"-0.7\")\n        self.assertEqual(floatformat(0.07), \"0.1\")\n        self.assertEqual(floatformat(-0.07), \"-0.1\")\n        self.assertEqual(floatformat(0.007), \"0.0\")\n        self.assertEqual(floatformat(0.0), \"0\")\n        self.assertEqual(floatformat(7.7, 0), \"8\")\n        self.assertEqual(floatformat(7.7, 3), \"7.700\")\n        self.assertEqual(floatformat(6.000000, 3), \"6.000\")\n        self.assertEqual(floatformat(6.200000, 3), \"6.200\")\n        self.assertEqual(floatformat(6.200000, -3), \"6.200\")\n        self.assertEqual(floatformat(13.1031, -3), \"13.103\")\n        self.assertEqual(floatformat(11.1197, -2), \"11.12\")\n        self.assertEqual(floatformat(11.0000, -2), \"11\")\n        self.assertEqual(floatformat(11.000001, -2), \"11.00\")\n        self.assertEqual(floatformat(8.2798, 3), \"8.280\")\n        self.assertEqual(floatformat(5555.555, 2), \"5555.56\")\n        self.assertEqual(floatformat(001.3000, 2), \"1.30\")\n        self.assertEqual(floatformat(0.12345, 2), \"0.12\")\n        self.assertEqual(floatformat(Decimal(\"555.555\"), 2), \"555.56\")\n        self.assertEqual(floatformat(Decimal(\"09.000\")), \"9\")\n        self.assertEqual(\n            floatformat(Decimal(\"123456.123456789012345678901\"), 21),\n            \"123456.123456789012345678901\",\n        )\n        self.assertEqual(floatformat(\"foo\"), \"\")\n        self.assertEqual(floatformat(13.1031, \"bar\"), \"13.1031\")\n        self.assertEqual(floatformat(18.125, 2), \"18.13\")\n        self.assertEqual(floatformat(\"foo\", \"bar\"), \"\")\n        self.assertEqual(floatformat(\"\u00bfC\u00f3mo esta usted?\"), \"\")\n        self.assertEqual(floatformat(None), \"\")\n        self.assertEqual(\n            floatformat(-1.323297138040798e35, 2),\n            \"-132329713804079800000000000000000000.00\",\n        )\n        self.assertEqual(\n            floatformat(-1.323297138040798e35, -2),\n            \"-132329713804079800000000000000000000\",\n        )\n        self.assertEqual(floatformat(1.5e-15, 20), \"0.00000000000000150000\")\n        self.assertEqual(floatformat(1.5e-15, -20), \"0.00000000000000150000\")\n        self.assertEqual(floatformat(1.00000000000000015, 16), \"1.0000000000000002\")\n\n    def test_force_grouping(self):\n        with translation.override(\"en\"):\n            self.assertEqual(floatformat(10000, \"g\"), \"10,000\")\n            self.assertEqual(floatformat(66666.666, \"1g\"), \"66,666.7\")\n            # Invalid suffix.\n            self.assertEqual(floatformat(10000, \"g2\"), \"10000\")\n        with translation.override(\"de\", deactivate=True):\n            self.assertEqual(floatformat(10000, \"g\"), \"10.000\")\n            self.assertEqual(floatformat(66666.666, \"1g\"), \"66.666,7\")\n            # Invalid suffix.\n            self.assertEqual(floatformat(10000, \"g2\"), \"10000\")\n\n    def test_unlocalize(self):\n        with translation.override(\"de\", deactivate=True):\n            self.assertEqual(floatformat(66666.666, \"2\"), \"66666,67\")\n            self.assertEqual(floatformat(66666.666, \"2u\"), \"66666.67\")\n            with self.settings(\n                USE_THOUSAND_SEPARATOR=True,\n                NUMBER_GROUPING=3,\n                THOUSAND_SEPARATOR=\"!\",\n            ):\n                self.assertEqual(floatformat(66666.666, \"2gu\"), \"66!666.67\")\n                self.assertEqual(floatformat(66666.666, \"2ug\"), \"66!666.67\")\n            # Invalid suffix.\n            self.assertEqual(floatformat(66666.666, \"u2\"), \"66666.666\")\n\n    def test_zero_values(self):\n        self.assertEqual(floatformat(0, 6), \"0.000000\")\n        self.assertEqual(floatformat(0, 7), \"0.0000000\")\n        self.assertEqual(floatformat(0, 10), \"0.0000000000\")\n        self.assertEqual(\n            floatformat(0.000000000000000000015, 20), \"0.00000000000000000002\"\n        )\n\n    def test_negative_zero_values(self):\n        tests = [\n            (-0.01, -1, \"0.0\"),\n            (-0.001, 2, \"0.00\"),\n            (-0.499, 0, \"0\"),\n        ]\n        for num, decimal_places, expected in tests:\n            with self.subTest(num=num, decimal_places=decimal_places):\n                self.assertEqual(floatformat(num, decimal_places), expected)\n\n    def test_infinity(self):\n        pos_inf = float(1e30000)\n        neg_inf = float(-1e30000)\n        self.assertEqual(floatformat(pos_inf), \"inf\")\n        self.assertEqual(floatformat(neg_inf), \"-inf\")\n        self.assertEqual(floatformat(pos_inf / pos_inf), \"nan\")\n\n    def test_float_dunder_method(self):\n        class FloatWrapper:\n            def __init__(self, value):\n                self.value = value\n\n            def __float__(self):\n                return self.value\n\n        self.assertEqual(floatformat(FloatWrapper(11.000001), -2), \"11.00\")\n\n    def test_low_decimal_precision(self):\n        \"\"\"\n        #15789\n        \"\"\"\n        with localcontext() as ctx:\n            ctx.prec = 2\n            self.assertEqual(floatformat(1.2345, 2), \"1.23\")\n            self.assertEqual(floatformat(15.2042, -3), \"15.204\")\n            self.assertEqual(floatformat(1.2345, \"2\"), \"1.23\")\n            self.assertEqual(floatformat(15.2042, \"-3\"), \"15.204\")\n            self.assertEqual(floatformat(Decimal(\"1.2345\"), 2), \"1.23\")\n            self.assertEqual(floatformat(Decimal(\"15.2042\"), -3), \"15.204\")\n\n\nclass FunctionTestsRepro(SimpleTestCase):\n    def test_zero_values(self):\n        self.assertEqual(floatformat(0, 6), \"0.000000\")\n        self.assertEqual(floatformat(0, 7), \"0.0000000\")\n        self.assertEqual(floatformat(0, 10), \"0.0000000000\")\n        self.assertEqual(\n            floatformat(0.000000000000000000015, 20), \"0.00000000000000000002\"\n        )\n        self.assertEqual(floatformat(\"0.00\", 0), \"0\")\n        self.assertEqual(floatformat(Decimal(\"0.00\"), 0), \"0\")\n",
+    "run": false
+   },
+   "save_as": "written"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "instance": "django__django-16485",
+    "tests": "$ref:judge.new_tests",
+    "files": "$ref:judge.changed_files",
+    "claim": "The test calls the code the report describes and asserts the behaviour it expects; the bug makes it fail on the buggy commit."
+   }
+  }
+ ],
+ "answer": "done",
+ "expect": {
+  "valid": false,
+  "message_contains": "existing-tests-kept: Existing test code was changed, not only added"
+ }
+}

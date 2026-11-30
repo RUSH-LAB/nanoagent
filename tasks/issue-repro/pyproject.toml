@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanoagent-issue-repro"
+version = "0.2.0"
+description = "Issue Repro: turn a real bug report into a failing test, checked against the real fix"
+requires-python = ">=3.12"
+dependencies = ["mcp>=1.27,<2", "slimconfig"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# The catalog, the environment locks and the pinned CPython builds, and the test runners copied into
+# every instance's environment, ship inside the package, whichever way it is installed.
+plugin = ["data/*.json", "runners/*.py"]
+
+[tool.uv.sources]
+slimconfig = { git = "https://github.com/zeyuyang8/slimconfig", branch = "master" }
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+# contract.py and verifier/ live at the plugin root.
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", "cases"]
+markers = ["network: needs GitHub, Hugging Face and PyPI; run with NANOAGENT_NETWORK=1"]

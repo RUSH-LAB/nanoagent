@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Install prerequisites first, or prove why installation is blocked"
+summary: "Plan a complete component installation order or supply a real directed dependency cycle. Deterministic code checks every component and every claimed edge."
+highlights:
+  - "Accepts every valid installation order, including independent components"
+  - "Checks cycle witnesses against actual directed dependency edges"
+  - "Works offline with explicit graph data and no plugin API keys"
+steps:
+  - "Supply all component IDs and prerequisite-to-dependent edges"
+  - "Construct an installation order or identify a closed dependency cycle"
+  - "Read the certificate and its deterministic verification verdict"

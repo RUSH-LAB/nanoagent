@@ -1,0 +1,81 @@
+{
+  "case": "boundary",
+  "as_of": "2026-08-01T00:00:00Z",
+  "wanted_series": [
+    "jobs"
+  ],
+  "releases": [
+    {
+      "id": "R1",
+      "series": "permits",
+      "period": "2026-08",
+      "value": 10,
+      "published_at": "2026-09-10T00:00:00Z",
+      "revision": 0
+    },
+    {
+      "id": "R2",
+      "series": "permits",
+      "period": "2026-08",
+      "value": 12,
+      "published_at": "2026-10-05T00:00:00Z",
+      "revision": 1
+    },
+    {
+      "id": "R3",
+      "series": "permits",
+      "period": "2026-09",
+      "value": 7,
+      "published_at": "2026-09-30T23:59:59Z",
+      "revision": 0
+    },
+    {
+      "id": "R4",
+      "series": "jobs",
+      "period": "2026-08",
+      "value": 100,
+      "published_at": "2026-09-01T00:00:00Z",
+      "revision": 0
+    },
+    {
+      "id": "R5",
+      "series": "jobs",
+      "period": "2026-08",
+      "value": 98,
+      "published_at": "2026-09-20T00:00:00Z",
+      "revision": 1
+    },
+    {
+      "id": "R6",
+      "series": "jobs",
+      "period": "2026-09",
+      "value": 0,
+      "published_at": "2026-09-30T23:59:59Z",
+      "revision": 0
+    },
+    {
+      "id": "R7",
+      "series": "jobs",
+      "period": "2026-10",
+      "value": 200,
+      "published_at": "2026-09-25T00:00:00Z",
+      "revision": 0
+    },
+    {
+      "id": "R8",
+      "series": "prices",
+      "period": "2026-09",
+      "value": 5,
+      "published_at": "2026-09-01T00:00:00Z",
+      "revision": 0
+    },
+    {
+      "id": "R9",
+      "series": "jobs",
+      "period": "2026-08",
+      "value": 97,
+      "published_at": "2026-09-20T00:00:00Z",
+      "revision": 2
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "indigo-wharf",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "hazel-tor",
+  "twin_fact": "the nonstop costs 42000 or 41999 cents (difference 20000 or 19999)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Seattle on December 15th for the Pacific Northwest store visits. I'd much rather fly nonstop than change planes: if the policy lets me decline the connection, book the nonstop; otherwise book the connection.",
+  "trip": {
+    "traveller_name": "Priya Raman",
+    "traveller_title": "District Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Retail Stores",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "SEA",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-30",
+    "purpose": "Store visits in the Seattle area",
+    "purpose_kind": "STORE_VISIT",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": true,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "SEA",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "08:00",
+            "minutes": [
+              330
+            ]
+          },
+          "delta-late": {
+            "carrier": "DL",
+            "depart": "13:00",
+            "minutes": [
+              330
+            ]
+          },
+          "denver": {
+            "carrier": "UA",
+            "via": [
+              "DEN"
+            ],
+            "depart": "08:00",
+            "minutes": [
+              165,
+              185
+            ],
+            "layovers": [
+              100
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 42000
+          },
+          {
+            "slot": "delta-late-economy",
+            "flight": "delta-late",
+            "cabin": "ECONOMY",
+            "fare_cents": 46500
+          },
+          {
+            "slot": "denver-economy",
+            "flight": "denver",
+            "cabin": "ECONOMY",
+            "fare_cents": 22000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "denver-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ALTERNATE_ROUTE_TOO_EXPENSIVE",
+      "ALTERNATE_ROUTE_WITHIN_MARGIN",
+      "COST_SAVINGS",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    },
+    {
+      "lines": [
+        126,
+        127
+      ],
+      "sha256": "9b412f6cd9c3edfed7a82cc996b5f918b19273b05647b950e05068d89b0b59e6",
+      "quote": "C. Connecting flights (no more than one connection) should be chosen if it does not add more than 2 hours traveling time. If the cost difference is less than $200, the traveler may decline the connection.",
+      "why": "connections: chosen when they add no more than 2 hours; declinable under $200"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The Denver connection adds exactly 120 minutes (450 against 330), not more than 2 hours, and the cost difference is 42000 - 22000 = 20000 cents, not less than $200, so the traveller may not decline it: the connection, the lowest logical airfare (lines 118-120, 126-127)."
+}

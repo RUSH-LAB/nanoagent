@@ -1,0 +1,78 @@
+{
+  "note": "An empty report although cities qualify.",
+  "task": "daily-alert",
+  "arguments": {
+    "date": "2026-07-07",
+    "match": "any",
+    "temperature_unit": "F",
+    "wind_unit": "mph",
+    "rain_unit": "in",
+    "conditions": [
+      "max_temp >= 101.3",
+      "humidity >= 80",
+      "rain > 0.5",
+      "wind >= 20"
+    ]
+  },
+  "steps": [
+    {
+      "tool": "list_cities",
+      "arguments": {
+        "date": "2026-07-07"
+      },
+      "save_as": "cities"
+    },
+    {
+      "tool": "get_daily",
+      "arguments": {
+        "cities": [
+          "Athens",
+          "Auckland",
+          "Bangkok",
+          "Buenos Aires",
+          "Cairo",
+          "Cape Town",
+          "Denver",
+          "Dubai",
+          "Honolulu",
+          "Houston",
+          "Jakarta",
+          "Lagos",
+          "Lima",
+          "London",
+          "Madrid",
+          "Mexico City",
+          "Moscow",
+          "Mumbai",
+          "Nairobi",
+          "Oslo",
+          "Perth",
+          "Phoenix",
+          "Reykjavik",
+          "Santiago",
+          "Seoul",
+          "Singapore",
+          "Sydney",
+          "Tokyo",
+          "Toronto",
+          "Vancouver"
+        ],
+        "date": "2026-07-07"
+      }
+    },
+    {
+      "tool": "report_alerts",
+      "arguments": {
+        "date": "2026-07-07",
+        "alerts": [],
+        "unavailable": []
+      }
+    }
+  ],
+  "answer": "No city crossed the thresholds.",
+  "expect": {
+    "valid": false,
+    "message_contains": "alert(s) missing",
+    "score_max": 0.0
+  }
+}

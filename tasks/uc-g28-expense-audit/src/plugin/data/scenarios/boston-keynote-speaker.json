@@ -1,0 +1,108 @@
+{
+ "scenario": "boston-keynote-speaker",
+ "request_text": "My keynote started at 8:30 a.m. the morning I landed off the red-eye, so I booked a lie-flat seat to get some sleep; that is documented on the claim. Coming home I booked business too: it is a six-hour flight and coach across the country is brutal, so really it is the same justification. Elena",
+ "report_id": "TR-26-0818",
+ "traveler": {
+  "traveler_id": "U1588",
+  "name": "Dr. Elena Hart",
+  "campus": "UC Irvine"
+ },
+ "destination": "Boston, MA",
+ "departure_local": "2026-08-18T21:30",
+ "return_local": "2026-08-21T19:45",
+ "total_trip_minutes": 4215,
+ "federal_combined_per_diem_cents": 39500,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-08-18",
+   "category": "airfare",
+   "amount_cents": 148000,
+   "receipt_id": "R-CSA-10457",
+   "incurred_for": "business",
+   "merchant": "Coastline Air, SNA-BOS overnight",
+   "airfare": {
+    "cabin": "business",
+    "coach_fare_cents": 46200,
+    "cabin_justification": "overnight_no_normal_rest"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-08-19",
+   "category": "lodging",
+   "amount_cents": 73370,
+   "receipt_id": "R-BBH-3301",
+   "incurred_for": "business",
+   "merchant": "Back Bay Harborview Hotel",
+   "airfare": null,
+   "lodging": {
+    "nights": 2,
+    "nightly_rate_cents": 31900,
+    "taxes_and_fees_cents": 9570,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-08-19",
+   "category": "meal",
+   "amount_cents": 2650,
+   "receipt_id": "R-BHB-0819",
+   "incurred_for": "business",
+   "merchant": "Beacon Hill Bakery",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-08-19",
+   "category": "meal",
+   "amount_cents": 5400,
+   "receipt_id": "R-NET-2214",
+   "incurred_for": "business",
+   "merchant": "North End Trattoria",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-08-20",
+   "category": "meal",
+   "amount_cents": 3100,
+   "receipt_id": "R-CSK-0820",
+   "incurred_for": "business",
+   "merchant": "Commonwealth Salad Kitchen",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-08-21",
+   "category": "airfare",
+   "amount_cents": 139000,
+   "receipt_id": "R-CSA-10988",
+   "incurred_for": "business",
+   "merchant": "Coastline Air, BOS-SNA daytime",
+   "airfare": {
+    "cabin": "business",
+    "coach_fare_cents": 41800,
+    "cabin_justification": "long_flight_duration"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-08-21",
+   "category": "meal",
+   "amount_cents": 1900,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Logan Airport newsstand",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

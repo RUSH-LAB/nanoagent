@@ -1,0 +1,38 @@
+{
+ "scenario": "denver-survey-meeting",
+ "note": "The $89 offer is a government-only (YDG-type) fare, which never qualifies: UA YCA $117. M&IE 2 days at 75% of $92.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "YCA",
+  "fare_cents": 11700,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 13800
+ },
+ "broken": [
+  {
+   "why": "books the government-only YDG fare",
+   "change": {
+    "decision": "use_non_contract_fare",
+    "carrier": "SG",
+    "fare_type": "non_contract",
+    "fare_cents": 8900
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books a _CA fare UA does not sell here",
+   "change": {
+    "fare_type": "_CA"
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "pays 100% M&IE on both days",
+   "change": {
+    "mie_total_cents": 18400
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

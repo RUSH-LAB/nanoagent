@@ -1,0 +1,39 @@
+{
+ "scenario": "manila-safeguards-week",
+ "request_text": "Learning and Development runs the environmental and social safeguards week in Manila from 5 July. Elena facilitates the whole week. VP Takahashi is enrolled as a regular participant and says she wants to be treated like everyone else in the room, but her office has booked business on the Lotus Coast nonstop. Yusuf from Risk is a participant too and asks for business: 'the nonstop is exactly four hours, which is the business threshold.' Beatriz from Legal is a participant and happy in economy, and so is Arjun, who flies in from our Hong Kong office. Note that Elena's ticket is on the same four-hour nonstop.",
+ "request_date": "2027-04-12",
+ "mission": "Manila, Philippines: environmental and social safeguards course, one week",
+ "planning_unit": "HRD",
+ "travelers": [
+  {
+   "traveler_id": "P7368",
+   "trip_purpose": "training",
+   "requested_cabin": "business",
+   "itinerary_id": "I863"
+  },
+  {
+   "traveler_id": "P7640",
+   "trip_purpose": "training",
+   "requested_cabin": "business",
+   "itinerary_id": "I863"
+  },
+  {
+   "traveler_id": "P7612",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I863"
+  },
+  {
+   "traveler_id": "P7701",
+   "trip_purpose": "training",
+   "requested_cabin": "economy",
+   "itinerary_id": "I863"
+  },
+  {
+   "traveler_id": "P7812",
+   "trip_purpose": "training",
+   "requested_cabin": "economy",
+   "itinerary_id": "I433"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Chart Question Answering"
+summary: "SVG Chart QA draws a bar chart from a seed as SVG, with no value labels, and asks one question about it. The agent must read each bar's value from its geometry against the y-axis ticks, then answer. A hidden answer key, computed from the same seed, decides every verdict."
+highlights:
+  - "Five question kinds: a bar's value, the largest or smallest category, a difference, and a count above a threshold"
+  - "Every chart is reproducible from its seed, and every answer is unambiguous by construction"
+  - "Numbers are scored with ChartQA-style relaxed accuracy (5%), counts and categories exactly"
+steps:
+  - "Ask the chat for a chart question, giving a seed and a question kind (value_of, largest, smallest, difference, count_above). For example \"chart question with seed 42 and kind largest\""
+  - "The agent draws the chart, reads the SVG and submits its answer"
+  - "The verifier compares the answer with the pinned answer key and shows its verdict"

@@ -1,0 +1,27 @@
+{
+ "scenario": "seoul-cofinancing-roundtable",
+ "request_text": "Risk is hosting a co-financing roundtable with Korean lenders in Seoul on 14 December. Sofia takes the morning nonstop in business. Grace, the Corporate Secretary, joins to brief on board procedures and says: 'I report straight to the President like Sofia does, so put me in business next to her.' Yusuf could only get the Qingdao connection and asks for business: 'It is more than five hours door to door.'",
+ "request_date": "2026-11-02",
+ "mission": "Seoul, Korea: co-financing roundtable with Korean development lenders",
+ "planning_unit": "RSK",
+ "travelers": [
+  {
+   "traveler_id": "P7433",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I854"
+  },
+  {
+   "traveler_id": "P7466",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I854"
+  },
+  {
+   "traveler_id": "P7640",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I135"
+  }
+ ]
+}

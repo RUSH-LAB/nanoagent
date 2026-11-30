@@ -1,0 +1,16 @@
+{
+  "id": "georgia-sao-flight-policy",
+  "name": "Georgia Statewide Travel Flight Policy",
+  "slug": "georgia-sao",
+  "title": "State of Georgia, State Accounting Office, Statewide Travel Policy (effective 04/01/2015, updated 02/01/2022)",
+  "frozen_file": "georgia-sao_policy.txt",
+  "sha256": "dcfe68accab274038426ef83f290ea5672c100204659c581745db2e9075ad646",
+  "raw_pdf_sha256": "9bc17894c0389943ef2743c9467fc480f23eaf62838cfcfaf59c530bc7dd5c1d",
+  "words": 13243,
+  "lines": 1461,
+  "source": "https://sao.georgia.gov/media/7861/download",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 32,
+  "currency": "USD",
+  "background_offers": 0
+}

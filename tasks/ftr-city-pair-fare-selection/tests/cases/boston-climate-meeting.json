@@ -1,0 +1,33 @@
+{
+ "scenario": "boston-climate-meeting",
+ "note": "DC government employees are not eligible for contract fares (301-10.110(c)).",
+ "expected": {
+  "decision": "not_eligible",
+  "carrier": null,
+  "fare_type": null,
+  "fare_cents": 0,
+  "max_authorizable_cabin": null,
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "books the AA _CA fare",
+   "change": {
+    "decision": "use_contract_fare",
+    "carrier": "AA",
+    "fare_type": "_CA",
+    "fare_cents": 8200,
+    "max_authorizable_cabin": "economy",
+    "mie_total_cents": 13800
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "not_eligible with a fare amount",
+   "change": {
+    "fare_cents": 8200
+   },
+   "reason": "fields-match-decision"
+  }
+ ]
+}

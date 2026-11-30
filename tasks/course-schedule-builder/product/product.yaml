@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "A clash-free course schedule, checked rule by rule"
+summary: "Tell it the courses you want, the ones you have passed and your credit limit, and an agent picks one section of each course with no time clash, no missing prerequisite and no credit overload, or tells you honestly that no schedule fits."
+highlights:
+  - "Any valid schedule passes: the verifier checks rules, not one answer"
+  - "Says no schedule fits when none does, instead of forcing one"
+  - "A fixed course catalog: the same verdict on every computer"
+steps:
+  - "List the courses you want, the ones you have passed and your credit limit"
+  - "The agent looks up each course's sections and tries combinations"
+  - "It submits a schedule, and the verifier checks clashes, prerequisites and credits"

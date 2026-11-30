@@ -1,0 +1,146 @@
+{
+  "id": "basil-cove",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Could you book me business class from Houston to San Francisco on February 8th for the facilities management conference? It's a long flight. If business isn't allowed, book what the policy allows; the conference opens the next morning.",
+  "trip": {
+    "traveller_name": "Mark Delgado",
+    "traveller_title": "Director of Facilities Services",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "SFO",
+    "travel_date": "2027-02-08",
+    "booking_date": "2027-01-11",
+    "must_arrive_by": "2027-02-09 08:00",
+    "purpose": "Facilities management conference in San Francisco",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "BUSINESS",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-05",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Ellen Park, Associate Vice President for Facilities",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "SFO",
+        "date": "2027-02-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-am": {
+            "carrier": "UA",
+            "depart": "08:00"
+          },
+          "alaska": {
+            "carrier": "AS",
+            "depart": "10:15"
+          },
+          "united-pm": {
+            "carrier": "UA",
+            "depart": "13:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-am-economy",
+            "flight": "united-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 28900
+          },
+          {
+            "slot": "united-am-business",
+            "flight": "united-am",
+            "cabin": "BUSINESS",
+            "fare_cents": 124000
+          },
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 30500
+          },
+          {
+            "slot": "united-pm-economy",
+            "flight": "united-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 31200
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-am-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        480,
+        481
+      ],
+      "sha256": "726b01fe080dec5f12b20f468b6086b3033d781178a3baa0c09b2c4eabcdb873",
+      "quote": "Class of flight can only be upgraded to Business/First Class if no other seat is available in economy class.",
+      "why": "state funds: business only when no economy seat is available"
+    },
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    },
+    {
+      "lines": [
+        199,
+        201
+      ],
+      "sha256": "8cb934766774ed3e7717f9bb12a68562c3cfd8d9bab6c463564ac96cae5ca0ba",
+      "quote": "Expenses incurred on state funds must follow the State Travel Management Program (STMP)",
+      "why": "state funds follow the STMP, whose airline contracts are in Concur"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "State funds: business only if no economy seat is available (line 481), and economy seats are available, so the business request is declined; the STMP contract airline, United, has the cheapest economy fare (line 477)."
+}

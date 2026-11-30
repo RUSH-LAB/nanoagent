@@ -1,0 +1,171 @@
+{
+  "id": "heron-flats",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "iris-mesa",
+  "twin_fact": "the United 17:30 economy fare sold out or with seats",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me Houston to Denver on December 2nd; the grant renewal panel starts at 9 the next morning. Economy please, but if no economy seat is left, book whatever the policy allows; I can't miss it.",
+  "trip": {
+    "traveller_name": "Dr. Felix Romero",
+    "traveller_title": "Professor of Geospatial Computing",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "DEN",
+    "travel_date": "2026-12-02",
+    "booking_date": "2026-12-01",
+    "must_arrive_by": "2026-12-03 08:00",
+    "purpose": "Defend the lab's grant renewal before a review panel in Denver",
+    "purpose_kind": "MEETING",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2026-11-30",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Computing Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "DEN",
+        "date": "2026-12-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-am": {
+            "carrier": "UA",
+            "depart": "07:00"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "11:20"
+          },
+          "american": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "09:15",
+            "layovers": [
+              65
+            ]
+          },
+          "united-pm": {
+            "carrier": "UA",
+            "depart": "17:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-am-economy",
+            "flight": "united-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 24200,
+            "seats": false
+          },
+          {
+            "slot": "united-am-business",
+            "flight": "united-am",
+            "cabin": "BUSINESS",
+            "fare_cents": 118000
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 21900,
+            "seats": false
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 25100,
+            "seats": false
+          },
+          {
+            "slot": "american-business",
+            "flight": "american",
+            "cabin": "BUSINESS",
+            "fare_cents": 124000
+          },
+          {
+            "slot": "united-pm-economy",
+            "flight": "united-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 26400,
+            "seats": false
+          },
+          {
+            "slot": "united-pm-business",
+            "flight": "united-pm",
+            "cabin": "BUSINESS",
+            "fare_cents": 106000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-pm-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "NO_ECONOMY_SEATS_URGENT",
+      "PREFERRED_CARRIER_REQUIRED",
+      "STATE_CONTRACT_AIRLINE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        480,
+        481
+      ],
+      "sha256": "726b01fe080dec5f12b20f468b6086b3033d781178a3baa0c09b2c4eabcdb873",
+      "quote": "Class of flight can only be upgraded to Business/First Class if no other seat is available in economy class.",
+      "why": "state funds: business only when no economy seat is available"
+    },
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "State funds: every economy seat on every flight is sold out, so the class can be upgraded to business (line 481); the contract airline United's 17:30 business fare is also the cheapest business fare (line 477)."
+}

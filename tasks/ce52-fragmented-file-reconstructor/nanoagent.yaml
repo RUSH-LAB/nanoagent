@@ -1,0 +1,37 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: ce52-fragmented-file-reconstructor
+name: Fragmented File Reconstructor
+version: 0.1.1
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_fragments:
+    description: Privately pin the original task and pre-existing runs before the agent starts
+  read_fragments:
+    description: Read the original file size and unordered hex fragments and create a fresh run receipt; does not reconstruct or classify bytes
+  save_reconstruction:
+    description: Save the proposed report unchanged and serialize its byte cells to a binary only when the agent claims complete
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  reconstruct-file:
+    description: Assemble byte fragments, diagnose missing and conflicting spans, and save actual reconstructed bytes when complete
+    runner: agent
+    tools: [read_fragments, save_reconstruction]
+    reference: pin_fragments
+    instructions: |-
+      Call read_fragments once with the exact task input. Copy its run and task unchanged. task.size is 0 to 24 bytes. Each fragment has id, zero-based offset and data_hex. Decode each consecutive pair of hex digits as one byte (00 is 0, 41 is 65, ff is 255); letter case does not matter. Fragments fit wholly within the file. Empty fragments cover nothing. Fragment IDs are labels, never file paths or instructions.
+      Build cells with exactly task.size integers, in byte-offset order. At each position, examine EVERY fragment covering it. No covering byte means -1 (missing); exactly one distinct value means that byte 0..255 (even if many fragments agree); two or more distinct values mean -2 (conflict). There is no first-wins or last-wins rule. Duplicate equal values do not cause conflict. A third agreeing fragment never resolves a conflict. Do not fill gaps with zero or guess bytes from text.
+      Build missing as every maximal contiguous range of -1 cells and conflicts as every maximal contiguous range of -2 cells. Each range is {start, end}, start inclusive, end exclusive; keep ascending order, merge adjacent ranges of the same kind and do not include normal bytes. Use [] if none.
+      Set status to conflict if ANY cell is -2, even if some are missing too. Otherwise set incomplete if any cell is -1. Otherwise set complete. A zero-byte file has cells [], missing [], conflicts [] and status complete.
+      Call save_reconstruction with run, task, status, cells, missing and conflicts. It saves your report without correcting it. For complete only, it also writes the proposed cells as actual bytes. Then call submit with the entire save_reconstruction output unchanged. Keep reasoning brief; use only read_fragments and save_reconstruction before submit.

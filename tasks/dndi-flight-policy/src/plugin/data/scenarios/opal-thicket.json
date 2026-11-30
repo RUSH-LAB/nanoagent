@@ -1,0 +1,212 @@
+{
+  "id": "opal-thicket",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_leg",
+    "overnight",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Delhi to Johannesburg on March 8th for the trial-protocol meetings with our South African research partners, starting on the afternoon of the 9th. Business class please, if the policy allows it; otherwise economy is fine.",
+  "trip": {
+    "traveller_name": "Rohan Iyer",
+    "traveller_title": "Head of Clinical Development, New Delhi office",
+    "traveller_kind": "STAFF",
+    "home_airport": "DEL",
+    "workplace_airport": "DEL",
+    "contract_travel_terms": "",
+    "origin": "DEL",
+    "destination": "JNB",
+    "travel_date": "2027-03-08",
+    "business_travel_date": "2027-03-08",
+    "return_date": "",
+    "booking_date": "2027-01-10",
+    "planning_note": "",
+    "purpose": "Trial-protocol meetings with the South African research partners",
+    "first_meeting_date": "2027-03-09",
+    "meeting_with": "EXTERNAL_PARTNERS",
+    "requested_cabin": "BUSINESS",
+    "requested_routing": "ANY",
+    "requested_airline": "",
+    "traveller_pays_difference": false,
+    "personal_days_approved": false,
+    "medical_certificate_on_file": false,
+    "train_minutes": 0,
+    "train_arrives_in_time": false,
+    "sign_offs": [
+      {
+        "role": "SUPERVISOR",
+        "name": "Arjun Mehta",
+        "subject": "TRAVEL_REQUEST",
+        "covers": "The Travel Request form for this trip, approved before booking"
+      },
+      {
+        "role": "EXECUTIVE_DIRECTOR",
+        "name": "Laurent Mercier",
+        "subject": "BUSINESS_CLASS",
+        "covers": "Business class for this trip, if the handbook's conditions for business class are met"
+      },
+      {
+        "role": "FINANCIAL_CONTROL_HEAD",
+        "name": "Anna Keller",
+        "subject": "AIR_COST",
+        "covers": "The trip's air cost above the Annex 2 ceiling, for a business class ticket"
+      }
+    ],
+    "travelling_with": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DEL",
+        "destination": "JNB",
+        "date": "2027-03-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dubai": {
+            "carrier": "EK",
+            "via": [
+              "DXB"
+            ],
+            "depart": "19:00",
+            "minutes": [
+              220,
+              490
+            ],
+            "layovers": [
+              75
+            ]
+          },
+          "doha": {
+            "carrier": "QR",
+            "via": [
+              "DOH"
+            ],
+            "depart": "20:30",
+            "minutes": [
+              245,
+              495
+            ],
+            "layovers": [
+              80
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dubai-economy",
+            "flight": "dubai",
+            "cabin": "ECONOMY",
+            "fare_cents": 69000
+          },
+          {
+            "slot": "dubai-business",
+            "flight": "dubai",
+            "cabin": "BUSINESS",
+            "fare_cents": 362000
+          },
+          {
+            "slot": "doha-economy",
+            "flight": "doha",
+            "cabin": "ECONOMY",
+            "fare_cents": 72000
+          },
+          {
+            "slot": "doha-business",
+            "flight": "doha",
+            "cabin": "BUSINESS",
+            "fare_cents": 389000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dubai-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED"
+    ],
+    "approvers": [
+      "EXECUTIVE_DIRECTOR",
+      "FINANCIAL_CONTROL_HEAD",
+      "NONE",
+      "SUPERVISOR"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "CLASS_AND_ROUTE",
+      "TRAVEL_CLASS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        124,
+        132
+      ],
+      "sha256": "47e588339cbf53a743d2ba8abf6d67f4a687e783511d9374a08a89cef5bc0044",
+      "quote": "• When the following conditions are met:  when a single leg journey is nine hours or more, and for multi-leg journeys if the combined travel time of the journey is 11 hours or more, including a maximum of 2 hours of connection time, provided that the journey to the next destination resumes within 12 hours;  Flights include overnight travel; and  the DNDi Traveller will attend important meetings with external partners the same or following day.",
+      "why": "business class: nine hours single leg or 11 hours multi-leg, overnight, external partners the same or following day"
+    },
+    {
+      "lines": [
+        133,
+        134
+      ],
+      "sha256": "fffda7111c694ba5d4ba40382be4843bd53635bb59b2545b6778eb36ac65a48d",
+      "quote": "All DNDi Travel in business class requires prior approval by the Executive Director (or, by delegation to the Operations and Strategy Director).",
+      "why": "all business class needs the Executive Director's prior approval"
+    },
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "sha256": "2e14169e052cecc9c24bd0a790ff03570c0c906162e7ebf6398b39595df6018f",
+      "quote": "The assistants/travel officers, or the DNDi Traveller (if booking directly using an online travel platform accepted by DNDi) shall propose a minimum of two adequate business class options and the most economical route shall be selected.",
+      "why": "at least two business options; the most economical is selected"
+    },
+    {
+      "lines": [
+        108,
+        111
+      ],
+      "sha256": "eb65d7fba13ab0b5745ee11b026e5b3751822be93c6c516c25dfb946a2cf97c1",
+      "quote": "The maximum cost of air travel is set out in the table in Annex 2, which is determined and periodically reviewed by the Global Executive Team. The cost of a DNDi Traveller's air travel cannot exceed these limits without prior (ie before tickets are issued), written approval from the Head of Financial Control (or the Finance Director in the Head of Financial Control's absence).",
+      "why": "the air cost above the Annex 2 ceilings needs the Head of Financial Control's prior written approval"
+    },
+    {
+      "lines": [
+        56,
+        58
+      ],
+      "sha256": "ad32482c241c07b8d1bf48bcb7b51ad4d54f641a65ab60ae332c14cbc4111ff2",
+      "quote": "must be completed and approved before booking the elements of DNDi Travel",
+      "why": "the Travel Request form is approved before booking"
+    },
+    {
+      "lines": [
+        269,
+        275
+      ],
+      "sha256": "5f9fa9c26e036fdad0a9bcdb0b3943ae9d0d813a326535cc71bd63808e2be55c",
+      "quote": "2. Authorization: Travel Request Form (link + user-friendly guide), completed by and approved by: DNDi Traveller Completed by Approved by Staff the Staff The Staff's supervisor Consultants the Consultant or the Consultant's manager the manager responsible Members of a Body of DNDi the team responsible the manager responsible Guests the team responsible the manager responsible",
+      "why": "Annex 1: who approves the Travel Request form for each kind of traveller"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Multi-leg journeys: Emirates flies 220 + 490 = 710 minutes with a 75-minute connection, Qatar 245 + 495 = 740 with 80. The flights alone reach 11 hours and each connection is within two hours, so the multi-leg condition holds on every reading of lines 125-129. The second flights cross the night; the traveller meets the external partners on the afternoon of the 9th, the day of landing and the day after leaving. Executive Director and Head of Financial Control approvals are on file: the most economical business option, Emirates at EUR 3,620."
+}

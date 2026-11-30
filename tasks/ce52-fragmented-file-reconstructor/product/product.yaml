@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Put the bytes back together, or explain what is missing"
+summary: "Reconstruct a small binary file from unordered hexadecimal fragments. The agent resolves agreeing overlaps, detects contradictory bytes and groups unresolved ranges. An independent read-only verifier checks every position, the saved JSON and the actual binary artifact."
+highlights:
+  - "Arbitrary inputs up to 24 bytes and eight fragments"
+  - "Agreeing overlaps, missing spans and conflicting bytes"
+  - "Checks real binary bytes; never invents content for unresolved files"
+steps:
+  - "Provide file size and labeled hex fragments"
+  - "The agent assembles bytes and reports maximal missing and conflict ranges"
+  - "Inspect the saved artifact and deterministic verification verdict"

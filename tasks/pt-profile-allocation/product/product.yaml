@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Build the best allocation a risk profile allows"
+summary: "Pick a risk profile and a universe of stocks with signal scores, and the agent chooses portfolio weights that obey the position cap, sector cap and cash floor while collecting the highest total score. A program checks every rule and compares with the exact optimum."
+highlights:
+  - "Conservative, moderate and aggressive profiles on the same ten stocks"
+  - "Edge cases built in: all scores negative (stay in cash) and impossible limits (invalid input)"
+  - "Any optimal allocation passes, not just one stored answer"
+steps:
+  - "Choose a case: conservative, moderate, aggressive, all-negative or bad-limits"
+  - "The agent reads the limits and the scores"
+  - "It reports weights and cash, and the verdict shows which rule failed or how far from optimal it was"

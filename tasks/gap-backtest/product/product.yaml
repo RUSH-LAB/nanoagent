@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Backtest research gaps: which NLP gaps of a past year were studied together in the years after"
+summary: "Pick a cutoff year and an agent finds the research gaps that existed by then, pairs of NLP concepts that were each well studied and close in meaning yet rarely appeared in the same paper, using only papers up to that year. It then counts how often each gap was studied together in the later years and reports the gaps that emerged. The agent chooses the year range of each stage itself, and the verifier checks those ranges as well as the answer, so an off-by-one year does not slip through."
+highlights:
+  - "Real data: 21,934 ACL Anthology papers from 2016 to 2024, 493 NLP concepts with their embeddings"
+  - "Two stages, before and after the cutoff: the agent picks the years and carries the gap set between tools"
+  - "The verifier rederives every call from saved files and checks the year ranges, not only the answer"
+  - "Runs offline on bundled data, in integer and fraction arithmetic"
+steps:
+  - "Choose a corpus, a cutoff year, a frequency floor, a similarity threshold, a Jaccard ceiling and the growth that counts as emerged"
+  - "The agent finds every gap from the corpus's first year to the cutoff year"
+  - "It counts how often each of those gaps was studied together from the year after the cutoff to the last year"
+  - "It submits the gap count and the emerged gaps, and the verdict shows whether both match the exact answer"

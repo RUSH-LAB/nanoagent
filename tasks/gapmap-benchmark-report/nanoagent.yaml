@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: gapmap-benchmark-report
+name: GapMap Benchmark Report
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+# The logs are bundled: no network. The tools never write, but every plugin may write its workspace.
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_benchmark:
+    description: Pin the task's answer key, a bundled benchmark log's raw runs with min_runs, and the summary table the rules give; refuses invalid data, or a min_runs that is not an int from 1 to 10
+  get_runs:
+    description: Get a bundled benchmark log exactly as stored, its runs {run_id, method, corpus_size, status, wall_ms, peak_mb, tokens} sorted by run_id, failed runs included; no median, speedup or summary is computed
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  benchmark-report:
+    description: Summarize a benchmark log of GapMap's LSH pipeline against the naive all-pairs baseline as the table a paper reports, per corpus size each method's median processing time, peak memory and token count, LSH's speedup, and whether LSH wins on every metric
+    runner: agent
+    tools: [get_runs]
+    reference: pin_benchmark
+    instructions: |-
+      Task. Summarize the benchmark log of the task's dataset into one row per corpus size, applying the rules below by hand. No tool computes medians or summaries for you.
+      Plan. Exactly two tool calls, nothing else: (1) get_runs with the task's dataset; (2) submit.
+      Rules.
+      B1. Only runs with status ok count. Ignore failed runs entirely.
+      B2. Group the ok runs by (corpus_size, method). A group's runs is its number of ok runs, possibly 0. A group is sufficient if runs >= min_runs.
+      B3. For a sufficient group, each metric's median is the lower median: sort that metric's values ascending and take the value at index (n - 1) // 2, so [3, 5, 8, 9] gives 5, not 6.5. Sort each metric separately; the three medians may come from different runs. For a group that is not sufficient, wall_ms, peak_mb and tokens are null.
+      B4. speedup_pct = (200 * naive + lsh) // (2 * lsh), in integers, where naive and lsh are the two median wall_ms: 100 * naive / lsh rounded half up (201 and 200 give 101). It is null unless both groups are sufficient. Below 100 means LSH was slower.
+      B5. lsh_wins is true only if both groups are sufficient and lsh's median is strictly lower than naive's on all three metrics. A tie on any metric makes it false.
+      B6. One row per corpus size that appears anywhere in the log, failed runs included (a size whose runs all failed has runs 0 and null metrics for both methods). Rows are sorted by corpus_size ascending.
+      Output. Submit {dataset, min_runs, rows}. dataset and min_runs are the task input's, copied unchanged. Each row is {corpus_size, naive, lsh, speedup_pct, lsh_wins}, and naive and lsh are each {runs, wall_ms, peak_mb, tokens}.
+      Do not restate the rules. In your thinking, for each corpus size list only each method's sorted ok values per metric and the resulting medians. Then immediately call submit with the full output.

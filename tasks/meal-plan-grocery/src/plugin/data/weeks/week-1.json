@@ -1,0 +1,15 @@
+{
+  "meals": [
+    {"recipe": "pancakes", "servings": "6"},
+    {"recipe": "omelette", "servings": "1"},
+    {"recipe": "tomato soup", "servings": "0"}
+  ],
+  "pantry": [
+    {"ingredient": "milk", "amount": "0.5", "unit": "l"},
+    {"ingredient": "egg", "amount": "6", "unit": "count"},
+    {"ingredient": "oil", "amount": "1.5", "unit": "tsp"},
+    {"ingredient": "cheese", "amount": "20", "unit": "g"},
+    {"ingredient": "rice", "amount": "500", "unit": "g"},
+    {"ingredient": "tomato", "amount": "2", "unit": "count"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "alaska-aam60-flight-policy",
+  "name": "State of Alaska AAM 60 Travel Flight Policy",
+  "slug": "alaska-aam60",
+  "title": "State of Alaska Administrative Manual (AAM) 60, Travel",
+  "frozen_file": "alaska-aam60_policy.txt",
+  "sha256": "fc061bd4d184cb291a47b4e79bc8887901650dbd9712134bfa5f7836a81ad4a5",
+  "raw_pdf_sha256": "da8b2d8cc96a10a2c99dca94a80a4cc031aefc704e84fdfca604ca98bef0673c",
+  "words": 10574,
+  "lines": 1190,
+  "source": "https://doa.alaska.gov/dof/manuals/aam/resource/60t.pdf",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 32,
+  "currency": "USD",
+  "background_offers": 0
+}

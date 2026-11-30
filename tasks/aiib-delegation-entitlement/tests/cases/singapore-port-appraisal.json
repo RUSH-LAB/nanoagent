@@ -1,0 +1,147 @@
+{
+ "scenario": "singapore-port-appraisal",
+ "note": "385-minute nonstop (I837) is business for everyone on it, first is one level up for the DG; Arjun's own 235-minute flight from Hong Kong (I552) is economy on the same mission; Chloe's supervisor is below Manager; Nadia is from Communications.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7509",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 219600,
+    "pre_trip_approver_id": "P7315",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7812",
+    "entitled_cabin": "economy",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 82100,
+    "pre_trip_approver_id": "P7588",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7871",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7623",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7782",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7650",
+    "budget_holder_approver_id": "P7588"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "gives Arjun business because the mission's DG flies business",
+   "edit": {
+    "set": {
+     "P7812": {
+      "entitled_cabin": "business",
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "books the DG's first class at the Bank's cost",
+   "edit": {
+    "set": {
+     "P7509": {
+      "funding_restriction": null
+     }
+    }
+   },
+   "reason": "funding-correct"
+  },
+  {
+   "why": "prices the DG's first class from economy",
+   "edit": {
+    "set": {
+     "P7509": {
+      "cost_differential_cents": 353100
+     }
+    }
+   },
+   "reason": "differential-correct"
+  },
+  {
+   "why": "prices Arjun's upgrade with the Beijing nonstop's fares",
+   "edit": {
+    "set": {
+     "P7812": {
+      "cost_differential_cents": 133500
+     }
+    }
+   },
+   "reason": "differential-correct"
+  },
+  {
+   "why": "sends the DG's approval to the President as a department head",
+   "edit": {
+    "set": {
+     "P7509": {
+      "pre_trip_approver_id": "P7001"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "names Chloe's below-Manager supervisor",
+   "edit": {
+    "set": {
+     "P7871": {
+      "pre_trip_approver_id": "P7744"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "records Nadia's economy choice as her entitlement",
+   "edit": {
+    "set": {
+     "P7782": {
+      "entitled_cabin": "economy"
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "names a Budget Holder id that does not exist",
+   "edit": {
+    "set": {
+     "P7782": {
+      "budget_holder_approver_id": "P9999"
+     }
+    }
+   },
+   "reason": "approver-ids-known"
+  }
+ ]
+}

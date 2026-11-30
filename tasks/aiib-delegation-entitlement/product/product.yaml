@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Ten delegations, one directive: who flies business, who pays how much, and who signs off"
+summary: "An agent works a whole delegation of a fictional multilateral bank at once, under a toy handbook paraphrased from the AIIB Directive on Official Travel (ILF-2024-005). For every traveler it decides the entitled cabin (four hours of cumulative flight time, training, senior roles), whether a requested upgrade needs pre-authorization, who pays for it and the fare difference in cents, the Travel Approving Authority up the org chart (Manager grade inferred from the grade ladder), and any second sign-off from the planning unit's Budget Holder. A deterministic verifier checks every traveler, gives partial credit per exactly right traveler, and names the rule and the minutes or cents behind each miss. Ask it to run a scenario: hanoi-grid-mission, jakarta-toll-road-signing, tashkent-delegation, seoul-cofinancing-roundtable, ulaanbaatar-delegation, london-green-bond-launch, dhaka-flood-resilience-mission, osaka-investor-roadshow, manila-safeguards-week or singapore-port-appraisal."
+highlights:
+  - "Group entitlement: 3 to 5 travelers per delegation, each with an exact correct entry and no LLM judge"
+  - "Real policy edges: 239 vs 240 minutes in both directions, legs that add up, a Vice President in a training course, a colleague flying from another office"
+  - "Org-chart reasoning: walk past supervisors below Manager grade, and add the Budget Holder for cross-unit travel"
+  - "Fully offline: a fictional bank, airlines and flights with precomputed in-air minutes"
+steps:
+  - "Name a scenario, for example hanoi-grid-mission"
+  - "The agent reads the delegation and its org chart, then looks up each itinerary"
+  - "It submits one entitlement and approval slip per traveler"
+  - "The verifier checks the traveler set, then every field, scores each exactly right traveler, and explains each miss with a reason code"

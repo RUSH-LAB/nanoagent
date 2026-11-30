@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Plan your courses into semesters, prerequisites first"
+summary: "List the courses you need with their credits and prerequisites, and the most credits you want per semester, and it builds a plan that takes every course after its prerequisites, or tells you exactly what makes a plan impossible."
+highlights:
+  - "Catches prerequisite cycles, missing prerequisites and courses too big for the cap"
+  - "Never puts a course in the same semester as its prerequisite"
+  - "Checks any plan you already have and lists every problem"
+steps:
+  - "List your courses with credits and prerequisites"
+  - "Set the most credits you want in one semester"
+  - "It returns a semester-by-semester plan, or what blocks one"

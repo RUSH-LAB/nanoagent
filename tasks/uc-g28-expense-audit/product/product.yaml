@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Audit a UC travel expense report down to the last cent"
+summary: "An agent audits one University of California travel expense report under a toy handbook paraphrased from Bulletin G-28: the $92 daily M&IE cap that is not a per diem, the under-24-hour and 30-day rules, the $333 lodging cap, coach-only airfare with four listed exceptions, receipt thresholds, duplicates and personal items. It flags each line not paid in full with a typed reason and gives the corrected total; a deterministic verifier checks it. Ask it to run a scenario: san-diego-entomologist, east-coast-recruiter, boston-keynote-speaker, sacramento-policy-analyst, los-angeles-board-member, oakland-budget-analyst, seattle-clinical-researcher, san-francisco-archivist, denver-grants-officer, portland-visiting-lecturer or phoenix-admissions-counselor."
+highlights:
+  - "One correct audit per scenario, recomputed by a pure-Python oracle with no LLM judge"
+  - "Every trap sits on a real G-28 edge: $92.00 vs $92.01, 1439 vs 1440 minutes, $333.00 vs $333.01, 43199 vs 43200 minutes, a $75.00 vs $75.01 host gift"
+  - "Partial credit for the lines and total an audit gets right; valid only when every cent is"
+  - "Integer cents and typed reason codes throughout; fully offline"
+steps:
+  - "Name a scenario, for example sacramento-policy-analyst"
+  - "The agent reads the expense report with every line's typed facts"
+  - "It submits the flagged lines with reason codes and the corrected total"
+  - "The verifier explains the verdict, line by line, with the rule and the numbers"

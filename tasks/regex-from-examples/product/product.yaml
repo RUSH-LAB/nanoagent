@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Write a regex, proven exactly right or wrong"
+summary: "Ask for a regex for one of eight formats - time24, hex_color, semver, us_zip, octet, identifier, slug or price. Example: 'Write a regex for the octet format.' An agent writes it from an exact description, and a verifier proves it matches exactly the right strings."
+highlights:
+  - "Exact verdicts: any equivalent regex passes, however it is written"
+  - "Each wrong regex comes with the shortest string it gets wrong"
+  - "Its own regex engine, so no pattern can hang the checker"
+steps:
+  - "Ask for a regex for one of the formats: time24, hex_color, semver, us_zip, octet, identifier, slug or price"
+  - "The agent reads the description and examples, writes a pattern and tests it"
+  - "It submits the pattern, and the verdict card shows whether it is exactly right"

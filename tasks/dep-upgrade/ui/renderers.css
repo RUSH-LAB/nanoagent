@@ -1,0 +1,36 @@
+/* Styles for this plugin's renderer (renderers.js), the upgrade report and the verdict's checks, over
+   the kit's (kit/kit.css). They apply only inside the renderer's output, in its own shadow root, and
+   use only the kit's variables, so they follow the host's light and dark themes. A check's state is
+   never colour alone: every mark has a label. */
+
+.upgrade-card { display: grid; gap: 14px; min-width: 0; }
+.upgrade-head { display: grid; gap: 2px; }
+.upgrade-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 16px; overflow-wrap: anywhere; }
+.upgrade-title .icon { color: var(--accent); flex: none; }
+.upgrade-section { display: grid; gap: 8px; }
+.upgrade-section h4 { font-size: 14px; font-weight: 650; margin: 0; }
+
+.checks { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13px; }
+.check-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; }
+.check-head .icon { flex: none; }
+.check-head > span { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.check-id { color: var(--muted); font-size: 11.5px; }
+.check-ok .icon { color: var(--ok); }
+.check-bad .icon { color: var(--bad); }
+.check-skip { color: var(--muted); }
+.check-message, .check-values { margin: 2px 0 0 20px; overflow-wrap: anywhere; }
+.check-bad .check-message { color: var(--bad); }
+
+.notes { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.notes.mono { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.changed-files { display: grid; gap: 8px; }
+.changed-path { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.diff { font-family: var(--mono); font-size: 12.5px; line-height: 1.45; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); overflow-x: auto; max-height: 420px; overflow-y: auto; }
+.diff-line { display: grid; grid-template-columns: 18px minmax(0, 1fr); padding: 0 10px; white-space: pre; }
+.diff-sign { color: var(--muted); user-select: none; }
+.diff-add { background: var(--ok-soft); }
+.diff-del { background: var(--bad-soft); }
+.diff-hunk { color: var(--muted); background: var(--surface); padding-top: 4px; padding-bottom: 4px; }
+.diff-hunk .diff-sign { display: none; }
+.diff-hunk .diff-text { grid-column: 1 / -1; }
+.about-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); overflow-wrap: anywhere; }

@@ -1,0 +1,40 @@
+{
+    "solutions": [
+        {
+            "word": "CAT",
+            "found": true,
+            "start_row": 1,
+            "start_column": 1,
+            "end_row": 1,
+            "end_column": 3,
+            "direction": "E"
+        },
+        {
+            "word": "DOG",
+            "found": true,
+            "start_row": 4,
+            "start_column": 4,
+            "end_row": 4,
+            "end_column": 6,
+            "direction": "E"
+        },
+        {
+            "word": "TAC",
+            "found": true,
+            "start_row": 1,
+            "start_column": 3,
+            "end_row": 1,
+            "end_column": 1,
+            "direction": "W"
+        },
+        {
+            "word": "BEE",
+            "found": false,
+            "start_row": null,
+            "start_column": null,
+            "end_row": null,
+            "end_column": null,
+            "direction": null
+        }
+    ]
+}

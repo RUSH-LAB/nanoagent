@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: gapmap-rater-agreement
+name: GapMap Rater Agreement
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+# The ratings are bundled synthetic fixtures: no network. The tools never write, but every plugin may write its workspace.
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_agreement:
+    description: Pin the task's answer key, a bundled ratings table's raw labels, raters and gaps with the selected raters, and the agreement the rules give; refuses invalid data, or a selection of fewer than 2 raters, unsorted, repeated or naming an unknown rater
+  get_ratings:
+    description: Get a bundled ratings table of synthetic expert labels exactly as stored, its labels (in their fixed order), raters (sorted) and gaps {gap_id, pair, ratings} sorted by gap_id, each ratings a map from rater to label that may omit raters; no agreement, count or majority is computed
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  rater-agreement:
+    description: Measure how much a chosen set of expert raters agree, beyond chance, on labelling GapMap's proposed research gaps, as Fleiss' kappa in exact fractions with the vote totals it is built from, and each gap's majority label and whether it was unanimous
+    runner: agent
+    tools: [get_ratings]
+    reference: pin_agreement
+    instructions: |-
+      Task. Compute the selected raters' agreement on the task's ratings table, applying the rules below by hand. No tool computes agreement for you.
+      Plan. Exactly two tool calls, nothing else: (1) get_ratings with the task's dataset; (2) submit.
+      Rules.
+      G1. Only ratings from the task's raters count. Ignore every other rater.
+      G2. A gap is complete if every selected rater rated it. N is the number of complete gaps, n the number of selected raters, and M = N * n.
+      G3. Over the complete gaps only: count each gap's votes per label; S is the sum, over every complete gap and label, of that count squared; label_totals[j] is label j's total votes, in the table's labels order (an unused label gets 0); T is the sum of label_totals[j] squared.
+      G4. kappa = (M * (S - M) - (n - 1) * T) / ((n - 1) * (M * M - T)), reduced to lowest terms with a positive denominator and the sign on the numerator (14/36 gives 7/18, -2/4 gives -1/2). kappa is null if M * M = T, which happens when N = 0 or every vote on the complete gaps went to one label. It may be negative.
+      G5. For every gap, complete or not: majority is the label with strictly more selected votes than any other; it is null if two or more labels tie for the most, or if no selected rater rated the gap. unanimous is true only if the gap is complete and every selected rater gave the same label.
+      G6. List the gaps sorted by gap_id.
+      Output. Submit {dataset, raters, complete_gaps, label_totals, kappa, gaps}. dataset and raters are the task input's, copied unchanged. complete_gaps is N. label_totals is [{label, votes}] for every table label, in the table's order. kappa is {numerator, denominator} or null. gaps is [{gap_id, majority, unanimous}] for every gap of the table.
+      Do not restate the rules. In your thinking, list only each complete gap's vote counts, then S, label_totals, T, M and the reduced kappa, then each gap's majority. Then immediately call submit with the full output.

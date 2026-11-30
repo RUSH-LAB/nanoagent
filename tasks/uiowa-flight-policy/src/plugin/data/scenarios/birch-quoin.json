@@ -1,0 +1,154 @@
+{
+  "id": "birch-quoin",
+  "category": "easy",
+  "overlays": [
+    "date_arithmetic"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to London on February 8th for the history symposium at King's College, which opens on the 10th. Economy is fine.",
+  "trip": {
+    "traveller_name": "Samuel Okafor",
+    "traveller_title": "Professor of History",
+    "origin": "ORD",
+    "destination": "LHR",
+    "travel_date": "2027-02-08",
+    "booking_date": "2026-12-09",
+    "purpose": "History symposium at King's College London",
+    "business_destination": "LHR",
+    "business_dates": "2027-02-10 to 2027-02-12",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "LHR",
+        "date": "2027-02-08",
+        "return_date": "",
+        "background": 2,
+        "flights": {
+          "american": {
+            "carrier": "AA",
+            "depart": "17:45"
+          },
+          "british": {
+            "carrier": "BA",
+            "depart": "18:30"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "21:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 65500
+          },
+          {
+            "slot": "british-economy",
+            "flight": "british",
+            "cabin": "ECONOMY",
+            "fare_cents": 61200
+          },
+          {
+            "slot": "british-business",
+            "flight": "british",
+            "cabin": "BUSINESS",
+            "fare_cents": 340000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 64000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "british-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE",
+      "FOREIGN_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    },
+    {
+      "lines": [
+        442,
+        442
+      ],
+      "sha256": "e8e6c6d1810ace24784d23d24806b61cca659af4cb9830d0eb921f321e9df784",
+      "quote": "Basic requirements for foreign travel are the same as those for Domestic travel.",
+      "why": "the same rules abroad"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Foreign travel follows the domestic rules (line 442): coach at the lowest fare (lines 91, 97). Every overnight flight lands on February 9th, a day before the symposium. BA at $612."
+}

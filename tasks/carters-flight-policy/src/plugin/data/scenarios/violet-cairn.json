@@ -1,0 +1,108 @@
+{
+  "id": "violet-cairn",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm doing the Orlando store visits on December 18th and bringing my son Leo along; my own ticket is already booked. Please book a seat for Leo on the company, Atlanta to Orlando.",
+  "trip": {
+    "traveller_name": "Leo Brandt",
+    "traveller_title": "Son of the employee",
+    "passenger": "CHILD",
+    "accompanies": "Erica Brandt",
+    "home_country": "US",
+    "department": "",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "MCO",
+    "travel_date": "2026-12-18",
+    "return_date": "",
+    "booking_date": "2026-11-30",
+    "purpose": "Going with his mother on her Orlando store visits",
+    "purpose_kind": "PERSONAL",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "MCO",
+        "date": "2026-12-18",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "08:00"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "10:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 15900
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 13900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMPANION_NOT_COVERED",
+      "OUTSIDE_POLICY_SCOPE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "SPOUSE_AND_FAMILY"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        415,
+        416
+      ],
+      "sha256": "c58ac5e603c76dbac1ddd355aed3b755c567e39cc66b01454938ea6d6e6c174c",
+      "quote": "C. Expenses for guests who are not spouses or domestic partners are subject to the above rules. Any expenses for children taken on a business trip are personal and are not reimbursable.",
+      "why": "expenses for children taken on a business trip are personal"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 415-416: any expenses for children taken on a business trip are personal and are not reimbursable. The company buys no ticket for the child."
+}

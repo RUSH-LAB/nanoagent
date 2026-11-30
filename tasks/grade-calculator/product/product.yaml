@@ -1,0 +1,19 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Final grades from a syllabus and a gradebook, checked line by line"
+summary: >-
+  Grade Calculator reads a course's syllabus and its gradebook and works out every student's final
+  percentage and letter grade: category weights, a drop-the-lowest rule, late penalties in
+  percentage points, and whatever letter cutoffs the course actually uses. Every answer is checked
+  by code that reads the same two files and applies the rules itself, so a grade is either right or
+  it is named as wrong, student by student. It is for anyone who wants a second pair of eyes on a
+  spreadsheet full of grades before the marks go out.
+highlights:
+  - "Exact arithmetic end to end: every number is a decimal string, never a float"
+  - "Says which student is wrong and what the rules give, not just that something is off"
+  - "The course's own cutoffs win, even when they are not 90/80/70/60"
+  - "Reads only the two files you point it at, and reaches no network at all"
+steps:
+  - "Put your syllabus and gradebook, as JSON, where the plugin can read them"
+  - "Ask for the final grades for that pair of files"
+  - "It reads the syllabus, scores every category and reports a grade per student"
+  - "The result card shows each student's percentage and letter, with the verdict on all 13 checks"

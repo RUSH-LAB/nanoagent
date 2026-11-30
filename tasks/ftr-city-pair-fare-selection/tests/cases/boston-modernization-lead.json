@@ -1,0 +1,33 @@
+{
+ "scenario": "boston-modernization-lead",
+ "note": "Contractors may not use contract fares (301-10.111(f)), whatever the contracting officer said.",
+ "expected": {
+  "decision": "not_eligible",
+  "carrier": null,
+  "fare_type": null,
+  "fare_cents": 0,
+  "max_authorizable_cabin": null,
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "books the federal colleague's AA _CA fare",
+   "change": {
+    "decision": "use_contract_fare",
+    "carrier": "AA",
+    "fare_type": "_CA",
+    "fare_cents": 8200,
+    "max_authorizable_cabin": "economy",
+    "mie_total_cents": 13800
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "not_eligible but still prices M&IE",
+   "change": {
+    "mie_total_cents": 13800
+   },
+   "reason": "fields-match-decision"
+  }
+ ]
+}

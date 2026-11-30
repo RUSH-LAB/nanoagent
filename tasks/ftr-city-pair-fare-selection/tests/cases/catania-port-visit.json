@@ -1,0 +1,47 @@
+{
+ "scenario": "catania-port-visit",
+ "note": "ATL-CTA has two award rows; on 2026-11-10 DL's (from 10/22) is in effect, not UA's (to 10/20). 735 scheduled min > 480: premium-economy ceiling and requested, but DL has no _CP, so step down to economy: DL _CA $709.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "DL",
+  "fare_type": "_CA",
+  "fare_cents": 70900,
+  "max_authorizable_cabin": "premium_economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "books United's expired $555 _CA",
+   "change": {
+    "carrier": "UA",
+    "fare_cents": 55500
+   },
+   "reason": "award-in-effect"
+  },
+  {
+   "why": "books YCA though _CA seats are available",
+   "change": {
+    "fare_type": "YCA",
+    "fare_cents": 138800
+   },
+   "reason": "fare-type-correct"
+  },
+  {
+   "why": "reports the booked cabin as the ceiling",
+   "change": {
+    "max_authorizable_cabin": "economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "books United's expired business fare",
+   "change": {
+    "carrier": "UA",
+    "fare_type": "_CB",
+    "fare_cents": 650000,
+    "max_authorizable_cabin": "business"
+   },
+   "reason": "cabin-ceiling-correct"
+  }
+ ]
+}

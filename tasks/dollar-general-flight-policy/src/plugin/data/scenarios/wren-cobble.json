@@ -1,0 +1,148 @@
+{
+  "id": "wren-cobble",
+  "category": "flag",
+  "overlays": [
+    "date_arithmetic",
+    "month_end",
+    "approval_required",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "rook-meadow",
+    "nettle-fjord"
+  ],
+  "ambiguity_note": "none: an officer's approval is required and missing; the text is clear",
+  "request": "I need Seattle to Denver on Sunday January 3rd: the Denver distribution center's year-end inventory count came up short and I have to lead the recount Monday. Economy, cheapest.",
+  "trip": {
+    "traveller_name": "Nathan Cho",
+    "traveller_title": "Inventory Control Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Inventory Control",
+    "is_officer": false,
+    "origin": "SEA",
+    "destination": "DEN",
+    "travel_date": "2027-01-03",
+    "personal_travel_date": "",
+    "booking_date": "2026-12-28",
+    "purpose": "Lead the year-end inventory recount at the Denver distribution center",
+    "purpose_kind": "STORE_VISIT",
+    "late_booking_reason": "The year-end inventory count came up short and the recount starts Monday",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Olivia Grant",
+        "title": "Senior Manager, Inventory Control",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "SEA",
+        "destination": "DEN",
+        "date": "2027-01-03",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "07:20"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "10:05"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "14:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 23800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 26500
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 24900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "alaska-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ADVANCE_PURCHASE_TOO_LATE",
+      "APPROVAL_REQUIRED"
+    ],
+    "approvers": [
+      "COMPANY_OFFICER"
+    ],
+    "clauses": [
+      "ADVANCED_BOOKING"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        198,
+        201
+      ],
+      "sha256": "3dc465858f9b0609a76711726f74b14a5bd434feb61cc6f858007ae6b0628732",
+      "quote": "Whenever possible, all airline reservations must be made at least fourteen (14) days or more in advance of travel in order to avoid significantly higher fares. You must have a valid reason fo r booking airline reservations less than fourteen (14) days in advance of travel. Trips booked less than seven (7) days in advance of travel will require a valid business reason and officer approval for the trip.",
+      "why": "fourteen days whenever possible; under fourteen a valid reason; under seven also officer approval"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        209,
+        211
+      ],
+      "quote": "Exceptions to the advanced booking and booking on -line policies listed above may be made based on the needs of the business or finding a lower cost elsewhere.",
+      "why": "exceptions explained when expenses are entered; the officer approval for the trip still applies"
+    }
+  ],
+  "design_notes": "Booked December 28 for January 3: 6 calendar days, across the year end, less than seven (lines 200-201): the trip needs a valid business reason (given) and officer approval, which is not on file. The senior manager's trip approval is not enough. Hold the lowest fare for the officer's approval; approval required, not 'no compliant offer'."
+}

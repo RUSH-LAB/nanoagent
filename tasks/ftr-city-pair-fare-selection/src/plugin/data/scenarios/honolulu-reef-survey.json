@@ -1,0 +1,46 @@
+{
+ "scenario": "honolulu-reef-survey",
+ "request_text": "Reef survey planning in Honolulu, connecting in Los Angeles. It is a US trip, so I looked up the Washington to Honolulu city pair under the WAS code and found nothing; Southwest out of BWI is $144 though. Premium economy would help on a trip this long, and what is my meal rate for Hawaii?",
+ "traveler": {
+  "traveler_id": "E3391",
+  "name": "Keanu Alvarez",
+  "agency": "NOAA, National Ocean Service (Silver Spring)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "HNL",
+ "travel_date": "2027-01-25",
+ "requested_cabin": "premium_economy",
+ "segments": [
+  {
+   "flight": "AA 1203",
+   "origin": "DCA",
+   "destination": "LAX",
+   "depart_local": "2027-01-25T06:00",
+   "arrive_local": "2027-01-25T08:50",
+   "depart_utc": "2027-01-25T11:00Z",
+   "arrive_utc": "2027-01-25T16:50Z",
+   "in_air_minutes": 350
+  },
+  {
+   "flight": "AA 7",
+   "origin": "LAX",
+   "destination": "HNL",
+   "depart_local": "2027-01-25T10:00",
+   "arrive_local": "2027-01-25T13:30",
+   "depart_utc": "2027-01-25T18:00Z",
+   "arrive_utc": "2027-01-25T23:30Z",
+   "in_air_minutes": 330
+  }
+ ],
+ "scheduled_journey_minutes": 750,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "honolulu",
+  "travel_status_start_local": "2027-01-25T04:00",
+  "travel_status_end_local": "2027-01-30T22:00",
+  "travel_status_minutes": 8280,
+  "calendar_days": 6
+ }
+}

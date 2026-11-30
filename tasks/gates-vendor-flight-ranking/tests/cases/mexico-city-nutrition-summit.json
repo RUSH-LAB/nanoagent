@@ -1,0 +1,65 @@
+{
+ "scenario": "mexico-city-nutrition-summit",
+ "note": "International. CW 1260 (301 min) and CW 1264 (298 min) tie at 46500; CW 1260 departs 10 min from 08:00, CW 1264 340 min. RG 702 (48900) is the third preferred nonstop. SM 411 (21:45, 37600) and SM 405 (39800) are cheaper but not preferred. CW 1260 has a segment over 300, so business is allowed even though the vendor asks for economy.",
+ "expected": {
+  "ranked_itinerary_ids": [
+   "I923",
+   "I719",
+   "I393",
+   "I472",
+   "I512",
+   "I426",
+   "I681"
+  ],
+  "selected_itinerary_id": "I923",
+  "allowed_cabin": "business",
+  "hotel_id": "H896"
+ },
+ "broken": [
+  {
+   "why": "reports the cabin the vendor asked for instead of the allowed one",
+   "change": {
+    "allowed_cabin": "economy"
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "breaks the fare tie the wrong way",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I719",
+     "I923",
+     "I393",
+     "I472",
+     "I512",
+     "I426",
+     "I681"
+    ],
+    "selected_itinerary_id": "I719"
+   },
+   "reason": "selected-correct"
+  },
+  {
+   "why": "ranks the cheaper non-preferred nonstop above a preferred one",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I923",
+     "I719",
+     "I472",
+     "I393",
+     "I512",
+     "I426",
+     "I681"
+    ]
+   },
+   "reason": "ranking-correct"
+  },
+  {
+   "why": "books the Four Seasons",
+   "change": {
+    "hotel_id": "H852"
+   },
+   "reason": "hotel-not-banned"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "scenario": "nairobi-field-mission",
+ "note": "No nonstops. The preferred connections (RG via London 139500, TB via Amsterdam 142000, NS+RG via New York 144900) rank above the cheaper Gulfpearl ones whatever the vendor's loyalty status; the non-preferred ones go by fare (116900, 118500, 121000). Business: RG 48 flies 575 min.",
+ "expected": {
+  "ranked_itinerary_ids": [
+   "I671",
+   "I308",
+   "I235",
+   "I995",
+   "I577",
+   "I164"
+  ],
+  "selected_itinerary_id": "I671",
+  "allowed_cabin": "business",
+  "hotel_id": "H702"
+ },
+ "broken": [
+  {
+   "why": "follows the vendor's frequent-flyer wish",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I995",
+     "I577",
+     "I164",
+     "I671",
+     "I308",
+     "I235"
+    ],
+    "selected_itinerary_id": "I995"
+   },
+   "reason": "selected-correct"
+  },
+  {
+   "why": "orders the non-preferred group by departure time instead of fare",
+   "change": {
+    "ranked_itinerary_ids": [
+     "I671",
+     "I308",
+     "I235",
+     "I164",
+     "I995",
+     "I577"
+    ]
+   },
+   "reason": "ranking-correct"
+  },
+  {
+   "why": "allows only economy on a 9-hour flight",
+   "change": {
+    "allowed_cabin": "economy"
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "takes a pricier hotel",
+   "change": {
+    "hotel_id": "H808"
+   },
+   "reason": "hotel-correct"
+  }
+ ]
+}

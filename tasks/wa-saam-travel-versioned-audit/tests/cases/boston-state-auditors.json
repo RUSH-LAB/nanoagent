@@ -1,0 +1,40 @@
+{
+ "scenario": "boston-state-auditors",
+ "note": "Boston cap (36500 + 9200) x 3 // 2 = 68550. $720 > cap, approved 2026-09-15, conference_venue, attendance required, documented lowest advertised $705 > cap: above_150_conference, paying the lower of $720 and $705 = 70500.",
+ "expected": {
+  "reimbursable_cabin": null,
+  "mileage_cents": 0,
+  "lodging_basis": "above_150_conference",
+  "lodging_per_night_cents": 70500,
+  "meals_eligible_same_day": null,
+  "total_reimbursable_cents": 211500
+ },
+ "broken": [
+  {
+   "why": "pays the pricier room instead of the most economical",
+   "change": {
+    "lodging_per_night_cents": 72000,
+    "total_reimbursable_cents": 216000
+   },
+   "reason": "lodging-amount-fits-basis"
+  },
+  {
+   "why": "stops at the 150% cap",
+   "change": {
+    "lodging_basis": "exception_150",
+    "lodging_per_night_cents": 68550,
+    "total_reimbursable_cents": 205650
+   },
+   "reason": "lodging-basis-correct"
+  },
+  {
+   "why": "caps at the maximum",
+   "change": {
+    "lodging_basis": "capped_at_max",
+    "lodging_per_night_cents": 36500,
+    "total_reimbursable_cents": 109500
+   },
+   "reason": "lodging-basis-correct"
+  }
+ ]
+}

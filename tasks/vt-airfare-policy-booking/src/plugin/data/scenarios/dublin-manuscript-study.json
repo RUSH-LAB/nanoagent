@@ -1,0 +1,16 @@
+{
+ "scenario": "dublin-manuscript-study",
+ "request_text": "Manuscript study at Trinity College Dublin, flying February 1. Aer Lingus economy is fine. Please lock the fare in now before it climbs.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T113",
+ "destination": "DUB",
+ "departure_date": "2027-02-01",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "economy",
+ "funding": "non_federal",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

@@ -1,0 +1,155 @@
+{
+  "id": "fennel-bay",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "gorse-hollow",
+  "twin_fact": "funding STATE_FUNDS or LOCAL_FUNDS",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me from Houston to Chicago O'Hare on January 20th for the marine science symposium, which starts the next morning. Economy is fine.",
+  "trip": {
+    "traveller_name": "Dr. Hannah Weiss",
+    "traveller_title": "Assistant Professor of Marine Biology",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "ORD",
+    "travel_date": "2027-01-20",
+    "booking_date": "2026-12-28",
+    "must_arrive_by": "2027-01-21 08:00",
+    "purpose": "Present at the marine science symposium in Chicago",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2026-12-20",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Life Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "ORD",
+        "date": "2027-01-20",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-early": {
+            "carrier": "UA",
+            "depart": "07:10"
+          },
+          "american-am": {
+            "carrier": "AA",
+            "depart": "08:05"
+          },
+          "united-noon": {
+            "carrier": "UA",
+            "depart": "12:40"
+          },
+          "american-pm": {
+            "carrier": "AA",
+            "depart": "14:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-early-economy",
+            "flight": "united-early",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "american-am-economy",
+            "flight": "american-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "united-noon-economy",
+            "flight": "united-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "american-pm-economy",
+            "flight": "american-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-am-economy",
+      "united-early-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "PREFERRED_CARRIER_REQUIRED",
+      "STATE_CONTRACT_AIRLINE",
+      "CONTRACT_EXCEPTION_DOCUMENTED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS",
+      "CONSERVATION_OF_FUNDS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    },
+    {
+      "lines": [
+        199,
+        201
+      ],
+      "sha256": "8cb934766774ed3e7717f9bb12a68562c3cfd8d9bab6c463564ac96cae5ca0ba",
+      "quote": "Expenses incurred on state funds must follow the State Travel Management Program (STMP)",
+      "why": "state funds follow the STMP, whose airline contracts are in Concur"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "State funds: the airfare must come from the STMP contract airline if available (line 477); American has seats, so its cheapest fare ($226). Audit: a careful reader may also book United ($198) under conservation of funds (lines 109-111), with the exception Concur documents automatically and that a manual booking documents with 'the cost comparison' (lines 478-480); Textravel (lines 97-100) lets a lower-cost non-contract fare stand. Both offers are accepted."
+}

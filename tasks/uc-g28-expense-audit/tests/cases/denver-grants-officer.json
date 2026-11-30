@@ -1,0 +1,81 @@
+{
+ "scenario": "denver-grants-officer",
+ "note": "First class out with chancellor_written_authorization (listed) is paid in full; first class back with traveler_preference pays the 29800 coach fare. The 7501 gift is over the 7500 cap by a cent and pays 7500; the 7500 gift is not over. The 41000 Boulder room is above 33300 but price comparisons are attached. Day 3 M&IE 8900 + 400 tip = 9300: the tip pays 300. Day 2 is exactly 9200.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L02",
+    "reason": "host_gift_over_cap"
+   },
+   {
+    "line_id": "L09",
+    "reason": "mie_over_cap"
+   },
+   {
+    "line_id": "L10",
+    "reason": "non_coach_unjustified"
+   }
+  ],
+  "total_reimbursable_cents": 212250
+ },
+ "broken": [
+  {
+   "why": "cuts the Chancellor-authorized first-class outbound to coach as well",
+   "edit": {
+    "add_flag": [
+     [
+      "L01",
+      "non_coach_unjustified"
+     ]
+    ],
+    "set_total": 144950
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "pays the 75.01 gift in full",
+   "edit": {
+    "drop_flag": [
+     "L02"
+    ],
+    "set_total": 212251
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "caps the comparison-supported Boulder room at 333",
+   "edit": {
+    "add_flag": [
+     [
+      "L04",
+      "lodging_over_cap"
+     ]
+    ],
+    "set_total": 204550
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "flags the 75.00 gift as over the cap too",
+   "edit": {
+    "add_flag": [
+     [
+      "L07",
+      "host_gift_over_cap"
+     ]
+    ],
+    "set_total": 212249
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right lines, but calls the first-class return a personal expense",
+   "edit": {
+    "set_reason": {
+     "L10": "personal_expense"
+    }
+   },
+   "reason": "reasons-correct"
+  }
+ ]
+}

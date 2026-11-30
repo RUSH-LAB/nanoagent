@@ -1,0 +1,7 @@
+/* Styles for this plugin's renderer (renderers.js), the board's score table, over the kit's (kit/kit.css).
+   They apply only inside the renderer's own shadow root and use only the kit's variables, so they
+   follow the host's light and dark themes. */
+
+.scores { display: grid; gap: 8px; min-width: 0; }
+.scores-note { display: flex; align-items: center; gap: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.scores-note .icon { color: var(--accent); flex: none; }

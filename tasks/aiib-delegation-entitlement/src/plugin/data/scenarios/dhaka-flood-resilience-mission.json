@@ -1,0 +1,27 @@
+{
+ "scenario": "dhaka-flood-resilience-mission",
+ "request_text": "Field mission to Dhaka on 10 May for the flood-resilience embankments project. The route is Silk Crane to Kunming, then the Lotus Coast code-share to Dhaka. Omar, Chloe and Leo all ask for business. Lan asked us to check: 'Neither leg is even four hours, so I assume it is economy all the way?'",
+ "request_date": "2027-02-15",
+ "mission": "Dhaka, Bangladesh: implementation support mission for flood-resilience embankments",
+ "planning_unit": "INF",
+ "travelers": [
+  {
+   "traveler_id": "P7744",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I218"
+  },
+  {
+   "traveler_id": "P7871",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I218"
+  },
+  {
+   "traveler_id": "P7755",
+   "trip_purpose": "mission",
+   "requested_cabin": "business",
+   "itinerary_id": "I218"
+  }
+ ]
+}

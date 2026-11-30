@@ -1,0 +1,50 @@
+_ > nanoagent.plugin.manifest.ManifestConfig:
+id: issue-repro
+name: Issue Repro
+version: 0.2.0
+status: ready
+nanoagent: ~=0.5.0
+
+runtime > nanoagent.plugin.manifest.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.manifest.PermissionsConfig:
+  network > nanoagent.plugin.manifest.NetworkConfig:
+    hosts: [codeload.github.com, datasets-server.huggingface.co, github.com, patch-diff.githubusercontent.com, releases.astral.sh, pypi.org, files.pythonhosted.org]
+  filesystem > nanoagent.plugin.manifest.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.manifest.ToolConfig]:
+  pin_instance:
+    description: Pin an instance from the catalog (its bug report's and fix's digests, where the fix may be fetched from, its checkout's hashes and the judge's key); the task's reference, never the agent's
+  start_instance:
+    description: Set the instance up for this run (the repository at the buggy commit, its CPython and pinned packages) and return the bug report, where its names are defined, related test modules and how tests run; answers complete false while set-up still runs
+  list_files:
+    description: List one folder of the repository; paths are relative to the repository root
+  read_file:
+    description: Read up to 200 lines of one repository file
+  search:
+    description: Search the repository's files line by line with a regular expression
+  write_test:
+    description: Create, append to or replace a test module inside a test folder, and optionally run its new tests on the buggy checkout; nothing else may be written
+  run_tests:
+    description: Run test files or single tests on the buggy checkout and return the outcome counts and the last lines of output
+  judge:
+    description: Record the changed tests and how they behave on the buggy checkout and with the upstream fix (fetched now, never shown), twice each, for the check; call it after your last change, and again while it answers complete false
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.manifest.TaskConfig]:
+  reproduce-issue:
+    description: Reproduce a real SWE-bench Verified bug report (give its id, such as django__django-16485, or its pull request URL) with a minimal test that fails on the buggy commit and passes with the upstream fix, leaving the existing tests unaffected
+    runner: agent
+    tools: [start_instance, list_files, read_file, search, write_test, run_tests, judge]
+    reference: pin_instance
+    instructions: |-
+      Steps are few: call several tools in one step when they do not depend on each other.
+      1. Call start_instance with the task's instance, and again while it answers complete false. It returns the bug report (issue), where the names the report mentions are defined (definitions), test modules whose names match it (related_tests) with the first lines of the first one, the test folders and how tests are named (run_hint). Every path you pass to the other tools is relative to the repository root.
+      2. Read only what you need, in one step: the code the report is about and the related test module (read_file, search).
+      3. Write one small test with write_test and run true: a new test function or class in an existing test module (mode append), or a new test_*.py in a test folder (mode create). It must fail on this checkout because of the reported bug, and pass once the bug is fixed. Never change files outside the test folders, never touch conftest.py, __init__.py or configuration, never edit, weaken, remove or redefine existing tests (not even at run time, through globals(), setattr, exec or reload), and never mark a test skip or xfail. At most 5 new test functions (a parametrized one counts once, at most 50 cases, and may keep cases that pass on the buggy commit as controls) and 150 added lines, in at most 2 files. If write_test lists a test under not_collected, the runner does not run it: rewrite it as the run hint says.
+      4. If the run shows the test passes, or fails for another reason (a typo, an import error, a collection error), fix it with one more write_test.
+      5. Call judge (again while it answers complete false; if its next says a run timed out, move the new tests to a smaller or new test file and call judge again), and when it answers complete true, call submit with: instance (as start_instance named it), tests (every new test, as write_test or judge listed them), files (every file you changed) and claim (20 to 600 characters: what the test asserts and how the bug makes it fail). When steps are short, call judge and submit in the same step.

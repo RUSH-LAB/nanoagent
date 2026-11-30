@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Calculate cutoff-aware growth from fictional original and amended filings"
+summary: "A deterministic evidence task that selects the latest applicable annual revenue filings, normalizes scales, and checks exact growth. All records are synthetic."
+highlights:
+  - "Cutoff dates change which restatement applies"
+  - "Exact Decimal scale normalization and rounding"
+  - "Explicit missing and undefined-base outcomes"
+steps:
+  - "Provide a company, two fiscal years, and an as-of date"
+  - "The agent finds and reads the applicable evidence"
+  - "Receive cited normalized values and growth"

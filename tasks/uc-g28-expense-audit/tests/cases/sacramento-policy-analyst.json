@@ -1,0 +1,55 @@
+{
+ "scenario": "sacramento-policy-analyst",
+ "note": "Exactly 1440 minutes is not less than 24 hours (C4), so each date has its own 9200 cap: 9000 on day 1, 1450 on day 2. Nothing is flagged.",
+ "expected": {
+  "flags": [],
+  "total_reimbursable_cents": 64285
+ },
+ "broken": [
+  {
+   "why": "treats exactly 24 h as under 24 h with an overnight stay: one cap for the whole trip",
+   "edit": {
+    "add_flag": [
+     [
+      "L06",
+      "mie_over_cap"
+     ]
+    ],
+    "set_total": 63035
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "treats it as under 24 h with no overnight stay",
+   "edit": {
+    "add_flag": [
+     [
+      "L03",
+      "mie_short_trip_no_overnight"
+     ],
+     [
+      "L04",
+      "mie_short_trip_no_overnight"
+     ],
+     [
+      "L05",
+      "mie_short_trip_no_overnight"
+     ],
+     [
+      "L06",
+      "mie_short_trip_no_overnight"
+     ]
+    ],
+    "set_total": 53835
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "nothing flagged, but the total is a cent short",
+   "edit": {
+    "set_total": 64284
+   },
+   "reason": "total-consistent-with-flags"
+  }
+ ]
+}

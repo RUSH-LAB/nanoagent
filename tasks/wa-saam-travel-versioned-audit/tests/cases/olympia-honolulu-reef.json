@@ -1,0 +1,45 @@
+{
+ "scenario": "olympia-honolulu-reef",
+ "note": "SEA-SFO-HNL: in-air 125 + 330 = 455, but scheduled one-way 625 with the connection > 480 (R2025); HNL is outside the continental US; approved 2025-02-20, miles exhausted: business. Drives 2 x 61 mi x 700 = 85400 tenths = 8540 cents.",
+ "expected": {
+  "reimbursable_cabin": "business",
+  "mileage_cents": 8540,
+  "lodging_basis": null,
+  "lodging_per_night_cents": 0,
+  "meals_eligible_same_day": null,
+  "total_reimbursable_cents": 8540
+ },
+ "broken": [
+  {
+   "why": "adds up in-air minutes instead of the scheduled one-way time",
+   "change": {
+    "reimbursable_cabin": "tourist"
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "uses the 2024 mileage rate",
+   "change": {
+    "mileage_cents": 8174,
+    "total_reimbursable_cents": 8174
+   },
+   "reason": "mileage-correct"
+  },
+  {
+   "why": "drops the claimed drives",
+   "change": {
+    "mileage_cents": 0,
+    "total_reimbursable_cents": 0
+   },
+   "reason": "mileage-matches-drives"
+  },
+  {
+   "why": "counts only one way",
+   "change": {
+    "mileage_cents": 4270,
+    "total_reimbursable_cents": 4270
+   },
+   "reason": "mileage-correct"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "scenario": "jakarta-toll-road-signing",
+ "note": "425-minute nonstop; both VPs are approved by the President; first class requested; the DG asks for economy.",
+ "expected": {
+  "travelers": [
+   {
+    "traveler_id": "P7315",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": "P7588"
+   },
+   {
+    "traveler_id": "P7342",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": false,
+    "upgrade_levels": 1,
+    "upgrade_approver_role": "TAA_WITH_BU_HEAD",
+    "funding_restriction": "TRAVELER_PAYS_DIFFERENTIAL",
+    "cost_differential_cents": 283500,
+    "pre_trip_approver_id": "P7001",
+    "budget_holder_approver_id": "P7588"
+   },
+   {
+    "traveler_id": "P7509",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7315",
+    "budget_holder_approver_id": null
+   },
+   {
+    "traveler_id": "P7701",
+    "entitled_cabin": "business",
+    "requested_cabin_allowed": true,
+    "upgrade_levels": 0,
+    "upgrade_approver_role": null,
+    "funding_restriction": null,
+    "cost_differential_cents": null,
+    "pre_trip_approver_id": "P7420",
+    "budget_holder_approver_id": "P7588"
+   }
+  ]
+ },
+ "broken": [
+  {
+   "why": "books first class as the host offered",
+   "edit": {
+    "set": {
+     "P7342": {
+      "upgrade_levels": 0,
+      "requested_cabin_allowed": true,
+      "upgrade_approver_role": null,
+      "funding_restriction": null,
+      "cost_differential_cents": null
+     }
+    }
+   },
+   "reason": "upgrade-levels-match-cabins"
+  },
+  {
+   "why": "records the DG's economy request as his entitlement",
+   "edit": {
+    "set": {
+     "P7509": {
+      "entitled_cabin": "economy"
+     }
+    }
+   },
+   "reason": "entitled-cabin-correct"
+  },
+  {
+   "why": "has the VP approve himself via his own office",
+   "edit": {
+    "set": {
+     "P7315": {
+      "pre_trip_approver_id": "P7315"
+     }
+    }
+   },
+   "reason": "no-self-approval"
+  },
+  {
+   "why": "sends the DG's approval to the President",
+   "edit": {
+    "set": {
+     "P7509": {
+      "pre_trip_approver_id": "P7001"
+     }
+    }
+   },
+   "reason": "pre-trip-approver-correct"
+  },
+  {
+   "why": "drops the Budget Holder for the Vice Presidents",
+   "edit": {
+    "set": {
+     "P7342": {
+      "budget_holder_approver_id": null
+     }
+    }
+   },
+   "reason": "budget-holder-correct"
+  },
+  {
+   "why": "names an approver id that does not exist",
+   "edit": {
+    "set": {
+     "P7701": {
+      "pre_trip_approver_id": "P0420"
+     }
+    }
+   },
+   "reason": "approver-ids-known"
+  },
+  {
+   "why": "prices the VP's first-class upgrade from economy instead of from business",
+   "edit": {
+    "set": {
+     "P7342": {
+      "cost_differential_cents": 435700
+     }
+    }
+   },
+   "reason": "differential-correct"
+  }
+ ]
+}

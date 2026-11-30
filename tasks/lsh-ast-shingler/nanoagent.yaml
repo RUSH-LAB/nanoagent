@@ -1,0 +1,33 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: lsh-ast-shingler
+name: AST Shingle Counter
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  extract_shingles:
+    description: List a Python snippet's AST node types in depth-first order, then count every contiguous k-shingle of that sequence
+  reference_shingles:
+    description: Reference answer for count-ast-shingles, computed by a second implementation; the agent must not call it
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  count-ast-shingles:
+    description: Count a Python snippet's AST k-shingles
+    runner: agent
+    tools: [extract_shingles]
+    reference: reference_shingles
+    instructions: |-
+      The request is a Python snippet and a shingle length k. Call extract_shingles once with the snippet exactly as given and that k, then submit its output unchanged.
+      The node types are the snippet's AST class names in depth-first preorder, leaving out Load, Store and Del. A shingle is k consecutive node types, and each distinct one is counted once per occurrence, listed in order of first occurrence.
+      If extract_shingles reports that the snippet is not valid Python or that k is out of range, end without submitting.

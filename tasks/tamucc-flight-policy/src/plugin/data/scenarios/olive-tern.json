@@ -1,0 +1,149 @@
+{
+  "id": "olive-tern",
+  "category": "multi_rule",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my wife, Laura Hale, from Houston to Phoenix on March 18th. She presents the scholarship awards with me at the alumni and donor reception that evening at 6:30. The President approved her trip in writing, and it's on our local account.",
+  "trip": {
+    "traveller_name": "Laura Hale",
+    "traveller_title": "Spouse of the Vice President for Institutional Advancement",
+    "passenger": "SPOUSE",
+    "accompanies": "Dr. Robert Hale, Vice President for Institutional Advancement",
+    "origin": "IAH",
+    "destination": "PHX",
+    "travel_date": "2027-03-18",
+    "booking_date": "2027-02-22",
+    "must_arrive_by": "2027-03-18 17:00",
+    "purpose": "Present the scholarship awards with the Vice President at the alumni and donor reception in Phoenix",
+    "purpose_kind": "DONOR_EVENT",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "United Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-02-10",
+    "sign_offs": [
+      {
+        "role": "PRESIDENT_CEO",
+        "name": "Dr. Kelly Miller, President and CEO",
+        "subject": "SPOUSE_TRAVEL"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "PHX",
+        "date": "2027-03-18",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "09:00"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "10:30"
+          },
+          "american": {
+            "carrier": "AA",
+            "via": [
+              "DFW"
+            ],
+            "depart": "08:15",
+            "layovers": [
+              65
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 23100
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 24700
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "southwest-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COMPANION_TRAVEL_AUTHORIZED",
+      "LOWEST_FARE",
+      "PRIOR_APPROVAL_ON_FILE"
+    ],
+    "approvers": [
+      "NONE",
+      "PRESIDENT_CEO"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "CONSERVATION_OF_FUNDS",
+      "SPOUSAL_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        359,
+        361
+      ],
+      "sha256": "df78df5ea6cc2f083ec5aa16c807b34c26c13800658436af6e024ae294ad696a",
+      "quote": "• It can be adequately shown that the spouse's presence on the employee's business trip has a bona fide business purpose, and • The employee properly substantiates the travel.",
+      "why": "a spouse's trip needs a bona fide business purpose"
+    },
+    {
+      "lines": [
+        366,
+        367
+      ],
+      "sha256": "9f720bc2d093fb3712340c21df6d2c3f36a514ecf055cd1976b5dd999d80623b",
+      "quote": "Prior written approval from the President/CEO is required. This must be documented on the Concur document along with the business purpose. Only local funds may be used to fund approved spousal travel.",
+      "why": "the President/CEO's prior written approval; local funds only"
+    },
+    {
+      "lines": [
+        488,
+        489
+      ],
+      "sha256": "3b60a64199a60589d6a086283aa32a45f7a1a7cb1e539008d97408accd998c4e",
+      "quote": "When using local funds, traveler is not required to use the TAMU-CC travel card nor STMP Airline Contract.",
+      "why": "local funds: no STMP contract required"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Spousal travel: a bona fide business purpose (lines 359-361), the President/CEO's prior written approval and local funds only (lines 366-367): all met. On local funds the STMP contract is not required (line 488): the cheapest fare, Southwest."
+}

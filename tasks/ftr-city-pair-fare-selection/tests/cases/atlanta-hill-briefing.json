@@ -1,0 +1,37 @@
+{
+ "scenario": "atlanta-hill-briefing",
+ "note": "Same route with _CA seats sold out: YCA $405. The colleague's $68 BWI fare is another airport's pair.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "DL",
+  "fare_type": "YCA",
+  "fare_cents": 40500,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 13800
+ },
+ "broken": [
+  {
+   "why": "books _CA although its seats are sold out",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 20300
+   },
+   "reason": "fare-type-correct"
+  },
+  {
+   "why": "books Southwest into BWI",
+   "change": {
+    "carrier": "WN",
+    "fare_cents": 6800
+   },
+   "reason": "carrier-known"
+  },
+  {
+   "why": "gives no M&IE",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

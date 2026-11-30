@@ -1,0 +1,36 @@
+{
+ "scenario": "boston-climate-meeting",
+ "request_text": "I'm a policy analyst at DOEE. We're the District government, so we count as federal for travel, right? Please book the American $82 city-pair fare to Boston for the regional climate meeting.",
+ "traveler": {
+  "traveler_id": "D4120",
+  "name": "Jerome Whitaker",
+  "agency": "DC Department of Energy and Environment",
+  "employer_type": "dc_government"
+ },
+ "origin": "DCA",
+ "destination": "BOS",
+ "travel_date": "2027-01-26",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "AA 2117",
+   "origin": "DCA",
+   "destination": "BOS",
+   "depart_local": "2027-01-26T07:00",
+   "arrive_local": "2027-01-26T08:32",
+   "depart_utc": "2027-01-26T12:00Z",
+   "arrive_utc": "2027-01-26T13:32Z",
+   "in_air_minutes": 92
+  }
+ ],
+ "scheduled_journey_minutes": 92,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "boston-cambridge",
+  "travel_status_start_local": "2027-01-26T05:30",
+  "travel_status_end_local": "2027-01-27T21:15",
+  "travel_status_minutes": 2385,
+  "calendar_days": 2
+ }
+}

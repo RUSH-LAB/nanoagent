@@ -1,0 +1,163 @@
+{
+  "id": "hibiscus-ford",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_leg",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Business class from Nairobi to London on 8 March if the policy allows it, otherwise economy. The leadership training course starts at nine the next morning.",
+  "trip": {
+    "traveller_name": "Samuel Kiprono",
+    "traveller_title": "Senior Manager, Digital Finance",
+    "role": "STAFF",
+    "accompanies": "",
+    "job_grade": 7,
+    "works_remotely": false,
+    "exco_or_board_member": false,
+    "origin": "NBO",
+    "destination": "LHR",
+    "travel_date": "2027-03-08",
+    "booking_date": "2027-02-15",
+    "work_starts": "2027-03-09 09:00",
+    "purpose": "Leadership training course in London",
+    "purpose_kind": "TRAINING_COURSE",
+    "requested_cabin": "BUSINESS",
+    "wants_flexible_fare": false,
+    "dates_may_move": false,
+    "earlier_business_flights": [],
+    "colleagues_booked": [],
+    "sign_offs": [
+      {
+        "role": "PILLAR_HEAD",
+        "name": "Mark Napier",
+        "subject": "TRIP"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "NBO",
+        "destination": "LHR",
+        "date": "2027-03-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "kenya": {
+            "carrier": "KQ",
+            "depart": "23:15"
+          },
+          "british": {
+            "carrier": "BA",
+            "depart": "22:05"
+          },
+          "dubai": {
+            "carrier": "EK",
+            "via": [
+              "DXB"
+            ],
+            "depart": "04:00",
+            "minutes": [
+              285,
+              420
+            ],
+            "layovers": [
+              120
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "kenya-economy",
+            "flight": "kenya",
+            "cabin": "ECONOMY",
+            "fare_cents": 54000
+          },
+          {
+            "slot": "kenya-business",
+            "flight": "kenya",
+            "cabin": "BUSINESS",
+            "fare_cents": 238000
+          },
+          {
+            "slot": "british-economy",
+            "flight": "british",
+            "cabin": "ECONOMY",
+            "fare_cents": 57500
+          },
+          {
+            "slot": "british-business",
+            "flight": "british",
+            "cabin": "BUSINESS",
+            "fare_cents": 246000
+          },
+          {
+            "slot": "dubai-economy",
+            "flight": "dubai",
+            "cabin": "ECONOMY",
+            "fare_cents": 47000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "kenya-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ECONOMY_CLASS_LIMIT",
+      "TRAVELER_PAYS_UPGRADE",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "PILLAR_HEAD"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "TRANSPORTATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        137,
+        137
+      ],
+      "sha256": "cdb294b09a0b5038a70b471d5d84b59b69abeaa7e8869cdece37e1967e899ab7",
+      "quote": "All flights to attend training, regardless of duration Economy",
+      "why": "all flights to attend training, regardless of duration: economy"
+    },
+    {
+      "lines": [
+        134,
+        136
+      ],
+      "sha256": "694de0eed437f9f67b56674fb673f02ee48cdfb3c87629e7d9636f4ceeadd8b9",
+      "quote": "Intercontinental flights of more than 7 hours' duration for employees in JG6 and above Business",
+      "why": "intercontinental flights of more than 7 hours for JG6 and above: business"
+    },
+    {
+      "lines": [
+        119,
+        121
+      ],
+      "sha256": "b74f7a8bb5d8f1575c69208f7722a6b3c1a8d39f0a0e334fcacd6d6985b111a2",
+      "quote": "Flights are to be booked via FSD Africa 's selected travel services provider and be based on the principle of the lowest cost direct flight consistent w ith this policy (where direct flights are readily available).",
+      "why": "book the lowest cost direct flight where direct flights are readily available"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "JG7 on a 520-minute intercontinental flight would get business (lines 134-136), but the trip is to attend training: 'All flights to attend training, regardless of duration' are economy (line 137). The lowest cost direct economy fare: Kenya Airways (lines 119-121)."
+}

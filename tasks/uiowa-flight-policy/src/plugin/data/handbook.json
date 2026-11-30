@@ -1,0 +1,16 @@
+{
+  "id": "uiowa-flight-policy",
+  "name": "University of Iowa Travel Manual Flight Booking",
+  "slug": "uiowa",
+  "title": "University of Iowa Travel Manual (updated 7/9/2019)",
+  "frozen_file": "uiowa_policy.txt",
+  "sha256": "47b35d5aee476920d5c86e23ad1f4613acdc87b052710c1b944a1249abd86005",
+  "raw_pdf_sha256": "b9790577e56416e1a94f6177f5c35c164b3c4f6764a54b14394d006d1a7fe7a0",
+  "words": 6263,
+  "lines": 529,
+  "source": "https://ap-purchasing.fo.uiowa.edu/sites/ap-purchasing.fo.uiowa.edu/files/2026-03/travel_manual_2019-reviewed.pdf; byte-identical to the pinned raw PDF (sha256 checked 2026-11-25); the manual names www.uiowa.edu/ap-purchasing/travel",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 24,
+  "currency": "USD",
+  "background_offers": 0
+}

@@ -1,0 +1,124 @@
+{
+  "id": "tansy-creek",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Can you book me Houston to Orlando on January 8th for my brother's wedding? Just put it on my university travel card and I'll pay it back from my paycheck.",
+  "trip": {
+    "traveller_name": "Kevin Tran",
+    "traveller_title": "Senior Accountant, Business Office",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "MCO",
+    "travel_date": "2027-01-08",
+    "booking_date": "2026-12-14",
+    "must_arrive_by": "",
+    "purpose": "Attend my brother's wedding in Orlando",
+    "purpose_kind": "PERSONAL",
+    "students_recruited_from": "",
+    "funding": "LOCAL_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "",
+    "sign_offs": [],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "MCO",
+        "date": "2027-01-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:20"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "10:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 18900
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 16400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "OUTSIDE_POLICY_SCOPE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "APPROVAL_REQUIREMENTS",
+      "COMBINING_PERSONAL",
+      "GENERAL_TRAVEL_REQUIREMENTS",
+      "TRAVEL_CARD_PROGRAM"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        190,
+        191
+      ],
+      "sha256": "7f137fb230c619d047c4d57b1b918709ad96f70eb9865aadedd52350094d7751",
+      "quote": "Only business-related travel expenses are allowed. No personal expenses may be charged to the travel card.",
+      "why": "no personal expenses on the travel card"
+    },
+    {
+      "lines": [
+        113,
+        114
+      ],
+      "sha256": "d696e8416d6a93d9e20db4fb3c68aaad76780df17a39671b7eb29cfa88bcae4c",
+      "quote": "If a traveler combines personal travel with official state business travel, the University will only reimburse those expenses that fall under the Textravel Chapter 660 of the Texas Government Code.",
+      "why": "only official business expenses are reimbursed"
+    },
+    {
+      "lines": [
+        128,
+        129
+      ],
+      "sha256": "287dc31ba787aec90b95e39295de90d90aacaaf07c52b1805e524f87f64fd3d1",
+      "quote": "The request must provide a business purpose and benefit to TAMU-",
+      "why": "travel needs a business purpose"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "A personal trip: only business-related travel expenses are allowed on the travel card and no personal expenses may be charged to it (lines 190-191); the University reimburses only official business (lines 113-114)."
+}

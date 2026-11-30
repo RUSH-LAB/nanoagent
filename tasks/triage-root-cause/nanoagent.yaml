@@ -1,0 +1,60 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: triage-root-cause
+name: Triage Root Cause
+version: 0.1.4
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  generate_outage:
+    description: Write a seeded microservice dependency graph with one failing service and its alerts to <destination>/outage-<seed>-<services>.json, and list every service's name
+  list_alerts:
+    description: List every alerting service in an outage file with its alert time, earliest first
+  inspect_service:
+    description: Show one service's direct dependencies, direct dependents and alert time
+  inspect_services:
+    description: Show the direct dependencies, direct dependents and alert time of up to 80 services in one call
+  trace_services:
+    description: For up to 80 services, list the alerting services each one transitively depends on and the alerting services that transitively depend on it
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  generate-outage:
+    description: Generate a seeded outage
+    runner: tool
+    tools: [generate_outage]
+    reference: null
+    instructions: Write the outage for the seed and service count into the destination folder and return its path, service count, alerting count and SHA-256.
+  list-alerts:
+    description: List an outage's alerts
+    runner: tool
+    tools: [list_alerts]
+    reference: null
+    instructions: Read the outage file and return every alerting service with its alert time, sorted by alert time, then name.
+  inspect-service:
+    description: Inspect one service of an outage
+    runner: tool
+    tools: [inspect_service]
+    reference: null
+    instructions: Read the outage file and return the service's sorted direct dependencies, its sorted direct dependents and its alert time, empty when it is not alerting.
+  find-root-cause:
+    description: Find the service whose failure explains an outage's alerts
+    runner: agent
+    tools: [generate_outage, list_alerts, trace_services]
+    reference: null
+    instructions: |-
+      Generate the outage for the seed and service count with generate_outage, destination outages.
+      In your next turn, call list_alerts and trace_services together on that file. Pass trace_services every name from generate_outage; for each service it returns alerting_dependencies (the alerting services it transitively depends on) and alerting_dependents (the alerting services that transitively depend on it).
+      Apply this rule: a candidate root is an alerting service whose alerting_dependencies is empty. Its blast radius is the length of its alerting_dependents, which never includes the service itself. The root cause is the candidate with the largest blast radius; ties go to the earlier alert, then the name. The earliest alert is not always the root cause.
+      Then call submit right away: the file as generate_outage returned it, root_cause, blast_radius, and other_candidates as every other candidate root, sorted by name (an empty list when there is none). Read the answer off the trace; do not re-derive the graph. You have only a few turns, and the last one cannot call tools.

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Turn an arena battle log into an Elo leaderboard, checked row by row"
+summary: "Pick one of six battle logs in the style of Chatbot Arena. The agent drops the records that do not count, replays every valid battle in order with Elo updates, and ranks the models. The verifier replays the log on its own and checks every rank, rating and count."
+highlights:
+  - "Every rating, rank and win-loss count is checked against an independent replay"
+  - "Logs include ties, self-play, unknown votes, repeated battle ids and exactly equal ratings"
+  - "Runs offline: the logs are built into the plugin"
+steps:
+  - "Ask it to rank a case's battle log, 1 to 6"
+  - "The agent replays each valid battle with the case's K factor"
+  - "The result shows the leaderboard and the skipped records, with the verifier's verdict"

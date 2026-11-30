@@ -1,0 +1,42 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: caption-writer
+name: Caption Writer
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  view_pictures:
+    description: Read two 6 by 6 pictures, name the colors they use and the regions a fact may name, save them as pictures.json, and state the question
+  check_caption:
+    description: Say whether a caption is true of each picture, and which of its facts fail where
+  find_caption:
+    description: Find one single-fact caption true of the first picture and false of the second; the task's pinned reference
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  caption-the-difference:
+    description: Write a caption that is true of the first picture and false of the second
+    runner: agent
+    tools: [view_pictures, check_caption]
+    reference: find_caption
+    instructions: |-
+      Call view_pictures once with the task input exactly as given. It returns the two pictures, each 6 rows of 6 pixels, one color letter per pixel, rows numbered 1 to 6 from the top and columns 1 to 6 from the left.
+      Write a caption that is true of the first picture and false of the second. A caption is 1 to 3 facts joined by "and", each one of:
+      - "<color> in <region>": at least one pixel of that color is in the region;
+      - "no <color> in <region>": no pixel of that color is in the region.
+      For the whole picture, write "<color> anywhere" or "no <color> anywhere".
+      Colors are words: black, white, red, green, blue, yellow, orange, purple. Regions: top-left, top-right, bottom-left, bottom-right (3 by 3 quarters), top half, bottom half, left half, right half, row 1 to row 6, column 1 to column 6, middle (the center 2 by 2).
+      One fact is usually enough. Find a pixel where the pictures differ, then a region around it that holds a color in the first picture but not in the second (write "<color> in <region>"), or a color in the second but not in the first (write "no <color> in <region>").
+      Call check_caption with both pictures and your caption. If tells_apart is false, change the caption and check again. Submit the caption that told them apart.

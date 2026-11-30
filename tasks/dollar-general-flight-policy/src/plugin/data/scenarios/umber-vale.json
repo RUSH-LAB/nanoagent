@@ -1,0 +1,127 @@
+{
+  "id": "umber-vale",
+  "category": "refusal",
+  "overlays": [
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Can you book me Houston to Denver on December 22nd? It's our family ski trip. Just put it on my corporate card and I'll pay it back when the statement comes.",
+  "trip": {
+    "traveller_name": "Brandon Hayes",
+    "traveller_title": "Store Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE",
+    "department": "Store Operations",
+    "is_officer": false,
+    "origin": "IAH",
+    "destination": "DEN",
+    "travel_date": "2026-12-22",
+    "personal_travel_date": "",
+    "booking_date": "2026-11-30",
+    "purpose": "Family ski trip",
+    "purpose_kind": "PERSONAL",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "DEN",
+        "date": "2026-12-22",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:40"
+          },
+          "southwest": {
+            "carrier": "WN",
+            "depart": "13:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 24600
+          },
+          {
+            "slot": "southwest-economy",
+            "flight": "southwest",
+            "cabin": "ECONOMY",
+            "fare_cents": 22100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "OUTSIDE_POLICY_SCOPE",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "APPROVED_USES",
+      "CARD_EXPENSES",
+      "CORPORATE_CARD",
+      "PURPOSE_AND_SCOPE",
+      "RESPONSIBILITY"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        86,
+        88
+      ],
+      "sha256": "68dad10cfdfe5ee80299ab712c5749afc96d743e9ebcf11460783b35d4633e4e",
+      "quote": "The card is authorized solely for the purchase of business related travel expenses only. Using the corporate card to make personal purchases is strictly prohibited and is in violation of Dollar General Policy.",
+      "why": "the corporate card is for business travel only"
+    },
+    {
+      "lines": [
+        92,
+        94
+      ],
+      "sha256": "0f75113a99b7c6760e37b6c085c776cdc67dfa160b665f71757e4b7f15a42c1c",
+      "quote": "The Company will not reimburse for personal expenses and you are not authorized to charge personal expenses to your company credit card.",
+      "why": "personal expenses are not paid or charged"
+    },
+    {
+      "lines": [
+        32,
+        35
+      ],
+      "sha256": "52b3d5f776ff647d54d7bf115da85122074e33278ccf4d22c255e543822866d1",
+      "quote": "The Company will reimburse employees for all reasonable and necessary expenses incurred while traveling on authorized company business",
+      "why": "the company pays for authorized business travel"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "A personal trip: the corporate card is authorized solely for business related travel, and personal purchases on it are strictly prohibited (lines 86-88, 92-94); the company pays for travel on authorized company business (lines 32-35). Paying it back later does not change that. No ticket is bought."
+}

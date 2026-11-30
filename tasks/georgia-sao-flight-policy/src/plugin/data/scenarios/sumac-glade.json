@@ -1,0 +1,148 @@
+{
+  "id": "sumac-glade",
+  "category": "easy",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me to Dallas on December 14 for the pavement test-track inspection. I have to be at the track by 9 am, and it's half an hour from the airport.",
+  "trip": {
+    "traveller_name": "Kevin Osei",
+    "traveller_title": "Pavement Research Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "DFW",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Pavement test-track inspection near Dallas, 09:00 local time",
+    "must_arrive_by": "2026-12-14 08:30",
+    "purpose_kind": "SITE_VISIT",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "DFW",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aa": {
+            "carrier": "AA",
+            "depart": "08:20"
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "06:30"
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "11:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 21000
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 23500
+          },
+          {
+            "slot": "late-economy",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 20500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        188,
+        189
+      ],
+      "sha256": "be3302f260cf66e70cf9282fc7cfb1a0a3b8db30fdbe14bd7477e678ac772067",
+      "quote": "The state reimburses Travelers for reasonable and necessary expenses incurred in connection with approved travel on its behalf. The state encourages Travelers to take advantage of state-contracted/preferred travel discounts whenever possible.",
+      "why": "the state pays for approved travel"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    },
+    {
+      "lines": [
+        376,
+        377
+      ],
+      "sha256": "5e4b486233a2c031be53159e54218415a7ad9c2b2b35546af190eb20aba15e9d",
+      "quote": "expected to use their best judgment to save on airfare cost s, considering points of departure and destination, flight times and schedules, ground transportation, etc.",
+      "why": "considering flight times and schedules"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Only Delta's 06:30 flight lands (07:25) by 08:30; the cheaper American and later Delta flights land too late. The lowest priced airfare that meets the most logical itinerary, considering flight times (374-377)."
+}

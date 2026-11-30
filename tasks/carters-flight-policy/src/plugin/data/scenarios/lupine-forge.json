@@ -1,0 +1,157 @@
+{
+  "id": "lupine-forge",
+  "category": "boundary_twin",
+  "overlays": [],
+  "twin_of": "kestrel-moss",
+  "twin_fact": "the Newark fare is 18800 or 18900 cents (saving 20100 or 20000)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to New York on January 12th for market week at our Times Square office. I'd prefer to fly into LaGuardia, it's closest; Newark is fine if I have to.",
+  "trip": {
+    "traveller_name": "Dana Ortiz",
+    "traveller_title": "Account Executive, Wholesale",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Wholesale",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "LGA",
+    "travel_date": "2027-01-12",
+    "return_date": "",
+    "booking_date": "2026-12-23",
+    "purpose": "Market week at the company's Times Square office",
+    "purpose_kind": "MARKET_WEEK",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [
+      {
+        "code": "LGA",
+        "road_miles": 9
+      },
+      {
+        "code": "EWR",
+        "road_miles": 16
+      }
+    ],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "laguardia",
+        "origin": "ATL",
+        "destination": "LGA",
+        "date": "2027-01-12",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "laguardia-delta": {
+            "carrier": "DL",
+            "depart": "07:00"
+          },
+          "laguardia-american": {
+            "carrier": "AA",
+            "depart": "10:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "laguardia-delta-economy",
+            "flight": "laguardia-delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 38900
+          },
+          {
+            "slot": "laguardia-american-economy",
+            "flight": "laguardia-american",
+            "cabin": "ECONOMY",
+            "fare_cents": 40500
+          }
+        ]
+      },
+      {
+        "name": "newark",
+        "origin": "ATL",
+        "destination": "EWR",
+        "date": "2027-01-12",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "newark-united": {
+            "carrier": "UA",
+            "depart": "08:10"
+          },
+          "newark-delta": {
+            "carrier": "DL",
+            "depart": "12:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "newark-united-economy",
+            "flight": "newark-united",
+            "cabin": "ECONOMY",
+            "fare_cents": 18800
+          },
+          {
+            "slot": "newark-delta-economy",
+            "flight": "newark-delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 24500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "newark-united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ALTERNATE_AIRPORT_SAVINGS",
+      "COST_SAVINGS"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    },
+    {
+      "lines": [
+        122,
+        124
+      ],
+      "sha256": "52cf8e17e3f4accbc5332aafacea41b39abd5bd741159b0c0e3d7409d52e2b68",
+      "quote": "B. When available, travelers should use alternate airports, when the fare is the least expensive option. Alternate airports should be used if the flight is more than $200 less, and the alternate airport is within 60 miles of your destination.",
+      "why": "alternate airports: used when more than $200 less and within 60 miles"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Newark is within 60 miles of the office and its lowest fare is 38900 - 18800 = 20100 cents less than LaGuardia's: more than $200 less, so the alternate airport should be used (lines 122-124) and it is the lowest logical airfare (lines 118-120)."
+}

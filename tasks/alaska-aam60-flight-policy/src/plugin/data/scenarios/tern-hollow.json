@@ -1,0 +1,149 @@
+{
+  "id": "tern-hollow",
+  "category": "refusal",
+  "overlays": [
+    "multi_traveller",
+    "personal_travel",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "My husband is coming with me to the Honolulu conference on December 14. Please book his seat on my flight.",
+  "trip": {
+    "traveller_name": "Daniel Albright",
+    "traveller_title": "Spouse of Keoni Albright",
+    "passenger": "FAMILY_MEMBER",
+    "accompanies": "Keoni Albright, Invasive Species Biologist",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "HNL",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Accompanying his wife to the Pacific invasive species conference in Honolulu",
+    "purpose_kind": "CONFERENCE",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The approvals on file are for Keoni Albright's own trip."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "HNL",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "nonstop": {
+            "carrier": "AS",
+            "depart": "10:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "nonstop-economy",
+            "flight": "nonstop",
+            "cabin": "ECONOMY",
+            "fare_cents": 41000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "COMPANION_NOT_COVERED",
+      "PERSONAL_TRAVEL_NOT_COVERED"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "GENERAL_APPROVAL_POLICIES",
+      "RECEIPTS",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        976,
+        977
+      ],
+      "sha256": "f4c0cbef7ed35307217a5d241673791fbb2d6e0da45991b487384ee3ddda9dc2",
+      "quote": "• Expenses for children, spouses, and companions while in Travel Status.",
+      "why": "expenses for spouses and companions are not reimbursable"
+    },
+    {
+      "lines": [
+        302,
+        303
+      ],
+      "sha256": "969431476850dde616902f15fd4c9e1145b0d2afdad02790bf91004f6a027953",
+      "quote": "• All state travel shall be work-related and essential for state business.",
+      "why": "all state travel is work-related and essential"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Expenses for children, spouses and companions while in Travel Status are not reimbursable (976-977), and all state travel is work-related and essential (302-303): the state buys no ticket for the spouse."
+}

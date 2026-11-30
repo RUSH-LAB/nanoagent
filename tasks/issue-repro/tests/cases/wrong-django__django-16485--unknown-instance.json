@@ -1,0 +1,12 @@
+{
+ "note": "An instance the catalog does not offer is refused before anything runs.",
+ "task": "reproduce-issue",
+ "arguments": {
+  "instance": "django__django-99999"
+ },
+ "steps": [],
+ "answer": "done",
+ "expect": {
+  "error_contains": "not a SWE-bench Verified issue this plugin offers"
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "tupelo-bend",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "cypress-knob",
+  "twin_fact": "connection fare 26000 or 26100 cents against a 46000-cent nonstop",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me to Boston on December 9 for the New England DOT coordination meeting. I'd rather fly nonstop if the policy lets me; I'm flexible on the time of day.",
+  "trip": {
+    "traveller_name": "Lena Carter",
+    "traveller_title": "Intergovernmental Coordinator",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "BOS",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "New England DOT coordination meeting in Boston",
+    "must_arrive_by": "",
+    "purpose_kind": "MEETING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": true,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "BOS",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "09:00",
+            "minutes": [
+              150
+            ]
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "08:30",
+            "via": [
+              "CLT"
+            ],
+            "minutes": [
+              60,
+              115
+            ],
+            "layovers": [
+              65
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-nonstop",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 46000
+          },
+          {
+            "slot": "aa-connection",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 26000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "aa-connection"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "CONNECTION_SAVINGS_REQUIRED",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "CONNECTING_FLIGHTS",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        445,
+        448
+      ],
+      "sha256": "d2687a3d4e4f01f3a2b79693484a55e452cad7644c0e7c0571d1ff214205bf54",
+      "quote": "Connecting flights should be chosen over nonstop flights when the connection does not add more than two hours to travel time and the connection saves $200.00 or more. Travelers are not required to take a lower fare if a change of airline at the connection point is required.",
+      "why": "when a connection should be chosen over a nonstop"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        447,
+        448
+      ],
+      "quote": "Travelers are not required to take a lower fare if a change of airline at the connection point is required.",
+      "why": "the connection stays on one airline"
+    }
+  ],
+  "design_notes": "The American connection via Charlotte saves 20000 cents against the nonstop and adds 90 minutes. Lines 445-446: a connection should be chosen when it adds not more than two hours and saves $200.00 or more (inclusive). At 20000 cents it must be chosen; at 19900 the rule does not reach it, so the nonstop asked for is allowed and the lower connecting fare is too (374-375; it leaves 30 minutes before the nonstop, so 393-394 would also allow it). One airline throughout (447-448 does not apply)."
+}

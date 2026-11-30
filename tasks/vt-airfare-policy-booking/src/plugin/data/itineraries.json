@@ -1,0 +1,1561 @@
+[
+ {
+  "itinerary_id": "I100",
+  "segment_ids": [
+   "S076",
+   "S077"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   100
+  ],
+  "total_elapsed_minutes": 445,
+  "total_in_air_minutes": 345,
+  "longest_segment_minutes": 275,
+  "fares_cents": {
+   "economy": 47800,
+   "premium_economy": null,
+   "business": null,
+   "first": 115500
+  }
+ },
+ {
+  "itinerary_id": "I103",
+  "segment_ids": [
+   "S008",
+   "S001"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   30
+  ],
+  "total_elapsed_minutes": 305,
+  "total_in_air_minutes": 275,
+  "longest_segment_minutes": 160,
+  "fares_cents": {
+   "economy": 27450,
+   "premium_economy": null,
+   "business": null,
+   "first": 74800
+  }
+ },
+ {
+  "itinerary_id": "I112",
+  "segment_ids": [
+   "S075"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 330,
+  "total_in_air_minutes": 330,
+  "longest_segment_minutes": 330,
+  "fares_cents": {
+   "economy": 49400,
+   "premium_economy": null,
+   "business": null,
+   "first": 118000
+  }
+ },
+ {
+  "itinerary_id": "I113",
+  "segment_ids": [
+   "S024"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 590,
+  "total_in_air_minutes": 590,
+  "longest_segment_minutes": 590,
+  "fares_cents": {
+   "economy": 79900,
+   "premium_economy": 139900,
+   "business": 259900,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I118",
+  "segment_ids": [
+   "S032",
+   "S033"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   105
+  ],
+  "total_elapsed_minutes": 625,
+  "total_in_air_minutes": 520,
+  "longest_segment_minutes": 465,
+  "fares_cents": {
+   "economy": 91540,
+   "premium_economy": 170200,
+   "business": 415800,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I178",
+  "segment_ids": [
+   "S099",
+   "S092"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   125
+  ],
+  "total_elapsed_minutes": 1060,
+  "total_in_air_minutes": 935,
+  "longest_segment_minutes": 870,
+  "fares_cents": {
+   "economy": 146500,
+   "premium_economy": 273000,
+   "business": 644500,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I184",
+  "segment_ids": [
+   "S083"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 420,
+  "total_in_air_minutes": 420,
+  "longest_segment_minutes": 420,
+  "fares_cents": {
+   "economy": 68400,
+   "premium_economy": 133000,
+   "business": 368000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I208",
+  "segment_ids": [
+   "S005",
+   "S006"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   140
+  ],
+  "total_elapsed_minutes": 440,
+  "total_in_air_minutes": 300,
+  "longest_segment_minutes": 165,
+  "fares_cents": {
+   "economy": 24310,
+   "premium_economy": null,
+   "business": null,
+   "first": 69900
+  }
+ },
+ {
+  "itinerary_id": "I209",
+  "segment_ids": [
+   "S027",
+   "S028"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   55
+  ],
+  "total_elapsed_minutes": 765,
+  "total_in_air_minutes": 710,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 88300,
+   "premium_economy": 147500,
+   "business": 274000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I228",
+  "segment_ids": [
+   "S036",
+   "S037"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   170
+  ],
+  "total_elapsed_minutes": 720,
+  "total_in_air_minutes": 550,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 90800,
+   "premium_economy": 166000,
+   "business": 409000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I229",
+  "segment_ids": [
+   "S091",
+   "S084"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   110
+  ],
+  "total_elapsed_minutes": 656,
+  "total_in_air_minutes": 546,
+  "longest_segment_minutes": 481,
+  "fares_cents": {
+   "economy": 104900,
+   "premium_economy": 189000,
+   "business": 437000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I242",
+  "segment_ids": [
+   "S112"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 455,
+  "total_in_air_minutes": 455,
+  "longest_segment_minutes": 455,
+  "fares_cents": {
+   "economy": 66200,
+   "premium_economy": 131000,
+   "business": 355000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I255",
+  "segment_ids": [
+   "S015",
+   "S016"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   269
+  ],
+  "total_elapsed_minutes": 1174,
+  "total_in_air_minutes": 905,
+  "longest_segment_minutes": 780,
+  "fares_cents": {
+   "economy": 121400,
+   "premium_economy": 236000,
+   "business": 571000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I270",
+  "segment_ids": [
+   "S007",
+   "S003"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   90
+  ],
+  "total_elapsed_minutes": 375,
+  "total_in_air_minutes": 285,
+  "longest_segment_minutes": 210,
+  "fares_cents": {
+   "economy": 31275,
+   "premium_economy": null,
+   "business": null,
+   "first": 82600
+  }
+ },
+ {
+  "itinerary_id": "I273",
+  "segment_ids": [
+   "S055",
+   "S056"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   60
+  ],
+  "total_elapsed_minutes": 590,
+  "total_in_air_minutes": 530,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 95500,
+   "premium_economy": 181000,
+   "business": 441000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I302",
+  "segment_ids": [
+   "S048",
+   "S049"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   95
+  ],
+  "total_elapsed_minutes": 630,
+  "total_in_air_minutes": 535,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 83400,
+   "premium_economy": 155000,
+   "business": 394000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I332",
+  "segment_ids": [
+   "S090"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 505,
+  "total_in_air_minutes": 505,
+  "longest_segment_minutes": 505,
+  "fares_cents": {
+   "economy": 79900,
+   "premium_economy": 142000,
+   "business": 380000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I343",
+  "segment_ids": [
+   "S063",
+   "S064"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   190
+  ],
+  "total_elapsed_minutes": 1025,
+  "total_in_air_minutes": 835,
+  "longest_segment_minutes": 465,
+  "fares_cents": {
+   "economy": 121500,
+   "premium_economy": 231000,
+   "business": 622000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I363",
+  "segment_ids": [
+   "S025",
+   "S026"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   80
+  ],
+  "total_elapsed_minutes": 745,
+  "total_in_air_minutes": 665,
+  "longest_segment_minutes": 395,
+  "fares_cents": {
+   "economy": 89900,
+   "premium_economy": 153000,
+   "business": 281000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I366",
+  "segment_ids": [
+   "S074"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 330,
+  "total_in_air_minutes": 330,
+  "longest_segment_minutes": 330,
+  "fares_cents": {
+   "economy": 37700,
+   "premium_economy": null,
+   "business": null,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I374",
+  "segment_ids": [
+   "S071"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 320,
+  "total_in_air_minutes": 320,
+  "longest_segment_minutes": 320,
+  "fares_cents": {
+   "economy": 46890,
+   "premium_economy": null,
+   "business": null,
+   "first": 112000
+  }
+ },
+ {
+  "itinerary_id": "I388",
+  "segment_ids": [
+   "S098"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 880,
+  "total_in_air_minutes": 880,
+  "longest_segment_minutes": 880,
+  "fares_cents": {
+   "economy": 121000,
+   "premium_economy": 232000,
+   "business": 565000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I392",
+  "segment_ids": [
+   "S061",
+   "S062"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   160
+  ],
+  "total_elapsed_minutes": 1010,
+  "total_in_air_minutes": 850,
+  "longest_segment_minutes": 610,
+  "fares_cents": {
+   "economy": 116800,
+   "premium_economy": 225000,
+   "business": 610000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I405",
+  "segment_ids": [
+   "S070"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 780,
+  "total_in_air_minutes": 780,
+  "longest_segment_minutes": 780,
+  "fares_cents": {
+   "economy": 124800,
+   "premium_economy": 236000,
+   "business": 640000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I409",
+  "segment_ids": [
+   "S031"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 480,
+  "total_in_air_minutes": 480,
+  "longest_segment_minutes": 480,
+  "fares_cents": {
+   "economy": 88760,
+   "premium_economy": 164300,
+   "business": 402100,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I419",
+  "segment_ids": [
+   "S086"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 475,
+  "total_in_air_minutes": 475,
+  "longest_segment_minutes": 475,
+  "fares_cents": {
+   "economy": 91200,
+   "premium_economy": 161500,
+   "business": 405000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I436",
+  "segment_ids": [
+   "S050"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 525,
+  "total_in_air_minutes": 525,
+  "longest_segment_minutes": 525,
+  "fares_cents": {
+   "economy": 81700,
+   "premium_economy": 151000,
+   "business": 379000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I439",
+  "segment_ids": [
+   "S080"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 415,
+  "total_in_air_minutes": 415,
+  "longest_segment_minutes": 415,
+  "fares_cents": {
+   "economy": 72500,
+   "premium_economy": 140000,
+   "business": 380000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I442",
+  "segment_ids": [
+   "S046",
+   "S047"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   90
+  ],
+  "total_elapsed_minutes": 620,
+  "total_in_air_minutes": 530,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 88400,
+   "premium_economy": 162000,
+   "business": 401000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I466",
+  "segment_ids": [
+   "S069"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 790,
+  "total_in_air_minutes": 790,
+  "longest_segment_minutes": 790,
+  "fares_cents": {
+   "economy": 101200,
+   "premium_economy": 205000,
+   "business": 590000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I467",
+  "segment_ids": [
+   "S042"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 485,
+  "total_in_air_minutes": 485,
+  "longest_segment_minutes": 485,
+  "fares_cents": {
+   "economy": 97310,
+   "premium_economy": 171880,
+   "business": 455000,
+   "first": 912000
+  }
+ },
+ {
+  "itinerary_id": "I471",
+  "segment_ids": [
+   "S043"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 485,
+  "total_in_air_minutes": 485,
+  "longest_segment_minutes": 485,
+  "fares_cents": {
+   "economy": 99800,
+   "premium_economy": 178500,
+   "business": 462000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I480",
+  "segment_ids": [
+   "S102",
+   "S103"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   220
+  ],
+  "total_elapsed_minutes": 710,
+  "total_in_air_minutes": 490,
+  "longest_segment_minutes": 415,
+  "fares_cents": {
+   "economy": 92400,
+   "premium_economy": 168000,
+   "business": 402000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I481",
+  "segment_ids": [
+   "S092"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 870,
+  "total_in_air_minutes": 870,
+  "longest_segment_minutes": 870,
+  "fares_cents": {
+   "economy": 138000,
+   "premium_economy": 262000,
+   "business": 618000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I491",
+  "segment_ids": [
+   "S079",
+   "S073"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   95
+  ],
+  "total_elapsed_minutes": 490,
+  "total_in_air_minutes": 395,
+  "longest_segment_minutes": 300,
+  "fares_cents": {
+   "economy": 47100,
+   "premium_economy": null,
+   "business": null,
+   "first": 109900
+  }
+ },
+ {
+  "itinerary_id": "I497",
+  "segment_ids": [
+   "S106"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 470,
+  "total_in_air_minutes": 470,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 77800,
+   "premium_economy": 146000,
+   "business": 362000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I509",
+  "segment_ids": [
+   "S052"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 460,
+  "total_in_air_minutes": 460,
+  "longest_segment_minutes": 460,
+  "fares_cents": {
+   "economy": 104220,
+   "premium_economy": 199500,
+   "business": 470000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I516",
+  "segment_ids": [
+   "S012"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 845,
+  "total_in_air_minutes": 845,
+  "longest_segment_minutes": 845,
+  "fares_cents": {
+   "economy": 138800,
+   "premium_economy": 259900,
+   "business": 598000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I525",
+  "segment_ids": [
+   "S084"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 481,
+  "total_in_air_minutes": 481,
+  "longest_segment_minutes": 481,
+  "fares_cents": {
+   "economy": 96500,
+   "premium_economy": 172400,
+   "business": 421000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I548",
+  "segment_ids": [
+   "S029",
+   "S030"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   110
+  ],
+  "total_elapsed_minutes": 815,
+  "total_in_air_minutes": 705,
+  "longest_segment_minutes": 375,
+  "fares_cents": {
+   "economy": 90150,
+   "premium_economy": 151000,
+   "business": 268000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I557",
+  "segment_ids": [
+   "S065",
+   "S066"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   165
+  ],
+  "total_elapsed_minutes": 980,
+  "total_in_air_minutes": 815,
+  "longest_segment_minutes": 415,
+  "fares_cents": {
+   "economy": 118900,
+   "premium_economy": 228000,
+   "business": 615000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I559",
+  "segment_ids": [
+   "S044",
+   "S045"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   130
+  ],
+  "total_elapsed_minutes": 645,
+  "total_in_air_minutes": 515,
+  "longest_segment_minutes": 415,
+  "fares_cents": {
+   "economy": 79990,
+   "premium_economy": 150000,
+   "business": 389000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I599",
+  "segment_ids": [
+   "S109"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 405,
+  "total_in_air_minutes": 405,
+  "longest_segment_minutes": 405,
+  "fares_cents": {
+   "economy": 73900,
+   "premium_economy": 142000,
+   "business": 374000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I603",
+  "segment_ids": [
+   "S060"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 755,
+  "total_in_air_minutes": 755,
+  "longest_segment_minutes": 755,
+  "fares_cents": {
+   "economy": 131200,
+   "premium_economy": 240000,
+   "business": 655000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I608",
+  "segment_ids": [
+   "S081"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 410,
+  "total_in_air_minutes": 410,
+  "longest_segment_minutes": 410,
+  "fares_cents": {
+   "economy": 75600,
+   "premium_economy": 146500,
+   "business": 395000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I613",
+  "segment_ids": [
+   "S073"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 300,
+  "total_in_air_minutes": 300,
+  "longest_segment_minutes": 300,
+  "fares_cents": {
+   "economy": 39900,
+   "premium_economy": null,
+   "business": null,
+   "first": 98800
+  }
+ },
+ {
+  "itinerary_id": "I624",
+  "segment_ids": [
+   "S040"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 475,
+  "total_in_air_minutes": 475,
+  "longest_segment_minutes": 475,
+  "fares_cents": {
+   "economy": 93200,
+   "premium_economy": 168000,
+   "business": 410000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I648",
+  "segment_ids": [
+   "S059"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 470,
+  "total_in_air_minutes": 470,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 79900,
+   "premium_economy": 149000,
+   "business": 371000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I651",
+  "segment_ids": [
+   "S094",
+   "S095"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   180
+  ],
+  "total_elapsed_minutes": 1215,
+  "total_in_air_minutes": 1035,
+  "longest_segment_minutes": 700,
+  "fares_cents": {
+   "economy": 118200,
+   "premium_economy": 229000,
+   "business": 548000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I662",
+  "segment_ids": [
+   "S089",
+   "S090"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   100
+  ],
+  "total_elapsed_minutes": 695,
+  "total_in_air_minutes": 595,
+  "longest_segment_minutes": 505,
+  "fares_cents": {
+   "economy": 93900,
+   "premium_economy": 176800,
+   "business": 428000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I677",
+  "segment_ids": [
+   "S085"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 475,
+  "total_in_air_minutes": 475,
+  "longest_segment_minutes": 475,
+  "fares_cents": {
+   "economy": 88900,
+   "premium_economy": 158000,
+   "business": 398000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I680",
+  "segment_ids": [
+   "S017",
+   "S018"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   145
+  ],
+  "total_elapsed_minutes": 1065,
+  "total_in_air_minutes": 920,
+  "longest_segment_minutes": 835,
+  "fares_cents": {
+   "economy": 128700,
+   "premium_economy": 244000,
+   "business": 604000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I688",
+  "segment_ids": [
+   "S020",
+   "S021"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   90
+  ],
+  "total_elapsed_minutes": 795,
+  "total_in_air_minutes": 705,
+  "longest_segment_minutes": 355,
+  "fares_cents": {
+   "economy": 91235,
+   "premium_economy": 158400,
+   "business": 287600,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I700",
+  "segment_ids": [
+   "S013",
+   "S014"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   285
+  ],
+  "total_elapsed_minutes": 1280,
+  "total_in_air_minutes": 995,
+  "longest_segment_minutes": 650,
+  "fares_cents": {
+   "economy": 119900,
+   "premium_economy": 231500,
+   "business": 541000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I704",
+  "segment_ids": [
+   "S004"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 245,
+  "total_in_air_minutes": 245,
+  "longest_segment_minutes": 245,
+  "fares_cents": {
+   "economy": 24310,
+   "premium_economy": null,
+   "business": null,
+   "first": 71400
+  }
+ },
+ {
+  "itinerary_id": "I705",
+  "segment_ids": [
+   "S002"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 215,
+  "total_in_air_minutes": 215,
+  "longest_segment_minutes": 215,
+  "fares_cents": {
+   "economy": 21500,
+   "premium_economy": null,
+   "business": null,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I707",
+  "segment_ids": [
+   "S093"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 865,
+  "total_in_air_minutes": 865,
+  "longest_segment_minutes": 865,
+  "fares_cents": {
+   "economy": 129500,
+   "premium_economy": 248000,
+   "business": 579000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I723",
+  "segment_ids": [
+   "S009"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 240,
+  "total_in_air_minutes": 240,
+  "longest_segment_minutes": 240,
+  "fares_cents": {
+   "economy": 25990,
+   "premium_economy": null,
+   "business": null,
+   "first": 70200
+  }
+ },
+ {
+  "itinerary_id": "I728",
+  "segment_ids": [
+   "S078",
+   "S072"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   70
+  ],
+  "total_elapsed_minutes": 470,
+  "total_in_air_minutes": 400,
+  "longest_segment_minutes": 335,
+  "fares_cents": {
+   "economy": 58900,
+   "premium_economy": null,
+   "business": null,
+   "first": 139000
+  }
+ },
+ {
+  "itinerary_id": "I733",
+  "segment_ids": [
+   "S010"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 225,
+  "total_in_air_minutes": 225,
+  "longest_segment_minutes": 225,
+  "fares_cents": {
+   "economy": 26780,
+   "premium_economy": null,
+   "business": null,
+   "first": 70100
+  }
+ },
+ {
+  "itinerary_id": "I779",
+  "segment_ids": [
+   "S001"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 160,
+  "total_in_air_minutes": 160,
+  "longest_segment_minutes": 160,
+  "fares_cents": {
+   "economy": 18940,
+   "premium_economy": null,
+   "business": null,
+   "first": 51200
+  }
+ },
+ {
+  "itinerary_id": "I780",
+  "segment_ids": [
+   "S034",
+   "S035"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   85
+  ],
+  "total_elapsed_minutes": 610,
+  "total_in_air_minutes": 525,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 92300,
+   "premium_economy": 171900,
+   "business": 419000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I783",
+  "segment_ids": [
+   "S108"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 400,
+  "total_in_air_minutes": 400,
+  "longest_segment_minutes": 400,
+  "fares_cents": {
+   "economy": 70100,
+   "premium_economy": 138000,
+   "business": 366000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I792",
+  "segment_ids": [
+   "S072"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 335,
+  "total_in_air_minutes": 335,
+  "longest_segment_minutes": 335,
+  "fares_cents": {
+   "economy": 52175,
+   "premium_economy": null,
+   "business": null,
+   "first": 129900
+  }
+ },
+ {
+  "itinerary_id": "I798",
+  "segment_ids": [
+   "S058"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 520,
+  "total_in_air_minutes": 520,
+  "longest_segment_minutes": 520,
+  "fares_cents": {
+   "economy": 96800,
+   "premium_economy": 179000,
+   "business": 436000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I815",
+  "segment_ids": [
+   "S057",
+   "S051"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   140
+  ],
+  "total_elapsed_minutes": 675,
+  "total_in_air_minutes": 535,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 126900,
+   "premium_economy": 221000,
+   "business": 512000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I837",
+  "segment_ids": [
+   "S019",
+   "S011"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   140
+  ],
+  "total_elapsed_minutes": 1045,
+  "total_in_air_minutes": 905,
+  "longest_segment_minutes": 840,
+  "fares_cents": {
+   "economy": 149900,
+   "premium_economy": 279000,
+   "business": 638900,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I846",
+  "segment_ids": [
+   "S022",
+   "S023"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   80
+  ],
+  "total_elapsed_minutes": 775,
+  "total_in_air_minutes": 695,
+  "longest_segment_minutes": 360,
+  "fares_cents": {
+   "economy": 87420,
+   "premium_economy": 149900,
+   "business": 279300,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I863",
+  "segment_ids": [
+   "S038",
+   "S039"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   150
+  ],
+  "total_elapsed_minutes": 675,
+  "total_in_air_minutes": 525,
+  "longest_segment_minutes": 415,
+  "fares_cents": {
+   "economy": 89990,
+   "premium_economy": 163800,
+   "business": 405000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I864",
+  "segment_ids": [
+   "S082"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 435,
+  "total_in_air_minutes": 435,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 69900,
+   "premium_economy": 136000,
+   "business": 372000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I876",
+  "segment_ids": [
+   "S101"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 440,
+  "total_in_air_minutes": 440,
+  "longest_segment_minutes": 440,
+  "fares_cents": {
+   "economy": 86900,
+   "premium_economy": 159000,
+   "business": 381000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I878",
+  "segment_ids": [
+   "S003"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 210,
+  "total_in_air_minutes": 210,
+  "longest_segment_minutes": 210,
+  "fares_cents": {
+   "economy": 24310,
+   "premium_economy": null,
+   "business": null,
+   "first": 68900
+  }
+ },
+ {
+  "itinerary_id": "I883",
+  "segment_ids": [
+   "S018"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 835,
+  "total_in_air_minutes": 835,
+  "longest_segment_minutes": 835,
+  "fares_cents": {
+   "economy": 117300,
+   "premium_economy": 228000,
+   "business": 566000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I884",
+  "segment_ids": [
+   "S087",
+   "S088"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   90
+  ],
+  "total_elapsed_minutes": 600,
+  "total_in_air_minutes": 510,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 84700,
+   "premium_economy": 149900,
+   "business": 392000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I892",
+  "segment_ids": [
+   "S051"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 470,
+  "total_in_air_minutes": 470,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 118450,
+   "premium_economy": 210000,
+   "business": 498000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I898",
+  "segment_ids": [
+   "S053"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 465,
+  "total_in_air_minutes": 465,
+  "longest_segment_minutes": 465,
+  "fares_cents": {
+   "economy": 86130,
+   "premium_economy": 160000,
+   "business": 389000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I913",
+  "segment_ids": [
+   "S107",
+   "S106"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   130
+  ],
+  "total_elapsed_minutes": 690,
+  "total_in_air_minutes": 560,
+  "longest_segment_minutes": 470,
+  "fares_cents": {
+   "economy": 90100,
+   "premium_economy": 164000,
+   "business": 396000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I915",
+  "segment_ids": [
+   "S011"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 840,
+  "total_in_air_minutes": 840,
+  "longest_segment_minutes": 840,
+  "fares_cents": {
+   "economy": 142050,
+   "premium_economy": 268900,
+   "business": 612400,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I941",
+  "segment_ids": [
+   "S067",
+   "S068"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   145
+  ],
+  "total_elapsed_minutes": 985,
+  "total_in_air_minutes": 840,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 119700,
+   "premium_economy": 229500,
+   "business": 618000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I955",
+  "segment_ids": [
+   "S041"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 545,
+  "total_in_air_minutes": 545,
+  "longest_segment_minutes": 545,
+  "fares_cents": {
+   "economy": 76400,
+   "premium_economy": 149900,
+   "business": 388000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I963",
+  "segment_ids": [
+   "S104",
+   "S105"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   75
+  ],
+  "total_elapsed_minutes": 675,
+  "total_in_air_minutes": 600,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 83700,
+   "premium_economy": 154000,
+   "business": 376000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I992",
+  "segment_ids": [
+   "S100"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 440,
+  "total_in_air_minutes": 440,
+  "longest_segment_minutes": 440,
+  "fares_cents": {
+   "economy": 81200,
+   "premium_economy": 152000,
+   "business": 372000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I993",
+  "segment_ids": [
+   "S110",
+   "S111"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   120
+  ],
+  "total_elapsed_minutes": 630,
+  "total_in_air_minutes": 510,
+  "longest_segment_minutes": 435,
+  "fares_cents": {
+   "economy": 69500,
+   "premium_economy": 135000,
+   "business": 361000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I996",
+  "segment_ids": [
+   "S054"
+  ],
+  "connections": 0,
+  "layover_minutes": [],
+  "total_elapsed_minutes": 465,
+  "total_in_air_minutes": 465,
+  "longest_segment_minutes": 465,
+  "fares_cents": {
+   "economy": 98700,
+   "premium_economy": 188000,
+   "business": 452000,
+   "first": null
+  }
+ },
+ {
+  "itinerary_id": "I997",
+  "segment_ids": [
+   "S096",
+   "S097"
+  ],
+  "connections": 1,
+  "layover_minutes": [
+   75
+  ],
+  "total_elapsed_minutes": 1190,
+  "total_in_air_minutes": 1115,
+  "longest_segment_minutes": 750,
+  "fares_cents": {
+   "economy": 126800,
+   "premium_economy": 241000,
+   "business": 641000,
+   "first": null
+  }
+ }
+]

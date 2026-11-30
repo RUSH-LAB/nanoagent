@@ -1,0 +1,27 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: cash-flow-bridge-auditor
+name: Cash Flow Bridge Auditor
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: []
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_cash_records:
+    description: List value-free metadata for fictional authoritative cash-flow records
+  read_cash_record:
+    description: Read one fictional authoritative cash-flow record
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  audit-cash-bridge:
+    description: Audit a proposed annual cash bridge against cited authoritative records
+    runner: agent
+    tools: [list_cash_records, read_cash_record]
+    reference: null
+    instructions: |-
+      Compare every proposed field exactly against the authoritative fictional records. The identity is closing_cash = opening_cash + operating + investing + financing + fx_effect. Submit every mismatched field exactly once in field order, with its proposed string, authoritative string, and source ID. corrected_closing_cash is the authoritative closing value. proposed_residual is Decimal(proposed closing) minus the sum of the other five proposed fields, formatted without exponent notation. A zero residual does not excuse factual mismatches.

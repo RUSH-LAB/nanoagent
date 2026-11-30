@@ -1,0 +1,16 @@
+{
+  "id": "tamucc-flight-policy",
+  "name": "TAMU-CC Travel Guidebook Flight Booking",
+  "slug": "tamucc",
+  "title": "Texas A&M University-Corpus Christi Travel Guidebook (revised 2022-02-23)",
+  "frozen_file": "tamucc_policy.txt",
+  "sha256": "50b43c0cbfc989a9457bfe6a2359bd2d2f87450fe966332c9f3ea78755f5f09e",
+  "raw_pdf_sha256": "d0a9209cd074bdad8226082f1dfde5624218d0a04baece0cfa97159f49125ec1",
+  "words": 7731,
+  "lines": 853,
+  "source": "https://www.tamucc.edu/finance-and-administration/financial-services/accounting/handbook-documents/travel-guidebook-12.pdf; byte-identical to the pinned raw PDF (sha256 checked 2026-11-25)",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 24,
+  "currency": "USD",
+  "background_offers": 0
+}

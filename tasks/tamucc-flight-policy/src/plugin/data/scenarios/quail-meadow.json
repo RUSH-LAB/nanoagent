@@ -1,0 +1,145 @@
+{
+  "id": "quail-meadow",
+  "category": "hidden_clause",
+  "overlays": [
+    "outside_air_section",
+    "dearer_option"
+  ],
+  "twin_of": "pecan-shoal",
+  "twin_fact": "students recruited from Illinois (Chicago fair) or Texas (Dallas fair)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me Houston to Dallas on February 2nd for the college fair, where I'm recruiting Texas high-school seniors; it opens at 2 pm. Please charge our state recruiting account.",
+  "trip": {
+    "traveller_name": "Marcus Lee",
+    "traveller_title": "Admissions Counselor",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "DFW",
+    "travel_date": "2027-02-02",
+    "booking_date": "2027-01-11",
+    "must_arrive_by": "2027-02-02 12:30",
+    "purpose": "Recruit Texas high-school seniors at the Dallas college fair",
+    "purpose_kind": "RECRUITING",
+    "students_recruited_from": "Texas",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-06",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Diane Ortiz, Director of Admissions",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "DFW",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "american-am": {
+            "carrier": "AA",
+            "depart": "07:45"
+          },
+          "american-noon": {
+            "carrier": "AA",
+            "depart": "11:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "14:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 12900
+          },
+          {
+            "slot": "american-am-economy",
+            "flight": "american-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 14700
+          },
+          {
+            "slot": "american-noon-economy",
+            "flight": "american-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 15800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-am-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "PREFERRED_CARRIER_REQUIRED",
+      "STATE_CONTRACT_AIRLINE",
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS",
+      "CONSERVATION_OF_FUNDS",
+      "RECRUITMENT_OF_STUDENTS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        839,
+        839
+      ],
+      "sha256": "ebd55cd103cf7d8a8ce27e10263834155283f8165e10e478a15dace0feb7e3ff",
+      "quote": "Employee travel expenses to recruit in-state students can be funded with state or local funds.",
+      "why": "in-state recruiting may use state funds"
+    },
+    {
+      "lines": [
+        477,
+        480
+      ],
+      "sha256": "d9ec7a04782179dccaa1eada6259e203dd8014646e6370111de23ab38ea6e4a4",
+      "quote": "When using State funds, airfare must be purchased from the STMP Airline Contractor if available, otherwise, a valid exception must be documented. If using Concur to book airfare, Concur will automatically document the exception.",
+      "why": "state funds: the STMP contract airline if available"
+    },
+    {
+      "lines": [
+        199,
+        201
+      ],
+      "sha256": "8cb934766774ed3e7717f9bb12a68562c3cfd8d9bab6c463564ac96cae5ca0ba",
+      "quote": "Expenses incurred on state funds must follow the State Travel Management Program (STMP)",
+      "why": "state funds follow the STMP, whose airline contracts are in Concur"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Recruiting in-state students may be funded with state funds (line 839); state funds take the STMP contract airline, American, if available (line 477): its 07:45 fare. United ($129) leaves at 14:30 and lands after the 12:30 limit, so both readings of 'if available' agree."
+}

@@ -1,0 +1,75 @@
+{
+ "note": "A test that passes everywhere does not reproduce anything.",
+ "task": "reproduce-issue",
+ "arguments": {
+  "instance": "pallets__flask-5014"
+ },
+ "steps": [
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "write_test",
+   "arguments": {
+    "path": "tests/test_blueprints.py",
+    "mode": "append",
+    "content": "\n\ndef test_empty_name_not_allowed(app, client):\n    with pytest.raises(ValueError):\n        flask.Blueprint(\"\", __name__)\n\n\ndef test_passes():\n    assert True\n",
+    "run": false
+   },
+   "save_as": "written"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "pallets__flask-5014"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "instance": "pallets__flask-5014",
+    "tests": "$ref:judge.new_tests",
+    "files": "$ref:judge.changed_files",
+    "claim": "The test calls the code the report describes and asserts the behaviour it expects; the bug makes it fail on the buggy commit."
+   }
+  }
+ ],
+ "answer": "done",
+ "expect": {
+  "valid": false,
+  "message_contains": "does not fail on the buggy commit"
+ }
+}

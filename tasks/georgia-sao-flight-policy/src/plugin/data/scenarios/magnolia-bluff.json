@@ -1,0 +1,139 @@
+{
+  "id": "magnolia-bluff",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me business class to Seattle on December 10 for the bridge inspection standards workshop. It's a long flight. If business isn't allowed, book what the policy allows; I have to be at the workshop.",
+  "trip": {
+    "traveller_name": "Darnell Hughes",
+    "traveller_title": "Bridge Inspection Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "SEA",
+    "travel_date": "2026-12-10",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Bridge inspection standards workshop in Seattle",
+    "must_arrive_by": "",
+    "purpose_kind": "TRAINING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "SEA",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "08:40"
+          },
+          "as": {
+            "carrier": "AS",
+            "depart": "11:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 38000
+          },
+          {
+            "slot": "dl-business",
+            "flight": "dl",
+            "cabin": "BUSINESS",
+            "fare_cents": 121000
+          },
+          {
+            "slot": "as-economy",
+            "flight": "as",
+            "cabin": "ECONOMY",
+            "fare_cents": 41500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "TRAVELER_PAYS_UPGRADE",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        407,
+        409
+      ],
+      "sha256": "6edbdc429a3ab7731427cb35a352a18ecbbade13f88c851c90e49a0a1a207ac5",
+      "quote": "Higher class/grade tickets, such as business class, premium select, business select, first class, and comfort are not reimbursable for domestic flights with the exception of travel to Alaska and Hawaii.",
+      "why": "no higher class tickets on domestic flights, except Alaska and Hawaii"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Seattle is domestic and not Alaska or Hawaii: business class is not reimbursable (407-409); the lowest economy fare. Flag twin of orchid-reef (the clear economy side)."
+}

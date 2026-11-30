@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Fit the most important news into a fixed token budget, and know it could not be packed better"
+summary: "Name a bundled set of candidate snippets and a token budget. The agent reads each snippet's size and importance and chooses the set that fits the budget and is worth the most. Greed is not enough: the most important snippet, or the best value per token, is not always in the best set. The check pins the snippets, tries every selection, and passes any answer that reaches the best importance within the budget, with a partial score for one that falls short."
+highlights:
+  - "Three bundled briefings of fictional league news, 8 to 10 snippets each, built so the greedy choices are not always the best"
+  - "Any best selection passes: the verifier scores what you reached against the true optimum, not against one stored answer"
+  - "Boundaries covered: a budget of 0, a budget that fits everything, an exact fit, a snippet larger than the budget"
+  - "Every verdict lists its 8 checks, the best selection, and the share of the best importance reached"
+steps:
+  - "Ask for a briefing (morning-brief, late-night or weekend) and a token budget"
+  - "The agent lists the candidates in one call, packs the brief and submits the chosen ids with their totals"
+  - "Read the selection with its verdict, or ask to list the candidates yourself"

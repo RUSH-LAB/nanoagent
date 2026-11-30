@@ -1,0 +1,9 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "See which Nasdaq-100 stocks fell 5% or more this week"
+summary: "Nasdaq Drops screens every current Nasdaq-100 stock for a fall over the trading days you name, from Nasdaq's own daily closes. Ask for any closed trading day and any threshold: every drop it lists is checked against a fresh screen of the same closes."
+highlights:
+  - "Every result is checked against Nasdaq's closes by code, not by a model"
+  - "Any window of 1 to 20 trading days, any threshold"
+steps:
+  - "Ask: which Nasdaq-100 stocks fell 5% or more in the week to yesterday?"
+  - "Get each drop with its closes and percent change, largest first"

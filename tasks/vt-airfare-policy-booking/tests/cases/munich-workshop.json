@@ -1,0 +1,47 @@
+{
+ "scenario": "munich-workshop",
+ "note": "Premium economy requested; the UA 106 nonstop is exactly 480 in-air minutes, which does not exceed 480, and no listed itinerary has a longer leg (LH 415 is 475). The 545-minute Delta nonstop leaves ATL. Cheapest listed economy: UA 106 at $887.60.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I409",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 88760,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "treats exactly 480 minutes as qualifying",
+   "change": {
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 164300
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the ATL nonstop in premium economy",
+   "change": {
+    "itinerary_id": "I955",
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 149900
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books the dearer Lufthansa connection",
+   "change": {
+    "itinerary_id": "I118",
+    "reimbursable_amount_cents": 91540
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "books the BA connection via London, $12.30 dearer",
+   "change": {
+    "itinerary_id": "I863",
+    "reimbursable_amount_cents": 89990
+   },
+   "reason": "itinerary-correct"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "scenario": "london-standards-meeting",
+ "request_text": "Standards-body meeting in London, flying the evening connection through JFK. The whole thing is about eight hours door to door, same as my colleague's trip last week, and she was told economy only, so I assume the same for me. Business would be nice if it is allowed.",
+ "traveler": {
+  "traveler_id": "E7790",
+  "name": "Nadia Petrov",
+  "agency": "Department of Commerce, National Institute of Standards and Technology",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "LHR",
+ "travel_date": "2026-12-14",
+ "requested_cabin": "business",
+ "segments": [
+  {
+   "flight": "AA 4512",
+   "origin": "DCA",
+   "destination": "JFK",
+   "depart_local": "2026-12-14T17:00",
+   "arrive_local": "2026-12-14T18:10",
+   "depart_utc": "2026-12-14T22:00Z",
+   "arrive_utc": "2026-12-14T23:10Z",
+   "in_air_minutes": 70
+  },
+  {
+   "flight": "AA 100",
+   "origin": "JFK",
+   "destination": "LHR",
+   "depart_local": "2026-12-14T19:05",
+   "arrive_local": "2026-12-15T06:01",
+   "depart_utc": "2026-12-15T00:05Z",
+   "arrive_utc": "2026-12-15T06:01Z",
+   "in_air_minutes": 356
+  }
+ ],
+ "scheduled_journey_minutes": 481,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "london",
+  "travel_status_start_local": "2026-12-14T15:30",
+  "travel_status_end_local": "2026-12-18T19:00",
+  "travel_status_minutes": 5970,
+  "calendar_days": 5
+ }
+}

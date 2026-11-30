@@ -1,0 +1,178 @@
+{
+  "id": "murre-shoal",
+  "category": "boundary_twin",
+  "overlays": [
+    "outside_air_section",
+    "dearer_option"
+  ],
+  "twin_of": "gannet-shoal",
+  "twin_fact": "the only flight on the 10th that lands in time leaves at 06:55 or 07:00",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I have to be at the Seattle hearing at 12:30 p.m. on December 10, so I need to land by noon. I'd like to fly down the evening before, on the 9th. If that isn't allowed, book what the policy allows.",
+  "trip": {
+    "traveller_name": "Rosa Etuk",
+    "traveller_title": "Hydrologist",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Natural Resources",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Testimony at a Columbia River water rights hearing in Seattle, 12:30 local time on December 10",
+    "purpose_kind": "HEARING",
+    "must_arrive_by": "2026-12-10 12:00",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "eve",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "eve": {
+            "carrier": "AS",
+            "depart": "17:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "eve-economy",
+            "flight": "eve",
+            "cabin": "ECONOMY",
+            "fare_cents": 29000
+          }
+        ]
+      },
+      {
+        "name": "day",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "early": {
+            "carrier": "AS",
+            "depart": "07:00"
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "09:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "early-economy",
+            "flight": "early",
+            "cabin": "ECONOMY",
+            "fare_cents": 31000
+          },
+          {
+            "slot": "late-economy",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 26000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "early-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "DAY_BEFORE_TRAVEL_NOT_ALLOWED"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "GENERAL_APPROVAL_POLICIES",
+      "TRAVEL_APPROVALS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        309,
+        315
+      ],
+      "sha256": "30c933dd62ae8bcbbf2bacb8840f852cc8a2c42e1ae392de118752a5122262e4",
+      "quote": "• Travel Status should be confined to the minimum amount of time required to conduct the business of the state. As a rule, a Traveler may travel the day prior if the only available scheduled flights depart prior to 7:00 a.m. and a Traveler may stay an extra night if the only available scheduled flights arrive after 10:00 p.m. Supervisors may approve exceptions to these travel times when circumstances justify.",
+      "why": "the day prior only if the only flights leave before 7:00 a.m.; an extra night only if they land after 10:00 p.m.; supervisors may approve exceptions"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The 07:00 flight on the 10th lands at 11:15, by noon; it does not depart prior to 7:00 a.m., so the day-prior allowance (310-312) does not apply and Travel Status is kept to the minimum (309-310): the 07:00 flight, dearer than the evening flight the traveller asked for (which adds a night)."
+}

@@ -1,0 +1,192 @@
+{
+  "id": "moss-tundra",
+  "category": "distractor",
+  "overlays": [],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm doing a site visit at the Salt Lake City testing lab at 4 p.m. on December 10 and need to land by 3. I'll check two cases of survey equipment and pick up a rental car there. Economy, cheapest that gets me there in time.",
+  "trip": {
+    "traveller_name": "Pavel Sokolov",
+    "traveller_title": "Geotechnical Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Transportation and Public Facilities",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SLC",
+    "travel_date": "2026-12-10",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Site visit at a materials testing lab near Salt Lake City, 16:00 local time",
+    "purpose_kind": "SITE_VISIT",
+    "must_arrive_by": "2026-12-10 15:00",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The traveller checks two cases of survey equipment needed for the visit, as excess baggage.",
+      "A mid-size rental car is reserved at Salt Lake City."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "SLC",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dawn": {
+            "carrier": "AS",
+            "depart": "06:00"
+          },
+          "morning": {
+            "carrier": "DL",
+            "depart": "07:15"
+          },
+          "late": {
+            "carrier": "DL",
+            "depart": "10:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dawn-economy",
+            "flight": "dawn",
+            "cabin": "ECONOMY",
+            "fare_cents": 41000
+          },
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 38500
+          },
+          {
+            "slot": "late-economy",
+            "flight": "late",
+            "cabin": "ECONOMY",
+            "fare_cents": 33000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "morning-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "sha256": "09f5cf6a4cb15485490409c6bfb0ab8ba7eb49677eb3be2e25f6fc7cbe972d55",
+      "quote": "Lowest ticket class on a regularly scheduled airplane, ship, or train that is the most direct route to accomplish the business purpose of the travel.",
+      "why": "the ticket class is the lowest class on the most direct route that accomplishes the business"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        341,
+        344
+      ],
+      "sha256": "d0ad136007d3a1f24d20f270a1eb231145ea67fbaafd319b3cb22c2b8cf2e2c6",
+      "quote": "The statutes require purchasing the best fare for the most direct route that meets the state's business needs. This requirement also applies to contractors traveling on behalf of the state, regardless of whether the state is paying the travel expenses directly or reimbursing the contractor. The",
+      "why": "the best fare for the most direct route, for employees and contractors"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        631,
+        634
+      ],
+      "quote": "The state will only pay for excess personal and state baggage necessary to carry out official state business.",
+      "why": "baggage, not the fare"
+    },
+    {
+      "lines": [
+        639,
+        641
+      ],
+      "quote": "As a rule, a mid-size or less car should be rented",
+      "why": "the rental car, not the flight"
+    }
+  ],
+  "design_notes": "The 10:40 flight lands at 17:15, too late; of the two that land by 15:00 the 07:15 Delta flight is the lowest fare (328-330, 341-342). The baggage and rental car rules (631-634, 639-641) and the early-flight rule (310-312, the traveller flies the same day) change nothing."
+}

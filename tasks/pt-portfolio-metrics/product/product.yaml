@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Check a portfolio's return, risk and drawdown"
+summary: "Pick a fixed NAV series and the agent reports its cumulative return, annualized volatility, Sharpe ratio and maximum drawdown. A program recomputes the answer, so a wrong number or a wrong null is caught."
+highlights:
+  - "Four standard performance metrics from one NAV series"
+  - "Edge cases built in: flat series, two-row series and a series with a zero NAV"
+  - "Judged by deterministic code, never by a model"
+steps:
+  - "Choose a case: main, flat, two-rows or bad-nav"
+  - "The agent reads the NAV series and its exact summary numbers"
+  - "It reports the four metrics and the verdict shows which ones are right"

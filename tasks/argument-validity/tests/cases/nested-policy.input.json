@@ -1,0 +1,74 @@
+{
+  "propositions": [
+    {
+      "name": "Approved",
+      "meaning": "Atomic proposition Approved"
+    },
+    {
+      "name": "Trained",
+      "meaning": "Atomic proposition Trained"
+    },
+    {
+      "name": "Badge",
+      "meaning": "Atomic proposition Badge"
+    },
+    {
+      "name": "Escort",
+      "meaning": "Atomic proposition Escort"
+    },
+    {
+      "name": "Entry",
+      "meaning": "Atomic proposition Entry"
+    },
+    {
+      "name": "Logged",
+      "meaning": "Atomic proposition Logged"
+    },
+    {
+      "name": "Lockdown",
+      "meaning": "Atomic proposition Lockdown"
+    },
+    {
+      "name": "Emergency",
+      "meaning": "Atomic proposition Emergency"
+    },
+    {
+      "name": "OnDuty",
+      "meaning": "Atomic proposition OnDuty"
+    },
+    {
+      "name": "Override",
+      "meaning": "Atomic proposition Override"
+    }
+  ],
+  "premises": [
+    {
+      "text": "(Approved and Trained and (Badge or Escort)) -> Entry",
+      "formula": "(Approved and Trained and (Badge or Escort)) -> Entry"
+    },
+    {
+      "text": "Entry -> (Logged and not Lockdown)",
+      "formula": "Entry -> (Logged and not Lockdown)"
+    },
+    {
+      "text": "(Emergency and OnDuty) -> (Escort and (Badge or Override))",
+      "formula": "(Emergency and OnDuty) -> (Escort and (Badge or Override))"
+    },
+    {
+      "text": "Approved",
+      "formula": "Approved"
+    },
+    {
+      "text": "Trained",
+      "formula": "Trained"
+    },
+    {
+      "text": "Emergency and OnDuty",
+      "formula": "Emergency and OnDuty"
+    }
+  ],
+  "conclusion": {
+    "text": "Logged and not Lockdown",
+    "formula": "Logged and not Lockdown"
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "note": "The search meets, but the puzzle is reported unsolvable.",
+ "task": "solve-ladder",
+ "arguments": {
+  "start": "ukes",
+  "end": "ewer"
+ },
+ "steps": [
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ukes",
+     "ewer"
+    ]
+   }
+  },
+  {
+   "tool": "neighbors",
+   "arguments": {
+    "words": [
+     "ekes",
+     "okes",
+     "uses"
+    ]
+   }
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "solvable": false,
+    "ladder": []
+   }
+  }
+ ],
+ "answer": "Submitted.",
+ "expect": {
+  "valid": false,
+  "score_max": 0.0,
+  "message_contains": "says none does"
+ }
+}

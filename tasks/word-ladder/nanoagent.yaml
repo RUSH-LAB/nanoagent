@@ -1,0 +1,54 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: word-ladder
+name: Word Ladder
+version: 0.6.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  is_word:
+    description: Tell whether a word is in the puzzle dictionary, the 4-letter words of the ENABLE word list
+  pin_puzzle:
+    description: Pin a puzzle's answer key, whether it has a ladder and the number of words in a shortest one; any pair of dictionary words whose search fits the hosted limits, refusing others with the reason
+  neighbors:
+    description: For each of any number of dictionary words, give every dictionary word one letter different from it, in alphabetical order
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  solve-ladder:
+    description: Find a shortest word ladder between two 4-letter words, or report that none exists
+    runner: agent
+    tools: [is_word, neighbors]
+    reference: pin_puzzle
+    instructions: |-
+      Find the shortest ladder from the start word to the end word, changing one letter per step, or report that no ladder exists.
+      Rules:
+      - All words are lowercase ASCII letters.
+      - Each consecutive pair of words differs in exactly one position.
+      - No letters are added, removed, or rearranged.
+      - Every word, including start and end, must be in the dictionary.
+      - No word may repeat.
+      - The ladder includes both the start word and the end word.
+      - The ladder must be as short as possible.
+      - If no ladder exists, say so instead of giving one.
+      The dictionary is the 4-letter words of the ENABLE word list. ENABLE holds many uncommon words; neighbors and is_word are the only authority on what is a word.
+      Method:
+      - Do not search for ladders in your head. Use the neighbors tool.
+      - Search from both ends: call neighbors on the start and end words together. After that, each call expands one side only: the side with fewer newest words (the start side on a tie), and every one of its newest words. Continue until a word appears on both sides.
+      - Expand every newest word on a side, not just a few, so the ladder you find is guaranteed shortest. A side's newest words are the neighbors its last call found that the side had not seen before.
+      - As soon as any word is on both sides, stop: the ladder through it is a shortest one. Do not look for a shorter ladder or re-check it.
+      - Build the ladder by tracing each word back to the word whose neighbors listed it, on each side.
+      - If one side has no new words to expand, the puzzle is unsolvable.
+      - Keep each step's reasoning brief. Call submit as soon as you have the answer.
+      Submit solvable true and the ladder, start first and end last; or solvable false and an empty ladder.

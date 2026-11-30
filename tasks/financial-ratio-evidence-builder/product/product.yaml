@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Build cited evidence for two exact fictional financial ratios"
+summary: "A deterministic ratio task covering current ratio and return on assets with exact periods, normalization, citations, and denominator rules. All data is synthetic."
+highlights:
+  - "Opening and closing asset periods are enforced"
+  - "Exact Decimal arithmetic across compatible unit scales"
+  - "Missing and undefined ratios are explicit"
+steps:
+  - "Choose a company, fiscal year, and supported ratio"
+  - "The agent reads each required fictional fact"
+  - "Receive cited components and a verified ratio"

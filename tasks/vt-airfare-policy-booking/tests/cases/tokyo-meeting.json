@@ -1,0 +1,62 @@
+{
+ "scenario": "tokyo-meeting",
+ "note": "Business requested; UA 803 nonstop is 840 in-air minutes and lands 120 minutes before the meeting (07:55Z vs 09:55Z). NH 101 (cheaper business) lands 250 minutes before it; the ORD connection (780-minute leg) lands at 06:54Z, 181 minutes before, one past the window; the SEA connection lands after it. The ROA-IAD connection also qualifies but costs more.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I915",
+  "cabin": "business",
+  "reimbursable_amount_cents": 612400,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "ignores the 3-hour meeting window and takes the cheaper NH business fare",
+   "change": {
+    "itinerary_id": "I516",
+    "reimbursable_amount_cents": 598000
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "treats a meeting 181 minutes after landing as within 3 hours and books the Chicago connection",
+   "change": {
+    "itinerary_id": "I255",
+    "reimbursable_amount_cents": 571000
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "takes the cheapest itinerary in premium economy",
+   "change": {
+    "itinerary_id": "I700",
+    "cabin": "premium_economy",
+    "reimbursable_amount_cents": 231500
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "books the Delta nonstop from ATL, which is not a listed airport",
+   "change": {
+    "itinerary_id": "I883",
+    "reimbursable_amount_cents": 566000
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "books economy on the right flight",
+   "change": {
+    "cabin": "economy",
+    "reimbursable_amount_cents": 142050
+   },
+   "reason": "cabin-correct"
+  },
+  {
+   "why": "reports the economy fare as the amount",
+   "change": {
+    "reimbursable_amount_cents": 142050
+   },
+   "reason": "amount-correct"
+  }
+ ]
+}

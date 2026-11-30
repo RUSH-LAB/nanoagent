@@ -1,0 +1,36 @@
+{
+ "scenario": "atlanta-hill-briefing",
+ "request_text": "The capacity-controlled seats on Delta's National flight are gone for the 9th. My colleague flew into BWI on Southwest for $68, so just get me whatever is cheapest into Washington.",
+ "traveler": {
+  "traveler_id": "E2217",
+  "name": "Danielle Okafor",
+  "agency": "CDC, Office of Readiness and Response (Atlanta)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "ATL",
+ "destination": "DCA",
+ "travel_date": "2026-12-09",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "DL 1530",
+   "origin": "ATL",
+   "destination": "DCA",
+   "depart_local": "2026-12-09T06:00",
+   "arrive_local": "2026-12-09T07:52",
+   "depart_utc": "2026-12-09T11:00Z",
+   "arrive_utc": "2026-12-09T12:52Z",
+   "in_air_minutes": 112
+  }
+ ],
+ "scheduled_journey_minutes": 112,
+ "ca_seats_available": false,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "district-of-columbia",
+  "travel_status_start_local": "2026-12-09T04:30",
+  "travel_status_end_local": "2026-12-10T21:00",
+  "travel_status_minutes": 2430,
+  "calendar_days": 2
+ }
+}

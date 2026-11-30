@@ -1,0 +1,46 @@
+{
+ "scenario": "catania-port-visit",
+ "request_text": "Port-infrastructure inspection near Sigonella. Last fiscal year I flew United for $555 on the government fare, so the same again please, it's cheaper. Premium economy if I'm allowed it on a trip this long.",
+ "traveler": {
+  "traveler_id": "E4459",
+  "name": "Luis Ferreira",
+  "agency": "Department of the Navy (civilian), NAVFAC detachment Atlanta",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "ATL",
+ "destination": "CTA",
+ "travel_date": "2026-11-10",
+ "requested_cabin": "premium_economy",
+ "segments": [
+  {
+   "flight": "DL 62",
+   "origin": "ATL",
+   "destination": "FCO",
+   "depart_local": "2026-11-10T17:30",
+   "arrive_local": "2026-11-11T08:40",
+   "depart_utc": "2026-11-10T22:30Z",
+   "arrive_utc": "2026-11-11T07:40Z",
+   "in_air_minutes": 550
+  },
+  {
+   "flight": "DL 6820",
+   "origin": "FCO",
+   "destination": "CTA",
+   "depart_local": "2026-11-11T10:30",
+   "arrive_local": "2026-11-11T11:45",
+   "depart_utc": "2026-11-11T09:30Z",
+   "arrive_utc": "2026-11-11T10:45Z",
+   "in_air_minutes": 75
+  }
+ ],
+ "scheduled_journey_minutes": 735,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "catania",
+  "travel_status_start_local": "2026-11-10T15:00",
+  "travel_status_end_local": "2026-11-20T20:00",
+  "travel_status_minutes": 14700,
+  "calendar_days": 11
+ }
+}

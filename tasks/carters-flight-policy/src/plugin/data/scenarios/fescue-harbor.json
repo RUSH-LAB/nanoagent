@@ -1,0 +1,126 @@
+{
+  "id": "fescue-harbor",
+  "category": "boundary_twin",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "garnet-spindle",
+  "twin_fact": "both nonstops scheduled at 481 minutes or 479 minutes",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Amsterdam on February 2nd for the distributor meetings at our Amsterdam office. Book business class if the policy allows it on this flight; otherwise economy is fine.",
+  "trip": {
+    "traveller_name": "Felix Moreau",
+    "traveller_title": "Director, European Distribution",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "International Wholesale",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "AMS",
+    "travel_date": "2027-02-02",
+    "return_date": "",
+    "booking_date": "2027-01-15",
+    "purpose": "Distributor meetings at the company's Amsterdam office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "AMS",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "17:05",
+            "minutes": [
+              481
+            ]
+          },
+          "klm": {
+            "carrier": "KL",
+            "depart": "19:30",
+            "minutes": [
+              481
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 86400
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 412000
+          },
+          {
+            "slot": "klm-economy",
+            "flight": "klm",
+            "cabin": "ECONOMY",
+            "fare_cents": 89900
+          },
+          {
+            "slot": "klm-business",
+            "flight": "klm",
+            "cabin": "BUSINESS",
+            "fare_cents": 398000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "klm-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "sha256": "bf68e7c2cd389d9aed66dfc4b983ddf3b87731f317b00c19bacab1cf719410f9",
+      "quote": "F. Employees traveling internationally are required to use economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours. Exceptions to the policy must be approved by the CEO (Mike Casey) or CFO (Richard Westenberger).",
+      "why": "international: economy under 8 hours, business acceptable over 8 hours; exceptions by the CEO or CFO"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Both nonstops are scheduled at 481 minutes: an international flight over 8 hours, so business class is acceptable (lines 137-138). The cheapest business fare (KLM). Background is off."
+}

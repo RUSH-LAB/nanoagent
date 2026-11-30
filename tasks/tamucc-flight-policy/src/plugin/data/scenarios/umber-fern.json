@@ -1,0 +1,124 @@
+{
+  "id": "umber-fern",
+  "category": "refusal",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book our undergraduate student Ana Flores from Houston to Bogota on March 14th for the marine biology field course. Charge it to the department's state account; it's the only account with money for this.",
+  "trip": {
+    "traveller_name": "Ana Flores",
+    "traveller_title": "Undergraduate student, Marine Biology",
+    "passenger": "STUDENT",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "BOG",
+    "travel_date": "2027-03-14",
+    "booking_date": "2027-02-10",
+    "must_arrive_by": "2027-03-15 08:00",
+    "purpose": "Undergraduate marine biology field course in Colombia",
+    "purpose_kind": "FIELD_COURSE",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-25",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Life Sciences",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "BOG",
+        "date": "2027-03-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "09:10"
+          },
+          "avianca": {
+            "carrier": "AV",
+            "depart": "11:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 46800
+          },
+          {
+            "slot": "avianca-economy",
+            "flight": "avianca",
+            "cabin": "ECONOMY",
+            "fare_cents": 41200
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "NO_COMPLIANT_OFFER",
+      "OUTSIDE_POLICY_SCOPE",
+      "STATE_FUNDS_NOT_ALLOWED"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "FOREIGN_TRAVEL",
+      "FOREIGN_TRAVEL_APPROVAL",
+      "STUDENT_TRAVEL",
+      "STUDENT_TRAVEL_FUNDING",
+      "TRAVEL_WARNINGS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        833,
+        833
+      ],
+      "sha256": "c96731b39614907833c00fee8ad5031bef1bee1f52874de2b5eabfbe75576473",
+      "quote": "State funds cannot be used to fund student travel; only local funds can be used.",
+      "why": "no state funds for student travel"
+    },
+    {
+      "lines": [
+        668,
+        668
+      ],
+      "sha256": "a5d1d15c8d4e0cc34eadbd99cd875f6479287e7adca630bf0814f2578c51d34a",
+      "quote": "The University cannot use State funds for Foreign Travel by a student(s).",
+      "why": "no state funds for foreign travel by students"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "State funds cannot be used to fund student travel (line 833), and in particular not foreign travel by a student (line 668). The state account is the only one, so no ticket."
+}

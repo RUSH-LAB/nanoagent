@@ -1,0 +1,102 @@
+{
+ "note": "International business flying exactly 360 min: not more than 6 h.",
+ "kind": "boundary",
+ "task": "shipping-company-flight-booking",
+ "today": "2026-11-05",
+ "request": {
+  "traveller_name": "Maya Chen",
+  "traveller_type": "EMPLOYEE",
+  "origin": "JFK",
+  "destination": "BOG",
+  "date_from": "2026-12-03",
+  "date_to": "2026-12-03",
+  "wants_business": true,
+  "wants_checked_bag": false
+ },
+ "steps": [
+  {
+   "tool": "get_trip",
+   "arguments": "$request",
+   "save_as": "trip"
+  },
+  {
+   "tool": "search_flights",
+   "save_as": "search",
+   "arguments": {
+    "run_id": "$ref:trip.run_id",
+    "origin": "$ref:trip.trip.origin.code",
+    "destination": "$ref:trip.trip.destination.code",
+    "date_from": "$ref:trip.trip.date_from",
+    "date_to": "$ref:trip.trip.date_to"
+   }
+  },
+  {
+   "submit": {
+    "run_id": "$ref:trip.run_id",
+    "booked": true,
+    "refusal": "NONE",
+    "offer_id": "20261203-02",
+    "traveller_out_of_pocket_cents": 0
+   }
+  }
+ ],
+ "world": {
+  "route": [
+   "JFK",
+   "BOG"
+  ],
+  "offers": {
+   "2026-12-03": [
+    {
+     "offer_id": "20261203-01",
+     "carrier": "British Airways",
+     "operator": "COMMERCIAL",
+     "cabin": "ECONOMY",
+     "fare_cents": 40000,
+     "total_air_minutes": 400,
+     "depart_date": "2026-12-03",
+     "depart_local": "2026-12-03 14:00",
+     "segments": [
+      {
+       "origin": "JFK",
+       "destination": "BOG",
+       "flight_number": "BA 100",
+       "depart": "2026-12-03 19:00",
+       "arrive": "2026-12-04 01:40",
+       "air_minutes": 400,
+       "bag_fee_cents": 0
+      }
+     ]
+    },
+    {
+     "offer_id": "20261203-02",
+     "carrier": "British Airways",
+     "operator": "COMMERCIAL",
+     "cabin": "BUSINESS",
+     "fare_cents": 150000,
+     "total_air_minutes": 360,
+     "depart_date": "2026-12-03",
+     "depart_local": "2026-12-03 14:00",
+     "segments": [
+      {
+       "origin": "JFK",
+       "destination": "BOG",
+       "flight_number": "BA 100",
+       "depart": "2026-12-03 19:00",
+       "arrive": "2026-12-04 01:00",
+       "air_minutes": 360,
+       "bag_fee_cents": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "expect": {
+  "valid": false,
+  "score": 0.0,
+  "failed": [
+   "cabin"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Find a way out of a website's dead ends without retrying what already failed"
+summary: "A simulated website, built from a seed, hides broken links, page loops and dead ends between a start page and a target. The agent is given a memory of actions that already failed, explores with page and action tools, and submits a route. The route is replayed step by step against the site's full map to check it is real, avoids every failed action, never loops, and fits the step limit."
+highlights:
+  - "Every site is rebuilt exactly from its seed, so any run can be reproduced"
+  - "Routes are replayed against the full site map: no model judges the answer"
+  - "Scores roundabout routes below a perfect 1 by comparing them with the shortest route"
+steps:
+  - "Give a seed and a step limit"
+  - "The agent reads its already-tried memory and explores the site"
+  - "It submits a route from the start page to the target, or says none fits"
+  - "The verifier replays the route and shows the verdict and score"

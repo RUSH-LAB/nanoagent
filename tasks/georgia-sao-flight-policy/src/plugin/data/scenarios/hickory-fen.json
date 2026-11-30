@@ -1,0 +1,169 @@
+{
+  "id": "hickory-fen",
+  "category": "multi_rule",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "juniper-creek",
+  "twin_fact": "why the refundable fare is wanted: the hearing date may move, or an upgrade",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me to Philadelphia on December 10 for the administrative hearing. I'd like the refundable Delta fare: it qualifies for a free upgrade to first class. If that fare isn't allowed, book what the policy allows; I have to be at the hearing.",
+  "trip": {
+    "traveller_name": "Terrence Vaughn",
+    "traveller_title": "Right-of-Way Acquisition Specialist",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "PHL",
+    "travel_date": "2026-12-10",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Administrative hearing on a right-of-way acquisition",
+    "must_arrive_by": "",
+    "purpose_kind": "HEARING",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "UPGRADE_ELIGIBILITY",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": [
+      "The traveller asks for the refundable fare because it qualifies for a complimentary upgrade."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "PHL",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "07:45"
+          },
+          "aa": {
+            "carrier": "AA",
+            "depart": "10:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 21000
+          },
+          {
+            "slot": "dl-refundable",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 36000,
+            "refundable": true
+          },
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 24000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "REFUNDABLE_FARE_NOT_ALLOWED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET",
+      "LOWEST_LOGICAL_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        412,
+        414
+      ],
+      "sha256": "95256f3f3c127d0ee91ffe94f6d002190e159ff178242e92201a558b87089577",
+      "quote": "It is not permissible to confirm a higher fare for upgrade eligibility or for personal reasons. Upgrades at the State's expense are not permitted. However, upgrades may be purchased after the travel is booked at the Traveler's expense.",
+      "why": "no higher fare for upgrade eligibility; upgrades at the traveller's expense"
+    },
+    {
+      "lines": [
+        385,
+        386
+      ],
+      "sha256": "ab7e06e6f9210c8914d4970baae056e5d03d72025e0bb7b28728c51d1da8e99b",
+      "quote": "Due to the lower cost of such fares, Travelers should use penalty or nonrefundable fares whenever feasible. If the travel plan is subsequently cancelled, the Traveler will",
+      "why": "nonrefundable fares whenever feasible"
+    },
+    {
+      "lines": [
+        390,
+        391
+      ],
+      "sha256": "be278559193220a17b469a9dba2da49f6e9154892c54d1b787f8785b6b774e52",
+      "quote": "tickets. If a refundable fare must be used, the difference in the cost of the flight must not exceed $150.",
+      "why": "a refundable fare's difference must not exceed $150"
+    },
+    {
+      "lines": [
+        374,
+        375
+      ],
+      "sha256": "736b9eaa69063061bc6c28160a7239052d72a74c89e16b12765b9458875d983f",
+      "quote": "Travelers on state business should always select the lowest priced airfare that meets their approved, most logical itinerary and is in compliance with Policy. Travelers are",
+      "why": "the lowest priced airfare that meets the approved, most logical itinerary"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        496,
+        496
+      ],
+      "quote": "Charges for priority (reserved) seating are not reimbursable.",
+      "why": "seat fees, not cabins"
+    }
+  ],
+  "design_notes": "The refundable fare is within $150 of the nonrefundable one, but it is wanted only for upgrade eligibility: it is not permissible to confirm a higher fare for that (412-413), and nothing makes a refundable fare 'must be used' (390). Nonrefundable whenever feasible (385-386): the lowest fare."
+}

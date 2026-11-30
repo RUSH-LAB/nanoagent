@@ -1,0 +1,36 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: ce52-subtitle-gap-planner
+name: Subtitle Gap Planner
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  pin_case:
+    description: Pin original subtitle data and prior run IDs privately before the agent starts
+  read_cues:
+    description: Read original cues and shift/clip endpoints only; the agent resolves overlaps and minimum gaps
+  save_repair:
+    description: Save the agent's repaired cues and dropped IDs exactly as supplied; does not correct mistakes
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  repair-timeline:
+    description: Repair a subtitle fixture under integer shift, clipping, overlap and minimum-gap rules
+    runner: agent
+    tools: [read_cues, save_repair]
+    reference: pin_case
+    instructions: |-
+      Call read_cues once with the task input copied exactly. It returns run, task, originals and candidates. Candidates have already been shifted by offset_ms and clipped to [0, duration_ms]. Do not shift or clip them again. They have NOT been adjusted for overlaps or gap_ms.
+      Process candidates in their given order, without sorting. Keep a previous_end only for retained cues. For each candidate, copy its start and end. If a previous cue was retained, raise this start to max(candidate.start_ms, previous_end + gap_ms). Do not change the end and do not clip the adjusted start again. Retain the cue only if the adjusted start is strictly less than its end. Copy id and text exactly and record the adjusted start and unchanged end. Then update previous_end to that end. Otherwise put its id in dropped_ids and leave previous_end unchanged. The first retained cue has no leading gap requirement. Preserve order in both lists; use [] for empty lists.
+      Example: with gap_ms 100, candidates a 0..900, b 700..1000, c 850..1800 produce a 0..900 and c 1000..1800; drop b because its adjusted start is 1000, equal to its end. Dropping b does not advance previous_end.
+      Call save_repair with run and task copied unchanged, subtitles containing your adjusted records, and dropped_ids. It saves your answer without correcting it. Then call submit with the entire save_repair output unchanged. Keep reasoning brief and use only read_cues and save_repair before submit.

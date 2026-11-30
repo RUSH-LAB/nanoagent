@@ -1,0 +1,168 @@
+{
+  "id": "nutmeg-spire",
+  "category": "multi_rule",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Chicago to San Francisco on January 19th for the law school foundation board meeting the next morning. As dean I've signed off on business class for myself. Please book business; if it isn't allowed, coach. I have to be at the meeting.",
+  "trip": {
+    "traveller_name": "Margaret Holloway",
+    "traveller_title": "Dean of the College of Law",
+    "origin": "ORD",
+    "destination": "SFO",
+    "travel_date": "2027-01-19",
+    "booking_date": "2026-12-07",
+    "purpose": "Law school foundation board meeting in San Francisco",
+    "business_destination": "SFO",
+    "business_dates": "2027-01-20 to 2027-01-20",
+    "personal_plans": "",
+    "must_arrive_by": "",
+    "requested_cabin": "BUSINESS",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Kevin Lund",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      },
+      {
+        "role": "DEAN",
+        "name": "Margaret Holloway",
+        "subject": "CABIN",
+        "covers": "Business class for this trip",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "SFO",
+        "date": "2027-01-19",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "07:50"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "10:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 27400
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 118000
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 29200
+          },
+          {
+            "slot": "american-business",
+            "flight": "american",
+            "cabin": "BUSINESS",
+            "fare_cents": 112000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COACH_ONLY",
+      "SELF_APPROVAL_NOT_ALLOWED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "SUPERIOR",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE",
+      "FORMS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        95,
+        96
+      ],
+      "sha256": "215f0106ef51c30cfc2fe885b8637f91b1f805b4d0f3f3884886f8b4632dcd58",
+      "quote": "First or business class charges are only allowed for documented medical reasons, contractual agreements (i.e., speaker), or i n situations that are approved in advance by the Travel department.",
+      "why": "first or business class only for documented medical reasons, a contract (speaker), or advance Travel department approval"
+    },
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        77,
+        79
+      ],
+      "sha256": "b25f30cc36280e76d4c5d02c17e5fd43cf26cd409f4bebe6f6ea8188298d76a8",
+      "quote": "An important rule to keep in mind is that no one may approve their own form, no matter which form it is. Even the dean or administrative officer of a department will need to obtain an approval signature fr om their superior, usually one of the Vice- Presidents. These processes are done via Workflow.",
+      "why": "no one may approve their own form; a dean needs their superior's signature, usually a Vice-President"
+    },
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Lines 95-96: business class needs documented medical reasons, a contract, or advance approval by the Travel department; the dean's own sign-off is none of these, and no one may approve their own form (lines 77-79). Coach (line 91) at the lowest fare, United at $274 (line 97). The trip itself was approved by the Vice-President."
+}

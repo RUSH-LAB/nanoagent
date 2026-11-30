@@ -1,0 +1,1034 @@
+{
+  "propositions": [
+    {
+      "name": "S0",
+      "meaning": "Atomic proposition S0"
+    },
+    {
+      "name": "S1",
+      "meaning": "Atomic proposition S1"
+    },
+    {
+      "name": "S2",
+      "meaning": "Atomic proposition S2"
+    },
+    {
+      "name": "S3",
+      "meaning": "Atomic proposition S3"
+    },
+    {
+      "name": "S4",
+      "meaning": "Atomic proposition S4"
+    },
+    {
+      "name": "S5",
+      "meaning": "Atomic proposition S5"
+    },
+    {
+      "name": "S6",
+      "meaning": "Atomic proposition S6"
+    },
+    {
+      "name": "S7",
+      "meaning": "Atomic proposition S7"
+    },
+    {
+      "name": "S8",
+      "meaning": "Atomic proposition S8"
+    },
+    {
+      "name": "S9",
+      "meaning": "Atomic proposition S9"
+    },
+    {
+      "name": "S10",
+      "meaning": "Atomic proposition S10"
+    },
+    {
+      "name": "S11",
+      "meaning": "Atomic proposition S11"
+    },
+    {
+      "name": "S12",
+      "meaning": "Atomic proposition S12"
+    },
+    {
+      "name": "S13",
+      "meaning": "Atomic proposition S13"
+    },
+    {
+      "name": "S14",
+      "meaning": "Atomic proposition S14"
+    },
+    {
+      "name": "S15",
+      "meaning": "Atomic proposition S15"
+    },
+    {
+      "name": "S16",
+      "meaning": "Atomic proposition S16"
+    },
+    {
+      "name": "S17",
+      "meaning": "Atomic proposition S17"
+    },
+    {
+      "name": "S18",
+      "meaning": "Atomic proposition S18"
+    },
+    {
+      "name": "S19",
+      "meaning": "Atomic proposition S19"
+    },
+    {
+      "name": "S20",
+      "meaning": "Atomic proposition S20"
+    },
+    {
+      "name": "S21",
+      "meaning": "Atomic proposition S21"
+    },
+    {
+      "name": "S22",
+      "meaning": "Atomic proposition S22"
+    },
+    {
+      "name": "S23",
+      "meaning": "Atomic proposition S23"
+    },
+    {
+      "name": "S24",
+      "meaning": "Atomic proposition S24"
+    },
+    {
+      "name": "S25",
+      "meaning": "Atomic proposition S25"
+    },
+    {
+      "name": "S26",
+      "meaning": "Atomic proposition S26"
+    },
+    {
+      "name": "S27",
+      "meaning": "Atomic proposition S27"
+    },
+    {
+      "name": "S28",
+      "meaning": "Atomic proposition S28"
+    },
+    {
+      "name": "S29",
+      "meaning": "Atomic proposition S29"
+    },
+    {
+      "name": "S30",
+      "meaning": "Atomic proposition S30"
+    },
+    {
+      "name": "S31",
+      "meaning": "Atomic proposition S31"
+    },
+    {
+      "name": "S32",
+      "meaning": "Atomic proposition S32"
+    },
+    {
+      "name": "S33",
+      "meaning": "Atomic proposition S33"
+    },
+    {
+      "name": "S34",
+      "meaning": "Atomic proposition S34"
+    },
+    {
+      "name": "S35",
+      "meaning": "Atomic proposition S35"
+    },
+    {
+      "name": "S36",
+      "meaning": "Atomic proposition S36"
+    },
+    {
+      "name": "S37",
+      "meaning": "Atomic proposition S37"
+    },
+    {
+      "name": "S38",
+      "meaning": "Atomic proposition S38"
+    },
+    {
+      "name": "S39",
+      "meaning": "Atomic proposition S39"
+    },
+    {
+      "name": "S40",
+      "meaning": "Atomic proposition S40"
+    },
+    {
+      "name": "S41",
+      "meaning": "Atomic proposition S41"
+    },
+    {
+      "name": "S42",
+      "meaning": "Atomic proposition S42"
+    },
+    {
+      "name": "S43",
+      "meaning": "Atomic proposition S43"
+    },
+    {
+      "name": "S44",
+      "meaning": "Atomic proposition S44"
+    },
+    {
+      "name": "S45",
+      "meaning": "Atomic proposition S45"
+    },
+    {
+      "name": "S46",
+      "meaning": "Atomic proposition S46"
+    },
+    {
+      "name": "S47",
+      "meaning": "Atomic proposition S47"
+    },
+    {
+      "name": "S48",
+      "meaning": "Atomic proposition S48"
+    },
+    {
+      "name": "S49",
+      "meaning": "Atomic proposition S49"
+    },
+    {
+      "name": "S50",
+      "meaning": "Atomic proposition S50"
+    },
+    {
+      "name": "S51",
+      "meaning": "Atomic proposition S51"
+    },
+    {
+      "name": "S52",
+      "meaning": "Atomic proposition S52"
+    },
+    {
+      "name": "S53",
+      "meaning": "Atomic proposition S53"
+    },
+    {
+      "name": "S54",
+      "meaning": "Atomic proposition S54"
+    },
+    {
+      "name": "S55",
+      "meaning": "Atomic proposition S55"
+    },
+    {
+      "name": "S56",
+      "meaning": "Atomic proposition S56"
+    },
+    {
+      "name": "S57",
+      "meaning": "Atomic proposition S57"
+    },
+    {
+      "name": "S58",
+      "meaning": "Atomic proposition S58"
+    },
+    {
+      "name": "S59",
+      "meaning": "Atomic proposition S59"
+    },
+    {
+      "name": "S60",
+      "meaning": "Atomic proposition S60"
+    },
+    {
+      "name": "S61",
+      "meaning": "Atomic proposition S61"
+    },
+    {
+      "name": "S62",
+      "meaning": "Atomic proposition S62"
+    },
+    {
+      "name": "S63",
+      "meaning": "Atomic proposition S63"
+    },
+    {
+      "name": "S64",
+      "meaning": "Atomic proposition S64"
+    },
+    {
+      "name": "S65",
+      "meaning": "Atomic proposition S65"
+    },
+    {
+      "name": "S66",
+      "meaning": "Atomic proposition S66"
+    },
+    {
+      "name": "S67",
+      "meaning": "Atomic proposition S67"
+    },
+    {
+      "name": "S68",
+      "meaning": "Atomic proposition S68"
+    },
+    {
+      "name": "S69",
+      "meaning": "Atomic proposition S69"
+    },
+    {
+      "name": "S70",
+      "meaning": "Atomic proposition S70"
+    },
+    {
+      "name": "S71",
+      "meaning": "Atomic proposition S71"
+    },
+    {
+      "name": "S72",
+      "meaning": "Atomic proposition S72"
+    },
+    {
+      "name": "S73",
+      "meaning": "Atomic proposition S73"
+    },
+    {
+      "name": "S74",
+      "meaning": "Atomic proposition S74"
+    },
+    {
+      "name": "S75",
+      "meaning": "Atomic proposition S75"
+    },
+    {
+      "name": "S76",
+      "meaning": "Atomic proposition S76"
+    },
+    {
+      "name": "S77",
+      "meaning": "Atomic proposition S77"
+    },
+    {
+      "name": "S78",
+      "meaning": "Atomic proposition S78"
+    },
+    {
+      "name": "S79",
+      "meaning": "Atomic proposition S79"
+    },
+    {
+      "name": "S80",
+      "meaning": "Atomic proposition S80"
+    },
+    {
+      "name": "S81",
+      "meaning": "Atomic proposition S81"
+    },
+    {
+      "name": "S82",
+      "meaning": "Atomic proposition S82"
+    },
+    {
+      "name": "S83",
+      "meaning": "Atomic proposition S83"
+    },
+    {
+      "name": "S84",
+      "meaning": "Atomic proposition S84"
+    },
+    {
+      "name": "S85",
+      "meaning": "Atomic proposition S85"
+    },
+    {
+      "name": "S86",
+      "meaning": "Atomic proposition S86"
+    },
+    {
+      "name": "S87",
+      "meaning": "Atomic proposition S87"
+    },
+    {
+      "name": "S88",
+      "meaning": "Atomic proposition S88"
+    },
+    {
+      "name": "S89",
+      "meaning": "Atomic proposition S89"
+    },
+    {
+      "name": "S90",
+      "meaning": "Atomic proposition S90"
+    },
+    {
+      "name": "S91",
+      "meaning": "Atomic proposition S91"
+    },
+    {
+      "name": "S92",
+      "meaning": "Atomic proposition S92"
+    },
+    {
+      "name": "S93",
+      "meaning": "Atomic proposition S93"
+    },
+    {
+      "name": "S94",
+      "meaning": "Atomic proposition S94"
+    },
+    {
+      "name": "S95",
+      "meaning": "Atomic proposition S95"
+    },
+    {
+      "name": "S96",
+      "meaning": "Atomic proposition S96"
+    },
+    {
+      "name": "S97",
+      "meaning": "Atomic proposition S97"
+    },
+    {
+      "name": "S98",
+      "meaning": "Atomic proposition S98"
+    },
+    {
+      "name": "S99",
+      "meaning": "Atomic proposition S99"
+    },
+    {
+      "name": "S100",
+      "meaning": "Atomic proposition S100"
+    },
+    {
+      "name": "S101",
+      "meaning": "Atomic proposition S101"
+    },
+    {
+      "name": "S102",
+      "meaning": "Atomic proposition S102"
+    },
+    {
+      "name": "S103",
+      "meaning": "Atomic proposition S103"
+    },
+    {
+      "name": "S104",
+      "meaning": "Atomic proposition S104"
+    },
+    {
+      "name": "S105",
+      "meaning": "Atomic proposition S105"
+    },
+    {
+      "name": "S106",
+      "meaning": "Atomic proposition S106"
+    },
+    {
+      "name": "S107",
+      "meaning": "Atomic proposition S107"
+    },
+    {
+      "name": "S108",
+      "meaning": "Atomic proposition S108"
+    },
+    {
+      "name": "S109",
+      "meaning": "Atomic proposition S109"
+    },
+    {
+      "name": "S110",
+      "meaning": "Atomic proposition S110"
+    },
+    {
+      "name": "S111",
+      "meaning": "Atomic proposition S111"
+    },
+    {
+      "name": "S112",
+      "meaning": "Atomic proposition S112"
+    },
+    {
+      "name": "S113",
+      "meaning": "Atomic proposition S113"
+    },
+    {
+      "name": "S114",
+      "meaning": "Atomic proposition S114"
+    },
+    {
+      "name": "S115",
+      "meaning": "Atomic proposition S115"
+    },
+    {
+      "name": "S116",
+      "meaning": "Atomic proposition S116"
+    },
+    {
+      "name": "S117",
+      "meaning": "Atomic proposition S117"
+    },
+    {
+      "name": "S118",
+      "meaning": "Atomic proposition S118"
+    },
+    {
+      "name": "S119",
+      "meaning": "Atomic proposition S119"
+    },
+    {
+      "name": "S120",
+      "meaning": "Atomic proposition S120"
+    },
+    {
+      "name": "S121",
+      "meaning": "Atomic proposition S121"
+    },
+    {
+      "name": "S122",
+      "meaning": "Atomic proposition S122"
+    },
+    {
+      "name": "S123",
+      "meaning": "Atomic proposition S123"
+    },
+    {
+      "name": "S124",
+      "meaning": "Atomic proposition S124"
+    },
+    {
+      "name": "S125",
+      "meaning": "Atomic proposition S125"
+    },
+    {
+      "name": "S126",
+      "meaning": "Atomic proposition S126"
+    },
+    {
+      "name": "S127",
+      "meaning": "Atomic proposition S127"
+    }
+  ],
+  "premises": [
+    {
+      "text": "S0",
+      "formula": "S0"
+    },
+    {
+      "text": "S0 -> S1",
+      "formula": "S0 -> S1"
+    },
+    {
+      "text": "S1 -> S2",
+      "formula": "S1 -> S2"
+    },
+    {
+      "text": "S2 -> S3",
+      "formula": "S2 -> S3"
+    },
+    {
+      "text": "S3 -> S4",
+      "formula": "S3 -> S4"
+    },
+    {
+      "text": "S4 -> S5",
+      "formula": "S4 -> S5"
+    },
+    {
+      "text": "S5 -> S6",
+      "formula": "S5 -> S6"
+    },
+    {
+      "text": "S6 -> S7",
+      "formula": "S6 -> S7"
+    },
+    {
+      "text": "S7 -> S8",
+      "formula": "S7 -> S8"
+    },
+    {
+      "text": "S8 -> S9",
+      "formula": "S8 -> S9"
+    },
+    {
+      "text": "S9 -> S10",
+      "formula": "S9 -> S10"
+    },
+    {
+      "text": "S10 -> S11",
+      "formula": "S10 -> S11"
+    },
+    {
+      "text": "S11 -> S12",
+      "formula": "S11 -> S12"
+    },
+    {
+      "text": "S12 -> S13",
+      "formula": "S12 -> S13"
+    },
+    {
+      "text": "S13 -> S14",
+      "formula": "S13 -> S14"
+    },
+    {
+      "text": "S14 -> S15",
+      "formula": "S14 -> S15"
+    },
+    {
+      "text": "S15 -> S16",
+      "formula": "S15 -> S16"
+    },
+    {
+      "text": "S16 -> S17",
+      "formula": "S16 -> S17"
+    },
+    {
+      "text": "S17 -> S18",
+      "formula": "S17 -> S18"
+    },
+    {
+      "text": "S18 -> S19",
+      "formula": "S18 -> S19"
+    },
+    {
+      "text": "S19 -> S20",
+      "formula": "S19 -> S20"
+    },
+    {
+      "text": "S20 -> S21",
+      "formula": "S20 -> S21"
+    },
+    {
+      "text": "S21 -> S22",
+      "formula": "S21 -> S22"
+    },
+    {
+      "text": "S22 -> S23",
+      "formula": "S22 -> S23"
+    },
+    {
+      "text": "S23 -> S24",
+      "formula": "S23 -> S24"
+    },
+    {
+      "text": "S24 -> S25",
+      "formula": "S24 -> S25"
+    },
+    {
+      "text": "S25 -> S26",
+      "formula": "S25 -> S26"
+    },
+    {
+      "text": "S26 -> S27",
+      "formula": "S26 -> S27"
+    },
+    {
+      "text": "S27 -> S28",
+      "formula": "S27 -> S28"
+    },
+    {
+      "text": "S28 -> S29",
+      "formula": "S28 -> S29"
+    },
+    {
+      "text": "S29 -> S30",
+      "formula": "S29 -> S30"
+    },
+    {
+      "text": "S30 -> S31",
+      "formula": "S30 -> S31"
+    },
+    {
+      "text": "S31 -> S32",
+      "formula": "S31 -> S32"
+    },
+    {
+      "text": "S32 -> S33",
+      "formula": "S32 -> S33"
+    },
+    {
+      "text": "S33 -> S34",
+      "formula": "S33 -> S34"
+    },
+    {
+      "text": "S34 -> S35",
+      "formula": "S34 -> S35"
+    },
+    {
+      "text": "S35 -> S36",
+      "formula": "S35 -> S36"
+    },
+    {
+      "text": "S36 -> S37",
+      "formula": "S36 -> S37"
+    },
+    {
+      "text": "S37 -> S38",
+      "formula": "S37 -> S38"
+    },
+    {
+      "text": "S38 -> S39",
+      "formula": "S38 -> S39"
+    },
+    {
+      "text": "S39 -> S40",
+      "formula": "S39 -> S40"
+    },
+    {
+      "text": "S40 -> S41",
+      "formula": "S40 -> S41"
+    },
+    {
+      "text": "S41 -> S42",
+      "formula": "S41 -> S42"
+    },
+    {
+      "text": "S42 -> S43",
+      "formula": "S42 -> S43"
+    },
+    {
+      "text": "S43 -> S44",
+      "formula": "S43 -> S44"
+    },
+    {
+      "text": "S44 -> S45",
+      "formula": "S44 -> S45"
+    },
+    {
+      "text": "S45 -> S46",
+      "formula": "S45 -> S46"
+    },
+    {
+      "text": "S46 -> S47",
+      "formula": "S46 -> S47"
+    },
+    {
+      "text": "S47 -> S48",
+      "formula": "S47 -> S48"
+    },
+    {
+      "text": "S48 -> S49",
+      "formula": "S48 -> S49"
+    },
+    {
+      "text": "S49 -> S50",
+      "formula": "S49 -> S50"
+    },
+    {
+      "text": "S50 -> S51",
+      "formula": "S50 -> S51"
+    },
+    {
+      "text": "S51 -> S52",
+      "formula": "S51 -> S52"
+    },
+    {
+      "text": "S52 -> S53",
+      "formula": "S52 -> S53"
+    },
+    {
+      "text": "S53 -> S54",
+      "formula": "S53 -> S54"
+    },
+    {
+      "text": "S54 -> S55",
+      "formula": "S54 -> S55"
+    },
+    {
+      "text": "S55 -> S56",
+      "formula": "S55 -> S56"
+    },
+    {
+      "text": "S56 -> S57",
+      "formula": "S56 -> S57"
+    },
+    {
+      "text": "S57 -> S58",
+      "formula": "S57 -> S58"
+    },
+    {
+      "text": "S58 -> S59",
+      "formula": "S58 -> S59"
+    },
+    {
+      "text": "S59 -> S60",
+      "formula": "S59 -> S60"
+    },
+    {
+      "text": "S60 -> S61",
+      "formula": "S60 -> S61"
+    },
+    {
+      "text": "S61 -> S62",
+      "formula": "S61 -> S62"
+    },
+    {
+      "text": "S62 -> S63",
+      "formula": "S62 -> S63"
+    },
+    {
+      "text": "S63 -> S64",
+      "formula": "S63 -> S64"
+    },
+    {
+      "text": "S64 -> S65",
+      "formula": "S64 -> S65"
+    },
+    {
+      "text": "S65 -> S66",
+      "formula": "S65 -> S66"
+    },
+    {
+      "text": "S66 -> S67",
+      "formula": "S66 -> S67"
+    },
+    {
+      "text": "S67 -> S68",
+      "formula": "S67 -> S68"
+    },
+    {
+      "text": "S68 -> S69",
+      "formula": "S68 -> S69"
+    },
+    {
+      "text": "S69 -> S70",
+      "formula": "S69 -> S70"
+    },
+    {
+      "text": "S70 -> S71",
+      "formula": "S70 -> S71"
+    },
+    {
+      "text": "S71 -> S72",
+      "formula": "S71 -> S72"
+    },
+    {
+      "text": "S72 -> S73",
+      "formula": "S72 -> S73"
+    },
+    {
+      "text": "S73 -> S74",
+      "formula": "S73 -> S74"
+    },
+    {
+      "text": "S74 -> S75",
+      "formula": "S74 -> S75"
+    },
+    {
+      "text": "S75 -> S76",
+      "formula": "S75 -> S76"
+    },
+    {
+      "text": "S76 -> S77",
+      "formula": "S76 -> S77"
+    },
+    {
+      "text": "S77 -> S78",
+      "formula": "S77 -> S78"
+    },
+    {
+      "text": "S78 -> S79",
+      "formula": "S78 -> S79"
+    },
+    {
+      "text": "S79 -> S80",
+      "formula": "S79 -> S80"
+    },
+    {
+      "text": "S80 -> S81",
+      "formula": "S80 -> S81"
+    },
+    {
+      "text": "S81 -> S82",
+      "formula": "S81 -> S82"
+    },
+    {
+      "text": "S82 -> S83",
+      "formula": "S82 -> S83"
+    },
+    {
+      "text": "S83 -> S84",
+      "formula": "S83 -> S84"
+    },
+    {
+      "text": "S84 -> S85",
+      "formula": "S84 -> S85"
+    },
+    {
+      "text": "S85 -> S86",
+      "formula": "S85 -> S86"
+    },
+    {
+      "text": "S86 -> S87",
+      "formula": "S86 -> S87"
+    },
+    {
+      "text": "S87 -> S88",
+      "formula": "S87 -> S88"
+    },
+    {
+      "text": "S88 -> S89",
+      "formula": "S88 -> S89"
+    },
+    {
+      "text": "S89 -> S90",
+      "formula": "S89 -> S90"
+    },
+    {
+      "text": "S90 -> S91",
+      "formula": "S90 -> S91"
+    },
+    {
+      "text": "S91 -> S92",
+      "formula": "S91 -> S92"
+    },
+    {
+      "text": "S92 -> S93",
+      "formula": "S92 -> S93"
+    },
+    {
+      "text": "S93 -> S94",
+      "formula": "S93 -> S94"
+    },
+    {
+      "text": "S94 -> S95",
+      "formula": "S94 -> S95"
+    },
+    {
+      "text": "S95 -> S96",
+      "formula": "S95 -> S96"
+    },
+    {
+      "text": "S96 -> S97",
+      "formula": "S96 -> S97"
+    },
+    {
+      "text": "S97 -> S98",
+      "formula": "S97 -> S98"
+    },
+    {
+      "text": "S98 -> S99",
+      "formula": "S98 -> S99"
+    },
+    {
+      "text": "S99 -> S100",
+      "formula": "S99 -> S100"
+    },
+    {
+      "text": "S100 -> S101",
+      "formula": "S100 -> S101"
+    },
+    {
+      "text": "S101 -> S102",
+      "formula": "S101 -> S102"
+    },
+    {
+      "text": "S102 -> S103",
+      "formula": "S102 -> S103"
+    },
+    {
+      "text": "S103 -> S104",
+      "formula": "S103 -> S104"
+    },
+    {
+      "text": "S104 -> S105",
+      "formula": "S104 -> S105"
+    },
+    {
+      "text": "S105 -> S106",
+      "formula": "S105 -> S106"
+    },
+    {
+      "text": "S106 -> S107",
+      "formula": "S106 -> S107"
+    },
+    {
+      "text": "S107 -> S108",
+      "formula": "S107 -> S108"
+    },
+    {
+      "text": "S108 -> S109",
+      "formula": "S108 -> S109"
+    },
+    {
+      "text": "S109 -> S110",
+      "formula": "S109 -> S110"
+    },
+    {
+      "text": "S110 -> S111",
+      "formula": "S110 -> S111"
+    },
+    {
+      "text": "S111 -> S112",
+      "formula": "S111 -> S112"
+    },
+    {
+      "text": "S112 -> S113",
+      "formula": "S112 -> S113"
+    },
+    {
+      "text": "S113 -> S114",
+      "formula": "S113 -> S114"
+    },
+    {
+      "text": "S114 -> S115",
+      "formula": "S114 -> S115"
+    },
+    {
+      "text": "S115 -> S116",
+      "formula": "S115 -> S116"
+    },
+    {
+      "text": "S116 -> S117",
+      "formula": "S116 -> S117"
+    },
+    {
+      "text": "S117 -> S118",
+      "formula": "S117 -> S118"
+    },
+    {
+      "text": "S118 -> S119",
+      "formula": "S118 -> S119"
+    },
+    {
+      "text": "S119 -> S120",
+      "formula": "S119 -> S120"
+    },
+    {
+      "text": "S120 -> S121",
+      "formula": "S120 -> S121"
+    },
+    {
+      "text": "S121 -> S122",
+      "formula": "S121 -> S122"
+    },
+    {
+      "text": "S122 -> S123",
+      "formula": "S122 -> S123"
+    },
+    {
+      "text": "S123 -> S124",
+      "formula": "S123 -> S124"
+    },
+    {
+      "text": "S124 -> S125",
+      "formula": "S124 -> S125"
+    },
+    {
+      "text": "S125 -> S126",
+      "formula": "S125 -> S126"
+    },
+    {
+      "text": "S126 -> S127",
+      "formula": "S126 -> S127"
+    }
+  ],
+  "conclusion": {
+    "text": "S127",
+    "formula": "S127"
+  }
+}

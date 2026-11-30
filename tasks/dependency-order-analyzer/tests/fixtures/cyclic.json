@@ -1,0 +1,11 @@
+{
+  "components": ["docs", "runtime", "database", "web", "auth", "worker", "metrics"],
+  "dependencies": [
+    {"prerequisite": "runtime", "dependent": "database"},
+    {"prerequisite": "database", "dependent": "web"},
+    {"prerequisite": "web", "dependent": "auth"},
+    {"prerequisite": "auth", "dependent": "database"},
+    {"prerequisite": "database", "dependent": "worker"},
+    {"prerequisite": "worker", "dependent": "metrics"}
+  ]
+}

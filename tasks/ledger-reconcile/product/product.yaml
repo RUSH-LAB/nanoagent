@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Match a month of bank lines to the book entries they pay"
+summary: "Ledger Reconcile gives a model one month of a small studio's bank statement and books and asks which bank line pays which entries, when the bank's text is as cryptic as AMZN MKTP US*2K3L81 or SQ *BLUE BOTTLE. Tools check every amount, fee and date rule; the verifier grades the matching against the case's true one, which the model never sees."
+highlights:
+  - "Every case has entries that share an amount and a date, so only reading who each line is with gets them right"
+  - "Card fees, split payments, uncleared checks and bank fees, all checked by the tools"
+  - "Interchangeable items count as one, and an answer left by an earlier run is refused"
+steps:
+  - "Ask for a case, from 0 to 999"
+  - "The model reads the statement and the books and saves its reconciliation, fixing anything the rules refuse"
+  - "The verifier reads the saved receipt and shows which matches and unmatched items were right"

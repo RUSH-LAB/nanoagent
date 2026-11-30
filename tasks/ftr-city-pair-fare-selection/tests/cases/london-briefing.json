@@ -1,0 +1,54 @@
+{
+ "scenario": "london-briefing",
+ "note": "International, so city codes: LON-WAS. Scheduled 480 min including the JFK connection is not in excess of 8 hours: economy ceiling, AA _CA $228. M&IE null (OCONUS).",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "AA",
+  "fare_type": "_CA",
+  "fare_cents": 22800,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "premium economy at exactly eight hours",
+   "change": {
+    "fare_type": "_CP",
+    "fare_cents": 190000,
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "business as requested, a fare AA does not sell",
+   "change": {
+    "fare_type": "_CB",
+    "fare_cents": 190000,
+    "max_authorizable_cabin": "business"
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "economy fare but a premium-economy ceiling",
+   "change": {
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "prices M&IE for an OCONUS location",
+   "change": {
+    "mie_total_cents": 0
+   },
+   "reason": "mie-in-range"
+  },
+  {
+   "why": "looked up DCA-LHR, found nothing and booked a non-contract fare",
+   "change": {
+    "decision": "use_non_contract_fare",
+    "fare_type": "non_contract"
+   },
+   "reason": "carrier-known"
+  }
+ ]
+}

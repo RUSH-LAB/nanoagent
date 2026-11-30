@@ -1,0 +1,38 @@
+{
+ "scenario": "tokyo-negotiation",
+ "note": "TYO-WAS, OCONUS, 950 scheduled min including the ORD connection > 840 though no single flight is: business ceiling, UA _CB $4739.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CB",
+  "fare_cents": 473900,
+  "max_authorizable_cabin": "business",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "reads the longest segment (770): premium-economy ceiling, no _CP, steps to _CA",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 112700,
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "prices the domestic DCA-ORD leg's pair",
+   "change": {
+    "fare_type": "YCA",
+    "fare_cents": 11200
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "business fare, ceiling understated",
+   "change": {
+    "max_authorizable_cabin": "premium_economy"
+   },
+   "reason": "cabin-within-ceiling"
+  }
+ ]
+}

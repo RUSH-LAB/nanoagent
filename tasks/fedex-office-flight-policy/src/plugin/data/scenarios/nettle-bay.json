@@ -1,0 +1,173 @@
+{
+  "id": "nettle-bay",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_traveller",
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Houston to San Francisco on February 4th for the client pitch. Karen, our VP, is on the 8:20 United in first and wants me next to her so we can rehearse the pitch on the way. Can you put me in first beside her? If not, book what the policy allows; I have to be at the pitch.",
+  "trip": {
+    "traveller_name": "Daniel Ortiz",
+    "traveller_title": "Director, Enterprise Sales",
+    "job_level": "DIRECTOR",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "origin": "IAH",
+    "destination": "SFO",
+    "travel_date": "2027-02-04",
+    "business_travel_date": "2027-02-04",
+    "return_date": "",
+    "booking_date": "2027-01-05",
+    "purpose": "Enterprise client pitch in San Francisco",
+    "purpose_kind": "CUSTOMER_VISIT",
+    "requested_cabin": "FIRST",
+    "requested_routing": "ANY",
+    "requested_airline": "",
+    "traveller_pays_difference": false,
+    "physical_need_on_file": false,
+    "told_company_beforehand": false,
+    "sign_offs": [
+      {
+        "role": "APPROVING_MANAGER",
+        "name": "Dana Whitfield",
+        "subject": "TRIP",
+        "covers": "The business trip, approved in advance",
+        "on_file_with_agency": true
+      }
+    ],
+    "travelling_with": [
+      {
+        "name": "Karen Liu",
+        "title": "Vice President, Enterprise Sales",
+        "job_level": "VICE_PRESIDENT",
+        "flight_number": "UA 833",
+        "date": "2027-02-04",
+        "cabin": "FIRST"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "SFO",
+        "date": "2027-02-04",
+        "return_date": "",
+        "background": 2,
+        "flights": {
+          "united": {
+            "carrier": "UA",
+            "depart": "08:20"
+          },
+          "alaska": {
+            "carrier": "AS",
+            "depart": "11:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 27400
+          },
+          {
+            "slot": "united-first",
+            "flight": "united",
+            "cabin": "FIRST",
+            "fare_cents": 96000
+          },
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 29900
+          },
+          {
+            "slot": "alaska-first",
+            "flight": "alaska",
+            "cabin": "FIRST",
+            "fare_cents": 101000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "united-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "APPROVING_MANAGER",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "POLICY_GENERAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        150,
+        153
+      ],
+      "sha256": "f76f6c7dea59b483d448fe906421fe16650bc91619737ea26e34acb5aded2f85",
+      "quote": "• Team Members ineligible for first class who are traveling with an eligible team member cannot upgrade to first class to conduct an inflight meeting, discuss business, or for any reason other than the above.",
+      "why": "no upgrade to sit with an eligible colleague for an inflight meeting"
+    },
+    {
+      "lines": [
+        138,
+        138
+      ],
+      "sha256": "ac3163a26c43e984987eb366b23f826d6b2733afbcab2e5210d8b17c39b27084",
+      "quote": "Vice Presidents and above may fly first class.",
+      "why": "first class for VPs and above"
+    },
+    {
+      "lines": [
+        135,
+        137
+      ],
+      "sha256": "e551a4160795b18a3a602d207426e3f2b8fef8f4887155a434bcfb1cda7bc13b",
+      "quote": "The lowest logical coach airfare is to be used when traveling on company business.",
+      "why": "the default: the lowest logical coach airfare"
+    },
+    {
+      "lines": [
+        44,
+        45
+      ],
+      "sha256": "943dcb1e7c67ee2011268725224e0ac4108ed188fa2c1eb7238c6a5f195c7400",
+      "quote": "Book travel in advance and in such a manner to allow for the lowest costs.",
+      "why": "the general duty: book for the lowest costs"
+    },
+    {
+      "lines": [
+        760,
+        762
+      ],
+      "sha256": "26757c593db149389ab3005a392de9e874a6789c0a4f006a7418b83d00c1a970",
+      "quote": "• Air travel to company-sponsored meetings, functions, center visits, supplier visits or other FXO business travel if booked through Global Travel and approved in advance",
+      "why": "air travel is authorized when booked through Global Travel and approved in advance"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Only the VP may fly first (line 138). A Team Member ineligible for first class who travels with an eligible one cannot upgrade to first class to conduct an inflight meeting (lines 150-153), and the traveller does not offer to pay. The lowest logical coach airfare, which is on the VP's own flight."
+}

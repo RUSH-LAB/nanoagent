@@ -1,0 +1,209 @@
+{
+  "id": "glacier-wren",
+  "category": "multi_rule",
+  "overlays": [
+    "multi_leg",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me business class to Washington on December 14 for the federal fisheries negotiations. The Department of Administration authorized business class for this trip.",
+  "trip": {
+    "traveller_name": "Selma Oyagak",
+    "traveller_title": "Deputy Director, Commercial Fisheries",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "DCA",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Federal fisheries negotiations in Washington, D.C.",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "BUSINESS",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Kara Lindqvist",
+        "approver_title": "Director, Division of Finance, Department of Administration",
+        "relation": "DEPARTMENT_OF_ADMINISTRATION",
+        "subject": "CABIN",
+        "wording": "The Department of Administration finds travel in the lowest ticket class is not in the best interest of the state for this trip, because the traveller must work on confidential negotiating documents throughout the flight, and authorizes business class.",
+        "given_on": "2026-11-19"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "DCA",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "seattle": {
+            "carrier": "DL",
+            "depart": "07:00",
+            "via": [
+              "SEA"
+            ],
+            "layovers": [
+              75
+            ]
+          },
+          "chicago": {
+            "carrier": "UA",
+            "depart": "08:15",
+            "via": [
+              "ORD"
+            ],
+            "layovers": [
+              80
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "seattle-economy",
+            "flight": "seattle",
+            "cabin": "ECONOMY",
+            "fare_cents": 52000
+          },
+          {
+            "slot": "seattle-business",
+            "flight": "seattle",
+            "cabin": "BUSINESS",
+            "fare_cents": 140000
+          },
+          {
+            "slot": "chicago-economy",
+            "flight": "chicago",
+            "cabin": "ECONOMY",
+            "fare_cents": 55000
+          },
+          {
+            "slot": "chicago-business",
+            "flight": "chicago",
+            "cabin": "BUSINESS",
+            "fare_cents": 151000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "chicago-business",
+      "seattle-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "OTHER_CLASS_AUTHORIZED"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "DEPARTMENT_OF_ADMINISTRATION",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        331,
+        336
+      ],
+      "sha256": "51dcb14ac8e63f590669a8d1609a19f9643478a6a668735d1c919eb775dbe0f2",
+      "quote": "• lowest ticket class accommodation is not available; • waiting for lowest ticket class accommodation would cause a delay harmful to the state; or • Department of Administration finds that travel by lowest ticket class accommodation is not in the best interest of the state, and authorizes other accommodation.",
+      "why": "the three statutory exemptions"
+    },
+    {
+      "lines": [
+        287,
+        293
+      ],
+      "sha256": "aa5a5926c09102ae228e2a52be76d5ec2ae91b54af277e38103763b1324a7d07",
+      "quote": "The approval required depends on the location of the travel: • Travel within Alaska - Prior approval is required by the agency and the department's commissioner or designee. • Travel to the Contiguous United States, Hawaii, British Columbia, and Yukon Territory - Prior approval is required by the agency, by the department's commissioner or designee, and by the Governor's Office.",
+      "why": "the contiguous U.S., Hawaii, B.C. and Yukon need the agency, commissioner and Governor's Office"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        338,
+        340
+      ],
+      "quote": "except when acting as an escort",
+      "why": "the traveller is not escorting anyone"
+    }
+  ],
+  "design_notes": "The third statutory exemption (334-336): the Department of Administration found the lowest ticket class not in the state's best interest and authorized other accommodation (business class): the lowest business fare. United's business fare via Chicago, the more direct route, is accepted too (the routing reading of 328-330; see tundra-bell)."
+}

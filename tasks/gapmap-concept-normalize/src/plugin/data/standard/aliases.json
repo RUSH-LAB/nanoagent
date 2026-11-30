@@ -1,0 +1,14 @@
+{
+  "cot": "chain of thought",
+  "llm": "large language model",
+  "neural machine translation": "machine translation",
+  "news": "news",
+  "nli": "natural language inference",
+  "nmt": "neural machine translation",
+  "plm": "pretrained language model",
+  "rag": "retrieval augmented generation",
+  "rlhf": "reinforcement learning from human feedback",
+  "textual entailment": "natural language inference",
+  "transformers": "transformer",
+  "word2vec": "word embedding"
+}

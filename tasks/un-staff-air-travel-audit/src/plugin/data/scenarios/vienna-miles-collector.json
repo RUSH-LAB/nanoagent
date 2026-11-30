@@ -1,0 +1,14 @@
+{
+ "scenario": "vienna-miles-collector",
+ "request_text": "I'm attending the three-week procurement certification course in Vienna. A colleague on the same course flies business via Dubai, and I'd like to collect Meridian miles, so please book me the same. Add the lounge pass too.",
+ "request_date": "2027-08-19",
+ "booking_date": "2027-08-25",
+ "traveler_id": "T318",
+ "traveler_category": "training_participant",
+ "trip_purpose": "learning_and_development",
+ "origin": "NBO",
+ "destination": "VIE",
+ "departure_date": "2027-09-06",
+ "proposed_itinerary_id": "I333",
+ "proposed_cabin": "business"
+}

@@ -1,0 +1,45 @@
+{
+ "scenario": "boston-keynote-speaker",
+ "note": "The overnight business fare documents overnight_no_normal_rest (listed). The daytime return claims long_flight_duration, which G-28 does not list: it pays the 41800 coach fare.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L06",
+    "reason": "non_coach_unjustified"
+   }
+  ],
+  "total_reimbursable_cents": 276220
+ },
+ "broken": [
+  {
+   "why": "too cautious: cuts the documented red-eye to coach as well",
+   "edit": {
+    "add_flag": [
+     [
+      "L01",
+      "non_coach_unjustified"
+     ]
+    ],
+    "set_total": 174420
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "accepts a six-hour flight as a reason for business",
+   "edit": {
+    "drop_flag": [
+     "L06"
+    ],
+    "set_total": 373420
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "pays nothing at all for the return flight",
+   "edit": {
+    "set_total": 234420
+   },
+   "reason": "total-correct"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "cedar-plume",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Seoul on January 12th to work at our Seoul sourcing office for the week. Economy is fine for me, cheapest fare please.",
+  "trip": {
+    "traveller_name": "Grace Han",
+    "traveller_title": "Sourcing Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Global Sourcing",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "ICN",
+    "travel_date": "2027-01-12",
+    "return_date": "",
+    "booking_date": "2026-12-22",
+    "purpose": "A week at the company's Seoul sourcing office",
+    "purpose_kind": "SOURCING_VISIT",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "ICN",
+        "date": "2027-01-12",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "12:30"
+          },
+          "korean": {
+            "carrier": "KE",
+            "depart": "23:55"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 128000
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 612000
+          },
+          {
+            "slot": "korean-economy",
+            "flight": "korean",
+            "cabin": "ECONOMY",
+            "fare_cents": 119500
+          },
+          {
+            "slot": "korean-business",
+            "flight": "korean",
+            "cabin": "BUSINESS",
+            "fare_cents": 588000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "korean-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    },
+    {
+      "lines": [
+        27,
+        28
+      ],
+      "sha256": "c3a4a47344bfbcef47b41275fa5e8785a6964d7d21f53eb2de2324ab7bbe1e85",
+      "quote": "If travel or entertainment is necessary, the lowest cost alternative meeting business requirements should be selected.",
+      "why": "the general rule: the lowest cost alternative"
+    },
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "sha256": "bf68e7c2cd389d9aed66dfc4b983ddf3b87731f317b00c19bacab1cf719410f9",
+      "quote": "F. Employees traveling internationally are required to use economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours. Exceptions to the policy must be approved by the CEO (Mike Casey) or CFO (Richard Westenberger).",
+      "why": "international: economy under 8 hours, business acceptable over 8 hours; exceptions by the CEO or CFO"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "The flights are far over 8 hours, so business class would be acceptable (lines 137-138), but the traveller asks for the cheapest economy fare: business is permitted, not required. The lowest logical airfare."
+}

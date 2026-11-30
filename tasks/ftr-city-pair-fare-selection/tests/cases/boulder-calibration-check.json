@@ -1,0 +1,28 @@
+{
+ "scenario": "boulder-calibration-check",
+ "note": "Exactly 720 min of travel status is not more than 12 hours: no M&IE.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "UA",
+  "fare_type": "_CA",
+  "fare_cents": 21600,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 0
+ },
+ "broken": [
+  {
+   "why": "pays 75% at exactly twelve hours",
+   "change": {
+    "mie_total_cents": 6000
+   },
+   "reason": "mie-correct"
+  },
+  {
+   "why": "prices the Dulles pair",
+   "change": {
+    "fare_cents": 34600
+   },
+   "reason": "fare-matches-award"
+  }
+ ]
+}

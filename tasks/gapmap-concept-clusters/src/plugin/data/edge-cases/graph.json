@@ -1,0 +1,92 @@
+{
+  "concepts": [
+    "attention",
+    "bert",
+    "elmo",
+    "fasttext",
+    "glove",
+    "gpt 35",
+    "gpt 4",
+    "gpt 4o",
+    "llama 13b",
+    "llama 7b",
+    "ontology",
+    "roberta",
+    "seq2seq",
+    "tokenization",
+    "transformer",
+    "word2vec"
+  ],
+  "edges": [
+    {
+      "a": "bert",
+      "b": "roberta",
+      "score": 60
+    },
+    {
+      "a": "bert",
+      "b": "transformer",
+      "score": 84
+    },
+    {
+      "a": "elmo",
+      "b": "fasttext",
+      "score": 69
+    },
+    {
+      "a": "fasttext",
+      "b": "glove",
+      "score": 70
+    },
+    {
+      "a": "gpt 35",
+      "b": "gpt 4",
+      "score": 88
+    },
+    {
+      "a": "gpt 35",
+      "b": "gpt 4o",
+      "score": 40
+    },
+    {
+      "a": "gpt 4",
+      "b": "gpt 4o",
+      "score": 86
+    },
+    {
+      "a": "gpt 4o",
+      "b": "llama 7b",
+      "score": 0
+    },
+    {
+      "a": "llama 7b",
+      "b": "llama 13b",
+      "score": 100
+    },
+    {
+      "a": "roberta",
+      "b": "bert",
+      "score": 90
+    },
+    {
+      "a": "seq2seq",
+      "b": "attention",
+      "score": 90
+    },
+    {
+      "a": "tokenization",
+      "b": "tokenization",
+      "score": 100
+    },
+    {
+      "a": "transformer",
+      "b": "seq2seq",
+      "score": 85
+    },
+    {
+      "a": "word2vec",
+      "b": "glove",
+      "score": 72
+    }
+  ]
+}

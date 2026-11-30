@@ -1,0 +1,16 @@
+{
+ "scenario": "frankfurt-collaborator",
+ "request_text": "Collaborator visit in Frankfurt on my NSF award, flying December 9. I'd rather stick to United metal to be safe with the federal rules, but whatever is cheapest and allowed. Economy.",
+ "booking_date": "2026-11-02",
+ "traveler_id": "T106",
+ "destination": "FRA",
+ "departure_date": "2026-12-09",
+ "meeting_start_local": null,
+ "meeting_start_utc": null,
+ "requested_cabin": "economy",
+ "funding": "federal_grant",
+ "personal_days": 0,
+ "business_only_fare_cents": null,
+ "checked_bags": 1,
+ "requested_extras": []
+}

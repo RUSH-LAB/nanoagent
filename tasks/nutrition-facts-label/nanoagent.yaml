@@ -1,0 +1,64 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: nutrition-facts-label
+name: Nutrition Facts Label
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_ingredients:
+    description: List the bundled ingredient table's ids and names, with the table's sha256
+  get_ingredient:
+    description: One ingredient's nutrients per 100 g and the grams in its household units (cup, tbsp, tsp, piece), from the bundled table
+  measure_recipe:
+    description: >-
+      Weigh a recipe's ingredient lines (1 to 10) and total the whole recipe's nutrients from the bundled table.
+      Arithmetic is exact; each returned number is then rounded half up to 6 decimals. Totals are for the whole
+      recipe, not per serving, and nothing is rounded by the FDA rules
+  save_label:
+    description: >-
+      Save a Nutrition Facts label as labels/<slug of the name>.json in the workspace and return it with its path.
+      It checks the label's shape (the 10 rows in order, less_than and dv where allowed) and computes nothing
+  pin_label:
+    description: The answer key for make-nutrition-label, computed exactly from the bundled table with the FDA rounding rules
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  make-nutrition-label:
+    description: Make a recipe's per-serving US Nutrition Facts panel and save it
+    runner: agent
+    tools: [list_ingredients, get_ingredient, measure_recipe, save_label]
+    reference: pin_label
+    instructions: |-
+      Plan, one tool call per turn; think briefly, one short line per value, no prose:
+      1. Call measure_recipe once with all the task's ingredient lines exactly as given (list_ingredients and get_ingredient are not needed).
+      2. Divide total_grams and each of the 11 totals by servings, keeping 8 decimals. Declare each value by the rules below. Call save_label with name and servings exactly as given, serving_size_g, calories and the 10 rows in this order: total_fat_g, saturated_fat_g, trans_fat_g, cholesterol_mg, sodium_mg, total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g.
+      3. Call submit with exactly what save_label returned.
+      If a tool refuses a call, fix what its message names and call it again.
+      Rules. "Nearest N" rounds the unrounded per-serving amount to a multiple of N, a tie going up; compare the unrounded amount with each bound.
+      - serving_size_g: grams per serving, nearest 1.
+      - calories: under 5 -> 0; 5 to 50 -> nearest 5; above 50 -> nearest 10.
+      - total_fat_g, saturated_fat_g, trans_fat_g: under 0.5 -> 0; 0.5 to under 5 -> nearest 0.5; 5 or more -> nearest 1.
+      - cholesterol_mg: under 2 -> 0; 2 to 5 -> amount 5 with less_than true ("less than 5 mg"); above 5 -> nearest 5.
+      - sodium_mg: under 5 -> 0; 5 to 140 -> nearest 5; above 140 -> nearest 10.
+      - total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g: under 0.5 -> 0; 0.5 to under 1 -> amount 1 with less_than true ("less than 1 g"); 1 or more -> nearest 1.
+      - less_than is false in every other case.
+      - dv = declared amount / daily value x 100, nearest 1 (a less_than row counts as 0). Daily values: total_fat_g 78, saturated_fat_g 20, cholesterol_mg 300, sodium_mg 2300, total_carbohydrate_g 275, dietary_fiber_g 28, added_sugars_g 50. dv is null for trans_fat_g, total_sugars_g and protein_g.
+      Examples: fat 2.25 -> 2.5; fat 4.75 -> 5; fat 0.49 -> 0; carbohydrate 12.5 -> 13; carbohydrate 0.5 -> less than 1; sodium 142.5 -> 140; sodium 137.5 -> 140; cholesterol 5 -> less than 5; calories 47.5 -> 50; calories 52.5 -> 50; saturated fat 0.7 -> 0.5 with dv 3 (0.5 / 20 = 2.5%, a tie going up; not from 0.7).
+  look-up-ingredient:
+    description: Look up an ingredient's nutrients and portion weights
+    runner: tool
+    tools: [get_ingredient]
+    reference: null
+    instructions: Return the ingredient's nutrients per 100 g and the grams in its household units, as the bundled table lists them.

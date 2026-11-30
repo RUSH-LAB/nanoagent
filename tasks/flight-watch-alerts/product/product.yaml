@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Know exactly which fare drops deserve an alert"
+summary: "Pick a fare watch and a target price, and an agent walks the price history check by check, applying Flight Watch's alert rules: alert at or below the target, repeat only after a 2% drop and 12 hours, reset whenever the fare climbs back above."
+highlights:
+  - "The rules are code, so every verdict is exact"
+  - "A fixed fare snapshot: the same answer on every computer"
+  - "Built around the edges: exactly 2%, exactly 12 hours, leap days and New Year"
+steps:
+  - "Name a fare watch, such as IAH-JFK-DEC, and a target price"
+  - "The agent reads the price history and judges each check in order"
+  - "It lists the checks that send an alert, and the verifier checks them against the rules"

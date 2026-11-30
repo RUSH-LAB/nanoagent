@@ -1,0 +1,253 @@
+{
+  "id": "tamarind-crest",
+  "category": "distractor",
+  "overlays": [
+    "multi_traveller",
+    "outside_air_section",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Chicago on January 21st for the merchandising quarterly review at our Chicago office. A lot of VPs are flying up: some on the 7am Delta, others on the 8:45 American. Book me the cheapest economy seat the policy allows.",
+  "trip": {
+    "traveller_name": "Rachel Kim",
+    "traveller_title": "Vice President, Merchandising",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "Merchandising",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": true,
+    "origin": "ATL",
+    "destination": "ORD",
+    "travel_date": "2027-01-21",
+    "return_date": "",
+    "booking_date": "2027-01-04",
+    "purpose": "Merchandising quarterly review at the Chicago office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": [
+      {
+        "name": "Ben Ortega",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "DL 2213",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Ivy Chen",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "DL 2213",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Omar Faris",
+        "title": "Senior Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "DL 2213",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "June Albright",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "DL 2213",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Victor Lane",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "DL 2213",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Lena Ford",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Hugo Brandt",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Mia Torres",
+        "title": "Senior Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Sean Doyle",
+        "title": "Vice President, Merchandising",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Merchandising",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Paul Stark",
+        "title": "Vice President, Marketing",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Marketing",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      },
+      {
+        "name": "Tara Quinn",
+        "title": "Vice President, Marketing",
+        "key_officer": "NONE",
+        "executive_officer": false,
+        "board_member": false,
+        "vp_rank": true,
+        "department": "Marketing",
+        "flight_number": "AA 430",
+        "date": "2027-01-21"
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "ORD",
+        "date": "2027-01-21",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:00"
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "08:45"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "10:15"
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 17600
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 18900
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 19400
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "american-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "TRAVELLER_LIMIT_PER_FLIGHT"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES",
+      "EXECUTIVE_AIR_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        168,
+        174
+      ],
+      "sha256": "a7bd3411f19fa85c4c9fb9749872810642eb0cb5a3da8ccc8b71162bd74406c8",
+      "quote": "B. Individuals holding the following positions at the Company or its subsidiaries will adhere to stated limits applicable to their travel aboard the same aircraft, whether for business or personal trips: Position(s) Limit Member of the Board of Directors Not more than 3 on the same aircraft Executive Officers Not more than 3 on the same aircraft Vice President or above in the same department Not more than 5 on the same aircraft",
+      "why": "per-aircraft limits: board 3, executive officers 3, VPs of one department 5"
+    },
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Line 174: not more than 5 vice presidents or above of the same department on one aircraft. Five Merchandising VPs or above (one a Senior Vice President) are on the cheapest 07:00 Delta; the traveller would make 6, over the limit. On the 08:45 American there are four Merchandising VPs or above; with the traveller that is 5, within 'not more than 5'. The two Marketing VPs on the American are another department and do not count (the distractor: counting them gives 7 and skips the right flight). Nobody aboard is an executive officer, board member or key officer. The cheapest fare the traveller may board: the 08:45 American."
+}

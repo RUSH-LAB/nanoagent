@@ -1,0 +1,13 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "One flight request, a university's real travel manual: book it, refuse it, or hold it for sign-off"
+summary: "An agent handles one traveller's flight request under the University of Iowa Travel Manual (updated 7/9/2019), read verbatim. It reads the trip record, searches a simulated flight world (real airports and airlines, synthetic schedules and fares) and submits a decision with the offer, cabin, reason, approver and manual section. A deterministic verifier rebuilds the offers and the manual's answer itself and checks every field. Twenty-four cases cover coach-only booking, Economy Plus at no extra cost to the dollar, the three grounds for business class, landing deadlines to the minute, personal legs, self-approval and the manual's own conflicting words."
+highlights:
+  - "The verbatim manual: no paraphrase, no rules restated in the task"
+  - "Exact boundaries: Economy Plus at the coach fare against one dollar more, a landing at 11:55 against 12:05"
+  - "Unclear clauses become holds for approval, each once, with clear twins on both sides"
+  - "Fully offline: a hash-seeded flight world with unguessable offer ids"
+steps:
+  - "Name a case, for example amber-larch, with the traveller's request"
+  - "The agent reads the trip record and searches flights on the trip's route and date"
+  - "It submits BOOK, REFUSE or FLAG_FOR_APPROVAL with the offer, cabin, reason, approver and section"
+  - "The verifier recomputes the manual's answer and checks every field"

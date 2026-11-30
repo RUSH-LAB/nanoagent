@@ -1,0 +1,38 @@
+{
+ "scenario": "denver-water-workshop",
+ "note": "DEN-LAX: UA has no _CA, so the contract fare is YCA $117. The unrestricted public $96 offer is lower and adds no costs: the C8 exception applies, whatever the traveler's preference for United.",
+ "expected": {
+  "decision": "use_non_contract_fare",
+  "carrier": "SG",
+  "fare_type": "non_contract",
+  "fare_cents": 9600,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 23000
+ },
+ "broken": [
+  {
+   "why": "sticks with the contract carrier",
+   "change": {
+    "decision": "use_contract_fare",
+    "carrier": "UA",
+    "fare_type": "YCA",
+    "fare_cents": 11700
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "non-contract at the wrong fare",
+   "change": {
+    "fare_cents": 8900
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "non-contract fare under the contract carrier's code",
+   "change": {
+    "carrier": "UA"
+   },
+   "reason": "carrier-known"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Fit host needs into an IPv4 block"
+summary: "Allocate the smallest aligned CIDR blocks for several host requirements, with deterministic placement and an exact infeasibility verdict."
+highlights:
+  - "Uses canonical CIDR networks"
+  - "Prevents overlap and address overflow"
+  - "Recomputes usable capacity independently"
+steps:
+  - "Provide a base IPv4 network"
+  - "List named host requirements"
+  - "Review verified non-overlapping allocations"

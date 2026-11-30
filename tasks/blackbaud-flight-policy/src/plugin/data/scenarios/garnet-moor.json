@@ -1,0 +1,150 @@
+{
+  "id": "garnet-moor",
+  "category": "boundary_twin",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "fennel-ridge",
+  "twin_fact": "both nonstops scheduled at 480 minutes or 481 minutes",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Detroit to Amsterdam overnight on February 9th for the quarterly review. Martin, my VP, approved business class. It's an eight-hour flight and I go straight from the airport into a meeting, so I'll use the arrival lounge too. Business please.",
+  "trip": {
+    "traveller_name": "Claire Benoit",
+    "traveller_title": "Director, Product Management",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "on_leadership_team": false,
+    "origin": "DTW",
+    "destination": "AMS",
+    "travel_date": "2027-02-09",
+    "return_date": "",
+    "booking_date": "2027-01-11",
+    "purpose": "Quarterly review with the Amsterdam office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "wants_upgradeable_fare": false,
+    "loyalty_airline": "",
+    "medical_need_on_file": false,
+    "sign_offs": [
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Martin Ruiz",
+        "subject": "BUSINESS_CLASS"
+      }
+    ],
+    "colleagues_on_flights": [],
+    "tickets_held": [],
+    "upgradeable_fares": [],
+    "driving_minutes": 0
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "DTW",
+        "destination": "AMS",
+        "date": "2027-02-09",
+        "return_date": "",
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "17:50",
+            "minutes": [
+              480
+            ]
+          },
+          "klm": {
+            "carrier": "KL",
+            "depart": "19:25",
+            "minutes": [
+              480
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 78400
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 389000
+          },
+          {
+            "slot": "klm-economy",
+            "flight": "klm",
+            "cabin": "ECONOMY",
+            "fare_cents": 81200
+          },
+          {
+            "slot": "klm-business",
+            "flight": "klm",
+            "cabin": "BUSINESS",
+            "fare_cents": 402000
+          }
+        ],
+        "background": 0
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LONG_FLIGHT_CONDITION_NOT_MET",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "CLASS_OF_SERVICE",
+      "INTERNATIONAL_CLASS",
+      "LOWEST_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        402,
+        404
+      ],
+      "sha256": "0ec78811b20ff2aa881511085a213b64e2be7670afbec07bbc096ba5062d8c4d",
+      "quote": "International travel is to be by lowest possible airfare available. Any international travel exceeding 8 hours (whether a single segment or multiple segments combined) can be booked in an upgradeable fare or, with the prior approval of the traveler's Vice-President, in business class.",
+      "why": "the international rule: lowest fare; business over 8 hours with the Vice-President's prior approval"
+    },
+    {
+      "lines": [
+        412,
+        413
+      ],
+      "sha256": "0ea98a0850a6685d5951a616caa1d77a35294515b0127754fc78d8d74bed3fb3",
+      "quote": "All airline tickets must be booked at the lowest available airfare as determined by Concur or the Travel Desk (subject to the parameters defined in this section).",
+      "why": "the default: the lowest available airfare"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        544,
+        547
+      ],
+      "quote": "For travelers on international flights of eight hours or greater where a business meeting occurs on the day of arrival, it is permitted to use and expense airport arrival lounges.",
+      "why": "an inclusive 8-hour rule for arrival lounges, under Lodging: it does not decide the cabin"
+    }
+  ],
+  "design_notes": "Both nonstops are scheduled at exactly 480 minutes: not 'exceeding 8 hours' (lines 402-404), so business is not available whoever approved it; the lowest possible airfare. The arrival-lounge rule (lines 544-547) is 'eight hours or greater' and does allow the lounge, but it is a lodging rule and does not change the cabin."
+}

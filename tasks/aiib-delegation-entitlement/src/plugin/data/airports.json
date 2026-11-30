@@ -1,0 +1,130 @@
+[
+ {
+  "code": "CGK",
+  "city": "Jakarta Soekarno-Hatta",
+  "country": "ID",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Jakarta"
+ },
+ {
+  "code": "DAC",
+  "city": "Dhaka",
+  "country": "BD",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Dhaka"
+ },
+ {
+  "code": "DLC",
+  "city": "Dalian",
+  "country": "CN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Shanghai"
+ },
+ {
+  "code": "HAN",
+  "city": "Hanoi Noi Bai",
+  "country": "VN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Ho_Chi_Minh"
+ },
+ {
+  "code": "HKG",
+  "city": "Hong Kong",
+  "country": "HK",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Hong_Kong"
+ },
+ {
+  "code": "ICN",
+  "city": "Seoul Incheon",
+  "country": "KR",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Seoul"
+ },
+ {
+  "code": "KIX",
+  "city": "Osaka Kansai",
+  "country": "JP",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Tokyo"
+ },
+ {
+  "code": "KMG",
+  "city": "Kunming",
+  "country": "CN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Shanghai"
+ },
+ {
+  "code": "LHR",
+  "city": "London Heathrow",
+  "country": "GB",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/London"
+ },
+ {
+  "code": "MNL",
+  "city": "Manila Ninoy Aquino",
+  "country": "PH",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Manila"
+ },
+ {
+  "code": "NNG",
+  "city": "Nanning",
+  "country": "CN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Shanghai"
+ },
+ {
+  "code": "PEK",
+  "city": "Beijing Capital",
+  "country": "CN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Shanghai"
+ },
+ {
+  "code": "SIN",
+  "city": "Singapore Changi",
+  "country": "SG",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Singapore"
+ },
+ {
+  "code": "TAO",
+  "city": "Qingdao",
+  "country": "CN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Shanghai"
+ },
+ {
+  "code": "TAS",
+  "city": "Tashkent",
+  "country": "UZ",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Tashkent"
+ },
+ {
+  "code": "UBN",
+  "city": "Ulaanbaatar",
+  "country": "MN",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Ulaanbaatar"
+ }
+]

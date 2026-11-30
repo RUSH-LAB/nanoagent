@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Put every page in its booklet printing position"
+summary: "Turn an ordered list of page IDs into front/back sheet assignments for a folded booklet. The tool pads the document with blanks; the agent applies the fold rule to build every sheet. Independent code verifies every saved page against the original reading order."
+highlights:
+  - "Accepts up to 32 uniquely named pages with automatic blank padding"
+  - "Explicit front/back convention, outside sheet first"
+  - "Checks page identity, placement, sheet order and the actual saved JSON"
+steps:
+  - "Provide page IDs in reading order"
+  - "The agent folds the padded page list into sheets and saves the plan"
+  - "Inspect the sheet assignments and deterministic verifier verdict"

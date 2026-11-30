@@ -1,0 +1,154 @@
+{
+  "id": "lichen-portage",
+  "category": "hidden_clause",
+  "overlays": [
+    "dearer_option",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book my flight to Seattle on December 9 for the accessibility standards training. My travel profile has the details about my wheelchair.",
+  "trip": {
+    "traveller_name": "Marcus Bell",
+    "traveller_title": "ADA Compliance Officer",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Administration",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Accessibility standards training in Seattle",
+    "purpose_kind": "TRAINING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [
+      "Delta Air Lines 10:05"
+    ],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": [
+      "The traveller's power wheelchair fits only the larger aircraft on Delta's 10:05 flight; this is documented in the travel profile."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "08:00"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "10:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 27000
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 33000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "ACCESSIBILITY_ACCOMMODATION",
+      "MEDICAL_NEED"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "HEALTH_AND_SAFETY",
+      "MEDICAL_CONDITIONS",
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        864,
+        870
+      ],
+      "sha256": "0e81096a7dbf7ec29c0b27ae40fd559316066b54c4806fc301fbef32497ea792",
+      "quote": "All state personnel are to be afforded equal opportunity to perform travel for official state business even if the travel costs for disabled Travelers will exceed what would normally be most economical to the state. For example: • When a Traveler uses a wheelchair and it is necessary to pay more for an airline ticket so the Traveler can fly on a larger airplane that can accommodate the wheelchair.",
+      "why": "disabled travellers may cost more, e.g. a larger airplane for a wheelchair"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Travel for disabled travellers may cost more than the most economical fare, for example a larger airplane that accommodates the wheelchair (864-870); only Delta's 10:05 flight can carry it."
+}

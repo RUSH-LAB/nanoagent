@@ -1,0 +1,73 @@
+{
+ "scenario": "portland-visiting-lecturer",
+ "note": "43199 minutes is one minute under 30 days (C5), so the daily caps apply, not the combined per diem: the 34000 room pays 29 x 33300 + 59160 = 1024860 (lodging_over_cap), the 9201 dinner pays 9200 (mie_over_cap), 4801 on a hotel night is fine, and the 2499 host gift needs no receipt. Seattle's twin at 43200 is the other side of the line.",
+ "expected": {
+  "flags": [
+   {
+    "line_id": "L02",
+    "reason": "lodging_over_cap"
+   },
+   {
+    "line_id": "L05",
+    "reason": "mie_over_cap"
+   }
+  ],
+  "total_reimbursable_cents": 1078000
+ },
+ "broken": [
+  {
+   "why": "reads 43199 minutes as a 30-day trip and applies the combined per diem to the room and every hotel-night meal",
+   "edit": {
+    "add_flag": [
+     [
+      "L03",
+      "subsistence_over_per_diem"
+     ],
+     [
+      "L04",
+      "subsistence_over_per_diem"
+     ]
+    ],
+    "set_reason": {
+     "L02": "subsistence_over_per_diem",
+     "L05": "subsistence_over_per_diem"
+    },
+    "set_total": 642199
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "lets the 340-dollar room through because the stay was nearly a month",
+   "edit": {
+    "drop_flag": [
+     "L02"
+    ],
+    "set_total": 1098300
+   },
+   "reason": "flagged-lines-correct"
+  },
+  {
+   "why": "right lines, long-term reason codes",
+   "edit": {
+    "set_reason": {
+     "L02": "subsistence_over_per_diem",
+     "L05": "subsistence_over_per_diem"
+    }
+   },
+   "reason": "reasons-correct"
+  },
+  {
+   "why": "requires a receipt for the 24.99 gift",
+   "edit": {
+    "add_flag": [
+     [
+      "L06",
+      "missing_receipt"
+     ]
+    ],
+    "set_total": 1075501
+   },
+   "reason": "flagged-lines-correct"
+  }
+ ]
+}

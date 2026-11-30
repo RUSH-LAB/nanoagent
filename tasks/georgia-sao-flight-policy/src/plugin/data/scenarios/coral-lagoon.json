@@ -1,0 +1,156 @@
+{
+  "id": "coral-lagoon",
+  "category": "multi_rule",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "orchid-reef",
+  "twin_fact": "the agency head's advance approval of business class on file or not",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me business class to Honolulu on December 14 for the Pacific ports workshop. The Commissioner approved business class for it in advance.",
+  "trip": {
+    "traveller_name": "Samuel Kim",
+    "traveller_title": "Port Logistics Liaison",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "HNL",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Pacific ports intermodal workshop in Honolulu",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      },
+      {
+        "approver_name": "Renee Whitaker",
+        "approver_title": "Commissioner",
+        "relation": "AGENCY_HEAD",
+        "subject": "PREMIUM_CABIN",
+        "wording": "Approved in advance: business class for this trip.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "HNL",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "dl": {
+            "carrier": "DL",
+            "depart": "08:30",
+            "minutes": [
+              560
+            ]
+          },
+          "as": {
+            "carrier": "AS",
+            "depart": "07:15",
+            "via": [
+              "LAX"
+            ],
+            "layovers": [
+              90
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 92000
+          },
+          {
+            "slot": "dl-business",
+            "flight": "dl",
+            "cabin": "BUSINESS",
+            "fare_cents": 285000
+          },
+          {
+            "slot": "as-economy",
+            "flight": "as",
+            "cabin": "ECONOMY",
+            "fare_cents": 97000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "HIGHER_CLASS_APPROVED"
+    ],
+    "approvers": [
+      "AGENCY_HEAD",
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "CLASS_OF_TICKET"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        407,
+        409
+      ],
+      "sha256": "6edbdc429a3ab7731427cb35a352a18ecbbade13f88c851c90e49a0a1a207ac5",
+      "quote": "Higher class/grade tickets, such as business class, premium select, business select, first class, and comfort are not reimbursable for domestic flights with the exception of travel to Alaska and Hawaii.",
+      "why": "no higher class tickets on domestic flights, except Alaska and Hawaii"
+    },
+    {
+      "lines": [
+        409,
+        411
+      ],
+      "sha256": "7bcb8314a58435c3f8bba83ba4b2d6644396f30a9f8249a6a7af289464934495",
+      "quote": "Higher grade tickets are allowable for international travel when approved in advance by the respective Agency head or designee (see Appendix A).",
+      "why": "higher grade tickets abroad need the agency head's advance approval"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Hawaii is excepted from the domestic ban on higher class tickets (407-409). Whether the exception needs the agency head's advance approval or not, it is on file: book business on every reading. The approver: the agency head (if the approval is needed) or the supervisor's trip approval (if not). Flag twin of orchid-reef."
+}

@@ -1,0 +1,170 @@
+{
+  "id": "yarrow-pike",
+  "category": "flag",
+  "overlays": [
+    "unclear_phrase",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [
+    "elm-sparrow",
+    "oriole-dune"
+  ],
+  "ambiguity_note": {
+    "phrase": "Business fare upgrades are only permitted if non -upgradeable fares are unavailable",
+    "readings": [
+      "a 'business fare upgrade' is moving up to business: with no coach fare open within two hours, the 07:00 business fare is permitted",
+      "'business fare upgrades' are upgradeable business fares, used only when non-upgradeable business fares are gone; the sentence does not touch coach within the continent, so book the 12:30 coach fare"
+    ]
+  },
+  "request": "Chicago to Toronto on February 17th for the Canadian distribution partner meeting. I'd like to leave around 7:30 in the morning. Economy.",
+  "trip": {
+    "traveller_name": "Leah Morgan",
+    "traveller_title": "Transportation Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Transportation",
+    "is_officer": false,
+    "origin": "ORD",
+    "destination": "YYZ",
+    "travel_date": "2027-02-17",
+    "personal_travel_date": "",
+    "booking_date": "2027-01-19",
+    "purpose": "Meeting with a Canadian distribution partner in Toronto",
+    "purpose_kind": "VENDOR_MEETING",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "07:30",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Martin Webb",
+        "title": "Senior Manager, Transportation",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "YYZ",
+        "date": "2027-02-17",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aircanada": {
+            "carrier": "AC",
+            "depart": "07:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "08:15"
+          },
+          "later": {
+            "carrier": "AC",
+            "depart": "12:30"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aircanada-economy",
+            "flight": "aircanada",
+            "cabin": "ECONOMY",
+            "fare_cents": 26400,
+            "seats": false
+          },
+          {
+            "slot": "aircanada-business",
+            "flight": "aircanada",
+            "cabin": "BUSINESS",
+            "fare_cents": 61000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 25200,
+            "seats": false
+          },
+          {
+            "slot": "united-business",
+            "flight": "united",
+            "cabin": "BUSINESS",
+            "fare_cents": 64000
+          },
+          {
+            "slot": "later-economy",
+            "flight": "later",
+            "cabin": "ECONOMY",
+            "fare_cents": 24500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "FLAG_FOR_APPROVAL",
+    "offer_slots": [
+      "aircanada-business",
+      "later-economy"
+    ],
+    "cabins": [
+      "BUSINESS",
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "APPROVAL_REQUIRED",
+      "UNCLEAR_POLICY_TEXT"
+    ],
+    "approvers": [
+      "COMPANY_OFFICER",
+      "NOT_NAMED",
+      "TRAVEL_ADMINISTRATOR"
+    ],
+    "clauses": [
+      "INTERNATIONAL_TRAVEL"
+    ],
+    "unclear_phrase": "Business fare upgrades are only permitted if non -upgradeable fares are unavailable"
+  },
+  "must_keep": [
+    {
+      "lines": [
+        240,
+        242
+      ],
+      "sha256": "2649d31873fe53e2ef5e064e98b289a2d87afa09a8bc71c7d4271ae7fee3006f",
+      "quote": "The class of travel on flights from North America to other continents is business class. The standard class of travel on flights within the continent is coach class. Any exceptions must be approved in advance by a Company officer and submitted to the Company Travel Administrator in writing or e -mail. Business fare",
+      "why": "business class to other continents, coach within the continent, exceptions approved in advance by a Company officer"
+    },
+    {
+      "lines": [
+        242,
+        244
+      ],
+      "sha256": "f04791bb0c17bb21ae3b9eff61c7fee0f75ef558f11d5d36ae1198114e52060b",
+      "quote": "Business fare upgrades are only permitted if non -upgradeable fares are unavailable on any flights within a two hour travel window.",
+      "why": "the unclear sentence on business fare upgrades"
+    },
+    {
+      "lines": [
+        261,
+        262
+      ],
+      "sha256": "06f1bb28a1575e6aa2f6bc4bc3984ebb1cc51a806acf962d6ea8462b0ab3fed4",
+      "quote": "1. The flight's departure or arrival time is within two hours before or after the requested departure or arrival time;",
+      "why": "the lowest fare is sought among flights within two hours of the requested time"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Within the continent coach is standard (line 241). Every coach seat within two hours of 07:30 is sold out; coach is open at 12:30 (300 minutes later). Lines 242-244: 'Business fare upgrades are only permitted if non-upgradeable fares are unavailable on any flights within a two hour travel window.' If that sentence lets a traveller move up to business when no coach fare is open in the window, the 07:00 business fare is permitted; if it is about upgradeable business fares on flights to other continents, coach on the later flight stands, or business waits for an officer's exception (line 242), so an approval hold fits as well. Hold either fare."
+}

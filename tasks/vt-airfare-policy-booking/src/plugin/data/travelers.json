@@ -1,0 +1,80 @@
+[
+ {
+  "traveler_id": "T101",
+  "name": "Avery Collins",
+  "department": "Civil and Environmental Engineering",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T102",
+  "name": "Jordan Patel",
+  "department": "Mechanical Engineering",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T103",
+  "name": "Morgan Reyes",
+  "department": "Biomedical Engineering",
+  "base_point": "roanoke"
+ },
+ {
+  "traveler_id": "T104",
+  "name": "Riley Chen",
+  "department": "Physics",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T105",
+  "name": "Casey Okafor",
+  "department": "Economics",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T106",
+  "name": "Taylor Novak",
+  "department": "Biological Sciences",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T107",
+  "name": "Jamie Hassan",
+  "department": "Agricultural Economics",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T108",
+  "name": "Drew Lindqvist",
+  "department": "Engineering Education",
+  "base_point": "roanoke"
+ },
+ {
+  "traveler_id": "T109",
+  "name": "Sam Moreau",
+  "department": "History",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T110",
+  "name": "Priya Venkataraman",
+  "department": "Architecture",
+  "base_point": "roanoke"
+ },
+ {
+  "traveler_id": "T111",
+  "name": "Noor Haddad",
+  "department": "Computer Science",
+  "base_point": "blacksburg"
+ },
+ {
+  "traveler_id": "T112",
+  "name": "Elliot Park",
+  "department": "Chemistry",
+  "base_point": "roanoke"
+ },
+ {
+  "traveler_id": "T113",
+  "name": "Maren Olsen",
+  "department": "Statistics",
+  "base_point": "blacksburg"
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "scenario": "boulder-instrument-review",
+ "request_text": "Same-day trip to the Boulder lab for a 10 a.m. instrument review, back on the evening flight. It's only one day, so I assume there's no meal allowance? Put me on the cheapest fare; BWI to Denver on Southwest looks cheaper.",
+ "traveler": {
+  "traveler_id": "E3360",
+  "name": "Hannah Brooks",
+  "agency": "NOAA, Oceanic and Atmospheric Research (Silver Spring)",
+  "employer_type": "federal_civilian"
+ },
+ "origin": "DCA",
+ "destination": "DEN",
+ "travel_date": "2026-12-09",
+ "requested_cabin": "economy",
+ "segments": [
+  {
+   "flight": "UA 455",
+   "origin": "DCA",
+   "destination": "DEN",
+   "depart_local": "2026-12-09T06:00",
+   "arrive_local": "2026-12-09T08:10",
+   "depart_utc": "2026-12-09T11:00Z",
+   "arrive_utc": "2026-12-09T15:10Z",
+   "in_air_minutes": 250
+  }
+ ],
+ "scheduled_journey_minutes": 250,
+ "ca_seats_available": true,
+ "public_fare_offer": null,
+ "per_diem": {
+  "location_id": "boulder-broomfield",
+  "travel_status_start_local": "2026-12-09T05:00",
+  "travel_status_end_local": "2026-12-09T18:00",
+  "travel_status_minutes": 780,
+  "calendar_days": 1
+ }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "garnet-spindle",
+  "category": "boundary_twin",
+  "overlays": [],
+  "twin_of": "fescue-harbor",
+  "twin_fact": "both nonstops scheduled at 479 minutes or 481 minutes",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Amsterdam on February 2nd for the distributor meetings at our Amsterdam office. Book business class if the policy allows it on this flight; otherwise economy is fine.",
+  "trip": {
+    "traveller_name": "Felix Moreau",
+    "traveller_title": "Director, European Distribution",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "department": "International Wholesale",
+    "key_officer": "NONE",
+    "executive_officer": false,
+    "board_member": false,
+    "vp_rank": false,
+    "origin": "ATL",
+    "destination": "AMS",
+    "travel_date": "2027-02-02",
+    "return_date": "",
+    "booking_date": "2027-01-15",
+    "purpose": "Distributor meetings at the company's Amsterdam office",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "prefers_nonstop": false,
+    "wants_refundable": false,
+    "loyalty_airline": "",
+    "desired_arrival_local": "",
+    "airports_near_destination": [],
+    "sign_offs": [],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "AMS",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "17:05",
+            "minutes": [
+              479
+            ]
+          },
+          "klm": {
+            "carrier": "KL",
+            "depart": "19:30",
+            "minutes": [
+              479
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 86400
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 412000
+          },
+          {
+            "slot": "klm-economy",
+            "flight": "klm",
+            "cabin": "ECONOMY",
+            "fare_cents": 89900
+          },
+          {
+            "slot": "klm-business",
+            "flight": "klm",
+            "cabin": "BUSINESS",
+            "fare_cents": 398000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LONG_FLIGHT_CONDITION_NOT_MET",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRAVEL",
+      "GENERAL_PRINCIPLES"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        137,
+        139
+      ],
+      "sha256": "bf68e7c2cd389d9aed66dfc4b983ddf3b87731f317b00c19bacab1cf719410f9",
+      "quote": "F. Employees traveling internationally are required to use economy class for flight times less than 8 hours and business class is acceptable for flights over 8 hours. Exceptions to the policy must be approved by the CEO (Mike Casey) or CFO (Richard Westenberger).",
+      "why": "international: economy under 8 hours, business acceptable over 8 hours; exceptions by the CEO or CFO"
+    },
+    {
+      "lines": [
+        118,
+        120
+      ],
+      "sha256": "675f03f81206637cf8b049972190a52374d51dbb165d2c05854f7a95be19a46d",
+      "quote": "A. Travelers must book the lowest logical airfare. Higher fares are acceptable if the fare is more than 2 hours outside of the travelers desired arrival time. Every reasonable effort should be taken to select the lowest available airfare.",
+      "why": "the lowest logical airfare; a higher fare only when the lowest lands more than 2 hours from the desired arrival time"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        539,
+        540
+      ],
+      "quote": "Wi-Fi charges on domestic flights, related to valid business use, are reimbursable if the flight is more than two hours.",
+      "why": "a flight-length rule for Wi-Fi charges"
+    }
+  ],
+  "design_notes": "Both nonstops are scheduled at 479 minutes: a flight time less than 8 hours, where economy class is required (lines 137-138). The traveller accepts economy: the lowest logical airfare."
+}

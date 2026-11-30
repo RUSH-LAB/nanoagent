@@ -1,0 +1,54 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: dinner-plan-verifier
+name: Dinner at Six
+version: 0.1.5
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  inspect_dinner:
+    description: Return the selected recipe steps, serving windows, equipment, and oven transition times.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  plan-dinner:
+    description: >-
+      Call once per request to plan the latest possible dinner start. Menu IDs are roast-chicken and baked-pasta.
+      Kitchen IDs are one-oven and two-ovens. Pass the serving time as minutes after midnight.
+    runner: agent
+    tools: [inspect_dinner]
+    reference: null
+    instructions: |-
+      In your first reply call submit. Spend at most 300 tokens reasoning. The rules below are complete.
+      Work backward from serving_minute by subtracting durations. All times are integer minutes after midnight.
+      Place the vegetables or bread at serving time. On one oven, work backward through the
+      temperature change to place the main dish. On two ovens, place the main dish at its latest
+      allowed finish independently. Then place prep and burner steps, checking cook conflicts.
+      All activity must fit between max(0, serving_minute - 120) and serving_minute.
+      Maximize the earliest start of any recipe step or required oven change.
+      One cook is shared by all hands-on steps. Each oven and burner runs one activity at a time.
+      Steps can start as soon as a prior activity ends. Unattended steps do not reserve the cook.
+      Assign oven-1, oven-2, burner-1, or burner-2 as appropriate. Use null for cook-only steps.
+      Oven changes occupy the oven and end immediately before the next bake.
+      Change times in either direction: 375↔425 takes 10 min, 375↔450 takes 15 min, 425↔450 takes 5 min.
+      Both kitchens have burner-1 and burner-2. Both have oven-1 starting at 425°F.
+      Only two-ovens also has oven-2, starting at 450°F.
+
+      roast-chicken menu:
+      - prep-chicken: 10 min, cook only. roast-chicken: 35 min, unattended at 425°F after prep-chicken. Finish 10–30 min before serving.
+      - roast-vegetables: 20 min, unattended at 450°F. Finish 0–5 min before serving.
+      - cook-rice: 25 min, unattended on a burner. Finish 0–10 min before serving.
+
+      baked-pasta menu:
+      - assemble-pasta: 15 min, cook only. bake-pasta: 30 min, unattended at 375°F after assemble-pasta. Finish 5–25 min before serving.
+      - prep-bread: 5 min, cook only. bake-bread: 10 min, unattended at 425°F after prep-bread. Finish 0–5 min before serving.
+      - cook-beans: 8 min, cook and burner. Finish 0–5 min before serving.
+
+      Submit {"plan":{"kind":"schedule","steps":[...]}} with each recipe step exactly once.
+      Each step has step_id, start_minute, and equipment_id. Omit oven changes from the submission.
+      If no schedule fits, call submit with plan.kind "infeasible" and steps: null.

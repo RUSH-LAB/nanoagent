@@ -1,0 +1,31 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: lsh-minhash-signer
+name: MinHash Signer
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  compute_signature:
+    description: Apply num_hashes linear hash functions (a*x+b) mod p to the integer codes of a set of shingle strings and return the minimum of each as the MinHash signature
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  sign-shingle-set:
+    description: Compute a MinHash signature for a set of shingles
+    runner: agent
+    tools: [compute_signature]
+    reference: null
+    instructions: |-
+      The request is a list of shingle strings, a number of hash functions num_hashes and a seed. Call compute_signature once with exactly those three values, then submit its output unchanged.
+      The signature has one entry per hash function. Do not edit, sort, truncate or recompute any value yourself.
+      If compute_signature reports an error, end without submitting.

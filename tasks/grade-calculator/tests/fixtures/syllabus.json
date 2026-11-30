@@ -1,0 +1,11 @@
+{
+ "course": "COMP 480 Synthetic Section",
+ "categories": [
+  {"name": "quiz", "weight": "30", "drop_lowest": 1},
+  {"name": "homework", "weight": "30", "drop_lowest": 0},
+  {"name": "exam", "weight": "40", "drop_lowest": 0}
+ ],
+ "late_points_per_day": "10",
+ "late_points_max": "30",
+ "cutoffs": {"A": "90", "B": "80", "C": "70", "D": "60"}
+}

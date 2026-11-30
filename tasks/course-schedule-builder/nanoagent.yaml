@@ -1,0 +1,44 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: course-schedule-builder
+name: Course Schedule Builder
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  list_sections:
+    description: List a course's credits, prerequisites and sections this term from the bundled catalog
+  check_schedule:
+    description: Check a set of sections against the rules (time clashes, prerequisites, a course twice, the credit limit)
+  schedule_facts:
+    description: Every section of the wanted courses and whether any schedule fits (the reference, never shown to the agent)
+
+# One entry per contract.Task; its input class is contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  list-sections:
+    description: Show a course's sections
+    runner: tool
+    tools: [list_sections]
+    reference: null
+    instructions: List the course's title, credits, prerequisites and sections this term.
+  build-schedule:
+    description: Pick a section of every wanted course that fits the rules
+    runner: agent
+    tools: [list_sections, check_schedule]
+    reference: schedule_facts
+    instructions: |-
+      Build a schedule with exactly one section of every wanted course.
+      Look up each course with list_sections. A schedule is valid when no two sections meet on a shared day at overlapping times (one ending at 10:50 and another starting at 10:50 do not overlap), every course's prerequisites are among the completed courses, no wanted course is already completed, and the total credits are at most max_credits.
+      Try combinations with check_schedule until it says valid; it lists every problem with a combination.
+      Submit found true and the section ids of a valid schedule. If no combination can be valid, submit found false and an empty section_ids.

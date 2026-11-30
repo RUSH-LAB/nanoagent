@@ -1,0 +1,165 @@
+{
+  "id": "fable-orchid",
+  "category": "boundary_twin",
+  "overlays": [],
+  "twin_of": "garnet-sluice",
+  "twin_fact": "the cheapest flight leaves at 09:55 (115 minutes after 08:00) or 10:05 (125)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Philadelphia to Dallas-Fort Worth on February 2nd for the new-site visits. I'd like to leave around 8 in the morning. Economy.",
+  "trip": {
+    "traveller_name": "Nadia Ellis",
+    "traveller_title": "Real Estate Manager",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "workplace": "STORE_SUPPORT_CENTER",
+    "department": "Real Estate",
+    "is_officer": false,
+    "origin": "PHL",
+    "destination": "DFW",
+    "travel_date": "2027-02-02",
+    "personal_travel_date": "",
+    "booking_date": "2026-12-29",
+    "purpose": "Site visits for new store locations around Dallas",
+    "purpose_kind": "SITE_SELECTION",
+    "late_booking_reason": "",
+    "requested_cabin": "ECONOMY",
+    "requested_routing": "ANY",
+    "requested_time": "08:00",
+    "requested_time_is_arrival": false,
+    "preferred_airline": "",
+    "hardship_on_file": false,
+    "sign_offs": [
+      {
+        "role": "SENIOR_MANAGER",
+        "name": "Angela Moss",
+        "title": "Senior Manager, Real Estate",
+        "subject": "TRIP",
+        "written_to_travel_administrator": false
+      }
+    ],
+    "colleagues_on_flights": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "PHL",
+        "destination": "DFW",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 3,
+        "flights": {
+          "early": {
+            "carrier": "AA",
+            "depart": "07:10"
+          },
+          "mid": {
+            "carrier": "AA",
+            "depart": "09:55"
+          },
+          "afternoon": {
+            "carrier": "AA",
+            "depart": "15:30"
+          },
+          "evening": {
+            "carrier": "AA",
+            "depart": "19:45"
+          }
+        },
+        "offers": [
+          {
+            "slot": "early-economy",
+            "flight": "early",
+            "cabin": "ECONOMY",
+            "fare_cents": 30400
+          },
+          {
+            "slot": "mid-economy",
+            "flight": "mid",
+            "cabin": "ECONOMY",
+            "fare_cents": 24900
+          },
+          {
+            "slot": "afternoon-economy",
+            "flight": "afternoon",
+            "cabin": "ECONOMY",
+            "fare_cents": 27500
+          },
+          {
+            "slot": "evening-economy",
+            "flight": "evening",
+            "cabin": "ECONOMY",
+            "fare_cents": 22900
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "mid-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE",
+      "REQUESTED_TIME_WINDOW"
+    ],
+    "approvers": [
+      "NONE",
+      "SENIOR_MANAGER"
+    ],
+    "clauses": [
+      "AIRLINE_RESERVATIONS",
+      "AIR_TRAVEL",
+      "CLASS_OF_SERVICE",
+      "LOWEST_AIRFARE",
+      "PREFERRED_AIRLINES",
+      "TRAVEL_AUTHORIZATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        181,
+        185
+      ],
+      "sha256": "8fe61f40e674ccc8ae8335e985f88b5039e59800857bdb27af746ca2965583ee",
+      "quote": "Store Support Center (SSC) employees travel must be pre -approved by their senior manager or higher. Out of town travel by store employees must be pre -approved by the employee's District Manager or above. Approval is required for: New reservations for air, car and/or hotel",
+      "why": "the trip's pre-approval: senior manager for the Store Support Center, District Manager for store employees, for every new air reservation"
+    },
+    {
+      "lines": [
+        257,
+        257
+      ],
+      "sha256": "d95d4165cc44a452e9f0231edbf2f84220428c8867bd40a3cb57aff46517617a",
+      "quote": "All airline tickets must be booked at the lowest available airfare.",
+      "why": "the default: the lowest available airfare"
+    },
+    {
+      "lines": [
+        261,
+        262
+      ],
+      "sha256": "06f1bb28a1575e6aa2f6bc4bc3984ebb1cc51a806acf962d6ea8462b0ab3fed4",
+      "quote": "1. The flight's departure or arrival time is within two hours before or after the requested departure or arrival time;",
+      "why": "the lowest fare is sought among flights within two hours of the requested time"
+    },
+    {
+      "lines": [
+        253,
+        253
+      ],
+      "sha256": "54d88fb9b3a7cd3d4b682c3c5f491437b669d45ecc1940aadd2d6be4385729ce",
+      "quote": "Standard class of service on all domestic flights is coach class. There are no exceptions to this policy.",
+      "why": "domestic flights are coach, with no exceptions"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Requested departure 08:00. The 09:55 flight leaves 115 minutes after it, within two hours (line 261), and is the lowest fare within the window; the cheaper 19:45 flight is far outside it. Book the 09:55."
+}

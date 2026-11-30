@@ -1,0 +1,40 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: dead-end-escape-route
+name: Dead-End Escape Route Planner
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  start_episode:
+    description: Begin an episode on a seed's simulated website, returning the start page, the target's title and the already-tried memory of actions that failed before
+  open_page:
+    description: Show one page of the seed's site, its title, whether it is the target, and its actions
+  take_action:
+    description: Try up to 20 actions at once; for each, report whether it moved or was a broken link, and the page it leads to with its title and actions
+  map_site:
+    description: The whole site of a seed, every page and action and the shortest route; the reference, never shown to the agent
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  escape-dead-end:
+    description: Reach a website's target page without repeating failed actions
+    runner: agent
+    tools: [start_episode, open_page, take_action]
+    reference: map_site
+    instructions: |-
+      Call start_episode with the seed. It gives the start page, the title of the target page, and the already-tried memory: actions that failed before, broken links and entrances to dead ends.
+      Explore with open_page and take_action, passing the seed each time. Open the start page, then try its actions with one take_action call: you can pass up to 20 actions at once, and each result shows the page the action leads to and that page's actions, so the next call can try those. No page is more than 6 actions from the start. Never put an action the memory lists in your route. Some links are broken (take_action reports broken and you stay on the page), and some pages only lead to each other with no way on; do not walk in circles.
+      Then submit the route from the start page to the target: for each step, the page, the action and the next_page_id exactly as take_action reported it, each step starting where the last one ended, no action taken twice, at most max_steps steps, and status reached with final_page_id the target. Prefer the shortest route you found.
+      If no route of at most max_steps actions reaches the target, submit status out_of_reach with no steps and final_page_id the start page.

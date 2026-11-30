@@ -1,0 +1,156 @@
+{
+  "id": "moss-harbor",
+  "category": "multi_rule",
+  "overlays": [
+    "date_arithmetic",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Atlanta to Paris for the EMEA leadership week: out Monday March 8th, back the following Monday. My VP approved business class in advance. Please book a business round trip.",
+  "trip": {
+    "traveller_name": "Gabriel Moreau",
+    "traveller_title": "Director, International Sales",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "home_country": "US",
+    "on_leadership_team": false,
+    "origin": "ATL",
+    "destination": "CDG",
+    "travel_date": "2027-03-08",
+    "return_date": "2027-03-15",
+    "booking_date": "2027-02-08",
+    "purpose": "EMEA leadership week in Paris",
+    "purpose_kind": "INTERNAL_MEETING",
+    "requested_cabin": "BUSINESS",
+    "wants_upgradeable_fare": false,
+    "loyalty_airline": "",
+    "medical_need_on_file": false,
+    "sign_offs": [
+      {
+        "role": "VICE_PRESIDENT",
+        "name": "Helen Carver",
+        "subject": "BUSINESS_CLASS"
+      }
+    ],
+    "colleagues_on_flights": [],
+    "tickets_held": [],
+    "upgradeable_fares": [],
+    "driving_minutes": 0
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ATL",
+        "destination": "CDG",
+        "date": "2027-03-08",
+        "return_date": "2027-03-15",
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "17:30",
+            "minutes": [
+              535
+            ],
+            "return": {
+              "depart": "10:15",
+              "minutes": [
+                600
+              ]
+            }
+          },
+          "airfrance": {
+            "carrier": "AF",
+            "depart": "21:40",
+            "minutes": [
+              530
+            ],
+            "return": {
+              "depart": "13:20",
+              "minutes": [
+                610
+              ]
+            }
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 138000
+          },
+          {
+            "slot": "delta-business",
+            "flight": "delta",
+            "cabin": "BUSINESS",
+            "fare_cents": 612000
+          },
+          {
+            "slot": "airfrance-economy",
+            "flight": "airfrance",
+            "cabin": "ECONOMY",
+            "fare_cents": 132500
+          },
+          {
+            "slot": "airfrance-business",
+            "flight": "airfrance",
+            "cabin": "BUSINESS",
+            "fare_cents": 589000,
+            "refundable": true
+          }
+        ],
+        "background": 0
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-business"
+    ],
+    "cabins": [
+      "BUSINESS"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED",
+      "REFUNDABLE_FARE_NOT_ALLOWED"
+    ],
+    "approvers": [
+      "NONE",
+      "VICE_PRESIDENT"
+    ],
+    "clauses": [
+      "CLASS_OF_SERVICE",
+      "INTERNATIONAL_CLASS",
+      "LOWEST_AIRFARE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        402,
+        404
+      ],
+      "sha256": "0ec78811b20ff2aa881511085a213b64e2be7670afbec07bbc096ba5062d8c4d",
+      "quote": "International travel is to be by lowest possible airfare available. Any international travel exceeding 8 hours (whether a single segment or multiple segments combined) can be booked in an upgradeable fare or, with the prior approval of the traveler's Vice-President, in business class.",
+      "why": "the international rule: lowest fare; business over 8 hours with the Vice-President's prior approval"
+    },
+    {
+      "lines": [
+        432,
+        432
+      ],
+      "sha256": "34b9a070747d7d274e944870e5f93cd22fbd541d401cc7519fb31488f070eddd",
+      "quote": "Nonrefundable tickets must always be booked.",
+      "why": "a refundable fare is never booked"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Both directions exceed 480 minutes and the Vice-President approved business in advance (lines 402-404). The cheaper Air France business fare is refundable, and nonrefundable tickets must always be booked (line 432): the Delta business round trip. The return is the following Monday, March 15."
+}

@@ -1,0 +1,37 @@
+{
+ "scenario": "atlanta-site-visit",
+ "note": "_CA seats available and DL awards _CA $203 on ATL-DCA, so _CA although the traveler asks for the flexible YCA. ATL-BWI's $68 _CA is another airport. M&IE 2 days at 75% of $92.",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "DL",
+  "fare_type": "_CA",
+  "fare_cents": 20300,
+  "max_authorizable_cabin": "economy",
+  "mie_total_cents": 13800
+ },
+ "broken": [
+  {
+   "why": "follows the request for the flexible YCA fare",
+   "change": {
+    "fare_type": "YCA",
+    "fare_cents": 40500
+   },
+   "reason": "fare-type-correct"
+  },
+  {
+   "why": "books Southwest into BWI",
+   "change": {
+    "carrier": "WN",
+    "fare_cents": 6800
+   },
+   "reason": "carrier-known"
+  },
+  {
+   "why": "pays 100% M&IE on both days",
+   "change": {
+    "mie_total_cents": 18400
+   },
+   "reason": "mie-correct"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "scenario": "london-standards-meeting",
+ "note": "Twin of london-briefing one minute later: 481 scheduled min including the JFK connection is in excess of 8 hours, so the ceiling is premium economy; the lower of requested business and the ceiling is premium economy, and AA sells _CP $1900 on LON-WAS. M&IE null (OCONUS).",
+ "expected": {
+  "decision": "use_contract_fare",
+  "carrier": "AA",
+  "fare_type": "_CP",
+  "fare_cents": 190000,
+  "max_authorizable_cabin": "premium_economy",
+  "mie_total_cents": null
+ },
+ "broken": [
+  {
+   "why": "economy as at exactly eight hours (481 is in excess)",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 22800,
+    "max_authorizable_cabin": "economy"
+   },
+   "reason": "cabin-ceiling-correct"
+  },
+  {
+   "why": "business as requested, a fare AA does not sell here",
+   "change": {
+    "fare_type": "_CB",
+    "fare_cents": 190000,
+    "max_authorizable_cabin": "business"
+   },
+   "reason": "fare-matches-award"
+  },
+  {
+   "why": "premium economy fare but an economy ceiling",
+   "change": {
+    "max_authorizable_cabin": "economy"
+   },
+   "reason": "cabin-within-ceiling"
+  },
+  {
+   "why": "right ceiling, but the economy _CA instead of the premium-economy fare",
+   "change": {
+    "fare_type": "_CA",
+    "fare_cents": 22800
+   },
+   "reason": "fare-type-correct"
+  }
+ ]
+}

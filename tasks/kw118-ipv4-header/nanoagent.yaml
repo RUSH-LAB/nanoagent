@@ -1,0 +1,26 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: kw118-ipv4-header
+name: kw118-ipv4-header
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  inspect_ipv4:
+    description: Compute the exact ipv4-header result under the documented rules
+  save_result:
+    description: Save the complete computed result to result.json in the workspace
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  ipv4-header:
+    description: Compute and save a verified ipv4-header result
+    runner: agent
+    tools: [inspect_ipv4, save_result]
+    reference: null
+    instructions: Call inspect_ipv4 with the task input exactly. Pass its complete result unchanged to save_result. Submit the path and result returned by save_result unchanged. Never invent results. If a tool fails, end without submitting.

@@ -1,0 +1,87 @@
+{
+ "scenario": "oakland-budget-analyst",
+ "request_text": "Systemwide budget committee at UCOP. I was gone almost 16 hours, so the meals should be covered even without a hotel. I lost the receipt for the ride back to the airport, but it was exactly $75, which should not need one. Tomas",
+ "report_id": "TR-26-0729",
+ "traveler": {
+  "traveler_id": "U5032",
+  "name": "Tomas Nguyen",
+  "campus": "UC San Diego"
+ },
+ "destination": "Oakland, CA",
+ "departure_local": "2026-07-29T05:45",
+ "return_local": "2026-07-29T21:30",
+ "total_trip_minutes": 945,
+ "federal_combined_per_diem_cents": 34100,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-07-29",
+   "category": "airfare",
+   "amount_cents": 23900,
+   "receipt_id": "R-PCA-61190",
+   "incurred_for": "business",
+   "merchant": "Pacific Crest Air",
+   "airfare": {
+    "cabin": "coach",
+    "coach_fare_cents": 23900,
+    "cabin_justification": "none"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-07-29",
+   "category": "local_transport",
+   "amount_cents": 4380,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Rideshare, OAK to UCOP",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-07-29",
+   "category": "meal",
+   "amount_cents": 1640,
+   "receipt_id": "R-JLC-0712",
+   "incurred_for": "business",
+   "merchant": "Jack London Square Coffee",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-07-29",
+   "category": "meal",
+   "amount_cents": 2210,
+   "receipt_id": "R-LMB-1240",
+   "incurred_for": "business",
+   "merchant": "Lake Merritt Banh Mi",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-07-29",
+   "category": "meal",
+   "amount_cents": 3890,
+   "receipt_id": "R-OTG-1905",
+   "incurred_for": "business",
+   "merchant": "OAK Terminal 2 Grill",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-07-29",
+   "category": "local_transport",
+   "amount_cents": 7500,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Rideshare, UCOP to OAK",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

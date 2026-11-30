@@ -1,0 +1,26 @@
+{
+  "propositions": [
+    {
+      "name": "P",
+      "meaning": "Atomic proposition P"
+    },
+    {
+      "name": "Q",
+      "meaning": "Atomic proposition Q"
+    }
+  ],
+  "premises": [
+    {
+      "text": "P xor Q",
+      "formula": "P xor Q"
+    },
+    {
+      "text": "P",
+      "formula": "P"
+    }
+  ],
+  "conclusion": {
+    "text": "not Q",
+    "formula": "not Q"
+  }
+}

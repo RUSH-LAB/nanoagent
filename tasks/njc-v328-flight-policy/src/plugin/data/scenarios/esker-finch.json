@@ -1,0 +1,169 @@
+{
+  "id": "esker-finch",
+  "category": "multi_rule",
+  "overlays": [
+    "upgrade_not_taken",
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me to Cairo for the water ministers' meeting, please, in business class if I'm entitled to it.",
+  "trip": {
+    "traveller_title": "analyst",
+    "traveller_kind": "EMPLOYEE",
+    "workplace": "Ottawa, Ontario, Canada",
+    "companions": [],
+    "origin": "YYZ",
+    "origin_state_or_province": "Ontario",
+    "destination": "CAI",
+    "destination_state_or_province": "",
+    "depart_date": "2027-02-08",
+    "return_date": "",
+    "booking_date": "2027-01-11",
+    "purpose": "water ministers' meeting",
+    "authority_kind": "WRITTEN_TRIP_AUTHORITY",
+    "authority_issued_to": "INDIVIDUAL",
+    "authority_given_by": "the traveller's director",
+    "authority_covers": "",
+    "assignment_location": "",
+    "travel_status_start": "",
+    "travel_status_end": "",
+    "continuous_travel_status": false,
+    "weekend_trips_home_taken": 0,
+    "must_stay_at_duty_location": false,
+    "visitor_relationship": "",
+    "visitor_home": "",
+    "physician_opinion": "",
+    "ground_minutes_to_departure_terminal": 0,
+    "ground_minutes_from_arrival_terminal": 0,
+    "rest_period_on_arrival": "",
+    "meeting_starts_local": "",
+    "airport_to_venue_minutes": 0,
+    "loyalty_programs": [],
+    "itinerary_note": "",
+    "other_notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "outbound",
+        "origin": "YYZ",
+        "destination": "CAI",
+        "date": "2027-02-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "ms-1": {
+            "carrier": "MS",
+            "depart": "08:15",
+            "minutes": [
+              690
+            ]
+          },
+          "ms-2": {
+            "carrier": "MS",
+            "depart": "11:05",
+            "minutes": [
+              690
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "O1",
+            "flight": "ms-1",
+            "cabin": "ECONOMY",
+            "fare_cents": 134000
+          },
+          {
+            "slot": "O2",
+            "flight": "ms-2",
+            "cabin": "ECONOMY",
+            "fare_cents": 141500
+          },
+          {
+            "slot": "O3",
+            "flight": "ms-1",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 238000
+          },
+          {
+            "slot": "O4",
+            "flight": "ms-1",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 261000,
+            "refundable": true
+          },
+          {
+            "slot": "O5",
+            "flight": "ms-1",
+            "cabin": "FIRST",
+            "fare_cents": 990000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "O3"
+    ],
+    "cabins": [
+      "PREMIUM_ECONOMY"
+    ],
+    "reason_codes": [
+      "INTERNATIONAL_LONG_FLIGHT",
+      "LONG_FLIGHT_APPROVED",
+      "PREMIUM_ECONOMY_ALLOWED"
+    ],
+    "approvers": [
+      "EMPLOYER",
+      "MANAGER_DELEGATED_AUTHORITY",
+      "NONE"
+    ],
+    "clauses": [
+      "INTERNATIONAL_TRANSPORTATION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        83,
+        83
+      ],
+      "sha256": "18c757a486f68aaa996535a79339f4c6a8e78b41c24f994ee438a00203e5ab7c",
+      "quote": "Economy class (classe économique) - the standard class of air travel, including special discount fares. It excludes first class and business class or equivalents.",
+      "why": "R03 Definitions: cabin: economy defined"
+    },
+    {
+      "lines": [
+        849,
+        851
+      ],
+      "sha256": "2825858468b35c38e288da8de4bc65f4db15d99be09ec8088d74d619a40c45d7",
+      "quote": "The provisions outlined in this module apply when a traveller is away from the workplace on government travel overnight, outside Canada or the continental USA or when the point of departure is outside of Canada or the continental USA",
+      "why": "R15 3.4: scope: Module 4 (international)"
+    },
+    {
+      "lines": [
+        1019,
+        1019
+      ],
+      "sha256": "ba236b7b30f2d8e61755954628ddd4bfe529ec2616b1bcd28e0eab8f7715d2c2",
+      "quote": "Where available, business/executive class air travel shall be authorized where continuous air travel exceeds nine hours. Continuous air travel starts at the scheduled flight departure time and ends with the arrival at destination terminal or with an overnight stop or layover equivalent to an overnight stop. In the event that business/executive class air travel is not available, any lower fare class shall be authorized, where available.",
+      "why": "R18 3.4.11: cabin: business when continuous air travel exceeds nine hours; duration definition; lower class"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Design toronto-cairo-water-ministers. No business cabin on any offer; first class is not authorized (not business/executive, and not a lower class).",
+  "answer_key_inputs": {
+    "origin_region": "CANADA",
+    "destination_region": "INTERNATIONAL",
+    "intent": "BEST_ALLOWED",
+    "kind": "FLIGHT"
+  }
+}

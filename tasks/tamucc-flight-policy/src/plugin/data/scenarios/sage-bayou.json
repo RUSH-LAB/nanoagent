@@ -1,0 +1,143 @@
+{
+  "id": "sage-bayou",
+  "category": "distractor",
+  "overlays": [
+    "date_arithmetic",
+    "month_end"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Houston to Paris on December 10th for the coastal engineering colloquium, which starts the afternoon after I land. My travel request went in on November 20th and has been approved. It's state funds; cheapest economy please, I'll have just the one checked bag.",
+  "trip": {
+    "traveller_name": "Dr. Claire Dubois",
+    "traveller_title": "Professor of Coastal Engineering",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "CDG",
+    "travel_date": "2026-12-10",
+    "booking_date": "2026-11-24",
+    "must_arrive_by": "2026-12-11 12:00",
+    "purpose": "Present at the international coastal engineering colloquium in Paris",
+    "purpose_kind": "CONFERENCE",
+    "students_recruited_from": "",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2026-11-20",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Dr. Amy Chen, Chair of Engineering",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "CDG",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "airfrance": {
+            "carrier": "AF",
+            "depart": "15:30"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "16:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "airfrance-economy",
+            "flight": "airfrance",
+            "cabin": "ECONOMY",
+            "fare_cents": 74200
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 79800
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "airfrance-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "AIR_TRANSPORTATION",
+      "STATE_FUNDS",
+      "CONSERVATION_OF_FUNDS",
+      "FOREIGN_TRAVEL",
+      "FOREIGN_TRAVEL_APPROVAL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        645,
+        648
+      ],
+      "sha256": "36e8c43cfcfa21d10b456660b5dff490e08930ed8421a76b1b9b09aa6ab7d247",
+      "quote": "All foreign travel by University employees and students on official university business should be approved in advance. The authorization for travel and completed Foreign Travel Checklist (Attachment R) should be submitted and processed through Concur's Travel Request module. It is recommended that the request be submitted for approval 30 days prior to the travel start date. Concur's Travel Request",
+      "why": "foreign travel approved in advance; 30 days ahead recommended"
+    },
+    {
+      "lines": [
+        109,
+        111
+      ],
+      "sha256": "986babf1af582972d191b085ff4166495ba583d7037431074cdb5f519d3ff80d",
+      "quote": "A state agency must minimize the amount of travel expenses paid or reimbursed by the agency. The agency shall ensure that each travel arrangement is the most cost-effective considering all relevant circumstances (Texas Government Code Section 660.007).",
+      "why": "each travel arrangement must be the most cost-effective"
+    },
+    {
+      "lines": [
+        473,
+        475
+      ],
+      "sha256": "5721d30670b43d7089c77121de55c0b276ffa9843df373f8a9cf7f3daa45414e",
+      "quote": "Travelers should comparison shop for the airfare itinerary that most efficiently (time and cost) serves their travel needs.",
+      "why": "comparison shop for the most efficient itinerary"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        481,
+        484
+      ],
+      "quote": "Travelers are allowed one checked bag, unless there are extenuating circumstances",
+      "why": "a baggage rule, not a fare rule"
+    }
+  ],
+  "design_notes": "The travel request went in 20 days before the trip (November 20 to December 10, across the month end); 30 days is only 'recommended' (lines 647-648) and the trip is approved in advance, so it stands. No STMP airline contract covers this city pair and Fly America covers federal funds only: the cheapest fare, Air France."
+}

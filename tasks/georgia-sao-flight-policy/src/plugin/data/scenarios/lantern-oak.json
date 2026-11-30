@@ -1,0 +1,137 @@
+{
+  "id": "lantern-oak",
+  "category": "hidden_clause",
+  "overlays": [
+    "dearer_option",
+    "outside_air_section"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I use a power wheelchair. Please book me to Phoenix on December 9 for the accessible transit design summit; the airline told me only the Delta 10:05 flight's aircraft can take my chair.",
+  "trip": {
+    "traveller_name": "Angela Price",
+    "traveller_title": "ADA Program Coordinator",
+    "passenger": "STATE_EMPLOYEE",
+    "is_agency_head": false,
+    "accompanies": "",
+    "agency": "Georgia Department of Transportation",
+    "residence": "Atlanta, GA",
+    "primary_workstation": "Agency headquarters, Atlanta, GA",
+    "origin": "ATL",
+    "destination": "PHX",
+    "travel_date": "2026-12-09",
+    "return_date": "",
+    "business_return_date": "",
+    "booking_date": "2026-11-23",
+    "late_booking_explanation": "",
+    "purpose": "Accessible transit design summit in Phoenix",
+    "must_arrive_by": "",
+    "purpose_kind": "CONFERENCE",
+    "funding": "STATE_FUNDS",
+    "requested_cabin": "ECONOMY",
+    "prefers_nonstop": false,
+    "preferred_departure": "",
+    "preference_reason": "",
+    "refundable_reason": "NONE",
+    "loyalty_airline": "",
+    "airline_credits": [],
+    "usable_flights": [
+      "Delta Air Lines 10:05"
+    ],
+    "approvals": [
+      {
+        "approver_name": "Marcus Bell",
+        "approver_title": "District Operations Manager",
+        "relation": "IMMEDIATE_SUPERVISOR",
+        "subject": "TRIP",
+        "wording": "Approved: the trip as requested.",
+        "in_writing": true,
+        "given_on": "2026-11-16"
+      }
+    ],
+    "notes": [
+      "The agency's ADA coordinator has documented the traveller's power wheelchair and the aircraft limit."
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ATL",
+        "destination": "PHX",
+        "date": "2026-12-09",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "aa": {
+            "carrier": "AA",
+            "depart": "07:30"
+          },
+          "wn": {
+            "carrier": "WN",
+            "depart": "08:45"
+          },
+          "dl": {
+            "carrier": "DL",
+            "depart": "10:05"
+          }
+        },
+        "offers": [
+          {
+            "slot": "aa-economy",
+            "flight": "aa",
+            "cabin": "ECONOMY",
+            "fare_cents": 27500
+          },
+          {
+            "slot": "wn-economy",
+            "flight": "wn",
+            "cabin": "ECONOMY",
+            "fare_cents": 29000
+          },
+          {
+            "slot": "dl-economy",
+            "flight": "dl",
+            "cabin": "ECONOMY",
+            "fare_cents": 35500
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "dl-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "MEDICAL_NEED"
+    ],
+    "approvers": [
+      "IMMEDIATE_SUPERVISOR",
+      "NONE"
+    ],
+    "clauses": [
+      "MEDICAL_CONDITIONS"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        1176,
+        1181
+      ],
+      "sha256": "6a1782ff5a9cde2f89373c7881b3107826658a1e3f84730ecb4f0b919823c3b6",
+      "quote": "All state employees are to be afforded equal opportunity to perform travel for official State business even if the travel costs for disabled travelers will exceed what would normally be most economical to the State. For example: • When a Traveler uses a wheelchair , it may be necessary to pay more for an airline ticket so the Traveler can fly on a larger airplane that accommodates the wheelchair.",
+      "why": "a disabled traveller's ticket may cost more, e.g. a larger airplane for a wheelchair"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Section 7.10 (1176-1181): equal opportunity to travel even when the cost exceeds the most economical fare, for example a larger airplane that accommodates the wheelchair. Only the Delta flight can carry the chair."
+}

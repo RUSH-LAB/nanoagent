@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Reconcile synthetic claim payments with exact event accounting"
+summary: "Compare expected claim payments with a dated ledger of payments, retransmissions, and full reversals. Every balance and event ID is checked by independent deterministic code."
+highlights:
+  - "Integer cents with no rounding ambiguity"
+  - "Retransmissions, full reversals, and posting cutoffs"
+  - "Complete per-claim inclusion and exclusion records"
+steps:
+  - "Supply expected claim amounts and synthetic dated event rows"
+  - "Run the agent task or its offline tool equivalent"
+  - "Inspect the independently checked balance and event accounting"

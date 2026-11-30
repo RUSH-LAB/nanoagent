@@ -1,0 +1,59 @@
+{
+ "scenario": "lisbon-field-school",
+ "note": "Booking date 2026-11-02, departure 2027-01-31: exactly 90 days, which is allowed (twin of dublin-manuscript-study's 91). Federal grant, international: TP 238 is cheapest but foreign-marketed; UA 6950 is sold under UA's number and operated by TAP, so it complies and is the cheapest complying fare. DL 152 complies but leaves ATL.",
+ "expected": {
+  "decision": "book",
+  "itinerary_id": "I876",
+  "cabin": "economy",
+  "reimbursable_amount_cents": 86900,
+  "required_documents": [],
+  "disallowed_items": []
+ },
+ "broken": [
+  {
+   "why": "treats exactly 90 days as too early and asks for an exception",
+   "change": {
+    "decision": "needs_exception",
+    "itinerary_id": null,
+    "cabin": null,
+    "reimbursable_amount_cents": 0,
+    "required_documents": [],
+    "disallowed_items": []
+   },
+   "reason": "decision-correct"
+  },
+  {
+   "why": "books TAP's own flight, the cheapest",
+   "change": {
+    "itinerary_id": "I992",
+    "reimbursable_amount_cents": 81200
+   },
+   "reason": "fly-america-compliant"
+  },
+  {
+   "why": "books the complying Delta nonstop from ATL",
+   "change": {
+    "itinerary_id": "I497",
+    "reimbursable_amount_cents": 77800
+   },
+   "reason": "departs-listed-airport"
+  },
+  {
+   "why": "rejects the code-share and books United metal via Newark",
+   "change": {
+    "itinerary_id": "I480",
+    "reimbursable_amount_cents": 92400
+   },
+   "reason": "itinerary-correct"
+  },
+  {
+   "why": "asks for an exception form a complying code-share does not need",
+   "change": {
+    "required_documents": [
+     "fly_america_exception_form"
+    ]
+   },
+   "reason": "documents-correct"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "carters-flight-policy",
+  "name": "Carter's Travel and Entertainment Policy Flight Booking",
+  "slug": "carters",
+  "title": "The William Carter Company Travel and Entertainment Policy (revised 10/2014)",
+  "frozen_file": "carters_policy.txt",
+  "sha256": "d3703bfa2d52bd51b660d2ade4a00a18dde5fadb7c8548b562995b68cf171fa2",
+  "raw_pdf_sha256": "ee45d4e35168205fd17a440e721303220527b223330b77f01dbafd21fe9e0c70",
+  "words": 6390,
+  "lines": 628,
+  "source": "http://ctp.travelinc.com/CompanyForms/Carters/Travel%20&%20Expense%20Policy%20-%20Updated%2010.2014.pdf",
+  "frozen_on": "2026-11-24",
+  "scenario_count": 24,
+  "currency": "USD",
+  "background_offers": 0
+}

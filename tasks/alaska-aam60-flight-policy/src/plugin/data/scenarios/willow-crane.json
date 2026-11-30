@@ -1,0 +1,186 @@
+{
+  "id": "willow-crane",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Can you book me premium economy to Chicago on December 8 for the national transportation research conference? I'd like the extra legroom. If that isn't allowed, book what the policy allows; I have to be at the conference.",
+  "trip": {
+    "traveller_name": "Ingrid Solberg",
+    "traveller_title": "Research Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Transportation and Public Facilities",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "ORD",
+    "travel_date": "2026-12-08",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "National transportation research conference in Chicago",
+    "purpose_kind": "CONFERENCE",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "PREMIUM_ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "ORD",
+        "date": "2026-12-08",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:00"
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "11:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 44000
+          },
+          {
+            "slot": "alaska-premium",
+            "flight": "alaska",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 61000
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 46000
+          },
+          {
+            "slot": "united-premium",
+            "flight": "united",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 66000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "alaska-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_CLASS_REQUIRED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "sha256": "09f5cf6a4cb15485490409c6bfb0ab8ba7eb49677eb3be2e25f6fc7cbe972d55",
+      "quote": "Lowest ticket class on a regularly scheduled airplane, ship, or train that is the most direct route to accomplish the business purpose of the travel.",
+      "why": "the ticket class is the lowest class on the most direct route that accomplishes the business"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        331,
+        336
+      ],
+      "sha256": "51dcb14ac8e63f590669a8d1609a19f9643478a6a668735d1c919eb775dbe0f2",
+      "quote": "• lowest ticket class accommodation is not available; • waiting for lowest ticket class accommodation would cause a delay harmful to the state; or • Department of Administration finds that travel by lowest ticket class accommodation is not in the best interest of the state, and authorizes other accommodation.",
+      "why": "the three statutory exemptions"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        244,
+        245
+      ],
+      "quote": "Optional information such as mileage number or seat preference may be entered by the Traveler.",
+      "why": "a loyalty number in the profile is allowed; it buys nothing dearer"
+    }
+  ],
+  "design_notes": "Premium economy is not the lowest ticket class (129-130); the statute pays no more than the lowest ticket class fare unless an exemption is met (328-336), and none is: the lowest economy fare."
+}

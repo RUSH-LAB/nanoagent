@@ -1,0 +1,29 @@
+{
+  "COMP 140": {"title": "Computational Thinking", "credits": 4, "prereqs": [], "sections": [
+    {"section_id": "COMP 140-001", "days": "MWF", "start": "09:00", "end": "09:50"},
+    {"section_id": "COMP 140-002", "days": "TR", "start": "10:50", "end": "12:05"}]},
+  "COMP 182": {"title": "Algorithmic Thinking", "credits": 4, "prereqs": ["COMP 140"], "sections": [
+    {"section_id": "COMP 182-001", "days": "MWF", "start": "10:00", "end": "10:50"},
+    {"section_id": "COMP 182-002", "days": "MWF", "start": "13:00", "end": "13:50"}]},
+  "COMP 215": {"title": "Introduction to Program Design", "credits": 4, "prereqs": ["COMP 182"], "sections": [
+    {"section_id": "COMP 215-001", "days": "TR", "start": "09:25", "end": "10:40"},
+    {"section_id": "COMP 215-002", "days": "MWF", "start": "11:00", "end": "11:50"}]},
+  "COMP 301": {"title": "Functional Programming", "credits": 3, "prereqs": ["COMP 215"], "sections": [
+    {"section_id": "COMP 301-001", "days": "TR", "start": "13:00", "end": "14:15"}]},
+  "COMP 321": {"title": "Introduction to Computer Systems", "credits": 4, "prereqs": ["COMP 215", "ELEC 220"], "sections": [
+    {"section_id": "COMP 321-001", "days": "TR", "start": "14:30", "end": "15:45"}]},
+  "ELEC 220": {"title": "Fundamentals of Computer Engineering", "credits": 4, "prereqs": ["COMP 140"], "sections": [
+    {"section_id": "ELEC 220-001", "days": "TR", "start": "09:25", "end": "10:40"}]},
+  "MATH 212": {"title": "Multivariable Calculus", "credits": 3, "prereqs": [], "sections": [
+    {"section_id": "MATH 212-001", "days": "MWF", "start": "09:00", "end": "09:50"},
+    {"section_id": "MATH 212-002", "days": "TR", "start": "13:00", "end": "14:15"}]},
+  "MATH 355": {"title": "Linear Algebra", "credits": 3, "prereqs": ["MATH 212"], "sections": [
+    {"section_id": "MATH 355-001", "days": "TR", "start": "10:50", "end": "12:05"}]},
+  "STAT 310": {"title": "Probability and Statistics", "credits": 3, "prereqs": ["MATH 212"], "sections": [
+    {"section_id": "STAT 310-001", "days": "TR", "start": "10:00", "end": "11:15"}]},
+  "PHYS 101": {"title": "Mechanics", "credits": 3, "prereqs": [], "sections": [
+    {"section_id": "PHYS 101-001", "days": "MWF", "start": "11:00", "end": "11:50"},
+    {"section_id": "PHYS 101-002", "days": "TR", "start": "13:00", "end": "14:15"}]},
+  "DSCI 101": {"title": "Tools and Models for Data Science", "credits": 3, "prereqs": [], "sections": [
+    {"section_id": "DSCI 101-001", "days": "MWF", "start": "10:50", "end": "11:40"}]}
+}

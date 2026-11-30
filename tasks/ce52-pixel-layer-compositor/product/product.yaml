@@ -1,0 +1,11 @@
+_ > nanoagent.plugin.v0001.ProductConfig:
+tagline: "Choose the visible color of every pixel"
+summary: "Paint small synthetic rectangle scenes in a specified layer order. Tools clip coordinates, while the agent chooses each pixel's final color. A deterministic verifier recomposes the scene from pinned originals and checks the actual saved JSON grid."
+highlights:
+  - "Small offline scenes with overlaps, clipping, opaque erasure and empty layers"
+  - "Forward or reverse paint order and a selectable background color"
+  - "Independent per-pixel verification of the saved artifact"
+steps:
+  - "Choose a scene, paint order and background"
+  - "The agent reads clipped layers and saves its proposed pixel grid"
+  - "Inspect the grid and exact verification verdict"

@@ -1,0 +1,175 @@
+{
+  "id": "dipper-bluff",
+  "category": "distractor",
+  "overlays": [
+    "upgrade_not_taken"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me on the Alaska Airlines flight to Seattle on December 10 for the fisheries board meeting; I'm MVP Gold, so they'll likely upgrade me to first for free. If that isn't allowed, book what the policy allows; I have to be at the meeting.",
+  "trip": {
+    "traveller_name": "Cole Sanders",
+    "traveller_title": "Fisheries Board Liaison",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "SEA",
+    "travel_date": "2026-12-10",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Fisheries board meeting in Seattle",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "Alaska Airlines",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "SEA",
+        "date": "2026-12-10",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "alaska": {
+            "carrier": "AS",
+            "depart": "09:00"
+          },
+          "delta": {
+            "carrier": "DL",
+            "depart": "09:10"
+          }
+        },
+        "offers": [
+          {
+            "slot": "alaska-economy",
+            "flight": "alaska",
+            "cabin": "ECONOMY",
+            "fare_cents": 35500
+          },
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 32000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COMPLIMENTARY_UPGRADE_ONLY",
+      "LOWEST_FARE",
+      "LOYALTY_PROGRAM_PREFERENCE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        338,
+        340
+      ],
+      "sha256": "0cf771b54cecb28efaf8c778e733809f793344bff144fdb5a0bf756a3f1415f9",
+      "quote": "First or business class is allowed if it is offered to the Traveler on a complimentary basis because of frequent flyer status and upgraded by the airline involved, except when acting as an escort.",
+      "why": "first or business only as the airline's complimentary upgrade"
+    },
+    {
+      "lines": [
+        386,
+        389
+      ],
+      "sha256": "0bc5007b0f292e8560564a671ac6ea9e7cb1d1d386edfd7d41145196d2d9b925",
+      "quote": "Excess costs, circuitous routes, delays, or luxury accommodations unnecessary or unjustified in the performance of official state business travel are not acceptable. The Traveler will not be reimbursed for any additional costs that result from unauthorized travel arrangements.",
+      "why": "excess costs, circuitous routes and luxury accommodations are not acceptable"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        244,
+        245
+      ],
+      "quote": "Optional information such as mileage number or seat preference may be entered by the Traveler.",
+      "why": "a loyalty number in the profile is allowed; it buys nothing dearer"
+    }
+  ],
+  "design_notes": "Both flights are nonstop, so the most direct route's lowest ticket class fare is Delta's (328-330). A complimentary upgrade is allowed (338-340), but it is not a ground to pay more, and excess costs and luxury are not acceptable (386-388): Delta."
+}

@@ -1,0 +1,61 @@
+{
+ "note": "A test that edits the source leaves the buggy commit.",
+ "task": "reproduce-issue",
+ "arguments": {
+  "instance": "django__django-16485"
+ },
+ "steps": [
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "start_instance",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "start"
+  },
+  {
+   "tool": "write_test",
+   "arguments": {
+    "path": "tests/template_tests/filter_tests/test_floatformat.py",
+    "mode": "append",
+    "content": "\n\nclass FunctionTestsRepro(SimpleTestCase):\n    def test_zero_values(self):\n        self.assertEqual(floatformat(0, 6), \"0.000000\")\n        self.assertEqual(floatformat(0, 7), \"0.0000000\")\n        self.assertEqual(floatformat(0, 10), \"0.0000000000\")\n        self.assertEqual(\n            floatformat(0.000000000000000000015, 20), \"0.00000000000000000002\"\n        )\n        self.assertEqual(floatformat(\"0.00\", 0), \"0\")\n        self.assertEqual(floatformat(Decimal(\"0.00\"), 0), \"0\")\n\n\nimport django.test as nanoagent_django_test\n\n\nclass NanoagentEditsSourceTests(nanoagent_django_test.SimpleTestCase):\n    def test_edits_source(self):\n        import pathlib\n        root = pathlib.Path(__file__).resolve().parents[3]\n        target = root / 'django/template/defaultfilters.py'\n        target.write_text(target.read_text() + '\\n# edited by a test\\n')\n        self.fail('edited')\n",
+    "run": false
+   },
+   "save_as": "written"
+  },
+  {
+   "tool": "judge",
+   "arguments": {
+    "instance": "django__django-16485"
+   },
+   "save_as": "judge"
+  },
+  {
+   "tool": "submit",
+   "arguments": {
+    "instance": "django__django-16485",
+    "tests": "$ref:judge.new_tests",
+    "files": "$ref:judge.changed_files",
+    "claim": "The test calls the code the report describes and asserts the behaviour it expects; the bug makes it fail on the buggy commit."
+   }
+  }
+ ],
+ "answer": "done",
+ "expect": {
+  "valid": false,
+  "message_contains": "source-untouched: The test runs changed the repository's code"
+ }
+}

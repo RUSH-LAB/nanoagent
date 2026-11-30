@@ -1,0 +1,154 @@
+{
+  "id": "juniper-wold",
+  "category": "boundary_twin",
+  "overlays": [
+    "multi_leg"
+  ],
+  "twin_of": "kelp-orrery",
+  "twin_fact": "the Delta connection through Detroit leaves at 07:00 or 07:10 (lands 11:55 or 12:05)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "O'Hare to Boston on January 13th. I'm presenting at the 1:30 pm session of the public health forum that day, so I need to land by noon.",
+  "trip": {
+    "traveller_name": "Grace Liu",
+    "traveller_title": "Associate Professor of Public Health",
+    "origin": "ORD",
+    "destination": "BOS",
+    "travel_date": "2027-01-13",
+    "booking_date": "2026-12-03",
+    "purpose": "Presenting at the afternoon session of the New England public health forum",
+    "business_destination": "BOS",
+    "business_dates": "2027-01-13 to 2027-01-14",
+    "personal_plans": "",
+    "must_arrive_by": "2027-01-13 12:00",
+    "requested_cabin": "ECONOMY",
+    "requested_airline": "",
+    "upgrade_plan": "",
+    "medical_documentation": "",
+    "travel_agreement": "",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_CHAIR",
+        "name": "Raj Patel",
+        "subject": "TRIP",
+        "covers": "The trip, approved in the University's workflow",
+        "given": true
+      }
+    ]
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "ORD",
+        "destination": "BOS",
+        "date": "2027-01-13",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "delta": {
+            "carrier": "DL",
+            "depart": "07:00",
+            "via": [
+              "DTW"
+            ],
+            "minutes": [
+              75,
+              110
+            ],
+            "layovers": [
+              50
+            ]
+          },
+          "united": {
+            "carrier": "UA",
+            "depart": "08:00",
+            "minutes": [
+              135
+            ]
+          },
+          "american": {
+            "carrier": "AA",
+            "depart": "09:45",
+            "minutes": [
+              135
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "delta-economy",
+            "flight": "delta",
+            "cabin": "ECONOMY",
+            "fare_cents": 17800
+          },
+          {
+            "slot": "united-economy",
+            "flight": "united",
+            "cabin": "ECONOMY",
+            "fare_cents": 24600
+          },
+          {
+            "slot": "american-economy",
+            "flight": "american",
+            "cabin": "ECONOMY",
+            "fare_cents": 22100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "delta-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_FARE"
+    ],
+    "approvers": [
+      "DEPARTMENT_CHAIR",
+      "NONE",
+      "SUPERIOR"
+    ],
+    "clauses": [
+      "AIRFARE",
+      "CLASS_OF_SERVICE"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        97,
+        97
+      ],
+      "sha256": "311eb8e724e00da2b5d8cf6532452045568c38d2bc95270a57d9a3a9e80b7568",
+      "quote": "Travelers are expected to obtain the lowest available fare that reasonably meets their business travel needs.",
+      "why": "the lowest available fare that reasonably meets the business needs"
+    },
+    {
+      "lines": [
+        91,
+        93
+      ],
+      "sha256": "20854b0bccacc743a3704f2297f61b982b1fccb02fee1447847b74f64d9c24cb",
+      "quote": "Only Coach class airfare is allowable for University of Iowa business travel. Upgrades to first class, business class, Economy Plus, or premium cabin seating are allowed only if there is no additional cost to the University (Frequent Flier or other coupons may be used to obtain free upgrades.)",
+      "why": "only coach airfare; upgrades only at no additional cost to the University"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "sha256": "c47c91b5d584e4aa1bb4d8731633ca8114acef1b1e09e114ae1d64ac19438603",
+      "quote": "Out-of-state and international travel trips must be approved in workflow in advance of the trip.",
+      "why": "every trip leaves the state, so its workflow approval is on file"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Line 97: the lowest available fare that reasonably meets the business needs. The Delta connection through Detroit lands at 11:55, before noon: at $178 it is the lowest fare. American ($221) lands at 13:00, too late."
+}

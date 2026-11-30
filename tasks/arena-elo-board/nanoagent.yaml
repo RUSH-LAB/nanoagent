@@ -1,0 +1,41 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: arena-elo-board
+name: Arena Elo Board
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+# One entry per contract.Tool; its input and output classes are contract.TOOLS's.
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  read_battles:
+    description: Read a case's battle log in the order the battles happened, with its initial rating and K factor
+  apply_battle:
+    description: Apply one battle's Elo update to two ratings, given who won, and return both new ratings
+  battle_record:
+    description: Read a case's battle log, the ground truth the verifier replays
+
+# One entry per contract.Task; its input and output classes are contract.TASKS's.
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  rank-arena:
+    description: Replay a case's arena battle log with Elo and give the leaderboard
+    runner: agent
+    tools: [read_battles, apply_battle]
+    reference: battle_record
+    instructions: |-
+      Build the Elo leaderboard of the case's battle log. Read the log with read_battles first.
+      1. Go through the records in log order. Skip a record when its battle_id is the same as an earlier record's (skipped or not), when model_a and model_b are the same model, or when its winner is not exactly one of model_a, model_b, tie or tie (bothbad). Every other record is a valid battle.
+      2. A model starts at the case's initial_rating when it first plays a valid battle. A model that appears only in skipped records is not on the leaderboard.
+      3. For each valid battle, in log order, call apply_battle with the two models' current ratings, the case's k_factor, and the outcome: a_wins when winner is model_a, b_wins when it is model_b, tie when it is tie or tie (bothbad). Replace both models' ratings with new_rating_a and new_rating_b before the next battle. Never compute or round a rating yourself.
+      4. Count each model's wins, losses and ties over the valid battles; battles is their sum. A tie (bothbad) is a tie.
+      5. Sort the models by rating, highest first; models with exactly the same rating go in alphabetical order of their names. Ranks are 1, 2, 3, ... in that order.
+      Submit the leaderboard, one row per model with its rank, model, rating (exactly as apply_battle last returned it, or the initial rating), wins, losses, ties and battles, and skipped: the battle_id of every skipped record, in log order.

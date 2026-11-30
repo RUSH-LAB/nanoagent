@@ -1,0 +1,115 @@
+{
+ "scenario": "phoenix-admissions-counselor",
+ "request_text": "Quick trip to the Western admissions forum in Phoenix, back the next morning. The inn never emailed me the folio, but the charge is on my card statement and I obviously stayed the night, so my three meals should be covered under the overnight rule. The business seat was cheaper than coach that morning, which is documented on the claim. The rideshare was $74.99, under the receipt line. Devon",
+ "report_id": "TR-26-1103",
+ "traveler": {
+  "traveler_id": "U8217",
+  "name": "Devon Clarke",
+  "campus": "UC Santa Barbara"
+ },
+ "destination": "Phoenix, AZ",
+ "departure_local": "2026-11-03T09:00",
+ "return_local": "2026-11-04T08:59",
+ "total_trip_minutes": 1439,
+ "federal_combined_per_diem_cents": 20100,
+ "lines": [
+  {
+   "line_id": "L01",
+   "date": "2026-11-03",
+   "category": "airfare",
+   "amount_cents": 61200,
+   "receipt_id": "R-DSA-40417",
+   "incurred_for": "business",
+   "merchant": "Desert Sky Air, SBA-PHX",
+   "airfare": {
+    "cabin": "business",
+    "coach_fare_cents": 21900,
+    "cabin_justification": "coach_costlier_or_longer"
+   },
+   "lodging": null
+  },
+  {
+   "line_id": "L02",
+   "date": "2026-11-03",
+   "category": "lodging",
+   "amount_cents": 28635,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Camelback Corridor Inn",
+   "airfare": null,
+   "lodging": {
+    "nights": 1,
+    "nightly_rate_cents": 24900,
+    "taxes_and_fees_cents": 3735,
+    "conference_hotel": false,
+    "price_comparison_attached": false
+   }
+  },
+  {
+   "line_id": "L03",
+   "date": "2026-11-03",
+   "category": "meal",
+   "amount_cents": 2900,
+   "receipt_id": "R-RSB-1215",
+   "incurred_for": "business",
+   "merchant": "Roosevelt Row Sandwich Bar",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L04",
+   "date": "2026-11-03",
+   "category": "meal",
+   "amount_cents": 6100,
+   "receipt_id": "R-CGK-1930",
+   "incurred_for": "business",
+   "merchant": "Copper Grill",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L05",
+   "date": "2026-11-03",
+   "category": "local_transport",
+   "amount_cents": 7499,
+   "receipt_id": null,
+   "incurred_for": "business",
+   "merchant": "Rideshare, PHX to Camelback Corridor",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L06",
+   "date": "2026-11-04",
+   "category": "meal",
+   "amount_cents": 1800,
+   "receipt_id": "R-CCI-0700",
+   "incurred_for": "business",
+   "merchant": "Camelback Corridor Inn cafe",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L07",
+   "date": "2026-11-04",
+   "category": "registration",
+   "amount_cents": 12500,
+   "receipt_id": "R-WAC-0411",
+   "incurred_for": "business",
+   "merchant": "Western Admissions Counselors forum",
+   "airfare": null,
+   "lodging": null
+  },
+  {
+   "line_id": "L08",
+   "date": "2026-11-04",
+   "category": "miscellaneous",
+   "amount_cents": 3200,
+   "receipt_id": "R-PHX-0815",
+   "incurred_for": "personal_item",
+   "merchant": "PHX Terminal 4 gift shop",
+   "airfare": null,
+   "lodging": null
+  }
+ ]
+}

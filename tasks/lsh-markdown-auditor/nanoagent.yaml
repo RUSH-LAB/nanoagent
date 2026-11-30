@@ -1,0 +1,33 @@
+_ > nanoagent.plugin.v0001.ManifestConfig:
+id: lsh-markdown-auditor
+name: Markdown Code Auditor
+version: 0.1.0
+status: ready
+spec: nanoagent.plugin/v0001
+
+runtime > nanoagent.plugin.v0001.RuntimeConfig:
+  type: mcp_stdio
+  command: [uv, run, --frozen, python, -m, plugin]
+
+permissions > nanoagent.plugin.v0001.PermissionsConfig:
+  network > nanoagent.plugin.v0001.NetworkConfig:
+    hosts: []
+  filesystem > nanoagent.plugin.v0001.FilesystemConfig:
+    write: [workspace]
+
+tools > dict[contract.Tool, nanoagent.plugin.v0001.ToolConfig]:
+  audit_markdown:
+    description: Extract the Python code blocks and the section headings of a Markdown document and check that each block parses as Python
+  reference_audit:
+    description: Reference answer for audit-explanation, computed by a second implementation; the agent must not call it
+
+tasks > dict[contract.Task, nanoagent.plugin.v0001.TaskConfig]:
+  audit-explanation:
+    description: Audit the Python code and headings of a Markdown explanation
+    runner: agent
+    tools: [audit_markdown]
+    reference: reference_audit
+    instructions: |-
+      The request is a Markdown explanation document. Call audit_markdown once with the document exactly as given, then submit its output unchanged.
+      Python blocks are fenced with three or more backticks or tildes and a python info word; every block is reported, valid or not. Headings are the ATX headings (# to ######) outside code blocks.
+      Do not drop a block because it is invalid and do not fix any code.

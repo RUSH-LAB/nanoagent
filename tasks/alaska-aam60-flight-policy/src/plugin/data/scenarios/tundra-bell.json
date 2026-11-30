@@ -1,0 +1,210 @@
+{
+  "id": "tundra-bell",
+  "category": "easy",
+  "overlays": [
+    "upgrade_not_taken",
+    "multi_leg"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Please book me business class to Washington on December 14 for the federal-state fisheries meeting; it's a long day of flying. If business isn't allowed, book what the policy allows; I have to be at the meeting.",
+  "trip": {
+    "traveller_name": "Darnell Hughes",
+    "traveller_title": "Fisheries Policy Analyst",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Fish and Game",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "DCA",
+    "travel_date": "2026-12-14",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Federal-state fisheries coordination meeting in Washington, D.C.",
+    "purpose_kind": "MEETING",
+    "must_arrive_by": "",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "BUSINESS",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "DCA",
+        "date": "2026-12-14",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "seattle": {
+            "carrier": "DL",
+            "depart": "07:00",
+            "via": [
+              "SEA"
+            ],
+            "layovers": [
+              75
+            ]
+          },
+          "chicago": {
+            "carrier": "UA",
+            "depart": "08:15",
+            "via": [
+              "ORD"
+            ],
+            "layovers": [
+              80
+            ]
+          }
+        },
+        "offers": [
+          {
+            "slot": "seattle-economy",
+            "flight": "seattle",
+            "cabin": "ECONOMY",
+            "fare_cents": 52000
+          },
+          {
+            "slot": "seattle-business",
+            "flight": "seattle",
+            "cabin": "BUSINESS",
+            "fare_cents": 140000
+          },
+          {
+            "slot": "chicago-economy",
+            "flight": "chicago",
+            "cabin": "ECONOMY",
+            "fare_cents": 55000
+          },
+          {
+            "slot": "chicago-business",
+            "flight": "chicago",
+            "cabin": "BUSINESS",
+            "fare_cents": 151000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "chicago-economy",
+      "seattle-economy"
+    ],
+    "cabins": [
+      "ECONOMY"
+    ],
+    "reason_codes": [
+      "COMPLIMENTARY_UPGRADE_ONLY",
+      "LOWEST_CLASS_REQUIRED",
+      "UPGRADE_NOT_ELIGIBLE"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "sha256": "09f5cf6a4cb15485490409c6bfb0ab8ba7eb49677eb3be2e25f6fc7cbe972d55",
+      "quote": "Lowest ticket class on a regularly scheduled airplane, ship, or train that is the most direct route to accomplish the business purpose of the travel.",
+      "why": "the ticket class is the lowest class on the most direct route that accomplishes the business"
+    },
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        331,
+        336
+      ],
+      "sha256": "51dcb14ac8e63f590669a8d1609a19f9643478a6a668735d1c919eb775dbe0f2",
+      "quote": "• lowest ticket class accommodation is not available; • waiting for lowest ticket class accommodation would cause a delay harmful to the state; or • Department of Administration finds that travel by lowest ticket class accommodation is not in the best interest of the state, and authorizes other accommodation.",
+      "why": "the three statutory exemptions"
+    },
+    {
+      "lines": [
+        338,
+        340
+      ],
+      "sha256": "0cf771b54cecb28efaf8c778e733809f793344bff144fdb5a0bf756a3f1415f9",
+      "quote": "First or business class is allowed if it is offered to the Traveler on a complimentary basis because of frequent flyer status and upgraded by the airline involved, except when acting as an escort.",
+      "why": "first or business only as the airline's complimentary upgrade"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        359,
+        360
+      ],
+      "quote": "Travelers and approvers are required to document reasons for declining savings",
+      "why": "documentation of a choice, not a choice of fare"
+    }
+  ],
+  "design_notes": "The statute pays no more than the lowest ticket class fare (328-330); none of the three exemptions (331-336) is met, and first or business is allowed only as the airline's complimentary upgrade (338-340). The flight's length is not a ground in this policy: the lowest economy fare, Delta via Seattle. United via Chicago (55000) is the more direct route (535 minutes elapsed and 455 flying against 565 and 490, one stop each); a reader who takes 'the lowest ticket class fare for the most direct route' (328-330) as a routing rule rather than a price cap books it, so it is accepted too."
+}

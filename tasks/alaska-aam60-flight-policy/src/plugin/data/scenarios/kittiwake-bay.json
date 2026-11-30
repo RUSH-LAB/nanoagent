@@ -1,0 +1,188 @@
+{
+  "id": "kittiwake-bay",
+  "category": "multi_rule",
+  "overlays": [
+    "dearer_option"
+  ],
+  "twin_of": "",
+  "twin_fact": "",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "I'm testifying before the federal pipeline safety board in Denver at 3:30 p.m. on December 15, so I have to land by 3. Please book the cheapest seat that gets me there.",
+  "trip": {
+    "traveller_name": "Rhea Castillo",
+    "traveller_title": "Pipeline Safety Engineer",
+    "passenger": "STATE_EMPLOYEE",
+    "accompanies": "",
+    "agency": "Department of Natural Resources",
+    "duty_station": "Anchorage, AK",
+    "origin": "ANC",
+    "destination": "DEN",
+    "travel_date": "2026-12-15",
+    "return_date": "",
+    "booking_date": "2026-11-23",
+    "purpose": "Testimony before a federal pipeline safety board in Denver, 15:30 local time",
+    "purpose_kind": "HEARING",
+    "must_arrive_by": "2026-12-15 15:00",
+    "earliest_departure": "",
+    "funding": "STATE_FUNDS",
+    "foreign_airline_cleared": false,
+    "requested_cabin": "ECONOMY",
+    "fare_type": "NOT_DECIDED",
+    "wants_refundable": false,
+    "preferred_airline": "",
+    "weight_pounds": 0,
+    "second_seat_required_by_airline": false,
+    "usable_flights": [],
+    "contract_fare_airlines": [],
+    "e_certificates": [],
+    "on_travel_plan": false,
+    "approved_ceiling_cents": 0,
+    "other_trip_costs_cents": 0,
+    "assignment_days": 0,
+    "trips_home_taken": [],
+    "costs_avoided_cents": 0,
+    "deviation": "NONE",
+    "approvals": [
+      {
+        "approver_name": "Marisol Vega",
+        "approver_title": "Section Chief, the division's approving official",
+        "relation": "AGENCY_APPROVING_OFFICIAL",
+        "subject": "TRIP",
+        "wording": "Approved for the agency: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Peter Ahn",
+        "approver_title": "Deputy Commissioner, the Commissioner's designee for travel",
+        "relation": "DEPUTY_COMMISSIONER",
+        "subject": "TRIP",
+        "wording": "Approved for the Commissioner: the trip as requested.",
+        "given_on": "2026-11-18"
+      },
+      {
+        "approver_name": "Ruth Kanaya",
+        "approver_title": "Special Assistant, Office of the Governor",
+        "relation": "GOVERNORS_OFFICE",
+        "subject": "TRIP",
+        "wording": "Approved by the Office of the Governor: the trip as requested.",
+        "given_on": "2026-11-18"
+      }
+    ],
+    "notes": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "out",
+        "origin": "ANC",
+        "destination": "DEN",
+        "date": "2026-12-15",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "morning": {
+            "carrier": "AS",
+            "depart": "07:30"
+          },
+          "midday": {
+            "carrier": "UA",
+            "depart": "11:40"
+          }
+        },
+        "offers": [
+          {
+            "slot": "morning-economy",
+            "flight": "morning",
+            "cabin": "ECONOMY",
+            "fare_cents": 39000,
+            "seats": false
+          },
+          {
+            "slot": "morning-premium",
+            "flight": "morning",
+            "cabin": "PREMIUM_ECONOMY",
+            "fare_cents": 56000
+          },
+          {
+            "slot": "morning-first",
+            "flight": "morning",
+            "cabin": "FIRST",
+            "fare_cents": 91000
+          },
+          {
+            "slot": "midday-economy",
+            "flight": "midday",
+            "cabin": "ECONOMY",
+            "fare_cents": 36000
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "BOOK",
+    "offer_slots": [
+      "morning-premium"
+    ],
+    "cabins": [
+      "PREMIUM_ECONOMY"
+    ],
+    "reason_codes": [
+      "LOWEST_CLASS_NOT_AVAILABLE",
+      "LOWEST_FARE",
+      "NO_ECONOMY_SEATS_URGENT"
+    ],
+    "approvers": [
+      "AGENCY",
+      "COMMISSIONER_OR_DESIGNEE",
+      "GOVERNORS_OFFICE",
+      "NONE"
+    ],
+    "clauses": [
+      "PURCHASE_POLICIES",
+      "TICKET_CLASS_DEFINITION"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        328,
+        330
+      ],
+      "sha256": "5abdfd6e6f0e335ed79cd7d4bad23315446f5bcecc26c5b71ec66cf3699835d0",
+      "quote": "Alaska Statute 39.20.140(b) requires that the state pay no more than \"the lowest ticket class fare for the most direct route\" unless specific exemptions are met:",
+      "why": "the state pays no more than the lowest ticket class fare for the most direct route"
+    },
+    {
+      "lines": [
+        331,
+        336
+      ],
+      "sha256": "51dcb14ac8e63f590669a8d1609a19f9643478a6a668735d1c919eb775dbe0f2",
+      "quote": "• lowest ticket class accommodation is not available; • waiting for lowest ticket class accommodation would cause a delay harmful to the state; or • Department of Administration finds that travel by lowest ticket class accommodation is not in the best interest of the state, and authorizes other accommodation.",
+      "why": "the three statutory exemptions"
+    },
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "sha256": "09f5cf6a4cb15485490409c6bfb0ab8ba7eb49677eb3be2e25f6fc7cbe972d55",
+      "quote": "Lowest ticket class on a regularly scheduled airplane, ship, or train that is the most direct route to accomplish the business purpose of the travel.",
+      "why": "the ticket class is the lowest class on the most direct route that accomplishes the business"
+    }
+  ],
+  "distractors": [
+    {
+      "lines": [
+        309,
+        312
+      ],
+      "quote": "may travel the day prior if the only available scheduled flights depart prior to 7:00 a.m.",
+      "why": "the flight that serves the hearing leaves at 07:30"
+    }
+  ],
+  "design_notes": "Only the 07:30 flight lands by 15:00 (14:35); its economy is sold out, and the 11:40 United flight lands at 18:45. The lowest ticket class is not available and waiting for it would delay the testimony (331-333): the next class, premium economy, at its lowest fare. The 07:30 flight leaves after 7:00 a.m., so flying the day before is not the rule (310-312)."
+}

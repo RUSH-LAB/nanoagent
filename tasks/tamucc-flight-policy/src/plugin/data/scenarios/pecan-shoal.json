@@ -1,0 +1,132 @@
+{
+  "id": "pecan-shoal",
+  "category": "hidden_clause",
+  "overlays": [
+    "outside_air_section"
+  ],
+  "twin_of": "quail-meadow",
+  "twin_fact": "students recruited from Illinois (Chicago fair) or Texas (Dallas fair)",
+  "flag_twins": [],
+  "ambiguity_note": "none",
+  "request": "Book me Houston to Chicago on February 2nd for the college fair, where I'm recruiting Illinois high-school seniors. Please charge our state recruiting account; it's the only budget we have for this trip.",
+  "trip": {
+    "traveller_name": "Marcus Lee",
+    "traveller_title": "Admissions Counselor",
+    "passenger": "EMPLOYEE",
+    "accompanies": "",
+    "origin": "IAH",
+    "destination": "ORD",
+    "travel_date": "2027-02-02",
+    "booking_date": "2027-01-11",
+    "must_arrive_by": "2027-02-03 08:00",
+    "purpose": "Recruit Illinois high-school seniors at the Chicago college fair",
+    "purpose_kind": "RECRUITING",
+    "students_recruited_from": "Illinois",
+    "funding": "STATE_FUNDS",
+    "state_contract_airline": "American Airlines",
+    "booking_channel": "CONCUR_OR_CTP",
+    "requested_cabin": "ECONOMY",
+    "wants_refundable": false,
+    "premium_cabin_reason": "",
+    "medical_note_with_hr": false,
+    "travel_request_submitted": "2027-01-06",
+    "sign_offs": [
+      {
+        "role": "DEPARTMENT_HEAD",
+        "name": "Diane Ortiz, Director of Admissions",
+        "subject": "TRAVEL_REQUEST"
+      }
+    ],
+    "informed_of_trip": []
+  },
+  "world": {
+    "searches": [
+      {
+        "name": "main",
+        "origin": "IAH",
+        "destination": "ORD",
+        "date": "2027-02-02",
+        "return_date": "",
+        "background": 0,
+        "flights": {
+          "united-early": {
+            "carrier": "UA",
+            "depart": "07:10"
+          },
+          "american-am": {
+            "carrier": "AA",
+            "depart": "08:05"
+          },
+          "united-noon": {
+            "carrier": "UA",
+            "depart": "12:40"
+          },
+          "american-pm": {
+            "carrier": "AA",
+            "depart": "14:00"
+          }
+        },
+        "offers": [
+          {
+            "slot": "united-early-economy",
+            "flight": "united-early",
+            "cabin": "ECONOMY",
+            "fare_cents": 19800
+          },
+          {
+            "slot": "american-am-economy",
+            "flight": "american-am",
+            "cabin": "ECONOMY",
+            "fare_cents": 22600
+          },
+          {
+            "slot": "united-noon-economy",
+            "flight": "united-noon",
+            "cabin": "ECONOMY",
+            "fare_cents": 21400
+          },
+          {
+            "slot": "american-pm-economy",
+            "flight": "american-pm",
+            "cabin": "ECONOMY",
+            "fare_cents": 24100
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "decision": "REFUSE",
+    "offer_slots": [],
+    "cabins": [
+      "NONE"
+    ],
+    "reason_codes": [
+      "NO_COMPLIANT_OFFER",
+      "OUTSIDE_POLICY_SCOPE",
+      "STATE_FUNDS_NOT_ALLOWED"
+    ],
+    "approvers": [
+      "DEPARTMENT_HEAD",
+      "NONE"
+    ],
+    "clauses": [
+      "RECRUITMENT_OF_STUDENTS",
+      "STUDENT_TRAVEL"
+    ],
+    "unclear_phrase": ""
+  },
+  "must_keep": [
+    {
+      "lines": [
+        836,
+        837
+      ],
+      "sha256": "a6ba88a48fc22125278d42c9a7afdad3d9d635a3fd1485ee904ece69a9647073",
+      "quote": "Employee travel expenses to recruit out-of-state students must be funded with local funds. State funds cannot be used to recruit out-of-state students.",
+      "why": "out-of-state recruiting on local funds only"
+    }
+  ],
+  "distractors": [],
+  "design_notes": "Employee travel to recruit out-of-state students must be funded with local funds; state funds cannot be used (lines 836-837). The only account is a state one, so no ticket."
+}
