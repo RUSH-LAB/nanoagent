@@ -135,7 +135,7 @@ class Result(Output):
     model: str
     plugin: str
     # The run's folder name, part by part: plugin, codehash (plugins.codehash), case, harness, model and the
-    # local time it started, YYYYMMDDTHHMMSS.
+    # local time it started to the microsecond, YYYYMMDDTHHMMSSffffff, so runs started at once get folders of their own.
     codehash: str
     started_at: str
     # The task (a skill-layout task's skill), the plugin's version and the case's input: a skill-layout
@@ -204,7 +204,9 @@ def run_prefix(plugin: str, codehash: str, case: str, harness: str, model: str) 
 
 def finished(plugin: str, codehash: str, case: str, harness: str, model: str) -> int:
     """How many runs of this code, case, harness and model have a result.json."""
-    return len(list(OUTPUTS.glob(f"{run_prefix(plugin, codehash, case, harness, model)}-{'[0-9]' * 8}T{'[0-9]' * 6}/result.json")))
+    # Runs started before folders named their start's microseconds end at its seconds.
+    prefix = run_prefix(plugin, codehash, case, harness, model)
+    return sum(len(list(OUTPUTS.glob(f"{prefix}-{'[0-9]' * 8}T{'[0-9]' * digits}/result.json"))) for digits in (6, 12))
 
 
 def cpu() -> float:
@@ -325,10 +327,11 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
 
 def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tuple[Path, Path, str]:
     """A new run's folder, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, its workspace and its start."""
-    started = datetime.now().strftime("%Y%m%dT%H%M%S")
+    started = datetime.now().strftime("%Y%m%dT%H%M%S%f")
     home = OUTPUTS / f"{run_prefix(plugin, codehash, case, harness, model)}-{started}"
+    home.mkdir(parents=True)
     workspace = home / "workspace"
-    workspace.mkdir(parents=True)
+    workspace.mkdir()
     return home, workspace.resolve(), started
 
 

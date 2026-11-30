@@ -34,9 +34,9 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 
 **A case is proven when it is made.** The student's verifier accepts the expected answer (and its files), the verifier file passes ruff, and `check` accepts `EXPECTED` and rejects every copy of it with one value changed (a number both plus one and doubled plus one, beyond any tolerance). A `check` with task logic must also agree with the student's verifier on every other answer tried, and may accept a copy with one value changed only when the student's verifier accepts it too.
 
-**A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSS>/`. The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`.
+**A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSSffffff>/` (its start, to the microsecond). The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`.
 
-**No absolute paths** appear anywhere: not in a task's files, not in what a harness is given, and not in anything committed.
+**No absolute paths** appear anywhere: not in a task's files, not in what the benchmark gives a harness, and not in anything committed. A harness's own prompt names its working directory and its skill's location, as every harness does natively (pi's runner adds them just as pi does).
 
 ## What code enforces
 
