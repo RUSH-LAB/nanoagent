@@ -98,6 +98,8 @@ RESOURCE_HEADING = "The task's resource files, which its skill folder carries: e
 INPUTS_HEADING = "The files this case's workspace starts with, made by these calls and copies (JSON):"
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
+# Text that is code: it starts with a definition or an import.
+CODE = re.compile(r"\s*(def |class |import |from \w+ import )")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -247,6 +249,8 @@ def mutations(value: Any) -> Iterator[Any]:
         yield value * 2 + 1  # beyond a tolerance, such as within 5%
     elif isinstance(value, str):
         yield value + " (wrong)"
+        if CODE.match(value) and "\n" in value.strip():
+            yield value.strip().splitlines()[0] + "\n    pass\n"  # code whose body does nothing
     elif isinstance(value, list):
         if value:
             yield value[:-1]
@@ -1602,7 +1606,9 @@ def move(
                 pairs += [(answer, files) for answer in tolerant_copies(expected) + enum_swaps(expected, schema)]
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
-                if any(accepted for _, accepted in judged[1:]):
+                # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
+                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and "\n" in text.strip() and text not in json.dumps(data, ensure_ascii=False)]
+                if written_code or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
                         answer, own = (wrong["answer.json"], {name: json.dumps(content) if name.endswith(".json") else str(content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
