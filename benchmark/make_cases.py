@@ -320,7 +320,7 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
         parts = Path(name).parts
         if not isinstance(content, str) or Path(name).is_absolute() or ".." in parts or not parts or name == "answer.json":
             raise ValueError(f'"files" maps relative paths (not answer.json) to their text; {name!r} is not one')
-        if name not in context:
+        if name not in context and name not in (run_files or {}):  # a run file's path holds its run id, which changes
             raise ValueError(f"the context does not name the file {name} the agent must write")
         try:
             missing = sorted(key for key in json_keys(json.loads(content)) if key not in context)
@@ -1663,7 +1663,7 @@ def move(
                     continue
                 if check is None and text not in stated:
                     raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
-                if text in stated:
+                if text in stated and not CODE.match(text):
                     terms.add(text)
                     forbidden.discard(text)
         decline = any(expected is None for _, expected, _, _ in made)
