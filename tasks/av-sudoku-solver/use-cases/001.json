@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve sudoku-01 for me with the solve-sudoku skill and put the result in answer.json? It has 40 given digits. Here are its nine rows, top to bottom, with a period for each empty cell:\n\n.79.6.5.8\n.6..917.2\n....5....\n...4.6.21\n.8.9.3...\n.24.159.6\n5....7683\n..75.219.\n418.39..7\n\nFill every empty cell so that each row, each column and each 3x3 box holds the digits 1 to 9 exactly once, keeping every given digit where it is.",
+  "verifier": "verifiers/verifier_001.py"
+}
