@@ -273,6 +273,13 @@ def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> P
     return workspace
 
 
+def derived(text: str, given: str) -> bool:
+    """Whether every word of ``text`` is a word of ``given`` (the case's input and data): a transformation the
+    agent computes from what it is given (a repaired JSON), not words it could not know."""
+    words = set(re.findall(r"\w+", given.lower()))
+    return all(word in words for word in re.findall(r"\w+", text.lower()))
+
+
 def structured(text: str) -> bool:
     """Whether ``text`` is a JSON object or list: a record built by rules, not prose."""
     try:
@@ -839,7 +846,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False)])
                         absent = sorted(
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
-                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text)
+                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown)
                         )
                         if absent:
                             raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
@@ -1295,11 +1302,13 @@ def proposed_answer(config: MakeCasesConfig, client: OpenAI, manifest, task, arg
         description=task.description, instructions=task.instructions, output_schema=json.dumps(output_schema(task.output_type), indent=2), source=source,
         context=context, input=json.dumps(arguments, ensure_ascii=False), data=json.dumps(data, indent=2, ensure_ascii=False), reference=shown,
     )}]
-    error = None
-    for _ in range(config.attempts):
+    error, failures = None, 0
+    while failures < config.attempts:
         reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens)
         text = (reply.choices[0].message.content or "").strip()
         messages.append({"role": "assistant", "content": text})
+        # A reply cut at the length limit is no proposal: it does not count against attempts.
+        failures += reply.choices[0].finish_reason != "length"
         try:
             value = reply_object(text, {"answer", "files", "others"})
             if not isinstance(value["answer"], dict) or not isinstance(value["files"], dict):
@@ -1646,6 +1655,8 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join(str(value) for value in leaves(data))
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if derived(text, given):
+                    continue  # computed from the case's own words (a repaired record)
                 if structured(text):
                     # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
                     terms |= json_keys(json.loads(text))
