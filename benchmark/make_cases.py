@@ -718,11 +718,17 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         context = "\n\n".join([context, DATA_HEADING, *call_text(value["calls"], outputs)])
                     if "answer" in keys:
                         reference = None if tool is None else asyncio.run(pin(manifest, tool, arguments, None, config.timeout))[0]
-                        runs = run_files if value["runs"] else {}
-                        record["check"] = check_answer(manifest, task, arguments, value["answer"], value["files"], reference, written_context, runs)
-                        record["answer"] = (value["answer"], runs | value["files"])
+                        answer, files, runs = value["answer"], value["files"], {}
+                        if value["runs"]:
+                            # The runs made again after the reference is pinned (a student's verifier may require its
+                            # files saved after that), the answer moved onto their values (a run id, a digest).
+                            outputs_now, runs, variant = tool_runs(manifest, set(task.tools), value["runs"], config.timeout, variants=True)
+                            answer, moved = variant_answer(answer, files, run_files, run_outputs, (outputs_now, runs))
+                            files = {name: content for name, content in moved.items() if name not in runs}
+                        record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
+                        record["answer"] = (answer, runs | files, reference)
                         if runs and variant is not None:
-                            record["variants"] = [variant_answer(value["answer"], value["files"], run_files, run_outputs, variant)]
+                            record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
                         if needs == UNCHECKABLE:
@@ -1409,7 +1415,9 @@ def move(
             full, files, others = None, {}, []
             if refusal is None:
                 if given and given[index] is not None:
-                    full, files = given[index]
+                    full, files = given[index][:2]
+                    # The reference the answer was proven against when the case was made (its files may postdate it).
+                    reference = given[index][2] if len(given[index]) > 2 and given[index][2] is not None else reference
                     others = []
                 elif pinned:
                     full = {key: value for key, value in reference.items() if key in properties}

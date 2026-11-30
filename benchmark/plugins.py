@@ -47,6 +47,7 @@ from pathlib import Path
 from typing import Any
 
 import anyio
+import yaml
 import anyio.to_thread
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -833,9 +834,7 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
 
 SKILL = """\
 ---
-name: {name}
-description: {description}
----
+{frontmatter}---
 
 # {title}
 
@@ -950,6 +949,24 @@ def unnamed(schema: Any, names: Sequence[str]) -> Any:
     }
 
 
+def skill_frontmatter(text: str) -> dict[str, str]:
+    """A SKILL.md's frontmatter, parsed strictly: the file starts with a --- line, a YAML mapping and a ---
+    line, which holds exactly a nonempty one-line name and description; otherwise a clear failure."""
+    match = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if match is None:
+        raise ValueError("SKILL.md does not start with frontmatter between --- lines")
+    try:
+        value = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as error:
+        raise ValueError(f"SKILL.md's frontmatter is not valid YAML: {error}") from error
+    if not isinstance(value, dict) or set(value) != {"name", "description"}:
+        raise ValueError(f"SKILL.md's frontmatter must hold exactly name and description, not {value!r}")
+    for key in ("name", "description"):
+        if not isinstance(value[key], str) or not value[key].strip() or "\n" in value[key]:
+            raise ValueError(f"SKILL.md's {key} must be one nonempty line of text, not {value[key]!r}")
+    return value
+
+
 def skill_text(
     task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None, names: Sequence[str] = (), decline: bool = False,
     name: str | None = None,
@@ -961,9 +978,8 @@ def skill_text(
     if fields is not None:
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     rules = [order_rule(name, key) for name, key in (orders or {}).items()]
-    return SKILL.format(
-        name=name or task.id,
-        description=check_description(task, description),
+    text = SKILL.format(
+        frontmatter=yaml.safe_dump({"name": name or task.id, "description": check_description(task, description)}, sort_keys=False, allow_unicode=True, width=10000),
         title=(name or task.id).replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),
@@ -971,6 +987,8 @@ def skill_text(
         order="".join(f"\n{rule}\n" for rule in rules),
         decline=DECLINE if decline else "",
     )
+    skill_frontmatter(text)
+    return text
 
 
 # ---------------------------------------------------------------------------------------------------
