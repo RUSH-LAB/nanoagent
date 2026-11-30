@@ -108,7 +108,7 @@ def runs() -> dict:
 
 
 def run_detail(run: str) -> dict:
-    """The run's task (system prompt, prompt word for word, skill), trace, output, check and efficiency, and nothing else."""
+    """The run's task (system prompt, user prompt, skill), trace, output, check and efficiency, and nothing else."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")

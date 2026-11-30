@@ -1,5 +1,6 @@
-// The run viewer: a grid of task / use case × model · harness, and one run in a drawer: its task
-// (system prompt, prompt, skill), trace, output, check and efficiency, in that order. #run=<folder>&section=trace opens a run at a section.
+// The run viewer: a grid of task / use case × model · harness, and one run on a full-window page: its task
+// (system prompt, user prompt, skill), trace, output, check and efficiency, in that order, each collapsible.
+// #run=<folder>&section=trace opens a run at that section; &skill=open expands the skill.
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Theme} from '@astryxdesign/core/theme';
@@ -7,7 +8,6 @@ import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {Button} from '@astryxdesign/core/Button';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
-import {Drawer} from '@astryxdesign/core/Drawer';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {Markdown} from '@astryxdesign/core/Markdown';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
@@ -22,6 +22,17 @@ const usd = (x) => `$${Number(x).toFixed(4)}`;
 const num = (x) => Number(x).toLocaleString();
 const SEP = '\u0000';
 const SECTIONS = [['task', 'Task'], ['trace', 'Trace'], ['output', 'Output'], ['check', 'Check'], ['efficiency', 'Efficiency']];
+const OPEN = {task: true, trace: false, output: true, check: true, efficiency: false};
+const STORED = 'viewer.sections';
+
+// Which sections are open, kept in localStorage across runs; the defaults when it can't be read.
+function storedSections() {
+  try {
+    return {...OPEN, ...JSON.parse(localStorage.getItem(STORED) ?? '{}')};
+  } catch {
+    return OPEN;
+  }
+}
 
 async function api(path) {
   const response = await fetch(path);
@@ -31,14 +42,16 @@ async function api(path) {
 
 const fromHash = () => {
   const params = new URLSearchParams(location.hash.slice(1));
-  return {run: params.get('run'), section: params.get('section')};
+  return {run: params.get('run'), section: params.get('section'), skill: params.get('skill') === 'open'};
 };
 
 // Text shown whole, never cut: a tall block scrolls inside its frame and its header collapses it.
+// Plain text wraps; JSON and code keep their lines and scroll sideways inside the block.
 function Block({value, title, language}) {
   const code = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+  const lang = language ?? (typeof value === 'string' ? 'plaintext' : 'json');
   return (
-    <CodeBlock code={code} title={title} language={language ?? (typeof value === 'string' ? 'plaintext' : 'json')} isWrapped width="100%" size="sm"
+    <CodeBlock code={code} title={title} language={lang} isWrapped={lang === 'plaintext'} width="100%" size="sm"
       hasLanguageLabel={false} isCollapsible collapsibleThreshold={2} maxHeight={560} />
   );
 }
@@ -56,7 +69,8 @@ function App() {
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {
-    history.replaceState(null, '', open.run ? `#${new URLSearchParams({run: open.run, ...(open.section && {section: open.section})})}` : location.pathname);
+    history.replaceState(null, '', open.run
+      ? `#${new URLSearchParams({run: open.run, ...(open.section && {section: open.section}), ...(open.skill && {skill: 'open'})})}` : location.pathname);
   }, [open]);
 
   if (data == null) return <div className="center"><Spinner label="Loading runs" /></div>;
@@ -80,12 +94,15 @@ function App() {
         </div>
       </header>
       <main>
-        {shown.length ? <Grid runs={shown} openRun={open.run} onOpen={(run) => setOpen({run, section: null})} />
+        {shown.length ? <Grid runs={shown} openRun={open.run} onOpen={(run) => setOpen({run, section: null, skill: false})} />
           : <EmptyState title={data.runs.length ? 'No run matches the filters' : 'No runs yet'} />}
       </main>
-      <Drawer isOpen={open.run != null} onOpenChange={(isOpen) => !isOpen && setOpen({run: null, section: null})} label="Run" width="min(1000px, 94vw)" padding={0}>
-        {open.run != null && <Run key={open.run} id={open.run} section={open.section} onClose={() => setOpen({run: null, section: null})} />}
-      </Drawer>
+      {open.run != null && (
+        <div className="runpage" role="dialog" aria-label="Run">
+          <Run key={open.run} id={open.run} section={open.section} skill={open.skill}
+            onSkill={(skill) => setOpen({...open, skill})} onClose={() => setOpen({run: null, section: null, skill: false})} />
+        </div>
+      )}
     </div>
   );
 }
@@ -152,49 +169,64 @@ function Cell({runs, openRun, onOpen}) {
   );
 }
 
-function Run({id, section, onClose}) {
+function Run({id, section, skill, onSkill, onClose}) {
   const [d, setD] = useState(null);
   const [failed, setFailed] = useState(null);
+  const [opened, setOpened] = useState(() => ({...storedSections(), ...(section && {[section]: true})}));
   useEffect(() => {
     api(`/api/run?run=${encodeURIComponent(id)}`).then(setD, (e) => setFailed(String(e)));
   }, [id]);
   useEffect(() => {
-    if (d && section) document.getElementById(`s-${section}`)?.scrollIntoView();
+    if (d && (skill || section)) document.getElementById(skill ? 's-skill' : `s-${section}`)?.scrollIntoView();
   }, [d, section]);
+  useEffect(() => {
+    const close = (e) => e.key === 'Escape' && onClose();
+    addEventListener('keydown', close);
+    return () => removeEventListener('keydown', close);
+  }, [onClose]);
+  const toggle = (name, isOpen) => {
+    const next = {...opened, [name]: isOpen};
+    setOpened(next);
+    try {
+      localStorage.setItem(STORED, JSON.stringify(next));
+    } catch {
+      // Storage blocked: the choice lasts until the page reloads.
+    }
+  };
   if (failed) return <div className="pad"><EmptyState title="The run could not be read" description={failed} /></div>;
   if (!d) return <div className="center"><Spinner label="Loading run" /></div>;
-  const jump = (name) => document.getElementById(`s-${name}`).scrollIntoView({behavior: 'smooth'});
+  const jump = (name) => {
+    if (!opened[name]) toggle(name, true);
+    requestAnimationFrame(() => document.getElementById(`s-${name}`).scrollIntoView({behavior: 'smooth'}));
+  };
+  const fold = (name, children) => <Section name={name} isOpen={opened[name]} onToggle={(isOpen) => toggle(name, isOpen)}>{children}</Section>;
   return (
     <div className="detail">
       <div className="dhead">
         <div className="dtitle">
+          <Button label="← All runs" size="sm" variant="secondary" onClick={onClose} />
           <Heading level={2} weight="semibold">{d.task} / {d.case} · {d.model} · {d.harness}</Heading>
-          <Button label="Close" size="sm" variant="ghost" onClick={onClose} />
         </div>
         <code className="folder">{d.run} · {d.codehash} · {d.current ? 'current version' : 'old version'}</code>
         <nav className="jump">{SECTIONS.map(([name, label]) => <button key={name} type="button" onClick={() => jump(name)}>{label}</button>)}</nav>
       </div>
       <div className="dbody">
-        <Section name="task">
-          <Block title="system prompt" value={d.system_prompt} />
-          <Block title="prompt, word for word" value={d.prompt} />
-          <div className="skill">
-            <Collapsible trigger={<span>skill · <code>{d.skill_name}</code></span>} defaultIsOpen={false}>
-              <div className="skill-text"><Markdown>{fenced(d.skill)}</Markdown></div>
-            </Collapsible>
-          </div>
-        </Section>
-        <Section name="trace"><Trace messages={d.trace} /></Section>
-        <Section name="output"><Output d={d} /></Section>
-        <Section name="check">
+        {fold('task', <>
+          <Block title="System prompt" value={d.system_prompt} />
+          <Block title="User prompt" value={d.prompt} />
+          <Skill text={d.skill} isOpen={skill} onOpenChange={onSkill} />
+        </>)}
+        {fold('trace', <Trace messages={d.trace} />)}
+        {fold('output', <Output d={d} />)}
+        {fold('check', <>
           <Pairs items={[['verifier', <code key="v">{d.verifier}</code>]]} />
           <div className={`verdict ${d.outcome}`}><b>{d.outcome}</b><span>{d.verdict}</span></div>
           <div className="compare">
             <Block title="EXPECTED" value={d.expected} />
             <Output d={d} />
           </div>
-        </Section>
-        <Section name="efficiency">
+        </>)}
+        {fold('efficiency', (
           <Pairs items={[
             ['latency', sec(d.efficiency.latency)],
             ['model time', sec(d.efficiency.model)],
@@ -203,14 +235,35 @@ function Run({id, section, onClose}) {
             ['tokens', `${num(d.efficiency.input_tokens)} in · ${num(d.efficiency.output_tokens)} out`],
             ['cost', usd(d.efficiency.cost)],
           ]} />
-        </Section>
+        ))}
       </div>
     </div>
   );
 }
 
-// SKILL.md's YAML frontmatter, shown as a yaml block rather than run into a paragraph.
-const fenced = (skill) => skill.replace(/^---\n([\s\S]*?)\n---\n/, '```yaml\n$1\n```\n');
+// SKILL.md: the name and description from its frontmatter, then its body as markdown.
+function Skill({text, isOpen, onOpenChange}) {
+  const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) throw new Error('SKILL.md has no frontmatter');
+  const field = (name) => {
+    const value = match[1].match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
+    if (!value) throw new Error(`SKILL.md's frontmatter has no ${name}`);
+    return value[1].trim();
+  };
+  return (
+    <div id="s-skill" className="skill">
+      <Collapsible isOpen={isOpen} onOpenChange={onOpenChange} trigger={(
+        <div className="skill-head">
+          <Text size="xs" color="secondary">Skill</Text>
+          <Heading level={4} weight="semibold">{field('name')}</Heading>
+          <Text color="secondary">{field('description')}</Text>
+        </div>
+      )}>
+        <div className="skill-text"><Markdown contentWidth="100%">{match[2]}</Markdown></div>
+      </Collapsible>
+    </div>
+  );
+}
 
 function Output({d}) {
   return d.error != null ? <Block title="error" value={d.error} />
@@ -218,12 +271,13 @@ function Output({d}) {
       : <Block title="answer.json" value={d.output ?? 'none'} />;
 }
 
-function Section({name, children}) {
+function Section({name, isOpen, onToggle, children}) {
   const label = SECTIONS.find(([n]) => n === name)[1];
   return (
     <section id={`s-${name}`} className="section">
-      <Heading level={3} weight="semibold">{label}</Heading>
-      {children}
+      <Collapsible chevronPosition="start" isOpen={isOpen} onOpenChange={onToggle} trigger={<Heading level={3} weight="semibold">{label}</Heading>}>
+        <div className="section-body">{children}</div>
+      </Collapsible>
     </section>
   );
 }
