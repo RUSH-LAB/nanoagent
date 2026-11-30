@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you repair this protocol trace? It’s the one with states start, ready, done, mid, and after, starting at start and accepting done. The transitions are: from start, open goes to ready; from ready, close goes to done; from done, save goes back to done; from ready, retry goes to mid; from mid, cancel goes to after; and from after, close goes to done. The trace to fix is open, cancel, close, save. Please use the repair-protocol-trace skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

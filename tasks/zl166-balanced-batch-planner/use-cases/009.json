@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, can you split these items into batches? There are eight items: a weighs 41, b weighs 17, c weighs 29, d weighs 53, e weighs 8, f weighs 36, g weighs 22, and h weighs 11. We need 4 batches, and each batch must have at least one item. Please use the balance-batches skill to minimize the heaviest batch, and write the result to answer.json.",
+  "verifier": "verifiers/verifier_009.py"
+}

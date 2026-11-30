@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the book-vt-trip skill to book a Virginia Tech trip for the london-research-visit scenario? It’s for Sam Moreau, traveler ID T109, from the History department, based at blacksburg. I need to go to London Heathrow, code LHR, in GB, which is not in the continental US. The booking date is 2026-11-02, and the departure date is 2027-02-05. There are no meeting start times (both local and UTC are null). Requested cabin is economy, funding is non_federal, personal days is 0, business-only fare cents is null, checked bags is 1, and requested extras include travel_insurance. The request text is: \"Booking early for my archive visit to the British Library: fares only go up, so lock in February 5 now. Economy is fine; please add travel insurance.\" Please make sure it complies with the handbook and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

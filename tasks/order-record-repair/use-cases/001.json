@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, can you repair this order record? It's the one with ID R4-MISSING. It was saved as loose JSON with bare keys, and it has only four fields: order_id is ORD10004, email is dev@example.org, quantity is the number 1.0, and express is the number 1. There's no unit price, country or ship date in it at all. Use the repair-record skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

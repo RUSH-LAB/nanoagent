@@ -1,0 +1,4 @@
+{
+  "prompt": "Take the starting picture, which is six rows of six characters: the first row is WWWWWW, the second is WRRRRW, the third is WRWWWW, the fourth is WRRRWW, the fifth is WRWWWW, and the bottom row is also WRWWWW. Turn it into the target picture with rows YYYYYY, then YYYYPY, then YYPYPY, then YYPYPY, then PPPPPY, and finally YYYYYY. Use the match-the-target skill to work out the edits, and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

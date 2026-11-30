@@ -28,9 +28,9 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .cell { all: unset; box-sizing: border-box; display: inline-block; min-width: 88px; text-align: center; padding: 4px 12px; border-radius: var(--radius-element);
   cursor: pointer; border: 1px solid transparent; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
 .cell:hover, .cell:focus-visible, .cell.open { border-color: var(--color-accent); }
-.cell.right, .verdict.right { background: var(--color-success-muted); color: var(--color-on-success-muted); }
-.cell.wrong, .verdict.wrong { background: var(--color-error-muted); color: var(--color-on-error-muted); }
-.cell.error, .verdict.error { background: var(--color-warning-muted); color: var(--color-on-warning-muted); }
+.cell.right { background: var(--color-success-muted); color: var(--color-on-success-muted); }
+.cell.wrong { background: var(--color-error-muted); color: var(--color-on-error-muted); }
+.cell.error { background: var(--color-warning-muted); color: var(--color-on-warning-muted); }
 
 .runpage { position: fixed; inset: 0; z-index: 10; overflow-y: auto; overflow-x: hidden; background: var(--color-background-body); }
 .detail { display: flex; flex-direction: column; min-height: 100%; }
@@ -45,9 +45,6 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .section:last-child { border-bottom: none; }
 .section-body { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; min-width: 0; }
 .section-body > * { min-width: 0; max-width: 100%; }
-
-.verdict { display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: var(--radius-element); }
-.verdict b { text-transform: uppercase; letter-spacing: .04em; font-size: var(--font-size-sm); }
 
 .timeline { display: flex; flex-direction: column; gap: 10px; }
 .ev { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 3px solid var(--color-border); }

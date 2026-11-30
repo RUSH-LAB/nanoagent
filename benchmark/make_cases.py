@@ -1045,7 +1045,7 @@ def verdicts(path: Path, answers: list[Any]) -> list[bool]:
     for answer in answers:
         with tempfile.TemporaryDirectory() as scratch:
             (Path(scratch) / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
-            found.append(plugins.run_check(verifier, Path(scratch))[0])
+            found.append(plugins.run_check(verifier, Path(scratch))["correct"])
     return found
 
 
@@ -1148,7 +1148,7 @@ def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) 
     def correct(answer: Any) -> bool:
         with tempfile.TemporaryDirectory() as scratch:
             written_expected(Path(scratch), answer, with_files)
-            return plugins.run_check(verifier, Path(scratch))[0]
+            return plugins.run_check(verifier, Path(scratch))["correct"]
 
     if not correct(expected if expected is not None else {"refused": "it cannot be done"}):
         raise ValueError(f"{path} rejects EXPECTED")

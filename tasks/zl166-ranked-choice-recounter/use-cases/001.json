@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you run the instant-runoff tally for this election? Use the recount-ranked-choice skill and save the result to answer.json. The candidates are alice, bob, carol, and dave. There are eight ballots total. The first ballot has alice first and bob second. The second has alice first and carol second. The third has bob first and alice second. The fourth has bob first and carol second. The fifth has carol first and alice second. The sixth ballot is just dave with no second choice. The seventh is also just dave. The eighth ballot is empty with no rankings at all. So those are all the ballots. Please use the recount-ranked-choice skill to work out every instant-runoff round and the winner, then put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

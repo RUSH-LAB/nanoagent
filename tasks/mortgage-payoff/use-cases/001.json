@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the simulate-payoff skill to work out how long my mortgage will take to pay off and how much interest I'll pay, and write it to answer.json? The balance is 20000000 cents, the fixed rate is 550 basis points a year, my regular principal-and-interest payment is 150000 cents a month, and I'm adding an extra 25000 cents of principal every month. Please compare it with paying only the regular amount.",
+  "verifier": "verifiers/verifier_001.py"
+}
