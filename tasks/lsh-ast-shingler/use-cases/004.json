@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you count the AST shingles for this Python snippet? The source is:\n\na = [1, 2, 3]\nb = [x * 2 for x in a]\n\nAnd the shingle size k is 3. Use Python's own ast module to parse it and list the node class names in depth-first preorder, with a parent before its children and children in the order of the node's fields, leaving out Load, Store, and Del contexts. A shingle is k consecutive entries from that list, so please list each distinct shingle once in order of first occurrence with its count. Use the count-ast-shingles skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_004.py"
+}

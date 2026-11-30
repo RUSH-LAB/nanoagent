@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the find-slots skill to find all the meeting slots I could book today? Times are in minutes after midnight. The window runs from 540 to 1020, each slot is 45 minutes long, and slots may start every 30 minutes counting from the window's start. The blocked times are: 600 to 630, 615 to 660, 750 to 750 (that one is zero length), 840 to 900, 900 to 930, and 960 to 990. Please save the slots to results/free_slots.json and also write them to answer.json. Thanks!",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "web-log-parser",
   "task": "analyze-log",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: RuntimeError: analyze_log could not answer {\"log_type\": \"error\", \"line\": \"2026/10/10 13:55:36 [error] 1234#5678: connect() failed (111: Connection refused) while connecting to upstream\"}, a case to answer: web-log-parser: this environment cannot run the plugin: `uv lock --check` failed (uv.lock out of date with pyproject.toml?): error: Failed to download and build `slimconfig @ git+https://github.com/zeyuyang8/slimconfig@master`\n  cause: Git operation failed\n  cause: failed to clone into: /private/var/folders/z3/379qknmx0pzgwyd57fncbmwm0000gn/T/taskbench-sandbox-rn9pvv33/uv-cache/git-v1/db/00eeae0632c32e95\n  cause: failed to fetch commit `e61217e96a47b763641d40e9f14efd692de80e47`\n  cause: Remote Git fetches are not allowed because network connectivity is disabled (i.e., with `--offline`)",
+  "version": "0.2.0",
+  "bug": "no proposal of 5 was kept; their failures: RuntimeError: analyze_log could not answer {\"log_type\": \"error\", \"line\": \"2026/10/10 13:55:36 [error] 1234#5678: *9 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.7, server: example.org, request: \\\"GET /api/v1/users HTTP/1.1\\\", upstream: \\\"http://127.0.0.1:8080\\\"\"}: web-log-parser: `uv lock --check` failed: error: Failed to download and build `slimconfig",
   "context": null,
   "answer": [],
   "refuse": []

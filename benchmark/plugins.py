@@ -22,6 +22,7 @@ different verdicts fail the run.
 from __future__ import annotations
 
 import ast
+import contextvars
 import dataclasses
 import enum
 import hashlib
@@ -47,6 +48,7 @@ from pathlib import Path
 from typing import Any
 
 import anyio
+import yaml
 import anyio.to_thread
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -64,6 +66,9 @@ MANIFEST = f"{LEGACY}.yaml"
 SPEC = f"{LEGACY}.plugin/v0001"
 # A manifest's type tags name the spec's classes under LEGACY_TAG; they are this module's.
 LEGACY_TAG = f"{LEGACY}.plugin.v0001."
+# The host's older manifest format names the same classes under OLDER_TAG and has no spec line; it is read as
+# SPEC. A manifest in neither format fails.
+OLDER_TAG = f"{LEGACY}.plugin.manifest."
 TAG = f"{__name__}."
 CONTRACT = "contract.py"
 REQUIRED = (MANIFEST, CONTRACT, "pyproject.toml", "uv.lock", ".env", "verifier/__init__.py")
@@ -74,7 +79,6 @@ INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.g
 WORKSPACE_ENV = f"{LEGACY.upper()}_WORKSPACE"
 # What make_cases.py loads into a plugin's server to trace what a call reads.
 TRACER = Path(__file__).resolve().parent / "tracer"
-PREFLIGHT_TIMEOUT = 60.0
 VERIFIER_TIMEOUT = 60.0
 ANSWER_MAX_BYTES = 1 << 20
 
@@ -222,7 +226,15 @@ def load_manifest(source: Path) -> PluginManifest:
     violations += verifier_problems(root / "verifier")
     spec = importlib.util.spec_from_file_location("contract", root / CONTRACT)
     contract = importlib.util.module_from_spec(spec)
-    text = (root / MANIFEST).read_text(encoding="utf-8").replace(LEGACY_TAG, TAG)
+    text = (root / MANIFEST).read_text(encoding="utf-8")
+    if OLDER_TAG in text:
+        if LEGACY_TAG in text or re.search(r"^spec:", text, re.M):
+            raise PluginError(root, [*violations, f"{MANIFEST} mixes the older manifest format ({OLDER_TAG}*) with {SPEC}"])
+        # Its top-level `nanoagent:` line pins the host's version, which no field holds.
+        text = re.sub(rf"^{LEGACY}:.*\n", "", text, count=1, flags=re.M).lstrip("\n")
+        header, _, rest = text.partition("\n")
+        text = f"{header}\nspec: {SPEC}\n{rest}".replace(OLDER_TAG, LEGACY_TAG)
+    text = text.replace(LEGACY_TAG, TAG)
     with _LOADING, tempfile.TemporaryDirectory(prefix="taskbench-manifest-") as folder:
         previous = sys.modules.get("contract")
         sys.modules["contract"] = contract
@@ -294,6 +306,20 @@ FORBIDDEN_ATTRIBUTES = frozenset(
     }
 )
 SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
+# The host's older verify_task interfaces, read by name and nothing else: OLDER_TASK judges the agent's workspace
+# files (no output argument), TRACED_TASK also takes the agent's action trace (it reads the agent's own trace
+# file, so it is given none). Either may return a verdict string, "PASS" or "FAIL\n<errors>".
+OLDER_TASK = ("task", "arguments", "reference", "workspace")
+TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
+
+
+def task_interface(folder: Path) -> str:
+    """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
+    workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    [found] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "verify_task"]
+    names = tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+    return "older" if names == OLDER_TASK else "traced" if names == TRACED_TASK else "current"
 
 
 def verifier_problems(folder: Path) -> list[str]:
@@ -329,7 +355,8 @@ def verifier_problems(folder: Path) -> list[str]:
             functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
             for function, count in SIGNATURES.items():
                 found = functions.get(function)
-                if found is None or len(found.args.posonlyargs + found.args.args) != count:
+                names = None if found is None else tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+                if names is None or (len(names) != count and not (function == "verify_task" and names in (OLDER_TASK, TRACED_TASK))):
                     problems.append(f"{name}: defines no {function}() of {count} positional arguments")
     return problems
 
@@ -384,6 +411,19 @@ def reference_tool(task: TaskDefinition) -> str | None:
     raise ValueError(f"task {task.id!r}: the benchmark cannot pin a {task.runner} task without a reference tool")
 
 
+# The files a case's workspace starts with (its inputs, such as a seeded log a generator wrote), by relative
+# path: set while a case is made, and written into every workspace made for it (seeded).
+CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
+
+
+def seeded(workspace: Path) -> Path:
+    """``workspace`` holding the case's inputs (CASE_FILES)."""
+    for name, content in CASE_FILES.get().items():
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        (workspace / name).write_bytes(content)
+    return workspace
+
+
 async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, Any], refusal: Refusal | None, timeout: float) -> tuple[dict[str, Any] | None, str | None]:
     """``tool``'s answer to a case to answer, or its rejection of a case to refuse, which must hold the
     text the cases file names; (None, None) for a task with no tool to pin it."""
@@ -391,7 +431,7 @@ async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, A
         return None, None
     with tempfile.TemporaryDirectory() as scratch:
         try:
-            output = await call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout)
+            output = await call_tool(manifest, tool, arguments, workspace=seeded(Path(scratch)), timeout=timeout)
         except (RuntimeError, ValueError) as error:
             if refusal is None:
                 raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}, a case to answer: {error}") from error
@@ -615,6 +655,11 @@ def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
         sync = [*SYNC, "--python", str(_python), "--quiet"]
         with launch(sync, root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
             subprocess.run(argv, cwd=root, env=env, check=True, timeout=timeout)
+        # Its uv.lock must match its pyproject.toml: checked here, where a git source can be reached.
+        with launch(["uv", "lock", "--check", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+            completed = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+        if completed.returncode:
+            raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
         yield root
 
 
@@ -655,10 +700,6 @@ async def call_tool(
     missing = [name for name in manifest.env if not env.get(name)]
     if missing:
         raise RuntimeError(f"{manifest.id}: this environment cannot run the plugin: {', '.join(missing)} not set (declared in .env)")
-    with launch(["uv", "lock", "--check", "--offline", "--quiet"], root=manifest.root, env=env) as (argv, launch_env):
-        completed = subprocess.run(argv, cwd=manifest.root, env=launch_env, capture_output=True, text=True, timeout=PREFLIGHT_TIMEOUT)
-    if completed.returncode:
-        raise RuntimeError(f"{manifest.id}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
     readable, writable = [], [workspace]
     if trace is not None:
         readable, writable = [TRACER], [workspace, trace[0].parent]
@@ -809,6 +850,12 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
+    if isinstance(result, str) and function == "verify_task" and task_interface(root / "verifier") != "current":
+        # An older verifier's verdict string: valid exactly when it is PASS.
+        result = {"valid": result.strip() == "PASS", "message": result.strip()}
+    elif function in ("verify_input", "verify_output") and (result is None or isinstance(result, str)):
+        # The host's older value checks: None when the value is valid, else the problem as text.
+        result = {"valid": result is None, "message": "valid" if result is None else result}
     if not isinstance(result, dict) or not isinstance(result.get("valid"), bool) or not isinstance(result.get("message"), str):
         raise TypeError(f"{function}() must return a mapping with a bool valid and a str message")
     return result
@@ -818,6 +865,13 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
     """The plugin's verdict on ``output`` for the task's ``arguments``, against its pinned ``reference``."""
     definition = manifest.task(task)
     pinned = None if definition.reference is None else manifest.tool(definition.reference).output_class
+    interface = task_interface(manifest.root / "verifier")
+    if interface == "older":
+        # It judges the agent's files in the workspace; the output is not one of its arguments.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve())], [None, definition.input_class, pinned, None], workspace)
+    if interface == "traced":
+        # It reads the agent's own action trace file from the workspace; the argument trace is empty.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve()), []], [None, definition.input_class, pinned, None, None], workspace)
     return verify(
         manifest,
         "verify_task",
@@ -833,9 +887,7 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
 
 SKILL = """\
 ---
-name: {name}
-description: {description}
----
+{frontmatter}---
 
 # {title}
 
@@ -877,6 +929,8 @@ def _shape(schema: dict[str, Any]) -> Any:
         return f"{shape[:-1]}, or null>" if nullable and isinstance(shape, str) else shape
     kind = schema.get("type")
     if kind == "object":
+        if not schema.get("properties") and isinstance(schema.get("additionalProperties"), dict):
+            return {"<key>": _shape(schema["additionalProperties"])}
         return {name: _shape(entry) for name, entry in schema.get("properties", {}).items()}
     if kind == "array":
         return [_shape(schema["items"] | {"description": schema["items"].get("description", "")})]
@@ -903,18 +957,24 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
         description = _plain(entry.get("description", ""))
         lines.append(f"{'  ' * depth}- `{name}` ({kind}{optional})" + (f": {description}" if description else ""))
         item = entry["items"] if entry.get("type") == "array" else entry
-        if item.get("type") == "object":
+        if item.get("type") == "object" and item.get("properties"):
             lines += _fields(item, depth + 1)
+        elif item.get("type") == "object" and isinstance(item.get("additionalProperties"), dict):
+            value = item["additionalProperties"]
+            kinds = {"string": "text", "integer": "whole number", "number": "number", "boolean": "true or false", "object": "object", "array": "list"}
+            lines.append(f"{'  ' * (depth + 1)}- each key maps to a {kinds.get(value.get('type', 'string'), 'value')}" + (f": {_plain(value['description'])}" if value.get("description") else ""))
     return lines
 
 
 def check_description(task: TaskDefinition, description: str) -> str:
-    """The skill's description, which must be one line of what it does and when to use it, at most 200
-    characters, with no run of four words said twice."""
+    """The skill's description, which must be one line of plain words saying what it does and when to use it,
+    from 30 to 200 characters, with no run of four words said twice and no markdown heading."""
     words = re.findall(r"[\w']+", description.lower())
     runs = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
     problems = [f"it is {len(description)} characters, over 200"] if len(description) > 200 else []
     problems += ["it is not one line"] if "\n" in description or not description.strip() else []
+    problems += [f"it is {len(description)} characters, under 30: say what the skill does and when to use it"] if len(description.strip()) < 30 else []
+    problems += ["it is a markdown heading, not a sentence"] if description.lstrip().startswith("#") else []
     problems += ["it repeats a run of four words"] if len(runs) != len(set(runs)) else []
     if problems:
         raise ValueError(f"{task.id}: the skill's description {description!r} is rejected: {'; '.join(problems)}")
@@ -942,8 +1002,27 @@ def unnamed(schema: Any, names: Sequence[str]) -> Any:
     }
 
 
+def skill_frontmatter(text: str) -> dict[str, str]:
+    """A SKILL.md's frontmatter, parsed strictly: the file starts with a --- line, a YAML mapping and a ---
+    line, which holds exactly a nonempty one-line name and description; otherwise a clear failure."""
+    match = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if match is None:
+        raise ValueError("SKILL.md does not start with frontmatter between --- lines")
+    try:
+        value = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as error:
+        raise ValueError(f"SKILL.md's frontmatter is not valid YAML: {error}") from error
+    if not isinstance(value, dict) or set(value) != {"name", "description"}:
+        raise ValueError(f"SKILL.md's frontmatter must hold exactly name and description, not {value!r}")
+    for key in ("name", "description"):
+        if not isinstance(value[key], str) or not value[key].strip() or "\n" in value[key]:
+            raise ValueError(f"SKILL.md's {key} must be one nonempty line of text, not {value[key]!r}")
+    return value
+
+
 def skill_text(
     task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None, names: Sequence[str] = (), decline: bool = False,
+    name: str | None = None,
 ) -> str:
     """The task's SKILL.md: its ``description``, ``body`` (what to do, in plain English), then the answer's
     shape (its output's ``fields``, or all of them, without descriptions naming any of ``names``), the order
@@ -952,16 +1031,17 @@ def skill_text(
     if fields is not None:
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     rules = [order_rule(name, key) for name, key in (orders or {}).items()]
-    return SKILL.format(
-        name=task.id,
-        description=check_description(task, description),
-        title=task.id.replace("-", " ").capitalize(),
+    text = SKILL.format(
+        frontmatter=yaml.safe_dump({"name": name or task.id, "description": check_description(task, description)}, sort_keys=False, allow_unicode=True, width=10000),
+        title=(name or task.id).replace("-", " ").capitalize(),
         body=body.strip(),
         shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
         order="".join(f"\n{rule}\n" for rule in rules),
         decline=DECLINE if decline else "",
     )
+    skill_frontmatter(text)
+    return text
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1008,17 +1088,44 @@ class UseCase:
     def skill(self) -> Path:
         [path] = (TASKS / self.plugin / "skill").glob("*/SKILL.md")
         return path
+    # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
+    files: tuple[tuple[str, Path], ...] = ()
 
 
 def use_cases(plugin: str) -> list[UseCase]:
-    """A task's cases, each with exactly the keys prompt and verifier."""
+    """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
+    stored file under use-cases/files/}, both relative and inside the workspace and the task."""
+    folder = task_folder(plugin)
     cases = []
-    for path in sorted((task_folder(plugin) / "use-cases").glob("*.json")):
+    for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) != {"prompt", "verifier"} or not all(isinstance(text, str) for text in value.values()):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"])))
+        if not isinstance(value, dict) or set(value) - {"files"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\"")
+        files = value.get("files", {})
+        if not isinstance(files, dict) or not all(isinstance(name, str) and isinstance(stored, str) for name, stored in files.items()):
+            raise ValueError(f"{path}: files must map workspace paths to stored files")
+        for name, stored in files.items():
+            if Path(name).is_absolute() or ".." in Path(name).parts or not Path(stored).parts[:2] == ("use-cases", "files"):
+                raise ValueError(f"{path}: files maps {name!r} to {stored!r}; a workspace path is relative, and a stored file is under use-cases/files/")
+            if not (folder / stored).resolve().is_relative_to(folder.resolve()) or not (folder / stored).is_file():
+                raise ValueError(f"{path}: {stored} is no file of the task")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items()))))
     return cases
+
+
+def _skill_read(name: ast.Name, parent: dict[ast.AST, ast.AST]) -> bool:
+    """Whether the name __file__ stands in Path(__file__).parents[1] / "skill": the task's own skill folder."""
+    call = parent.get(name)
+    attribute = parent.get(call)
+    subscript = parent.get(attribute)
+    division = parent.get(subscript)
+    return (
+        isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "Path" and call.args == [name] and not call.keywords
+        and isinstance(attribute, ast.Attribute) and attribute.attr == "parents" and isinstance(subscript, ast.Subscript) and subscript.value is attribute
+        and isinstance(subscript.slice, ast.Constant) and subscript.slice.value == 1
+        and isinstance(division, ast.BinOp) and isinstance(division.op, ast.Div) and division.left is subscript
+        and isinstance(division.right, ast.Constant) and division.right.value == "skill"
+    )
 
 
 def _main_guard(node: ast.stmt) -> bool:
@@ -1044,6 +1151,14 @@ def load_verifier(path: Path) -> Any:
             raise ValueError(f"{path} imports {', '.join(outside)}: a verifier imports only the standard library")
         if isinstance(node, ast.Attribute) and node.attr == "path" and isinstance(node.value, ast.Name) and node.value.id == "sys":
             raise ValueError(f"{path} touches sys.path: a verifier imports only the standard library")
+    # A check may read the task's own skill resources, only as Path(__file__).parents[1] / "skill" / ...; no
+    # absolute path and no "..".
+    parent = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == "__file__" and not _skill_read(node, parent):
+            raise ValueError(f"{path} line {node.lineno}: a verifier names __file__ only as Path(__file__).parents[1] / \"skill\" / ..., its task's skill folder")
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and (re.match(r"^/[A-Za-z]", node.value) or ".." in node.value.split("/")):
+            raise ValueError(f"{path} line {node.lineno}: a verifier reads nothing outside its task: no absolute path and no ..")
     body = tree.body[1:] if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str) else tree.body
     expected = [node for node in body if isinstance(node, ast.Assign) and [type(target) for target in node.targets] == [ast.Name] and node.targets[0].id == "EXPECTED"]
     checks = [node for node in body if isinstance(node, ast.FunctionDef) and node.name == "check"]
