@@ -1,33 +1,60 @@
-"""Every run in outputs/, live, in the browser: a local server on 127.0.0.1 and a free port, then opened.
+"""Every run in outputs/ (view.yaml's outputs), live, in the browser: a local server on 127.0.0.1 and a free port, then opened.
 
-    ./run.sh view
+    ./run.sh view [outputs=<folder>]
 
 The page (viewer/, built with the Astryx design system into viewer/dist/ by install.sh, no CDN) shows
-a grid of task case × model × harness, and a run's task, trace, output, check and efficiency when its
-cell is clicked. Every request reads outputs/ afresh, so runs a sweep finishes appear as it goes. The
-server binds to localhost only and serves nothing but the page and the runs under outputs/.
+a grid of task / use case × model × harness, and a run's task (system prompt, prompt, skill), trace,
+output, check and efficiency when its cell is clicked. Every request reads the folder afresh, so runs a
+sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
+folder has now (plugins.codehash); the grid shows runs of other hashes only when asked. The server
+binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
+tasks became skill + use cases) is left out, with one line in the log saying so.
 
     GET /                       the page
     GET /<file>                 the page's script, styles and fonts, from viewer/dist/
-    GET /api/runs               one line per run, for the grid
+    GET /api/runs               each plugin's current code hash, and one line per run, for the grid
     GET /api/run?run=<folder>   one run, as the page shows it
+
+A run is a folder of its own, outputs/<plugin>-<codehash>-<usecase>-<harness>-<model>-<start>/; the
+server reads what a run is from its result.json, never from the folder's name.
 """
 
 import json
 import subprocess
 import sys
+from dataclasses import dataclass
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from run import OUTPUTS
+from omegaconf import MISSING
+from slimconfig import Config, load_config
 
-PAGE = Path(__file__).resolve().parent / "viewer" / "dist"
+import plugins
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE / "viewer" / "dist"
 # What the built page is made of; viewer/build.mjs writes nothing else.
 TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2"}
-# Each result.json's grid line, kept while the file is unchanged.
-LINES: dict[Path, tuple[float, dict]] = {}
+# The result.json fields the page shows; a run without all of them is left out.
+FIELDS = (
+    "plugin", "codehash", "use_case", "harness", "model", "started_at", "system_prompt", "prompt", "skill_name", "skill", "verifier", "expected",
+    "correct", "verdict", "output", "refused", "error",
+    "latency_seconds", "model_seconds", "tools_seconds", "overhead_seconds", "input_tokens", "output_tokens", "cost",
+)
+# Each result.json's grid line (None when it is left out), kept while the file is unchanged.
+LINES: dict[Path, tuple[float, dict | None]] = {}
+
+
+@dataclass
+class ViewConfig(Config):
+    # The runs' folder, relative to the project root unless absolute.
+    outputs: str = MISSING
+
+
+# Set by main from view.yaml.
+OUTPUTS = Path()
 
 
 class Refused(Exception):
@@ -44,43 +71,55 @@ def inside(base: Path, relative: str) -> Path:
     return path
 
 
-def run_folder(run: str) -> Path:
-    home = inside(OUTPUTS, run)
-    if not (home / "result.json").is_file():
-        raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
-    return home
+def read(path: Path) -> dict | None:
+    """The run's result.json, or None, logged once, when it lacks a field the page shows."""
+    result = json.loads(path.read_text(encoding="utf-8"))
+    missing = [name for name in FIELDS if name not in result]
+    if missing:
+        print(f"view: skipping {path.relative_to(OUTPUTS)}: written before skills and use cases (no {', '.join(missing)})", flush=True)
+        return None
+    return result
 
 
-def runs() -> list[dict]:
+def outcome(result: dict) -> str:
+    return "error" if result["error"] is not None else "right" if result["correct"] else "wrong"
+
+
+def use_case(result: dict) -> str:
+    """The use case's number: 001 for use-cases/001.json."""
+    return Path(result["use_case"]).stem
+
+
+def runs() -> dict:
     lines = []
-    for path in sorted(OUTPUTS.glob("*/*/*/*/result.json")):
+    for path in sorted(OUTPUTS.glob("*/result.json")):
         mtime = path.stat().st_mtime
         if path not in LINES or LINES[path][0] != mtime:
-            result = json.loads(path.read_text(encoding="utf-8"))
-            line = {
-                "run": str(path.parent.relative_to(OUTPUTS)), "task": result["plugin"], "case": result["case"], "model": result["model"], "harness": result["harness"],
-                "outcome": "error" if result["error"] is not None else "right" if result["correct"] else "wrong",
-                "latency": result["latency_seconds"], "cost": result["cost"],
+            result = read(path)
+            line = result and {
+                "run": path.parent.name, "task": result["plugin"], "case": use_case(result), "model": result["model"], "harness": result["harness"],
+                "codehash": result["codehash"], "started_at": result["started_at"],
+                "outcome": outcome(result), "latency": result["latency_seconds"], "cost": result["cost"],
             }
             LINES[path] = (mtime, line)
-        lines.append(LINES[path][1])
-    return lines
+        if LINES[path][1] is not None:
+            lines.append(LINES[path][1])
+    return {"current": {plugin: plugins.codehash(plugin) for plugin in sorted({line["task"] for line in lines})}, "runs": lines}
 
 
 def run_detail(run: str) -> dict:
-    """The run's task (the prompt, word for word), trace, output, check and efficiency, and nothing else."""
-    home = run_folder(run)
-    r = json.loads((home / "result.json").read_text(encoding="utf-8"))
-    [given] = [event for event in r["timeline"] if event["type"] == "prompt"]
+    """The run's task (system prompt, prompt word for word, skill), trace, output, check and efficiency, and nothing else."""
+    home = inside(OUTPUTS, run)
+    if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
+        raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
-        "task": r["plugin"], "case": r["case"], "model": r["model"], "harness": r["harness"],
-        "prompt": given["text"], "system": given.get("system"),
+        "run": home.name, "task": r["plugin"], "case": use_case(r), "model": r["model"], "harness": r["harness"],
+        "codehash": r["codehash"], "current": r["codehash"] == plugins.codehash(r["plugin"]),
+        "system_prompt": r["system_prompt"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
         "trace": [message for message in transcript if message["role"] != "user"],
         "output": r["output"], "refused": r["refused"], "error": r["error"],
-        "outcome": "error" if r["error"] is not None else "right" if r["correct"] else "wrong",
-        # run.py's judge calls verify_task in the plugin's verifier package, with the reference it pinned, if any.
-        "verifier": f"tasks/{r['plugin']}/verifier/", "verifier_call": f'verify_task("{r["task"]}", ...)', "verdict": r["verdict"], "reference": r["reference"],
+        "outcome": outcome(r), "verifier": f"tasks/{r['plugin']}/{r['verifier']}", "verdict": r["verdict"], "expected": r["expected"],
         "efficiency": {
             "latency": r["latency_seconds"], "model": r["model_seconds"], "tools": r["tools_seconds"], "overhead": r["overhead_seconds"],
             "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"], "cost": r["cost"],
@@ -128,7 +167,9 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def main() -> int:
+def main(config: ViewConfig) -> int:
+    global OUTPUTS
+    OUTPUTS = plugins.ROOT / config.outputs
     if not (PAGE / "index.html").is_file():
         raise SystemExit(f"view: no built page at {PAGE}; run bash install.sh")
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -143,6 +184,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:]:
-        raise SystemExit(f"view takes no arguments, not {' '.join(sys.argv[1:])}")
-    sys.exit(main())
+    sys.exit(main(load_config(ViewConfig, [str(HERE / "view.yaml"), *sys.argv[1:]])))

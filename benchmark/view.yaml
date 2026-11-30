@@ -1,0 +1,4 @@
+_ > view.ViewConfig:
+
+# The runs' folder, relative to the project root unless absolute.
+outputs: outputs

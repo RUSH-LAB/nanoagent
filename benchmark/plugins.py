@@ -21,6 +21,7 @@ from __future__ import annotations
 import ast
 import dataclasses
 import enum
+import hashlib
 import importlib.util
 import ipaddress
 import json
@@ -203,6 +204,18 @@ class PluginManifest:
 
 # Every contract is the one module `contract` while it loads, so two plugins never load at once.
 _LOADING = threading.Lock()
+
+
+def codehash(plugin: str) -> str:
+    """The plugin's version: SHA-256 over the sorted relative paths and bytes of every file under tasks/<plugin>/, first 8 hex digits."""
+    folder = TASKS / plugin
+    if not folder.is_dir():
+        raise FileNotFoundError(f"no plugin at {folder}")
+    digest = hashlib.sha256()
+    for path in sorted(path for path in folder.rglob("*") if path.is_file()):
+        digest.update(str(path.relative_to(folder)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
 
 
 def load_manifest(source: Path) -> PluginManifest:
