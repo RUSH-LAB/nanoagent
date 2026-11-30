@@ -1,4 +1,4 @@
-"""Harness-neutral execution contract used by every NanoAgent interface."""
+"""The contract between the benchmark and a coding harness's runner process."""
 
 from __future__ import annotations
 
@@ -6,8 +6,6 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from nanoagent import __version__
-from nanoagent.core.agent import AgentResult
 
 ProgressSink = Callable[[dict[str, Any]], None]
 
@@ -56,29 +54,13 @@ class RunnerRequest:
 class RunnerResult:
     answer: str
     stop_reason: str
-    # The version of the harness that ran, as it reports it: NanoAgent's own, or the release a runner launched.
+    # The version of the harness that ran, as its runner reports it: the release it launched.
     version: str
     steps: int = 0
     usage: dict[str, int] = field(default_factory=dict)
     cost: float = 0.0
     error: str | None = None
     profile: dict[str, Any] | None = None
-    # NanoAgent's own result, when the run was its agent loop: what its trajectory is made from.
-    native: AgentResult | None = None
-
-    @classmethod
-    def from_agent_result(cls, result: AgentResult) -> RunnerResult:
-        return cls(
-            answer=result.answer,
-            stop_reason=result.stop_reason.value,
-            version=__version__,
-            steps=result.steps,
-            usage=dict(result.usage),
-            cost=result.cost,
-            error=result.error,
-            profile=result.profile.to_dict() if result.profile is not None else None,
-            native=result,
-        )
 
     @classmethod
     def from_event(cls, event: dict[str, Any]) -> RunnerResult:
@@ -141,24 +123,7 @@ class Runner(Protocol):
     def availability(self) -> tuple[bool, str | None]: ...
 
 
-# Public vocabulary. Runner* remains available for compatibility with the
-# original service protocol and out-of-process adapters.
-Harness = Runner
-HarnessCapabilities = RunnerCapabilities
-HarnessRequest = RunnerRequest
-HarnessResult = RunnerResult
-HarnessError = RunnerError
-HarnessUnavailableError = RunnerUnavailableError
-HarnessProtocolError = RunnerProtocolError
-
 __all__ = [
-    "Harness",
-    "HarnessCapabilities",
-    "HarnessError",
-    "HarnessProtocolError",
-    "HarnessRequest",
-    "HarnessResult",
-    "HarnessUnavailableError",
     "ProgressSink",
     "Runner",
     "RunnerCapabilities",

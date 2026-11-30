@@ -14,7 +14,7 @@ import json
 import os
 import shutil
 import subprocess
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterator, Mapping
 from contextlib import AbstractContextManager, AsyncExitStack, nullcontext
 from functools import partial
 from pathlib import Path
@@ -27,7 +27,6 @@ from mcp.client.stdio import stdio_client
 from mcp.types import TextContent
 from slimconfig import build_output
 
-from nanoagent.core.tool import Tool, ToolText
 from nanoagent.plugin import sandbox
 from nanoagent.plugin.manifest import PluginManifest, load_manifest
 from nanoagent.plugin.verifier import Verification, verify_input, verify_output
@@ -281,50 +280,3 @@ def _response(manifest: PluginManifest, tool: str, result: Any) -> Any:
     except json.JSONDecodeError as error:
         raise RuntimeError(f"{manifest.id} returned invalid JSON in its MCP result") from error
 
-
-class PluginTool(Tool):
-    """A plugin tool for an agent: called through ``session`` when one is open for the run,
-    otherwise through a session of its own per call.
-
-    A response's ``images`` (a list of ``{"media_type", "data"}``, data in base64) go to the model
-    as images, not as text.
-    """
-
-    def __init__(
-        self, manifest: PluginManifest, name: str, workspace: Path, session: PluginSession | None
-    ) -> None:
-        definition = manifest.tool(name)
-        self._manifest = manifest
-        self._workspace = workspace
-        self._session = session
-        self.NAME = definition.name
-        self.PARAMETERS = definition.input
-        self._description = definition.description
-
-    @property
-    def description(self) -> str:
-        return self._description
-
-    # Async so the agent awaits it on its own loop; a sync run would go to a worker thread,
-    # where call_tool's anyio.run refuses the loop context the thread inherits.
-    async def run(self, **arguments: Any) -> str:
-        if self._session is not None:
-            response = await self._session.call(self.NAME, arguments)
-        else:
-            response = await call_tool_async(
-                self._manifest, self.NAME, arguments, workspace=self._workspace
-            )
-        images = response.pop("images", [])
-        return ToolText(json.dumps(response), images=images)
-
-
-def plugin_tools(
-    manifest: PluginManifest,
-    workspace: Path,
-    names: Sequence[str] | None = None,
-    *,
-    session: PluginSession | None,
-) -> list[Tool]:
-    """The plugin's tools as agent tools, or only ``names`` (e.g. one task's tools)."""
-    chosen = [manifest.tool(name) for name in names] if names is not None else manifest.tools
-    return [PluginTool(manifest, definition.name, workspace, session) for definition in chosen]

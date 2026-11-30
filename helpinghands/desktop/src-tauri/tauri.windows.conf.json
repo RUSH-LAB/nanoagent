@@ -1,8 +1,0 @@
-{
-  "bundle": {
-    "targets": ["nsis"],
-    "resources": {
-      "resources/git/": "git/"
-    }
-  }
-}

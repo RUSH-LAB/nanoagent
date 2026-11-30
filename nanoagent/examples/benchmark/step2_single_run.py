@@ -3,30 +3,22 @@ the case's right answer, profiles the harness to one standard, and checks its an
 plugin's verifier.
 
 The case is one input of a plugin's task, from the cases file, which says whether it is to be
-answered or refused. The run unpacks the plugin from the RUSH marketplace's package in the local
-RUSH database (helpinghands' `npm run local`, a copy of production's), checked against its SHA-256,
-into its own folder, and readies its Python environment: setup, before any clock starts. The task's
-manifest decides how the case is pinned and worked (`reference_tool`):
-  * an agent or decide task with a reference tool: the reference pins the answer, and NanoAgent works
-    the case as RUSH Lab does, the reference pinned, then its agent with the task's tools, which
-    submits the task's output, or its decider on the run's model, which chooses every value of it.
-  * an agent task with no reference: nothing is pinned, and the verifier judges the output with
-    reference None; NanoAgent's agent works it as above.
-  * a tool task, which RUSH answers by calling its one tool: its reference tool, or else that one
-    tool, pins the answer, and NanoAgent works it as an agent task, its agent given the task's tools
-    and submit, not the direct call.
-Whether a case is answered or refused is the plugin's call: the pinning tool answers a case to
-answer, and rejects a case to refuse with an error holding the text the cases file names
-(`reference_error`). A case to answer it cannot answer, a case to refuse it answers, or a rejection
-for any other reason (an outage, say) fails the run, so no fault passes as a refusal; a case with no
-tool to pin it is taken as the cases file says. Run by step 3, the case comes pinned (`pinned`), once
-for every harness. Every other harness
-(Claude Code, Codex, Hermes, PI, DeepSeek Harness) gets the case's prompt and its own tools, and
-writes its answer to answer.json in its workspace. How each harness starts is the config's
-`harnesses` table; every harness reaches its model through the config's one OpenRouter endpoint
-(`openrouter`), so pointing that at another server (a mock of OpenRouter, say) moves every harness
-with it. The plugin's verifier judges the answer against the pinned one; a case to refuse is right
-when refused.
+answered or refused. The run unpacks the plugin from its package in tasks/<plugin>/ (package.tar.gz,
+checked against the SHA-256 in package.json) into its own folder, and readies its Python
+environment: setup, before any clock starts. The task's manifest decides how the case is pinned
+(`reference_tool`): an agent or decide task's reference tool, or a tool task's reference tool or
+else its one tool, pins the answer; an agent task with no reference pins nothing, and the verifier
+judges the output with reference None. Whether a case is answered or refused is the plugin's call:
+the pinning tool answers a case to answer, and rejects a case to refuse with an error holding the
+text the cases file names (`reference_error`). A case to answer it cannot answer, a case to refuse it
+answers, or a rejection for any other reason (an outage, say) fails the run, so no fault passes as a
+refusal; a case with no tool to pin it is taken as the cases file says. Run by step 3, the case comes
+pinned (`pinned`), once for every harness. Every harness (Claude Code, Codex, Hermes, PI, DeepSeek
+Harness) gets the case's prompt and its own tools, and writes its answer to answer.json in its
+workspace. How each harness starts is the config's `harnesses` table; every harness reaches its
+model through the config's one OpenRouter endpoint (`openrouter`), so pointing that at another server
+(a mock of OpenRouter, say) moves every harness with it. The plugin's verifier judges the answer
+against the pinned one; a case to refuse is right when refused.
 
 Setup that fails (unpacking, the plugin's environment, the reference, launching the harness) fails
 the run with no result. Once the harness has its work, the run always has a result: a harness that
@@ -34,15 +26,13 @@ fails, for any harness and any reason (its provider refusing a request, its runn
 timeout), is recorded wrong with its `error`, its latency and whatever it measured before it failed
 (the steps it finished), and the run exits 1.
 
-The profile is RUSH's dashboard figures, measured alike for every harness:
+The profile's figures, measured alike for every harness:
   * End-to-End Latency: this process's clock, from giving the harness its work to having its answer.
-    For NanoAgent that is its agent's run; pinning the reference before it and checking the output
-    after it are RUSH's own work, kept apart as reference_seconds and check_seconds.
   * Model Time: the time a model call is in flight. Tool Time: the time at least one tool runs, so
     tools running together count once. Overhead: the rest of the latency (starting the harness, its
     own work, the relay). These come from the harness's standard profile (nanoagent.profiler's
-    RunProfile: each step's model calls and tool calls), which NanoAgent records itself and every
-    other harness's runner records from the harness's events. A harness whose runner reports no such
+    RunProfile: each step's model calls and tool calls), which every harness's runner records from
+    the harness's events. A harness whose runner reports no such
     profile fails the run.
   * Input Tokens: every token sent to the model, cached or not (cache reads and writes broken out).
     Output Tokens: every token generated (reasoning broken out). Both as the harness accounts them,
@@ -54,7 +44,6 @@ The profile is RUSH's dashboard figures, measured alike for every harness:
     runs side by side (step 3) competed for the machine."""
 
 import asyncio
-import base64
 import hashlib
 import io
 import json
@@ -71,7 +60,7 @@ import traceback
 import uuid
 from collections.abc import Iterator
 from contextlib import AsyncExitStack, contextmanager, redirect_stderr
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 from typing import Any
@@ -81,44 +70,26 @@ from slimconfig import Config, Layout, Output, Run, Workspace, build_output, loa
 
 from step2_coding_environment import coding_environment, fetch_npm, npm_package_cache
 
-from nanoagent import __version__
-from nanoagent.core.agent import AgentResult, StopReason
-from nanoagent.harness import Conversation, HarnessProfile
-from nanoagent.harness.base import ProgressSink, Runner, RunnerRequest, RunnerResult
-from nanoagent.harness.nanoagent import NanoAgentConfig
+from nanoagent.benchmark.answer import read_answer
+from nanoagent.benchmark.cases import CaseSet, Refusal, pin, reference_tool
+from nanoagent.harness.base import RunnerError, RunnerRequest, RunnerResult
 from nanoagent.harness.subprocess import SubprocessRunner
-from nanoagent.llm.openrouter import OpenRouterConfig
 from nanoagent.plugin import load_manifest, sandbox
-from nanoagent.plugin.install import INSTALL_HOSTS, SYNC
 from nanoagent.plugin.python import PluginPython, plugin_python
-from nanoagent.plugin.tasks import ModelDecider, PinnedReference, TaskNotSubmitted, run_task
-from nanoagent.plugin.verifier import Verification, verify_task
-from nanoagent.profiler import RunProfile, accumulate_usage, normalize_usage
-from nanoagent.runtime.build import build_agent
-from nanoagent.runtime.config import AgentDefinitionConfig
-from nanoagent.runtime.model import Model as RuntimeModel
+from nanoagent.plugin.verifier import verify_task
+from nanoagent.profiler import accumulate_usage, normalize_usage
 from nanoagent.trajectory.atif import AtifTrajectory, to_atif
-from nanoagent.uploaded.answer import read_answer
-from nanoagent.uploaded.case_sets import CaseSet, Refusal, pin
-from nanoagent.uploaded.case_sets import reference_tool as uploaded_reference_tool
 
-def reference_tool(task) -> str | None:
-    """The uploaded benchmark's `reference_tool`, except that the local plugin benchmark pins every case and so
-    refuses a decide task without a reference tool, as it always has."""
-    if task.runner == "decide" and task.reference is None:
-        raise ValueError(f"task {task.id!r}: the benchmark cannot pin a decide task without a reference tool")
-    return uploaded_reference_tool(task)
+# How a plugin's Python environment is readied, from its uv.lock, and the hosts uv may reach for it.
+SYNC = ("uv", "sync", "--frozen", "--no-dev")
+SYNC_TIMEOUT = 600.0
+INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.github.com", "media.githubusercontent.com")
 
-
-# The marketplace's package of a plugin, one tab-separated line: version, SHA-256, package (base64,
-# which Postgres breaks into lines of 76 characters, joined back here).
-PACKAGE_QUERY = """select v.version, v.sha256, replace(encode(v.package, 'base64'), E'\\n', '')
-from market_plugin p join market_plugin_version v on v.plugin_id = p.id and v.version = p.version
-where p.id = :'id'"""
+# The benchmark's plugins: tasks/<plugin>/package.tar.gz, and package.json with its version and SHA-256.
+TASKS = Path(__file__).resolve().parents[3] / "tasks"
 
 
 class Harness(Enum):
-    NANOAGENT = "nanoagent"
     CLAUDE = "claude"
     CODEX = "codex"
     HERMES = "hermes"
@@ -172,33 +143,22 @@ class HarnessConfig(Config):
 
 
 @dataclass
-class NanoAgentLoopConfig(Config):
-    harness: NanoAgentConfig = field(default_factory=NanoAgentConfig)
-    max_attempts: int = MISSING
-    read_timeout: float = MISSING
-
-
-@dataclass
 class Cases(Output, CaseSet):
-    """One task of one plugin, and its inputs: to answer, and to refuse (nanoagent.uploaded.case_sets.CaseSet)."""
+    """One task of one plugin, and its inputs: to answer, and to refuse (nanoagent.benchmark.cases.CaseSet)."""
 
 
 @dataclass
 class Pinned(Output):
     """A case pinned once for every harness (step 3): the pinning tool's answer, or for a case to refuse
-    its rejection; and how long pinning took (null with no tool to pin it)."""
+    its rejection."""
 
     case: str
     reference: dict[str, Any] | None
     reference_error: str | None
-    reference_seconds: float | None
 
 
 @dataclass
 class SingleRunConfig(Config):
-    # The local RUSH database, and the psql that reads its marketplace.
-    database: str = MISSING
-    psql: str = MISSING
     cases: Cases = MISSING
     case: str = MISSING
     harness: Harness = MISSING
@@ -215,7 +175,6 @@ class SingleRunConfig(Config):
     # readying the plugin's Python environment.
     npm_timeout: float = MISSING
     sync_timeout: float = MISSING
-    nanoagent: NanoAgentLoopConfig = field(default_factory=NanoAgentLoopConfig)
     harnesses: dict[Harness, HarnessConfig] = MISSING
     # Where Step 3 warmed the pinned npm packages, if it started this attempt.
     batch_runs: str | None = None
@@ -252,7 +211,7 @@ class SingleRun(Output):
     expected: str
     correct: bool
     verdict: str
-    # RUSH's dashboard figures (see the module's docstring).
+    # The benchmark's figures (see the module's docstring).
     latency_seconds: float
     model_seconds: float
     tools_seconds: float
@@ -267,10 +226,6 @@ class SingleRun(Output):
     reasoning_tokens: int
     ttft_seconds: float | None
     generation_seconds: float | None
-    # RUSH's own work around NanoAgent's agent: pinning the reference before it, checking the output
-    # after it (null for other harnesses, and for a part that did not run).
-    reference_seconds: float | None
-    check_seconds: float | None
     cpu_seconds: float
     steps: int
     model_calls: int
@@ -278,7 +233,7 @@ class SingleRun(Output):
     stop_reason: str
     # The harness's last reply, as text.
     answer: str
-    # The task's output it gave (NanoAgent's submission, or answer.json); null when it refused or failed.
+    # The task's output it gave (answer.json); null when it refused or failed.
     output: dict[str, Any] | None
     # Why it refused the case; null when it answered or failed.
     refused: str | None
@@ -317,26 +272,26 @@ class Work:
     refused: str | None
     error: str | None
     messages: AtifTrajectory
-    reference_seconds: float | None = None
-    check_seconds: float | None = None
-    verification: Verification | None = None
 
 
 class Timed:
-    """``runner`` with its run timed on one outside clock and its progress events stamped on it."""
+    """``runner`` working one prompt, timed on one outside clock, its progress events stamped on it and
+    its conversation kept as it reports it: the prompt, each tool call with its output, its answer."""
 
-    def __init__(self, runner: Runner) -> None:
+    def __init__(self, runner: SubprocessRunner, prompt: str) -> None:
         self.runner = runner
-        self.name = runner.name
-        self.capabilities = runner.capabilities
+        self.prompt = prompt
         self.result: RunnerResult | None = None
+        # The version the harness reported, once it reports one.
+        self.version: str | None = None
         # Whether the harness got its work: from then on, its failure is the run's result.
         self.started = False
         self.seconds = 0.0
         self.cpu_seconds = 0.0
         self.timeline: list[dict[str, Any]] = []
+        self.messages: list[dict[str, Any]] = [{"role": "system", "content": ""}, {"role": "user", "content": prompt}]
 
-    async def run(self, request: RunnerRequest, emit: ProgressSink) -> RunnerResult:
+    async def run(self, workspace: Path) -> RunnerResult:
         started = time.monotonic()
         used = cpu()
         self.started = True
@@ -344,172 +299,43 @@ class Timed:
         def stamped(event: dict[str, Any]) -> None:
             if event["type"] != "delta":
                 self.timeline.append({"t": time.monotonic() - started, **event})
-            emit(event)
+            if event["type"] == "tool":
+                call = {"id": event["id"], "type": "function", "function": {"name": event["name"], "arguments": event["arguments"]}}
+                self.messages += [
+                    {"role": "assistant", "content": "", "tool_calls": [call]},
+                    {"role": "tool", "tool_call_id": event["id"], "content": event["output"]},
+                ]
 
         try:
-            self.result = await self.runner.run(request, stamped)
+            self.result = await self.runner.run(RunnerRequest(input=self.prompt, instructions="", workspace=str(workspace)), stamped)
+        except RunnerError as failure:
+            self.version = failure.version
+            raise
         finally:
             self.seconds = time.monotonic() - started
             self.cpu_seconds = cpu() - used
+        self.version = self.result.version
+        self.messages.append({"role": "assistant", "content": self.result.answer})
         return self.result
 
-    async def aclose(self) -> None:
-        await self.runner.aclose()
-
-    def availability(self) -> tuple[bool, str | None]:
-        return self.runner.availability()
-
-
-async def nanoagent_work(
-    config: SingleRunConfig, case: Case, workspace: Path, reference: PinnedReference | None, reference_seconds: float | None
-) -> Work:
-    """NanoAgent working the case's plugin task as RUSH Lab does; a tool task as an agent task, its
-    agent given the task's tools, with the tool that pinned the answer as its reference."""
-    manifest = load_manifest(case.plugin)
-    task = manifest.task(case.task)
-    if task.runner == "tool":
-        task = replace(task, runner="agent", reference=reference_tool(task))
-    loop = config.nanoagent
-    prices = config.prices[config.model]
-    llm = OpenRouterConfig(
-        model=config.model.value,
-        max_tokens=None,
-        temperature=None,
-        max_attempts=loop.max_attempts,
-        read_timeout=loop.read_timeout,
-        input_price=prices.input,
-        output_price=prices.output,
-    )
-    # The config's endpoint, and the key from the variable it names (OpenRouterConfig leaves both to
-    # the client's defaults: OpenRouter itself and OPENROUTER_API_KEY).
-    model = replace(llm.runtime(), base_url=config.openrouter.base_url, api_key=api_key(config))
-    marks: dict[str, float] = {}
-    result: AgentResult | None = None
-    decider: ModelDecider | None = None
-    timeline: list[dict[str, Any]] = []
-
-    def start() -> None:
-        # The reference is pinned: the agent's, or the decider's, run starts.
-        marks["agent"] = time.monotonic()
-        marks["agent_cpu"] = cpu()
-
-    def make_decider(system_prompt: str) -> ModelDecider:
-        nonlocal decider
-        start()
-        limits = loop.harness
-        decider = ModelDecider(
-            RuntimeModel.from_config(model),
-            system_prompt,
-            max_steps=limits.max_steps,
-            cost_limit=limits.cost_limit,
-            token_limit=limits.token_limit,
+    def trajectory(self, model: str) -> AtifTrajectory:
+        """The conversation in ATIF; a run that failed has no usage or cost of its own."""
+        result = self.result
+        value = to_atif(
+            self.messages,
+            usage=result.usage if result is not None else {},
+            cost=result.cost if result is not None else 0.0,
+            stop_reason="answer" if result is not None and result.error is None else "error",
+            session_id=uuid.uuid4().hex,
+            harness=self.runner.name,
+            harness_version=self.version,
+            model=model,
         )
-        return decider
-
-    def make_agent(system_prompt: str):
-        start()
-        definition = AgentDefinitionConfig(
-            model=model, agent=loop.harness.runtime(system_prompt=system_prompt), tools=[], tools_dir=None, allowed_tools=None
-        )
-        agent = build_agent(definition)
-        run = agent.run
-
-        async def kept(*args: Any, **kwargs: Any):
-            # The agent's result, kept even when the task then fails for want of a submission; and
-            # its partial result after every step, which the agent also reports, marked failed,
-            # before it raises.
-            nonlocal result
-            on_step = kwargs.get("on_step")
-
-            def partial(snapshot: AgentResult) -> None:
-                nonlocal result
-                result = snapshot
-                if on_step is not None:
-                    on_step(snapshot)
-
-            kwargs["on_step"] = partial
-            result = await run(*args, **kwargs)
-            return result
-
-        agent.run = kept
-        return agent
-
-    def on_event(kind: str, data: dict[str, Any]) -> None:
-        now = time.monotonic()
-        # The agent's answer, or the decider's output (a decide task has no task.answer): its work is done.
-        if kind in {"task.answer", "task.result"} and "answer" not in marks:
-            marks["answer"] = now
-            marks["answer_cpu"] = cpu()
-        # The harness's progress only: checking its output (task.result, task.verdict) is RUSH's own
-        # work after the answer, timed as check_seconds, so the timeline ends within the latency.
-        if kind in {"task.tool", "task.decision", "task.answer"} and "agent" in marks:
-            timeline.append({"t": now - marks["agent"], "type": kind, **({"name": data["name"]} if "name" in data else {})})
-
-    output = refused = error = verification = None
-    try:
-        outcome = await run_task(
-            manifest,
-            task,
-            case.arguments,
-            workspace,
-            make_agent=make_agent,
-            make_decider=make_decider,
-            timeout=config.timeout,
-            on_event=on_event,
-            stage=lambda _folder: None,
-            pinned_reference=reference,
-        )
-        output = outcome.output
-        verification = outcome.verdict
-        if task.runner == "decide":
-            result = outcome.agent
-    except TaskNotSubmitted as failure:
-        if result is None:
-            raise
-        if result.stop_reason is StopReason.ANSWER:
-            refused = result.answer.strip() or str(failure)
-        elif result.stop_reason is StopReason.ERROR:
-            error = result.error or str(failure)
-    except Exception as failure:
-        if "agent" not in marks:
-            raise  # the agent never started: setup failed
-        traceback.print_exc()
-        error = described(failure)
-        if decider is not None:
-            # The decider stopped (its limits, a tool it chose failing): its run fails with what it did.
-            result = replace(decider.record(), stop_reason=StopReason.ERROR, error=error)
-    ended = time.monotonic()
-    if result is None:
-        assert error is not None, "NanoAgent's task ended without its agent running"
-        # The agent failed before its first step: nothing measured, nothing said.
-        result = AgentResult(answer="", messages=[], tool_calls=[], steps=0, stop_reason=StopReason.ERROR, error=error)
-    if result.profile is None:
-        result = replace(result, profile=RunProfile(duration_s=ended - marks["agent"], usage={}, cost=0.0))
-    messages = AtifTrajectory.from_dict(
-        to_atif(result, session_id=str(uuid.uuid4()), harness="nanoagent", harness_version=__version__, model=config.model.value)
-    )
-    # A failed agent never answered: its run ends where it failed.
-    marks.setdefault("answer", ended)
-    marks.setdefault("answer_cpu", cpu())
-    return Work(
-        seconds=marks["answer"] - marks["agent"],
-        cpu_seconds=marks["answer_cpu"] - marks["agent_cpu"],
-        profile=result.profile.to_dict(),
-        timeline=timeline,
-        stop_reason="refused" if refused else "error" if error else result.stop_reason.value,
-        answer=result.answer,
-        output=output,
-        refused=refused,
-        error=error,
-        messages=messages,
-        reference_seconds=reference_seconds,
-        check_seconds=ended - marks["answer"] if verification is not None else None,
-        verification=verification,
-    )
+        return AtifTrajectory.from_dict(value)
 
 
 @contextmanager
-def other_runner(config: SingleRunConfig, workspace: Path) -> Iterator[SubprocessRunner]:
+def harness_runner(config: SingleRunConfig, workspace: Path) -> Iterator[SubprocessRunner]:
     """Launch the coding harness inside the benchmark's workspace sandbox."""
     harness = config.harness
     if harness not in config.harnesses:
@@ -544,24 +370,15 @@ def other_runner(config: SingleRunConfig, workspace: Path) -> Iterator[Subproces
         yield runner
 
 
-async def other_work(config: SingleRunConfig, case: Case, workspace: Path) -> Work:
+async def harness_work(config: SingleRunConfig, case: Case, workspace: Path) -> Work:
     """A coding harness given the case's prompt, answering in answer.json."""
     timed: Timed | None = None
     try:
         async with AsyncExitStack() as stack:
-            runner = stack.enter_context(other_runner(config, workspace))
-            timed = Timed(runner)
-            stack.push_async_callback(timed.aclose)
-            chat = Conversation.start(
-                HarnessProfile(
-                    id=config.harness.value, label=config.harness.value, harness=config.harness.value, model=config.model.value, runner=timed
-                ),
-                instructions="",
-                system_prompt="",
-                workspace=workspace,
-                render=False,
-            )
-            await asyncio.wait_for(chat.run_task(case.prompt), config.timeout)
+            runner = stack.enter_context(harness_runner(config, workspace))
+            stack.push_async_callback(runner.aclose)
+            timed = Timed(runner, case.prompt)
+            await asyncio.wait_for(timed.run(workspace), config.timeout)
         result = timed.result
         if result.profile is None:
             raise RuntimeError(f"{config.harness.value}'s runner reports no profile, so the run cannot be profiled")
@@ -581,7 +398,7 @@ async def other_work(config: SingleRunConfig, case: Case, workspace: Path) -> Wo
             output=None,
             refused=None,
             error=error,
-            messages=chat.trajectory(),
+            messages=timed.trajectory(config.model.value),
         )
     output, refused, failure = read_answer(workspace) if result.error is None else (None, None, None)
     return Work(
@@ -594,33 +411,23 @@ async def other_work(config: SingleRunConfig, case: Case, workspace: Path) -> Wo
         output=output,
         refused=refused,
         error=result.error or failure,
-        messages=chat.trajectory(),
+        messages=timed.trajectory(config.model.value),
     )
 
 
-def unpack(database: str, psql: str, plugin: str, folder: Path) -> str:
-    """Unpack the marketplace package of ``plugin`` into ``folder`` after checking its SHA-256."""
-    found = subprocess.run(
-        [psql, database, "--no-psqlrc", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1", "-v", f"id={plugin}"],
-        input=PACKAGE_QUERY,
-        capture_output=True,
-        text=True,
-    )
-    if found.returncode != 0:
-        raise RuntimeError(f"psql could not read {plugin} from {database}: {found.stderr.strip()}")
-    rows = [line for line in found.stdout.splitlines() if line]
-    if len(rows) != 1:
-        raise RuntimeError(f"the marketplace has {len(rows)} packages of {plugin}, not one")
-    version, sha256, encoded = rows[0].split("\t")
-    package = base64.b64decode(encoded)
-    if hashlib.sha256(package).hexdigest() != sha256:
-        raise RuntimeError(f"{plugin} {version}'s package does not match the SHA-256 the marketplace recorded")
+def unpack(plugin: str, folder: Path) -> str:
+    """Unpack tasks/<plugin>/package.tar.gz into ``folder`` after checking its SHA-256; its version."""
+    source = TASKS / plugin
+    recorded = json.loads((source / "package.json").read_text(encoding="utf-8"))
+    package = (source / "package.tar.gz").read_bytes()
+    if hashlib.sha256(package).hexdigest() != recorded["sha256"]:
+        raise RuntimeError(f"{plugin} {recorded['version']}'s package does not match the SHA-256 in its package.json")
     with tarfile.open(fileobj=io.BytesIO(package), mode="r:gz") as archive:
         tops = {Path(member.name).parts[0] for member in archive.getmembers()}
         if tops != {plugin}:
             raise RuntimeError(f"{plugin}'s package holds {sorted(tops)}, not the one folder {plugin}")
         archive.extractall(folder, filter="data")
-    return version
+    return recorded["version"]
 
 
 def isolate() -> PluginPython:
@@ -660,13 +467,11 @@ def judge(manifest, task, case: Case, work: Work, reference: dict[str, Any] | No
         return False, f"refused a case to answer: {work.refused}"
     if work.output is None:
         return False, "did not submit an answer"
-    verdict = work.verification
-    if verdict is None:
-        try:
-            build_output(work.output, task.output_type)
-        except (TypeError, ValueError) as error:
-            return False, f"invalid answer: {error}"
-        verdict = verify_task(manifest, task.id, case.arguments, work.output, reference, workspace)
+    try:
+        build_output(work.output, task.output_type)
+    except (TypeError, ValueError) as error:
+        return False, f"invalid answer: {error}"
+    verdict = verify_task(manifest, task.id, case.arguments, work.output, reference, workspace)
     return verdict.valid, verdict.message
 
 
@@ -759,7 +564,7 @@ class SingleRunner(Run):
             raise ValueError(f"the config's prices table has no {config.model.value}")
         api_key(config)
         python = isolate()
-        version = unpack(config.database, config.psql, config.cases.plugin, Path(self.layout.plugin))
+        version = unpack(config.cases.plugin, Path(self.layout.plugin))
         with prepared_plugin(Path(self.layout.plugin, config.cases.plugin), python, config.sync_timeout) as folder:
             return self.run_case(folder, version, arguments, refusal)
 
@@ -774,13 +579,9 @@ class SingleRunner(Run):
             pinned_case = load_output(config.pinned, Pinned)
             if pinned_case.case != config.case:
                 raise ValueError(f"{config.pinned} pins {pinned_case.case}, not {config.case}")
-            reference, reference_seconds = pinned_case.reference, pinned_case.reference_seconds
+            reference = pinned_case.reference
         else:
-            pin_started = time.monotonic()
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
-            reference_seconds = None if tool is None else time.monotonic() - pin_started
-        # NanoAgent is given no pinned answer when no tool pins a case to answer.
-        pinned = None if tool is None and not refuse else PinnedReference(reference)
         workspace = Path(self.layout.workspace).resolve()
         case = Case(
             id=config.case,
@@ -796,10 +597,7 @@ class SingleRunner(Run):
                 workspace=workspace,
             ),
         )
-        if config.harness is Harness.NANOAGENT:
-            work = asyncio.run(nanoagent_work(config, case, workspace, pinned, reference_seconds))
-        else:
-            work = asyncio.run(other_work(config, case, workspace))
+        work = asyncio.run(harness_work(config, case, workspace))
         correct, verdict = judge(manifest, task, case, work, reference, refuse, workspace)
         own = dict(work.profile)
         reported = own.pop("reported", None)
@@ -832,8 +630,6 @@ class SingleRunner(Run):
             reasoning_tokens=tokens["reasoning_tokens"],
             ttft_seconds=own["ttft_s"],
             generation_seconds=own["generation_s"],
-            reference_seconds=work.reference_seconds,
-            check_seconds=work.check_seconds,
             cpu_seconds=work.cpu_seconds,
             steps=len(steps),
             model_calls=sum(len(step["model_calls"]) for step in steps),

@@ -1,9 +1,5 @@
-"""Module entry point: ``python -m nanoagent <command> [args...]``.
-
-All dispatch lives in :mod:`nanoagent.cli.main` — see its :func:`main` for the
-``run`` / ``chat`` / ``browse`` subcommands — except ``helper``, which runs one of NanoAgent's
-helpers (:mod:`nanoagent.helpers`) before the CLI loads.
-"""
+"""Module entry point: ``python -m nanoagent helper <name> [args...]`` runs one of NanoAgent's
+helpers (:mod:`nanoagent.helpers`)."""
 
 from __future__ import annotations
 
@@ -11,13 +7,12 @@ import sys
 
 
 def main() -> int:
-    if sys.argv[1:2] == ["helper"]:
-        from nanoagent.helpers import main as helper
+    if sys.argv[1:2] != ["helper"]:
+        print("usage: python -m nanoagent helper <name> [args...]", file=sys.stderr)
+        return 2
+    from nanoagent.helpers import main as helper
 
-        return helper(sys.argv[2:])
-    from nanoagent.cli.main import main as cli
-
-    return cli()
+    return helper(sys.argv[2:])
 
 
 if __name__ == "__main__":

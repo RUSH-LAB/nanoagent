@@ -199,11 +199,6 @@ def is_page_path(relative: str) -> bool:
     return relative == "index.html" or relative.split("/", 1)[0] == "kit"
 
 
-def page_files(page: Path) -> list[Path]:
-    """The files of a spec's page folder ``page``: ``index.html`` and ``kit/``."""
-    return [page / "index.html", *sorted(path for path in (page / "kit").rglob("*") if path.is_file() and not TOOL_ARTIFACTS & set(path.parts))]
-
-
 def ui_files(ui: Path) -> list[Path]:
     """The plugin's own files in ``ui``."""
     return [path for path in sorted(ui.rglob("*")) if path.is_file() and not TOOL_ARTIFACTS & set(path.relative_to(ui).parts)]

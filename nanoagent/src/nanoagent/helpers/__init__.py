@@ -1,10 +1,8 @@
 """The programs NanoAgent runs in processes of their own: ``nanoagent helper <name> [args...]``.
 
 :func:`command` starts a helper on this Python. :func:`readable` is what a sandbox
-must let a helper read to start. ``nanoagent/__main__.py`` sends ``helper`` here before the CLI
-loads, so a helper loads only NanoAgent's package and what it imports itself.
+must let a helper read to start. ``nanoagent/__main__.py`` sends ``helper`` here so a helper loads only NanoAgent's package and what it imports itself.
 
-- ``package``: a plugin folder's catalog entry, or the folder packed (nanoagent.plugin.package);
 - ``verifier``: one plugin verifier function, run in the sandbox (nanoagent.helpers.verifier);
 - ``egress-bridge``: inside bwrap or an AppContainer, the sandbox's one port passed to its egress proxy
   (nanoagent.helpers.egress_bridge);
@@ -22,7 +20,6 @@ from pathlib import Path
 import nanoagent
 
 HELPERS = {
-    "package": "nanoagent.plugin.package",
     "verifier": "nanoagent.helpers.verifier",
     "egress-bridge": "nanoagent.helpers.egress_bridge",
     "appcontainer": "nanoagent.helpers.appcontainer",

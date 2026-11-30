@@ -2,7 +2,7 @@
 # The whole benchmark, resumably: step 1 makes the cases of every plugin without a cases file or a bug
 # entry, step 3 runs every run that holds no result.json yet, and step 4 reports them all again.
 # Overrides go to step 3, e.g. a trial on some plugins and harnesses:
-#   run_all.sh -- 'plugins=[city-weather,mate-in-n]' 'harnesses=[nanoagent,pi]'
+#   run_all.sh -- 'plugins=[city-weather,mate-in-n]' 'harnesses=[claude,pi]'
 
 set -euo pipefail
 

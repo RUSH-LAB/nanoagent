@@ -7,7 +7,7 @@
 set -euo pipefail
 
 case="${1:?name the case, e.g. city-weather-01}"
-harness="${2:?name the harness: nanoagent, claude, codex, hermes, pi or dsh}"
+harness="${2:?name the harness: claude, codex, hermes, pi or dsh}"
 shift 2
 
 root="$(git rev-parse --show-toplevel)"
@@ -15,8 +15,6 @@ root="$(git rev-parse --show-toplevel)"
 set -a
 source "$root/.env"
 set +a
-# The psql the configs name: Homebrew's keg-only postgresql@18, wherever Homebrew lives.
-export PATH="$(brew --prefix postgresql@18)/bin:$PATH"
 cd "$root/nanoagent"
 home="examples/benchmark/outputs/step2_single_run/$case/$harness"
 rm -rf "$home"

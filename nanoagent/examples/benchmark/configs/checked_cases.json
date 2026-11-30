@@ -122,7 +122,7 @@
     "photo-editor": "0.1.0",
     "prereq-semester-planner": "0.1.0",
     "preference-aware-flight-booking": "0.1.0",
-    "prompt-context-packer": "0.1.0",
+    "prompt-context-packer": "0.1.2",
     "pt-constraint-check": "0.1.0",
     "product-match": "0.2.1",
     "pt-feedback-memory": "0.1.1",

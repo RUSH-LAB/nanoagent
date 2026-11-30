@@ -1,4 +1,4 @@
-"""Convert a native NanoAgent result to Harbor's ATIF trajectory shape."""
+"""A harness's conversation in Harbor's ATIF trajectory shape."""
 
 from __future__ import annotations
 
@@ -6,8 +6,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from slimconfig import Output
-
-from nanoagent.core.agent import AgentResult
 
 ATIF_VERSION = "ATIF-v1.8"
 
@@ -34,8 +32,11 @@ class AtifTrajectory(Output):
 
 
 def to_atif(
-    result: AgentResult,
+    messages: list[dict[str, Any]],
     *,
+    usage: dict[str, int],
+    cost: float,
+    stop_reason: str,
     session_id: str,
     harness: str,
     harness_version: str | None,
@@ -43,8 +44,8 @@ def to_atif(
 ) -> dict[str, Any]:
     steps: list[dict[str, Any]] = []
     index = 0
-    while index < len(result.messages):
-        message = result.messages[index]
+    while index < len(messages):
+        message = messages[index]
         role = message.get("role")
         if role in {"system", "user"}:
             steps.append(_text_step(role, str(message.get("content") or "")))
@@ -64,8 +65,8 @@ def to_atif(
         ]
         results = []
         cursor = index + 1
-        while cursor < len(result.messages) and result.messages[cursor].get("role") == "tool":
-            tool_message = result.messages[cursor]
+        while cursor < len(messages) and messages[cursor].get("role") == "tool":
+            tool_message = messages[cursor]
             call_id = tool_message.get("tool_call_id")
             results.append(
                 {
@@ -89,9 +90,9 @@ def to_atif(
 
     for step_id, step in enumerate(steps, 1):
         step["step_id"] = step_id
-    prompt = result.usage.get("prompt_tokens", result.usage.get("input_tokens", 0))
-    completion = result.usage.get("completion_tokens", result.usage.get("output_tokens", 0))
-    cached = result.usage.get("cached_tokens", 0)
+    prompt = usage.get("prompt_tokens", usage.get("input_tokens", 0))
+    completion = usage.get("completion_tokens", usage.get("output_tokens", 0))
+    cached = usage.get("cached_tokens", 0)
     return {
         "schema_version": ATIF_VERSION,
         "session_id": session_id,
@@ -103,7 +104,7 @@ def to_atif(
             "total_completion_tokens": completion,
             "total_cached_tokens": cached,
             "total_steps": len(steps),
-            "extra": {"cost": result.cost, "stop_reason": result.stop_reason.value},
+            "extra": {"cost": cost, "stop_reason": stop_reason},
         },
     }
 

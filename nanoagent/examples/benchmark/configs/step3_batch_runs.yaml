@@ -9,7 +9,7 @@ cases: examples/benchmark/configs
 answer: 1
 refuse: 0
 # The npx packages these start, as step 2's harnesses table pins them, are fetched once before the runs.
-harnesses: [nanoagent, claude, codex, hermes, pi, dsh]
+harnesses: [claude, codex, hermes, pi, dsh]
 # The plugins to run (e.g. [city-weather, mate-in-n] for a trial); empty runs every plugin.
 plugins: []
 # Cores each run gets, and the most runs at once. The runs go round-robin by plugin, so the ones at

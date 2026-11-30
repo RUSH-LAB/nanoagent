@@ -13,26 +13,14 @@ from nanoagent.plugin.python import plugin_python
 
 
 def test_a_helper_runs_on_this_python() -> None:
-    assert helpers.command("package", "x") == [sys.executable, "-I", "-m", "nanoagent", "helper", "package", "x"]
+    assert helpers.command("verifier", "x") == [sys.executable, "-I", "-m", "nanoagent", "helper", "verifier", "x"]
     with pytest.raises(ValueError, match="no NanoAgent helper 'nope'"):
         helpers.command("nope")
 
 
 def test_an_unknown_helper_is_refused() -> None:
-    completed = subprocess.run(helpers.command("package")[:-1] + ["nope"], capture_output=True, text=True, check=False)
-    assert completed.returncode == 2 and "usage: nanoagent helper {package|verifier|egress-bridge|appcontainer}" in completed.stderr
-
-
-def test_a_helper_starts_without_the_cli() -> None:
-    script = (
-        "import runpy, sys\n"
-        "sys.argv = ['nanoagent', 'helper']\n"
-        "try:\n"
-        "    runpy.run_module('nanoagent', run_name='__main__')\n"
-        "except SystemExit:\n"
-        "    print('nanoagent.cli' in sys.modules)\n"
-    )
-    assert subprocess.run([sys.executable, "-I", "-c", script], capture_output=True, text=True, check=True).stdout == "False\n"
+    completed = subprocess.run(helpers.command("verifier")[:-1] + ["nope"], capture_output=True, text=True, check=False)
+    assert completed.returncode == 2 and "usage: nanoagent helper {verifier|egress-bridge|appcontainer}" in completed.stderr
 
 
 def test_the_plugin_python_is_the_installation_behind_the_interpreter() -> None:

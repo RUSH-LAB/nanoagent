@@ -215,6 +215,4 @@ def _signal_group(pid: int, signum: int) -> bool:
     return True
 
 
-SubprocessHarness = SubprocessRunner
-
-__all__ = ["SubprocessHarness", "SubprocessRunner"]
+__all__ = ["SubprocessRunner"]

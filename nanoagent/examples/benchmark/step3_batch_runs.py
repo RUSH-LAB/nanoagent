@@ -138,18 +138,16 @@ def pin_cases(single: SingleRunConfig, jobs: list[tuple[Path, Cases, str, Harnes
     python = isolate()
     for cases, ids in todo.values():
         with tempfile.TemporaryDirectory(prefix="nanoagent-benchmark-pin-") as unpacked:
-            unpack(single.database, single.psql, cases.plugin, Path(unpacked))
+            unpack(cases.plugin, Path(unpacked))
             with prepared_plugin(Path(unpacked, cases.plugin), python, single.sync_timeout) as root:
                 manifest = load_manifest(root)
                 tool = reference_tool(manifest.task(cases.task))
                 for case in ids:
                     arguments, refusal = cases.case(case)
-                    started = time.monotonic()
                     reference, rejection = asyncio.run(pin(manifest, tool, arguments, refusal, single.timeout))
                     path = folder / cases.plugin / cases.task / case / "pinned.json"
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    seconds = None if tool is None else time.monotonic() - started
-                    write_output(str(path), Pinned(case=case, reference=reference, reference_error=rejection, reference_seconds=seconds))
+                    write_output(str(path), Pinned(case=case, reference=reference, reference_error=rejection))
                     print(f"pinned {case}")
 
 
@@ -205,7 +203,7 @@ class BatchRuns(Run):
         packages = {
             single.harnesses[harness].options[Option.PACKAGE]
             for harness in config.harnesses
-            if harness is not Harness.NANOAGENT and Option.PACKAGE in single.harnesses[harness].options
+            if Option.PACKAGE in single.harnesses[harness].options
         }
         for package in sorted(packages):
             cache = npm_package_cache(folder, package)

@@ -15,7 +15,7 @@ from step2_single_run import Cases, Refusal, pin  # noqa: E402
 
 from nanoagent.harness.base import RunnerRequest  # noqa: E402
 from nanoagent.harness.subprocess import SubprocessRunner  # noqa: E402
-from nanoagent.uploaded import case_sets  # noqa: E402
+from nanoagent.benchmark import cases as case_sets  # noqa: E402
 
 CONFIGS = Path(__file__).resolve().parents[1] / "examples" / "benchmark" / "configs"
 REFUSAL = Refusal({"source": "x = = 1"}, "not valid Python")

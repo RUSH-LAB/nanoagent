@@ -1,10 +1,10 @@
 """Step 4: the report, from the run folders step 3 wrote (each <plugin>/<task>/<case>/<harness>, step
-2's layout): by harness, how many cases it got right and RUSH's dashboard figures averaged over its
+2's layout): by harness, how many cases it got right and the benchmark's figures averaged over its
 runs; the same for every plugin task; and every run's own line. Runs of a plugin step 1 marked as having
 a bug are left out. It writes them to report.json, and to page/, a static web app (index.html, its data in data/)
 that browses every run: the tables, filterable and sortable, and for each plugin its case and each
-harness's answer, verdict, figures and trajectory; it also lists, for review, every plugin task each
-coding harness that ran got wrong, and the plugins step 1 marked as having a bug."""
+harness's answer, verdict, figures and trajectory; it also lists, for review, every plugin task every
+harness that ran got wrong, and the plugins step 1 marked as having a bug."""
 
 import os
 import shutil
@@ -18,8 +18,6 @@ from slimconfig import Config, Folder, Layout, Output, Run, load_layout, load_ou
 from step1_make_cases import PluginBugs
 from step2_single_run import SingleRunLayout, logged
 
-# The harness with the plugin's tools; every other harness is a coding harness.
-PLUGIN_HARNESS = "nanoagent"
 # The web app's page, copied into the run's page folder.
 APP = Path(__file__).with_name("step4_report.html")
 # A plugin file's strings are cut to this many characters, and the file must stay under MOST_BYTES.
@@ -129,13 +127,12 @@ def by_harness(runs: list[RunLine]) -> list[HarnessLine]:
     return lines
 
 
-def coding_failed(runs: list[RunLine]) -> dict[tuple[str, str], list[RunLine]]:
-    """Each plugin task that coding harnesses ran and every such run got wrong, with those runs."""
-    coding: dict[tuple[str, str], list[RunLine]] = {}
+def all_failed(runs: list[RunLine]) -> dict[tuple[str, str], list[RunLine]]:
+    """Each plugin task every run of which got wrong, with those runs."""
+    tasks: dict[tuple[str, str], list[RunLine]] = {}
     for run in runs:
-        if run.harness != PLUGIN_HARNESS:
-            coding.setdefault((run.plugin, run.task), []).append(run)
-    return {key: own for key, own in sorted(coding.items()) if not any(run.correct for run in own)}
+        tasks.setdefault((run.plugin, run.task), []).append(run)
+    return {key: own for key, own in sorted(tasks.items()) if not any(run.correct for run in own)}
 
 
 def clipped(value: Any) -> Any:
@@ -221,8 +218,8 @@ class GetReport(Run):
         for run in runs:
             if not run.correct:
                 print(f"{run.harness} · {run.task} · {run.case}: wrong · {run.verdict}")
-        for (plugin, task), own in coding_failed(runs).items():
-            print(f"every coding harness failed · {plugin} · {task}: " + "; ".join(f"{run.harness}: {run.verdict[:200]}" for run in own))
+        for (plugin, task), own in all_failed(runs).items():
+            print(f"every harness failed · {plugin} · {task}: " + "; ".join(f"{run.harness}: {run.verdict[:200]}" for run in own))
         print(f"{len(plugin_runs)} plugin files; the app: {index.resolve()}")
 
 

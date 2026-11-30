@@ -4,7 +4,7 @@ first agent task without a reference, else its first tool task. For every plugin
 yet, a model proposes one input to answer and the `context` a coding agent without the plugin's tools
 needs; code decides whether it is kept. Plugins with no such task are listed, not worked.
 
-The plugin is unpacked from its package in the local RUSH database and readied as the benchmark's
+The plugin is unpacked from its package in tasks/<plugin>/ and readied as the benchmark's
 step 2 does (its `unpack`, `prepared_plugin`). The model sees the task's manifest entry, schemas,
 instructions, README and the plugin's source. Its proposal is kept only when the input builds as the
 task's input type and, for a task a tool pins (`reference_tool`), that tool answers it, pinned exactly
@@ -31,6 +31,7 @@ import json
 import os
 import re
 import subprocess
+import tarfile
 import tempfile
 import threading
 from collections.abc import Iterator
@@ -39,32 +40,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
 from omegaconf import MISSING
 from openai import OpenAI
 from slimconfig import Config, Layout, Output, Run, build_output, load_output, output_schema, write_output
 
-from nanoagent.plugin.install import SYNC_TIMEOUT
-from step2_single_run import Cases, isolate, logged, pin, prepared_plugin, reference_tool, unpack
+from step2_single_run import SYNC_TIMEOUT, TASKS, Cases, isolate, logged, pin, prepared_plugin, reference_tool, unpack
 
 from nanoagent.plugin import load_manifest
 from nanoagent.plugin.python import PluginPython
 from nanoagent.plugin.verifier import verify_task
-
-# Every plugin's latest version, one tab-separated line: the plugin, its version, the task it is benchmarked by
-# (empty when it has none: the first agent task whose reference is set, else its first decide task,
-# else its first agent task without a reference, else its first tool task), and all its tasks as
-# task:runner, with :no-reference for an agent task whose reference is null.
-PLUGINS_QUERY = """select p.id, p.version,
-  coalesce((select t->>'id' from jsonb_array_elements(v.entry->'tasks') with ordinality as x(t, n)
-            where t->>'runner' in ('agent', 'decide', 'tool')
-            order by case when t->>'runner' = 'agent' and t->>'reference' is not null then 0
-                          when t->>'runner' = 'decide' then 1 when t->>'runner' = 'agent' then 2 else 3 end, n
-            limit 1), ''),
-  coalesce((select string_agg(concat(t->>'id', ':', t->>'runner',
-                    case when t->>'runner' = 'agent' and t->>'reference' is null then ':no-reference' end), ' ' order by n)
-            from jsonb_array_elements(v.entry->'tasks') with ordinality as x(t, n)), '')
-from market_plugin p join market_plugin_version v on v.plugin_id = p.id and v.version = p.version
-order by p.id"""
 
 # The plugin's files the model reads, by suffix, and what it never reads.
 SOURCE_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".json", ".toml", ".txt", ".csv"}
@@ -77,9 +62,6 @@ UNCHECKABLE = "unchecked: the reference's output is not a task output"
 
 @dataclass
 class MakeCasesConfig(Config):
-    # The local RUSH database (read only), and the psql that reads its marketplace.
-    database: str = MISSING
-    psql: str = MISSING
     # Where the benchmark's cases files live: a plugin with one there already is skipped.
     cases_dir: str = MISSING
     # The plugins marked as having a bug (PluginBugs): skipped, and every plugin that fails is added.
@@ -319,7 +301,7 @@ def check_existing(config: MakeCasesConfig, python: PluginPython, cases: Cases) 
     """Check every case to answer of one existing cases file as a new case is checked: the first verdict
     that is not None (UNCHECKABLE, or why its task needs the plugin's tools), else None."""
     with tempfile.TemporaryDirectory(prefix="benchmark-check-") as unpacked:
-        unpack(config.database, config.psql, cases.plugin, Path(unpacked))
+        unpack(cases.plugin, Path(unpacked))
         with prepared_plugin(Path(unpacked, cases.plugin), python, SYNC_TIMEOUT) as folder:
             manifest = load_manifest(folder)
             task = manifest.task(cases.task)
@@ -349,7 +331,7 @@ def make_case(
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
     with tempfile.TemporaryDirectory(prefix="benchmark-cases-") as unpacked:
         try:
-            unpack(config.database, config.psql, plugin, Path(unpacked))
+            unpack(plugin, Path(unpacked))
             with prepared_plugin(Path(unpacked, plugin), python, SYNC_TIMEOUT) as folder:
                 manifest = load_manifest(folder)
                 task = manifest.task(task_id)
@@ -425,6 +407,29 @@ def make_case(
     return record
 
 
+def plugin_row(folder: Path) -> tuple[str, str, str, str]:
+    """One plugin of tasks/: its name, its version, the task it is benchmarked by (empty when it has
+    none: its first agent task whose reference is set, else its first decide task, else its first
+    agent task without a reference, else its first tool task), and all its tasks as task:runner, with
+    :no-reference for an agent task whose reference is null; read from the manifest in its package."""
+    version = json.loads((folder / "package.json").read_text(encoding="utf-8"))["version"]
+    with tarfile.open(folder / "package.tar.gz", "r:gz") as archive:
+        manifest = yaml.safe_load(archive.extractfile(f"{folder.name}/nanoagent.yaml"))
+    keys = [key for key in manifest if key.split(" ")[0] == "tasks"]
+    tasks = list(((manifest[keys[0]] if keys else None) or {}).items())
+
+    def rank(n: int) -> tuple[int, int]:
+        runner, reference = tasks[n][1].get("runner"), tasks[n][1].get("reference")
+        return (0 if runner == "agent" and reference is not None else 1 if runner == "decide" else 2 if runner == "agent" else 3, n)
+
+    eligible = sorted((n for n, (_, task) in enumerate(tasks) if task.get("runner") in ("agent", "decide", "tool")), key=rank)
+    listed = " ".join(
+        f"{task_id}:{task.get('runner')}" + (":no-reference" if task.get("runner") == "agent" and task.get("reference") is None else "")
+        for task_id, task in tasks
+    )
+    return folder.name, version, tasks[eligible[0]][0] if eligible else "", listed
+
+
 def today() -> str:
     return subprocess.check_output(["date", "-u", "+%Y-%m-%d"], text=True).strip()
 
@@ -443,15 +448,7 @@ class CaseMaker(Run):
         config = self.config
         if "OPENROUTER_API_KEY" not in os.environ:
             raise RuntimeError("OPENROUTER_API_KEY is not set: the run script reads it from the repository's .env")
-        found = subprocess.run(
-            [config.psql, config.database, "--no-psqlrc", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1"],
-            input=PLUGINS_QUERY,
-            capture_output=True,
-            text=True,
-        )
-        if found.returncode != 0:
-            raise RuntimeError(f"psql could not read the marketplace's plugins from {config.database}: {found.stderr.strip()}")
-        rows = [line.split("\t") for line in found.stdout.splitlines() if line]
+        rows = [plugin_row(folder) for folder in sorted(TASKS.iterdir())]
         left_out = [f"{plugin} ({tasks or 'no tasks'})" for plugin, _, task, tasks in rows if not task]
         benchmarked = [(plugin, task) for plugin, _, task, _ in rows if task]
         versions = {plugin: version for plugin, version, _, _ in rows}

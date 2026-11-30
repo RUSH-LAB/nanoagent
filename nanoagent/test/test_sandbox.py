@@ -11,10 +11,9 @@ import pytest
 
 from nanoagent import helpers
 from nanoagent.plugin import egress as egress_module
-from nanoagent.plugin import load_manifest, sandbox, verify_input
+from nanoagent.plugin import sandbox
 from nanoagent.plugin.egress import egress, egress_port
 from nanoagent.plugin.python import plugin_python
-from test_plugin import write_plugin
 
 
 def _ask(path: Path, request: bytes) -> bytes:
@@ -137,11 +136,6 @@ def test_the_sandbox_reads_only_what_it_is_given(confined: None, tmp_path: Path)
         env,
     ):
         assert subprocess.run(argv, env=env, capture_output=True, check=False).returncode != 0
-
-
-def test_the_verifier_runs_in_the_sandbox(confined: None, tmp_path: Path) -> None:
-    root = write_plugin(tmp_path / "echo").parent
-    assert verify_input(load_manifest(root), "echo", {"value": "yes"}).score == 1
 
 
 windows_only = pytest.mark.skipif(sys.platform != "win32", reason="appcontainer runs on Windows")

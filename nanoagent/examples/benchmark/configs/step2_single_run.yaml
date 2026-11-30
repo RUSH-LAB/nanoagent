@@ -1,14 +1,10 @@
 _ > step2_single_run.SingleRunConfig:
 
-# The local RUSH database that helpinghands' `npm run local` makes and fills with production's.
-database: postgres://neondb_owner@127.0.0.1:55432/mochi
-# Homebrew's keg-only postgresql@18, which the run scripts put on PATH (/opt/homebrew or /usr/local).
-psql: psql
 # The plugin task's cases, and the one this run works: <plugin>-<n>, the cases to answer first.
 cases: examples/benchmark/configs/step1_city_weather_cases.json
 case: city-weather-01
-# nanoagent (the plugin's task, as RUSH Lab runs it), or claude, codex, hermes, pi or dsh (the prompt).
-harness: nanoagent
+# claude, codex, hermes, pi or dsh.
+harness: pi
 model: deepseek/deepseek-v4-flash-0731
 # Where every harness reaches its model: OpenRouter's API root (Claude Code gets the same server's
 # Anthropic-compatible API, the root without /v1), and the variable holding its key. Point base_url
@@ -50,20 +46,7 @@ timeout: 900.0
 npm_timeout: 120.0
 sync_timeout: 600.0
 
-nanoagent > step2_single_run.NanoAgentLoopConfig:
-  harness > nanoagent.harness.nanoagent.NanoAgentConfig:
-    max_steps: 10
-    cost_limit: null
-    token_limit: null
-    context_window: null
-    hooks: []
-    skills: null
-    context_files: []
-    events: null
-  max_attempts: 3
-  read_timeout: 120.0
-
-# Every harness but NanoAgent: its runner (run from nanoagent/) and its options. Each reaches its model
+# Every harness: its runner (run from nanoagent/) and its options. Each reaches its model
 # through `openrouter` above: Claude Code through its Anthropic-compatible API, Codex through its
 # Responses API (the only one Codex speaks), Hermes, PI and dsh (pi-ai's OpenRouter route) through its
 # chat completions.
