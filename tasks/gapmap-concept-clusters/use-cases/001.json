@@ -1,0 +1,4 @@
+{
+  "prompt": "Could you cluster the concepts in the edge-cases dataset for me? The threshold is 70, so we keep any edge with a score of 70 or above. The concepts are attention, bert, elmo, fasttext, glove, gpt 35, gpt 4, gpt 4o, llama 13b, llama 7b, ontology, roberta, seq2seq, tokenization, transformer, and word2vec. The similarity edges are: bert and roberta with a score of 60, bert and transformer with 84, elmo and fasttext with 69, fasttext and glove with 70, gpt 35 and gpt 4 with 88, gpt 35 and gpt 4o with 40, gpt 4 and gpt 4o with 86, gpt 4o and llama 7b with 0, llama 7b and llama 13b with 100, roberta and bert with 90, seq2seq and attention with 90, tokenization and itself with 100, transformer and seq2seq with 85, and word2vec and glove with 72. Please use the cluster-concepts skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
