@@ -56,6 +56,7 @@ import threading
 from decimal import Decimal, InvalidOperation
 from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -627,12 +628,12 @@ def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
         return None
 
 
-def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str) -> dict[str, Any]:
+def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str, ready: Path | None = None) -> dict[str, Any]:
     """Propose and check one task's case; write its cases file, with the case kept or the bug."""
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
     path = cases_file(plugin)
     try:
-        with plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
+        with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
             manifest = plugins.load_manifest(folder)
             task = manifest.task(task_id)
             tool = reference_tool(task)
@@ -1257,8 +1258,9 @@ def rules_check(
             for resource, content in resources.items():
                 (path.parents[1] / "skill" / name / resource).write_text(content, encoding="utf-8")
             try:
-                if not code.startswith("def check(workspace):"):
-                    raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
+                head = code.split("def check(workspace):", 1)[0]
+                if "def check(workspace):" not in code or not all(re.match(r"(import|from) \w", line) for line in head.splitlines() if line.strip()):
+                    raise ValueError("the reply must be one function, `def check(workspace):`, with everything it needs inside it (standard-library imports may come before it)")
                 linted(path)
                 found = verdicts(path, [answer for answer, _ in judged], with_files)
                 wrong = [(answer, accepted) for (answer, accepted), given in zip(judged, found) if given != accepted]
@@ -1384,7 +1386,7 @@ def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) 
 
 def move(
     config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple[dict[str, Any], dict[str, str]] | None] | None = None,
-    variants: list[list[tuple[dict[str, Any], dict[str, str]]]] | None = None,
+    variants: list[list[tuple[dict[str, Any], dict[str, str]]]] | None = None, ready: Path | None = None,
 ) -> None:
     """Make tasks/<plugin>/ from submissions/<plugin>/ and its kept cases: skill/, use-cases/ and verifiers/,
     each verifier proven; then cases/<plugin>.json is removed. Nothing is written unless all of it is made.
@@ -1398,7 +1400,7 @@ def move(
     cases = load_output(str(cases_file(plugin)), Cases)
     if cases.bug is not None:
         raise ValueError(f"{plugin} has no cases to make a task of: {cases.bug}")
-    with plugins.prepared_plugin(plugin, config.sync_timeout) as root:
+    with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
         tool = reference_tool(task)
@@ -1581,13 +1583,19 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
     """A plugin made again under these rules: a fresh case (make_case, ignoring its cases file: a bug or kept
     cases), then its task (move). When either cannot be made, the cases file gets the new reason."""
     _, version, task_id = plugin_row(plugins.SUBMISSIONS / plugin)
-    record = make_case(config, client, spend, plugin, version, task_id)
-    if "file" not in record:
-        raise ValueError(f"no fresh case: {record['reason']}")
+    # The plugin is readied once, for its case and its task.
     try:
-        move(config, client, plugin, [record.get("answer")], [record.get("variants", [])])
-    except Exception as failure:  # any failure of the task is the plugin's new bug
-        enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
+        with plugins.prepared_plugin(plugin, config.sync_timeout) as ready:
+            record = make_case(config, client, spend, plugin, version, task_id, ready)
+            if "file" not in record:
+                raise ValueError(f"no fresh case: {record['reason']}")
+            try:
+                move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
+            except Exception as failure:  # any failure of the task is the plugin's new bug
+                enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
+                raise
+    except subprocess.SubprocessError as failure:
+        enter_bug(plugin, task_id, version, f"the plugin could not be readied: {type(failure).__name__}: {str(failure)[-300:]}")
         raise
 
 
