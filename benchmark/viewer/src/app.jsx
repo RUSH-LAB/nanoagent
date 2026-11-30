@@ -149,9 +149,8 @@ function Run({id, section, onClose}) {
       </div>
       <div className="dbody">
         <Section name="task">
-          <Block title="system prompt" value={d.system} />
-          <Block title="user message" value={d.prompt} />
-          <Block title="SKILL.md" value={d.skill} />
+          {d.system != null && <Block title="system prompt" value={d.system} />}
+          <Block title="prompt, word for word" value={d.prompt} />
         </Section>
         <Section name="trace"><Trace messages={d.trace} /></Section>
         <Section name="output">

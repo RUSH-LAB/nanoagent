@@ -5,6 +5,9 @@ _ > run.RunConfig:
 task: null
 harness: null
 model: null
+# Finished runs each case needs, of this task's code (plugins.codehash), harness and model: a run makes
+# only the ones missing, each in its own outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/.
+repeats: 1
 # Seconds the harness, and the reference tool, may take before the run fails; and readying the plugin's
 # Python environment (uv sync), off the clock.
 timeout: 900.0

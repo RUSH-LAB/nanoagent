@@ -23,6 +23,7 @@ from __future__ import annotations
 import ast
 import dataclasses
 import enum
+import hashlib
 import importlib.util
 import ipaddress
 import json
@@ -50,7 +51,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.types import TextContent
 from omegaconf import MISSING
-from slimconfig import Config, Output, build_output, load_config, load_output, output_schema, write_output
+from slimconfig import Config, Output, build_output, load_config, load_output, output_schema
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
@@ -840,43 +841,31 @@ def judge(manifest: PluginManifest, task: TaskDefinition, arguments: dict[str, A
 
 
 # ---------------------------------------------------------------------------------------------------
-# The skill a coding agent is given for a case: plain instructions, with only the answer's shape formatted.
+# The skill a coding agent is given: plain instructions, with only the answer's shape formatted, by placeholders.
 
 SKILL = """\
 ---
 name: {name}
-description: {description}. Use it when asked to complete the {name} task.
+description: {description}. Use it when asked to {use}.
 ---
 
 # {title}
 
-## The job
-
-{description}.
-
-## Background and rules
-
-{context}
-
-## The input
-
-{arguments}
+{body}
 
 ## Your answer
 
-Work it out however you like. Keep any scratch files in the current directory or in the folder $TMPDIR names.
-
-When you are done, write `answer.json` in the current directory: one JSON object shaped like this example.
+Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
-{example}
+{shape}
 ```
 
 Its fields:
 
 {fields}
 
-If the task cannot be done for this input (for example, the day or window has not ended, the market was closed, or no data covers it), write `{{"refused": "<why>"}}` to `answer.json` instead.
+If the task cannot be done for the case you are given (for example, the day or window has not ended, the market was closed, or no data covers it), write `{{"refused": "<why>"}}` to `answer.json` instead.
 """
 
 
@@ -884,25 +873,28 @@ def _text(value: Any) -> str:
     return value if isinstance(value, str) else json.dumps(value)
 
 
-def _example(schema: dict[str, Any]) -> Any:
-    """A value of the JSON Schema's shape: each string its description's first "such as '...'", else "..."."""
+def _plain(description: str) -> str:
+    """A field's description without its examples (", such as ..." and what follows a colon)."""
+    return re.split(r",? such as |: ", description, maxsplit=1)[0].strip().rstrip(".,")
+
+
+def _shape(schema: dict[str, Any]) -> Any:
+    """The JSON Schema's shape, every value a placeholder: "<what it is>", never an example value."""
     if "anyOf" in schema:
-        return _example(next(option for option in schema["anyOf"] if option.get("type") != "null"))
-    if "enum" in schema:
-        return schema["enum"][0]
+        return _shape(next(option for option in schema["anyOf"] if option.get("type") != "null") | {"description": schema.get("description", "")})
     kind = schema.get("type")
     if kind == "object":
-        return {name: _example(entry) for name, entry in schema.get("properties", {}).items()}
+        return {name: _shape(entry) for name, entry in schema.get("properties", {}).items()}
     if kind == "array":
-        return [_example(schema["items"])]
-    if kind == "string":
-        found = re.search(r"such as '([^']*)'", schema.get("description", ""))
-        return found.group(1) if found else "..."
-    return {"integer": 0, "number": 0, "boolean": False}[kind]
+        return [_shape(schema["items"] | {"description": schema["items"].get("description", "")})]
+    if "enum" in schema:
+        return "<one of " + ", ".join(_text(value) for value in schema["enum"]) + ">"
+    what = _plain(schema.get("description", ""))
+    return f"<{what[:1].lower() + what[1:] if what else kind}>"
 
 
 def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
-    """The object schema's fields as a nested list: name, kind and description."""
+    """The object schema's fields as a nested list: name, kind and description, without examples."""
     lines = []
     for name, entry in schema["properties"].items():
         if "anyOf" in entry:
@@ -911,7 +903,7 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
         if "enum" in entry:
             kind = "one of " + ", ".join(f"`{_text(value)}`" for value in entry["enum"])
         optional = "" if name in schema.get("required", []) else ", optional"
-        description = entry.get("description", "")
+        description = _plain(entry.get("description", ""))
         lines.append(f"{'  ' * depth}- `{name}` ({kind}{optional})" + (f": {description}" if description else ""))
         item = entry["items"] if entry.get("type") == "array" else entry
         if item.get("type") == "object":
@@ -919,31 +911,47 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
     return lines
 
 
-def render_skill(task: TaskDefinition, cases: Cases, case_id: str) -> str:
-    """The case's SKILL.md, named after its task: the job, its background, its input in plain text, and
-    the one formatted part, answer.json's shape."""
-    arguments, _ = cases.case(case_id)
+def skill_text(task: TaskDefinition, body: str) -> str:
+    """The task's SKILL.md: ``body`` (what to do, in plain English), then the answer's shape and how to decline."""
+    description = task.description.rstrip(".")
     schema = output_schema(task.output_type)
-    # The example echoes the input where the answer repeats one of its fields.
-    example = {name: arguments.get(name, value) for name, value in _example(schema).items()}
     return SKILL.format(
         name=task.id,
+        description=description,
+        use=description[:1].lower() + description[1:],
         title=task.id.replace("-", " ").capitalize(),
-        description=task.description.rstrip("."),
-        context=cases.context.strip(),
-        arguments="\n".join(f"- {name}: {_text(value)}" for name, value in arguments.items()) or "None: the task takes no input.",
-        example=json.dumps(example, indent=2),
+        body=body.strip(),
+        shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
     )
+
+
+def render_skill(task: TaskDefinition, cases: Cases, case_id: str) -> str:
+    """An old-layout case's SKILL.md: the job, its background and its input, then the answer's shape."""
+    arguments, _ = cases.case(case_id)
+    given = "\n".join(f"- {name}: {_text(value)}" for name, value in arguments.items()) or "None: the task takes no input."
+    body = f"## The job\n\n{task.description.rstrip('.')}.\n\n## Background and rules\n\n{cases.context.strip()}\n\n## The input\n\n{given}"
+    return skill_text(task, body)
 
 
 # ---------------------------------------------------------------------------------------------------
 # The two task layouts, read here and nowhere else while the skill layout is piloted on bill-split.
 #
 #   old:   tasks/<plugin>/ is the plugin's source, its cases in tasks/<plugin>/cases.json.
-#   skill: tasks/<plugin>/plugin/ is the source (moved unchanged), use-cases/<case>.json holds each case
-#          (a Cases with one case), skill/<task>/SKILL.md the first case's skill (render_skill), and
-#          verify.py checks a workspace. A task is in the skill layout when tasks/<plugin>/plugin/ exists.
+#   skill: tasks/<plugin>/plugin/ is the source (moved unchanged); skill/<task>/SKILL.md the general how-to;
+#          use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
+#          "verifiers/verifier_NNN.py"}; and that verifier, holding EXPECTED and check(workspace).
+#   A task is in the skill layout when tasks/<plugin>/plugin/ exists.
+
+
+def codehash(plugin: str) -> str:
+    """The first 8 hex digits of a SHA-256 over every file of tasks/<plugin>/ (bytecode caches aside), each
+    as its relative path and its bytes, in sorted order: which code and case a run was made with."""
+    folder = TASKS / plugin
+    digest = hashlib.sha256()
+    for path in sorted((path for path in folder.rglob("*") if path.is_file() and "__pycache__" not in path.parts), key=lambda path: path.relative_to(folder).as_posix()):
+        digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()[:8]
 
 
 def moved(plugin: str) -> bool:
@@ -957,49 +965,69 @@ def plugin_root(plugin: str) -> Path:
     return TASKS / plugin / "plugin" if moved(plugin) else TASKS / plugin
 
 
-def cases_path(plugin: str) -> Path:
-    """Where the plugin's cases are: its use-cases/ folder, or its cases.json."""
-    return TASKS / plugin / ("use-cases" if moved(plugin) else "cases.json")
-
-
 def load_cases(plugin: str) -> Cases | None:
-    """The plugin's cases (a bug entered for it, or its cases, every one), or None when it has none made."""
-    path = cases_path(plugin)
-    if not path.exists():
-        return None
-    if not moved(plugin):
-        return load_output(str(path), Cases)
-    files = sorted(path.glob("*.json"))
-    parts = [load_output(str(file), Cases) for file in files]
-    if not parts or any(len(part.answer) + len(part.refuse) != 1 or part.bug is not None for part in parts):
-        raise ValueError(f"{path} must hold one file per case, each with one case and no bug")
-    first = parts[0]
-    if any((part.plugin, part.task, part.version, part.context) != (first.plugin, first.task, first.version, first.context) for part in parts):
-        raise ValueError(f"{path}: every case must have the same plugin, task, version and context")
-    merged = Cases(plugin=first.plugin, task=first.task, version=first.version, bug=None, context=first.context,
-                   answer=[arguments for part in parts for arguments in part.answer], refuse=[refusal for part in parts for refusal in part.refuse])
-    named = [file.stem for part, file in zip(parts, files) if part.answer] + [file.stem for part, file in zip(parts, files) if part.refuse]
-    if named != merged.ids():
-        raise ValueError(f"{path}: the files must be named by case id, {merged.ids()}, not {named}")
-    return merged
+    """An old-layout plugin's cases.json (a bug entered for it, or its cases), or None when it has none."""
+    path = TASKS / plugin / "cases.json"
+    return load_output(str(path), Cases) if not moved(plugin) and path.is_file() else None
 
 
-def write_cases(plugin: str, cases: Cases) -> None:
-    """Write the plugin's cases where load_cases reads them; in the skill layout, also its skill."""
-    if not moved(plugin):
-        write_output(str(cases_path(plugin)), cases)
-        return
-    if cases.bug is not None:
-        raise ValueError(f"{plugin} is in the skill layout, which holds no bug: {cases.bug}")
-    folder = cases_path(plugin)
-    folder.mkdir(exist_ok=True)
-    for case_id in cases.ids():
-        arguments, refusal = cases.case(case_id)
-        one = Cases(plugin=cases.plugin, task=cases.task, version=cases.version, bug=None, context=cases.context,
-                    answer=[] if refusal else [arguments], refuse=[refusal] if refusal else [])
-        write_output(str(folder / f"{case_id}.json"), one)
-    task = load_manifest(plugin_root(plugin)).task(cases.task)
-    skill = TASKS / plugin / "skill" / task.id / "SKILL.md"
-    skill.parent.mkdir(parents=True, exist_ok=True)
-    skill.write_text(render_skill(task, cases, cases.ids()[0]), encoding="utf-8")
+@dataclass(frozen=True)
+class UseCase:
+    """One case of a task in the skill layout: tasks/<plugin>/use-cases/<id>.json."""
 
+    plugin: str
+    id: str
+    prompt: str
+    verifier: Path  # relative to the task's folder
+
+    @property
+    def skill(self) -> Path:
+        [path] = (TASKS / self.plugin / "skill").glob("*/SKILL.md")
+        return path
+
+
+def use_cases(plugin: str) -> list[UseCase]:
+    """A skill-layout task's cases, each with exactly the keys prompt and verifier."""
+    cases = []
+    for path in sorted((TASKS / plugin / "use-cases").glob("*.json")):
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(value, dict) or set(value) != {"prompt", "verifier"} or not all(isinstance(text, str) for text in value.values()):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"])))
+    return cases
+
+
+def load_verifier(path: Path) -> Any:
+    """A case's verifier file, imported, once it is shown to define a module-level EXPECTED and
+    ``def check(workspace)``; otherwise a clear failure. Its check is called through :func:`run_check`."""
+    tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
+    assigned = {target.id for node in tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) for target in (node.targets if isinstance(node, ast.Assign) else [node.target]) if isinstance(target, ast.Name)}
+    if "EXPECTED" not in assigned:
+        raise ValueError(f"{path} defines no module-level EXPECTED: a verifier holds the case's expected answer")
+    checks = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "check"]
+    if len(checks) != 1:
+        raise ValueError(f"{path} defines no module-level `def check(workspace):`")
+    args = checks[0].args
+    if [arg.arg for arg in args.posonlyargs + args.args] != ["workspace"] or args.vararg or args.kwarg or args.kwonlyargs:
+        raise ValueError(f"{path}: check must take exactly one argument, workspace: `def check(workspace):`")
+    spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def run_check(verifier: Any, workspace: Path) -> tuple[bool, str]:
+    """A loaded verifier's check(workspace), which must return exactly {"correct": bool, "reason": str}."""
+    verdict = verifier.check(workspace)
+    if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
+        raise TypeError(f'{verifier.__file__}: check(workspace) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
+    return verdict["correct"], verdict["reason"]
+
+
+def check_answer(plugin: str, task: str, arguments: dict[str, Any], expected: dict[str, Any] | None, workspace: Path) -> dict[str, Any]:
+    """A verifier file's check: workspace/answer.json judged by the plugin's own verifier against
+    ``expected`` (None for a case to decline), as the student's verifier is told the case's ``arguments``."""
+    isolate()
+    manifest = load_manifest(plugin_root(plugin))
+    correct, reason = judge(manifest, manifest.task(task), arguments, expected is None, expected, Path(workspace).resolve(strict=True))
+    return {"correct": correct, "reason": reason}

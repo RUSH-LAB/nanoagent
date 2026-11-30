@@ -29,6 +29,8 @@ class SweepConfig(Config):
     harnesses: list[Harness] = MISSING
     models: list[Model] = MISSING
     max_parallel: int = MISSING
+    # Finished runs each case needs per harness and model, passed to run.py, which skips those it has.
+    repeats: int = MISSING
 
 
 def main(config: SweepConfig) -> int:
@@ -52,7 +54,7 @@ def main(config: SweepConfig) -> int:
         log = OUTPUTS / "logs" / task / model.replace("/", "_") / harness / "run.log"
         log.parent.mkdir(parents=True, exist_ok=True)
         with open(log, "w", encoding="utf-8") as out:
-            process = subprocess.Popen([str(plugins.ROOT / "run.sh"), "run", f"task={task}", f"harness={harness}", f"model={model}"], stdout=out, stderr=subprocess.STDOUT)
+            process = subprocess.Popen([str(plugins.ROOT / "run.sh"), "run", f"task={task}", f"harness={harness}", f"model={model}", f"repeats={config.repeats}"], stdout=out, stderr=subprocess.STDOUT)
         running[process.pid] = (task, harness, model)
         print(f"{task} · {harness} · {model}: pid {process.pid}, logging to {log}", flush=True)
     while running:

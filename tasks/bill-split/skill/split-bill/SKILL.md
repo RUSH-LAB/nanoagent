@@ -1,36 +1,62 @@
 ---
 name: split-bill
-description: Split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest. Use it when asked to complete the split-bill task.
+description: Split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest. Use it when asked to split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest.
 ---
 
 # Split bill
 
-## The job
+You are splitting a group dinner bill to the cent. The message contains the full case data: the people at the table, the receipt lines, tax rates, tip percent, any coupon, and who is treated. Do not assume you have any special receipt-reading tools or separate receipt files; compute from the supplied data yourself. You may use a shell, Python, or other available tools.
 
-Split a group dinner's bill to the cent, with shared dishes, a coupon, food and alcohol tax, a tip and a treated guest.
+Work in exact arithmetic. Do not round anything until the final total round.
 
-## Background and rules
+## Rules
 
-Split the dinner bill for the bundled receipt dinner-4.json. Its data is: people Kai, Lena, Mo, Noor; lines: Curry 16.00 x 1, food, shared by Kai; Birthday cake 8.00 x 1, food, shared by Kai, Lena and Mo; Beer 6.00 x 2, alcohol, shared by Mo; Noodles 14.00 x 1, food, shared by Lena. Food tax is 7.5 percent, alcohol tax is 10 percent, tip is 15 percent. There is one coupon: an amount coupon of 6.00 dollars off Curry and Noodles together, capped at what they cost together and spread over those items in proportion to their cost. Lena is treated. Work in exact arithmetic and round only at the end. A line's cost is price times qty, split equally only among its shared_by. Tax is per line on its cost after the coupon. Tip is per line on its cost before the coupon and before tax, at 15 percent. Each person owes their share of every line they share: after-coupon cost plus tax plus tip, divided among the line's shared_by. Lena is treated: she owes 0.00, and the exact amount she would have owed is split equally among everyone else at the table, including Noor, who ate nothing. The total is the exact sum of everyone's amounts, rounded half up to the cent once. To get shares, cut each person's exact amount down to the cent; distribute the cents still missing from the total one each to the people with the largest cut-off remainders, ties going to the name first in A to Z order. Submit a share for all four people with names exactly as written; order does not matter, and amounts are dollars with two decimals such as 25.23 or 0.00.
+1. A line costs `price × qty`. That line is shared equally only among the people listed in its `shared_by`.
 
-## The input
+2. At most one coupon applies.
+   - A percent coupon takes its stated percentage off each item/line it names.
+   - An amount coupon takes its stated dollar amount off the items/lines it names together, but never more than those items/lines cost together. Spread that discount over those items/lines in proportion to their cost before the coupon.
 
-- receipt: dinner-4.json
+3. Each line is taxed at its kind’s tax rate on its cost after the coupon.
+
+4. The tip for each line is the tip percentage of that line’s cost before the coupon and before tax.
+
+5. For each line, the amount to be paid is:
+   `after-coupon cost + tax + tip`
+   and each person in that line’s `shared_by` owes an equal share of it.
+
+6. Add each person’s shares from every line to get their exact amount.
+
+7. If a person is treated:
+   - they owe zero,
+   - their exact amount from step 6 is split equally among everyone else at the table,
+   - include people who ate nothing in that equal split.
+
+## Final rounding and shares
+
+- The total is the exact sum of every person’s final exact amount, rounded half up to the cent once.
+- To make shares that add up to that total:
+  - cut each person’s exact final amount down to the cent,
+  - distribute the still-missing cents one at a time to the people with the largest cut-off remainders,
+  - if two or more people tie on a cut-off remainder, give the extra cent to the name that comes first in A to Z order.
+- Use names exactly as written on the receipt.
+- Include every person at the table, including treated people and people who ate nothing, even if they owe zero.
+- Amounts are in dollars with exactly two decimal places.
+- The final shares must add up exactly to the total.
+- Order of the shares does not matter.
 
 ## Your answer
 
-Work it out however you like. Keep any scratch files in the current directory or in the folder $TMPDIR names.
-
-When you are done, write `answer.json` in the current directory: one JSON object shaped like this example.
+Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "receipt": "dinner-4.json",
-  "total": "23.41",
+  "receipt": "<a bundled receipt file's name>",
+  "total": "<the bill's total, in dollars with two decimals>",
   "shares": [
     {
-      "person": "...",
-      "owes": "23.41"
+      "person": "<a person's name, exactly as the receipt writes it>",
+      "owes": "<dollars with exactly two decimals>"
     }
   ]
 }
@@ -38,10 +64,10 @@ When you are done, write `answer.json` in the current directory: one JSON object
 
 Its fields:
 
-- `receipt` (text): A bundled receipt file's name, such as 'dinner-1.json'
-- `total` (text): The bill's total, in dollars with two decimals, such as '23.41'
+- `receipt` (text): A bundled receipt file's name
+- `total` (text): The bill's total, in dollars with two decimals
 - `shares` (list): What each person owes, one entry per person at the table
   - `person` (text): A person's name, exactly as the receipt writes it
-  - `owes` (text): Dollars with exactly two decimals: digits, a point and two digits, such as '23.41' or '0.00'
+  - `owes` (text): Dollars with exactly two decimals
 
-If the task cannot be done for this input (for example, the day or window has not ended, the market was closed, or no data covers it), write `{"refused": "<why>"}` to `answer.json` instead.
+If the task cannot be done for the case you are given (for example, the day or window has not ended, the market was closed, or no data covers it), write `{"refused": "<why>"}` to `answer.json` instead.

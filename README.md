@@ -36,7 +36,7 @@ Put `OPENROUTER_API_KEY=...` in `.env`.
 
 ## The task as a skill
 
-Every harness gets the system prompt `You are a helpful assistant.` and one user message, `Use the <task> skill to complete the task.` The case is a skill (`plugins.render_skill`): a `SKILL.md` in plain English (the job, its background and rules, its input), whose only formatted part is the answer, `answer.json` in the current directory. The run installs it in the harness's private home, where the harness reads skills (`skills` in `config.yaml`'s `harness_options`, following [SkillsBench](https://github.com/benchflow-ai/skillsbench)), and records the system prompt, user message and `SKILL.md` in `result.json`.
+Every harness gets the system prompt `You are a helpful assistant.` and the case's prompt. The task is a skill: a `SKILL.md` in plain English, whose only formatted part is the answer, `answer.json` in the current directory. The run installs it in the harness's private home, where the harness reads skills (`skills` in `config.yaml`'s `harness_options`, following [SkillsBench](https://github.com/benchflow-ai/skillsbench)), and records the system prompt, user message and `SKILL.md` in `result.json`.
 
 | Harness | Skill folder | Our system prompt |
 |---|---|---|
@@ -46,6 +46,15 @@ Every harness gets the system prompt `You are a helpful assistant.` and one user
 | pi | `~/.pi/agent/skills/` | is the whole prompt, with the skills PI lists (pi-runner) |
 | dsh | `~/.agents/skills/` | replaces dsh's identity and persona (`personaPrefix`, no harness identity); its guidance stays |
 
-The skill layout, piloted on `tasks/bill-split/`: `plugin/` (the student's repo, moved unchanged), `use-cases/<case>.json` (one case each), `skill/<task>/SKILL.md` (made by `make_cases.py` from the first case) and `verify.py` (`.venv/bin/python tasks/bill-split/verify.py <workspace>`: right or wrong, by the same check a run uses). `plugins.py` reads both layouts in one marked place.
+The skill layout, piloted on `tasks/bill-split/`:
 
-Runs go to `outputs/<task>/<case>/<model>/<harness>/` (`result.json`, `transcript.json`, `workspace/`), a sweep's logs to `outputs/logs/<task>/<model>/<harness>/run.log`, and the summary to `outputs/summary.json`. Running again skips every case that has a `result.json`.
+| Path | What |
+|---|---|
+| `plugin/` | The student's repo, moved unchanged. |
+| `skill/<task>/SKILL.md` | The general how-to: the job and every rule, the answer's shape by placeholders, how to decline. No case data. |
+| `use-cases/NNN.json` | `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`: the prompt is the whole message the agent gets, with the case's data. |
+| `verifiers/verifier_NNN.py` | `EXPECTED` (the reference tool's answer, computed once) and `check(workspace)`, which returns `{"correct": bool, "reason": str}` from the student's verifier. `.venv/bin/python tasks/bill-split/verifiers/verifier_001.py <workspace>` prints it and exits 0 or 1. |
+
+`./run.sh make_cases 'move=[<plugin>]'` moves a task with kept cases there: its source into `plugin/`, the reference answers pinned once, the prompts from each case's data, and the skill's prose written by the model and kept only when code finds no case value, no plugin tool and every answer field in it. Every verifier file must define `EXPECTED` and `def check(workspace)` (`plugins.load_verifier`), checked by `make_cases.py` and by every run. Old-layout tasks keep `cases.json` and get a skill rendered per case; `plugins.py` reads both layouts in one marked place.
+
+Each run gets its own folder, `outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/` (`result.json`, `transcript.json`, `workspace/`), where codehash is `plugins.codehash`, the first 8 hex digits of a SHA-256 over every file of `tasks/<plugin>/`; a sweep's logs go to `outputs/logs/<task>/<model>/<harness>/run.log`, and the summary to `outputs/summary.json`. A run makes only the runs missing for `repeats=N` (default 1) of the same code, case, harness and model.
