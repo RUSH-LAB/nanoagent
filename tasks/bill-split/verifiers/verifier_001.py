@@ -1,45 +1,66 @@
-"""Use case 001 of bill-split: is a workspace's answer.json right? Made by benchmark/make_cases.py.
+"""Use case 001 of bill-split: is the answer.json in a workspace right? Standard-library Python, made by
+benchmark/make_cases.py from the plugin's reference answer.
 
-    .venv/bin/python tasks/bill-split/verifiers/verifier_001.py <workspace>
+    python3 tasks/bill-split/verifiers/verifier_001.py <workspace>
 
-EXPECTED is the right answer, computed once by the plugin's reference tool (load_receipt) when the case was made
-(None for a case the agent must decline). check(workspace) has the student's verifier (plugin/verifier/)
-judge answer.json against it, and returns {"correct": bool, "reason": str}.
+The rules, as the skill asks for the answer: answer.json is one JSON object with exactly EXPECTED's
+fields, each equal to EXPECTED's (text compared exactly as written, the money format included), except
+that a list named in UNORDERED may come in any order: its entries are matched by the field named there.
+EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
 """
 
+import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "benchmark"))
-import plugins  # noqa: E402
-
-TASK = 'split-bill'
-# The case as the student's verifier is told it.
-ARGUMENTS = {'receipt': 'dinner-4.json'}
-EXPECTED = {'receipt': 'dinner-4.json',
- 'people': ['Kai', 'Lena', 'Mo', 'Noor'],
- 'lines': [{'item': 'Curry', 'price': '16.00', 'qty': '1', 'kind': 'food', 'shared_by': ['Kai']},
-           {'item': 'Birthday cake',
-            'price': '8.00',
-            'qty': '1',
-            'kind': 'food',
-            'shared_by': ['Kai', 'Lena', 'Mo']},
-           {'item': 'Beer', 'price': '6.00', 'qty': '2', 'kind': 'alcohol', 'shared_by': ['Mo']},
-           {'item': 'Noodles', 'price': '14.00', 'qty': '1', 'kind': 'food', 'shared_by': ['Lena']}],
- 'food_tax': '7.5',
- 'alcohol_tax': '10',
- 'tip': '15',
- 'coupons': [{'kind': 'amount', 'value': '6.00', 'items': ['Curry', 'Noodles']}],
- 'treat': ['Lena'],
- 'total': '55.10',
+EXPECTED = {'total': '55.10',
  'shares': [{'person': 'Kai', 'owes': '25.23'},
             {'person': 'Lena', 'owes': '0.00'},
             {'person': 'Mo', 'owes': '24.07'},
             {'person': 'Noor', 'owes': '5.80'}]}
+UNORDERED = {'shares': 'person'}
 
 
 def check(workspace):
-    return plugins.check_answer('bill-split', TASK, ARGUMENTS, EXPECTED, Path(workspace))
+    try:
+        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {"correct": False, "reason": "there is no answer.json"}
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
+    if EXPECTED is None:
+        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
+        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
+    if not isinstance(answer, dict):
+        return {"correct": False, "reason": "answer.json is not one JSON object"}
+    if set(answer) != set(EXPECTED):
+        return {"correct": False, "reason": f"answer.json has the fields {sorted(answer)}, not {sorted(EXPECTED)}"}
+    for name, want in EXPECTED.items():
+        reason = mismatch(name, answer[name], want)
+        if reason:
+            return {"correct": False, "reason": reason}
+    return {"correct": True, "reason": "every field matches"}
+
+
+def mismatch(name, got, want):
+    """Why a field's value is not the expected one, or None."""
+    if name not in UNORDERED:
+        return None if got == want else f"{name} is {json.dumps(got)}, not {json.dumps(want)}"
+    key = UNORDERED[name]
+    if not isinstance(got, list) or not all(isinstance(entry, dict) and key in entry for entry in got):
+        return f"{name} is not a list of objects that each have {key}"
+    given = {}
+    for entry in got:
+        if entry[key] in given:
+            return f"{name} has two entries for {json.dumps(entry[key])}"
+        given[entry[key]] = entry
+    for entry in want:
+        if entry[key] not in given:
+            return f"{name} has no entry for {json.dumps(entry[key])}"
+        if given[entry[key]] != entry:
+            return f"{name}'s entry for {json.dumps(entry[key])} is {json.dumps(given[entry[key]])}, not {json.dumps(entry)}"
+    extra = sorted(set(given) - {entry[key] for entry in want})
+    return f"{name} has entries for {extra}, which are not expected" if extra else None
 
 
 if __name__ == "__main__":

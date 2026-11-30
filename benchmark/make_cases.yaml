@@ -21,8 +21,6 @@ file_chars: 20000
 source_chars: 120000
 # Tasks with kept cases to move to the skill layout: plugin/, skill/, use-cases/, verifiers/ (see plugins.py).
 move: []
-# Moved tasks whose use cases' prompts to write again (the verifiers and skill stay).
-reprompt: []
 # The model's request for a case's prompt: what a user would type, which code checks gives every value of
 # the case's data and no answer value.
 case_prompt: |-
@@ -42,7 +40,7 @@ case_prompt: |-
 skill_prompt: |-
   Write the body of a SKILL.md: the general instructions a coding agent follows to do this task for any case it is given, in plain English Markdown (short headings and lists are fine).
 
-  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or how to decline: that is added after your text, along with the answer's fields listed below. Reply with the body only: no frontmatter, no title.
+  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or how to decline: that is added after your text, along with the answer's fields listed below. The case's data reaches the agent in plain English sentences, so never name data fields (such as shared_by or food_tax); say "the people who shared the item". Use ## headings and below, never #. Reply with the body only: no frontmatter, no title.
 
   The task: {description}
 

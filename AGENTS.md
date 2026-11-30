@@ -4,9 +4,11 @@
 
 **Review every change.** Before finishing a task, review every file you touched and reduce the work to the smallest complete change. Remove unused code, speculative abstractions, and debugging leftovers.
 
-**No LLM as judge.** A plugin's verifier is deterministic code and decides every case. Never use a model to verify a result.
+**No LLM as judge.** A verifier is deterministic code and decides every case. Never use a model to verify a result.
 
-**Keep the layout.** The benchmark's Python is the few files in `benchmark/` (see README.md), with `benchmark/pi-runner/`; each task is its student's repo in `tasks/<plugin>/`, its cases in `tasks/<plugin>/cases.json` (`tasks/bill-split/` pilots the skill layout in README.md: `plugin/`, `skill/`, `use-cases/`, `verifiers/`, each verifier file defining `EXPECTED` and `def check(workspace)`). A harness gets only a skill, the system prompt `You are a helpful assistant.` and the case's prompt; nothing it is given or that is committed names an absolute machine path. No packages, `src/`, tests or example steps, and no Python at the root.
+**Every task follows the rule in README.md.**
+
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root.
 
 ## Paper
 
@@ -18,4 +20,4 @@ All config comes from YAML files (`benchmark/*.yaml`), read with slimconfig, wit
 
 ## Run
 
-Always run commands from the project root. One environment for the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up. Each plugin keeps its own environment, readied by each run in a copy of its folder. Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.
+Always run commands from the project root. One environment for the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up. Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.

@@ -142,10 +142,12 @@ class Result(Output):
     # local time it started, YYYYMMDDTHHMMSS.
     codehash: str
     started_at: str
+    # The task (a skill-layout task's skill), the plugin's version and the case's input: a skill-layout
+    # task is self-contained, so it has no plugin version or input of the plugin's (null).
     task: str
-    plugin_version: str
+    plugin_version: str | None
     case: str
-    arguments: dict[str, Any]
+    arguments: dict[str, Any] | None
     # answer or refuse: the right outcome of the case; whether the harness's was right, and the verifier's word.
     expected_outcome: str
     correct: bool
@@ -383,16 +385,16 @@ def run_case(config: RunConfig, codehash: str, manifest: plugins.PluginManifest,
     )
 
 
-def run_use_case(config: RunConfig, codehash: str, version: str, case: plugins.UseCase) -> Result:
+def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Result:
     """A skill-layout case, worked once: the skill installed, the case's prompt sent verbatim, and the
-    case's verifier file judging the workspace against its stored EXPECTED."""
+    case's standalone verifier file judging the workspace against its EXPECTED. Nothing of plugin/ is read."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill)))
     judged = (False, done["error"]) if done["error"] is not None else plugins.run_check(verifier, workspace)
     return record(
-        config, home, done, judged, plugin=case.plugin, codehash=codehash, started_at=started, task=verifier.TASK, plugin_version=version, case=case.id, arguments=verifier.ARGUMENTS,
+        config, home, done, judged, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
         expected_outcome="refuse" if verifier.EXPECTED is None else "answer", expected=verifier.EXPECTED, reference_error=None, prompt=case.prompt,
         skill_name=case.skill.parent.name, skill=skill, use_case=f"use-cases/{case.id}.json", verifier=str(case.verifier),
     )
@@ -444,10 +446,9 @@ def main(config: RunConfig) -> int:
         )
 
     if moved:
-        # The agent never runs the plugin, and its verifier reads the checkout's: nothing to ready.
-        version = plugins.load_manifest(plugins.plugin_root(config.task)).version
+        # A self-contained task: nothing of the plugin is readied or read.
         for case_id in todo:
-            report(run_use_case(config, codehash, version, use_cases[case_id]))
+            report(run_use_case(config, codehash, use_cases[case_id]))
     else:
         with plugins.prepared_plugin(config.task, config.sync_timeout) as root:
             manifest = plugins.load_manifest(root)
