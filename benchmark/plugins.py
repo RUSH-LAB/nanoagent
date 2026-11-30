@@ -909,12 +909,14 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
 
 
 def check_description(task: TaskDefinition, description: str) -> str:
-    """The skill's description, which must be one line of what it does and when to use it, at most 200
-    characters, with no run of four words said twice."""
+    """The skill's description, which must be one line of plain words saying what it does and when to use it,
+    from 30 to 200 characters, with no run of four words said twice and no markdown heading."""
     words = re.findall(r"[\w']+", description.lower())
     runs = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
     problems = [f"it is {len(description)} characters, over 200"] if len(description) > 200 else []
     problems += ["it is not one line"] if "\n" in description or not description.strip() else []
+    problems += [f"it is {len(description)} characters, under 30: say what the skill does and when to use it"] if len(description.strip()) < 30 else []
+    problems += ["it is a markdown heading, not a sentence"] if description.lstrip().startswith("#") else []
     problems += ["it repeats a run of four words"] if len(runs) != len(set(runs)) else []
     if problems:
         raise ValueError(f"{task.id}: the skill's description {description!r} is rejected: {'; '.join(problems)}")
