@@ -5,8 +5,8 @@ RUSH Lab. Without RUSH Lab's prior written permission, no one may copy,
 modify, distribute, sublicense, or reverse engineer, decompile, or
 disassemble the Software, in whole or in part.
 
-Plugins are excepted: helpinghands/plugins/ and every NanoAgent plugin carry
-their own MIT LICENSE, which governs them.
+Plugins are excepted: every plugin package in tasks/ carries
+its own MIT LICENSE, which governs it.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL RUSH LAB BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

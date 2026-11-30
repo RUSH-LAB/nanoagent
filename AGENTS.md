@@ -15,7 +15,7 @@ This repo only benchmarks the plugin tasks in `tasks/` with the coding CLI agent
 
 ## The benchmark example
 
-`nanoagent/examples/benchmark/` is split into numbered steps. Every file for step N starts with `stepN`:
+`benchmark/examples/benchmark/` is split into numbered steps. Every file for step N starts with `stepN`:
 
 | What | Location |
 |---|---|
@@ -24,8 +24,8 @@ This repo only benchmarks the plugin tasks in `tasks/` with the coding CLI agent
 | Run script | `runs/stepN_<name>.sh` |
 | Outputs (git-ignored) | `outputs/stepN_<name>/` |
 
-Every run script moves to `nanoagent/` and runs the step with `.venv/bin/python`, its config (`config=`) and its output folder (`home=`). Overrides go after `--`. A step's run folder is typed: its `Run` declares `layout: <class>` (a slimconfig `Layout`), and slimconfig fails the run on anything in the folder the layout does not declare.
+Every run script moves to `benchmark/` and runs the step with `.venv/bin/python`, its config (`config=`) and its output folder (`home=`). Overrides go after `--`. A step's run folder is typed: its `Run` declares `layout: <class>` (a slimconfig `Layout`), and slimconfig fails the run on anything in the folder the layout does not declare.
 
 ## Run
 
-Always run commands from the project root. Third-party packages come from `uv`. Declare them under `dependencies` in `nanoagent/pyproject.toml`, then `uv sync --extra dev` in `nanoagent/`. Checks: `uv run ruff check .` and `uv run pytest -q` in `nanoagent/`.
+Always run commands from the project root. Third-party packages come from `uv`. Declare them under `dependencies` in `benchmark/pyproject.toml`, then `uv sync --extra dev` in `benchmark/`. Checks: `uv run ruff check .` and `uv run pytest -q` in `benchmark/`.
