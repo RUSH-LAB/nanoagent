@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "code-optimize",
+  "task": "optimize-code",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: evaluation artifacts or evidence are invalid",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

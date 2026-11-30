@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "transcribe-exams",
+  "task": "transcribe-exams",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: Could not read organized questions: [Errno 2] No such file or directory: '/private/var/folders/z3/379qknmx0pzgwyd57fncbmwm0000gn/T/tmp19p02bll/transcriptions/questions.json'",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

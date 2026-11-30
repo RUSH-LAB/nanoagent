@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "lsh-band-matcher",
+  "task": "find-lsh-candidates",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: query_buckets are not the query's band buckets",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

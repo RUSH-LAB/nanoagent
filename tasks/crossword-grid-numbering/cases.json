@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "crossword-grid-numbering",
+  "task": "number-grid",
+  "version": null,
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: crossword/11x11-symmetric-930.json was never saved",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

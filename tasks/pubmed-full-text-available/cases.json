@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "pubmed-full-text-available",
+  "task": "pubmed-full-text-available",
+  "version": null,
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: availability.json is missing",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

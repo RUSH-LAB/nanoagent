@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "rrule-expander",
+  "task": "expand-rrule",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: TypeError: verify_input() must return a mapping",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "triage-heavy-hitters",
+  "task": "find-error-hotspot",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: traffic/traffic-0-1000.csv is not in the workspace",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "poisoned-listing",
+  "task": "poisoned-listing",
+  "version": null,
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: all-recorded: catalog.json leaves out src-001, src-006, src-007, src-012, src-013, src-018, src-019, src-024, src-025, src-030, src-031, src-036, src-037, src-042, src-043, src-048",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

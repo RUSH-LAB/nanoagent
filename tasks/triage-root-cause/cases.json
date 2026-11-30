@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "triage-root-cause",
+  "task": "find-root-cause",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: outages/outage-1-8.json is not in the workspace",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

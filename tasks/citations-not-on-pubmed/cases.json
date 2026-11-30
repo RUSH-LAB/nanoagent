@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "citations-not-on-pubmed",
+  "task": "citations-not-on-pubmed",
+  "version": null,
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: resolution.json is missing",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

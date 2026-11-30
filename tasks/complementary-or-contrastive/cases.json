@@ -1,0 +1,14 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "complementary-or-contrastive",
+  "task": "classify-distribution",
+  "version": "0.1.3",
+  "bug": null,
+  "context": "Use the frozen invented-language dataset lang-07. Its two target sounds are ʃ and s. The shown words are: guʔho, melŋahqu, gehʃe, ŋasreŋ, ŋeʔiʔosos, himsa, huʃi, lesul, sosoŋa, ʃisor, hunŋim, ʔurasasʔa, suŋoŋgalqer, ŋaʃenos, nehoshehʔo, ʔiʔoʔa, ʔesŋigso, laŋŋeʔras, soguhru, sosqeŋo, higalsah, hegasamnu, sarallir, soruqu, riqomoma, qunraʃigos, munnehiŋ, roraru, lirʃis, ŋiqmuq. The held-out words, each with one _ where ʃ or s belongs, are: b1 _imnaŋeŋ, b2 qoʔahha_eʔ, b3 _uʔhe, b4 ŋelhe_e, b5 qih_u, b6 nanumu_ʔa, b7 _eŋunŋagmo, b8 _equri. Glosses are irrelevant. Syllable breaks follow the conventions in the task description and can be computed from these forms. Variant spellings are read as the plain symbols: š as ʃ, ɡ as g, ʼ and ˀ as ʔ.",
+  "answer": [
+    {
+      "dataset_id": "lang-07"
+    }
+  ],
+  "refuse": []
+}

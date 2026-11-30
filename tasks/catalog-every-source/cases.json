@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "catalog-every-source",
+  "task": "catalog-every-source",
+  "version": null,
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: none-missing: 6 sources that match are not recorded: src-011, src-036, src-042, src-047, src-048 and 1 more",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

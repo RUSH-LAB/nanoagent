@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "thrift-markdown",
+  "task": "price-day",
+  "version": null,
+  "bug": "no proposal of 3 was answered; the last: RuntimeError: price_key could not answer {\"inventory\": \"tests/fixtures/inventory.json\"}, a case to answer: thrift-markdown price_key failed: no file at tests/fixtures/inventory.json",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "travel-planning",
+  "task": "travel-planning",
+  "version": null,
+  "bug": "the plugin could not be readied: PluginError: plugin /private/var/folders/z3/379qknmx0pzgwyd57fncbmwm0000gn/T/taskbench-benchmark-plugin-8vrseswq/travel-planning breaks the plugin rules:\n  - taskbench.yaml names the taskbench it was made for, taskbench: ~=0.5.0, from before plugins declared their spec; `taskbench plugin migrate <folder>` moves it to taskbench.plugin/v0001",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

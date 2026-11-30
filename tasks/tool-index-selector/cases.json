@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "tool-index-selector",
+  "task": "select-5",
+  "version": null,
+  "bug": "no proposal of 3 was answered; the last: RuntimeError: answer_key could not answer {\"index\": \"fixtures/index.json\", \"requests\": \"fixtures/requests.json\", \"size\": 5}, a case to answer: tool-index-selector answer_key failed: no file at fixtures/index.json",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

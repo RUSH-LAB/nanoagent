@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "grade-calculator",
+  "task": "final-grades",
+  "version": null,
+  "bug": "no proposal of 3 was answered; the last: RuntimeError: grade_all could not answer {\"syllabus\": \"inputs/syllabus_strict.json\", \"gradebook\": \"inputs/gradebook.json\"}, a case to answer: grade-calculator grade_all failed: no file at inputs/syllabus_strict.json",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

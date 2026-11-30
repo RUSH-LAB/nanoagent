@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "binge-watch-planner",
+  "task": "week-plan",
+  "version": null,
+  "bug": "no proposal of 3 was answered; the last: RuntimeError: plan_week could not answer {\"watchlist\": \"tests/fixtures/watchlist.json\", \"free_time\": \"tests/fixtures/free_time.json\"}, a case to answer: binge-watch-planner plan_week failed: no file at tests/fixtures/watchlist.json",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

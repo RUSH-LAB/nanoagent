@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "context-trimmer",
+  "task": "trim-context",
+  "version": null,
+  "bug": "no proposal of 3 was answered; the last: RuntimeError: trim_key could not answer {\"conversations\": \"tests/fixtures/conversations.json\"}, a case to answer: context-trimmer trim_key failed: no file at tests/fixtures/conversations.json",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

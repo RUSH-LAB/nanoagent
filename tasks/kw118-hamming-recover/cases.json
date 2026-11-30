@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "kw118-hamming-recover",
+  "task": "hamming-recover",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: task mismatch or missing artifact",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

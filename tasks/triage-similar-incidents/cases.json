@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "triage-similar-incidents",
+  "task": "link-new-incident",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: incidents/incidents-1-50.jsonl is not in the workspace",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}

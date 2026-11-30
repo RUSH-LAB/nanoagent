@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "contact-deduplicator",
+  "task": "deduplicate-contacts",
+  "version": null,
+  "bug": "the plugin's verifier fails: proposals 1 and 2 were rejected with TypeError: verify_input() must return a mapping; no proposal of 3 was kept; the last: ValueError: the reply must be one JSON object with exactly the keys ['context', 'input']",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}
