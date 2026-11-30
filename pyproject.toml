@@ -2,7 +2,7 @@
 name = "student-benchmark"
 version = "0.1.0"
 description = "Coding harnesses on the plugin tasks in tasks/, judged by each plugin's verifier"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 dependencies = [
     # A plugin's tools are an MCP server.
     "mcp>=1.27,<2",
@@ -14,11 +14,9 @@ dependencies = [
     "omegaconf>=2.2",
     # make_cases.py reads each plugin's manifest.
     "pyyaml",
+    # The hermes harness, which `harnesses.py hermes` imports.
+    "hermes-agent==0.19.0",
 ]
-
-[project.optional-dependencies]
-# The hermes harness, which `harnesses.py hermes` imports.
-hermes = ["hermes-agent==0.19.0"]
 
 [dependency-groups]
 dev = ["ruff"]

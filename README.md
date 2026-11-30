@@ -14,7 +14,7 @@ Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agen
 ## Setup (macOS)
 
 ```bash
-uv sync                                   # add --extra hermes for the hermes harness
+uv sync                                   # every harness, hermes included
 (cd pi-runner && npm ci && npm run build)
 ```
 

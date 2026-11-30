@@ -748,7 +748,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         from gateway.session_context import declare_stateless_channel
         from hermes_cli import oneshot
     except ImportError as error:
-        raise FileNotFoundError(f"Hermes Agent is not installed: uv sync --extra hermes ({error})") from None
+        raise FileNotFoundError(f"Hermes Agent is not installed: uv sync ({error})") from None
 
     class ProfiledAgent(run_agent.AIAgent):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
