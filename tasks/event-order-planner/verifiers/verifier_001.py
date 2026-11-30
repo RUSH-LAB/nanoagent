@@ -17,9 +17,6 @@ EXPECTED = {'status': 'ordered', 'order': ['G', 'T', 'N', 'J', 'W', 'R']}
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     # The graph for this case (g18) is fixed.
     prerequisites = {
         "G": [],

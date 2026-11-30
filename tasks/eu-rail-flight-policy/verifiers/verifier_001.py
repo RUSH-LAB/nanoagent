@@ -22,9 +22,6 @@ EXPECTED = {'decision': 'REFUSE',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     answer_path = Path(workspace) / "answer.json"
     try:
         with answer_path.open("r", encoding="utf-8") as f:
