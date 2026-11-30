@@ -1,0 +1,4 @@
+{
+  "prompt": "Please do these tree operations using the red_black tree type, which is the left-leaning 2-3 red-black variant, not the conventional CLRS style. Start with no initial tree, meaning the initial is null. Then perform the following operations in this exact order: insert 10, insert 20, insert 30, insert 40, insert 50, insert 60, and then delete 50. Use the tree-operations skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

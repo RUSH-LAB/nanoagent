@@ -1,0 +1,4 @@
+{
+  "prompt": "Here’s the situation. We have seven locks: L1, L2, L3, L4, L5, L6, and L7. There are seven threads, A through G.  \n\nThread A is holding L1 and L6 and is waiting for L2. It can be aborted, and its rollback cost is 10.  \n\nThread B is holding L2 and waiting for L3. It cannot be aborted, and its rollback cost is 1.  \n\nThread C is holding L3 and L7 and is waiting for L1. It can be aborted with a rollback cost of 7.  \n\nThread D is holding L4 and waiting for L5. It can be aborted with a cost of 4.  \n\nThread E is holding L5 and waiting for L4. It can be aborted with a cost of 4.  \n\nThread F isn’t holding anything and is waiting for L6. It can be aborted with a cost of 1.  \n\nThread G isn’t holding anything and is waiting for L7. It can be aborted with a cost of 1.  \n\nPlease use the fix-deadlock skill to diagnose this and calculate the minimum-cost plan, and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
