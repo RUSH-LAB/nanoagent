@@ -852,8 +852,10 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
 Its fields:
 
 {fields}
-{order}
-If the task cannot be done for the case you are given (for example, the day or window has not ended, the market was closed, or no data covers it), write `{{"refused": "<why>"}}` to `answer.json` instead.
+{order}{decline}"""
+# How a skill says to decline, for a task with a case to decline; the body says when.
+DECLINE = """
+If the case cannot be done, by the rules above, write `{"refused": "<why>"}` to `answer.json` instead.
 """
 
 
@@ -867,9 +869,12 @@ def _plain(description: str) -> str:
 
 
 def _shape(schema: dict[str, Any]) -> Any:
-    """The JSON Schema's shape, every value a placeholder: "<what it is>", never an example value."""
+    """The JSON Schema's shape, every value a placeholder: "<what it is>", never an example value; a number's
+    or boolean's placeholder says so, since it is written without quotes."""
     if "anyOf" in schema:
-        return _shape(next(option for option in schema["anyOf"] if option.get("type") != "null") | {"description": schema.get("description", "")})
+        shape = _shape(next(option for option in schema["anyOf"] if option.get("type") != "null") | {"description": schema.get("description", "")})
+        nullable = any(option.get("type") == "null" for option in schema["anyOf"])
+        return f"{shape[:-1]}, or null>" if nullable and isinstance(shape, str) else shape
     kind = schema.get("type")
     if kind == "object":
         return {name: _shape(entry) for name, entry in schema.get("properties", {}).items()}
@@ -878,18 +883,22 @@ def _shape(schema: dict[str, Any]) -> Any:
     if "enum" in schema:
         return "<one of " + ", ".join(_text(value) for value in schema["enum"]) + ">"
     what = _plain(schema.get("description", ""))
-    return f"<{what[:1].lower() + what[1:] if what else kind}>"
+    what = what[:1].lower() + what[1:] if what else kind
+    unquoted = {"integer": "a whole number", "number": "a number", "boolean": "true or false"}.get(kind)
+    return f"<{unquoted}, not text: {what}>" if unquoted else f"<{what}>"
 
 
 def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
     """The object schema's fields as a nested list: name, kind and description, without examples."""
     lines = []
     for name, entry in schema["properties"].items():
+        nullable = "anyOf" in entry and any(option.get("type") == "null" for option in entry["anyOf"])
         if "anyOf" in entry:
             entry = next(option for option in entry["anyOf"] if option.get("type") != "null") | {"description": entry.get("description", "")}
         kind = {"string": "text", "integer": "whole number", "number": "number", "boolean": "true or false", "object": "object", "array": "list"}[entry.get("type", "string")]
         if "enum" in entry:
             kind = "one of " + ", ".join(f"`{_text(value)}`" for value in entry["enum"])
+        kind += " or null" if nullable else ""
         optional = "" if name in schema.get("required", []) else ", optional"
         description = _plain(entry.get("description", ""))
         lines.append(f"{'  ' * depth}- `{name}` ({kind}{optional})" + (f": {description}" if description else ""))
@@ -920,10 +929,26 @@ def order_rule(name: str, key: str | None) -> str:
     return f"List `{name}` sorted from smallest to largest (numbers by value, text A to Z in plain character order)."
 
 
-def skill_text(task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None) -> str:
+def unnamed(schema: Any, names: Sequence[str]) -> Any:
+    """The JSON Schema without each description that names one of ``names`` (the plugin's own files and
+    tools, which a skill never names); the skill's body describes those fields instead."""
+    if isinstance(schema, list):
+        return [unnamed(entry, names) for entry in schema]
+    if not isinstance(schema, dict):
+        return schema
+    return {
+        key: unnamed(value, names) for key, value in schema.items()
+        if not (key == "description" and isinstance(value, str) and any(re.search(rf"(?<![\w.]){re.escape(name)}(?![\w])", value) for name in names))
+    }
+
+
+def skill_text(
+    task: TaskDefinition, description: str, body: str, fields: Sequence[str] | None = None, orders: dict[str, str | None] | None = None, names: Sequence[str] = (), decline: bool = False,
+) -> str:
     """The task's SKILL.md: its ``description``, ``body`` (what to do, in plain English), then the answer's
-    shape (its output's ``fields``, or all of them), the order of each list ``orders`` names, and how to decline."""
-    schema = output_schema(task.output_type)
+    shape (its output's ``fields``, or all of them, without descriptions naming any of ``names``), the order
+    of each list ``orders`` names, and, for a task with a case to ``decline``, how to decline."""
+    schema = unnamed(output_schema(task.output_type), names)
     if fields is not None:
         schema = {**schema, "properties": {name: schema["properties"][name] for name in fields}, "required": [name for name in schema.get("required", []) if name in fields]}
     rules = [order_rule(name, key) for name, key in (orders or {}).items()]
@@ -935,6 +960,7 @@ def skill_text(task: TaskDefinition, description: str, body: str, fields: Sequen
         shape=json.dumps(_shape(schema), indent=2),
         fields="\n".join(_fields(schema)),
         order="".join(f"\n{rule}\n" for rule in rules),
+        decline=DECLINE if decline else "",
     )
 
 
