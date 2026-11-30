@@ -3,7 +3,7 @@
   "plugin": "invoice-reconciliation",
   "task": "reconcile-invoices",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the call save_balances {\"balances\": [{\"balance_cents\": 5000, \"invoice_id\": \"INV-A\"}, {\"balance_cents\": 0, \"invoice_id\": \"INV-B\"}, {\"balance_cents\": 0, \"invoice_id\": \"INV-C\"}, {\"balance_cents\": -1200, \"invoice_id\": \"INV-D\"}], \"batch\": \"mixed\"} failed: ValueError: save_balances is no data tool of reconcile-invoices; its data tools, the pure reads, are ['read_invoice_batch']",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: reconcile-invoices: no prompt of 5 gave the case's data and nothing else",
   "context": null,
   "answer": [],
   "refuse": []
