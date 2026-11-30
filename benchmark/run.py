@@ -6,8 +6,10 @@ A task is a plugin in tasks/ whose tasks/<plugin>/cases.json (made by make_cases
 readies a copy of the plugin (its Python environment, by `uv sync` in the sandbox, off the clock), then
 works each case in turn: it pins the case's right answer with the plugin's own reference tool, gives
 the harness the case, and writes outputs/<task>/<case>/<model>/<harness>/: result.json,
-transcript.json and workspace/ (what the harness wrote). A case with a result.json is skipped, so
-running again resumes. sweep.py runs many at once; summary.py sums them up.
+transcript.json, requests.jsonl (every model request as sent) and workspace/ (what the harness wrote).
+A case with a result.json is skipped, so running again resumes. Every harness reaches OpenRouter
+through proxy.py, which gives every model call the config's one provider and reasoning effort.
+sweep.py runs many at once; summary.py sums them up.
 
 `run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
 fails when they are missing.
@@ -19,8 +21,8 @@ reason (its provider refusing a request, its runner crashing, the timeout), is r
 
 The figures, measured alike for every harness:
   * latency: this process's clock, from giving the harness its work to having its answer.
-  * model time: the time a model call is in flight; tool time: the time at least one tool runs, so tools
-    running together count once; overhead: the rest. From the harness's standard profile (profiler.py),
+  * model time: the time a model call is in flight (through the proxy, which streams it as it comes);
+    tool time: the time at least one tool runs, so tools running together count once; overhead: the rest. From the harness's standard profile (profiler.py),
     which every runner records from the harness's events. A runner that reports none fails the run.
   * input tokens: every token sent, cached or not (cache reads and writes broken out); output tokens:
     every token generated (reasoning broken out). Both as the harness accounts them.
@@ -48,6 +50,7 @@ from slimconfig import Config, Output, build_output, load_config, load_output, o
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, fetch_npm, npm_package_cache
 from profiler import accumulate_usage, normalize_usage
+from proxy import Proxy
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
@@ -71,12 +74,11 @@ class Model(Enum):
 @dataclass
 class HarnessOptions(Config):
     """A harness's runner options, beyond the model and its route to OpenRouter that every runner gets:
-    its pinned npx package, its own sandbox mode, its tools and its reasoning effort."""
+    its pinned npx package, its own sandbox mode and its tools."""
 
     package: str | None = None
     sandbox: str | None = None
     tools: str | None = None
-    thinking_level: str | None = None
 
     def given(self) -> dict[str, str]:
         return {name: value for name, value in vars(self).items() if value is not None}
@@ -84,11 +86,12 @@ class HarnessOptions(Config):
 
 @dataclass
 class OpenRouter(Config):
-    """Where every harness reaches its model: OpenRouter's API root, and the variable holding its key
-    (so the key is never in a config)."""
+    """Where every harness reaches its model: OpenRouter's API root, the variable holding its key (so the
+    key is never in a config), and the one provider serving every call (proxy.py pins it)."""
 
     base_url: str = MISSING
     api_key_env: str = MISSING
+    provider: str = MISSING
 
 
 @dataclass
@@ -112,6 +115,8 @@ class RunConfig(Config):
     timeout: float = MISSING
     sync_timeout: float = MISSING
     openrouter: OpenRouter = field(default_factory=OpenRouter)
+    # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
+    reasoning_effort: str = MISSING
     prices: dict[Model, Prices] = MISSING
     # The coding agent's prompt, with {description}, {context}, {arguments}, {input_schema},
     # {output_schema} and {workspace} filled in for the case.
@@ -218,9 +223,19 @@ def cost(tokens: dict[str, int], prices: Prices) -> float:
 
 
 async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str) -> dict[str, Any]:
-    """The harness given the prompt in its sandbox, timed: what it did, before it is put in the standard's terms."""
+    """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
+    before it is put in the standard's terms."""
+    route = config.openrouter
+    with Proxy(route.base_url, route.provider, config.reasoning_effort, workspace.parent / "requests.jsonl") as proxy:
+        done = await harnessed(config, harness, model, workspace, prompt, proxy.base_url)
+    # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
+    done["error"] = proxy.failure or done["error"]
+    return done
+
+
+async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, base_url: str) -> dict[str, Any]:
     key = config.openrouter.api_key_env
-    options = {"model": model, "provider": "openrouter", "base_url": config.openrouter.base_url, "api_key_env": key, **config.harness_options[Harness(harness)].given()}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, **config.harness_options[Harness(harness)].given()}
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")
     timeline: list[dict[str, Any]] = []

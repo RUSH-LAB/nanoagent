@@ -45,6 +45,7 @@ HERE = Path(__file__).resolve().parent
 PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
 STREAM_LIMIT = 1024 * 1024
+OPENROUTER_HOST = "openrouter.ai"
 
 # ---------------------------------------------------------------------------------------------------
 # The benchmark's side: launching a runner and reading its events.
@@ -223,9 +224,6 @@ def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Pat
             search.insert(1, node_bin)
             # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
             readable.add(node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve())
-        if claude := shutil.which("claude"):
-            readable.add(Path(claude).resolve(strict=True))
-            (bin_folder / "claude").symlink_to(Path(claude).resolve(strict=True))
         search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
         cache = Path(cache_directory).resolve() / "npm"
         if npm_cache is not None:
@@ -365,7 +363,7 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 
 
 # ---------------------------------------------------------------------------------------------------
-# claude: Claude Code with --output-format stream-json.
+# claude: Claude Code with --output-format stream-json, a pinned release through npx.
 #
 # Its events are relayed as they arrive and profiled. A model call starts when Claude Code has what it
 # needs to make it (the run starting, or the last result of the tools it asked for), is recorded once
@@ -471,10 +469,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     base_url, key = required(options, "base_url"), required(options, "api_key_env")
     if not base_url.rstrip("/").endswith("/v1"):
         raise ValueError("Claude Code needs option base_url, OpenRouter's API root ending in /v1")
-    claude = shutil.which("claude")
-    if claude is None:
-        raise FileNotFoundError("Claude Code (claude) is not installed")
-    command = [claude, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
+    package = required(options, "package")
+    command = ["npx", "-y", package, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
     relay = ClaudeRelay()
     env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
     emit({"type": "prompt", "text": prompt + "\n"})
@@ -484,6 +480,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
     if not relay.version:
         raise RuntimeError("Claude Code's init event reports no claude_code_version")
+    if relay.version != package_version(package):
+        raise RuntimeError(f"Claude Code {relay.version} ran, not the pinned {package}")
     failed = bool(result.get("is_error")) or status != 0
     if relay.calling:
         # A call whose stream never finished (the provider failed every request): a failed attempt, no model call.
@@ -750,6 +748,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # The profile's clock starts before Hermes loads, as other harnesses' start before they boot.
     relay = HermesRelay(sys.stdout)
     try:
+        import httpx
         import run_agent
         from gateway.session_context import declare_stateless_channel
         from hermes_cli import oneshot
@@ -772,7 +771,20 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # Hermes works in the workspace: its shell and file tools start from TERMINAL_CWD. As `hermes -z`
     # sets itself up: no one approves anything, and nothing runs in the background.
     os.chdir(workspace)
-    os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=base_url, OPENROUTER_API_KEY=os.environ[key])
+    # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
+    # for Ollama and LM Studio), so it keeps that address, and its HTTP to it (its model calls, through
+    # the OpenAI client's httpx) goes to base_url, the run's proxy.
+    route = httpx.URL(base_url)
+    sync_send, async_send = httpx.HTTPTransport.handle_request, httpx.AsyncHTTPTransport.handle_async_request
+
+    def proxied(request: httpx.Request) -> httpx.Request:
+        if request.url.host == OPENROUTER_HOST:
+            request.url = request.url.copy_with(scheme=route.scheme, host=route.host, port=route.port)
+        return request
+
+    httpx.HTTPTransport.handle_request = lambda transport, request: sync_send(transport, proxied(request))
+    httpx.AsyncHTTPTransport.handle_async_request = lambda transport, request: async_send(transport, proxied(request))
+    os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=f"https://{OPENROUTER_HOST}{route.path}", OPENROUTER_API_KEY=os.environ[key])
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)
     shipped, run_agent.AIAgent = run_agent.AIAgent, ProfiledAgent
@@ -903,17 +915,15 @@ class DshRelay:
 
 def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
     package, model, provider = required(options, "package"), required(options, "model"), required(options, "provider")
-    key, base_url, thinking = required(options, "api_key_env"), required(options, "base_url"), required(options, "thinking_level")
+    key, base_url = required(options, "api_key_env"), required(options, "base_url")
     version = package_version(package)
     # A patch over the headless profile: no title call, and the route and model fresh agents start on.
-    # The route's catalog may not describe the model, and dsh refuses an effort the model does not
-    # declare, so the model is declared with the level as its one reasoning effort.
     patch = (
         "- id: session-title-llm\n  disabled: true\n"
         f"- id: llm-pi-ai\n  config:\n    providers:\n      {json.dumps(provider)}:\n        apiKeyEnv: {json.dumps(key)}\n"
         f"        baseURL: {json.dumps(base_url)}\n"
-        f"        models:\n          - id: {json.dumps(model)}\n            reasoningEfforts:\n              {json.dumps(thinking)}: {json.dumps(thinking)}\n"
-        f"- id: agent-default-model\n  config:\n    provider: {json.dumps(provider)}\n    model: {json.dumps(model)}\n    reasoningEffort: {json.dumps(thinking)}\n"
+        f"        models:\n          - id: {json.dumps(model)}\n"
+        f"- id: agent-default-model\n  config:\n    provider: {json.dumps(provider)}\n    model: {json.dumps(model)}\n"
     )
     final: dict[str, Any] | None = None
 

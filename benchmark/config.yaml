@@ -11,20 +11,27 @@ timeout: 900.0
 sync_timeout: 600.0
 
 # Where every harness reaches its model: OpenRouter's API root (Claude Code gets the same server's
-# Anthropic-compatible API, the root without /v1), and the variable holding its key (run.sh loads it from .env).
+# Anthropic-compatible API, the root without /v1), the variable holding its key (run.sh loads it from
+# .env), and the one provider serving every call, with no fallback (proxy.py sets it). Nebius: on
+# 2026-11-30 DeepSeek did not serve deepseek-v4-flash-0731 on OpenRouter, and Nebius was among those
+# with 100% uptime over the last day, at the model's fp8 and at flat list prices (no discount).
 openrouter > run.OpenRouter:
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY
+  provider: nebius
+
+# The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
+reasoning_effort: medium
 
 # USD per million tokens, by model: every model a run uses must be here.
 prices > dict[run.Model, run.Prices]:
-  # OpenRouter's prices for deepseek-v4-flash on 2026-11-05 (cache reads and writes at the input
-  # price: no cache price was listed).
+  # Nebius's prices on OpenRouter for deepseek-v4-flash on 2026-11-30 (cache writes at the input
+  # price: no cache write price was listed).
   deepseek/deepseek-v4-flash-0731:
-    input: 0.059
-    cached_input: 0.059
-    cache_write: 0.059
-    output: 0.3
+    input: 0.14
+    cached_input: 0.01
+    cache_write: 0.14
+    output: 0.28
 
 prompt: |-
   Task: {description}.
@@ -47,9 +54,9 @@ prompt: |-
 # Each harness's runner options. Pinned npx packages, so every run profiles the same harness; the
 # benchmark's outer sandbox isolates each run, so codex and dsh do not start a second one.
 harness_options > dict[run.Harness, run.HarnessOptions]:
-  claude: {}
+  claude: {package: "@anthropic-ai/claude-code@2.1.332"}
   codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access}
   hermes: {}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
-  pi: {tools: coding, thinking_level: medium}
-  dsh: {package: "@deepseek-ai/dsh@0.2.2-rc.1", sandbox: danger-full-access, thinking_level: medium}
+  pi: {tools: coding}
+  dsh: {package: "@deepseek-ai/dsh@0.2.2-rc.1", sandbox: danger-full-access}
