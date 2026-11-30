@@ -22,9 +22,6 @@ EXPECTED = {'decision': 'FLAG_FOR_APPROVAL',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     try:
         raw = (Path(workspace) / "answer.json").read_text()
     except FileNotFoundError:
