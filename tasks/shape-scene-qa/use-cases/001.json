@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, could you use the scene-question skill on picture scene-05? It's 480 by 320 pixels, and these are its objects with their centers in pixels: object 1 is a small red square at (137, 26); object 2 is a small red circle at (333, 48); object 3 is a small green circle at (255, 58); object 4 is a small blue circle at (441, 61); object 5 is a large green circle at (114, 104); object 6 is a small green circle at (219, 120); object 7 is a small green circle at (355, 183); and object 8 is a large purple square at (352, 268). I need the shape of the object nearest to the purple anchor, so the relation is nearest_to. The target can be any color, any shape and any size, and the anchor is purple with any shape and any size. Just put the answer in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
