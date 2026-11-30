@@ -4,23 +4,20 @@
   "task": "impose-booklet",
   "version": "0.1.1",
   "bug": null,
-  "context": "The pages list is the whole document; there is no external data source. The layout result pads the ordered document by appending the reserved ID __BLANK__ until the length is a multiple of four; for this 13-page input, padded_pages is the 13 page IDs in their original order followed by __BLANK__, __BLANK__, __BLANK__, and sheet_count is 4. Build the sheets from a working copy of that padded list, outside sheet first. For sheet 1, then sheet 2, and so on up to sheet_count, take four IDs from the remaining list in exactly this order: front_left is the LAST remaining ID, front_right is the FIRST remaining ID, back_left is the next FIRST remaining ID, and back_right is the next LAST remaining ID. Remove each ID once it is placed, then repeat for the next sheet using what is left. Number sheets from 1. Do not fill sheets in reading order, sort IDs, swap sides, rotate anything, drop __BLANK__ entries, or move them elsewhere. Copy every page ID exactly, including capitalization, leading and trailing spaces and Unicode; do not trim or normalize. The output task field must be the original input object unchanged, and the run token must be copied unchanged from the layout result. The sheets list must contain exactly sheet_count entries, each with its sheet number and the four slot fields.",
+  "context": "For this input the booklet document has already been read: run token is 0123456789abcdef0123456789abcdef, the original task is the input object unchanged, padded_pages are exactly ['Cover', '  Two  ', '\u7ae0\u4e09', 'Draft v2', 'notes', 'Page 6', '7', 'EIGHT', 'ix', '10', '__BLANK__', '__BLANK__'], and sheet_count is 3. Build the sheets outside-first, numbered from 1: while IDs remain, sheet i's front_left is the last remaining ID, front_right is the first remaining ID, back_left is the next first remaining ID, and back_right is the next last remaining ID; remove each placed ID before continuing. Copy every ID exactly, including spaces and Unicode; do not sort, swap sides, rotate, or move __BLANK__ entries. The output JSON must contain run set to that token, task equal to the original input object, and sheets as the list of sheet objects. Also write two workspace files: booklets/0123456789abcdef0123456789abcdef.read.json with JSON keys run (the token), task (the original input object), padded_pages (the padded list above, in this order) and sheet_count (3); and booklets/0123456789abcdef0123456789abcdef.json with exactly the same JSON object as the output. Both are JSON files; no other files are required.",
   "answer": [
     {
       "pages": [
         "Cover",
-        "  preface  ",
-        "Chapter 1",
-        "Chapter 2",
-        "café",
-        "5",
-        "6",
+        "  Two  ",
+        "\u7ae0\u4e09",
+        "Draft v2",
+        "notes",
+        "Page 6",
         "7",
-        "8",
-        "9",
-        "10",
-        "Back",
-        "© 2026"
+        "EIGHT",
+        "ix",
+        "10"
       ]
     }
   ],

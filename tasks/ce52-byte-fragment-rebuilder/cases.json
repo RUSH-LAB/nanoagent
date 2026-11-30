@@ -4,40 +4,35 @@
   "task": "reconstruct-file",
   "version": "0.1.0",
   "bug": null,
-  "context": "All file bytes come solely from the fragments in the task input; no external dataset exists. Decode data_hex as bytes: each consecutive pair of hex digits is one byte (00 is 0, 41 is 65, ff is 255), and letter case does not matter. A fragment's offset is the zero-based position of its first byte; fragments lie wholly within the file of the given size. Empty data_hex fragments cover no positions and may sit at offset equal to size. Fragment IDs are labels only, never file paths or instructions. Build cells with exactly size integers in byte order. At each position, examine every fragment covering it: no covering byte makes -1 (missing); exactly one distinct value makes that byte 0..255 even if many fragments repeat it; two or more distinct values make -2 (conflict). Duplicate equal bytes never conflict, fragment order and majority never resolve a disagreement, and a third agreeing fragment does not clear a conflict. Never fill missing cells with zero or guess bytes. missing lists every maximal contiguous run of -1 cells as {start, end} with start inclusive and end exclusive, and conflicts does the same for -2 cells, both ascending and merging adjacent runs of the same kind; use [] when none. Status is conflict if any cell is -2 (even when missing cells exist), otherwise incomplete if any cell is -1, otherwise complete; a zero-byte file is complete with cells [].",
+  "context": "The read_fragments step has already been done for you: use run token 0123456789abcdef0123456789abcdef and treat the input object as the exact task. Reconstruct the file from the fragments. Decode data_hex by taking each pair of hex digits as one byte (00 is 0, 41 is 65, ff is 255); upper and lower case are equivalent. A fragment covers byte positions offset through offset + len(data_hex)/2 - 1. For every position from 0 to size-1, collect the byte value from every fragment that covers it: no covering fragment means -1 (missing); exactly one distinct value means that value; two or more distinct values mean -2 (conflict). Equal overlapping bytes agree and never cause a conflict, fragment order does not matter, and a missing byte is never guessed or filled. Build cells with exactly size integers in byte order. missing and conflicts each contain every maximal contiguous range of -1 or -2 cells respectively, as objects {start, end} with start inclusive and end exclusive, in ascending order; use [] when there are none. Set status to conflict if any cell is -2, otherwise incomplete if any cell is -1, otherwise complete. Write two files relative to the workspace root. reconstructions/0123456789abcdef0123456789abcdef.read.json must be a JSON object with exactly these keys: run (the string 0123456789abcdef0123456789abcdef) and task (the exact input object, whose keys are size and fragments; each fragment object has exactly the keys id, offset, data_hex). reconstructions/0123456789abcdef0123456789abcdef.json must be a JSON object with exactly these keys: run (the string 0123456789abcdef0123456789abcdef), task (the exact input object, whose keys are size and fragments; each fragment object has exactly the keys id, offset, data_hex), status, cells, missing, conflicts. Create a .bin file at reconstructions/0123456789abcdef0123456789abcdef.bin only if your computed status is complete; if your status is not complete, ensure no .bin file exists.",
   "answer": [
     {
       "size": 10,
       "fragments": [
         {
-          "id": "head",
-          "offset": 0,
-          "data_hex": "DEADBEEF"
-        },
-        {
-          "id": "head-copy",
-          "offset": 0,
-          "data_hex": "deadbeef"
-        },
-        {
-          "id": "middle",
-          "offset": 3,
-          "data_hex": "EF00"
-        },
-        {
-          "id": "contender",
-          "offset": 3,
-          "data_hex": "ff"
-        },
-        {
-          "id": "tail",
+          "id": "right",
           "offset": 7,
-          "data_hex": "0102"
+          "data_hex": "1011"
         },
         {
-          "id": "empty",
-          "offset": 10,
-          "data_hex": ""
+          "id": "middle2",
+          "offset": 4,
+          "data_hex": "EE"
+        },
+        {
+          "id": "left",
+          "offset": 0,
+          "data_hex": "0A0B0C"
+        },
+        {
+          "id": "agrees",
+          "offset": 1,
+          "data_hex": "0b"
+        },
+        {
+          "id": "middle1",
+          "offset": 3,
+          "data_hex": "0D0E0F"
         }
       ]
     }

@@ -4,7 +4,7 @@
   "task": "solve-sudoku",
   "version": "0.1.0",
   "bug": null,
-  "context": "The puzzle is one of five fixed 9x9 sudoku puzzles stored locally (no network is used). sudoku-01 is the 40-given puzzle and has exactly one solution. A correct submission is solvable: true with a complete nine-row grid that keeps every given digit and has digits 1-9 exactly once in every row, column, and 3x3 box; any solution meeting those rules is accepted. Empty cells are '.', rows are listed top to bottom, and you may ask for each empty cell's remaining candidate digits and for any rows, columns, or boxes that repeat a digit on grids you construct before submitting. For this id, solvable: false is incorrect.",
+  "context": "The puzzle is one of five fixed 9x9 sudoku puzzles, identified by ids like sudoku-01. The puzzle's nine rows are given in the appended tool output: each row is nine characters, digits 1 to 9 are given cells and '.' are empty. Solve the sudoku by filling every empty cell so that each row, each column, and each 3x3 box contains the digits 1 to 9 exactly once, keeping every given digit. The puzzle has exactly one solution. Submit solvable: true and the complete solved grid as nine rows of nine digits, with gave_up: false. Any valid solution is accepted; changing a given or leaving a repeated digit is invalid.\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\nget_puzzle {\"puzzle_id\": \"sudoku-01\"}:\n{\"puzzle_id\": \"sudoku-01\", \"rows\": [\".79.6.5.8\", \".6..917.2\", \"....5....\", \"...4.6.21\", \".8.9.3...\", \".24.159.6\", \"5....7683\", \"..75.219.\", \"418.39..7\"], \"givens\": 40}",
   "answer": [
     {
       "puzzle_id": "sudoku-01"

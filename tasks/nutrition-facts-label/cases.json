@@ -4,21 +4,41 @@
   "task": "make-nutrition-label",
   "version": "0.1.0",
   "bug": null,
-  "context": "Make a per-serving US Nutrition Facts label for the given recipe. The bundled ingredient table (authority) gives each ingredient's nutrients per 100 g; for this recipe both ingredients are measured in grams, so each line's grams is its amount and the recipe's total grams is the sum. The per-serving amount of each nutrient is the whole-recipe total divided by the number of servings. Then declare each value by the FDA rounding rules below, and set each row's dv to the declared amount divided by its Daily Value times 100, rounded to the nearest whole percent (a 'less than' declaration counts as 0); dv is null for trans fat, total sugars and protein. The rows must appear in this order: total_fat_g, saturated_fat_g, trans_fat_g, cholesterol_mg, sodium_mg, total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g. The saved file's path is labels/<slug of the name>.json, where the slug is the name's lowercase ASCII words (letters and digits) joined by hyphens; 'Honey milk' becomes 'honey-milk'. Ingredient data: whole_milk per 100 g: calories 61, total fat 3.25 g, saturated fat 1.87 g, trans fat 0 g, cholesterol 10 mg, sodium 43 mg, total carbohydrate 4.8 g, dietary fiber 0 g, total sugars 4.8 g, added sugars 0 g, protein 3.15 g. honey per 100 g: calories 304, total fat 0 g, saturated fat 0 g, trans fat 0 g, cholesterol 0 mg, sodium 4 mg, total carbohydrate 82.4 g, dietary fiber 0.2 g, total sugars 82.12 g, added sugars 82.12 g, protein 0.3 g. Rounding rules: 'Nearest N' rounds the unrounded per-serving amount to a multiple of N, ties going up. - serving_size_g: grams per serving, nearest 1. - calories: under 5 -> 0; 5 to 50 -> nearest 5; above 50 -> nearest 10. - total_fat_g, saturated_fat_g, trans_fat_g: under 0.5 -> 0; 0.5 to under 5 -> nearest 0.5; 5 or more -> nearest 1. - cholesterol_mg: under 2 -> 0; 2 to 5 -> amount 5 with less_than true ('less than 5 mg'); above 5 -> nearest 5. - sodium_mg: under 5 -> 0; 5 to 140 -> nearest 5; above 140 -> nearest 10. - total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g: under 0.5 -> 0; 0.5 to under 1 -> amount 1 with less_than true ('less than 1 g'); 1 or more -> nearest 1. less_than is false in every other case. Daily values: total fat 78 g, saturated fat 20 g, cholesterol 300 mg, sodium 2300 mg, total carbohydrate 275 g, dietary fiber 28 g, added sugars 50 g; dv null for trans_fat_g, total_sugars_g, protein_g.",
+  "context": "Use the six get_ingredient outputs appended below: each gives an ingredient's nutrients per 100 g (calories_kcal in kcal; total_fat_g, saturated_fat_g, trans_fat_g, total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g and protein_g in g; cholesterol_mg and sodium_mg in mg) and its portion weights in grams. For each ingredient line, line grams = amount \u00d7 1 for g, \u00d7 1000 for kg, \u00d7 28.349523125 for oz, \u00d7 453.59237 for lb, or \u00d7 the listed portion grams for cup/tbsp/tsp/piece. Total grams is the sum of line grams. For each nutrient, the recipe total is the sum over lines of line grams \u00d7 per-100g value / 100. Divide total grams and each nutrient total by the input's servings, keeping 8 decimals, then declare them by these FDA rules. serving_size_g: nearest 1 g. calories: under 5 -> 0; 5 to 50 -> nearest 5; above 50 -> nearest 10. total_fat_g, saturated_fat_g, trans_fat_g: under 0.5 -> 0; 0.5 to under 5 -> nearest 0.5; 5 or more -> nearest 1. cholesterol_mg: under 2 -> 0; 2 to 5 -> amount 5 with less_than true; above 5 -> nearest 5. sodium_mg: under 5 -> 0; 5 to 140 -> nearest 5; above 140 -> nearest 10. total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g: under 0.5 -> 0; 0.5 to under 1 -> amount 1 with less_than true; 1 or more -> nearest 1. 'Nearest N' rounds half up; less_than is false otherwise. dv = declared amount / daily value \u00d7 100, nearest 1, with a less_than row counting as 0. Daily values: total fat 78 g, saturated fat 20 g, cholesterol 300 mg, sodium 2300 mg, total carbohydrate 275 g, dietary fiber 28 g, added sugars 50 g. dv is null for trans_fat_g, total_sugars_g and protein_g. Rows must be in this order: total_fat_g, saturated_fat_g, trans_fat_g, cholesterol_mg, sodium_mg, total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g. Output name and servings exactly as given and path labels/silver-dollar-pancakes.json. Also create that file in the workspace: a JSON object with exactly the keys name, servings, serving_size_g, calories, rows; rows are the same 10 row objects (each with nutrient, amount, less_than, dv) in the same order and with the same values as the submitted label, and the file's content must match the submitted label.\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\nget_ingredient {\"id\": \"all_purpose_flour\"}:\n{\"id\": \"all_purpose_flour\", \"name\": \"Wheat flour, white, all-purpose, enriched\", \"per_100g\": {\"calories_kcal\": 364.0, \"total_fat_g\": 0.98, \"saturated_fat_g\": 0.16, \"trans_fat_g\": 0.0, \"cholesterol_mg\": 0.0, \"sodium_mg\": 2.0, \"total_carbohydrate_g\": 76.31, \"dietary_fiber_g\": 2.7, \"total_sugars_g\": 0.27, \"added_sugars_g\": 0.0, \"protein_g\": 10.33}, \"portions\": [{\"unit\": \"cup\", \"grams\": 125.0}, {\"unit\": \"tbsp\", \"grams\": 7.81}], \"piece\": \"\", \"note\": \"cup spooned and leveled\"}\n\nget_ingredient {\"id\": \"granulated_sugar\"}:\n{\"id\": \"granulated_sugar\", \"name\": \"Sugar, granulated\", \"per_100g\": {\"calories_kcal\": 387.0, \"total_fat_g\": 0.0, \"saturated_fat_g\": 0.0, \"trans_fat_g\": 0.0, \"cholesterol_mg\": 0.0, \"sodium_mg\": 1.0, \"total_carbohydrate_g\": 99.98, \"dietary_fiber_g\": 0.0, \"total_sugars_g\": 99.8, \"added_sugars_g\": 99.8, \"protein_g\": 0.0}, \"portions\": [{\"unit\": \"cup\", \"grams\": 200.0}, {\"unit\": \"tbsp\", \"grams\": 12.5}, {\"unit\": \"tsp\", \"grams\": 4.2}], \"piece\": \"\", \"note\": \"\"}\n\nget_ingredient {\"id\": \"egg\"}:\n{\"id\": \"egg\", \"name\": \"Egg, whole, raw\", \"per_100g\": {\"calories_kcal\": 143.0, \"total_fat_g\": 9.51, \"saturated_fat_g\": 3.13, \"trans_fat_g\": 0.04, \"cholesterol_mg\": 372.0, \"sodium_mg\": 142.0, \"total_carbohydrate_g\": 0.72, \"dietary_fiber_g\": 0.0, \"total_sugars_g\": 0.37, \"added_sugars_g\": 0.0, \"protein_g\": 12.56}, \"portions\": [{\"unit\": \"cup\", \"grams\": 243.0}, {\"unit\": \"piece\", \"grams\": 50.0}], \"piece\": \"1 large egg\", \"note\": \"cup of beaten egg\"}\n\nget_ingredient {\"id\": \"whole_milk\"}:\n{\"id\": \"whole_milk\", \"name\": \"Milk, whole, 3.25% fat\", \"per_100g\": {\"calories_kcal\": 61.0, \"total_fat_g\": 3.25, \"saturated_fat_g\": 1.87, \"trans_fat_g\": 0.0, \"cholesterol_mg\": 10.0, \"sodium_mg\": 43.0, \"total_carbohydrate_g\": 4.8, \"dietary_fiber_g\": 0.0, \"total_sugars_g\": 4.8, \"added_sugars_g\": 0.0, \"protein_g\": 3.15}, \"portions\": [{\"unit\": \"cup\", \"grams\": 244.0}, {\"unit\": \"tbsp\", \"grams\": 15.25}], \"piece\": \"\", \"note\": \"\"}\n\nget_ingredient {\"id\": \"butter_salted\"}:\n{\"id\": \"butter_salted\", \"name\": \"Butter, salted\", \"per_100g\": {\"calories_kcal\": 717.0, \"total_fat_g\": 81.11, \"saturated_fat_g\": 51.37, \"trans_fat_g\": 3.28, \"cholesterol_mg\": 215.0, \"sodium_mg\": 643.0, \"total_carbohydrate_g\": 0.06, \"dietary_fiber_g\": 0.0, \"total_sugars_g\": 0.06, \"added_sugars_g\": 0.0, \"protein_g\": 0.85}, \"portions\": [{\"unit\": \"cup\", \"grams\": 227.0}, {\"unit\": \"tbsp\", \"grams\": 14.2}, {\"unit\": \"tsp\", \"grams\": 4.7}], \"piece\": \"\", \"note\": \"\"}\n\nget_ingredient {\"id\": \"baking_powder\"}:\n{\"id\": \"baking_powder\", \"name\": \"Baking powder, double-acting\", \"per_100g\": {\"calories_kcal\": 53.0, \"total_fat_g\": 0.0, \"saturated_fat_g\": 0.0, \"trans_fat_g\": 0.0, \"cholesterol_mg\": 0.0, \"sodium_mg\": 10600.0, \"total_carbohydrate_g\": 27.7, \"dietary_fiber_g\": 0.2, \"total_sugars_g\": 0.0, \"added_sugars_g\": 0.0, \"protein_g\": 0.0}, \"portions\": [{\"unit\": \"tbsp\", \"grams\": 13.8}, {\"unit\": \"tsp\", \"grams\": 4.6}], \"piece\": \"\", \"note\": \"\"}",
   "answer": [
     {
-      "name": "Honey milk",
+      "name": "Silver dollar pancakes",
       "servings": 2,
       "ingredients": [
         {
-          "ingredient": "whole_milk",
-          "amount": 400,
-          "unit": "g"
+          "ingredient": "all_purpose_flour",
+          "amount": 0.75,
+          "unit": "cup"
         },
         {
-          "ingredient": "honey",
-          "amount": 75,
-          "unit": "g"
+          "ingredient": "granulated_sugar",
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient": "egg",
+          "amount": 1,
+          "unit": "piece"
+        },
+        {
+          "ingredient": "whole_milk",
+          "amount": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient": "butter_salted",
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient": "baking_powder",
+          "amount": 1,
+          "unit": "tsp"
         }
       ]
     }

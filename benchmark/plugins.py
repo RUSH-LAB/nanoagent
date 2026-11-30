@@ -65,6 +65,8 @@ SYNC = ("uv", "sync", "--frozen", "--no-dev")
 INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.github.com", "media.githubusercontent.com")
 # The one folder a plugin may write to (its `filesystem: write: [workspace]` permission).
 WORKSPACE_ENV = f"{LEGACY.upper()}_WORKSPACE"
+# What make_cases.py loads into a plugin's server to trace what a call reads.
+TRACER = Path(__file__).resolve().parent / "tracer"
 PREFLIGHT_TIMEOUT = 60.0
 VERIFIER_TIMEOUT = 60.0
 ANSWER_MAX_BYTES = 1 << 20
@@ -633,9 +635,12 @@ def _strings(value: Any) -> Iterator[str]:
             yield from _strings(item)
 
 
-async def call_tool(manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float) -> dict[str, Any]:
+async def call_tool(
+    manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None
+) -> dict[str, Any]:
     """Run one plugin tool, which writes only inside ``workspace``; its checked output. ``timeout``
-    bounds the launch and the call separately."""
+    bounds the launch and the call separately. With ``trace`` (a file, and the task's data tools), the
+    server runs with tracer/sitecustomize.py, which records into the file what the call reads."""
     # Bad input is refused before the plugin is launched.
     check_input(manifest, tool, arguments)
     env = {**{name: os.environ[name] for name in manifest.env if name in os.environ}, WORKSPACE_ENV: str(workspace.resolve())}
@@ -646,10 +651,14 @@ async def call_tool(manifest: PluginManifest, tool: str, arguments: dict[str, An
         completed = subprocess.run(argv, cwd=manifest.root, env=launch_env, capture_output=True, text=True, timeout=PREFLIGHT_TIMEOUT)
     if completed.returncode:
         raise RuntimeError(f"{manifest.id}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+    readable, writable = [], [workspace]
+    if trace is not None:
+        readable, writable = [TRACER], [workspace, trace[0].parent]
+        env |= {"PYTHONPATH": str(TRACER), "TASKBENCH_TRACE": str(trace[0]), "TASKBENCH_TRACE_TOOLS": ",".join(trace[1]), "TASKBENCH_TRACE_WORKSPACE": str(workspace)}
     async with AsyncExitStack() as stack:
         # Its environment was built when it was readied: its runs neither sync it nor reach the package index.
         argv, launch_env = stack.enter_context(
-            launch(manifest.command, root=manifest.root, env={**env, "UV_NO_SYNC": "1", "UV_OFFLINE": "1"}, writable=[workspace], hosts=manifest.hosts)
+            launch(manifest.command, root=manifest.root, env={**env, "UV_NO_SYNC": "1", "UV_OFFLINE": "1"}, readable=readable, writable=writable, hosts=manifest.hosts)
         )
         params = StdioServerParameters(command=argv[0], args=argv[1:], cwd=manifest.root, env=launch_env)
         read, write = await stack.enter_async_context(stdio_client(params))
