@@ -3,7 +3,7 @@
   "plugin": "simhash-state-dedup",
   "task": "group-page-states",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: proposal 5 named data calls the model had not seen",
+  "bug": "case data does not cover what the reference uses: its reads cannot be traced: group_snapshots reads nothing that group-page-states's data tools read",
   "context": null,
   "answer": [],
   "refuse": []
