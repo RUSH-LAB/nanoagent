@@ -1,7 +1,7 @@
 [project]
 name = "student-benchmark"
 version = "0.1.0"
-description = "Coding harnesses on the plugin tasks in tasks/, judged by each plugin's verifier"
+description = "Coding harnesses on the tasks in tasks/, judged by each use case's verifier"
 requires-python = ">=3.12,<3.15"
 dependencies = [
     # A plugin's tools are an MCP server.
@@ -27,7 +27,7 @@ package = false
 [tool.ruff]
 line-length = 200
 # The plugins are the students' own code.
-extend-exclude = ["tasks"]
+extend-exclude = ["submissions"]
 
 [tool.ruff.lint]
 # Pinned, not inherited, so "clean" does not change with ruff's releases: likely bugs, not style.

@@ -1,6 +1,6 @@
 _ > sweep.SweepConfig:
 
-# Plugins in tasks/ whose cases.json has cases (e.g. [bill-split, mate-in-n]); empty runs every one.
+# Tasks in tasks/ (e.g. [bill-split]); empty runs every one.
 tasks: []
 harnesses: [claude, codex, hermes, pi, dsh]
 models: [deepseek/deepseek-v4-flash-0731]

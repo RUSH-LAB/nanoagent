@@ -2,7 +2,7 @@
 
     uv run research/paper/make_tables.py
 
-Every number the text states, as a macro, from tasks/, benchmark/ and its configs.
+Every number the text states, as a macro, from submissions/, cases/, tasks/, benchmark/ and its configs.
 """
 
 import json
@@ -19,16 +19,19 @@ def number(name: str, value) -> str:
 
 
 def counts() -> dict[str, object]:
-    tasks = sorted(path for path in (ROOT / "tasks").iterdir() if path.is_dir())
-    sources = json.loads((ROOT / "tasks/sources.json").read_text())
-    if sorted(sources) != [path.name for path in tasks]:
-        raise ValueError("tasks/sources.json does not name exactly the folders in tasks/")
-    made = [json.loads((path / "cases.json").read_text()) for path in tasks if (path / "cases.json").is_file()]
+    submissions = sorted(path.name for path in (ROOT / "submissions").iterdir() if path.is_dir())
+    sources = json.loads((ROOT / "submissions/sources.json").read_text())
+    if sorted(sources) != submissions:
+        raise ValueError("submissions/sources.json does not name exactly the folders in submissions/")
+    tasks = sorted(path.name for path in (ROOT / "tasks").iterdir() if path.is_dir())
+    cases = {path.stem: json.loads(path.read_text()) for path in (ROOT / "cases").glob("*.json")}
+    if both := sorted(set(tasks) & set(cases)):
+        raise ValueError(f"made tasks keep no cases file: {both}")
     return {
-        "NumTasks": len(tasks),
+        "NumTasks": len(submissions),
         "NumAccounts": len({source["repo"].split("/")[3].lower() for source in sources.values()}),
-        # A task in the skill layout (tasks/<t>/plugin/, piloted on bill-split) keeps its cases in use-cases/, which holds no bug.
-        "NumKept": sum(cases["bug"] is None for cases in made) + sum((path / "use-cases").is_dir() for path in tasks),
+        # A kept case is a made task (tasks/<t>/) or a cases file with no bug (cases/<t>.json, not yet made).
+        "NumKept": len(tasks) + sum(entry["bug"] is None for entry in cases.values()),
     }
 
 

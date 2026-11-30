@@ -104,7 +104,9 @@ def runs() -> dict:
             LINES[path] = (mtime, line)
         if LINES[path][1] is not None:
             lines.append(LINES[path][1])
-    return {"current": {plugin: plugins.codehash(plugin) for plugin in sorted({line["task"] for line in lines})}, "runs": lines}
+    # A task's current code hash; a run of a task not (or no longer) in tasks/ has none.
+    tasks = sorted({line["task"] for line in lines if (plugins.TASKS / line["task"] / "use-cases").is_dir()})
+    return {"current": {plugin: plugins.codehash(plugin) for plugin in tasks}, "runs": lines}
 
 
 def run_detail(run: str) -> dict:
@@ -115,7 +117,7 @@ def run_detail(run: str) -> dict:
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
         "run": home.name, "task": r["plugin"], "case": use_case(r), "model": r["model"], "harness": r["harness"],
-        "codehash": r["codehash"], "current": r["codehash"] == plugins.codehash(r["plugin"]),
+        "codehash": r["codehash"], "current": (plugins.TASKS / r["plugin"] / "use-cases").is_dir() and r["codehash"] == plugins.codehash(r["plugin"]),
         "system_prompt": r["system_prompt"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
         "trace": [message for message in transcript if message["role"] != "user"],
         "output": r["output"], "refused": r["refused"], "error": r["error"],

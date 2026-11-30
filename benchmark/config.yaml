@@ -1,6 +1,6 @@
 _ > run.RunConfig:
 
-# The run's plugin in tasks/ (one whose cases.json has cases), harness and model: required, each given
+# The run's task in tasks/ (one with use cases), harness and model: required, each given
 # on the command line (task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731).
 task: null
 harness: null
@@ -8,10 +8,8 @@ model: null
 # Finished runs each case needs, of this task's code (plugins.codehash), harness and model: a run makes
 # only the ones missing, each in its own outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/.
 repeats: 1
-# Seconds the harness, and the reference tool, may take before the run fails; and readying the plugin's
-# Python environment (uv sync), off the clock.
+# Seconds the harness may take before the run fails.
 timeout: 900.0
-sync_timeout: 600.0
 
 # Where every harness reaches its model: OpenRouter's API root (Claude Code gets the same server's
 # Anthropic-compatible API, the root without /v1), the variable holding its key (run.sh loads it from
@@ -36,10 +34,8 @@ prices > dict[run.Model, run.Prices]:
     cache_write: 0.14
     output: 0.28
 
-# Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md)
-# and this one user message; the case itself is a skill (plugins.render_skill), {skill} its name.
+# Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
-user_message: Use the {skill} skill to complete the task.
 
 # Each harness's runner options. Pinned npx packages, so every run profiles the same harness; the
 # benchmark's outer sandbox isolates each run, so codex and dsh do not start a second one. `skills` is

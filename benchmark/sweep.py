@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 
 @dataclass
 class SweepConfig(Config):
-    # Plugins in tasks/ whose cases.json has cases; empty runs every one.
+    # Tasks in tasks/; empty runs every one.
     tasks: list[str] = MISSING
     harnesses: list[Harness] = MISSING
     models: list[Model] = MISSING
@@ -36,7 +36,7 @@ class SweepConfig(Config):
 def main(config: SweepConfig) -> int:
     if config.max_parallel < 1:
         raise ValueError(f"max_parallel must be at least 1, not {config.max_parallel}")
-    tasks = config.tasks or sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir() and (cases := plugins.load_cases(path.name)) is not None and cases.bug is None)
+    tasks = config.tasks or sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir())
     combos = [(task, harness.value, model.value) for task in tasks for harness in config.harnesses for model in config.models]
     running: dict[int, tuple[str, str, str]] = {}
     failed: list[tuple[str, str, str]] = []

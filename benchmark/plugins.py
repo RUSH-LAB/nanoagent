@@ -1,8 +1,9 @@
-"""The plugins in tasks/: loading one, its cases, its Python environment, its sandbox, its tools and its verifier.
+"""The tasks and the student plugins they are made from: loading a plugin, its cases, its Python environment,
+its sandbox, its tools and its verifier; and reading a task.
 
-Each tasks/<plugin>/ holds a plugin's source folder (tasks/<plugin>/plugin/ once its task is moved there, else
-tasks/<plugin>/ itself; see :func:`plugin_root`), its cases in cases.json and the agent's skill in skill/. A run
-copies the source out of the checkout, readies its
+A plugin's source is submissions/<plugin>/, the student's code unchanged, and its make-time cases are
+cases/<plugin>.json. Both are read only at make time (make_cases.py). A task, tasks/<plugin>/, is what a run
+reads, and nothing else (see :func:`use_cases`). Making a case copies the source out of the checkout, readies its
 Python environment (``uv sync`` from its uv.lock, in the sandbox) and loads its manifest. The
 plugins were written for the plugin host this benchmark split from, so their files carry that
 host's name (:data:`LEGACY`): the manifest file, its ``spec`` and the type tags naming the spec's
@@ -51,11 +52,13 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.types import TextContent
 from omegaconf import MISSING
-from slimconfig import Config, Output, build_output, load_config, load_output, output_schema
+from slimconfig import Config, Output, build_output, load_config, output_schema
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
-# The name the plugins in tasks/ were made under, the only place it is written.
+SUBMISSIONS = ROOT / "submissions"
+CASES = ROOT / "cases"
+# The name the plugins in submissions/ were made under, the only place it is written.
 LEGACY = "nanoagent"
 MANIFEST = f"{LEGACY}.yaml"
 SPEC = f"{LEGACY}.plugin/v0001"
@@ -345,7 +348,7 @@ class Refusal:
 
 @dataclass
 class Cases(Output):
-    """tasks/<plugin>/cases.json: the task the plugin is benchmarked by and its inputs, to answer and to
+    """cases/<plugin>.json: the task the plugin is benchmarked by and its inputs, to answer and to
     refuse, or the bug that leaves it none; with the plugin version make_cases.py checked them at."""
 
     plugin: str
@@ -603,7 +606,9 @@ def launch(argv: Sequence[str], *, root: Path, env: dict[str, str], readable: Se
 def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
     """The plugin's source folder copied out of the checkout (so uv cannot find the benchmark's project),
     its Python environment readied in the sandbox, while the block runs."""
-    source = plugin_root(plugin)
+    source = SUBMISSIONS / plugin
+    if not source.is_dir():
+        raise FileNotFoundError(f"no submission {plugin} in {SUBMISSIONS}")
     with tempfile.TemporaryDirectory(prefix="taskbench-plugin-") as directory:
         root = Path(directory).resolve() / plugin
         shutil.copytree(source, root, symlinks=True)
@@ -822,23 +827,6 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
     )
 
 
-def judge(manifest: PluginManifest, task: TaskDefinition, arguments: dict[str, Any], refuse: bool, reference: dict[str, Any] | None, workspace: Path) -> tuple[bool, str]:
-    """Whether the answer.json in ``workspace`` is right for the case, and why: the case's outcome
-    (answer or refuse), the answer's type, then the plugin's verifier against the pinned ``reference``."""
-    output, refused, failure = read_answer(workspace)
-    if failure is not None:
-        return False, failure
-    if refuse:
-        return (True, f"refused: {refused}") if refused else (False, "did not refuse a case to refuse")
-    if refused:
-        return False, f"refused a case to answer: {refused}"
-    try:
-        build_output(output, task.output_type)
-    except (TypeError, ValueError) as error:
-        return False, f"invalid answer: {error}"
-    verdict = verify_task(manifest, task.id, arguments, output, reference, workspace)
-    return verdict["valid"], verdict["message"]
-
 
 # ---------------------------------------------------------------------------------------------------
 # The skill a coding agent is given: plain instructions, with only the answer's shape formatted, by placeholders.
@@ -939,46 +927,30 @@ def skill_text(task: TaskDefinition, body: str, fields: Sequence[str] | None = N
     )
 
 
-def render_skill(task: TaskDefinition, cases: Cases, case_id: str) -> str:
-    """An old-layout case's SKILL.md: the job, its background and its input, then the answer's shape."""
-    arguments, _ = cases.case(case_id)
-    given = "\n".join(f"- {name}: {_text(value)}" for name, value in arguments.items()) or "None: the task takes no input."
-    body = f"## The job\n\n{task.description.rstrip('.')}.\n\n## Background and rules\n\n{cases.context.strip()}\n\n## The input\n\n{given}"
-    return skill_text(task, body)
-
 
 # ---------------------------------------------------------------------------------------------------
-# The two task layouts, read here and nowhere else while the skill layout is piloted on bill-split.
-#
-#   old:   tasks/<plugin>/ is the plugin's source, its cases in tasks/<plugin>/cases.json.
-#   skill: a self-contained task. skill/<task>/SKILL.md the general how-to; use-cases/NNN.json each case,
-#          {"prompt": the whole message the agent gets, "verifier": "verifiers/verifier_NNN.py"}; and that
-#          verifier, standard-library Python holding EXPECTED and check(workspace). plugin/ is the source it
-#          was made from (moved unchanged): make_cases.py reads it, a run never does.
-#   A task is in the skill layout when tasks/<plugin>/use-cases/ exists.
+# A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<task>/SKILL.md the general how-to;
+# use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
+# "verifiers/verifier_NNN.py"}; and that verifier, standard-library Python holding EXPECTED and check(workspace).
 
 
-def moved(plugin: str) -> bool:
-    if not (TASKS / plugin).is_dir():
-        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
-    return (TASKS / plugin / "use-cases").is_dir()
-
-
-def plugin_root(plugin: str) -> Path:
-    """The plugin's source folder: plugin/ once moved there, else the task's folder itself."""
+def task_folder(plugin: str) -> Path:
+    """tasks/<plugin>/, which must hold use cases: a clear failure for any other folder."""
     folder = TASKS / plugin
-    return folder / "plugin" if (folder / "plugin").is_dir() else folder
+    if not (folder / "use-cases").is_dir():
+        made = (CASES / f"{plugin}.json").is_file()
+        why = f"it is not made yet: make it from cases/{plugin}.json with make_cases.py 'move=[{plugin}]'" if made else "there is no such task"
+        raise FileNotFoundError(f"tasks/{plugin}/ has no use-cases/: {why}")
+    return folder
 
 
 def codehash(plugin: str) -> str:
     """Which task a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked files of
-    the task (``git ls-files``; for a skill-layout task, all but plugin/, which a run never reads), each as
-    its relative path and its working-tree bytes, in sorted order. Untracked files cannot change it."""
-    folder = TASKS / plugin
-    skill_layout = moved(plugin)
+    tasks/<plugin>/ (``git ls-files``), each as its relative path and its working-tree bytes, in sorted
+    order. Untracked files cannot change it."""
+    folder = task_folder(plugin)
     listed = subprocess.run(["git", "ls-files", "-z", "--", str(folder.relative_to(ROOT))], cwd=ROOT, capture_output=True, check=True).stdout
     paths = sorted(Path(name.decode()).relative_to(folder.relative_to(ROOT)).as_posix() for name in listed.split(b"\0") if name)
-    paths = [name for name in paths if not (skill_layout and name.startswith("plugin/"))]
     if not paths:
         raise ValueError(f"tasks/{plugin}/ has no git-tracked files to hash")
     digest = hashlib.sha256()
@@ -987,15 +959,9 @@ def codehash(plugin: str) -> str:
     return digest.hexdigest()[:8]
 
 
-def load_cases(plugin: str) -> Cases | None:
-    """An old-layout plugin's cases.json (a bug entered for it, or its cases), or None when it has none."""
-    path = TASKS / plugin / "cases.json"
-    return load_output(str(path), Cases) if not moved(plugin) and path.is_file() else None
-
-
 @dataclass(frozen=True)
 class UseCase:
-    """One case of a task in the skill layout: tasks/<plugin>/use-cases/<id>.json."""
+    """One case of a task: tasks/<plugin>/use-cases/<id>.json."""
 
     plugin: str
     id: str
@@ -1009,9 +975,9 @@ class UseCase:
 
 
 def use_cases(plugin: str) -> list[UseCase]:
-    """A skill-layout task's cases, each with exactly the keys prompt and verifier."""
+    """A task's cases, each with exactly the keys prompt and verifier."""
     cases = []
-    for path in sorted((TASKS / plugin / "use-cases").glob("*.json")):
+    for path in sorted((task_folder(plugin) / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(value, dict) or set(value) != {"prompt", "verifier"} or not all(isinstance(text, str) for text in value.values()):
             raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}")

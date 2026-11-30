@@ -1,16 +1,13 @@
-"""One run: one task, one harness and one model, judged by the plugin's own verifier.
+"""One run: one task, one harness and one model, judged by each use case's verifier.
 
     ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731
 
 Each case runs in a folder of its own, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/:
 result.json, transcript.json, requests.jsonl (every model request as sent) and workspace/ (what the
-harness wrote, its working directory). The harness gets the config's system prompt and the task's skill,
-installed in the folder of its private home it reads skills from. A task in the skill layout
-(plugins.py) gives each use case's prompt verbatim and its SKILL.md, and the use case's verifier file
-judges the workspace against its stored EXPECTED. An old-layout task (tasks/<plugin>/cases.json, made by
-make_cases.py) has a copy of the plugin readied (`uv sync` in the sandbox, off the clock), each case's
-right answer pinned with the plugin's reference tool, a skill rendered per case (plugins.render_skill)
-and the config's user message. A run makes only the runs `repeats` still needs of this code
+harness wrote, its working directory). The harness gets the config's system prompt, the use case's prompt
+verbatim and the task's SKILL.md, installed in the folder of its private home it reads skills from; the
+use case's verifier file judges the workspace against its stored EXPECTED. A run reads only tasks/<plugin>/
+(plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this code
 (plugins.codehash), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider and reasoning effort.
 sweep.py runs many at once; summary.py sums them up.
@@ -118,17 +115,14 @@ class RunConfig(Config):
     model: Model | None = MISSING
     # Finished runs each case needs of this code, harness and model: a run makes the ones missing.
     repeats: int = MISSING
-    # Seconds the harness, and the reference tool, may take before the run fails; and readying the
-    # plugin's Python environment, off the clock.
+    # Seconds the harness may take before the run fails.
     timeout: float = MISSING
-    sync_timeout: float = MISSING
     openrouter: OpenRouter = field(default_factory=OpenRouter)
     # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
     reasoning_effort: str = MISSING
     prices: dict[Model, Prices] = MISSING
-    # The system prompt every harness is given, and the user message, with {skill} the skill's name.
+    # The system prompt every harness is given.
     system_prompt: str = MISSING
-    user_message: str = MISSING
     # Each harness's runner options (every runner also gets the model and its route to OpenRouter).
     harness_options: dict[Harness, HarnessOptions] = MISSING
 
@@ -176,8 +170,8 @@ class Result(Output):
     output: dict[str, Any] | None
     refused: str | None
     error: str | None
-    # The right answer: a use case's EXPECTED, or the reference tool's answer this run pinned (null for a case
-    # to decline); and an old-layout case to refuse, the reference's rejection.
+    # The right answer: the use case's EXPECTED (null for a case to decline); and, in a run made before
+    # tasks were self-contained, the reference's rejection of a case to refuse.
     expected: dict[str, Any] | None
     reference_error: str | None
     # The harness's standard profile, and what it reports of itself (its cost, its own clock).
@@ -187,9 +181,8 @@ class Result(Output):
     timeline: list[dict[str, Any]]
     # The run's input beyond the case: the system prompt and the prompt it gave the harness's runner (the
     # runner's own wrapping of it is the timeline's prompt event), the skill's name and the SKILL.md it got,
-    # the use case (an old-layout case's id), what judged the answer (relative to the task's folder:
-    # the case's verifier file, or the plugin's verifier package), its timeout, the model's prices and the
-    # harness's options.
+    # the use case, what judged the answer (the case's verifier file, relative to the task's folder), its
+    # timeout, the model's prices and the harness's options.
     system_prompt: str
     prompt: str
     skill_name: str
@@ -323,15 +316,6 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
     }
 
 
-def cases_of(plugin: str) -> plugins.Cases:
-    """An old-layout plugin's cases.json, which must have cases."""
-    cases = plugins.load_cases(plugin)
-    if cases is None:
-        raise ValueError(f"{plugin} has no tasks/{plugin}/cases.json: make it with make_cases.py")
-    if cases.bug is not None:
-        raise ValueError(f"{plugin} has no cases: {cases.bug}")
-    return cases
-
 
 def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tuple[Path, Path, str]:
     """A new run's folder, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, its workspace and its start."""
@@ -368,26 +352,10 @@ def record(config: RunConfig, home: Path, done: dict[str, Any], judged: tuple[bo
     return result
 
 
-def run_case(config: RunConfig, codehash: str, manifest: plugins.PluginManifest, cases: plugins.Cases, case_id: str) -> Result:
-    """An old-layout case, worked once against the reference this run pins; its result, judged."""
-    arguments, refusal = cases.case(case_id)
-    task = manifest.task(cases.task)
-    reference, rejection = asyncio.run(plugins.pin(manifest, plugins.reference_tool(task), arguments, refusal, config.timeout))
-    home, workspace, started = fresh(cases.plugin, codehash, case_id, config.model.value, config.harness.value)
-    skill = plugins.render_skill(task, cases, case_id)
-    prompt = config.user_message.format(skill=task.id)
-    done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, prompt, (task.id, skill)))
-    judged = (False, done["error"]) if done["error"] is not None else plugins.judge(manifest, task, arguments, refusal is not None, reference, workspace)
-    return record(
-        config, home, done, judged, plugin=cases.plugin, codehash=codehash, started_at=started, task=task.id, plugin_version=manifest.version, case=case_id, arguments=arguments,
-        expected_outcome="refuse" if refusal else "answer", expected=reference, reference_error=rejection, prompt=prompt, skill_name=task.id, skill=skill,
-        use_case=case_id, verifier="verifier/",
-    )
-
 
 def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Result:
-    """A skill-layout case, worked once: the skill installed, the case's prompt sent verbatim, and the
-    case's standalone verifier file judging the workspace against its EXPECTED. Nothing of plugin/ is read."""
+    """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
+    standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
     skill = case.skill.read_text(encoding="utf-8")
@@ -414,17 +382,12 @@ def main(config: RunConfig) -> int:
     if package is not None and not npm_package_cache(OUTPUTS, package).is_dir():
         raise FileNotFoundError(f"{package} was not fetched: run install.sh")
     plugins.isolate()
-    moved = plugins.moved(config.task)
-    if moved:
-        use_cases = {case.id: case for case in plugins.use_cases(config.task)}
-        if not use_cases:
-            raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
-        for case in use_cases.values():
-            plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
-        ids = list(use_cases)
-    else:
-        cases = cases_of(config.task)
-        ids = cases.ids()
+    use_cases = {case.id: case for case in plugins.use_cases(config.task)}
+    if not use_cases:
+        raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
+    for case in use_cases.values():
+        plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
+    ids = list(use_cases)
     codehash = plugins.codehash(config.task)
     todo = []
     for case_id in ids:
@@ -445,15 +408,8 @@ def main(config: RunConfig) -> int:
             flush=True,
         )
 
-    if moved:
-        # A self-contained task: nothing of the plugin is readied or read.
-        for case_id in todo:
-            report(run_use_case(config, codehash, use_cases[case_id]))
-    else:
-        with plugins.prepared_plugin(config.task, config.sync_timeout) as root:
-            manifest = plugins.load_manifest(root)
-            for case_id in todo:
-                report(run_case(config, codehash, manifest, cases, case_id))
+    for case_id in todo:
+        report(run_use_case(config, codehash, use_cases[case_id]))
     return 1 if errors else 0
 
 

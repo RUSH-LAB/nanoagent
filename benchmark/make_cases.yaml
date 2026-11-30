@@ -1,6 +1,6 @@
 _ > make_cases.MakeCasesConfig:
 
-# The plugins to work, or null for every plugin without a tasks/<plugin>/cases.json.
+# The plugins to work, or null for every plugin with no cases/<plugin>.json and no tasks/<plugin>/.
 only: null
 # The proposing model, on OpenRouter, and its price per million tokens (deepseek-v4-flash on 2026-11-05).
 model: deepseek/deepseek-v4-flash-0731
@@ -9,7 +9,7 @@ output_price: 0.3
 max_tokens: 32000
 read_timeout: 300.0
 reasoning_effort: null
-# Proposals per task, tasks worked at once, seconds the reference tool may take, and readying a plugin may take.
+# Proposals per task, tasks worked (or made, by move) at once, seconds the reference tool may take, and readying a plugin may take.
 attempts: 5
 workers: 3
 timeout: 300.0
@@ -19,7 +19,7 @@ recheck: false
 # Characters of each plugin file, and of all of them, the model reads.
 file_chars: 20000
 source_chars: 120000
-# Tasks with kept cases to move to the skill layout: plugin/, skill/, use-cases/, verifiers/ (see plugins.py).
+# Plugins with kept cases to make tasks of: tasks/<plugin>/{skill,use-cases,verifiers}/ (see plugins.py).
 move: []
 # The model's request for a case's prompt: what a user would type, which code checks gives every value of
 # the case's data and no answer value.
