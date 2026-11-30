@@ -10,7 +10,7 @@ max_tokens: 32000
 read_timeout: 300.0
 reasoning_effort: null
 # Proposals per task, tasks worked at once, seconds the reference tool may take, and readying a plugin may take.
-attempts: 3
+attempts: 5
 workers: 3
 timeout: 300.0
 sync_timeout: 600.0
@@ -23,8 +23,10 @@ system_prompt: |-
   A case is one input to the task, which the task's reference must answer, and the context a coding agent needs to answer that input by itself: it gets the task's description, your context, the input and the input and output JSON Schemas, but none of the plugin's tools, code or files.
 
   Reply with exactly one JSON object and nothing else:
-  {{"context": "<text>", "input": {{<the task's input>}}}}
-  with a third key, "answer", when the request asks for one.
+  {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
+  with a fourth key, "answer", when the request asks for one.
+
+  The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
   The input:
   - follows the input JSON Schema exactly (every required field, no extra field, the right types and enum values);
@@ -34,7 +36,7 @@ system_prompt: |-
   The context, in plain sentences like these examples:
   - "Use Open-Meteo's historical weather (its archive of daily highest and lowest 2 m air temperature and total precipitation), each city's day in its own time zone, at these 40 cities and coordinates: ... The day must be over in every city."
   - "Split the items into exactly batch_count non-empty batches so that the greatest batch load (the sum of its items' weights) is as small as it can be. Several partitions can reach that smallest greatest load. Answer with the one whose canonical form is smallest: ..."
-  It says where the data comes from (the public API, its endpoint and parameters, or the plugin's own data written out in full when it is small, since the agent cannot read the plugin's files), and every rule the reference tool and the verifier apply that the schemas do not say: units, rounding, ordering, tie-breaks, conventions. It describes the task, not the answer: never state the answer to the input. It does not mention the plugin, its tools, the reference, or limits on the plugin agent's tool calls or steps.
+  It says where the data comes from (the outputs of your calls, appended below it; the public API, its endpoint and parameters, or the plugin's own data written out in full when it is small, since the agent cannot read the plugin's files), and every rule the reference tool and the verifier apply that the schemas do not say: units, rounding, ordering, tie-breaks, conventions. It describes the task, not the answer: never state the answer to the input. It does not mention the plugin, its tools, the reference, or limits on the plugin agent's tool calls or steps.
 prompt: |-
   Plugin: {plugin}
   Task: {task}: {description}
@@ -50,6 +52,9 @@ prompt: |-
   The task's output JSON Schema:
   {output_schema}
 
+  The task's data tools, which your calls may name:
+  {data_tools}
+
   {pinning}
 
   The plugin's files:
@@ -57,4 +62,6 @@ prompt: |-
 pinned_by: |-
   The reference tool, whose answer to the input is the case's right answer: {tool}: {description}
 unpinned: |-
-  No tool pins this task's right answer: the plugin's verifier judges an output by itself. Add a third key, "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
+  No tool pins this task's right answer: the plugin's verifier judges an output by itself. Add a fourth key, "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
+data_shown: |-
+  Propose again, the same JSON object, now that you have seen these outputs: list in "calls" every call whose output the agent needs (add calls when these outputs show you need more, drop calls it does not need), and write the context and input to match them.
