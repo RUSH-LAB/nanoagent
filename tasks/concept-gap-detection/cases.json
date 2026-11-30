@@ -3,17 +3,8 @@
   "plugin": "concept-gap-detection",
   "task": "find-concept-gaps",
   "version": "0.1.3",
-  "bug": null,
-  "context": "This is the edge-cases corpus, a small hand-built dataset of 76 papers and 18 concepts designed to exercise boundary conditions: pairs at exactly the Jaccard ceiling, pairs whose cosine is exactly 0.80, pairs that never co-occur, a concept at exactly min_papers, a similar nested pair (excluded from related pairs), a dissimilar pair, and pairs with Jaccard 1 and 0.5. A concept is frequent when at least min_papers=4 papers mention it; since below-floor has only 3 papers it is not frequent. Two concepts are similar when the exact cosine rule holds with threshold 0.80, and a related pair (similar, not nested) is a gap when its Jaccard |A\u2229B|/|A\u222aB| is at most max_jaccard=0.25. The cost budget is 60 and min_recall is 1.0, so every gap must be found. Use the tool outputs below: build signatures with the given row count, then check a rank range of the related pairs; check_pairs returns the exact gaps it found, and the correct output is exactly those pairs, each once, with a and b as returned, and no other pair.\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\ndescribe_corpus {\"dataset\": \"edge-cases\", \"min_papers\": 4, \"threshold\": \"0.80\"}:\n{\"dataset\": \"edge-cases\", \"papers\": 76, \"concepts\": 18, \"frequent_concepts\": 17, \"frequent_postings\": 87, \"related_pairs\": 6, \"related_check_cost\": 65, \"hash_rows\": 256, \"row_rate\": \"0.001\"}\n\nbuild_signatures {\"cost_budget\": 60, \"dataset\": \"edge-cases\", \"max_jaccard\": \"0.25\", \"min_papers\": 4, \"rows\": 32, \"threshold\": \"0.80\"}:\n{\"signature_id\": \"edge-cases-r32\", \"cost_charged\": 3, \"cost_used\": 3, \"cost_remaining\": 57, \"related_pairs\": 6, \"histogram\": [{\"min_matches\": 0, \"max_matches\": 0, \"min_estimate\": \"0.0000\", \"max_estimate\": \"0.0000\", \"pairs\": 2, \"check_cost\": 19, \"first_rank\": 1, \"last_rank\": 2}, {\"min_matches\": 5, \"max_matches\": 5, \"min_estimate\": \"0.1562\", \"max_estimate\": \"0.1562\", \"pairs\": 1, \"check_cost\": 10, \"first_rank\": 3, \"last_rank\": 3}, {\"min_matches\": 11, \"max_matches\": 11, \"min_estimate\": \"0.3437\", \"max_estimate\": \"0.3437\", \"pairs\": 1, \"check_cost\": 14, \"first_rank\": 4, \"last_rank\": 4}, {\"min_matches\": 13, \"max_matches\": 13, \"min_estimate\": \"0.4062\", \"max_estimate\": \"0.4062\", \"pairs\": 1, \"check_cost\": 12, \"first_rank\": 5, \"last_rank\": 5}, {\"min_matches\": 32, \"max_matches\": 32, \"min_estimate\": \"1.0000\", \"max_estimate\": \"1.0000\", \"pairs\": 1, \"check_cost\": 10, \"first_rank\": 6, \"last_rank\": 6}]}",
-  "answer": [
-    {
-      "dataset": "edge-cases",
-      "min_papers": 4,
-      "threshold": "0.80",
-      "max_jaccard": "0.25",
-      "cost_budget": 60,
-      "min_recall": "1.0"
-    }
-  ],
+  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:36, verifier/checks.py:38",
+  "context": null,
+  "answer": [],
   "refuse": []
 }

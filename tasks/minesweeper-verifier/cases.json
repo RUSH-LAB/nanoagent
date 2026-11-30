@@ -3,25 +3,8 @@
   "plugin": "minesweeper-verifier",
   "task": "play-game",
   "version": "0.1.10",
-  "bug": null,
-  "context": "Play a fixed 5x5 Minesweeper game. The mine positions are at (0,3), (1,4), (3,2), and (4,4). The opening click is (0,0), which floods open all zero-connected cells, leaving exactly these covered indices (row-major index = row*5+col): 3, 4, 8, 9, 13, 14, 17, 18, 19, 22, 23, 24. Call play_game with the provided order, which contains each covered index exactly once. play_game reveals cells in that order on a fresh board and returns the completed game: a game_id, the history of explicit reveals (zero-based row/col), and the terminal status (won or lost). Return that PlayOutput object exactly as returned by the tool.\n\nThe data for this case: each call below, with its arguments, and its output, verbatim JSON.\n\nplay_game {\"order\": [3, 4, 8, 9, 13, 14, 17, 18, 19, 22, 23, 24]}:\n{\"game_id\": \"round-e9c9c20887d841d4b3fda8521e41e340-3\", \"history\": [{\"row\": 0, \"col\": 3}], \"status\": \"lost\"}",
-  "answer": [
-    {
-      "order": [
-        3,
-        4,
-        8,
-        9,
-        13,
-        14,
-        17,
-        18,
-        19,
-        22,
-        23,
-        24
-      ]
-    }
-  ],
+  "bug": "needs the plugin's tools: the verifier checks a file a plugin tool writes: verifier/checks.py:139",
+  "context": null,
+  "answer": [],
   "refuse": []
 }

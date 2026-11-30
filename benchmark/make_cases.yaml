@@ -14,6 +14,8 @@ attempts: 5
 workers: 3
 timeout: 300.0
 sync_timeout: 600.0
+# Check every existing cases file again, not only those whose plugin moved past the version they were checked at.
+recheck: false
 # Characters of each plugin file, and of all of them, the model reads.
 file_chars: 20000
 source_chars: 120000
