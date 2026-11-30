@@ -741,8 +741,14 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             answer = {key: value for key, value in reference.items() if key in fields}
                             files = reference_files(manifest, task, tool, arguments, reference, config.timeout)
                             if not files or not plugin_accepts(manifest, task, arguments, reference, answer, files):
-                                record["reason"] = needs + (" (and with the files the reference writes too)" if files else " (the reference writes no file)")
-                                break
+                                if keys == answering:
+                                    record["reason"] = needs + (" (and with the files the reference writes too)" if files else " (the reference writes no file)")
+                                    break
+                                # The files the verifier reads are the agent's to write: the model proposes them with the answer.
+                                keys = answering
+                                messages.append({"role": "user", "content": f"The verifier needs more than the reference's answer: {needs}\n\n{config.unanswered}\n{config.answer_files}\n\nPropose again, with those keys."})
+                                errors.append(needs)
+                                continue
                             record["answer"] = (answer, files)
                 except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
                     error = f"{type(failure).__name__}: {failure}"
@@ -1040,6 +1046,7 @@ def free_objects(schema: Any) -> bool:
 
 def case_prompt(
     config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
+    shipped: dict[str, str],
 ) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
@@ -1063,6 +1070,8 @@ def case_prompt(
         given = f"{text}\n{rules}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and name not in rules})] if found]
+        # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
+        problems += [f"it names {found}: the data is in the skill's own file(s) {sorted(shipped.values())}, which the skill describes; say only the question" for found in [named(prompt, set(shipped) | {Path(path).name for path in shipped})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
         fence = "```" in prompt and "```" not in text
         # Whether a case can be done is the agent's to find: the prompt never says it.
@@ -1452,6 +1461,7 @@ def move(
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
         rules, reference_data, resource_names = context_parts(cases.context)
         resources = dict(resource_file(root, name) for name in resource_names)
+        shipped = {name: resource_file(root, name)[0] for name in resource_names}
         if len(resources) != len(resource_names) or "SKILL.md" in resources:
             raise ValueError(f"{plugin}: two resources export to one file name, or one is named SKILL.md: {resource_names}")
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
@@ -1541,7 +1551,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as, shipped),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
