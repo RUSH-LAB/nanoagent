@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you split these six items into three non-empty batches while keeping the heaviest batch as light as possible? The items are a with weight 7, b with weight 7, c with weight 6, d with weight 5, e with weight 4, and f with weight 3. Please use the balance-batches skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you split these items into three non-empty batches while keeping the biggest batch as small as possible? The items are a weighing 3, b weighing 1, c weighing 4, d weighing 1, e weighing 5, f weighing 9, g weighing 2, h weighing 6, and i weighing 5. Please use the balance-batches skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_010.py"
+}
