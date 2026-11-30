@@ -41,7 +41,7 @@ You are given a sequence of tree insertion and deletion requests for one of thre
 
 - When deleting a node with two children, replace its key with its in-order successor: the smallest key in the node's right subtree. Then remove that successor from its original position.
 - For AVL, rebalance at every ancestor where needed after deletion.
-- For LLRB, move red links toward the deletion path before descending, then restore left-leaning form on the way up.
+- For LLRB, follow the deletion procedure in the LLRB rules.
 
 ## BST rules
 
@@ -55,15 +55,34 @@ You are given a sequence of tree insertion and deletion requests for one of thre
 
 ## LLRB rules
 
-- Use the left-leaning 2-3 red-black variant.
+- Use the left-leaning 2-3 red-black variant. An empty link counts as black.
 - Invariants: the root is black; no red right links; no consecutive red links; equal black heights on all paths.
-- Insertion creates a new red leaf, then repairs on the way back up:
-  - left-rotate a right red link;
-  - right-rotate consecutive left red links;
-  - flip colors to split temporary 4-nodes.
-- Deletion moves red links toward the deletion path before descending, then restores left-leaning form on ascent.
-- Normalize the root to black after every operation. Root recolors are actual recolors and are included in the recolor trace.
-- Rotations and recolors are separate ordered traces. A double rotation is two primitive rotations in execution order.
+- Follow these procedures exactly, because the rotation and recolor traces record every step they take.
+
+Primitives:
+
+- Paint a node a color: if its color differs, record a recolor (key, old color, new color) and change it; if it already has that color, record nothing.
+- Turn a node left or right: remember the node's color, rotate (record the rotation with that node as pivot and its child as new root), paint the new subtree root the remembered color, then paint the old node red.
+- Flip a node: for the node, then its left child, then its right child, paint each black if it is red and red otherwise.
+- Fix a node, in order: if its right child is red (and, during insertion only, its left child is not red), turn it left; then if its left child and that child's left child are both red, turn it right; then if both its children are red, flip it.
+
+Insertion: an empty link becomes a new red node with the key. Otherwise go left when the key is smaller than the node's key and right otherwise, then fix the node on the way back up (using the insertion form of fix).
+
+Move red left: flip the node; if its right child's left child is red, turn the right child right, turn the node left, and flip the node.
+
+Move red right: flip the node; if its left child's left child is red, turn the node right and flip the node.
+
+Remove the minimum of a subtree: if the node has no left child, it is removed. Otherwise, if its left child and that child's left child are both not red, move red left; remove the minimum from the left subtree; fix the node.
+
+Deleting a key from a node:
+
+1. If the key is smaller than the node's key: if its left child and that child's left child are both not red, move red left; delete from the left subtree.
+2. Otherwise: if the left child is red, turn the node right. Then if the key equals the node's key and the node has no right child, the node is removed. Otherwise, if its right child and that child's left child are both not red, move red right. Then if the key equals the node's key, copy its in-order successor's key into the node (the node keeps its color) and remove the minimum of the right subtree; else delete from the right subtree.
+3. Fix the node on the way back up.
+
+Before a deletion starts, if neither child of the root is red, paint the root red. After every insertion or deletion, paint the root black if a tree remains.
+
+- Rotations and recolors are separate ordered traces, each in the exact order the steps above perform them. A double rotation is two primitive rotations in execution order.
 
 ## Heights and colors
 
