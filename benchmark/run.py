@@ -185,14 +185,14 @@ class Result(Output):
     timeline: list[dict[str, Any]]
     # The run's input beyond the case: the system prompt and the prompt it gave the harness's runner (the
     # runner's own wrapping of it is the timeline's prompt event), the skill's name and the SKILL.md it got,
-    # the use case (null for an old-layout case), what judged the answer (relative to the task's folder:
+    # the use case (an old-layout case's id), what judged the answer (relative to the task's folder:
     # the case's verifier file, or the plugin's verifier package), its timeout, the model's prices and the
     # harness's options.
     system_prompt: str
     prompt: str
     skill_name: str
     skill: str
-    use_case: str | None
+    use_case: str
     verifier: str
     timeout_seconds: float
     prices: dict[str, float]
@@ -379,7 +379,7 @@ def run_case(config: RunConfig, codehash: str, manifest: plugins.PluginManifest,
     return record(
         config, home, done, judged, plugin=cases.plugin, codehash=codehash, started_at=started, task=task.id, plugin_version=manifest.version, case=case_id, arguments=arguments,
         expected_outcome="refuse" if refusal else "answer", expected=reference, reference_error=rejection, prompt=prompt, skill_name=task.id, skill=skill,
-        use_case=None, verifier="verifier/",
+        use_case=case_id, verifier="verifier/",
     )
 
 

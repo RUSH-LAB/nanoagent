@@ -209,18 +209,6 @@ class PluginManifest:
 _LOADING = threading.Lock()
 
 
-def codehash(plugin: str) -> str:
-    """The plugin's version: SHA-256 over the sorted relative paths and bytes of every file under tasks/<plugin>/, first 8 hex digits."""
-    folder = TASKS / plugin
-    if not folder.is_dir():
-        raise FileNotFoundError(f"no plugin at {folder}")
-    digest = hashlib.sha256()
-    for path in sorted(path for path in folder.rglob("*") if path.is_file()):
-        digest.update(str(path.relative_to(folder)).encode())
-        digest.update(path.read_bytes())
-    return digest.hexdigest()[:8]
-
-
 def load_manifest(source: Path) -> PluginManifest:
     """Load the plugin folder ``source``, or raise :class:`PluginError` naming every broken rule."""
     root = Path(source).resolve()
@@ -957,12 +945,19 @@ def render_skill(task: TaskDefinition, cases: Cases, case_id: str) -> str:
 
 
 def codehash(plugin: str) -> str:
-    """The first 8 hex digits of a SHA-256 over every file of tasks/<plugin>/ (bytecode caches aside), each
-    as its relative path and its bytes, in sorted order: which code and case a run was made with."""
+    """Which code and cases a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked
+    files under tasks/<plugin>/ (``git ls-files``), each as its relative path and its working-tree bytes,
+    in sorted order. Untracked files (.env, .venv, __pycache__) cannot change it."""
     folder = TASKS / plugin
+    if not folder.is_dir():
+        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
+    listed = subprocess.run(["git", "ls-files", "-z", "--", str(folder.relative_to(ROOT))], cwd=ROOT, capture_output=True, check=True).stdout
+    paths = sorted(Path(name.decode()).relative_to(folder.relative_to(ROOT)).as_posix() for name in listed.split(b"\0") if name)
+    if not paths:
+        raise ValueError(f"tasks/{plugin}/ has no git-tracked files to hash")
     digest = hashlib.sha256()
-    for path in sorted((path for path in folder.rglob("*") if path.is_file() and "__pycache__" not in path.parts), key=lambda path: path.relative_to(folder).as_posix()):
-        digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
+    for name in paths:
+        digest.update(name.encode() + b"\0" + (folder / name).read_bytes() + b"\0")
     return digest.hexdigest()[:8]
 
 
