@@ -6,12 +6,12 @@
 
 **No LLM as judge.** A plugin's verifier is deterministic code and decides every case. Never use a model to verify a result.
 
-**Keep it flat.** A few Python files at the root (see README.md), `pi-runner/`, `cases/` and `tasks/`. No packages, `src/`, tests or example steps.
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/` (see README.md), with `benchmark/pi-runner/`; each task is its student's repo in `tasks/<plugin>/`, its cases in `tasks/<plugin>/cases.json`. No packages, `src/`, tests or example steps, and no Python at the root.
 
 ## Configuration
 
-All config comes from YAML files (`config.yaml`, `make_cases.yaml`), read with slimconfig, with `key=value` overrides on the command line. Never `argparse`.
+All config comes from YAML files (`benchmark/*.yaml`), read with slimconfig, with `key=value` overrides on the command line. Never `argparse`.
 
 ## Run
 
-Always run commands from the project root. Third-party packages come from `uv`: declare them in `pyproject.toml`, then `uv sync`. Check with `uv run ruff check .`.
+Always run commands from the project root. One environment for all the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up (each task keeps its own environment, which install.sh readies). Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.

@@ -1,0 +1,8 @@
+_ > sweep.SweepConfig:
+
+# Plugins in tasks/ whose cases.json has cases (e.g. [bill-split, mate-in-n]); empty runs every one.
+tasks: []
+harnesses: [claude, codex, hermes, pi, dsh]
+models: [deepseek/deepseek-v4-flash-0731]
+# The most runs at once.
+max_parallel: 16

@@ -230,4 +230,4 @@ KEY
 # The benchmark's runs, and pi-runner's dependencies and build.
 outputs/
 node_modules/
-pi-runner/dist/
+benchmark/pi-runner/dist/

@@ -2,30 +2,34 @@
 
 Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agents (`claude`, `codex`, `hermes`, `pi`, `dsh`) on any model OpenRouter serves. Each plugin's own verifier judges every answer.
 
-| File | What |
+| Where | What |
 |---|---|
-| `run.py`, `config.yaml` | The benchmark: every task × model × harness the config names. |
-| `make_cases.py`, `make_cases.yaml` | Makes one case per task into `cases/<plugin>.json`, and checks the existing ones. |
-| `plugins.py` | Loads a plugin from `tasks/<plugin>/`: its manifest, Python environment, sandbox, tools and verifier. |
-| `harnesses.py` | Runs a harness, and the runners of claude, codex, hermes and dsh. |
-| `profiler.py` | The profile every harness is measured by: model time, tool time, tokens. |
-| `pi-runner/` | pi's runner. |
+| `benchmark/run.py`, `benchmark/config.yaml` | One run: one task, one harness, one model. |
+| `benchmark/sweep.py`, `benchmark/sweep.yaml` | Every task × harness × model, each run its own process, then the summary. |
+| `benchmark/summary.py` | Sums every run in `outputs/` up into `outputs/summary.json`. |
+| `benchmark/make_cases.py`, `benchmark/make_cases.yaml` | Makes each task's case into `tasks/<plugin>/cases.json`, and checks the existing ones. |
+| `benchmark/plugins.py` | Loads a plugin from `tasks/<plugin>/`: its manifest, sandbox, tools and verifier. |
+| `benchmark/harnesses.py`, `benchmark/pi-runner/` | Runs a harness: the runners of claude, codex, hermes and dsh, and pi's. |
+| `benchmark/profiler.py` | The profile every harness is measured by: model time, tool time, tokens. |
+| `tasks/<plugin>/` | Each student's plugin repo, with its own Python environment and its `cases.json`: its cases, or the bug that leaves it none. |
 
 ## Setup (macOS)
 
 ```bash
-uv sync                                   # every harness, hermes included
-(cd pi-runner && npm ci && npm run build)
+bash install.sh     # the benchmark's environment, pi's runner, the pinned npx harnesses, every task's environment
 ```
 
 Put `OPENROUTER_API_KEY=...` in `.env`.
 
 ## Run
 
+`run.sh` loads `.env`, then runs a script of `benchmark/` with any field of its config as `key=value`. Only a sweep takes lists:
+
 ```bash
-uv run python run.py                                          # everything config.yaml names
-uv run python run.py 'tasks=[bill-split]' 'harnesses=[pi]'    # any field of config.yaml, as key=value
-uv run python make_cases.py
+./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731   # one run
+./run.sh sweep 'tasks=[bill-split]' 'harnesses=[pi,claude]'                    # many, up to max_parallel at once
+./run.sh summary
+./run.sh make_cases
 ```
 
-Runs go to `outputs/<task>/<case>/<model>/<harness>/` (`result.json`, `transcript.json`, `run.log`, `workspace/`), and the summary to `outputs/summary.json`. Running again skips every run that has a `result.json`.
+Runs go to `outputs/<task>/<case>/<model>/<harness>/` (`result.json`, `transcript.json`, `workspace/`), a sweep's logs to `outputs/logs/<task>/<model>/<harness>/run.log`, and the summary to `outputs/summary.json`. Running again skips every case that has a `result.json`.
