@@ -15,8 +15,6 @@ downloads/
 eggs/
 .eggs/
 lib/
-# RUSH's plugin source keeps modules in lib/ directories.
-!helpinghands/**/lib/
 lib64/
 parts/
 sdist/
@@ -228,7 +226,3 @@ KEY
 # Claude Code settings for one computer only.
 .claude/settings.local.json
 
-plugin-cases/
-
-# Local data kept out of git: benchmark runs and reports (db/benchmark/).
-/db/
