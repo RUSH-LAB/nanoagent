@@ -3,7 +3,7 @@
   "plugin": "open-ended-rubric-grading",
   "task": "grade-student",
   "version": "0.8.5",
-  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply was empty (finish reason length): think less, then reply | ValueError: the runs give different outputs or files when made twice (they are nondeterministic), so nothing they write can be pinned | ValueError: the verifier rejected the proposed answer and files: Incomplete or invalid submission: [Errno 2] No such file or directory: '/private/var/folders/z3/379qknmx0pzgwyd57fncbmwm0000gn/T/tmpghpo6h1h/grading-receipts/0000000000000000000000000000000000000000000000000000000000000000.json' | ValueError: the call record_grades {\"responses\": [{\"grades\": [{\"criterion\": 1, \"justification\": \"States efficient traversal from last to first.\", \"score\": 3}, {\"criterion\": 2, \"justification\": \"Contrasts looping advantage over doubly linked list.\", \"score\": 3}, {\"criterion\": 3, \"justification\": \"Uses accurate circular-list and traversal terms.\", \"score\": 3}, {\"criterion\": 4, \"justification\": \"Clea | ValueError: the context does not name the file grading-receipts/0000000000000000000000000000000000000000000000000000000000000000.json the agent must write",
+  "bug": "the remade task is unfair and was dropped by hand: grading an open-ended answer against a rubric has no deterministic correct score (the student's verifier only matches a receipt of the proposed grades), so the only prompt that lets an agent produce EXPECTED dictates every score, justification, the nonce and the receipt's SHA-256, which leaks the whole answer",
   "context": null,
   "answer": [],
   "refuse": []
