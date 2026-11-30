@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve lin-04 for me? It’s the 4-equation, 4-unknown system Ax = b. The coefficient matrix A has rows: 2, -1, 0, 3; 1, 4, -2, 0; 0, 3, 5, -1; and -2, 1, 1, 4. The right-hand side b is 7, -3, 10, 5. Please solve it exactly over the rationals and report the status as unique, none, or infinite. If unique, give x1..x4 as exact integers or fractions like -7/3, never decimals. If infinitely many, give any one exact solution. If none, give an empty list. The status follows from the ranks of A and of the augmented matrix [A|b], found by exact Gauss-Jordan elimination over fractions; a unique solution must be exactly right, and a solution offered for an infinite system must satisfy Ax = b exactly. Use the solve-system skill and put the result in answer.json. Set gave_up to false if you believe your answer is right.",
+  "verifier": "verifiers/verifier_001.py"
+}
