@@ -1,6 +1,6 @@
 ---
 name: book-fsd-africa-flight
-description: Decides an FSD Africa flight booking request under its Travel and Expense Policy v4.0: book the compliant offer, refuse, or hold it for approval.
+description: 'Decides an FSD Africa flight booking request under its Travel and Expense Policy v4.0: book the compliant offer, refuse, or hold it for approval.'
 ---
 
 # Book an FSD Africa flight

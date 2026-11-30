@@ -1,6 +1,6 @@
 ---
 name: book-dndi-flight
-description: Decides a single traveller's flight request under a medical-research nonprofit's travel handbook: book, refuse, or hold for approval. Use when asked what to do with a flight booking request.
+description: 'Decides a single traveller''s flight request under a medical-research nonprofit''s travel handbook: book, refuse, or hold for approval. Use when asked what to do with a flight booking request.'
 ---
 
 # Book dndi flight

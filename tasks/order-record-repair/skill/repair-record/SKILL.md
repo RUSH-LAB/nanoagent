@@ -1,6 +1,6 @@
 ---
 name: repair-record
-description: Repairs a messy order record into a strict schema: order id, email, quantity, unit price, country, ship date, express. Use it when asked to clean up an order record.
+description: 'Repairs a messy order record into a strict schema: order id, email, quantity, unit price, country, ship date, express. Use it when asked to clean up an order record.'
 ---
 
 # Repair record

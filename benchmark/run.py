@@ -398,6 +398,8 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
     for case in use_cases.values():
         plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
+        # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
+        plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     ids = list(use_cases)
     codehash = plugins.codehash(config.task)
     todo = []
