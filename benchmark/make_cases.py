@@ -80,6 +80,12 @@ DATA_HEADING = "The data for this case: each call below, with its arguments, and
 # The data tools: pure reads, by name prefix (ending in "_") or whole name.
 DATA_TOOLS = ("get_", "read_", "list_", "search_", "find_", "probe", "connect", "exact_lookup", "bloom_query")
 NOT_COVERED = "case data does not cover what the reference uses: "
+# What a case's context holds, before DATA_HEADING, when the reference reads plugin data files no data call
+# covers: then each file as `=== <path> ===` and its content on the next lines. They are general (the same for every
+# case, such as a table of atomic weights), so the skill gives them verbatim.
+REFERENCE_HEADING = "The task's reference data, which the skill gives verbatim: each file below by its path, then its content."
+# The most characters of reference data a skill may carry.
+REFERENCE_CHARS = 30000
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -422,7 +428,7 @@ def evidence(text: str, tokens: set[str]) -> bool:
 
 
 def not_covered(
-    manifest, task, tool: str, arguments: dict[str, Any], context: str, calls: list[dict[str, Any]], outputs: dict, reads: dict, timeout: float
+    manifest, task, tool: str, arguments: dict[str, Any], context: str, calls: list[dict[str, Any]], outputs: dict, reads: dict, timeout: float, files: set[str] | None = None
 ) -> str | None:
     """What the reference reads, or answers, that the case's data does not cover, or None. Raises Untraceable.
 
@@ -431,18 +437,23 @@ def not_covered(
     numbers are taken as worked out. And every string of its answer (the task's output fields) that is
     evidence of plugin data (see evidence(); not an enum value of the output schema) and that the plugin
     stores in a data file (a file under src/ other than code) must be in the case's data (its input, call
-    arguments and outputs): that catches data the reference reads from a loaded object without a call."""
+    arguments and outputs): that catches data the reference reads from a loaded object without a call.
+    With ``files``, each plugin data file the reference opens that no data call opens is added to it (the
+    task's reference data, which the skill gives verbatim) instead of counted as missing."""
     answer, reference = traced(manifest, task, tool, arguments, timeout, pure=False)
     if data_tools(task) and not reference:
         raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
     shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs)])
+    unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
+    if files is not None:
+        files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
+        unmade = [read for read in unmade if not (read["values"] is None and read["read"].startswith("file "))]
     missing = [
         f"{read['read']} {json.dumps(read['values'], ensure_ascii=False)[:200]}" if read["values"] is not None else read["read"]
-        for read in reference
-        if (read["read"], read["arguments"]) not in made
-        and (read["values"] is None or not all(leaf in shown for leaf in leaves(read["values"]) if isinstance(leaf, str)))
+        for read in unmade
+        if read["values"] is None or not all(leaf in shown for leaf in leaves(read["values"]) if isinstance(leaf, str))
     ]
     schema = output_schema(task.output_type)
     tokens = {token for leaf in leaves(arguments) if isinstance(leaf, str) for token in TOKEN.findall(leaf)}
@@ -450,10 +461,35 @@ def not_covered(
         leaf for key, value in answer.items() if key in schema["properties"] for leaf in leaves(value) if isinstance(leaf, str) and evidence(leaf, tokens)
     } - known - enums(schema)
     if strings:
-        files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
-        stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in files)
-        missing += [f"the answer's {json.dumps(leaf, ensure_ascii=False)[:80]}, which a plugin data file holds" for leaf in sorted(strings) if leaf in stored]
+        data_files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
+        stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in data_files)
+        given = "\n".join((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set()))
+        missing += [f"the answer's {json.dumps(leaf, ensure_ascii=False)[:80]}, which a plugin data file holds" for leaf in sorted(strings) if leaf in stored and leaf not in given]
     return f"{len(missing)} things the reference uses that the case's data does not give: {'; '.join(missing[:8])}" if missing else None
+
+
+def reference_text(root: Path, names: set[str]) -> str:
+    """The reference data section of a case's context: each plugin data file by its path, then its content."""
+    if not names:
+        return ""
+    parts = []
+    for name in sorted(names):
+        path = root / name
+        try:
+            parts.append(f"=== {name} ===\n{path.read_text(encoding='utf-8').strip()}")
+        except UnicodeDecodeError as error:
+            raise ValueError(f"the reference reads {name}, which is not text, so no skill can give it") from error
+    text = "\n\n".join(parts)
+    if len(text) > REFERENCE_CHARS:
+        raise ValueError(f"the reference reads {sorted(names)}, {len(text)} characters of data no data call gives, over the {REFERENCE_CHARS} a skill may carry")
+    return f"{REFERENCE_HEADING}\n\n{text}"
+
+
+def context_parts(context: str) -> tuple[str, str]:
+    """A case's context as its rules (before any reference data and data calls) and its reference data."""
+    head = context.split(DATA_HEADING, 1)[0]
+    rules, _, data = head.partition(REFERENCE_HEADING)
+    return rules.strip(), data.strip()
 
 
 def stored_calls(context: str) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
@@ -546,8 +582,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     ),
                 },
             ]
-            error, outputs, reads, seen, run_files = None, {}, {}, None, {}
-            for attempt in range(1, config.attempts + 1):
+            error, errors, outputs, reads, seen, run_files = None, [], {}, {}, None, {}
+            # Only rejected proposals count against attempts; a turn that shows the model its calls' outputs does not.
+            for attempt in range(1, 3 * config.attempts + 1):
+                if len(errors) >= config.attempts:
+                    break
                 record["attempts"] = attempt
                 extra = {} if config.reasoning_effort is None else {"reasoning": {"effort": config.reasoning_effort}}
                 reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens, extra_body=extra)
@@ -580,9 +619,12 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         messages.append({"role": "user", "content": f"Your runs, made in order in a fresh workspace, gave these outputs and left these files:\n{shown}\n\nPropose again, the same JSON object, now that you have seen them."})
                         error = f"proposal {attempt} named runs the model had not seen"
                         continue
-                    if tool is not None and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout)):
+                    general: set[str] = set()
+                    if tool is not None and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout, general)):
                         raise ValueError(NOT_COVERED + missing + ". Add the data calls that give these")
                     written_context = context
+                    if general:
+                        context = "\n\n".join([context, reference_text(folder, general)])
                     if value["calls"]:
                         context = "\n\n".join([context, DATA_HEADING, *call_text(value["calls"], outputs)])
                     if "answer" in keys:
@@ -606,6 +648,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             record["answer"] = (answer, files)
                 except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
                     error = f"{type(failure).__name__}: {failure}"
+                    errors.append(error)
                     print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
                     messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
                     continue
@@ -613,8 +656,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                 record["file"] = str(path)
                 print(f"{plugin} · {task_id}: made {path} on proposal {attempt}", flush=True)
                 return record
-            else:
-                record["reason"] = f"no proposal of {config.attempts} was kept; the last: {error}"
+            if "reason" not in record:
+                record["reason"] = f"no proposal of {config.attempts} was kept; their failures: " + " | ".join(dict.fromkeys(failure[:400] for failure in errors))
     except Untraceable as why:
         record["reason"] = f"{NOT_COVERED}its reads cannot be traced: {why}"
     except (subprocess.SubprocessError, RuntimeError, ValueError, OSError) as failure:
@@ -898,7 +941,9 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
         problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill)] if missing]
-        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value) not in text})] if leaked]
+        # Only a computed value leaks: one the case's input, data and rules do not hold (whatever its case).
+        given = f"{text}\n{rules}".lower()
+        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text
         fence = "```" in prompt and "```" not in text
@@ -1215,7 +1260,7 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
         with_files = any(files for *_, files, _ in found)
         # What the skill may say: the words of the task's instructions and of the cases' rules (the context before
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
-        rules = cases.context.split(DATA_HEADING, 1)[0]
+        rules, reference_data = context_parts(cases.context)
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
@@ -1251,7 +1296,9 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
             made.append((f"{number:03d}", expected, data, check))
         fields = fields or list(properties)
         file_keys = set().union(*(json_keys(json.loads(content)) for name, content in example.items() if name.endswith(".json")))
-        terms = {value for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, str) and value in words} - general - paths
+        # Required terms come from the task's instructions only: a case's rules may name its own facts.
+        vocabulary = set(re.findall(r"[\w.-]+", task.instructions))
+        terms = {value for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, str) and value in vocabulary} - general - paths
         terms -= set().union(*(leaves(data) for _, _, data, _ in made))
         # A text of four words or more that EXPECTED holds is written verbatim by the agent: unless the case's data
         # holds it, the task's instructions or rules must state it, and then the skill must give it.
@@ -1265,7 +1312,11 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
                     terms.add(text)
                     forbidden.discard(text)
         decline = any(expected is None for _, expected, _, _ in made)
-        description, body = skill_body(config, client, task, cases.context, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools)
+        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools)
+        if reference_data:
+            body += "\n\n## Reference data\n\nThe task's own data, the same for every case; use these values exactly:\n\n" + "\n\n".join(
+                f"`{name.rsplit('/', 1)[-1]}`:\n\n```\n{content.strip()}\n```" for name, content in re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", reference_data, re.M | re.S)
+            )
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned), decline)
         verifier_source = "\n".join(f"=== {path.relative_to(root)} ===\n{path.read_text(encoding='utf-8')}" for path in sorted((root / "verifier").rglob("*.py")))
         made = [
