@@ -41,6 +41,7 @@ Each cases file keeps the plugin version it was checked at, and is not checked a
 unless `recheck` is set. A case with data is checked by the same rules as a new one.
 """
 
+import ast
 import asyncio
 import gzip
 import json
@@ -84,8 +85,14 @@ NOT_COVERED = "case data does not cover what the reference uses: "
 # covers: then each file as `=== <path> ===` and its content on the next lines. They are general (the same for every
 # case, such as a table of atomic weights), so the skill gives them verbatim.
 REFERENCE_HEADING = "The task's reference data, which the skill gives verbatim: each file below by its path, then its content."
-# The most characters of reference data a skill may carry.
-REFERENCE_CHARS = 30000
+# The most characters of reference data a SKILL.md carries; more goes in resource files.
+REFERENCE_CHARS = 20000
+# What a case's context holds, before DATA_HEADING, when the task's data is too big for a prompt or a SKILL.md:
+# then each line a plugin file (a path in its source) that the task ships, verbatim, as a file of its skill's
+# folder (a Python data module as its literal constants in JSON).
+RESOURCE_HEADING = "The task's resource files, which its skill folder carries: each line below a plugin file it ships."
+# The most bytes a resource file may hold.
+RESOURCE_BYTES = 5_000_000
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -208,13 +215,15 @@ def proposal(text: str, keys: set[str]) -> dict[str, Any]:
     value = json.loads(fenced.group(1) if fenced else text)
     if not isinstance(value, dict) or set(value) != keys:
         raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}")
-    for key in keys - {"context", "calls", "runs"}:
+    for key in keys - {"context", "calls", "runs", "resources"}:
         if not isinstance(value[key], dict):
             raise ValueError(f'"{key}" must be a JSON object')
     for key in keys & {"calls", "runs"}:
         calls = value[key]
         if not isinstance(calls, list) or not all(isinstance(call, dict) and set(call) == {"tool", "arguments"} and isinstance(call["arguments"], dict) for call in calls):
             raise ValueError(f'"{key}" must be a list of objects with exactly the keys "tool" and "arguments" (an object)')
+    if "resources" in keys and (not isinstance(value["resources"], list) or not all(isinstance(path, str) for path in value["resources"])):
+        raise ValueError('"resources" must be a list of the plugin\'s file paths')
     if not isinstance(value["context"], str) or not value["context"].strip():
         raise ValueError('"context" must be a nonempty string')
     return value | {"context": value["context"].strip()}
@@ -517,15 +526,53 @@ def reference_text(root: Path, names: set[str]) -> str:
             raise ValueError(f"the reference reads {name}, which is not text, so no skill can give it") from error
     text = "\n\n".join(parts)
     if len(text) > REFERENCE_CHARS:
-        raise ValueError(f"the reference reads {sorted(names)}, {len(text)} characters of data no data call gives, over the {REFERENCE_CHARS} a skill may carry")
+        return resource_text(root, names)
     return f"{REFERENCE_HEADING}\n\n{text}"
 
 
-def context_parts(context: str) -> tuple[str, str]:
-    """A case's context as its rules (before any reference data and data calls) and its reference data."""
+def resource_text(root: Path, names: Sequence[str]) -> str:
+    """The resource section of a case's context: each plugin file the task ships in its skill folder, which
+    must be a file of the plugin's source, of at most RESOURCE_BYTES, that exports (resource_file)."""
+    for name in names:
+        path = (root / name).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            raise ValueError(f"the resource {name} is no file of the plugin")
+        if path.stat().st_size > RESOURCE_BYTES:
+            raise ValueError(f"the resource {name} is {path.stat().st_size} bytes, over the {RESOURCE_BYTES} a resource file may hold")
+        resource_file(root, name)
+    return "\n".join([RESOURCE_HEADING, *sorted(names)])
+
+
+def resource_file(root: Path, name: str) -> tuple[str, str]:
+    """A resource's file name in the skill folder and its content: the plugin file verbatim, or for a Python
+    module its module-level literal constants as one JSON object (read with ast.literal_eval, never run)."""
+    path = root / name
+    if path.suffix != ".py":
+        try:
+            return path.name, path.read_text(encoding="utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError(f"the resource {name} is not text") from error
+    constants = {}
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) and node.value is not None else []
+        for target in targets:
+            if isinstance(target, ast.Name):
+                try:
+                    constants[target.id] = ast.literal_eval(node.value)
+                except ValueError:
+                    continue
+    if not constants:
+        raise ValueError(f"the resource {name} is a Python module with no literal constants to export")
+    return f"{path.stem}.json", json.dumps(constants, ensure_ascii=False, default=list)
+
+
+def context_parts(context: str) -> tuple[str, str, list[str]]:
+    """A case's context as its rules (before any reference data, resources and data calls), its reference
+    data and its resource files."""
     head = context.split(DATA_HEADING, 1)[0]
+    head, _, resources = head.partition(RESOURCE_HEADING)
     rules, _, data = head.partition(REFERENCE_HEADING)
-    return rules.strip(), data.strip()
+    return rules.strip(), data.strip(), [line.strip() for line in resources.strip().splitlines() if line.strip()]
 
 
 def stored_calls(context: str) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
@@ -589,11 +636,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
             manifest = plugins.load_manifest(folder)
             task = manifest.task(task_id)
             tool = reference_tool(task)
-            answering = {"context", "input", "calls", "answer", "files", "runs"}
+            answering = {"context", "input", "calls", "answer", "files", "runs", "resources"}
             if tool is None:
                 keys, pinning = answering, f"{config.unpinned}\n{config.answer_files}"
             elif answered(manifest, task, tool):
-                keys, pinning = {"context", "input", "calls"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
+                keys, pinning = {"context", "input", "calls", "resources"}, config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
             else:
                 pinned = config.pinned_by.format(tool=tool, description=manifest.tool(tool).description)
                 keys, pinning = answering, f"{pinned}\n{config.unanswered}\n{config.answer_files}"
@@ -663,6 +710,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     written_context = context
                     if general:
                         context = "\n\n".join([context, reference_text(folder, general)])
+                    if value["resources"]:
+                        if RESOURCE_HEADING in context:
+                            raise ValueError("the reference's data files are resources already: name no other")
+                        context = "\n\n".join([context, resource_text(folder, value["resources"])])
                     if value["calls"]:
                         context = "\n\n".join([context, DATA_HEADING, *call_text(value["calls"], outputs)])
                     if "answer" in keys:
@@ -1020,7 +1071,7 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
 
 def skill_body(
     config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], orders: dict[str, str | None], files: dict[str, str], terms: set[str], decline: bool,
-    forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str],
+    forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str], resources: dict[str, str],
 ) -> tuple[str, str]:
     """The skill's description and general how-to, by the model, each kept only when code finds in it no
     case value and no plugin name; the description must also pass plugins.check_description, and the body
@@ -1029,13 +1080,17 @@ def skill_body(
     every one of ``terms`` (the task's words its answers use, such as a reason code) exactly as written."""
     schema = output_schema(task.output_type)
     shown = plugins.unnamed({**schema, "properties": {name: schema["properties"][name] for name in fields}}, sorted(banned | hidden))
-    wanted = list(fields) + sorted(terms)
+    wanted = list(fields) + sorted(terms) + sorted(resources)
     described = "\n".join(plugins._fields(shown))
     described += f"\n\nNever write these names, which the agent never sees (say what they mean in plain words): {', '.join(sorted(data_fields | tools))}."
     described += (
         "\n\nSome cases of this task are to be declined: the body must say exactly when a case cannot be done." if decline
         else "\n\nEvery case of this task can be answered: say nothing about declining."
     )
+    if resources:
+        described += "\n\nThe skill's folder holds these files of the task's data, beside SKILL.md: the body must name each and say what it holds and how to read it (its format, its fields or columns). Their start:\n" + "\n".join(
+            f"{name}:\n{content[:1500]}" for name, content in sorted(resources.items())
+        )
     if terms:
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
     if files:
@@ -1165,6 +1220,7 @@ def verdicts(path: Path, answers: list[Any], with_files: bool) -> list[bool]:
 
 def rules_check(
     config: MakeCasesConfig, client: OpenAI, task, number: str, plugin: str, verifier_source: str, context: str, data: dict[str, Any], expected: dict[str, Any], judged: list[tuple[Any, bool]], with_files: bool,
+    resources: dict[str, str],
 ) -> str:
     """A case's verifier file whose check decides by the task's rules, by the model: kept when it follows the
     rule (plugins.load_verifier) and agrees with the plugin's verifier on every answer in ``judged`` (EXPECTED,
@@ -1174,7 +1230,9 @@ def rules_check(
     messages = [{"role": "user", "content": config.check_prompt.format(
         description=task.description, instructions=task.instructions, verifier=verifier_source, context=context, data=json.dumps(data, indent=2, ensure_ascii=False),
         expected=json.dumps(expected, ensure_ascii=False), others=json.dumps(others, ensure_ascii=False),
-    )}]
+    ) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
+        f'Path(__file__).parents[1] / "skill" / "{task.id}" / "{name}"' for name in sorted(resources)
+    ) + ". Their start: " + "; ".join(f"{name}: {content[:600]}" for name, content in sorted(resources.items())))}]
     error = None
     for _ in range(config.attempts):
         reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens)
@@ -1187,6 +1245,9 @@ def rules_check(
             path = Path(scratch) / plugin / "verifiers" / f"verifier_{number}.py"
             path.parent.mkdir(parents=True)
             path.write_text(source, encoding="utf-8")
+            (path.parents[1] / "skill" / task.id).mkdir(parents=True)
+            for name, content in resources.items():
+                (path.parents[1] / "skill" / task.id / name).write_text(content, encoding="utf-8")
             try:
                 if not code.startswith("def check(workspace):"):
                     raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
@@ -1370,7 +1431,10 @@ def move(
         with_files = any(files for *_, files, _ in found)
         # What the skill may say: the words of the task's instructions and of the cases' rules (the context before
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
-        rules, reference_data = context_parts(cases.context)
+        rules, reference_data, resource_names = context_parts(cases.context)
+        resources = dict(resource_file(root, name) for name in resource_names)
+        if len(resources) != len(resource_names) or "SKILL.md" in resources:
+            raise ValueError(f"{plugin}: two resources export to one file name, or one is named SKILL.md: {resource_names}")
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
@@ -1419,9 +1483,14 @@ def move(
         fields = fields or list(properties)
         file_keys = set().union(*(json_keys(json.loads(content)) for name, content in example.items() if name.endswith(".json")))
         # Required terms come from the task's instructions only: a case's rules may name its own facts.
-        vocabulary = set(re.findall(r"[\w.-]+", task.instructions))
-        terms = {value for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, str) and value in vocabulary} - general - paths
-        terms -= set().union(*(leaves(data) for _, _, data, _ in made))
+        # Constants of the task's rules an answer uses (a status code, a fixed label, a threshold) are stated by the
+        # skill, never scrubbed: any word or number of the task's instructions, and a lowercase word or a small whole
+        # number of the case's rules (a case's own facts there, such as a city, are capitalized or longer numbers).
+        vocabulary = set(re.findall(r"[\w.-]+", task.instructions)) | {word for word in re.findall(r"[\w.-]+", rules) if re.fullmatch(r"[a-z][a-z_]*|\d{1,4}", word)}
+        terms = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if not isinstance(value, bool) and str(value) in vocabulary and len(str(value)) > 1}
+        terms -= {str(value) for value in general} | paths
+        forbidden = {value for value in forbidden if str(value) not in terms}
+        terms -= {str(value) for _, _, data, _ in made for value in leaves(data)}
         # A text of four words or more that EXPECTED holds is written verbatim by the agent: unless the case's data
         # holds it, the task's instructions or rules must state it, and then the skill must give it.
         stated = f"{task.instructions}\n{rules}"
@@ -1436,7 +1505,11 @@ def move(
         decline = any(expected is None for _, expected, _, _ in made)
         # A field's description never shows an answer's value (an enum's options are shown anyway).
         hidden = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if len(str(value)) > 1} - {str(value) for value in general}
-        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden)
+        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources)
+        if resources:
+            body += "\n\n## Resource files\n\nThis skill's folder holds these files beside this SKILL.md, the task's own data, the same for every case; read them from there:\n\n" + "\n".join(
+                f"- `{name}`" for name in sorted(resources)
+            )
         if reference_data:
             body += "\n\n## Reference data\n\nThe task's own data, the same for every case; use these values exactly:\n\n" + "\n\n".join(
                 f"`{name.rsplit('/', 1)[-1]}`:\n\n```\n{content.strip()}\n```" for name, content in re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", reference_data, re.M | re.S)
@@ -1448,7 +1521,7 @@ def move(
                 number,
                 expected,
                 case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"]),
-                None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files), check[1]),
+                None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources), check[1]),
             )
             for number, expected, data, check in made
         ]
@@ -1456,6 +1529,8 @@ def move(
         draft = Path(scratch) / plugin
         (draft / "skill" / task.id).mkdir(parents=True)
         (draft / "skill" / task.id / "SKILL.md").write_text(skill, encoding="utf-8")
+        for name, content in resources.items():
+            (draft / "skill" / task.id / name).write_text(content, encoding="utf-8")
         for sub in ("use-cases", "verifiers"):
             (draft / sub).mkdir()
         for number, expected, prompt, check in made:
@@ -1472,11 +1547,8 @@ def move(
 
 
 def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -> None:
-    """A plugin entered as having a bug, made again under these rules: a fresh case (make_case, ignoring the
-    bug), then its task (move). When either cannot be made, the cases file gets the new reason."""
-    cases = load_output(str(cases_file(plugin)), Cases)
-    if cases.bug is None:
-        raise ValueError(f"{plugin} has kept cases: make its task with move, not remake")
+    """A plugin made again under these rules: a fresh case (make_case, ignoring its cases file: a bug or kept
+    cases), then its task (move). When either cannot be made, the cases file gets the new reason."""
     _, version, task_id = plugin_row(plugins.SUBMISSIONS / plugin)
     record = make_case(config, client, spend, plugin, version, task_id)
     if "file" not in record:
