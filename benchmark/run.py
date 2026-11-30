@@ -144,10 +144,11 @@ class Result(Output):
     plugin_version: str | None
     case: str
     arguments: dict[str, Any] | None
-    # answer or refuse: the right outcome of the case; whether the harness's was right, and the verifier's word.
+    # answer or refuse: the right outcome of the case; whether the harness's was right, and what the verifier's
+    # check(workspace) returned, verbatim (null when the run failed before check could run).
     expected_outcome: str
     correct: bool
-    verdict: str
+    check: dict[str, Any] | None
     latency_seconds: float
     model_seconds: float
     tools_seconds: float
@@ -328,7 +329,7 @@ def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tu
     return home, workspace.resolve(), started
 
 
-def record(config: RunConfig, home: Path, done: dict[str, Any], judged: tuple[bool, str], **case: Any) -> Result:
+def record(config: RunConfig, home: Path, done: dict[str, Any], check: dict[str, Any] | None, **case: Any) -> Result:
     """The run's result, in the standard's terms, written with its transcript. ``case`` holds the fields
     the case gives: plugin, task, plugin_version, case, arguments, expected_outcome, expected, reference_error,
     prompt, skill_name, skill, use_case and verifier."""
@@ -338,7 +339,7 @@ def record(config: RunConfig, home: Path, done: dict[str, Any], judged: tuple[bo
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     steps = own["steps"]
     result = Result(
-        harness=config.harness.value, model=config.model.value, correct=judged[0], verdict=judged[1],
+        harness=config.harness.value, model=config.model.value, correct=check is not None and check["correct"], check=check,
         latency_seconds=done["seconds"], model_seconds=own["model_s"], tools_seconds=own["tools_s"],
         overhead_seconds=max(0.0, done["seconds"] - own["model_s"] - own["tools_s"]),
         input_tokens=tokens["prompt_tokens"], output_tokens=tokens["completion_tokens"], cost=cost(tokens, config.prices[config.model]),
@@ -362,9 +363,9 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill)))
-    judged = (False, done["error"]) if done["error"] is not None else plugins.run_check(verifier, workspace)
+    check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
     return record(
-        config, home, done, judged, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
+        config, home, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
         expected_outcome="refuse" if verifier.EXPECTED is None else "answer", expected=verifier.EXPECTED, reference_error=None, prompt=case.prompt,
         skill_name=case.skill.parent.name, skill=skill, use_case=f"use-cases/{case.id}.json", verifier=str(case.verifier),
     )
@@ -406,7 +407,7 @@ def main(config: RunConfig) -> int:
         errors += result.error is not None
         print(
             f"{config.harness.value} · {config.model.value} · {result.case}: {'right' if result.correct else 'wrong'} · {result.latency_seconds:.1f}s · ${result.cost:.4f}"
-            + ("" if result.correct else f" · {result.verdict}"),
+            + ("" if result.correct else f" · {result.error if result.check is None else result.check['reason']}"),
             flush=True,
         )
 

@@ -1040,9 +1040,9 @@ def load_verifier(path: Path) -> Any:
     return module
 
 
-def run_check(verifier: Any, workspace: Path) -> tuple[bool, str]:
-    """A loaded verifier's check(workspace), which must return exactly {"correct": bool, "reason": str}."""
+def run_check(verifier: Any, workspace: Path) -> dict[str, Any]:
+    """A loaded verifier's check(workspace), returned as is, which must be exactly {"correct": bool, "reason": str}."""
     verdict = verifier.check(workspace)
     if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
         raise TypeError(f'{verifier.__file__}: check(workspace) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
-    return verdict["correct"], verdict["reason"]
+    return verdict

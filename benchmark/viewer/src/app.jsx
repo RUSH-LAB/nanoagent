@@ -220,7 +220,7 @@ function Run({id, section, skill, onSkill, onClose}) {
         {fold('output', <Output d={d} />)}
         {fold('check', <>
           <Pairs items={[['verifier', <code key="v">{d.verifier}</code>]]} />
-          <div className={`verdict ${d.outcome}`}><b>{d.outcome}</b><span>{d.verdict}</span></div>
+          {d.check === null ? <Block title="check(workspace) did not run: the run failed" value={d.error} /> : <Block title="check(workspace) returned:" value={d.check} />}
           <div className="compare">
             <Block title="EXPECTED" value={d.expected} />
             <Output d={d} />

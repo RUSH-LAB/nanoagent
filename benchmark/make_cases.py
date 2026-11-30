@@ -778,7 +778,7 @@ def proven(path: Path, expected: dict[str, Any] | None) -> None:
     def correct(answer: Any) -> bool:
         with tempfile.TemporaryDirectory() as scratch:
             (Path(scratch) / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
-            return plugins.run_check(verifier, Path(scratch))[0]
+            return plugins.run_check(verifier, Path(scratch))["correct"]
 
     if not correct(expected if expected is not None else {"refused": "it cannot be done"}):
         raise ValueError(f"{path} rejects EXPECTED")
