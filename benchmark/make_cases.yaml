@@ -21,6 +21,8 @@ file_chars: 20000
 source_chars: 120000
 # Plugins with kept cases to make tasks of: tasks/<plugin>/{skill,use-cases,verifiers}/ (see plugins.py).
 move: []
+# Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
+remake: []
 # The model's request for a case's prompt: what a user would type, which code checks gives every value of
 # the case's data and no answer value.
 case_prompt: |-
@@ -142,7 +144,7 @@ system_prompt: |-
 
   Reply with exactly one JSON object and nothing else:
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
-  with the keys "answer" and "files" too when the request asks for them.
+  with the keys "answer", "files" and "runs" too when the request asks for them.
 
   The calls: the calls to the task's data tools whose outputs the agent needs to answer the input (what an agent with the plugin's tools would read), or [] when it needs none. Code makes each call and shows you its output; until you have seen the output of every call you list, you are asked to propose again. Code then appends each call you kept and its verbatim JSON output to your context, so never write out or restate that data yourself, and never tell the agent to call a tool.
 
@@ -185,5 +187,6 @@ unanswered: |-
   That reference's output is not the task's output (the verifier checks the reference against the task's output). Add the key "answer": the task's output for your input, correct by every rule the verifier applies and following the output JSON Schema exactly. The verifier must accept it, and must reject it with any one value changed.
 answer_files: |-
   Add the key "files": {"<relative path>": "<exact content>"} for every file the verifier reads from the agent's workspace beside its answer (for example a report or receipt the output names, which the plugin's tools would have written), or {} when it reads none. The coding agent has no plugin tools and writes those files itself, so the context must name each path and say exactly what goes in it (every key of a JSON file). When a path holds a run id, digest or other value, the context must give the exact path for this case and say how it is formed (for example the SHA-256 of which bytes), since code checks that the exact path appears in the context. Code writes your files and the answer into a fresh workspace: the verifier must accept them, and reject them with any one value changed.
+  Add the key "runs": the calls to the task's tools whose files the verifier reads from the workspace (for example a receipt that a save or run tool writes and the answer must name), in the order to make them, or [] when it reads none of theirs. Code makes them in a fresh workspace before writing your files there, shows you their outputs and files, and requires the same when made twice; their files then belong to the answer the coding agent must write, so the context must describe each exactly (its path and every key), and your answer may use their outputs (a digest, a run id).
 data_shown: |-
   Propose again, the same JSON object, now that you have seen these outputs: list in "calls" every call whose output the agent needs (add calls when these outputs show you need more, drop calls it does not need), and write the context and input to match them.
