@@ -1,6 +1,6 @@
 ---
 name: find-concept-gaps
-description: Finds research gaps: frequent, semantically similar concepts rarely studied together, within one cost budget. Use when asked to identify missing research connections.
+description: Finds research gaps, pairs of frequent and semantically similar concepts rarely studied together, within one cost budget. Use when asked to identify missing research connections.
 ---
 
 # Find concept gaps
