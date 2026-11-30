@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "binge-watch-planner",
   "task": "week-plan",
-  "version": null,
-  "bug": "no proposal of 3 was answered; the last: RuntimeError: plan_week could not answer {\"watchlist\": \"tests/fixtures/watchlist.json\", \"free_time\": \"tests/fixtures/free_time.json\"}, a case to answer: binge-watch-planner plan_week failed: no file at tests/fixtures/watchlist.json",
+  "version": "0.2.1",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the call read_watchlist {\"watchlist\": \"tests/fixtures/watchlist.json\"} failed: ValueError: read_watchlist left files in its workspace (reports/386646606b64f1ac/run.json, reports/386646606b64f1ac/watchlist.json), so it is no pure read | ValueError: case data does not cover what the reference uses: 3 things the reference uses that the case's data does not give: src/plugin/rules.py:sha256_text {\"text\": \"{\\n \\\"shows\\\": [\\n  {\\n   \\\"title\\\": \\\"Glass Harbour\\\",\\n   \\\"leaves\\\": \\\"2026-03-03 21:00\\\",\\n   \\\"episodes\\\": [\\n    {\\n     \\\"number\\\": 1,\\n     \\\"minutes\\\": 45\\n    },\\n    {\\n     \\\"num; src/plugin/rules.py:sha256_text {\"text\": | ValueError: the call read_watchlist {\"watchlist\": \"tests/fixtures/watchlist.json\"} failed: ValueError: read_watchlist left files in its workspace (reports/6f8e8d14f8755df4/run.json, reports/6f8e8d14f8755df4/watchlist.json), so it is no pure read",
   "context": null,
   "answer": [],
   "refuse": []
