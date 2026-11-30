@@ -19,13 +19,9 @@ You are given a degree program and a transcript. The transcript already reflects
 ## Placing courses
 
 - A course with only one possible requirement goes there automatically.
-- A shared course is one with more than one possible requirement; decide which one it should satisfy.
-- Maximize the number of satisfied requirements overall.
-- Prefer putting a shared course where it can make an otherwise unsatisfiable requirement satisfiable, especially one that needs a fixed set or a chosen number of courses.
-- Do not place a shared course into a requirement that is already satisfied if it could help an unsatisfied requirement.
-- Use leftover shared courses to fill credit requirements.
-- If multiple placements satisfy the same number of requirements, choose the one that also satisfies more credit requirements; if they still tie, put each shared course that no satisfied-count depends on into a credit requirement that is not yet satisfied without it.
-- Before finalizing, verify no other placement satisfies more requirements; if one does, change the placement.
+- A shared course is one with more than one possible requirement; each shared course goes to exactly one of its possible requirements.
+- First find the largest number of requirements any placement of the shared courses can satisfy (try every combination).
+- Several placements can reach that number. Choose this one: go through the shared courses in course-code order, A to Z, and give each the possible requirement that comes earliest in the catalog's requirement order among those that still let the largest number be reached, given the choices already made.
 
 ## Missing amounts
 
