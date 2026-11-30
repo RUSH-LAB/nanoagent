@@ -6,26 +6,12 @@
 
 **No LLM as judge.** A plugin's verifier is deterministic code and decides every case. Never use a model to verify a result.
 
-This repo only benchmarks the plugin tasks in `tasks/` with the coding CLI agents `claude`, `codex`, `hermes`, `pi` and `dsh`. See README.md.
+**Keep it flat.** A few Python files at the root (see README.md), `pi-runner/`, `cases/` and `tasks/`. No packages, `src/`, tests or example steps.
 
 ## Configuration
 
-- All config comes from YAML files and never uses `argparse`.
-- Reuse an existing config when its structure fits. Don't copy it.
-
-## The benchmark example
-
-`benchmark/examples/benchmark/` is split into numbered steps. Every file for step N starts with `stepN`:
-
-| What | Location |
-|---|---|
-| Script | `stepN_<name>.py` |
-| Config | `configs/stepN_<name>.yaml` |
-| Run script | `runs/stepN_<name>.sh` |
-| Outputs (git-ignored) | `outputs/stepN_<name>/` |
-
-Every run script moves to `benchmark/` and runs the step with `.venv/bin/python`, its config (`config=`) and its output folder (`home=`). Overrides go after `--`. A step's run folder is typed: its `Run` declares `layout: <class>` (a slimconfig `Layout`), and slimconfig fails the run on anything in the folder the layout does not declare.
+All config comes from YAML files (`config.yaml`, `make_cases.yaml`), read with slimconfig, with `key=value` overrides on the command line. Never `argparse`.
 
 ## Run
 
-Always run commands from the project root. Third-party packages come from `uv`. Declare them under `dependencies` in `benchmark/pyproject.toml`, then `uv sync --extra dev` in `benchmark/`. Checks: `uv run ruff check .` and `uv run pytest -q` in `benchmark/`.
+Always run commands from the project root. Third-party packages come from `uv`: declare them in `pyproject.toml`, then `uv sync`. Check with `uv run ruff check .`.

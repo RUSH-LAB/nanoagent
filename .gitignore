@@ -226,3 +226,8 @@ KEY
 # Claude Code settings for one computer only.
 .claude/settings.local.json
 
+
+# The benchmark's runs, and pi-runner's dependencies and build.
+outputs/
+node_modules/
+pi-runner/dist/

@@ -1,2 +1,0 @@
-# Shell scripts run under sh, which reads a CRLF as part of the command.
-*.sh text eol=lf

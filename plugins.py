@@ -1,0 +1,815 @@
+"""The plugins in tasks/: loading one, its cases, its Python environment, its sandbox, its tools and its verifier.
+
+Each tasks/<plugin>/ is a plugin's source folder. A run copies it out of the checkout, readies its
+Python environment (``uv sync`` from its uv.lock, in the sandbox) and loads its manifest. The
+plugins were written for the plugin host this benchmark split from, so their files carry that
+host's name (:data:`LEGACY`): the manifest file, its ``spec`` and the type tags naming the spec's
+classes, which are read here as this module's.
+
+Every process a plugin brings (its MCP server, its verifier, the ``uv sync`` that installs it) runs
+in macOS's seatbelt (``sandbox-exec``): it reads the system, the Python plugins run on and the
+plugin's own folder, writes only the folders it is given, sees no other process, and reaches the
+network only through an HTTPS proxy that lets through the hosts the plugin declared.
+
+A verifier is plain code, never a model. Each call runs in a fresh process in the sandbox, with
+networking and process launching disabled and only :data:`ALLOWED_IMPORTS` importable, twice: two
+different verdicts fail the run.
+"""
+
+from __future__ import annotations
+
+import ast
+import dataclasses
+import enum
+import importlib.util
+import ipaddress
+import json
+import math
+import os
+import select
+import shutil
+import socket
+import socketserver
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+from collections.abc import Iterator, Sequence
+from contextlib import AsyncExitStack, contextmanager
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import anyio
+import anyio.to_thread
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from mcp.types import TextContent
+from omegaconf import MISSING
+from slimconfig import Config, Output, build_output, load_config, output_schema
+
+ROOT = Path(__file__).resolve().parent
+TASKS = ROOT / "tasks"
+# The name the plugins in tasks/ were made under, the only place it is written.
+LEGACY = "nanoagent"
+MANIFEST = f"{LEGACY}.yaml"
+SPEC = f"{LEGACY}.plugin/v0001"
+# A manifest's type tags name the spec's classes under LEGACY_TAG; they are this module's.
+LEGACY_TAG = f"{LEGACY}.plugin.v0001."
+TAG = f"{__name__}."
+CONTRACT = "contract.py"
+REQUIRED = (MANIFEST, CONTRACT, "pyproject.toml", "uv.lock", ".env", "verifier/__init__.py")
+# How a plugin's Python environment is readied, and the hosts uv may reach for it.
+SYNC = ("uv", "sync", "--frozen", "--no-dev")
+INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.github.com", "media.githubusercontent.com")
+# The one folder a plugin may write to (its `filesystem: write: [workspace]` permission).
+WORKSPACE_ENV = "TASKBENCH_WORKSPACE"
+PREFLIGHT_TIMEOUT = 60.0
+VERIFIER_TIMEOUT = 60.0
+ANSWER_MAX_BYTES = 1 << 20
+
+
+class PluginError(ValueError):
+    def __init__(self, root: Path, violations: list[str]) -> None:
+        super().__init__(f"plugin {root} breaks the plugin rules:\n" + "\n".join(f"  - {violation}" for violation in violations))
+
+
+# ---------------------------------------------------------------------------------------------------
+# The manifest: the spec's classes (the manifest's tags name them) and the loaded plugin.
+
+
+class Status(enum.Enum):
+    READY = "ready"
+    IN_DEVELOPMENT = "in-development"
+
+
+class Runner(enum.Enum):
+    TOOL = "tool"
+    AGENT = "agent"
+    DECIDE = "decide"
+
+
+class RuntimeType(enum.Enum):
+    MCP_STDIO = "mcp_stdio"
+
+
+class WriteScope(enum.Enum):
+    WORKSPACE = "workspace"
+
+
+@dataclass
+class RuntimeConfig(Config):
+    type: RuntimeType = MISSING
+    command: list[str] = MISSING
+
+
+@dataclass
+class NetworkConfig(Config):
+    hosts: list[str] = MISSING
+
+
+@dataclass
+class FilesystemConfig(Config):
+    write: list[WriteScope] = MISSING
+
+
+@dataclass
+class PermissionsConfig(Config):
+    network: NetworkConfig = field(default_factory=NetworkConfig)
+    filesystem: FilesystemConfig = field(default_factory=FilesystemConfig)
+
+
+@dataclass
+class ToolConfig(Config):
+    description: str = MISSING
+
+
+@dataclass
+class TaskConfig(Config):
+    description: str = MISSING
+    runner: Runner = MISSING
+    tools: list[str] = MISSING
+    # The tool whose output is pinned as the task's ground truth, or null.
+    reference: str | None = MISSING
+    instructions: str = MISSING
+
+
+@dataclass
+class ManifestConfig(Config):
+    """The manifest; each plugin's file fills a subclass adding ``tools: dict[contract.Tool, ToolConfig]``
+    and ``tasks: dict[contract.Task, TaskConfig]``."""
+
+    id: str = MISSING
+    name: str = MISSING
+    version: str = MISSING
+    status: Status = MISSING
+    spec: str = MISSING
+    runtime: RuntimeConfig = field(default_factory=RuntimeConfig)
+    permissions: PermissionsConfig = field(default_factory=PermissionsConfig)
+
+
+@dataclass(frozen=True)
+class ToolDefinition:
+    name: str
+    description: str
+    input_class: str
+    output_class: str
+    input: dict[str, Any]  # its JSON Schema
+    output: dict[str, Any]
+    input_type: type
+    output_type: type
+
+
+@dataclass(frozen=True)
+class TaskDefinition:
+    id: str
+    description: str
+    runner: str  # tool, agent or decide
+    tools: tuple[str, ...]
+    reference: str | None
+    instructions: str
+    input_class: str
+    output_class: str
+    input_type: type
+    output_type: type
+
+
+@dataclass(frozen=True)
+class PluginManifest:
+    root: Path
+    id: str
+    version: str
+    command: tuple[str, ...]
+    hosts: tuple[str, ...]
+    env: tuple[str, ...]
+    tools: tuple[ToolDefinition, ...]
+    tasks: tuple[TaskDefinition, ...]
+
+    def task(self, task_id: str) -> TaskDefinition:
+        for task in self.tasks:
+            if task.id == task_id:
+                return task
+        raise KeyError(f"unknown task {task_id!r} (available: {', '.join(task.id for task in self.tasks) or 'none'})")
+
+    def tool(self, name: str) -> ToolDefinition:
+        for tool in self.tools:
+            if tool.name == name:
+                return tool
+        raise KeyError(f"unknown tool {name!r}")
+
+
+# Every contract is the one module `contract` while it loads, so two plugins never load at once.
+_LOADING = threading.Lock()
+
+
+def load_manifest(source: Path) -> PluginManifest:
+    """Load the plugin folder ``source``, or raise :class:`PluginError` naming every broken rule."""
+    root = Path(source).resolve()
+    violations = [f"missing {name}" for name in REQUIRED if not (root / name).is_file()]
+    if violations:
+        raise PluginError(root, violations)
+    env = tuple(line.strip() for line in (root / ".env").read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#"))
+    violations += verifier_problems(root / "verifier")
+    spec = importlib.util.spec_from_file_location("contract", root / CONTRACT)
+    contract = importlib.util.module_from_spec(spec)
+    text = (root / MANIFEST).read_text(encoding="utf-8").replace(LEGACY_TAG, TAG)
+    with _LOADING, tempfile.TemporaryDirectory(prefix="taskbench-manifest-") as folder:
+        previous = sys.modules.get("contract")
+        sys.modules["contract"] = contract
+        try:
+            spec.loader.exec_module(contract)
+            tables = {name: getattr(contract, name, None) for name in ("TOOLS", "TASKS")}
+            if not all(isinstance(table, dict) for table in tables.values()):
+                raise PluginError(root, [*violations, f"{CONTRACT} declares no TOOLS and TASKS tables"])
+            typed = Path(folder) / MANIFEST
+            typed.write_text(text, encoding="utf-8")
+            schema = dataclasses.make_dataclass(
+                "PluginManifestConfig",
+                [("tools", dict[contract.Tool, ToolConfig], MISSING), ("tasks", dict[contract.Task, TaskConfig], MISSING)],
+                bases=(ManifestConfig,),
+                module=__name__,
+            )
+            config = load_config(schema, [str(typed)])
+        finally:
+            if previous is None:
+                sys.modules.pop("contract", None)
+            else:
+                sys.modules["contract"] = previous
+    if config.spec != SPEC:
+        violations.append(f"{MANIFEST} spec {config.spec!r} is not {SPEC}")
+    if violations:
+        raise PluginError(root, violations)
+    tools = []
+    for key, entry in config.tools.items():
+        given, output = tables["TOOLS"][key]
+        tools.append(ToolDefinition(key.value, entry.description.strip(), given.__name__, output.__name__, output_schema(given), output_schema(output), given, output))
+    tasks = []
+    for key, task in config.tasks.items():
+        given, output = tables["TASKS"][key]
+        tasks.append(
+            TaskDefinition(
+                key.value, task.description.strip(), task.runner.value, tuple(task.tools), task.reference, task.instructions.strip(),
+                given.__name__, output.__name__, given, output,
+            )
+        )
+    return PluginManifest(
+        root=root,
+        id=config.id,
+        version=config.version.strip(),
+        command=tuple(config.runtime.command),
+        hosts=tuple(config.permissions.network.hosts),
+        env=env,
+        tools=tuple(tools),
+        tasks=tuple(tasks),
+    )
+
+
+# ---------------------------------------------------------------------------------------------------
+# The verifier's rules, read from its source before anything runs.
+
+# Pure, deterministic standard-library modules: no clock, randomness, environment, network or processes.
+ALLOWED_IMPORTS = frozenset(
+    {
+        "__future__", "collections", "dataclasses", "decimal", "difflib", "enum", "fractions", "functools", "hashlib",
+        "itertools", "json", "math", "operator", "pathlib", "re", "statistics", "string", "textwrap", "typing", "unicodedata",
+    }
+)
+# Builtins that load or run code, reach hidden state, or read the terminal.
+FORBIDDEN_NAMES = frozenset({"__import__", "breakpoint", "compile", "delattr", "eval", "exec", "getattr", "globals", "input", "locals", "open", "setattr", "vars"})
+# Attributes that write files, or reach a module an allowed one imported (`pathlib.os`).
+FORBIDDEN_ATTRIBUTES = frozenset(
+    {
+        "builtins", "chmod", "hardlink_to", "mkdir", "os", "rename", "rmdir", "shutil", "socket", "subprocess", "symlink_to",
+        "sys", "touch", "unlink", "write_bytes", "write_text",
+    }
+)
+SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
+
+
+def verifier_problems(folder: Path) -> list[str]:
+    """Every way the package ``folder`` falls short of a deterministic verifier: each module imports
+    only ALLOWED_IMPORTS, ``contract`` and its own package, and reaches no builtin that loads or runs
+    code, no private attribute and no file-writing method; ``__init__.py`` defines the three functions."""
+    problems: list[str] = []
+    for module in sorted(folder.rglob("*.py")):
+        name = f"verifier/{module.relative_to(folder).as_posix()}"
+        if not stat.S_ISREG(module.lstat().st_mode):
+            problems.append(f"{name}: is not a regular file")
+            continue
+        try:
+            tree = ast.parse(module.read_text(encoding="utf-8"), filename=str(module))
+        except SyntaxError as error:
+            problems.append(f"{name}:{error.lineno}: not valid Python")
+            continue
+        for node in ast.walk(tree):
+            line = getattr(node, "lineno", 0)
+            modules: list[str] = []
+            if isinstance(node, ast.Import):
+                modules = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                if node.level == 0:
+                    modules = [node.module or ""]
+                problems += [f"{name}:{line}: imports {alias.name!r}" for alias in node.names if alias.name.startswith("_") or alias.name in FORBIDDEN_ATTRIBUTES]
+            problems += [f"{name}:{line}: imports {module!r}" for module in modules if module.split(".")[0] not in ALLOWED_IMPORTS | {"contract"}]
+            if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
+                problems.append(f"{name}:{line}: uses {node.id}()")
+            if isinstance(node, ast.Attribute) and (node.attr.startswith("_") or node.attr in FORBIDDEN_ATTRIBUTES):
+                problems.append(f"{name}:{line}: uses .{node.attr}")
+        if module == folder / "__init__.py":
+            functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+            for function, count in SIGNATURES.items():
+                found = functions.get(function)
+                if found is None or len(found.args.posonlyargs + found.args.args) != count:
+                    problems.append(f"{name}: defines no {function}() of {count} positional arguments")
+    return problems
+
+
+# ---------------------------------------------------------------------------------------------------
+# A plugin task's cases, and pinning a case's right answer.
+
+
+@dataclass
+class Refusal:
+    """A case to refuse: its input, and text the pinning tool's error holds when it rejects it."""
+
+    arguments: dict[str, Any]
+    reference_error: str
+
+
+@dataclass
+class Cases(Output):
+    """One task of one plugin (cases/<plugin>.json), and its inputs: to answer, and to refuse."""
+
+    plugin: str
+    task: str
+    # What a coding agent is told that the task's input does not say: its universe and data source.
+    context: str
+    answer: list[dict[str, Any]]
+    refuse: list[Refusal]
+
+    def ids(self) -> list[str]:
+        """Its cases: <plugin>-<n>, the inputs to answer first."""
+        return [f"{self.plugin}-{index:02d}" for index in range(1, len(self.answer) + len(self.refuse) + 1)]
+
+    def case(self, id: str) -> tuple[dict[str, Any], Refusal | None]:
+        inputs = [(arguments, None) for arguments in self.answer] + [(refusal.arguments, refusal) for refusal in self.refuse]
+        return inputs[self.ids().index(id)]
+
+
+def reference_tool(task: TaskDefinition) -> str | None:
+    """The tool that pins the task's right answer: its reference tool; for a tool task without one,
+    its one tool; None for an agent task without one, whose verifier judges with reference None."""
+    if task.reference is not None:
+        return task.reference
+    if task.runner == "tool":
+        [tool] = task.tools
+        return tool
+    if task.runner == "agent":
+        return None
+    raise ValueError(f"task {task.id!r}: the benchmark cannot pin a {task.runner} task without a reference tool")
+
+
+async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, Any], refusal: Refusal | None, timeout: float) -> tuple[dict[str, Any] | None, str | None]:
+    """``tool``'s answer to a case to answer, or its rejection of a case to refuse, which must hold the
+    text the cases file names; (None, None) for a task with no tool to pin it."""
+    if tool is None:
+        return None, None
+    with tempfile.TemporaryDirectory() as scratch:
+        try:
+            output = await call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout)
+        except (RuntimeError, ValueError) as error:
+            if refusal is None:
+                raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}, a case to answer: {error}") from error
+            if refusal.reference_error not in str(error):
+                raise RuntimeError(f"{tool} rejected {json.dumps(arguments)} without {refusal.reference_error!r}: {error}") from error
+            return None, str(error)
+    if refusal is not None:
+        raise RuntimeError(f"{tool} answered {json.dumps(arguments)}, a case to refuse")
+    return output, None
+
+
+def read_answer(workspace: Path) -> tuple[dict[str, Any] | None, str | None, str | None]:
+    """The output, refusal or failure a coding agent's answer.json gives: one strict UTF-8 JSON object
+    (no duplicate keys, no NaN or Infinity), or {"refused": "<why>"}."""
+    try:
+        fd = os.open(workspace / "answer.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        return None, None, "wrote no answer.json"
+    except OSError as error:
+        return None, None, f"cannot open answer.json: {error.strerror}"
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        os.close(fd)
+        return None, None, "answer.json is not a regular file"
+    with os.fdopen(fd, "rb") as answer:
+        data = answer.read(ANSWER_MAX_BYTES + 1)
+
+    def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
+        if len({key for key, _ in items}) != len(items):
+            raise ValueError("duplicate key")
+        return dict(items)
+
+    def finite(text: str) -> float:
+        if not math.isfinite(value := float(text)):
+            raise ValueError(f"non-finite number {text}")
+        return value
+
+    def constant(name: str) -> Any:
+        raise ValueError(f"non-finite number {name}")
+
+    try:
+        if len(data) > ANSWER_MAX_BYTES:
+            raise ValueError(f"over the {ANSWER_MAX_BYTES} byte limit")
+        value = json.loads(data.decode("utf-8"), object_pairs_hook=pairs, parse_constant=constant, parse_float=finite)
+        if not isinstance(value, dict):
+            raise ValueError(f"top level is {type(value).__name__}, not an object")
+        json.dumps(value, ensure_ascii=False).encode("utf-8")
+    except (ValueError, RecursionError) as error:
+        return None, None, f"answer.json is invalid: {error}"
+    if set(value) == {"refused"}:
+        reason = value["refused"]
+        if not isinstance(reason, str) or not reason.strip():
+            return None, None, "answer.json needs a nonempty refusal reason"
+        return None, reason, None
+    return value, None, None
+
+
+# ---------------------------------------------------------------------------------------------------
+# The sandbox every plugin process runs in, and its one way out.
+
+# What a seatbelt sandbox reads: the system's programs, libraries, certificates and installed software.
+MACOS_SYSTEM = ("/usr", "/bin", "/sbin", "/System", "/Library", "/private/etc", "/private/var/db/timezone", "/dev", "/opt/homebrew")
+# The kernel facts a program asks about itself and its machine; not other processes' arguments.
+MACOS_SYSCTLS = (
+    "kern.version", "kern.hostname", "kern.argmax", "kern.maxfilesperproc", "kern.maxproc", "kern.ngroups",
+    "kern.secure_kernel", "kern.usrstack64", "kern.boottime", "sysctl.proc_cputype", "sysctl.proc_translated", "vm.loadavg",
+)
+# The system services TLS and name lookups need.
+MACOS_SERVICES = ("com.apple.system.opendirectoryd.libinfo", "com.apple.trustd", "com.apple.trustd.agent", "com.apple.SystemConfiguration.configd")
+# The Python plugins run on (the real installation behind this venv's interpreter), set by isolate().
+_python: Path | None = None
+
+
+def isolate() -> None:
+    """Ready the sandbox plugin processes run in: macOS's seatbelt, on the Python behind this one."""
+    global _python
+    if sys.platform != "darwin" or shutil.which("sandbox-exec") is None:
+        raise RuntimeError("the benchmark's sandbox is macOS's sandbox-exec, which this machine does not have")
+    _python = Path(sys._base_executable).resolve()
+
+
+def quoted(path: Path | str) -> str:
+    return '"' + str(path).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _public_address(host: str) -> tuple[str, int] | None:
+    """The first address of ``host``:443 when every one of its addresses is public, else None."""
+    try:
+        addresses = [info[4] for info in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)]
+    except OSError:
+        return None
+    if not addresses or not all(ipaddress.ip_address(address[0]).is_global for address in addresses):
+        return None
+    return addresses[0][0], addresses[0][1]
+
+
+def _relay(one: socket.socket, other: socket.socket) -> None:
+    """Copy bytes both ways until either side closes or both stay idle for five minutes."""
+    while True:
+        ready, _, _ = select.select([one, other], [], [], 300.0)
+        if not ready:
+            return
+        for source in ready:
+            data = source.recv(65536)
+            if not data:
+                return
+            (other if source is one else one).sendall(data)
+
+
+class _Proxy(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+
+
+@contextmanager
+def egress(hosts: Sequence[str]) -> Iterator[int]:
+    """While the block runs, a loopback HTTPS proxy answering ``CONNECT host:443`` for ``hosts`` only
+    (no other port, no plain HTTP, no host with a private address); its port."""
+    allowed = frozenset(host.lower() for host in hosts)
+
+    class Handler(socketserver.BaseRequestHandler):
+        def handle(self) -> None:
+            client: socket.socket = self.request
+            head = b""
+            while b"\r\n\r\n" not in head:
+                chunk = client.recv(1024)
+                if not chunk or len(head) + len(chunk) > 8192:
+                    return
+                head += chunk
+            method, _, rest = head.split(b"\r\n", 1)[0].decode("latin-1").partition(" ")
+            host, _, port = rest.partition(" ")[0].rpartition(":")
+            address = _public_address(host) if method == "CONNECT" and port == "443" and host.lower() in allowed else None
+            if address is None:
+                client.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
+                return
+            try:
+                upstream = socket.create_connection(address, timeout=10.0)
+            except OSError:
+                client.sendall(b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\n\r\n")
+                return
+            with upstream:
+                upstream.settimeout(None)
+                client.sendall(b"HTTP/1.1 200 Connection established\r\n\r\n")
+                _relay(client, upstream)
+
+    server = _Proxy(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        yield server.server_address[1]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@contextmanager
+def launch(argv: Sequence[str], *, root: Path, env: dict[str, str], readable: Sequence[Path] = (), writable: Sequence[Path] = (), hosts: Sequence[str] = ()) -> Iterator[tuple[list[str], dict[str, str]]]:
+    """The command and environment that run ``argv`` in the sandbox for the plugin at ``root``, while
+    the block runs: it sees ``env`` beyond the basics, reads ``readable`` and the plugin's folder,
+    writes ``writable`` and reaches ``hosts``."""
+    if _python is None:
+        raise RuntimeError("the sandbox is not ready: isolate() was not called")
+    root = root.resolve()
+    readable, writable = [path.resolve() for path in readable], [path.resolve() for path in writable]
+    with egress(hosts) as port, tempfile.TemporaryDirectory(prefix="taskbench-sandbox-") as folder:
+        home = Path(folder).resolve()
+        # uv, the git it builds a git source (slimconfig) with, and the Python plugins run on. Only the
+        # binaries and git's exec path are readable: never a parent folder, which can be the home.
+        git = shutil.which("git")
+        binaries = [Path(found).resolve() for found in [shutil.which("uv"), git] if found]
+        git_exec = [Path(subprocess.run([git, "--exec-path"], capture_output=True, text=True, check=True).stdout.strip())] if git else []
+        runtime = sorted({Path(sys.base_prefix), Path(sys.prefix), _python.parent.parent, *([Path(os.environ["UV_PYTHON_INSTALL_DIR"])] if os.environ.get("UV_PYTHON_INSTALL_DIR") else [])})
+        reads = [*MACOS_SYSTEM, *runtime, _python.parent, *git_exec, root, *readable, *writable, home]
+        profile = "\n".join(
+            [
+                "(version 1)",
+                "(deny default)",
+                "(allow process-exec process-fork)",
+                "(allow signal (target same-sandbox))",
+                # Explicitly: under `deny default` alone, another process's arguments and environment still read.
+                "(deny process-info*)",
+                "(allow process-info* (target self))",
+                "(allow file-read-metadata)",
+                '(allow file-read* (literal "/") '
+                + " ".join([*(f"(subpath {quoted(path)})" for path in reads), *(f"(literal {quoted(path)})" for path in binaries)])
+                + ")",
+                '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {quoted(path)})" for path in [*writable, home]) + ")",
+                '(allow sysctl-read (sysctl-name-prefix "hw.") (sysctl-name-prefix "machdep.") (sysctl-name-prefix "kern.os") '
+                + " ".join(f'(sysctl-name "{name}")' for name in MACOS_SYSCTLS)
+                + ")",
+                "(allow mach-lookup " + " ".join(f'(global-name "{name}")' for name in MACOS_SERVICES) + ")",
+                f'(allow network-outbound (remote tcp "localhost:{port}"))',
+            ]
+        )
+        proxy = f"http://127.0.0.1:{port}"
+        inside = {
+            "PATH": ":".join([*(str(binary.parent) for binary in binaries), str(_python.parent), "/usr/bin", "/bin"]),
+            "HOME": str(home),
+            "TMPDIR": str(home),
+            "HTTPS_PROXY": proxy,
+            "https_proxy": proxy,
+            "HTTP_PROXY": proxy,
+            "http_proxy": proxy,
+            "UV_CACHE_DIR": str(home / "uv-cache"),
+            "UV_LINK_MODE": "copy",
+            "UV_PYTHON_DOWNLOADS": "never",
+            **({"UV_PYTHON_INSTALL_DIR": os.environ["UV_PYTHON_INSTALL_DIR"]} if os.environ.get("UV_PYTHON_INSTALL_DIR") else {}),
+            **env,
+        }
+        # In `root`, through sh: macOS's env has -C only since macOS 15.
+        yield ["/usr/bin/sandbox-exec", "-p", profile, "/bin/sh", "-c", 'cd -- "$0" && exec "$@"', str(root), *argv], inside
+
+
+@contextmanager
+def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
+    """tasks/<plugin>/ copied out of the checkout (so uv cannot find the benchmark's project), its
+    Python environment readied in the sandbox, while the block runs."""
+    if not (TASKS / plugin).is_dir():
+        raise FileNotFoundError(f"no plugin {plugin} in {TASKS}")
+    with tempfile.TemporaryDirectory(prefix="taskbench-plugin-") as directory:
+        root = Path(directory).resolve() / plugin
+        shutil.copytree(TASKS / plugin, root, symlinks=True)
+        sync = [*SYNC, "--python", str(_python), "--quiet"]
+        with launch(sync, root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+            subprocess.run(argv, cwd=root, env=env, check=True, timeout=timeout)
+        yield root
+
+
+# ---------------------------------------------------------------------------------------------------
+# A plugin's tools: its MCP server, in the sandbox, every input and output checked.
+
+
+def check_input(manifest: PluginManifest, tool: str, arguments: dict[str, Any]) -> None:
+    try:
+        build_output(arguments, manifest.tool(tool).input_type)
+    except ValueError as error:
+        raise ValueError(f"invalid input for {tool}: {error}") from error
+    verdict = verify(manifest, "verify_input", [tool, arguments], [None, manifest.tool(tool).input_class], None)
+    if not verdict["valid"]:
+        raise ValueError(f"plugin input verification failed: {verdict['message']}")
+
+
+def _strings(value: Any) -> Iterator[str]:
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item)
+
+
+async def call_tool(manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float) -> dict[str, Any]:
+    """Run one plugin tool, which writes only inside ``workspace``; its checked output. ``timeout``
+    bounds the launch and the call separately."""
+    # Bad input is refused before the plugin is launched.
+    check_input(manifest, tool, arguments)
+    env = {**{name: os.environ[name] for name in manifest.env if name in os.environ}, WORKSPACE_ENV: str(workspace.resolve())}
+    missing = [name for name in manifest.env if not env.get(name)]
+    if missing:
+        raise RuntimeError(f"{manifest.id}: this environment cannot run the plugin: {', '.join(missing)} not set (declared in .env)")
+    with launch(["uv", "lock", "--check", "--offline", "--quiet"], root=manifest.root, env=env) as (argv, launch_env):
+        completed = subprocess.run(argv, cwd=manifest.root, env=launch_env, capture_output=True, text=True, timeout=PREFLIGHT_TIMEOUT)
+    if completed.returncode:
+        raise RuntimeError(f"{manifest.id}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+    async with AsyncExitStack() as stack:
+        # Its environment was built when it was readied: its runs neither sync it nor reach the package index.
+        argv, launch_env = stack.enter_context(
+            launch(manifest.command, root=manifest.root, env={**env, "UV_NO_SYNC": "1", "UV_OFFLINE": "1"}, writable=[workspace], hosts=manifest.hosts)
+        )
+        params = StdioServerParameters(command=argv[0], args=argv[1:], cwd=manifest.root, env=launch_env)
+        read, write = await stack.enter_async_context(stdio_client(params))
+        session = await stack.enter_async_context(ClientSession(read, write))
+        with anyio.fail_after(timeout):
+            await session.initialize()
+            offered = {item.name: item for item in (await session.list_tools()).tools}
+        for definition in manifest.tools:
+            served = offered.get(definition.name)
+            if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
+                raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
+        with anyio.fail_after(timeout):
+            result = await session.call_tool(tool, arguments=arguments)
+    text = [item.text for item in result.content if isinstance(item, TextContent)]
+    if result.isError:
+        raise RuntimeError(f"{manifest.id} {tool} failed: {' '.join(text) or 'no message'}")
+    if result.structuredContent is not None:
+        response = result.structuredContent
+    elif len(text) == 1:
+        response = json.loads(text[0])
+    else:
+        raise RuntimeError(f"{manifest.id} must return exactly one MCP text result")
+    definition = manifest.tool(tool)
+    try:
+        build_output(response, definition.output_type)
+    except ValueError as error:
+        raise RuntimeError(f"invalid output from {tool}: {error}") from error
+    roots = {str(workspace), str(workspace.resolve())}
+    if any(root in text for text in _strings(response) for root in roots):
+        raise RuntimeError(f"invalid output from {tool}: it names the run's workspace folder, which is gone once the run ends")
+    verdict = await anyio.to_thread.run_sync(
+        verify, manifest, "verify_output", [tool, arguments, response, str(workspace.resolve())], [None, definition.input_class, definition.output_class, None], workspace
+    )
+    if not verdict["valid"]:
+        raise RuntimeError(f"plugin output verification failed: {verdict['message']}")
+    return response
+
+
+# ---------------------------------------------------------------------------------------------------
+# The verifier: one function call, in a fresh sandboxed process, twice.
+
+# Run with this Python as `python -I -c VERIFIER`. stdin is {"verifier", "contract", "function",
+# "arguments", "classes", "modules"}; stdout is the function's JSON result. It imports only the
+# standard library and slimconfig.
+VERIFIER = r'''
+import contextlib, dataclasses, enum, importlib, importlib.util, json, os, socket, subprocess, sys
+from slimconfig import Output, build_output, plain_output
+
+sys.dont_write_bytecode = True
+request = json.load(sys.stdin)
+for module in request["modules"]:
+    importlib.import_module(module)
+
+
+def load(name, path, **options):
+    spec = importlib.util.spec_from_file_location(name, path, **options)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    return spec, module
+
+
+spec, contract = load("contract", request["contract"])
+spec.loader.exec_module(contract)
+
+
+def disabled(*args, **kwargs):
+    raise PermissionError("plugin verifiers may not use the network or launch processes")
+
+
+for owner, names in (
+    (socket, ("socket", "create_connection", "getaddrinfo", "socketpair")),
+    (subprocess, ("Popen", "run", "call", "check_call", "check_output")),
+    (os, ("system", "popen", "fork", "execv", "execve", "execvp", "spawnv", "posix_spawn")),
+):
+    for name in names:
+        if hasattr(owner, name):
+            setattr(owner, name, disabled)
+
+
+class NoNewImports:
+    """Refuse every module not already loaded, except the verifier's own."""
+
+    def find_spec(self, name, path=None, target=None):
+        if name.startswith("plugin_verifier."):
+            return None
+        raise ImportError(f"plugin verifiers may not import {name!r}")
+
+
+folder = request["verifier"]
+spec, module = load("plugin_verifier", os.path.join(folder, "__init__.py"), submodule_search_locations=[folder])
+sys.meta_path.insert(0, NoNewImports())
+
+
+def build(value, name):
+    if name is None or value is None:
+        return value
+    if isinstance(name, dict):
+        return {key: build(item, name.get(key)) for key, item in value.items()}
+    return build_output(value, getattr(contract, name))
+
+
+def as_json(value):
+    if isinstance(value, Output) and dataclasses.is_dataclass(value):
+        return plain_output(value)
+    if isinstance(value, enum.Enum):
+        return value.value
+    raise TypeError(f"a verifier result holds {type(value).__name__}, which is not JSON")
+
+
+with contextlib.redirect_stdout(sys.stderr):
+    spec.loader.exec_module(module)
+    function = getattr(module, request["function"])
+    typed = lambda: [build(value, name) for value, name in zip(request["arguments"], request["classes"], strict=True)]
+    first, second = function(*typed()), function(*typed())
+first = json.dumps(first, sort_keys=True, default=as_json)
+if first != json.dumps(second, sort_keys=True, default=as_json):
+    raise RuntimeError(f"{request['function']}() is not deterministic: two calls disagreed")
+sys.stdout.write(first)
+'''
+
+
+def verify(manifest: PluginManifest, function: str, arguments: list[Any], classes: list[Any], workspace: Path | None) -> dict[str, Any]:
+    """The plugin's verifier ``function`` on ``arguments``, each built into its contract class first:
+    its result, ``valid``, ``score``, ``message`` and ``details``. It may read ``workspace`` and write nothing."""
+    root = manifest.root
+    problems = verifier_problems(root / "verifier")
+    if problems:
+        raise ValueError(f"{root / 'verifier'} is not a deterministic verifier: " + "; ".join(problems))
+    request = {
+        "verifier": str(root / "verifier"),
+        "contract": str(root / CONTRACT),
+        "function": function,
+        "arguments": arguments,
+        "classes": classes,
+        "modules": sorted(ALLOWED_IMPORTS),
+    }
+    with launch([sys.executable, "-I", "-c", VERIFIER], root=root, env={}, readable=[] if workspace is None else [workspace]) as (argv, env):
+        completed = subprocess.run(argv, input=json.dumps(request), capture_output=True, text=True, timeout=VERIFIER_TIMEOUT, cwd=root, env=env)
+    if completed.returncode:
+        reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
+        raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
+    result = json.loads(completed.stdout)
+    if not isinstance(result, dict) or not isinstance(result.get("valid"), bool) or not isinstance(result.get("message"), str):
+        raise TypeError(f"{function}() must return a mapping with a bool valid and a str message")
+    return result
+
+
+def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], output: dict[str, Any], reference: dict[str, Any] | None, workspace: Path) -> dict[str, Any]:
+    """The plugin's verdict on ``output`` for the task's ``arguments``, against its pinned ``reference``."""
+    definition = manifest.task(task)
+    pinned = None if definition.reference is None else manifest.tool(definition.reference).output_class
+    return verify(
+        manifest,
+        "verify_task",
+        [task, arguments, output, reference, str(workspace.resolve())],
+        [None, definition.input_class, definition.output_class, pinned, None],
+        workspace,
+    )
+
+
+def load_env() -> None:
+    """The keys in the checkout's git-ignored .env (OPENROUTER_API_KEY, ...), for any not already set."""
+    path = ROOT / ".env"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            name, sep, value = line.strip().partition("=")
+            if sep and not name.startswith("#"):
+                os.environ.setdefault(name.strip(), value.strip().strip("'\""))

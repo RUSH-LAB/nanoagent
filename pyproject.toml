@@ -1,0 +1,36 @@
+[project]
+name = "student-benchmark"
+version = "0.1.0"
+description = "Coding harnesses on the plugin tasks in tasks/, judged by each plugin's verifier"
+requires-python = ">=3.12"
+dependencies = [
+    # A plugin's tools are an MCP server.
+    "mcp>=1.27,<2",
+    "anyio>=4.5",
+    # make_cases.py's proposing model, on OpenRouter.
+    "openai>=1.40",
+    # Configs and typed outputs. Follow SlimConfig's GitHub development branch.
+    "slimconfig @ git+https://github.com/zeyuyang8/slimconfig.git@master",
+    "omegaconf>=2.2",
+    # make_cases.py reads each plugin's manifest.
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+# The hermes harness, which `harnesses.py hermes` imports.
+hermes = ["hermes-agent==0.19.0"]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 200
+# The plugins are the students' own code.
+extend-exclude = ["tasks"]
+
+[tool.ruff.lint]
+# Pinned, not inherited, so "clean" does not change with ruff's releases: likely bugs, not style.
+select = ["E4", "E7", "E9", "F"]

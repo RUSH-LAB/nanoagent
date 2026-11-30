@@ -7,11 +7,11 @@ What the `/manager` skill's manager needs to know about this repo, on top of
 
 | Part | Where | Done when |
 |---|---|---|
-| taskbench | `benchmark/src/taskbench/`, with tests in `benchmark/test/` | in `benchmark/`: `uv run ruff check .`, `uv run pytest -q` |
-| pi's runner | `benchmark/js/pi-runner/` | `npm ci && npm run build && npm test` there |
-| Benchmark | `benchmark/examples/benchmark/`, `stepN_` files, config in YAML | its run script `runs/stepN_<name>.sh` succeeds and writes its layout's outputs |
+| Benchmark | `run.py`, `plugins.py`, `harnesses.py`, `profiler.py`, `config.yaml` | `uv run ruff check .`; `uv run python run.py 'tasks=[bill-split]' 'harnesses=[pi]'` writes a correct result.json and the summary |
+| Cases | `make_cases.py`, `make_cases.yaml`, `cases/` | `uv run python make_cases.py 'only=[]'` checks every cases file |
+| pi's runner | `pi-runner/` | `npm ci && npm run build` there |
 
 ## Review
 
 Reject a piece that adds a fallback, `argparse`, a model as verifier, a
-dependency outside `uv`, or an edit to `tasks/` (SHA-pinned data).
+dependency outside `uv`, a folder beyond the flat layout, or an edit to `tasks/`.
