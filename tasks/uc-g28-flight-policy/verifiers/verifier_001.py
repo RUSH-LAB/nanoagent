@@ -22,9 +22,6 @@ EXPECTED = {'decision': 'BOOK',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except Exception as error:
