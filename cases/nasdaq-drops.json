@@ -3,7 +3,7 @@
   "plugin": "nasdaq-drops",
   "task": "find-drops",
   "version": "0.1.0",
-  "bug": "depends on live data, so runs are not reproducible",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: nasdaq-drops case 001: EXPECTED holds the text 'Alphabet Inc. Class A Common Stock', which neither the case's data nor the task's rules give, so no agent can be expected to write it",
   "context": null,
   "answer": [],
   "refuse": []

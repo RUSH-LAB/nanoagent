@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you write a caption that is true of the first picture and false of the second? Please use the caption-the-difference skill and put the result in answer.json. The first picture is a 6-by-6 grid of colored pixels with rows from top to bottom: WWGGWW, WWGWWW, WWGWWW, WWGWWW, WWGWWW, WWGWWW. The second picture is also a 6-by-6 grid, with rows from top to bottom: WWGGWW, WWWGWW, WWWGWW, WWWGWW, WWWGWW, WWWGWW. In each row string, the first character is column 1 on the left, and the letters are K black, W white, R red, G green, B blue, Y yellow, O orange, P purple.",
+  "verifier": "verifiers/verifier_001.py"
+}

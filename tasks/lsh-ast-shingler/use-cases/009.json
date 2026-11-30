@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you count the AST k-shingles for this Python snippet?\n\ntry:\n    f()\nexcept Exception as e:\n    raise\n\nThe k value is 2. Please use the count-ast-shingles skill to handle this: parse the snippet with Python's own ast module, list the node class names in depth-first preorder, leaving out Load, Store, and Del contexts, then compute the shingles as the skill describes. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_009.py"
+}

@@ -1,6 +1,6 @@
 ---
 name: scene-question
-description: Answers questions about shapes in a scene: counts, colors, sizes, relative positions, nearest. Use when asked to interpret objects in a picture.
+description: 'Answers questions about shapes in a scene: counts, colors, sizes, relative positions, nearest. Use when asked to interpret objects in a picture.'
 ---
 
 # Scene question

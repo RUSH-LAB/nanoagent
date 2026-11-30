@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "sz-reference-reconcile",
   "task": "reconcile-entries",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: artifact is missing, is a symlink, or escapes the workspace",
+  "version": "1.0.0",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: reconcile-entries: no prompt of 5 gave the case's data and nothing else",
   "context": null,
   "answer": [],
   "refuse": []

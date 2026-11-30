@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you count the AST k-shingles for this Python snippet? The code is:\n\nimport os\nprint(os.getcwd())\n\nwith k equal to 1. Please parse it with Python's own ast module, listing the syntax tree's node class names in depth-first preorder with a parent before its children and children in the order of the node's fields, and leave out the Load, Store and Del contexts. A shingle is k consecutive entries of that list, so a list of n types has n minus k plus one of them, or none when it is shorter than k. List each distinct shingle once, in order of first occurrence, with its count, and also give total as how many shingles the list has and distinct as how many different ones. Use the count-ast-shingles skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_006.py"
+}

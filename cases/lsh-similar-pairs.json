@@ -3,7 +3,7 @@
   "plugin": "lsh-similar-pairs",
   "task": "find-similar-pairs",
   "version": "0.1.3",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the call exact_pairs {\"budget\": 190, \"dataset\": \"edge-cases\", \"min_recall\": \"1.0\", \"threshold\": \"0.90\"} failed: ValueError: exact_pairs is no data tool of find-similar-pairs; its data tools, the pure reads, are []",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: find-similar-pairs: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []

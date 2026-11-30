@@ -1,0 +1,4 @@
+{
+  "prompt": "Please use your count-ast-shingles skill on this Python snippet, parsing it with Python's own ast module. The snippet is: print('unterminated) followed by a newline. The k value is 3. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_015.py"
+}

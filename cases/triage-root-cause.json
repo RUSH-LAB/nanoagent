@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "triage-root-cause",
   "task": "find-root-cause",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: outages/outage-1-8.json is not in the workspace",
+  "version": "0.1.4",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: find-root-cause: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []

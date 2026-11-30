@@ -36,6 +36,7 @@ import asyncio
 import json
 import os
 import resource
+import shutil
 from datetime import datetime
 import sys
 import time
@@ -246,7 +247,7 @@ def cost(tokens: dict[str, int], prices: Prices) -> float:
     return (uncached * prices.input + tokens["cached_tokens"] * prices.cached_input + tokens["cache_write_tokens"] * prices.cache_write + tokens["completion_tokens"] * prices.output) / 1e6
 
 
-async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str]) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str, Path]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
     before it is put in the standard's terms."""
     route = config.openrouter
@@ -257,8 +258,8 @@ async def work(config: RunConfig, harness: str, model: str, workspace: Path, pro
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str], base_url: str) -> dict[str, Any]:
-    """``skill`` is the skill's name and its SKILL.md."""
+async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str, Path], base_url: str) -> dict[str, Any]:
+    """``skill`` is the skill's name, its SKILL.md and its folder, whose other files (its resources) are installed beside it."""
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
     options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, **given}
@@ -288,10 +289,13 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
 
     try:
         with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None) as (prefix, env):
-            name, text = skill
+            name, text, source = skill
             folder = Path(env["HOME"]) / given["skills"] / name
             folder.mkdir(parents=True)
             (folder / "SKILL.md").write_text(text, encoding="utf-8")
+            for resource in sorted(source.iterdir()):
+                if resource.is_file() and resource.name != "SKILL.md":
+                    (folder / resource.name).write_bytes(resource.read_bytes())
             runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
             started, used = time.monotonic(), cpu()
             try:
@@ -361,8 +365,12 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, workspace, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
+    for name, stored in case.files:
+        # The case's inputs: the files its workspace starts with.
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
     skill = case.skill.read_text(encoding="utf-8")
-    done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill)))
+    done = asyncio.run(work(config, config.harness.value, config.model.value, workspace, case.prompt, (case.skill.parent.name, skill, case.skill.parent)))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
     return record(
         config, home, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
@@ -390,6 +398,8 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
     for case in use_cases.values():
         plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
+        # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
+        plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     ids = list(use_cases)
     codehash = plugins.codehash(config.task)
     todo = []

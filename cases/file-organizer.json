@@ -1,9 +1,9 @@
 {
   "_": "plugins.Cases",
   "plugin": "file-organizer",
-  "task": "organize-folder",
-  "version": null,
-  "bug": "the plugin could not be readied: PluginError: plugin /private/var/folders/z3/379qknmx0pzgwyd57fncbmwm0000gn/T/taskbench-benchmark-plugin-dv8powba/file-organizer breaks the plugin rules:\n  - taskbench.yaml names the taskbench it was made for, taskbench: ~=0.5.0, from before plugins declared their spec; `taskbench plugin migrate <folder>` moves it to taskbench.plugin/v0001",
+  "task": "organize",
+  "version": "0.1.0",
+  "bug": "the plugin or its task could not be readied: ValueError: `nanoagent.plugin.manifest.ManifestConfig` could not be imported \u2014 no such module or attribute",
   "context": null,
   "answer": [],
   "refuse": []
