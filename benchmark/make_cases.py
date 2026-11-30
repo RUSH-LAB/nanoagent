@@ -440,7 +440,10 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, traced_tools)))
         except (RuntimeError, ValueError) as error:
             raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}: {error}") from error
-        left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get())
+        left = sorted(
+            str(path.relative_to(workspace)) for path in workspace.rglob("*")
+            if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+        )
         if pure and left:
             raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
@@ -448,6 +451,25 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
         if "untraceable" in read:
             raise Untraceable(read["untraceable"])
     return output, reads
+
+
+def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
+    """``arguments`` with each {"$from": [i, "field", ...]} replaced by that field of earlier call i's output."""
+    if isinstance(arguments, dict) and set(arguments) == {"$from"}:
+        index, *path = arguments["$from"]
+        if not isinstance(index, int) or not 0 <= index < len(earlier):
+            raise ValueError(f'{{"$from": {arguments["$from"]}}} names no earlier call')
+        value = earlier[index]
+        for key in path:
+            if not isinstance(value, dict | list) or (isinstance(value, dict) and key not in value):
+                raise ValueError(f'{{"$from": {arguments["$from"]}}}: the output has no {key!r}')
+            value = value[key]
+        return value
+    if isinstance(arguments, dict):
+        return {key: chained(value, earlier) for key, value in arguments.items()}
+    if isinstance(arguments, list):
+        return [chained(value, earlier) for value in arguments]
+    return arguments
 
 
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -748,12 +770,18 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     build_output(arguments, task.input_type)
-                    new = [call for call in value["calls"] if call_key(call) not in outputs]
-                    for call in new:
-                        try:
-                            outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
-                        except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                            raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                    # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
+                    new, made = [], []
+                    for call in value["calls"]:
+                        call = {"tool": call["tool"], "arguments": chained(call["arguments"], [outputs[call_key(earlier)] for earlier in made])}
+                        if call_key(call) not in outputs:
+                            try:
+                                outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
+                            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
+                                raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                            new.append(call)
+                        made.append(call)
+                    value["calls"] = made
                     if new:
                         shown = "\n\n".join(call_text(new, outputs))
                         print(f"{plugin} · {task_id}: proposal {attempt} made {len(new)} data calls", flush=True)
