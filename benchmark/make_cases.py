@@ -539,7 +539,9 @@ def not_covered(
         raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
-    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs)])
+    # The case's inputs are in the agent's workspace: what they hold is shown too.
+    inputs = [content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()]
+    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
@@ -557,7 +559,7 @@ def not_covered(
     if strings:
         data_files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
         stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in data_files)
-        given = "\n".join((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set()))
+        given = "\n".join([*((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set())), *inputs])
         missing += [f"the answer's {json.dumps(leaf, ensure_ascii=False)[:80]}, which a plugin data file holds" for leaf in sorted(strings) if leaf in stored and leaf not in given]
     return f"{len(missing)} things the reference uses that the case's data does not give: {'; '.join(missing[:8])}" if missing else None
 
