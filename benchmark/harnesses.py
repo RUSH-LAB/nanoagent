@@ -3,7 +3,8 @@
 
 A runner is a process speaking one JSONL protocol: it reads one request line, ``{"protocol":
 "taskbench.runner.v1", "request": {"input", "workspace", ...}, "options": {...}}``, prints progress
-events as they happen (``delta``, ``tool_start``, ``tool``, ``step``) and ends with one ``done``
+events as they happen (``prompt``, the exact text it hands the harness, then ``delta``, ``tool_start``,
+``tool``, ``step``) and ends with one ``done``
 event, carrying the harness's version, answer, usage and standard profile (``metrics``, a
 profiler.RunProfile), or one ``error`` event. ``python harnesses.py <name>`` runs runner <name>.
 
@@ -83,6 +84,7 @@ def _done(event: dict[str, Any]) -> RunnerResult:
 def _progress(event: dict[str, Any]) -> dict[str, Any]:
     kind = event.get("type")
     required = {
+        "prompt": {"text": str},
         "delta": {"kind": str, "text": str},
         "tool": {"id": str, "name": str, "output": str, "is_error": bool},
         "tool_start": {"id": str, "name": str},
@@ -475,6 +477,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     command = [claude, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
     relay = ClaudeRelay()
     env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
+    emit({"type": "prompt", "text": prompt + "\n"})
     status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env)
     result = relay.result
     if result is None:
@@ -642,6 +645,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
     try:
         with tempfile.TemporaryDirectory(prefix="taskbench-codex-") as home:
             started = datetime.now().timestamp()
+            emit({"type": "prompt", "text": prompt})
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home})
             if relay.thread is None:
                 raise RuntimeError(diagnostics or f"Codex exited with status {status} and started no thread")
@@ -705,7 +709,16 @@ class HermesRelay:
             self.depth -= 1
             if self.depth == 0:
                 self.profiler.model_end(usage=self.response_usage(response))
+                self.reply(response)
         return response
+
+    def reply(self, response: Any) -> None:
+        """The response's reasoning and text, which Hermes streams to no one here, as whole deltas."""
+        message = response.choices[0].message
+        reasoning = getattr(message, "reasoning_content", None) or getattr(message, "reasoning", None)
+        for kind, text in (("reasoning", reasoning), ("content", message.content)):
+            if text:
+                self.emit({"type": "delta", "kind": kind, "text": text})
 
     def response_usage(self, response: Any) -> dict[str, int] | None:
         from agent.usage_pricing import normalize_usage
@@ -763,10 +776,12 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)
     shipped, run_agent.AIAgent = run_agent.AIAgent, ProfiledAgent
+    request = f"Current user request:\n{prompt}"
+    relay.emit({"type": "prompt", "text": request})
     try:
         # Hermes prints as it works; the runner protocol owns stdout.
         with open(os.devnull, "w", encoding="utf-8") as devnull, redirect_stdout(devnull), redirect_stderr(devnull):
-            answer, result = oneshot._run_agent(f"Current user request:\n{prompt}", model=model, provider=provider, toolsets=None, use_config_toolsets=True)
+            answer, result = oneshot._run_agent(request, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
     finally:
         run_agent.AIAgent = shipped
     with relay.lock:
@@ -919,6 +934,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             (home / "run.patch.yml").write_text(patch, encoding="utf-8")
             relay = DshRelay(tap)
             # Headless has no one to approve a call: a call that needs approval is refused, not left waiting.
+            emit({"type": "prompt", "text": prompt})
             command = ["npx", "-y", package, "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
             env = {"DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip()}
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env)

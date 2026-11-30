@@ -254,7 +254,9 @@ async function main(): Promise<void> {
       }
     });
 
-    await agent.prompt(promptText(envelope.request));
+    const prompt = promptText(envelope.request);
+    write({type: "prompt", text: prompt, system: systemPrompt});
+    await agent.prompt(prompt);
     const final = [...agent.state.messages].reverse().find(
       (message): message is AssistantMessage => message.role === "assistant",
     );

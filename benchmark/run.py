@@ -165,6 +165,12 @@ class Result(Output):
     reported: dict[str, Any] | None
     # Every progress event but streamed text, stamped with seconds since the harness got its work.
     timeline: list[dict[str, Any]]
+    # The run's input beyond the case: the prompt it sent the harness's runner (the runner's own
+    # wrapping of it is the timeline's prompt event), its timeout, the model's prices and the harness's options.
+    prompt: str
+    timeout_seconds: float
+    prices: dict[str, float]
+    harness_options: dict[str, str]
 
 
 def folder_of(plugin: str, case: str, model: str | None = None, harness: str | None = None) -> Path:
@@ -224,11 +230,20 @@ async def work(config: RunConfig, harness: str, model: str, workspace: Path, pro
     version = None
 
     def stamped(event: dict[str, Any]) -> None:
+        t = time.monotonic() - started
         if event["type"] != "delta":
-            timeline.append({"t": time.monotonic() - started, **event})
-        if event["type"] == "tool":
+            timeline.append({"t": t, **event})
+        if event["type"] == "delta":
+            # Streamed text and reasoning build up the turn's assistant message; one after a tool result starts the next.
+            if messages[-1]["role"] != "assistant" or messages[-1]["tool_calls"]:
+                messages.append({"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": []})
+            messages[-1]["reasoning" if event["kind"] == "reasoning" else "content"] += event["text"]
+        elif event["type"] == "tool":
+            if messages[-1]["role"] != "assistant":
+                messages.append({"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": []})
             call = {"id": event["id"], "type": "function", "function": {"name": event["name"], "arguments": event["arguments"]}}
-            messages.extend([{"role": "assistant", "content": "", "tool_calls": [call]}, {"role": "tool", "tool_call_id": event["id"], "content": event["output"]}])
+            messages[-1]["tool_calls"].append(call)
+            messages.append({"role": "tool", "t": t, "tool_call_id": event["id"], "name": event["name"], "content": event["output"], "is_error": event["is_error"]})
 
     try:
         with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None) as (prefix, env):
@@ -253,7 +268,6 @@ async def work(config: RunConfig, harness: str, model: str, workspace: Path, pro
             "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "messages": messages,
         }
     output, refused, failure = plugins.read_answer(workspace) if result.error is None else (None, None, None)
-    messages.append({"role": "assistant", "content": result.answer})
     return {
         "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline, "stop_reason": result.stop_reason,
         "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "messages": messages,
@@ -327,6 +341,7 @@ def run_case(config: RunConfig, manifest: plugins.PluginManifest, cases: plugins
         steps=len(steps), model_calls=sum(len(step["model_calls"]) for step in steps), tool_calls=sum(len(step["tool_calls"]) for step in steps),
         stop_reason=done["stop_reason"], harness_version=done["version"], answer=done["answer"], output=done["output"], refused=done["refused"],
         error=done["error"], reference=reference, reference_error=rejection, profile=own, reported=reported, timeline=done["timeline"],
+        prompt=prompt, timeout_seconds=config.timeout, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(),
     )
     (home / "transcript.json").write_text(json.dumps(done["messages"], indent=2) + "\n", encoding="utf-8")
     write_output(str(home / "result.json"), result)
