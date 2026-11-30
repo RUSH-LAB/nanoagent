@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you count the AST shingles for this Python snippet? The source code is:\n\ndef f(a):\n    return a + 1\n\nwith k equal to 3. Please use the count-ast-shingles skill and put the result in answer.json. For the counting, parse the snippet with Python's own ast module, list the syntax tree's node class names in depth-first preorder (parents before children, children in field order), and omit Load, Store, and Del contexts. A shingle is k consecutive entries from that list, and you should list each distinct shingle once in order of first occurrence with its count. The total is the number of shingles, and distinct is the number of different ones.",
+  "verifier": "verifiers/verifier_002.py"
+}
