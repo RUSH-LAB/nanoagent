@@ -1,0 +1,161 @@
+\section{Experiments}
+\label{sec:experiments}
+
+In this section, we test nine models spanning autoregressive language models, diffusion transformers, and mixture-of-experts variants from 8B to 671B parameters. We evaluate ECF8 across two critical dimensions: compression effectiveness and end-to-end inference performance. Specifically, we aim to address the following two fundamental research questions related to the deployment of production-scale GenAI models:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RQ1:} What memory reduction can production-scale transformers achieve while maintaining bit-exact weight reconstruction?
+  \item \textbf{RQ2:} How does weight compression affect memory footprint and inference latency, can we achieve faster inference under the same memory budget?
+\end{itemize}
+
+\subsection{Lossless Memory Saving for FP8 Weights}
+\label{sec:experiments.memory}
+
+This section addresses \textbf{RQ1} regarding the rate of memory reduction for production-scale transformers. ECF8 achieves memory reductions from 9.8\% to 26.9\% across all evaluated models. LLMs demonstrate consistent reductions between 9.8\% and 14.8\%, while DiTs achieve higher compression ratios, with the Wan2.2-T2V-A14B model reaching 26.9\% reduction. Figure~\ref{fig:qwen_image_ecf8} shows that the compression is lossless.
+
+\begin{table*}[htb!]
+  \centering
+  \footnotesize
+  \caption{Memory savings and throughput improvements under fixed memory constraints. For throughput evaluation, DeepSeek-R1-0528 is tested on 8$\times$H200 systems, Qwen3-235B-A22B-Instruct-2507-FP8 on 4$\times$H200 systems, and the remaining models on single GH200 (96GB) systems. Memory savings and throughput improvements under fixed memory constraints demonstrate ECF8's practical deployment benefits.}
+  \vspace{-1em}
+  \label{tab:memory_saving}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{l
+                    S[table-format=5.2]@{ $\rightarrow$ }S[table-format=1.2]
+                    S[table-format=2.2]
+                    l
+                    S[table-format=3.2]}
+      \toprule
+      \textbf{Model} &
+      \multicolumn{2}{c}{\textbf{Memory Change (GB)}} &
+      \textbf{Memory $\downarrow$ (\%)} &
+      \textbf{Supported Machine} &
+      \textbf{Throughput $\uparrow$ (\%)} \\
+      \midrule
+      DeepSeek-R1-0528 & 623.19 & 530.26 & 14.8 & 8$\times$H100 (80 GB) & 150.3 \\
+      Qwen3-235B-A22B-Instruct-2507-FP8 & 217.77 & 185.98 & 14.4 & 4$\times$H100 (80 GB) & 35.9 \\
+      Llama-3.3-70B-Instruct-FP8-dynamic & 63.76 & 54.69 & 13.4 & 1$\times$H100 (80 GB) & 11.3 \\
+      Qwen3-Coder-30B-A3B-Instruct-FP8 & 27.85 & 23.69 & 14.3 & 1$\times$RTX5090 (32 GB) & 23.7 \\
+      Qwen3-8B-FP8 & 6.47 & 5.61 & 9.8 & 1$\times$RTX4070 (12 GB) & 12.6 \\
+      FLUX.1-dev & 10.52 & 8.29 & 14.1 & 1$\times$RTX4070 (12 GB) & 177.1 \\
+      Wan2.1-T2V-14B & 17.40 & 12.65 & 25.4 & 1$\times$RTX4080 (16 GB) & 55.1 \\
+      Wan2.2-T2V-A14B & 30.49 & 21.85 & 26.9 & 1$\times$RTX4090 (24 GB) & 108.3 \\
+      Qwen-Image & 26.20 & 20.56 & 21.0 & 1$\times$RTX4090 (24 GB) & 126.6 \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
+
+ECF8 delivers memory reductions from 9.8\% to 26.9\% across all evaluated models, with effectiveness correlating strongly with architecture type. Language models achieve moderate but consistent reductions between 9.8\% and 14.8\%, while diffusion transformers show substantially higher compression potential, with the Wan2.2-T2V-A14B model reaching 26.9\% reduction.
+
+This pattern validates our theoretical foundation: FP8 exponent distributions in trained networks contain exploitable redundancy through lossless compression. Compression effectiveness remains remarkably stable across model scales, from 8B parameter Qwen3-8B-FP8 to 671B parameter DeepSeek-R1-0528, indicating that ECF8's performance depends on fundamental weight distribution properties rather than model size.
+
+The practical impact extends far beyond storage efficiency. Memory reductions enable deployment on lower-capacity hardware: the 14.8\% reduction for DeepSeek-R1-0528 allows 8$\times$H100 deployment instead of requiring 8$\times$H200 or 2-node 8$\times$H100 systems, while the 25.4\% reduction for Wan2.1-T2V-14B fits within single RTX4080 constraints where uncompressed models exceed memory limits.
+
+Under fixed memory constraints, ECF8 enables throughput improvements ranging from 11.3\% to 177.1\% by supporting larger batch sizes within the same memory budget. These gains compound ECF8's benefits beyond simple storage efficiency to deliver measurable inference performance improvements. Details of inference speed evaluation are presented in Section~\ref{sec:experiments.speed}.
+
+\begin{figure*}[htb!]
+  \centering
+  % First row
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/0.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/1.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/2.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/3.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/4.png}\\[-0.5ex]
+  % Second row
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/5.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/6.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/7.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/8.png}%
+  \includegraphics[width=0.2\textwidth]{plots/qwen-image/9.png}\\
+  \vspace{-0.5em}
+  \caption{Images generated by ECF8-compressed Qwen-Image model, demonstrating pixel-perfect reconstruction quality compared to the original FP8 model. The images generated by the original FP8 model are shown in Figure~\ref{fig:qwen_image_fp8}.}
+  \label{fig:qwen_image_ecf8}
+\end{figure*}
+
+Figure~\ref{fig:qwen_image_ecf8} provides direct evidence of ECF8's lossless compression property through visual quality assessment. The ECF8-compressed Qwen-Image model generated these images using identical random seeds and inference parameters as the uncompressed FP8 baseline. Each output is pixel-by-pixel identical to the original model's results, confirming zero quality degradation.
+
+This lossless property proves critical for production deployment, where model behavior must remain completely unchanged while achieving significant memory savings. The diverse generated content demonstrates that ECF8 preserves full generative capabilities across different image domains and styles without introducing any artifacts or quality loss.
+
+\subsection{Improvement on Inference Speed under Fixed Memory Footprint}
+\label{sec:experiments.speed}
+
+This section addresses \textbf{RQ2} regarding the inference acceleration undera  fixed memory footprint. We evaluate inference speed improvements by measuring maximum achievable throughput within fixed memory budgets, simulating real-world scenarios where hardware capacity limits batch sizes. In conclusion, the memory savings achieved by ECF8 translate directly into substantial inference performance improvements under realistic deployment constraints. The rationale behind this observation is that smaller memory footprints allow for larger batch sizes, which in turn enable higher throughput, as well as shorter per-request latency. For instance, under a 640 GB memory limit, ECF8 DeepSeek-R1-0528 sustains a batch size of 16, delivering 150.3\% higher throughput and 60.1\% lower per-request latency than FP8, which can only accommodate a batch size of 2.
+
+\begin{table*}[htb!]
+  \centering
+  \footnotesize
+  \caption{Comparison of FP8 and ECF8 across LLMs of varying scales. Under fixed memory constraints, we report per-request latency (s), throughput (tokens/s), and maximum batch size (each batch generates 1024 tokens). DeepSeek-R1-0528 and Qwen3-235B-A22B-Instruct-2507 are evaluated on H100 GPUs (141~GB), while other models are evaluated on a single GH200 GPU (96~GB).}
+  \vspace{-0.8em}
+  \label{tab:llm_performance}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}l r
+                    cc
+                    ccS[table-format=3.1]
+                    ccS[table-format=3.1]@{}}
+      \toprule
+      \multicolumn{2}{c}{\textbf{Model / Constraint}} &
+      \multicolumn{2}{c}{\textbf{Max Batch Size}} &
+      \multicolumn{3}{c}{\textbf{Per Request Latency (s)}} &
+      \multicolumn{3}{c}{\textbf{Throughput (tokens/s)}} \\
+      \cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+      \textbf{Model} & \textbf{Constraint} & \textbf{FP8} & \textbf{ECF8} & \textbf{FP8} & \textbf{ECF8} & {\textbf{$\downarrow$ (\%)}} & \textbf{FP8} & \textbf{ECF8} & {\textbf{$\uparrow$ (\%)}} \\
+      \midrule
+      DeepSeek-R1-0528 & 640 GB & 2  & 16 & 660.65 & 263.95 & 60.1 & 1.55   & 3.88  & 150.3 \\
+      Qwen3-235B-A22B-Instruct-2507-FP8 & 240 GB & 32 & 64 & 107.56 & 79.14  & 26.4 & 9.52   & 12.94 & 35.9 \\
+      Llama-3.3-70B-Instruct-FP8-dynamic & 80 GB & 32 & 48 & 24.80  & 22.28  & 10.2 & 41.28  & 45.96 & 11.3 \\
+      Qwen3-Coder-30B-A3B-Instruct-FP8 & 32 GB & 16 & 32 & 107.33 & 86.70  & 19.2 & 9.54   & 11.80 & 23.7 \\
+      Qwen3-8B-FP8 & 12 GB & 16 & 24 & 4.90   & 4.35   & 11.2 & 208.80 & 235.22 & 12.6 \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
+
+\paragraph{Language model inference acceleration.} Table~\ref{tab:llm_performance} results demonstrate consistent throughput improvements across language models ranging from 11.3\% to 150.3\%. The DeepSeek-R1-0528 model shows the most dramatic improvement, achieving 150.3\% higher throughput (3.88 vs 1.55 tokens/s) by enabling 8$\times$ larger batch sizes (16 vs 2) within the 640 GB memory constraint. This improvement stems from ECF8's ability to reduce the model's memory footprint from 623GB to 530GB, creating sufficient headroom for larger batches.
+
+Smaller models exhibit more modest but still significant gains. The Qwen3-8B-FP8 model achieves 12.6\% throughput improvement by increasing batch size from 16 to 24 within a 12GB constraint. Even with constrained memory budgets typical of consumer hardware, ECF8 consistently enables meaningful performance improvements through more efficient memory utilization.
+
+\begin{table*}[htb!]
+  \centering
+  \footnotesize
+  \caption{Comparison of FP8 and ECF8 across popular DiTs. Reported metrics include end-to-end (E2E) latency (s), step latency (ms), and GPU peak memory (MB). All experiments are conducted with the DiffSynth library on a single GH200 GPU (96 GB) using an identical batch size, random seed, and prompt. DiffSynth enables VRAM management by default, dynamically offloading and reloading model components between GPU and CPU to reduce peak memory usage.}
+  \label{tab:diffusion_performance}
+  \vspace{-0.8em}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{l
+                    l
+                    c
+                    c
+                    c
+                    S[table-format=2.1]
+                    S[table-format=2.1]}
+      \toprule
+      \textbf{Model} &
+      \textbf{DType} &
+      {\textbf{E2E Latency (s)}} &
+      {\textbf{Step Latency (ms)}} &
+      {\textbf{Memory (MB)}} &
+      {\textbf{Memory $\downarrow$ (\%)}} &
+      {\textbf{Latency $\downarrow$ (\%)}} \\
+      \midrule
+      \multirow{2}{*}{FLUX.1-dev}
+      & ECF8 & 13.15 $\pm$ 0.08 & 438.4 $\pm$ 2.8 & 14274 & 12.1 & 45.9 \\
+      & FP8 & 24.29 $\pm$ 0.10 & 809.5 $\pm$ 3.4 & 16243 & 0.0 & 0.0 \\
+      \midrule
+      \multirow{2}{*}{Wan2.1-T2V-14B}
+      & ECF8 & 460.67 $\pm$ 0.92 & 9213.4 $\pm$ 18.5 & 18036 & 7.6 & 3.3 \\
+      & FP8 & 476.21 $\pm$ 3.34 & 9524.3 $\pm$ 66.8 & 19529 & 0.0 & 0.0 \\
+      \midrule
+      \multirow{2}{*}{Wan2.2-T2V-A14B}
+      & ECF8 & 461.41 $\pm$ 1.06 & 9228.2 $\pm$ 21.3 & 27560 & 17.8 & 4.0 \\
+      & FP8 & 480.45 $\pm$ 0.68 & 9608.9 $\pm$ 13.5 & 33517 & 0.0 & 0.0 \\
+      \midrule
+      \multirow{2}{*}{Qwen-Image}
+      & ECF8 & 49.05 $\pm$ 0.07 & 1226.3 $\pm$ 1.7 & 25766 & 7.9 & 55.9 \\
+      & FP8 & 111.14 $\pm$ 1.39 & 2778.4 $\pm$ 34.8 & 27963 & 0.0 & 0.0 \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
+
+\paragraph{Diffusion model inference acceleration.} Diffusion models are primarily compute-bound rather than memory-bound, with latency dominated by extensive denoising computations across multiple timesteps. VRAM management, which dynamically offloads and reloads model components between GPU and CPU memory, represents a common deployment strategy for diffusion models to handle memory constraints during inference. As shown in Table~\ref{tab:diffusion_performance}, ECF8 consistently outperforms FP8 baselines across four representative diffusion transformer architectures, achieving memory reductions from 7.9\% to 17.8\% and latency improvements from 3.3\% to 55.9\% under controlled experimental conditions using the DiffSynth library. FLUX.1-dev exhibits the most substantial gains with 45.9\% end-to-end latency reduction (13.15s vs 24.29s) and 12.1\% memory savings, while Qwen-Image demonstrates exceptional step-level efficiency with 55.9\% per-step latency improvement (1226.3ms vs 2778.4ms). The video generation models Wan2.1-T2V-14B and Wan2.2-T2V-A14B show more modest latency improvements of 3.3-4.0\%, though Wan2.2-T2V-A14B achieves 17.8\% memory savings. These results validate that ECF8's compact weight representation reduces communication overhead during the frequent weight loading operations characteristic of VRAM-managed diffusion inference, translating storage efficiency into measurable performance gains across diverse model architectures and scales. Beyond single-batch performance gains, the reduced peak memory consumption enables larger batch sizes within fixed memory constraints, translating to remarkable throughput improvements of 55.1\% to 177.1\% as demonstrated in Table~\ref{tab:memory_saving}.

@@ -1,0 +1,168 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amari(1993)]{amari1993backpropagation}
+Shun-ichi Amari.
+\newblock Backpropagation and stochastic gradient descent method.
+\newblock \emph{Neurocomputing}, 5\penalty0 (4-5):\penalty0 185--196, 1993.
+
+\bibitem[Batifol et~al.(2025)Batifol, Blattmann, Boesel, Consul, Diagne, Dockhorn, English, English, Esser, Kulal, et~al.]{batifol2025flux}
+Stephen Batifol, Andreas Blattmann, Frederic Boesel, Saksham Consul, Cyril Diagne, Tim Dockhorn, Jack English, Zion English, Patrick Esser, Sumith Kulal, et~al.
+\newblock {FLUX.1 Kontext}: Flow matching for in-context image generation and editing in latent space.
+\newblock \emph{arXiv e-prints}, pages arXiv--2506, 2025.
+
+\bibitem[Dettmers et~al.(2022)Dettmers, Lewis, Belkada, and Zettlemoyer]{dettmers2022gpt3}
+Tim Dettmers, Mike Lewis, Younes Belkada, and Luke Zettlemoyer.
+\newblock {LLM.int8()}: 8-bit matrix multiplication for transformers at scale.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 35:\penalty0 30318--30332, 2022.
+
+\bibitem[Dongarra et~al.(1990)Dongarra, Du~Croz, Hammarling, and Duff]{dongarra1990set}
+Jack~J Dongarra, Jeremy Du~Croz, Sven Hammarling, and Iain~S Duff.
+\newblock A set of level 3 basic linear algebra subprograms.
+\newblock \emph{ACM Transactions on Mathematical Software (TOMS)}, 16\penalty0 (1):\penalty0 1--17, 1990.
+
+\bibitem[Dubey et~al.(2024)Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Yang, Fan, et~al.]{dubey2024llama}
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et~al.
+\newblock The {Llama} 3 herd of models.
+\newblock \emph{arXiv e-prints}, pages arXiv--2407, 2024.
+
+\bibitem[Frantar et~al.(2022)Frantar, Ashkboos, Hoefler, and Alistarh]{frantar2022gptq}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh.
+\newblock {GPTQ}: Accurate post-training quantization for generative pre-trained transformers.
+\newblock \emph{arXiv preprint arXiv:2210.17323}, 2022.
+
+\bibitem[Goto and Geijn(2008)]{goto2008anatomy}
+Kazushige Goto and Robert A van~de Geijn.
+\newblock Anatomy of high-performance matrix multiplication.
+\newblock \emph{ACM Transactions on Mathematical Software (TOMS)}, 34\penalty0 (3):\penalty0 1--25, 2008.
+
+\bibitem[Gurbuzbalaban et~al.(2021)Gurbuzbalaban, Simsekli, and Zhu]{gurbuzbalaban2021heavy}
+Mert Gurbuzbalaban, Umut Simsekli, and Lingjiong Zhu.
+\newblock The heavy-tail phenomenon in {SGD}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages 3964--3975. PMLR, 2021.
+
+\bibitem[Hubara et~al.(2018)Hubara, Courbariaux, Soudry, El-Yaniv, and Bengio]{hubara2018quantized}
+Itay Hubara, Matthieu Courbariaux, Daniel Soudry, Ran El-Yaniv, and Yoshua Bengio.
+\newblock Quantized neural networks: Training neural networks with low precision weights and activations.
+\newblock \emph{Journal of Machine Learning Research (JMLR)}, 18\penalty0 (187):\penalty0 1--30, 2018.
+
+\bibitem[Hurst et~al.(2024)Hurst, Lerer, Goucher, Perelman, Ramesh, Clark, Ostrow, Welihinda, Hayes, Radford, et~al.]{hurst2024gpt}
+Aaron Hurst, Adam Lerer, Adam~P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ~Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et~al.
+\newblock {GPT-4o} system card.
+\newblock \emph{arXiv preprint arXiv:2410.21276}, 2024.
+
+\bibitem[Jin et~al.(2024)Jin, Du, Huang, Liu, Luan, Wang, and Xiong]{jin2024comprehensive}
+Renren Jin, Jiangcun Du, Wuwei Huang, Wei Liu, Jian Luan, Bin Wang, and Deyi Xiong.
+\newblock A comprehensive evaluation of quantization strategies for large language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics (ACL)}, pages 12186--12215, 2024.
+
+\bibitem[Jung et~al.(2021)Jung, Lee, Lee, and Yang]{jung2021alpha}
+Paul Jung, Hoil Lee, Jiho Lee, and Hongseok Yang.
+\newblock $\alpha$-stable convergence of heavy-tailed infinitely-wide neural networks.
+\newblock \emph{arXiv preprint arXiv:2106.11064}, 2021.
+
+\bibitem[Lee et~al.(2023)Lee, Ayed, Jung, Lee, Yang, and Caron]{lee2023deep}
+Hoil Lee, Fadhel Ayed, Paul Jung, Juho Lee, Hongseok Yang, and Francois Caron.
+\newblock Deep neural networks with dependent weights: Gaussian process mixture limit, heavy tails, sparsity and compressibility.
+\newblock \emph{Journal of Machine Learning Research (JMLR)}, 24\penalty0 (289):\penalty0 1--78, 2023.
+
+\bibitem[Lin et~al.(2024{\natexlab{a}})Lin, Tang, Tang, Yang, Chen, Wang, Xiao, Dang, Gan, and Han]{lin2024awq}
+Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang, Guangxuan Xiao, Xingyu Dang, Chuang Gan, and Song Han.
+\newblock {AWQ}: Activation-aware weight quantization for on-device {LLM} compression and acceleration.
+\newblock \emph{Proceedings of Machine Learning and Systems}, 6:\penalty0 87--100, 2024{\natexlab{a}}.
+
+\bibitem[Lin et~al.(2024{\natexlab{b}})Lin, Tang, Yang, Zhang, Xiao, Gan, and Han]{lin2024qserve}
+Yujun Lin, Haotian Tang, Shang Yang, Zhekai Zhang, Guangxuan Xiao, Chuang Gan, and Song Han.
+\newblock {QServe: W4A8KV4} quantization and system co-design for efficient {LLM} serving.
+\newblock \emph{arXiv preprint arXiv:2405.04532}, 2024{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2024{\natexlab{a}})Liu, Feng, Xue, Wang, Wu, Lu, Zhao, Deng, Zhang, Ruan, et~al.]{liu2024deepseek}
+Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, et~al.
+\newblock {DeepSeek-V3} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.19437}, 2024{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2024{\natexlab{b}})Liu, Zhao, Fedorov, Soran, Choudhary, Krishnamoorthi, Chandra, Tian, and Blankevoort]{liu2024spinquant}
+Zechun Liu, Changsheng Zhao, Igor Fedorov, Bilge Soran, Dhruv Choudhary, Raghuraman Krishnamoorthi, Vikas Chandra, Yuandong Tian, and Tijmen Blankevoort.
+\newblock {SpinQuant}: {LLM} quantization with learned rotations.
+\newblock \emph{arXiv preprint arXiv:2405.16406}, 2024{\natexlab{b}}.
+
+\bibitem[Mahoney and Martin(2019)]{mahoney2019traditional}
+Michael Mahoney and Charles Martin.
+\newblock Traditional and heavy tailed self regularization in neural network models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages 4284--4293. PMLR, 2019.
+
+\bibitem[Martin and Mahoney(2021)]{martin2021implicit}
+Charles~H Martin and Michael~W Mahoney.
+\newblock Implicit self-regularization in deep neural networks: Evidence from random matrix theory and implications for learning.
+\newblock \emph{Journal of Machine Learning Research (JMLR)}, 22\penalty0 (165):\penalty0 1--73, 2021.
+
+\bibitem[Micikevicius et~al.(2022)Micikevicius, Stosic, Burgess, Cornea, Dubey, Grisenthwaite, Ha, Heinecke, Judd, Kamalu, et~al.]{micikevicius2022fp8}
+Paulius Micikevicius, Dusan Stosic, Neil Burgess, Marius Cornea, Pradeep Dubey, Richard Grisenthwaite, Sangwon Ha, Alexander Heinecke, Patrick Judd, John Kamalu, et~al.
+\newblock {FP8} formats for deep learning.
+\newblock \emph{arXiv preprint arXiv:2209.05433}, 2022.
+
+\bibitem[Nikias and Shao(1995)]{nikias1995signal}
+Chrysostomos~L Nikias and Min Shao.
+\newblock \emph{Signal processing with alpha-stable distributions and applications}.
+\newblock Wiley-Interscience, 1995.
+
+\bibitem[Shannon(1948)]{shannon1948mathematical}
+Claude~E Shannon.
+\newblock A mathematical theory of communication.
+\newblock \emph{The Bell System Technical Journal}, 27\penalty0 (3):\penalty0 379--423, 1948.
+
+\bibitem[Springer and Bientinesi(2018)]{springer2018design}
+Paul Springer and Paolo Bientinesi.
+\newblock Design of a high-performance gemm-like tensor--tensor multiplication.
+\newblock \emph{ACM Transactions on Mathematical Software (TOMS)}, 44\penalty0 (3):\penalty0 1--29, 2018.
+
+\bibitem[Team et~al.(2023)Team, Anil, Borgeaud, Alayrac, Yu, Soricut, Schalkwyk, Dai, Hauth, Millican, et~al.]{team2023gemini}
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew~M Dai, Anja Hauth, Katie Millican, et~al.
+\newblock {Gemini}: a family of highly capable multimodal models.
+\newblock \emph{arXiv preprint arXiv:2312.11805}, 2023.
+
+\bibitem[Wan et~al.(2025)Wan, Wang, Ai, Wen, Mao, Xie, Chen, Yu, Zhao, Yang, et~al.]{wan2025wan}
+Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di~Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et~al.
+\newblock {Wan}: Open and advanced large-scale video generative models.
+\newblock \emph{arXiv preprint arXiv:2503.20314}, 2025.
+
+\bibitem[Wu et~al.(2025)Wu, Li, Zhou, Lin, Gao, Yan, Yin, Bai, Xu, Chen, et~al.]{wu2025qwen}
+Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan Gao, Kun Yan, Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei Chen, et~al.
+\newblock {Qwen-Image} technical report.
+\newblock \emph{arXiv preprint arXiv:2508.02324}, 2025.
+
+\bibitem[Xiao et~al.(2023)Xiao, Lin, Seznec, Wu, Demouth, and Han]{xiao2023smoothquant}
+Guangxuan Xiao, Ji~Lin, Mickael Seznec, Hao Wu, Julien Demouth, and Song Han.
+\newblock {SmoothQuant}: Accurate and efficient post-training quantization for large language models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages 38087--38099. PMLR, 2023.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, et~al.]{yang2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et~al.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Yao et~al.(2022)Yao, Yazdani~Aminabadi, Zhang, Wu, Li, and He]{yao2022zeroquant}
+Zhewei Yao, Reza Yazdani~Aminabadi, Minjia Zhang, Xiaoxia Wu, Conglong Li, and Yuxiong He.
+\newblock {ZeroQuant}: Efficient and affordable post-training quantization for large-scale transformers.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 35:\penalty0 27168--27183, 2022.
+
+\bibitem[Zhang and Shrivastava(2024)]{zhang2024leanquant}
+Tianyi Zhang and Anshumali Shrivastava.
+\newblock {LeanQuant}: Accurate and scalable large language model quantization with loss-error-aware grid.
+\newblock \emph{arXiv preprint arXiv:2407.10032}, 2024.
+
+\bibitem[Zhang et~al.(2024)Zhang, Yi, Xu, and Shrivastava]{zhang2024kv}
+Tianyi Zhang, Jonah Yi, Zhaozhuo Xu, and Anshumali Shrivastava.
+\newblock {KV} cache is 1 bit per channel: Efficient large language model inference with coupled quantization.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 37:\penalty0 3304--3331, 2024.
+
+\bibitem[Zhang et~al.(2025)Zhang, Sui, Zhong, Chaudhary, Hu, and Shrivastava]{zhang202570}
+Tianyi Zhang, Yang Sui, Shaochen Zhong, Vipin Chaudhary, Xia Hu, and Anshumali Shrivastava.
+\newblock 70\% size, 100\% accuracy: Lossless {LLM} compression for efficient {GPU} inference via dynamic-length float.
+\newblock \emph{arXiv preprint arXiv:2504.11651}, 2025.
+
+\end{thebibliography}

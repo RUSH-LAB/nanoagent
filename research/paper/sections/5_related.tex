@@ -1,0 +1,10 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Code-verified benchmarks.} HumanEval \citep{chen2021humaneval} judges generated functions with hidden unit tests, and SWE-bench \citep{jimenez2024swebench} judges repository patches by running the project's tests. Both decide correctness by code, as we do, but over code the agent writes; our tasks ask for a typed answer to a concrete input, judged by a verifier the task's author wrote and, for most tasks, against a reference computed at run time.
+
+\paragraph{Agent benchmarks.} AgentBench \citep{liu2024agentbench} evaluates models acting in several interactive environments, and $\tau$-bench \citep{yao2024taubench} evaluates tool-using agents talking with a simulated user, checking the final database state. These compare models under a common scaffold; we hold the model fixed and compare the scaffolds, the coding harnesses themselves, under one measurement.
+
+\paragraph{Model judges.} Using a strong model to grade answers \citep{zheng2023judging} scales to open-ended tasks but ties scores to the judge's behaviour. We exclude it entirely: a task whose correctness code cannot check is not admitted.
+
+\paragraph{Exact correctness alongside efficiency.} Work on lossless compression of model weights \citep{yang2025ecf8} shows that low-entropy exponents in trained weights allow an FP8 format that saves memory and raises throughput while guaranteeing outputs identical to the uncompressed model, and reports those efficiency gains only under that exactness guarantee. We follow the same discipline for agents: efficiency figures are reported only next to a correctness verdict that code decides.

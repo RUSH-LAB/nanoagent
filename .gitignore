@@ -231,3 +231,7 @@ KEY
 outputs/
 node_modules/
 benchmark/pi-runner/dist/
+
+# The paper's build.
+research/paper/paper.pdf
+research/paper/paper.bbl

@@ -1,0 +1,16 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Setup.} A sweep runs every benchmarked task with each of the \Harnesses{} harnesses on \texttt{\Model{}}, each task--harness pair in its own process, up to \MaxParallel{} at once. Every harness reaches the model through OpenRouter: Claude Code through its Anthropic-compatible API, Codex through its Responses API, Hermes and \harness{dsh} through its chat-completions API, and \harness{pi} through the OpenRouter provider of its model library, pi-ai. The harnesses are pinned: \harness{codex} \CodexVersion{} and \harness{dsh} \DshVersion{} as npm packages fetched once at install, \harness{hermes} \HermesVersion{} as a Python dependency, and \harness{pi} \PiVersion{} bundled into its runner; \harness{claude} is the locally installed Claude Code, whose version every result records. \harness{pi} runs at thinking level \PiThinking{} and \harness{dsh} at \DshThinking{}; the others at their defaults (\cref{app:harnesses}). Cost uses OpenRouter's listed prices for the model, \PriceInput{} USD per million input tokens and \PriceOutput{} per million output tokens, with cache reads and writes at the input price because no cache price was listed. Each case is run once per harness. Runs execute on one macOS machine (\cref{app:software}).
+
+\paragraph{Measures.} For every run the result records correctness and the verifier's message; latency, model time, tool time and overhead (\cref{sec:observation}); time to first token and generation time; input, cached, cache-write, output and reasoning tokens; cost; CPU time; the numbers of steps, model calls and tool calls; the stop reason; the harness's version; the answer; the reference answer the run pinned; the full profile; the harness's own reported figures; and the event timeline. A summary script sums these per harness and model into \texttt{outputs/summary.json}, from which \cref{tab:results} is generated.
+
+\subsection{Correctness}
+
+Correctness is the fraction of cases on which the harness's outcome is right: for a case to answer, a typed answer the plugin's verifier accepts against the pinned reference; for a case to refuse, a refusal. A run that ends in an error counts as wrong and is also counted in the error column, so harness failures are visible separately from wrong answers.
+
+\subsection{Latency, Model Time and Cost}
+
+\Cref{tab:results} reports, per harness, the number of runs, correct runs and errored runs, the mean latency, the total model time, the total input and output tokens and the total cost. Tool time, overhead, CPU time and per-step detail are in each run's result for finer analysis.
+
+\input{tables/results}

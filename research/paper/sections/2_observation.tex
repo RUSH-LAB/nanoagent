@@ -1,0 +1,26 @@
+\section{Where an Agent's Time Goes: Measuring Every Harness Alike}
+\label{sec:observation}
+
+\subsection{Observation: Harnesses Account for Themselves Differently}
+
+The five harnesses we run expose their work in different forms. Claude Code streams JSON events and reports a cost and a duration of its own, with tokens per model in its own account, including calls it makes outside the stream. Codex streams items but its timing is best recovered from the session it records afterwards, on its own clock. Hermes Agent is a Python library whose request methods and tool callbacks can be wrapped. The DeepSeek harness (\harness{dsh}) streams events but leaves the provider's reasoning-token count out of them. PI is a TypeScript library whose agent emits events in process. Their native figures therefore differ in clock, in what counts as a model call, and in how cached and reasoning tokens are split. A comparison built on these self-reports measures their accounting as much as their speed. We keep each harness's own figures, but only as a \texttt{reported} record beside the measured ones.
+
+\subsection{Analysis: A Step Model of a Run}
+
+We model a run as a sequence of \emph{steps}. A step opens when a model call starts and closes when the next call starts, when the harness signals the step ended, or when the run ends; it holds that call and the tools the call asked for. A call that starts right after a failed call, with no tools in between, is a retry and joins the failed call's step. Let step $s$ have model calls with intervals $[a_{s,j}, e_{s,j}]$ and tool calls with intervals $[b_{s,k}, f_{s,k}]$, timed by the harness's runner as the harness's events reach it (for \harness{codex}, from the times Codex records in its session). We define
+\begin{align}
+  T_{\text{model}} &= \textstyle\sum_s \sum_j (e_{s,j} - a_{s,j}), \\
+  T_{\text{tool}}  &= \textstyle\sum_s \big|\bigcup_k [b_{s,k}, f_{s,k}]\big|, \\
+  T_{\text{over}}  &= \max\!\big(0,\; L - T_{\text{model}} - T_{\text{tool}}\big),
+\end{align}
+where $L$ is the latency: the time from handing the harness its work to having its answer, on the benchmark's clock. Tool time is the measure of the \emph{union} of tool intervals, so tools running together count once. A failed model attempt is not a completed call and contributes no token record, but its time is model time. Time to first token is measured from a call's start to its first streamed token, and is absent, not zero, when nothing streamed; generation time is from first token to the call's end.
+
+Input tokens count every token sent, cached or not, with cache reads and writes broken out; output tokens count every token generated, with reasoning tokens broken out. Usage shapes that differ by provider and harness are normalized into these fields without inventing any: a missing field stays missing, and a reported zero stays zero. Cost is computed by the benchmark, not taken from the harness:
+\begin{equation}
+  C = \tfrac{1}{10^6}\big(p_{\text{in}} n_{\text{unc}} + p_{\text{cr}} n_{\text{cr}} + p_{\text{cw}} n_{\text{cw}} + p_{\text{out}} n_{\text{out}}\big),
+\end{equation}
+where $n_{\text{unc}} = n_{\text{in}} - n_{\text{cr}} - n_{\text{cw}}$ is the uncached input and the $p$ are the configured prices per million tokens; a run whose cache counts exceed its input fails rather than being priced. CPU time is the user and system time of the benchmark process and its ended children while the harness works.
+
+\subsection{Impact: One Profiler, Fed by Each Harness's Events}
+
+Every harness runs behind a runner that speaks one JSONL protocol: it reads one request, prints progress events (streamed text, tool start, tool end, step end) and ends with one \texttt{done} event carrying the harness's version, answer, usage and its profile under the step model above, or one \texttt{error} event. Four runners (\harness{claude}, \harness{codex}, \harness{hermes}, \harness{dsh}) are Python and share one profiler; \harness{pi}'s runner is TypeScript and implements the same profile. A runner that reports no profile fails the run instead of being scored without one. The benchmark stamps every non-text event with the seconds since the harness got its work and keeps this timeline in the result, so each figure can be traced back to the events that produced it.
