@@ -974,7 +974,7 @@ def verdicts(path: Path, answers: list[Any]) -> list[bool]:
     for answer in answers:
         with tempfile.TemporaryDirectory() as scratch:
             (Path(scratch) / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
-            found.append(plugins.run_check(verifier, Path(scratch))[0])
+            found.append(plugins.run_check(verifier, Path(scratch))["correct"])
     return found
 
 
