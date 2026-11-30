@@ -267,7 +267,9 @@ def load_manifest(source: Path) -> PluginManifest:
         tools.append(ToolDefinition(key.value, entry.description.strip(), given.__name__, output.__name__, output_schema(given), output_schema(output), given, output))
     tasks = []
     for key, task in config.tasks.items():
-        given, output = tables["TASKS"][key]
+        entry = tables["TASKS"][key]
+        # The host's older contract maps a task to its input class alone: the answer is the agent's files.
+        given, output = (entry, NoAnswer) if isinstance(entry, type) else entry
         tasks.append(
             TaskDefinition(
                 key.value, task.description.strip(), task.runner.value, tuple(task.tools), task.reference, task.instructions.strip(),
@@ -363,6 +365,12 @@ def verifier_problems(folder: Path) -> list[str]:
 
 # ---------------------------------------------------------------------------------------------------
 # A plugin task's cases, and pinning a case's right answer.
+
+
+@dataclass
+class NoAnswer(Output):
+    """The answer of a task whose older contract names no output class: nothing (an empty answer.json); the
+    agent's answer is the files it writes, which the task's verifier judges."""
 
 
 @dataclass

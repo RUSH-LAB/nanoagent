@@ -269,6 +269,14 @@ def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> P
     return workspace
 
 
+def structured(text: str) -> bool:
+    """Whether ``text`` is a JSON object or list: a record built by rules, not prose."""
+    try:
+        return isinstance(json.loads(text), dict | list)
+    except ValueError:
+        return False
+
+
 def json_keys(value: Any) -> set[str]:
     if isinstance(value, dict):
         return set(value).union(*map(json_keys, value.values()))
@@ -432,7 +440,10 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             output = asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=(trace, traced_tools)))
         except (RuntimeError, ValueError) as error:
             raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}: {error}") from error
-        left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get())
+        left = sorted(
+            str(path.relative_to(workspace)) for path in workspace.rglob("*")
+            if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+        )
         if pure and left:
             raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
@@ -440,6 +451,25 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
         if "untraceable" in read:
             raise Untraceable(read["untraceable"])
     return output, reads
+
+
+def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
+    """``arguments`` with each {"$from": [i, "field", ...]} replaced by that field of earlier call i's output."""
+    if isinstance(arguments, dict) and set(arguments) == {"$from"}:
+        index, *path = arguments["$from"]
+        if not isinstance(index, int) or not 0 <= index < len(earlier):
+            raise ValueError(f'{{"$from": {arguments["$from"]}}} names no earlier call')
+        value = earlier[index]
+        for key in path:
+            if not isinstance(value, dict | list) or (isinstance(value, dict) and key not in value):
+                raise ValueError(f'{{"$from": {arguments["$from"]}}}: the output has no {key!r}')
+            value = value[key]
+        return value
+    if isinstance(arguments, dict):
+        return {key: chained(value, earlier) for key, value in arguments.items()}
+    if isinstance(arguments, list):
+        return [chained(value, earlier) for value in arguments]
+    return arguments
 
 
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -509,7 +539,9 @@ def not_covered(
         raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
-    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs)])
+    # The case's inputs are in the agent's workspace: what they hold is shown too.
+    inputs = [content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()]
+    shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
@@ -527,7 +559,7 @@ def not_covered(
     if strings:
         data_files = [path for path in (manifest.root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
         stored = "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in data_files)
-        given = "\n".join((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set()))
+        given = "\n".join([*((manifest.root / name).read_text(encoding="utf-8") for name in sorted(files or set())), *inputs])
         missing += [f"the answer's {json.dumps(leaf, ensure_ascii=False)[:80]}, which a plugin data file holds" for leaf in sorted(strings) if leaf in stored and leaf not in given]
     return f"{len(missing)} things the reference uses that the case's data does not give: {'; '.join(missing[:8])}" if missing else None
 
@@ -740,12 +772,18 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     build_output(arguments, task.input_type)
-                    new = [call for call in value["calls"] if call_key(call) not in outputs]
-                    for call in new:
-                        try:
-                            outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
-                        except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                            raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                    # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
+                    new, made = [], []
+                    for call in value["calls"]:
+                        call = {"tool": call["tool"], "arguments": chained(call["arguments"], [outputs[call_key(earlier)] for earlier in made])}
+                        if call_key(call) not in outputs:
+                            try:
+                                outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
+                            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
+                                raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
+                            new.append(call)
+                        made.append(call)
+                    value["calls"] = made
                     if new:
                         shown = "\n\n".join(call_text(new, outputs))
                         print(f"{plugin} · {task_id}: proposal {attempt} made {len(new)} data calls", flush=True)
@@ -789,6 +827,14 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
+                        reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
+                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False)])
+                        absent = sorted(
+                            text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
+                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text)
+                        )
+                        if absent:
+                            raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
                         if needs == UNCHECKABLE:
                             record["check"] = needs
@@ -1590,6 +1636,10 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join(str(value) for value in leaves(data))
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if structured(text):
+                    # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
+                    terms |= json_keys(json.loads(text))
+                    continue
                 if check is None and text not in stated:
                     raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
                 if text in stated:
