@@ -41,9 +41,7 @@ EXPECTED = {'feasible': True,
 
 
 def check(workspace):
-    import json
     import itertools
-    from pathlib import Path
 
     try:
         with open(Path(workspace) / "answer.json", "r", encoding="utf-8") as f:
