@@ -815,7 +815,8 @@ def leaks(text: str, values: set[Any]) -> list[str]:
 def case_data(manifest, task, arguments: dict[str, Any], context: str, timeout: float) -> dict[str, Any]:
     """What a case's data is: its input, with the output of each data call its context stored, or else of
     each data tool the input is an input of, in one object: a tool called once merged in, a tool called
-    several times as the list of its outputs under the tool's name."""
+    several times as the list of its outputs under the tool's name, and an output whose names clash with
+    the input's under the tool's name too."""
     calls, outputs = stored_calls(context)
     found: dict[str, list[dict[str, Any]]] = {}
     for call in calls:
@@ -830,8 +831,11 @@ def case_data(manifest, task, arguments: dict[str, Any], context: str, timeout: 
     data = dict(arguments)
     for tool, given in found.items():
         output = given[0] if len(given) == 1 else {tool: given}
-        if clash := sorted(key for key in output if key in data and data[key] != output[key]):
-            raise ValueError(f"{task.id}: the case's data gives {clash} two different values")
+        if any(key in data and data[key] != output[key] for key in output):
+            # Its names clash with the input's (a count named like the list it counts): keyed by its tool.
+            output = {tool: output}
+        if tool in data:
+            raise ValueError(f"{task.id}: the case's data already has a field named {tool}")
         data |= output
     return data
 
@@ -877,7 +881,7 @@ def general_values(manifest, task) -> set[Any]:
 def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     """The case data's values the prompt does not give: a number matched numerically (a quantity may be a
     word, such as "two"), any other value as a whole phrase, whatever its case."""
-    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", prompt)}
+    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", prompt)}
     numbers |= {Decimal(value) for word, value in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", prompt, re.IGNORECASE)}
     missing = []
     for value in sorted(map(str, leaves(data))):
@@ -908,7 +912,7 @@ def background_values(rules: str, prompt: str, skill: str) -> list[str]:
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
     sentence (such as a name or a title); a number matched by value, any other word as written."""
     given = f"{prompt}\n{skill}"
-    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", given)}
+    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", given)}
     words = {word.rstrip(".,:;") for word in re.findall(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules)}
     for found in re.finditer(r"(?<![\w'-])[A-Z][\w'-]*", rules):
         before = rules[: found.start()].rstrip()
@@ -916,6 +920,7 @@ def background_values(rules: str, prompt: str, skill: str) -> list[str]:
             words.add(found.group().rstrip("'-"))
     missing = []
     for word in sorted(words - {""}):
+        word = word.lstrip("+")
         try:
             found = Decimal(word) in numbers
         except InvalidOperation:
@@ -1158,6 +1163,22 @@ def free_orders(manifest, task, arguments: dict[str, Any], full: dict[str, Any],
     return free, fixed
 
 
+def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
+    """Copies of the answer with every float moved a hair (by 1e-9 of it) and rounded to 4 places: a student's
+    verifier that accepts one judges numbers within a tolerance, so the case has several correct answers."""
+    def moved(value: Any, change) -> Any:
+        if isinstance(value, float):
+            return change(value)
+        if isinstance(value, list):
+            return [moved(entry, change) for entry in value]
+        if isinstance(value, dict):
+            return {key: moved(entry, change) for key, entry in value.items()}
+        return value
+
+    copies = [moved(answer, lambda number: number + 1e-9 * max(1.0, abs(number))), moved(answer, lambda number: round(number, 4))]
+    return [copy for copy in copies if copy != answer]
+
+
 def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str, Any]:
     """The answer with each list ``orders`` names sorted as the skill says (plugins.order_rule)."""
     return answer | {name: sorted(answer[name], key=(lambda entry: entry[key]) if key is not None else None) for name, key in orders.items() if name in answer}
@@ -1276,7 +1297,8 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str, given: list[tuple
                 expected = {key: full[key] for key in fields}
                 extra = {key: full[key] for key in full if key not in fields}
                 # Several correct answers: another answer the plugin's verifier accepts that is not EXPECTED in canonical form.
-                judged = [(expected, True)] + [(other, plugin_accepts(manifest, task, arguments, reference, other | extra, files)) for other in others if canonical(other, orders) != expected]
+                candidates = [other for other in others if canonical(other, orders) != expected] + tolerant_copies(expected)
+                judged = [(expected, True)] + [(other, plugin_accepts(manifest, task, arguments, reference, other | extra, files)) for other in candidates]
                 if any(accepted for _, accepted in judged[1:]):
                     if with_files:
                         raise ValueError(f"{plugin}: case {number:03d} has several correct answers and files beside answer.json; move does not make such a task")
