@@ -7,7 +7,7 @@ Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agen
 | `benchmark/run.py`, `benchmark/config.yaml` | One run: one task, one harness, one model. |
 | `benchmark/sweep.py`, `benchmark/sweep.yaml` | Every task × harness × model, each run its own process, then the summary. |
 | `benchmark/summary.py` | Sums every run in `outputs/` up into `outputs/summary.json`. |
-| `benchmark/view.py`, `benchmark/view.html` | `./run.sh view`: a local page of every run in `outputs/`, live (task case × model × harness), with each run's complete input, trace, result and workspace. |
+| `benchmark/view.py`, `benchmark/viewer/` | `./run.sh view`: a local page of every run in `outputs/`, live (task case × model × harness), with each run's task, trace, output, check and efficiency. The page is React with Meta's Astryx design system, built into `benchmark/viewer/dist/` by `install.sh`; a run opens by link (`#run=<folder>&section=trace`). |
 | `benchmark/make_cases.py`, `benchmark/make_cases.yaml` | Makes each task's case into `tasks/<plugin>/cases.json`, and checks the existing ones. |
 | `benchmark/plugins.py` | Loads a plugin from `tasks/<plugin>/`: its manifest, sandbox, tools and verifier. |
 | `benchmark/harnesses.py`, `benchmark/pi-runner/` | Runs a harness: the runners of claude, codex, hermes and dsh, and pi's. |
