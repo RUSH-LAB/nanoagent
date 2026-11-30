@@ -29,18 +29,98 @@ case_prompt: |-
   The task: {description}
   The agent has a skill named {skill} that says how to do it and how to write the answer.
 
-  The message must give every value of the case's data below, worked into natural sentences: every name, item (named exactly as written), price, quantity (a number or a word such as "one" or "two"), kind, rate, coupon (with its kind) and anything else, including any file name. Never label values with the data's field names ("price 16.00, quantity 1, kind food"); say them the way a person talks. Say nothing of the answer: no totals or amounts anyone owes. Ask the agent to use the {skill} skill and to put the result in answer.json. Reply with the message only.
+  The message must give every value of the case's data below, worked into natural sentences: every name, item (named exactly as written), price, quantity (a number or a word such as "one" or "two"), kind, rate, coupon (with its kind) and anything else, including any file name. Write each value exactly as the data writes it: a date or time such as 2026-12-10 07:00 as written, an amount such as 16400 as written, a code such as CAPACITY_CONTROLLED as written. A value over several lines (code, a commit message) goes in verbatim, line by line, each line exactly as written with its indentation, without a code fence. Never label values with the data's field names ("price 16.00, quantity 1, kind food"); say them the way a person talks. Say nothing of the answer: no totals or amounts anyone owes. Ask the agent to use the {skill} skill and to put the result in answer.json. Reply with the message only.
 
   The style, for some other dinner: "Can you split our lunch bill? It's on lunch-7.json. There were three of us, Ana, Ben and Cy. Ana had one Salad, food, for 9.50, and Ben and Cy shared two Lemonades at 3.00 each, food too. Food tax is 8%, alcohol tax 12%, and we tip 18%. We have a percent coupon, 10 off the Salad. Nobody's treated. Use the split-bill skill and put the result in answer.json."
 
   The case's data:
   {data}
 
+  The case's background, which the skill gives only as general rules: every fact of this case in it (such as an object's position, a record's text, an id or an address) must be in your message too, written as here.
+  {background}
+
+# The model's request for a case's answer when no reference tool gives the task's output: code keeps it only
+# when the plugin's verifier accepts it and its files, and rejects a copy with one value changed.
+answer_prompt: |-
+  Work out the right answer to one case of this task, exactly as the task's own verifier will judge it.
+
+  The task: {description}
+
+  The task's instructions to an agent that has the plugin's tools (you have none; work the answer out yourself):
+  {instructions}
+
+  The case's background and rules:
+  {context}
+
+  The case's input: {input}
+
+  The case's data:
+  {data}
+
+  The reference tool's output for this input, which the verifier judges the answer against: {reference}
+
+  The answer's JSON Schema:
+  {output_schema}
+
+  Reply with exactly one JSON object and nothing else: {{"answer": <the answer, following the schema exactly>, "files": {{"<relative path>": "<exact content>"}}, "others": [<other answers>]}}.
+  "files" holds every file the verifier reads from the agent's workspace beside answer.json (such as a report the answer names), each with its exact content (a JSON file as its JSON text), or {{}} when it reads none; the background must name each path.
+  "others" holds up to three other answers that are just as correct by the task's rules for this input (for example another set of coins as few as the fewest), each following the schema, or [] when the right answer is unique. Do not list the same answer with its lists in another order.
+  Code writes your answer and files into a fresh workspace: the verifier must accept them, and reject them with any one value changed.
+
+  The plugin's files:
+  {source}
+
+# The model's request for other answers as correct as a pinned one; the plugin's verifier judges each.
+others_prompt: |-
+  This is one case of a task and its right answer. Does the task's rules allow other answers for this case that are just as correct (for example another set of coins as few as the fewest, or another plan as cheap)?
+
+  The task: {description}
+
+  The task's instructions:
+  {instructions}
+
+  The case's background and rules:
+  {context}
+
+  The case's data:
+  {data}
+
+  The right answer: {answer}
+
+  Reply with exactly one JSON object and nothing else: {{"others": [<up to three other answers, each a complete answer of the same shape>]}}, or {{"others": []}} when the right answer is unique. Do not list the same answer with its lists in another order.
+
+# The model's request for check(workspace) of a case with several correct answers: code keeps it only when it
+# agrees with the plugin's verifier on EXPECTED, the other answers and every copy with one value changed.
+check_prompt: |-
+  Write the Python function `def check(workspace):` that judges a coding agent's answer to one case of this task. The case has several correct answers, so it must decide by the task's rules, exactly as the task's own verifier (below) does, not by equality with one answer.
+
+  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import json`, `import sys`, `from pathlib import Path` are there already; nothing else is. A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
+
+  The task: {description}
+
+  The task's instructions:
+  {instructions}
+
+  The case's background and rules:
+  {context}
+
+  The case's data:
+  {data}
+
+  One correct answer (EXPECTED): {expected}
+
+  Other answers the task's verifier accepts for this case: {others}
+
+  The task's verifier:
+  {verifier}
+
+  Reply with the function only, starting with `def check(workspace):`, in one ```python block.
+
 # The model's request for a task's SKILL.md description and body: a general how-to, which code checks holds no case value.
 skill_prompt: |-
   Write the body of a SKILL.md: the general instructions a coding agent follows to do this task for any case it is given, in plain English Markdown (short headings and lists are fine).
 
-  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or how to decline: that is added after your text, along with the answer's fields listed below. The case's data reaches the agent in plain English sentences, so never name data fields (such as shared_by or food_tax); say "the people who shared the item". Use ## headings and below, never #. The answer's lists come in a fixed order that is added after your text; do not state any other order for them.
+  Say what the job is and every rule needed to work out the right answer: units, rounding, ordering, tie-breaks, conventions. Give no data of any particular case: no names, items, file names, amounts, rates, dates or other values, and no worked example with numbers; refer to things by their role ("the food tax rate", "each person at the table"). The agent has none of the plugin's tools or files: it is given the case's data in its message and works the answer out itself, with its own tools (a shell, Python) as it likes; never tell it not to use them. Do not describe the answer file's format or the refusal's format: that is added after your text, along with the answer's fields listed below. The case's data reaches the agent in plain English sentences, so never name data fields (such as shared_by or food_tax); say "the people who shared the item". Use ## headings and below, never #. The answer's lists come in a fixed order that is added after your text; do not state any other order for them.
 
   Reply with the skill's description on the first line, then the body: no frontmatter, no title. The description is one line of at most 200 characters, in plain words: what the skill does, then when to use it (for example "Splits a group dinner bill to the cent, with shared dishes, coupons, tax and tip. Use it when asked who owes what for a meal."), with no value of this case and never the same four words twice.
 
