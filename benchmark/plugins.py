@@ -900,9 +900,9 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
 
 
 def skill_description(task: TaskDefinition) -> str:
-    """The skill's description: one line of what it does and when to use it, at most 200 characters,
-    with no run of four words said twice."""
-    what = task.description.rstrip(".")
+    """The skill's description: one line of what it does (the first sentence of the task's description) and
+    when to use it, at most 200 characters, with no run of four words said twice."""
+    what = re.split(r"(?<=[.!?])\s+", task.description.strip(), maxsplit=1)[0].rstrip(".")
     text = f"How to {what[:1].lower() + what[1:]}. Use it when you are asked to do this."
     words = re.findall(r"[\w']+", text.lower())
     runs = [tuple(words[i:i + 4]) for i in range(len(words) - 3)]
