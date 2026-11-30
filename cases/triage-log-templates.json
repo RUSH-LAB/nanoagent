@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "triage-log-templates",
   "task": "find-spiking-error",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: logs/app-0-500.log is not in the workspace",
+  "version": "0.1.1",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the verifier rejected the proposed answer and files: logs/app-7-500.log holds 485 lines, not 500 | JSONDecodeError: Expecting ',' delimiter: line 2 column 333 (char 334) | ValueError: the verifier rejected the proposed answer and files: logs/app-7-500.log holds 464 lines, not 500 | ValueError: the verifier rejected the proposed answer and files: logs/app-7-500.log holds 363 lines, not 500 | ValueError: the verifier rejected the proposed answer and files: logs/app-7-500.log holds 360 lines, not 500",
   "context": null,
   "answer": [],
   "refuse": []
