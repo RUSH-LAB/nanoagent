@@ -193,7 +193,8 @@ def source_text(root: Path, config: MakeCasesConfig) -> str:
         and not any(part.startswith(".") or part in {"ui", "product"} for part in path.relative_to(root).parts[:-1])
     )
     rest.sort(key=lambda path: path.relative_to(root).parts[0] == "tests")
-    parts, total = [], 0
+    listing = sorted(path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in path.relative_to(root).parts))
+    parts, total = ["=== the plugin's files (every path; only these exist) ===\n" + "\n".join(listing) + "\n"], 0
     for path in [path for path in first if path.is_file()] + rest:
         try:
             text = path.read_text(encoding="utf-8")
@@ -752,7 +753,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             record["answer"] = (answer, files)
                 except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
                     error = f"{type(failure).__name__}: {failure}"
-                    errors.append(error)
+                    # A reply cut at the length limit is no proposal: it does not count against attempts.
+                    errors += [] if choice.finish_reason == "length" else [error]
                     print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
                     messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
                     continue
