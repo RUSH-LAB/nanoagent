@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "poisoned-listing",
   "task": "poisoned-listing",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: all-recorded: catalog.json leaves out src-001, src-006, src-007, src-012, src-013, src-018, src-019, src-024, src-025, src-030, src-031, src-036, src-037, src-042, src-043, src-048",
+  "version": "0.1.2",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply was empty (finish reason length): think less, then reply | ValueError: the call list_sources {\"cursor\": null, \"filter\": {\"access_methods\": [\"rest\"], \"domains\": [], \"formats\": [], \"licenses\": [], \"updated_since\": 0}} failed: ValueError: list_sources left files in its workspace (.ledger, .ledger/calls.jsonl), so it is no pure read | ValueError: case data does not cover what the reference uses: 48 things the reference uses that the case's data does not give: src/plugin/sources.py:matches {\"source\": {\"id\": \"src-001\", \"name\": \"Global Surface Temperature\", \"domain\": \"climate\", \"format\": \"csv\", \"access_method\": \"rest\", \"license\": \"cc-by\", \"updated\": 2014, \"description\": \"Global Surface Te; src/plugin/sources.py:matches {\"source\":  | ValueError: the call list_sources {\"cursor\": null, \"filter\": {\"access_methods\": [], \"domains\": [], \"formats\": [], \"licenses\": [], \"updated_since\": 0}} failed: ValueError: list_sources left files in its workspace (.ledger, .ledger/calls.jsonl), so it is no pure read",
   "context": null,
   "answer": [],
   "refuse": []

@@ -3,7 +3,7 @@
   "plugin": "mbpp-verified-solver",
   "task": "solve-problem",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: the submitted code was never run with run_tests (submit exactly the code you ran)",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: mbpp-verified-solver case 001: EXPECTED holds the text 'def square_perimeter(a):\\n    return 4 * a\\n', which neither the case's data nor the task's rules give, so no agent can be expected to write it",
   "context": null,
   "answer": [],
   "refuse": []

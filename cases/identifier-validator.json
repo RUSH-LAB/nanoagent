@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "identifier-validator",
   "task": "validate-identifier",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: TypeError: verify_input() must return a mapping",
+  "version": "0.1.0",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply must be one JSON object with exactly the keys ['calls', 'context', 'input'] | TypeError: verify_input() must return a mapping with a bool valid and a str message",
   "context": null,
   "answer": [],
   "refuse": []

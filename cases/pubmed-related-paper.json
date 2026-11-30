@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "pubmed-related-paper",
   "task": "pubmed-related-paper",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: neighbors.json is missing",
+  "version": "0.1.2",
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: neighbors.json is missing (the reference writes no file)",
   "context": null,
   "answer": [],
   "refuse": []

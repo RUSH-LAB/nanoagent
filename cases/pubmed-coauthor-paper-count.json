@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "pubmed-coauthor-paper-count",
   "task": "pubmed-coauthor-paper-count",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: coauthors.json is missing",
+  "version": "0.1.3",
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: coauthors.json is missing (the reference writes no file)",
   "context": null,
   "answer": [],
   "refuse": []

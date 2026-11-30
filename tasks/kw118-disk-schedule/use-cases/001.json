@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you work out a disk schedule for me with the disk-schedule skill? The disk has 10 cylinders, numbered 0 to 9, and the head starts at cylinder 5. The requests, all arriving at time 0, are 5, 7, 5, 2, 8, 2, 5, 3, 9 and 4, in that order. Use the SCAN policy with the head moving up. Save the schedule to result.json and put the answer in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -3,7 +3,7 @@
   "plugin": "receipt-top-item",
   "task": "find-top-item",
   "version": "0.1.0",
-  "bug": "case data does not cover what the reference uses: scan_receipt is no data tool of find-top-item; its data tools, the pure reads, are []",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply was empty (finish reason length): think less, then reply | ValueError: the reply must be one JSON object with exactly the keys ['answer', 'calls', 'context', 'files', 'input', 'runs'] | ValueError: the call scan_receipt {\"seed\": 1234} failed: ValueError: scan_receipt is no data tool of find-top-item; its data tools, the pure reads, are [] | ValueError: the verifier rejected the proposed answer and files: 'Whole Milk' is not an item on the receipt | ValueError: the verifier rejected the proposed answer and files: 'Bananas' is not an item on the receipt",
   "context": null,
   "answer": [],
   "refuse": []
