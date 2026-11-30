@@ -12,7 +12,7 @@ Benchmarks the plugin tasks students submitted to RUSH with five coding CLI agen
 | `benchmark/harnesses.py`, `benchmark/pi-runner/` | Runs a harness: the runners of claude, codex, hermes and dsh, and pi's. |
 | `benchmark/profiler.py` | The profile every harness is measured by: model time, tool time, tokens. |
 | `tasks/<plugin>/` | Each student's plugin repo, with its `cases.json`: its cases, or the bug that leaves it none. |
-| `research/paper/`, `research/raw/` | Our paper on the benchmark (ICML 2026 style), its tables made by `make_tables.py`; the papers it follows, as downloaded LaTeX source. |
+| `research/paper/` | Our paper on how the benchmark is run (ICML 2026 style), its numbers made by `make_tables.py`. |
 
 ## Setup (macOS)
 

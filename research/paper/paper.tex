@@ -11,25 +11,20 @@
 
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{mathtools}
-\usepackage{amsthm}
 \usepackage{algorithm}
 \usepackage{algorithmic}
-\usepackage{listings}
 \usepackage[capitalize,noabbrev]{cleveref}
 
-% Every count the text states, generated from the repo by make_tables.py.
+% Every number the text states, generated from the repo by make_tables.py.
 \input{tables/numbers}
-\newcommand{\bench}{Student Plugin Benchmark}
 \newcommand{\harness}[1]{\texttt{#1}}
 
-\icmltitlerunning{How We Measure Coding Agents on Student-Built, Code-Verified Tasks}
+\icmltitlerunning{How the Student Plugin Benchmark Is Run}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{One Profiler for Every Harness: Measuring Coding Agents on \\
-    Student-Built Tasks Checked Only by Code}
+  \icmltitle{How the Student Plugin Benchmark Is Run}
 
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
@@ -44,26 +39,9 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-\input{sections/0_abstract}
+We describe, step by step, how the benchmark runs a coding agent on a student-built task, judges its answer by code alone, and measures what the run cost.
 \end{abstract}
 
-\input{sections/1_introduction}
-\input{sections/2_observation}
-\input{sections/3_method}
-\input{sections/4_experiments}
-\input{sections/5_related}
-\input{sections/6_limitations}
-\input{sections/7_conclusion}
-
-\section*{Impact Statement}
-This paper presents work whose goal is to advance the field of Machine Learning. There are many potential societal consequences of our work, none which we feel must be specifically highlighted here.
-
-\bibliography{references}
-\bibliographystyle{icml2026}
-
-\newpage
-\appendix
-\onecolumn
-\input{sections/8_appendix}
+\input{sections/1_method}
 
 \end{document}

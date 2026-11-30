@@ -10,7 +10,7 @@
 
 ## Paper
 
-Our paper is `research/paper/`: `paper.tex` holds the preamble and inputs each section from `sections/N_<name>.tex`; citations go in `references.bib`. Every number it states comes from `research/paper/tables/`, which `uv run research/paper/make_tables.py` generates from `tasks/`, `benchmark/` and `outputs/summary.json`; never type a count by hand. A paper we cite or follow has its LaTeX source in `research/raw/<short_name>_<arxiv_id>/`. Build from `research/paper/` with `latexmk -pdf paper.tex`, check the log for errors and undefined citations or references, then `latexmk -c`; `paper.pdf` stays out of git.
+Our paper is `research/paper/`, in ICML 2026 style, and has one section: how the benchmark is run. `paper.tex` holds the preamble and inputs it from `sections/1_method.tex`. Every number it states is a macro in `research/paper/tables/numbers.tex`, which `uv run research/paper/make_tables.py` generates from `tasks/` and `benchmark/`; never type a count by hand. Build from `research/paper/` with `latexmk -pdf paper.tex`, check the log for errors and undefined references, then `latexmk -c`; `paper.pdf` stays out of git.
 
 ## Configuration
 
