@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you look at the map for the quarry case and find the cheapest route from A to E? The map has six nodes, A, B, C, D, E, and F, with start A and goal E. The links are undirected and each has a positive integer cost: A-B costs 3, A-C costs 3, B-D costs 4, C-D costs 4, D-E costs 2, A-E costs 10, and C-F costs 1. A route must be a simple path from A to E, meaning no node is visited twice, and its cost is the sum of the link costs. Find the route with the smallest possible cost; any such cheapest route is acceptable since there may be more than one. Use your find-route skill, and put the result in answer.json as an array of node names starting with A and ending with E, with the cost as an integer.",
+  "verifier": "verifiers/verifier_001.py"
+}
