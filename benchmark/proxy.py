@@ -48,6 +48,14 @@ def pinned(path: str, body: dict[str, Any], provider: str, effort: str) -> dict[
     return body
 
 
+class Server(ThreadingHTTPServer):
+    """A thread per connection, and a listen backlog for a harness's concurrent calls: the default 5 resets
+    the connections a burst of calls opens beyond it ("Connection reset by peer")."""
+
+    daemon_threads = True
+    request_queue_size = 128
+
+
 class Proxy:
     """Serves on 127.0.0.1 while in its ``with``; ``base_url`` is OpenRouter's ``upstream`` API root through it."""
 
@@ -58,8 +66,7 @@ class Proxy:
         self.host, self.root, self.provider, self.effort, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, log
         self.failure: str | None = None
         self.lock = threading.Lock()
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), self.handler())
-        self.server.daemon_threads = True
+        self.server = Server(("127.0.0.1", 0), self.handler())
         self.base_url = f"http://127.0.0.1:{self.server.server_port}{self.root}"
 
     def __enter__(self) -> Proxy:
