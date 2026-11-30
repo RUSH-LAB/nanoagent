@@ -3,7 +3,7 @@
   "plugin": "ce52-subtitle-gap-planner",
   "task": "repair-timeline",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the call pin_case {\"case_id\": \"overlap\", \"duration_ms\": 10000, \"gap_ms\": 1400, \"offset_ms\": -700} failed: ValueError: pin_case is no data tool of repair-timeline; its data tools, the pure reads, are ['read_cues']",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: \"answer\" must be a JSON object | ValueError: the call read_cues {\"case_id\": \"overlap\", \"duration_ms\": 10000, \"gap_ms\": 100, \"offset_ms\": 0} failed: ValueError: read_cues left files in its workspace (reports, reports/81d9ec0d6e3b42e59abe5d0a327faa08.read.json), so it is no pure read | ValueError: the runs give different outputs or files when made twice (they are nondeterministic), so nothing they write can be pinned | JSONDecodeError: Invalid \\escape: line 1 column 3759 (char 3758) | ValueError: the context does not describe what goes in reports/0123456789abcdef0123456789abcdef.json: it never names ['dropped_ids', 'subtitles']",
   "context": null,
   "answer": [],
   "refuse": []
