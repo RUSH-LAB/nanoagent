@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "top-ncbi-cite",
   "task": "top-cited-paper",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: ranking.json is missing",
+  "version": "0.1.2",
+  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: ranking.json is missing (the reference writes no file)",
   "context": null,
   "answer": [],
   "refuse": []
