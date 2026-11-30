@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you find the mating move in this chess position? It's board 1, and white is to move. It's a mate-in-1 puzzle from Lichess, and the FEN is 6k1/R7/6K1/7P/8/8/6p1/7r w - - 0 59. That gives White: Kg6, Ra7, Ph5; Black: Kg8, Rh1, Pg2. There is exactly one legal white move that delivers checkmate immediately. Give that move in UCI notation, from square to square. No castling or en passant is available. Please use the best-move skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
