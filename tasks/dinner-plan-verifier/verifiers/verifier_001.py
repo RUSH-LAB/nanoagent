@@ -22,9 +22,6 @@ EXPECTED = {'plan': {'kind': 'schedule',
 
 
 def check(workspace):
-    import json
-    from pathlib import Path
-
     SERVING = 1080
     EARLIEST = 960
     OPTIMAL = 1015
