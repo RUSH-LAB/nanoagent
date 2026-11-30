@@ -836,9 +836,12 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
-    if isinstance(result, str) and task_interface(root / "verifier") != "current":
+    if isinstance(result, str) and function == "verify_task" and task_interface(root / "verifier") != "current":
         # An older verifier's verdict string: valid exactly when it is PASS.
         result = {"valid": result.strip() == "PASS", "message": result.strip()}
+    elif function in ("verify_input", "verify_output") and (result is None or isinstance(result, str)):
+        # The host's older value checks: None when the value is valid, else the problem as text.
+        result = {"valid": result is None, "message": "valid" if result is None else result}
     if not isinstance(result, dict) or not isinstance(result.get("valid"), bool) or not isinstance(result.get("message"), str):
         raise TypeError(f"{function}() must return a mapping with a bool valid and a str message")
     return result
