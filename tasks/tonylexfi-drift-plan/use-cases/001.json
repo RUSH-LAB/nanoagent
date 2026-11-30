@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you handle the standard schema-drift case? The baseline has id as a non-null integer, load as a nullable integer, region as a nullable string, active as a non-null boolean, legacy as a nullable string, and required_code as a non-null string. In the observed batch, id shows only integer with 0 nulls, load shows both integer and number with 1 null, region shows both integer and string with 0 nulls, active shows only boolean with 1 null, and new_metric shows only number with 0 nulls. legacy and required_code don’t appear in the observed batch at all. Use the tonylexfi-drift-plan skill, write result.json in the current working directory, and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

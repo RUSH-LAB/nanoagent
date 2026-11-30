@@ -1,0 +1,4 @@
+{
+  "prompt": "The current version is 0.9.3. Here are the commits since the last release, oldest first:\n\nfeat(api): add export endpoint\nfix: handle empty input\nperf(db): cache lookups\ndocs: update README\nUpdate stuff\nfeat!: drop python 3.8\nrefactor: split config module\n\nBREAKING CHANGE: settings moved to config.toml\nchore: bump dependencies\nfix(core): retry on timeout\n\nBREAKING-CHANGE: retries now async\nfeat(ui)!: new theme\nperf: cache auth tokens\nfeat:missing space\n\nPlease use the next-release skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

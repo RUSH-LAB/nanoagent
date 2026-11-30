@@ -26,8 +26,8 @@ package = false
 
 [tool.ruff]
 line-length = 200
-# The plugins are the students' own code.
-extend-exclude = ["submissions"]
+# The plugins are the students' own code; .claude/ holds other worktrees.
+extend-exclude = ["submissions", ".claude"]
 
 [tool.ruff.lint]
 # Pinned, not inherited, so "clean" does not change with ruff's releases: likely bugs, not style.
