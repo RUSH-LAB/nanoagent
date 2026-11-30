@@ -3,7 +3,7 @@
   "plugin": "vc-report-generator",
   "task": "write-memo",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 1 things the reference uses that the case's data does not give: file src/plugin/data/companies.json. Add the data calls that give these",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: vc-report-generator: case 001 has several correct answers and files beside answer.json; move does not make such a task",
   "context": null,
   "answer": [],
   "refuse": []
