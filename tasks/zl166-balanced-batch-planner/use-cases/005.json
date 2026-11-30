@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you split these weighted items into batches for me? The items are a, b, c, d, e, and f, and every single one weighs 10. We need three non-empty batches, and we want to keep the heaviest batch as light as possible. Please use the balance-batches skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_005.py"
+}

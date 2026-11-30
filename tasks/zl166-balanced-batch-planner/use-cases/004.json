@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you run the balance-batches skill on this? I've got four items: a weighs 4, b weighs 9, c weighs 1, and d weighs 6. I need them split into four batches, and each batch has to have at least one item. The aim is to keep the heaviest batch as light as possible. Please use the balance-batches skill and write the result to answer.json.",
+  "verifier": "verifiers/verifier_004.py"
+}

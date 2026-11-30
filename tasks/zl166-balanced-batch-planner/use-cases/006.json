@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you split these items into balanced batches using the balance-batches skill? We have five items: a weighs 0, b weighs 0, c weighs 5, d weighs 5, and e weighs 0. We need two non-empty batches. Please put the result in answer.json.",
+  "verifier": "verifiers/verifier_006.py"
+}

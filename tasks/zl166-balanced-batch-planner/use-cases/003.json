@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you balance these weighted items into batches? The items are a, b, and c, with weights 12, 9, and 15. I need them put into one batch. Use the balance-batches skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_003.py"
+}
