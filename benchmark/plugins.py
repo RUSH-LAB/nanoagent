@@ -305,6 +305,20 @@ FORBIDDEN_ATTRIBUTES = frozenset(
     }
 )
 SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
+# The host's older verify_task interfaces, read by name and nothing else: OLDER_TASK judges the agent's workspace
+# files (no output argument), TRACED_TASK also takes the agent's action trace (it reads the agent's own trace
+# file, so it is given none). Either may return a verdict string, "PASS" or "FAIL\n<errors>".
+OLDER_TASK = ("task", "arguments", "reference", "workspace")
+TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
+
+
+def task_interface(folder: Path) -> str:
+    """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
+    workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    [found] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "verify_task"]
+    names = tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+    return "older" if names == OLDER_TASK else "traced" if names == TRACED_TASK else "current"
 
 
 def verifier_problems(folder: Path) -> list[str]:
@@ -340,7 +354,8 @@ def verifier_problems(folder: Path) -> list[str]:
             functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
             for function, count in SIGNATURES.items():
                 found = functions.get(function)
-                if found is None or len(found.args.posonlyargs + found.args.args) != count:
+                names = None if found is None else tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
+                if names is None or (len(names) != count and not (function == "verify_task" and names in (OLDER_TASK, TRACED_TASK))):
                     problems.append(f"{name}: defines no {function}() of {count} positional arguments")
     return problems
 
@@ -821,6 +836,9 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
+    if isinstance(result, str) and task_interface(root / "verifier") != "current":
+        # An older verifier's verdict string: valid exactly when it is PASS.
+        result = {"valid": result.strip() == "PASS", "message": result.strip()}
     if not isinstance(result, dict) or not isinstance(result.get("valid"), bool) or not isinstance(result.get("message"), str):
         raise TypeError(f"{function}() must return a mapping with a bool valid and a str message")
     return result
@@ -830,6 +848,13 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
     """The plugin's verdict on ``output`` for the task's ``arguments``, against its pinned ``reference``."""
     definition = manifest.task(task)
     pinned = None if definition.reference is None else manifest.tool(definition.reference).output_class
+    interface = task_interface(manifest.root / "verifier")
+    if interface == "older":
+        # It judges the agent's files in the workspace; the output is not one of its arguments.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve())], [None, definition.input_class, pinned, None], workspace)
+    if interface == "traced":
+        # It reads the agent's own action trace file from the workspace; the argument trace is empty.
+        return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve()), []], [None, definition.input_class, pinned, None, None], workspace)
     return verify(
         manifest,
         "verify_task",
