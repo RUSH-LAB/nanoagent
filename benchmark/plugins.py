@@ -65,6 +65,9 @@ MANIFEST = f"{LEGACY}.yaml"
 SPEC = f"{LEGACY}.plugin/v0001"
 # A manifest's type tags name the spec's classes under LEGACY_TAG; they are this module's.
 LEGACY_TAG = f"{LEGACY}.plugin.v0001."
+# The host's older manifest format names the same classes under OLDER_TAG and has no spec line; it is read as
+# SPEC. A manifest in neither format fails.
+OLDER_TAG = f"{LEGACY}.plugin.manifest."
 TAG = f"{__name__}."
 CONTRACT = "contract.py"
 REQUIRED = (MANIFEST, CONTRACT, "pyproject.toml", "uv.lock", ".env", "verifier/__init__.py")
@@ -75,7 +78,6 @@ INSTALL_HOSTS = ("pypi.org", "files.pythonhosted.org", "github.com", "codeload.g
 WORKSPACE_ENV = f"{LEGACY.upper()}_WORKSPACE"
 # What make_cases.py loads into a plugin's server to trace what a call reads.
 TRACER = Path(__file__).resolve().parent / "tracer"
-PREFLIGHT_TIMEOUT = 60.0
 VERIFIER_TIMEOUT = 60.0
 ANSWER_MAX_BYTES = 1 << 20
 
@@ -223,7 +225,15 @@ def load_manifest(source: Path) -> PluginManifest:
     violations += verifier_problems(root / "verifier")
     spec = importlib.util.spec_from_file_location("contract", root / CONTRACT)
     contract = importlib.util.module_from_spec(spec)
-    text = (root / MANIFEST).read_text(encoding="utf-8").replace(LEGACY_TAG, TAG)
+    text = (root / MANIFEST).read_text(encoding="utf-8")
+    if OLDER_TAG in text:
+        if LEGACY_TAG in text or re.search(r"^spec:", text, re.M):
+            raise PluginError(root, [*violations, f"{MANIFEST} mixes the older manifest format ({OLDER_TAG}*) with {SPEC}"])
+        # Its top-level `nanoagent:` line pins the host's version, which no field holds.
+        text = re.sub(rf"^{LEGACY}:.*\n", "", text, count=1, flags=re.M).lstrip("\n")
+        header, _, rest = text.partition("\n")
+        text = f"{header}\nspec: {SPEC}\n{rest}".replace(OLDER_TAG, LEGACY_TAG)
+    text = text.replace(LEGACY_TAG, TAG)
     with _LOADING, tempfile.TemporaryDirectory(prefix="taskbench-manifest-") as folder:
         previous = sys.modules.get("contract")
         sys.modules["contract"] = contract
@@ -616,6 +626,11 @@ def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
         sync = [*SYNC, "--python", str(_python), "--quiet"]
         with launch(sync, root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
             subprocess.run(argv, cwd=root, env=env, check=True, timeout=timeout)
+        # Its uv.lock must match its pyproject.toml: checked here, where a git source can be reached.
+        with launch(["uv", "lock", "--check", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+            completed = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+        if completed.returncode:
+            raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
         yield root
 
 
@@ -656,10 +671,6 @@ async def call_tool(
     missing = [name for name in manifest.env if not env.get(name)]
     if missing:
         raise RuntimeError(f"{manifest.id}: this environment cannot run the plugin: {', '.join(missing)} not set (declared in .env)")
-    with launch(["uv", "lock", "--check", "--offline", "--quiet"], root=manifest.root, env=env) as (argv, launch_env):
-        completed = subprocess.run(argv, cwd=manifest.root, env=launch_env, capture_output=True, text=True, timeout=PREFLIGHT_TIMEOUT)
-    if completed.returncode:
-        raise RuntimeError(f"{manifest.id}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
     readable, writable = [], [workspace]
     if trace is not None:
         readable, writable = [TRACER], [workspace, trace[0].parent]

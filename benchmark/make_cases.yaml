@@ -38,6 +38,8 @@ case_prompt: |-
   The case's data:
   {data}
 
+  When the background names data files of the task, they are in the skill's own folder, which the skill describes: never say where they are or name them; give only the question.
+
   The case's background, which the skill gives only as general rules: every fact of this case in it (such as an object's position, a record's text, an id or an address) must be in your message too, written as here.
   {background}
 
