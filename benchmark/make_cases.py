@@ -1257,8 +1257,9 @@ def rules_check(
             for resource, content in resources.items():
                 (path.parents[1] / "skill" / name / resource).write_text(content, encoding="utf-8")
             try:
-                if not code.startswith("def check(workspace):"):
-                    raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
+                head = code.split("def check(workspace):", 1)[0]
+                if "def check(workspace):" not in code or not all(re.match(r"(import|from) \w", line) for line in head.splitlines() if line.strip()):
+                    raise ValueError("the reply must be one function, `def check(workspace):`, with everything it needs inside it (standard-library imports may come before it)")
                 linted(path)
                 found = verdicts(path, [answer for answer, _ in judged], with_files)
                 wrong = [(answer, accepted) for (answer, accepted), given in zip(judged, found) if given != accepted]
