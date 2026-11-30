@@ -680,9 +680,7 @@ verifier accepted, and rejected every answer it rejected and every copy of EXPEC
 that it rejected.
 \"\"\"
 
-import json
 import sys
-from pathlib import Path
 
 EXPECTED = {expected}
 
@@ -757,6 +755,8 @@ def handles(value: dict[str, Any], names: set[str]) -> set[str]:
     return {field for field, entry in value.items() if isinstance(entry, str) and entry in names}
 
 
+# Words that say whether a case can be done, which a prompt never says (unless the case's data does).
+OUTCOME_WORDS = re.compile(r"\b(?:cannot|can't|can not|invalid|isn't valid|not valid|impossible|refuse[sd]?|declined?|unanswerable)\b", re.IGNORECASE)
 NUMBER_WORDS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), range(1, 13)))
 
 
@@ -786,7 +786,10 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
             try:
                 given = Decimal(value) in numbers
             except InvalidOperation:
-                given = re.search(rf"(?<!\w){re.escape(value.strip())}(?!\w)", prompt, re.IGNORECASE) is not None
+                # A code's underscore may be said as a space or hyphen (ONE_WAY as one-way); a date and time may
+                # be said apart (the date once, then each time).
+                parts = value.strip().split(" ") if re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}", value.strip()) else [value.strip()]
+                given = all(re.search(rf"(?<!\w){re.escape(part).replace('_', '[ _-]')}(?!\w)", prompt, re.IGNORECASE) for part in parts)
         if not given:
             missing.append(value)
     return missing
@@ -834,6 +837,9 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text
         fence = "```" in prompt and "```" not in text
+        # Whether a case can be done is the agent's to find: the prompt never says it.
+        verdicts = sorted({found.lower() for found in OUTCOME_WORDS.findall(prompt)} - {found.lower() for found in OUTCOME_WORDS.findall(text)})
+        problems += [f"it says whether the case can be done ({', '.join(verdicts)}): that is the agent's to find"] if verdicts else []
         problems += [f"it has {what}" for what, found in (("a code block", fence), ("braces", braces), ("a machine path", "/Users/" in prompt)) if found]
         problems += [f"it never names {name}" for name in (task.id, "answer.json") if name not in prompt]
         if not problems:
@@ -1003,6 +1009,7 @@ def rules_check(config: MakeCasesConfig, client: OpenAI, task, number: str, plug
             try:
                 if not code.startswith("def check(workspace):"):
                     raise ValueError("the reply must be one function, starting with `def check(workspace):`, with everything it needs inside it")
+                linted(path)
                 found = verdicts(path, [answer for answer, _ in judged])
                 wrong = [(answer, accepted) for (answer, accepted), given in zip(judged, found) if given != accepted]
                 if wrong:
@@ -1059,9 +1066,18 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
         (workspace / name).write_text(json.dumps(content) if name.endswith(".json") else str(content), encoding="utf-8")
 
 
+def linted(path: Path) -> None:
+    """The verifier file passes the project's ruff rules (pyproject.toml), or a clear failure."""
+    ruff = Path(sys.executable).parent / "ruff"
+    found = subprocess.run([str(ruff), "check", "--quiet", "--config", str(plugins.ROOT / "pyproject.toml"), str(path)], capture_output=True, text=True)
+    if found.returncode:
+        raise ValueError(f"{path.name} fails ruff: {(found.stdout + found.stderr).strip()[:2000]}")
+
+
 def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) -> None:
-    """The verifier file follows the rule, accepts EXPECTED and rejects every copy with one value changed,
-    except those in ``spared`` (copies the plugin's verifier accepts, for a check by the task's rules)."""
+    """The verifier file follows the rule and passes ruff, accepts EXPECTED and rejects every copy with one
+    value changed, except those in ``spared`` (copies the plugin's verifier accepts, for a check by the task's rules)."""
+    linted(path)
     verifier = plugins.load_verifier(path)
 
     def correct(answer: Any) -> bool:
@@ -1131,6 +1147,8 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
         values = {str(value) for _, _, data, *_ in found for value in leaves(data)}
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
+        tools = {tool.name for tool in manifest.tools}
+        banned -= words - tools
         made, forbidden, data_fields, example = [], set(), set(), {}
         for number, (arguments, reference, data, full, files, others) in enumerate(found, 1):
             expected, check = None, None
@@ -1163,8 +1181,18 @@ def move(config: MakeCasesConfig, client: OpenAI, plugin: str) -> None:
         file_keys = set().union(*(json_keys(json.loads(content)) for name, content in example.items() if name.endswith(".json")))
         terms = {value for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, str) and value in words} - general - paths
         terms -= set().union(*(leaves(data) for _, _, data, _ in made))
+        # A text of four words or more that EXPECTED holds is written verbatim by the agent: unless the case's data
+        # holds it, the task's instructions or rules must state it, and then the skill must give it.
+        stated = f"{task.instructions}\n{rules}"
+        for number, expected, data, check in made:
+            given = "\n".join(str(value) for value in leaves(data))
+            for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if check is None and text not in stated:
+                    raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
+                if text in stated:
+                    terms.add(text)
+                    forbidden.discard(text)
         decline = any(expected is None for _, expected, _, _ in made)
-        tools = {tool.name for tool in manifest.tools}
         description, body = skill_body(config, client, task, cases.context, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools)
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned), decline)
         verifier_source = "\n".join(f"=== {path.relative_to(root)} ===\n{path.read_text(encoding='utf-8')}" for path in sorted((root / "verifier").rglob("*.py")))
