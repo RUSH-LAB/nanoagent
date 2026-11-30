@@ -209,6 +209,18 @@ class PluginManifest:
 _LOADING = threading.Lock()
 
 
+def codehash(plugin: str) -> str:
+    """The plugin's version: SHA-256 over the sorted relative paths and bytes of every file under tasks/<plugin>/, first 8 hex digits."""
+    folder = TASKS / plugin
+    if not folder.is_dir():
+        raise FileNotFoundError(f"no plugin at {folder}")
+    digest = hashlib.sha256()
+    for path in sorted(path for path in folder.rglob("*") if path.is_file()):
+        digest.update(str(path.relative_to(folder)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
+
+
 def load_manifest(source: Path) -> PluginManifest:
     """Load the plugin folder ``source``, or raise :class:`PluginError` naming every broken rule."""
     root = Path(source).resolve()
