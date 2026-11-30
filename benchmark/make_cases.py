@@ -826,6 +826,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             outputs_now, runs, variant = tool_runs(manifest, set(task.tools), value["runs"], config.timeout, variants=True)
                             answer, moved = variant_answer(answer, files, run_files, run_outputs, (outputs_now, runs))
                             files = {name: content for name, content in moved.items() if name not in runs}
+                            # When the last run's output is a whole answer (a save tool's receipt summary), code takes it, not the model.
+                            last = {key: outputs_now[-1][key] for key in output_schema(task.output_type)["properties"] if key in outputs_now[-1]}
+                            if set(last) == set(output_schema(task.output_type)["properties"]):
+                                answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         record["answer"] = (answer, runs | files, reference)
                         if runs and variant is not None:
