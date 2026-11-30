@@ -877,6 +877,8 @@ def _shape(schema: dict[str, Any]) -> Any:
         return f"{shape[:-1]}, or null>" if nullable and isinstance(shape, str) else shape
     kind = schema.get("type")
     if kind == "object":
+        if not schema.get("properties") and isinstance(schema.get("additionalProperties"), dict):
+            return {"<key>": _shape(schema["additionalProperties"])}
         return {name: _shape(entry) for name, entry in schema.get("properties", {}).items()}
     if kind == "array":
         return [_shape(schema["items"] | {"description": schema["items"].get("description", "")})]
@@ -903,8 +905,12 @@ def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
         description = _plain(entry.get("description", ""))
         lines.append(f"{'  ' * depth}- `{name}` ({kind}{optional})" + (f": {description}" if description else ""))
         item = entry["items"] if entry.get("type") == "array" else entry
-        if item.get("type") == "object":
+        if item.get("type") == "object" and item.get("properties"):
             lines += _fields(item, depth + 1)
+        elif item.get("type") == "object" and isinstance(item.get("additionalProperties"), dict):
+            value = item["additionalProperties"]
+            kinds = {"string": "text", "integer": "whole number", "number": "number", "boolean": "true or false", "object": "object", "array": "list"}
+            lines.append(f"{'  ' * (depth + 1)}- each key maps to a {kinds.get(value.get('type', 'string'), 'value')}" + (f": {_plain(value['description'])}" if value.get("description") else ""))
     return lines
 
 

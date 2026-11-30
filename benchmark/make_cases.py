@@ -947,12 +947,13 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     return missing
 
 
-def background_values(rules: str, prompt: str, skill: str) -> list[str]:
+def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset()) -> list[str]:
     """The value-like words of the case's rules that neither the prompt nor the skill gives: each word holding
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
-    sentence (such as a name or a title); a number matched by value, any other word as written."""
+    sentence (such as a name or a title); a number matched by value, any other word as written. A formula
+    fragment (a word with _, +, *, = or ^, such as rsi_period+1) and an answer's value (``computed``) are not data."""
     given = f"{prompt}\n{skill}"
-    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", given)}
+    numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e-?\d+)?", given)}
     words = {word.rstrip(".,:;") for word in re.findall(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules)}
     for found in re.finditer(r"(?<![\w'-])[A-Z][\w'-]*", rules):
         before = rules[: found.start()].rstrip()
@@ -961,6 +962,8 @@ def background_values(rules: str, prompt: str, skill: str) -> list[str]:
     missing = []
     for word in sorted(words - {""}):
         word = word.lstrip("+")
+        if re.search(r"[_+*=^]", word) or word in computed:
+            continue
         try:
             found = Decimal(word) in numbers
         except InvalidOperation:
@@ -994,9 +997,10 @@ def case_prompt(config: MakeCasesConfig, client: OpenAI, task, data: dict[str, A
         prompt = (reply.choices[0].message.content or "").strip()
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
-        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill)] if missing]
-        # Only a computed value leaks: one the case's input, data and rules do not hold (whatever its case).
-        given = f"{text}\n{rules}".lower()
+        computed = {str(value) for value in leaves(answer)}
+        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed)] if missing]
+        # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
+        given = f"{text}\n{rules}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
@@ -1371,7 +1375,10 @@ def move(
         words = set(re.findall(r"[\w.-]+", task.instructions)) | (set(re.findall(r"[\w.-]+", rules)) - values)
         paths = set().union(*(files for *_, files, _ in found))
         tools = {tool.name for tool in manifest.tools}
-        banned -= words - tools
+        # An ordinary word may be written, even one that names a file or a one-word tool (validation, compute),
+        # when the task's own description or rules use it; a tool name with _ or - never.
+        prose = set(re.findall(r"[\w.-]+", f"{task.description}\n{rules}"))
+        banned -= (words - tools) | {name for name in tools & prose if re.fullmatch(r"[a-z]+", name)}
         made, forbidden, data_fields, example = [], set(), set(), {}
         for number, (arguments, reference, data, full, files, others) in enumerate(found, 1):
             expected, check = None, None
