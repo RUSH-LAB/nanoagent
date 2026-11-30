@@ -7,6 +7,7 @@ tasks/<plugin>/
   skill/<name>/SKILL.md      how to do the task
   skill/<name>/<file>        a resource: the task's data too big for a prompt (optional)
   use-cases/NNN.json         one case each
+  use-cases/files/NNN/...    the files case NNN's workspace starts with (optional)
   verifiers/verifier_NNN.py  one per case
 ```
 
@@ -26,7 +27,9 @@ cases/<plugin>.json          our working data for the plugin: its case inputs an
 
 **Skill resources.** When the task's data is too big for a prompt or a SKILL.md (over 20 KB, such as a whole flight network), it is a file in the skill's folder, exported verbatim from the student's data by code (a Python data module as its constants in JSON); SKILL.md names it and says how to read it, the prompt gives only the question, and a run installs the whole skill folder. A verifier may read it, only as `Path(__file__).parents[1] / "skill" / ...`.
 
-**use-cases/NNN.json** is exactly `{"prompt": ..., "verifier": ...}`. The prompt is what a real user would type: plain English with all the case's data, no JSON. It names the skill and `answer.json`. The verifier is the path of its verifier file, relative to the task's folder (`verifiers/verifier_NNN.py`).
+**use-cases/NNN.json** is exactly `{"prompt": ..., "verifier": ...}`, with `"files"` too when the case has workspace files. The prompt is what a real user would type: plain English with all the case's data, no JSON. It names the skill and `answer.json`. The verifier is the path of its verifier file, relative to the task's folder (`verifiers/verifier_NNN.py`).
+
+**Workspace files.** When the task works on files already in the workspace (a log a seeded generator writes, a fixture its input names by path), the use case has a third key, `"files": {<workspace path>: "use-cases/files/NNN/<path>"}`. Code makes the files at make time, by the plugin's own tools with the case's seed or by copying the submission's files verbatim, the same way every time; a run copies them into the agent's workspace before it starts, and `plugins.use_cases` keeps both paths inside the workspace and the task.
 
 **verifiers/verifier_NNN.py** is standard-library Python that defines only `EXPECTED` and `def check(workspace):`. At module level it holds nothing but a docstring, standard-library imports, the one `EXPECTED` assignment, the one `def check(workspace):` and `if __name__ == "__main__":`, which prints the verdict and exits 0 or 1: no other constants and no helper functions. `check` returns `{"correct": bool, "reason": str}`.
 
@@ -42,7 +45,7 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 
 - `plugins.load_verifier`, run by `make_cases.py` and by every run, checks each verifier file by its syntax tree. It imports only the standard library, with no relative import and no `sys.path`. At module level it holds only a docstring, imports, one `EXPECTED` assignment, one `def check(workspace):` and the `__main__` guard. It names `__file__` only as `Path(__file__).parents[1] / "skill"` (its task's skill resources), and holds no absolute path and no `..`. `plugins.run_check` requires check to return exactly `{"correct": bool, "reason": str}`.
 - The host's older plugin formats are read by name and nothing else: its older manifest (`plugins.OLDER_TAG`), and its older `verify_task(task, arguments, reference, workspace)` and `verify_task(task, arguments, reference, workspace, action_trace)` (`plugins.OLDER_TASK`, `plugins.TRACED_TASK`), which judge the agent's workspace files and may return a verdict string, PASS or FAIL. Its older value checks (`verify_input`, `verify_output`) return None when the value is valid, else the problem as text.
-- `plugins.use_cases` requires each use case to be exactly `{"prompt", "verifier"}`.
+- `plugins.use_cases` requires each use case to be exactly `{"prompt", "verifier"}`, maybe with `"files"`, whose workspace paths are relative and whose stored files are under the task's `use-cases/files/`.
 - `make_cases.py 'move=[<plugin>,...]' workers=N` makes each plugin's `tasks/<plugin>/` from `submissions/<plugin>/` and `cases/<plugin>.json`, N at once. Nothing is written for a plugin unless every file is made and proven; then its cases file is removed. A plugin that fails is reported with its reason, and the others are still made.
   - It keeps the model's prompt only if it gives every value of the case's data (numbers matched numerically, text over several lines line by line, a code's underscore also as a space or hyphen, a date and time also said apart), and it or the skill gives every value-like word of the case's rules (a word with a digit or an @, such as a coordinate, a record's id or an address, and a capitalized word that does not start a sentence, such as a name or a title; not a formula fragment such as rsi_period+1, and not an answer's value), no computed answer value (a value the case's input, data or rules or the task's instructions hold, whatever its case, is no leak), no plugin file, path or tool name, no code block, no braces (allowed too when the task's input holds free-form JSON) and no word saying whether the case can be done, such as "invalid" or "cannot" (each unless the case's data holds it), and no machine path, and names the skill and `answer.json`.
   - The expected answer is the reference tool's output when the task's reference gives the task's output. Otherwise the model proposes the answer and the files beside it, kept only when the student's verifier accepts them in a fresh workspace and rejects a copy with one value changed.

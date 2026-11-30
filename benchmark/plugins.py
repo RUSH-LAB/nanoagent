@@ -22,6 +22,7 @@ different verdicts fail the run.
 from __future__ import annotations
 
 import ast
+import contextvars
 import dataclasses
 import enum
 import hashlib
@@ -410,6 +411,19 @@ def reference_tool(task: TaskDefinition) -> str | None:
     raise ValueError(f"task {task.id!r}: the benchmark cannot pin a {task.runner} task without a reference tool")
 
 
+# The files a case's workspace starts with (its inputs, such as a seeded log a generator wrote), by relative
+# path: set while a case is made, and written into every workspace made for it (seeded).
+CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
+
+
+def seeded(workspace: Path) -> Path:
+    """``workspace`` holding the case's inputs (CASE_FILES)."""
+    for name, content in CASE_FILES.get().items():
+        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        (workspace / name).write_bytes(content)
+    return workspace
+
+
 async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, Any], refusal: Refusal | None, timeout: float) -> tuple[dict[str, Any] | None, str | None]:
     """``tool``'s answer to a case to answer, or its rejection of a case to refuse, which must hold the
     text the cases file names; (None, None) for a task with no tool to pin it."""
@@ -417,7 +431,7 @@ async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, A
         return None, None
     with tempfile.TemporaryDirectory() as scratch:
         try:
-            output = await call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout)
+            output = await call_tool(manifest, tool, arguments, workspace=seeded(Path(scratch)), timeout=timeout)
         except (RuntimeError, ValueError) as error:
             if refusal is None:
                 raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}, a case to answer: {error}") from error
@@ -1074,16 +1088,28 @@ class UseCase:
     def skill(self) -> Path:
         [path] = (TASKS / self.plugin / "skill").glob("*/SKILL.md")
         return path
+    # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
+    files: tuple[tuple[str, Path], ...] = ()
 
 
 def use_cases(plugin: str) -> list[UseCase]:
-    """A task's cases, each with exactly the keys prompt and verifier."""
+    """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
+    stored file under use-cases/files/}, both relative and inside the workspace and the task."""
+    folder = task_folder(plugin)
     cases = []
-    for path in sorted((task_folder(plugin) / "use-cases").glob("*.json")):
+    for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) != {"prompt", "verifier"} or not all(isinstance(text, str) for text in value.values()):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"])))
+        if not isinstance(value, dict) or set(value) - {"files"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\"")
+        files = value.get("files", {})
+        if not isinstance(files, dict) or not all(isinstance(name, str) and isinstance(stored, str) for name, stored in files.items()):
+            raise ValueError(f"{path}: files must map workspace paths to stored files")
+        for name, stored in files.items():
+            if Path(name).is_absolute() or ".." in Path(name).parts or not Path(stored).parts[:2] == ("use-cases", "files"):
+                raise ValueError(f"{path}: files maps {name!r} to {stored!r}; a workspace path is relative, and a stored file is under use-cases/files/")
+            if not (folder / stored).resolve().is_relative_to(folder.resolve()) or not (folder / stored).is_file():
+                raise ValueError(f"{path}: {stored} is no file of the task")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items()))))
     return cases
 
 
