@@ -471,6 +471,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         raise ValueError("Claude Code needs option base_url, OpenRouter's API root ending in /v1")
     package = required(options, "package")
     command = ["npx", "-y", package, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
+    # --system-prompt replaces Claude Code's own system prompt.
+    command += ["--system-prompt", required(options, "system_prompt")]
     relay = ClaudeRelay()
     env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
     emit({"type": "prompt", "text": prompt + "\n"})
@@ -637,11 +639,14 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "--disable", "plugins",
         "--model", required(options, "model"),
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
-        "-",
     ]
     relay = CodexRelay()
     try:
         with tempfile.TemporaryDirectory(prefix="taskbench-codex-") as home:
+            # model_instructions_file replaces Codex's own base instructions.
+            instructions = Path(home, "instructions.md")
+            instructions.write_text(required(options, "system_prompt"), encoding="utf-8")
+            command += ["-c", f"model_instructions_file={json.dumps(str(instructions))}", "-"]
             started = datetime.now().timestamp()
             emit({"type": "prompt", "text": prompt})
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home})
@@ -771,6 +776,11 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # Hermes works in the workspace: its shell and file tools start from TERMINAL_CWD. As `hermes -z`
     # sets itself up: no one approves anything, and nothing runs in the background.
     os.chdir(workspace)
+    # Hermes takes no system prompt of a caller's: its identity is SOUL.md in its home (~/.hermes, the
+    # sandbox's private home), which replaces only its identity line, the rest of its prompt kept.
+    soul = Path.home() / ".hermes" / "SOUL.md"
+    soul.parent.mkdir(parents=True, exist_ok=True)
+    soul.write_text(required(options, "system_prompt"), encoding="utf-8")
     # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
     # for Ollama and LM Studio), so it keeps that address, and its HTTP to it (its model calls, through
     # the OpenAI client's httpx) goes to base_url, the run's proxy.
@@ -917,9 +927,12 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     package, model, provider = required(options, "package"), required(options, "model"), required(options, "provider")
     key, base_url = required(options, "api_key_env"), required(options, "base_url")
     version = package_version(package)
-    # A patch over the headless profile: no title call, and the route and model fresh agents start on.
+    # A patch over the headless profile: no title call, the system prompt (dsh's persona prefix in place of
+    # its own, and no harness identity line; its tool guidance and runtime context stay), and the route
+    # and model fresh agents start on.
     patch = (
         "- id: session-title-llm\n  disabled: true\n"
+        f"- id: system-prompt\n  config:\n    personaPrefix: {json.dumps(required(options, 'system_prompt'))}\n    includeHarnessIdentity: false\n"
         f"- id: llm-pi-ai\n  config:\n    providers:\n      {json.dumps(provider)}:\n        apiKeyEnv: {json.dumps(key)}\n"
         f"        baseURL: {json.dumps(base_url)}\n"
         f"        models:\n          - id: {json.dumps(model)}\n"

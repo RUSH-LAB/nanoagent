@@ -21,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import plugins
 from run import OUTPUTS
 
 PAGE = Path(__file__).resolve().parent / "viewer" / "dist"
@@ -68,19 +69,19 @@ def runs() -> list[dict]:
 
 
 def run_detail(run: str) -> dict:
-    """The run's task (the prompt, word for word), trace, output, check and efficiency, and nothing else."""
+    """The run's task (its system prompt, user message and skill, word for word), trace, output, check and
+    efficiency, and nothing else."""
     home = run_folder(run)
     r = json.loads((home / "result.json").read_text(encoding="utf-8"))
-    [given] = [event for event in r["timeline"] if event["type"] == "prompt"]
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
         "task": r["plugin"], "case": r["case"], "model": r["model"], "harness": r["harness"],
-        "prompt": given["text"], "system": given.get("system"),
+        "system": r["system_prompt"], "prompt": r["prompt"], "skill": r["skill"],
         "trace": [message for message in transcript if message["role"] != "user"],
         "output": r["output"], "refused": r["refused"], "error": r["error"],
         "outcome": "error" if r["error"] is not None else "right" if r["correct"] else "wrong",
         # run.py's judge calls verify_task in the plugin's verifier package, with the reference it pinned, if any.
-        "verifier": f"tasks/{r['plugin']}/verifier/", "verifier_call": f'verify_task("{r["task"]}", ...)', "verdict": r["verdict"], "reference": r["reference"],
+        "verifier": f"{plugins.plugin_root(r['plugin']).relative_to(plugins.ROOT)}/verifier/", "verifier_call": f'verify_task("{r["task"]}", ...)', "verdict": r["verdict"], "reference": r["reference"],
         "efficiency": {
             "latency": r["latency_seconds"], "model": r["model_seconds"], "tools": r["tools_seconds"], "overhead": r["overhead_seconds"],
             "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"], "cost": r["cost"],

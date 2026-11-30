@@ -6,7 +6,7 @@
 
 **No LLM as judge.** A plugin's verifier is deterministic code and decides every case. Never use a model to verify a result.
 
-**Keep the layout.** The benchmark's Python is the few files in `benchmark/` (see README.md), with `benchmark/pi-runner/`; each task is its student's repo in `tasks/<plugin>/`, its cases in `tasks/<plugin>/cases.json`. No packages, `src/`, tests or example steps, and no Python at the root.
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/` (see README.md), with `benchmark/pi-runner/`; each task is its student's repo in `tasks/<plugin>/`, its cases in `tasks/<plugin>/cases.json` (`tasks/bill-split/` pilots the skill layout in README.md: `plugin/`, `use-cases/`, `skill/`, `verify.py`). A harness gets only a skill and a short user message; nothing it is given or that is committed names an absolute machine path. No packages, `src/`, tests or example steps, and no Python at the root.
 
 ## Paper
 

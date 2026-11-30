@@ -27,7 +27,8 @@ def counts() -> dict[str, object]:
     return {
         "NumTasks": len(tasks),
         "NumAccounts": len({source["repo"].split("/")[3].lower() for source in sources.values()}),
-        "NumKept": sum(cases["bug"] is None for cases in made),
+        # A task in the skill layout (tasks/<t>/plugin/, piloted on bill-split) keeps its cases in use-cases/, which holds no bug.
+        "NumKept": sum(cases["bug"] is None for cases in made) + sum((path / "use-cases").is_dir() for path in tasks),
     }
 
 

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from omegaconf import MISSING
-from slimconfig import Config, load_config, load_output
+from slimconfig import Config, load_config
 
 import plugins
 import summary
@@ -34,7 +34,7 @@ class SweepConfig(Config):
 def main(config: SweepConfig) -> int:
     if config.max_parallel < 1:
         raise ValueError(f"max_parallel must be at least 1, not {config.max_parallel}")
-    tasks = config.tasks or sorted(path.parent.name for path in plugins.TASKS.glob("*/cases.json") if load_output(str(path), plugins.Cases).bug is None)
+    tasks = config.tasks or sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir() and (cases := plugins.load_cases(path.name)) is not None and cases.bug is None)
     combos = [(task, harness.value, model.value) for task in tasks for harness in config.harnesses for model in config.models]
     running: dict[int, tuple[str, str, str]] = {}
     failed: list[tuple[str, str, str]] = []

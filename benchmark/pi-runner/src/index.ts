@@ -5,7 +5,9 @@ import type {AssistantMessage, Usage} from "@earendil-works/pi-ai";
 import {setBedrockProviderModule} from "@earendil-works/pi-ai/api/bedrock-converse-stream.lazy";
 import {bedrockProviderModule} from "@earendil-works/pi-ai/bedrock-provider";
 import {builtinModels} from "@earendil-works/pi-ai/providers/all";
-import {createCodingTools} from "@earendil-works/pi-coding-agent";
+import {createCodingTools, formatSkillsForPrompt, loadSkills} from "@earendil-works/pi-coding-agent";
+import {homedir} from "node:os";
+import {join} from "node:path";
 import {Profiler} from "./profile.js";
 
 export {Profiler};
@@ -154,6 +156,15 @@ function codingTools(options: PiOptions, request: RunnerRequest) {
   return createCodingTools(request.workspace);
 }
 
+/** The skills PI finds in its home (~/.pi/agent/skills) and the workspace (.pi/skills), listed as PI adds them
+ * to a custom system prompt: only when it has its read tool. (PI also adds the working directory, left out
+ * here so the prompt names no machine path.) */
+function skillsSection(options: PiOptions, request: RunnerRequest): string {
+  if (options.tools !== "coding") return "";
+  const {skills} = loadSkills({cwd: request.workspace!, agentDir: join(homedir(), ".pi", "agent"), skillPaths: [], includeDefaults: true});
+  return formatSkillsForPrompt(skills);
+}
+
 /** The text of a tool's result. */
 function resultText(result: {content?: {type: string; text?: string}[]} | undefined): string {
   return (result?.content ?? []).filter((part) => part.type === "text").map((part) => part.text ?? "").join("");
@@ -196,9 +207,8 @@ async function main(): Promise<void> {
       throw new Error(`No ${provider} API key is set${options.apiKeyEnv ? ` (${options.apiKeyEnv})` : ""}: add one to run ${model.name}`);
     }
     const instructions = envelope.request.instructions?.trim();
-    const systemPrompt = instructions
-      ? `${options.systemPrompt.trim()}\n\nApplication instructions:\n${instructions}`
-      : options.systemPrompt;
+    const base = options.systemPrompt + skillsSection(options, envelope.request);
+    const systemPrompt = instructions ? `${base.trim()}\n\nApplication instructions:\n${instructions}` : base;
     agent = new Agent({
       initialState: {systemPrompt, model, thinkingLevel: options.thinkingLevel, tools: codingTools(options, envelope.request)},
       // The run's sampling settings go with every model call.

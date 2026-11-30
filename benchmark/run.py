@@ -5,7 +5,9 @@
 A task is a plugin in tasks/ whose tasks/<plugin>/cases.json (made by make_cases.py) has cases. The run
 readies a copy of the plugin (its Python environment, by `uv sync` in the sandbox, off the clock), then
 works each case in turn: it pins the case's right answer with the plugin's own reference tool, gives
-the harness the case, and writes outputs/<task>/<case>/<model>/<harness>/: result.json,
+the harness the case as a skill (plugins.render_skill; tasks/<plugin>/skill/<task>/SKILL.md is the
+first case's), installed in the folder of the harness's private home it reads skills from, with the
+config's system prompt and one short user message naming the skill, and writes outputs/<task>/<case>/<model>/<harness>/: result.json,
 transcript.json, requests.jsonl (every model request as sent) and workspace/ (what the harness wrote).
 A case with a result.json is skipped, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider and reasoning effort.
@@ -45,7 +47,7 @@ from pathlib import Path
 from typing import Any
 
 from omegaconf import MISSING
-from slimconfig import Config, Output, build_output, load_config, load_output, output_schema, write_output
+from slimconfig import Config, Output, load_config, write_output
 
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, fetch_npm, npm_package_cache
@@ -79,6 +81,8 @@ class HarnessOptions(Config):
     package: str | None = None
     sandbox: str | None = None
     tools: str | None = None
+    # The folder of the harness's home it reads skills from, where the run installs the case's skill.
+    skills: str = MISSING
 
     def given(self) -> dict[str, str]:
         return {name: value for name, value in vars(self).items() if value is not None}
@@ -118,9 +122,9 @@ class RunConfig(Config):
     # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
     reasoning_effort: str = MISSING
     prices: dict[Model, Prices] = MISSING
-    # The coding agent's prompt, with {description}, {context}, {arguments}, {input_schema},
-    # {output_schema} and {workspace} filled in for the case.
-    prompt: str = MISSING
+    # The system prompt every harness is given, and the user message, with {skill} the skill's name.
+    system_prompt: str = MISSING
+    user_message: str = MISSING
     # Each harness's runner options (every runner also gets the model and its route to OpenRouter).
     harness_options: dict[Harness, HarnessOptions] = MISSING
 
@@ -170,9 +174,12 @@ class Result(Output):
     reported: dict[str, Any] | None
     # Every progress event but streamed text, stamped with seconds since the harness got its work.
     timeline: list[dict[str, Any]]
-    # The run's input beyond the case: the prompt it sent the harness's runner (the runner's own
-    # wrapping of it is the timeline's prompt event), its timeout, the model's prices and the harness's options.
+    # The run's input beyond the case: the system prompt and the user message it gave the harness's runner
+    # (the runner's own wrapping of the message is the timeline's prompt event), the case's SKILL.md, its
+    # timeout, the model's prices and the harness's options.
+    system_prompt: str
     prompt: str
+    skill: str
     timeout_seconds: float
     prices: dict[str, float]
     harness_options: dict[str, str]
@@ -222,20 +229,22 @@ def cost(tokens: dict[str, int], prices: Prices) -> float:
     return (uncached * prices.input + tokens["cached_tokens"] * prices.cached_input + tokens["cache_write_tokens"] * prices.cache_write + tokens["completion_tokens"] * prices.output) / 1e6
 
 
-async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
     before it is put in the standard's terms."""
     route = config.openrouter
     with Proxy(route.base_url, route.provider, config.reasoning_effort, workspace.parent / "requests.jsonl") as proxy:
-        done = await harnessed(config, harness, model, workspace, prompt, proxy.base_url)
+        done = await harnessed(config, harness, model, workspace, prompt, skill, proxy.base_url)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, base_url: str) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path, prompt: str, skill: tuple[str, str], base_url: str) -> dict[str, Any]:
+    """``skill`` is the skill's name and its SKILL.md."""
     key = config.openrouter.api_key_env
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, **config.harness_options[Harness(harness)].given()}
+    given = config.harness_options[Harness(harness)].given()
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, **given}
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")
     timeline: list[dict[str, Any]] = []
@@ -262,6 +271,10 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
 
     try:
         with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None) as (prefix, env):
+            name, text = skill
+            folder = Path(env["HOME"]) / given["skills"] / name
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(text, encoding="utf-8")
             runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
             started, used = time.monotonic(), cpu()
             try:
@@ -289,30 +302,11 @@ async def harnessed(config: RunConfig, harness: str, model: str, workspace: Path
     }
 
 
-def judge(manifest: plugins.PluginManifest, task: plugins.TaskDefinition, arguments: dict[str, Any], done: dict[str, Any], reference: dict[str, Any] | None, refuse: bool, workspace: Path) -> tuple[bool, str]:
-    """Whether the harness's outcome was right, and why."""
-    if done["error"] is not None:
-        return False, done["error"]
-    if refuse:
-        return (True, f"refused: {done['refused']}") if done["refused"] else (False, "did not refuse a case to refuse")
-    if done["refused"]:
-        return False, f"refused a case to answer: {done['refused']}"
-    if done["output"] is None:
-        return False, "did not submit an answer"
-    try:
-        build_output(done["output"], task.output_type)
-    except (TypeError, ValueError) as error:
-        return False, f"invalid answer: {error}"
-    verdict = plugins.verify_task(manifest, task.id, arguments, done["output"], reference, workspace)
-    return verdict["valid"], verdict["message"]
-
-
 def cases_of(plugin: str) -> plugins.Cases:
-    """tasks/<plugin>/cases.json, which must have cases."""
-    path = plugins.TASKS / plugin / "cases.json"
-    if not path.is_file():
-        raise ValueError(f"{plugin} has no {path}: make it with make_cases.py")
-    cases = load_output(str(path), plugins.Cases)
+    """The plugin's cases (plugins.load_cases), which must have cases."""
+    cases = plugins.load_cases(plugin)
+    if cases is None:
+        raise ValueError(f"{plugin} has no {plugins.cases_path(plugin)}: make it with make_cases.py")
     if cases.bug is not None:
         raise ValueError(f"{plugin} has no cases: {cases.bug}")
     return cases
@@ -330,16 +324,10 @@ def run_case(config: RunConfig, manifest: plugins.PluginManifest, cases: plugins
     workspace = home / "workspace"
     workspace.mkdir(parents=True)
     workspace = workspace.resolve()
-    prompt = config.prompt.format(
-        description=task.description,
-        context=cases.context.strip(),
-        arguments=json.dumps(arguments, indent=2),
-        input_schema=json.dumps(output_schema(task.input_type), indent=2),
-        output_schema=json.dumps(output_schema(task.output_type), indent=2),
-        workspace=workspace,
-    )
-    done = asyncio.run(work(config, harness, model, workspace, prompt))
-    correct, verdict = judge(manifest, task, arguments, done, reference, refusal is not None, workspace)
+    skill = plugins.render_skill(task, cases, case_id)
+    prompt = config.user_message.format(skill=task.id)
+    done = asyncio.run(work(config, harness, model, workspace, prompt, (task.id, skill)))
+    correct, verdict = (False, done["error"]) if done["error"] is not None else plugins.judge(manifest, task, arguments, refusal is not None, reference, workspace)
     own = dict(done["profile"])
     reported = own.pop("reported", None)
     usage = normalize_usage(own["usage"])
@@ -356,7 +344,7 @@ def run_case(config: RunConfig, manifest: plugins.PluginManifest, cases: plugins
         steps=len(steps), model_calls=sum(len(step["model_calls"]) for step in steps), tool_calls=sum(len(step["tool_calls"]) for step in steps),
         stop_reason=done["stop_reason"], harness_version=done["version"], answer=done["answer"], output=done["output"], refused=done["refused"],
         error=done["error"], reference=reference, reference_error=rejection, profile=own, reported=reported, timeline=done["timeline"],
-        prompt=prompt, timeout_seconds=config.timeout, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(),
+        system_prompt=config.system_prompt, prompt=prompt, skill=skill, timeout_seconds=config.timeout, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(),
     )
     (home / "transcript.json").write_text(json.dumps(done["messages"], indent=2) + "\n", encoding="utf-8")
     write_output(str(home / "result.json"), result)

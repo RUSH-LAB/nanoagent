@@ -57,7 +57,7 @@ from typing import Any
 import yaml
 from omegaconf import MISSING
 from openai import OpenAI
-from slimconfig import Config, build_output, load_config, load_output, output_schema, write_output
+from slimconfig import Config, build_output, load_config, output_schema
 
 import plugins
 from plugins import Cases, pin, reference_tool, verify_task
@@ -115,12 +115,8 @@ class MakeCasesConfig(Config):
     data_shown: str = MISSING
 
 
-def cases_file(plugin: str) -> Path:
-    return plugins.TASKS / plugin / "cases.json"
-
-
 def enter_bug(plugin: str, task: str, version: str, reason: str) -> None:
-    write_output(str(cases_file(plugin)), Cases(plugin=plugin, task=task, version=version, bug=reason, context=None, answer=[], refuse=[]))
+    plugins.write_cases(plugin, Cases(plugin=plugin, task=task, version=version, bug=reason, context=None, answer=[], refuse=[]))
     print(f"{plugin} · {task}: entered as having a bug: {reason[:300]}", flush=True)
 
 
@@ -441,7 +437,7 @@ def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
 def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str) -> dict[str, Any]:
     """Propose and check one task's case; write its cases file, with the case kept or the bug."""
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
-    path = cases_file(plugin)
+    path = plugins.cases_path(plugin)
     try:
         with plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
             manifest = plugins.load_manifest(folder)
@@ -522,7 +518,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     print(f"{plugin} · {task_id}: proposal {attempt} rejected: {error[:300]}", flush=True)
                     messages.append({"role": "user", "content": f"That proposal was rejected:\n{error[:4000]}\n\nPropose again, the same JSON object."})
                     continue
-                write_output(str(path), Cases(plugin=plugin, task=task.id, version=version, bug=None, context=context, answer=[arguments], refuse=[]))
+                plugins.write_cases(plugin, Cases(plugin=plugin, task=task.id, version=version, bug=None, context=context, answer=[arguments], refuse=[]))
                 record["file"] = str(path)
                 print(f"{plugin} · {task_id}: made {path} on proposal {attempt}", flush=True)
                 return record
@@ -538,7 +534,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
 
 def plugin_row(folder: Path) -> tuple[str, str, str]:
     """One plugin of tasks/: its name, its version, and the task it is benchmarked by (empty when it has none)."""
-    manifest = yaml.safe_load((folder / plugins.MANIFEST).read_text(encoding="utf-8"))
+    manifest = yaml.safe_load((plugins.plugin_root(folder.name) / plugins.MANIFEST).read_text(encoding="utf-8"))
     keys = [key for key in manifest if key.split(" ")[0] == "tasks"]
     tasks = list(((manifest[keys[0]] if keys else None) or {}).items())
 
@@ -554,15 +550,15 @@ def main(config: MakeCasesConfig) -> int:
     rows = [plugin_row(folder) for folder in sorted(plugins.TASKS.iterdir()) if folder.is_dir()]
     benchmarked = {plugin: task for plugin, _, task in rows if task}
     versions = {plugin: version for plugin, version, _ in rows}
-    files = {plugin: load_output(str(cases_file(plugin)), Cases) for plugin in versions if cases_file(plugin).is_file()}
+    files = {plugin: cases for plugin in versions if (cases := plugins.load_cases(plugin)) is not None}
     buggy = {plugin for plugin, cases in files.items() if cases.bug is not None}
     existing = {plugin: cases for plugin, cases in files.items() if cases.bug is None}
     for plugin, cases in files.items():
         if cases.plugin != plugin:
-            raise RuntimeError(f"{cases_file(plugin)} holds {cases.plugin}'s cases")
+            raise RuntimeError(f"{plugins.cases_path(plugin)} holds {cases.plugin}'s cases")
     for plugin, cases in existing.items():
         if cases.task != benchmarked.get(plugin):
-            raise RuntimeError(f"{cases_file(plugin)} holds {cases.task}, not {plugin}'s benchmarked task {benchmarked.get(plugin)}")
+            raise RuntimeError(f"{plugins.cases_path(plugin)} holds {cases.task}, not {plugin}'s benchmarked task {benchmarked.get(plugin)}")
     unchecked = sorted(plugin for plugin, cases in existing.items() if config.recheck or cases.version != versions[plugin])
     print(f"{len(existing)} cases files; {len(unchecked)} to check for needing the plugin's tools", flush=True)
     if unchecked:
@@ -572,7 +568,7 @@ def main(config: MakeCasesConfig) -> int:
         needs = check_existing(config, existing[plugin])
         if needs is None or needs == UNCHECKABLE:
             existing[plugin].version = versions[plugin]
-            write_output(str(cases_file(plugin)), existing[plugin])
+            plugins.write_cases(plugin, existing[plugin])
             print(f"{plugin}: {needs or 'checked'}", flush=True)
         else:
             enter_bug(plugin, benchmarked[plugin], versions[plugin], needs)
@@ -584,6 +580,10 @@ def main(config: MakeCasesConfig) -> int:
         if needs not in (None, UNCHECKABLE):
             del existing[plugin]
             buggy.add(plugin)
+    # A task in the skill layout gets its skill rendered again from its use cases, by plugins.write_cases.
+    for plugin in sorted(plugin for plugin in existing if plugins.moved(plugin)):
+        plugins.write_cases(plugin, existing[plugin])
+        print(f"{plugin}: wrote its use cases and its skill", flush=True)
     todo = [(p, t) for p, t in benchmarked.items() if p not in files and (config.only is None or p in config.only)]
     print(
         f"{len(rows)} plugins; {len(benchmarked)} with a task to benchmark, {len(rows) - len(benchmarked)} without;"
