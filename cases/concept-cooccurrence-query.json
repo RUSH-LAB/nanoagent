@@ -3,7 +3,7 @@
   "plugin": "concept-cooccurrence-query",
   "task": "find-frequent-pairs",
   "version": "0.1.4",
-  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 4 things the reference uses that the case's data does not give: file src/plugin/data/edge-cases.json; the answer's \"alpha\", which a plugin data file holds; the answer's \"beta\", which a plugin data file holds; the answer's \"gamma\", which a plugin data file holds. Add the data calls that give these",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: find-frequent-pairs: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []

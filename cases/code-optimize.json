@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "code-optimize",
   "task": "optimize-code",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: evaluation artifacts or evidence are invalid",
+  "version": "0.4.3",
+  "bug": "no proposal of 5 was kept; their failures: JSONDecodeError: Unterminated string starting at: line 2 column 14 (char 15) | ValueError: the reply was empty (finish reason length): think less, then reply | ValueError: the context does not name the file assessments/1234567890abcdef1234567890abcdef/report.json the agent must write | ValueError: the context does not describe what goes in assessments/1234567890abcdef1234567890abcdef/report.json: it never names ['architecture', 'assessment_id', 'baseline_relative_mad', 'candidate_relative_mad', 'case_id', 'cases', 'cleanup_confirmed', 'clock', 'configuration', 'directory'] | ValueError: the context does not describe what goes in assessments/1234567890abcdef1234567890abcdef/report.json: it never names ['command', 'execution', 'input_dir', 'interface', 'max_log_bytes', 'max_output_bytes', 'max_source_bytes', 'maximum_case_slowdown', 'maximum_relative_mad', 'measured_pairs']",
   "context": null,
   "answer": [],
   "refuse": []

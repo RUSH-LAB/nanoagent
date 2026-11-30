@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "citibike-nearby",
   "task": "find-live-stations",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: missing or malformed saved live capture",
+  "version": "0.2.0",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: find-live-stations: no prompt of 5 gave the case's data and nothing else",
   "context": null,
   "answer": [],
   "refuse": []

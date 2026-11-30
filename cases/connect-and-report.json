@@ -3,7 +3,7 @@
   "plugin": "connect-and-report",
   "task": "connect-and-report",
   "version": "0.1.2",
-  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 23 things the reference uses that the case's data does not give: file src/plugin/fixtures/sources.json; file src/plugin/fixtures/credentials.json; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_API_KEY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_API_KEY\"}. Add the data calls that give these",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the call list_credential_refs {} failed: ValueError: list_credential_refs left files in its workspace (.ledger, .ledger/calls.jsonl), so it is no pure read | ValueError: case data does not cover what the reference uses: 18 things the reference uses that the case's data does not give: src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_API_KEY\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_INIT | ValueError: the reference reads ['src/plugin/fixtures/credentials.json', 'src/plugin/fixtures/sources.json'], 45476 characters of data no data call gives, over the 30000 a skill may carry",
   "context": null,
   "answer": [],
   "refuse": []
