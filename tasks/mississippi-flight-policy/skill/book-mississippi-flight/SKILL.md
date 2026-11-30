@@ -1,6 +1,6 @@
 ---
 name: book-mississippi-flight
-description: Resolves a state-agency flight booking request: buy the cheapest compliant fare, refuse, or hold for approval. Use when asked what to do for a traveller's trip.
+description: 'Resolves a state-agency flight booking request: buy the cheapest compliant fare, refuse, or hold for approval. Use when asked what to do for a traveller''s trip.'
 ---
 
 # Book mississippi flight

@@ -1,6 +1,6 @@
 ---
 name: book-goodman-flight
-description: Decides one corporate flight booking under a travel policy: book, refuse or hold for approval, with the offer, cabin, reason code, approver and policy section.
+description: 'Decides one corporate flight booking under a travel policy: book, refuse or hold for approval, with the offer, cabin, reason code, approver and policy section.'
 ---
 
 # Book goodman flight
