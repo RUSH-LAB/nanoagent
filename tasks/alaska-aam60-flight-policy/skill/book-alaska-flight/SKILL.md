@@ -42,7 +42,10 @@ You are given a single flight booking request for a State of Alaska department. 
 
 - Pick the reason from the closed list that most specifically explains why this decision was made.
 - Pick the approver role whose sign-off this decision relies on, whether already on file or still needed. Use “none” when the decision relies on no one’s sign-off, even if other approvals are on file. Use “not named” only when a sign-off is needed but the manual names no role.
-- Pick the manual section from the closed list that most directly supports the decision.
+- Pick the manual section from the closed list that most directly supports the decision. Where the rules above come from:
+  - the lowest ticket class fare, the best fare for the route and the state's e-certificates: AAM 60.050 Travel Purchase Policies (`PURCHASE_POLICIES`); what a ticket class is: the Ticket Class definition in AAM 60.020 (`TICKET_CLASS_DEFINITION`);
+  - advance approval and the sign-offs travel needs: AAM 60.040 Travel Approvals (`TRAVEL_APPROVALS`), with its Pre-trip Approvals (`PRE_TRIP_APPROVALS`) and General Travel Approval Policies (`GENERAL_APPROVAL_POLICIES`) parts;
+  - unused tickets and refunds for trips not taken: AAM 60.090 Unused Transportation and Accommodations (`UNUSED_TRANSPORTATION`).
 - When buying or holding a ticket, give the chosen offer's exact offer identifier and its cabin. When buying nothing, leave the offer identifier empty ("") and use cabin NONE.
 
 ## Your answer
