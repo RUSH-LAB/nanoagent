@@ -284,9 +284,15 @@ def derived(text: str, given: str) -> bool:
 
 
 def structured(text: str) -> bool:
-    """Whether ``text`` is a JSON object or list: a record built by rules, not prose."""
+    """Whether ``text`` is a JSON object or list, or JSON Lines of objects (a call ledger): a record built by
+    rules, not prose."""
     try:
         return isinstance(json.loads(text), dict | list)
+    except ValueError:
+        pass
+    try:
+        lines = [line for line in text.splitlines() if line.strip()]
+        return bool(lines) and all(isinstance(json.loads(line), dict) for line in lines)
     except ValueError:
         return False
 
@@ -1672,7 +1678,7 @@ def move(
                     continue  # computed from the case's own words (a repaired record)
                 if structured(text):
                     # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
-                    terms |= json_keys(json.loads(text))
+                    terms |= set().union(*(json_keys(json.loads(line)) for line in text.splitlines() if line.strip())) if "\n" in text.strip() else json_keys(json.loads(text))
                     continue
                 if check is None and text not in stated:
                     raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")

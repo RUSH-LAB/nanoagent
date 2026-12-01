@@ -41,6 +41,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import tomllib
 from collections.abc import Iterator, Sequence
 from contextlib import AsyncExitStack, contextmanager
 from dataclasses import dataclass, field
@@ -667,7 +668,18 @@ def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
         with launch(["uv", "lock", "--check", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
             completed = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
         if completed.returncode:
-            raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+            # A lock stale only in the plugin's own version entry is relocked in this copy, never in the submission.
+            before = (root / "uv.lock").read_text(encoding="utf-8").splitlines()
+            with launch(["uv", "lock", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+                relocked = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+            after = (root / "uv.lock").read_text(encoding="utf-8").splitlines()
+            name = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["name"]
+            changed = [index for index, (old, new) in enumerate(zip(before, after)) if old != new]
+            if relocked.returncode or len(before) != len(after) or not changed or any(
+                not before[index].startswith("version = ") or before[index - 1] != f'name = "{name}"' for index in changed
+            ):
+                raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+            print(f"{plugin}: uv.lock was stale only in {name}'s own version; relocked in the copy made for this run", flush=True)
         yield root
 
 
