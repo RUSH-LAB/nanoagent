@@ -89,11 +89,11 @@ class HarnessOptions(Config):
     sandbox: str | None = None
     tools: str | None = None
     # The model's context window, for a harness that cannot look it up itself (codex).
-    context_window: int | None = None
+    context_window: str | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING
 
-    def given(self) -> dict[str, Any]:
+    def given(self) -> dict[str, str]:
         return {name: value for name, value in vars(self).items() if value is not None}
 
 

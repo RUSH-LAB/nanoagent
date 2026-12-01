@@ -54,7 +54,7 @@ system_prompt: You are a helpful assistant.
 harness_options > dict[run.Harness, run.HarnessOptions]:
   claude: {package: "@anthropic-ai/claude-code@2.1.332", skills: .claude/skills}
   # context_window: the model's, from OpenRouter's model list (codex's own table lacks the model).
-  codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access, skills: .agents/skills, context_window: 1048576}
+  codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access, skills: .agents/skills, context_window: "1048576"}
   hermes: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
