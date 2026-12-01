@@ -58,7 +58,13 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .ev-head, .group-head { font-size: var(--font-size-sm); line-height: 1.5; }
 .ev-head > span, .group-head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-t { text-align: right; padding-right: 16px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-.group-label { grid-column: 2; font-weight: var(--font-weight-semibold); }
+.group-label { grid-column: 2; }
+.group-badge { display: inline-block; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); padding: 2px 10px; border-radius: var(--radius-element); }
+.group-badge.model { background: var(--color-accent); color: var(--color-on-accent, #fff); }
+.group-badge.tool { background: var(--color-success); color: var(--color-on-success, #fff); }
+.group-badge.error { background: var(--color-error); color: var(--color-on-error, #fff); }
+.group.tool { border-color: color-mix(in srgb, var(--color-success) 55%, transparent); }
+.group-head .field-value { font-weight: var(--font-weight-semibold); }
 .ev-details { display: flex; gap: 16px; }
 .ev.error .ev-type { color: var(--color-error); }
 .field { display: inline-flex; align-items: baseline; gap: 6px; }

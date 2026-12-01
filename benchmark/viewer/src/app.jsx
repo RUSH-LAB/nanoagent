@@ -319,7 +319,7 @@ function Trace({entries, modelCalls}) {
         if (item.kind === 'call') {
           return (
             <div key={`call-${item.call.model_call}`} className="group assistant">
-              <GroupHead label={`model call ${item.call.model_call}`} fields={[['sent', seconds(item.call.sent)], ['ended', seconds(item.call.ended)]]} />
+              <GroupHead label={`model call ${item.call.model_call}`} family="model" fields={[['sent', seconds(item.call.sent)], ['ended', seconds(item.call.ended)]]} />
               {item.entries.map((e) => <Entry key={e.i} e={e} />)}
             </div>
           );
@@ -328,7 +328,7 @@ function Trace({entries, modelCalls}) {
           const e = item.entry;
           return (
             <div key={e.i} className={`group ${e.is_error || item.why ? 'error' : 'tool'}`}>
-              <GroupHead label="tool execution" fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['t', seconds(e.t)]]} />
+              <GroupHead label="tool execution" family={e.is_error || item.why ? 'error' : 'tool'} fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['t', seconds(e.t)]]} />
               <Entry e={e} why={item.why} />
             </div>
           );
@@ -339,10 +339,12 @@ function Trace({entries, modelCalls}) {
   );
 }
 
-function GroupHead({label, fields}) {
+// A group's heading: its label as a badge colored like its entries (a model call blue, a tool execution
+// green), then its fields, read as every entry's are.
+function GroupHead({label, family, fields}) {
   return (
     <div className="group-head">
-      <span className="group-label">{label}</span>
+      <span className="group-label"><span className={`group-badge ${family}`}>{label}</span></span>
       <span className="ev-details">{fields.map(([name, v]) => <Field key={name} name={name} value={v} />)}</span>
     </div>
   );
