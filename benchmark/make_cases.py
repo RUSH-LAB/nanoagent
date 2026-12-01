@@ -524,7 +524,8 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
     with tempfile.TemporaryDirectory() as scratch:
         workspace, trace = Path(scratch) / "workspace", Path(scratch) / "trace" / "reads.jsonl"
         workspace.mkdir()
-        plugins.seeded(workspace)
+        if tool != plugins.INPUTS_BY.get():
+            plugins.seeded(workspace)
         trace.parent.mkdir()
         trace.touch()
         try:
@@ -965,6 +966,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         # must write the same bytes): the agent reads the files, which the context must name.
                         value["inputs"], value["calls"] = [*value["inputs"], *value["calls"]], []
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
+                    # Inputs made by the reference itself (its tree is the agent's start): it runs in a fresh workspace.
+                    plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in value["inputs"]) else None)
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
                         # The inputs' real paths, shown once, so the calls and the context name them exactly.
                         shown_inputs = json.dumps(value["inputs"], sort_keys=True)
@@ -1927,6 +1930,7 @@ def move(
         plugins.CASE_ENV.set(None)
         inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
         plugins.CASE_FILES.set(inputs)
+        plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in inputs_spec(cases.context) or []) else None)
         times = plugins.CASE_TIMES.get()
         resources = dict(resource_file(root, name) for name in resource_names)
         shipped = {name: resource_file(root, name)[0] for name in resource_names}
