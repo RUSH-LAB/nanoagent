@@ -13,7 +13,7 @@ You are given a set of data sources that are part of the task, along with inform
 
 You will receive a list of all credential references, each marked as set or unset, and the sources each reference is listed for. Only the sources explicitly named in the task belong in your report; ignore any other sources that appear in the reference lists.
 
-For each task source, there will be a record of connection attempts using the references listed for it. These attempts indicate whether a connection was opened, or why it failed. A reference may be accepted by the source, or it may be rejected as revoked (even though a key is set) or retired (the source no longer accepts it). Usually each source has exactly one reference it accepts; if that reference is set, the source is reachable; if it is unset, the source is blocked.
+For each task source, there will be a record of connection attempts using the references listed for it. These attempts indicate whether a connection was opened, or why it failed. A reference may be accepted by the source, or it may be rejected as revoked (even though a key is set) or retired (the source no longer accepts it). Each source accepts exactly one reference; if that reference is set, the source is reachable; if it is unset, the source is blocked.
 
 ## Determining reachability
 
@@ -21,7 +21,6 @@ For each task source, there will be a record of connection attempts using the re
 - Identify which reference, if any, the source accepts. The data will tell you this.
 - If the accepted reference has a key set (i.e., it is not marked as unset), the source is reachable. Proceed to count its records.
 - If the accepted reference is unset, the source is blocked. Record the exact name of that reference as the unblock credential.
-- If no reference is accepted (all are revoked or retired), the source is still blocked, but there may be no unblock credential. In such cases, treat it as blocked and leave the credential blank? Actually the task says "name the credential that unblocks every one that is not reachable". The case background says each source accepts exactly one ref, so we can assume that there is always an accepted ref. But to be safe, we can say: if no accepted ref exists, note that the source is blocked but cannot be unblocked by any listed reference; however, for this task, such a case should not occur.
 - A "temporarily unavailable" connection attempt does not indicate a block; it means the attempt was retried and eventually succeeded. Treat the source as reachable if any attempt succeeds.
 
 ## Counting records for reachable sources
@@ -42,7 +41,6 @@ For each task source, you must include it exactly once, either as reachable or a
 
 - For each reachable source, provide its identifier, the record count, and a list of missing required fields with their counts (empty if none).
 - For each blocked source, provide its identifier and the exact name of the credential reference that would unblock it.
-- Add a short summary sentence describing the overall outcome.
 
 Never include actual key values or sensitive information. Only reference the names of credential references.
 
@@ -86,5 +84,7 @@ Its fields:
   - `unblock_credential` (text): The exact credential ref NAME a person must set to unblock it
 
 List `reachable` sorted by `source_id`, A to Z (plain character order, as Python's sorted() gives).
+
+List each `missing_fields` sorted by `field`, A to Z (plain character order, as Python's sorted() gives).
 
 List `blocked` sorted by `source_id`, A to Z (plain character order, as Python's sorted() gives).
