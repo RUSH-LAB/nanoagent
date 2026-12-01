@@ -35,7 +35,7 @@ The handbook requires prior approval for university travel. Determine which role
 ## Reason, approver and section
 - Choose the reason code from the supplied closed list that exactly explains the outcome. If the ticket you chose differs from what the traveller asked for, the reason code must explain why the requested option was declined.
 - Choose the approver role from the supplied closed list. Use none when this decision does not depend on anyone's sign-off, even if a sign-off for something else is on file. Use a named role when the decision depends on that role's recorded or awaited sign-off. Use the unnamed-role option when a sign-off is needed but the handbook names no role.
-- Choose the handbook section from the supplied closed list that the decision rests on. Use none when no section applies.
+- Choose the handbook section from the supplied closed list that the decision rests on. The airfare rules (the lowest logical fare, the $200 margin, and the business reason a premium-economy, first or business ticket needs) are in the handbook's AIR TRAVEL part of its PROCEDURE section (`AIR_TRAVEL`); the prior-approval rule is in its `POLICY` section.
 
 ## Your answer
 
