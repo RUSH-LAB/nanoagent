@@ -67,7 +67,7 @@ The file has this exact structure, with sections separated by a single blank lin
 
 ## JSON result
 
-Write `answer.json` in the current directory. It is a flat JSON object with exactly six members:
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder. It is a flat JSON object with exactly six members:
 
 - the query identifier, as text;
 - the student's level, as text;
@@ -80,7 +80,7 @@ Do not write the answer as a chat message. Finish by writing this JSON file; a r
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
