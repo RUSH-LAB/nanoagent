@@ -2041,7 +2041,8 @@ def move(
         hidden = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if len(str(value)) > 1} - {str(value) for value in general}
         source = rule_source(root, manifest, task, tool, [arguments for arguments, _, _, full, *_ in found if full is not None], config.timeout) if pinned else ""
         # A negative constant of the task's code an answer uses (-1 for "none") is a sentinel the skill states exactly.
-        terms |= {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, int) and not isinstance(value, bool) and value < 0 and re.search(rf"(?<![\w.]){value}(?![\w.])", source)}
+        code = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in sorted((root / "src").rglob("*.py")))
+        terms |= {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if isinstance(value, int) and not isinstance(value, bool) and value < 0 and re.search(rf"(?<![\w.]){value}(?![\w.])", code)}
         description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as, source)
         if resources:
             body += "\n\n## Resource files\n\nThis skill's folder holds these files beside this SKILL.md, the task's own data, the same for every case; read them from there:\n\n" + "\n".join(
