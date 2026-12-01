@@ -53,7 +53,7 @@ On flights longer than 4 hours, airport lounge access and Economy seats with ext
 
 1. Determine the cabin to book using the cabin rules.
 2. Exclude offers that are sold out or that do not arrive by the time the traveller must be at the destination.
-3. Exclude offers above the permitted class.
+3. Keep only the offers in the cabin determined in step 1.
 4. Exclude any offer that would put more than three Executive Committee or Board members on the same flight, unless another reasonable flight is not possible. Add the traveller to the colleagues already booked on the same carrier and local departure time if the traveller is such a member.
 5. If any remaining nonstop offer has seats and arrives by the required destination time, choose the cheapest such nonstop.
 6. Otherwise choose the cheapest remaining connecting itinerary that arrives by the required destination time.
@@ -62,7 +62,7 @@ On flights longer than 4 hours, airport lounge access and Economy seats with ext
 ## Approvals and flags
 
 - A fully flexible fare is permitted only in exceptional circumstances and only with advance approval from both the Director of Corporate Services and the Chief Financial Officer. If the traveller asked for such a fare and those approvals are not on file, hold the selected offer for approval.
-- Travel from pillar budgets needs the pillar head’s approval. Staff and consultant trips routinely carry that approval on file; Board-director trips do not. If the decision needs an approval and it is not on file, hold the selected offer for approval.
+- Travel from pillar budgets is approved by the pillar head as a routine trip approval. It never needs to be on file and never holds a booking.
 - If the policy leaves doubt about the class, or an exception to the class limits would be needed, hold for approval rather than book.
 - If no approval is needed and the selected offer is compliant, book it now.
 
