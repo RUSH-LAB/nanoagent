@@ -289,6 +289,13 @@ def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> P
     return workspace
 
 
+def stored_text(root: Path) -> str:
+    """The text of the plugin's data files (files under src/ that are not code): what a reference can read
+    that an agent cannot, unless the case gives it."""
+    files = [path for path in (root / "src").rglob("*") if path.is_file() and path.suffix not in {".py", ".pyc"}]
+    return "\n".join((gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()).decode("utf-8", "replace") for path in files)
+
+
 def derived(text: str, given: str) -> bool:
     """Whether every word of ``text`` is a word of ``given`` (the case's input and data): a transformation the
     agent computes from what it is given (a repaired JSON), not words it could not know."""
@@ -906,9 +913,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     else:
                         reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
                         shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())])
+                        # Only a text the plugin's data files hold can be missing data; any other is computed by rules.
+                        stored = stored_text(manifest.root)
                         absent = sorted(
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
-                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown)
+                            if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown) and text in stored
                         )
                         if absent:
                             raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
@@ -1037,7 +1046,7 @@ def check(workspace):
         except FileNotFoundError:
             return {{"correct": False, "reason": f"there is no {{name}}"}}
         want = EXPECTED[name]
-        if isinstance(want, dict) and not name.endswith((".json", ".jsonl")):
+        if isinstance(want, dict) and set(want) == {{"sha256"}} and not name.endswith((".json", ".jsonl")):
             digest = hashlib.sha256(data).hexdigest()
             if digest != want["sha256"]:
                 return {{"correct": False, "reason": f"{{name}} has sha256 {{digest}}, not {{want['sha256']}}"}}
@@ -1047,7 +1056,7 @@ def check(workspace):
         except UnicodeDecodeError:
             return {{"correct": False, "reason": f"{{name}} is not UTF-8 text"}}
         try:
-            parsed = json.loads(text) if name.endswith(".json") else [json.loads(line) for line in text.splitlines() if line.strip()] if name.endswith(".jsonl") else text
+            parsed = text if isinstance(want, str) else json.loads(text) if name.endswith(".json") else [json.loads(line) for line in text.splitlines() if line.strip()] if name.endswith(".jsonl") else text
             pending.append((name, parsed, EXPECTED[name]))
         except json.JSONDecodeError as error:
             return {{"correct": False, "reason": f"{{name}} is not JSON: {{error}}"}}
@@ -1210,7 +1219,13 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     fragment (a word with _, +, *, = or ^, such as rsi_period+1) and an answer's value (``computed``) are not data."""
     given = f"{prompt}\n{skill}"
     numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e-?\d+)?", given)}
-    words = {word.rstrip(".,:;") for word in re.findall(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules)}
+    words = set()
+    for found in re.finditer(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules):
+        # A number after an identifier or an operator (page_count - 1, * 2, = 0) is part of a formula: a rule for the skill.
+        before = rules[: found.start()].rstrip()
+        if re.fullmatch(r"[+-]?\d+(\.\d+)?", found.group().rstrip(".,:;")) and re.search(r"([A-Za-z_)\]]\s*[-+*/%]?|[-+*/%=<>])$", before) and re.search(r"[-+*/%=<>]\s*$|[A-Za-z_)\]]$", rules[: found.start()]):
+            continue
+        words.add(found.group().rstrip(".,:;"))
     for found in re.finditer(r"(?<![\w'-])[A-Z][\w'-]*", rules):
         before = rules[: found.start()].rstrip()
         if before and before[-1] not in ".!?:-*\n" and not before.endswith("\n"):
@@ -1335,7 +1350,7 @@ def skill_body(
     if terms:
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
     if files:
-        keys = sorted(set().union(*(json_keys(json.loads(content)) for name, content in files.items() if name.endswith(".json"))))
+        keys = sorted(set().union(*(json_keys(value) for name, value in file_contents(files).items() if name.endswith(".json") and not isinstance(value, str))))
         wanted += keys
         described += (
             "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: how each one's path is formed, and for a JSON file"
@@ -1357,11 +1372,13 @@ def skill_body(
         except ValueError as error:
             problems.append(str(error))
             skill = body
-        problems += [f"it gives the case's value {value!r}" for value in leaks(f"{description}\n{body}", forbidden)]
-        problems += [f"it names {found}, which only the plugin knows (the agent has none of its files or tools)" for found in [named(skill, banned)] if found]
+        # What the skill must name (answer fields, required terms, file keys, resources) is never forbidden.
+        required = set(wanted)
+        problems += [f"it gives the case's value {value!r}" for value in leaks(f"{description}\n{body}", {value for value in forbidden if str(value) not in required})]
+        problems += [f"it names {found}, which only the plugin knows (the agent has none of its files or tools)" for found in [named(skill, banned - required)] if found]
         problems += [f"it never names {name}" for name in wanted if name not in skill]
         problems += ["it has a top-level heading (# ...): use ## and below, under the skill's own title"] if re.search(r"^# ", body, re.MULTILINE) else []
-        problems += [f"it names the data fields {found}: the agent gets the case in plain words, never these names" for found in [named(body, data_fields)] if found]
+        problems += [f"it names the data fields {found}: the agent gets the case in plain words, never these names" for found in [named(body, data_fields - required)] if found]
         problems += ["its body is empty"] if not body else []
         if not problems:
             return description, body
@@ -1599,12 +1616,21 @@ def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str
 
 def file_contents(files: dict[str, str]) -> dict[str, Any]:
     """The files as a files verifier's EXPECTED holds them: a .json file parsed, a .jsonl file's lines each
-    parsed, a binary file as {"sha256": <its hex digest>}, any other as its text."""
-    return {
-        name: {"sha256": hashlib.sha256(file_bytes(content)).hexdigest()} if content.startswith(BINARY)
-        else json.loads(content) if name.endswith(".json") else [json.loads(line) for line in content.splitlines() if line.strip()] if name.endswith(".jsonl") else content
-        for name, content in files.items()
-    }
+    parsed, a binary file as {"sha256": <its hex digest>}, any other (a .json file that is no one JSON document
+    among them) as its text."""
+    def held(name: str, content: str) -> Any:
+        if content.startswith(BINARY):
+            return {"sha256": hashlib.sha256(file_bytes(content)).hexdigest()}
+        try:
+            if name.endswith(".json"):
+                return json.loads(content)
+            if name.endswith(".jsonl"):
+                return [json.loads(line) for line in content.splitlines() if line.strip()]
+        except ValueError:
+            pass  # a file whose name says JSON but which is not one document is held as its exact text
+        return content
+
+    return {name: held(name, content) for name, content in files.items()}
 
 
 # The bytes of every binary file of a task being made, by sha256, to write EXPECTED's binary files back.
@@ -1617,11 +1643,11 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        if isinstance(content, dict) and not name.endswith((".json", ".jsonl")):
+        if isinstance(content, dict) and set(content) == {"sha256"} and not name.endswith((".json", ".jsonl")):
             # A binary file held by its sha256: its bytes, or other bytes when the digest is a wrong copy's.
             (workspace / name).write_bytes(BLOBS.get().get(content.get("sha256"), b"(wrong)"))
             continue
-        text = json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content) if name.endswith(".jsonl") else str(content)
+        text = content if isinstance(content, str) else json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content)
         (workspace / name).write_text(text, encoding="utf-8")
 
 
@@ -1794,7 +1820,7 @@ def move(
             data_fields |= field_names(data)
             made.append((f"{number:03d}", expected, data, check))
         fields = fields or list(properties)
-        file_keys = set().union(*(json_keys(json.loads(content)) for name, content in example.items() if name.endswith(".json")))
+        file_keys = set().union(*(json_keys(value) for name, value in file_contents(example).items() if name.endswith(".json") and not isinstance(value, str)))
         # Required terms come from the task's instructions only: a case's rules may name its own facts.
         # Constants of the task's rules an answer uses (a status code, a fixed label, a threshold) are stated by the
         # skill, never scrubbed: any word or number of the task's instructions, and a lowercase word or a small whole
@@ -1807,6 +1833,7 @@ def move(
         # A text of four words or more that EXPECTED holds is written verbatim by the agent: unless the case's data
         # holds it, the task's instructions or rules must state it, and then the skill must give it.
         stated = f"{task.instructions}\n{rules}"
+        stored = stored_text(root)
         for number, expected, data, check in made:
             given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
@@ -1818,8 +1845,8 @@ def move(
                     # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
                     terms |= set().union(*(json_keys(json.loads(line)) for line in text.splitlines() if line.strip())) if "\n" in text.strip() else json_keys(json.loads(text))
                     continue
-                if check is None and text not in stated:
-                    raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
+                if check is None and text not in stated and text in stored:
+                    raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which the plugin's data files hold and neither the case's data nor the task's rules give, so no agent can be expected to write it")
                 if text in stated and not CODE.match(text):
                     terms.add(text)
                     forbidden.discard(text)
