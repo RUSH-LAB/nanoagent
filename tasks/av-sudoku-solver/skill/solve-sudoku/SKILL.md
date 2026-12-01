@@ -43,15 +43,15 @@ Take the 9x9 Sudoku grid from the message and fill every empty cell so that the 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "solvable": <true or false: whether the puzzle has any solution at all>,
+  "solvable": "<true or false, not text: whether the puzzle has any solution at all>",
   "solution": [
     "<string>"
   ],
-  "gave_up": <true or false: true only if you could not solve it>
+  "gave_up": "<true or false, not text: true only if you could not solve it>"
 }
 ```
 

@@ -51,13 +51,13 @@ Give the case exactly as provided, the chosen summary using one of the eight nam
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "case": "<the case name, exactly as given>",
   "statistic": "<one of mean, median, mode, range, spread, smallest, largest, total>",
-  "value": <a number: what that summary comes to, rounded to 6 decimal places>
+  "value": "<a number, not text: what that summary comes to, rounded to 6 decimal places>"
 }
 ```
 

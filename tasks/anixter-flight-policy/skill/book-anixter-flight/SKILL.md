@@ -42,7 +42,7 @@ The company buys one ticket. If the trip record gives a return date for a round-
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {

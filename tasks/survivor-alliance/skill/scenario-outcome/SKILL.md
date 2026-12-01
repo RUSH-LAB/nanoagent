@@ -1,6 +1,6 @@
 ---
 name: scenario-outcome
-description: Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.
+description: 'Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.'
 ---
 
 # Scenario outcome
@@ -70,7 +70,7 @@ Count valid initial ballots after challenge immunity, idol nullification, blocks
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -107,34 +107,34 @@ Write `answer.json` in your working directory (the folder you were started in): 
         "target": "<the contestant the item is used on>"
       }
     ],
-    "perspective": <text or null: user's named alliance member, or null when unidentified>,
+    "perspective": "<user's named alliance member, or null when unidentified, or null>",
     "resolution_facts": {
-      "consensus_eliminated": <text or null: if specified, unanimous decision after a deadlocked revote>,
-      "rock_draw_loser": <text or null: only a stated actual/assumed rock result; never inferred from name order>,
+      "consensus_eliminated": "<if specified, unanimous decision after a deadlocked revote, or null>",
+      "rock_draw_loser": "<only a stated actual/assumed rock result; never inferred from name order, or null>",
       "fire_participants": [
         "<string>"
       ],
-      "fire_winner": <text or null: stated actual/assumed fire winner; null means do not predict the challenge>
+      "fire_winner": "<stated actual/assumed fire winner; null means do not predict the challenge, or null>"
     }
   },
   "outcome": {
     "stage": "<one of complete, revote_required, deadlock, fire_required>",
-    "eliminated": <text or null: null until the supplied facts determine exactly who leaves>,
-    "alliance_survives": <true or false or null: null while unresolved; false is a valid calculated losing result>,
+    "eliminated": "<null until the supplied facts determine exactly who leaves, or null>",
+    "alliance_survives": "<true or false, not text: null while unresolved; false is a valid calculated losing result, or null>",
     "alliance_remaining": [
       "<string>"
     ],
     "initial_tally": [
       {
         "contestant": "<string>",
-        "votes": <a whole number: integer>
+        "votes": "<a whole number, not text: integer>"
       }
     ],
-    "nullified_votes": <a whole number: integer>,
+    "nullified_votes": "<a whole number, not text: integer>",
     "revote_tally": [
       {
         "contestant": "<string>",
-        "votes": <a whole number: integer>
+        "votes": "<a whole number, not text: integer>"
       }
     ],
     "resolution": "<one of initial_vote, revote, rocks, consensus, fire, or null>",

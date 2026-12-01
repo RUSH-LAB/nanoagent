@@ -63,7 +63,7 @@ Do not add, omit, reorder, or change any key or value.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -72,7 +72,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
     {
       "claim": "<a claim's id as the game lists it, e.g. c04>",
       "label": "<one of supported, contradicted, not_found>",
-      "observed": <a whole number or null: the number the box score gives for the claim's subject and stat, or null when the claim is not_found>
+      "observed": "<a whole number, not text: the number the box score gives for the claim's subject and stat, or null when the claim is not_found>"
     }
   ]
 }

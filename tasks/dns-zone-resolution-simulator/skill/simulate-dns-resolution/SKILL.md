@@ -41,7 +41,7 @@ While following CNAMEs, track every owner name visited in this query's chain. If
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -56,7 +56,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
           "name": "<lowercase absolute owner name ending in a dot>",
           "record_type": "<one of A, AAAA, CNAME>",
           "value": "<iP address or lowercase absolute CNAME target>",
-          "ttl": <a whole number: non-negative time-to-live in seconds>
+          "ttl": "<a whole number, not text: non-negative time-to-live in seconds>"
         }
       ],
       "steps": [
@@ -66,7 +66,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
           "values": [
             "<string>"
           ],
-          "ttl": <a whole number: shared TTL for the selected RRset>
+          "ttl": "<a whole number, not text: shared TTL for the selected RRset>"
         }
       ]
     }

@@ -43,19 +43,19 @@ If two cities have the same measure value, order them alphabetically by city nam
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "date": "<the day, as given>",
   "measure": "<one of temperature_max_c, temperature_min_c, precipitation_mm>",
   "comparison": "<one of at_least, at_most>",
-  "threshold": <a number: the threshold, as given>,
+  "threshold": "<a number, not text: the threshold, as given>",
   "cities": [
     {
       "city": "<the city's name>",
       "country": "<the city's country>",
-      "value": <a number: number>
+      "value": "<a number, not text: number>"
     }
   ]
 }

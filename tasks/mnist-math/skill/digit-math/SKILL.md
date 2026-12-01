@@ -37,16 +37,16 @@ description: Recognizes digits from 28x28 pixel grids and applies a given arithm
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "first": <a whole number: the first image's number, as given>,
-  "second": <a whole number: the second image's number, as given>,
+  "first": "<a whole number, not text: the first image's number, as given>",
+  "second": "<a whole number, not text: the second image's number, as given>",
   "operator": "<one of add, subtract, multiply>",
-  "first_digit": <a whole number: the digit, 0 to 9, that the first image shows, as read from its rows>,
-  "second_digit": <a whole number: the digit, 0 to 9, that the second image shows, as read from its rows>,
-  "result": <a whole number: the operator applied to first_digit and second_digit, e.g. 7 * 3 = 21; may be negative>
+  "first_digit": "<a whole number, not text: the digit, 0 to 9, that the first image shows, as read from its rows>",
+  "second_digit": "<a whole number, not text: the digit, 0 to 9, that the second image shows, as read from its rows>",
+  "result": "<a whole number, not text: the operator applied to first_digit and second_digit, e.g. 7 * 3 = 21; may be negative>"
 }
 ```
 

@@ -1,0 +1,7 @@
+{
+  "prompt": "Please use the find-spiking-error skill to find the ERROR template that spiked during the incident, and put the result in answer.json. The log is at logs/app-4-500.log: it was generated with seed 4 and has 500 lines, one per second starting 2026-10-31T12:00:00Z, each line being the timestamp, the level, the service and the message. Compare the first half of the log, lines 1..250, with the second half, lines 251..500.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "logs/app-4-500.log": "use-cases/files/001/logs/app-4-500.log"
+  }
+}

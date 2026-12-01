@@ -29,7 +29,7 @@ description: Computes earliest start and finish times for an acyclic job graph w
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -37,11 +37,11 @@ Write `answer.json` in your working directory (the folder you were started in): 
   "records": [
     {
       "job_id": "<job identifier>",
-      "start": <a whole number: earliest feasible start time>,
-      "finish": <a whole number: start plus duration>
+      "start": "<a whole number, not text: earliest feasible start time>",
+      "finish": "<a whole number, not text: start plus duration>"
     }
   ],
-  "total": <a whole number: earliest completion time of the whole dependency graph>
+  "total": "<a whole number, not text: earliest completion time of the whole dependency graph>"
 }
 ```
 

@@ -31,11 +31,11 @@ Think briefly, then report all three required pieces: the board's number exactly
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "board": <a whole number: the board's number, as given>,
+  "board": "<a whole number, not text: the board's number, as given>",
   "player": "<one of X, O>",
   "move": "<the cell to mark>"
 }

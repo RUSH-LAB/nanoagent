@@ -66,7 +66,7 @@ Ignore the return journey’s cabin, though the travel-status days may cover the
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -76,11 +76,11 @@ Write `answer.json` in your working directory (the folder you were started in): 
       "cabin": "<one of economy, premium_economy, business>"
     }
   ],
-  "longest_continuous_air_minutes": <a whole number: the longest continuous air travel block of the outbound journey, minutes>,
+  "longest_continuous_air_minutes": "<the longest continuous air travel block of the outbound journey, minutes>",
   "currency": "<one of CAD, USD, EUR, GBP, JPY, KES, AUD, MXN>",
-  "meal_allowance_minor": <a whole number: total meal allowance for the whole trip, hundredths of the currency>,
-  "incidental_allowance_minor": <a whole number: total incidental allowance for the whole trip, hundredths of the currency>,
-  "total_minor": <a whole number: meal_allowance_minor + incidental_allowance_minor, hundredths of the currency>
+  "meal_allowance_minor": "<total meal allowance for the whole trip, hundredths of the currency>",
+  "incidental_allowance_minor": "<total incidental allowance for the whole trip, hundredths of the currency>",
+  "total_minor": "<meal_allowance_minor + incidental_allowance_minor, hundredths of the currency>"
 }
 ```
 

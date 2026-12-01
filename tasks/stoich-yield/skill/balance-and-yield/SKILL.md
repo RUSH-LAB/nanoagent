@@ -599,7 +599,7 @@ The task's own data, the same for every case; use these values exactly:
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -610,15 +610,15 @@ Write `answer.json` in your working directory (the folder you were started in): 
     "<string>"
   ],
   "reactant_coefficients": [
-    <a whole number: integer>
+    "<a whole number, not text: integer>"
   ],
   "product_coefficients": [
-    <a whole number: integer>
+    "<a whole number, not text: integer>"
   ],
   "limiting": [
     "<string>"
   ],
-  "theoretical_yield_g": <a number: the target's theoretical yield in grams, at least 4 significant figures>,
+  "theoretical_yield_g": "<a number, not text: the target's theoretical yield in grams, at least 4 significant figures>",
   "path": "<the saved worksheet, worksheets/<slug>.json, relative to the plugin workspace>"
 }
 ```

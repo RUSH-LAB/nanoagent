@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you replay a dungeon run for me with the replay-grid skill? It's the boundary level, so the task's case is boundary, and the actions in order are R, R, D, L, D, R, D, W, U, L, D. The original grid is:\n\nS.K\n.D.\nC#E\n\nS is at (0,0); rows go top to bottom, x increases to the right and y increases downward. Use the run token 0123456789abcdef0123456789abcdef. First write replays/0123456789abcdef0123456789abcdef.read.json with the run token, the task and the original grid, then write replays/0123456789abcdef0123456789abcdef.json with the final state and final grid, and put the same result in answer.json, exactly as the skill describes.",
+  "verifier": "verifiers/verifier_001.py"
+}

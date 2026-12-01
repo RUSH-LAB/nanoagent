@@ -39,7 +39,7 @@ The file holds an object with exactly the keys `records` and `total`. `records` 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -47,10 +47,10 @@ Write `answer.json` in your working directory (the folder you were started in): 
   "records": [
     {
       "lot_id": "<allocated lot identifier>",
-      "units": <a whole number: positive quantity taken from the lot>
+      "units": "<a whole number, not text: positive quantity taken from the lot>"
     }
   ],
-  "total": <a whole number: unfilled units after consuming all eligible lots>
+  "total": "<a whole number, not text: unfilled units after consuming all eligible lots>"
 }
 ```
 

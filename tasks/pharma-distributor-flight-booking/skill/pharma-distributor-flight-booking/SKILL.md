@@ -38,15 +38,15 @@ When an offer is booked, `booked` is true, `refusal` is `NONE` and `offer_id` is
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "run_id": "<string>",
-  "booked": <true or false: whether a flight is booked>,
+  "booked": "<true or false, not text: whether a flight is booked>",
   "refusal": "<one of NONE, NO_SVP_APPROVAL, NO_FLIGHT_IN_WINDOW>",
   "offer_id": "<the booked offer's id; empty when nothing is booked>",
-  "svp_approval_required": <true or false: whether this ticket needs Senior Vice President approval>
+  "svp_approval_required": "<true or false, not text: whether this ticket needs Senior Vice President approval>"
 }
 ```
 

@@ -1799,8 +1799,10 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
 def reshaped(text: str, schema: dict[str, Any]) -> str:
     """A SKILL.md with its answer shape re-rendered from the output's JSON ``schema`` (each placeholder kept,
     a number's, a boolean's or a nullable value's written without quotes, with its type first) and every
-    "in the current directory" made "in your working directory (the folder you were started in)"."""
-    text = text.replace("in the current directory", "in your working directory (the folder you were started in)")
+    other file's "in the current directory" made "in your working directory (the folder you were started in)";
+    the answer.json clause is left to benchmark/answer_location.py."""
+    # The answer.json clause is benchmark/answer_location.py's (plugins.ANSWER_LOCATION); any other file's location is said plainly.
+    text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
     text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
     match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
     if match is None:

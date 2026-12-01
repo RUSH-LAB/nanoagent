@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "thrift-markdown",
   "task": "price-day",
-  "version": null,
-  "bug": "no proposal of 3 was answered; the last: RuntimeError: price_key could not answer {\"inventory\": \"tests/fixtures/inventory.json\"}, a case to answer: thrift-markdown price_key failed: no file at tests/fixtures/inventory.json",
+  "version": "0.1.0",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: price-day: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []

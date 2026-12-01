@@ -42,7 +42,7 @@ The user gives the menu's steps: each step's id, its length in minutes, whether 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -51,8 +51,8 @@ Write `answer.json` in your working directory (the folder you were started in): 
     "steps": [
       {
         "step_id": "<string>",
-        "start_minute": <a whole number: integer>,
-        "equipment_id": <text or null: assigned oven or burner ID, or null for a cook-only step>
+        "start_minute": "<a whole number, not text: integer>",
+        "equipment_id": "<assigned oven or burner ID, or null for a cook-only step, or null>"
       }
     ]
   }

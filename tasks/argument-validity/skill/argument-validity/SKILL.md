@@ -41,7 +41,7 @@ Only write 0 at a node where propagation conflicts, and never split where it alr
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -64,25 +64,21 @@ Write `answer.json` in your working directory (the folder you were started in): 
     }
   },
   "validity": "<one of valid, invalid>",
-  "premises_consistent": <true or false: true or false, not text>,
+  "premises_consistent": "<true or false, not text>",
   "counterexample": [
     {
       "proposition": "<a proposition's identifier>",
-      "value": <true or false: true or false, not text>
+      "value": "<true or false, not text>"
     }
   ],
   "consistency_witness": [
     {
       "proposition": "<a proposition's identifier>",
-      "value": <true or false: true or false, not text>
+      "value": "<true or false, not text>"
     }
   ],
-  "validity_certificate": [
-    <a whole number: a whole number, not text>
-  ],
-  "inconsistency_certificate": [
-    <a whole number: a whole number, not text>
-  ]
+  "validity_certificate": ["<a whole number, not text>"],
+  "inconsistency_certificate": ["<a whole number, not text>"]
 }
 ```
 

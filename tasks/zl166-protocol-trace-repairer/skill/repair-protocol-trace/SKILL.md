@@ -87,12 +87,12 @@ When the original trace is already accepted, the repaired trace is the original 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "kind": "<one of none, delete, insert, replace, unrepairable>",
-  "index": <a whole number: edited zero-based position; -1 for none or unrepairable>,
+  "index": "<edited zero-based position; -1 for none or unrepairable>",
   "event": "<inserted or replacement event; empty otherwise>",
   "repaired_trace": [
     "<string>"

@@ -43,12 +43,12 @@ Write no other keys or content. After writing the file, report the path `result.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "path": "<must be result.json in the workspace>",
-  "count": <a whole number: number of answer rows written>
+  "count": "<a whole number, not text: number of answer rows written>"
 }
 ```
 

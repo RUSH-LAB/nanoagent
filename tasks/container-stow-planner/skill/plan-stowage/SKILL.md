@@ -50,17 +50,17 @@ Repair the broken draft into a legal plan by one swap, so that every rule below 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "seed": <a whole number: the case number, 1 to 100000>,
+  "seed": "<a whole number, not text: the case number, 1 to 100000>",
   "path": "<the saved plan, relative to the current directory>",
   "plan": [
     {
       "container": "<the container's id>",
-      "stack": <a whole number: the stack, 1 to 4>,
-      "tier": <a whole number: the tier, 1 (bottom) to 3>
+      "stack": "<a whole number, not text: the stack, 1 to 4>",
+      "tier": "<a whole number, not text: the tier, 1 (bottom) to 3>"
     }
   ]
 }

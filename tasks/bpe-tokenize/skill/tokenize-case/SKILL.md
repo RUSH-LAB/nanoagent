@@ -26,7 +26,7 @@ Tokenize a given text with byte-pair encoding (BPE). The text, the merge rules i
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -34,7 +34,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
     "<string>"
   ],
   "ids": [
-    <a whole number: integer>
+    "<a whole number, not text: integer>"
   ]
 }
 ```

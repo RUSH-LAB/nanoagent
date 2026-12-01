@@ -30,15 +30,15 @@ You are given a list of coin values and a target amount. The coin values are eac
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "possible": <true or false: whether the amount can be made exactly from the coins at all>,
+  "possible": "<true or false, not text: whether the amount can be made exactly from the coins at all>",
   "coins": [
-    <a whole number: integer>
+    "<a whole number, not text: integer>"
   ],
-  "gave_up": <true or false: true only if you could not solve it>
+  "gave_up": "<true or false, not text: true only if you could not solve it>"
 }
 ```
 

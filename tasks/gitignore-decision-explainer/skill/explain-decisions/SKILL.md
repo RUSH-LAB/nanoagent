@@ -36,7 +36,7 @@ Number supported patterns from 1 in top-to-bottom order. Supported pattern types
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -44,8 +44,8 @@ Write `answer.json` in your working directory (the folder you were started in): 
     {
       "path": "<one candidate path from the input list>",
       "status": "<one of ignored, included>",
-      "winning_rule": <a whole number or null: one-based pattern-only rule number that determined the result, or null where no pattern matched>,
-      "winning_pattern": <text or null: the pattern that determined the result, including '!' for a negation pattern, or null where no pattern matched>
+      "winning_rule": "<a whole number, not text: one-based pattern-only rule number that determined the result, or null where no pattern matched, or null>",
+      "winning_pattern": "<the pattern that determined the result, including '!' for a negation pattern, or null where no pattern matched, or null>"
     }
   ]
 }

@@ -52,7 +52,7 @@ Apply the first applicable rule in this exact order:
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -65,8 +65,8 @@ Write `answer.json` in your working directory (the folder you were started in): 
       ]
     }
   ],
-  "supported_count": <a whole number: number of supported facts>,
-  "rejected_count": <a whole number: number of facts with a failing provenance check>
+  "supported_count": "<a whole number, not text: number of supported facts>",
+  "rejected_count": "<a whole number, not text: number of facts with a failing provenance check>"
 }
 ```
 

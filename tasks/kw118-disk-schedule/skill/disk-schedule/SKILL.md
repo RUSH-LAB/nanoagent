@@ -64,19 +64,19 @@ Do not add extra keys, and do not round, truncate, or reorder the computed value
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "path": "<path>",
   "result": {
     "order": [
-      <a whole number: integer>
+      "<a whole number, not text: integer>"
     ],
     "path": [
-      <a whole number: integer>
+      "<a whole number, not text: integer>"
     ],
-    "movement": <a whole number: movement>
+    "movement": "<a whole number, not text: movement>"
   }
 }
 ```

@@ -37,7 +37,7 @@ Determine every instant-runoff round and the winner from the ranked-choice ballo
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -47,9 +47,9 @@ Write `answer.json` in your working directory (the folder you were started in): 
         "<string>"
       ],
       "tallies": [
-        <a whole number: integer>
+        "<integer>"
       ],
-      "exhausted": <a whole number: ballots with no active ranked candidate>,
+      "exhausted": "<ballots with no active ranked candidate>",
       "eliminated": "<eliminated candidate, or empty when this round elects the winner>"
     }
   ],

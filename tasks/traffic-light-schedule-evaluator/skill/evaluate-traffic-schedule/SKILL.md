@@ -68,7 +68,7 @@ You may use any available tools (e.g., a shell, Python) to perform the arithmeti
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -76,11 +76,11 @@ Write `answer.json` in your working directory (the folder you were started in): 
     {
       "arrival_id": "<string>",
       "intersection_id": "<string>",
-      "arrival_time": <a whole number: integer>,
+      "arrival_time": "<a whole number, not text: integer>",
       "signal_color": "<signal color at arrival>",
-      "may_cross": <true or false: whether the vehicle may cross immediately>,
-      "next_crossing_time": <a whole number: earliest scenario time at which the signal is green>,
-      "wait_seconds": <a whole number: whole seconds from arrival until crossing is allowed>
+      "may_cross": "<true or false, not text: whether the vehicle may cross immediately>",
+      "next_crossing_time": "<a whole number, not text: earliest scenario time at which the signal is green>",
+      "wait_seconds": "<a whole number, not text: whole seconds from arrival until crossing is allowed>"
     }
   ]
 }

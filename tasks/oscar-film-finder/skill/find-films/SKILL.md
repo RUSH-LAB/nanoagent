@@ -34,7 +34,7 @@ You will receive a description of the data: a list of film years, and for each y
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -42,7 +42,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
   "films": [
     {
       "title": "<the film's title as the Academy's records give it>",
-      "year": <a whole number: the film year of the ceremony whose records meet the conditions>
+      "year": "<a whole number, not text: the film year of the ceremony whose records meet the conditions>"
     }
   ]
 }

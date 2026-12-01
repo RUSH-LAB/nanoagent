@@ -51,12 +51,12 @@ Add the parcel price and every applicable surcharge amount. Round the result to 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "status": "<one of priced, invalid_parcel, invalid_zip, no_zone, too_heavy, too_large>",
-  "zone": <a whole number: the zone the parcel is priced at, 1 to 9; 0 unless status is priced>,
+  "zone": "<a whole number, not text: the zone the parcel is priced at, 1 to 9; 0 unless status is priced>",
   "tier": "<the rate table tier the parcel is priced at>",
   "postage": "<the tier's price in the zone, in dollars with cents>",
   "surcharges": [

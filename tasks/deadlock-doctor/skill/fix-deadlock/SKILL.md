@@ -55,7 +55,7 @@ This analysis only breaks all cycles in this snapshot under the stated model. It
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -69,9 +69,9 @@ Write `answer.json` in your working directory (the folder you were started in): 
         "held_locks": [
           "<string>"
         ],
-        "waiting_for": <text or null: at most one requested lock, or null if none. A free requested lock creates no wait edge. A request for an already-held lock is a self-deadlock>,
-        "can_abort": <true or false: explicit scenario permission for safe rollback and release of ALL this thread's locks. Never infer it>,
-        "rollback_cost": <a whole number: explicit positive integer rollback cost, required even for protected threads>
+        "waiting_for": "<at most one requested lock, or null if none. A free requested lock creates no wait edge. A request for an already-held lock is a self-deadlock>",
+        "can_abort": "<explicit scenario permission for safe rollback and release of ALL this thread's locks. Never infer it>",
+        "rollback_cost": "<explicit positive integer rollback cost, required even for protected threads>"
       }
     ]
   },
@@ -111,7 +111,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
       }
     ]
   },
-  "total_rollback_cost": <a whole number or null: 0 for no deadlock; positive optimal cost for recovery; null if unrecoverable>,
+  "total_rollback_cost": "<0 for no deadlock; positive optimal cost for recovery; null if unrecoverable>",
   "explanation": "<short deterministic verified summary, including the exact decimal cost when available>"
 }
 ```

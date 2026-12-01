@@ -45,15 +45,15 @@ Keep the signature entries in the natural hash-function order: entry for index `
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "signature": [
-    <a whole number: integer>
+    "<a whole number, not text: integer>"
   ],
-  "prime": <a whole number: p, the modulus of every hash function>,
-  "distinct_shingles": <a whole number: how many different shingle strings were hashed>
+  "prime": "<a whole number, not text: p, the modulus of every hash function>",
+  "distinct_shingles": "<a whole number, not text: how many different shingle strings were hashed>"
 }
 ```
 

@@ -53,7 +53,7 @@ description: Computes an optimal partition of weighted items into a fixed number
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -64,9 +64,9 @@ Write `answer.json` in your working directory (the folder you were started in): 
     ]
   ],
   "loads": [
-    <a whole number: integer>
+    "<integer>"
   ],
-  "max_load": <a whole number: the greatest batch load, or zero when infeasible>
+  "max_load": "<the greatest batch load, or zero when infeasible>"
 }
 ```
 

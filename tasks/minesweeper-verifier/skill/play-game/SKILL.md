@@ -28,15 +28,15 @@ The identifier is `round-<nonce>-<codes>`: the nonce exactly as given, then one 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "game_id": "<the game identifier>",
   "history": [
     {
-      "row": <a whole number: zero-based row, 0 to 4>,
-      "col": <a whole number: zero-based column, 0 to 4>
+      "row": "<a whole number, not text: zero-based row, 0 to 4>",
+      "col": "<a whole number, not text: zero-based column, 0 to 4>"
     }
   ],
   "status": "<won or lost>"

@@ -47,7 +47,7 @@ You may use a shell, Python, or any other tool you have to perform these calcula
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -71,7 +71,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
       "event_ids": [
         "<string>"
       ],
-      "room": <text or null: the common room, or null when only speakers conflict>,
+      "room": "<the common room, or null when only speakers conflict, or null>",
       "shared_speakers": [
         "<string>"
       ],

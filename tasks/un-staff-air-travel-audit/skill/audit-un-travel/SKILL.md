@@ -81,7 +81,7 @@ The following parts of the real instruction are deliberately ignored: standards 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -89,7 +89,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
   "violations": [
     "<one of CABIN_ABOVE_ENTITLEMENT, ROUTE_EXCEEDS_TIME_LIMIT, ROUTE_NOT_LEAST_COSTLY, LATE_ARRANGEMENT, LATE_REQUEST_ABOVE_ECONOMY>"
   ],
-  "compliant": <true or false: true exactly when violations is empty>
+  "compliant": "<true exactly when violations is empty>"
 }
 ```
 

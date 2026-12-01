@@ -41,13 +41,13 @@ After all snippets are processed, assemble the complete set of labels.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "labels": [
     {
-      "task_id": <a whole number: an MBPP test-split task id, 11 to 510>,
+      "task_id": "<an MBPP test-split task id, 11 to 510>",
       "concepts": [
         "<one of loop, comprehension, conditional, recursion, dict_or_set, lambda, regex, class_def, exception, import>"
       ]

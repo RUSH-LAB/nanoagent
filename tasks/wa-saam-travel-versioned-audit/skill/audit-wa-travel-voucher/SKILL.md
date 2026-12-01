@@ -61,16 +61,16 @@ Ignore first-class and seat-upgrade rules, routing-directness, contract airfare 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "reimbursable_cabin": "<one of tourist, business>",
-  "mileage_cents": <a whole number: total POV mileage reimbursement, USD cents; 0 when no drive is claimed>,
+  "mileage_cents": "<total POV mileage reimbursement, USD cents; 0 when no drive is claimed>",
   "lodging_basis": "<one of within_max, exception_150, above_150_conference, capped_at_max>",
-  "lodging_per_night_cents": <a whole number: reimbursable lodging per night before taxes, USD cents; 0 when no lodging is claimed>,
-  "meals_eligible_same_day": <true or false or null: true when a same-day trip earns a meal allowance; null when the trip was overnight>,
-  "total_reimbursable_cents": <a whole number: what the state pays on this voucher, USD cents>
+  "lodging_per_night_cents": "<reimbursable lodging per night before taxes, USD cents; 0 when no lodging is claimed>",
+  "meals_eligible_same_day": "<true when a same-day trip earns a meal allowance; null when the trip was overnight>",
+  "total_reimbursable_cents": "<what the state pays on this voucher, USD cents>"
 }
 ```
 

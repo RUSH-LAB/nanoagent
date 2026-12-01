@@ -52,7 +52,7 @@ Use exactly the group name from the prompt and the payment amounts you verified.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -61,7 +61,7 @@ Write `answer.json` in your working directory (the folder you were started in): 
     {
       "payer": "<the member who pays>",
       "payee": "<the member who is paid>",
-      "cents": <a whole number: how much, in whole cents, more than 0>
+      "cents": "<a whole number, not text: how much, in whole cents, more than 0>"
     }
   ]
 }

@@ -56,13 +56,13 @@ The cipher is one of the classical kinds:
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "method": "<one of caesar, atbash, affine, substitution, vigenere, progressive_shift, transposition, other>",
   "plaintext": "<the original message, exactly>",
-  "gave_up": <true or false: true only if you could not solve it>
+  "gave_up": "<true or false, not text: true only if you could not solve it>"
 }
 ```
 

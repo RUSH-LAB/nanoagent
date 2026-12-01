@@ -65,15 +65,15 @@ This ensures your result is a valid fastest route.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "reachable": <true or false: whether the goal can be reached without a closed stop>,
+  "reachable": "<true or false, not text: whether the goal can be reached without a closed stop>",
   "stops": [
     "<string>"
   ],
-  "minutes": <a whole number: its total minutes; 0 when unreachable>
+  "minutes": "<a whole number, not text: its total minutes; 0 when unreachable>"
 }
 ```
 

@@ -39,11 +39,11 @@ Output a JSON object containing the batch number and one verdict (`same` or `dif
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "batch": <a whole number: the batch number, as given>,
+  "batch": "<a whole number, not text: the batch number, as given>",
   "first": {
     "p1": "<one of same, different>"
   },

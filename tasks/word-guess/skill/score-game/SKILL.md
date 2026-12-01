@@ -63,7 +63,7 @@ You may use a shell or Python to compute the marks; the rules above are authorit
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
@@ -71,13 +71,11 @@ Write `answer.json` in your working directory (the folder you were started in): 
     {
       "guess": "<the guess, exactly as written>",
       "status": "<one of scored, invalid, unplayed>",
-      "pattern": [
-        "<one of HIT, NEAR, MISS: five marks in all, or the whole list is null for an invalid or unplayed guess>"
-      ]
+      "pattern": ["<one of HIT, NEAR, MISS: five marks in all, or the whole list is null for an invalid or unplayed guess>"]
     }
   ],
-  "solved": <true or false: whether a scored guess equals the hidden word>,
-  "attempts": <a whole number: how many guesses are scored>
+  "solved": "<true or false, not text: whether a scored guess equals the hidden word>",
+  "attempts": "<a whole number, not text: how many guesses are scored>"
 }
 ```
 

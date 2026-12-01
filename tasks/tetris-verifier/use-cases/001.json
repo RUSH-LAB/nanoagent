@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the play-puzzle skill to play the split puzzle for me and put your moves in answer.json? The board is 10 columns by 8 rows. From the top, the first six rows are all empty (..........), the seventh row is ###...####, and the bottom row is ####.#####. There's just one piece, a T, whose spawn shape is .#. on top of ###, and there are no pieces after it, so a single drop ends the game. I want the drop that leaves the fewest occupied cells on the board.",
+  "verifier": "verifiers/verifier_001.py"
+}

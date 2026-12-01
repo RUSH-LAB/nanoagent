@@ -54,22 +54,22 @@ The `audit` object in this file is exactly the same as `answer.json`.
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "requirements": [
     {
       "requirement": "<a requirement's id exactly as the catalog gives it, e.g. theory>",
-      "satisfied": <true or false: true when the courses applied here meet the requirement>,
+      "satisfied": "<true or false, not text: true when the courses applied here meet the requirement>",
       "courses": [
         "<a course code exactly as the catalog writes it, e.g. COMP 382>"
       ],
-      "missing": <a whole number: what is still needed with these courses>
+      "missing": "<a whole number, not text: what is still needed with these courses>"
     }
   ],
-  "total_credits": <a whole number: the credits of every course passed, each course counted once>,
-  "graduation_ready": <true or false: true when every requirement is satisfied and total_credits reaches the program's total>
+  "total_credits": "<a whole number, not text: the credits of every course passed, each course counted once>",
+  "graduation_ready": "<true or false, not text: true when every requirement is satisfied and total_credits reaches the program's total>"
 }
 ```
 

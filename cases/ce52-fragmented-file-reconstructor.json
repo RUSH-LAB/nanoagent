@@ -3,7 +3,7 @@
   "plugin": "ce52-fragmented-file-reconstructor",
   "task": "reconstruct-file",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; their failures: RuntimeError: pin_fragments could not answer {\"size\": 12, \"fragments\": [{\"id\": \"Zeta\", \"offset\": 8, \"data_hex\": \"B0B1B2B3\"}, {\"id\": \"alpha\", \"offset\": 0, \"data_hex\": \"0102ff02\"}, {\"id\": \"beta\", \"offset\": 2, \"data_hex\": \"ff020304\"}, {\"id\": \"gamma\", \"offset\": 0, \"data_hex\": \"0102ff\"}, {\"id\": \"delta\", \"offset\": 4, \"data_hex\": \"44c0\"}, {\"id\": \"\\u03b5\\u03c8\\u03b9\\u03bb\\u03bf\\u03bd\", \"offset\": 7, \"data_",
+  "bug": "the submission's uv.lock is stale: `uv lock --check` fails because the package has version 0.1.1 but the lockfile records 0.1.0",
   "context": null,
   "answer": [],
   "refuse": []

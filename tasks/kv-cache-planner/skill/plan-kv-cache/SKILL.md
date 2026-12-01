@@ -93,16 +93,16 @@ Report six integers. Keep all byte counts exact. The only rounded-down value is 
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "param_count": <a whole number: the model's parameters>,
-  "weight_bytes": <a whole number: the weights' size>,
-  "kv_bytes_per_token": <a whole number: the KV cache one token takes, keys and values over every layer>,
-  "kv_bytes_per_sequence": <a whole number: the KV cache one sequence of context_length tokens takes>,
-  "usable_bytes": <a whole number: GPU memory less reserved memory and the weights; negative when the weights do not fit>,
-  "max_batch": <a whole number: how many whole sequences' KV caches fit in usable_bytes; 0 when usable_bytes is not positive>
+  "param_count": "<a whole number, not text: the model's parameters>",
+  "weight_bytes": "<a whole number, not text: the weights' size>",
+  "kv_bytes_per_token": "<a whole number, not text: the KV cache one token takes, keys and values over every layer>",
+  "kv_bytes_per_sequence": "<a whole number, not text: the KV cache one sequence of context_length tokens takes>",
+  "usable_bytes": "<a whole number, not text: GPU memory less reserved memory and the weights; negative when the weights do not fit>",
+  "max_batch": "<a whole number, not text: how many whole sequences' KV caches fit in usable_bytes; 0 when usable_bytes is not positive>"
 }
 ```
 

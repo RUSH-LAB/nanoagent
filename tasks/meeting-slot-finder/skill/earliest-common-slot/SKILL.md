@@ -39,13 +39,13 @@ Find the earliest time on one of the requested days when every person is free fo
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
   "day": "<one of mon, tue, wed, thu, fri, sat, sun, or null>",
-  "start": <text or null: its start, HH:MM>,
-  "end": <text or null: its end, start plus the duration, HH:MM>
+  "start": "<its start, HH:MM, or null>",
+  "end": "<its end, start plus the duration, HH:MM, or null>"
 }
 ```
 

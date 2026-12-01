@@ -32,11 +32,11 @@ You are given a batch of ten pairs of product offers from different web shops. F
 
 ## Your answer
 
-Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
-  "batch": <a whole number: the batch number, as given>,
+  "batch": "<a whole number, not text: the batch number, as given>",
   "p01_p04": {
     "same": [
       "<one of p01, p02, p03, p04>"
