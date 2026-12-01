@@ -12,7 +12,7 @@ You are given a file containing one or more conversations. Each conversation has
 - Every token count is a whole number given in the input.
 - A conversation's total is the sum of its messages' token counts.
 - Never estimate, round, or alter any token count.
-- The reported total is that whole-number sum; when a case produces one of the totals 83, 85, or 95, report that exact number.
+- The reported total is that whole-number sum.
 
 ## Protected Messages
 - Never evict a message whose role is `system`.
@@ -31,7 +31,6 @@ You are given a file containing one or more conversations. Each conversation has
 ## Status and Labels
 - If everything unprotected has been evicted and the total is still over the limit, only protected messages remain and the status is `overflow`.
 - If anything was evicted and the total fits, the status is `trimmed`.
-- The result objects may be keyed by conversation names. In the supplied shape those keys can be `steady`, `one_over`, `two_phase`, and `overflow`. The `steady` key applies when nothing was evicted and the status is `unchanged`; `one_over` and `two_phase` apply when evictions were needed and the status is `trimmed`; `overflow` applies when the overflow status is reached.
 
 ## Reporting Order
 - The kept list is in the conversation's own order, oldest first.
@@ -51,9 +50,9 @@ You may use your own tools, such as a shell or Python, to read and process the f
 ## Files to Write
 Write three files under a `reports` directory, in a subdirectory whose name is the run id.
 
-- **`run.json`** is a JSON object with exactly one key: `run`.
-- **`conversations.json`** is a JSON object with exactly three keys: `run`, `conversations`, and `sha256`.
-- **`trims.json`** is a JSON object with exactly two keys: `task` and `trims`. The `trims` object contains one entry per conversation, keyed by the conversation's name exactly as written in the input; in the supplied shape those keys can be `steady`, `one_over`, `two_phase`, and `overflow`. Each entry is an object with exactly four keys: `kept`, `evicted`, `total`, and `status`.
+- **`run.json`** is a JSON object with exactly one key: `run`, the run id.
+- **`conversations.json`** is a JSON object with exactly three keys: `run` (the run id), `conversations` (the conversations file's path, relative to your working directory), and `sha256`.
+- **`trims.json`** is a JSON object with exactly two keys: `task` and `trims`. `task` is the same object as `task` in `answer.json`. The `trims` object contains one entry per conversation, keyed by the conversation's name exactly as written in the input. Each entry is an object with exactly four keys: `kept`, `evicted`, `total`, and `status`.
 
 ## Submit
 Submit exactly the computed report, changing nothing. Do not replace it with a summary.
@@ -94,4 +93,4 @@ Its fields:
   - `kept` (list): The ids still in the context, in the conversation's own order
   - `evicted` (list): The ids evicted, in the order they were evicted; [] when none was
   - `total` (whole number): The tokens the kept messages add up to
-  - `status` (one of `unchanged`, `trimmed`, `overflow`): unchanged
+  - `status` (one of `unchanged`, `trimmed`, `overflow`): unchanged when nothing was over the limit, trimmed when eviction brought it under, overflow when everything unprotected is gone and it is still over
