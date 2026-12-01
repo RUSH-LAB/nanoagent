@@ -1584,7 +1584,8 @@ def case_prompt(
         problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed, volatile)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
-        given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
+        # The input files' names and contents are given too: a value the answer copies from them is no leak.
+        given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get(), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]).lower()
         # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
         named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
         # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped, or a formatted id
