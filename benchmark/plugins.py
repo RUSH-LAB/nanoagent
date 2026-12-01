@@ -782,7 +782,7 @@ async def served_tools(manifest: PluginManifest, *, workspace: Path, timeout: fl
         with anyio.fail_after(timeout):
             await session.initialize()
             offered = {item.name: item for item in (await session.list_tools()).tools}
-    return {tool.name for tool in manifest.tools if tool.name in offered and same_schema(offered[tool.name].inputSchema, tool.input) and same_schema(offered[tool.name].outputSchema, tool.output)}
+    return {tool.name for tool in manifest.tools if tool.name in offered and same_schema(offered[tool.name].inputSchema, tool.input) and served_output(offered[tool.name].outputSchema, tool.output)}
 
 
 def _shape_of(schema: Any) -> Any:
@@ -793,6 +793,12 @@ def _shape_of(schema: Any) -> Any:
     if isinstance(schema, list):
         return [_shape_of(entry) for entry in schema]
     return schema
+
+
+def served_output(served: Any, declared: Any) -> bool:
+    """Whether a served tool's output schema fits the manifest's: the same, or none declared by the server
+    (an older server listing its tools by hand); every output is checked against the declared type anyway."""
+    return served is None or same_schema(served, declared)
 
 
 def same_schema(served: Any, declared: Any) -> bool:
@@ -848,7 +854,7 @@ async def _session_calls(
             # fails only when it is called.
             definition = manifest.tool(tool)
             served = offered.get(definition.name)
-            if served is None or not same_schema(served.inputSchema, definition.input) or not same_schema(served.outputSchema, definition.output):
+            if served is None or not same_schema(served.inputSchema, definition.input) or not served_output(served.outputSchema, definition.output):
                 raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
             with anyio.fail_after(timeout):
                 result = await session.call_tool(tool, arguments=arguments)
