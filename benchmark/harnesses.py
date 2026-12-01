@@ -25,7 +25,7 @@ Every runner reaches its model through OpenRouter: Claude Code through its Anthr
 Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
 route) through its chat completions. Each harness runs in a seatbelt sandbox of its own
 (:func:`coding_environment`): its workspace, a private home, the runtimes it needs, and nothing of
-other runs or the caller's home.
+other runs or the caller's home; no network but its model proxy and, through egress.py, its case's hosts.
 """
 
 from __future__ import annotations
@@ -215,11 +215,13 @@ def _quoted(path: Path) -> str:
 
 
 @contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
+def coding_environment(workspace: Path, *, credentials: set[str], egress: str, npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, a private home, an
     npm cache (a copy of ``npm_cache``) and the run's ``raw`` folder (where its runner keeps the harness's
     own records), reads the runtimes and this checkout's runners, and sees only the variables
-    ``credentials`` names of this process's."""
+    ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
+    ``egress``, the proxy (egress.py) that is its only way to the internet, given as HTTPS_PROXY and
+    HTTP_PROXY (Node too, with NODE_USE_ENV_PROXY); npm works offline, from its cache."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
@@ -263,12 +265,20 @@ def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Pat
             npm_config_cache=str(cache),
             npm_config_fund="false",
             npm_config_update_notifier="false",
+            npm_config_offline="true",
+            NODE_USE_ENV_PROXY="1",
+            NO_PROXY="127.0.0.1,localhost",
+            no_proxy="127.0.0.1,localhost",
+            **{name: egress for name in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy")},
         )
         writable = [workspace, private, cache.parent, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
         profile = [
             "(version 1)",
             "(allow default)",
+            # No network but to localhost: no DNS, and no host but through its model proxy and egress.
+            "(deny network-outbound)",
+            '(allow network-outbound (remote ip "localhost:*"))',
             "(deny file-read-data file-write* process-info* signal)",
             "(allow process-info* (target self))",
             "(allow signal (target same-sandbox))",
@@ -282,12 +292,13 @@ def npm_package_cache(root: Path, package: str) -> Path:
     return root / ".npm-cache" / hashlib.sha256(package.encode()).hexdigest()
 
 
-def fetch_npm(package: str, cache: Path) -> None:
-    """Warm the pinned package into ``cache`` before any harness's clock starts."""
+def fetch_npm(package: str, cache: Path, egress: str) -> None:
+    """Warm the pinned package into ``cache`` before any harness's clock starts, from npm's registry through ``egress``."""
     print(f"fetching {package}")
     cache.mkdir(parents=True, exist_ok=True)
-    with coding_environment(cache, credentials=set()) as (prefix, env):
+    with coding_environment(cache, credentials=set(), egress=egress) as (prefix, env):
         env["npm_config_cache"] = str(cache)
+        del env["npm_config_offline"]
         completed = subprocess.run([*prefix, "npx", "-y", package, "--version"], cwd=cache, env=env, capture_output=True, text=True)
     if completed.returncode:
         raise RuntimeError(f"fetching {package} exited with status {completed.returncode}: {completed.stderr.strip()}")
@@ -887,6 +898,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     relay = HermesRelay(sys.stdout)
     try:
         import httpx
+        import requests.adapters
         import run_agent
         from gateway.session_context import declare_stateless_channel
         from hermes_cli import oneshot
@@ -928,6 +940,19 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 
     httpx.HTTPTransport.handle_request = lambda transport, request: sync_send(transport, proxied(request))
     httpx.AsyncHTTPTransport.handle_async_request = lambda transport, request: async_send(transport, proxied(request))
+    # Its model metadata (OpenRouter's model list, which sets its context window) it fetches with requests: to base_url too.
+    requests_send, openrouter = requests.adapters.HTTPAdapter.send, f"https://{OPENROUTER_HOST}/"
+    root = f"{route.scheme}://{route.host}:{route.port}/"
+
+    def requests_proxied(adapter: Any, request: Any, **kwargs: Any) -> Any:
+        if request.url.startswith(openrouter):
+            request.url = root + request.url.removeprefix(openrouter)
+        return requests_send(adapter, request, **kwargs)
+
+    requests.adapters.HTTPAdapter.send = requests_proxied
+    # Both would send OpenRouter's address to the sandbox's HTTPS_PROXY (egress.py), which refuses the
+    # proxy's 127.0.0.1, so that address goes direct, where it is rewritten to base_url.
+    os.environ.update(NO_PROXY=f"{os.environ['NO_PROXY']},{OPENROUTER_HOST}", no_proxy=f"{os.environ['no_proxy']},{OPENROUTER_HOST}")
     os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=f"https://{OPENROUTER_HOST}{route.path}", OPENROUTER_API_KEY=os.environ[key])
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)

@@ -12,6 +12,7 @@ use case's verifier file judges the workspace against its stored EXPECTED. A run
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this code
 (plugins.codehash), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
+It reaches no other network but the hosts its use case lists, through egress.py.
 sweep.py runs many at once; summary.py sums them up.
 
 `run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
@@ -40,6 +41,7 @@ import resource
 import shutil
 from datetime import datetime
 import sys
+import tempfile
 import time
 import traceback
 from collections.abc import Callable
@@ -55,10 +57,13 @@ from slimconfig.layouts import close_layout, open_layout
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, fetch_npm, npm_package_cache
 from profiler import accumulate_usage, normalize_usage
+from egress import Egress
 from proxy import Proxy
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
+# The hosts fetching the harnesses' npx packages reaches (prepare).
+NPM_HOSTS = ("registry.npmjs.org",)
 TOKENS = ("prompt_tokens", "completion_tokens", "cached_tokens", "cache_write_tokens", "reasoning_tokens")
 
 
@@ -280,12 +285,15 @@ def cost(tokens: dict[str, int], prices: Prices) -> float:
     return (uncached * prices.input + tokens["cached_tokens"] * prices.cached_input + tokens["cache_write_tokens"] * prices.cache_write + tokens["completion_tokens"] * prices.output) / 1e6
 
 
-async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path]) -> dict[str, Any]:
-    """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
-    before it is put in the standard's terms."""
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...]) -> dict[str, Any]:
+    """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
+    only at the case's ``hosts`` (egress.py), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
-    with Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy:
-        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url)
+    with (
+        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy,
+        Egress(hosts, folder.raw / "egress.jsonl") as egress,
+    ):
+        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, egress.url)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
     done["sent"] = proxy.sent
@@ -332,7 +340,7 @@ def transcript_builder(prompt: str) -> tuple[list[dict[str, Any]], Callable[[dic
     return messages, add
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, whose other files (its resources) are installed beside it."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
@@ -354,7 +362,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         add(event, t)
 
     try:
-        with coding_environment(workspace, credentials={key}, npm_cache=npm_package_cache(OUTPUTS, package) if package else None, raw=raw) as (prefix, env):
+        with coding_environment(workspace, credentials={key}, egress=egress, npm_cache=npm_package_cache(OUTPUTS, package) if package else None, raw=raw) as (prefix, env):
             name, text, source = skill
             installed = Path(env["HOME"]) / given["skills"] / name
             installed.mkdir(parents=True)
@@ -439,7 +447,7 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
     skill = case.skill.read_text(encoding="utf-8")
-    done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent)))
+    done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
     return record(
         config, home, folder, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
@@ -497,8 +505,9 @@ def main(config: RunConfig) -> int:
 
 def prepare(config: RunConfig) -> int:
     """install.sh: fetch every harness's pinned npx package."""
-    for package in sorted({options.package for options in config.harness_options.values()} - {None}):
-        fetch_npm(package, npm_package_cache(OUTPUTS, package))
+    with tempfile.TemporaryDirectory() as log, Egress(NPM_HOSTS, Path(log) / "egress.jsonl") as egress:
+        for package in sorted({options.package for options in config.harness_options.values()} - {None}):
+            fetch_npm(package, npm_package_cache(OUTPUTS, package), egress.url)
     return 0
 
 

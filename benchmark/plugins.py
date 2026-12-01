@@ -1135,17 +1135,24 @@ class UseCase:
         return path
     # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
     files: tuple[tuple[str, Path], ...] = ()
+    # The internet hosts its run may reach (egress.py); none by default.
+    hosts: tuple[str, ...] = ()
+
+
+# A hostname: dot-separated labels of lowercase letters, digits and inner hyphens, its last one not all digits (no IPv4 address).
+HOSTNAME = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
 def use_cases(plugin: str) -> list[UseCase]:
     """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
-    stored file under use-cases/files/}, both relative and inside the workspace and the task."""
+    stored file under use-cases/files/}, both relative and inside the workspace and the task, and hosts:
+    the hostnames its run may reach, each a name (no wildcard, no IP address)."""
     folder = task_folder(plugin)
     cases = []
     for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) - {"files"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\"")
+        if not isinstance(value, dict) or set(value) - {"files", "hosts"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\" and \"hosts\"")
         files = value.get("files", {})
         if not isinstance(files, dict) or not all(isinstance(name, str) and isinstance(stored, str) for name, stored in files.items()):
             raise ValueError(f"{path}: files must map workspace paths to stored files")
@@ -1154,7 +1161,10 @@ def use_cases(plugin: str) -> list[UseCase]:
                 raise ValueError(f"{path}: files maps {name!r} to {stored!r}; a workspace path is relative, and a stored file is under use-cases/files/")
             if not (folder / stored).resolve().is_relative_to(folder.resolve()) or not (folder / stored).is_file():
                 raise ValueError(f"{path}: {stored} is no file of the task")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items()))))
+        hosts = value.get("hosts", [])
+        if not isinstance(hosts, list) or not hosts and "hosts" in value or len(set(hosts)) != len(hosts) or not all(isinstance(host, str) and HOSTNAME.fullmatch(host) for host in hosts):
+            raise ValueError(f"{path}: hosts must be a non-empty list of distinct lowercase hostnames, with no wildcard and no IP address: {hosts!r}")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts)))
     return cases
 
 
