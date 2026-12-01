@@ -149,8 +149,8 @@ class Result(Output):
 
     run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_code_hash
     (plugins.benchmark_code_hash), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
-    given: what the benchmark gives the agent: the use case's prompt (user_prompt) and the skill (name and
-    text). What the harness sent the model (its system prompt and tools) is in the transcript.
+    given: the skill the benchmark installs (name and text). The prompts it gives (system_prompt,
+    user_prompt) and what the harness sent the model are in the transcript.
     result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
     could run), and what failed (error); the case's EXPECTED, the answer.json the harness wrote
     (answer_json), its last reply (final_message) and the verifier file, relative to the task's folder.
