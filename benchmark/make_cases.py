@@ -1277,6 +1277,23 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     return missing
 
 
+def value_label(data: Any, value: str, key: str = "value") -> str:
+    """The plain words of the field that holds ``value`` in the case's data (planning_unit: "planning unit")."""
+    if isinstance(data, dict):
+        for name, entry in data.items():
+            found = value_label(entry, value, name)
+            if found:
+                return found
+    elif isinstance(data, list):
+        for entry in data:
+            found = value_label(entry, value, key)
+            if found:
+                return found
+    elif str(data) == value:
+        return key.replace("_", " ")
+    return ""
+
+
 def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset(), volatile: set[str] = frozenset()) -> list[str]:
     """The value-like words of the case's rules that neither the prompt nor the skill gives: each word holding
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
@@ -1332,7 +1349,7 @@ def case_prompt(
     free_json = '"type": "object"' in json.dumps(task_input := output_schema(task.input_type)) and free_objects(task_input)
     # The case's own text: an answer value or plugin name inside it is the case's data, not a leak.
     text = "\n".join(str(value) for value in leaves(data))
-    for _ in range(config.attempts):
+    for attempt in range(1, config.attempts + 1):
         reply = client.chat.completions.create(model=config.model, messages=messages, max_tokens=config.max_tokens)
         prompt = (reply.choices[0].message.content or "").strip()
         messages.append({"role": "assistant", "content": prompt})
@@ -1342,7 +1359,8 @@ def case_prompt(
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
-        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
+        named_paths = "\n".join(paths).lower()  # a value inside a path the prompt must name (a fixed token) is no leak
+        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
         problems += [f"it names {found}: the data is in the skill's own file(s) {sorted(shipped.values())}, which the skill describes; say only the question" for found in [named(prompt, set(shipped) | {Path(path).name for path in shipped})] if found]
@@ -1356,6 +1374,12 @@ def case_prompt(
         problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt and not any(text in path for text in volatile)]
         if not problems:
             return prompt
+        missing = missing_values(prompt, data)
+        if attempt >= 2 and missing and len(missing) <= 3 and len(problems) == 1 and problems[0].startswith("it leaves out the case's values"):
+            # The model keeps dropping a few short values: code says each plainly, then the prompt is checked again.
+            added = prompt + "\n\n" + " ".join(f"The {value_label(data, value)} is {value}." for value in missing)
+            if not [missing for missing in [missing_values(added, data)] if missing]:
+                return added
         print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
         messages.append({"role": "user", "content": "Rejected: " + "; ".join(problems) + ". Write the whole message again."})
     raise ValueError(f"{task.id}: no prompt of {config.attempts} gave the case's data and nothing else")
@@ -1876,10 +1900,16 @@ def move(
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
-                # A run-id-like token (12+ hex digits) in the answer or its files' paths that the case does not give is
-                # the agent's own choice, like a run id: volatile, so no one value is pinned.
+                # A run-id-like token (12+ hex digits) in the answer or its files' paths that the case does not give, and
+                # that the student's verifier accepts swapped for another, is the agent's own choice: volatile.
                 case_text = json.dumps(data, ensure_ascii=False) + "".join(plugins.CASE_FILES.get())
-                volatile |= {token for text in [*(leaf for leaf in leaves(full) if isinstance(leaf, str)), *files] for token in re.findall(r"\b[0-9a-f]{12,}\b", text) if token not in case_text}
+                tokens = {token for text in [*(leaf for leaf in leaves(full) if isinstance(leaf, str)), *files] for token in re.findall(r"\b[0-9a-f]{12,}\b", text) if token not in case_text}
+                for token in sorted(tokens):
+                    # Free (any value works, like a run id) when the student's verifier accepts it swapped for another; else fixed.
+                    other = ("f" if token[0] != "f" else "e") * len(token)
+                    swapped_full, swapped_files = swapped(full, {token: other}), swapped(files, {token: other})
+                    if plugin_accepts(manifest, task, arguments, reference, swapped_full, swapped_files):
+                        volatile.add(token)
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
                 if written_code and not any(accepted for _, accepted in judged[1:]):
