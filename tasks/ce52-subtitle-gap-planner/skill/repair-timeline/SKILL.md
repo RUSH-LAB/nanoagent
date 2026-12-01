@@ -13,7 +13,7 @@ Repair subtitle cues after their times have already been shifted by an integer o
 
 Use exact whole-number milliseconds. Do not round, do not re-shift, do not re-clip, and do not alter any text or id.
 
-The run token is aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. Use it as the `run` value and to form the report file names.
+Choose a run token of your own: 32 lowercase hexadecimal characters (0-9, a-f). Use it as the `run` value and to form the report file names, the same token everywhere.
 
 The task input object has these keys:
 - `case_id`: one of `tutorial`, `overlap`, `edges`, `empty`
@@ -54,7 +54,7 @@ Write two JSON files in the `reports` directory:
 - `reports/<run>.read.json`
 - `reports/<run>.json`
 
-where `<run>` is the run token aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.
+where `<run>` is your run token.
 
 The read file is a JSON object with exactly these keys:
 - `run`: the run token
@@ -123,7 +123,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "run": "<string>",
+  "run": "<your run token: 32 lowercase hex characters>",
   "task": {
     "case_id": "<one of tutorial, overlap, edges, empty>",
     "offset_ms": <a whole number: integer shift, from -60000 to 60000 milliseconds>,
@@ -146,7 +146,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 Its fields:
 
-- `run` (text)
+- `run` (text): Your run token, 32 lowercase hex characters, the same as in the report file names
 - `task` (object): Exact task input
   - `case_id` (one of `tutorial`, `overlap`, `edges`, `empty`): Fixture
   - `offset_ms` (whole number): Integer shift, from -60000 to 60000 milliseconds

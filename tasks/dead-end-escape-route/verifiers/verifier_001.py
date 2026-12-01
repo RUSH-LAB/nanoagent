@@ -177,6 +177,8 @@ def check(workspace):
         return {"correct": False, "reason": "reached must have at least one step"}
     if len(steps) > max_steps:
         return {"correct": False, "reason": f"route takes {len(steps)} steps, more than max_steps {max_steps}"}
+    if len(steps) != shortest:
+        return {"correct": False, "reason": f"route takes {len(steps)} steps, the shortest takes {shortest}"}
 
     here = "p00"
     used = set()
