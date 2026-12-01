@@ -418,7 +418,7 @@ def ungiven_run_values(answer: dict[str, Any], run_files: dict[str, str], contex
     return found
 
 
-def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str, run_files: dict[str, str] | None = None, records: bool = False) -> str:
+def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str, run_files: dict[str, str] | None = None, records: bool = False, given: str = "") -> str:
     """The proposed answer and files, beside the files the proposal's runs wrote (``run_files``): the context
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
     a copy with one value changed. Run files that are the plugin's tool record (``records``) are the verifier's
@@ -426,7 +426,8 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     build_output(answer, task.output_type)
     if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/(Users|var|private|tmp|home|Volumes)/", leaf)):
         raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
-    if not records and (unexplained := ungiven_run_values(answer, run_files or {}, context)):
+    # ``given``: the case's whole text (its data calls' outputs, input and input files), beside the written context.
+    if not records and (unexplained := ungiven_run_values(answer, run_files or {}, f"{context}\n{given}")):
         raise ValueError(f"the runs write {unexplained[0]}, which the context never gives or derives: the agent writes that file too, so give each such value (or the rule that computes it) in the context")
     if re.search(r"\b(shown in|from|in) the (run|tool)('s)? output\b|\bthe run produced\b", context, re.I):
         raise ValueError("the context refers to a run's output, which the agent never sees: give what it holds instead")
@@ -1124,7 +1125,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         error = f"proposal {attempt} named runs the model had not seen"
                         continue
                     general: set[str] = set()
-                    if tool is not None and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout, general)):
+                    # A live case (the plugin reaches the network; no data calls, no inputs): the agent fetches what the
+                    # reference reads itself, so no read of it is data the case must give.
+                    live = bool(manifest.hosts) and not value["calls"] and not value["inputs"]
+                    if tool is not None and not live and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout, general)):
                         raise ValueError(NOT_COVERED + missing + ". Add the data calls that give these")
                     written_context = context
                     if general:
@@ -1151,7 +1155,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
-                        record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer))
+                        record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer),
+                            "\n".join([context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]))
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
                         if runs and takes_answer(value["runs"], answer):
