@@ -1125,7 +1125,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         error = f"proposal {attempt} named runs the model had not seen"
                         continue
                     general: set[str] = set()
-                    if tool is not None and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout, general)):
+                    # A live case (the plugin reaches the network; no data calls, no inputs): the agent fetches what the
+                    # reference reads itself, so no read of it is data the case must give.
+                    live = bool(manifest.hosts) and not value["calls"] and not value["inputs"]
+                    if tool is not None and not live and (missing := not_covered(manifest, task, tool, arguments, context, value["calls"], outputs, reads, config.timeout, general)):
                         raise ValueError(NOT_COVERED + missing + ". Add the data calls that give these")
                     written_context = context
                     if general:
