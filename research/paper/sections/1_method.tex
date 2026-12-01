@@ -5,9 +5,7 @@ We evaluate coding agents on real-world use cases. We collected all of them in a
 
 In that course, each student submits a \emph{task}, and we describe each task as a \emph{skill}: a short natural-language document that states the steps and rules of the task and the exact format of the answer. The skill is general: it applies equally to every use case of the task and reveals none of their data or answers.
 
-Each task comes with \emph{use cases}, which we derive from the student's own solution. The input of a use case is a prompt a user might type, with all the data it requires. A use case may also provide starting files and declare the network hosts it needs. The expected output is the answer the agent must produce. It comes from the student's own solution and checker.
-
-Each use case's output is checked by a \emph{verifier}. A verifier is a deterministic program, not a language model judge. By default it requires an exact match with the expected output. It accepts other answers only when the use case truly admits several correct ones.
+Each task comes with \emph{use cases}, which we derive from the student's own solution. A use case pairs an input with an expected output. The input is a prompt a user might type, with all the data it needs. The agent answers by writing an answer file in the format the skill specifies. The expected output is the correct answer, taken from the student's own solution and checker. A \emph{verifier}, a deterministic program rather than a language model, compares the agent's answer with the expected output. By default it requires an exact match, and it accepts other answers only when the use case truly admits several correct ones.
 
 The expected output of a use case is fixed when the use case is built. Its verifier is validated at the same time. The verifier must accept the expected output and reject every copy of it in which a single value is changed. Nothing outside the skill, its use cases and their verifiers is used to run a use case or to judge its result.
 
