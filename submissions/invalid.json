@@ -9,9 +9,24 @@
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier trusts judgement.json, which only the plugin's judge writes after installing the upgraded dependency, building the project and running its test suite (submissions/dep-upgrade/verifier/task.py, judge.py); a fair agent-side check would have to reproduce that whole install/build/test run"
   },
+  "file-organizer": {
+    "valid": false,
+    "category": "not made fair by the cutoff",
+    "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
+  },
   "issue-repro": {
     "valid": false,
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier needs a live repository checkout with its installed environment (start_instance) and a judge that runs the project's tests and fetches the upstream fix over the network (submissions/issue-repro/verifier/instance.py, judge.py)"
+  },
+  "ledger-reconcile": {
+    "valid": false,
+    "category": "not made fair by the cutoff",
+    "reason": "the answer includes a receipt only the plugin's save_reconciliation tool writes; after the generator learned to judge such tool records, 3 remakes (up to 10 proposals each) still produced no valid case: proposals gave malformed answers, hand-written receipts, or left the receipt's format, generator and case_sha256 rules unstated"
+  },
+  "telecommunications-flight-booking": {
+    "valid": false,
+    "category": "not made fair by the cutoff",
+    "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   }
 }
