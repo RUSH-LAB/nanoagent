@@ -45,7 +45,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "case": "<the case's name, as given>",
   "seed": <a whole number: the seed, as given>,
   "sql": "<your repaired query, the same text as in the report>",
-  "path": "<the report's path: reports/result-<digest>.json>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<the report's lowercase hex SHA-256>",
   "results": [
     {
