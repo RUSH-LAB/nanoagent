@@ -770,6 +770,21 @@ async def _call_tool(
     return (await _session_calls(manifest, [{"tool": tool, "arguments": arguments}], workspace=workspace, timeout=timeout, trace=trace))[0]
 
 
+async def served_tools(manifest: PluginManifest, *, workspace: Path, timeout: float) -> set[str]:
+    """The tools the plugin's server serves exactly as its manifest declares them."""
+    async with AsyncExitStack() as stack:
+        argv, launch_env = stack.enter_context(
+            launch(manifest.command, root=manifest.root, env={WORKSPACE_ENV: str(workspace.resolve()), "UV_NO_SYNC": "1", "UV_OFFLINE": "1"}, writable=[workspace], hosts=manifest.hosts)
+        )
+        params = StdioServerParameters(command=argv[0], args=argv[1:], cwd=manifest.root, env=launch_env)
+        read, write = await stack.enter_async_context(stdio_client(params))
+        session = await stack.enter_async_context(ClientSession(read, write))
+        with anyio.fail_after(timeout):
+            await session.initialize()
+            offered = {item.name: item for item in (await session.list_tools()).tools}
+    return {tool.name for tool in manifest.tools if tool.name in offered and offered[tool.name].inputSchema == tool.input and offered[tool.name].outputSchema == tool.output}
+
+
 async def call_tools(
     manifest: PluginManifest, calls: list[dict[str, Any]], *, workspace: Path, timeout: float, resolve: Any = None,
     trace: tuple[Path, Sequence[str]] | None = None, after: Any = None,
