@@ -342,8 +342,8 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"])
-    # Tool time: each of the main agent's tool results, from its start to its end (a subagent's work is the
-    # time of the tool call that started it).
+    # Tool time: each of the main agent's tool results, from its start to its end (a subagent's own tools
+    # are not the main agent's).
     tools_s = sum(item["t"] - item["started_at"] for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
     # The model measures, on the proxy's clock, the same for every harness: model, each request's time from
     # its body sent to its response's last byte, summed; first_token, the first request's time to its
@@ -396,8 +396,8 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
     calls = 0
     current: dict[str, int] = {}
     started: dict[str, float] = {}
-    called_by: dict[str, str] = {}
-    subagents: set[str] = set()
+    # Each subagent's id, and the agent that started it.
+    subagents: dict[str, str] = {}
 
     def entry(t: float, agent: str, kind: str, content: Any, model_call: int | None = None, **metadata: Any) -> dict[str, Any]:
         item = {"t": t, "agent": agent, "model_call": model_call, "type": kind, "content": content, **metadata}
@@ -408,11 +408,13 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
     for event in timeline:
         t, kind, agent = event["t"], event["type"], event.get("parent") or "main"
         if agent != "main" and agent not in subagents:
-            if agent not in called_by:
-                raise RuntimeError(f"a subagent's events came before the tool call {agent} that started it")
-            subagents.add(agent)
-            entry(started.get(agent, t), called_by[agent], "subagent_started", None, subagent_id=agent, tool_call_id=agent)
-        if kind == "call":
+            raise RuntimeError(f"subagent {agent}'s events came before its start")
+        if kind == "subagent_start":
+            subagents[event["id"]] = agent
+            entry(t, agent, "subagent_started", event["task"], subagent_id=event["id"], tool_call_id=event["tool_call_id"])
+        elif kind == "subagent_end":
+            entry(t, subagents[event["id"]], "subagent_finished", event["output"], subagent_id=event["id"])
+        elif kind == "call":
             calls += 1
             current[agent] = calls
             if calls == 1 and sent is not None:
@@ -427,25 +429,16 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
                 entry(t, agent, wanted, event["text"], current.get(agent))
         elif kind == "tool_start":
             started[event["id"]] = t
-            called_by.setdefault(event["id"], agent)
         elif kind == "tool":
-            called_by.setdefault(event["id"], agent)
             begun = started.get(event["id"])
             entry(t if begun is None else begun, agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, current.get(agent), tool_call_id=event["id"])
             entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, is_error=event["is_error"], exit_code=event.get("exit_code"))
-            if event["id"] in subagents:
-                entry(t, agent, "subagent_finished", event["output"], subagent_id=event["id"])
         elif kind == "note":
             if event["kind"] == "injected":
                 continue
             entry(t, agent, NOTE_TYPES[event["kind"]], event["text"])
     for turn in injected:
         entry(turn["t"], "main", INJECTED_TYPES[turn["source"]], turn["text"])
-    # A subagent's start is filled with its task: the arguments of the call that started it.
-    tasks = {item["tool_call_id"]: item["content"]["arguments"] for item in out if item["type"] == "assistant_tool_call"}
-    for item in out:
-        if item["type"] == "subagent_started":
-            item["content"] = tasks[item["subagent_id"]]
     out.sort(key=lambda item: item["t"])
     return out
 
