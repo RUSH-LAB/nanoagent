@@ -2206,6 +2206,9 @@ def move(
                     raise ValueError(f"{plugin} case {number:03d}: the plugin's verifier rejects the answer with its lists in canonical order")
                 # A file the student's verifier accepts with any one value changed is not judged: it leaves EXPECTED.
                 ignored = [name for name in files if all(plugin_accepts(manifest, task, arguments, reference, full, files | copy, mutated=True) for copy in file_copies({name: files[name]}))]
+                # A file whose content it ignores but whose absence it rejects must exist: kept, judged by the task's rules.
+                present = [name for name in ignored if not plugin_accepts(manifest, task, arguments, reference, full, {key: value for key, value in files.items() if key != name}, mutated=True)]
+                ignored = [name for name in ignored if name not in present]
                 if ignored:
                     print(f"{plugin} case {number:03d}: files the student's verifier does not judge, left out: {ignored}", flush=True)
                     files = {name: content for name, content in files.items() if name not in ignored}
@@ -2220,6 +2223,10 @@ def move(
 
                 pairs = [(answer, files if own is None else own) for answer, own in others]
                 pairs = [(answer, own) for answer, own in pairs if (canonical(answer, orders), own) != (expected, files)]
+                for name in present:
+                    # Any content is as correct (the student's verifier ignores it), and leaving the file out is wrong.
+                    pairs += [(expected, files | copy) for copy in [next(file_copies({name: files[name]}), None)] if copy is not None]
+                    pairs += [(expected, {key: value for key, value in files.items() if key != name})]
                 pairs = [readdressed(expected, answer, own) for answer, own in pairs]
                 pairs += [(answer, files) for answer in tolerant_copies(expected) + enum_swaps(expected, schema)]
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
