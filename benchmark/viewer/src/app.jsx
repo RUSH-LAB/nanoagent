@@ -357,9 +357,26 @@ function parsed(args) {
   }
 }
 
-// A header cell: a field of the entry and its value; a null value says it was not reported.
+// The family of an entry type, which colors it: setup, the model's output, a tool's execution, a turn the
+// harness added, or an event of the harness.
+const FAMILY = {
+  system_prompt: 'setup', tool_definitions: 'setup', user_prompt: 'setup',
+  assistant_reasoning: 'model', assistant_message: 'model', assistant_tool_call: 'model',
+  tool_result: 'tool',
+  injected_system_message: 'injected', injected_user_message: 'injected', injected_developer_message: 'injected',
+  harness_error: 'error', harness_retry: 'event', context_compaction: 'event',
+  subagent_started: 'event', subagent_finished: 'event',
+};
+
+// A header cell: a field of the entry (its name muted) and its value; a null value says it was not reported.
+// The type's value is a badge colored by its family; a boolean reads green when false is good (is_error).
 function Field({name, value}) {
-  return <span className="field"><span className="field-name">{name}:</span> {value ?? 'not reported'}</span>;
+  let shown = <span className="field-value">{String(value)}</span>;
+  if (value == null) shown = <span className="field-value missing">not reported</span>;
+  else if (name === 'type') shown = <span className={`type-badge ${FAMILY[value] ?? 'error'}`}>{value}</span>;
+  else if (name === 'is_error') shown = <span className={`field-value ${value === 'true' ? 'bad' : 'good'}`}>{value}</span>;
+  else if (name === 't') shown = <span className="field-value time">{value}</span>;
+  return <span className="field"><span className="field-name">{name}</span>{shown}</span>;
 }
 
 // The fields of an entry beyond t and type, in a fixed order per type; tool_definitions shows how many tools its content lists.

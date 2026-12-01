@@ -55,13 +55,26 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .ev.alone.injected { border-color: color-mix(in srgb, var(--color-warning) 55%, transparent); }
 .ev, .group-head { display: grid; grid-template-columns: 92px 270px minmax(0, 1fr); row-gap: 4px; padding-right: 10px; }
 .ev-head { display: contents; }
-.ev-head, .group-head { font-family: var(--font-family-code); font-size: var(--font-size-xs); }
+.ev-head, .group-head { font-size: var(--font-size-sm); line-height: 1.5; }
 .ev-head > span, .group-head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-t { text-align: right; padding-right: 16px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .group-label { grid-column: 2; font-weight: var(--font-weight-semibold); }
 .ev-details { display: flex; gap: 16px; }
 .ev.error .ev-type { color: var(--color-error); }
-.field-name { color: var(--color-text-secondary); }
+.field { display: inline-flex; align-items: baseline; gap: 6px; }
+.field-name { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+.field-value { font-family: var(--font-family-code); font-size: var(--font-size-xs); color: var(--color-text); }
+.field-value.time { color: var(--color-text); font-variant-numeric: tabular-nums; }
+.field-value.missing { font-family: inherit; font-style: italic; color: var(--color-text-secondary); }
+.field-value.good { color: var(--color-success); }
+.field-value.bad { color: var(--color-error); font-weight: var(--font-weight-semibold); }
+.type-badge { font-family: var(--font-family-code); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); padding: 1px 8px; border-radius: 999px; }
+.type-badge.setup { background: color-mix(in srgb, var(--color-text-secondary) 14%, transparent); color: var(--color-text); }
+.type-badge.model { background: color-mix(in srgb, var(--color-accent) 16%, transparent); color: var(--color-accent); }
+.type-badge.tool { background: var(--color-success-muted); color: var(--color-on-success-muted); }
+.type-badge.injected { background: var(--color-warning-muted); color: var(--color-on-warning-muted); }
+.type-badge.event { background: color-mix(in srgb, var(--color-text-secondary) 14%, transparent); color: var(--color-text-secondary); }
+.type-badge.error { background: color-mix(in srgb, var(--color-error) 16%, transparent); color: var(--color-error); }
 .ev-body { grid-column: 2 / -1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .ev.error .ev-body > span { color: var(--color-error); }
 .skill { scroll-margin-top: 110px; border: 1px solid var(--color-border); border-radius: var(--radius-element); padding: 4px 14px; }
