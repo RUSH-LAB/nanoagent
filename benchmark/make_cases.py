@@ -1111,7 +1111,12 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
-                        if runs and variant is not None:
+                        if runs and any(isinstance(text, str) and CODE.match(text) and text in json.dumps(value["runs"], ensure_ascii=False) for text in leaves(answer)):
+                            # The runs took the answer's code (run_tests {code}): what they wrote is the plugin's tool
+                            # record, which no agent can write. It leaves EXPECTED; each candidate gets its own.
+                            record["answer"] = (answer, files, reference, [], volatile)
+                            record["tool_runs"] = value["runs"]
+                        elif runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
                         reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
@@ -1729,10 +1734,25 @@ def pinned_others(config: MakeCasesConfig, client: OpenAI, task, context: str, d
     raise ValueError(f"{task.id}: no list of other answers of {config.attempts} could be read; the last: {error}")
 
 
+# A code answer whose runs take its code (run_tests {code}): the runs, the answer they were made for, and their
+# timeout. The plugin's tool writes a record the student's verifier demands and no agent can write; for each
+# candidate answer code makes that record again, its code put in the runs, before the verifier judges it.
+TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
+
+
 def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any], files: dict[str, str]) -> bool:
-    """Whether the plugin's verifier accepts ``answer`` with ``files`` beside it in a fresh workspace."""
+    """Whether the plugin's verifier accepts ``answer`` with ``files`` beside it in a fresh workspace (after the
+    tool record of a code answer is made for it: TOOL_RUNS)."""
     with tempfile.TemporaryDirectory() as scratch:
-        return verify_task(manifest, task.id, arguments, answer, reference, written(Path(scratch), answer, files))["valid"]
+        workspace = written(Path(scratch), answer, files)
+        if (tool_runs := TOOL_RUNS.get()) is not None:
+            runs, base, timeout = tool_runs
+            changed = {base[key]: answer[key] for key in base if isinstance(base[key], str) and isinstance(answer.get(key), str) and answer[key] != base[key]}
+            try:
+                asyncio.run(plugins.call_tools(manifest, swapped(runs, changed), workspace=workspace, timeout=timeout, resolve=chained))
+            except (RuntimeError, ValueError, TypeError):
+                return False  # the tool refuses the candidate (code that does not run): no record, rejected
+        return verify_task(manifest, task.id, arguments, answer, reference, workspace)["valid"]
 
 
 def verdicts(path: Path, answers: list[Any], with_files: bool) -> list[bool]:
@@ -1761,6 +1781,10 @@ def rules_check(
     ) + ("" if plugins.CASE_ENV.get() is None else (
         f"\n\nThe case's prepared environment: its Python is Path(workspace) / {json.dumps(plugins.CASE_ENV.get())} / \".venv\" / \"bin\" / \"python\"."
         " Run the task's tests with it via subprocess (a timeout, an empty environment but PATH, cwd inside the workspace), never the network."
+    )) + ("" if TOOL_RUNS.get() is None else (
+        "\n\nThe answer is code. The plugin's tool record of a test run (a file the plugin's run_tests writes) is in no agent's"
+        " workspace, so check never reads or demands it: check runs the task's tests on the answer's code itself, with"
+        " subprocess (sys.executable, a timeout, cwd inside the workspace), and accepts the code exactly when they pass."
     )) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
         f'Path(__file__).parents[1] / "skill" / "{name}" / "{resource}"' for resource in sorted(resources)
     ) + ". Their start: " + "; ".join(f"{name}: {content[:600]}" for name, content in sorted(resources.items())))}]
@@ -2238,6 +2262,8 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
             if "file" not in record:
                 raise ValueError(f"no fresh case: {record['reason']}")
             try:
+                if "tool_runs" in record:
+                    TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout))
                 move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
             except Exception as failure:  # any failure of the task is the plugin's new bug
                 enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
