@@ -316,6 +316,8 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
     a copy with one value changed."""
     build_output(answer, task.output_type)
+    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/[A-Za-z]", leaf)):
+        raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
     files = (run_files or {}) | files
@@ -1695,7 +1697,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as, shipped, tools),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
@@ -1768,7 +1770,8 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
     if match is None:
         raise ValueError("the skill has no answer shape under ## Your answer")
     # A shape already re-rendered has bare placeholders: quoted again, it reads as JSON.
-    shape = json.loads(re.sub(r'(?<![\w"])<([^<>"]*)>(?!")', r'"<\1>"', match.group(2)))
+    # Only a bare placeholder that is a whole value (after "key": or alone on a list's line) is quoted again.
+    shape = json.loads(re.sub(r'(?m)(^\s*|: )<([^<>"\n]*)>(?=,?$)', r'\1"<\2>"', match.group(2)))
 
     def render(value: Any, entry: dict[str, Any]) -> Any:
         nullable = any(option.get("type") == "null" for option in entry.get("anyOf", []))
@@ -1797,7 +1800,6 @@ def reshape_all() -> None:
         for path in folder.glob("skill/*/SKILL.md"):
             before = path.read_text(encoding="utf-8")
             after = reshaped(before, schema)
-            plugins.skill_frontmatter(after)
             if after != before:
                 path.write_text(after, encoding="utf-8")
                 print(f"{folder.name}: answer shape re-rendered", flush=True)
