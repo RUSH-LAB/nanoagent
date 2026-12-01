@@ -1,0 +1,4 @@
+{
+  "prompt": "Somewhere in csvsum's history a commit broke the tests: they pass at the oldest commit and fail at the newest. Can you track down the first commit that broke them? Use the bisect skill, record the test runs that prove it, and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
