@@ -497,7 +497,7 @@ def main(config: RunConfig) -> int:
 
     def report(result: Result) -> None:
         nonlocal errors
-        errors += result.error is not None
+        errors += result.result["error"] is not None
         print(
             f"{config.harness.value} · {config.model.value} · {result.run['case']}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
             + ("" if outcome(result.result) == "right" else f" · {result.result['error'] if result.result['check'] is None else result.result['check']['reason']}"),
