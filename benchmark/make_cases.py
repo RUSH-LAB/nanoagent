@@ -1193,6 +1193,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             # candidate of the proof gets its own, made with its own fields.
                             record["answer"] = (answer, files, reference, [], volatile)
                             record["tool_runs"] = value["runs"]
+                            record["tool_records"] = sorted(runs)
                         elif runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -1613,6 +1614,9 @@ def case_prompt(
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths and str(value) not in copied})] if leaked]
         # A name the case's own data holds (a poisoned listing quoting a tool) is quoting the data, never a leak.
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and (name in tools or name not in rules)})] if found]
+        # The plugin's tool record is no agent's: a prompt never asks for it or names where it lies.
+        if (tool_runs := TOOL_RUNS.get()) is not None and (named_records := sorted({name.split("/")[0] + "/" for name in tool_runs[3] if "/" in name and name.split("/")[0] + "/" in prompt})):
+            problems.append(f"it names {named_records}, where the plugin's own tool record lies, which no agent writes or needs: leave it out")
         # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
         known = set(plugins.CASE_FILES.get()) | {name for name in answer if "/" in name or "." in name} | set(paths) | set(shipped)
         problems += [
@@ -1822,7 +1826,7 @@ def pinned_others(config: MakeCasesConfig, client: OpenAI, task, context: str, d
 # A code answer whose runs take its code (run_tests {code}): the runs, the answer they were made for, and their
 # timeout. The plugin's tool writes a record the student's verifier demands and no agent can write; for each
 # candidate answer code makes that record again, its code put in the runs, before the verifier judges it.
-TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
+TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float, list[str]] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
 
 
 def takes_answer(runs: list[dict[str, Any]], answer: dict[str, Any]) -> bool:
@@ -1867,7 +1871,7 @@ def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any],
     with tempfile.TemporaryDirectory() as scratch:
         workspace = written(Path(scratch), answer, files)
         if (tool_runs := TOOL_RUNS.get()) is not None:
-            runs, base, timeout = tool_runs
+            runs, base, timeout, _ = tool_runs
             try:
                 asyncio.run(plugins.call_tools(manifest, substituted(runs, base, answer), workspace=workspace, timeout=timeout, resolve=chained))
             except (RuntimeError, ValueError, TypeError):
@@ -2400,7 +2404,7 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
                 raise ValueError(f"no fresh case: {record['reason']}")
             try:
                 if "tool_runs" in record:
-                    TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout))
+                    TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout, record["tool_records"]))
                 move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
             except Exception as failure:  # any failure of the task is the plugin's new bug
                 enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
