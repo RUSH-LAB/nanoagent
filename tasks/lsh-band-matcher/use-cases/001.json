@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you find which documents collide with the query signature? There's one document, alpha, whose signature is 1, 2, 3. The query is also 1, 2, 3. We're using 1 band and 3 rows. Please use the find-lsh-candidates skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
