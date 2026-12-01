@@ -23,6 +23,8 @@ source_chars: 120000
 move: []
 # Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
 remake: []
+# Re-render every made task's answer shape and working-directory wording from its contract (nothing else changes).
+reshape: false
 # The model's request for a case's prompt: what a user would type, which code checks gives every value of
 # the case's data and no answer value.
 case_prompt: |-

@@ -116,6 +116,9 @@ class MakeCasesConfig(Config):
     move: list[str] = MISSING
     # Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
     remake: list[str] = MISSING
+    # Re-render every made task's answer shape (placeholders of numbers, booleans and nullable values without
+    # quotes) and its working-directory wording, from its contract's types; nothing else of a skill changes.
+    reshape: bool = MISSING
     skill_prompt: str = MISSING
     # The model's request for a case's prompt, with the task's {skill} name and {description} and the case's {data}.
     case_prompt: str = MISSING
@@ -1755,6 +1758,51 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
         raise
 
 
+def reshaped(text: str, schema: dict[str, Any]) -> str:
+    """A SKILL.md with its answer shape re-rendered from the output's JSON ``schema`` (each placeholder kept,
+    a number's, a boolean's or a nullable value's written without quotes, with its type first) and every
+    "in the current directory" made "in your working directory (the folder you were started in)"."""
+    text = text.replace("in the current directory", "in your working directory (the folder you were started in)")
+    text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
+    match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
+    if match is None:
+        raise ValueError("the skill has no answer shape under ## Your answer")
+    # A shape already re-rendered has bare placeholders: quoted again, it reads as JSON.
+    shape = json.loads(re.sub(r'(?<![\w"])<([^<>"]*)>(?!")', r'"<\1>"', match.group(2)))
+
+    def render(value: Any, entry: dict[str, Any]) -> Any:
+        nullable = any(option.get("type") == "null" for option in entry.get("anyOf", []))
+        entry = next((option for option in entry.get("anyOf", []) if option.get("type") != "null"), entry)
+        if isinstance(value, dict):
+            properties = entry.get("properties", {})
+            return {key: render(item, properties.get(key, {})) if key in properties else item for key, item in value.items()}
+        if isinstance(value, list):
+            return [render(item, entry.get("items", {})) for item in value]
+        if isinstance(value, str) and value.startswith("<") and value.endswith(">") and "enum" not in entry:
+            what = re.sub(r"^(a whole number|a number|true or false|text)( or null)?(, not text)?: ", "", value[1:-1])
+            what = re.sub(r", or null$", "", what)
+            return plugins.placeholder(entry.get("type"), what, nullable)
+        return value
+
+    rendered = plugins.unquoted(json.dumps(render(shape, schema), indent=2, ensure_ascii=False))
+    return text[: match.start(2)] + rendered + text[match.end(2):]
+
+
+def reshape_all() -> None:
+    """Re-render every made task's skill (reshaped), from its plugin's contract: the benchmarked task's output."""
+    for folder in sorted(path for path in plugins.TASKS.iterdir() if path.is_dir()):
+        manifest = plugins.load_manifest(plugins.SUBMISSIONS / folder.name)
+        _, _, task_id = plugin_row(plugins.SUBMISSIONS / folder.name)
+        schema = output_schema(manifest.task(task_id).output_type)
+        for path in folder.glob("skill/*/SKILL.md"):
+            before = path.read_text(encoding="utf-8")
+            after = reshaped(before, schema)
+            plugins.skill_frontmatter(after)
+            if after != before:
+                path.write_text(after, encoding="utf-8")
+                print(f"{folder.name}: answer shape re-rendered", flush=True)
+
+
 def plugin_row(folder: Path) -> tuple[str, str, str]:
     """One plugin of submissions/: its name, its version, and the task it is benchmarked by (empty when it has none)."""
     manifest = yaml.safe_load((folder / plugins.MANIFEST).read_text(encoding="utf-8"))
@@ -1770,6 +1818,9 @@ def plugin_row(folder: Path) -> tuple[str, str, str]:
 
 
 def main(config: MakeCasesConfig) -> int:
+    if config.reshape:
+        reshape_all()
+        return 0
     rows = [plugin_row(folder) for folder in sorted(plugins.SUBMISSIONS.iterdir()) if folder.is_dir()]
     benchmarked = {plugin: task for plugin, _, task in rows if task}
     versions = {plugin: version for plugin, version, _ in rows}
