@@ -148,8 +148,8 @@ class Result(Output):
 
     run: which run this is: task, case, codehash (plugins.codehash), harness, harness_version, model and
     started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
-    given: what the model got, as the harness sent it in its first model request (system_prompt and tools,
-    null and [] when it made none), the use case's prompt (user_prompt) and the skill (name and text).
+    given: what the benchmark gives the agent: the use case's prompt (user_prompt) and the skill (name and
+    text). What the harness sent the model (its system prompt and tools) is in the transcript.
     result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
     could run), and what failed (error); the case's EXPECTED, the answer.json the harness wrote
     (answer_json), its last reply (final_message), why it stopped (stop_reason) and the verifier file,
@@ -175,7 +175,8 @@ class Transcript(Output):
     got its work; ``agent``, "main" or a subagent's id; ``model_call``, the number of the model call that
     produced it (1, 2, ... in the order the harness made them), null for what no model call produced.
     The types, each holding one content: system_prompt and tool_definitions (as the harness sent them in
-    its first model request), user_prompt, assistant_reasoning, assistant_message, assistant_tool_call
+    its first model request; none when it made none) and user_prompt, the agent's setup, first and at t 0 in
+    that order; assistant_reasoning, assistant_message, assistant_tool_call
     (content {name, arguments}; also tool_call_id), tool_result (the tool's output; also tool_call_id,
     started_at, is_error and exit_code, null when the harness reports none), injected_system_message,
     injected_user_message and injected_developer_message (a turn the harness put in its requests),
@@ -358,10 +359,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
             "task": case.plugin, "case": case.id, "codehash": codehash, "harness": config.harness.value, "harness_version": done["version"],
             "model": config.model.value, "started_at": started,
         },
-        given={
-            "system_prompt": None if done["sent"] is None else done["sent"]["system"], "tools": [] if done["sent"] is None else done["sent"]["tools"],
-            "user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill},
-        },
+        given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
             "check": check, "error": done["error"], "expected": expected, "answer_json": done["output"], "final_message": done["answer"],
             "stop_reason": done["stop_reason"], "verifier": str(case.verifier),
@@ -404,7 +402,11 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
         out.append(item)
         return item
 
-    out.append({"t": 0.0, "agent": "main", "model_call": None, "type": "user_prompt", "content": prompt})
+    # The agent's setup, held from the start and sent in this order in every request: first (the sort is stable).
+    if sent is not None:
+        entry(0.0, "main", "system_prompt", sent["system"])
+        entry(0.0, "main", "tool_definitions", sent["tools"])
+    entry(0.0, "main", "user_prompt", prompt)
     for event in timeline:
         t, kind, agent = event["t"], event["type"], event.get("parent") or "main"
         if agent != "main" and agent not in subagents:
@@ -415,9 +417,6 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
         if kind == "call":
             calls += 1
             current[agent] = calls
-            if calls == 1 and sent is not None:
-                entry(t, "main", "system_prompt", sent["system"])
-                entry(t, "main", "tool_definitions", sent["tools"])
         elif kind == "delta":
             wanted = "assistant_reasoning" if event["kind"] == "reasoning" else "assistant_message"
             last = next((item for item in reversed(out) if item["agent"] == agent), None)

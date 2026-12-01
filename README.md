@@ -46,7 +46,7 @@ A run's folder holds exactly what `run.RunFolder` declares:
 
 ```
 result.json       every value stated once, in five groups (run.Result): run (task, case, codehash, harness,
-                  its version, model, start), given (system prompt and tools as sent, user prompt, skill),
+                  its version, model, start), given (user prompt, skill),
                   result (check's return, error, EXPECTED, answer.json, final message, stop reason),
                   workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
                   model time, first token and generation on the proxy's clock, the same for every harness)
@@ -55,7 +55,8 @@ transcript.json   the trace: one list of entries in time order, each one thing t
                   assistant_reasoning, assistant_message, assistant_tool_call, tool_result,
                   injected_system_message, injected_user_message, injected_developer_message,
                   harness_error, harness_retry, context_compaction, subagent_started, subagent_finished;
-                  each with its time, its agent ("main" or a subagent's id) and its model call
+                  each with its time, its agent ("main" or a subagent's id) and its model call;
+                  system_prompt, tool_definitions and user_prompt (the agent's setup) first, at t 0
 workspace/        what the harness wrote, its working directory
 raw/              the ground truth, byte for byte, in exactly two folders:
   model/            what the proxy saw, the same for every harness:

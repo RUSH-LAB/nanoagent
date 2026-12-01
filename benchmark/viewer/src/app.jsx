@@ -1,6 +1,7 @@
-// The run viewer: a grid of task / use case × model · harness, and one run on a full-window page: its task
-// (system prompt, user prompt, skill), trace, output, check and efficiency, in that order, each collapsible.
-// #run=<folder>&section=trace opens a run at that section; &skill=open expands the skill.
+// The run viewer: a grid of task / use case × model · harness, and one run on a full-window page: result.json's
+// given, transcript.json's entries, then result.json's result, workspace and efficiency, each collapsible.
+// Every label is the name of the field or entry type it shows.
+// #run=<folder>&section=transcript opens a run at that section; &skill=open expands the skill.
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Theme} from '@astryxdesign/core/theme';
@@ -21,8 +22,8 @@ const sec = (x) => `${Number(x).toFixed(x < 10 ? 2 : 1)} s`;
 const usd = (x) => `$${Number(x).toFixed(4)}`;
 const num = (x) => Number(x).toLocaleString();
 const SEP = '\u0000';
-const SECTIONS = [['task', 'Task'], ['trace', 'Trace'], ['output', 'Output'], ['check', 'Check'], ['efficiency', 'Efficiency']];
-const OPEN = {task: true, trace: false, output: true, check: true, efficiency: false};
+const SECTIONS = ['given', 'transcript', 'result', 'workspace', 'efficiency'];
+const OPEN = {given: true, transcript: false, result: true, workspace: false, efficiency: false};
 const STORED = 'viewer.sections';
 
 // Which sections are open, kept in localStorage across runs; the defaults when it can't be read.
@@ -86,11 +87,11 @@ function App() {
       <header className="top">
         <Heading level={1} weight="semibold">Benchmark runs</Heading>
         <div className="filters">
-          {filter('task', 'Task', uniq('task'))}
-          {filter('model', 'Model', uniq('model'))}
-          {filter('harness', 'Harness', uniq('harness'))}
-          {filter('outcome', 'Outcome', ['right', 'wrong', 'error'])}
-          <Switch label="show old versions" value={old} onChange={setOld} />
+          {filter('task', 'task', uniq('task'))}
+          {filter('model', 'model', uniq('model'))}
+          {filter('harness', 'harness', uniq('harness'))}
+          {filter('outcome', 'outcome', ['right', 'wrong', 'error'])}
+          <Switch label="old codehash" value={old} onChange={setOld} />
         </div>
       </header>
       <main>
@@ -153,18 +154,18 @@ function Cell({runs, openRun, onOpen}) {
   const r = runs.find((x) => x.run === (runs.some((y) => y.run === openRun) ? openRun : picked)) ?? runs[0];
   return (
     <div className="cellbox">
-      <button type="button" className={`cell ${r.outcome}${r.run === openRun ? ' open' : ''}`} title={`${r.codehash} · ${r.started_at} · ${sec(r.latency)} · ${usd(r.cost)}`} onClick={() => onOpen(r.run)}>
+      <button type="button" className={`cell ${r.outcome}${r.run === openRun ? ' open' : ''}`} title={`codehash ${r.codehash} · started_at ${r.started_at} · seconds.total ${sec(r.latency)} · cost_usd ${usd(r.cost)}`} onClick={() => onOpen(r.run)}>
         {r.outcome}
       </button>
       {runs.length > 1 && (
         <label className="count" title="Pick another run of this cell">
           ×{runs.length}
           <select value={r.run} onChange={(e) => { setPicked(e.target.value); onOpen(e.target.value); }}>
-            {runs.map((x) => <option key={x.run} value={x.run}>{x.started_at} · {x.old ? 'old version · ' : ''}{x.codehash} · {x.outcome}</option>)}
+            {runs.map((x) => <option key={x.run} value={x.run}>started_at {x.started_at} · codehash {x.codehash}{x.old ? ' (old)' : ''} · outcome {x.outcome}</option>)}
           </select>
         </label>
       )}
-      {r.old && <span className="old">old version · {r.codehash}</span>}
+      {r.old && <span className="old">old codehash {r.codehash}</span>}
     </div>
   );
 }
@@ -205,37 +206,34 @@ function Run({id, section, skill, onSkill, onClose}) {
       <div className="dhead">
         <div className="dtitle">
           <Button label="← All runs" size="sm" variant="secondary" onClick={onClose} />
-          <Heading level={2} weight="semibold">{d.task} / {d.case} · {d.model} · {d.harness}</Heading>
+          <Heading level={2} weight="semibold">{d.run.task} / {d.run.case} · {d.run.model} · {d.run.harness}</Heading>
         </div>
-        <code className="folder">{d.run} · {d.codehash} · {d.current ? 'current version' : 'old version'}</code>
-        <nav className="jump">{SECTIONS.map(([name, label]) => <button key={name} type="button" onClick={() => jump(name)}>{label}</button>)}</nav>
+        <code className="folder">{d.folder} · codehash {d.run.codehash}{d.current ? '' : ' (old)'}</code>
+        <nav className="jump">{SECTIONS.map((name) => <button key={name} type="button" onClick={() => jump(name)}>{name}</button>)}</nav>
       </div>
       <div className="dbody">
-        {fold('task', <>
-          <Block title="System prompt · as sent to the model" value={d.system_prompt ?? 'the harness made no model request'} />
-          <Block title={`Tools · ${d.tools.length} as sent to the model`} value={d.tools} />
-          <Block title="User prompt" value={d.prompt} />
-          <Skill text={d.skill} isOpen={skill} onOpenChange={onSkill} />
+        {fold('given', <>
+          <Block title="user_prompt" value={d.given.user_prompt} />
+          <Skill text={d.given.skill.text} isOpen={skill} onOpenChange={onSkill} />
         </>)}
-        {fold('trace', <Trace entries={d.trace} />)}
-        {fold('output', <Output d={d} />)}
-        {fold('check', <>
-          <Pairs items={[['verifier', <code key="v">{d.verifier}</code>]]} />
-          {d.check === null ? <Block title="check(workspace) did not run: the run failed" value={d.error} /> : <Block title="check(workspace) returned:" value={d.check} />}
-          <Block title="Workspace at the end (given: the case's input files; judged: the files check reads; other: what the harness left)" value={d.workspace} />
+        {fold('transcript', <Trace entries={d.entries} />)}
+        {fold('result', <>
+          <Pairs items={[['verifier', <code key="v">tasks/{d.run.task}/{d.result.verifier}</code>]]} />
+          {d.result.error != null && <Block title="error" value={d.result.error} />}
+          <Block title="check" value={d.result.check} />
           <div className="compare">
-            <Block title="EXPECTED" value={d.expected} />
-            <Output d={d} />
+            <Block title="expected" value={d.result.expected} />
+            <Block title="answer_json" value={d.result.answer_json} />
           </div>
         </>)}
+        {fold('workspace', <Block title="workspace" value={d.workspace} />)}
         {fold('efficiency', (
           <Pairs items={[
-            ['latency', sec(d.efficiency.latency)],
-            ['model time', sec(d.efficiency.model)],
-            ['tool time', sec(d.efficiency.tools)],
-            ['overhead', sec(d.efficiency.overhead)],
-            ['tokens', `${num(d.efficiency.input_tokens)} in · ${num(d.efficiency.output_tokens)} out`],
-            ['cost', usd(d.efficiency.cost)],
+            ...Object.entries(d.efficiency.seconds).map(([k, v]) => [`seconds.${k}`, v == null ? 'null' : sec(v)]),
+            ...Object.entries(d.efficiency.tokens).map(([k, v]) => [`tokens.${k}`, num(v)]),
+            ['cost_usd', usd(d.efficiency.cost_usd)],
+            ['model_calls', num(d.efficiency.model_calls)],
+            ['tool_calls', num(d.efficiency.tool_calls)],
           ]} />
         ))}
       </div>
@@ -256,7 +254,7 @@ function Skill({text, isOpen, onOpenChange}) {
     <div id="s-skill" className="skill">
       <Collapsible isOpen={isOpen} onOpenChange={onOpenChange} trigger={(
         <div className="skill-head">
-          <Text size="xs" color="secondary">Skill</Text>
+          <Text size="xs" color="secondary">skill</Text>
           <Heading level={4} weight="semibold">{field('name')}</Heading>
           <Text color="secondary">{field('description')}</Text>
         </div>
@@ -267,16 +265,10 @@ function Skill({text, isOpen, onOpenChange}) {
   );
 }
 
-function Output({d}) {
-  return d.error != null ? <Block title="error" value={d.error} />
-    : <Block title="answer.json" value={d.output ?? 'none'} />;
-}
-
 function Section({name, isOpen, onToggle, children}) {
-  const label = SECTIONS.find(([n]) => n === name)[1];
   return (
     <section id={`s-${name}`} className="section">
-      <Collapsible chevronPosition="start" isOpen={isOpen} onOpenChange={onToggle} trigger={<Heading level={3} weight="semibold">{label}</Heading>}>
+      <Collapsible chevronPosition="start" isOpen={isOpen} onOpenChange={onToggle} trigger={<Heading level={3} weight="semibold">{name}</Heading>}>
         <div className="section-body">{children}</div>
       </Collapsible>
     </section>
@@ -381,12 +373,13 @@ function parsed(args) {
   }
 }
 
-// One entry: its type, time and model call, the metadata it carries, and its whole content.
+// One entry: its type (tool_definitions with its count), t, model_call, the metadata it carries by name, and its whole content.
 function Entry({e, why}) {
-  const head = [why ? `error: ${why} · ${e.type}` : e.type, `t ${Number(e.t).toFixed(2)} s`, e.model_call == null ? 'no model call' : `model call ${e.model_call}`];
-  if (e.type === 'assistant_tool_call') head.push(e.content.name, e.tool_call_id);
-  if (e.type === 'tool_result') head.push(e.tool_call_id, e.exit_code == null ? 'no exit code' : `exit ${e.exit_code}`, ...(e.is_error ? ['is_error'] : []));
-  if (e.type === 'subagent_started' || e.type === 'subagent_finished') head.push(e.subagent_id);
+  const type = e.type === 'tool_definitions' ? `tool_definitions · ${e.content.length}` : e.type;
+  const head = [why ? `error: ${why} · ${type}` : type, `t ${Number(e.t).toFixed(2)} s`, `model_call ${e.model_call ?? 'null'}`];
+  if (e.type === 'assistant_tool_call') head.push(`name ${e.content.name}`, `tool_call_id ${e.tool_call_id}`);
+  if (e.type === 'tool_result') head.push(`tool_call_id ${e.tool_call_id}`, `exit_code ${e.exit_code ?? 'null'}`, `is_error ${e.is_error}`);
+  if (e.type === 'subagent_started' || e.type === 'subagent_finished') head.push(`subagent_id ${e.subagent_id}`);
   const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.type === 'subagent_started' ? parsed(e.content) : e.content;
   const tone = why || e.type === 'harness_error' || (e.type === 'tool_result' && e.is_error) ? 'error'
     : e.type.startsWith('assistant_') ? 'assistant' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';

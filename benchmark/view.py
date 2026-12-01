@@ -3,10 +3,9 @@
     ./run.sh view [outputs=<folder>]
 
 The page (viewer/, built with the Astryx design system into viewer/dist/ by install.sh, no CDN) shows
-a grid of task / use case × model × harness, and a run's task (system prompt as configured and as sent,
-the tools sent, prompt, skill), trace,
-output, check and efficiency when its cell is clicked. Every request reads the folder afresh, so runs a
-sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
+a grid of task / use case × model × harness, and a run's result.json groups (given, result, workspace,
+efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
+type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
 folder has now (plugins.codehash); the grid shows runs of other hashes only when asked. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
@@ -102,24 +101,15 @@ def runs() -> dict:
 
 
 def run_detail(run: str) -> dict:
-    """The run's task (system prompt, user prompt, skill), trace, output, check and efficiency, and nothing else."""
+    """The run: its folder, whether its codehash is current, result.json's groups as written, and transcript.json's entries."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["entries"]
-    run_, given, result, seconds = r["run"], r["given"], r["result"], r["efficiency"]["seconds"]
+    task = r["run"]["task"]
     return {
-        "run": home.name, "task": run_["task"], "case": run_["case"], "model": run_["model"], "harness": run_["harness"],
-        "codehash": run_["codehash"], "current": (plugins.TASKS / run_["task"] / "use-cases").is_dir() and run_["codehash"] == plugins.codehash(run_["task"]),
-        "system_prompt": given["system_prompt"], "tools": given["tools"], "prompt": given["user_prompt"], "skill_name": given["skill"]["name"], "skill": given["skill"]["text"],
-        # transcript.json's entries, every one, in time order.
-        "trace": transcript,
-        "output": result["answer_json"], "error": result["error"],
-        "outcome": outcome(r), "verifier": f"tasks/{run_['task']}/{result['verifier']}", "check": result["check"], "expected": result["expected"], "workspace": r["workspace"],
-        "efficiency": {
-            "latency": seconds["total"], "model": seconds["model"], "tools": seconds["tools"], "overhead": seconds["overhead"],
-            "input_tokens": r["efficiency"]["tokens"]["input"], "output_tokens": r["efficiency"]["tokens"]["output"], "cost": r["efficiency"]["cost_usd"],
-        },
+        "folder": home.name, "current": (plugins.TASKS / task / "use-cases").is_dir() and r["run"]["codehash"] == plugins.codehash(task),
+        **{name: r[name] for name in FIELDS}, "entries": transcript,
     }
 
 
