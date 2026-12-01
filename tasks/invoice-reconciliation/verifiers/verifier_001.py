@@ -6,9 +6,10 @@ benchmark/make_cases.py.
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
 order the skill fixes, text as written, and true or false never taken for a number. The reason names the
-first value that differs.
+first value that differs. The report's bytes must also have the SHA-256 its name gives.
 """
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -35,6 +36,9 @@ def check(workspace):
             return {"correct": False, "reason": f"there is no {name}"}
         except UnicodeDecodeError:
             return {"correct": False, "reason": f"{name} is not UTF-8 text"}
+        digest = EXPECTED["answer.json"]["digest"]
+        if name != "answer.json" and hashlib.sha256((Path(workspace) / name).read_bytes()).hexdigest() != digest:
+            return {"correct": False, "reason": f"the bytes of {name} do not have the SHA-256 {digest}"}
         try:
             pending.append((name, json.loads(text) if name.endswith(".json") else text, EXPECTED[name]))
         except json.JSONDecodeError as error:
