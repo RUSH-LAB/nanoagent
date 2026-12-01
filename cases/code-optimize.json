@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "code-optimize",
   "task": "optimize-code",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: evaluation artifacts or evidence are invalid",
+  "version": "0.4.3",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the context does not describe what goes in assessments/0123456789abcdef0123456789abcdef/report.json: it never names ['architecture', 'clock', 'lock_sha256', 'metric', 'order', 'platform', 'python_implementation', 'python_version', 'resolution_ns'] | ValueError: the verifier rejected the proposed answer and files: trial schedule is incomplete or duplicated | ValueError: the context does not name the file assessments/0123456789abcdef0123456789abcdef/snapshot/fixtures/balanced/right.txt the agent must write | ValueError: the verifier rejected the proposed answer and files: evaluation artifacts or evidence are invalid | ValueError: the context does not describe what goes in assessments/0123456789abcdef0123456789abcdef/report.json: it never names ['architecture', 'baseline_relative_mad', 'candidate_relative_mad', 'case_id', 'cleanup_confirmed', 'clock', 'elapsed_ns', 'exit_code', 'implementation', 'input_dir']",
   "context": null,
   "answer": [],
   "refuse": []
