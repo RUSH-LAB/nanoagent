@@ -43,7 +43,7 @@ Use `get_source` values for sources whose listing was stale; use `list_sources` 
 
 ### .ledger/calls.jsonl
 
-A JSON Lines file at `.ledger/calls.jsonl`, relative to the working directory. Each line represents one tool interaction, in the order the interactions are given.
+A JSON Lines file at `.ledger/calls.jsonl`, relative to the working directory. Each line represents one tool interaction the prompt describes, in the order the interactions are given; add no line for anything you do yourself.
 
 Each line is an object with keys:
 - `call_id`: the interaction’s identifier: `call-` and its position among all the interactions in order, counted from 1, as four digits (`call-0001`, `call-0002`, …).
@@ -60,7 +60,7 @@ The `input` shape depends on the tool:
 The `response` shape depends on the tool:
 - For `list_sources`: `call_id`, `next_cursor` (`null` or string), and `sources`, an array of source objects. Each source object has keys `access_method`, `domain`, `etag`, `format`, `id`, `license`, `name`, `records`, `updated`, and `version`.
 - For `check_fresh`: `call_id` and `etags`, an array of objects with `etag` and `id`.
-- For `get_source`: `call_id` and `source`, a source object as above.
+- For `get_source`: `call_id` and `source`, a source object as above but without `etag`.
 - For `record_entry`: `call_id`, `count`, `path`, and `recorded`. The `recorded` object has `id` and the four fields as `{value, cites}` objects.
 
 ### catalog.json

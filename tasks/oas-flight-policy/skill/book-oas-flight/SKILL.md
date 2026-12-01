@@ -64,6 +64,13 @@ Use these rules in order:
 
 For every decision, choose the reason code, approval role, and handbook clause from the provided closed lists, using NONE where nothing applies. If the offer booked differs from what the traveller asked for, choose the reason code that explains why the requested part is not allowed.
 
+For `clause`, name the section of the rule the decision turns on:
+
+- an economy booking at the lowest logical fare with no preference in play: `TRAVEL_CLASS`, `CLASS_OF_SERVICE`, `LOWEST_LOGICAL_FARE` or `LOWEST_LOGICAL_FARE_DEFINITION`;
+- a premium cabin request: `TRAVEL_CLASS`, `CLASS_OF_SERVICE`, `PREMIUM_TRAVEL` or `CABIN_EXCEPTIONS`;
+- a stated routing preference weighed against a cheaper offer: `COMPARABLE_OPTIONS`, `PERSONAL_PREFERENCE`, `PERSONAL_PREFERENCE_DEFINITION`, `CONNECTIONS`, `LOWEST_LOGICAL_FARE` or `LOWEST_LOGICAL_FARE_DEFINITION`;
+- a booking fewer than 21 days before travel: `ADVANCE_TIMELINESS`.
+
 ## Your answer
 
 Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
