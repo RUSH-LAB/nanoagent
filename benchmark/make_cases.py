@@ -582,6 +582,15 @@ def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) ->
     return made[0]
 
 
+def writes_files(manifest, task, calls: list[dict[str, Any]], timeout: float) -> bool:
+    """Whether data calls leave files the task works on in their workspace (they are inputs, not pure reads)."""
+    try:
+        data_session(manifest, task, calls, timeout)
+    except ValueError as error:
+        return str(error).startswith("the calls left files")
+    return False
+
+
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """The output of one call the model named, and what it read: a call to any tool of the plugin but the
     task's reference that is a pure read (it leaves no file in its workspace, and gives the same output when
@@ -919,6 +928,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_TIMES.set({})
                     plugins.CASE_ENV.set(None)
+                    if value["calls"] and "$from" not in json.dumps(value["calls"]) and writes_files(manifest, task, value["calls"], config.timeout):
+                        # Calls that write the files the task works on are inputs, moved there by code (made twice, they
+                        # must write the same bytes): the agent reads the files, which the context must name.
+                        value["inputs"], value["calls"] = [*value["inputs"], *value["calls"]], []
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
                         # The inputs' real paths, shown once, so the calls and the context name them exactly.
