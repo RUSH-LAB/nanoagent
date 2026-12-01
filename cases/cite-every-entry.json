@@ -3,7 +3,7 @@
   "plugin": "cite-every-entry",
   "task": "cite-every-entry",
   "version": "0.2.0",
-  "bug": "a fresh case was kept, but its task could not be made: ValueError: cite-every-entry: no prompt of 5 gave the case's data and nothing else",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: cite-every-entry: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []
