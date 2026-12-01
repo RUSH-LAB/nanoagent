@@ -80,6 +80,12 @@ class Model(Enum):
     DEEPSEEK_V4_FLASH = "deepseek/deepseek-v4-flash-0731"
 
 
+class KeptBenchmarkCode(Enum):
+    """The older benchmark code hashes config.yaml may keep (kept_benchmark_code_hashes)."""
+
+    CODE_64B2C9D3 = "64b2c9d3"
+
+
 @dataclass
 class HarnessOptions(Config):
     """A harness's runner options, beyond the model and its route to OpenRouter that every runner gets:
@@ -139,6 +145,8 @@ class RunConfig(Config):
     system_prompt: str = MISSING
     # Each harness's runner options (every runner also gets the model and its route to OpenRouter).
     harness_options: dict[Harness, HarnessOptions] = MISSING
+    # Older benchmark code hashes whose finished runs still count, each with why (counted).
+    kept_benchmark_code_hashes: dict[KeptBenchmarkCode, str] = MISSING
 
 
 @dataclass
@@ -181,7 +189,8 @@ class Transcript(Output):
         arguments}; also tool_call_id), each at the end of its model call;
       * executed by the harness: tool_result (the tool's output as the harness reports it; also tool_call_id,
         started_at and ended_at (its execution's; t is its ended_at), is_error and exit_code, null when the
-        harness reports none);
+        harness reports none) and tool_result_modified_by_harness (the result exactly as the harness sent it, when
+        that does not hold the reported output, or the harness never reported the call in a failed run; also tool_call_id);
       * injected by the harness, read from its requests as sent: injected_system_message_by_harness,
         injected_user_message_by_harness and injected_developer_message_by_harness (a whole turn),
         injected_text_in_user_message_by_harness (a text part of a user message that also holds the prompt or
@@ -233,10 +242,15 @@ def harness_version(harness: str) -> str:
     return npm_version(harness)
 
 
-def finished(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, harness: str, model: str) -> int:
-    """How many runs of this task code, benchmark code, case, harness and model have a result.json."""
-    prefix = run_prefix(plugin, task_code_hash, benchmark_code_hash, case, harness, model)
-    return len(list(OUTPUTS.glob(f"{prefix}--started-at-{'[0-9]' * 8}T{'[0-9]' * 12}/result.json")))
+def counted(config: RunConfig) -> set[str]:
+    """The benchmark code hashes whose finished runs count: the current one and those config.yaml keeps."""
+    return {plugins.benchmark_code_hash(), *(code.value for code in config.kept_benchmark_code_hashes)}
+
+
+def finished(plugin: str, task_code_hash: str, benchmark_code_hashes: set[str], case: str, harness: str, model: str) -> int:
+    """How many runs of this task code, any of these benchmark codes, case, harness and model have a result.json."""
+    prefixes = [run_prefix(plugin, task_code_hash, code, case, harness, model) for code in benchmark_code_hashes]
+    return sum(len(list(OUTPUTS.glob(f"{prefix}--started-at-{'[0-9]' * 8}T{'[0-9]' * 12}/result.json"))) for prefix in prefixes)
 
 
 def cpu() -> float:
@@ -297,7 +311,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     # The setup the harness sent and the text it injected, as its requests carried them.
     reported = {event["id"]: event["output"] for event in done["timeline"] if event["type"] == "tool"}
     done["setup"] = [{**version, "t": version["at"] - done["wall"]} for version in proxy.setup(prompt)]
-    done["injected"] = [{**turn, "t": turn["at"] - done["wall"]} for turn in proxy.injected(prompt, reported)]
+    done["injected"] = [{**turn, "t": turn["at"] - done["wall"]} for turn in proxy.injected(prompt, reported, done["error"] is not None)]
     # Events reported after the fact join the others in the order they happened.
     done["timeline"].sort(key=lambda event: event["t"])
     return done
@@ -374,7 +388,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
-    if done["version"] != harness_version(config.harness.value):
+    if done["version"] is not None and done["version"] != harness_version(config.harness.value):
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
     trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
@@ -393,7 +407,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     generation = sum(clock["ended_at"] - clock["first_event_at"] for clock in streamed) if streamed else None
     result = Result(
         run={
-            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_code_hash": benchmark_code_hash, "harness": config.harness.value, "harness_version": done["version"],
+            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_code_hash": benchmark_code_hash, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
             "model": config.model.value, "started_at": started,
         },
         given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
@@ -427,7 +441,7 @@ ENTRY_TYPES = {
     "system_prompt": "setup", "system_prompt_modified_by_harness": "setup", "tool_definitions": "setup",
     "user_prompt": "setup", "user_prompt_modified_by_harness": "setup",
     "assistant_reasoning": "model", "assistant_message": "model", "assistant_tool_call": "model",
-    "tool_result": "tool",
+    "tool_result": "tool", "tool_result_modified_by_harness": "tool",
     "injected_system_message_by_harness": "injected", "injected_user_message_by_harness": "injected",
     "injected_developer_message_by_harness": "injected", "injected_text_in_user_message_by_harness": "injected",
     "injected_text_in_tool_result_by_harness": "injected",
@@ -437,6 +451,7 @@ NOTE_TYPES = {"error": "harness_error", "retry": "harness_retry", "compaction": 
 INJECTED_TYPES = {
     "system": "injected_system_message_by_harness", "user": "injected_user_message_by_harness", "developer": "injected_developer_message_by_harness",
     "text_in_user": "injected_text_in_user_message_by_harness", "text_in_tool_result": "injected_text_in_tool_result_by_harness",
+    "tool_result_modified": "tool_result_modified_by_harness",
 }
 
 
@@ -591,10 +606,10 @@ def main(config: RunConfig) -> int:
     task_code_hash, benchmark_code_hash = plugins.task_code_hash(config.task), plugins.benchmark_code_hash()
     todo = []
     for case_id in ids:
-        done = finished(config.task, task_code_hash, benchmark_code_hash, case_id, config.harness.value, config.model.value)
+        done = finished(config.task, task_code_hash, counted(config), case_id, config.harness.value, config.model.value)
         todo += [case_id] * max(0, config.repeats - done)
         if done:
-            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark code {benchmark_code_hash}, {config.repeats} wanted")
+            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark code {sorted(counted(config))}, {config.repeats} wanted")
     if not todo:
         return 0
     errors = 0

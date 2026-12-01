@@ -31,11 +31,12 @@ One case, one harness, one model. The harness gets the system prompt `You are a 
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-code-hash-<8>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
 
-The task code hash covers `tasks/<t>/`; the benchmark code hash covers what a run executes (`plugins.RUN_CODE`). Only runs of both current hashes count. A run folder holds:
+The task code hash covers `tasks/<t>/`; the benchmark code hash covers what a run executes (`plugins.RUN_CODE`). Only runs of the current task code hash count, of the current benchmark code hash or one `benchmark/config.yaml` keeps (`kept_benchmark_code_hashes`), for a change no recorded run's path took. A run folder holds:
 
 ```
 result.json       run, given, result, workspace and efficiency (run.Result)
 transcript.json   every entry in time order, typed by run.ENTRY_TYPES, built from raw/
+                  (tool_result_modified_by_harness: a tool result the harness changed, e.g. truncated, as it sent it)
 workspace/        what the harness wrote
 raw/model/        every model request and response as the proxy saw them
 raw/<harness>/    the harness's own output and session files, untouched

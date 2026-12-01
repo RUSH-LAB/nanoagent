@@ -7,7 +7,7 @@ a grid of task / use case × model × harness, and a run's result.json groups (g
 efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
 type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A run is current when its task_code_hash is the one its
 tasks/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_code_hash the one benchmark/ has now
-(plugins.benchmark_code_hash); only current runs are served, never those of older task or benchmark code. The server
+(plugins.benchmark_code_hash) or one config.yaml keeps (run.counted); only current runs are served, never those of older task or benchmark code. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
 
@@ -33,7 +33,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
-from run import ENTRY_TYPES
+from run import ENTRY_TYPES, RunConfig, counted
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "viewer" / "dist"
@@ -51,8 +51,9 @@ class ViewConfig(Config):
     outputs: str = MISSING
 
 
-# Set by main from view.yaml.
+# Set by main from view.yaml, and the benchmark code hashes whose runs count from config.yaml (run.counted).
 OUTPUTS = Path()
+COUNTED: set[str] = set()
 
 
 class Refused(Exception):
@@ -103,7 +104,7 @@ def runs() -> dict:
 def current(task: str, task_code_hash: str, benchmark_code_hash: str) -> bool:
     """Whether a run is of its task's current code and the benchmark's current code: only those are shown;
     a run of older task code, of older benchmark code, or of a task no longer in tasks/, is not."""
-    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_code_hash == plugins.benchmark_code_hash()
+    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_code_hash in COUNTED
 
 
 def run_detail(run: str) -> dict:
@@ -163,8 +164,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(config: ViewConfig) -> int:
-    global OUTPUTS
+    global OUTPUTS, COUNTED
     OUTPUTS = plugins.ROOT / config.outputs
+    COUNTED = counted(load_config(RunConfig, [str(HERE / "config.yaml")]))
     if not (PAGE / "index.html").is_file():
         raise SystemExit(f"view: no built page at {PAGE}; run bash install.sh")
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)

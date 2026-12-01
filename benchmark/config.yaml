@@ -62,3 +62,7 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
+
+# Older benchmark code hashes whose finished runs still count (run.counted), each with why.
+kept_benchmark_code_hashes:
+  "64b2c9d3": changes only timeout, kill and codex-truncation paths, which none of its recorded runs took

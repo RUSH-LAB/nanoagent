@@ -111,25 +111,24 @@ def tool_text(content: Any) -> str:
 
 
 def added(sent: str, reported: str) -> list[str]:
-    """The text a harness sent around a tool's reported output; it fails when the sent text does not hold that output whole."""
+    """The text a harness sent around a tool's reported output, which the sent text holds whole."""
     if sent == reported:
         return []
     if sent.endswith(reported):
         return [sent[: len(sent) - len(reported)]]
     if sent.startswith(reported):
         return [sent[len(reported):]]
-    if reported not in sent:
-        raise RuntimeError(f"the harness sent a tool result that does not hold the output it reported: sent {sent[:500]!r}, reported {reported[:500]!r}")
     start = sent.index(reported)
     return [sent[:start], sent[start + len(reported):]]
 
 
-def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[str, str]) -> list[tuple[str, list[dict[str, Any]]]]:
+def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[str, str], failed: bool) -> list[tuple[str, list[dict[str, Any]]]]:
     """A request's conversation, message by message: its key (what it is, to find the beginning two requests
     share), and the text the harness put there: a whole user, system or developer turn (its text parts
     joined; source its role); a text part of a user message that also carries the prompt (``prompt``, the
     part as sent) or tool results (text_in_user); and the text around a tool's ``reported`` output in its
-    result (text_in_tool_result).
+    result (text_in_tool_result); a tool result as sent, when it does not hold the reported output (a harness
+    truncating it) or, in a ``failed`` run, the harness never reported the call (tool_result_modified).
     """
     found = []
     for index, item in enumerate(conversation := items(path, body)):
@@ -149,8 +148,11 @@ def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[st
             elif own:
                 said.append({"source": role, "text": "\n\n".join(own)})
         for call, sent in results:
-            if call not in reported:
+            if call not in reported and not failed:
                 raise RuntimeError(f"the harness sent a result of tool call {call}, which it never reported")
+            if call not in reported or reported[call] not in sent:
+                said.append({"source": "tool_result_modified", "text": sent, "tool_call_id": call})
+                continue
             said += [{"source": "text_in_tool_result", "text": text, "tool_call_id": call} for text in added(sent, reported[call]) if text]
         found.append((json.dumps(bare(item), sort_keys=True), said))
     return found
@@ -279,15 +281,15 @@ class Proxy:
                     versions.append({"part": part, "content": content, "at": at, "first": index == 0})
         return versions
 
-    def injected(self, prompt: str, reported: dict[str, str]) -> list[dict[str, Any]]:
+    def injected(self, prompt: str, reported: dict[str, str], failed: bool) -> list[dict[str, Any]]:
         """The text the harness put in its requests (:func:`conversation`), each once, when it first sent it:
         a request's messages after the beginning it shares with the earlier request it shares the most with
         (its conversation so far, which the harness may have rewritten). ``prompt`` is the user prompt as
-        sent; ``reported``, each tool call's output as the harness reported it."""
+        sent; ``reported``, each tool call's output as the harness reported it; ``failed``, whether the run failed."""
         seen: list[list[str]] = []
         turns = []
         for at, path, body in self.requests:
-            messages = conversation(path, body, prompt, reported)
+            messages = conversation(path, body, prompt, reported, failed)
             keys = [key for key, _ in messages]
             start = max((shared(keys, earlier) for earlier in seen), default=0)
             seen.append(keys)
