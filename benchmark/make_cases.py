@@ -467,7 +467,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
-            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"")
+            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"; a call that starts a run is no data call: use the reads that work without a run (such as a search with an empty run id)")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     for read in reads:
         if "untraceable" in read:
@@ -504,7 +504,7 @@ def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dic
     build_output(call["arguments"], manifest.tool(call["tool"]).input_type)
     output, reads = traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
     if traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)[0] != output:
-        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read")
+        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read: a call that starts a run (a fresh run id) is no data call; use the tools' reads that work without a run (such as a search with an empty run id)")
     return output, reads
 
 
