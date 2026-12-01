@@ -304,6 +304,16 @@ def derived(text: str, given: str) -> bool:
     return all(word in words for word in re.findall(r"\w+", text.lower()))
 
 
+def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any]) -> None:
+    """For a task that reaches the network, the agent fetches what the answer holds: refuse data calls whose
+    outputs already hold an answer text of four words or more (a paper's title), which the prompt would carry."""
+    if not manifest.hosts:
+        return
+    given = json.dumps(list(outputs.values()), ensure_ascii=False)
+    if held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text.split()) >= 4 and text in given):
+        raise ValueError(f"the data calls already give the answer's {held[0]!r}: in a task that reaches the network the agent fetches it, so name no data call that holds it")
+
+
 def structured(text: str) -> bool:
     """Whether ``text`` is a JSON object or list, or JSON Lines of objects (a call ledger): a record built by
     rules, not prose."""
@@ -971,6 +981,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             last = {key: outputs_now[-1][key] for key in output_schema(task.output_type)["properties"] if key in outputs_now[-1]}
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
+                        fetched_in_data(manifest, answer, outputs)
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
@@ -985,6 +996,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
                             if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown) and text in stored
                         )
+                        fetched_in_data(manifest, {key: value for key, value in reference.items() if key in output_schema(task.output_type)["properties"]}, outputs)
                         if absent:
                             raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
@@ -2003,8 +2015,9 @@ def move(
             verifier.write_text(source, encoding="utf-8")
             proven(verifier, expected, with_files and expected is not None, check[1] if check else [])
             case = {"prompt": prompt, "verifier": f"verifiers/verifier_{number}.py"}
-            if manifest.hosts:
-                # The hosts the plugin reaches, which the agent may reach too (and nothing else).
+            if manifest.hosts and not stored_calls(cases.context)[0] and not inputs:
+                # A live task, whose agent must fetch what the case does not give: the hosts the plugin reaches,
+                # and nothing else. A case whose data is in its prompt gets none (it would re-query, drifted).
                 case["hosts"] = sorted(manifest.hosts)
             for name, content in inputs.items():
                 (draft / "use-cases" / "files" / number / name).parent.mkdir(parents=True, exist_ok=True)
