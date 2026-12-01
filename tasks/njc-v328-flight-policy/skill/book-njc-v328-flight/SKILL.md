@@ -34,10 +34,11 @@ You are handling one flight-booking request for a public service employer. The c
 
 ## Authorization
 
-- Government travel must be authorized in advance in writing.
-- A blanket travel authority covers continuous or repetitive travel with no variation in terms. Any exception to its parameters requires the individual trip to be specifically approved before travel status, where possible.
-- A blanket travel authority does not apply to a group of employees.
+- Government travel must be authorized in advance in writing (section `WRITTEN_AUTHORIZATION`).
+- A blanket travel authority covers continuous or repetitive travel with no variation in terms. Any exception to its parameters requires the individual trip to be specifically approved before travel status, where possible (section `DEFINITIONS`, which defines the blanket travel authority).
+- A blanket travel authority does not apply to a group of employees (section `DEFINITIONS`).
 - The manager with delegated authority, in consultation with the employee and the immediate supervisor, decides whether the travel is necessary, makes sure arrangements comply with the directive, and authorizes travel, including blanket travel authorities.
+- A hold because a group relies only on a blanket travel authority gives reason `APPROVAL_REQUIRED`, the manager with delegated authority as approver, and section `DEFINITIONS` or `WRITTEN_AUTHORIZATION`.
 
 ## Decision
 

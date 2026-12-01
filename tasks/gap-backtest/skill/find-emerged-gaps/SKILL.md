@@ -49,7 +49,7 @@ Use exact arithmetic. Do not round intermediate results. If you use floating poi
 
 ## Output files
 
-Write these two JSON files in addition to `answer.json`. Create the `gaps/` and `counts/` directories if they do not exist.
+Write these two JSON files in addition to `answer.json`. Create the `gaps/` and `counts/` directories if they do not exist. If your working directory already holds a file at one of these paths, it is that file, already made by these rules: read it and leave it unchanged.
 
 ### Gaps file
 
@@ -96,8 +96,8 @@ Meanings of the keys:
 - `dataset`: the dataset's name.
 - `first_year`, `last_year`: the before stage's start and end years.
 - `min_papers`: the minimum number of papers for frequency.
-- `threshold`: the similarity threshold as a decimal string with three digits after the decimal point.
-- `max_jaccard`: the maximum Jaccard value as a decimal string with three digits after the decimal point.
+- `threshold`: the similarity threshold as a decimal string, written exactly as your message gives it (only the file name pads it to three digits after the decimal point).
+- `max_jaccard`: the maximum Jaccard value as a decimal string, written exactly as your message gives it (only the file name pads it to three digits after the decimal point).
 - `corpus_first_year`, `corpus_last_year`: the corpus's first and last years.
 - `related_pairs`: the number of candidate pairs that were frequent, similar, and not nested, before applying the Jaccard filter.
 - `gap_count`: the number of gaps in the before stage.
