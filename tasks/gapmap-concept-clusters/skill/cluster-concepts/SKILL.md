@@ -33,12 +33,12 @@ Report the dataset identifier and the threshold exactly as given. Then list ever
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "dataset": "<one of small, standard, edge-cases>",
-  "threshold": "<a whole number, not text: the task's threshold, copied unchanged>",
+  "threshold": <a whole number: the task's threshold, copied unchanged>,
   "clusters": [
     {
       "name": "<the cluster's first member, its alphabetically smallest>",

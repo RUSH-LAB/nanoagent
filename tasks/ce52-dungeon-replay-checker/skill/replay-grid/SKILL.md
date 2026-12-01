@@ -80,7 +80,7 @@ The contents of `replays/<run token>.json` are the answer object; use that same 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -91,16 +91,16 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "<one of U, D, L, R, W>"
     ]
   },
-  "x": "<a whole number, not text: final zero-based column; increases right>",
-  "y": "<a whole number, not text: final zero-based row; increases down>",
-  "keys": "<a whole number, not text: unspent keys after automatic pickups and door openings>",
-  "coins": "<a whole number, not text: coins collected, one per C tile>",
-  "escaped": "<true or false, not text: true after entering E; all subsequent actions are invalid>",
+  "x": <a whole number: final zero-based column; increases right>,
+  "y": <a whole number: final zero-based row; increases down>,
+  "keys": <a whole number: unspent keys after automatic pickups and door openings>,
+  "coins": <a whole number: coins collected, one per C tile>,
+  "escaped": <true or false: true after entering E; all subsequent actions are invalid>,
   "grid": [
     "<string>"
   ],
   "invalid_actions": [
-    "<a whole number, not text: integer>"
+    <a whole number: integer>
   ]
 }
 ```

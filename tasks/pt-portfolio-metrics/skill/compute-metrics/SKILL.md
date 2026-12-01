@@ -41,16 +41,16 @@ Round each metric to 6 decimal places. Use null for any value that is undefined.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "case": "<one of main, flat, two-rows, bad-nav>",
   "status": "<one of ok, invalid-input>",
-  "cumulative_return": "<a number, not text: last NAV / first NAV - 1, 6 decimals; null when status is invalid-input, or null>",
-  "annualized_volatility": "<a number, not text: daily_std x sqrt(periods_per_year), 6 decimals; null when there is no daily_std or status is invalid-input, or null>",
-  "sharpe_ratio": "<a number, not text: (mean_daily_return x periods_per_year - risk_free_annual) / annualized_volatility, 6 decimals; null when the volatility is null or 0, or status is invalid-input, or null>",
-  "max_drawdown": "<a number, not text: the maximum drawdown, 6 decimals; null when status is invalid-input, or null>"
+  "cumulative_return": <a number or null: last NAV / first NAV - 1, 6 decimals; null when status is invalid-input>,
+  "annualized_volatility": <a number or null: daily_std x sqrt(periods_per_year), 6 decimals; null when there is no daily_std or status is invalid-input>,
+  "sharpe_ratio": <a number or null: (mean_daily_return x periods_per_year - risk_free_annual) / annualized_volatility, 6 decimals; null when the volatility is null or 0, or status is invalid-input>,
+  "max_drawdown": <a number or null: the maximum drawdown, 6 decimals; null when status is invalid-input>
 }
 ```
 

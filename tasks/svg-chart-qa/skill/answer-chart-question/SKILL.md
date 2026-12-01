@@ -70,12 +70,12 @@ The question will ask one of:
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "category": "<for largest and smallest questions, or null>",
-  "number": "<a number, not text: for value_of, difference and count_above questions, or null>"
+  "category": <text or null: for largest and smallest questions>,
+  "number": <a number or null: for value_of, difference and count_above questions>
 }
 ```
 

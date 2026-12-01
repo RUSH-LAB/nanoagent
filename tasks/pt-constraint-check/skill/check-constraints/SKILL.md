@@ -42,12 +42,12 @@ There are six possible violations.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "case": "<one of main, at-limits, sum-error, all-cash>",
-  "compliant": "<true or false, not text: true only when there is no violation>",
+  "compliant": <true or false: true only when there is no violation>,
   "violations": [
     {
       "rule": "<one of max-position, max-sector, min-cash, disallowed-ticker, negative-weight, weights-sum>",

@@ -62,7 +62,7 @@ In either situation, write the refusal object described at the end of this skill
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -74,11 +74,11 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "nodes": [
         "<string>"
       ],
-      "count": "<a whole number, not text: how many times the shingle occurs in the node type sequence>"
+      "count": <a whole number: how many times the shingle occurs in the node type sequence>
     }
   ],
-  "total": "<a whole number, not text: how many shingles the sequence has>",
-  "distinct": "<a whole number, not text: how many different shingles there are>"
+  "total": <a whole number: how many shingles the sequence has>,
+  "distinct": <a whole number: how many different shingles there are>
 }
 ```
 

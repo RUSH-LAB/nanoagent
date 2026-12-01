@@ -75,16 +75,16 @@ Classify eligibility; if not eligible, produce the empty result described above.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "decision": "<one of use_contract_fare, use_non_contract_fare, not_eligible>",
-  "carrier": "<two-letter code of the carrier whose fare is booked; null when not_eligible>",
+  "carrier": <text or null: two-letter code of the carrier whose fare is booked; null when not_eligible>,
   "fare_type": "<one of _CA, YCA, _CP, _CB, non_contract>",
-  "fare_cents": "<the booked one-way outbound fare, USD cents; 0 when not_eligible>",
+  "fare_cents": <a whole number: the booked one-way outbound fare, USD cents; 0 when not_eligible>,
   "max_authorizable_cabin": "<one of economy, premium_economy, business>",
-  "mie_total_cents": "<total M&IE for the trip under C9, USD cents; null when not_eligible or the location is OCONUS>"
+  "mie_total_cents": <a whole number or null: total M&IE for the trip under C9, USD cents; null when not_eligible or the location is OCONUS>
 }
 ```
 

@@ -44,22 +44,22 @@ You are given the full set of claim records in the message, in plain English. Fo
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "allocations": [
     {
       "claim_id": "<source claim identifier>",
-      "billed_cents": "<a whole number, not text: sum of source billed amounts>",
-      "allowed_cents": "<a whole number, not text: sum of source allowed amounts>",
-      "remaining_deductible_cents": "<a whole number, not text: max(deductible-used,0) for health; event deductible for auto>",
-      "deductible_share_cents": "<a whole number, not text: allowed amount consumed by the remaining deductible>",
-      "coinsurance_cents": "<a whole number, not text: patient coinsurance on post-deductible allowed amount, half-up to cents>",
-      "insurer_before_limit_cents": "<a whole number, not text: post-deductible amount minus coinsurance before applying the cap>",
-      "limit_reduction_cents": "<a whole number, not text: amount of insurer liability shifted by the simulated cap>",
-      "insurer_cents": "<a whole number, not text: final capped insurer share>",
-      "patient_cents": "<a whole number, not text: allowed cents minus insurer cents; excludes billed-minus-allowed>"
+      "billed_cents": <a whole number: sum of source billed amounts>,
+      "allowed_cents": <a whole number: sum of source allowed amounts>,
+      "remaining_deductible_cents": <a whole number: max(deductible-used,0) for health; event deductible for auto>,
+      "deductible_share_cents": <a whole number: allowed amount consumed by the remaining deductible>,
+      "coinsurance_cents": <a whole number: patient coinsurance on post-deductible allowed amount, half-up to cents>,
+      "insurer_before_limit_cents": <a whole number: post-deductible amount minus coinsurance before applying the cap>,
+      "limit_reduction_cents": <a whole number: amount of insurer liability shifted by the simulated cap>,
+      "insurer_cents": <a whole number: final capped insurer share>,
+      "patient_cents": <a whole number: allowed cents minus insurer cents; excludes billed-minus-allowed>
     }
   ]
 }

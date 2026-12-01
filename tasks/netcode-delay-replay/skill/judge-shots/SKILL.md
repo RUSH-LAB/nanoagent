@@ -46,14 +46,14 @@ Report the list of identifiers for the shots that hit, in the input order. Also 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "hits": [
     "<a shot's id, exactly as given>"
   ],
-  "first_hit": "<the hit with the earliest rewind_ms (the earlier in the shots' order on a tie), or null if none hit>"
+  "first_hit": <text or null: the hit with the earliest rewind_ms (the earlier in the shots' order on a tie), or null if none hit>
 }
 ```
 

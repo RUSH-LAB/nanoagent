@@ -31,12 +31,12 @@ The JSON object has exactly one key, `numbers`, whose value is the list of assig
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "numbers": [
-    "<a whole number, not text: integer>"
+    <a whole number: integer>
   ]
 }
 ```

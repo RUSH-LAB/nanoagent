@@ -48,11 +48,11 @@ Use the registry data given in the prompt. You may compute the lock with a scrip
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "seed": "<a whole number, not text: the case number, 1 to 100000>",
+  "seed": <a whole number: the case number, 1 to 100000>,
   "path": "<the saved lockfile, relative to the current directory>",
   "pins": [
     {

@@ -46,7 +46,7 @@ If any signature's length is not exactly `bands * rows`, or the band layout is o
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -65,7 +65,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
     {
       "doc_id": "<a document that shares a bucket with the query in at least one band>",
       "bands": [
-        "<a whole number, not text: integer>"
+        <a whole number: integer>
       ]
     }
   ]

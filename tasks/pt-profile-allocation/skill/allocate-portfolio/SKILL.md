@@ -50,7 +50,7 @@ If no stock has a positive score, no stock is held and the cash portion is the w
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -59,7 +59,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "weights": {
     "<key>": "<a number, not text: number>"
   },
-  "cash": "<a number, not text: the cash weight, or null>"
+  "cash": <a number or null: the cash weight>
 }
 ```
 

@@ -41,12 +41,12 @@ Work from this list; do not query PubMed again.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "related_pmid": "<pubMed ID of the other article with the highest neighbor score>",
-  "neighbor_score": "<a whole number, not text: eLink score of that article; the query PMID is excluded>"
+  "neighbor_score": <a whole number: eLink score of that article; the query PMID is excluded>
 }
 ```
 

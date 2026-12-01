@@ -50,40 +50,40 @@ You may use your own tools, such as a shell or Python, to carry out the arithmet
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "plan": {
-    "paid_off": "<whether the loan is fully repaid within the simulation limit>",
+    "paid_off": <true or false: whether the loan is fully repaid within the simulation limit>,
     "reason": "<paid_off, non_amortizing, or search_limit>",
-    "payoff_months": "<number of monthly payments to payoff; zero for zero starting balance, null if unpaid>",
-    "payoff_years": "<complete years to payoff, null if unpaid>",
-    "payoff_additional_months": "<months beyond complete years, null if unpaid>",
-    "months_simulated": "<months actually simulated. Zero when non-amortization is detected before the first payment>",
-    "total_interest_cents": "<interest accrued only over months_simulated; not a lifetime total if unpaid>",
-    "total_paid_cents": "<total payments actually applied over months_simulated>",
-    "remaining_balance_cents": "<outstanding balance at the end of the simulation>"
+    "payoff_months": <a whole number or null: number of monthly payments to payoff; zero for zero starting balance, null if unpaid>,
+    "payoff_years": <a whole number or null: complete years to payoff, null if unpaid>,
+    "payoff_additional_months": <a whole number or null: months beyond complete years, null if unpaid>,
+    "months_simulated": <a whole number: months actually simulated. Zero when non-amortization is detected before the first payment>,
+    "total_interest_cents": <a whole number: interest accrued only over months_simulated; not a lifetime total if unpaid>,
+    "total_paid_cents": <a whole number: total payments actually applied over months_simulated>,
+    "remaining_balance_cents": <a whole number: outstanding balance at the end of the simulation>
   },
   "baseline": {
-    "paid_off": "<whether the loan is fully repaid within the simulation limit>",
+    "paid_off": <true or false: whether the loan is fully repaid within the simulation limit>,
     "reason": "<paid_off, non_amortizing, or search_limit>",
-    "payoff_months": "<number of monthly payments to payoff; zero for zero starting balance, null if unpaid>",
-    "payoff_years": "<complete years to payoff, null if unpaid>",
-    "payoff_additional_months": "<months beyond complete years, null if unpaid>",
-    "months_simulated": "<months actually simulated. Zero when non-amortization is detected before the first payment>",
-    "total_interest_cents": "<interest accrued only over months_simulated; not a lifetime total if unpaid>",
-    "total_paid_cents": "<total payments actually applied over months_simulated>",
-    "remaining_balance_cents": "<outstanding balance at the end of the simulation>"
+    "payoff_months": <a whole number or null: number of monthly payments to payoff; zero for zero starting balance, null if unpaid>,
+    "payoff_years": <a whole number or null: complete years to payoff, null if unpaid>,
+    "payoff_additional_months": <a whole number or null: months beyond complete years, null if unpaid>,
+    "months_simulated": <a whole number: months actually simulated. Zero when non-amortization is detected before the first payment>,
+    "total_interest_cents": <a whole number: interest accrued only over months_simulated; not a lifetime total if unpaid>,
+    "total_paid_cents": <a whole number: total payments actually applied over months_simulated>,
+    "remaining_balance_cents": <a whole number: outstanding balance at the end of the simulation>
   },
-  "months_saved": "<baseline months minus plan months; null unless both pay off>",
-  "interest_saved_cents": "<baseline interest minus plan interest; null unless both pay off>",
+  "months_saved": <a whole number or null: baseline months minus plan months; null unless both pay off>,
+  "interest_saved_cents": <a whole number or null: baseline interest minus plan interest; null unless both pay off>,
   "assumptions": {
-    "balance_cents": "<current outstanding mortgage balance in integer cents; ask if missing>",
-    "annual_interest_bps": "<fixed nominal annual interest rate in basis points (6% = 600); ask if missing>",
-    "monthly_payment_cents": "<monthly principal-and-interest payment in cents, excluding escrow and extras; ask if missing>",
-    "extra_monthly_payment_cents": "<recurring extra principal payment in cents each month. Null defaults to zero. No lump sums>",
-    "max_payoff_months": "<fixed 1200-month simulation limit>"
+    "balance_cents": <a whole number: current outstanding mortgage balance in integer cents; ask if missing>,
+    "annual_interest_bps": <a whole number: fixed nominal annual interest rate in basis points (6% = 600); ask if missing>,
+    "monthly_payment_cents": <a whole number: monthly principal-and-interest payment in cents, excluding escrow and extras; ask if missing>,
+    "extra_monthly_payment_cents": <a whole number: recurring extra principal payment in cents each month. Null defaults to zero. No lump sums>,
+    "max_payoff_months": <a whole number: fixed 1200-month simulation limit>
   },
   "defaults_applied": [
     "<string>"

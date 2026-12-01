@@ -83,14 +83,14 @@ Ensure `selected_papers` equals the length of `paper_ids`.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "terms": [
     "<string>"
   ],
-  "papers": "<a whole number, not text: how many papers the topic's selection holds>"
+  "papers": <a whole number: how many papers the topic's selection holds>
 }
 ```
 

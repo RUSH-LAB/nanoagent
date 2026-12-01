@@ -49,29 +49,29 @@ Every case can be answered from the provided data.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "dataset": "<one of small, standard, edge-cases>",
-  "min_runs": "<a whole number, not text: the task's min_runs, copied unchanged>",
+  "min_runs": <a whole number: the task's min_runs, copied unchanged>,
   "rows": [
     {
-      "corpus_size": "<a whole number, not text: a corpus size that appears in the log>",
+      "corpus_size": <a whole number: a corpus size that appears in the log>,
       "naive": {
-        "runs": "<a whole number, not text: the number of ok runs of this method at this corpus size, possibly 0>",
-        "wall_ms": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>",
-        "peak_mb": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>",
-        "tokens": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>"
+        "runs": <a whole number: the number of ok runs of this method at this corpus size, possibly 0>,
+        "wall_ms": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>,
+        "peak_mb": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>,
+        "tokens": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>
       },
       "lsh": {
-        "runs": "<a whole number, not text: the number of ok runs of this method at this corpus size, possibly 0>",
-        "wall_ms": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>",
-        "peak_mb": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>",
-        "tokens": "<a whole number, not text: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs, or null>"
+        "runs": <a whole number: the number of ok runs of this method at this corpus size, possibly 0>,
+        "wall_ms": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>,
+        "peak_mb": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>,
+        "tokens": <a whole number or null: the lower median of the group's ok runs (each metric sorted on its own), or null when the group has fewer than min_runs ok runs>
       },
-      "speedup_pct": "<a whole number, not text: (200 * naive wall_ms + lsh wall_ms) // (2 * lsh wall_ms), or null unless both methods have medians, or null>",
-      "lsh_wins": "<true or false, not text: true only if both methods have medians and lsh's is strictly lower on all three metrics>"
+      "speedup_pct": <a whole number or null: (200 * naive wall_ms + lsh wall_ms) // (2 * lsh wall_ms), or null unless both methods have medians>,
+      "lsh_wins": <true or false: true only if both methods have medians and lsh's is strictly lower on all three metrics>
     }
   ]
 }

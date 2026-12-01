@@ -84,17 +84,17 @@ Do not invent or adjust any value yourself.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "order_id": "<the order id, ORD- and five digits, e.g. ORD-10002; empty when unfixable>",
   "email": "<the customer's email, lower case; empty when unfixable>",
-  "quantity": "<how many were ordered, 1 to 99; 0 when unfixable>",
-  "unit_price_cents": "<the price of one, in whole US cents, e.g. 1999 for $19.99; 0 when unfixable>",
+  "quantity": <a whole number: how many were ordered, 1 to 99; 0 when unfixable>,
+  "unit_price_cents": <a whole number: the price of one, in whole US cents, e.g. 1999 for $19.99; 0 when unfixable>,
   "country": "<the ISO 3166 two-letter country code, e.g. US; empty when unfixable>",
   "ship_date": "<the ship date, YYYY-MM-DD; empty when unfixable>",
-  "express": "<whether it ships express; false when unfixable>",
+  "express": <true or false: whether it ships express; false when unfixable>,
   "unfixable": [
     "<one of order_id, email, quantity, unit_price, country, ship_date, express>"
   ]

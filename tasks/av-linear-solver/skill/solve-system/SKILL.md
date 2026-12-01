@@ -38,7 +38,7 @@ You are given a square system of linear equations: a coefficient matrix and a ri
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -46,7 +46,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "solution": [
     "<an exact integer or fraction, as text>"
   ],
-  "gave_up": "<true or false, not text: true only if you could not solve it>"
+  "gave_up": <true or false: true only if you could not solve it>
 }
 ```
 

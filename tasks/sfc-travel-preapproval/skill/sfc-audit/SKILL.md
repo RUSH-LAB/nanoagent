@@ -48,18 +48,18 @@ Reimbursable checked bags are zero if no checked bags were requested, otherwise 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "in_policy": "<true exactly when required_preauthorizations is empty>",
+  "in_policy": <true or false: true exactly when required_preauthorizations is empty>,
   "required_preauthorizations": [
     "<one of COST_OVER_DOMESTIC_750, COST_OVER_INTL_1500, BOOKED_LT_14_DAYS, BOOKED_GT_365_DAYS, ABOVE_LOW_FARE_BAND_200, NON_ECONOMY_CABIN, TWO_PLUS_CONNECTIONS>"
   ],
   "itinerary_id": null,
-  "fare_cents": "<the booked fare, in integer cents>",
-  "lowest_logical_fare_cents": "<the lowest logical fare, in integer cents>",
-  "advance_days": "<advance days>",
+  "fare_cents": <a whole number: the booked fare, in integer cents>,
+  "lowest_logical_fare_cents": <a whole number: the lowest logical fare, in integer cents>,
+  "advance_days": <a whole number: advance days>,
   "reimbursable_checked_bags": "<one of zero, one>"
 }
 ```

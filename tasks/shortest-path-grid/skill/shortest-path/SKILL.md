@@ -34,17 +34,17 @@ You are given a rectangular grid, a start cell, and a target cell. The grid’s 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "puzzle_id": "<one of warmup-3x3, single-cell, start-is-target, one-row, one-column, next-door, all-zero, all-ties, detour, toll-gate, zero-corridor, spiral, reverse-corners, walled-target, boxed-start, split-board, gen-5x5, gen-6x6, gen-7x7, gen-7x7-low-costs, gen-8x8, gen-8x8-dense-walls, gen-9x9, gen-10x10, gen-10x10-maze>",
-  "reachable": "<true or false, not text: whether any path joins the start to the target>",
-  "cost": "<a whole number, not text: the cost of the path, or null>",
+  "reachable": <true or false: whether any path joins the start to the target>,
+  "cost": <a whole number or null: the cost of the path>,
   "path": [
     {
-      "row": "<a whole number, not text: row index, 0 at the top>",
-      "col": "<a whole number, not text: column index, 0 at the left>"
+      "row": <a whole number: row index, 0 at the top>,
+      "col": <a whole number: column index, 0 at the left>
     }
   ]
 }

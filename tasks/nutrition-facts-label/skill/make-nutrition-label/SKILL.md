@@ -85,20 +85,20 @@ The object saved in the file must match the submitted label exactly. Use a shell
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "name": "<the recipe's name, e.g. Banana oat muffins>",
-  "servings": "<a whole number, not text: how many servings the recipe makes, 1 to 100>",
-  "serving_size_g": "<a whole number, not text: grams per serving>",
-  "calories": "<a whole number, not text: calories per serving as declared>",
+  "servings": <a whole number: how many servings the recipe makes, 1 to 100>,
+  "serving_size_g": <a whole number: grams per serving>,
+  "calories": <a whole number: calories per serving as declared>,
   "rows": [
     {
       "nutrient": "<one of total_fat_g, saturated_fat_g, trans_fat_g, cholesterol_mg, sodium_mg, total_carbohydrate_g, dietary_fiber_g, total_sugars_g, added_sugars_g, protein_g>",
-      "amount": "<a number, not text: the declared amount per serving, rounded by the FDA rule; 5 or 1 when less_than>",
-      "less_than": "<true or false, not text: true only for a 'less than 5 mg' (cholesterol) or 'less than 1 g' declaration>",
-      "dv": "<a whole number, not text: % Daily Value, a whole percent, from the declared amount (0 when less_than); null for trans_fat_g, total_sugars_g and protein_g, or null>"
+      "amount": <a number: the declared amount per serving, rounded by the FDA rule; 5 or 1 when less_than>,
+      "less_than": <true or false: true only for a 'less than 5 mg' (cholesterol) or 'less than 1 g' declaration>,
+      "dv": <a whole number or null: % Daily Value, a whole percent, from the declared amount (0 when less_than); null for trans_fat_g, total_sugars_g and protein_g>
     }
   ],
   "path": "<the saved label file, labels/<slug of the name>.json, relative to the workspace>"

@@ -48,7 +48,7 @@ Given a set of events, each with a user, a whole-minute time, and an event ident
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -56,14 +56,14 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "records": [
     {
       "user": "<session user identifier>",
-      "start": "<a whole number, not text: first event time>",
-      "end": "<a whole number, not text: last event time, inclusive>",
+      "start": <a whole number: first event time>,
+      "end": <a whole number: last event time, inclusive>,
       "event_ids": [
         "<string>"
       ]
     }
   ],
-  "total": "<a whole number, not text: number of sessions across all users>"
+  "total": <a whole number: number of sessions across all users>
 }
 ```
 

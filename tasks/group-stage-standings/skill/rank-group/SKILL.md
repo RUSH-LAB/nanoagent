@@ -63,27 +63,27 @@ No extra keys are allowed.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "tournament": "<string>",
   "group": "<the group's letter, e.g. B>",
-  "through_matchday": "<a whole number, not text: count only matches of matchday 1 to this one, inclusive>",
+  "through_matchday": <a whole number: count only matches of matchday 1 to this one, inclusive>,
   "ruleset": "<one of fifa, uefa>",
   "rows": [
     {
-      "position": "<a whole number, not text: 1 to the number of teams, top first>",
+      "position": <a whole number: 1 to the number of teams, top first>,
       "team": "<string>",
-      "played": "<a whole number, not text: counted matches played>",
-      "won": "<a whole number, not text: counted matches won>",
-      "drawn": "<a whole number, not text: counted matches drawn>",
-      "lost": "<a whole number, not text: counted matches lost>",
-      "goals_for": "<a whole number, not text: goals scored in counted matches>",
-      "goals_against": "<a whole number, not text: goals conceded in counted matches>",
-      "goal_difference": "<a whole number, not text: goals_for - goals_against>",
-      "points": "<a whole number, not text: 3 per win + 1 per draw>",
-      "fair_play": "<a whole number, not text: -(yellow + 3*second_yellow + 4*red + 5*yellow_red) over counted matches; 0 or less>"
+      "played": <a whole number: counted matches played>,
+      "won": <a whole number: counted matches won>,
+      "drawn": <a whole number: counted matches drawn>,
+      "lost": <a whole number: counted matches lost>,
+      "goals_for": <a whole number: goals scored in counted matches>,
+      "goals_against": <a whole number: goals conceded in counted matches>,
+      "goal_difference": <a whole number: goals_for - goals_against>,
+      "points": <a whole number: 3 per win + 1 per draw>,
+      "fair_play": <a whole number: -(yellow + 3*second_yellow + 4*red + 5*yellow_red) over counted matches; 0 or less>
     }
   ],
   "qualified": [

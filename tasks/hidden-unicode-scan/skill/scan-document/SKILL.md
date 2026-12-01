@@ -62,14 +62,14 @@ Report each hidden character only once, wherever it occurs, including inside emo
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "findings": [
     {
-      "line": "<a whole number, not text: the line's number, 1 for the first>",
-      "column": "<a whole number, not text: the column>",
+      "line": <a whole number: the line's number, 1 for the first>,
+      "column": <a whole number: the column>,
       "codepoint": "<the code point, U+ and upper-case hex of at least 4 digits, e.g. U+200B>",
       "category": "<one of zero_width, bidi_control, tag, homoglyph>"
     }
