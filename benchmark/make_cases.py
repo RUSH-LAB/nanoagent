@@ -788,12 +788,16 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
         started = time.time()
         with tempfile.TemporaryDirectory() as scratch:
             for entry in spec:
-                if set(entry) == {"file"} and isinstance(entry["file"], str):
+                if set(entry) in ({"file"}, {"file", "to"}) and isinstance(entry["file"], str) and isinstance(entry.get("to", entry["file"]), str):
                     source = (root / entry["file"]).resolve()
                     if not source.is_relative_to(root.resolve()) or not source.is_file() or source.stat().st_size > RESOURCE_BYTES:
                         raise ValueError(f"the input {entry['file']} is no plugin file of at most {RESOURCE_BYTES} bytes")
-                    (Path(scratch) / entry["file"]).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(source, Path(scratch) / entry["file"])
+                    # Copied to its own path, or to "to" (the workspace path the task reads it from).
+                    target = Path(scratch) / entry.get("to", entry["file"])
+                    if not target.resolve().is_relative_to(Path(scratch).resolve()):
+                        raise ValueError(f"the input's path {entry['to']!r} is outside the workspace")
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, target)
                 elif set(entry) == {"tool", "arguments"} and isinstance(entry["arguments"], dict):
                     if entry["tool"] not in {tool.name for tool in manifest.tools}:
                         raise ValueError(f"{entry['tool']} is no tool of the plugin")
@@ -802,7 +806,7 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                     except (RuntimeError, ValueError, TypeError) as error:
                         raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
                 else:
-                    raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
+                    raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>} (with "to": <its path in the workspace> to copy it elsewhere)')
             # A virtual environment (a folder holding pyvenv.cfg), byte code and a .git folder are built, never inputs.
             venvs = [path.parent for path in Path(scratch).rglob("pyvenv.cfg")]
             found = sorted(
@@ -884,6 +888,10 @@ def served_reference(manifest, task, timeout: float) -> str | None:
     case is made as for a task without one, the student's verifier judging the answer by itself."""
     tool = reference_tool(task)
     if tool is None:
+        return None
+    if plugins.task_interface(manifest.root / "verifier") in ("older", "traced") and not plugins.reads_reference(manifest.root / "verifier"):
+        # An older verifier that judges the agent's files alone, never reading the reference: none is pinned.
+        print(f"{manifest.id}: its verifier judges the agent's files and never reads the reference: made as a task without one", flush=True)
         return None
     with tempfile.TemporaryDirectory() as scratch:
         served = asyncio.run(plugins.served_tools(manifest, workspace=Path(scratch), timeout=timeout))
