@@ -46,7 +46,7 @@ Use `get_source` values for sources whose listing was stale; use `list_sources` 
 A JSON Lines file at `.ledger/calls.jsonl`, relative to the working directory. Each line represents one tool interaction, in the order the interactions are given.
 
 Each line is an object with keys:
-- `call_id`: the interaction’s identifier.
+- `call_id`: the interaction’s identifier: `call-` and its position among all the interactions in order, counted from 1, as four digits (`call-0001`, `call-0002`, …).
 - `tool`: one of `"list_sources"`, `"check_fresh"`, `"get_source"`, or `"record_entry"`.
 - `input`: the argument object for that interaction.
 - `response`: the returned object for that interaction.
