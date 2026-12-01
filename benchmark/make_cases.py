@@ -279,6 +279,64 @@ def mutations(value: Any) -> Iterator[Any]:
 BINARY = "\x00base64:"
 
 
+# A file the agent removes (an input moved away): absent from its workspace, EXPECTED holds it as None.
+DELETED = "\x00deleted"
+
+
+def as_content(data: bytes) -> str:
+    """Bytes as a files mapping's content: UTF-8 text as it is, any other bytes as a BINARY entry."""
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return BINARY + base64.b64encode(data).decode()
+
+
+def placed_files(manifest, task, arguments: dict[str, Any], reference: dict[str, Any]) -> dict[str, str] | None:
+    """For a reference that pins where each kept input file must end up ({sha256, path} rows), the agent's files
+    that put them there: each input file of that sha256 copied to its path, every other input file under the same
+    root removed. The root is the inputs' folder or one above it, the first the student's verifier accepts."""
+    if output_schema(task.output_type).get("properties"):
+        return None  # only for a task whose answer is the agent's files alone
+    rows = [row for value in reference.values() if isinstance(value, list) for row in value if isinstance(row, dict) and {"sha256", "path"} <= set(row)]
+    inputs = plugins.CASE_FILES.get()
+    if not rows or not inputs:
+        return None
+    by_digest = {hashlib.sha256(content).hexdigest(): content for content in inputs.values()}
+    if any(row["sha256"] not in by_digest for row in rows):
+        return None
+    common = Path(*Path(next(iter(inputs))).parts[:-1])
+    for name in inputs:
+        while not Path(name).is_relative_to(common):
+            common = common.parent
+    for root in [common, *common.parents]:
+        prefix = "" if str(root) == "." else f"{root.as_posix()}/"
+        placed = {f"{prefix}{row['path']}": by_digest[row["sha256"]] for row in rows}
+        files = {name: as_content(content) for name, content in placed.items()}
+        files |= {name: DELETED for name in inputs if name.startswith(prefix) and name not in placed}
+        if plugin_accepts(manifest, task, arguments, reference, {}, files):
+            return files
+    return None
+
+
+def proposed_files(files: dict[str, Any]) -> dict[str, str]:
+    """A proposal's files as contents: text as it is, {"copy": <an input file>} as that file's bytes (a file the
+    agent moves or copies), and null as an input file the agent removes (DELETED)."""
+    inputs = plugins.CASE_FILES.get()
+    found = {}
+    for name, content in files.items():
+        if content is None:
+            if name not in inputs:
+                raise ValueError(f'"files": {name} is null (removed), but it is no input file')
+            found[name] = DELETED
+        elif isinstance(content, dict) and set(content) == {"copy"}:
+            if content["copy"] not in inputs:
+                raise ValueError(f'"files": {name} copies {content["copy"]!r}, which is no input file (they are: {sorted(inputs)[:20]})')
+            found[name] = as_content(inputs[content["copy"]])
+        else:
+            found[name] = content
+    return found
+
+
 def file_bytes(content: str) -> bytes:
     """A files mapping's content as the bytes of the file: text as UTF-8, a BINARY entry decoded."""
     return base64.b64decode(content[len(BINARY):]) if content.startswith(BINARY) else content.encode("utf-8")
@@ -288,6 +346,9 @@ def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> P
     """``workspace`` holding the case's inputs, then the files and the answer as answer.json, as an agent writes them."""
     plugins.seeded(workspace)
     for name, content in files.items():
+        if content == DELETED:
+            (workspace / name).unlink(missing_ok=True)
+            continue
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_bytes(file_bytes(content))
     (workspace / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
@@ -361,6 +422,9 @@ def file_copies(files: dict[str, str]) -> Iterator[dict[str, str]]:
     """Copies of ``files`` each with one value of one file made wrong: a JSON file's leaf, a JSON Lines file's
     leaf in one line (every copy still JSON Lines), else its text."""
     for name, content in files.items():
+        if content == DELETED:
+            yield {key: value for key, value in files.items() if key != name}  # kept, not removed
+            continue
         if content.startswith(BINARY):
             yield files | {name: BINARY + base64.b64encode(file_bytes(content) + b"(wrong)").decode()}
             continue
@@ -445,6 +509,8 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     for name, content in files.items():
         if records and name in (run_files or {}):
             continue  # the plugin's tool record: no agent writes it
+        if content == DELETED:
+            continue  # an input file the agent removes
         parts = Path(name).parts
         if not isinstance(content, str) or Path(name).is_absolute() or ".." in parts or not parts or name == "answer.json":
             raise ValueError(f'"files" maps relative paths (not answer.json) to their text; {name!r} is not one')
@@ -1112,11 +1178,13 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     # Inputs made by the reference itself (its tree is the agent's start): it runs in a fresh workspace.
                     plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in value["inputs"]) else None)
+                    if "files" in value:
+                        value["files"] = proposed_files(value["files"])  # copies of input files and removed ones resolved
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
                         # The inputs' real paths, shown once, so the calls and the context name them exactly.
                         shown_inputs = json.dumps(value["inputs"], sort_keys=True)
-                        made_paths = {name: len(content) for name, content in plugins.CASE_FILES.get().items()}
-                        messages.append({"role": "user", "content": f"Your inputs wrote these files (path: bytes): {json.dumps(made_paths)}\n\nPropose again, the same JSON object, naming these exact paths."})
+                        made_paths = {name: f"{len(content)} bytes, sha256 {hashlib.sha256(content).hexdigest()}" for name, content in plugins.CASE_FILES.get().items()}
+                        messages.append({"role": "user", "content": f"Your inputs wrote these files: {json.dumps(made_paths)}\n\nPropose again, the same JSON object, naming these exact paths."})
                         error = f"proposal {attempt} named inputs the model had not seen"
                         continue
                     build_output(arguments, task.input_type)
@@ -1218,7 +1286,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
                             fields = output_schema(task.output_type)["properties"]
                             answer = {key: value for key, value in reference.items() if key in fields}
-                            files = reference_files(manifest, task, tool, arguments, reference, config.timeout)
+                            files = placed_files(manifest, task, arguments, reference) or reference_files(manifest, task, tool, arguments, reference, config.timeout)
                             if not files or not plugin_accepts(manifest, task, arguments, reference, answer, files):
                                 if keys == answering:
                                     record["reason"] = needs + (" (and with the files the reference writes too)" if files else " (the reference writes no file)")
@@ -1314,7 +1382,8 @@ benchmark/make_cases.py.
     python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, a .jsonl file's lines each parsed, a binary file's {{"sha256": <hex digest>}}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
+JSON, a .jsonl file's lines each parsed, a binary file's {{"sha256": <hex digest>}}, any other file's exact text,
+and a file the agent removes to None. Each must equal EXPECTED's exactly: the same fields, every list in the
 order the skill fixes, text as written, and true or false never taken for a number. The reason names the
 first value that differs.
 \"\"\"
@@ -1330,11 +1399,15 @@ EXPECTED = {expected}
 def check(workspace):
     pending = []
     for name in reversed(list(EXPECTED)):
+        want = EXPECTED[name]
+        if want is None:
+            if (Path(workspace) / name).exists():
+                return {{"correct": False, "reason": f"{{name}} is still there; it must be removed"}}
+            continue
         try:
             data = (Path(workspace) / name).read_bytes()
         except FileNotFoundError:
             return {{"correct": False, "reason": f"there is no {{name}}"}}
-        want = EXPECTED[name]
         if isinstance(want, dict) and set(want) == {{"sha256"}} and not name.endswith((".json", ".jsonl")):
             digest = hashlib.sha256(data).hexdigest()
             if digest != want["sha256"]:
@@ -1711,7 +1784,7 @@ def skill_body(
         described += (
             "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: how each one's path is formed, and for a JSON file"
             f" its shape and every key ({', '.join(keys)}). One case's files, for their shape only (never copy their values):\n"
-            + "\n".join(f"{name}:\n{'(a binary file, moved or copied as it is)' if content.startswith(BINARY) else content}" for name, content in files.items())
+            + "\n".join(f"{name}:\n{'(an input file the agent removes)' if content == DELETED else '(a binary file, moved or copied as it is)' if content.startswith(BINARY) else content}" for name, content in files.items())
         )
     messages = [{"role": "user", "content": config.skill_prompt.format(
         description=task.description, instructions=task.instructions, context=context, fields=described,
@@ -2040,6 +2113,8 @@ def file_contents(files: dict[str, str]) -> dict[str, Any]:
     parsed, a binary file as {"sha256": <its hex digest>}, any other (a .json file that is no one JSON document
     among them) as its text."""
     def held(name: str, content: str) -> Any:
+        if content == DELETED:
+            return None  # the agent removes it
         if content.startswith(BINARY):
             return {"sha256": hashlib.sha256(file_bytes(content)).hexdigest()}
         try:
@@ -2073,6 +2148,9 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     files verifier, each file (a .json file as JSON, any other as its text)."""
     plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
+        if content is None:
+            (workspace / name).unlink(missing_ok=True)  # a file the agent removes
+            continue
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         if isinstance(content, dict) and set(content) == {"sha256"} and not name.endswith((".json", ".jsonl")):
             # A binary file held by its sha256: its bytes, or other bytes when the digest is a wrong copy's.
@@ -2165,7 +2243,7 @@ def move(
                         verdict = verify_task(manifest, task.id, arguments, full, reference, plugins.seeded(Path(scratch)))
                     if not verdict["valid"]:
                         # It may read files the reference writes: they join EXPECTED, if it then accepts.
-                        files = reference_files(manifest, task, tool, arguments, reference, config.timeout)
+                        files = placed_files(manifest, task, arguments, reference) or reference_files(manifest, task, tool, arguments, reference, config.timeout)
                         if not files or not plugin_accepts(manifest, task, arguments, reference, full, files):
                             raise ValueError(f"{plugin} case {case_id}: the plugin's verifier rejects the reference answer: {verdict['message']}")
                 else:
