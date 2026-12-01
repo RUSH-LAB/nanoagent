@@ -2195,7 +2195,9 @@ def move(
     ``variants`` other answers with their files as correct (a receipt under another run id)."""
     folder = plugins.TASKS / plugin
     if folder.exists():
-        raise FileExistsError(f"tasks/{plugin}/ exists already")
+        if any(path.is_file() and "__pycache__" not in path.parts for path in folder.rglob("*")):
+            raise FileExistsError(f"tasks/{plugin}/ exists already")
+        shutil.rmtree(folder)  # byte code left by a task set aside, and nothing else
     if not cases_file(plugin).is_file():
         raise FileNotFoundError(f"{plugin} has no cases/{plugin}.json to make its task from")
     cases = load_output(str(cases_file(plugin)), Cases)
