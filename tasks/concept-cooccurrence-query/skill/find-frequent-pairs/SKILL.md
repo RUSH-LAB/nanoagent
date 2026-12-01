@@ -50,7 +50,7 @@ Write three files in the current directory. Here `<instance>` is `<dataset>-k<mi
 - `sketches` (list): one object per build, in order, with `sketch_id` (text), `width`, `depth` and `charged` (whole numbers)
 - `counts` (list): one object per exact count, in order, with `sketch_id` (text), `start_rank` (whole number), `count` (whole number: ranks covered), `counted` (the pairs it newly counted, in rank order, each a list `[<a>, <b>]`), `skipped` (whole number: pairs in the range counted before) and `qualifying` (the newly counted pairs that qualify, each an object with `a`, `b` and `count`, the exact count as a whole number)
 
-**`answer.json`**: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {

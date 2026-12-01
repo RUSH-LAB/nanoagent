@@ -53,7 +53,7 @@ Write three files in the current directory. Here `<key>` is `<dataset>-m<min_pap
 - `signatures` (list): one object per build, with `signature_id` (text), `rows` (whole number) and `charged` (whole number)
 - `checks` (list): one object per exact check, with `signature_id` (text), `start_rank` (whole number), `count` (whole number), `checked` (the pairs it measured, in rank order, each a list `[<a>, <b>]`), `skipped` (whole number: pairs in its range measured by an earlier check, here 0), `charged` (whole number: its total check cost) and `gaps` (the gaps it found, in rank order, each an object with `a`, `b`, `intersection` and `union`, the last two whole numbers)
 
-**`answer.json`**: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
