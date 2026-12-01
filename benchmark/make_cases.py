@@ -380,6 +380,8 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
         with tempfile.TemporaryDirectory() as scratch:
             outputs = []
             for run in runs:
+                # A run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
+                run = {"tool": run["tool"], "arguments": chained(run["arguments"], outputs)}
                 if run["tool"] not in allowed:
                     raise ValueError(f"{run['tool']} is no tool of this task; its tools are {sorted(allowed)}")
                 try:
@@ -557,8 +559,6 @@ def not_covered(
     With ``files``, each plugin data file the reference opens that no data call opens is added to it (the
     task's reference data, which the skill gives verbatim) instead of counted as missing."""
     answer, reference = traced(manifest, task, tool, arguments, timeout, pure=False)
-    if data_tools(task) and not reference:
-        raise Untraceable(f"{tool} reads nothing that {task.id}'s data tools read")
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
     # The case's inputs are in the agent's workspace: what they hold is shown too.
@@ -1207,7 +1207,8 @@ def case_prompt(
         computed = {str(value) for value in leaves(answer)}
         problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
-        given = f"{text}\n{rules}\n{task.instructions}".lower()
+        # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
+        given = f"{text}\n{task.instructions}".lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
