@@ -43,7 +43,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 {
   "sql": "<the generated parameterized SQLite SELECT statement>",
   "parameters": [
-    <a string or a number: one placeholder's value>
+    "<a string or a number: one placeholder's value>"
   ],
   "table": "<the selected table>",
   "columns": [
