@@ -371,7 +371,7 @@ def codex_catalog(command: Sequence[str], model: str, window: int) -> dict[str, 
     bundled catalog on the plain Responses API with its ordinary tools (not responses-lite, not code mode,
     which are OpenAI's own), given ``model``'s slug and context window."""
     listed = subprocess.run([*command[:3], "debug", "models", "--bundled"], capture_output=True, text=True, check=True)
-    plain = [item for item in json.loads(listed.stdout)["models"] if not item["use_responses_lite"] and item["tool_mode"] is None]
+    plain = [item for item in json.loads(listed.stdout)["models"] if not item.get("use_responses_lite") and item.get("tool_mode") is None]
     if len(plain) != 1:
         raise RuntimeError(f"Codex's bundled catalog has {len(plain)} models on the plain Responses API, not one")
     entry = dict(plain[0])
