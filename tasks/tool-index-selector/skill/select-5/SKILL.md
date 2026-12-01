@@ -41,9 +41,9 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "task": {
-    "index": "<the index file, relative to the workspace, e.g. index.json>",
-    "requests": "<the requests file, relative to the workspace, e.g. requests.json>",
-    "size": <one of 5, 10, 20, 50, written as a whole number>
+    "index": "<the index file, relative to your working directory, e.g. index.json>",
+    "requests": "<the requests file, relative to your working directory, e.g. requests.json>",
+    "size": "<one of 5, 10, 20, 50, written as a whole number>"
   },
   "run": "<your run identifier>",
   "picks": [
@@ -58,8 +58,8 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `task` (object): The task input, exactly as given
-  - `index` (text): The index file, relative to the workspace, e.g. index.json
-  - `requests` (text): The requests file, relative to the workspace, e.g. requests.json
+  - `index` (text): The index file, relative to your working directory, e.g. index.json
+  - `requests` (text): The requests file, relative to your working directory, e.g. requests.json
   - `size` (one of `5`, `10`, `20`, `50`): How many entries this task's index holds
 - `run` (text): your run identifier, 16 lowercase hexadecimal digits
 - `picks` (list): One pick per request, in the requests file's order

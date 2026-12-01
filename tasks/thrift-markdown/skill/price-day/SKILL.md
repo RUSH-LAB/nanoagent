@@ -53,7 +53,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "task": {
-    "inventory": "<the inventory file, relative to the workspace, e.g. inventory.json>"
+    "inventory": "<the inventory file, relative to your working directory, e.g. inventory.json>"
   },
   "run": "<the fixed run token>",
   "lines": [
@@ -69,7 +69,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `task` (object): The task input, exactly as given
-  - `inventory` (text): The inventory file, relative to the workspace, e.g. inventory.json
+  - `inventory` (text): The inventory file, relative to your working directory, e.g. inventory.json
 - `run` (text)
 - `lines` (list): One line per item, in the inventory file's order
   - `item` (text): The item's id, exactly as the inventory file writes it
