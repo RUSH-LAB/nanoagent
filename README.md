@@ -64,7 +64,7 @@ raw/              the ground truth, byte for byte, in exactly two folders:
     NNN.request.json  each request's whole body, and NNN.response, its response as it arrived
   <harness>/        what the harness itself produced, untouched and under its own names: its stdout and
                     stderr, and its session files (claude's projects/, codex's rollout, hermes's messages and
-                    state.db, dsh's sessions/, pi's pi-session/ and pi.events.jsonl); runner.stderr is the
+                    state.db, dsh's sessions/, pi's pi-session/, pi.events.jsonl and pi.model.json); runner.stderr is the
                     Python runner's own stderr for the harnesses it drives
 ```
 
