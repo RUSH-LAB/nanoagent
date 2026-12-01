@@ -1452,7 +1452,7 @@ def skill_body(
     if terms:
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
     if files:
-        keys = sorted(set().union(*(json_keys(value) for name, value in file_contents(files).items() if name.endswith(".json") and not isinstance(value, str))))
+        keys = sorted(set().union(*(json_keys(value) for name, value in file_contents(files).items() if name.endswith((".json", ".jsonl")) and not isinstance(value, str))))
         wanted += keys
         described += (
             "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: how each one's path is formed, and for a JSON file"
@@ -1946,7 +1946,7 @@ def move(
             data_fields |= field_names(data)
             made.append((f"{number:03d}", expected, data, check))
         fields = fields or list(properties)
-        file_keys = set().union(*(json_keys(value) for name, value in file_contents(example).items() if name.endswith(".json") and not isinstance(value, str)))
+        file_keys = set().union(*(json_keys(value) for name, value in file_contents(example).items() if name.endswith((".json", ".jsonl")) and not isinstance(value, str)))
         # Required terms come from the task's instructions only: a case's rules may name its own facts.
         # Constants of the task's rules an answer uses (a status code, a fixed label, a threshold) are stated by the
         # skill, never scrubbed: any word or number of the task's instructions, and a lowercase word or a small whole
