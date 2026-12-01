@@ -786,10 +786,12 @@ async def _call_tool(
         with anyio.fail_after(timeout):
             await session.initialize()
             offered = {item.name: item for item in (await session.list_tools()).tools}
-        for definition in manifest.tools:
-            served = offered.get(definition.name)
-            if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
-                raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
+        # The tool called must be served exactly as the manifest declares it; a declared tool the server lacks
+        # fails only when it is called.
+        definition = manifest.tool(tool)
+        served = offered.get(definition.name)
+        if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
+            raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
         with anyio.fail_after(timeout):
             result = await session.call_tool(tool, arguments=arguments)
     text = [item.text for item in result.content if isinstance(item, TextContent)]
