@@ -1285,8 +1285,13 @@ def plugin_names(manifest) -> set[str]:
 
 
 def named(text: str, names: set[str]) -> list[str]:
-    """The plugin names ``text`` holds as whole words."""
-    return sorted(name for name in names if re.search(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
+    """The plugin names ``text`` holds as whole words; a name that is a plain word (connect) only when written
+    as code: in backticks or called."""
+    return sorted(
+        name for name in names
+        if (re.search(rf"`{re.escape(name)}`|(?<![\w.]){re.escape(name)}\(", text) if re.fullmatch(r"[a-z]+", name)
+            else re.search(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
+    )
 
 
 def field_names(value: Any) -> set[str]:
