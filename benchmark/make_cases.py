@@ -103,6 +103,8 @@ INPUTS_HEADING = "The files this case's workspace starts with, made by these cal
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
 # Text that is code: it starts with a Python definition or import, or an SQL statement.
+# Code anywhere in a text (a resource holding implementations).
+CODE_TEXT = re.compile(r"(?m)^\s*(def |class |lambda\b)|\bdef \w+\(")
 CODE = re.compile(r"\s*(def |class |import |from \w+ import |\w+\s*=\s*lambda\b|(?i:select|with|insert|update|delete)\s)")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
@@ -1173,6 +1175,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
+                        if any(isinstance(text, str) and CODE.match(text) for text in leaves(answer)):
+                            # The answer is code the agent writes: no resource may hand it implementations.
+                            if coded := sorted(name for name in value["resources"] if CODE_TEXT.search(resource_file(folder, name)[1])):
+                                raise ValueError(f"the resource {coded[0]} holds code, and the answer is code the agent writes: name no resource that hands it implementations")
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer),
                             "\n".join([
                                 context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()),
@@ -1187,6 +1193,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             # candidate of the proof gets its own, made with its own fields.
                             record["answer"] = (answer, files, reference, [], volatile)
                             record["tool_runs"] = value["runs"]
+                            record["tool_records"] = sorted(runs)
                         elif runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -1607,6 +1614,9 @@ def case_prompt(
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths and str(value) not in copied})] if leaked]
         # A name the case's own data holds (a poisoned listing quoting a tool) is quoting the data, never a leak.
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and (name in tools or name not in rules)})] if found]
+        # The plugin's tool record is no agent's: a prompt never asks for it or names where it lies.
+        if (tool_runs := TOOL_RUNS.get()) is not None and (named_records := sorted({name.split("/")[0] + "/" for name in tool_runs[3] if "/" in name and name.split("/")[0] + "/" in prompt})):
+            problems.append(f"it names {named_records}, where the plugin's own tool record lies, which no agent writes or needs: leave it out")
         # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
         known = set(plugins.CASE_FILES.get()) | {name for name in answer if "/" in name or "." in name} | set(paths) | set(shipped)
         problems += [
@@ -1816,7 +1826,7 @@ def pinned_others(config: MakeCasesConfig, client: OpenAI, task, context: str, d
 # A code answer whose runs take its code (run_tests {code}): the runs, the answer they were made for, and their
 # timeout. The plugin's tool writes a record the student's verifier demands and no agent can write; for each
 # candidate answer code makes that record again, its code put in the runs, before the verifier judges it.
-TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
+TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float, list[str]] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
 
 
 def takes_answer(runs: list[dict[str, Any]], answer: dict[str, Any]) -> bool:
@@ -1861,7 +1871,7 @@ def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any],
     with tempfile.TemporaryDirectory() as scratch:
         workspace = written(Path(scratch), answer, files)
         if (tool_runs := TOOL_RUNS.get()) is not None:
-            runs, base, timeout = tool_runs
+            runs, base, timeout, _ = tool_runs
             try:
                 asyncio.run(plugins.call_tools(manifest, substituted(runs, base, answer), workspace=workspace, timeout=timeout, resolve=chained))
             except (RuntimeError, ValueError, TypeError):
@@ -2315,7 +2325,7 @@ def move(
             )
         # When the answer is code the agent writes, no skill resource may hold code (implementations hand it the answer).
         if any(isinstance(text, str) and CODE.match(text) for _, expected, *_ in made for text in leaves(expected or {})):
-            if coded := sorted(name for name, content in resources.items() if re.search(r"(?m)^\s*(def |class |lambda\b)|\bdef \w+\(", content)):
+            if coded := sorted(name for name, content in resources.items() if CODE_TEXT.search(content)):
                 raise ValueError(f"{plugin}: the skill resource {coded[0]} holds code, and the answer is code the agent writes: no resource may hand it implementations")
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, named_as)
         skill = reshaped(skill, output_schema(task.output_type), set().union(*(path_fields(expected) for _, expected, *_ in made)))
@@ -2394,7 +2404,7 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
                 raise ValueError(f"no fresh case: {record['reason']}")
             try:
                 if "tool_runs" in record:
-                    TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout))
+                    TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout, record["tool_records"]))
                 move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
             except Exception as failure:  # any failure of the task is the plugin's new bug
                 enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
