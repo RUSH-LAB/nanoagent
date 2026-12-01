@@ -104,7 +104,7 @@ After processing all lines, compute the sum of all paid amounts to get the total
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -114,7 +114,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "reason": "<one of duplicate_line, personal_expense, missing_receipt, mie_short_trip_no_overnight, mie_over_cap, subsistence_over_per_diem, lodging_over_cap, non_coach_unjustified, host_gift_over_cap>"
     }
   ],
-  "total_reimbursable_cents": "<corrected total the university reimburses for the whole report, USD cents>"
+  "total_reimbursable_cents": <a whole number: corrected total the university reimburses for the whole report, USD cents>
 }
 ```
 

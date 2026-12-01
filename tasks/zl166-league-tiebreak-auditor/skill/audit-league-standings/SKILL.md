@@ -65,19 +65,19 @@ Produce the standings list in the required order.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "standings": [
     {
-      "rank": "<one-based ordinal after all tie-breaks>",
+      "rank": <a whole number: one-based ordinal after all tie-breaks>,
       "team": "<team id>",
-      "played": "<matches played>",
-      "points": "<competition points>",
-      "goals_for": "<goals scored>",
-      "goals_against": "<goals conceded>",
-      "goal_difference": "<goals for minus goals against>"
+      "played": <a whole number: matches played>,
+      "points": <a whole number: competition points>,
+      "goals_for": <a whole number: goals scored>,
+      "goals_against": <a whole number: goals conceded>,
+      "goal_difference": <a whole number: goals for minus goals against>
     }
   ]
 }

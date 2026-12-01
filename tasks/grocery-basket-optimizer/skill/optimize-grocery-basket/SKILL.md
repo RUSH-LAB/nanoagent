@@ -53,29 +53,29 @@ If infeasible, give no selected packages, a null total cost, and every requireme
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "feasible": "<true or false, not text: false only if no allowed basket covers every requirement>",
+  "feasible": <true or false: false only if no allowed basket covers every requirement>,
   "currency": "<string>",
   "selections": [
     {
       "package_id": "<string>",
-      "quantity": "<a whole number, not text: positive integer, at most the package stock>"
+      "quantity": <a whole number: positive integer, at most the package stock>
     }
   ],
   "coverage": [
     {
       "item_id": "<string>",
       "unit": "<one of count, ml, g>",
-      "required_amount": "<a whole number, not text: integer>",
-      "covered_amount": "<a whole number, not text: integer>",
-      "surplus_amount": "<a whole number, not text: integer>",
-      "satisfied": "<true or false, not text: boolean>"
+      "required_amount": <a whole number: integer>,
+      "covered_amount": <a whole number: integer>,
+      "surplus_amount": <a whole number: integer>,
+      "satisfied": <true or false: boolean>
     }
   ],
-  "total_cost_cents": "<a whole number, not text: exact minimum if feasible; null with empty selections if infeasible, or null>"
+  "total_cost_cents": <a whole number or null: exact minimum if feasible; null with empty selections if infeasible>
 }
 ```
 

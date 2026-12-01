@@ -31,18 +31,18 @@ The report is one JSON object with exactly these keys:
 ## Report bytes and file name
 - Serialize the report object exactly as Python's `json.dumps(report, sort_keys=True, ensure_ascii=False, separators=(',', ':'))` does, then append exactly one newline. Encode it as UTF-8. These are the report's bytes.
 - The digest is the SHA-256 of those bytes, as 64 lowercase hexadecimal digits.
-- Write the bytes, unchanged, to `reports/result-<digest>.json` in the current directory, creating the `reports` directory if needed.
+- Write the bytes, unchanged, to `reports/result-<digest>.json` in your working directory (the folder you were started in), creating the `reports` directory if needed.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "batch": "<the batch name>",
   "path": "reports/result-<digest>.json",
   "digest": "<the report's SHA-256, 64 lowercase hex digits>",
-  "count": "<a whole number, not text: how many status entries the report has>"
+  "count": <a whole number: how many status entries the report has>
 }
 ```
 

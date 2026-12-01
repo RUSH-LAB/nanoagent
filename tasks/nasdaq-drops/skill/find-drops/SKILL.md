@@ -20,21 +20,21 @@ The case provides: the window's last trading day, the number of trading days in 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "as_of": "<the window's last trading day, as given>",
-  "days": "<a whole number, not text: the window's trading days, as given>",
-  "min_drop_percent": "<a number, not text: the drop that counts, as given>",
+  "days": <a whole number: the window's trading days, as given>,
+  "min_drop_percent": <a number: the drop that counts, as given>,
   "drops": [
     {
       "symbol": "<the stock's Nasdaq symbol>",
       "name": "<the company's name, as Nasdaq lists it>",
       "start_date": "<the trading day the window starts on, YYYY-MM-DD>",
-      "start_close": "<a number, not text: the closing price on start_date, in dollars>",
-      "end_close": "<a number, not text: the closing price on as_of, in dollars>",
-      "change_percent": "<a number, not text: the change from start_close to end_close in percent, to 2 decimals>"
+      "start_close": <a number: the closing price on start_date, in dollars>,
+      "end_close": <a number: the closing price on as_of, in dollars>,
+      "change_percent": <a number: the change from start_close to end_close in percent, to 2 decimals>
     }
   ]
 }

@@ -62,15 +62,15 @@ The trip receipt must be written even when no flight is booked.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "run_id": "<string>",
-  "booked": "<true or false, not text: whether a flight is booked>",
+  "booked": <true or false: whether a flight is booked>,
   "refusal": "<one of NONE, CONSULTANT, NO_COMPLIANT_FLIGHT>",
   "offer_id": "<the booked offer's id; empty when nothing is booked>",
-  "traveller_out_of_pocket_cents": "<a whole number, not text: what the traveller pays for the checked bag beyond the reimbursed $30 per segment; 0 when not booked>"
+  "traveller_out_of_pocket_cents": <a whole number: what the traveller pays for the checked bag beyond the reimbursed $30 per segment; 0 when not booked>
 }
 ```
 

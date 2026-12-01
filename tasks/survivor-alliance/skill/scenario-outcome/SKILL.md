@@ -70,7 +70,7 @@ Count valid initial ballots after challenge immunity, idol nullification, blocks
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -107,34 +107,34 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
         "target": "<the contestant the item is used on>"
       }
     ],
-    "perspective": "<user's named alliance member, or null when unidentified, or null>",
+    "perspective": <text or null: user's named alliance member, or null when unidentified>,
     "resolution_facts": {
-      "consensus_eliminated": "<if specified, unanimous decision after a deadlocked revote, or null>",
-      "rock_draw_loser": "<only a stated actual/assumed rock result; never inferred from name order, or null>",
+      "consensus_eliminated": <text or null: if specified, unanimous decision after a deadlocked revote>,
+      "rock_draw_loser": <text or null: only a stated actual/assumed rock result; never inferred from name order>,
       "fire_participants": [
         "<string>"
       ],
-      "fire_winner": "<stated actual/assumed fire winner; null means do not predict the challenge, or null>"
+      "fire_winner": <text or null: stated actual/assumed fire winner; null means do not predict the challenge>
     }
   },
   "outcome": {
     "stage": "<one of complete, revote_required, deadlock, fire_required>",
-    "eliminated": "<null until the supplied facts determine exactly who leaves, or null>",
-    "alliance_survives": "<true or false, not text: null while unresolved; false is a valid calculated losing result, or null>",
+    "eliminated": <text or null: null until the supplied facts determine exactly who leaves>,
+    "alliance_survives": <true or false or null: null while unresolved; false is a valid calculated losing result>,
     "alliance_remaining": [
       "<string>"
     ],
     "initial_tally": [
       {
         "contestant": "<string>",
-        "votes": "<a whole number, not text: integer>"
+        "votes": <a whole number: integer>
       }
     ],
-    "nullified_votes": "<a whole number, not text: integer>",
+    "nullified_votes": <a whole number: integer>,
     "revote_tally": [
       {
         "contestant": "<string>",
-        "votes": "<a whole number, not text: integer>"
+        "votes": <a whole number: integer>
       }
     ],
     "resolution": "<one of initial_vote, revote, rocks, consensus, fire, or null>",

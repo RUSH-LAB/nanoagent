@@ -43,14 +43,14 @@ description: Retrieves resolved, non-expired feedback memories by explicit conte
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "hits": [
     {
       "id": "<retrieved memory ID>",
-      "score": "<a whole number, not text: 4 profile match + 2 symbol match + 1 regime match>"
+      "score": <a whole number: 4 profile match + 2 symbol match + 1 regime match>
     }
   ]
 }

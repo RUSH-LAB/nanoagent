@@ -51,15 +51,15 @@ All needed data is in the input; no external calls are required.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "chosen_threshold": "<a whole number, not text: minimum cost; ties minimize change then threshold>",
+  "chosen_threshold": <a whole number: minimum cost; ties minimize change then threshold>,
   "losses": [
     {
-      "threshold": "<a whole number, not text: candidate threshold>",
-      "cost": "<a whole number, not text: total mature calibration cost>"
+      "threshold": <a whole number: candidate threshold>,
+      "cost": <a whole number: total mature calibration cost>
     }
   ],
   "evidence_ids": [

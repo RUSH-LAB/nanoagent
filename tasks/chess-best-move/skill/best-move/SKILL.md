@@ -35,11 +35,11 @@ Your response must contain the board's number (as given), the side to move (as g
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "board": "<a whole number, not text: the board's number, as given>",
+  "board": <a whole number: the board's number, as given>,
   "to_move": "<one of white, black>",
   "move": "<the move in UCI>"
 }

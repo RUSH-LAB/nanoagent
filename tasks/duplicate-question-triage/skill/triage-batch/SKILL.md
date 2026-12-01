@@ -27,11 +27,11 @@ When uncertain, use the batch constraints: four duplicates total, two none, and 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "batch": "<a whole number, not text: the batch number, as given>",
+  "batch": <a whole number: the batch number, as given>,
   "q1_q2": {
     "q1": "<one of c1, c2, c3, c4, c5, none>",
     "q2": "<one of c1, c2, c3, c4, c5, none>"

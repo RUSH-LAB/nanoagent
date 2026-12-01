@@ -29,13 +29,13 @@ Given the maze data in the message, find the shortest path from the start to the
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "reachable": "<true or false, not text: whether G can be reached from S at all>",
+  "reachable": <true or false: whether G can be reached from S at all>,
   "moves": "<the moves of a shortest path from S to G, one letter each (U up, D down, L left, R right), e.g. RRDDL; empty when G cannot be reached>",
-  "gave_up": "<true or false, not text: true only if you could not solve it>"
+  "gave_up": <true or false: true only if you could not solve it>
 }
 ```
 

@@ -57,7 +57,7 @@ The canvas report, with exactly these keys:
 
 ## Your answer
 
-Write `answer.json` in the current directory: the same object as the canvas report, of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): the same object as the canvas report, of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -68,7 +68,9 @@ Write `answer.json` in the current directory: the same object as the canvas repo
     "background": "<one of ., R, G, B, Y>"
   },
   "grid": [
-    ["<one of ., R, G, B, Y>"]
+    [
+      "<one of ., R, G, B, Y>"
+    ]
   ]
 }
 ```

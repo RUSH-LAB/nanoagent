@@ -35,15 +35,15 @@ Give the optimal visiting order and its total length. Keep any explanation brief
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "map": "<the map's name, exactly as the message gives it>",
   "tour": [
-    "<a whole number, not text: integer>"
+    <a whole number: integer>
   ],
-  "length": "<a whole number, not text: integer>"
+  "length": <a whole number: integer>
 }
 ```
 

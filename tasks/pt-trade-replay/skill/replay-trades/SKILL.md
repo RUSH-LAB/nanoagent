@@ -50,7 +50,7 @@ Replay the supplied trade log in chronological order, execute only valid trades,
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -59,12 +59,12 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "positions": {
     "<key>": "<a whole number, not text: integer>"
   },
-  "cash": "<a number, not text: cash at the end, 2 decimals; null when invalid-input, or null>",
-  "realized_pnl": "<a number, not text: fIFO realized profit before fees, 2 decimals; null when invalid-input, or null>",
-  "total_fees": "<a number, not text: fees of the executed trades, 2 decimals; null when invalid-input, or null>",
-  "turnover": "<a number, not text: executed traded value / initial cash, 4 decimals; null when invalid-input, or null>",
-  "hhi": "<a number, not text: sum of squared position value weights at final prices, 4 decimals; null with no positions or when invalid, or null>",
-  "cash_exposure": "<a number, not text: cash / (cash + position value), 4 decimals; null when invalid-input, or null>",
+  "cash": <a number or null: cash at the end, 2 decimals; null when invalid-input>,
+  "realized_pnl": <a number or null: fIFO realized profit before fees, 2 decimals; null when invalid-input>,
+  "total_fees": <a number or null: fees of the executed trades, 2 decimals; null when invalid-input>,
+  "turnover": <a number or null: executed traded value / initial cash, 4 decimals; null when invalid-input>,
+  "hhi": <a number or null: sum of squared position value weights at final prices, 4 decimals; null with no positions or when invalid>,
+  "cash_exposure": <a number or null: cash / (cash + position value), 4 decimals; null when invalid-input>,
   "rejected_trade_ids": [
     "<string>"
   ]

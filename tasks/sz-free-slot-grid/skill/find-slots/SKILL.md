@@ -35,18 +35,18 @@ Every case of this task can be answered; do not decline.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "<the slots file's path, as the user wrote it>",
   "records": [
     {
-      "start": "<a whole number, not text: inclusive slot start minute>",
-      "end": "<a whole number, not text: exclusive slot end minute>"
+      "start": <a whole number: inclusive slot start minute>,
+      "end": <a whole number: exclusive slot end minute>
     }
   ],
-  "total": "<a whole number, not text: number of available grid-aligned slots>"
+  "total": <a whole number: number of available grid-aligned slots>
 }
 ```
 

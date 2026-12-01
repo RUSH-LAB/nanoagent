@@ -34,7 +34,7 @@ You will receive a description of the data: a list of film years, and for each y
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -42,7 +42,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "films": [
     {
       "title": "<the film's title as the Academy's records give it>",
-      "year": "<a whole number, not text: the film year of the ceremony whose records meet the conditions>"
+      "year": <a whole number: the film year of the ceremony whose records meet the conditions>
     }
   ]
 }

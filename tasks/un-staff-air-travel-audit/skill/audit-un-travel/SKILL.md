@@ -81,7 +81,7 @@ The following parts of the real instruction are deliberately ignored: standards 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -89,7 +89,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "violations": [
     "<one of CABIN_ABOVE_ENTITLEMENT, ROUTE_EXCEEDS_TIME_LIMIT, ROUTE_NOT_LEAST_COSTLY, LATE_ARRANGEMENT, LATE_REQUEST_ABOVE_ECONOMY>"
   ],
-  "compliant": "<true exactly when violations is empty>"
+  "compliant": <true or false: true exactly when violations is empty>
 }
 ```
 

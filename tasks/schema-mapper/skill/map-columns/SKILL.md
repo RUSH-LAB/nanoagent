@@ -24,11 +24,11 @@ Definitions:
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "case": "<a whole number, not text: the case number, as given>",
+  "case": <a whole number: the case number, as given>,
   "col01": "<one of customer_id, full_name, first_name, last_name, email, phone, birth_date, street, city, state, postal_code, country, signup_date, lifetime_value, unmapped>",
   "col02": "<one of customer_id, full_name, first_name, last_name, email, phone, birth_date, street, city, state, postal_code, country, signup_date, lifetime_value, unmapped>",
   "col03": "<one of customer_id, full_name, first_name, last_name, email, phone, birth_date, street, city, state, postal_code, country, signup_date, lifetime_value, unmapped>",

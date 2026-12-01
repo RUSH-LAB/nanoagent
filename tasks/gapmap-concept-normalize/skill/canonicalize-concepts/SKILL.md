@@ -49,12 +49,12 @@ Sort the papers by paper id ascending using Python's default string order, so `E
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "dataset": "<one of small, standard, edge-cases>",
-  "strip_plurals": "<true or false, not text: the task's strip_plurals, copied unchanged>",
+  "strip_plurals": <true or false: the task's strip_plurals, copied unchanged>,
   "papers": [
     {
       "paper_id": "<the paper's id, unique within the dataset>",

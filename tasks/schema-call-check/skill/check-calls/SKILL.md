@@ -36,14 +36,14 @@ All data arrives in the message; you have no specialized tools or files. Use you
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "reports": [
     {
       "id": "<string>",
-      "valid": "<true or false, not text: whether the call breaks no rule>",
+      "valid": <true or false: whether the call breaks no rule>,
       "violations": [
         {
           "parameter": "<the parameter's name, exactly as the call or the schema writes it>",

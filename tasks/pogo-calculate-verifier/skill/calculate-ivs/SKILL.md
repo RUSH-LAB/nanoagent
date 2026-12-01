@@ -33,18 +33,18 @@ Report each compatible IV triple once, with every allowed level at which it is c
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "pokemon": "<the species name>",
   "spreads": [
     {
-      "attack": "<a whole number, not text>",
-      "defense": "<a whole number, not text>",
-      "hp": "<a whole number, not text>",
+      "attack": <a whole number: a whole number, not text>,
+      "defense": <a whole number: a whole number, not text>,
+      "hp": <a whole number: a whole number, not text>,
       "levels": [
-        "<a whole number, not text>"
+        <a whole number: a whole number, not text>
       ]
     }
   ]

@@ -52,7 +52,7 @@ Determine, for every user, resource, and action in the supplied access-control p
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -69,7 +69,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "user_id": "<string>",
       "resource_id": "<string>",
       "action": "<string>",
-      "allowed": "<true or false, not text: boolean>",
+      "allowed": <true or false: boolean>,
       "reason": "<one of allow, explicit-deny, default-deny>",
       "allow_rule_ids": [
         "<string>"

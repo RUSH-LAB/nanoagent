@@ -26,7 +26,7 @@ Tokenize a given text with byte-pair encoding (BPE). The text, the merge rules i
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -34,7 +34,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     "<string>"
   ],
   "ids": [
-    "<a whole number, not text: integer>"
+    <a whole number: integer>
   ]
 }
 ```

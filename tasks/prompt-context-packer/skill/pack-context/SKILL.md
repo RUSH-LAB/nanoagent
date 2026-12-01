@@ -67,7 +67,7 @@ The file has this exact structure, with sections separated by a single blank lin
 
 ## JSON result
 
-Write `answer.json` in the current directory. It is a flat JSON object with exactly six members:
+Write `answer.json` in your working directory (the folder you were started in). It is a flat JSON object with exactly six members:
 
 - the query identifier, as text;
 - the student's level, as text;
@@ -80,7 +80,7 @@ Do not write the answer as a chat message. Finish by writing this JSON file; a r
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -90,8 +90,8 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     "<string>"
   ],
   "path": "<string>",
-  "total_tokens": "<a whole number, not text: integer>",
-  "similarity_sum": "<a number, not text: the chosen examples' similarities summed, 3 decimals>"
+  "total_tokens": <a whole number: integer>,
+  "similarity_sum": <a number: the chosen examples' similarities summed, 3 decimals>
 }
 ```
 

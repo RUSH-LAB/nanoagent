@@ -63,7 +63,7 @@ You may use a shell or Python to compute the marks; the rules above are authorit
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -71,11 +71,13 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     {
       "guess": "<the guess, exactly as written>",
       "status": "<one of scored, invalid, unplayed>",
-      "pattern": ["<one of HIT, NEAR, MISS: five marks in all, or the whole list is null for an invalid or unplayed guess>"]
+      "pattern": [
+        "<one of HIT, NEAR, MISS: five marks in all, or the whole list is null for an invalid or unplayed guess>"
+      ]
     }
   ],
-  "solved": "<true or false, not text: whether a scored guess equals the hidden word>",
-  "attempts": "<a whole number, not text: how many guesses are scored>"
+  "solved": <true or false: whether a scored guess equals the hidden word>,
+  "attempts": <a whole number: how many guesses are scored>
 }
 ```
 

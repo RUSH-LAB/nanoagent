@@ -30,18 +30,18 @@ Work out the answer yourself from the data in the message. You may use a shell o
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "solutions": [
     {
       "word": "<one target word from the input list>",
-      "found": "<true or false, not text: whether the target word occurs in the grid>",
-      "start_row": "<a whole number, not text: one-based row of the first letter, or null when not found>",
-      "start_column": "<a whole number, not text: one-based column of the first letter, or null when not found>",
-      "end_row": "<a whole number, not text: one-based row of the final letter, or null when not found>",
-      "end_column": "<a whole number, not text: one-based column of the final letter, or null when not found>",
+      "found": <true or false: whether the target word occurs in the grid>,
+      "start_row": <a whole number or null: one-based row of the first letter, or null when not found>,
+      "start_column": <a whole number or null: one-based column of the first letter, or null when not found>,
+      "end_row": <a whole number or null: one-based row of the final letter, or null when not found>,
+      "end_column": <a whole number or null: one-based column of the final letter, or null when not found>,
       "direction": "<one of N, NE, E, SE, S, SW, W, NW, or null when not found>"
     }
   ]

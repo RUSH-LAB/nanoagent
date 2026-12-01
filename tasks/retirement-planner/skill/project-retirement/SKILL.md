@@ -59,28 +59,28 @@ Run the projection programmatically with your own tools (for example, Python) ra
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "goal_reached": "<true or false, not text: boolean>",
-  "retirement_age": "<a whole number, not text: earliest whole-year retirement age, or null if not found, or null>",
-  "years_until_retirement": "<a whole number, not text: whole years until retirement, or null if not found, or null>",
-  "projection_age": "<a whole number, not text: age at the final target check or unfunded year end>",
-  "projected_investments_cents": "<a whole number, not text: investments at projection_age; zero if an income shortfall exhausted funds>",
-  "projected_annual_expenses_cents": "<a whole number, not text: annual expenses projected for projection_age>",
-  "required_investments_cents": "<a whole number, not text: 25 times projected annual expenses>",
+  "goal_reached": <true or false: boolean>,
+  "retirement_age": <a whole number or null: earliest whole-year retirement age, or null if not found>,
+  "years_until_retirement": <a whole number or null: whole years until retirement, or null if not found>,
+  "projection_age": <a whole number: age at the final target check or unfunded year end>,
+  "projected_investments_cents": <a whole number: investments at projection_age; zero if an income shortfall exhausted funds>,
+  "projected_annual_expenses_cents": <a whole number: annual expenses projected for projection_age>,
+  "required_investments_cents": <a whole number: 25 times projected annual expenses>,
   "reason": "<string>",
   "assumptions": {
-    "current_age": "<a whole number, not text: integer>",
-    "investments_cents": "<a whole number, not text: current invested balance in integer cents; ask if missing. No currency conversion is performed>",
-    "annual_income_cents": "<a whole number, not text: annual take-home income in integer cents; ask if missing. Do not infer taxes from gross salary>",
-    "annual_expenses_cents": "<a whole number, not text: current annual expenses in integer cents; ask if missing. Include all spending; use one currency>",
-    "investment_return_bps": "<a whole number, not text: integer>",
-    "wage_growth_bps": "<a whole number, not text: integer>",
-    "spending_inflation_bps": "<a whole number, not text: integer>",
-    "max_search_age": "<a whole number, not text: integer>",
-    "withdrawal_rate_bps": "<a whole number, not text: integer>"
+    "current_age": <a whole number: integer>,
+    "investments_cents": <a whole number: current invested balance in integer cents; ask if missing. No currency conversion is performed>,
+    "annual_income_cents": <a whole number: annual take-home income in integer cents; ask if missing. Do not infer taxes from gross salary>,
+    "annual_expenses_cents": <a whole number: current annual expenses in integer cents; ask if missing. Include all spending; use one currency>,
+    "investment_return_bps": <a whole number: integer>,
+    "wage_growth_bps": <a whole number: integer>,
+    "spending_inflation_bps": <a whole number: integer>,
+    "max_search_age": <a whole number: integer>,
+    "withdrawal_rate_bps": <a whole number: integer>
   },
   "defaults_applied": [
     "<string>"

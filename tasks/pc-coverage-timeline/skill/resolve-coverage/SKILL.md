@@ -37,7 +37,7 @@ Use the source values exactly; do not invent or alter records. Money is integer 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -48,7 +48,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "candidate_version_ids": [
         "<string>"
       ],
-      "version_id": "<the unique base version ID, otherwise null, or null>",
+      "version_id": <text or null: the unique base version ID, otherwise null>,
       "endorsement_ids": [
         "<string>"
       ],
@@ -56,9 +56,9 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
         "<one of deductible_cents, coinsurance_bps, limit_cents>"
       ],
       "terms": {
-        "deductible_cents": "<a whole number, not text: nonnegative deductible in integer cents, at most 10^12>",
-        "coinsurance_bps": "<a whole number, not text: patient coinsurance in basis points from 0 through 10000>",
-        "limit_cents": "<a whole number, not text: nonnegative simulated per-claim insurer cap, at most 10^12 cents>"
+        "deductible_cents": <a whole number: nonnegative deductible in integer cents, at most 10^12>,
+        "coinsurance_bps": <a whole number: patient coinsurance in basis points from 0 through 10000>,
+        "limit_cents": <a whole number: nonnegative simulated per-claim insurer cap, at most 10^12 cents>
       }
     }
   ]

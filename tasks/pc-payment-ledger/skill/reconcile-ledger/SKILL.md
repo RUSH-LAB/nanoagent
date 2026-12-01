@@ -37,16 +37,16 @@ Reconcile every claim in the supplied payment ledger using the cutoff date provi
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "balances": [
     {
       "claim_id": "<the reconciled claim>",
-      "expected_cents": "<a whole number, not text: expected insurer payment, copied from the claim>",
-      "paid_cents": "<a whole number, not text: net payment after full reversals posted on or before the cutoff>",
-      "balance_cents": "<a whole number, not text: expected minus net paid; negative means overpayment>",
+      "expected_cents": <a whole number: expected insurer payment, copied from the claim>,
+      "paid_cents": <a whole number: net payment after full reversals posted on or before the cutoff>,
+      "balance_cents": <a whole number: expected minus net paid; negative means overpayment>,
       "status": "<one of balanced, underpaid, overpaid>",
       "included_event_ids": [
         "<string>"

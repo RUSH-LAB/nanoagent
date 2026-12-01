@@ -30,26 +30,26 @@ You are given a LangChain run trace and its price table. The runs are connected 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "trace_id": "<string>",
   "root_run_id": "<the run with no parent>",
-  "run_count": "<a whole number, not text: how many runs the trace holds>",
-  "total_latency_ms": "<a whole number, not text: the root run's end_ms minus its start_ms>",
-  "llm_calls": "<a whole number, not text: how many runs have run_type llm, failed ones included>",
+  "run_count": <a whole number: how many runs the trace holds>,
+  "total_latency_ms": <a whole number: the root run's end_ms minus its start_ms>,
+  "llm_calls": <a whole number: how many runs have run_type llm, failed ones included>,
   "failed_run_ids": [
     "<string>"
   ],
-  "prompt_tokens": "<a whole number, not text: prompt tokens summed over every llm run>",
-  "completion_tokens": "<a whole number, not text: completion tokens summed over every llm run>",
-  "cost_usd": "<a number, not text: sum over llm runs of the tokens times their model's price per million, rounded to 6 decimals>",
+  "prompt_tokens": <a whole number: prompt tokens summed over every llm run>,
+  "completion_tokens": <a whole number: completion tokens summed over every llm run>,
+  "cost_usd": <a number: sum over llm runs of the tokens times their model's price per million, rounded to 6 decimals>,
   "slowest_llm_run_id": "<the llm run with the longest end_ms - start_ms; on a tie, the smallest id>",
   "critical_path": [
     "<string>"
   ],
-  "max_depth": "<a whole number, not text: the deepest run's depth, the root being 0>"
+  "max_depth": <a whole number: the deepest run's depth, the root being 0>
 }
 ```
 

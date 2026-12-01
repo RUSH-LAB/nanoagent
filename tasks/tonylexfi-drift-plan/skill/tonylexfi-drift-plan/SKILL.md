@@ -44,12 +44,12 @@ Every case can be answered; do not decline.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "<must be result.json in the workspace>",
-  "count": "<a whole number, not text: number of answer rows written>"
+  "count": <a whole number: number of answer rows written>
 }
 ```
 

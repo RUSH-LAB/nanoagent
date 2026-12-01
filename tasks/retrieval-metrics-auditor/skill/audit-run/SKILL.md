@@ -57,20 +57,20 @@ For every query, including unevaluated ones:
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "run_id": "<string>",
-  "queries_total": "<a whole number, not text: how many queries the run holds>",
-  "queries_evaluated": "<a whole number, not text: how many queries have at least one relevant example>",
-  "recall_at_k": "<a number, not text: a mean or fraction between 0 and 1, rounded to 4 decimals>",
-  "precision_at_k": "<a number, not text: a mean or fraction between 0 and 1, rounded to 4 decimals>",
-  "mrr": "<a number, not text: a mean or fraction between 0 and 1, rounded to 4 decimals>",
-  "hit_rate": "<a number, not text: a mean or fraction between 0 and 1, rounded to 4 decimals>",
-  "empty_rate": "<a number, not text: a mean or fraction between 0 and 1, rounded to 4 decimals>",
-  "latency_p50_ms": "<a number, not text: milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)>",
-  "latency_p95_ms": "<a number, not text: milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)>"
+  "queries_total": <a whole number: how many queries the run holds>,
+  "queries_evaluated": <a whole number: how many queries have at least one relevant example>,
+  "recall_at_k": <a number: a mean or fraction between 0 and 1, rounded to 4 decimals>,
+  "precision_at_k": <a number: a mean or fraction between 0 and 1, rounded to 4 decimals>,
+  "mrr": <a number: a mean or fraction between 0 and 1, rounded to 4 decimals>,
+  "hit_rate": <a number: a mean or fraction between 0 and 1, rounded to 4 decimals>,
+  "empty_rate": <a number: a mean or fraction between 0 and 1, rounded to 4 decimals>,
+  "latency_p50_ms": <a number: milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)>,
+  "latency_p95_ms": <a number: milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)>
 }
 ```
 

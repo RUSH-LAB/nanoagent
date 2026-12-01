@@ -84,24 +84,24 @@ If all structural checks pass:
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "result.json",
   "result": {
     "error": "<error>",
-    "version": "<a whole number, not text: version>",
-    "ihl": "<a whole number, not text: ihl>",
-    "total_length": "<a whole number, not text: total length>",
-    "identification": "<a whole number, not text: identification>",
-    "flags": "<a whole number, not text: flags>",
-    "fragment_offset": "<a whole number, not text: fragment offset>",
-    "ttl": "<a whole number, not text: ttl>",
-    "protocol": "<a whole number, not text: protocol>",
+    "version": <a whole number: version>,
+    "ihl": <a whole number: ihl>,
+    "total_length": <a whole number: total length>,
+    "identification": <a whole number: identification>,
+    "flags": <a whole number: flags>,
+    "fragment_offset": <a whole number: fragment offset>,
+    "ttl": <a whole number: ttl>,
+    "protocol": <a whole number: protocol>,
     "source": "<source>",
     "destination": "<destination>",
-    "checksum_valid": "<true or false, not text: checksum valid>"
+    "checksum_valid": <true or false: checksum valid>
   }
 }
 ```

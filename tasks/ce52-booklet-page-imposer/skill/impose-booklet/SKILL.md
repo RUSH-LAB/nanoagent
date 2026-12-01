@@ -65,7 +65,7 @@ No other files are required. Keep any reasoning brief.
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -77,7 +77,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   },
   "sheets": [
     {
-      "sheet": "<a whole number, not text: sheet number, starting at 1, outside sheet first>",
+      "sheet": <a whole number: sheet number, starting at 1, outside sheet first>,
       "front_left": "<page ID printed on the front, left side, or __BLANK__>",
       "front_right": "<page ID printed on the front, right side, or __BLANK__>",
       "back_left": "<page ID printed on the back, left side, or __BLANK__>",

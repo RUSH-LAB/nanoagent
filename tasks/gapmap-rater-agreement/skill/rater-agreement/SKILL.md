@@ -65,7 +65,7 @@ Every gap of the table gets an entry, including gaps that are not complete, sort
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -73,22 +73,22 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "raters": [
     "<string>"
   ],
-  "complete_gaps": "<a whole number, not text: N, the number of complete gaps>",
+  "complete_gaps": <a whole number: N, the number of complete gaps>,
   "label_totals": [
     {
       "label": "<a label of the table>",
-      "votes": "<a whole number, not text: the selected raters' votes for the label over the complete gaps only, possibly 0>"
+      "votes": <a whole number: the selected raters' votes for the label over the complete gaps only, possibly 0>
     }
   ],
   "kappa": {
-    "numerator": "<a whole number, not text: the numerator, carrying the sign>",
-    "denominator": "<a whole number, not text: the denominator, positive; the fraction is in lowest terms>"
+    "numerator": <a whole number: the numerator, carrying the sign>,
+    "denominator": <a whole number: the denominator, positive; the fraction is in lowest terms>
   },
   "gaps": [
     {
       "gap_id": "<a gap of the table>",
-      "majority": "<the label with strictly more selected votes than any other, or null on a tie or with no selected vote, or null>",
-      "unanimous": "<true or false, not text: true only if every selected rater rated the gap and all gave the same label>"
+      "majority": <text or null: the label with strictly more selected votes than any other, or null on a tie or with no selected vote>,
+      "unanimous": <true or false: true only if every selected rater rated the gap and all gave the same label>
     }
   ]
 }

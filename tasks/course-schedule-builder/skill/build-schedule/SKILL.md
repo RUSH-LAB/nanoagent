@@ -37,11 +37,11 @@ If at least one valid combination exists, report true and the section identifier
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "found": "<true or false, not text: whether some choice of sections fits every wanted course>",
+  "found": <true or false: whether some choice of sections fits every wanted course>,
   "section_ids": [
     "<a section identifier exactly as the catalog writes it>"
   ]

@@ -101,18 +101,18 @@ Before a deletion starts, if neither child of the root is red, paint the root re
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "request": {
     "initial": {
-      "root": "<integer>",
+      "root": <a whole number or null: integer>,
       "nodes": [
         {
-          "key": "<unique signed 32-bit integer key>",
-          "left": "<left child's key, or null>",
-          "right": "<right child's key, or null>",
+          "key": <a whole number: unique signed 32-bit integer key>,
+          "left": <a whole number or null: left child's key>,
+          "right": <a whole number or null: right child's key>,
           "color": "<one of red, black>"
         }
       ]
@@ -120,64 +120,64 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     "operations": [
       {
         "kind": "<one of insert, delete>",
-        "key": "<integer>"
+        "key": <a whole number: integer>
       }
     ],
     "tree_type": "<one of bst, avl, red_black>"
   },
   "initial": {
-    "root": "<integer>",
+    "root": <a whole number or null: integer>,
     "nodes": [
       {
-        "key": "<integer>",
-        "left": "<integer>",
-        "right": "<integer>",
-        "height": "<empty subtree height 0, leaf height 1>",
-        "balance": "<left height minus right height; restricted to -1, 0, 1 only for AVL>",
+        "key": <a whole number: integer>,
+        "left": <a whole number or null: integer>,
+        "right": <a whole number or null: integer>,
+        "height": <a whole number: empty subtree height 0, leaf height 1>,
+        "balance": <a whole number: left height minus right height; restricted to -1, 0, 1 only for AVL>,
         "color": "<one of red, black>"
       }
     ],
     "inorder": [
-      "<integer>"
+      <a whole number: integer>
     ],
-    "height": "<integer>",
-    "size": "<integer>"
+    "height": <a whole number: integer>,
+    "size": <a whole number: integer>
   },
   "steps": [
     {
       "operation": {
         "kind": "<one of insert, delete>",
-        "key": "<integer>"
+        "key": <a whole number: integer>
       },
       "status": "<one of inserted, deleted, already_present, not_found>",
       "rotations": [
         {
           "kind": "<one of left, right>",
-          "pivot": "<subtree root immediately before this primitive rotation>",
-          "new_root": "<subtree root immediately after it>"
+          "pivot": <a whole number: subtree root immediately before this primitive rotation>,
+          "new_root": <a whole number: subtree root immediately after it>
         }
       ],
       "tree": {
-        "root": "<integer>",
+        "root": <a whole number or null: integer>,
         "nodes": [
           {
-            "key": "<integer>",
-            "left": "<integer>",
-            "right": "<integer>",
-            "height": "<empty subtree height 0, leaf height 1>",
-            "balance": "<left height minus right height; restricted to -1, 0, 1 only for AVL>",
+            "key": <a whole number: integer>,
+            "left": <a whole number or null: integer>,
+            "right": <a whole number or null: integer>,
+            "height": <a whole number: empty subtree height 0, leaf height 1>,
+            "balance": <a whole number: left height minus right height; restricted to -1, 0, 1 only for AVL>,
             "color": "<one of red, black>"
           }
         ],
         "inorder": [
-          "<integer>"
+          <a whole number: integer>
         ],
-        "height": "<integer>",
-        "size": "<integer>"
+        "height": <a whole number: integer>,
+        "size": <a whole number: integer>
       },
       "recolors": [
         {
-          "key": "<integer>",
+          "key": <a whole number: integer>,
           "before": "<one of red, black>",
           "after": "<one of red, black>"
         }
@@ -185,24 +185,24 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     }
   ],
   "final": {
-    "root": "<integer>",
+    "root": <a whole number or null: integer>,
     "nodes": [
       {
-        "key": "<integer>",
-        "left": "<integer>",
-        "right": "<integer>",
-        "height": "<empty subtree height 0, leaf height 1>",
-        "balance": "<left height minus right height; restricted to -1, 0, 1 only for AVL>",
+        "key": <a whole number: integer>,
+        "left": <a whole number or null: integer>,
+        "right": <a whole number or null: integer>,
+        "height": <a whole number: empty subtree height 0, leaf height 1>,
+        "balance": <a whole number: left height minus right height; restricted to -1, 0, 1 only for AVL>,
         "color": "<one of red, black>"
       }
     ],
     "inorder": [
-      "<integer>"
+      <a whole number: integer>
     ],
-    "height": "<integer>",
-    "size": "<integer>"
+    "height": <a whole number: integer>,
+    "size": <a whole number: integer>
   },
-  "total_rotations": "<integer>"
+  "total_rotations": <a whole number: integer>
 }
 ```
 

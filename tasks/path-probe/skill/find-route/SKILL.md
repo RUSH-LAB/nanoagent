@@ -31,7 +31,7 @@ The case states the map's name, the start node, the goal node, how many nodes th
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -39,7 +39,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "route": [
     "<string>"
   ],
-  "cost": "<a whole number, not text: what the whole route costs>"
+  "cost": <a whole number: what the whole route costs>
 }
 ```
 

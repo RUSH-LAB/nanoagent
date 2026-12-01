@@ -44,13 +44,13 @@ Return all requested values. Do not calculate portfolio returns, allocations, or
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in your working directory (the folder you were started in): one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "sma_short": "<a number, not text: arithmetic mean over the last short_window closes>",
-  "sma_long": "<a number, not text: arithmetic mean over the last long_window closes>",
-  "rsi": "<a number, not text: 100*gains/(gains+losses); flat prices yield 50>",
+  "sma_short": <a number: arithmetic mean over the last short_window closes>,
+  "sma_long": <a number: arithmetic mean over the last long_window closes>,
+  "rsi": <a number: 100*gains/(gains+losses); flat prices yield 50>,
   "signal": "<one of buy, sell, hold>"
 }
 ```
