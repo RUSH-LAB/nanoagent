@@ -48,7 +48,8 @@ A run's folder holds exactly what `run.RunFolder` declares:
 result.json       every value stated once, in five groups (run.Result): run (task, case, codehash, harness,
                   its version, model, start), given (system prompt and tools as sent, user prompt, skill),
                   result (check's return, error, EXPECTED, answer.json, final message, stop reason),
-                  workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls)
+                  workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
+                  model time, first token and generation on the proxy's clock, the same for every harness)
 transcript.json   the trace: one assistant message per model call, each tool's result, and the turns the
                   harness injected, its errors, retries and compactions; and the timeline, every event
                   with its time, that the trace and the measures are built from

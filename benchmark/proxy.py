@@ -19,7 +19,7 @@ connection, up to :data:`RESENDS` times, each one logged (``resent``). A break a
 is never re-sent.
 
 Every model request is logged to ``raw/model/calls.jsonl`` as sent (its body without the conversation, tools
-and instructions), with OpenRouter's status and generation id, and kept whole: ``raw/model/NNN.request.json``,
+and instructions), with OpenRouter's status and generation id and its clock (sent, first_event, ended), and kept whole: ``raw/model/NNN.request.json``,
 the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
 the order the requests came. The first model request's system prompt and tools, as sent, are
 :attr:`Proxy.sent`, and the turns the harness put in its requests (:meth:`Proxy.injected`) are read from
@@ -198,6 +198,10 @@ class Proxy:
             raise ValueError(f"max_uploads must be at least 1, not {max_uploads}")
         self.max_uploads, self.slots = max_uploads, slots
         self.failure: str | None = None
+        # Every answered model request's clock, in arrival order: when its body was sent (sent), when the
+        # first event of its response (a line starting "data:" or "event:") arrived (first_event, null when
+        # none did) and when its last byte did (ended). The run's model measures are these, for every harness.
+        self.clocks: list[dict[str, float | None]] = []
         self.lock = threading.Lock()
         self.server = Server(("127.0.0.1", 0), self.handler())
         self.base_url = f"http://127.0.0.1:{self.server.server_port}{self.root}"
@@ -325,13 +329,17 @@ class Proxy:
                     self.send_header("Transfer-Encoding", "chunked")
                     to_client(self.end_headers)
                     excerpt = b""
+                    first_event = None
                     with open(os.devnull if stem is None else stem.with_suffix(".response"), "wb") as kept:
                         while chunk := response.read1(65536):
+                            if first_event is None and (b"data:" in chunk or b"event:" in chunk):
+                                first_event = time.time()
                             kept.write(chunk)
                             to_client(lambda: self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk)))  # noqa: B023
                             if response.status >= 300 and len(excerpt) < 2000:
                                 excerpt += chunk
                     to_client(lambda: self.wfile.write(b"0\r\n\r\n"))
+                    ended = time.time()
                 except Exception as error:
                     if body is not None:
                         failed = time.time()
@@ -350,8 +358,11 @@ class Proxy:
                         upstream.close()
                 if body is None:
                     return
+                clock = {"sent": sent, "first_event": first_event, "ended": ended}
+                with proxy.lock:
+                    proxy.clocks.append(clock)
                 proxy.record({
-                    "t": started, "path": self.path, "status": response.status, "generation_id": response.getheader("x-generation-id"),
+                    "t": started, **clock, "path": self.path, "status": response.status, "generation_id": response.getheader("x-generation-id"),
                     "client_closed": client_closed, "resent": resent,
                     "body": {name: value for name, value in body.items() if name not in BULK},
                 })

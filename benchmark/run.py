@@ -155,8 +155,8 @@ class Result(Output):
     workspace: the workspace's files at the end, each in exactly one group: given (each input file the case
     shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
     (everything else the harness left). The workspace itself is kept as the harness left it.
-    efficiency: seconds (total; model, the time the model streamed; tools; overhead, the rest; first_token
-    and generation, null when not measured exactly), tokens, cost_usd, model_calls and tool_calls.
+    efficiency: seconds (total; model, first_token and generation, on the proxy's clock, the same for every
+    harness (record); tools; overhead, the rest), tokens, cost_usd, model_calls and tool_calls.
     """
 
     run: dict[str, Any]
@@ -253,6 +253,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
     done["sent"] = proxy.sent
+    done["clocks"] = list(proxy.clocks)
     # The turns the harness injected, as its requests carried them (the prompt it was handed is the case's).
     if proxy.requests:
         handed = next(event["text"] for event in done["timeline"] if event["type"] == "prompt")
@@ -371,6 +372,14 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     steps = own["steps"]
+    # The model measures, on the proxy's clock, the same for every harness: model, each request's time from
+    # its body sent to its response's last byte, summed; first_token, the first request's time to its
+    # response's first event; generation, each response's time from its first event to its last byte, summed.
+    clocks = done["clocks"]
+    model_s = sum(clock["ended"] - clock["sent"] for clock in clocks)
+    first_token = next((clock["first_event"] - clock["sent"] for clock in clocks if clock["first_event"] is not None), None)
+    streamed = [clock for clock in clocks if clock["first_event"] is not None]
+    generation = sum(clock["ended"] - clock["first_event"] for clock in streamed) if streamed else None
     result = Result(
         run={
             "task": case.plugin, "case": case.id, "codehash": codehash, "harness": config.harness.value, "harness_version": done["version"],
@@ -387,8 +396,8 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         workspace=workspace,
         efficiency={
             "seconds": {
-                "total": done["seconds"], "model": own["model_s"], "tools": own["tools_s"], "overhead": max(0.0, done["seconds"] - own["model_s"] - own["tools_s"]),
-                "first_token": own["ttft_s"], "generation": own["generation_s"],
+                "total": done["seconds"], "model": model_s, "tools": own["tools_s"], "overhead": max(0.0, done["seconds"] - model_s - own["tools_s"]),
+                "first_token": first_token, "generation": generation,
             },
             "tokens": {
                 "input": tokens["prompt_tokens"], "cached_input": tokens["cached_tokens"], "cache_write": tokens["cache_write_tokens"],
