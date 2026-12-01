@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you plan my watching for this week using the week-plan skill and put the result in answer.json? My watchlist is in watchlist.json and my free time is in free_time.json, both in this folder. The week runs 2026-03-02 through 2026-03-08. The watchlist is Glass Harbour, then The Ninth Kitchen, then Saltmarsh. Glass Harbour has four episodes: episode 1 is 45 minutes, episode 2 is 60, episode 3 is 50, and episode 4 is 40; it leaves on 2026-03-03 21:00. The Ninth Kitchen has three episodes: episode 1 is 30 minutes, episode 2 is 30, and episode 3 is 60; no leaving date. Saltmarsh has two episodes: episode 1 is 25 minutes and episode 2 is 50; no leaving date either. The free-time blocks are 2026-03-02 19:00 to 19:45, 2026-03-02 20:00 to 20:59, 2026-03-03 20:00 to 21:00, 2026-03-03 21:00 to 22:00, 2026-03-04 23:00 to 2026-03-05 00:40, 2026-03-06 19:00 to 19:40, 2026-03-06 19:40 to 20:20, and 2026-03-07 10:00 to 11:00.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "free_time.json": "use-cases/files/001/free_time.json",
+    "watchlist.json": "use-cases/files/001/watchlist.json"
+  }
+}
