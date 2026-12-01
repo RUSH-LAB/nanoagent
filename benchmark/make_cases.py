@@ -679,10 +679,17 @@ def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) ->
             for read in (read for call_reads in reads for read in call_reads):
                 if "untraceable" in read:
                     raise Untraceable(read["untraceable"])
-            made.append((resolved, outputs, reads))
+            # What the calls log in a hidden folder (.ledger/calls.jsonl) a student's verifier may read, and no agent
+            # can make: it ships as the case's input file, as the first making left it.
+            hidden = {
+                path.relative_to(workspace).as_posix(): path.read_bytes() for path in workspace.rglob("*")
+                if path.is_file() and path.relative_to(workspace).parts[0].startswith(".") and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get()
+            }
+            made.append((resolved, outputs, reads, hidden))
     if made[0][1] != made[1][1]:
         raise ValueError("the calls give other outputs when made again, so they are no pure reads: a call that starts a run (a fresh run id) is no data call; use the reads that work without a run")
-    return made[0]
+    plugins.CASE_FILES.set(plugins.CASE_FILES.get() | made[0][3])
+    return made[0][:3]
 
 
 def writes_files(manifest, task, calls: list[dict[str, Any]], timeout: float) -> bool:
@@ -2114,6 +2121,10 @@ def move(
         plugins.CASE_ENV.set(None)
         inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
         plugins.CASE_FILES.set(inputs)
+        if stored_calls(cases.context)[0]:
+            # The data calls made again: what they log in a hidden folder ships with the case's inputs.
+            data_session(manifest, task, stored_calls(cases.context)[0], config.timeout)
+            inputs = plugins.CASE_FILES.get()
         plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in inputs_spec(cases.context) or []) else None)
         times = plugins.CASE_TIMES.get()
         resources = dict(resource_file(root, name) for name in resource_names)
