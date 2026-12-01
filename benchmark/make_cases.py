@@ -56,6 +56,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from decimal import Decimal, InvalidOperation
 from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -485,7 +486,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
-            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"; a call that starts a run is no data call: use the reads that work without a run (such as a search with an empty run id)")
+            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator, or a read that writes its own cache) goes in \"inputs\", not \"calls\"; a call that starts a run is no data call: use the reads that work without a run (such as a search with an empty run id)")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     for read in reads:
         if "untraceable" in read:
@@ -578,7 +579,7 @@ def not_covered(
     made = {(read["read"], read["arguments"]) for call in calls for read in reads[call_key(call)]}
     known = leaves(arguments).union(*(leaves(call["arguments"]) | leaves(outputs[call_key(call)]) for call in calls))
     # The case's inputs are in the agent's workspace: what they hold is shown too.
-    inputs = [content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()]
+    inputs = [*plugins.CASE_FILES.get(), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]
     shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
@@ -661,6 +662,7 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
     plugin file copied to its path. Their modification times are set as CASE_TIMES."""
     made = []
     for _ in range(2):
+        started = time.time()
         with tempfile.TemporaryDirectory() as scratch:
             for entry in spec:
                 if set(entry) == {"file"} and isinstance(entry["file"], str):
@@ -668,7 +670,7 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                     if not source.is_relative_to(root.resolve()) or not source.is_file() or source.stat().st_size > RESOURCE_BYTES:
                         raise ValueError(f"the input {entry['file']} is no plugin file of at most {RESOURCE_BYTES} bytes")
                     (Path(scratch) / entry["file"]).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(source, Path(scratch) / entry["file"])
+                    shutil.copy2(source, Path(scratch) / entry["file"])
                 elif set(entry) == {"tool", "arguments"} and isinstance(entry["arguments"], dict):
                     if entry["tool"] not in {tool.name for tool in manifest.tools}:
                         raise ValueError(f"{entry['tool']} is no tool of the plugin")
@@ -678,13 +680,17 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                         raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
                 else:
                     raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
-            # A virtual environment (a folder holding pyvenv.cfg) and byte code are built, never inputs.
+            # A virtual environment (a folder holding pyvenv.cfg), byte code and a .git folder are built, never inputs.
             venvs = [path.parent for path in Path(scratch).rglob("pyvenv.cfg")]
             found = sorted(
                 path for path in Path(scratch).rglob("*")
-                if path.is_file() and "__pycache__" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
+                if path.is_file() and "__pycache__" not in path.parts and ".git" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
             )
-            made.append(({path.relative_to(scratch).as_posix(): path.read_bytes() for path in found}, {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found}))
+            # A modification time counts only when it was set (older than this making): a file written now has none to keep.
+            made.append((
+                {path.relative_to(scratch).as_posix(): path.read_bytes() for path in found},
+                {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found if path.stat().st_mtime < started - 1},
+            ))
     if made[0] != made[1]:
         raise ValueError("the inputs differ when made twice (unseeded: their bytes or their modification times), so no case can be pinned on them")
     if not made[0][0]:
