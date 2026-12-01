@@ -311,7 +311,9 @@ def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any], l
     if not manifest.hosts:
         return
     given_input = json.dumps(arguments or {}, ensure_ascii=False)
-    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input)):
+    inputs = [value for value in leaves(arguments or {}) if isinstance(value, str) and len(value) > 3]
+    # A text built on the input's own reference (papers/<the given id>) is no fetched value.
+    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input and not any(value in text for value in inputs))):
         raise ValueError(f"the context gives the answer's {held[0]!r}: in a live case the agent fetches it, so the context gives only the input's reference (such as a title or a query) and what the agent must do")
     given = json.dumps(list(outputs.values()), ensure_ascii=False)
     if held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text.split()) >= 4 and text in given):
@@ -1425,7 +1427,8 @@ def case_prompt(
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
-        named_paths = "\n".join(paths).lower()  # a value inside a path the prompt must name (a fixed token) is no leak
+        # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
+        named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
