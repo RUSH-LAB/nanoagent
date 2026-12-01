@@ -314,6 +314,9 @@ SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
 # file, so it is given none). Either may return a verdict string, "PASS" or "FAIL\n<errors>".
 OLDER_TASK = ("task", "arguments", "reference", "workspace")
 TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
+# TOOLS_TASK takes the task's tools, the case input and the answer as plain JSON, and a context holding the
+# workspace and the reference.
+TOOLS_TASK = ("task", "tools", "inputs", "output", "ctx")
 
 
 def _second_argument(folder: Path, function: str) -> str | None:
@@ -326,11 +329,11 @@ def _second_argument(folder: Path, function: str) -> str | None:
 
 def task_interface(folder: Path) -> str:
     """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
-    workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
+    workspace), "older" (OLDER_TASK), "traced" (TRACED_TASK) or "tools" (TOOLS_TASK)."""
     tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
     [found] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "verify_task"]
     names = tuple(arg.arg for arg in found.args.posonlyargs + found.args.args)
-    return "older" if names == OLDER_TASK else "traced" if names == TRACED_TASK else "current"
+    return {OLDER_TASK: "older", TRACED_TASK: "traced", TOOLS_TASK: "tools"}.get(names, "current")
 
 
 def verifier_problems(folder: Path) -> list[str]:
@@ -789,7 +792,7 @@ def _shape_of(schema: Any) -> Any:
     """A JSON Schema without what does not change what it accepts: titles, descriptions, examples, defaults;
     with its required names in order."""
     if isinstance(schema, dict):
-        return {key: sorted(value) if key == "required" else _shape_of(value) for key, value in schema.items() if key not in ("title", "description", "examples", "default")}
+        return {key: sorted(value) if key == "required" else _shape_of(value) for key, value in schema.items() if key not in ("title", "description", "examples", "default") and not (key == "required" and value == [])}
     if isinstance(schema, list):
         return [_shape_of(entry) for entry in schema]
     return schema
@@ -1016,6 +1019,9 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
     if interface == "older":
         # It judges the agent's files in the workspace; the output is not one of its arguments.
         return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve())], [None, definition.input_class, pinned, None], workspace)
+    if interface == "tools":
+        context = {"workspace": str(workspace.resolve()), "reference": reference}
+        return verify(manifest, "verify_task", [task, list(definition.tools), arguments, output, context], [None, None, None, None, None], workspace)
     if interface == "traced":
         # It reads the agent's own action trace file from the workspace; the argument trace is empty.
         return verify(manifest, "verify_task", [task, arguments, reference, str(workspace.resolve()), []], [None, definition.input_class, pinned, None, None], workspace)

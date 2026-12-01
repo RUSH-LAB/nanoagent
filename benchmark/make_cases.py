@@ -454,6 +454,22 @@ def relative_paths(value: Any, workspace: Path) -> Any:
     return json.loads(text)
 
 
+def readdressed(expected: dict[str, Any], answer: dict[str, Any], files: dict[str, str]) -> tuple[dict[str, Any], dict[str, str]]:
+    """Another answer with its files kept consistent, as the agent would write them: a text of EXPECTED the answer
+    changes (other code) is changed in the files too, and a file named by the sha256 of its content is renamed,
+    with that digest swapped wherever the answer holds it."""
+    changed = {expected[key]: answer[key] for key in expected if isinstance(expected[key], str) and isinstance(answer.get(key), str) and answer[key] != expected[key]}
+    escaped = {json.dumps(old, ensure_ascii=False)[1:-1]: json.dumps(new, ensure_ascii=False)[1:-1] for old, new in changed.items()}
+    files = {name: swapped(content, escaped) if not content.startswith(BINARY) else content for name, content in files.items()}
+    digests = {}
+    for name, content in files.items():
+        for token in re.findall(r"\b[0-9a-f]{64}\b", name):
+            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+            if digest != token and not content.startswith(BINARY):
+                digests[token] = digest
+    return swapped(answer, digests), {swapped(name, digests): content for name, content in files.items()}
+
+
 def variant_answer(answer: dict[str, Any], files: dict[str, str], run_files: dict[str, str], first: list[Any], second: tuple) -> tuple[dict[str, Any], dict[str, str]]:
     """The answer and files for the runs' second making: each text the runs gave differently (a run id, a
     digest) swapped for its second value, the second making's files in place of the first's."""
@@ -1535,6 +1551,14 @@ def other_answers(task, others: Any) -> list[tuple[dict[str, Any], dict[str, str
         if isinstance(other, dict) and set(other) == {"answer", "files"} and isinstance(other["files"], dict):
             if not all(isinstance(name, str) and isinstance(content, str) for name, content in other["files"].items()):
                 raise ValueError('an entry\'s "files" maps relative paths to their text')
+            for name, content in other["files"].items():
+                try:
+                    if name.endswith(".json"):
+                        json.loads(content)
+                    elif name.endswith(".jsonl"):
+                        [json.loads(line) for line in content.splitlines() if line.strip()]
+                except ValueError as error:
+                    raise ValueError(f"an entry's {name} is no valid JSON{' Lines' if name.endswith('.jsonl') else ''}: {error}") from error
             build_output(other["answer"], task.output_type)
             found.append((other["answer"], other["files"]))
         else:
@@ -1936,6 +1960,7 @@ def move(
 
                 pairs = [(answer, files if own is None else own) for answer, own in others]
                 pairs = [(answer, own) for answer, own in pairs if (canonical(answer, orders), own) != (expected, files)]
+                pairs = [readdressed(expected, answer, own) for answer, own in pairs]
                 pairs += [(answer, files) for answer in tolerant_copies(expected) + enum_swaps(expected, schema)]
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
