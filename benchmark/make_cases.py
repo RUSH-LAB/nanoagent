@@ -98,8 +98,8 @@ RESOURCE_HEADING = "The task's resource files, which its skill folder carries: e
 INPUTS_HEADING = "The files this case's workspace starts with, made by these calls and copies (JSON):"
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
-# Text that is code: it starts with a definition or an import.
-CODE = re.compile(r"\s*(def |class |import |from \w+ import )")
+# Text that is code: it starts with a Python definition or import, or an SQL statement.
+CODE = re.compile(r"\s*(def |class |import |from \w+ import |(?i:select|with|insert|update|delete)\s)")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -972,7 +972,7 @@ benchmark/make_cases.py.
     python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
+JSON, a .jsonl file's lines each parsed, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
 order the skill fixes, text as written, and true or false never taken for a number. The reason names the
 first value that differs.
 \"\"\"
@@ -994,7 +994,8 @@ def check(workspace):
         except UnicodeDecodeError:
             return {{"correct": False, "reason": f"{{name}} is not UTF-8 text"}}
         try:
-            pending.append((name, json.loads(text) if name.endswith(".json") else text, EXPECTED[name]))
+            parsed = json.loads(text) if name.endswith(".json") else [json.loads(line) for line in text.splitlines() if line.strip()] if name.endswith(".jsonl") else text
+            pending.append((name, parsed, EXPECTED[name]))
         except json.JSONDecodeError as error:
             return {{"correct": False, "reason": f"{{name}} is not JSON: {{error}}"}}
     while pending:
@@ -1540,8 +1541,12 @@ def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str
 
 
 def file_contents(files: dict[str, str]) -> dict[str, Any]:
-    """The files as a files verifier's EXPECTED holds them: a .json file parsed, any other as its text."""
-    return {name: json.loads(content) if name.endswith(".json") else content for name, content in files.items()}
+    """The files as a files verifier's EXPECTED holds them: a .json file parsed, a .jsonl file's lines each
+    parsed, any other as its text."""
+    return {
+        name: json.loads(content) if name.endswith(".json") else [json.loads(line) for line in content.splitlines() if line.strip()] if name.endswith(".jsonl") else content
+        for name, content in files.items()
+    }
 
 
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
@@ -1550,7 +1555,8 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        (workspace / name).write_text(json.dumps(content) if name.endswith(".json") else str(content), encoding="utf-8")
+        text = json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content) if name.endswith(".jsonl") else str(content)
+        (workspace / name).write_text(text, encoding="utf-8")
 
 
 def linted(path: Path) -> None:
@@ -1699,7 +1705,7 @@ def move(
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
-                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and "\n" in text.strip() and text not in json.dumps(data, ensure_ascii=False)]
+                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 if written_code or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):

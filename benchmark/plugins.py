@@ -316,6 +316,14 @@ OLDER_TASK = ("task", "arguments", "reference", "workspace")
 TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
 
 
+def _second_argument(folder: Path, function: str) -> str | None:
+    """The name of the verifier package's ``function``'s second argument."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    found = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == function]
+    names = [arg.arg for arg in found[0].args.posonlyargs + found[0].args.args] if found else []
+    return names[1] if len(names) > 1 else None
+
+
 def task_interface(folder: Path) -> str:
     """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
     workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
@@ -692,7 +700,9 @@ def check_input(manifest: PluginManifest, tool: str, arguments: dict[str, Any]) 
         build_output(arguments, manifest.tool(tool).input_type)
     except ValueError as error:
         raise ValueError(f"invalid input for {tool}: {error}") from error
-    verdict = verify(manifest, "verify_input", [tool, arguments], [None, manifest.tool(tool).input_class], None)
+    # The host's older verify_input(tool, inputs) takes the input as plain JSON, not as its contract class.
+    older = _second_argument(manifest.root / "verifier", "verify_input") == "inputs"
+    verdict = verify(manifest, "verify_input", [tool, arguments], [None, None if older else manifest.tool(tool).input_class], None)
     if not verdict["valid"]:
         raise ValueError(f"plugin input verification failed: {verdict['message']}")
 
