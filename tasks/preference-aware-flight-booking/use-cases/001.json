@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, please book a one-way flight for Maya Chen from Chicago O'Hare (ORD) to London Heathrow (LHR) on 2026-12-03. For her, a WINDOW seat matters 20, a RED_EYE departure matters 30 and a NONSTOP flight matters 50. We're booking today, 2026-12-01; this booking run's id is 0123456789ab and it started at 2026-12-01 23:59:59.999999. I already searched ORD to LHR for 2026-12-03: every offer for that day is in offers.json, in the order the search returned them. Use the book-the-one-way skill, set up the run's records the way it describes, and write the booking to answer.json.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

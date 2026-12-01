@@ -1,0 +1,273 @@
+[
+ {
+  "offer_id": "20261203-01",
+  "carrier": "British Airways",
+  "stops": 0,
+  "depart_local": "2026-12-03 06:05",
+  "arrive_local": "2026-12-03 21:16",
+  "total_minutes": 551,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "WINDOW"
+  ],
+  "fare_cents": 53901,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "BA 2852",
+    "depart": "2026-12-03 12:05",
+    "arrive": "2026-12-03 21:16",
+    "air_minutes": 551
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-02",
+  "carrier": "British Airways",
+  "stops": 0,
+  "depart_local": "2026-12-03 07:10",
+  "arrive_local": "2026-12-03 23:34",
+  "total_minutes": 624,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "WINDOW",
+   "AISLE",
+   "MIDDLE"
+  ],
+  "fare_cents": 68195,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "BA 796",
+    "depart": "2026-12-03 13:10",
+    "arrive": "2026-12-03 23:34",
+    "air_minutes": 624
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-03",
+  "carrier": "Delta Air Lines",
+  "stops": 1,
+  "depart_local": "2026-12-03 07:35",
+  "arrive_local": "2026-12-03 23:18",
+  "total_minutes": 583,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "WINDOW",
+   "MIDDLE"
+  ],
+  "fare_cents": 44581,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "BOS",
+    "flight_number": "DL 832",
+    "depart": "2026-12-03 13:35",
+    "arrive": "2026-12-03 15:55",
+    "air_minutes": 140
+   },
+   {
+    "origin": "BOS",
+    "destination": "LHR",
+    "flight_number": "DL 385",
+    "depart": "2026-12-03 16:40",
+    "arrive": "2026-12-03 23:18",
+    "air_minutes": 398
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-04",
+  "carrier": "United Airlines",
+  "stops": 0,
+  "depart_local": "2026-12-03 10:40",
+  "arrive_local": "2026-12-04 03:27",
+  "total_minutes": 647,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "WINDOW",
+   "AISLE",
+   "MIDDLE"
+  ],
+  "fare_cents": 69200,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "UA 2322",
+    "depart": "2026-12-03 16:40",
+    "arrive": "2026-12-04 03:27",
+    "air_minutes": 647
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-05",
+  "carrier": "Virgin Atlantic",
+  "stops": 0,
+  "depart_local": "2026-12-03 18:10",
+  "arrive_local": "2026-12-04 08:23",
+  "total_minutes": 493,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "MIDDLE"
+  ],
+  "fare_cents": 96193,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "VS 2908",
+    "depart": "2026-12-04 00:10",
+    "arrive": "2026-12-04 08:23",
+    "air_minutes": 493
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-06",
+  "carrier": "SAS",
+  "stops": 1,
+  "depart_local": "2026-12-03 20:10",
+  "arrive_local": "2026-12-04 14:00",
+  "total_minutes": 710,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "AISLE",
+   "MIDDLE"
+  ],
+  "fare_cents": 60503,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "CPH",
+    "flight_number": "SK 720",
+    "depart": "2026-12-04 02:10",
+    "arrive": "2026-12-04 11:10",
+    "air_minutes": 540
+   },
+   {
+    "origin": "CPH",
+    "destination": "LHR",
+    "flight_number": "SK 2496",
+    "depart": "2026-12-04 12:30",
+    "arrive": "2026-12-04 14:00",
+    "air_minutes": 90
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-07",
+  "carrier": "SAS",
+  "stops": 1,
+  "depart_local": "2026-12-03 20:50",
+  "arrive_local": "2026-12-04 15:21",
+  "total_minutes": 751,
+  "time_of_day": "DAY",
+  "open_seats": [
+   "MIDDLE"
+  ],
+  "fare_cents": 40080,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "CPH",
+    "flight_number": "SK 45",
+    "depart": "2026-12-04 02:50",
+    "arrive": "2026-12-04 11:38",
+    "air_minutes": 528
+   },
+   {
+    "origin": "CPH",
+    "destination": "LHR",
+    "flight_number": "SK 2619",
+    "depart": "2026-12-04 13:53",
+    "arrive": "2026-12-04 15:21",
+    "air_minutes": 88
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-08",
+  "carrier": "Air France",
+  "stops": 1,
+  "depart_local": "2026-12-03 21:55",
+  "arrive_local": "2026-12-04 14:59",
+  "total_minutes": 664,
+  "time_of_day": "RED_EYE",
+  "open_seats": [
+   "AISLE",
+   "MIDDLE"
+  ],
+  "fare_cents": 49932,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "CDG",
+    "flight_number": "AF 371",
+    "depart": "2026-12-04 03:55",
+    "arrive": "2026-12-04 12:54",
+    "air_minutes": 539
+   },
+   {
+    "origin": "CDG",
+    "destination": "LHR",
+    "flight_number": "AF 447",
+    "depart": "2026-12-04 14:14",
+    "arrive": "2026-12-04 14:59",
+    "air_minutes": 45
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-09",
+  "carrier": "American Airlines",
+  "stops": 0,
+  "depart_local": "2026-12-03 22:10",
+  "arrive_local": "2026-12-04 14:11",
+  "total_minutes": 601,
+  "time_of_day": "RED_EYE",
+  "open_seats": [
+   "AISLE"
+  ],
+  "fare_cents": 67233,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "AA 677",
+    "depart": "2026-12-04 04:10",
+    "arrive": "2026-12-04 14:11",
+    "air_minutes": 601
+   }
+  ]
+ },
+ {
+  "offer_id": "20261203-10",
+  "carrier": "American Airlines",
+  "stops": 0,
+  "depart_local": "2026-12-03 22:35",
+  "arrive_local": "2026-12-04 12:43",
+  "total_minutes": 488,
+  "time_of_day": "RED_EYE",
+  "open_seats": [
+   "WINDOW",
+   "AISLE",
+   "MIDDLE"
+  ],
+  "fare_cents": 45446,
+  "segments": [
+   {
+    "origin": "ORD",
+    "destination": "LHR",
+    "flight_number": "AA 2012",
+    "depart": "2026-12-04 04:35",
+    "arrive": "2026-12-04 12:43",
+    "air_minutes": 488
+   }
+  ]
+ }
+]
