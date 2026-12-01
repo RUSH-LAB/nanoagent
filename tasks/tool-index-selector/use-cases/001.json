@@ -1,0 +1,8 @@
+{
+  "prompt": "Please use the select-5 skill to match some requests to tools, and put the result in answer.json. The tool index is in tests/fixtures/index.json and the requests are in tests/fixtures/requests.json, both in this folder; refer to them by exactly those paths. Work at index size 5: only the entries whose tier is 5 or less are in play. There are ten requests; pick the one in-play tool whose description does what each request asks. Make up your own run identifier for the report files.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "tests/fixtures/index.json": "use-cases/files/001/tests/fixtures/index.json",
+    "tests/fixtures/requests.json": "use-cases/files/001/tests/fixtures/requests.json"
+  }
+}
