@@ -1800,6 +1800,12 @@ def move(
                 case["files"] = {name: f"use-cases/files/{number}/{name}" for name in sorted(inputs)}
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
+    # Every file of the task must be tracked by git: one a .gitignore pattern hides (an input *.log) would be lost.
+    written = [path.relative_to(plugins.ROOT).as_posix() for path in sorted(folder.rglob("*")) if path.is_file()]
+    hidden = subprocess.run(["git", "check-ignore", "--stdin"], cwd=plugins.ROOT, input="\n".join(written), capture_output=True, text=True).stdout.split()
+    if hidden:
+        shutil.rmtree(folder)
+        raise ValueError(f"{plugin}: git ignores files of its task, which would never be committed: {hidden[:5]}; fix .gitignore")
     cases_file(plugin).unlink()
     print(f"{plugin}: made tasks/{plugin}/, {len(made)} use case(s), each verifier standalone and proven on EXPECTED", flush=True)
 
