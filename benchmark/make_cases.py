@@ -798,6 +798,8 @@ def not_covered(
     # The case's inputs are in the agent's workspace: what they hold is shown too.
     inputs = [*plugins.CASE_FILES.get(), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]
     shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
+    # Each text of the case's data as written too (call_text escapes a quote inside it).
+    shown += "\n" + "\n".join(str(leaf) for leaf in known if isinstance(leaf, str))
     # The sha256 of an input file's content is the agent's to compute (sha256_text of its text).
     digests = {hashlib.sha256(content).hexdigest() for content in plugins.CASE_FILES.get().values()}
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
