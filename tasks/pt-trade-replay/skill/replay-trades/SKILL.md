@@ -57,7 +57,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "case": "<one of main, all-rejected, same-day, bad-rows, duplicate-ids>",
   "status": "<one of ok, invalid-input>",
   "positions": {
-    "<key>": "<a whole number, not text: integer>"
+    "<key>": <a whole number: integer>
   },
   "cash": <a number or null: cash at the end, 2 decimals; null when invalid-input>,
   "realized_pnl": <a number or null: fIFO realized profit before fees, 2 decimals; null when invalid-input>,
