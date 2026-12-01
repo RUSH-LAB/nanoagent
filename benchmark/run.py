@@ -36,6 +36,7 @@ The figures, measured alike for every harness:
 """
 
 import asyncio
+import importlib.metadata
 import json
 import os
 import resource
@@ -201,12 +202,31 @@ class RunFolder(Layout):
 
 def run_prefix(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, harness: str, model: str) -> str:
     """A run's folder name but its start (fresh adds --started-at-<start>): its attributes, each written as
-    <attribute name>-<value>, joined by "--": task, task-code-hash, benchmark-code-hash, case, harness and
-    model (/ as _). No value holds "--", so the name always splits back into its attributes."""
-    values = {"task": plugin, "task-code-hash": task_code_hash, "benchmark-code-hash": benchmark_code_hash, "case": case, "harness": harness, "model": model.replace("/", "_")}
+    <attribute name>-<value>, joined by "--": task, task-code-hash, benchmark-code-hash, case, harness,
+    harness-version (harness_version) and model (/ as _). No value holds "--", so the name always splits back
+    into its attributes."""
+    values = {
+        "task": plugin, "task-code-hash": task_code_hash, "benchmark-code-hash": benchmark_code_hash, "case": case, "harness": harness,
+        "harness-version": harness_version(harness), "model": model.replace("/", "_"),
+    }
     for name, value in values.items():
         assert "--" not in value, f"a run's {name} {value!r} holds --, which separates a run folder's attributes"
     return "--".join(f"{name}-{value}" for name, value in values.items())
+
+
+def harness_version(harness: str) -> str:
+    """The release of the harness a run uses, known before it starts: the npm release config.yaml pins
+    (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
+    bundles. A run's runner reports the same release (record checks it)."""
+    if harness == "hermes":
+        return importlib.metadata.version("hermes-agent")
+    if harness == "pi":
+        return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
+    options = load_config(RunConfig, [str(HERE / "config.yaml")]).harness_options[Harness(harness)]
+    name, _, version = (options.package or "").rpartition("@")
+    if not name or not version:
+        raise ValueError(f"{harness}'s package in config.yaml must pin a release, as name@version")
+    return version
 
 
 def finished(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, harness: str, model: str) -> int:
@@ -349,6 +369,8 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "sent": clock["sent"] - done["wall"], "ended": clock["ended"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
+    if done["version"] != harness_version(config.harness.value):
+        raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
     trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {call["model_call"]: call["ended"] for call in calls})
     # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
     # tools running at once counted once (a subagent's work is the time of the tool call that started it).

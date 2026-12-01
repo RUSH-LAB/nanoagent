@@ -1257,20 +1257,23 @@ def task_code_hash(plugin: str) -> str:
 
 def benchmark_code_hash() -> str:
     """Which benchmark a run was made with: the code hash (code_hash) of benchmark/ (its config, the
-    runners, the proxy and the pi-runner source)."""
-    return code_hash(ROOT / "benchmark")
+    runners, the proxy and the pi-runner source) and of the environment it runs in (pyproject.toml and
+    uv.lock, which pin hermes and the benchmark's packages)."""
+    return code_hash(ROOT / "benchmark", ROOT / "pyproject.toml", ROOT / "uv.lock")
 
 
-def code_hash(folder: Path) -> str:
-    """The first 8 hex digits of a SHA-256 over the git-tracked files of folder (``git ls-files``), each
-    as its relative path and its working-tree bytes, in sorted order. Untracked files cannot change it."""
-    listed = subprocess.run(["git", "ls-files", "-z", "--", str(folder.relative_to(ROOT))], cwd=ROOT, capture_output=True, check=True).stdout
-    paths = sorted(Path(name.decode()).relative_to(folder.relative_to(ROOT)).as_posix() for name in listed.split(b"\0") if name)
+def code_hash(*places: Path) -> str:
+    """The first 8 hex digits of a SHA-256 over the git-tracked files of ``places`` (folders or files, ``git
+    ls-files``), each as its path (relative to the one folder hashed, or else to the repository root) and its
+    working-tree bytes, in sorted order. Untracked files cannot change it."""
+    listed = subprocess.run(["git", "ls-files", "-z", "--", *(str(place.relative_to(ROOT)) for place in places)], cwd=ROOT, capture_output=True, check=True).stdout
+    paths = sorted(name.decode() for name in listed.split(b"\0") if name)
     if not paths:
-        raise ValueError(f"{folder.relative_to(ROOT)}/ has no git-tracked files to hash")
+        raise ValueError(f"{', '.join(str(place.relative_to(ROOT)) for place in places)} has no git-tracked files to hash")
+    base = places[0].relative_to(ROOT).as_posix() + "/" if len(places) == 1 and places[0].is_dir() else ""
     digest = hashlib.sha256()
     for name in paths:
-        digest.update(name.encode() + b"\0" + (folder / name).read_bytes() + b"\0")
+        digest.update(name.removeprefix(base).encode() + b"\0" + (ROOT / name).read_bytes() + b"\0")
     return digest.hexdigest()[:8]
 
 
