@@ -1593,7 +1593,13 @@ def case_prompt(
         fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b|\b[a-z]+-\d{3,}\b", leaf) if len(token) != 64} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
         problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
         named_paths += "\n" + "\n".join(fixed)
-        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
+        # A fact the context states that a written file copies as it is (a run's booking date or start time), never a
+        # digest, is the case's to give; any other value the context holds may be the model's own answer, and leaks.
+        copied = {
+            str(value) for name, content in answer.items() if name != "answer.json" for value in leaves(content)
+            if str(value) in rules and not re.fullmatch(r"[0-9a-f]{40,}", str(value))
+        } if isinstance(answer, dict) and "answer.json" in answer else set()
+        problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths and str(value) not in copied})] if leaked]
         # A name the case's own data holds (a poisoned listing quoting a tool) is quoting the data, never a leak.
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and (name in tools or name not in rules)})] if found]
         # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
