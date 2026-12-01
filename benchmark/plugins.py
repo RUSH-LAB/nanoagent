@@ -1258,15 +1258,9 @@ def task_code_hash(plugin: str) -> str:
     return code_hash(task_folder(plugin))
 
 
-# What a run executes, and so what can change its result: its code (run.py and what it imports), its
-# config, the pi runner, the npm harnesses' lock and the environment's pins (pyproject.toml and uv.lock, which pin hermes). The
-# dashboard, the sweep and the task generator are not among them: changing them changes no run.
-RUN_CODE = ("benchmark/run.py", "benchmark/harnesses.py", "benchmark/profiler.py", "benchmark/proxy.py", "benchmark/plugins.py", "benchmark/config.yaml", "benchmark/pi-runner", "benchmark/harnesses-npm", "pyproject.toml", "uv.lock")
-
-
-def benchmark_code_hash() -> str:
-    """Which benchmark a run was made with: the code hash (code_hash) of what a run executes (RUN_CODE)."""
-    return code_hash(*(ROOT / place for place in RUN_CODE))
+def benchmark_version() -> str:
+    """Which benchmark a run was made with: pyproject.toml's version, bumped when a change can alter a run's result."""
+    return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 
 def code_hash(*places: Path) -> str:

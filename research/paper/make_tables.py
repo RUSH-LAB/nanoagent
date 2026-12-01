@@ -3,8 +3,8 @@
     uv run research/paper/make_tables.py
 
 numbers.tex holds every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs, and
-the current runs in outputs/: those of their task's current code and a benchmark code that counts (plugins.task_code_hash,
-run.counted). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
+the current runs in outputs/: those of their task's current code and the benchmark's current version (plugins.task_code_hash,
+plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
 levels by the tool calls codex made on them and gives each harness's share right at each level.
 """
 
@@ -13,7 +13,6 @@ import sys
 from pathlib import Path
 
 import yaml
-from slimconfig import load_config
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = Path(__file__).resolve().parent / "tables"
@@ -59,8 +58,8 @@ def settings() -> dict[str, object]:
 
 
 def current_runs() -> list[dict]:
-    """The result.json of every run in outputs/ of its task's current code and a benchmark code that counts (run.counted)."""
-    benchmark = run.counted(load_config(run.RunConfig, [str(ROOT / "benchmark/config.yaml")]))
+    """The result.json of every run in outputs/ of its task's current code and the benchmark's current version (plugins.benchmark_version)."""
+    version = plugins.benchmark_version()
     tasks: dict[str, str] = {}
     results = []
     for path in sorted((ROOT / "outputs").glob("*/result.json")):
@@ -68,10 +67,10 @@ def current_runs() -> list[dict]:
         task = result["run"]["task"]
         if task not in tasks:
             tasks[task] = plugins.task_code_hash(task) if (plugins.TASKS / task / "use-cases").is_dir() else ""
-        if result["run"]["task_code_hash"] == tasks[task] and result["run"]["benchmark_code_hash"] in benchmark:
+        if result["run"]["task_code_hash"] == tasks[task] and result["run"]["benchmark_version"] == version:
             results.append(result)
     if not results:
-        raise ValueError("outputs/ holds no run of the current task and benchmark code")
+        raise ValueError("outputs/ holds no run of the current task code and benchmark version")
     return results
 
 

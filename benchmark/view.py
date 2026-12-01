@@ -6,8 +6,8 @@ The page (viewer/, built with the Astryx design system into viewer/dist/ by inst
 a grid of task / use case × model × harness, and a run's result.json groups (given, result, workspace,
 efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
 type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A run is current when its task_code_hash is the one its
-tasks/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_code_hash the one benchmark/ has now
-(plugins.benchmark_code_hash) or one config.yaml keeps (run.counted); only current runs are served, never those of older task or benchmark code. The server
+tasks/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_version the benchmark's version now
+(plugins.benchmark_version); only current runs are served, never those of older task code or another benchmark version. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
 
@@ -16,7 +16,7 @@ them) is left out, with one line in the log saying so.
     GET /api/runs               one line per current run, for the grid
     GET /api/run?run=<folder>   one run, as the page shows it
 
-A run is a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-code-hash-<8 hex>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
+A run is a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
 (run.run_prefix); the server reads what a run is from its result.json, never from the folder's name.
 """
 
@@ -33,7 +33,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
-from run import ENTRY_TYPES, RunConfig, counted
+from run import ENTRY_TYPES
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "viewer" / "dist"
@@ -51,9 +51,8 @@ class ViewConfig(Config):
     outputs: str = MISSING
 
 
-# Set by main from view.yaml, and the benchmark code hashes whose runs count from config.yaml (run.counted).
+# Set by main from view.yaml.
 OUTPUTS = Path()
-COUNTED: set[str] = set()
 
 
 class Refused(Exception):
@@ -92,19 +91,19 @@ def runs() -> dict:
             result = read(path)
             line = result and {
                 "run": path.parent.name, "task": result["run"]["task"], "case": result["run"]["case"], "model": result["run"]["model"], "harness": result["run"]["harness"],
-                "task_code_hash": result["run"]["task_code_hash"], "benchmark_code_hash": result["run"]["benchmark_code_hash"], "started_at": result["run"]["started_at"],
+                "task_code_hash": result["run"]["task_code_hash"], "benchmark_version": result["run"]["benchmark_version"], "started_at": result["run"]["started_at"],
                 "outcome": outcome(result), "latency": result["efficiency"]["seconds"]["total"], "cost": result["efficiency"]["cost_usd"],
             }
             LINES[path] = (mtime, line)
-        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["task_code_hash"], LINES[path][1]["benchmark_code_hash"]):
+        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["task_code_hash"], LINES[path][1]["benchmark_version"]):
             lines.append(LINES[path][1])
     return {"runs": lines}
 
 
-def current(task: str, task_code_hash: str, benchmark_code_hash: str) -> bool:
-    """Whether a run is of its task's current code and the benchmark's current code: only those are shown;
-    a run of older task code, of older benchmark code, or of a task no longer in tasks/, is not."""
-    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_code_hash in COUNTED
+def current(task: str, task_code_hash: str, benchmark_version: str) -> bool:
+    """Whether a run is of its task's current code and the benchmark's current version: only those are shown;
+    a run of older task code, of another benchmark version, or of a task no longer in tasks/, is not."""
+    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_version == plugins.benchmark_version()
 
 
 def run_detail(run: str) -> dict:
@@ -113,8 +112,8 @@ def run_detail(run: str) -> dict:
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
-    if not current(r["run"]["task"], r["run"]["task_code_hash"], r["run"]["benchmark_code_hash"]):
-        raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older task or benchmark code than the current")
+    if not current(r["run"]["task"], r["run"]["task_code_hash"], r["run"]["benchmark_version"]):
+        raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older task code or another benchmark version than the current")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
         "folder": home.name,
@@ -164,9 +163,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(config: ViewConfig) -> int:
-    global OUTPUTS, COUNTED
+    global OUTPUTS
     OUTPUTS = plugins.ROOT / config.outputs
-    COUNTED = counted(load_config(RunConfig, [str(HERE / "config.yaml")]))
     if not (PAGE / "index.html").is_file():
         raise SystemExit(f"view: no built page at {PAGE}; run bash install.sh")
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)

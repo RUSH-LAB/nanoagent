@@ -2,7 +2,7 @@
 
     ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731
 
-Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-code-hash-<8 hex>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
+Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
 (run_prefix), laid out as :class:`RunFolder`: result.json, transcript.json (the trace, our normalized view of raw/), workspace/
 (what the harness wrote, its working directory) and raw/, the ground truth: every model request and its
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
@@ -10,7 +10,7 @@ The harness gets the config's system prompt, the use case's prompt
 verbatim and the task's SKILL.md, installed in the folder of its private home it reads skills from; the
 use case's verifier file judges the workspace against its stored EXPECTED. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this task code
-and benchmark code (plugins.task_code_hash, plugins.benchmark_code_hash), case, harness and model, so running again resumes. Every harness reaches OpenRouter
+and benchmark version (plugins.task_code_hash, plugins.benchmark_version), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
 It reaches no other network but the hosts its use case lists, through plugins.egress.
 sweep.py runs many at once.
@@ -80,12 +80,6 @@ class Model(Enum):
     DEEPSEEK_V4_FLASH = "deepseek/deepseek-v4-flash-0731"
 
 
-class KeptBenchmarkCode(Enum):
-    """The older benchmark code hashes config.yaml may keep (kept_benchmark_code_hashes)."""
-
-    CODE_64B2C9D3 = "64b2c9d3"
-
-
 @dataclass
 class HarnessOptions(Config):
     """A harness's runner options, beyond the model and its route to OpenRouter that every runner gets:
@@ -145,16 +139,14 @@ class RunConfig(Config):
     system_prompt: str = MISSING
     # Each harness's runner options (every runner also gets the model and its route to OpenRouter).
     harness_options: dict[Harness, HarnessOptions] = MISSING
-    # Older benchmark code hashes whose finished runs still count, each with why (counted).
-    kept_benchmark_code_hashes: dict[KeptBenchmarkCode, str] = MISSING
 
 
 @dataclass
 class Result(Output):
     """A run's result, every value stated once, in five groups.
 
-    run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_code_hash
-    (plugins.benchmark_code_hash), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
+    run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_version
+    (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
     given: what the benchmark gives the agent: the use case's prompt (user_prompt) and the skill (name and
     text). What the harness sent the model is in the transcript.
     result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
@@ -217,13 +209,13 @@ class RunFolder(Layout):
     raw: Workspace
 
 
-def run_prefix(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, harness: str, model: str) -> str:
+def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: str, harness: str, model: str) -> str:
     """A run's folder name but its start (fresh adds --started-at-<start>): its attributes, each written as
-    <attribute name>-<value>, joined by "--": task, task-code-hash, benchmark-code-hash, case, harness,
+    <attribute name>-<value>, joined by "--": task, task-code-hash, benchmark-version, case, harness,
     harness-version (harness_version) and model (/ as _). No value holds "--", so the name always splits back
     into its attributes."""
     values = {
-        "task": plugin, "task-code-hash": task_code_hash, "benchmark-code-hash": benchmark_code_hash, "case": case, "harness": harness,
+        "task": plugin, "task-code-hash": task_code_hash, "benchmark-version": benchmark_version, "case": case, "harness": harness,
         "harness-version": harness_version(harness), "model": model.replace("/", "_"),
     }
     for name, value in values.items():
@@ -242,15 +234,9 @@ def harness_version(harness: str) -> str:
     return npm_version(harness)
 
 
-def counted(config: RunConfig) -> set[str]:
-    """The benchmark code hashes whose finished runs count: the current one and those config.yaml keeps."""
-    return {plugins.benchmark_code_hash(), *(code.value for code in config.kept_benchmark_code_hashes)}
-
-
-def finished(plugin: str, task_code_hash: str, benchmark_code_hashes: set[str], case: str, harness: str, model: str) -> int:
-    """How many runs of this task code, any of these benchmark codes, case, harness and model have a result.json."""
-    prefixes = [run_prefix(plugin, task_code_hash, code, case, harness, model) for code in benchmark_code_hashes]
-    return sum(len(list(OUTPUTS.glob(f"{prefix}--started-at-{'[0-9]' * 8}T{'[0-9]' * 12}/result.json"))) for prefix in prefixes)
+def finished(plugin: str, task_code_hash: str, benchmark_version: str, case: str, harness: str, model: str) -> int:
+    """How many runs of this task code, benchmark version, case, harness and model have a result.json."""
+    return len(list(OUTPUTS.glob(f"{run_prefix(plugin, task_code_hash, benchmark_version, case, harness, model)}--started-at-{'[0-9]' * 8}T{'[0-9]' * 12}/result.json")))
 
 
 def cpu() -> float:
@@ -373,16 +359,16 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 
 
 
-def fresh(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, model: str, harness: str) -> tuple[Path, RunFolder, str]:
+def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, model: str, harness: str) -> tuple[Path, RunFolder, str]:
     """A new run's folder, outputs/<run_prefix>--started-at-<start>/, its layout (its folders made) and its
     start."""
     started = datetime.now().strftime("%Y%m%dT%H%M%S%f")
-    home = OUTPUTS / f"{run_prefix(plugin, task_code_hash, benchmark_code_hash, case, harness, model)}--started-at-{started}"
+    home = OUTPUTS / f"{run_prefix(plugin, task_code_hash, benchmark_version, case, harness, model)}--started-at-{started}"
     home.mkdir(parents=True)
     return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, task_code_hash: str, benchmark_code_hash: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
     """The run's result (Result), written with its transcript."""
     own = dict(done["profile"])
     usage = normalize_usage(own["usage"])
@@ -407,7 +393,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     generation = sum(clock["ended_at"] - clock["first_event_at"] for clock in streamed) if streamed else None
     result = Result(
         run={
-            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_code_hash": benchmark_code_hash, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
+            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
             "model": config.model.value, "started_at": started,
         },
         given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
@@ -548,20 +534,20 @@ def workspace_record(case: plugins.UseCase, expected: Any, workspace: Path) -> d
     return {"given": given, "judged": judged, "other": other}
 
 
-def run_use_case(config: RunConfig, task_code_hash: str, benchmark_code_hash: str, case: plugins.UseCase) -> Result:
+def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
-    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_code_hash, case.id, config.model.value, config.harness.value)
+    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness.value)
     try:
-        return work_use_case(config, task_code_hash, benchmark_code_hash, case, verifier, home, folder, started)
+        return work_use_case(config, task_code_hash, benchmark_version, case, verifier, home, folder, started)
     except Exception:
         # Setup that fails leaves the run no result: its error is kept in the run's folder.
         (home / "setup_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
         raise
 
 
-def work_use_case(config: RunConfig, task_code_hash: str, benchmark_code_hash: str, case: plugins.UseCase, verifier: Any, home: Path, folder: RunFolder, started: str) -> Result:
+def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase, verifier: Any, home: Path, folder: RunFolder, started: str) -> Result:
     workspace = folder.workspace.resolve()
     # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
     times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
@@ -581,7 +567,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_code_hash: s
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, pythons))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
-    return record(config, home, folder, done, check, case, task_code_hash, benchmark_code_hash, started, skill, verifier.EXPECTED, workspace_record(case, verifier.EXPECTED, workspace))
+    return record(config, home, folder, done, check, case, task_code_hash, benchmark_version, started, skill, verifier.EXPECTED, workspace_record(case, verifier.EXPECTED, workspace))
 
 
 def main(config: RunConfig) -> int:
@@ -603,13 +589,13 @@ def main(config: RunConfig) -> int:
         # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
         plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     ids = list(use_cases)
-    task_code_hash, benchmark_code_hash = plugins.task_code_hash(config.task), plugins.benchmark_code_hash()
+    task_code_hash, benchmark_version = plugins.task_code_hash(config.task), plugins.benchmark_version()
     todo = []
     for case_id in ids:
-        done = finished(config.task, task_code_hash, counted(config), case_id, config.harness.value, config.model.value)
+        done = finished(config.task, task_code_hash, benchmark_version, case_id, config.harness.value, config.model.value)
         todo += [case_id] * max(0, config.repeats - done)
         if done:
-            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark code {sorted(counted(config))}, {config.repeats} wanted")
+            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark version {benchmark_version}, {config.repeats} wanted")
     if not todo:
         return 0
     errors = 0
@@ -624,7 +610,7 @@ def main(config: RunConfig) -> int:
         )
 
     for case_id in todo:
-        report(run_use_case(config, task_code_hash, benchmark_code_hash, use_cases[case_id]))
+        report(run_use_case(config, task_code_hash, benchmark_version, use_cases[case_id]))
     return 1 if errors else 0
 
 

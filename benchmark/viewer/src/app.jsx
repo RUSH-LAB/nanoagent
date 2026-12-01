@@ -149,14 +149,14 @@ function Cell({runs, openRun, onOpen}) {
   const r = runs.find((x) => x.run === (runs.some((y) => y.run === openRun) ? openRun : picked)) ?? runs[0];
   return (
     <div className="cellbox">
-      <button type="button" className={`cell ${r.outcome}${r.run === openRun ? ' open' : ''}`} title={`task_code_hash ${r.task_code_hash} · benchmark_code_hash ${r.benchmark_code_hash} · started_at ${r.started_at} · seconds.total ${sec(r.latency)} · cost_usd ${usd(r.cost)}`} onClick={() => onOpen(r.run)}>
+      <button type="button" className={`cell ${r.outcome}${r.run === openRun ? ' open' : ''}`} title={`task_code_hash ${r.task_code_hash} · benchmark_version ${r.benchmark_version} · started_at ${r.started_at} · seconds.total ${sec(r.latency)} · cost_usd ${usd(r.cost)}`} onClick={() => onOpen(r.run)}>
         {r.outcome}
       </button>
       {runs.length > 1 && (
         <label className="count" title="Pick another run of this cell">
           ×{runs.length}
           <select value={r.run} onChange={(e) => { setPicked(e.target.value); onOpen(e.target.value); }}>
-            {runs.map((x) => <option key={x.run} value={x.run}>started_at {x.started_at} · task_code_hash {x.task_code_hash} · benchmark_code_hash {x.benchmark_code_hash} · outcome {x.outcome}</option>)}
+            {runs.map((x) => <option key={x.run} value={x.run}>started_at {x.started_at} · task_code_hash {x.task_code_hash} · benchmark_version {x.benchmark_version} · outcome {x.outcome}</option>)}
           </select>
         </label>
       )}
@@ -202,7 +202,7 @@ function Run({id, section, onClose}) {
           <Button label="← All runs" size="sm" variant="secondary" onClick={onClose} />
           <Heading level={2} weight="semibold">{d.run.task} / {d.run.case} · {d.run.model} · {d.run.harness}</Heading>
         </div>
-        <code className="folder">{d.folder} · task_code_hash {d.run.task_code_hash} · benchmark_code_hash {d.run.benchmark_code_hash}</code>
+        <code className="folder">{d.folder} · task_code_hash {d.run.task_code_hash} · benchmark_version {d.run.benchmark_version}</code>
         <nav className="jump">{SECTIONS.map((name) => <button key={name} type="button" onClick={() => jump(name)}>{name}</button>)}</nav>
       </div>
       <div className="dbody">

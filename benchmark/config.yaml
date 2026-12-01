@@ -5,9 +5,9 @@ _ > run.RunConfig:
 task: null
 harness: null
 model: null
-# Finished runs each case needs, of this task's code and the benchmark's code (plugins.task_code_hash,
-# plugins.benchmark_code_hash), harness and model: a run makes only the ones missing, each in its own
-# outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-code-hash-<8 hex>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/.
+# Finished runs each case needs, of this task's code and the benchmark's version (plugins.task_code_hash,
+# plugins.benchmark_version), harness and model: a run makes only the ones missing, each in its own
+# outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/.
 repeats: 1
 # Seconds the harness may take before the run fails.
 timeout: 900.0
@@ -62,7 +62,3 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
-
-# Older benchmark code hashes whose finished runs still count (run.counted), each with why.
-kept_benchmark_code_hashes:
-  "64b2c9d3": changes only timeout, kill and codex-truncation paths, which none of its recorded runs took

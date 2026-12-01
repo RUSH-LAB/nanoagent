@@ -29,9 +29,9 @@ A task is made by `make_cases.py` from `submissions/<plugin>/` (the student's co
 One case, one harness, one model. The harness gets the system prompt `You are a helpful assistant.`, the case's prompt as the user prompt, and the skill installed where it reads skills, and runs as a single agent loop (its subagent tools off). Every model call goes through `benchmark/proxy.py`, with one provider, reasoning effort and output limit for all harnesses.
 
 Each run has its own folder in `outputs/`, named by its attributes:
-`task-<t>--task-code-hash-<8>--benchmark-code-hash-<8>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
+`task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
 
-The task code hash covers `tasks/<t>/`; the benchmark code hash covers what a run executes (`plugins.RUN_CODE`). Only runs of the current task code hash count, of the current benchmark code hash or one `benchmark/config.yaml` keeps (`kept_benchmark_code_hashes`), for a change no recorded run's path took. A run folder holds:
+The task code hash covers `tasks/<t>/`; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
 
 ```
 result.json       run, given, result, workspace and efficiency (run.Result)
