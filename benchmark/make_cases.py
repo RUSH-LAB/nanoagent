@@ -1446,7 +1446,8 @@ def case_prompt(
         # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
         named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
         # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped) is the case's to give.
-        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b", leaf)} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
+        # (a 64-digit sha256 is the agent's to compute, never one to give).
+        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b", leaf) if len(token) != 64} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
         problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
         named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
