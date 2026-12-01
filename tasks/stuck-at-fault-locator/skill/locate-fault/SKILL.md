@@ -41,7 +41,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the saved report, relative to the current directory>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "net": "<the net suspected of being stuck>",
   "stuck_value": <a whole number: the value the net is stuck at, 0 or 1>
 }
@@ -50,6 +50,6 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `seed` (whole number): The case number, 1 to 100000
-- `path` (text): The saved report, relative to the current directory
+- `path` (text): The saved report, relative to your working directory
 - `net` (text): The net suspected of being stuck
 - `stuck_value` (whole number): The value the net is stuck at, 0 or 1

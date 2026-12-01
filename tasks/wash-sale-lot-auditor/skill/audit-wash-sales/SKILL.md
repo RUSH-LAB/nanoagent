@@ -71,7 +71,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the saved audit, relative to the current directory (`audits/<seed>.json`)>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "sales": [
     {
       "sale_id": "<the sale's trade id>",
@@ -86,7 +86,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `seed` (whole number): The case number, 1 to 100000
-- `path` (text): The saved audit, relative to the current directory (`audits/<seed>.json`)
+- `path` (text): The saved audit, relative to your working directory (`audits/<seed>.json`)
 - `sales` (list): One line per sale
   - `sale_id` (text): The sale's trade id
   - `realized_cents` (whole number): The gain after disallowance, in cents; negative for a loss

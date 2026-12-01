@@ -39,7 +39,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the slots file's path, as the user wrote it>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "records": [
     {
       "start": <a whole number: inclusive slot start minute>,

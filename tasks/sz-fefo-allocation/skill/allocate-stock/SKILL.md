@@ -43,7 +43,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the allocation file's path, as the user wrote it>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "records": [
     {
       "lot_id": "<allocated lot identifier>",
