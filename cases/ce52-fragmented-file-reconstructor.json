@@ -3,7 +3,7 @@
   "plugin": "ce52-fragmented-file-reconstructor",
   "task": "reconstruct-file",
   "version": "0.1.1",
-  "bug": "the submission's uv.lock is stale: `uv lock --check` fails because the package has version 0.1.1 but the lockfile records 0.1.0",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: reconstruct-file: no prompt of 5 gave the case's data and nothing else",
   "context": null,
   "answer": [],
   "refuse": []
