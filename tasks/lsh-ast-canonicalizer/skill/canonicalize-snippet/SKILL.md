@@ -12,7 +12,7 @@ Take the given Python snippet and canonicalize its user-defined identifiers. Par
 ## Identifier categories
 
 - **Variables/parameters**: names that are bound or used as variables. This includes assignment targets, delete targets, `for` targets, `with ... as` targets, `except ... as` targets, comprehension targets, named-expression targets, function and lambda parameters, and names in `global` and `nonlocal` statements.
-- **Functions**: names defined by `def` or `async def`, and every reference to those functions.
+- **Functions**: names defined by `def` or `async def`, and every reference to those functions by a plain name. This includes methods defined inside a class body (unless dunder): the method's `def` name is renamed, while a call to it through an attribute (such as `obj.method()`) keeps the attribute name unchanged, even though the code then no longer runs.
 
 ## Renaming rules
 
@@ -80,3 +80,5 @@ Its fields:
   - `original` (text): The identifier as written in the snippet
   - `canonical` (text): The identifier that replaced it
 - `node_count` (whole number): How many AST nodes the snippet has, before and after renaming
+
+List `variables` and `functions` each in the order of their numbers (`var_0` first, then `var_1`, and so on; likewise `func_0` first), one entry per distinct identifier.
