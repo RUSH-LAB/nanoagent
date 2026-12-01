@@ -538,6 +538,8 @@ def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
                 raise ValueError(f'{{"$from": {arguments["$from"]}}}: the output has no {key!r}')
             value = value[key]
         return value
+    if isinstance(arguments, str) and arguments.startswith("$from"):
+        raise ValueError(f'{arguments!r} is no chained argument: write {{"$from": [<call index>, "<field>"]}}, an object')
     if isinstance(arguments, dict):
         return {key: chained(value, earlier) for key, value in arguments.items()}
     if isinstance(arguments, list):
@@ -1302,6 +1304,8 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
             given = at >= 0
         else:
             try:
+                if not re.fullmatch(r"\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*", value):
+                    raise InvalidOperation  # a code such as INF or NaN is a word, never a number
                 given = Decimal(value) in numbers
             except InvalidOperation:
                 # A code's underscore may be said as a space or hyphen (ONE_WAY as one-way); a date and time may

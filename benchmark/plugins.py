@@ -997,7 +997,7 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
-    if (result is None or isinstance(result, str)) and function == "verify_task" and task_interface(root / "verifier") != "current":
+    if (result is None or isinstance(result, str)) and function == "verify_task":
         # An older verifier's verdict: None or PASS when valid; else the problem as text (FAIL and its errors).
         result = {"valid": result is None or result.strip() == "PASS", "message": "valid" if result is None else result.strip()}
     elif function in ("verify_input", "verify_output") and (result is None or isinstance(result, str)):
