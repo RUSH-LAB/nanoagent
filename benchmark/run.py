@@ -178,12 +178,12 @@ class Transcript(Output):
     its first model request; none when it made none) and user_prompt, the agent's setup, first and at t 0 in
     that order; assistant_reasoning, assistant_message, assistant_tool_call
     (content {name, arguments}; also tool_call_id), tool_result (the tool's output; also tool_call_id,
-    started_at, is_error and exit_code, null when the harness reports none), injected_system_message,
+    started_at and ended_at (its execution's start and end; t is its ended_at), is_error and exit_code, null when the harness reports none), injected_system_message,
     injected_user_message and injected_developer_message (a turn the harness put in its requests),
     harness_error, harness_retry, context_compaction, subagent_started (the task it was given; also
     subagent_id and the tool_call_id that started it; its agent is the one that started it) and
     subagent_finished (its final result; also subagent_id). A subagent's own entries carry its id as agent.
-    ``model_calls``: every model call the proxy answered, ``{"model_call", "sent", "ended"}`` in call order,
+    ``model_calls``: every model call the proxy answered, ``{"model_call", "started_at", "ended_at"}`` in call order,
     when its request was sent and its response's last byte arrived, on the same clock as ``t``."""
 
     entries: list[dict[str, Any]]
@@ -368,13 +368,13 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     own = dict(done["profile"])
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
-    calls = sorted(({"model_call": clock["call"], "sent": clock["sent"] - done["wall"], "ended": clock["ended"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
+    calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] != harness_version(config.harness.value):
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
-    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {call["model_call"]: call["ended"] for call in calls})
+    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {call["model_call"]: call["ended_at"] for call in calls})
     # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
     # tools running at once counted once (a subagent's work is the time of the tool call that started it).
-    spans = sorted((item["started_at"], item["t"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
+    spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
     for start, end in spans:
         tools_s += max(0.0, end - max(start, reached))
@@ -383,10 +383,10 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     # its body sent to its response's last byte, summed; first_token, the first request's time to its
     # response's first event; generation, each response's time from its first event to its last byte, summed.
     clocks = done["clocks"]
-    model_s = sum(clock["ended"] - clock["sent"] for clock in clocks)
-    first_token = next((clock["first_event"] - clock["sent"] for clock in clocks if clock["first_event"] is not None), None)
-    streamed = [clock for clock in clocks if clock["first_event"] is not None]
-    generation = sum(clock["ended"] - clock["first_event"] for clock in streamed) if streamed else None
+    model_s = sum(clock["ended_at"] - clock["started_at"] for clock in clocks)
+    first_token = next((clock["first_event_at"] - clock["started_at"] for clock in clocks if clock["first_event_at"] is not None), None)
+    streamed = [clock for clock in clocks if clock["first_event_at"] is not None]
+    generation = sum(clock["ended_at"] - clock["first_event_at"] for clock in streamed) if streamed else None
     result = Result(
         run={
             "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_code_hash": benchmark_code_hash, "harness": config.harness.value, "harness_version": done["version"],
@@ -471,7 +471,7 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
             if call not in ended:
                 raise RuntimeError(f"tool call {event['id']} came from model call {call}, which the proxy has no clock for")
             entry(ended[call], agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, call, tool_call_id=event["id"])
-            entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, is_error=event["is_error"], exit_code=event.get("exit_code"))
+            entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, ended_at=t, is_error=event["is_error"], exit_code=event.get("exit_code"))
         elif kind == "note":
             if event["kind"] == "injected":
                 continue

@@ -65,9 +65,11 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .group-badge.error { background: var(--color-error); color: var(--color-on-error, #fff); }
 .group.tool { border-color: color-mix(in srgb, var(--color-success) 55%, transparent); }
 .group-head .field-value { font-weight: var(--font-weight-semibold); }
-.ev-details { display: flex; gap: 16px; }
+.ev-details { display: flex; align-items: center; gap: 16px; }
+.group-head { align-items: center; }
+.group-head > span { display: flex; align-items: center; }
 .ev.error .ev-type { color: var(--color-error); }
-.field { display: inline-flex; align-items: baseline; gap: 6px; }
+.field { display: inline-flex; align-items: center; gap: 6px; line-height: 1.5; }
 .field-name { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
 .field-value { font-family: var(--font-family-code); font-size: var(--font-size-xs); color: var(--color-text); }
 .field-value.time { color: var(--color-text); font-variant-numeric: tabular-nums; }
@@ -83,11 +85,6 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .type-badge.error { background: color-mix(in srgb, var(--color-error) 16%, transparent); color: var(--color-error); }
 .ev-body { grid-column: 2 / -1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .ev.error .ev-body > span { color: var(--color-error); }
-.skill { scroll-margin-top: 110px; border: 1px solid var(--color-border); border-radius: var(--radius-element); padding: 4px 14px; }
-.skill-head { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; text-align: start; }
-.skill-text { padding: 4px 0 12px; overflow-wrap: anywhere; }
-.skill-text pre { overflow-x: auto; max-width: 100%; }
-.skill-text table { display: block; overflow-x: auto; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .compare > * { min-width: 0; }
 .cellbox { display: flex; align-items: center; gap: 6px; }

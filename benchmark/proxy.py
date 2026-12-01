@@ -19,7 +19,7 @@ connection, up to :data:`RESENDS` times, each one logged (``resent``). A break a
 is never re-sent.
 
 Every model request is logged to ``raw/model/calls.jsonl`` as sent (its body without the conversation, tools
-and instructions), with OpenRouter's status and generation id and its clock (sent, first_event, ended), and kept whole: ``raw/model/NNN.request.json``,
+and instructions), with OpenRouter's status and generation id and its clock (started_at, first_event_at, ended_at), and kept whole: ``raw/model/NNN.request.json``,
 the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
 the order the requests came. The first model request's system prompt and tools, as sent, are
 :attr:`Proxy.sent`, and the turns the harness put in its requests (:meth:`Proxy.injected`) are read from
@@ -198,9 +198,9 @@ class Proxy:
             raise ValueError(f"max_uploads must be at least 1, not {max_uploads}")
         self.max_uploads, self.slots = max_uploads, slots
         self.failure: str | None = None
-        # Every answered model request's clock, in the order they ended: its number (call, the request's NNN), when its body was sent (sent), when the
-        # first event of its response (a line starting "data:" or "event:") arrived (first_event, null when
-        # none did) and when its last byte did (ended). The run's model measures are these, for every harness.
+        # Every answered model request's clock, in the order they ended: its number (call, the request's NNN), when its body was sent (started_at), when the
+        # first event of its response (a line starting "data:" or "event:") arrived (first_event_at, null when
+        # none did) and when its last byte did (ended_at). The run's model measures are these, for every harness.
         self.clocks: list[dict[str, float | None]] = []
         self.lock = threading.Lock()
         self.server = Server(("127.0.0.1", 0), self.handler())
@@ -358,7 +358,7 @@ class Proxy:
                         upstream.close()
                 if body is None:
                     return
-                clock = {"call": int(stem.name), "sent": sent, "first_event": first_event, "ended": ended}
+                clock = {"call": int(stem.name), "started_at": sent, "first_event_at": first_event, "ended_at": ended}
                 with proxy.lock:
                     proxy.clocks.append(clock)
                 proxy.record({

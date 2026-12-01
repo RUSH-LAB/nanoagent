@@ -1,7 +1,7 @@
 // The run viewer: a grid of task / use case × model · harness, and one run on a full-window page: result.json's
 // given, transcript.json's entries, then result.json's result, workspace and efficiency, each collapsible.
 // Every label is the name of the field or entry type it shows.
-// #run=<folder>&section=transcript opens a run at that section; &skill=open expands the skill.
+// #run=<folder>&section=transcript opens a run at that section.
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Theme} from '@astryxdesign/core/theme';
@@ -10,7 +10,6 @@ import {Button} from '@astryxdesign/core/Button';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
-import {Markdown} from '@astryxdesign/core/Markdown';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Spinner} from '@astryxdesign/core/Spinner';
@@ -42,7 +41,7 @@ async function api(path) {
 
 const fromHash = () => {
   const params = new URLSearchParams(location.hash.slice(1));
-  return {run: params.get('run'), section: params.get('section'), skill: params.get('skill') === 'open'};
+  return {run: params.get('run'), section: params.get('section')};
 };
 
 // Text shown whole, never cut: a tall block scrolls inside its frame and its header collapses it.
@@ -69,7 +68,7 @@ function App() {
   }, []);
   useEffect(() => {
     history.replaceState(null, '', open.run
-      ? `#${new URLSearchParams({run: open.run, ...(open.section && {section: open.section}), ...(open.skill && {skill: 'open'})})}` : location.pathname);
+      ? `#${new URLSearchParams({run: open.run, ...(open.section && {section: open.section})})}` : location.pathname);
   }, [open]);
 
   if (data == null) return <div className="center"><Spinner label="Loading runs" /></div>;
@@ -92,13 +91,12 @@ function App() {
         </div>
       </header>
       <main>
-        {shown.length ? <Grid runs={shown} openRun={open.run} onOpen={(run) => setOpen({run, section: null, skill: false})} />
+        {shown.length ? <Grid runs={shown} openRun={open.run} onOpen={(run) => setOpen({run, section: null})} />
           : <EmptyState title={data.runs.length ? 'No run matches the filters' : 'No runs yet'} />}
       </main>
       {open.run != null && (
         <div className="runpage" role="dialog" aria-label="Run">
-          <Run key={open.run} id={open.run} section={open.section} skill={open.skill}
-            onSkill={(skill) => setOpen({...open, skill})} onClose={() => setOpen({run: null, section: null, skill: false})} />
+          <Run key={open.run} id={open.run} section={open.section} onClose={() => setOpen({run: null, section: null})} />
         </div>
       )}
     </div>
@@ -166,7 +164,7 @@ function Cell({runs, openRun, onOpen}) {
   );
 }
 
-function Run({id, section, skill, onSkill, onClose}) {
+function Run({id, section, onClose}) {
   const [d, setD] = useState(null);
   const [failed, setFailed] = useState(null);
   const [opened, setOpened] = useState(() => ({...storedSections(), ...(section && {[section]: true})}));
@@ -174,7 +172,7 @@ function Run({id, section, skill, onSkill, onClose}) {
     api(`/api/run?run=${encodeURIComponent(id)}`).then(setD, (e) => setFailed(String(e)));
   }, [id]);
   useEffect(() => {
-    if (d && (skill || section)) document.getElementById(skill ? 's-skill' : `s-${section}`)?.scrollIntoView();
+    if (d && section) document.getElementById(`s-${section}`)?.scrollIntoView();
   }, [d, section]);
   useEffect(() => {
     const close = (e) => e.key === 'Escape' && onClose();
@@ -210,7 +208,7 @@ function Run({id, section, skill, onSkill, onClose}) {
       <div className="dbody">
         {fold('given', <>
           <Block title="user_prompt" value={d.given.user_prompt} />
-          <Skill text={d.given.skill.text} isOpen={skill} onOpenChange={onSkill} />
+          <Block title="skill" value={d.given.skill.text} language="markdown" />
         </>)}
         {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} />)}
         {fold('result', <>
@@ -239,29 +237,6 @@ function Run({id, section, skill, onSkill, onClose}) {
 }
 
 // SKILL.md: the name and description from its frontmatter, then its body as markdown.
-function Skill({text, isOpen, onOpenChange}) {
-  const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) throw new Error('SKILL.md has no frontmatter');
-  const field = (name) => {
-    const value = match[1].match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
-    if (!value) throw new Error(`SKILL.md's frontmatter has no ${name}`);
-    return value[1].trim();
-  };
-  return (
-    <div id="s-skill" className="skill">
-      <Collapsible isOpen={isOpen} onOpenChange={onOpenChange} trigger={(
-        <div className="skill-head">
-          <Text size="xs" color="secondary">skill</Text>
-          <Heading level={4} weight="semibold">{field('name')}</Heading>
-          <Text color="secondary">{field('description')}</Text>
-        </div>
-      )}>
-        <div className="skill-text"><Markdown contentWidth="100%">{match[2]}</Markdown></div>
-      </Collapsible>
-    </div>
-  );
-}
-
 function Section({name, isOpen, onToggle, children}) {
   return (
     <section id={`s-${name}`} className="section">
@@ -286,12 +261,12 @@ const TYPES = new Set(['system_prompt', 'tool_definitions', 'user_prompt', 'assi
   'subagent_started', 'subagent_finished']);
 
 // transcript.json's entries in time order, grouped: each model call (model_calls) holds the entries it
-// produced, from its sent; each tool execution holds its tool_result, from its started_at; every other entry
+// produced, from its started_at; each tool execution holds its tool_result, from its started_at; every other entry
 // is a row of its own at its t. An entry with no such place (an unknown type, an entry of a model call
 // model_calls lacks, a tool_result with no assistant_tool_call) is a row marked as an error.
 function traceGroups(entries, modelCalls) {
   const indexed = entries.map((e, i) => ({...e, i}));
-  const calls = new Map(modelCalls.map((c) => [c.model_call, {kind: 'call', call: c, entries: [], at: c.sent, i: Infinity}]));
+  const calls = new Map(modelCalls.map((c) => [c.model_call, {kind: 'call', call: c, entries: [], at: c.started_at, i: Infinity}]));
   const called = new Set(indexed.filter((e) => e.type === 'assistant_tool_call').map((e) => e.tool_call_id));
   const items = [...calls.values()];
   for (const e of indexed) {
@@ -319,7 +294,7 @@ function Trace({entries, modelCalls}) {
         if (item.kind === 'call') {
           return (
             <div key={`call-${item.call.model_call}`} className="group assistant">
-              <GroupHead label={`model call ${item.call.model_call}`} family="model" fields={[['sent', seconds(item.call.sent)], ['ended', seconds(item.call.ended)]]} />
+              <GroupHead label={`model call ${item.call.model_call}`} family="model" fields={[['started_at', seconds(item.call.started_at)], ['ended_at', seconds(item.call.ended_at)]]} />
               {item.entries.map((e) => <Entry key={e.i} e={e} />)}
             </div>
           );
@@ -328,7 +303,7 @@ function Trace({entries, modelCalls}) {
           const e = item.entry;
           return (
             <div key={e.i} className={`group ${e.is_error || item.why ? 'error' : 'tool'}`}>
-              <GroupHead label="tool execution" family={e.is_error || item.why ? 'error' : 'tool'} fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['t', seconds(e.t)]]} />
+              <GroupHead label="tool execution" family={e.is_error || item.why ? 'error' : 'tool'} fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['ended_at', seconds(e.ended_at)]]} />
               <Entry e={e} why={item.why} />
             </div>
           );
