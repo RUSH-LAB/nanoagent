@@ -721,6 +721,24 @@ def _strings(value: Any) -> Iterator[str]:
 async def call_tool(
     manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None
 ) -> dict[str, Any]:
+    """_call_tool, with an error group from the plugin's session (its server failing under the MCP client's
+    task group) raised as one RuntimeError naming every error in it."""
+    try:
+        return await _call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=trace)
+    except ExceptionGroup as group:
+        leaves = [error for error in _leaves(group)]
+        raise RuntimeError(f"{manifest.id} {tool} failed: " + "; ".join(f"{type(error).__name__}: {error}" for error in leaves)) from group
+
+
+def _leaves(group: BaseExceptionGroup) -> Iterator[BaseException]:
+    """The errors an exception group holds, nested groups opened."""
+    for error in group.exceptions:
+        yield from _leaves(error) if isinstance(error, BaseExceptionGroup) else [error]
+
+
+async def _call_tool(
+    manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None
+) -> dict[str, Any]:
     """Run one plugin tool, which writes only inside ``workspace``; its checked output. ``timeout``
     bounds the launch and the call separately. With ``trace`` (a file, and the task's data tools), the
     server runs with tracer/sitecustomize.py, which records into the file what the call reads."""

@@ -380,6 +380,8 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
         with tempfile.TemporaryDirectory() as scratch:
             outputs = []
             for run in runs:
+                # A run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
+                run = {"tool": run["tool"], "arguments": chained(run["arguments"], outputs)}
                 if run["tool"] not in allowed:
                     raise ValueError(f"{run['tool']} is no tool of this task; its tools are {sorted(allowed)}")
                 try:
