@@ -79,7 +79,7 @@ The file is a single JSON object identical to `answer.json`: exactly the keys `w
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -91,7 +91,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
     {
       "cell": "<the target's address, as in targets>",
       "kind": "<one of number, text, boolean, empty, error>",
-      "number": "<a number, not text: the number when kind is number (at least 8 significant figures); 0 for every other kind>",
+      "number": <a number: the number when kind is number (at least 8 significant figures); 0 for every other kind>,
       "text": "<string>"
     }
   ],

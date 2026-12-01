@@ -39,7 +39,7 @@ The workspace may already hold a receipt for the season at `standings/<season>-<
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -47,13 +47,13 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "through_date": "<the task's through_date, as given>",
   "rows": [
     {
-      "rank": "<a whole number, not text: 1 for the first team, then 2, 3, ... with no gaps or ties>",
+      "rank": <a whole number: 1 for the first team, then 2, 3, ... with no gaps or ties>,
       "team": "<one of Bayou Herons, Canyon Hawks, Delta Otters, Harbor Lynx, Lakeside Cranes, Prairie Bison, Ridge Wolves, Summit Foxes>",
-      "wins": "<a whole number, not text: games won on or before the date>",
-      "losses": "<a whole number, not text: games lost on or before the date>",
-      "win_pct": "<a number, not text: wins / (wins + losses) rounded to 3 decimals, half away from zero (0.5555 -> 0.556); 0.0 with no games>",
-      "games_behind": "<a number, not text: number>",
-      "point_diff": "<a whole number, not text: points_for - points_against>"
+      "wins": <a whole number: games won on or before the date>,
+      "losses": <a whole number: games lost on or before the date>,
+      "win_pct": <a number: wins / (wins + losses) rounded to 3 decimals, half away from zero (0.5555 -> 0.556); 0.0 with no games>,
+      "games_behind": <a number: number>,
+      "point_diff": <a whole number: points_for - points_against>
     }
   ]
 }

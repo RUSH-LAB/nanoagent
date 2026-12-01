@@ -76,18 +76,18 @@ The array must contain one object per report, in the same order as the reports i
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "corpus": "<one of week-01, week-02, week-03>",
-  "shingle_size": "<a whole number, not text: the task's shingle size, as given>",
-  "min_similarity_percent": "<a whole number, not text: the task's threshold, as given>",
+  "shingle_size": <a whole number: the task's shingle size, as given>,
+  "min_similarity_percent": <a whole number: the task's threshold, as given>,
   "redundant": [
     {
       "report": "<the redundant report's id>",
       "duplicate_of": "<the earliest earlier report it is a near-duplicate of>",
-      "similarity_percent": "<a number, not text: that pair's similarity percent, truncated to four decimals>"
+      "similarity_percent": <a number: that pair's similarity percent, truncated to four decimals>
     }
   ],
   "kept": [

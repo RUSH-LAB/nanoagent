@@ -38,7 +38,7 @@ Beside the answer, leave a snapshot JSON file at `changes/<feed>-<visit time wit
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -52,8 +52,8 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "game": "<string>",
       "home": "<one of Bayou Herons, Canyon Hawks, Delta Otters, Harbor Lynx, Lakeside Cranes, Prairie Bison, Ridge Wolves, Summit Foxes>",
       "away": "<one of Bayou Herons, Canyon Hawks, Delta Otters, Harbor Lynx, Lakeside Cranes, Prairie Bison, Ridge Wolves, Summit Foxes>",
-      "home_score": "<a whole number, not text: the home team's points, from the latest final for the game>",
-      "away_score": "<a whole number, not text: the away team's points, from the latest final for the game>",
+      "home_score": <a whole number: the home team's points, from the latest final for the game>,
+      "away_score": <a whole number: the away team's points, from the latest final for the game>,
       "at": "<when that latest final was published>"
     }
   ],
@@ -63,7 +63,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "home": "<one of Bayou Herons, Canyon Hawks, Delta Otters, Harbor Lynx, Lakeside Cranes, Prairie Bison, Ridge Wolves, Summit Foxes>",
       "away": "<one of Bayou Herons, Canyon Hawks, Delta Otters, Harbor Lynx, Lakeside Cranes, Prairie Bison, Ridge Wolves, Summit Foxes>",
       "status": "<one of postponed, rescheduled>",
-      "new_date": "<the new day when rescheduled, YYYY-MM-DD; null when postponed, or null>",
+      "new_date": <text or null: the new day when rescheduled, YYYY-MM-DD; null when postponed>,
       "at": "<when that latest schedule event was published>"
     }
   ],
@@ -75,7 +75,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       "at": "<when that latest status was published>"
     }
   ],
-  "unchanged": "<true or false, not text: true exactly when all three lists are empty>"
+  "unchanged": <true or false: true exactly when all three lists are empty>
 }
 ```
 
