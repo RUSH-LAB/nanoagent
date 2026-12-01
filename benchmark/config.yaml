@@ -49,15 +49,16 @@ prices > dict[run.Model, run.Prices]:
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
 
-# Each harness's runner options. Pinned npx packages, so every run profiles the same harness; the
-# benchmark's outer sandbox isolates each run, so codex and dsh do not start a second one. `skills` is
-# the folder of the harness's private home it reads skills from (claude, codex and pi's as SkillsBench
-# installs them; hermes and dsh, which SkillsBench does not run, user skill folders each reads: dsh keeps its
-# DSH_HOME elsewhere and also reads ~/.agents/skills).
+# Each harness's runner options. claude, codex and dsh are the releases benchmark/harnesses-npm/ installs
+# from its package-lock.json, so every run profiles the same harness; the benchmark's outer sandbox
+# isolates each run, so codex and dsh do not start a second one. `skills` is the folder of the harness's
+# private home it reads skills from (claude, codex and pi's as SkillsBench installs them; hermes and dsh,
+# which SkillsBench does not run, user skill folders each reads: dsh keeps its DSH_HOME elsewhere and also
+# reads ~/.agents/skills).
 harness_options > dict[run.Harness, run.HarnessOptions]:
-  claude: {package: "@anthropic-ai/claude-code@2.1.332", skills: .claude/skills}
-  codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access, skills: .agents/skills}
+  claude: {skills: .claude/skills}
+  codex: {sandbox: danger-full-access, skills: .agents/skills}
   hermes: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
-  dsh: {package: "@deepseek-ai/dsh@0.2.2-rc.1", sandbox: danger-full-access, skills: .agents/skills}
+  dsh: {sandbox: danger-full-access, skills: .agents/skills}

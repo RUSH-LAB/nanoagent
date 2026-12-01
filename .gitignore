@@ -227,7 +227,7 @@ KEY
 .claude/settings.local.json
 
 
-# The benchmark's runs, and pi-runner's dependencies and build.
+# The benchmark's runs, and the npm folders' dependencies and pi-runner's build.
 outputs/
 node_modules/
 benchmark/pi-runner/dist/

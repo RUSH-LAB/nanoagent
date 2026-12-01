@@ -15,8 +15,9 @@ through proxy.py, which gives every model call the config's one provider, reason
 It reaches no other network but the hosts its use case lists, through plugins.egress.
 sweep.py runs many at once.
 
-`run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
-fails when they are missing.
+claude, codex and dsh run from benchmark/harnesses-npm/, which install.sh installs (npm ci) from its
+package-lock.json. `run.py prepare` (install.sh) fetches every case's prepared environment's packages; a
+run does not, and fails when they are missing.
 
 Setup that fails (the plugin, the reference, launching the harness) fails the run with
 no result. Once the harness has its work, the run always has a result: a harness that fails, for any
@@ -56,14 +57,12 @@ from slimconfig import Config, Layout, Output, Workspace, load_config
 from slimconfig.layouts import close_layout, open_layout
 
 import plugins
-from harnesses import RunnerResult, SubprocessRunner, coding_environment, fetch_npm, npm_package_cache
+from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
 from profiler import accumulate_usage, normalize_usage
 from proxy import Proxy
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
-# The hosts fetching the harnesses' npx packages reaches (prepare).
-NPM_HOSTS = ("registry.npmjs.org",)
 TOKENS = ("prompt_tokens", "completion_tokens", "cached_tokens", "cache_write_tokens", "reasoning_tokens")
 
 
@@ -84,9 +83,8 @@ class Model(Enum):
 @dataclass
 class HarnessOptions(Config):
     """A harness's runner options, beyond the model and its route to OpenRouter that every runner gets:
-    its pinned npx package, its own sandbox mode and its tools."""
+    its own sandbox mode and its tools."""
 
-    package: str | None = None
     sandbox: str | None = None
     tools: str | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
@@ -225,18 +223,14 @@ def run_prefix(plugin: str, task_code_hash: str, benchmark_code_hash: str, case:
 
 
 def harness_version(harness: str) -> str:
-    """The release of the harness a run uses, known before it starts: the npm release config.yaml pins
-    (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
+    """The release of the harness a run uses, known before it starts: the npm release benchmark/harnesses-npm
+    installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
     bundles. A run's runner reports the same release (record checks it)."""
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
-    options = load_config(RunConfig, [str(HERE / "config.yaml")]).harness_options[Harness(harness)]
-    name, _, version = (options.package or "").rpartition("@")
-    if not name or not version:
-        raise ValueError(f"{harness}'s package in config.yaml must pin a release, as name@version")
-    return version
+    return npm_version(harness)
 
 
 def finished(plugin: str, task_code_hash: str, benchmark_code_hash: str, case: str, harness: str, model: str) -> int:
@@ -318,7 +312,6 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), **given}
     (raw / harness).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
-    package = options.get("package")
     timeline: list[dict[str, Any]] = []
     started = wall = used = None
     result: RunnerResult | None = None
@@ -330,7 +323,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         timeline.append({"t": t, **event})
 
     try:
-        with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, npm_cache=npm_package_cache(plugins.CACHE, package) if package else None, raw=raw) as (prefix, env):
+        with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, raw=raw) as (prefix, env):
             name, text, source = skill
             installed = Path(env["HOME"]) / given["skills"] / name
             installed.mkdir(parents=True)
@@ -586,9 +579,6 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"prices has no {config.model.value}")
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
-    package = config.harness_options[config.harness].package
-    if package is not None and not npm_package_cache(plugins.CACHE, package).is_dir():
-        raise FileNotFoundError(f"{package} was not fetched: run install.sh")
     plugins.isolate()
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
     if not use_cases:
@@ -623,12 +613,9 @@ def main(config: RunConfig) -> int:
     return 1 if errors else 0
 
 
-def prepare(config: RunConfig) -> int:
-    """install.sh: fetch every harness's pinned npx package, and every case's prepared environment's packages
-    into plugins.ENV_CACHE, from a copy of its project, so a run builds it offline."""
-    with plugins.egress(NPM_HOSTS) as egress:
-        for package in sorted({options.package for options in config.harness_options.values()} - {None}):
-            fetch_npm(package, npm_package_cache(plugins.CACHE, package), f"http://127.0.0.1:{egress}")
+def prepare() -> int:
+    """install.sh: fetch every case's prepared environment's packages into plugins.ENV_CACHE, from a copy of
+    its project, so a run builds it offline."""
     for task in sorted({path.parents[2].name for path in plugins.TASKS.glob("*/use-cases/files/*.env.json")}):
         for case in plugins.use_cases(task):
             if (project := case_env(case)) is None:
@@ -645,5 +632,5 @@ def prepare(config: RunConfig) -> int:
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["prepare"]:
-        sys.exit(prepare(load_config(RunConfig, [str(HERE / "config.yaml"), *sys.argv[2:]])))
+        sys.exit(prepare())
     sys.exit(main(load_config(RunConfig, [str(HERE / "config.yaml"), *sys.argv[1:]])))

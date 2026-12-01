@@ -1,0 +1,22 @@
+{
+  "name": "harnesses-npm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The npm harnesses a run launches (claude, codex, dsh), at exact releases, locked by package-lock.json",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.332",
+    "@deepseek-ai/dsh": "0.2.2-rc.1",
+    "@openai/codex": "0.167.0"
+  },
+  "engines": {
+    "node": "26.12.1"
+  },
+  "allowScripts": {
+    "@anthropic-ai/claude-code@2.1.332": true,
+    "@deepseek-ai/dsh-subprocess-local@0.2.2-rc.1": true,
+    "koffi@3.1.1": true,
+    "node-pty@1.2.0-beta.15": true,
+    "protobufjs@7.6.6": true
+  }
+}

@@ -23,6 +23,7 @@ dev = ["ruff"]
 
 [tool.uv]
 package = false
+required-version = "==0.13.10"
 
 [tool.ruff]
 line-length = 200

@@ -36,7 +36,6 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import filecmp
-import hashlib
 import json
 import logging
 import os
@@ -59,6 +58,9 @@ from typing import Any, TextIO
 from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage
 
 HERE = Path(__file__).resolve().parent
+# The npm harnesses, as install.sh installs them from harnesses-npm/package-lock.json: each one's package, by its bin.
+NPM = HERE / "harnesses-npm/node_modules"
+NPM_PACKAGES = {"claude": "@anthropic-ai/claude-code", "codex": "@openai/codex", "dsh": "@deepseek-ai/dsh"}
 PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
 STREAM_LIMIT = 1024 * 1024
@@ -219,22 +221,18 @@ def _quoted(path: Path) -> str:
 
 
 @contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], egress: str, reads: Sequence[Path] = (), npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
-    """The sandbox prefix and environment for a harness: it writes its workspace, a private home, an
-    npm cache (a copy of ``npm_cache``) and the run's ``raw`` folder (where its runner keeps the harness's
-    own records), reads the runtimes, ``reads`` and this checkout's runners, and sees only the variables
+def coding_environment(workspace: Path, *, credentials: set[str], egress: str, reads: Sequence[Path] = (), raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
+    """The sandbox prefix and environment for a harness: it writes its workspace, a private home and the
+    run's ``raw`` folder (where its runner keeps the harness's own records), reads the runtimes, ``reads``
+    and this checkout's runners (with the npm harnesses' installed packages), and sees only the variables
     ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
     ``egress``, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY
-    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. npm works offline,
-    from its cache."""
+    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
     workspace = workspace.resolve(strict=True)
-    with (
-        tempfile.TemporaryDirectory(prefix="taskbench-harness-") as directory,
-        tempfile.TemporaryDirectory(prefix=".npm-", dir=workspace.parent) as cache_directory,
-    ):
+    with tempfile.TemporaryDirectory(prefix="taskbench-harness-") as directory:
         private = Path(directory).resolve()
         home, temp, bin_folder = (private / name for name in ("home", "tmp", "bin"))
         for folder in (home, temp, bin_folder):
@@ -243,7 +241,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
         # harnesses.py's sibling profiler.py and nothing else of it.
         readable = {
             *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
-            HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json",
+            HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
         }
         search = [bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
         if node := shutil.which("node"):
@@ -252,9 +250,6 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
             # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
             readable.add(node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve())
         search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
-        cache = Path(cache_directory).resolve() / "npm"
-        if npm_cache is not None:
-            shutil.copytree(npm_cache, cache, symlinks=True)
         env = {name: os.environ[name] for name in credentials}
         env.update(
             PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
@@ -266,18 +261,13 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
             CLAUDE_CODE_TMPDIR=str(temp),
             XDG_CONFIG_HOME=str(home / ".config"),
             XDG_CACHE_HOME=str(home / ".cache"),
-            npm_config_audit="false",
-            npm_config_cache=str(cache),
-            npm_config_fund="false",
-            npm_config_update_notifier="false",
-            npm_config_offline="true",
             NODE_USE_ENV_PROXY="1",
             NO_PROXY="127.0.0.1,localhost",
             no_proxy="127.0.0.1,localhost",
             HTTPS_PROXY=egress,
             https_proxy=egress,
         )
-        writable = [workspace, private, cache.parent, *([] if raw is None else [raw.resolve(strict=True)])]
+        writable = [workspace, private, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
         profile = [
             "(version 1)",
@@ -292,22 +282,6 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
             '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
         ]
         yield [executable, "-p", "\n".join(profile)], env
-
-
-def npm_package_cache(root: Path, package: str) -> Path:
-    return root / "npm" / hashlib.sha256(package.encode()).hexdigest()
-
-
-def fetch_npm(package: str, cache: Path, egress: str) -> None:
-    """Warm the pinned package into ``cache`` before any harness's clock starts, from npm's registry through ``egress``."""
-    print(f"fetching {package}")
-    cache.mkdir(parents=True, exist_ok=True)
-    with coding_environment(cache, credentials=set(), egress=egress) as (prefix, env):
-        env["npm_config_cache"] = str(cache)
-        del env["npm_config_offline"]
-        completed = subprocess.run([*prefix, "npx", "-y", package, "--version"], cwd=cache, env=env, capture_output=True, text=True)
-    if completed.returncode:
-        raise RuntimeError(f"fetching {package} exited with status {completed.returncode}: {completed.stderr.strip()}")
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -346,12 +320,9 @@ def required(options: dict[str, Any], name: str) -> str:
     return value
 
 
-def package_version(package: str) -> str:
-    """The release an npm package spec pins: ``1.2.3`` of ``@scope/name@1.2.3``."""
-    name, _, version = package.rpartition("@")
-    if not name or not version or "/" in version:
-        raise ValueError(f"npm package {package!r} must pin a release, as name@version")
-    return version
+def npm_version(harness: str) -> str:
+    """The release of an npm harness installed in harnesses-npm/, from its package.json."""
+    return json.loads((NPM / NPM_PACKAGES[harness] / "package.json").read_text(encoding="utf-8"))["version"]
 
 
 def keep(source: Path, raw: Path) -> None:
@@ -429,7 +400,7 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 
 
 # ---------------------------------------------------------------------------------------------------
-# claude: Claude Code with --output-format stream-json, a pinned release through npx.
+# claude: Claude Code with --output-format stream-json, the release harnesses-npm/ installs.
 #
 # Its events are relayed as they arrive and profiled. A model call starts when Claude Code has what it
 # needs to make it (the run starting, or the last result of the tools it asked for), is recorded once
@@ -603,8 +574,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     base_url, key = required(options, "base_url"), required(options, "api_key_env")
     if not base_url.rstrip("/").endswith("/v1"):
         raise ValueError("Claude Code needs option base_url, OpenRouter's API root ending in /v1")
-    package = required(options, "package")
-    command = ["npx", "-y", package, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
+    command = [str(NPM / ".bin/claude"), "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
     # --system-prompt replaces Claude Code's own system prompt.
     command += ["--system-prompt", required(options, "system_prompt")]
     # Every agent runs as a single loop: no tool that starts or talks to another agent.
@@ -632,8 +602,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         claude_subagent(records[0], subagent, call, relay.finished.get(subagent))
     if not relay.version:
         raise RuntimeError("Claude Code's init event reports no claude_code_version")
-    if relay.version != package_version(package):
-        raise RuntimeError(f"Claude Code {relay.version} ran, not the pinned {package}")
+    if relay.version != npm_version("claude"):
+        raise RuntimeError(f"Claude Code {relay.version} ran, not the installed {npm_version('claude')}")
     failed = bool(result.get("is_error")) or status != 0
     if relay.calling:
         # A call whose stream never finished (the provider failed every request): a failed attempt, no model call.
@@ -654,7 +624,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 
 
 # ---------------------------------------------------------------------------------------------------
-# codex: the Codex CLI (codex exec --json), a pinned release through npx, with a CODEX_HOME of its own.
+# codex: the Codex CLI (codex exec --json), the release harnesses-npm/ installs, with a CODEX_HOME of its own.
 #
 # Its errors are relayed as they arrive. The run's profile and its trace are built afterwards from the
 # session Codex records (its rollout), on Codex's own clock: a model call runs from the turn's start, or
@@ -846,13 +816,13 @@ def codex_rollout(raw: Path, thread: str) -> Path:
 
 
 def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
-    package, provider = required(options, "package"), required(options, "provider")
-    version = package_version(package)
+    provider = required(options, "provider")
+    version = npm_version("codex")
     base_url, key = json.dumps(required(options, "base_url")), json.dumps(required(options, "api_key_env"))
     sandbox = required(options, "sandbox")
     table = f'{{name={json.dumps(provider)},base_url={base_url},env_key={key},wire_api="responses"}}'
     command = [
-        "npx", "-y", package, "exec", "--json", "--color", "never", "--skip-git-repo-check", "--sandbox", sandbox, "--cd", str(workspace),
+        str(NPM / ".bin/codex"), "exec", "--json", "--color", "never", "--skip-git-repo-check", "--sandbox", sandbox, "--cd", str(workspace),
         # Codex's plugin sync clones a repo into CODEX_HOME from a background git that outlives Codex; the run needs no plugins.
         "--disable", "plugins",
         # Every agent runs as a single loop: no subagents.
@@ -1169,7 +1139,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 
 
 # ---------------------------------------------------------------------------------------------------
-# dsh: DeepSeek Harness in headless mode (--json), a pinned release through npx, with a DSH_HOME of its own.
+# dsh: DeepSeek Harness in headless mode (--json), the release harnesses-npm/ installs, with a DSH_HOME of its own.
 #
 # Its events are profiled as they arrive. Its session-titling side call is off, so the steps' tokens
 # are all the run's. dsh's events leave out a pi-ai route's reasoning tokens, so a preload on the dsh
@@ -1350,9 +1320,9 @@ def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str
 
 
 def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
-    package, model, provider = required(options, "package"), required(options, "model"), required(options, "provider")
+    model, provider = required(options, "model"), required(options, "provider")
     key, base_url = required(options, "api_key_env"), required(options, "base_url")
-    version = package_version(package)
+    version = npm_version("dsh")
     # A patch over the headless profile: no title call, the system prompt (dsh's persona prefix in place of
     # its own, and no harness identity line; its tool guidance and runtime context stay), and the route
     # and model fresh agents start on.
@@ -1387,7 +1357,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             relay = DshRelay(tap)
             # Headless has no one to approve a call: a call that needs approval is refused, not left waiting.
             emit({"type": "prompt", "text": prompt})
-            command = ["npx", "-y", package, "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
+            command = [str(NPM / ".bin/dsh"), "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
             env = {"DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip()}
             raw = Path(required(options, "raw"))
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "stdout")
