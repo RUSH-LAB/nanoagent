@@ -366,11 +366,15 @@ def keep(source: Path, raw: Path) -> None:
 
 
 def codex_catalog(command: Sequence[str], model: str, window: int) -> dict[str, Any]:
-    """A model catalog for Codex (model_catalog_json) naming ``model``: the entry of the model Codex
-    ranks first in its own bundled catalog, given ``model``'s slug and context window, so Codex treats the
-    model as it does its own default instead of falling back to generic metadata it warns degrades it."""
+    """A model catalog for Codex (model_catalog_json) naming ``model``, so Codex knows its context window
+    instead of falling back to generic metadata it warns degrades it. The entry is the one model of Codex's
+    bundled catalog on the plain Responses API with its ordinary tools (not responses-lite, not code mode,
+    which are OpenAI's own), given ``model``'s slug and context window."""
     listed = subprocess.run([*command[:3], "debug", "models", "--bundled"], capture_output=True, text=True, check=True)
-    entry = dict(min(json.loads(listed.stdout)["models"], key=lambda item: item["priority"]))
+    plain = [item for item in json.loads(listed.stdout)["models"] if not item["use_responses_lite"] and item["tool_mode"] is None]
+    if len(plain) != 1:
+        raise RuntimeError(f"Codex's bundled catalog has {len(plain)} models on the plain Responses API, not one")
+    entry = dict(plain[0])
     entry.update(slug=model, display_name=model, context_window=window, max_context_window=window)
     return {"models": [entry]}
 
