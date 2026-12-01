@@ -53,9 +53,8 @@ def check(workspace):
     }
 
     required = ("decision", "offer_id", "cabin", "reason_code", "approver", "clause")
-    for field in required:
-        if field not in data:
-            return dict(correct=False, reason=f"missing field {field}")
+    if set(data) != set(required):
+        return dict(correct=False, reason=f"answer.json has the fields {sorted(data)}, not {sorted(required)}")
 
     for field in ("decision", "offer_id", "cabin", "approver", "clause"):
         if data[field] != expected[field]:
