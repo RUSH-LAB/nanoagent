@@ -678,11 +678,11 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                         raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
                 else:
                     raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
-            # A virtual environment (a folder holding pyvenv.cfg) and byte code are built, never inputs.
+            # A virtual environment (a folder holding pyvenv.cfg), byte code and a .git folder are built, never inputs.
             venvs = [path.parent for path in Path(scratch).rglob("pyvenv.cfg")]
             found = sorted(
                 path for path in Path(scratch).rglob("*")
-                if path.is_file() and "__pycache__" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
+                if path.is_file() and "__pycache__" not in path.parts and ".git" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
             )
             made.append(({path.relative_to(scratch).as_posix(): path.read_bytes() for path in found}, {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found}))
     if made[0] != made[1]:
