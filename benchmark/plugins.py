@@ -1258,6 +1258,14 @@ def task_code_hash(plugin: str) -> str:
     return code_hash(task_folder(plugin))
 
 
+def task_code_hashes() -> dict[str, str]:
+    """Every made task's task_code_hash, from one listing of tasks/ (the dashboard checks every run against them)."""
+    folders: dict[str, list[str]] = {}
+    for name in tracked(TASKS):
+        folders.setdefault(name.split("/")[1], []).append(name)
+    return {plugin: digest(paths, f"tasks/{plugin}/") for plugin, paths in folders.items() if (TASKS / plugin / "use-cases").is_dir()}
+
+
 def benchmark_version() -> str:
     """Which benchmark a run was made with: pyproject.toml's version, bumped when a change can alter a run's result."""
     return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -1267,15 +1275,24 @@ def code_hash(*places: Path) -> str:
     """The first 8 hex digits of a SHA-256 over the git-tracked files of ``places`` (folders or files, ``git
     ls-files``), each as its path (relative to the one folder hashed, or else to the repository root) and its
     working-tree bytes, in sorted order. Untracked files cannot change it."""
-    listed = subprocess.run(["git", "ls-files", "-z", "--", *(str(place.relative_to(ROOT)) for place in places)], cwd=ROOT, capture_output=True, check=True).stdout
-    paths = sorted(name.decode() for name in listed.split(b"\0") if name)
+    paths = tracked(*places)
     if not paths:
         raise ValueError(f"{', '.join(str(place.relative_to(ROOT)) for place in places)} has no git-tracked files to hash")
-    base = places[0].relative_to(ROOT).as_posix() + "/" if len(places) == 1 and places[0].is_dir() else ""
-    digest = hashlib.sha256()
+    return digest(paths, places[0].relative_to(ROOT).as_posix() + "/" if len(places) == 1 and places[0].is_dir() else "")
+
+
+def tracked(*places: Path) -> list[str]:
+    """The git-tracked files of ``places``, as paths relative to the repository root, sorted."""
+    listed = subprocess.run(["git", "ls-files", "-z", "--", *(str(place.relative_to(ROOT)) for place in places)], cwd=ROOT, capture_output=True, check=True).stdout
+    return sorted(name.decode() for name in listed.split(b"\0") if name)
+
+
+def digest(paths: list[str], base: str) -> str:
+    """code_hash's digest of ``paths``, each named without ``base``."""
+    hashed = hashlib.sha256()
     for name in paths:
-        digest.update(name.removeprefix(base).encode() + b"\0" + (ROOT / name).read_bytes() + b"\0")
-    return digest.hexdigest()[:8]
+        hashed.update(name.removeprefix(base).encode() + b"\0" + (ROOT / name).read_bytes() + b"\0")
+    return hashed.hexdigest()[:8]
 
 
 @dataclass(frozen=True)

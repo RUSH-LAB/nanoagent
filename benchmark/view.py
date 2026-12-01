@@ -84,6 +84,8 @@ def outcome(result: dict) -> str:
 
 
 def runs() -> dict:
+    """Every current run's line: its task's code hash and the benchmark version, worked out once for all runs."""
+    hashes, version = plugins.task_code_hashes(), plugins.benchmark_version()
     lines = []
     for path in sorted(OUTPUTS.glob("*/result.json")):
         mtime = path.stat().st_mtime
@@ -95,8 +97,9 @@ def runs() -> dict:
                 "outcome": outcome(result), "latency": result["efficiency"]["seconds"]["total"], "cost": result["efficiency"]["cost_usd"],
             }
             LINES[path] = (mtime, line)
-        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["task_code_hash"], LINES[path][1]["benchmark_version"]):
-            lines.append(LINES[path][1])
+        line = LINES[path][1]
+        if line is not None and hashes.get(line["task"]) == line["task_code_hash"] and line["benchmark_version"] == version:
+            lines.append(line)
     return {"runs": lines}
 
 
