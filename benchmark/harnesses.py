@@ -295,7 +295,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
 
 
 def npm_package_cache(root: Path, package: str) -> Path:
-    return root / ".npm-cache" / hashlib.sha256(package.encode()).hexdigest()
+    return root / "npm" / hashlib.sha256(package.encode()).hexdigest()
 
 
 def fetch_npm(package: str, cache: Path, egress: str) -> None:

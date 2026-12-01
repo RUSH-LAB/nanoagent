@@ -1,9 +1,9 @@
-"""Run every task × harness × model in sweep.yaml, each run its own `./run.sh run` process, then sum them up.
+"""Run every task × harness × model in sweep.yaml, each run its own `./run.sh run` process.
 
     ./run.sh sweep                                              # everything sweep.yaml names
     ./run.sh sweep 'tasks=[bill-split]' 'harnesses=[pi,claude]'
 
-Up to `max_parallel` runs go at once, each writing its output to outputs/logs/<task>/<model>/<harness>/run.log.
+Up to `max_parallel` runs go at once, each printing a line per case to this console; each case's record is its run folder.
 """
 
 import os
@@ -16,8 +16,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
-import summary
-from run import OUTPUTS, Harness, Model
+from run import Harness, Model
 
 HERE = Path(__file__).resolve().parent
 
@@ -53,16 +52,11 @@ def main(config: SweepConfig) -> int:
     for task, harness, model in combos:
         while len(running) >= config.max_parallel:
             reap()
-        log = OUTPUTS / "logs" / task / model.replace("/", "_") / harness / "run.log"
-        log.parent.mkdir(parents=True, exist_ok=True)
-        with open(log, "w", encoding="utf-8") as out:
-            process = subprocess.Popen([str(plugins.ROOT / "run.sh"), "run", f"task={task}", f"harness={harness}", f"model={model}", f"repeats={config.repeats}"], stdout=out, stderr=subprocess.STDOUT)
+        process = subprocess.Popen([str(plugins.ROOT / "run.sh"), "run", f"task={task}", f"harness={harness}", f"model={model}", f"repeats={config.repeats}"])
         running[process.pid] = (process, (task, harness, model))
-        print(f"{task} · {harness} · {model}: pid {process.pid}, logging to {log}", flush=True)
     while running:
         reap()
     print(f"\n{len(combos) - len(failed)} succeeded · {len(failed)} failed" + "".join(f"\n  failed: {' · '.join(combo)}" for combo in failed) + "\n")
-    summary.main()
     return 1 if failed else 0
 
 

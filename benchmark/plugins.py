@@ -451,7 +451,10 @@ CASE_ENV: contextvars.ContextVar[str | None] = contextvars.ContextVar("CASE_ENV"
 # The reference tool whose own written tree is the case's inputs (it makes its tree and never makes it over):
 # it runs in a fresh workspace, as when the tree was made.
 INPUTS_BY: contextvars.ContextVar[str | None] = contextvars.ContextVar("INPUTS_BY", default=None)
-ENV_CACHE = ROOT / "outputs" / "uv-env-cache"
+# What install.sh fetches and runs share, apart from outputs/ (which holds only run folders): the harnesses'
+# npm packages (.cache/npm), the cases' Python packages (.cache/uv-env) and the upload slots (.cache/upload-slots).
+CACHE = ROOT / ".cache"
+ENV_CACHE = CACHE / "uv-env"
 
 
 def env_sync(project: Path, offline: bool, timeout: float = 1800) -> None:
@@ -1257,7 +1260,7 @@ def task_code_hash(plugin: str) -> str:
 
 # What a run executes, and so what can change its result: its code (run.py and what it imports), its
 # config, the pi runner and the environment's pins (pyproject.toml and uv.lock, which pin hermes). The
-# dashboard, the sweep, the summary and the task generator are not among them: changing them changes no run.
+# dashboard, the sweep and the task generator are not among them: changing them changes no run.
 RUN_CODE = ("benchmark/run.py", "benchmark/harnesses.py", "benchmark/profiler.py", "benchmark/proxy.py", "benchmark/plugins.py", "benchmark/config.yaml", "benchmark/pi-runner", "pyproject.toml", "uv.lock")
 
 

@@ -13,7 +13,7 @@ use case's verifier file judges the workspace against its stored EXPECTED. A run
 and benchmark code (plugins.task_code_hash, plugins.benchmark_code_hash), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
 It reaches no other network but the hosts its use case lists, through plugins.egress.
-sweep.py runs many at once; summary.py sums them up.
+sweep.py runs many at once.
 
 `run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
 fails when they are missing.
@@ -289,7 +289,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
     with (
-        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, OUTPUTS / "upload-slots") as proxy,
+        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
         done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", pythons)
@@ -330,7 +330,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         timeline.append({"t": t, **event})
 
     try:
-        with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, npm_cache=npm_package_cache(OUTPUTS, package) if package else None, raw=raw) as (prefix, env):
+        with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, npm_cache=npm_package_cache(plugins.CACHE, package) if package else None, raw=raw) as (prefix, env):
             name, text, source = skill
             installed = Path(env["HOME"]) / given["skills"] / name
             installed.mkdir(parents=True)
@@ -545,6 +545,15 @@ def run_use_case(config: RunConfig, task_code_hash: str, benchmark_code_hash: st
     standalone verifier file judging the workspace against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, folder, started = fresh(case.plugin, task_code_hash, benchmark_code_hash, case.id, config.model.value, config.harness.value)
+    try:
+        return work_use_case(config, task_code_hash, benchmark_code_hash, case, verifier, home, folder, started)
+    except Exception:
+        # Setup that fails leaves the run no result: its error is kept in the run's folder.
+        (home / "setup_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        raise
+
+
+def work_use_case(config: RunConfig, task_code_hash: str, benchmark_code_hash: str, case: plugins.UseCase, verifier: Any, home: Path, folder: RunFolder, started: str) -> Result:
     workspace = folder.workspace.resolve()
     # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
     times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
@@ -578,7 +587,7 @@ def main(config: RunConfig) -> int:
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
     package = config.harness_options[config.harness].package
-    if package is not None and not npm_package_cache(OUTPUTS, package).is_dir():
+    if package is not None and not npm_package_cache(plugins.CACHE, package).is_dir():
         raise FileNotFoundError(f"{package} was not fetched: run install.sh")
     plugins.isolate()
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
@@ -595,7 +604,7 @@ def main(config: RunConfig) -> int:
         done = finished(config.task, task_code_hash, benchmark_code_hash, case_id, config.harness.value, config.model.value)
         todo += [case_id] * max(0, config.repeats - done)
         if done:
-            print(f"{config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark code {benchmark_code_hash}, {config.repeats} wanted")
+            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark code {benchmark_code_hash}, {config.repeats} wanted")
     if not todo:
         return 0
     errors = 0
@@ -604,7 +613,7 @@ def main(config: RunConfig) -> int:
         nonlocal errors
         errors += result.result["error"] is not None
         print(
-            f"{config.harness.value} · {config.model.value} · {result.run['case']}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
+            f"{config.task} · {config.harness.value} · {config.model.value} · {result.run['case']}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
             + ("" if outcome(result.result) == "right" else f" · {result.result['error'] if result.result['check'] is None else result.result['check']['reason']}"),
             flush=True,
         )
@@ -619,7 +628,7 @@ def prepare(config: RunConfig) -> int:
     into plugins.ENV_CACHE, from a copy of its project, so a run builds it offline."""
     with plugins.egress(NPM_HOSTS) as egress:
         for package in sorted({options.package for options in config.harness_options.values()} - {None}):
-            fetch_npm(package, npm_package_cache(OUTPUTS, package), f"http://127.0.0.1:{egress}")
+            fetch_npm(package, npm_package_cache(plugins.CACHE, package), f"http://127.0.0.1:{egress}")
     for task in sorted({path.parents[2].name for path in plugins.TASKS.glob("*/use-cases/files/*.env.json")}):
         for case in plugins.use_cases(task):
             if (project := case_env(case)) is None:

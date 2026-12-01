@@ -22,7 +22,7 @@ openrouter > run.OpenRouter:
   api_key_env: OPENROUTER_API_KEY
   provider: nebius
   # The most request bodies uploading to OpenRouter at once, across every run on this machine, however
-  # many a sweep runs in parallel (lock files in outputs/upload-slots/). Large uploads from here sometimes
+  # many a sweep runs in parallel (lock files in .cache/upload-slots/). Large uploads from here sometimes
   # arrive corrupted, more often the more go at once (proxy.py).
   max_uploads: 4
 
