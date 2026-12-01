@@ -160,11 +160,12 @@ class SubprocessRunner:
                     emit(_progress(event))
             status = await process.wait()
             stderr = await stderr_task
+            Path(self.options["raw"], "stderr" if self.name == "pi" else "runner.stderr").write_text(stderr, encoding="utf-8")
             if failure is not None:
                 raise failure
             if status != 0 or result is None:
                 if stderr:
-                    logging.warning("%s runner stderr: %s", self.name, stderr)
+                    logging.warning("%s runner stderr: %s", self.name, stderr[-STDERR_LIMIT:])
                 raise RunnerError(f"{self.name} runner exited with status {status}" + ("" if result else " and no done event"))
             return result
         finally:
@@ -178,7 +179,6 @@ async def _tail(stream: asyncio.StreamReader) -> str:
     tail = bytearray()
     while chunk := await stream.read(8192):
         tail.extend(chunk)
-        del tail[:-STDERR_LIMIT]
     return tail.decode(errors="replace").strip()
 
 
@@ -367,11 +367,11 @@ def keep(source: Path, raw: Path) -> None:
 
 def stream_child(argv: Sequence[str], *, cwd: Path, input_text: str, on_event: Callable[[dict[str, Any]], None], env: dict[str, str], tee: Path) -> tuple[int, str]:
     """Run a harness that prints one JSON event per line, passing each to ``on_event`` as it arrives and
-    keeping its stdout byte for byte in ``tee``; its exit status and the tail of its stderr. Whatever it
+    keeping its stdout byte for byte in ``tee`` and its stderr in ``stderr`` beside it; its exit status and the tail of its stderr. Whatever it
     leaves running in its group is killed."""
     child: subprocess.Popen[bytes] | None = None
     previous = signal.getsignal(signal.SIGTERM)
-    with tempfile.TemporaryFile("w+", encoding="utf-8") as stderr, tee.open("wb") as kept:
+    with (tee.parent / "stderr").open("w+", encoding="utf-8") as stderr, tee.open("wb") as kept:
         try:
             child = subprocess.Popen(list(argv), cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, env=os.environ | env, start_new_session=True)
 
@@ -556,7 +556,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
     emit({"type": "prompt", "text": prompt + "\n"})
     raw = Path(required(options, "raw"))
-    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env, tee=raw / "claude.stdout.jsonl")
+    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env, tee=raw / "stdout")
     result = relay.result
     if result is None:
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
@@ -759,7 +759,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
             started = datetime.now().timestamp()
             emit({"type": "prompt", "text": prompt})
             raw = Path(required(options, "raw"))
-            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home}, tee=raw / "codex.stdout.jsonl")
+            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home}, tee=raw / "stdout")
             if relay.thread is None:
                 raise RuntimeError(diagnostics or f"Codex exited with status {status} and started no thread")
             sessions = list(Path(home, "sessions").rglob(f"rollout-*{relay.thread}.jsonl"))
@@ -962,8 +962,9 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     request = f"Current user request:\n{prompt}"
     relay.emit({"type": "prompt", "text": request})
     try:
-        # Hermes prints as it works; the runner protocol owns stdout.
-        with open(os.devnull, "w", encoding="utf-8") as devnull, redirect_stdout(devnull), redirect_stderr(devnull):
+        # Hermes prints as it works; the runner protocol owns stdout, so its prints are kept in raw/.
+        raw = Path(required(options, "raw"))
+        with (raw / "stdout").open("w", encoding="utf-8") as out, (raw / "stderr").open("w", encoding="utf-8") as err, redirect_stdout(out), redirect_stderr(err):
             answer, result = oneshot._run_agent(request, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
     finally:
         run_agent.AIAgent = shipped
@@ -976,7 +977,6 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         relay.step(relay.profiler.close())
         relay.closed = True
     # Hermes's own records: the messages it returned, and its session store (state.db, its WAL with it).
-    raw = Path(required(options, "raw"))
     (raw / "hermes.messages.json").write_text(json.dumps(result["messages"], indent=2, default=str), encoding="utf-8")
     for store in (Path.home() / ".hermes").glob("state.db*"):
         keep(store, raw)
@@ -1170,7 +1170,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             command = ["npx", "-y", package, "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
             env = {"DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip()}
             raw = Path(required(options, "raw"))
-            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "dsh.stdout.jsonl")
+            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "stdout")
             if final is None:
                 raise RuntimeError(diagnostics or f"dsh exited with status {status} and no final event")
             # dsh's own records: its sessions, the run's among them.

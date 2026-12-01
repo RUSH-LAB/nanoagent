@@ -290,7 +290,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
     with (
-        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy,
+        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, OUTPUTS / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
         done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", pythons)
@@ -346,7 +346,8 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw), **given}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), **given}
+    (raw / harness).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")
     timeline: list[dict[str, Any]] = []

@@ -18,8 +18,8 @@ connection breaks before any byte of a response arrives was never answered, so i
 connection, up to :data:`RESENDS` times, each one logged (``resent``). A break after a response began
 is never re-sent.
 
-Every model request is logged to ``raw/requests.jsonl`` as sent (its body without the conversation, tools
-and instructions), with OpenRouter's status and generation id, and kept whole: ``raw/requests/NNN.request.json``,
+Every model request is logged to ``raw/model/calls.jsonl`` as sent (its body without the conversation, tools
+and instructions), with OpenRouter's status and generation id, and kept whole: ``raw/model/NNN.request.json``,
 the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
 the order the requests came. The first model request's system prompt and tools, as sent, are
 :attr:`Proxy.sent`, and the turns the harness put in its requests (:meth:`Proxy.injected`) are read from
@@ -186,9 +186,9 @@ class Proxy:
         parts = urlsplit(upstream)
         if parts.scheme != "https":
             raise ValueError(f"OpenRouter's base_url must be https: {upstream}")
-        self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "requests.jsonl"
-        self.bodies = raw / "requests"
-        self.bodies.mkdir()
+        self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "calls.jsonl"
+        self.bodies = raw
+        self.bodies.mkdir(parents=True)
         self.count = 0
         # The first model request's system prompt and tools, as sent (sent_prompt).
         self.sent: dict[str, Any] | None = None

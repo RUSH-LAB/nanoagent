@@ -49,11 +49,14 @@ result.json       the outcome, measures, and the system prompt as configured and
 transcript.json   the trace: one assistant message per model call, each tool's result, and the turns the
                   harness injected, its errors, retries and compactions
 workspace/        what the harness wrote, its working directory
-raw/              the ground truth, byte for byte:
-  requests.jsonl    each model request as sent (without the conversation, tools and instructions), its status
-  requests/         NNN.request.json, each request's whole body, and NNN.response, its response as it arrived
-  ...               the harness's own records: its stdout and its session files (claude's session JSONL,
-                    codex's rollout, hermes's messages and state.db, dsh's sessions, pi's session and events)
+raw/              the ground truth, byte for byte, in exactly two folders:
+  model/            what the proxy saw, the same for every harness:
+    calls.jsonl       each model request as sent (without the conversation, tools and instructions), its status
+    NNN.request.json  each request's whole body, and NNN.response, its response as it arrived
+  <harness>/        what the harness itself produced, untouched and under its own names: its stdout and
+                    stderr, and its session files (claude's projects/, codex's rollout, hermes's messages and
+                    state.db, dsh's sessions/, pi's pi-session/ and pi.events.jsonl); runner.stderr is the
+                    Python runner's own stderr for the harnesses it drives
 ```
 
 `transcript.json` is built from `raw/`.
