@@ -1839,6 +1839,8 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
         entry = next((option for option in entry.get("anyOf", []) if option.get("type") != "null"), entry)
         if isinstance(value, dict):
             properties = entry.get("properties", {})
+            if not properties and isinstance(entry.get("additionalProperties"), dict):
+                return {key: render(item, entry["additionalProperties"]) for key, item in value.items()}  # a map: each value by its schema
             return {key: render(item, properties.get(key, {})) if key in properties else item for key, item in value.items()}
         if isinstance(value, list):
             return [render(item, entry.get("items", {})) for item in value]
