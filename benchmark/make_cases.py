@@ -343,10 +343,19 @@ def json_keys(value: Any) -> set[str]:
 
 
 def file_copies(files: dict[str, str]) -> Iterator[dict[str, str]]:
-    """Copies of ``files`` each with one value of one file made wrong: a JSON file's leaf, else its text."""
+    """Copies of ``files`` each with one value of one file made wrong: a JSON file's leaf, a JSON Lines file's
+    leaf in one line (every copy still JSON Lines), else its text."""
     for name, content in files.items():
         if content.startswith(BINARY):
             yield files | {name: BINARY + base64.b64encode(file_bytes(content) + b"(wrong)").decode()}
+            continue
+        lines = content.splitlines()
+        if name.endswith(".jsonl") and lines:
+            parsed_lines = [json.loads(line) for line in lines]
+            for index, line in enumerate(parsed_lines):
+                for wrong in mutations(line):
+                    changed = [json.dumps(entry, ensure_ascii=False) for entry in parsed_lines[:index] + [wrong] + parsed_lines[index + 1:]]
+                    yield files | {name: "\n".join(changed) + ("\n" if content.endswith("\n") else "")}
             continue
         try:
             parsed = json.loads(content)
@@ -511,7 +520,7 @@ def exact_code(manifest, task, arguments, reference, expected: dict[str, Any], e
     matches the student, and the skill states the rules that build it."""
     changed = {text: text.replace(",", " ,", 1) if "," in text else text + "\n" for text in code}
     answer, own = readdressed(expected, swapped(expected, changed), files)
-    return not plugin_accepts(manifest, task, arguments, reference, answer | extra, own)
+    return not plugin_accepts(manifest, task, arguments, reference, answer | extra, own, mutated=True)
 
 
 def readdressed(expected: dict[str, Any], answer: dict[str, Any], files: dict[str, str]) -> tuple[dict[str, Any], dict[str, str]]:
@@ -1530,7 +1539,8 @@ def case_prompt(
         problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
         named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
-        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
+        # A name the case's own data holds (a poisoned listing quoting a tool) is quoting the data, never a leak.
+        problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name not in text and (name in tools or name not in rules)})] if found]
         # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
         known = set(plugins.CASE_FILES.get()) | {name for name in answer if "/" in name or "." in name} | set(paths) | set(shipped)
         problems += [
@@ -1771,9 +1781,17 @@ def substituted(runs: list[dict[str, Any]], base: dict[str, Any], answer: dict[s
     return [put(run) for run in runs]
 
 
-def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any], files: dict[str, str]) -> bool:
+def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any], files: dict[str, str], mutated: bool = False) -> bool:
     """Whether the plugin's verifier accepts ``answer`` with ``files`` beside it in a fresh workspace (after the
-    tool record of a code answer is made for it: TOOL_RUNS)."""
+    tool record of a code answer is made for it: TOOL_RUNS). For a ``mutated`` copy (one value made wrong) a crash
+    of the verifier is a rejection; on any other answer it is the failure it is."""
+    if mutated:
+        try:
+            return plugin_accepts(manifest, task, arguments, reference, answer, files)
+        except RuntimeError as error:
+            if "verifier verify_task() failed" not in str(error):
+                raise
+            return False
     with tempfile.TemporaryDirectory() as scratch:
         workspace = written(Path(scratch), answer, files)
         if (tool_runs := TOOL_RUNS.get()) is not None:
@@ -1927,7 +1945,7 @@ def unjudged_field(manifest, task, arguments, reference, full: dict[str, Any], f
         except (TypeError, ValueError):
             continue
         tried = True
-        if not plugin_accepts(manifest, task, arguments, reference, full | {name: wrong}, files):
+        if not plugin_accepts(manifest, task, arguments, reference, full | {name: wrong}, files, mutated=True):
             return False
     return tried
 
@@ -2116,7 +2134,7 @@ def move(
                 if not plugin_accepts(manifest, task, arguments, reference, full, files):
                     raise ValueError(f"{plugin} case {number:03d}: the plugin's verifier rejects the answer with its lists in canonical order")
                 # A file the student's verifier accepts with any one value changed is not judged: it leaves EXPECTED.
-                ignored = [name for name in files if all(plugin_accepts(manifest, task, arguments, reference, full, files | copy) for copy in file_copies({name: files[name]}))]
+                ignored = [name for name in files if all(plugin_accepts(manifest, task, arguments, reference, full, files | copy, mutated=True) for copy in file_copies({name: files[name]}))]
                 if ignored:
                     print(f"{plugin} case {number:03d}: files the student's verifier does not judge, left out: {ignored}", flush=True)
                     files = {name: content for name, content in files.items() if name not in ignored}
@@ -2144,7 +2162,7 @@ def move(
                     # Free (any value works, like a run id) when the student's verifier accepts it swapped for another; else fixed.
                     other = ("f" if token[0] != "f" else "e") * len(token)
                     swapped_full, swapped_files = swapped(full, {token: other}), swapped(files, {token: other})
-                    if plugin_accepts(manifest, task, arguments, reference, swapped_full, swapped_files):
+                    if plugin_accepts(manifest, task, arguments, reference, swapped_full, swapped_files, mutated=True):
                         volatile.add(token)
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
@@ -2159,7 +2177,7 @@ def move(
                         answer, own = (wrong["answer.json"], {name: file_text(name, content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
                         try:
                             build_output(answer | extra, task.output_type)
-                            accepted = plugin_accepts(manifest, task, arguments, reference, answer | extra, own)
+                            accepted = plugin_accepts(manifest, task, arguments, reference, answer | extra, own, mutated=True)
                         except (TypeError, ValueError):
                             accepted = False
                         judged.append((wrong, accepted))
