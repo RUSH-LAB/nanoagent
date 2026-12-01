@@ -1802,6 +1802,7 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
     other file's "in the current directory" made "in your working directory (the folder you were started in)";
     the answer.json clause is left to benchmark/answer_location.py."""
     # The answer.json clause is benchmark/answer_location.py's (plugins.ANSWER_LOCATION); any other file's location is said plainly.
+    text = text.replace("Write `answer.json` in your working directory (the folder you were started in)", plugins.ANSWER_LOCATION)  # an interim wording
     text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
     text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
     match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
