@@ -14,11 +14,14 @@ and standard profile (``metrics``, a profiler.RunProfile), or one ``error`` even
   * ``note``: what the harness did besides (``kind``, one of :data:`NOTES`): a turn it ``injected``
     (``source``: user, system or developer), a model or API ``error``, a request it tried again
     (``retry``), a ``compaction`` of its context;
-  * ``step``: a step's profile.
+  * ``step``: a step's profile;
+  * ``subagent_start``: a subagent starts, with its own ``id``, the ``tool_call_id`` of the call that
+    started it and the ``task`` it was given;
+  * ``subagent_end``: a subagent finishes, with its ``id`` and its final result (``output``).
 
-Any of them may carry ``parent``, the id of the tool call whose subagent it belongs to, and ``at``, when it
-happened (seconds since the epoch), when the runner reports it after the fact from the harness's own
-record. A runner keeps the harness's own records in the run's ``raw`` folder (option ``raw``), byte for
+Any of them may carry ``parent``, the id of the subagent it belongs to (a ``subagent_start``'s, the
+subagent that started it), and ``at``, when it happened (seconds since the epoch), when the runner
+reports it after the fact from the harness's own record. A runner keeps the harness's own records in the run's ``raw`` folder (option ``raw``), byte for
 byte: its stdout, and its session files.
 
 Every runner reaches its model through OpenRouter: Claude Code through its Anthropic-compatible API,
@@ -108,6 +111,8 @@ def _progress(event: dict[str, Any]) -> dict[str, Any]:
         "tool_start": {"id": str, "name": str},
         "note": {"kind": str, "text": str},
         "step": {"step": int, "usage": dict},
+        "subagent_start": {"id": str, "tool_call_id": str, "task": str},
+        "subagent_end": {"id": str, "output": str},
     }.get(kind)
     if required is None or any(not isinstance(event.get(key), type_) for key, type_ in required.items()):
         raise RunnerError(f"runner emitted an invalid {kind!r} event")
@@ -430,10 +435,11 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 #
 # Its events are relayed as they arrive and profiled. A model call starts when Claude Code has what it
 # needs to make it (the run starting, or the last result of the tools it asked for), is recorded once
-# its stream starts, and ends at its first tool call or its message_stop, whichever comes first. Work a
-# subagent does belongs to the tool that started it, and its events are relayed nested under that call.
-# The run's tokens are every model's in Claude Code's own account (modelUsage), which also holds the
-# calls it makes outside the stream. The turns it injects (system reminders, a skill's SKILL.md after
+# its stream starts, and ends at its first tool call or its message_stop, whichever comes first. A
+# subagent's start and end (task_started and task_notification, with its own id) are relayed as they
+# arrive; its steps, which the stream leaves out, afterwards from its own session record
+# (claude_subagent). The run's tokens are every model's in Claude Code's own account (modelUsage),
+# which also holds the calls it makes outside the stream. The turns it injects (system reminders, a skill's SKILL.md after
 # the Skill tool's result) are in no event it prints: run.py reads them from its requests as sent.
 
 
@@ -447,8 +453,11 @@ class ClaudeRelay:
         self.result: dict[str, Any] | None = None
         self.version: str | None = None
         self.raw_usage: dict[str, Any] = {}
-        # Each subagent's current message id, by the id of the call that started it.
-        self.subagent_calls: dict[str, str] = {}
+        # Each subagent's id, by the id of the call that started it.
+        self.subagents: dict[str, str] = {}
+        # When each subagent that finished did, by its id.
+        self.finished: dict[str, float] = {}
+        self.session: str | None = None
 
     def start_call(self, at: float | None = None) -> None:
         emit_step(self.profiler.model_start(at))
@@ -459,15 +468,24 @@ class ClaudeRelay:
         if kind == "result":
             self.result = event
             return
-        nested = {} if event.get("parent_tool_use_id") is None else {"parent": event["parent_tool_use_id"]}
+        nested = {} if event.get("parent_tool_use_id") is None else {"parent": self.subagents[event["parent_tool_use_id"]]}
         if kind == "system" and subtype == "compact_boundary":
             emit({"type": "note", "kind": "compaction", "text": json.dumps(event.get("compact_metadata")), **nested})
         elif kind == "system" and subtype == "api_retry":
             emit({"type": "note", "kind": "retry", "text": json.dumps({k: v for k, v in event.items() if k not in {"type", "subtype", "session_id", "uuid"}}), **nested})
+        elif kind == "system" and subtype == "task_started" and event["task_type"] == "local_agent":
+            if event["tool_use_id"] not in self.calls:
+                raise RuntimeError(f"Claude Code started subagent {event['task_id']} from call {event['tool_use_id']}, not one of the main agent's")
+            self.subagents[event["tool_use_id"]] = event["task_id"]
+            emit({"type": "subagent_start", "id": event["task_id"], "tool_call_id": event["tool_use_id"], "task": event["prompt"], "at": time.time()})
+        elif kind == "system" and subtype == "task_notification" and event["tool_use_id"] in self.subagents:
+            self.finished[event["task_id"]] = time.time()
         elif nested:
-            self.subagent(nested["parent"], event)
+            # A subagent's own messages, which its session record holds whole (claude_subagent).
+            pass
         elif kind == "system" and subtype == "init":
             self.version = event.get("claude_code_version")
+            self.session = event["session_id"]
             self.start_call()
         elif kind == "stream_event":
             self.stream(event["event"])
@@ -511,35 +529,60 @@ class ClaudeRelay:
             self.profiler.model_end()
             self.calling = False
 
-    def tool_result(self, block: dict[str, Any], parent: str | None = None) -> None:
+    def tool_result(self, block: dict[str, Any]) -> None:
         call = self.calls[block["tool_use_id"]]
         failed = bool(block.get("is_error"))
-        content = block.get("content")
-        # Its text parts as they are, any other part (an image) as its JSON.
-        output = content if isinstance(content, str) else "".join(part["text"] if part.get("type") == "text" else json.dumps(part) for part in content or [])
-        emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["input"], "output": output, "is_error": failed, **({} if parent is None else {"parent": parent})})
-        if parent is None:
-            self.profiler.tool_end(call["id"], is_error=failed)
-            if not self.profiler.tools_running:
-                self.asked = time.perf_counter()
+        emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["input"], "output": _claude_output(block.get("content")), "is_error": failed})
+        self.profiler.tool_end(call["id"], is_error=failed)
+        if not self.profiler.tools_running:
+            self.asked = time.perf_counter()
 
-    def subagent(self, parent: str, event: dict[str, Any]) -> None:
-        """A subagent's events, nested under the call that started it (its work is that tool's time). Its
-        messages come whole, a block per event: a new message id is its next model call."""
-        if event["type"] == "assistant":
-            message = event["message"]
-            if self.subagent_calls.get(parent) != message["id"]:
-                self.subagent_calls[parent] = message["id"]
-                emit({"type": "call", "parent": parent})
+
+def _claude_output(content: str | list[dict[str, Any]] | None) -> str:
+    """A tool result's content: its text parts as they are, any other part (an image) as its JSON."""
+    return content if isinstance(content, str) else "".join(part["text"] if part.get("type") == "text" else json.dumps(part) for part in content or [])
+
+
+def claude_subagent(record: Path, subagent: str, started_by: str, finished: float | None) -> None:
+    """Relay a subagent's steps from its own session record (subagents/agent-<id>.jsonl), each at its
+    record's time, then its end, when it finished (``finished``), with its final message. Its messages
+    come whole, a block per record: a new message id is its next model call. A forked subagent's record
+    starts with the context it was forked with (after a fork-context-ref): copies of the parent's
+    records up to the result of the call that started it (``started_by``), which holds its task."""
+    calls: dict[str, dict[str, Any]] = {}
+    message_id, final, copied = None, "", False
+    for line in record.read_text(encoding="utf-8").splitlines():
+        entry = json.loads(line)
+        if entry["type"] == "fork-context-ref":
+            copied = True
+        if copied:
+            content = entry["message"]["content"] if entry["type"] == "user" else None
+            copied = not (isinstance(content, list) and any(block.get("type") == "tool_result" and block["tool_use_id"] == started_by for block in content))
+            continue
+        if entry["type"] not in {"assistant", "user"}:
+            continue
+        at = datetime.fromisoformat(entry["timestamp"].replace("Z", "+00:00")).timestamp()
+        message = entry["message"]
+        if entry["type"] == "assistant":
+            if message["id"] != message_id:
+                message_id, final = message["id"], ""
+                emit({"type": "call", "parent": subagent, "at": at})
             for block in message["content"]:
                 if block["type"] in {"thinking", "text"}:
-                    emit({"type": "delta", "kind": "reasoning" if block["type"] == "thinking" else "content", "text": block[block["type"]], "parent": parent})
+                    emit({"type": "delta", "kind": "reasoning" if block["type"] == "thinking" else "content", "text": block[block["type"]], "parent": subagent, "at": at})
+                    final += block["text"] if block["type"] == "text" else ""
                 elif block["type"] == "tool_use":
-                    self.calls[block["id"]] = block
-        elif event["type"] == "user" and isinstance(content := event["message"]["content"], list):
-            for block in content:
+                    calls[block["id"]] = block
+                    emit({"type": "tool_start", "id": block["id"], "name": block["name"], "parent": subagent, "at": at})
+        elif isinstance(message["content"], list):
+            for block in message["content"]:
                 if block.get("type") == "tool_result":
-                    self.tool_result(block, parent)
+                    call = calls[block["tool_use_id"]]
+                    emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["input"], "output": _claude_output(block.get("content")), "is_error": bool(block.get("is_error")), "parent": subagent, "at": at})
+    if copied:
+        raise RuntimeError(f"Claude Code's record of subagent {subagent} holds only the context it was forked with")
+    if finished is not None:
+        emit({"type": "subagent_end", "id": subagent, "output": final, "at": finished})
 
 
 def _claude_usage(models: dict[str, Any]) -> dict[str, int]:
@@ -579,8 +622,14 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     result = relay.result
     if result is None:
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
-    # Claude Code's own session record: ~/.claude/projects/<cwd>/<session>.jsonl, with its subagents'.
+    # Claude Code's own session record: ~/.claude/projects/<cwd>/<session>.jsonl, with its subagents'
+    # (<session>/subagents/agent-<id>.jsonl).
     keep(Path.home() / ".claude" / "projects", raw)
+    for call, subagent in relay.subagents.items():
+        records = list((raw / "projects").glob(f"*/{relay.session}/subagents/agent-{subagent}.jsonl"))
+        if len(records) != 1:
+            raise HarnessFailure(f"Claude Code recorded {len(records)} session records for subagent {subagent}", relay.version)
+        claude_subagent(records[0], subagent, call, relay.finished.get(subagent))
     if not relay.version:
         raise RuntimeError("Claude Code's init event reports no claude_code_version")
     if relay.version != package_version(package):
@@ -684,9 +733,11 @@ def _codex_arguments(payload: dict[str, Any]) -> Any:
     return payload["input"] if payload["type"] == "custom_tool_call" else payload["action"]
 
 
-def codex_session(session: Path, started: float, total: dict[str, int] | None, failed_at: float | None) -> tuple[RunProfile, dict[str, Any]]:
-    """The run's profile from Codex's session record, and what Codex reported of itself; its trace is
-    relayed, each event at its record's time.
+def codex_session(session: Path, started: float, total: dict[str, int] | None, failed_at: float | None, subagent: str | None = None) -> tuple[RunProfile, dict[str, Any], list[tuple[str, str, str]]]:
+    """The run's profile from Codex's session record, what Codex reported of itself, and the subagents it
+    spawned (each its id, its thread's; the id of the spawn_agent call; its task); its trace is relayed, each
+    event at its record's time, as ``subagent``'s when the record is that subagent's thread's, and then
+    that subagent's end, at its last finished turn, with that turn's last message.
 
     Codex records a call's usage (token_count) after the outputs of the tools it asked for, so the next
     call is opened only when its response appears, from when it was asked for: the turn's start, the
@@ -696,35 +747,52 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
     profiler = StreamProfiler(clock=lambda: now)
     calling, asked, reported = False, started, {}
     calls: dict[str, dict[str, Any]] = {}
+    spawned: list[tuple[str, str, str]] = []
+    finished: tuple[float, str] | None = None
+    thread, copied = None, False
+    nested = {} if subagent is None else {"parent": subagent}
+
+    def relay(event: dict[str, Any]) -> None:
+        emit(event | nested)
+
     for line in session.read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
         payload = record.get("payload") or {}
         kind = payload.get("type") if record["type"] in {"event_msg", "response_item"} else record["type"]
+        # A forked subagent's record holds the history it was forked with, another thread's (from that
+        # thread's session_meta), until the thread's own settings start its own records.
+        if kind == "session_meta":
+            thread = thread or payload["id"]
+            copied = payload["id"] != thread
+            continue
+        if copied:
+            copied = not (kind == "thread_settings_applied" and payload["thread_id"] == thread)
+            continue
         now = datetime.fromisoformat(record["timestamp"].replace("Z", "+00:00")).timestamp()
         responding = kind in TOOL_CALLS or kind == "reasoning" or (kind == "message" and payload.get("role") == "assistant")
         if (responding or kind == "token_usage_record") and not calling and not profiler.tools_running:
             now, at = asked, now
             profiler.model_start()
             now, calling = at, True
-            emit({"type": "call", "at": now})
+            relay({"type": "call", "at": now})
         if kind == "task_started":
             asked = now
         elif kind == "reasoning":
             # Its raw text when the provider sent it, else its summary.
             text = "".join(part["text"] for part in payload.get("content") or payload["summary"])
-            emit({"type": "delta", "kind": "reasoning", "text": text, "at": now})
+            relay({"type": "delta", "kind": "reasoning", "text": text, "at": now})
         elif kind == "message" and payload.get("role") == "assistant":
-            emit({"type": "delta", "kind": "content", "text": "".join(part["text"] for part in payload["content"]), "at": now})
+            relay({"type": "delta", "kind": "content", "text": "".join(part["text"] for part in payload["content"]), "at": now})
         elif kind == "compacted":
             # Its fields but the history it replaced the context with (the requests after it carry that).
             facts = {name: value for name, value in payload.items() if not name.startswith("replacement_history")}
-            emit({"type": "note", "kind": "compaction", "text": json.dumps(facts), "at": now})
+            relay({"type": "note", "kind": "compaction", "text": json.dumps(facts), "at": now})
         elif kind in TOOL_CALLS:
             if calling:
                 profiler.model_end()
             calls[payload["call_id"]] = payload
             profiler.tool_start(payload["call_id"], payload.get("name") or kind)
-            emit({"type": "tool_start", "id": payload["call_id"], "name": payload.get("name") or kind, "at": now})
+            relay({"type": "tool_start", "id": payload["call_id"], "name": payload.get("name") or kind, "at": now})
         elif kind == "token_usage_record" and calling:
             profiler.model_end()
             calling, asked = False, now
@@ -737,20 +805,35 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
             output = output if isinstance(output, str) else json.dumps(output)
             exit_code = {"exit_code": int(found.group(1))} if (found := EXIT.search(output)) else {}
             name = call.get("name") or call["type"]
-            emit({"type": "tool", "id": payload["call_id"], "name": name, "arguments": _codex_arguments(call), "output": output, "is_error": failed, **exit_code, "at": now})
+            relay({"type": "tool", "id": payload["call_id"], "name": name, "arguments": _codex_arguments(call), "output": output, "is_error": failed, **exit_code, "at": now})
             if not profiler.tools_running:
                 asked = now
         elif kind == "task_complete":
             ttft = payload.get("time_to_first_token_ms")
             reported = {"duration_s": payload["duration_ms"] / 1000, "ttft_s": None if ttft is None else ttft / 1000}
+            finished = now, payload["last_agent_message"] or ""
+        elif kind == "item_completed" and payload["item"]["type"] == "CollabAgentToolCall" and payload["item"]["tool"] == "spawn_agent":
+            spawned += [(child, payload["item"]["id"], payload["item"]["prompt"]) for child in payload["item"]["receiver_thread_ids"]]
     if failed_at is not None and not profiler.tools_running:
         if not calling:
             now = asked
             profiler.model_start()
         now = max(failed_at, now)
         profiler.model_end(error="the request failed")
+    if copied:
+        raise RuntimeError(f"Codex's record of thread {thread} holds only the history it was forked with")
+    if subagent is not None and finished is not None:
+        emit({"type": "subagent_end", "id": subagent, "output": finished[1], "at": finished[0]})
     # The rollout holds no streamed tokens, so the profile has no first token of its own.
-    return profiler.finish(None if total is None else _codex_usage(total)), reported
+    return profiler.finish(None if total is None else _codex_usage(total)), reported, spawned
+
+
+def codex_rollout(raw: Path, thread: str) -> Path:
+    """The rollout of Codex's thread ``thread``, kept in ``raw``."""
+    rollouts = list(raw.glob(f"rollout-*{thread}.jsonl"))
+    if len(rollouts) != 1:
+        raise RuntimeError(f"Codex recorded {len(rollouts)} sessions for thread {thread}")
+    return rollouts[0]
 
 
 def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
@@ -783,11 +866,17 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home}, tee=raw / "stdout")
             if relay.thread is None:
                 raise RuntimeError(diagnostics or f"Codex exited with status {status} and started no thread")
-            sessions = list(Path(home, "sessions").rglob(f"rollout-*{relay.thread}.jsonl"))
-            if len(sessions) != 1:
-                raise RuntimeError(f"Codex recorded {len(sessions)} sessions for thread {relay.thread}")
-            keep(sessions[0], raw)
-            profile, reported = codex_session(sessions[0], started, relay.usage, relay.failed_at)
+            # Codex's session records: the run's thread's rollout, and each subagent's thread's.
+            for rollout in Path(home, "sessions").rglob("rollout-*.jsonl"):
+                keep(rollout, raw)
+            profile, reported, spawned = codex_session(codex_rollout(raw, relay.thread), started, relay.usage, relay.failed_at)
+            # Each subagent, started when its thread's record begins; the agent that spawned it, None for the run's.
+            subagents = [(*item, None) for item in spawned]
+            for subagent, call, task, parent in subagents:
+                rollout = codex_rollout(raw, subagent)
+                begun = datetime.fromisoformat(json.loads(rollout.open(encoding="utf-8").readline())["timestamp"].replace("Z", "+00:00")).timestamp()
+                emit({"type": "subagent_start", "id": subagent, "tool_call_id": call, "task": task, "at": begun, **({} if parent is None else {"parent": parent})})
+                subagents += [(*item, subagent) for item in codex_session(rollout, begun, None, None, subagent)[2]]
     except RuntimeError as error:
         raise HarnessFailure(str(error), version) from error
     failed = status != 0 or relay.failure is not None or relay.usage is None
@@ -799,7 +888,9 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
 #
 # Every request to the model is timed around Hermes's own request methods, with the usage Hermes
 # reads from its response, and every tool through Hermes's tool callbacks, failed when Hermes itself
-# would call it failed. The run's tokens are Hermes's own account of them.
+# would call it failed. The run's tokens are Hermes's own account of them. A subagent (delegate_task's
+# child agent, run in this process) is relayed as its own, from its run's start to its final response,
+# its requests and tools through the same methods and callbacks, and is not profiled.
 
 
 class HermesRelay:
@@ -816,6 +907,10 @@ class HermesRelay:
         self.agent: Any = None
         self.summaries: set[str] = set()  # the context summaries requests have carried
         self.failed: str | None = None  # the last request's failure, when the next one retries it
+        # The tool call each thread runs: a subagent is made inside its delegate_task call, which Hermes
+        # never runs in parallel, so on the thread its tool_start callback was called on.
+        self.running = threading.local()
+        self.subagent_depth: dict[str, int] = {}  # each subagent's requests in flight
         # Once Hermes has answered, the run is over, as `hermes -z` ends there: nothing after is relayed.
         self.closed = False
 
@@ -828,7 +923,7 @@ class HermesRelay:
         if step is not None:
             self.emit({"type": "step", "step": step.step, "cost": 0.0, "usage": step.usage, "metrics": step.to_dict()})
 
-    def compacted(self, messages: list[dict[str, Any]]) -> None:
+    def compacted(self, messages: list[dict[str, Any]], nested: dict[str, str]) -> None:
         """A compaction, when the request carries a context summary no request carried before."""
         from agent.context_compressor import ContextCompressor
 
@@ -836,15 +931,17 @@ class HermesRelay:
             content = message.get("content")
             if ContextCompressor._is_context_summary_content(content) and json.dumps(content) not in self.summaries:
                 self.summaries.add(json.dumps(content))
-                self.emit({"type": "note", "kind": "compaction", "text": "Hermes compacted its context into a summary, the injected turn below"})
+                self.emit({"type": "note", "kind": "compaction", "text": "Hermes compacted its context into a summary, the injected turn below", **nested})
 
-    def request(self, call: Any, api_kwargs: dict[str, Any], *, on_first_delta: Any = None) -> Any:
+    def request(self, agent: Any, call: Any, api_kwargs: dict[str, Any], *, on_first_delta: Any = None) -> Any:
+        if (subagent := getattr(agent, "_subagent_id", None)) is not None:
+            return self.subagent_request(subagent, call, api_kwargs, on_first_delta)
         with self.lock:
             closed = self.closed
             if not closed:
                 self.depth += 1
             if self.depth == 1 and not closed:
-                self.compacted(api_kwargs["messages"])
+                self.compacted(api_kwargs["messages"], {})
                 if self.failed is not None:
                     self.emit({"type": "note", "kind": "retry", "text": f"the request is sent again after: {self.failed}"})
                     self.failed = None
@@ -875,16 +972,37 @@ class HermesRelay:
             if self.depth == 0 and not self.closed:
                 self.profiler.model_end(usage=self.response_usage(response))
                 self.emit({"type": "call"})
-                self.reply(response)
+                self.reply(response, {})
         return response
 
-    def reply(self, response: Any) -> None:
+    def subagent_request(self, subagent: str, call: Any, api_kwargs: dict[str, Any], on_first_delta: Any) -> Any:
+        nested = {"parent": subagent}
+        with self.lock:
+            depth = self.subagent_depth[subagent] = self.subagent_depth.get(subagent, 0) + 1
+            if depth == 1:
+                self.compacted(api_kwargs["messages"], nested)
+        try:
+            response = call(on_first_delta)
+        except BaseException as error:
+            with self.lock:
+                self.subagent_depth[subagent] -= 1
+                if depth == 1:
+                    self.emit({"type": "note", "kind": "error", "text": str(error) or type(error).__name__, **nested})
+            raise
+        with self.lock:
+            self.subagent_depth[subagent] -= 1
+            if depth == 1:
+                self.emit({"type": "call", **nested})
+                self.reply(response, nested)
+        return response
+
+    def reply(self, response: Any, nested: dict[str, str]) -> None:
         """The response's reasoning and text, which Hermes streams to no one here, as whole deltas."""
         message = response.choices[0].message
         reasoning = getattr(message, "reasoning_content", None) or getattr(message, "reasoning", None)
         for kind, text in (("reasoning", reasoning), ("content", message.content)):
             if text:
-                self.emit({"type": "delta", "kind": kind, "text": text})
+                self.emit({"type": "delta", "kind": kind, "text": text, **nested})
 
     def response_usage(self, response: Any) -> dict[str, int] | None:
         from agent.usage_pricing import normalize_usage
@@ -895,23 +1013,39 @@ class HermesRelay:
         usage = normalize_usage(raw, provider=self.agent.provider, api_mode=self.agent.api_mode)
         return messages_usage(usage.input_tokens, usage.output_tokens, usage.cache_read_tokens, usage.cache_write_tokens, usage.reasoning_tokens)
 
-    def tool_start(self, call_id: str, name: str, arguments: Any) -> None:
+    def tool_start(self, agent: Any, call_id: str, name: str, arguments: Any) -> None:
+        self.running.call = call_id
+        subagent = getattr(agent, "_subagent_id", None)
         with self.lock:
             if self.closed:
                 return
-            self.profiler.tool_start(call_id, name)
-            self.emit({"type": "tool_start", "id": call_id, "name": name})
+            if subagent is None:
+                self.profiler.tool_start(call_id, name)
+            self.emit({"type": "tool_start", "id": call_id, "name": name, **({} if subagent is None else {"parent": subagent})})
 
-    def tool_complete(self, call_id: str, name: str, arguments: Any, result: Any) -> None:
+    def tool_complete(self, agent: Any, call_id: str, name: str, arguments: Any, result: Any) -> None:
         from agent.display import _detect_tool_failure
 
         failed, _ = _detect_tool_failure(name, result if isinstance(result, str) else None)
+        subagent = getattr(agent, "_subagent_id", None)
         with self.lock:
             if self.closed:
                 return
-            self.profiler.tool_end(call_id, is_error=failed)
+            if subagent is None:
+                self.profiler.tool_end(call_id, is_error=failed)
             output = result if isinstance(result, str) else json.dumps(result, default=str)
-            self.emit({"type": "tool", "id": call_id, "name": name, "arguments": arguments, "output": output, "is_error": failed})
+            self.emit({"type": "tool", "id": call_id, "name": name, "arguments": arguments, "output": output, "is_error": failed, **({} if subagent is None else {"parent": subagent})})
+
+    def subagent(self, agent: Any, user_message: Any, run: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+        """A subagent's run: its start, linked to the delegate_task call it was made in, with its task, then
+        its end with its final response."""
+        subagent, parent = agent._subagent_id, agent._parent_subagent_id
+        with self.lock:
+            self.emit({"type": "subagent_start", "id": subagent, "tool_call_id": agent.started_by, "task": user_message, **({} if parent is None else {"parent": parent})})
+        result = run()
+        with self.lock:
+            self.emit({"type": "subagent_end", "id": subagent, "output": result.get("final_response") or ""})
+        return result
 
 
 def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
@@ -931,16 +1065,25 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     class ProfiledAgent(run_agent.AIAgent):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, **kwargs)
-            relay.agent = self
-            self.tool_start_callback = relay.tool_start
-            self.tool_complete_callback = relay.tool_complete
+            # The run's agent is the first one made; a subagent is made inside a delegate_task call.
+            if relay.agent is None:
+                relay.agent = self
+            self.started_by = getattr(relay.running, "call", None)
+            self.tool_start_callback = lambda *call: relay.tool_start(self, *call)
+            self.tool_complete_callback = lambda *call: relay.tool_complete(self, *call)
+
+        def run_conversation(self, user_message: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
+            run = super().run_conversation
+            if getattr(self, "_subagent_id", None) is None:
+                return run(user_message, *args, **kwargs)
+            return relay.subagent(self, user_message, lambda: run(user_message, *args, **kwargs))
 
         def _interruptible_api_call(self, api_kwargs: dict) -> Any:
-            return relay.request(lambda _first: super(ProfiledAgent, self)._interruptible_api_call(api_kwargs), api_kwargs)
+            return relay.request(self, lambda _first: super(ProfiledAgent, self)._interruptible_api_call(api_kwargs), api_kwargs)
 
         def _interruptible_streaming_api_call(self, api_kwargs: dict, *, on_first_delta: Any = None) -> Any:
             call = super()._interruptible_streaming_api_call
-            return relay.request(lambda first: call(api_kwargs, on_first_delta=first), api_kwargs, on_first_delta=on_first_delta)
+            return relay.request(self, lambda first: call(api_kwargs, on_first_delta=first), api_kwargs, on_first_delta=on_first_delta)
 
     # Hermes works in the workspace: its shell and file tools start from TERMINAL_CWD. As `hermes -z`
     # sets itself up: no one approves anything, and nothing runs in the background.
@@ -1018,9 +1161,10 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 # Its events are profiled as they arrive. Its session-titling side call is off, so the steps' tokens
 # are all the run's. dsh's events leave out a pi-ai route's reasoning tokens, so a preload on the dsh
 # process records each streamed response's own usage, and a step's reasoning tokens are the provider's
-# number for that step's request. Its trace comes afterwards from its session record (dsh_trace): its
-# events cap every string at 8 KB, with no option to lift the cap (the headless projection is made with
-# no options), and leave out its retried attempts and compactions. The turns dsh injects (its runtime
+# number for that step's request (DshRelay._reasoning finds it among its subagents'). Its trace comes
+# afterwards from its session records (dsh_trace), the run's and each subagent's, a session of its own:
+# its events cap every string at 8 KB, with no option to lift the cap (the headless projection is made
+# with no options), and leave out its retried attempts, compactions and subagents. The turns dsh injects (its runtime
 # context, its system reminders) run.py reads from its requests as sent.
 
 # Loaded into the dsh process with NODE_OPTIONS: passes every event stream through unchanged and, as a
@@ -1066,7 +1210,8 @@ class DshRelay:
 
     def __init__(self, tap: Path) -> None:
         self.tap = tap
-        self.requests = 0
+        # The tap's line of the main agent's last response: its next one ends after it (subagents' interleave).
+        self.last = -1
         self.profiler = StreamProfiler()
         self.unmetered: list[int] = []
 
@@ -1095,22 +1240,26 @@ class DshRelay:
                 self.unmetered.append(event["step"])
             emit_step(self.profiler.close())
 
-    def _recorded(self) -> list[str]:
-        return self.tap.read_text(encoding="utf-8").splitlines() if self.tap.exists() else []
+    def _candidates(self, output_tokens: int) -> list[tuple[int, dict[str, Any]]]:
+        """The responses recorded since the main agent's last one that carried ``output_tokens``."""
+        lines = self.tap.read_text(encoding="utf-8").splitlines() if self.tap.exists() else []
+        recorded = [(index, json.loads(line)) for index, line in enumerate(lines) if index > self.last]
+        return [(index, response) for index, response in recorded if response["output"] == output_tokens]
 
     def _request_failed(self, event: dict[str, Any]) -> bool:
         usage = event.get("usage")
-        return usage is not None and not usage["inputTokens"] and not usage["outputTokens"] and len(self._recorded()) == self.requests
+        return usage is not None and not usage["inputTokens"] and not usage["outputTokens"] and not self._candidates(0)
 
     def _reasoning(self, output_tokens: int) -> int | None:
-        lines = self._recorded()
-        if self.requests == len(lines):
-            raise RuntimeError(f"dsh finished step {self.requests + 1} with usage but no streamed response recorded it")
-        request = json.loads(lines[self.requests])
-        self.requests += 1
-        if request["output"] != output_tokens:
-            raise RuntimeError(f"dsh step reported {output_tokens} output tokens but its request carried {request['output']}")
-        return request["reasoning"]
+        """The step's reasoning tokens: its response's, the first recorded since the main agent's last one
+        with the step's output tokens; a subagent's response may share them only with the same reasoning."""
+        candidates = self._candidates(output_tokens)
+        if not candidates:
+            raise RuntimeError(f"dsh finished a step with {output_tokens} output tokens but no streamed response recorded them")
+        if len({response["reasoning"] for _, response in candidates}) > 1:
+            raise RuntimeError(f"dsh finished a step with {output_tokens} output tokens, which responses with different reasoning tokens carried")
+        self.last, response = candidates[0]
+        return response["reasoning"]
 
 
 def _dsh_parts(content: list[dict[str, Any]]) -> str:
@@ -1118,41 +1267,73 @@ def _dsh_parts(content: list[dict[str, Any]]) -> str:
     return "".join(block["text"] if block["type"] == "text" else json.dumps(block) for block in content)
 
 
-def dsh_trace(session: Path) -> None:
-    """Relay the run's trace from dsh's session record (zstd-compressed JSONL, which dsh's own Node reads),
-    each event at its record's time: a committed model call, its reasoning, text and tool calls, the
-    tools' whole results, a discarded attempt dsh retried, and its compactions."""
+def dsh_session(home: Path, session: str) -> Path:
+    """The record of dsh's session ``session`` (a subagent's is named by its id)."""
+    found = list((home / "sessions").glob(f"*/{session}/session.v*.jsonl.zstd"))
+    if len(found) != 1:
+        raise RuntimeError(f"dsh recorded {len(found)} session files for {session}")
+    return found[0]
+
+
+def dsh_records(session: Path) -> list[str]:
+    """A session record's lines (zstd-compressed JSONL, which dsh's own Node reads): its header, then its records."""
     unpacked = subprocess.run(
         ["node", "-e", "process.stdout.write(require('zlib').zstdDecompressSync(require('fs').readFileSync(process.argv[1])))", str(session)],
         capture_output=True, check=True,
     )
+    return unpacked.stdout.decode().splitlines()
+
+
+# What dsh's subagent and subagent_fork tools answer: their output, the started subagent's id, rendered.
+DSH_STARTED = re.compile(r"started subagent (\S+)")
+
+
+def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str, str]]:
+    """Relay the trace from a dsh session record, each event at its record's time, as ``subagent``'s when
+    it is that subagent's session: a committed model call, its reasoning, text and tool calls, the tools'
+    whole results, a discarded attempt dsh retried, and its compactions; then that subagent's end, at its
+    last turn's end, with its last message. The subagents it started: each its id, the id of the call
+    that started it, and the prompt it was given."""
+    nested = {} if subagent is None else {"parent": subagent}
     calls: dict[str, dict[str, Any]] = {}
-    for line in unpacked.stdout.decode().splitlines()[1:]:  # after the session's header, every record is timed
+    started: list[tuple[str, str, str]] = []
+    final, ended = "", None
+    for line in dsh_records(session)[1:]:  # after the session's header, every record is timed
         record = json.loads(line)
         kind, data, at = record["type"], record.get("data"), record["time"] / 1000
         if kind == "assistant/message":
-            emit({"type": "call", "at": at})
+            emit({"type": "call", "at": at, **nested})
+            final = ""
             for block in data["message"]["content"]:
                 if block["type"] in {"reasoning", "text"}:
-                    emit({"type": "delta", "kind": "content" if block["type"] == "text" else "reasoning", "text": block["text"], "at": at})
+                    emit({"type": "delta", "kind": "content" if block["type"] == "text" else "reasoning", "text": block["text"], "at": at, **nested})
+                    final += block["text"] if block["type"] == "text" else ""
                 elif block["type"] == "tool-call":
                     calls[block["id"]] = block
         elif kind == "tool/call":
-            emit({"type": "tool_start", "id": data["callId"], "name": data["name"], "at": at})
+            emit({"type": "tool_start", "id": data["callId"], "name": data["name"], "at": at, **nested})
         elif kind == "tool/result":
             message = data["message"]
-            call = calls[message["toolCallId"]]
-            emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["arguments"], "output": _dsh_parts(message["content"]), "is_error": message.get("isError") is True, "at": at})
+            call, output = calls[message["toolCallId"]], _dsh_parts(message["content"])
+            failed = message.get("isError") is True
+            emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["arguments"], "output": output, "is_error": failed, "at": at, **nested})
+            if call["name"] in {"subagent", "subagent_fork"} and not failed:
+                started.append((DSH_STARTED.fullmatch(output).group(1), call["id"], json.loads(call["arguments"])["prompt"]))
         elif kind == "assistant/attempt":
             # What the attempt's stream held besides its deltas: its error, its finish.
             settled = [entry["chunk"] for entry in data["stream"] if entry["type"] == "chunk"]
-            emit({"type": "note", "kind": "retry", "text": f"dsh discarded step {data['step']}'s attempt and tried again: {json.dumps(settled)}", "at": at})
+            emit({"type": "note", "kind": "retry", "text": f"dsh discarded step {data['step']}'s attempt and tried again: {json.dumps(settled)}", "at": at, **nested})
         elif kind == "compaction/summary":
-            emit({"type": "note", "kind": "compaction", "text": _dsh_parts(data["summary"]), "at": at})
+            emit({"type": "note", "kind": "compaction", "text": _dsh_parts(data["summary"]), "at": at, **nested})
         elif kind == "compaction/prune":
-            emit({"type": "note", "kind": "compaction", "text": f"dsh pruned tool results from its context: {json.dumps(data)}", "at": at})
+            emit({"type": "note", "kind": "compaction", "text": f"dsh pruned tool results from its context: {json.dumps(data)}", "at": at, **nested})
         elif kind == "compaction/end" and data.get("error"):
-            emit({"type": "note", "kind": "error", "text": f"dsh's compaction failed: {data['error']}", "at": at})
+            emit({"type": "note", "kind": "error", "text": f"dsh's compaction failed: {data['error']}", "at": at, **nested})
+        elif kind == "turn/end":
+            ended = at
+    if subagent is not None and ended is not None:
+        emit({"type": "subagent_end", "id": subagent, "output": final, "at": ended})
+    return started
 
 
 def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
@@ -1196,12 +1377,14 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "stdout")
             if final is None:
                 raise RuntimeError(diagnostics or f"dsh exited with status {status} and no final event")
-            # dsh's own records: its sessions, the run's among them.
+            # dsh's own records: its sessions, the run's and each subagent's (whose id is its session's).
             keep(home / "sessions", raw)
-            sessions = list((home / "sessions").glob(f"*/{final['sessionId']}/session.v*.jsonl.zstd"))
-            if len(sessions) != 1:
-                raise RuntimeError(f"dsh recorded {len(sessions)} session files for {final['sessionId']}")
-            dsh_trace(sessions[0])
+            subagents = [(*item, None) for item in dsh_trace(dsh_session(home, final["sessionId"]))]
+            for subagent, call, task, parent in subagents:
+                session = dsh_session(home, subagent)
+                begun = json.loads(dsh_records(session)[0])["createdAt"] / 1000
+                emit({"type": "subagent_start", "id": subagent, "tool_call_id": call, "task": task, "at": begun, **({} if parent is None else {"parent": parent})})
+                subagents += [(*item, subagent) for item in dsh_trace(session, subagent)]
     except RuntimeError as error:
         raise HarnessFailure(str(error), version) from error
     reason = final["reason"]
