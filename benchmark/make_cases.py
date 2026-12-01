@@ -814,8 +814,11 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                 {path.relative_to(scratch).as_posix(): path.read_bytes() for path in found},
                 {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found if path.stat().st_mtime < started - 1},
             ))
-    if made[0] != made[1]:
-        differ = sorted(name for name in set(made[0][0]) | set(made[1][0]) if made[0][0].get(name) != made[1][0].get(name) or made[0][1].get(name) != made[1][1].get(name))
+    differ = sorted(name for name in set(made[0][0]) | set(made[1][0]) if made[0][0].get(name) != made[1][0].get(name) or made[0][1].get(name) != made[1][1].get(name))
+    # A tool's own record in a hidden folder (.judge/ready.json, with its time) may differ: every workspace is
+    # seeded with the first making's bytes, so the case is pinned on them alike.
+    differ = [name for name in differ if not any(part.startswith(".") for part in Path(name).parts[:-1]) or name not in made[0][0] or name not in made[1][0]]
+    if differ:
         raise ValueError(f"the inputs differ when made twice (their bytes or set modification times: {differ[:8]}), so no case can be pinned on them")
     if not made[0][0]:
         raise ValueError("the inputs leave no file in the workspace")
