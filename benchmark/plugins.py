@@ -431,13 +431,18 @@ def reference_tool(task: TaskDefinition) -> str | None:
 # The files a case's workspace starts with (its inputs, such as a seeded log a generator wrote), by relative
 # path: set while a case is made, and written into every workspace made for it (seeded).
 CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
+# Their modification times, by relative path (a task whose rules read a file's mtime).
+CASE_TIMES: contextvars.ContextVar[dict[str, float]] = contextvars.ContextVar("CASE_TIMES", default={})
 
 
 def seeded(workspace: Path) -> Path:
-    """``workspace`` holding the case's inputs (CASE_FILES)."""
+    """``workspace`` holding the case's inputs (CASE_FILES), each with its modification time (CASE_TIMES)."""
+    times = CASE_TIMES.get()
     for name, content in CASE_FILES.get().items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_bytes(content)
+        if name in times:
+            os.utime(workspace / name, (times[name], times[name]))
     return workspace
 
 

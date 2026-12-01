@@ -43,6 +43,9 @@ unless `recheck` is set. A case with data is checked by the same rules as a new 
 
 import ast
 import asyncio
+import base64
+import contextvars
+import hashlib
 import gzip
 import json
 import os
@@ -266,12 +269,21 @@ def mutations(value: Any) -> Iterator[Any]:
                 yield value | {key: wrong}
 
 
+# A binary file's content in a files mapping: this tag, then its bytes in base64.
+BINARY = "\x00base64:"
+
+
+def file_bytes(content: str) -> bytes:
+    """A files mapping's content as the bytes of the file: text as UTF-8, a BINARY entry decoded."""
+    return base64.b64decode(content[len(BINARY):]) if content.startswith(BINARY) else content.encode("utf-8")
+
+
 def written(workspace: Path, answer: dict[str, Any], files: dict[str, str]) -> Path:
     """``workspace`` holding the case's inputs, then the files and the answer as answer.json, as an agent writes them."""
     plugins.seeded(workspace)
     for name, content in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        (workspace / name).write_text(content, encoding="utf-8")
+        (workspace / name).write_bytes(file_bytes(content))
     (workspace / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
     return workspace
 
@@ -308,6 +320,9 @@ def json_keys(value: Any) -> set[str]:
 def file_copies(files: dict[str, str]) -> Iterator[dict[str, str]]:
     """Copies of ``files`` each with one value of one file made wrong: a JSON file's leaf, else its text."""
     for name, content in files.items():
+        if content.startswith(BINARY):
+            yield files | {name: BINARY + base64.b64encode(file_bytes(content) + b"(wrong)").decode()}
+            continue
         try:
             parsed = json.loads(content)
         except ValueError:
@@ -360,14 +375,15 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
 
 
 def workspace_files(workspace: Path) -> dict[str, str]:
-    """Every file in ``workspace`` by its relative path, as text; a file that is not text fails clearly."""
+    """Every file in ``workspace`` by its relative path, as text, or a binary one as a BINARY entry."""
     files = {}
     for path in sorted(workspace.rglob("*")):
         if path.is_file():
             try:
                 files[path.relative_to(workspace).as_posix()] = path.read_text(encoding="utf-8")
-            except UnicodeDecodeError as error:
-                raise ValueError(f"{path.relative_to(workspace)}, a file the tools wrote, is not text, so no agent can write it") from error
+            except UnicodeDecodeError:
+                # A binary file (a moved photo): its bytes, which EXPECTED holds by sha256.
+                files[path.relative_to(workspace).as_posix()] = BINARY + base64.b64encode(path.read_bytes()).decode()
     return files
 
 
@@ -641,7 +657,8 @@ def resource_file(root: Path, name: str) -> tuple[str, str]:
 
 def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float) -> dict[str, bytes]:
     """The files a case's workspace starts with: each call of ``spec`` made in order in one fresh workspace
-    (any tool of the plugin; made twice, it must write the same), and each plugin file copied to its path."""
+    (any tool of the plugin; made twice, it must write the same bytes and modification times), and each
+    plugin file copied to its path. Their modification times are set as CASE_TIMES."""
     made = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as scratch:
@@ -661,12 +678,14 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                         raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
                 else:
                     raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
-            made.append({path.relative_to(scratch).as_posix(): path.read_bytes() for path in sorted(Path(scratch).rglob("*")) if path.is_file()})
+            found = sorted(path for path in Path(scratch).rglob("*") if path.is_file())
+            made.append(({path.relative_to(scratch).as_posix(): path.read_bytes() for path in found}, {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found}))
     if made[0] != made[1]:
-        raise ValueError("the inputs differ when made twice (unseeded), so no case can be pinned on them")
-    if not made[0]:
+        raise ValueError("the inputs differ when made twice (unseeded: their bytes or their modification times), so no case can be pinned on them")
+    if not made[0][0]:
         raise ValueError("the inputs leave no file in the workspace")
-    return made[0]
+    plugins.CASE_TIMES.set(made[0][1])
+    return made[0][0]
 
 
 def inputs_spec(context: str) -> list[dict[str, Any]]:
@@ -792,6 +811,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     value = proposal(text, keys)
                     arguments, context = value["input"], value["context"]
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
+                    plugins.CASE_TIMES.set({})
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
                         # The inputs' real paths, shown once, so the calls and the context name them exactly.
@@ -972,11 +992,12 @@ benchmark/make_cases.py.
     python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, a .jsonl file's lines each parsed, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
+JSON, a .jsonl file's lines each parsed, a binary file's {{"sha256": <hex digest>}}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
 order the skill fixes, text as written, and true or false never taken for a number. The reason names the
 first value that differs.
 \"\"\"
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -988,9 +1009,17 @@ def check(workspace):
     pending = []
     for name in reversed(list(EXPECTED)):
         try:
-            text = (Path(workspace) / name).read_text(encoding="utf-8")
+            data = (Path(workspace) / name).read_bytes()
         except FileNotFoundError:
             return {{"correct": False, "reason": f"there is no {{name}}"}}
+        want = EXPECTED[name]
+        if isinstance(want, dict) and not name.endswith((".json", ".jsonl")):
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != want["sha256"]:
+                return {{"correct": False, "reason": f"{{name}} has sha256 {{digest}}, not {{want['sha256']}}"}}
+            continue
+        try:
+            text = data.decode("utf-8")
         except UnicodeDecodeError:
             return {{"correct": False, "reason": f"{{name}} is not UTF-8 text"}}
         try:
@@ -1287,7 +1316,7 @@ def skill_body(
         described += (
             "\n\nBeside answer.json the agent writes these files, which the body must describe exactly: how each one's path is formed, and for a JSON file"
             f" its shape and every key ({', '.join(keys)}). One case's files, for their shape only (never copy their values):\n"
-            + "\n".join(f"{name}:\n{content}" for name, content in files.items())
+            + "\n".join(f"{name}:\n{'(a binary file, moved or copied as it is)' if content.startswith(BINARY) else content}" for name, content in files.items())
         )
     messages = [{"role": "user", "content": config.skill_prompt.format(
         description=task.description, instructions=task.instructions, context=context, fields=described,
@@ -1543,11 +1572,16 @@ def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str
 
 def file_contents(files: dict[str, str]) -> dict[str, Any]:
     """The files as a files verifier's EXPECTED holds them: a .json file parsed, a .jsonl file's lines each
-    parsed, any other as its text."""
+    parsed, a binary file as {"sha256": <its hex digest>}, any other as its text."""
     return {
-        name: json.loads(content) if name.endswith(".json") else [json.loads(line) for line in content.splitlines() if line.strip()] if name.endswith(".jsonl") else content
+        name: {"sha256": hashlib.sha256(file_bytes(content)).hexdigest()} if content.startswith(BINARY)
+        else json.loads(content) if name.endswith(".json") else [json.loads(line) for line in content.splitlines() if line.strip()] if name.endswith(".jsonl") else content
         for name, content in files.items()
     }
+
+
+# The bytes of every binary file of a task being made, by sha256, to write EXPECTED's binary files back.
+BLOBS: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("BLOBS", default={})
 
 
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
@@ -1556,6 +1590,10 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(content, dict) and not name.endswith((".json", ".jsonl")):
+            # A binary file held by its sha256: its bytes, or other bytes when the digest is a wrong copy's.
+            (workspace / name).write_bytes(BLOBS.get().get(content.get("sha256"), b"(wrong)"))
+            continue
         text = json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content) if name.endswith(".jsonl") else str(content)
         (workspace / name).write_text(text, encoding="utf-8")
 
@@ -1661,11 +1699,14 @@ def move(
         if clash := sorted(fixed & set(orders)):
             raise ValueError(f"{plugin}: the plugin's verifier ignores the order of {clash} in one case and not in another")
         with_files = any(files for *_, files, _ in found)
+        BLOBS.set({hashlib.sha256(file_bytes(content)).hexdigest(): file_bytes(content) for *_, files, _ in found for content in files.values() if content.startswith(BINARY)})
         # What the skill may say: the words of the task's instructions and of the cases' rules (the context before
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
         rules, reference_data, resource_names = context_parts(cases.context)
+        plugins.CASE_TIMES.set({})
         inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
         plugins.CASE_FILES.set(inputs)
+        times = plugins.CASE_TIMES.get()
         resources = dict(resource_file(root, name) for name in resource_names)
         shipped = {name: resource_file(root, name)[0] for name in resource_names}
         if len(resources) != len(resource_names) or "SKILL.md" in resources:
@@ -1798,6 +1839,8 @@ def move(
                 (draft / "use-cases" / "files" / number / name).write_bytes(content)
             if inputs:
                 case["files"] = {name: f"use-cases/files/{number}/{name}" for name in sorted(inputs)}
+                # Their modification times, which a run applies when it copies them in.
+                (draft / "use-cases" / "files" / f"{number}.mtimes.json").write_text(json.dumps({name: times[name] for name in sorted(times)}, indent=2) + "\n", encoding="utf-8")
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
     # Every file of the task must be tracked by git: one a .gitignore pattern hides (an input *.log) would be lost.
