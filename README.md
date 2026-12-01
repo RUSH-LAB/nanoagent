@@ -16,6 +16,7 @@ A task is made from two things outside it, used only at make time:
 ```
 submissions/<plugin>/        the student's original code, byte for byte
 submissions/sources.json     where each submission came from
+submissions/invalid.json     the submissions that are not valid tasks, and why
 cases/<plugin>.json          our working data for the plugin: its case inputs and context, or its bug
 ```
 
