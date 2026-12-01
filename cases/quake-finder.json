@@ -3,7 +3,7 @@
   "plugin": "quake-finder",
   "task": "find-quakes",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; their failures: ValueError: the call search_quakes {\"end_utc\": \"2015-12-31T18:15:00Z\", \"latitude\": 27.7172, \"longitude\": 85.324, \"min_magnitude\": \"6.0\", \"radius_km\": 300, \"start_utc\": \"2014-12-31T18:15:00Z\"} failed: ValueError: search_quakes left files in its workspace (quakes/receipts.jsonl), so it is no pure read | ValueError: case data does not cover what the reference uses: 8 things the reference uses that the case's data does not give: src/plugin/usgs.py:query_url {\"params\": {\"format\": \"geojson\", \"orderby\": \"time-asc\", \"limit\": \"2000\", \"latitude\": \"27.7172\", \"longitude\": \"85.3240\", \"maxradiuskm\": \"325\", \"minmagnitude\": \"5.9\", \"starttime\": \"2014-12-30T18:15:00\",; src/plugin/usgs.py:fetch_text {\"url\": \"http",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the calls left files in their workspace (quakes/receipts.jsonl), so they are no pure reads: a call that writes the files the task works on goes in \"inputs\" | ValueError: case data does not cover what the reference uses: 2 things the reference uses that the case's data does not give: src/plugin/usgs.py:query_url {\"params\": {\"format\": \"geojson\", \"orderby\": \"time-asc\", \"limit\": \"2000\", \"latitude\": \"21.3069\", \"longitude\": \"-157.8583\", \"maxradiuskm\": \"225\", \"minmagnitude\": \"4.9\", \"starttime\": \"2014-12-31T10:00:00; src/plugin/usgs.py:fetch_text {\"url\": \"http | ValueError: the resource tests/fixtures/usgs/13b851dc6ca596e10cebb44f.json.gz is not text",
   "context": null,
   "answer": [],
   "refuse": []
