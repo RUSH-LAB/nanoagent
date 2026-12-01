@@ -538,6 +538,8 @@ def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
                 raise ValueError(f'{{"$from": {arguments["$from"]}}}: the output has no {key!r}')
             value = value[key]
         return value
+    if isinstance(arguments, str) and arguments.startswith("$from"):
+        raise ValueError(f'{arguments!r} is no chained argument: write {{"$from": [<call index>, "<field>"]}}, an object')
     if isinstance(arguments, dict):
         return {key: chained(value, earlier) for key, value in arguments.items()}
     if isinstance(arguments, list):
