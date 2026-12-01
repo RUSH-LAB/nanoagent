@@ -56,6 +56,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from decimal import Decimal, InvalidOperation
 from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -661,6 +662,7 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
     plugin file copied to its path. Their modification times are set as CASE_TIMES."""
     made = []
     for _ in range(2):
+        started = time.time()
         with tempfile.TemporaryDirectory() as scratch:
             for entry in spec:
                 if set(entry) == {"file"} and isinstance(entry["file"], str):
@@ -668,7 +670,7 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                     if not source.is_relative_to(root.resolve()) or not source.is_file() or source.stat().st_size > RESOURCE_BYTES:
                         raise ValueError(f"the input {entry['file']} is no plugin file of at most {RESOURCE_BYTES} bytes")
                     (Path(scratch) / entry["file"]).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(source, Path(scratch) / entry["file"])
+                    shutil.copy2(source, Path(scratch) / entry["file"])
                 elif set(entry) == {"tool", "arguments"} and isinstance(entry["arguments"], dict):
                     if entry["tool"] not in {tool.name for tool in manifest.tools}:
                         raise ValueError(f"{entry['tool']} is no tool of the plugin")
@@ -684,7 +686,11 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                 path for path in Path(scratch).rglob("*")
                 if path.is_file() and "__pycache__" not in path.parts and ".git" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
             )
-            made.append(({path.relative_to(scratch).as_posix(): path.read_bytes() for path in found}, {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found}))
+            # A modification time counts only when it was set (older than this making): a file written now has none to keep.
+            made.append((
+                {path.relative_to(scratch).as_posix(): path.read_bytes() for path in found},
+                {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found if path.stat().st_mtime < started - 1},
+            ))
     if made[0] != made[1]:
         raise ValueError("the inputs differ when made twice (unseeded: their bytes or their modification times), so no case can be pinned on them")
     if not made[0][0]:
