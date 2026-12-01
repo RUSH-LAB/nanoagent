@@ -12,3 +12,24 @@
 \paragraph{What we measure.} The run's total time runs from handing the agent its work to having its answer. Model time is taken on the proxy's clock, so it is measured the same way for every agent: each request's time from sending its body to the last byte of its response, summed over requests. Time to first token is the first request's time to the first event of its response, and generation time is each response's time from its first event to its last byte, summed. Tool time is the time during which any tool was running, from each tool execution's start to its end, with tools running at once counted once. The rest is the agent's own overhead. We count tokens sent and received, with cache reads, cache writes and reasoning broken out, and compute cost ourselves from those counts at the provider's listed prices, the same for every agent.
 
 \paragraph{Failures and many runs.} A failure before the agent gets its work is the benchmark's fault: it leaves no result and is not counted against the agent. Once the agent has its work, every run has a result: an agent that crashes, whose model call the provider refuses, or that runs out of time is marked wrong, and what it spent is kept. Up to \MaxParallel{} runs go side by side, each independent. A case that already has its result for the current code of its task is not run again, so an interrupted sweep resumes where it stopped.
+
+\paragraph{Efficiency.} \Cref{tab:efficiency} gives each agent's mean efficiency per run over the \NumRuns{} runs of the current code of every task and of the benchmark, which cover the \NumCases{} cases of the \NumTasks{} tasks. Every column is measured as described above: the seconds split into model time, tool time and the agent's overhead; the model calls and tool calls; the tokens sent, of which cached, and received; and the cost.
+
+\paragraph{Difficulty.} We rate a case by the number of tool calls codex made on it, averaged over codex's runs of the case: easy at two or fewer, medium at three or four, hard at five or more. Of the \NumCodexCases{} cases codex has a run for, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard. \Cref{tab:difficulty} gives each agent's share of right answers at each level, over its own runs of those cases.
+
+\begin{table*}[t]
+  \caption{Each agent's mean efficiency per run. Right is the share of runs whose verifier accepted the answer; cost is in US cents.}
+  \label{tab:efficiency}
+  \centering
+  \small
+  \input{tables/efficiency}
+\end{table*}
+
+\begin{table}[t]
+  \caption{Cases by difficulty, rated by codex's tool calls on them (in parentheses), and each agent's share of right answers at each level.}
+  \label{tab:difficulty}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/difficulty}
+\end{table}

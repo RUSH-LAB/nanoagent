@@ -1,8 +1,11 @@
-"""The paper's numbers, from the repo: research/paper/tables/numbers.tex.
+"""The paper's numbers and tables, from the repo: research/paper/tables/.
 
     uv run research/paper/make_tables.py
 
-Every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs.
+numbers.tex holds every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs, and
+the current runs in outputs/: those of their task's current code and the benchmark's current code (plugins.task_code_hash,
+plugins.benchmark_code_hash). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
+levels by the tool calls codex made on them and gives each harness's share right at each level.
 """
 
 import json
@@ -15,7 +18,11 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLES = Path(__file__).resolve().parent / "tables"
 sys.path.insert(0, str(ROOT / "benchmark"))
 
+import plugins  # noqa: E402
 import run  # noqa: E402
+
+# A case's level: the first whose bound its mean number of codex tool calls is at most.
+LEVELS = (("Easy", 2), ("Medium", 4), ("Hard", None))
 
 
 def number(name: str, value) -> str:
@@ -31,6 +38,7 @@ def counts() -> dict[str, object]:
     tasks = [path.name for path in (ROOT / "tasks").iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))]
     return {
         "NumTasks": len(tasks),
+        "NumCases": sum(len(list((ROOT / "tasks" / task).glob("use-cases/*.json"))) for task in tasks),
         "NumAccounts": len({sources[task]["repo"].split("/")[3].lower() for task in tasks}),
     }
 
@@ -49,10 +57,94 @@ def settings() -> dict[str, object]:
     }
 
 
+def current_runs() -> list[dict]:
+    """The result.json of every run in outputs/ of its task's current code and the benchmark's current code."""
+    benchmark = plugins.benchmark_code_hash()
+    tasks: dict[str, str] = {}
+    results = []
+    for path in sorted((ROOT / "outputs").glob("*/result.json")):
+        result = json.loads(path.read_text())
+        task = result["run"]["task"]
+        if task not in tasks:
+            tasks[task] = plugins.task_code_hash(task) if (plugins.TASKS / task / "use-cases").is_dir() else ""
+        if result["run"]["task_code_hash"] == tasks[task] and result["run"]["benchmark_code_hash"] == benchmark:
+            results.append(result)
+    if not results:
+        raise ValueError("outputs/ holds no run of the current task and benchmark code")
+    return results
+
+
+def mean(values) -> float:
+    values = list(values)
+    return sum(values) / len(values)
+
+
+def percent_right(results: list[dict]) -> str:
+    """The share of the runs whose verifier accepted the answer; a run that errored before a check is wrong."""
+    return f"{100 * mean(r['result']['check'] is not None and r['result']['check']['correct'] for r in results):.1f}"
+
+
+def tabular(columns: str, head: list[str], rows: list[list[str]]) -> str:
+    lines = [f"\\begin{{tabular}}{{{columns}}}", "\\toprule", *head, "\\midrule"]
+    lines += [" & ".join(row) + " \\\\" for row in rows]
+    return "\n".join([*lines, "\\bottomrule", "\\end{tabular}"]) + "\n"
+
+
+def efficiency(harnesses: list[str], results: list[dict]) -> str:
+    """One row per harness: its runs, share right, and its mean seconds, calls, tokens and cost per run."""
+    rows = []
+    for harness in harnesses:
+        mine = [r for r in results if r["run"]["harness"] == harness]
+        spent = [r["efficiency"] for r in mine]
+        row = [harness, str(len(mine)), percent_right(mine)]
+        row += [f"{mean(e['seconds'][key] for e in spent):.1f}" for key in ("total", "model", "tools", "overhead")]
+        row += [f"{mean(e[key] for e in spent):.1f}" for key in ("model_calls", "tool_calls")]
+        row += [f"{mean(e['tokens'][key] for e in spent) / 1000:.1f}" for key in ("input", "cached_input", "output")]
+        row.append(f"{100 * mean(e['cost_usd'] for e in spent):.2f}")
+        rows.append(row)
+    head = [
+        " & & & \\multicolumn{4}{c}{Seconds} & \\multicolumn{2}{c}{Calls} & \\multicolumn{3}{c}{Tokens (thousands)} & \\\\",
+        "\\cmidrule(lr){4-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-12}",
+        "Harness & Runs & Right (\\%) & Total & Model & Tools & Overhead & Model & Tool & Input & Cached & Output & Cost (\\textcent) \\\\",
+    ]
+    return tabular("lrrrrrrrrrrrr", head, rows)
+
+
+def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str, object]]:
+    """Each case codex ran, at the level of its mean codex tool calls; one row per level with each harness's share right."""
+    calls: dict[tuple[str, str], list[int]] = {}
+    for r in results:
+        if r["run"]["harness"] == "codex":
+            calls.setdefault((r["run"]["task"], r["run"]["case"]), []).append(r["efficiency"]["tool_calls"])
+    level = {case: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for case, made in calls.items()}
+    rows, numbers, low = [], {"NumCodexCases": len(level)}, None
+    for name, bound in LEVELS:
+        cases = [case for case in level if level[case] == name]
+        span = f"$\\leq${bound}" if low is None else f"$\\geq${low + 1}" if bound is None else f"{low + 1}--{bound}"
+        row = [f"{name} ({span})", str(len(cases))]
+        for harness in harnesses:
+            row.append(percent_right([r for r in results if r["run"]["harness"] == harness and level.get((r["run"]["task"], r["run"]["case"])) == name]))
+        rows.append(row)
+        numbers[f"Num{name}Cases"] = len(cases)
+        low = bound
+    head = [
+        f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Right (\\%)}} \\\\",
+        f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
+        "Level & Cases & " + " & ".join(harnesses) + " \\\\",
+    ]
+    return tabular("lr" + "r" * len(harnesses), head, rows), numbers
+
+
 def main() -> None:
     TABLES.mkdir(exist_ok=True)
-    numbers = counts() | settings()
-    (TABLES / "numbers.tex").write_text("% Generated by make_tables.py from the repo; do not edit.\n" + "".join(number(name, value) for name, value in numbers.items()))
+    harnesses = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())["harnesses"]
+    results = current_runs()
+    difficulty_table, difficulty_numbers = difficulty(harnesses, results)
+    numbers = counts() | settings() | {"NumRuns": len(results)} | difficulty_numbers
+    header = "% Generated by make_tables.py from the repo; do not edit.\n"
+    (TABLES / "numbers.tex").write_text(header + "".join(number(name, value) for name, value in numbers.items()))
+    (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, results))
+    (TABLES / "difficulty.tex").write_text(header + difficulty_table)
     for name, value in numbers.items():
         print(f"{name} = {value}")
 
