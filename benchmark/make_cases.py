@@ -1146,7 +1146,8 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     missing = []
     for word in sorted(words - {""}):
         word = word.lstrip("+")
-        if re.search(r"[_+*=^]", word) or word in computed:
+        # A formula or code fragment (rsi_period+1, :8, number:02d, hashlib.sha256) is a rule for the skill, not data.
+        if re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
             continue
         try:
             found = Decimal(word) in numbers
