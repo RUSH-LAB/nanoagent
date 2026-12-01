@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "triage-similar-incidents",
+  "task": "link-new-incident",
+  "version": "0.1.1",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: triage-similar-incidents case 001: EXPECTED holds the text 'another unrelated new note', which neither the case's data nor the task's rules give, so no agent can be expected to write it",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}
