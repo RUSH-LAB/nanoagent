@@ -677,6 +677,12 @@ def evidence(text: str, tokens: set[str]) -> bool:
     return len(text) > 1 and not set(TOKEN.findall(text)) <= tokens
 
 
+def digests_of(text: str, digests: set[str]) -> bool:
+    """Whether ``text`` is only digests of the case's input files, joined by separators."""
+    tokens = re.findall(r"[0-9a-f]{64}", text)
+    return bool(tokens) and all(token in digests for token in tokens) and not re.sub(r"[0-9a-f]{64}", "", text).strip(":;, -|")
+
+
 def not_covered(
     manifest, task, tool: str, arguments: dict[str, Any], context: str, calls: list[dict[str, Any]], outputs: dict, reads: dict, timeout: float, files: set[str] | None = None
 ) -> str | None:
@@ -696,6 +702,8 @@ def not_covered(
     # The case's inputs are in the agent's workspace: what they hold is shown too.
     inputs = [*plugins.CASE_FILES.get(), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]
     shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
+    # The sha256 of an input file's content is the agent's to compute (sha256_text of its text).
+    digests = {hashlib.sha256(content).hexdigest() for content in plugins.CASE_FILES.get().values()}
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
@@ -703,7 +711,7 @@ def not_covered(
     missing = [
         f"{read['read']} {json.dumps(read['values'], ensure_ascii=False)[:200]}" if read["values"] is not None else read["read"]
         for read in unmade
-        if read["values"] is None or not all(leaf in shown for leaf in leaves(read["values"]) if isinstance(leaf, str))
+        if read["values"] is None or not all(leaf in shown or digests_of(leaf, digests) for leaf in leaves(read["values"]) if isinstance(leaf, str))
     ]
     schema = output_schema(task.output_type)
     tokens = {token for leaf in leaves(arguments) if isinstance(leaf, str) for token in TOKEN.findall(leaf)}
