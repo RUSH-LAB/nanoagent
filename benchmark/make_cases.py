@@ -1463,6 +1463,12 @@ def case_prompt(
         named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
+        # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
+        known = set(plugins.CASE_FILES.get()) | {name for name in answer if "/" in name or "." in name} | set(paths) | set(shipped)
+        problems += [
+            f"it names {unshipped}, which the workspace does not hold (the case ships no such file): name only its input files and the files the agent writes"
+            for unshipped in [sorted({path for path in re.findall(r"(?<![\w/.:-])[\w.-]+(?:/[\w.-]+)+\.\w+", prompt) if path not in known and not path.startswith(("http", "www."))})] if unshipped
+        ]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
         problems += [f"it names {found}: the data is in the skill's own file(s) {sorted(shipped.values())}, which the skill describes; say only the question" for found in [named(prompt, set(shipped) | {Path(path).name for path in shipped})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
