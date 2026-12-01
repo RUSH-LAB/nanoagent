@@ -32,10 +32,10 @@ Use the supplied rule regime for each relevant date. The departure date selects 
 - Approved means the exception approval date is an earlier calendar day than the departure date.
 - Listed reasons are: accompanying an elected official or dignitary; a brief cost spike from a special event or disaster; no nearby lodging at or below the maximum while a farther site’s extra travel costs consume the savings; staying at the meeting or conference venue for expected business interaction; ADA, health, or safety; and a suite cheaper than a meeting room plus a room. Loyalty and personal-preference reasons are not listed.
 - Apply the first step that fits:
-  1. Nightly rate at or below the maximum: pay the nightly rate.
-  2. Nightly rate above the cap, approved in advance, conference-venue reason claimed, attendance required, and a documented lowest advertised rate above the cap exists: pay the lower of the nightly rate and that documented rate.
-  3. Approved in advance and at least one listed reason is claimed: pay the lower of the nightly rate and the cap. A rate equal to the cap pays the rate.
-  4. Otherwise: pay the maximum lodging rate.
+  1. Nightly rate at or below the maximum: basis `within_max`; pay the nightly rate.
+  2. Nightly rate above the cap, approved in advance, conference-venue reason claimed, attendance required, and a documented lowest advertised rate above the cap exists: basis `above_150_conference`; pay the lower of the nightly rate and that documented rate.
+  3. Approved in advance and at least one listed reason is claimed: basis `exception_150`; pay the lower of the nightly rate and the cap. A rate equal to the cap pays the rate.
+  4. Otherwise: basis `capped_at_max`; pay the maximum lodging rate.
 - Test step 2 before step 3.
 - With no lodging, the lodging basis is null and the nightly reimbursement is 0. Taxes do not appear separately; nights enter only the total.
 
