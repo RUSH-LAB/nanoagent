@@ -5,12 +5,13 @@ description: Checks Python code blocks and ATX headings in a Markdown document, 
 
 # Audit explanation
 
-## Identifying Python code blocks
+## Identifying fenced blocks and Python code blocks
 
-- Scan the document line by line. A Python code block begins at a line that has up to three leading spaces, then three or more backticks (`) or tildes (~), followed by an info string.
-- The first whitespace-separated word of that info string, case‑insensitive, must be `python`. If it is not, the fence is ignored and the content between it and a matching closing fence (if any) is not considered a code block.
-- The block ends at the first subsequent line that consists of the same fence character (all backticks or all tildes) repeated at least as many times as the opening fence, with nothing else after those characters (optional leading spaces are allowed). If no such line exists before the end of the document, the block is unclosed and its code runs to the end of the document.
-- Record the position of each block in document order, starting from 0. Also record the line number (1‑based) of its opening fence.
+- Scan the document line by line, from the top. A line opens a fenced block when it has up to three leading spaces, then a run of three or more backticks (`) or three or more tildes (~), then an info string (the rest of the line, possibly empty). A backtick run whose info string itself contains a backtick does not open a block.
+- Every such opening line starts a fenced block, whatever its info string. The block ends at the first later line that has up to three leading spaces, then a run of the same character (all backticks or all tildes) at least as long as the opening run, then nothing but optional spaces or tabs. A line that does not meet that, such as a run followed by an info string, is part of the block's content, not its end. If no such line comes before the end of the document, the block is unclosed and runs to the end of the document.
+- After a block ends, scanning resumes on the line after its closing fence, where another block may open.
+- A fenced block is a Python code block when the first whitespace-separated word of its info string, compared case-insensitively, is `python`. Only Python code blocks are reported; other fenced blocks are not reported, but they still take up their lines as described here.
+- Record the position of each Python code block in document order, starting from 0. Also record the line number (1-based) of its opening fence.
 
 ## Extracting the code of a block
 
@@ -26,10 +27,10 @@ description: Checks Python code blocks and ATX headings in a Markdown document, 
 
 ## Identifying ATX headings
 
-- Ignore any lines that are inside a Python code block (as defined above) when looking for headings.
-- A line is an ATX heading if it starts with one to six `#` characters, immediately followed by a space or tab, and then some non‑blank text. (No leading spaces before the `#` are allowed.)
+- No line of any fenced block (Python or not, including its opening and closing fence lines, and every line to the end of the document for an unclosed one) is ever a heading.
+- Any other line is an ATX heading if it has up to three leading spaces, then one to six `#` characters, immediately followed by a space or tab, and then some non-blank text.
 - The level is the number of `#` characters.
-- The title is the text after the `#` and the space/tab, with any trailing `#` characters removed (they are part of the heading marker), and then trimmed of leading and trailing spaces.
+- The title is the text after those `#` characters, trimmed of leading and trailing spaces and tabs. If it then ends in a run of `#` characters with a space or tab right before that run, the run is removed and the title trimmed again; a run of `#` with no space or tab before it is part of the title.
 - Record the line number (1‑based) of each heading.
 
 ## Overall validity

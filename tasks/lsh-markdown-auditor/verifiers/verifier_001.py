@@ -134,6 +134,8 @@ def check(workspace):
     if answer.get("refused"):
         return {"correct": False, "reason": "answer refused"}
 
+    if set(answer) != set(EXPECTED):
+        return {"correct": False, "reason": f"answer.json has the fields {sorted(answer)}, not {sorted(EXPECTED)}"}
     blocks = answer.get("blocks")
     headings = answer.get("headings")
     all_valid = answer.get("all_valid")
@@ -148,6 +150,8 @@ def check(workspace):
         b = blocks[i]
         if not isinstance(b, dict):
             return {"correct": False, "reason": f"block {i} is not a dict"}
+        if set(b) != set(EXPECTED["blocks"][0]) or not isinstance(b["error"], str):
+            return {"correct": False, "reason": f"block {i} must have exactly the fields {sorted(EXPECTED['blocks'][0])}, error as text"}
         if b.get("index") != i:
             return {"correct": False, "reason": f"block {i} index mismatch"}
         if b.get("line") != expected_line:
@@ -160,6 +164,8 @@ def check(workspace):
         error = b.get("error", "")
         if valid != (error == ""):
             return {"correct": False, "reason": f"block {i} valid/error mismatch"}
+        if valid is not EXPECTED["blocks"][i]["valid"]:
+            return {"correct": False, "reason": f"block {i} valid is {json.dumps(valid)}, not {json.dumps(EXPECTED['blocks'][i]['valid'])}"}
 
     # Compare headings.
     if len(headings) != len(expected_headings):
@@ -168,6 +174,8 @@ def check(workspace):
         h = headings[i]
         if not isinstance(h, dict):
             return {"correct": False, "reason": f"heading {i} is not a dict"}
+        if set(h) != set(EXPECTED["headings"][0]):
+            return {"correct": False, "reason": f"heading {i} must have exactly the fields {sorted(EXPECTED['headings'][0])}"}
         if h.get("level") != expected_level:
             return {"correct": False, "reason": f"heading {i} level mismatch"}
         if h.get("title") != expected_title:
