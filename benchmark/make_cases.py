@@ -2191,7 +2191,7 @@ def reshaped(text: str, schema: dict[str, Any], paths: set[str] = frozenset()) -
         raise ValueError("the skill has no answer shape under ## Your answer")
     # A shape already re-rendered has bare placeholders: quoted again, it reads as JSON.
     # Only a bare placeholder that is a whole value (after "key": or alone on a list's line) is quoted again.
-    shape = json.loads(re.sub(r'(?m)(^\s*|: )<([^<>"\n]*)>(?=,?$)', r'\1"<\2>"', match.group(2)))
+    shape = json.loads(re.sub(r'(?m)(^\s*|: )<([^"\n]*)>(?=,?$)', r'\1"<\2>"', match.group(2)))
 
     def render(value: Any, entry: dict[str, Any]) -> Any:
         nullable = any(option.get("type") == "null" for option in entry.get("anyOf", []))
