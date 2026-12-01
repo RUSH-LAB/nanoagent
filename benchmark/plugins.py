@@ -1250,15 +1250,24 @@ def task_folder(plugin: str) -> Path:
     return folder
 
 
-def codehash(plugin: str) -> str:
-    """Which task a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked files of
-    tasks/<plugin>/ (``git ls-files``), each as its relative path and its working-tree bytes, in sorted
-    order. Untracked files cannot change it."""
-    folder = task_folder(plugin)
+def task_code_hash(plugin: str) -> str:
+    """Which task a run was made with: the code hash (code_hash) of tasks/<plugin>/."""
+    return code_hash(task_folder(plugin))
+
+
+def benchmark_code_hash() -> str:
+    """Which benchmark a run was made with: the code hash (code_hash) of benchmark/ (its config, the
+    runners, the proxy and the pi-runner source)."""
+    return code_hash(ROOT / "benchmark")
+
+
+def code_hash(folder: Path) -> str:
+    """The first 8 hex digits of a SHA-256 over the git-tracked files of folder (``git ls-files``), each
+    as its relative path and its working-tree bytes, in sorted order. Untracked files cannot change it."""
     listed = subprocess.run(["git", "ls-files", "-z", "--", str(folder.relative_to(ROOT))], cwd=ROOT, capture_output=True, check=True).stdout
     paths = sorted(Path(name.decode()).relative_to(folder.relative_to(ROOT)).as_posix() for name in listed.split(b"\0") if name)
     if not paths:
-        raise ValueError(f"tasks/{plugin}/ has no git-tracked files to hash")
+        raise ValueError(f"{folder.relative_to(ROOT)}/ has no git-tracked files to hash")
     digest = hashlib.sha256()
     for name in paths:
         digest.update(name.encode() + b"\0" + (folder / name).read_bytes() + b"\0")

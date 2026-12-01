@@ -42,13 +42,13 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 
 **A single agent loop.** Every harness runs as one agent: its tools that start, message or orchestrate other agents are off, each through its own setting (claude's `--disallowedTools`, codex's `--disable multi_agent`, dsh's disabled plugins, hermes's `agent.disabled_toolsets`; pi has none), and a run whose harness starts a subagent anyway fails.
 
-**A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSSffffff>/` (its start, to the microsecond). The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`.
+**A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, named by its attributes, each written as `<attribute name>-<value>` and separated by `--`, in this order: `outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-code-hash-<8 hex>--case-<NNN>--harness-<harness>--model-<model, / as _>--started-at-<YYYYMMDDTHHMMSSffffff>/` (its start, to the microsecond). No value holds `--`, so the name always splits back into its attributes. The task_code_hash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`, each as its relative path and its bytes, sorted; the benchmark_code_hash is the same over the git-tracked files of `benchmark/` (its config, the runners, the proxy and the pi-runner source). A case's finished runs are those of both current hashes, and the dashboard shows only those.
 
 A run's folder holds exactly what `run.RunFolder` declares:
 
 ```
-result.json       every value stated once, in five groups (run.Result): run (task, case, codehash, harness,
-                  its version, model, start), given (user prompt, skill),
+result.json       every value stated once, in five groups (run.Result): run (task, case, task_code_hash,
+                  benchmark_code_hash, harness, its version, model, start), given (user prompt, skill),
                   result (check's return, error, EXPECTED, answer.json, final message, stop reason),
                   workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
                   model time, first token and generation on the proxy's clock, the same for every harness)

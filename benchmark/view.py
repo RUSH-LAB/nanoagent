@@ -5,18 +5,19 @@
 The page (viewer/, built with the Astryx design system into viewer/dist/ by install.sh, no CDN) shows
 a grid of task / use case × model × harness, and a run's result.json groups (given, result, workspace,
 efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
-type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
-folder has now (plugins.codehash); only runs of it are served, never those of older code. The server
+type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A run is current when its task_code_hash is the one its
+tasks/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_code_hash the one benchmark/ has now
+(plugins.benchmark_code_hash); only current runs are served, never those of older task or benchmark code. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
 
     GET /                       the page
     GET /<file>                 the page's script, styles and fonts, from viewer/dist/
-    GET /api/runs               one line per run of its task's current code, for the grid
+    GET /api/runs               one line per current run, for the grid
     GET /api/run?run=<folder>   one run, as the page shows it
 
-A run is a folder of its own, outputs/<plugin>-<codehash>-<usecase>-<harness>-<model>-<start>/; the
-server reads what a run is from its result.json, never from the folder's name.
+A run is a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-code-hash-<8 hex>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
+(run.run_prefix); the server reads what a run is from its result.json, never from the folder's name.
 """
 
 import json
@@ -89,28 +90,28 @@ def runs() -> dict:
             result = read(path)
             line = result and {
                 "run": path.parent.name, "task": result["run"]["task"], "case": result["run"]["case"], "model": result["run"]["model"], "harness": result["run"]["harness"],
-                "codehash": result["run"]["codehash"], "started_at": result["run"]["started_at"],
+                "task_code_hash": result["run"]["task_code_hash"], "benchmark_code_hash": result["run"]["benchmark_code_hash"], "started_at": result["run"]["started_at"],
                 "outcome": outcome(result), "latency": result["efficiency"]["seconds"]["total"], "cost": result["efficiency"]["cost_usd"],
             }
             LINES[path] = (mtime, line)
-        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["codehash"]):
+        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["task_code_hash"], LINES[path][1]["benchmark_code_hash"]):
             lines.append(LINES[path][1])
     return {"runs": lines}
 
 
-def current(task: str, codehash: str) -> bool:
-    """Whether a run is of its task's current code: only those are shown; a run of older code, or of a task
-    no longer in tasks/, is not."""
-    return (plugins.TASKS / task / "use-cases").is_dir() and codehash == plugins.codehash(task)
+def current(task: str, task_code_hash: str, benchmark_code_hash: str) -> bool:
+    """Whether a run is of its task's current code and the benchmark's current code: only those are shown;
+    a run of older task code, of older benchmark code, or of a task no longer in tasks/, is not."""
+    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_code_hash == plugins.benchmark_code_hash()
 
 
 def run_detail(run: str) -> dict:
-    """The run, of its task's current code: its folder, result.json's groups as written, and transcript.json's entries."""
+    """The run, when current: its folder, result.json's groups as written, and transcript.json's entries."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
-    if not current(r["run"]["task"], r["run"]["codehash"]):
-        raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older code than its task's")
+    if not current(r["run"]["task"], r["run"]["task_code_hash"], r["run"]["benchmark_code_hash"]):
+        raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older task or benchmark code than the current")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["entries"]
     return {
         "folder": home.name,
