@@ -3,7 +3,7 @@
   "plugin": "dep-upgrade",
   "task": "upgrade-dependency",
   "version": "0.2.1",
-  "bug": "no proposal of 5 was kept; their failures: ValueError: the verifier rejected the proposed answer and files: judged: No judgement: call judge after your last change | ValueError: the call read_file {\"max_lines\": 200, \"path\": \"dep-upgrade/click-repl-click-8.2/setup.cfg\", \"start_line\": 1} failed: RuntimeError: read_file could not answer {\"path\": \"dep-upgrade/click-repl-click-8.2/setup.cfg\", \"start_line\": 1, \"max_lines\": 200}: dep-upgrade read_file failed: not a file: dep-upgrade/click-repl-click-8.2/setup.cfg | ValueError: the call start_upgrade {\"instance\": \"click-repl-click-8.2\"} failed: ValueError: start_upgrade is no data tool of upgrade-dependency; its data tools, the pure reads, are ['list_files', 'read_file'] | ValueError: the run edit_file {\"edits\": [{\"new\": \"click>=7.0,<9.0\", \"old\": \"click>=7.0,<8.2.0\", \"path\": \"dep-upgrade/click-repl-click-8.2/setup.cfg\"}, {\"new\": \"ctx.protected_args[:] = args\", \"old\": \"ctx.protected_args = args\", \"path\": \"dep-upgrade/click-repl-click-8.2/click_repl/_repl.py\"}, {\"new\": \"ctx.protected_args[:] = args\", \"old\": \"ctx.protected_args = args\", \"path\": \"dep-upgrade/click-repl-",
+  "bug": "not verifiable by design: the student's verifier trusts judgement.json, which only the plugin's judge writes after installing the upgraded dependency, building the project and running its test suite (submissions/dep-upgrade/verifier/task.py, judge.py); a fair agent-side check would have to reproduce that whole install/build/test run",
   "context": null,
   "answer": [],
   "refuse": []
