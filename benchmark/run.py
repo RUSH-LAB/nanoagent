@@ -171,18 +171,28 @@ class Result(Output):
 @dataclass
 class Transcript(Output):
     """The run's trace: one list of entries in time order (:func:`entries`), each exactly one thing that
-    happened, every entry ``{"t", "agent", "model_call", "type", "content"}``: ``t``, seconds since the harness
-    got its work; ``agent``, "main" or a subagent's id; ``model_call``, the number of the model call that
-    produced it (1, 2, ... in the order the harness made them), null for what no model call produced.
-    The types, each holding one content: system_prompt and tool_definitions (as the harness sent them in
-    its first model request; none when it made none) and user_prompt, the agent's setup, first and at t 0 in
-    that order; assistant_reasoning, assistant_message, assistant_tool_call
-    (content {name, arguments}; also tool_call_id), tool_result (the tool's output; also tool_call_id,
-    started_at and ended_at (its execution's start and end; t is its ended_at), is_error and exit_code, null when the harness reports none), injected_system_message,
-    injected_user_message and injected_developer_message (a turn the harness put in its requests),
-    harness_error, harness_retry, context_compaction, subagent_started (the task it was given; also
-    subagent_id and the tool_call_id that started it; its agent is the one that started it) and
-    subagent_finished (its final result; also subagent_id). A subagent's own entries carry its id as agent.
+    happened, every entry ``{"t", "model_call", "type", "content"}``: ``t``, seconds since the harness got
+    its work; ``model_call``, the number of the model call that produced it (1, 2, ... in the order the
+    harness made them), null for what no model call produced. Every harness runs as a single agent.
+    The types are :data:`ENTRY_TYPES`, each entry holding one content, verbatim:
+      * the setup, first and at t 0 in this order: system_prompt (config.yaml's), system_prompt_modified_by_harness
+        (the system prompt the harness sent, only when it differs), tool_definitions (the tools it sent),
+        user_prompt (the use case's) and user_prompt_modified_by_harness (the user text holding the prompt as
+        the harness sent it, only when it differs); the last three only when it made a model request;
+      * written by the model: assistant_reasoning, assistant_message, assistant_tool_call (content {name,
+        arguments}; also tool_call_id), each at the end of its model call;
+      * executed by the harness: tool_result (the tool's output as the harness reports it; also tool_call_id,
+        started_at and ended_at (its execution's; t is its ended_at), is_error and exit_code, null when the
+        harness reports none);
+      * injected by the harness, read from its requests as sent: injected_system_message_by_harness,
+        injected_user_message_by_harness and injected_developer_message_by_harness (a whole turn),
+        injected_text_in_user_message_by_harness (a text part of a user message that also holds the prompt or
+        tool results) and injected_text_in_tool_result_by_harness (text it sent around a tool's reported
+        output; also tool_call_id);
+      * the harness's events: harness_error, harness_retry, context_compaction.
+    A version of the system prompt, tools or user prompt is recorded once, when a request first carries it
+    (a later version at that request's time), and an injection once, when it is first sent: a turn sent again
+    in a later request (its conversation so far) is not recorded again.
     ``model_calls``: every model call the proxy answered, ``{"model_call", "started_at", "ended_at"}`` in call order,
     when its request was sent and its response's last byte arrived, on the same clock as ``t``."""
 
