@@ -3,7 +3,7 @@
 
 We evaluate coding agents on real-world use cases. We collected all of them in a university course that we teach, and then post-processed them ourselves.
 
-In that course, each student submits a \emph{task}, and we describe each task as a \emph{skill}: a short natural-language document that states the rules of the task and the exact format of the answer. A skill may ship data files, but it holds no use case data and no answers.
+In that course, each student submits a \emph{task}, and we describe each task as a \emph{skill}: a short natural-language document that states the steps and rules of the task and the exact format of the answer. The skill is general: it applies equally to every use case of the task and reveals none of their data or answers.
 
 Each task comes with \emph{use cases}, which we derive from the student's own solution. The input of a use case is a prompt a user might type, with all the data it requires. A use case may also provide starting files and declare the network hosts it needs. The expected output is the answer the agent must produce. It comes from the student's own solution and checker.
 
