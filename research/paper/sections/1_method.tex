@@ -1,23 +1,13 @@
 \section{Benchmark Design}
 \label{sec:method}
 
-We evaluate coding agents on real-world use cases.
+We evaluate coding agents on real-world use cases. Every answer is judged by code, so no result depends on the opinion of a model.
 
-\Cref{sec:background} describes where the skills come from and how they are built, \cref{sec:run} shows what one run looks like, and \cref{sec:numbers} gives what we measure and what we found.
+The benchmark is built from three parts. A \emph{skill} is a short natural-language document contributed by a student. It states the rules of a task and the exact format of the answer file, and it may ship data files. It contains neither use case data nor answers. Each skill has one or more \emph{use cases}. A use case is one request a user might type, with all the data it requires. It may also provide initial files and declare the network hosts it needs. Each use case has one \emph{verifier}. A verifier is a deterministic program that holds the expected answer and compares the agent's answer with it. By default the comparison is exact match. A verifier accepts other answers only when the use case genuinely admits several correct ones.
 
-\subsection{Background}
-\label{sec:background}
+The expected answer of a use case is fixed when the use case is built. Its verifier is validated at the same time. The verifier must accept the expected answer and reject every copy of it in which a single value is changed. Nothing outside the skill, its use cases and their verifiers is used, either to run a use case or to judge its result.
 
-\paragraph{Vocabulary.} The benchmark is described with three terms.
-\begin{itemize}
-  \item A \emph{skill} is the unit of the benchmark: a short natural-language document stating the rules and the exact format of the answer file, together with any data files it ships. It contains neither use case data nor answers.
-  \item A \emph{use case} is one request a user might type, with all the data it requires. A use case may additionally provide initial files and declare the network hosts it requires. Each skill has one or more use cases.
-  \item A \emph{verifier} is the deterministic program that judges the answer to one use case. It holds the expected answer and compares the agent's answer with it. By default the comparison is exact match; a verifier accepts other answers only when the use case genuinely admits several correct ones. There is one verifier per use case.
-\end{itemize}
-
-\paragraph{Collection.} The skills come from students: the benchmark contains \NumTasks{} skills contributed by \NumAccounts{} students, with \NumCases{} use cases in total.
-
-\paragraph{Construction.} The expected answer of each use case is fixed when the use case is built, and its verifier is validated at that time: it must accept the expected answer and reject every copy of the expected answer in which a single value is changed. Nothing outside the skill, its use cases and their verifiers is used, either to run a use case or to judge its result.
+The benchmark contains \NumTasks{} skills contributed by \NumAccounts{} students, with \NumCases{} use cases in total. \Cref{sec:run} describes what one run looks like, and \cref{sec:numbers} describes what we measure and what we find.
 
 \subsection{A Run}
 \label{sec:run}
