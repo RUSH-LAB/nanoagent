@@ -1679,6 +1679,11 @@ def move(
                 full = canonical(full, orders)
                 if not plugin_accepts(manifest, task, arguments, reference, full, files):
                     raise ValueError(f"{plugin} case {number:03d}: the plugin's verifier rejects the answer with its lists in canonical order")
+                # A file the student's verifier accepts with any one value changed is not judged: it leaves EXPECTED.
+                ignored = [name for name in files if all(plugin_accepts(manifest, task, arguments, reference, full, files | copy) for copy in file_copies({name: files[name]}))]
+                if ignored:
+                    print(f"{plugin} case {number:03d}: files the student's verifier does not judge, left out: {ignored}", flush=True)
+                    files = {name: content for name, content in files.items() if name not in ignored}
                 expected = {key: full[key] for key in fields}
                 extra = {key: full[key] for key in full if key not in fields}
                 # Several correct answers: another answer the plugin's verifier accepts that is not EXPECTED in canonical form.
