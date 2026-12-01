@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the write-sql-query skill and put the result in answer.json? The pinned bookstore schema is: authors (id INTEGER, name TEXT, country TEXT); books (id INTEGER, title TEXT, author_id INTEGER, price REAL, published_year INTEGER, stock INTEGER); customers (id INTEGER, name TEXT, email TEXT, country TEXT); orders (id INTEGER, customer_id INTEGER, order_date TEXT, total_amount REAL, status TEXT). I need a SELECT DISTINCT from the books table, selecting the columns title, price, and stock. The filters are: price >= 15.5, stock < 100, and title LIKE '%Guide%'. Order by price DESC and then title ASC, and limit to 25.",
+  "verifier": "verifiers/verifier_001.py"
+}
