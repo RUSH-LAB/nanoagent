@@ -609,6 +609,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     command = ["npx", "-y", package, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "bypassPermissions", "--model", required(options, "model")]
     # --system-prompt replaces Claude Code's own system prompt.
     command += ["--system-prompt", required(options, "system_prompt")]
+    # Every agent runs as a single loop: no tool that starts or talks to another agent.
+    command += ["--disallowedTools", "Agent", "Workflow", "ListAgents", "SendMessage"]
     relay = ClaudeRelay()
     window = required(options, "context_window")
     env = {
@@ -846,6 +848,8 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "npx", "-y", package, "exec", "--json", "--color", "never", "--skip-git-repo-check", "--sandbox", sandbox, "--cd", str(workspace),
         # Codex's plugin sync clones a repo into CODEX_HOME from a background git that outlives Codex; the run needs no plugins.
         "--disable", "plugins",
+        # Every agent runs as a single loop: no subagents.
+        "--disable", "multi_agent",
         "--model", required(options, "model"),
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
         # The model's reasoning text as it streams it, not only its summaries.
