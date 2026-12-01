@@ -1,6 +1,6 @@
 ---
 name: largest-blast-radius
-description: Splits a group dinner bill to the cent, with shared dishes, coupons, tax and tip. Use it when asked who owes what for a meal.
+description: Picks the endpoint whose 5xx errors reached the most distinct users, from given per-endpoint estimates, with its count and the total. Use it for blast-radius triage.
 ---
 
 # Largest blast radius

@@ -35,7 +35,7 @@ Handle one flight booking request under the province's Travel, Meal and Hospital
 
 - The reason code, from the closed list, names the ground of the decision. When no ticket is bought, it names why: the contract does not cover travel costs (CONTRACT_EXCLUDES_TRAVEL_COSTS), or the request is outside the directive (OUTSIDE_POLICY_SCOPE). A standard booking at the lowest fare is LOWEST_FARE.
 - The approver is the role whose sign-off the decision relies on, whether on file or still awaited. Use NONE when the decision relies on no one's sign-off, even if a sign-off for something else is on file, and NOT_NAMED when a sign-off is needed but the directive names no role.
-- The clause is the section of the directive the decision rests on, from the closed list.
+- The clause is the section of the directive the decision rests on, from the closed list. A refusal because a consultant's or contractor's contract does not cover travel costs rests on CONSULTANTS_AND_CONTRACTORS (the section on expenses for consultants and other contractors), not on the travel-approval sections; a refusal of a regular commute or of personal travel rests on TRAVEL; a booking at the lowest fare rests on AIR_TRAVEL.
 
 ## Your answer
 

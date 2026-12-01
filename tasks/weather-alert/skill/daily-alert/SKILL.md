@@ -42,6 +42,8 @@ Write the report to `weather-alert/<date>.json`, where `<date>` is the date stri
   - `city`: the city's name.
   - `variables`: a list of the unavailable variables, using the same variable names as in the conditions.
 
+List `alerts` and `unavailable` sorted by city name, A to Z (plain character order, as Python's sorted() gives). List each alert's `matched` and each unavailable city's `variables` in the order the conditions are given.
+
 ## Your answer
 
 Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
