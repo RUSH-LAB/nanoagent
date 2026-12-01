@@ -708,6 +708,17 @@ def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) ->
     return made[0][:3]
 
 
+def reference_writes(manifest, tool: str, arguments: dict[str, Any], timeout: float) -> bool:
+    """Whether the reference, called on the case's input in a fresh workspace, leaves files there (besides a hidden
+    folder): it makes the tree the task works on."""
+    with tempfile.TemporaryDirectory() as scratch:
+        try:
+            asyncio.run(plugins.call_tool(manifest, tool, arguments, workspace=Path(scratch), timeout=timeout))
+        except (RuntimeError, ValueError, TypeError):
+            return False  # it cannot answer this input: the proposal's own checks say why
+        return any(path.is_file() and not path.relative_to(scratch).parts[0].startswith(".") for path in Path(scratch).rglob("*"))
+
+
 def writes_files(manifest, task, calls: list[dict[str, Any]], timeout: float) -> bool:
     """Whether data calls leave files the task works on in their workspace (they are inputs, not pure reads)."""
     try:
@@ -1085,6 +1096,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_TIMES.set({})
                     plugins.CASE_ENV.set(None)
+                    generated = any(entry.get("tool") not in (None, tool) and entry.get("arguments") == arguments for entry in value["inputs"])
+                    if tool is not None and generated and reference_writes(manifest, tool, arguments, config.timeout):
+                        # The inputs are generated from the case's input by another tool, and the reference itself makes
+                        # that tree (its tree is the agent's start): the inputs are the reference call, by code.
+                        value["inputs"] = [entry for entry in value["inputs"] if "file" in entry] + [{"tool": tool, "arguments": arguments}]
                     if value["calls"] and "$from" not in json.dumps(value["calls"]) and writes_files(manifest, task, value["calls"], config.timeout):
                         # Calls that write the files the task works on are inputs, moved there by code (made twice, they
                         # must write the same bytes): the agent reads the files, which the context must name.
