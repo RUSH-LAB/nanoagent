@@ -98,8 +98,8 @@ RESOURCE_HEADING = "The task's resource files, which its skill folder carries: e
 INPUTS_HEADING = "The files this case's workspace starts with, made by these calls and copies (JSON):"
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
-# Text that is code: it starts with a definition or an import.
-CODE = re.compile(r"\s*(def |class |import |from \w+ import )")
+# Text that is code: it starts with a Python definition or import, or an SQL statement.
+CODE = re.compile(r"\s*(def |class |import |from \w+ import |(?i:select|with|insert|update|delete)\s)")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -467,7 +467,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
-            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"")
+            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"; a call that starts a run is no data call: use the reads that work without a run (such as a search with an empty run id)")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     for read in reads:
         if "untraceable" in read:
@@ -504,7 +504,7 @@ def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dic
     build_output(call["arguments"], manifest.tool(call["tool"]).input_type)
     output, reads = traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)
     if traced(manifest, task, call["tool"], call["arguments"], timeout, pure=True)[0] != output:
-        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read")
+        raise ValueError(f"{call_key(call)} gives another output when made again, so it is no pure read: a call that starts a run (a fresh run id) is no data call; use the tools' reads that work without a run (such as a search with an empty run id)")
     return output, reads
 
 
@@ -856,7 +856,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
-                        record["answer"] = (answer, runs | files, reference)
+                        record["answer"] = (answer, runs | files, reference, sorted(runs))
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -972,7 +972,7 @@ benchmark/make_cases.py.
     python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
+JSON, a .jsonl file's lines each parsed, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
 order the skill fixes, text as written, and true or false never taken for a number. The reason names the
 first value that differs.
 \"\"\"
@@ -994,7 +994,8 @@ def check(workspace):
         except UnicodeDecodeError:
             return {{"correct": False, "reason": f"{{name}} is not UTF-8 text"}}
         try:
-            pending.append((name, json.loads(text) if name.endswith(".json") else text, EXPECTED[name]))
+            parsed = json.loads(text) if name.endswith(".json") else [json.loads(line) for line in text.splitlines() if line.strip()] if name.endswith(".jsonl") else text
+            pending.append((name, parsed, EXPECTED[name]))
         except json.JSONDecodeError as error:
             return {{"correct": False, "reason": f"{{name}} is not JSON: {{error}}"}}
     while pending:
@@ -1540,8 +1541,12 @@ def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str
 
 
 def file_contents(files: dict[str, str]) -> dict[str, Any]:
-    """The files as a files verifier's EXPECTED holds them: a .json file parsed, any other as its text."""
-    return {name: json.loads(content) if name.endswith(".json") else content for name, content in files.items()}
+    """The files as a files verifier's EXPECTED holds them: a .json file parsed, a .jsonl file's lines each
+    parsed, any other as its text."""
+    return {
+        name: json.loads(content) if name.endswith(".json") else [json.loads(line) for line in content.splitlines() if line.strip()] if name.endswith(".jsonl") else content
+        for name, content in files.items()
+    }
 
 
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
@@ -1550,7 +1555,8 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     plugins.seeded(workspace)
     for name, content in (expected.items() if with_files else [("answer.json", expected)]):
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        (workspace / name).write_text(json.dumps(content) if name.endswith(".json") else str(content), encoding="utf-8")
+        text = json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content) if name.endswith(".jsonl") else str(content)
+        (workspace / name).write_text(text, encoding="utf-8")
 
 
 def linted(path: Path) -> None:
@@ -1603,16 +1609,19 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
-        found, fields, orders, fixed, turned = [], None, {}, set(), set()
+        found, fields, orders, fixed, turned, downloaded = [], None, {}, set(), set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
             data = case_data(manifest, task, arguments, cases.context, config.timeout)
             data = {key: value for key, value in data.items() if key not in handles(data, banned)}
             full, files, others = None, {}, []
+            fetched: list[str] = []
             if refusal is None:
                 if given and given[index] is not None:
                     full, files = given[index][:2]
+                    # The files the case's runs wrote (a tool's download), not the model.
+                    fetched = list(given[index][3]) if len(given[index]) > 3 else []
                     # The reference the answer was proven against when the case was made (its files may postdate it).
                     reference = given[index][2] if len(given[index]) > 2 and given[index][2] is not None else reference
                     others = []
@@ -1647,6 +1656,7 @@ def move(
                 orders |= free
                 fixed |= not_free
             found.append((arguments, reference, data, full, files, others))
+            downloaded |= set(fetched)
         if clash := sorted(fixed & set(orders)):
             raise ValueError(f"{plugin}: the plugin's verifier ignores the order of {clash} in one case and not in another")
         with_files = any(files for *_, files, _ in found)
@@ -1675,6 +1685,11 @@ def move(
                 full = canonical(full, orders)
                 if not plugin_accepts(manifest, task, arguments, reference, full, files):
                     raise ValueError(f"{plugin} case {number:03d}: the plugin's verifier rejects the answer with its lists in canonical order")
+                # A file the student's verifier accepts with any one value changed is not judged: it leaves EXPECTED.
+                ignored = [name for name in files if all(plugin_accepts(manifest, task, arguments, reference, full, files | copy) for copy in file_copies({name: files[name]}))]
+                if ignored:
+                    print(f"{plugin} case {number:03d}: files the student's verifier does not judge, left out: {ignored}", flush=True)
+                    files = {name: content for name, content in files.items() if name not in ignored}
                 expected = {key: full[key] for key in fields}
                 extra = {key: full[key] for key in full if key not in fields}
                 # Several correct answers: another answer the plugin's verifier accepts that is not EXPECTED in canonical form.
@@ -1690,7 +1705,7 @@ def move(
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
-                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and "\n" in text.strip() and text not in json.dumps(data, ensure_ascii=False)]
+                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 if written_code or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
@@ -1725,6 +1740,8 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if manifest.hosts and with_files and isinstance(expected, dict) and any(text == content for name, content in expected.items() if name in downloaded):
+                    continue  # a file a tool downloaded from a host the task declares, which the agent downloads too
                 if derived(text, given):
                     continue  # computed from the case's own words (a repaired record)
                 if structured(text):
