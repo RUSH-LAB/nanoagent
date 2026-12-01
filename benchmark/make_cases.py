@@ -810,6 +810,20 @@ def tools_needed(manifest, task, tool: str, arguments: dict[str, Any], timeout: 
     return None if verdict["valid"] else NEEDS_TOOLS + verdict["message"]
 
 
+def served_reference(manifest, task, timeout: float) -> str | None:
+    """The task's reference tool, or None when the plugin's server does not serve it as declared: then the
+    case is made as for a task without one, the student's verifier judging the answer by itself."""
+    tool = reference_tool(task)
+    if tool is None:
+        return None
+    with tempfile.TemporaryDirectory() as scratch:
+        served = asyncio.run(plugins.served_tools(manifest, workspace=Path(scratch), timeout=timeout))
+    if tool not in served:
+        print(f"{manifest.id}: its server does not serve its reference {tool}: made as a task without a reference", flush=True)
+        return None
+    return tool
+
+
 def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
     """The first verdict of an existing cases file's cases to answer that is not None, else None."""
     with plugins.prepared_plugin(cases.plugin, config.sync_timeout) as folder:
@@ -844,7 +858,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
         with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as folder:
             manifest = plugins.load_manifest(folder)
             task = manifest.task(task_id)
-            tool = reference_tool(task)
+            tool = served_reference(manifest, task, config.timeout)
             answering = {"context", "input", "calls", "answer", "files", "runs", "resources", "inputs"}
             if tool is None:
                 keys, pinning = answering, f"{config.unpinned}\n{config.answer_files}"
@@ -1756,7 +1770,7 @@ def move(
     with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
-        tool = reference_tool(task)
+        tool = served_reference(manifest, task, config.timeout)
         general, banned = general_values(manifest, task), plugin_names(manifest)
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
@@ -1868,6 +1882,9 @@ def move(
                 volatile |= {token for text in [*(leaf for leaf in leaves(full) if isinstance(leaf, str)), *files] for token in re.findall(r"\b[0-9a-f]{12,}\b", text) if token not in case_text}
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
+                if written_code and not any(accepted for _, accepted in judged[1:]):
+                    # check of code must be proven to accept other correct code, not only EXPECTED's.
+                    raise ValueError(f"{plugin} case {number:03d}: its answer is code, and no other implementation the student's verifier accepts was found, so no check can be proven to accept correct code other than EXPECTED's")
                 if written_code or volatile or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
