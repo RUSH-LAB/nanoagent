@@ -37,7 +37,7 @@ The list covers every current member of the index; no stock is missing.
 1. Read the last trading day, the number of trading days, and the minimum drop percentage from the provided information.
 2. Examine each stock’s percent change and keep only those that satisfy the criterion described above.
 3. Arrange the kept stocks according to the ordering rule.
-4. In your final answer, report the last trading day, the number of trading days, and the minimum drop percentage exactly as given, along with the ordered list of qualifying stocks. For each qualifying stock, reproduce its symbol, name, start date, start price, end price, and percent change exactly as they appeared in the input, without any modification.
+4. In your final answer, report the last trading day, the number of trading days, and the minimum drop percentage exactly as given, along with the ordered list of qualifying stocks. For each qualifying stock, reproduce its symbol, name, start date, start price, end price, and percent change exactly as they appeared in the input, without any modification. Copy each name character for character, stray spaces included: a name may end in a space just before the comma that follows it, and that space is part of the name.
 
 You may use any computational aids (such as a shell or Python) to parse, filter, or sort the data as you see fit.
 
