@@ -1,0 +1,4 @@
+{
+  "prompt": "Please solve this custom chess puzzle. The puzzle_id is custom, and the given position is 6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1, with mate in 1. Use the solve-mate skill, which explains how to find the key move and a main line that ends in checkmate. Moves are in UCI notation, like e2e4 or e7e8q. The key must force mate within the given number of moves, whatever the opponent plays, and the main line must be legal, ending with the mating move. In the answer, the puzzle_id should be the same custom as the input. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

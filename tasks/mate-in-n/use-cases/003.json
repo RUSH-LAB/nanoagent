@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve this chess puzzle for me? The puzzle id is custom, and the position is given by this FEN: rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2. Since the FEN has a 'b' for black, black is the side to move, and it’s a mate in 1. Please use the solve-mate skill to find the key move and the main line. The moves should be in UCI notation, like e2e4 for a simple pawn move, or e7e8q if there’s a promotion to a queen. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_003.py"
+}
