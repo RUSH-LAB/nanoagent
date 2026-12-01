@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you handle this travel booking for me? Everything's in request.json and options.json. The request has the origin, destination, budget, and currency, plus the preferences which say which flight ID the traveler wants and how many hotel nights they need. On the options side, there's the same request object, a list of flights with their IDs, origins, destinations, and prices, a list of hotels with their IDs, cities, and nightly prices, and an empty trains list. Pick the flight whose ID matches the preferred one, and pick a hotel whose city matches the destination, and make sure the flight price plus the hotel's nightly price times the number of hotel nights doesn't go over the budget. Then write output.json with the flight ID, hotel ID, hotel nights, total cost, and currency, and also write action_trace.json with the four steps: first loading the request with the origin, destination, budget, and currency, second listing all the flight IDs and marking the chosen one, third listing all the hotel IDs and marking the chosen one, and fourth checking the budget with the flight price, nightly price, hotel nights, the lodging total, the total cost, the budget, and whether it's within budget. Please use the select-a-flight-and skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "options.json": "use-cases/files/001/options.json",
+    "request.json": "use-cases/files/001/request.json"
+  }
+}
