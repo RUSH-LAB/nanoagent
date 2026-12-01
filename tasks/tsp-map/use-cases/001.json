@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you find the shortest tour for the map-38 case? It's a 480 by 360 pixel map with five cities. City 1 is at 283, 47; city 2 is at 127, 98; city 3 is at 380, 180; city 4 is at 127, 262; and city 5 is at 283, 313. The distance table, with distances rounded to the nearest whole number by TSPLIB EUC_2D, is: for city 1, 0, 164, 165, 266, 266; for city 2, 164, 0, 266, 164, 266; for city 3, 165, 266, 0, 266, 165; for city 4, 266, 164, 266, 0, 164; and for city 5, 266, 266, 165, 164, 0. I need a tour that starts at any city, visits each of the five exactly once, and returns to the start with the smallest total distance; either direction is fine. Use the shortest-tour skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
