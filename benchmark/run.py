@@ -291,11 +291,9 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     if handed != prompt:
         raise RuntimeError(f"{harness}'s runner handed the harness {handed!r}, not the case's prompt verbatim")
     # The setup the harness sent and the text it injected, as its requests carried them.
-    done["sent"], done["injected"] = None, []
-    if proxy.requests:
-        done["sent"] = proxy.setup(prompt)
-        reported = {event["id"]: event["output"] for event in done["timeline"] if event["type"] == "tool"}
-        done["injected"] = [{**turn, "t": turn["at"] - done["wall"]} for turn in proxy.injected(done["sent"]["user"], reported)]
+    reported = {event["id"]: event["output"] for event in done["timeline"] if event["type"] == "tool"}
+    done["setup"] = [{**version, "t": version["at"] - done["wall"]} for version in proxy.setup(prompt)]
+    done["injected"] = [{**turn, "t": turn["at"] - done["wall"]} for turn in proxy.injected(prompt, reported)]
     # Events reported after the fact join the others in the order they happened.
     done["timeline"].sort(key=lambda event: event["t"])
     return done
@@ -375,10 +373,9 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] != harness_version(config.harness.value):
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
-    trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["sent"], {call["model_call"]: call["ended_at"] for call in calls})
-    # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
-    # tools running at once counted once (a subagent's work is the time of the tool call that started it).
-    spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
+    trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
+    # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
+    spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
     for start, end in spans:
         tools_s += max(0.0, end - max(start, reached))
@@ -440,60 +437,61 @@ INJECTED_TYPES = {
 }
 
 
-def entries(system_prompt: str, prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str, Any]], sent: dict[str, Any] | None, ended: dict[int, float]) -> list[dict[str, Any]]:
-    """The run's trace (Transcript.entries), from the runner's timeline (sorted by t), the turns the
-    harness injected in its requests (proxy.injected), its first request's system prompt and tools and
-    when each model call ended (``ended``, by call number, on the run's clock). An assistant_tool_call is
-    the model's, at the end of the model call that wrote it; its execution is its tool_result's."""
+def entries(system_prompt: str, prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str, Any]], setup: list[dict[str, Any]], ended: dict[int, float]) -> list[dict[str, Any]]:
+    """The run's trace (Transcript.entries), from the runner's timeline (sorted by t), the text the
+    harness injected in its requests (proxy.injected), each version of the system prompt, tools and user
+    prompt its requests carried (proxy.setup) and when each model call ended (``ended``, by call number, on
+    the run's clock). An assistant_tool_call is the model's, at the end of the model call that wrote it;
+    its execution is its tool_result's."""
     out: list[dict[str, Any]] = []
-    calls = 0
-    current: dict[str, int] = {}
+    current: int | None = None
     started: dict[str, float] = {}
 
-    def entry(t: float, agent: str, kind: str, content: Any, model_call: int | None = None, **metadata: Any) -> dict[str, Any]:
-        item = {"t": t, "agent": agent, "model_call": model_call, "type": kind, "content": content, **metadata}
-        out.append(item)
-        return item
+    def entry(t: float, kind: str, content: Any, model_call: int | None = None, **metadata: Any) -> None:
+        out.append({"t": t, "model_call": model_call, "type": kind, "content": content, **metadata})
 
-    # The agent's setup, held from the start and sent in this order in every request: first (the sort is stable).
-    entry(0.0, "main", "system_prompt", system_prompt)
-    if sent is not None and sent["system"] != system_prompt:
-        entry(0.0, "main", "system_prompt_modified_by_harness", sent["system"])
-    if sent is not None:
-        entry(0.0, "main", "tool_definitions", sent["tools"])
-    entry(0.0, "main", "user_prompt", prompt)
-    if sent is not None and sent["user"] != prompt:
-        entry(0.0, "main", "user_prompt_modified_by_harness", sent["user"])
+    # The setup, first and in this order (the sort is stable): the benchmark's system prompt, the version the
+    # harness first sent when it differs, the tools, the use case's prompt and the harness's first version of
+    # it when it differs. A later version, when a request first carries it.
+    versions = {"system": "system_prompt_modified_by_harness", "tools": "tool_definitions", "user": "user_prompt_modified_by_harness"}
+    first = {version["part"]: version["content"] for version in setup if version["first"]}
+    entry(0.0, "system_prompt", system_prompt)
+    if "system" in first and first["system"] != system_prompt:
+        entry(0.0, versions["system"], first["system"])
+    if "tools" in first:
+        entry(0.0, versions["tools"], first["tools"])
+    entry(0.0, "user_prompt", prompt)
+    if "user" in first and first["user"] != prompt:
+        entry(0.0, versions["user"], first["user"])
+    for version in setup:
+        if not version["first"]:
+            entry(version["t"], versions[version["part"]], version["content"])
     for event in timeline:
-        t, kind, agent = event["t"], event["type"], event.get("parent") or "main"
-        if kind == "subagent_start" or agent != "main":
+        t, kind = event["t"], event["type"]
+        if kind == "subagent_start" or "parent" in event:
             # Every harness runs as a single agent loop, its subagent tools off (README.md).
             raise RuntimeError(f"the harness started a subagent ({json.dumps(event)}), but every harness runs as a single agent")
         if kind == "call":
-            calls += 1
-            current[agent] = calls
+            current = (current or 0) + 1
         elif kind == "delta":
             wanted = "assistant_reasoning" if event["kind"] == "reasoning" else "assistant_message"
-            last = next((item for item in reversed(out) if item["agent"] == agent), None)
-            if last is not None and last["type"] == wanted and last["model_call"] == current.get(agent):
-                last["content"] += event["text"]
+            if out[-1]["type"] == wanted and out[-1]["model_call"] == current:
+                out[-1]["content"] += event["text"]
             else:
-                entry(t, agent, wanted, event["text"], current.get(agent))
+                entry(t, wanted, event["text"], current)
         elif kind == "tool_start":
             started[event["id"]] = t
         elif kind == "tool":
-            begun = started.get(event["id"])
-            call = current.get(agent)
-            if call not in ended:
-                raise RuntimeError(f"tool call {event['id']} came from model call {call}, which the proxy has no clock for")
-            entry(ended[call], agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, call, tool_call_id=event["id"])
-            entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, ended_at=t, is_error=event["is_error"], exit_code=event.get("exit_code"))
+            if current not in ended:
+                raise RuntimeError(f"tool call {event['id']} came from model call {current}, which the proxy has no clock for")
+            entry(ended[current], "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, current, tool_call_id=event["id"])
+            entry(t, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=started.get(event["id"]), ended_at=t, is_error=event["is_error"], exit_code=event.get("exit_code"))
         elif kind == "note":
             if event["kind"] == "injected":
                 continue
-            entry(t, agent, NOTE_TYPES[event["kind"]], event["text"])
+            entry(t, NOTE_TYPES[event["kind"]], event["text"])
     for turn in injected:
-        entry(turn["t"], "main", INJECTED_TYPES[turn["source"]], turn["text"], **({"tool_call_id": turn["tool_call_id"]} if "tool_call_id" in turn else {}))
+        entry(turn["t"], INJECTED_TYPES[turn["source"]], turn["text"], **({"tool_call_id": turn["tool_call_id"]} if "tool_call_id" in turn else {}))
     out.sort(key=lambda item: item["t"])
     if unknown := sorted({item["type"] for item in out} - set(ENTRY_TYPES)):
         raise RuntimeError(f"the trace has entry types outside run.ENTRY_TYPES: {unknown}")

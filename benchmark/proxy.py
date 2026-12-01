@@ -143,7 +143,7 @@ def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[st
         elif role in {"user", "system", "developer"} and kind == "message" and not (index == 0 and system_first(path, conversation)):
             parts = [] if isinstance(content, str) else [part for part in content or [] if part.get("type") == "tool_result"]
             results = [(part["tool_use_id"], tool_text(part.get("content"))) for part in parts]
-            own = [part for part in texts(content) if part != prompt]
+            own = [part for part in texts(content) if prompt not in part]
             if parts or len(own) < len(texts(content)):
                 said += [{"source": "text_in_user", "text": part} for part in own]
             elif own:
@@ -178,16 +178,16 @@ def system_first(path: str, conversation: list[dict[str, Any]]) -> bool:
     return not path.endswith(MESSAGES) and bool(conversation) and conversation[0].get("role") in {"system", "developer"}
 
 
-def sent_prompt(path: str, body: dict[str, Any], prompt: str) -> dict[str, Any]:
+def sent_prompt(path: str, body: dict[str, Any], prompt: str, first: bool) -> dict[str, Any]:
     """The system prompt, tools and user prompt a model request carries, as sent: the Messages API's
     ``system``, the Responses API's ``instructions``, and a first system or developer message
     (:func:`system_first`); the one text part of a user message that holds the case's ``prompt``."""
     conversation = items(path, body)
     parts = [text(body.get("system")), body.get("instructions") or "", text(conversation[0]["content"]) if system_first(path, conversation) else ""]
     user = [part for item in conversation if item.get("role") == "user" for part in texts(item.get("content")) if prompt in part]
-    if len(user) != 1:
-        raise RuntimeError(f"the harness's first request carries {len(user)} user text parts holding the case's prompt, not one")
-    return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or [], "user": user[0]}
+    if len(user) > 1 or (first and not user):
+        raise RuntimeError(f"a request of the harness carries {len(user)} user text parts holding the case's prompt, not one")
+    return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or [], **({"user": user[0]} if user else {})}
 
 
 def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_output: int) -> dict[str, Any]:
@@ -266,10 +266,18 @@ class Proxy:
         stem.with_suffix(".request.json").write_bytes(data)
         return stem
 
-    def setup(self, prompt: str) -> dict[str, Any]:
-        """The first model request's system prompt, tools and user prompt, as sent (sent_prompt)."""
-        _, path, body = self.requests[0]
-        return sent_prompt(path, body, prompt)
+    def setup(self, prompt: str) -> list[dict[str, Any]]:
+        """Each version of the system prompt, tools and user prompt the requests carried (sent_prompt), once,
+        when a request first carries it: ``part`` (system, tools or user), ``content``, ``at`` (when the
+        request came) and ``first`` (the first request's)."""
+        versions: list[dict[str, Any]] = []
+        last: dict[str, Any] = {}
+        for index, (at, path, body) in enumerate(self.requests):
+            for part, content in sent_prompt(path, body, prompt, index == 0).items():
+                if part not in last or content != last[part]:
+                    last[part] = content
+                    versions.append({"part": part, "content": content, "at": at, "first": index == 0})
+        return versions
 
     def injected(self, prompt: str, reported: dict[str, str]) -> list[dict[str, Any]]:
         """The text the harness put in its requests (:func:`conversation`), each once, when it first sent it:
