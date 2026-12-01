@@ -2,7 +2,7 @@
 
     uv run research/paper/make_tables.py
 
-Every number the text states, as a macro, from submissions/, cases/, tasks/, benchmark/ and its configs.
+Every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs.
 """
 
 import json
@@ -27,15 +27,11 @@ def counts() -> dict[str, object]:
     sources = json.loads((ROOT / "submissions/sources.json").read_text())
     if sorted(sources) != submissions:
         raise ValueError("submissions/sources.json does not name exactly the folders in submissions/")
-    tasks = sorted(path.name for path in (ROOT / "tasks").iterdir() if path.is_dir())
-    cases = {path.stem: json.loads(path.read_text()) for path in (ROOT / "cases").glob("*.json")}
-    if both := sorted(set(tasks) & set(cases)):
-        raise ValueError(f"made tasks keep no cases file: {both}")
+    # A made task holds use-cases/; its student account is the owner of its submission's repo.
+    tasks = [path.name for path in (ROOT / "tasks").iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))]
     return {
-        "NumTasks": len(submissions),
-        "NumAccounts": len({source["repo"].split("/")[3].lower() for source in sources.values()}),
-        # A kept case is a made task (tasks/<t>/) or a cases file with no bug (cases/<t>.json, not yet made).
-        "NumKept": len(tasks) + sum(entry["bug"] is None for entry in cases.values()),
+        "NumTasks": len(tasks),
+        "NumAccounts": len({sources[task]["repo"].split("/")[3].lower() for task in tasks}),
     }
 
 

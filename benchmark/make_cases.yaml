@@ -21,7 +21,7 @@ file_chars: 20000
 source_chars: 120000
 # Plugins with kept cases to make tasks of: tasks/<plugin>/{skill,use-cases,verifiers}/ (see plugins.py).
 move: []
-# Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
+# Plugins to make again under these rules, even if listed in submissions/invalid.json: a fresh case, then its task.
 remake: []
 # Re-render every made task's answer shape and working-directory wording from its contract (nothing else changes).
 reshape: false

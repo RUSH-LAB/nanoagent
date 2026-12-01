@@ -17,12 +17,12 @@ A task is made from two things outside it, used only at make time:
 submissions/<plugin>/        the student's original code, byte for byte
 submissions/sources.json     where each submission came from
 submissions/invalid.json     the submissions that are not valid tasks, and why
-cases/<plugin>.json          our working data for the plugin: its case inputs and context, or its bug
+cases/<plugin>.json          our working data for the plugin: its case inputs and context
 ```
 
 **submissions/<plugin>/** is the student's code, unchanged. It is used only to make a task: to compute EXPECTED and to learn the rules. It is never used at run or judge time. The skill, use cases and verifiers assume nothing inside it exists.
 
-**cases/<plugin>.json** is the input for making the task. It is removed once the task is made. A plugin entered as having a bug (`bug` set) keeps its reason there and gets no `tasks/<plugin>/`.
+**cases/<plugin>.json** is the input for making the task. It is removed once the task is made. An invalid submission has no cases file and no `tasks/<plugin>/`: it is recorded only in submissions/invalid.json.
 
 **SKILL.md** has frontmatter with `name` and `description`, valid YAML (written with `yaml.safe_dump`, checked by `plugins.skill_frontmatter`): one line of what the skill does and when to use it, at most 200 characters, with no repetition. The body gives the general rules in plain English, then the shape of `answer.json`, with placeholders such as `<dollars with two decimals>` (a number's, a boolean's or a nullable value's written without quotes, its type first: `<a whole number: usable addresses>`), the canonical form of the answer wherever the task allows several (such as "List `shares` sorted by `person`, A to Z"), and, only for a task with a case to decline, when and how to decline. It holds no case data, no answer values, and no plugin file, tool or path names.
 

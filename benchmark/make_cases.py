@@ -27,16 +27,17 @@ call (tracer/sitecustomize.py, loaded into the plugin's server): every call to a
 implementation or a plugin function it reaches, with its arguments, and every plugin data file opened.
 Each of the reference's reads must be one a data call also made, or, for a function call, have every
 value of its arguments in the case's input, call arguments or outputs. Otherwise the proposal is
-rejected; when the plugin's reads cannot be traced, the task is entered as having a bug.
+rejected; when the plugin's reads cannot be traced, no case is made.
 
-Otherwise the error goes back to the model, up to `attempts` proposals; a task with none kept, or a
-plugin that cannot be readied, gets a cases file with its bug instead, and is never tried again.
+Otherwise the error goes back to the model, up to `attempts` proposals; for a task with none kept, or a
+plugin that cannot be readied, the reason is printed and no cases file is written. A plugin listed in
+submissions/invalid.json is never tried; `remake` makes it again.
 
 A task a tool pins also needs an answer a coding agent can give without the plugin's tools: the
 verifier must accept the pinned answer itself, kept to the task's output fields, in a fresh, empty
-workspace. When it rejects it, the task is entered as having a bug: it needs the plugin's tools. When
+workspace. When it rejects it, no case is made: it needs the plugin's tools. When
 the pinned answer is no task output, the case is kept and listed as not checkable. Every existing
-cases file is checked so first, without a model or a harness: one that fails is entered as a bug.
+cases file is checked so first, without a model or a harness: one that fails is removed, with its reason printed.
 Each cases file keeps the plugin version it was checked at, and is not checked again at that version
 unless `recheck` is set. A case with data is checked by the same rules as a new one.
 """
@@ -120,7 +121,7 @@ class MakeCasesConfig(Config):
     # Plugins with kept cases to make tasks of (tasks/<plugin>/, see plugins.py), and the model's request for a skill's
     # general how-to, with the task's {description}, {instructions}, a case's {context} and the answer's {fields}.
     move: list[str] = MISSING
-    # Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
+    # Plugins to make again under these rules, even if listed in submissions/invalid.json: a fresh case, then its task.
     remake: list[str] = MISSING
     # Re-render every made task's answer shape (placeholders of numbers, booleans and nullable values without
     # quotes) and its working-directory wording, from its contract's types; nothing else of a skill changes.
@@ -172,9 +173,10 @@ def cases_file(plugin: str) -> Path:
     return plugins.CASES / f"{plugin}.json"
 
 
-def enter_bug(plugin: str, task: str, version: str, reason: str) -> None:
-    write_output(str(cases_file(plugin)), Cases(plugin=plugin, task=task, version=version, bug=reason, context=None, answer=[], refuse=[]))
-    print(f"{plugin} · {task}: entered as having a bug: {reason[:300]}", flush=True)
+def not_made(plugin: str, task: str, reason: str) -> None:
+    """The plugin's case could not be made: its cases file, if any, is removed, and the reason printed."""
+    cases_file(plugin).unlink(missing_ok=True)
+    print(f"{plugin} · {task}: no case made: {reason[:300]}", flush=True)
 
 
 class Spend:
@@ -1110,7 +1112,7 @@ def check_existing(config: MakeCasesConfig, cases: Cases) -> str | None:
 
 
 def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str, version: str, task_id: str, ready: Path | None = None) -> dict[str, Any]:
-    """Propose and check one task's case; write its cases file, with the case kept or the bug."""
+    """Propose and check one task's case; write its cases file when the case is kept."""
     record: dict[str, Any] = {"plugin": plugin, "task": task_id, "attempts": 0}
     path = cases_file(plugin)
     try:
@@ -1317,7 +1319,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
         record["reason"] = f"{NOT_COVERED}its reads cannot be traced: {why}"
     except (subprocess.SubprocessError, RuntimeError, ValueError, OSError) as failure:
         record["reason"] = f"the plugin or its task could not be readied: {type(failure).__name__}: {failure}"
-    enter_bug(plugin, task_id, version, record["reason"])
+    not_made(plugin, task_id, record["reason"])
     return record
 
 
@@ -2204,8 +2206,6 @@ def move(
     if not cases_file(plugin).is_file():
         raise FileNotFoundError(f"{plugin} has no cases/{plugin}.json to make its task from")
     cases = load_output(str(cases_file(plugin)), Cases)
-    if cases.bug is not None:
-        raise ValueError(f"{plugin} has no cases to make a task of: {cases.bug}")
     with nullcontext(ready) if ready is not None else plugins.prepared_plugin(plugin, config.sync_timeout) as root:
         manifest = plugins.load_manifest(root)
         task = manifest.task(cases.task)
@@ -2480,8 +2480,8 @@ def skill_name(task, plugin: str) -> str:
 
 
 def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -> None:
-    """A plugin made again under these rules: a fresh case (make_case, ignoring its cases file: a bug or kept
-    cases), then its task (move). When either cannot be made, the cases file gets the new reason."""
+    """A plugin made again under these rules: a fresh case (make_case, ignoring any cases file), then its
+    task (move). When either cannot be made, its cases file is removed and the reason printed."""
     _, version, task_id = plugin_row(plugins.SUBMISSIONS / plugin)
     # The plugin is readied once, for its case and its task.
     try:
@@ -2493,11 +2493,11 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
                 if "tool_runs" in record:
                     TOOL_RUNS.set((record["tool_runs"], record["answer"][0], config.timeout, record["tool_records"]))
                 move(config, client, plugin, [record.get("answer")], [record.get("variants", [])], ready)
-            except Exception as failure:  # any failure of the task is the plugin's new bug
-                enter_bug(plugin, task_id, version, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
+            except Exception as failure:  # any failure of the task is the plugin's reason
+                not_made(plugin, task_id, f"a fresh case was kept, but its task could not be made: {type(failure).__name__}: {failure}")
                 raise
     except subprocess.SubprocessError as failure:
-        enter_bug(plugin, task_id, version, f"the plugin could not be readied: {type(failure).__name__}: {str(failure)[-300:]}")
+        not_made(plugin, task_id, f"the plugin could not be readied: {type(failure).__name__}: {str(failure)[-300:]}")
         raise
 
 
@@ -2591,13 +2591,11 @@ def main(config: MakeCasesConfig) -> int:
     rows = [plugin_row(folder) for folder in sorted(plugins.SUBMISSIONS.iterdir()) if folder.is_dir()]
     benchmarked = {plugin: task for plugin, _, task in rows if task}
     versions = {plugin: version for plugin, version, _ in rows}
-    files = {plugin: load_output(str(cases_file(plugin)), Cases) for plugin in versions if cases_file(plugin).is_file()}
-    buggy = {plugin for plugin, cases in files.items() if cases.bug is not None}
-    existing = {plugin: cases for plugin, cases in files.items() if cases.bug is None}
-    for plugin, cases in files.items():
+    invalid = json.loads((plugins.SUBMISSIONS / "invalid.json").read_text(encoding="utf-8"))
+    existing = {plugin: load_output(str(cases_file(plugin)), Cases) for plugin in versions if cases_file(plugin).is_file()}
+    for plugin, cases in existing.items():
         if cases.plugin != plugin:
             raise RuntimeError(f"{cases_file(plugin)} holds {cases.plugin}'s cases")
-    for plugin, cases in existing.items():
         if cases.task != benchmarked.get(plugin):
             raise RuntimeError(f"{cases_file(plugin)} holds {cases.task}, not {plugin}'s benchmarked task {benchmarked.get(plugin)}")
     unchecked = sorted(plugin for plugin, cases in existing.items() if config.recheck or cases.version != versions[plugin])
@@ -2612,7 +2610,7 @@ def main(config: MakeCasesConfig) -> int:
             write_output(str(cases_file(plugin)), existing[plugin])
             print(f"{plugin}: {needs or 'checked'}", flush=True)
         else:
-            enter_bug(plugin, benchmarked[plugin], versions[plugin], needs)
+            not_made(plugin, benchmarked[plugin], needs)
         return needs
 
     with ThreadPoolExecutor(max_workers=config.workers) as pool:
@@ -2620,14 +2618,11 @@ def main(config: MakeCasesConfig) -> int:
     for plugin, needs in verdicts.items():
         if needs not in (None, UNCHECKABLE):
             del existing[plugin]
-            buggy.add(plugin)
     # A made task keeps its cases in use-cases/: each verifier file must hold EXPECTED and check(workspace).
     # A made task holds use-cases/*.json; a folder of leftovers only (verifiers/__pycache__) is none.
     made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir() and any(folder.glob("use-cases/*.json")))
     broken = {}
     for plugin in made_tasks:
-        if plugin in files and files[plugin].bug is not None:  # a kept cases file beside a task is a move another run is finishing
-            raise RuntimeError(f"{plugin} has both tasks/{plugin}/ and {cases_file(plugin)}: a made task holds no bug entry")
         try:
             for case in plugins.use_cases(plugin):
                 plugins.load_verifier(plugins.TASKS / plugin / case.verifier)
@@ -2636,10 +2631,10 @@ def main(config: MakeCasesConfig) -> int:
             print(f"{plugin}: a task that breaks the rule: {failure}", flush=True)
             continue
         print(f"{plugin}: a task, {len(plugins.use_cases(plugin))} use case(s), each verifier following the rule", flush=True)
-    todo = [(p, t) for p, t in benchmarked.items() if p not in files and p not in made_tasks and (config.only is None or p in config.only)]
+    todo = [(p, t) for p, t in benchmarked.items() if p not in existing and p not in made_tasks and p not in invalid and (config.only is None or p in config.only)]
     print(
         f"{len(rows)} plugins; {len(benchmarked)} with a task to benchmark, {len(rows) - len(benchmarked)} without;"
-        f" {len(existing)} have cases files, {len(buggy)} are entered as having a bug; {len(todo)} to make",
+        f" {len(existing)} have cases files, {len(invalid)} are listed in submissions/invalid.json; {len(todo)} to make",
         flush=True,
     )
     records = []
