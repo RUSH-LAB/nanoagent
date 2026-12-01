@@ -97,10 +97,14 @@ EXPECTED = {'answer.json': {'run': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
 
 def check(workspace):
     import json
+    import re
     from pathlib import Path
 
     root = Path(workspace)
+    token = EXPECTED["answer.json"]["run"]
+    run = token
     for rel, want in EXPECTED.items():
+        rel = rel.replace(token, run)
         path = root / rel
         if not path.is_file():
             return {"correct": False, "reason": f"missing {rel}"}
@@ -111,7 +115,12 @@ def check(workspace):
             got = json.loads(text)
         except (ValueError, UnicodeError, OSError):
             return {"correct": False, "reason": f"{rel} is not valid JSON"}
-        if got != want:
+        if rel == "answer.json":
+            run = got.get("run") if isinstance(got, dict) else None
+            if not isinstance(run, str) or re.fullmatch(r"[0-9a-f]{32}", run) is None:
+                return {"correct": False, "reason": "answer.json run is not 32 lowercase hex characters"}
+        want = json.loads(json.dumps(want).replace(token, run))
+        if json.dumps(got, sort_keys=True) != json.dumps(want, sort_keys=True):
             return {"correct": False, "reason": f"{rel} differs from expected"}
     return {"correct": True, "reason": "all expected files are correct"}
 
