@@ -47,7 +47,13 @@ Minimize the total rollback cost exactly, using the explicit positive integer co
 
 If there is no directed cycle, report no deadlock: no rollback is needed, total cost is zero, and the remaining wait-for edges are identical to the original edges. If every cycle has at least one abortable member, report the chosen victims and all locks they release. If any cycle has no abortable member, report unrecoverable under the model with no plan and no cost; never present a partial fix as a complete recovery. A correct unrecoverable or no-deadlock result is a valid verified analysis.
 
-Costs are exact decimal integers; do not round. Preserve the original list order when echoing the input; sorted order is used only for derived lists. Use a short deterministic explanation including the exact decimal cost when one is available.
+Costs are exact decimal integers; do not round. Preserve the original list order when echoing the input; sorted order is used only for derived lists. The `explanation` is exactly one of these sentences, filled in and nothing else:
+
+- recovery plan: `Rollback <victims joined by ", "> for total cost <cost>; release <released locks joined by ", "> to break every current cycle.`
+- no deadlock: `No deadlock: the snapshot has no directed cycle; no rollback is needed (total cost 0).`
+- unrecoverable: `Unrecoverable under this model: at least one cycle has no abortable member; no complete plan or cost is available.`
+
+The victims and released locks appear in their sorted order, as in `plan`.
 
 ## Scope
 
