@@ -221,6 +221,8 @@ function Run({id, section, skill, onSkill, onClose}) {
           <Pairs items={[['verifier', <code key="v">tasks/{d.run.task}/{d.result.verifier}</code>]]} />
           {d.result.error != null && <Block title="error" value={d.result.error} />}
           <Block title="check" value={d.result.check} />
+          <Pairs items={[['stop_reason', d.result.stop_reason]]} />
+          <Block title="final_message" value={d.result.final_message} />
           <div className="compare">
             <Block title="expected" value={d.result.expected} />
             <Block title="answer_json" value={d.result.answer_json} />

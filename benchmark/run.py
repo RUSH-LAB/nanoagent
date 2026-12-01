@@ -343,9 +343,13 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"])
-    # Tool time: each of the main agent's tool results, from its start to its end (a subagent's work is the
-    # time of the tool call that started it).
-    tools_s = sum(item["t"] - item["started_at"] for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
+    # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
+    # tools running at once counted once (a subagent's work is the time of the tool call that started it).
+    spans = sorted((item["started_at"], item["t"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
+    tools_s, reached = 0.0, float("-inf")
+    for start, end in spans:
+        tools_s += max(0.0, end - max(start, reached))
+        reached = max(reached, end)
     # The model measures, on the proxy's clock, the same for every harness: model, each request's time from
     # its body sent to its response's last byte, summed; first_token, the first request's time to its
     # response's first event; generation, each response's time from its first event to its last byte, summed.
