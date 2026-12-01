@@ -407,14 +407,15 @@ def ungiven_run_values(answer: dict[str, Any], run_files: dict[str, str], contex
     return found
 
 
-def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str, run_files: dict[str, str] | None = None) -> str:
+def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str, run_files: dict[str, str] | None = None, records: bool = False) -> str:
     """The proposed answer and files, beside the files the proposal's runs wrote (``run_files``): the context
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
-    a copy with one value changed."""
+    a copy with one value changed. Run files that are the plugin's tool record (``records``) are the verifier's
+    alone: the context need not explain them."""
     build_output(answer, task.output_type)
     if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/(Users|var|private|tmp|home|Volumes)/", leaf)):
         raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
-    if unexplained := ungiven_run_values(answer, run_files or {}, context):
+    if not records and (unexplained := ungiven_run_values(answer, run_files or {}, context)):
         raise ValueError(f"the runs write {unexplained[0]}, which the context never gives or derives: the agent writes that file too, so give each such value (or the rule that computes it) in the context")
     if re.search(r"\b(shown in|from|in) the (run|tool)('s)? output\b|\bthe run produced\b", context, re.I):
         raise ValueError("the context refers to a run's output, which the agent never sees: give what it holds instead")
@@ -422,6 +423,8 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
     files = (run_files or {}) | files
     for name, content in files.items():
+        if records and name in (run_files or {}):
+            continue  # the plugin's tool record: no agent writes it
         parts = Path(name).parts
         if not isinstance(content, str) or Path(name).is_absolute() or ".." in parts or not parts or name == "answer.json":
             raise ValueError(f'"files" maps relative paths (not answer.json) to their text; {name!r} is not one')
@@ -676,10 +679,17 @@ def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) ->
             for read in (read for call_reads in reads for read in call_reads):
                 if "untraceable" in read:
                     raise Untraceable(read["untraceable"])
-            made.append((resolved, outputs, reads))
+            # What the calls log in a hidden folder (.ledger/calls.jsonl) a student's verifier may read, and no agent
+            # can make: it ships as the case's input file, as the first making left it.
+            hidden = {
+                path.relative_to(workspace).as_posix(): path.read_bytes() for path in workspace.rglob("*")
+                if path.is_file() and path.relative_to(workspace).parts[0].startswith(".") and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get()
+            }
+            made.append((resolved, outputs, reads, hidden))
     if made[0][1] != made[1][1]:
         raise ValueError("the calls give other outputs when made again, so they are no pure reads: a call that starts a run (a fresh run id) is no data call; use the reads that work without a run")
-    return made[0]
+    plugins.CASE_FILES.set(plugins.CASE_FILES.get() | made[0][3])
+    return made[0][:3]
 
 
 def writes_files(manifest, task, calls: list[dict[str, Any]], timeout: float) -> bool:
@@ -1119,7 +1129,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
-                        record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
+                        record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer))
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
                         if runs and takes_answer(value["runs"], answer):
@@ -2111,6 +2121,10 @@ def move(
         plugins.CASE_ENV.set(None)
         inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
         plugins.CASE_FILES.set(inputs)
+        if stored_calls(cases.context)[0]:
+            # The data calls made again: what they log in a hidden folder ships with the case's inputs.
+            data_session(manifest, task, stored_calls(cases.context)[0], config.timeout)
+            inputs = plugins.CASE_FILES.get()
         plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in inputs_spec(cases.context) or []) else None)
         times = plugins.CASE_TIMES.get()
         resources = dict(resource_file(root, name) for name in resource_names)
