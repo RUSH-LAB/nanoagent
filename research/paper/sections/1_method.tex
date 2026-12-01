@@ -1,15 +1,17 @@
 \section{Benchmark Design}
 \label{sec:method}
 
-We evaluate coding agents on real-world use cases. 
+We evaluate coding agents on real-world use cases.
 
-Given a prompt, the agent writes an answer, and a deterministic program, not a language model, judges whether it is right.
+The benchmark is organized as a hierarchy. Each student submits a \emph{task}. We describe each task as a \emph{skill}. A skill is a short natural-language document that states the rules of the task and the exact format of the answer. It may ship data files. It holds no use case data and no answers.
 
-The benchmark is built from three parts. A \emph{skill} is a short natural-language document contributed by a student. It states the rules of a task and the exact format of the answer file, and it may ship data files. It contains neither use case data nor answers. Each skill has one or more \emph{use cases}. A use case is one request a user might type, with all the data it requires. It may also provide initial files and declare the network hosts it needs. Each use case has one \emph{verifier}. A verifier is a deterministic program that holds the expected answer and compares the agent's answer with it. By default the comparison is exact match. A verifier accepts other answers only when the use case genuinely admits several correct ones.
+Each task comes with \emph{use cases}, which we derive from the student's own solution. The input of a use case is a prompt a user might type, with all the data it requires. A use case may also provide starting files and declare the network hosts it needs. The expected output is the answer the agent must produce. It comes from the student's own solution and checker.
 
-The expected answer of a use case is fixed when the use case is built. Its verifier is validated at the same time. The verifier must accept the expected answer and reject every copy of it in which a single value is changed. Nothing outside the skill, its use cases and their verifiers is used, either to run a use case or to judge its result.
+Each use case's output is checked by a \emph{verifier}. A verifier is a deterministic program, not a language model judge. By default it requires an exact match with the expected output. It accepts other answers only when the use case truly admits several correct ones.
 
-The benchmark contains \NumTasks{} skills contributed by \NumAccounts{} students, with \NumCases{} use cases in total. \Cref{sec:run} describes what one run looks like, and \cref{sec:numbers} describes what we measure and what we find.
+The expected output of a use case is fixed when the use case is built. Its verifier is validated at the same time. The verifier must accept the expected output and reject every copy of it in which a single value is changed. Nothing outside the skill, its use cases and their verifiers is used to run a use case or to judge its result.
+
+The benchmark contains \NumTasks{} tasks from \NumAccounts{} students, with \NumCases{} use cases in total. \Cref{sec:run} describes what one run looks like, and \cref{sec:numbers} describes what we measure and what we find.
 
 \subsection{A Run}
 \label{sec:run}
@@ -44,7 +46,7 @@ A \emph{run} pairs one use case with one harness and one model; an \emph{agent} 
   \item \emph{Cost}: computed from these token counts at the provider's listed prices, uniformly across agents.
 \end{itemize}
 
-\paragraph{Counted runs.} Each run is labeled with the benchmark version and a fingerprint of its skill's files, which changes whenever any of those files changes. The benchmark version is incremented whenever a change could alter the result of a run. Only runs that match the current version and the current fingerprint are counted; consequently, any change to a skill or to the benchmark invalidates the affected runs, which are then repeated. A sweep executes every use case with every agent, with up to \MaxParallel{} independent runs in parallel, and skips use cases that already have a counted run, so that an interrupted sweep resumes where it stopped.
+\paragraph{Counted runs.} Each run is labeled with the benchmark version and a fingerprint of its task's files, which changes whenever any of those files changes. The benchmark version is incremented whenever a change could alter the result of a run. Only runs that match the current version and the current fingerprint are counted; consequently, any change to a task or to the benchmark invalidates the affected runs, which are then repeated. A sweep executes every use case with every agent, with up to \MaxParallel{} independent runs in parallel, and skips use cases that already have a counted run, so that an interrupted sweep resumes where it stopped.
 
 \paragraph{Results.} \Cref{tab:efficiency} reports, for each agent, per-run averages over the \NumRuns{} counted runs of the \NumCases{} use cases: accuracy, total time and its decomposition, calls, tokens and cost. \Cref{tab:difficulty} reports accuracy by use case difficulty, where the difficulty of a use case is the mean number of tool calls codex made over its runs of that use case, partitioned at the bounds shown in the table. Of the \NumCodexCases{} use cases run by codex, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard.
 
