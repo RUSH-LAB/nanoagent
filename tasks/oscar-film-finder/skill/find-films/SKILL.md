@@ -51,7 +51,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `status` (one of `found`, `no_matches`, `invalid_years`, `out_of_range`): `found` when at least one film matches, otherwise the status the rules give
-- `films` (list): Every film that meets the conditions, each once and in any order; empty unless status is found
+- `films` (list): Every film that meets the conditions, each once, sorted by title as stated below; empty unless status is found
   - `title` (text): The film's title as the Academy's records give it
   - `year` (whole number): The film year of the ceremony whose records meet the conditions
 

@@ -13,7 +13,7 @@ You will receive the case data as plain English in the message: every service, t
 
 ## Outage file shape
 The JSON file has one top-level key, `services`. Its value is an object with one key per service in the case, every service listed, alerting or not, named exactly as given. Each service's value is an object with exactly two keys:
-- `alert`: an ISO-8601 UTC timestamp string, or `null` when that service is not alerting.
+- `alert`: the alert time exactly as given, a UTC timestamp string of the form `YYYY-MM-DDTHH:MM:SSZ`, or `null` when that service is not alerting.
 - `depends_on`: a list of the service names this service directly depends on, sorted A to Z, or an empty list when it has none.
 
 ## Algorithm
