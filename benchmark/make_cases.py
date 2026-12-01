@@ -2300,7 +2300,7 @@ def reshaped(text: str, schema: dict[str, Any], paths: set[str] = frozenset()) -
 
 def reshape_all() -> None:
     """Re-render every made task's skill (reshaped), from its plugin's contract: the benchmarked task's output."""
-    for folder in sorted(path for path in plugins.TASKS.iterdir() if path.is_dir()):
+    for folder in sorted(path for path in plugins.TASKS.iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))):
         manifest = plugins.load_manifest(plugins.SUBMISSIONS / folder.name)
         _, _, task_id = plugin_row(plugins.SUBMISSIONS / folder.name)
         schema = output_schema(manifest.task(task_id).output_type)
@@ -2368,7 +2368,8 @@ def main(config: MakeCasesConfig) -> int:
             del existing[plugin]
             buggy.add(plugin)
     # A made task keeps its cases in use-cases/: each verifier file must hold EXPECTED and check(workspace).
-    made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir())
+    # A made task holds use-cases/*.json; a folder of leftovers only (verifiers/__pycache__) is none.
+    made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir() and any(folder.glob("use-cases/*.json")))
     broken = {}
     for plugin in made_tasks:
         if plugin in files and files[plugin].bug is not None:  # a kept cases file beside a task is a move another run is finishing
