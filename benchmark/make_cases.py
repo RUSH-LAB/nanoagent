@@ -1113,9 +1113,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
-                        if runs and any(isinstance(text, str) and CODE.match(text) and text in json.dumps(value["runs"], ensure_ascii=False) for text in leaves(answer)):
-                            # The runs took the answer's code (run_tests {code}): what they wrote is the plugin's tool
-                            # record, which no agent can write. It leaves EXPECTED; each candidate gets its own.
+                        if runs and takes_answer(value["runs"], answer):
+                            # The runs took an answer field whole (run_tests {code}, save_reconciliation {matches}): what
+                            # they wrote is the plugin's tool record, which no agent can write. It leaves EXPECTED; each
+                            # candidate of the proof gets its own, made with its own fields.
                             record["answer"] = (answer, files, reference, [], volatile)
                             record["tool_runs"] = value["runs"]
                         elif runs and variant is not None:
@@ -1742,6 +1743,34 @@ def pinned_others(config: MakeCasesConfig, client: OpenAI, task, context: str, d
 TOOL_RUNS: contextvars.ContextVar[tuple[list[dict[str, Any]], dict[str, Any], float] | None] = contextvars.ContextVar("TOOL_RUNS", default=None)
 
 
+def takes_answer(runs: list[dict[str, Any]], answer: dict[str, Any]) -> bool:
+    """Whether the runs take one of the answer's fields whole (save_reconciliation {matches}, run_tests {code})."""
+    fields = [json.dumps(value, sort_keys=True) for value in answer.values() if isinstance(value, list | dict) and value or isinstance(value, str) and CODE.match(value)]
+
+    def holds(value: Any) -> bool:
+        if json.dumps(value, sort_keys=True) in fields:
+            return True
+        return any(holds(entry) for entry in (value.values() if isinstance(value, dict) else value if isinstance(value, list) else []))
+
+    return any(holds(run.get("arguments", {})) for run in runs)
+
+
+def substituted(runs: list[dict[str, Any]], base: dict[str, Any], answer: dict[str, Any]) -> list[dict[str, Any]]:
+    """The runs with each of the answer's fields they take (as made for ``base``) replaced by ``answer``'s."""
+    swaps = {json.dumps(base[key], sort_keys=True): answer[key] for key in base if key in answer and answer[key] != base[key]}
+
+    def put(value: Any) -> Any:
+        if json.dumps(value, sort_keys=True) in swaps:
+            return swaps[json.dumps(value, sort_keys=True)]
+        if isinstance(value, dict):
+            return {key: put(entry) for key, entry in value.items()}
+        if isinstance(value, list):
+            return [put(entry) for entry in value]
+        return value
+
+    return [put(run) for run in runs]
+
+
 def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any], files: dict[str, str]) -> bool:
     """Whether the plugin's verifier accepts ``answer`` with ``files`` beside it in a fresh workspace (after the
     tool record of a code answer is made for it: TOOL_RUNS)."""
@@ -1749,9 +1778,8 @@ def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any],
         workspace = written(Path(scratch), answer, files)
         if (tool_runs := TOOL_RUNS.get()) is not None:
             runs, base, timeout = tool_runs
-            changed = {base[key]: answer[key] for key in base if isinstance(base[key], str) and isinstance(answer.get(key), str) and answer[key] != base[key]}
             try:
-                asyncio.run(plugins.call_tools(manifest, swapped(runs, changed), workspace=workspace, timeout=timeout, resolve=chained))
+                asyncio.run(plugins.call_tools(manifest, substituted(runs, base, answer), workspace=workspace, timeout=timeout, resolve=chained))
             except (RuntimeError, ValueError, TypeError):
                 return False  # the tool refuses the candidate (code that does not run): no record, rejected
         return verify_task(manifest, task.id, arguments, answer, reference, workspace)["valid"]
@@ -1784,9 +1812,10 @@ def rules_check(
         f"\n\nThe case's prepared environment: its Python is Path(workspace) / {json.dumps(plugins.CASE_ENV.get())} / \".venv\" / \"bin\" / \"python\"."
         " Run the task's tests with it via subprocess (a timeout, an empty environment but PATH, cwd inside the workspace), never the network."
     )) + ("" if TOOL_RUNS.get() is None else (
-        "\n\nThe answer is code. The plugin's tool record of a test run (a file the plugin's run_tests writes) is in no agent's"
-        " workspace, so check never reads or demands it: check runs the task's tests on the answer's code itself, with"
-        " subprocess (sys.executable, a timeout, cwd inside the workspace), and accepts the code exactly when they pass."
+        "\n\nThe plugin's tool record (the files its own tools write from the answer, such as a test run's record or a saved"
+        " receipt) is in no agent's workspace, so check never reads or demands it: check judges the answer by the task's"
+        " rules itself. For code, it runs the task's tests on the answer's code with subprocess (sys.executable, a timeout,"
+        " cwd inside the workspace) and accepts the code exactly when they pass."
     )) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
         f'Path(__file__).parents[1] / "skill" / "{name}" / "{resource}"' for resource in sorted(resources)
     ) + ". Their start: " + "; ".join(f"{name}: {content[:600]}" for name, content in sorted(resources.items())))}]
