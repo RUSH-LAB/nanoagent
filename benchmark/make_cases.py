@@ -311,7 +311,9 @@ def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any], l
     if not manifest.hosts:
         return
     given_input = json.dumps(arguments or {}, ensure_ascii=False)
-    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input)):
+    inputs = [value for value in leaves(arguments or {}) if isinstance(value, str) and len(value) > 3]
+    # A text built on the input's own reference (papers/<the given id>) is no fetched value.
+    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input and not any(value in text for value in inputs))):
         raise ValueError(f"the context gives the answer's {held[0]!r}: in a live case the agent fetches it, so the context gives only the input's reference (such as a title or a query) and what the agent must do")
     given = json.dumps(list(outputs.values()), ensure_ascii=False)
     if held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text.split()) >= 4 and text in given):
@@ -460,12 +462,14 @@ def relative_paths(value: Any, workspace: Path) -> Any:
 
 def readdressed(expected: dict[str, Any], answer: dict[str, Any], files: dict[str, str]) -> tuple[dict[str, Any], dict[str, str]]:
     """Another answer with its files kept consistent, as the agent would write them: a text of EXPECTED the answer
-    changes (other code) is changed in the files too, and a file named by the sha256 of its content is renamed,
-    with that digest swapped wherever the answer holds it."""
+    changes (other code) is changed in the files too, the sha256 of a changed text swapped for the new text's,
+    and a file named by the sha256 of its content renamed, with that digest swapped wherever the answer holds it."""
     changed = {expected[key]: answer[key] for key in expected if isinstance(expected[key], str) and isinstance(answer.get(key), str) and answer[key] != expected[key]}
     escaped = {json.dumps(old, ensure_ascii=False)[1:-1]: json.dumps(new, ensure_ascii=False)[1:-1] for old, new in changed.items()}
     files = {name: swapped(content, escaped) if not content.startswith(BINARY) else content for name, content in files.items()}
-    digests = {}
+    # A digest of a changed text (a record named by the sha256 of the code) is that of the new text.
+    digests = {hashlib.sha256(old.encode("utf-8")).hexdigest(): hashlib.sha256(new.encode("utf-8")).hexdigest() for old, new in changed.items()}
+    files = {name: swapped(content, digests) if not content.startswith(BINARY) else content for name, content in files.items()}
     for name, content in files.items():
         for token in re.findall(r"\b[0-9a-f]{64}\b", name):
             digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
@@ -803,7 +807,8 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                 {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found if path.stat().st_mtime < started - 1},
             ))
     if made[0] != made[1]:
-        raise ValueError("the inputs differ when made twice (unseeded: their bytes or their modification times), so no case can be pinned on them")
+        differ = sorted(name for name in set(made[0][0]) | set(made[1][0]) if made[0][0].get(name) != made[1][0].get(name) or made[0][1].get(name) != made[1][1].get(name))
+        raise ValueError(f"the inputs differ when made twice (their bytes or set modification times: {differ[:8]}), so no case can be pinned on them")
     if not made[0][0]:
         raise ValueError("the inputs leave no file in the workspace")
     plugins.CASE_TIMES.set(made[0][1])
@@ -1280,8 +1285,13 @@ def plugin_names(manifest) -> set[str]:
 
 
 def named(text: str, names: set[str]) -> list[str]:
-    """The plugin names ``text`` holds as whole words."""
-    return sorted(name for name in names if re.search(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
+    """The plugin names ``text`` holds as whole words; a name that is a plain word (connect) only when written
+    as code: in backticks or called."""
+    return sorted(
+        name for name in names
+        if (re.search(rf"`{re.escape(name)}`|(?<![\w.]){re.escape(name)}\(", text) if re.fullmatch(r"[a-z]+", name)
+            else re.search(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
+    )
 
 
 def field_names(value: Any) -> set[str]:
@@ -1422,7 +1432,8 @@ def case_prompt(
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
-        named_paths = "\n".join(paths).lower()  # a value inside a path the prompt must name (a fixed token) is no leak
+        # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
+        named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
