@@ -1,57 +1,56 @@
 ---
 name: find-deadline
-description: Finds a due date by counting a requested number of business days forward, excluding weekends and applicable public holidays. Use when asked for such a date.
+description: Finds the date N business days after a start date, skipping weekends and public holidays for a given country/region. Use when asked for a deadline in business days.
 ---
 
 # Find deadline
 
-## Objective
+## Goal  
+Compute the deadline: the date of the Nth business day after a provided start date, in a given country and optional region (e.g., "US", "DE", "US-CA", "DE-BY"). N is an integer between 1 and 30.
 
-Determine the date of the Nth business day after a given start date. The start date itself never counts; begin with the day after it. The country is one of US, CA, GB, DE, FR, CH, AU, or NZ. An optional region may also be supplied, such as `DE-BY` or `US-CA`; if no region is supplied, only nationwide holidays apply.
+## Counting Rules  
+- The start date itself never counts. Begin counting from the day immediately after the start date.  
+- A business day is any day from Monday through Friday that is not an applying public holiday.  
+- Weekend days (the two non‑working days at the end of each week) never count as business days, regardless of any holiday falling on them.  
+- If a holiday falls on a weekend day, it is ignored and does not affect the count.
 
-## Counting business days
+## Which Holidays Apply  
+- A holiday applies only if its type includes "Public" (e.g., it is officially a public holiday). Types such as Bank, Optional, School, Authorities, or Observance do **not** apply.  
+- The holiday must be either:  
+  - Nationwide (applies to the entire country), or  
+  - If a specific region is given (e.g., "US-CA", "DE-BY"), the holiday must be listed for that region.  
+- If no region is provided, only nationwide public holidays apply; regional holidays are ignored.  
+- The same calendar date may have multiple entries (e.g., a national bank holiday and a regional public holiday). The date is a holiday if **any** entry for it satisfies the type and applicability rules above.  
+- A holiday that falls on a weekend day does not “count” – it does not shift the deadline and is not listed as skipped.
 
-- N is between 1 and 30.
-- A business day is Monday through Friday that is not an applicable public holiday.
-- Saturdays and Sundays are never counted.
-- A public holiday that falls on Saturday or Sunday changes nothing.
-- Walk forward one day at a time from the day after the start date.
-- Count each day that is a business day. Stop when N business days have been counted; that day is the deadline.
+## How to Determine Holiday Dates  
+You need to know which dates in the relevant period are public holidays according to the rules above. Use any reliable source – for example, a public holiday API, a well-known dataset, or manually computed rules – and you also need the day of the week for each date (standard Gregorian calendar). Ensure you have holiday data for at least the start year; if the counting could extend past New Year’s Day, also obtain data for the following year. The agent may use any tools (shell, Python, etc.) to fetch and process this information.
 
-## Applicable public holidays
+## Counting Procedure  
+1. Set a counter to 0 (number of business days found).  
+2. Set the current date to the day after the start date.  
+3. While the counter is less than N:  
+   - If the current date is a weekend day, skip it (do not count, do not record).  
+   - Else check if it is an applying holiday (as defined above).  
+     - If it is a holiday that falls on a weekday, skip it **and** record it as a skipped holiday.  
+     - Otherwise, it is a business day – increment the counter by 1.  
+   - Move to the next calendar date.  
+4. When the counter reaches N, the current date is the deadline (the Nth business day).
 
-Use the Nager.Date public holiday data for the country and year.
+## Output Requirements  
+- **deadline**: The date of the Nth business day, formatted as YYYY-MM-DD.  
+- **skipped_holidays**: A list of the dates (YYYY-MM-DD) of all applying holidays that were skipped during the counting process because they fell on a weekday (any day Monday through Friday). The list must be in chronological order (oldest first). If no holidays were skipped, provide an empty list.
 
-A holiday entry applies only if its type includes `"Public"`. Entries whose type is only Bank, Optional, School, Authorities, or Observance do not apply.
+## Edge Cases  
+- If the start date itself is a weekend or a holiday, it is irrelevant – counting still starts the next day.  
+- The deadline is always a business day (never a weekend or a holiday) because any such day would have been skipped.  
+- The skipped holidays list includes only those holidays that were actually encountered and skipped while counting – i.e., they are strictly after the start date and strictly before the deadline.  
+- Never decline a case; every case is answerable.
 
-An entry applies when it is nationwide, or when its region list includes the supplied region. If no region is supplied, only nationwide entries apply.
-
-If the same date has multiple entries, it applies if any of its entries satisfies the rules above.
-
-## Holiday data lookups
-
-Fetch the holiday list for the start date's year. If the counting could cross into the next year, also fetch the next year's holiday list. Each fetch is one lookup. Use your own shell or Python tools to fetch data, work with dates, and compute hashes.
-
-## Receipt file
-
-Create a directory named `holidays`, and inside it create `receipts.jsonl`. Append one line per lookup, in the order the lookups were made.
-
-Each line is a JSON object with exactly these keys:
-
-- `call`: the lookup number, starting at 1 for the first lookup, then 2, and so on.
-- `country`: the country code used in that lookup.
-- `year`: the year used in that lookup.
-- `list_sha256`: the SHA256 hash of the compact JSON array of the applicable holiday dates for that year, after filtering by the rules above, sorted ascending by date.
-- `prev`: the `sha256` value from the previous line, or an empty string `""` on the first line.
-- `sha256`: the SHA256 hash of the raw response received from Nager.Date for that lookup.
-
-The file must contain one JSON object per line, with no extra keys.
-
-## Skipped holidays
-
-During the counting, record the dates that are applicable public holidays and fall on a weekday after the start date and before the deadline. Keep these dates in chronological order, oldest first. If there are none, the list is empty.
-
-Report the deadline as a date in `YYYY-MM-DD`.
+## Additional Notes  
+- All date arithmetic follows standard Gregorian calendar rules.  
+- Use the country and region codes exactly as provided; match holiday definitions accordingly.  
+- Do not assume holidays beyond what the rules state – only public holidays with type “Public” and with the correct geographic scope are considered.
 
 ## Your answer
 
@@ -70,5 +69,3 @@ Its fields:
 
 - `deadline` (text): The date of the Nth business day, YYYY-MM-DD
 - `skipped_holidays` (list): The dates of the applying holidays that fell on a weekday between the start and the deadline
-
-List `skipped_holidays` sorted from smallest to largest (numbers by value, text A to Z in plain character order).
