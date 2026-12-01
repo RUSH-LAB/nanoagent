@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "arxiv-source",
+  "task": "find-and-save-paper",
+  "version": null,
+  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: the source is not saved in papers/1706.03762 in the workspace",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}
