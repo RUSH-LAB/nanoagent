@@ -6,7 +6,7 @@ import {setBedrockProviderModule} from "@earendil-works/pi-ai/api/bedrock-conver
 import {bedrockProviderModule} from "@earendil-works/pi-ai/bedrock-provider";
 import {builtinModels} from "@earendil-works/pi-ai/providers/all";
 import {createCodingTools, formatSkillsForPrompt, loadSkills, SessionManager} from "@earendil-works/pi-coding-agent";
-import {appendFileSync} from "node:fs";
+import {appendFileSync, writeFileSync} from "node:fs";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {Profiler} from "./profile.js";
@@ -233,6 +233,9 @@ async function main(): Promise<void> {
       getApiKey: options.apiKeyEnv ? () => process.env[options.apiKeyEnv!] : undefined,
     });
     process.once("SIGTERM", () => agent?.abort());
+    // The model the agent runs, as PI holds it.
+    const held = agent.state.model;
+    writeFileSync(join(options.raw, "pi.model.json"), JSON.stringify({provider: held.provider, id: held.id, contextWindow: held.contextWindow, maxTokens: held.maxTokens}));
 
     const profiler = new Profiler();
     const passed = (step: Record<string, unknown> | undefined) => {
