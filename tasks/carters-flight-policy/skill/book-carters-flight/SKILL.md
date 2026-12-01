@@ -40,7 +40,8 @@ Then choose as follows:
 3. If the traveller gave a desired arrival time, a higher fare may be selected only when the lowest-priced compliant offer arrives more than 2 hours outside that desired time.
 4. Alternate airports:
    - Use an alternate airport when it offers the least expensive fare.
-   - If an alternate airport is within 60 miles of the destination and its fare is more than $200 below the lowest compliant fare at the destination airport, the alternate airport must be used.
+   - If an alternate airport is within 60 miles of the destination and its fare is more than $200 below the lowest compliant fare at the destination airport, the alternate airport must be used, with reason `ALTERNATE_AIRPORT_SAVINGS`.
+   - If the alternate airport is cheaper but by not more than $200, it is not required: the lowest compliant fare at the destination airport and the alternate airport's lowest compliant fare are both acceptable, and the reason is `ALTERNATE_AIRPORT_NOT_REQUIRED` or `LOWEST_FARE` (not `ALTERNATE_AIRPORT_SAVINGS`).
 5. Connections:
    - Choose a connecting offer with at most one connection when it does not add more than 2 hours of travel time compared with a nonstop offer.
    - If it saves money and is within that time limit, choose it.
