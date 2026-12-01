@@ -304,16 +304,27 @@ def derived(text: str, given: str) -> bool:
     return all(word in words for word in re.findall(r"\w+", text.lower()))
 
 
+LIVE_NOTE = """
+
+This plugin reaches the network ({hosts}), so a case of it may be LIVE: the coding agent fetches what the answer
+holds itself. A live case has no data call whose output already holds an answer text, and its context gives only
+the input's own reference (such as a paper's id or exact title, cased as the source writes it) and what to do
+with it (the rule that forms each path, such as <destination>/<arxiv id>), never a fetched value (a date, an id
+the input lacks). A file a tool downloads is made by your "runs" (a call of that tool), never written in
+"files". For example: "calls": [], "runs": [{{"tool": "<the tool that downloads it>", "arguments": {{"<its id>": "...",
+"<where>": "..."}}}}], "files": {{}}, the input naming the thing to fetch."""
+
+
 def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any], live: bool = False, context: str = "", arguments: dict[str, Any] | None = None) -> None:
     """For a task that reaches the network, the agent fetches what the answer holds: refuse data calls whose
     outputs already hold an answer text of four words or more (a paper's title), which the prompt would carry;
     and for a live case (no data calls, no inputs), a context holding any answer text the input does not."""
     if not manifest.hosts:
         return
-    given_input = json.dumps(arguments or {}, ensure_ascii=False)
-    inputs = [value for value in leaves(arguments or {}) if isinstance(value, str) and len(value) > 3]
+    given_input = json.dumps(arguments or {}, ensure_ascii=False).lower()  # whatever its case
+    inputs = [value.lower() for value in leaves(arguments or {}) if isinstance(value, str) and len(value) > 3]
     # A text built on the input's own reference (papers/<the given id>) is no fetched value.
-    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input and not any(value in text for value in inputs))):
+    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text.lower() not in given_input and not any(value in text.lower() for value in inputs))):
         raise ValueError(f"the context gives the answer's {held[0]!r}: in a live case the agent fetches it, so the context gives only the input's reference (such as a title or a query) and what the agent must do")
     given = json.dumps(list(outputs.values()), ensure_ascii=False)
     if held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text.split()) >= 4 and text in given):
@@ -1037,7 +1048,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         pinning=pinning,
                         data_tools=tools or "(none: calls must be empty)",
                         source=source_text(folder, config),
-                    ),
+                    ) + ("" if not manifest.hosts else LIVE_NOTE.format(hosts=", ".join(sorted(manifest.hosts)))),
                 },
             ]
             error, errors, outputs, reads, seen, run_files, run_outputs, variant, shown_inputs = None, [], {}, {}, None, {}, [], None, None
