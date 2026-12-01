@@ -761,6 +761,13 @@ def evidence(text: str, tokens: set[str]) -> bool:
     return len(text) > 1 and not set(TOKEN.findall(text)) <= tokens
 
 
+def under_inputs(text: str) -> bool:
+    """Whether ``text`` is a workspace path under a folder the case's input files make (file-organizer/1-small.ids.json
+    beside the input tree file-organizer/1-small/): path arithmetic on the given tree, no data of its own."""
+    tops = {name.split("/")[0] for name in plugins.CASE_FILES.get() if "/" in name}
+    return bool(re.fullmatch(r"[\w.-]+(/[\w.-]+)+", text)) and text.split("/")[0] in tops
+
+
 def digests_of(text: str, digests: set[str]) -> bool:
     """Whether ``text`` is only digests of the case's input files, joined by separators."""
     tokens = re.findall(r"[0-9a-f]{64}", text)
@@ -794,10 +801,10 @@ def not_covered(
         unmade = [read for read in unmade if not (read["values"] is None and read["read"].startswith("file "))]
     missing = [
         # The very strings the case leaves out, not a cut dump of every value (the cut may hide them).
-        f"{read['read']} needs {sorted(leaf[:120] for leaf in leaves(read['values']) if isinstance(leaf, str) and leaf not in shown and not digests_of(leaf, digests))}"
+        f"{read['read']} needs {sorted(leaf[:120] for leaf in leaves(read['values']) if isinstance(leaf, str) and leaf not in shown and not digests_of(leaf, digests) and not under_inputs(leaf))}"
         if read["values"] is not None else read["read"]
         for read in unmade
-        if read["values"] is None or not all(leaf in shown or digests_of(leaf, digests) for leaf in leaves(read["values"]) if isinstance(leaf, str))
+        if read["values"] is None or not all(leaf in shown or digests_of(leaf, digests) or under_inputs(leaf) for leaf in leaves(read["values"]) if isinstance(leaf, str))
     ]
     schema = output_schema(task.output_type)
     tokens = {token for leaf in leaves(arguments) if isinstance(leaf, str) for token in TOKEN.findall(leaf)}
