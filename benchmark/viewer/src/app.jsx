@@ -212,7 +212,7 @@ function Run({id, section, skill, onSkill, onClose}) {
           <Block title="user_prompt" value={d.given.user_prompt} />
           <Skill text={d.given.skill.text} isOpen={skill} onOpenChange={onSkill} />
         </>)}
-        {fold('transcript', <Trace entries={d.entries} />)}
+        {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} />)}
         {fold('result', <>
           <Pairs items={[['verifier', <code key="v">tasks/{d.run.task}/{d.result.verifier}</code>]]} />
           {d.result.error != null && <Block title="error" value={d.result.error} />}
@@ -285,79 +285,67 @@ const TYPES = new Set(['system_prompt', 'tool_definitions', 'user_prompt', 'assi
   'injected_system_message', 'injected_user_message', 'injected_developer_message', 'harness_error', 'harness_retry', 'context_compaction',
   'subagent_started', 'subagent_finished']);
 
-// transcript.json's entries as a tree holding each entry exactly once: an agent's entries in time order, a
-// tool_result right under its assistant_tool_call, a subagent's entries under its subagent_started and its
-// subagent_finished closing them. An entry with no such place (an unknown type, a result with no call, a
-// finish with no start, an agent never started) is an error node.
-function traceTree(entries) {
+// transcript.json's entries in time order, grouped: each model call (model_calls) holds the entries it
+// produced, from its sent; each tool execution holds its tool_result, from its started_at; every other entry
+// is a row of its own at its t. An entry with no such place (an unknown type, an entry of a model call
+// model_calls lacks, a tool_result with no assistant_tool_call) is a row marked as an error.
+function traceGroups(entries, modelCalls) {
   const indexed = entries.map((e, i) => ({...e, i}));
-  const byAgent = Map.groupBy(indexed, (e) => e.agent);
-  const placed = new Set();
-  const take = (e) => {
-    placed.add(e.i);
-    return e;
-  };
-  const unplaced = (agent, test) => byAgent.get(agent).find((x) => !placed.has(x.i) && test(x));
-  const build = (agent) => (byAgent.get(agent) ?? []).flatMap((e) => {
-    if (placed.has(e.i)) return [];
-    if (!TYPES.has(e.type)) return [{kind: 'error', entry: take(e), why: `unknown entry type ${JSON.stringify(e.type)}`}];
-    if (e.type === 'assistant_tool_call') {
-      take(e);
-      const result = unplaced(agent, (r) => r.type === 'tool_result' && r.tool_call_id === e.tool_call_id);
-      return [{kind: 'call', entry: e, result: result && take(result)}];
-    }
-    if (e.type === 'tool_result') return [{kind: 'error', entry: take(e), why: `no assistant_tool_call with tool_call_id ${e.tool_call_id}`}];
-    if (e.type === 'subagent_started') {
-      take(e);
-      const children = build(e.subagent_id);
-      const finish = unplaced(agent, (f) => f.type === 'subagent_finished' && f.subagent_id === e.subagent_id);
-      return [{kind: 'subagent', entry: e, children, finish: finish && take(finish)}];
-    }
-    if (e.type === 'subagent_finished') return [{kind: 'error', entry: take(e), why: `no subagent_started for subagent ${e.subagent_id}`}];
-    return [{kind: 'entry', entry: take(e)}];
-  });
-  const tree = build('main');
+  const calls = new Map(modelCalls.map((c) => [c.model_call, {kind: 'call', call: c, entries: [], at: c.sent, i: Infinity}]));
+  const called = new Set(indexed.filter((e) => e.type === 'assistant_tool_call').map((e) => e.tool_call_id));
+  const items = [...calls.values()];
   for (const e of indexed) {
-    if (!placed.has(e.i)) tree.push({kind: 'error', entry: take(e), why: `agent ${JSON.stringify(e.agent)} has no subagent_started`});
+    if (!TYPES.has(e.type)) items.push({kind: 'entry', entry: e, why: `unknown entry type ${JSON.stringify(e.type)}`, at: e.t, i: e.i});
+    else if (e.type === 'tool_result') {
+      items.push({kind: 'tool', entry: e, why: called.has(e.tool_call_id) ? null : `no assistant_tool_call with tool_call_id ${e.tool_call_id}`, at: e.started_at ?? e.t, i: e.i});
+    } else if (e.model_call != null && calls.has(e.model_call)) {
+      const group = calls.get(e.model_call);
+      group.entries.push(e);
+      group.i = Math.min(group.i, e.i);
+    } else if (e.model_call != null) items.push({kind: 'entry', entry: e, why: `model_calls has no model call ${e.model_call}`, at: e.t, i: e.i});
+    else items.push({kind: 'entry', entry: e, at: e.t, i: e.i});
   }
-  return tree;
+  return items.sort((x, y) => x.at - y.at || x.i - y.i);
 }
 
-// The trace: every entry of transcript.json, each headed by its t, type, model_call and details.
-function Trace({entries}) {
+const seconds = (x) => (x == null ? null : `${Number(x).toFixed(2)} s`);
+
+// The trace: model calls and tool executions as groups, every other entry as a row, in time order.
+function Trace({entries, modelCalls}) {
   if (!entries.length) return <Text color="secondary">The harness recorded no entries.</Text>;
-  return <Nodes nodes={traceTree(entries)} />;
+  return (
+    <div className="timeline">
+      {traceGroups(entries, modelCalls).map((item) => {
+        if (item.kind === 'call') {
+          return (
+            <div key={`call-${item.call.model_call}`} className="group assistant">
+              <GroupHead label={`model call ${item.call.model_call}`} fields={[['sent', seconds(item.call.sent)], ['ended', seconds(item.call.ended)]]} />
+              {item.entries.map((e) => <Entry key={e.i} e={e} />)}
+            </div>
+          );
+        }
+        if (item.kind === 'tool') {
+          const e = item.entry;
+          return (
+            <div key={e.i} className={`group ${e.is_error || item.why ? 'error' : 'tool'}`}>
+              <GroupHead label="tool execution" fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['t', seconds(e.t)]]} />
+              <Entry e={e} why={item.why} />
+            </div>
+          );
+        }
+        return <Entry key={item.entry.i} e={item.entry} why={item.why} alone />;
+      })}
+    </div>
+  );
 }
 
-// Nesting indents only the details and content, so t, type and model_call stay in one column down the trace.
-function Nodes({nodes, depth = 0}) {
-  return <div className="timeline">{nodes.map((n) => <Node key={n.entry.i} node={n} depth={depth} />)}</div>;
-}
-
-function Node({node, depth}) {
-  const {kind, entry} = node;
-  if (kind === 'call') {
-    return (
-      <>
-        <Entry e={entry} depth={depth} />
-        {node.result ? <Entry e={node.result} depth={depth + 1} /> : <Missing text={`no tool_result for ${entry.tool_call_id}`} depth={depth + 1} />}
-      </>
-    );
-  }
-  if (kind === 'subagent') {
-    return (
-      <>
-        <Entry e={entry} depth={depth} />
-        <Nodes nodes={node.children} depth={depth + 1} />
-        {node.finish ? <Entry e={node.finish} depth={depth + 1} /> : <Missing text={`no subagent_finished for ${entry.subagent_id}`} depth={depth + 1} />}
-      </>
-    );
-  }
-  return <Entry e={entry} why={node.why} depth={depth} />;
-}
-
-function Missing({text, depth}) {
-  return <div className="ev error" style={{'--depth': depth}}><div className="ev-body"><Text size="sm">error: {text}</Text></div></div>;
+function GroupHead({label, fields}) {
+  return (
+    <div className="group-head">
+      <span className="group-label">{label}</span>
+      <span className="ev-details">{fields.map(([name, v]) => <Field key={name} name={name} value={v} />)}</span>
+    </div>
+  );
 }
 
 // Tool-call arguments arrive as a JSON string; shown indented when they parse, as sent when they don't.
@@ -374,7 +362,7 @@ function Field({name, value}) {
   return <span className="field"><span className="field-name">{name}:</span> {value ?? 'not reported'}</span>;
 }
 
-// The fields of an entry beyond t, type and model_call, in a fixed order per type; tool_definitions shows how many tools its content lists.
+// The fields of an entry beyond t and type, in a fixed order per type; tool_definitions shows how many tools its content lists.
 function details(e) {
   if (e.type === 'assistant_tool_call') return [['content.name', e.content.name], ['tool_call_id', e.tool_call_id]];
   if (e.type === 'tool_result') return [['tool_call_id', e.tool_call_id], ['exit_code', e.exit_code], ['is_error', String(e.is_error)]];
@@ -384,17 +372,15 @@ function details(e) {
   return [];
 }
 
-// One entry: a header row of t, type, the number of the model call that produced it (none for an entry no model call produced) and its details, then its whole content.
-function Entry({e, why, depth}) {
+// One entry: a header row of t, type and its details, then its whole content; alone, it is a row of its own, outside any group.
+function Entry({e, why, alone}) {
   const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.type === 'subagent_started' ? parsed(e.content) : e.content;
-  const tone = why || e.type === 'harness_error' || (e.type === 'tool_result' && e.is_error) ? 'error'
-    : e.type.startsWith('assistant_') ? 'assistant' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';
+  const tone = why || e.type === 'harness_error' ? 'error' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';
   return (
-    <div className={`ev ${tone}`} data-entry={e.i} style={{'--depth': depth}}>
+    <div className={`ev${alone ? ' alone' : ''} ${tone}`} data-entry={e.i}>
       <div className="ev-head">
-        <span className="ev-t"><Field name="t" value={`${Number(e.t).toFixed(2)} s`} /></span>
+        <span className="ev-t"><Field name="t" value={seconds(e.t)} /></span>
         <span className="ev-type"><Field name="type" value={e.type} /></span>
-        <span className="ev-call"><Field name="model call number" value={e.model_call ?? 'none'} /></span>
         <span className="ev-details">{details(e).map(([name, v]) => <Field key={name} name={name} value={v} />)}</span>
       </div>
       <div className="ev-body">

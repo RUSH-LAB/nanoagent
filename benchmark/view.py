@@ -106,16 +106,16 @@ def current(task: str, task_code_hash: str, benchmark_code_hash: str) -> bool:
 
 
 def run_detail(run: str) -> dict:
-    """The run, when current: its folder, result.json's groups as written, and transcript.json's entries."""
+    """The run, when current: its folder, result.json's groups as written, and transcript.json's entries and model_calls."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
     if not current(r["run"]["task"], r["run"]["task_code_hash"], r["run"]["benchmark_code_hash"]):
         raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older task or benchmark code than the current")
-    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
         "folder": home.name,
-        **{name: r[name] for name in FIELDS}, "entries": transcript,
+        **{name: r[name] for name in FIELDS}, "entries": transcript["entries"], "model_calls": transcript["model_calls"],
     }
 
 

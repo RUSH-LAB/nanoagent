@@ -181,9 +181,12 @@ class Transcript(Output):
     injected_user_message and injected_developer_message (a turn the harness put in its requests),
     harness_error, harness_retry, context_compaction, subagent_started (the task it was given; also
     subagent_id and the tool_call_id that started it; its agent is the one that started it) and
-    subagent_finished (its final result; also subagent_id). A subagent's own entries carry its id as agent."""
+    subagent_finished (its final result; also subagent_id). A subagent's own entries carry its id as agent.
+    ``model_calls``: every model call the proxy answered, ``{"model_call", "sent", "ended"}`` in call order,
+    when its request was sent and its response's last byte arrived, on the same clock as ``t``."""
 
     entries: list[dict[str, Any]]
+    model_calls: list[dict[str, Any]]
 
 
 @dataclass
@@ -345,7 +348,8 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     own = dict(done["profile"])
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
-    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {clock["call"]: clock["ended"] - done["wall"] for clock in done["clocks"]})
+    calls = sorted(({"model_call": clock["call"], "sent": clock["sent"] - done["wall"], "ended": clock["ended"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
+    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {call["model_call"]: call["ended"] for call in calls})
     # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
     # tools running at once counted once (a subagent's work is the time of the tool call that started it).
     spans = sorted((item["started_at"], item["t"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
@@ -385,7 +389,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
             "model_calls": len(clocks), "tool_calls": sum(item["type"] == "assistant_tool_call" for item in trace),
         },
     )
-    folder.result, folder.transcript = result, Transcript(trace)
+    folder.result, folder.transcript = result, Transcript(trace, calls)
     close_layout(str(home), folder)
     return result
 

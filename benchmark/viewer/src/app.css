@@ -47,18 +47,23 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .section-body > * { min-width: 0; max-width: 100%; }
 
 .timeline { display: flex; flex-direction: column; gap: 10px; }
-.ev { --cols: 92px 270px 170px minmax(0, 1fr); display: grid; grid-template-columns: var(--cols); row-gap: 4px; padding-left: 10px; border-left: 2px solid var(--color-border); }
-.ev.assistant { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
-.ev.injected { border-color: color-mix(in srgb, var(--color-warning) 55%, transparent); }
-.ev.error { border-color: color-mix(in srgb, var(--color-error) 55%, transparent); }
-.ev-head { display: contents; font-family: var(--font-family-code); font-size: var(--font-size-xs); }
-.ev-head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Every row is the same grid (t, type, details) at the same x, in a group or alone, so the columns line up down the trace. */
+.group, .ev.alone { padding: 6px 0 6px 10px; border-left: 2px solid var(--color-border); }
+.group { display: flex; flex-direction: column; gap: 8px; background: var(--color-background-muted); border-radius: 0 var(--radius-element) var(--radius-element) 0; }
+.group.assistant { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
+.group.error, .ev.alone.error { border-color: color-mix(in srgb, var(--color-error) 55%, transparent); }
+.ev.alone.injected { border-color: color-mix(in srgb, var(--color-warning) 55%, transparent); }
+.ev, .group-head { display: grid; grid-template-columns: 92px 270px minmax(0, 1fr); row-gap: 4px; padding-right: 10px; }
+.ev-head { display: contents; }
+.ev-head, .group-head { font-family: var(--font-family-code); font-size: var(--font-size-xs); }
+.ev-head > span, .group-head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev-t { text-align: right; padding-right: 16px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-.ev-details { display: flex; gap: 16px; padding-left: calc(var(--depth) * 24px); }
+.group-label { grid-column: 2; font-weight: var(--font-weight-semibold); }
+.ev-details { display: flex; gap: 16px; }
 .ev.error .ev-type { color: var(--color-error); }
 .field-name { color: var(--color-text-secondary); }
-.ev-body { grid-column: 2 / -1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-left: calc(var(--depth) * 24px); }
-.ev.error .ev-body > p, .ev.error .ev-body > span { color: var(--color-error); }
+.ev-body { grid-column: 2 / -1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ev.error .ev-body > span { color: var(--color-error); }
 .skill { scroll-margin-top: 110px; border: 1px solid var(--color-border); border-radius: var(--radius-element); padding: 4px 14px; }
 .skill-head { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; text-align: start; }
 .skill-text { padding: 4px 0 12px; overflow-wrap: anywhere; }
