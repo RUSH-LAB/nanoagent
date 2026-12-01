@@ -1434,6 +1434,10 @@ def case_prompt(
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
         # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
         named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
+        # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped) is the case's to give.
+        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b", leaf)} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
+        problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
+        named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
