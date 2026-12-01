@@ -1,6 +1,6 @@
 ---
 name: scenario-outcome
-description: Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.
+description: 'Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.'
 ---
 
 # Scenario outcome

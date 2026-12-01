@@ -1,6 +1,6 @@
 ---
 name: audit-run
-description: Computes retrieval run metrics: recall, precision, MRR, hit rate, empty rate, and latency percentiles. Use it when given per-query retrieved and relevant lists and asked for these numbers.
+description: 'Computes retrieval run metrics: recall, precision, MRR, hit rate, empty rate, and latency percentiles. Use it when given per-query retrieved and relevant lists and asked for these numbers.'
 ---
 
 # Audit run
