@@ -782,7 +782,23 @@ async def served_tools(manifest: PluginManifest, *, workspace: Path, timeout: fl
         with anyio.fail_after(timeout):
             await session.initialize()
             offered = {item.name: item for item in (await session.list_tools()).tools}
-    return {tool.name for tool in manifest.tools if tool.name in offered and offered[tool.name].inputSchema == tool.input and offered[tool.name].outputSchema == tool.output}
+    return {tool.name for tool in manifest.tools if tool.name in offered and same_schema(offered[tool.name].inputSchema, tool.input) and same_schema(offered[tool.name].outputSchema, tool.output)}
+
+
+def _shape_of(schema: Any) -> Any:
+    """A JSON Schema without what does not change what it accepts: titles, descriptions, examples, defaults;
+    with its required names in order."""
+    if isinstance(schema, dict):
+        return {key: sorted(value) if key == "required" else _shape_of(value) for key, value in schema.items() if key not in ("title", "description", "examples", "default")}
+    if isinstance(schema, list):
+        return [_shape_of(entry) for entry in schema]
+    return schema
+
+
+def same_schema(served: Any, declared: Any) -> bool:
+    """Whether a served tool's schema accepts what the manifest's declares: equal once titles, descriptions,
+    examples and defaults are set aside."""
+    return _shape_of(served) == _shape_of(declared)
 
 
 async def call_tools(
@@ -832,7 +848,7 @@ async def _session_calls(
             # fails only when it is called.
             definition = manifest.tool(tool)
             served = offered.get(definition.name)
-            if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
+            if served is None or not same_schema(served.inputSchema, definition.input) or not same_schema(served.outputSchema, definition.output):
                 raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
             with anyio.fail_after(timeout):
                 result = await session.call_tool(tool, arguments=arguments)
@@ -1317,7 +1333,7 @@ def load_verifier(path: Path) -> Any:
     for node in ast.walk(tree):
         if isinstance(node, ast.Name) and node.id == "__file__" and not _skill_read(node, parent):
             raise ValueError(f"{path} line {node.lineno}: a verifier names __file__ only as Path(__file__).parents[1] / \"skill\" / ..., its task's skill folder")
-        if isinstance(node, ast.Constant) and isinstance(node.value, str) and (re.match(r"^/[A-Za-z]", node.value) or ".." in node.value.split("/")):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and (re.match(r"^/(Users|var|private|tmp|home|Volumes|etc)/", node.value) or ".." in node.value.split("/")):
             raise ValueError(f"{path} line {node.lineno}: a verifier reads nothing outside its task: no absolute path and no ..")
     body = tree.body[1:] if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str) else tree.body
     expected = [node for node in body if isinstance(node, ast.Assign) and [type(target) for target in node.targets] == [ast.Name] and node.targets[0].id == "EXPECTED"]

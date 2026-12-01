@@ -253,7 +253,8 @@ def mutations(value: Any) -> Iterator[Any]:
         yield not value
     elif isinstance(value, int | float):
         yield value + 1
-        yield value * 2 + 1  # beyond a tolerance, such as within 5%
+        if value * 2 + 1 not in (value, value + 1):  # beyond a tolerance, such as within 5%; -1 maps to itself
+            yield value * 2 + 1
     elif isinstance(value, str):
         yield value + " (wrong)"
         if CODE.match(value) and "\n" in value.strip():
@@ -1354,7 +1355,7 @@ def case_prompt(
         prompt = (reply.choices[0].message.content or "").strip()
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
-        computed = {str(value) for value in leaves(answer)}
+        computed = {str(value) for value in leaves(answer)} | set(re.findall(r"[\w.-]+", task.instructions))  # rule constants (Infinity)
         problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed, volatile)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
@@ -2002,6 +2003,9 @@ def move(
             verifier.write_text(source, encoding="utf-8")
             proven(verifier, expected, with_files and expected is not None, check[1] if check else [])
             case = {"prompt": prompt, "verifier": f"verifiers/verifier_{number}.py"}
+            if manifest.hosts:
+                # The hosts the plugin reaches, which the agent may reach too (and nothing else).
+                case["hosts"] = sorted(manifest.hosts)
             for name, content in inputs.items():
                 (draft / "use-cases" / "files" / number / name).parent.mkdir(parents=True, exist_ok=True)
                 (draft / "use-cases" / "files" / number / name).write_bytes(content)
