@@ -48,7 +48,7 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 
 .timeline { display: flex; flex-direction: column; gap: 10px; }
 /* Every row is the same grid (t, type, details) at the same x, in a group or alone, so the columns line up down the trace. */
-.group, .ev.alone { padding: 6px 0 6px 10px; border-left: 2px solid var(--color-border); }
+.group, .ev.alone { padding-block: 6px; padding-left: 10px; border-left: 2px solid var(--color-border); }
 .group { display: flex; flex-direction: column; gap: 8px; background: var(--color-background-muted); border-radius: 0 var(--radius-element) var(--radius-element) 0; }
 .group.assistant { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
 .group.error, .ev.alone.error { border-color: color-mix(in srgb, var(--color-error) 55%, transparent); }
