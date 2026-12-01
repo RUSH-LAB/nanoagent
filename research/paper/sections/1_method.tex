@@ -1,7 +1,9 @@
 \section{Benchmark Design}
 \label{sec:method}
 
-We evaluate coding agents on real-world use cases. Given a prompt, the agent writes an answer, and a deterministic program, not a language model, judges whether it is right.
+We evaluate coding agents on real-world use cases. 
+
+Given a prompt, the agent writes an answer, and a deterministic program, not a language model, judges whether it is right.
 
 The benchmark is built from three parts. A \emph{skill} is a short natural-language document contributed by a student. It states the rules of a task and the exact format of the answer file, and it may ship data files. It contains neither use case data nor answers. Each skill has one or more \emph{use cases}. A use case is one request a user might type, with all the data it requires. It may also provide initial files and declare the network hosts it needs. Each use case has one \emph{verifier}. A verifier is a deterministic program that holds the expected answer and compares the agent's answer with it. By default the comparison is exact match. A verifier accepts other answers only when the use case genuinely admits several correct ones.
 
