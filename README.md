@@ -48,7 +48,7 @@ A run's folder holds exactly what `run.RunFolder` declares:
 
 ```
 result.json       every value stated once, in five groups (run.Result): run (task, case, task_code_hash,
-                  benchmark_code_hash, harness, its version, model, start), given (the skill),
+                  benchmark_code_hash, harness, its version, model, start), given (user prompt, skill),
                   result (check's return, error, EXPECTED, answer.json, final message),
                   workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
                   model time, first token and generation on the proxy's clock, the same for every harness)
