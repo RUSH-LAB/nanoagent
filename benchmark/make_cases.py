@@ -2161,8 +2161,8 @@ def main(config: MakeCasesConfig) -> int:
     made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir())
     broken = {}
     for plugin in made_tasks:
-        if plugin in files:
-            raise RuntimeError(f"{plugin} has both tasks/{plugin}/ and {cases_file(plugin)}: a made task's cases file is removed")
+        if plugin in files and files[plugin].bug is not None:  # a kept cases file beside a task is a move another run is finishing
+            raise RuntimeError(f"{plugin} has both tasks/{plugin}/ and {cases_file(plugin)}: a made task holds no bug entry")
         try:
             for case in plugins.use_cases(plugin):
                 plugins.load_verifier(plugins.TASKS / plugin / case.verifier)
