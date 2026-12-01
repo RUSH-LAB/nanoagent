@@ -365,6 +365,16 @@ def keep(source: Path, raw: Path) -> None:
             raise RuntimeError(f"the copy of {original} in raw/ differs from it")
 
 
+def codex_catalog(command: Sequence[str], model: str, window: int) -> dict[str, Any]:
+    """A model catalog for Codex (model_catalog_json) naming ``model``: the entry of the model Codex
+    ranks first in its own bundled catalog, given ``model``'s slug and context window, so Codex treats the
+    model as it does its own default instead of falling back to generic metadata it warns degrades it."""
+    listed = subprocess.run([*command[:3], "debug", "models", "--bundled"], capture_output=True, text=True, check=True)
+    entry = dict(min(json.loads(listed.stdout)["models"], key=lambda item: item["priority"]))
+    entry.update(slug=model, display_name=model, context_window=window, max_context_window=window)
+    return {"models": [entry]}
+
+
 def stream_child(argv: Sequence[str], *, cwd: Path, input_text: str, on_event: Callable[[dict[str, Any]], None], env: dict[str, str], tee: Path) -> tuple[int, str]:
     """Run a harness that prints one JSON event per line, passing each to ``on_event`` as it arrives and
     keeping its stdout byte for byte in ``tee`` and its stderr in ``stderr`` beside it; its exit status and the tail of its stderr. Whatever it
@@ -553,7 +563,12 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # --system-prompt replaces Claude Code's own system prompt.
     command += ["--system-prompt", required(options, "system_prompt")]
     relay = ClaudeRelay()
-    env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
+    window = required(options, "context_window")
+    env = {
+        "ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": "",
+        # The model's context window, which Claude Code cannot know for a model not its own.
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS": window, "CLAUDE_CODE_AUTO_COMPACT_WINDOW": window,
+    }
     emit({"type": "prompt", "text": prompt + "\n"})
     raw = Path(required(options, "raw"))
     status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env, tee=raw / "stdout")
@@ -748,8 +763,6 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
         # The model's reasoning text as it streams it, not only its summaries.
         "-c", "show_raw_agent_reasoning=true",
-        # The model's limits, which Codex's own table lacks for it (it would fall back to defaults).
-        "-c", f"model_context_window={required(options, 'context_window')}",
     ]
     relay = CodexRelay()
     try:
@@ -757,7 +770,9 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
             # model_instructions_file replaces Codex's own base instructions.
             instructions = Path(home, "instructions.md")
             instructions.write_text(required(options, "system_prompt"), encoding="utf-8")
-            command += ["-c", f"model_instructions_file={json.dumps(str(instructions))}", "-"]
+            catalog = Path(home, "model_catalog.json")
+            catalog.write_text(json.dumps(codex_catalog(command, required(options, "model"), int(required(options, "context_window")))), encoding="utf-8")
+            command += ["-c", f"model_instructions_file={json.dumps(str(instructions))}", "-c", f"model_catalog_json={json.dumps(str(catalog))}", "-"]
             started = datetime.now().timestamp()
             emit({"type": "prompt", "text": prompt})
             raw = Path(required(options, "raw"))
@@ -931,6 +946,8 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     soul = Path.home() / ".hermes" / "SOUL.md"
     soul.parent.mkdir(parents=True, exist_ok=True)
     soul.write_text(required(options, "system_prompt"), encoding="utf-8")
+    # The model's context window, Hermes's explicit override of its own lookup (model.context_length).
+    (soul.parent / "config.yaml").write_text(f"model:\n  context_length: {int(required(options, 'context_window'))}\n", encoding="utf-8")
     # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
     # for Ollama and LM Studio), so it keeps that address, and its HTTP to it (its model calls, through
     # the OpenAI client's httpx) goes to base_url, the run's proxy.

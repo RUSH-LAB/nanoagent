@@ -88,8 +88,6 @@ class HarnessOptions(Config):
     package: str | None = None
     sandbox: str | None = None
     tools: str | None = None
-    # The model's context window, for a harness that cannot look it up itself (codex).
-    context_window: str | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING
 
@@ -134,6 +132,9 @@ class RunConfig(Config):
     reasoning_effort: str = MISSING
     # The most output tokens every model call may take, whatever the harness (proxy.py sets it).
     max_output_tokens: int = MISSING
+    # The model's context window, from OpenRouter's model list: every harness is told it, each the way it
+    # takes it, so none falls back to its own guess for a model it does not know.
+    context_window: int = MISSING
     prices: dict[Model, Prices] = MISSING
     # The system prompt every harness is given.
     system_prompt: str = MISSING
@@ -275,7 +276,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), **given}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), **given}
     (raw / harness).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")

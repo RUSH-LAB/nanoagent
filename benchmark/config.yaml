@@ -32,6 +32,8 @@ reasoning_effort: medium
 # field, over the harness's own default, so none is capped below another): the model's maximum output on the
 # provider, from OpenRouter's endpoints for deepseek/deepseek-v4-flash-0731 on 2026-11-30 (Nebius, fp8: 943718).
 max_output_tokens: 943718
+# The model's context window, from OpenRouter's model list; every harness is told it (README.md).
+context_window: 1048576
 
 # USD per million tokens, by model: every model a run uses must be here.
 prices > dict[run.Model, run.Prices]:
@@ -53,8 +55,7 @@ system_prompt: You are a helpful assistant.
 # DSH_HOME elsewhere and also reads ~/.agents/skills).
 harness_options > dict[run.Harness, run.HarnessOptions]:
   claude: {package: "@anthropic-ai/claude-code@2.1.332", skills: .claude/skills}
-  # context_window: the model's, from OpenRouter's model list (codex's own table lacks the model).
-  codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access, skills: .agents/skills, context_window: "1048576"}
+  codex: {package: "@openai/codex@0.167.0", sandbox: danger-full-access, skills: .agents/skills}
   hermes: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}

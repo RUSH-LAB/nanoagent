@@ -42,6 +42,8 @@ export interface PiOptions {
   awsProfile?: string;
   temperature?: number;
   maxTokens?: number;
+  // The model's context window, in place of the one pi-ai's catalog gives the model.
+  contextWindow: number;
   // "coding": PI's own coding tools (read, bash, edit, write) in the request's workspace; else none.
   tools?: "coding";
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
@@ -67,6 +69,8 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
   const awsProfile = value.aws_profile;
   const temperature = value.temperature;
   const maxTokens = value.max_tokens;
+  const contextWindow = Number(value.context_window);
+  if (!Number.isInteger(contextWindow) || contextWindow < 1) throw new Error("context_window must be a positive integer");
   const tools = value.tools;
   const raw = value.raw;
   if (typeof raw !== "string" || !raw) throw new Error("PI option 'raw' is required");
@@ -106,6 +110,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     awsProfile: awsProfile as string | undefined,
     temperature: temperature as number | undefined,
     maxTokens: maxTokens as number | undefined,
+    contextWindow,
     tools,
     raw,
   };
@@ -205,7 +210,7 @@ async function main(): Promise<void> {
     const models = builtinModels();
     const found = models.getModel(options.provider, options.model);
     if (!found) throw new Error(`PI model not found: ${options.provider}/${options.model}`);
-    const model = options.baseUrl ? {...found, baseUrl: options.baseUrl} : found;
+    const model = {...found, contextWindow: options.contextWindow, ...(options.baseUrl ? {baseUrl: options.baseUrl} : {})};
     // pi-ai's own error for a provider with no key says only that it is "not configured".
     const keyed = options.apiKeyEnv
       ? Boolean(process.env[options.apiKeyEnv])
