@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, can you expand this daily recurrence rule for me? It starts at 20261001T090000, and the rule is FREQ=DAILY;INTERVAL=2;COUNT=6. I want the occurrences that fall inside the window from 20261003T000000 up to 20261013T235959, and I only need the first 3 of them. Please use the expand-rrule skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
