@@ -230,8 +230,10 @@ def proposal(text: str, keys: set[str]) -> dict[str, Any]:
     """The model's reply: one JSON object (maybe in a code fence) with exactly ``keys``."""
     fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.S)
     value = json.loads(fenced.group(1) if fenced else text)
-    if not isinstance(value, dict) or set(value) != keys:
-        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}")
+    if not isinstance(value, dict):
+        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}, not a {type(value).__name__}")
+    if set(value) != keys:
+        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}: it has the extra keys {sorted(set(value) - keys)} and lacks {sorted(keys - set(value))}")
     for key in keys - {"context", "calls", "runs", "resources", "inputs"}:
         if not isinstance(value[key], dict):
             raise ValueError(f'"{key}" must be a JSON object')
@@ -1745,8 +1747,10 @@ def reply_object(text: str, keys: set[str]) -> dict[str, Any]:
     """The model's reply: one JSON object (maybe in a code fence) with exactly ``keys``."""
     fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.S)
     value = json.loads(fenced.group(1) if fenced else text)
-    if not isinstance(value, dict) or set(value) != keys:
-        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}")
+    if not isinstance(value, dict):
+        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}, not a {type(value).__name__}")
+    if set(value) != keys:
+        raise ValueError(f"the reply must be one JSON object with exactly the keys {sorted(keys)}: it has the extra keys {sorted(set(value) - keys)} and lacks {sorted(keys - set(value))}")
     return value
 
 

@@ -148,7 +148,7 @@ system_prompt: |-
 
   Reply with exactly one JSON object and nothing else:
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
-  with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [] and "inputs": [].
+  with the keys "answer", "files" and "runs" too ONLY when the request below asks for them (a task no tool pins), otherwise never; and always the keys "resources" and "inputs" ([] when there are none).
 
   The inputs: when the task works on files that must be in the workspace before it starts (a log a seeded generator writes, a fixture file the input names by path), list what makes them: {{"tool": <a tool of the plugin>, "arguments": {{...}}}} calls (a generator with a seed) and {{"file": <a plugin file's path>}} copies (to the same path, or with "to": <a workspace path> where the task reads it, such as {{"file": "tests/request.json", "to": "request.json"}}), else []. Code makes them, the same way every time, in every workspace of the case, and the coding agent finds them in its workspace; your context names their paths, and never restates their content. A tool that writes files (a generator) always goes here, never in "calls", which are only for pure reads. When the task's reference itself makes the files the task works on (it generates the starting tree), the inputs are that one call of the reference, with the case's arguments.
 
