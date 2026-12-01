@@ -3,12 +3,13 @@
     ./run.sh view [outputs=<folder>]
 
 The page (viewer/, built with the Astryx design system into viewer/dist/ by install.sh, no CDN) shows
-a grid of task / use case × model × harness, and a run's task (system prompt, prompt, skill), trace,
+a grid of task / use case × model × harness, and a run's task (system prompt as configured and as sent,
+the tools sent, prompt, skill), trace,
 output, check and efficiency when its cell is clicked. Every request reads the folder afresh, so runs a
 sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
 folder has now (plugins.codehash); the grid shows runs of other hashes only when asked. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
-tasks became skill + use cases) is left out, with one line in the log saying so.
+them) is left out, with one line in the log saying so.
 
     GET /                       the page
     GET /<file>                 the page's script, styles and fonts, from viewer/dist/
@@ -39,8 +40,8 @@ PAGE = HERE / "viewer" / "dist"
 TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2"}
 # The result.json fields the page shows; a run without all of them is left out.
 FIELDS = (
-    "plugin", "codehash", "use_case", "harness", "model", "started_at", "system_prompt", "prompt", "skill_name", "skill", "verifier", "expected",
-    "check", "output", "refused", "error",
+    "plugin", "codehash", "use_case", "harness", "model", "started_at", "system_prompt", "tools", "prompt", "skill_name", "skill", "verifier",
+    "expected", "check", "output", "refused", "error",
     "latency_seconds", "model_seconds", "tools_seconds", "overhead_seconds", "input_tokens", "output_tokens", "cost",
 )
 # Each result.json's grid line (None when it is left out), kept while the file is unchanged.
@@ -76,7 +77,7 @@ def read(path: Path) -> dict | None:
     result = json.loads(path.read_text(encoding="utf-8"))
     missing = [name for name in FIELDS if name not in result]
     if missing:
-        print(f"view: skipping {path.relative_to(OUTPUTS)}: written before skills and use cases (no {', '.join(missing)})", flush=True)
+        print(f"view: skipping {path.relative_to(OUTPUTS)}: written before the page's fields (no {', '.join(missing)})", flush=True)
         return None
     return result
 
@@ -114,11 +115,11 @@ def run_detail(run: str) -> dict:
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
-    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
+    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["messages"]
     return {
         "run": home.name, "task": r["plugin"], "case": use_case(r), "model": r["model"], "harness": r["harness"],
         "codehash": r["codehash"], "current": (plugins.TASKS / r["plugin"] / "use-cases").is_dir() and r["codehash"] == plugins.codehash(r["plugin"]),
-        "system_prompt": r["system_prompt"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
+        "system_prompt": r["system_prompt"], "tools": r["tools"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
         "trace": [message for message in transcript if message["role"] != "user"],
         "output": r["output"], "refused": r["refused"], "error": r["error"],
         "outcome": outcome(r), "verifier": f"tasks/{r['plugin']}/{r['verifier']}", "check": r["check"], "expected": r["expected"],

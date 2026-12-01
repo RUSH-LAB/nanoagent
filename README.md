@@ -39,6 +39,22 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 
 **A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSS>/`. The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`.
 
+A run's folder holds exactly what `run.RunFolder` declares:
+
+```
+result.json       the outcome, measures, and the system prompt as configured and as sent, with the tools sent
+transcript.json   the trace: one assistant message per model call, each tool's result, and the turns the
+                  harness injected, its errors, retries and compactions
+workspace/        what the harness wrote, its working directory
+raw/              the ground truth, byte for byte:
+  requests.jsonl    each model request as sent (without the conversation, tools and instructions), its status
+  requests/         NNN.request.json, each request's whole body, and NNN.response, its response as it arrived
+  ...               the harness's own records: its stdout and its session files (claude's session JSONL,
+                    codex's rollout, hermes's messages and state.db, dsh's sessions, pi's session and events)
+```
+
+`transcript.json` is built from `raw/`.
+
 **No absolute paths** appear anywhere: not in a task's files, not in what a harness is given, and not in anything committed.
 
 ## What code enforces

@@ -3,7 +3,7 @@
   "plugin": "ce52-subtitle-timeline-repairer",
   "task": "repair-timeline",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the call pin_case {\"case_id\": \"overlap\", \"duration_ms\": 3000, \"gap_ms\": 100, \"offset_ms\": 200} failed: ValueError: pin_case is no data tool of repair-timeline; its data tools, the pure reads, are ['read_cues']",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: repair-timeline: no prompt of 5 gave the case's data and nothing else",
   "context": null,
   "answer": [],
   "refuse": []

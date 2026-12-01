@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the compose-canvas skill to compose the clipping scene and write the result to answer.json? The run token is 0123456789abcdef0123456789abcdef. The task is case clipping, with paint order reverse and background color Y. The canvas is 5 columns wide and 4 rows high. Because the order is reverse, the clipped layers below are already in paint order, so paint them exactly as listed. First, layer outside, color R, x0 5, x1 5, y0 2, y1 4. Second, layer right, color Y, x0 4, x1 5, y0 0, y1 4. Third, layer top, color B, x0 1, x1 4, y0 0, y1 2. Fourth, layer left, color G, x0 0, x1 2, y0 1, y1 4. Please also save the read receipt and the canvas report under canvases/ as the skill describes.",
+  "verifier": "verifiers/verifier_001.py"
+}
