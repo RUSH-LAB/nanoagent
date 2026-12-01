@@ -142,78 +142,28 @@ class RunConfig(Config):
 
 @dataclass
 class Result(Output):
-    harness: str
-    model: str
-    plugin: str
-    # The run's folder name, part by part: plugin, codehash (plugins.codehash), case, harness, model and the
-    # local time it started to the microsecond, YYYYMMDDTHHMMSSffffff, so runs started at once get folders of their own.
-    codehash: str
-    started_at: str
-    # The task (a skill-layout task's skill), the plugin's version and the case's input: a skill-layout
-    # task is self-contained, so it has no plugin version or input of the plugin's (null).
-    task: str
-    plugin_version: str | None
-    case: str
-    arguments: dict[str, Any] | None
-    # answer or refuse: the right outcome of the case; whether the harness's was right, and what the verifier's
-    # check(workspace) returned, verbatim (null when the run failed before check could run).
-    expected_outcome: str
-    correct: bool
-    check: dict[str, Any] | None
-    # What the workspace holds at the end, each file in exactly one group: given (each input file the case
-    # shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
-    # (everything else the harness left). The workspace itself is kept as the harness left it.
+    """A run's result, every value stated once, in five groups.
+
+    run: which run this is: task, case, codehash (plugins.codehash), harness, harness_version, model and
+    started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
+    given: what the model got, as the harness sent it in its first model request (system_prompt and tools,
+    null and [] when it made none), the use case's prompt (user_prompt) and the skill (name and text).
+    result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
+    could run), and what failed (error); the case's EXPECTED, the answer.json the harness wrote
+    (answer_json), its last reply (final_message), why it stopped (stop_reason) and the verifier file,
+    relative to the task's folder.
+    workspace: the workspace's files at the end, each in exactly one group: given (each input file the case
+    shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
+    (everything else the harness left). The workspace itself is kept as the harness left it.
+    efficiency: seconds (total; model, the time the model streamed; tools; overhead, the rest; first_token
+    and generation, null when not measured exactly), tokens, cost_usd, model_calls and tool_calls.
+    """
+
+    run: dict[str, Any]
+    given: dict[str, Any]
+    result: dict[str, Any]
     workspace: dict[str, Any]
-    latency_seconds: float
-    model_seconds: float
-    tools_seconds: float
-    overhead_seconds: float
-    input_tokens: int
-    output_tokens: int
-    cost: float
-    cached_input_tokens: int
-    cache_write_tokens: int
-    reasoning_tokens: int
-    # The first token since the harness started (null when it streams none), and the time spent streaming.
-    ttft_seconds: float | None
-    generation_seconds: float | None
-    cpu_seconds: float
-    steps: int
-    model_calls: int
-    tool_calls: int
-    stop_reason: str
-    harness_version: str | None
-    # The harness's last reply; the task's output it gave (answer.json); why it refused; what failed.
-    answer: str
-    output: dict[str, Any] | None
-    refused: str | None
-    error: str | None
-    # The right answer: the use case's EXPECTED (null for a case to decline); and, in a run made before
-    # tasks were self-contained, the reference's rejection of a case to refuse.
-    expected: dict[str, Any] | None
-    reference_error: str | None
-    # The harness's standard profile, and what it reports of itself (its cost, its own clock).
-    profile: dict[str, Any]
-    reported: dict[str, Any] | None
-    # Every progress event but streamed text, stamped with seconds since the harness got its work.
-    timeline: list[dict[str, Any]]
-    # The run's input beyond the case: the system prompt, as configured and as the harness sent it to the
-    # model in the run's first request (null when it made none), and the tools that request offered; the
-    # prompt it gave the harness's runner (the runner's own wrapping of it is the timeline's prompt event), the
-    # skill's name and the SKILL.md it got, the use case, what judged the answer (the case's verifier file,
-    # relative to the task's folder), its timeout, every model call's output token ceiling, the model's prices and the
-    # harness's options.
-    system_prompt: dict[str, str | None]
-    tools: list[dict[str, Any]]
-    prompt: str
-    skill_name: str
-    skill: str
-    use_case: str
-    verifier: str
-    timeout_seconds: float
-    max_output_tokens: int
-    prices: dict[str, float]
-    harness_options: dict[str, str]
+    efficiency: dict[str, Any]
 
 
 @dataclass
@@ -223,9 +173,11 @@ class Transcript(Output):
     besides: ``injected`` (a user, system or developer turn the harness added, its ``source``), ``error`` and
     ``retry`` (a failed model or API request, and one tried again) and ``compaction`` (the context compacted
     or summarized). Each has ``t``, seconds since the harness got its work, and a subagent's its ``parent``,
-    the id of the tool call that started it."""
+    the id of the tool call that started it. ``timeline`` is every progress event but streamed text, each
+    stamped with ``t``: what the messages and the run's measures are built from."""
 
     messages: list[dict[str, Any]]
+    timeline: list[dict[str, Any]]
 
 
 @dataclass
@@ -413,33 +365,47 @@ def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tu
     return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, **case: Any) -> Result:
-    """The run's result, in the standard's terms, written with its transcript. ``case`` holds the fields
-    the case gives: plugin, task, plugin_version, case, arguments, expected_outcome, expected, reference_error,
-    prompt, skill_name, skill, use_case and verifier."""
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, codehash: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
+    """The run's result (Result), written with its transcript."""
     own = dict(done["profile"])
-    reported = own.pop("reported", None)
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     steps = own["steps"]
     result = Result(
-        harness=config.harness.value, model=config.model.value, correct=check is not None and check["correct"], check=check,
-        latency_seconds=done["seconds"], model_seconds=own["model_s"], tools_seconds=own["tools_s"],
-        overhead_seconds=max(0.0, done["seconds"] - own["model_s"] - own["tools_s"]),
-        input_tokens=tokens["prompt_tokens"], output_tokens=tokens["completion_tokens"], cost=cost(tokens, config.prices[config.model]),
-        cached_input_tokens=tokens["cached_tokens"], cache_write_tokens=tokens["cache_write_tokens"], reasoning_tokens=tokens["reasoning_tokens"],
-        ttft_seconds=own["ttft_s"], generation_seconds=own["generation_s"], cpu_seconds=done["cpu_seconds"],
-        steps=len(steps), model_calls=sum(len(step["model_calls"]) for step in steps), tool_calls=sum(len(step["tool_calls"]) for step in steps),
-        stop_reason=done["stop_reason"], harness_version=done["version"], answer=done["answer"], output=done["output"], refused=done["refused"],
-        error=done["error"], profile=own, reported=reported, timeline=done["timeline"],
-        system_prompt={"configured": config.system_prompt, "sent": None if done["sent"] is None else done["sent"]["system"]},
-        tools=[] if done["sent"] is None else done["sent"]["tools"],
-        timeout_seconds=config.timeout, max_output_tokens=config.max_output_tokens, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(), **case,
+        run={
+            "task": case.plugin, "case": case.id, "codehash": codehash, "harness": config.harness.value, "harness_version": done["version"],
+            "model": config.model.value, "started_at": started,
+        },
+        given={
+            "system_prompt": None if done["sent"] is None else done["sent"]["system"], "tools": [] if done["sent"] is None else done["sent"]["tools"],
+            "user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill},
+        },
+        result={
+            "check": check, "error": done["error"], "expected": expected, "answer_json": done["output"], "final_message": done["answer"],
+            "stop_reason": done["stop_reason"], "verifier": str(case.verifier),
+        },
+        workspace=workspace,
+        efficiency={
+            "seconds": {
+                "total": done["seconds"], "model": own["model_s"], "tools": own["tools_s"], "overhead": max(0.0, done["seconds"] - own["model_s"] - own["tools_s"]),
+                "first_token": own["ttft_s"], "generation": own["generation_s"],
+            },
+            "tokens": {
+                "input": tokens["prompt_tokens"], "cached_input": tokens["cached_tokens"], "cache_write": tokens["cache_write_tokens"],
+                "output": tokens["completion_tokens"], "reasoning": tokens["reasoning_tokens"],
+            },
+            "cost_usd": cost(tokens, config.prices[config.model]),
+            "model_calls": sum(len(step["model_calls"]) for step in steps), "tool_calls": sum(len(step["tool_calls"]) for step in steps),
+        },
     )
-    folder.result, folder.transcript = result, Transcript(done["messages"])
+    folder.result, folder.transcript = result, Transcript(done["messages"], done["timeline"])
     close_layout(str(home), folder)
     return result
 
+
+def outcome(result: dict[str, Any]) -> str:
+    """right, wrong or error, from a Result's result group: error when the run failed before check could run."""
+    return "error" if result["check"] is None else "right" if result["check"]["correct"] else "wrong"
 
 
 def case_env(case: plugins.UseCase) -> str | None:
@@ -493,12 +459,7 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, pythons))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
-    return record(
-        config, home, folder, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
-        expected_outcome="refuse" if verifier.EXPECTED is None else "answer", expected=verifier.EXPECTED, reference_error=None, prompt=case.prompt,
-        workspace=workspace_record(case, verifier.EXPECTED, workspace),
-        skill_name=case.skill.parent.name, skill=skill, use_case=f"use-cases/{case.id}.json", verifier=str(case.verifier),
-    )
+    return record(config, home, folder, done, check, case, codehash, started, skill, verifier.EXPECTED, workspace_record(case, verifier.EXPECTED, workspace))
 
 
 def main(config: RunConfig) -> int:
@@ -538,8 +499,8 @@ def main(config: RunConfig) -> int:
         nonlocal errors
         errors += result.error is not None
         print(
-            f"{config.harness.value} · {config.model.value} · {result.case}: {'right' if result.correct else 'wrong'} · {result.latency_seconds:.1f}s · ${result.cost:.4f}"
-            + ("" if result.correct else f" · {result.error if result.check is None else result.check['reason']}"),
+            f"{config.harness.value} · {config.model.value} · {result.run['case']}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
+            + ("" if outcome(result.result) == "right" else f" · {result.result['error'] if result.result['check'] is None else result.result['check']['reason']}"),
             flush=True,
         )
 

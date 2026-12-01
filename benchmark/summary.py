@@ -8,22 +8,26 @@ import sys
 
 from slimconfig import load_output
 
-from run import OUTPUTS, Result
+from run import OUTPUTS, Result, outcome
 
 
 def main() -> int:
     rows: dict[tuple[str, str, str, str], dict] = {}
     for path in sorted(OUTPUTS.glob("*/result.json")):
         result = load_output(str(path), Result)
+        run, efficiency = result.run, result.efficiency
         row = rows.setdefault(
-            (result.plugin, result.case, result.harness, result.model),
-            {"plugin": result.plugin, "case": result.case, "harness": result.harness, "model": result.model, "runs": 0, "correct": 0, "errors": 0, "latency_seconds": 0.0, "model_seconds": 0.0, "input_tokens": 0, "output_tokens": 0, "cost": 0.0},
+            (run["task"], run["case"], run["harness"], run["model"]),
+            {"plugin": run["task"], "case": run["case"], "harness": run["harness"], "model": run["model"], "runs": 0, "correct": 0, "errors": 0, "latency_seconds": 0.0, "model_seconds": 0.0, "input_tokens": 0, "output_tokens": 0, "cost": 0.0},
         )
         row["runs"] += 1
-        row["correct"] += result.correct
-        row["errors"] += result.error is not None
-        for name in ("latency_seconds", "model_seconds", "input_tokens", "output_tokens", "cost"):
-            row[name] += getattr(result, name)
+        row["correct"] += outcome(result.result) == "right"
+        row["errors"] += outcome(result.result) == "error"
+        row["latency_seconds"] += efficiency["seconds"]["total"]
+        row["model_seconds"] += efficiency["seconds"]["model"]
+        row["input_tokens"] += efficiency["tokens"]["input"]
+        row["output_tokens"] += efficiency["tokens"]["output"]
+        row["cost"] += efficiency["cost_usd"]
     for row in rows.values():
         row["avg_latency_seconds"] = row.pop("latency_seconds") / row["runs"]
     OUTPUTS.mkdir(exist_ok=True)

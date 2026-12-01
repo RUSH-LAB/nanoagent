@@ -212,9 +212,8 @@ function Run({id, section, skill, onSkill, onClose}) {
       </div>
       <div className="dbody">
         {fold('task', <>
-          <Block title="System prompt · as sent to the model" value={d.system_prompt.sent ?? 'the harness made no model request'} />
+          <Block title="System prompt · as sent to the model" value={d.system_prompt ?? 'the harness made no model request'} />
           <Block title={`Tools · ${d.tools.length} as sent to the model`} value={d.tools} />
-          <Block title="System prompt · as configured" value={d.system_prompt.configured} />
           <Block title="User prompt" value={d.prompt} />
           <Skill text={d.skill} isOpen={skill} onOpenChange={onSkill} />
         </>)}
@@ -270,8 +269,7 @@ function Skill({text, isOpen, onOpenChange}) {
 
 function Output({d}) {
   return d.error != null ? <Block title="error" value={d.error} />
-    : d.refused != null ? <Block title="refused" value={d.refused} />
-      : <Block title="answer.json" value={d.output ?? 'none'} />;
+    : <Block title="answer.json" value={d.output ?? 'none'} />;
 }
 
 function Section({name, isOpen, onToggle, children}) {

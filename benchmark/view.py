@@ -39,11 +39,7 @@ PAGE = HERE / "viewer" / "dist"
 # What the built page is made of; viewer/build.mjs writes nothing else.
 TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2"}
 # The result.json fields the page shows; a run without all of them is left out.
-FIELDS = (
-    "plugin", "codehash", "use_case", "harness", "model", "started_at", "system_prompt", "tools", "prompt", "skill_name", "skill", "verifier",
-    "expected", "check", "workspace", "output", "refused", "error",
-    "latency_seconds", "model_seconds", "tools_seconds", "overhead_seconds", "input_tokens", "output_tokens", "cost",
-)
+FIELDS = ("run", "given", "result", "workspace", "efficiency")
 # Each result.json's grid line (None when it is left out), kept while the file is unchanged.
 LINES: dict[Path, tuple[float, dict | None]] = {}
 
@@ -83,12 +79,7 @@ def read(path: Path) -> dict | None:
 
 
 def outcome(result: dict) -> str:
-    return "error" if result["error"] is not None else "right" if result["check"]["correct"] else "wrong"
-
-
-def use_case(result: dict) -> str:
-    """The use case's number: 001 for use-cases/001.json."""
-    return Path(result["use_case"]).stem
+    return "error" if result["result"]["check"] is None else "right" if result["result"]["check"]["correct"] else "wrong"
 
 
 def runs() -> dict:
@@ -98,9 +89,9 @@ def runs() -> dict:
         if path not in LINES or LINES[path][0] != mtime:
             result = read(path)
             line = result and {
-                "run": path.parent.name, "task": result["plugin"], "case": use_case(result), "model": result["model"], "harness": result["harness"],
-                "codehash": result["codehash"], "started_at": result["started_at"],
-                "outcome": outcome(result), "latency": result["latency_seconds"], "cost": result["cost"],
+                "run": path.parent.name, "task": result["run"]["task"], "case": result["run"]["case"], "model": result["run"]["model"], "harness": result["run"]["harness"],
+                "codehash": result["run"]["codehash"], "started_at": result["run"]["started_at"],
+                "outcome": outcome(result), "latency": result["efficiency"]["seconds"]["total"], "cost": result["efficiency"]["cost_usd"],
             }
             LINES[path] = (mtime, line)
         if LINES[path][1] is not None:
@@ -116,16 +107,17 @@ def run_detail(run: str) -> dict:
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["messages"]
+    run_, given, result, seconds = r["run"], r["given"], r["result"], r["efficiency"]["seconds"]
     return {
-        "run": home.name, "task": r["plugin"], "case": use_case(r), "model": r["model"], "harness": r["harness"],
-        "codehash": r["codehash"], "current": (plugins.TASKS / r["plugin"] / "use-cases").is_dir() and r["codehash"] == plugins.codehash(r["plugin"]),
-        "system_prompt": r["system_prompt"], "tools": r["tools"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
+        "run": home.name, "task": run_["task"], "case": run_["case"], "model": run_["model"], "harness": run_["harness"],
+        "codehash": run_["codehash"], "current": (plugins.TASKS / run_["task"] / "use-cases").is_dir() and run_["codehash"] == plugins.codehash(run_["task"]),
+        "system_prompt": given["system_prompt"], "tools": given["tools"], "prompt": given["user_prompt"], "skill_name": given["skill"]["name"], "skill": given["skill"]["text"],
         "trace": [message for message in transcript if message["role"] != "user"],
-        "output": r["output"], "refused": r["refused"], "error": r["error"],
-        "outcome": outcome(r), "verifier": f"tasks/{r['plugin']}/{r['verifier']}", "check": r["check"], "expected": r["expected"], "workspace": r["workspace"],
+        "output": result["answer_json"], "error": result["error"],
+        "outcome": outcome(r), "verifier": f"tasks/{run_['task']}/{result['verifier']}", "check": result["check"], "expected": result["expected"], "workspace": r["workspace"],
         "efficiency": {
-            "latency": r["latency_seconds"], "model": r["model_seconds"], "tools": r["tools_seconds"], "overhead": r["overhead_seconds"],
-            "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"], "cost": r["cost"],
+            "latency": seconds["total"], "model": seconds["model"], "tools": seconds["tools"], "overhead": seconds["overhead"],
+            "input_tokens": r["efficiency"]["tokens"]["input"], "output_tokens": r["efficiency"]["tokens"]["output"], "cost": r["efficiency"]["cost_usd"],
         },
     }
 

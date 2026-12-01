@@ -45,9 +45,13 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 A run's folder holds exactly what `run.RunFolder` declares:
 
 ```
-result.json       the outcome, measures, and the system prompt as configured and as sent, with the tools sent
+result.json       every value stated once, in five groups (run.Result): run (task, case, codehash, harness,
+                  its version, model, start), given (system prompt and tools as sent, user prompt, skill),
+                  result (check's return, error, EXPECTED, answer.json, final message, stop reason),
+                  workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls)
 transcript.json   the trace: one assistant message per model call, each tool's result, and the turns the
-                  harness injected, its errors, retries and compactions
+                  harness injected, its errors, retries and compactions; and the timeline, every event
+                  with its time, that the trace and the measures are built from
 workspace/        what the harness wrote, its working directory
 raw/              the ground truth, byte for byte, in exactly two folders:
   model/            what the proxy saw, the same for every harness:
