@@ -130,7 +130,7 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
     head = [
         f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Right (\\%)}} \\\\",
         f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
-        "Level & Cases & " + " & ".join(harnesses) + " \\\\",
+        "Level & Use cases & " + " & ".join(harnesses) + " \\\\",
     ]
     return tabular("lr" + "r" * len(harnesses), head, rows), numbers
 
