@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you figure out which price checks send a fare alert? It's for watch IAH-JFK-DEC, with a target price of 240, and all prices are in USD. We start with the last alert index at -1. The checks, oldest first: on 2026-12-01T08:00 it was 280 USD (check 0), on 2026-12-01T10:00 it was 249 USD (check 1), on 2026-12-01T12:00 it was 245 USD (check 2), on 2026-12-01T22:00 it was 240 USD (check 3), on 2026-12-02T08:00 it was 236 USD (check 4), on 2026-12-02T10:00 it was 235 USD (check 5), on 2026-12-02T12:00 it was 262 USD (check 6), on 2026-12-02T14:00 it was 250 USD (check 7), on 2026-12-02T16:00 it was 200 USD (check 8), and on 2026-12-03T04:00 it was 200 USD (check 9). The timestamps are naive local times, so compare them as YYYY-MM-DDTHH:MM strings, and exactly 12 hours counts as enough. Please use the find-alerts skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
