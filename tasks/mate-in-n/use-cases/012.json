@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, I have a chess puzzle for you. The puzzle id is custom, and the position is from the FEN 7k/8/6K1/8/8/8/8/6R1 w - - 0 1, so it's white to move. It's a mate in 2. Can you use the solve-mate skill to find the key move that forces checkmate within two moves no matter what black does, and give me one main line that ends in mate? Remember moves are in UCI notation, like e2e4 or e7e8q, and the answer should have puzzle_id as custom. Put the result in answer.json. Thanks!",
+  "verifier": "verifiers/verifier_012.py"
+}

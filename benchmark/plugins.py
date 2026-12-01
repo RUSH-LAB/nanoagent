@@ -316,6 +316,14 @@ OLDER_TASK = ("task", "arguments", "reference", "workspace")
 TRACED_TASK = ("task", "arguments", "reference", "workspace", "action_trace")
 
 
+def _second_argument(folder: Path, function: str) -> str | None:
+    """The name of the verifier package's ``function``'s second argument."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    found = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == function]
+    names = [arg.arg for arg in found[0].args.posonlyargs + found[0].args.args] if found else []
+    return names[1] if len(names) > 1 else None
+
+
 def task_interface(folder: Path) -> str:
     """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
     workspace), "older" (OLDER_TASK) or "traced" (TRACED_TASK)."""
@@ -423,13 +431,36 @@ def reference_tool(task: TaskDefinition) -> str | None:
 # The files a case's workspace starts with (its inputs, such as a seeded log a generator wrote), by relative
 # path: set while a case is made, and written into every workspace made for it (seeded).
 CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
+# Their modification times, by relative path (a task whose rules read a file's mtime).
+CASE_TIMES: contextvars.ContextVar[dict[str, float]] = contextvars.ContextVar("CASE_TIMES", default={})
+# The case's prepared environment: the workspace folder of a uv project (pyproject.toml and uv.lock) among its
+# inputs, or None. Every workspace made for the case builds its .venv there, offline, from ENV_CACHE; so does
+# every run (use-cases/files/NNN.env.json names it), after install.sh has fetched its packages into ENV_CACHE.
+CASE_ENV: contextvars.ContextVar[str | None] = contextvars.ContextVar("CASE_ENV", default=None)
+ENV_CACHE = ROOT / "outputs" / "uv-env-cache"
+
+
+def env_sync(project: Path, offline: bool, timeout: float = 1800) -> None:
+    """The uv project at ``project`` synced into project/.venv (its lock as it is, no download of Python),
+    from ENV_CACHE: online to fill the cache, or offline from it, as every run does."""
+    command = ["uv", "sync", "--frozen", "--quiet", *(["--offline"] if offline else [])]
+    env = {**{key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}, "UV_CACHE_DIR": str(ENV_CACHE), "UV_PYTHON_DOWNLOADS": "never"}
+    completed = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
+    if completed.returncode:
+        raise RuntimeError(f"the case's environment at {project.name} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
 
 
 def seeded(workspace: Path) -> Path:
-    """``workspace`` holding the case's inputs (CASE_FILES)."""
+    """``workspace`` holding the case's inputs (CASE_FILES), each with its modification time (CASE_TIMES), and
+    the case's prepared environment built (CASE_ENV)."""
+    times = CASE_TIMES.get()
     for name, content in CASE_FILES.get().items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_bytes(content)
+        if name in times:
+            os.utime(workspace / name, (times[name], times[name]))
+    if CASE_ENV.get() is not None:
+        env_sync(workspace / CASE_ENV.get(), offline=True)
     return workspace
 
 
@@ -692,7 +723,9 @@ def check_input(manifest: PluginManifest, tool: str, arguments: dict[str, Any]) 
         build_output(arguments, manifest.tool(tool).input_type)
     except ValueError as error:
         raise ValueError(f"invalid input for {tool}: {error}") from error
-    verdict = verify(manifest, "verify_input", [tool, arguments], [None, manifest.tool(tool).input_class], None)
+    # The host's older verify_input(tool, inputs) takes the input as plain JSON, not as its contract class.
+    older = _second_argument(manifest.root / "verifier", "verify_input") == "inputs"
+    verdict = verify(manifest, "verify_input", [tool, arguments], [None, None if older else manifest.tool(tool).input_class], None)
     if not verdict["valid"]:
         raise ValueError(f"plugin input verification failed: {verdict['message']}")
 
@@ -709,6 +742,24 @@ def _strings(value: Any) -> Iterator[str]:
 
 
 async def call_tool(
+    manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None
+) -> dict[str, Any]:
+    """_call_tool, with an error group from the plugin's session (its server failing under the MCP client's
+    task group) raised as one RuntimeError naming every error in it."""
+    try:
+        return await _call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout, trace=trace)
+    except ExceptionGroup as group:
+        leaves = [error for error in _leaves(group)]
+        raise RuntimeError(f"{manifest.id} {tool} failed: " + "; ".join(f"{type(error).__name__}: {error}" for error in leaves)) from group
+
+
+def _leaves(group: BaseExceptionGroup) -> Iterator[BaseException]:
+    """The errors an exception group holds, nested groups opened."""
+    for error in group.exceptions:
+        yield from _leaves(error) if isinstance(error, BaseExceptionGroup) else [error]
+
+
+async def _call_tool(
     manifest: PluginManifest, tool: str, arguments: dict[str, Any], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None
 ) -> dict[str, Any]:
     """Run one plugin tool, which writes only inside ``workspace``; its checked output. ``timeout``
@@ -735,10 +786,12 @@ async def call_tool(
         with anyio.fail_after(timeout):
             await session.initialize()
             offered = {item.name: item for item in (await session.list_tools()).tools}
-        for definition in manifest.tools:
-            served = offered.get(definition.name)
-            if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
-                raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
+        # The tool called must be served exactly as the manifest declares it; a declared tool the server lacks
+        # fails only when it is called.
+        definition = manifest.tool(tool)
+        served = offered.get(definition.name)
+        if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
+            raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
         with anyio.fail_after(timeout):
             result = await session.call_tool(tool, arguments=arguments)
     text = [item.text for item in result.content if isinstance(item, TextContent)]
