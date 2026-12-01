@@ -5,14 +5,17 @@
 Every number the text states, as a macro, from submissions/, cases/, tasks/, benchmark/ and its configs.
 """
 
-import ast
 import json
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = Path(__file__).resolve().parent / "tables"
+sys.path.insert(0, str(ROOT / "benchmark"))
+
+import run  # noqa: E402
 
 
 def number(name: str, value) -> str:
@@ -36,45 +39,17 @@ def counts() -> dict[str, object]:
     }
 
 
-def entry_types() -> set[str]:
-    """The transcript's entry types: every type benchmark/run.py's entries() gives an entry."""
-    tree = ast.parse((ROOT / "benchmark/run.py").read_text())
-    tables = {node.targets[0].id: ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict)}
-    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "entries")
-    named = {node.targets[0].id: node.value for node in ast.walk(function) if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)}
-
-    def kinds(node: ast.expr) -> set[str]:
-        if isinstance(node, ast.Constant):
-            return {node.value}
-        if isinstance(node, ast.IfExp):
-            return kinds(node.body) | kinds(node.orelse)
-        if isinstance(node, ast.Name):
-            return kinds(named[node.id])
-        if isinstance(node, ast.Subscript):
-            return set(tables[node.value.id].values())
-        raise ValueError(f"run.py's entries() gives an entry a type code cannot read: {ast.unparse(node)}")
-
-    found = set()
-    for node in ast.walk(function):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "entry":
-            found |= kinds(node.args[2])
-        # An entry written whole, not through entry() (whose own dict's type is its argument).
-        if isinstance(node, ast.Dict):
-            found |= {value.value for key, value in zip(node.keys, node.values) if isinstance(key, ast.Constant) and key.value == "type" and isinstance(value, ast.Constant)}
-    return found
-
-
 def settings() -> dict[str, object]:
-    run = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
+    config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
     return {
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
-        "Timeout": f"{run['timeout']:g}",
-        "ReasoningEffort": run["reasoning_effort"],
-        "MaxOutputTokens": f"{run['max_output_tokens']:,}".replace(",", "{,}"),
-        "ContextWindow": f"{run['context_window']:,}".replace(",", "{,}"),
-        "EntryTypes": len(entry_types()),
+        "Timeout": f"{config['timeout']:g}",
+        "ReasoningEffort": config["reasoning_effort"],
+        "MaxOutputTokens": f"{config['max_output_tokens']:,}".replace(",", "{,}"),
+        "ContextWindow": f"{config['context_window']:,}".replace(",", "{,}"),
+        "EntryTypes": len(run.ENTRY_TYPES),
     }
 
 

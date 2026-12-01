@@ -48,17 +48,24 @@ A run's folder holds exactly what `run.RunFolder` declares:
 
 ```
 result.json       every value stated once, in five groups (run.Result): run (task, case, task_code_hash,
-                  benchmark_code_hash, harness, its version, model, start), given (user prompt, skill),
+                  benchmark_code_hash, harness, its version, model, start), given (the skill),
                   result (check's return, error, EXPECTED, answer.json, final message),
                   workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
                   model time, first token and generation on the proxy's clock, the same for every harness)
 transcript.json   the trace: one list of entries in time order, each one thing that happened, holding one
-                  content (run.Transcript): system_prompt, tool_definitions, user_prompt,
-                  assistant_reasoning, assistant_message, assistant_tool_call, tool_result,
-                  injected_system_message, injected_user_message, injected_developer_message,
-                  harness_error, harness_retry, context_compaction, subagent_started, subagent_finished;
-                  each with its time, its agent ("main" or a subagent's id) and its model call;
-                  system_prompt, tool_definitions and user_prompt (the agent's setup) first, at t 0
+                  content, each with its time and its model call (run.Transcript), in one of the types of
+                  run.ENTRY_TYPES, by group:
+                    setup (first, at t 0): system_prompt and user_prompt (as the benchmark gives them),
+                      system_prompt_modified_by_harness and user_prompt_modified_by_harness (only when the
+                      harness sent something different), tool_definitions;
+                    model: assistant_reasoning, assistant_message, assistant_tool_call;
+                    tool: tool_result;
+                    injected: injected_system_message_by_harness, injected_user_message_by_harness,
+                      injected_developer_message_by_harness (whole turns), injected_text_in_user_message_by_harness
+                      and injected_text_in_tool_result_by_harness (text inside a user message or a tool result);
+                    event: harness_error, harness_retry, context_compaction;
+                  every version of the system prompt, tools or user prompt and every injection is recorded
+                  once, when first sent
 workspace/        what the harness wrote, its working directory
 raw/              the ground truth, byte for byte, in exactly two folders:
   model/            what the proxy saw, the same for every harness:
