@@ -35,6 +35,7 @@ The figures, measured alike for every harness:
 """
 
 import asyncio
+import json
 import os
 import resource
 import shutil
@@ -434,10 +435,14 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, folder, started = fresh(case.plugin, codehash, case.id, config.model.value, config.harness.value)
     workspace = folder.workspace.resolve()
+    # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
+    times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
+    times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.is_file() else {}
     for name, stored in case.files:
-        # The case's inputs: the files its workspace starts with.
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
+        if name in times:
+            os.utime(workspace / name, (times[name], times[name]))
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent)))
     check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
