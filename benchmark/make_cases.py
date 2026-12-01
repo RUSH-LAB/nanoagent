@@ -856,7 +856,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
-                        record["answer"] = (answer, runs | files, reference)
+                        record["answer"] = (answer, runs | files, reference, sorted(runs))
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -1603,16 +1603,19 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
-        found, fields, orders, fixed, turned = [], None, {}, set(), set()
+        found, fields, orders, fixed, turned, downloaded = [], None, {}, set(), set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
             data = case_data(manifest, task, arguments, cases.context, config.timeout)
             data = {key: value for key, value in data.items() if key not in handles(data, banned)}
             full, files, others = None, {}, []
+            fetched: list[str] = []
             if refusal is None:
                 if given and given[index] is not None:
                     full, files = given[index][:2]
+                    # The files the case's runs wrote (a tool's download), not the model.
+                    fetched = list(given[index][3]) if len(given[index]) > 3 else []
                     # The reference the answer was proven against when the case was made (its files may postdate it).
                     reference = given[index][2] if len(given[index]) > 2 and given[index][2] is not None else reference
                     others = []
@@ -1647,6 +1650,7 @@ def move(
                 orders |= free
                 fixed |= not_free
             found.append((arguments, reference, data, full, files, others))
+            downloaded |= set(fetched)
         if clash := sorted(fixed & set(orders)):
             raise ValueError(f"{plugin}: the plugin's verifier ignores the order of {clash} in one case and not in another")
         with_files = any(files for *_, files, _ in found)
@@ -1725,8 +1729,8 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
-                if manifest.hosts and with_files and isinstance(expected, dict) and any(text == content for name, content in expected.items() if name != "answer.json"):
-                    continue  # a file the agent downloads from a host the task declares, as the reference did
+                if manifest.hosts and with_files and isinstance(expected, dict) and any(text == content for name, content in expected.items() if name in downloaded):
+                    continue  # a file a tool downloaded from a host the task declares, which the agent downloads too
                 if derived(text, given):
                     continue  # computed from the case's own words (a repaired record)
                 if structured(text):
