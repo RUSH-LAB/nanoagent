@@ -66,20 +66,20 @@ description: Finds wash sales in a year of stock trades, works out each sale's r
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "seed": "<a whole number, not text: the case number, 1 to 100000>",
+  "seed": <a whole number: the case number, 1 to 100000>,
   "path": "<the saved audit, relative to the current directory (`audits/<seed>.json`)>",
   "sales": [
     {
       "sale_id": "<the sale's trade id>",
-      "realized_cents": "<a whole number, not text: the gain after disallowance, in cents; negative for a loss>",
-      "disallowed_cents": "<a whole number, not text: the loss disallowed as a wash sale, in cents; 0 if none>"
+      "realized_cents": <a whole number: the gain after disallowance, in cents; negative for a loss>,
+      "disallowed_cents": <a whole number: the loss disallowed as a wash sale, in cents; 0 if none>
     }
   ],
-  "total_realized_cents": "<a whole number, not text: the sum of every sale's realized_cents>"
+  "total_realized_cents": <a whole number: the sum of every sale's realized_cents>
 }
 ```
 

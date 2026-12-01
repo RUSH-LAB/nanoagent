@@ -519,7 +519,7 @@ The YC directory snapshot, the same for every case; use these values exactly:
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -528,8 +528,8 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
   "competitors": [
     "<string>"
   ],
-  "years_since_batch": "<a whole number, not text: as_of_year minus the batch year>",
-  "risk_score": "<a number, not text: number>",
+  "years_since_batch": <a whole number: as_of_year minus the batch year>,
+  "risk_score": <a number: number>,
   "recommendation": "<one of INVEST, FURTHER_DD, PASS>",
   "path": "<string>"
 }

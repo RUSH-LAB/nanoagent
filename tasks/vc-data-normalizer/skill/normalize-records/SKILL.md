@@ -35,22 +35,22 @@ Normalize each startup record's funding text and batch text. Process every recor
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "records": [
     {
       "company": "<the company's name, exactly as given>",
-      "disclosed": "<true or false, not text: whether the funding text states an amount>",
-      "funding_usd": "<a whole number, not text: integer, or null>",
+      "disclosed": <true or false: whether the funding text states an amount>,
+      "funding_usd": <a whole number or null: integer>,
       "stage": "<one of pre-seed, seed, series-a, series-b, series-c, series-d, unknown>",
       "season": "<one of Winter, Spring, Summer, Fall>",
-      "year": "<a whole number, not text: the batch's four-digit year>"
+      "year": <a whole number: the batch's four-digit year>
     }
   ],
-  "total_usd": "<a whole number, not text: the sum of every disclosed funding_usd>",
-  "undisclosed": "<a whole number, not text: how many records do not disclose an amount>"
+  "total_usd": <a whole number: the sum of every disclosed funding_usd>,
+  "undisclosed": <a whole number: how many records do not disclose an amount>
 }
 ```
 

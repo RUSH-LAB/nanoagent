@@ -44,7 +44,7 @@ To slugify text: lowercase it, replace every run of characters that are not lowe
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -58,7 +58,7 @@ Write `answer.json` in the current directory: one JSON object of this shape, eac
       ]
     }
   ],
-  "count": "<a whole number, not text: how many peers>"
+  "count": <a whole number: how many peers>
 }
 ```
 
