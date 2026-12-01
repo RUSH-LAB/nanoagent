@@ -677,6 +677,12 @@ def evidence(text: str, tokens: set[str]) -> bool:
     return len(text) > 1 and not set(TOKEN.findall(text)) <= tokens
 
 
+def digests_of(text: str, digests: set[str]) -> bool:
+    """Whether ``text`` is only digests of the case's input files, joined by separators."""
+    tokens = re.findall(r"[0-9a-f]{64}", text)
+    return bool(tokens) and all(token in digests for token in tokens) and not re.sub(r"[0-9a-f]{64}", "", text).strip(":;, -|")
+
+
 def not_covered(
     manifest, task, tool: str, arguments: dict[str, Any], context: str, calls: list[dict[str, Any]], outputs: dict, reads: dict, timeout: float, files: set[str] | None = None
 ) -> str | None:
@@ -696,6 +702,8 @@ def not_covered(
     # The case's inputs are in the agent's workspace: what they hold is shown too.
     inputs = [*plugins.CASE_FILES.get(), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]
     shown = "\n".join([context, "<workspace>", json.dumps(arguments, ensure_ascii=False), *call_text(calls, outputs), *inputs])
+    # The sha256 of an input file's content is the agent's to compute (sha256_text of its text).
+    digests = {hashlib.sha256(content).hexdigest() for content in plugins.CASE_FILES.get().values()}
     unmade = [read for read in reference if (read["read"], read["arguments"]) not in made]
     if files is not None:
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
@@ -703,7 +711,7 @@ def not_covered(
     missing = [
         f"{read['read']} {json.dumps(read['values'], ensure_ascii=False)[:200]}" if read["values"] is not None else read["read"]
         for read in unmade
-        if read["values"] is None or not all(leaf in shown for leaf in leaves(read["values"]) if isinstance(leaf, str))
+        if read["values"] is None or not all(leaf in shown or digests_of(leaf, digests) for leaf in leaves(read["values"]) if isinstance(leaf, str))
     ]
     schema = output_schema(task.output_type)
     tokens = {token for leaf in leaves(arguments) if isinstance(leaf, str) for token in TOKEN.findall(leaf)}
@@ -806,8 +814,11 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                 {path.relative_to(scratch).as_posix(): path.read_bytes() for path in found},
                 {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found if path.stat().st_mtime < started - 1},
             ))
-    if made[0] != made[1]:
-        differ = sorted(name for name in set(made[0][0]) | set(made[1][0]) if made[0][0].get(name) != made[1][0].get(name) or made[0][1].get(name) != made[1][1].get(name))
+    differ = sorted(name for name in set(made[0][0]) | set(made[1][0]) if made[0][0].get(name) != made[1][0].get(name) or made[0][1].get(name) != made[1][1].get(name))
+    # A tool's own record in a hidden folder (.judge/ready.json, with its time) may differ: every workspace is
+    # seeded with the first making's bytes, so the case is pinned on them alike.
+    differ = [name for name in differ if not any(part.startswith(".") for part in Path(name).parts[:-1]) or name not in made[0][0] or name not in made[1][0]]
+    if differ:
         raise ValueError(f"the inputs differ when made twice (their bytes or set modification times: {differ[:8]}), so no case can be pinned on them")
     if not made[0][0]:
         raise ValueError("the inputs leave no file in the workspace")
@@ -1434,6 +1445,11 @@ def case_prompt(
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
         # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
         named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
+        # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped) is the case's to give.
+        # (a 64-digit sha256 is the agent's to compute, never one to give).
+        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b", leaf) if len(token) != 64} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
+        problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
+        named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
