@@ -1098,7 +1098,10 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     soul.parent.mkdir(parents=True, exist_ok=True)
     soul.write_text(required(options, "system_prompt"), encoding="utf-8")
     # The model's context window, Hermes's explicit override of its own lookup (model.context_length).
-    (soul.parent / "config.yaml").write_text(f"model:\n  context_length: {int(required(options, 'context_window'))}\n", encoding="utf-8")
+    # A single agent loop: Hermes's delegation toolset (delegate_task) is suppressed (agent.disabled_toolsets).
+    (soul.parent / "config.yaml").write_text(
+        f"model:\n  context_length: {int(required(options, 'context_window'))}\nagent:\n  disabled_toolsets: [delegation]\n", encoding="utf-8"
+    )
     # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
     # for Ollama and LM Studio), so it keeps that address, and its HTTP to it (its model calls, through
     # the OpenAI client's httpx) goes to base_url, the run's proxy.
@@ -1349,6 +1352,9 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     # and model fresh agents start on.
     patch = (
         "- id: session-title-llm\n  disabled: true\n"
+        # A single agent loop: dsh's tools that start, message or orchestrate other agents are off.
+        + "".join(f"- id: {plugin}\n  disabled: true\n" for plugin in ("tool-subagent", "tool-subagent-fork", "tool-subagent-control", "tool-workflow"))
+        +
         f"- id: system-prompt\n  config:\n    personaPrefix: {json.dumps(required(options, 'system_prompt'))}\n    includeHarnessIdentity: false\n"
         f"- id: llm-pi-ai\n  config:\n    providers:\n      {json.dumps(provider)}:\n        apiKeyEnv: {json.dumps(key)}\n"
         f"        baseURL: {json.dumps(base_url)}\n"

@@ -40,6 +40,8 @@ By default `check` is exact equality: `answer == EXPECTED`, where EXPECTED is th
 
 **A case is proven when it is made.** The student's verifier accepts the expected answer (and its files), the verifier file passes ruff, and `check` accepts `EXPECTED` and rejects every copy of it with one value changed (a number both plus one and doubled plus one, beyond any tolerance). A `check` with task logic must also agree with the student's verifier on every other answer tried, and may accept a copy with one value changed only when the student's verifier accepts it too.
 
+**A single agent loop.** Every harness runs as one agent: its tools that start, message or orchestrate other agents are off, each through its own setting (claude's `--disallowedTools`, codex's `--disable multi_agent`, dsh's disabled plugins, hermes's `agent.disabled_toolsets`; pi has none), and a run whose harness starts a subagent anyway fails.
+
 **A run** gives the harness the system prompt `You are a helpful assistant.`, the use case's prompt as the user prompt, and the skill installed where the harness reads skills. It judges the workspace with the verifier's `check`. Each run has its own folder, `outputs/<plugin>-<codehash>-<NNN>-<harness>-<model>-<YYYYMMDDTHHMMSSffffff>/` (its start, to the microsecond). The codehash is the first 8 hex digits of a SHA-256 over the git-tracked files of `tasks/<plugin>/`.
 
 A run's folder holds exactly what `run.RunFolder` declares:

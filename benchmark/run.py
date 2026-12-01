@@ -416,6 +416,8 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
         if agent != "main" and agent not in subagents:
             raise RuntimeError(f"subagent {agent}'s events came before its start")
         if kind == "subagent_start":
+            # Every harness runs as a single agent loop, its subagent tools off (README.md).
+            raise RuntimeError(f"agent {agent} started subagent {event['id']} with tool call {event['tool_call_id']}, but every harness runs as a single agent")
             subagents[event["id"]] = agent
             entry(t, agent, "subagent_started", event["task"], subagent_id=event["id"], tool_call_id=event["tool_call_id"])
         elif kind == "subagent_end":
