@@ -23,7 +23,7 @@ Normalize each startup record's funding text and batch text. Process every recor
 
 ## Batch text
 - The batch text names a season and a year.
-- Map winter, spring, summer, or fall, or their one-letter codes W, X, S, F (X is spring), to Winter, Spring, Summer, Fall. Case does not matter.
+- Map winter, spring, summer, or fall, or their one-letter codes, to Winter, Spring, Summer, Fall: W is Winter, X is Spring, S is Summer and F is Fall. Case does not matter.
 - A two-digit year means 2000 plus that number. Valid batch years are 2005 through 2030.
 
 ## Totals and ordering
