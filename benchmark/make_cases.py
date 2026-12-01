@@ -357,6 +357,47 @@ def file_copies(files: dict[str, str]) -> Iterator[dict[str, str]]:
             yield files | {name: json.dumps(wrong, ensure_ascii=False)}
 
 
+def ungiven_run_values(answer: dict[str, Any], run_files: dict[str, str], context: str) -> list[str]:
+    """The values the runs wrote into files the agent writes too that the context neither gives nor derives:
+    a value the answer holds is the agent's own result; a number must stand by its key in the context; a
+    formatted id is given by one of its shape (call-0001 for call-0004); a digest or a time by its rule."""
+    held = {str(leaf) for leaf in leaves(answer)}
+    found = []
+    for name, content in run_files.items():
+        try:
+            value = json.loads(content)
+        except ValueError:
+            continue
+        pairs = []
+
+        def walk(item: Any, key: str) -> None:
+            if isinstance(item, dict):
+                for inner, entry in item.items():
+                    walk(entry, inner)
+            elif isinstance(item, list):
+                for entry in item:
+                    walk(entry, key)
+            elif not isinstance(item, bool) and item is not None:
+                pairs.append((key, item))
+
+        walk(value, "")
+        for key, leaf in pairs:
+            text = str(leaf)
+            if text in held or text in name:
+                continue
+            if isinstance(leaf, int | float):
+                given = re.search(rf"{re.escape(key)}[^\n]{{1,40}}?(?<![\w.]){re.escape(text)}(?![\w.])", context) or re.search(rf"(?<![\w.]){re.escape(text)}(?![\w.])[^\n]{{1,40}}?{re.escape(key)}", context)
+            elif re.fullmatch(r"[0-9a-f]{40,}", text):
+                given = re.search(r"sha-?256|digest|hash", context, re.I)
+            elif re.fullmatch(r"\d{4}-\d{2}-\d{2}T[\d:.]+Z?", text):
+                given = re.search(r"UTC|ISO|YYYY", context)
+            else:
+                given = text in context or re.search(re.sub(r"\\d\+", r"\\d+", re.sub(r"\d+", r"\\d+", re.escape(text))), context)
+            if not given:
+                found.append(f"{key or 'a value'} = {text[:60]!r} into {name}")
+    return found
+
+
 def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, Any], files: dict[str, Any], reference: dict[str, Any] | None, context: str, run_files: dict[str, str] | None = None) -> str:
     """The proposed answer and files, beside the files the proposal's runs wrote (``run_files``): the context
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
@@ -364,6 +405,10 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     build_output(answer, task.output_type)
     if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/(Users|var|private|tmp|home|Volumes)/", leaf)):
         raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
+    if unexplained := ungiven_run_values(answer, run_files or {}, context):
+        raise ValueError(f"the runs write {unexplained[0]}, which the context never gives or derives: the agent writes that file too, so give each such value (or the rule that computes it) in the context")
+    if re.search(r"\b(shown in|from|in) the (run|tool)('s)? output\b|\bthe run produced\b", context, re.I):
+        raise ValueError("the context refers to a run's output, which the agent never sees: give what it holds instead")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
     files = (run_files or {}) | files
