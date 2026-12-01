@@ -1428,6 +1428,12 @@ def free_objects(schema: Any) -> bool:
     return isinstance(schema, list) and any(free_objects(value) for value in schema)
 
 
+def patterned(path: str, name: str) -> bool:
+    """Whether ``path`` is ``name`` with one folder written as a stand-in (reports/R/grades.json for reports/<run>/grades.json)."""
+    one, two = path.split("/"), name.split("/")
+    return len(one) == len(two) and sum(a != b for a, b in zip(one, two)) == 1 and one[-1] == two[-1]
+
+
 def case_prompt(
     config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
     shipped: dict[str, str], tools: set[str], volatile: set[str] = frozenset(),
@@ -1463,6 +1469,16 @@ def case_prompt(
         named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
+        # A file the prompt names in the workspace is one the case ships (an input) or one the agent writes.
+        known = set(plugins.CASE_FILES.get()) | {name for name in answer if "/" in name or "." in name} | set(paths) | set(shipped)
+        problems += [
+            f"it names {unshipped}, which the workspace does not hold (the case ships no such file): name only its input files and the files the agent writes"
+            for unshipped in [sorted({
+                path for path in re.findall(r"(?<![\w/.:-])[\w.-]+(?:/[\w.-]+)+\.\w+", prompt)
+                if path not in known and not path.startswith(("http", "www.")) and path not in json.dumps(data, ensure_ascii=False)  # a path that is the case's data (a listing) names no file
+                and not any(patterned(path, name) for name in known)
+            })] if unshipped
+        ]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
         problems += [f"it names {found}: the data is in the skill's own file(s) {sorted(shipped.values())}, which the skill describes; say only the question" for found in [named(prompt, set(shipped) | {Path(path).name for path in shipped})] if found]
         braces = ("{" in prompt or "}" in prompt) and "{" not in text and "}" not in text and not free_json
