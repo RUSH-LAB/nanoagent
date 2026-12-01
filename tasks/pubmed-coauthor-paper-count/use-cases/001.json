@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the return-how-many-coauthors skill for the PubMed paper with PMID 9486653, Fire et al., ‘Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans’, Nature 1998? PubMed’s ESummary record for this PMID gives its complete byline as these rows, all with authtype Author: Fire A; Xu S; Montgomery MK; Kostas SA; Driver SE; Mello CC. Count every Author row, including the first; none repeat. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}
