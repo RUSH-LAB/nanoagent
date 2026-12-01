@@ -759,6 +759,7 @@ def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) ->
                 str(path.relative_to(workspace)) for path in workspace.rglob("*")
                 if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
                 and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
+                and not under_inputs(path.relative_to(workspace).as_posix())  # its own ledger beside the input tree
             )
             if left:
                 raise ValueError(f"the calls left files in their workspace ({', '.join(left[:5])}), so they are no pure reads: a call that writes the files the task works on goes in \"inputs\"")
@@ -1171,13 +1172,15 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         # The inputs are generated from the case's input by another tool, and the reference itself makes
                         # that tree (its tree is the agent's start): the inputs are the reference call, by code.
                         value["inputs"] = [entry for entry in value["inputs"] if "file" in entry] + [{"tool": tool, "arguments": arguments}]
+                    # This proposal's inputs first, so whether its calls write files is judged on its own workspace.
+                    plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
+                    # Inputs made by the reference itself (its tree is the agent's start): it runs in a fresh workspace.
+                    plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in value["inputs"]) else None)
                     if value["calls"] and "$from" not in json.dumps(value["calls"]) and writes_files(manifest, task, value["calls"], config.timeout):
                         # Calls that write the files the task works on are inputs, moved there by code (made twice, they
                         # must write the same bytes): the agent reads the files, which the context must name.
                         value["inputs"], value["calls"] = [*value["inputs"], *value["calls"]], []
-                    plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
-                    # Inputs made by the reference itself (its tree is the agent's start): it runs in a fresh workspace.
-                    plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in value["inputs"]) else None)
+                        plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout))
                     if "files" in value:
                         value["files"] = proposed_files(value["files"])  # copies of input files and removed ones resolved
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
@@ -2195,7 +2198,9 @@ def move(
     ``variants`` other answers with their files as correct (a receipt under another run id)."""
     folder = plugins.TASKS / plugin
     if folder.exists():
-        raise FileExistsError(f"tasks/{plugin}/ exists already")
+        if any(path.is_file() and "__pycache__" not in path.parts for path in folder.rglob("*")):
+            raise FileExistsError(f"tasks/{plugin}/ exists already")
+        shutil.rmtree(folder)  # byte code left by a task set aside, and nothing else
     if not cases_file(plugin).is_file():
         raise FileNotFoundError(f"{plugin} has no cases/{plugin}.json to make its task from")
     cases = load_output(str(cases_file(plugin)), Cases)
