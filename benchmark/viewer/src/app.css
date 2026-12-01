@@ -53,7 +53,7 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .group.assistant { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
 .group.error, .ev.alone.error { border-color: color-mix(in srgb, var(--color-error) 55%, transparent); }
 .ev.alone.injected { border-color: color-mix(in srgb, var(--color-warning) 55%, transparent); }
-.ev, .group-head { display: grid; grid-template-columns: 92px 270px minmax(0, 1fr); row-gap: 4px; padding-right: 10px; }
+.ev, .group-head { display: grid; grid-template-columns: 92px 340px minmax(0, 1fr); row-gap: 4px; padding-right: 10px; }
 .ev-head { display: contents; }
 .ev-head, .group-head { font-size: var(--font-size-sm); line-height: 1.5; }
 .ev-head > span, .group-head > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
