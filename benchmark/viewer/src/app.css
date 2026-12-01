@@ -50,6 +50,16 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .ev { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 3px solid var(--color-border); }
 .ev.assistant { border-color: var(--color-accent); }
 .ev.tool.failed { border-color: var(--color-error); }
+.ev.note { gap: 4px; }
+.ev.injected, .ev.retry { border-color: var(--color-warning); }
+.ev.error { border-color: var(--color-error); }
+.ev.compaction { border-color: var(--color-text-secondary); }
+.kind { align-self: flex-start; padding: 1px 8px; border-radius: var(--radius-element); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+  background: var(--color-background-muted); color: var(--color-text-secondary); }
+.injected .kind, .retry .kind { background: var(--color-warning-muted); color: var(--color-on-warning-muted); }
+.error .kind { background: var(--color-error-muted); color: var(--color-on-error-muted); }
+.call { display: flex; flex-direction: column; gap: 6px; }
+.subagent { padding: 6px 0 0 12px; }
 .skill { scroll-margin-top: 110px; border: 1px solid var(--color-border); border-radius: var(--radius-element); padding: 4px 14px; }
 .skill-head { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; text-align: start; }
 .skill-text { padding: 4px 0 12px; overflow-wrap: anywhere; }

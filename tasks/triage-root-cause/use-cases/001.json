@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi, can you use the find-root-cause skill to figure out which service caused the outage? Here are the eight services in the outage: api-a alerts at 2026-10-31T12:00:55Z and depends on svc-a; api-b alerts at 2026-10-31T12:01:00Z and depends on svc-a; db-a doesn't alert and has no dependencies; svc-a alerts at 2026-10-31T12:00:10Z and depends on db-a; svc-b alerts at 2026-10-31T11:59:30Z and has no dependencies; web-a alerts at 2026-10-31T12:01:40Z and depends on api-a; web-b alerts at 2026-10-31T12:01:50Z and depends on api-b; web-c alerts at 2026-10-31T12:00:20Z and depends on svc-b. The skill describes the method for identifying candidate roots, their blast radii, and picking the root cause. Please save the outage as outages/outage-1-8.json in the shape the skill describes, and write the answer to answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

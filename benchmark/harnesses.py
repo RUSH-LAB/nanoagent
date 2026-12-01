@@ -3,10 +3,23 @@
 
 A runner is a process speaking one JSONL protocol: it reads one request line, ``{"protocol":
 "taskbench.runner.v1", "request": {"input", "workspace", ...}, "options": {...}}``, prints progress
-events as they happen (``prompt``, the exact text it hands the harness, then ``delta``, ``tool_start``,
-``tool``, ``step``) and ends with one ``done``
-event, carrying the harness's version, answer, usage and standard profile (``metrics``, a
-profiler.RunProfile), or one ``error`` event. ``python harnesses.py <name>`` runs runner <name>.
+events as they happen and ends with one ``done`` event, carrying the harness's version, answer, usage
+and standard profile (``metrics``, a profiler.RunProfile), or one ``error`` event. ``python harnesses.py
+<name>`` runs runner <name>. The progress events:
+
+  * ``prompt``: the exact text it hands the harness;
+  * ``call``: a model call's response begins; the ``delta`` (``kind`` content or reasoning) and ``tool``
+    (a call and its result) events after it are that response's, until the next ``call``;
+  * ``tool_start``: a tool starts;
+  * ``note``: what the harness did besides (``kind``, one of :data:`NOTES`): a turn it ``injected``
+    (``source``: user, system or developer), a model or API ``error``, a request it tried again
+    (``retry``), a ``compaction`` of its context;
+  * ``step``: a step's profile.
+
+Any of them may carry ``parent``, the id of the tool call whose subagent it belongs to, and ``at``, when it
+happened (seconds since the epoch), when the runner reports it after the fact from the harness's own
+record. A runner keeps the harness's own records in the run's ``raw`` folder (option ``raw``), byte for
+byte: its stdout, and its session files.
 
 Every runner reaches its model through OpenRouter: Claude Code through its Anthropic-compatible API,
 Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
@@ -19,6 +32,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import filecmp
 import hashlib
 import json
 import logging
@@ -46,6 +60,8 @@ PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
 STREAM_LIMIT = 1024 * 1024
 OPENROUTER_HOST = "openrouter.ai"
+# The kinds of note a runner reports (see the module header).
+NOTES = {"injected", "error", "retry", "compaction"}
 
 # ---------------------------------------------------------------------------------------------------
 # The benchmark's side: launching a runner and reading its events.
@@ -86,14 +102,17 @@ def _progress(event: dict[str, Any]) -> dict[str, Any]:
     kind = event.get("type")
     required = {
         "prompt": {"text": str},
+        "call": {},
         "delta": {"kind": str, "text": str},
         "tool": {"id": str, "name": str, "output": str, "is_error": bool},
         "tool_start": {"id": str, "name": str},
-        "tool_progress": {"id": str, "name": str, "event": str, "data": dict},
+        "note": {"kind": str, "text": str},
         "step": {"step": int, "usage": dict},
     }.get(kind)
     if required is None or any(not isinstance(event.get(key), type_) for key, type_ in required.items()):
         raise RunnerError(f"runner emitted an invalid {kind!r} event")
+    if kind == "note" and event["kind"] not in NOTES:
+        raise RunnerError(f"runner emitted a note of unknown kind {event['kind']!r}")
     return event
 
 
@@ -196,10 +215,11 @@ def _quoted(path: Path) -> str:
 
 
 @contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
-    """The sandbox prefix and environment for a harness: it writes its workspace, a private home and an
-    npm cache (a copy of ``npm_cache``), reads the runtimes and this checkout's runners, and sees only
-    the variables ``credentials`` names of this process's."""
+def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
+    """The sandbox prefix and environment for a harness: it writes its workspace, a private home, an
+    npm cache (a copy of ``npm_cache``) and the run's ``raw`` folder (where its runner keeps the harness's
+    own records), reads the runtimes and this checkout's runners, and sees only the variables
+    ``credentials`` names of this process's."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
@@ -244,7 +264,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], npm_cache: Pat
             npm_config_fund="false",
             npm_config_update_notifier="false",
         )
-        writable = [workspace, private, cache.parent]
+        writable = [workspace, private, cache.parent, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
         profile = [
             "(version 1)",
@@ -317,16 +337,30 @@ def package_version(package: str) -> str:
     return version
 
 
-def stream_child(argv: Sequence[str], *, cwd: Path, input_text: str, on_event: Callable[[dict[str, Any]], None], env: dict[str, str]) -> tuple[int, str]:
-    """Run a harness that prints one JSON event per line, passing each to ``on_event`` as it arrives;
-    its exit status and the tail of its stderr. Whatever it leaves running in its group is killed."""
-    child: subprocess.Popen[str] | None = None
+def keep(source: Path, raw: Path) -> None:
+    """Copy a harness's own record, a file or a folder, into the run's ``raw`` folder, byte for byte,
+    before its private home is removed; checked byte for byte against the source."""
+    target = raw / source.name
+    if source.is_dir():
+        shutil.copytree(source, target)
+        pairs = [(path, target / path.relative_to(source)) for path in source.rglob("*") if path.is_file()]
+    else:
+        shutil.copyfile(source, target)
+        pairs = [(source, target)]
+    for original, copy in pairs:
+        if not filecmp.cmp(original, copy, shallow=False):
+            raise RuntimeError(f"the copy of {original} in raw/ differs from it")
+
+
+def stream_child(argv: Sequence[str], *, cwd: Path, input_text: str, on_event: Callable[[dict[str, Any]], None], env: dict[str, str], tee: Path) -> tuple[int, str]:
+    """Run a harness that prints one JSON event per line, passing each to ``on_event`` as it arrives and
+    keeping its stdout byte for byte in ``tee``; its exit status and the tail of its stderr. Whatever it
+    leaves running in its group is killed."""
+    child: subprocess.Popen[bytes] | None = None
     previous = signal.getsignal(signal.SIGTERM)
-    with tempfile.TemporaryFile("w+", encoding="utf-8") as stderr:
+    with tempfile.TemporaryFile("w+", encoding="utf-8") as stderr, tee.open("wb") as kept:
         try:
-            child = subprocess.Popen(
-                list(argv), cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, text=True, env=os.environ | env, start_new_session=True
-            )
+            child = subprocess.Popen(list(argv), cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, env=os.environ | env, start_new_session=True)
 
             def terminate(_signum: int, _frame: Any) -> None:
                 if child is not None and child.poll() is None:
@@ -334,9 +368,11 @@ def stream_child(argv: Sequence[str], *, cwd: Path, input_text: str, on_event: C
                 raise SystemExit(143)
 
             signal.signal(signal.SIGTERM, terminate)
-            child.stdin.write(input_text)
+            child.stdin.write(input_text.encode())
             child.stdin.close()
             for line in child.stdout:
+                kept.write(line)
+                kept.flush()
                 on_event(json.loads(line))
             child.wait()
         finally:
@@ -368,8 +404,10 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 # Its events are relayed as they arrive and profiled. A model call starts when Claude Code has what it
 # needs to make it (the run starting, or the last result of the tools it asked for), is recorded once
 # its stream starts, and ends at its first tool call or its message_stop, whichever comes first. Work a
-# subagent does belongs to the tool that started it. The run's tokens are every model's in Claude
-# Code's own account (modelUsage), which also holds the calls it makes outside the stream.
+# subagent does belongs to the tool that started it, and its events are relayed nested under that call.
+# The run's tokens are every model's in Claude Code's own account (modelUsage), which also holds the
+# calls it makes outside the stream. The turns it injects (system reminders, a skill's SKILL.md after
+# the Skill tool's result) are in no event it prints: run.py reads them from its requests as sent.
 
 
 class ClaudeRelay:
@@ -382,19 +420,26 @@ class ClaudeRelay:
         self.result: dict[str, Any] | None = None
         self.version: str | None = None
         self.raw_usage: dict[str, Any] = {}
+        # Each subagent's current message id, by the id of the call that started it.
+        self.subagent_calls: dict[str, str] = {}
 
     def start_call(self, at: float | None = None) -> None:
         emit_step(self.profiler.model_start(at))
         self.calling = True
 
     def __call__(self, event: dict[str, Any]) -> None:
-        kind = event.get("type")
+        kind, subtype = event.get("type"), event.get("subtype")
         if kind == "result":
             self.result = event
             return
-        if event.get("parent_tool_use_id") is not None:
-            return
-        if kind == "system" and event.get("subtype") == "init":
+        nested = {} if event.get("parent_tool_use_id") is None else {"parent": event["parent_tool_use_id"]}
+        if kind == "system" and subtype == "compact_boundary":
+            emit({"type": "note", "kind": "compaction", "text": json.dumps(event.get("compact_metadata")), **nested})
+        elif kind == "system" and subtype == "api_retry":
+            emit({"type": "note", "kind": "retry", "text": json.dumps({k: v for k, v in event.items() if k not in {"type", "subtype", "session_id", "uuid"}}), **nested})
+        elif nested:
+            self.subagent(nested["parent"], event)
+        elif kind == "system" and subtype == "init":
             self.version = event.get("claude_code_version")
             self.start_call()
         elif kind == "stream_event":
@@ -420,6 +465,7 @@ class ClaudeRelay:
                 self.start_call(self.asked)
                 self.asked = None
             self.raw_usage = dict(event.get("message", {}).get("usage") or {})
+            emit({"type": "call"})
         elif kind == "content_block_delta":
             self.profiler.first_token()
             delta = event["delta"]
@@ -438,15 +484,35 @@ class ClaudeRelay:
             self.profiler.model_end()
             self.calling = False
 
-    def tool_result(self, block: dict[str, Any]) -> None:
+    def tool_result(self, block: dict[str, Any], parent: str | None = None) -> None:
         call = self.calls[block["tool_use_id"]]
         failed = bool(block.get("is_error"))
-        self.profiler.tool_end(call["id"], is_error=failed)
         content = block.get("content")
-        output = content if isinstance(content, str) else "".join(part.get("text", "") for part in content or [])
-        emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["input"], "output": output, "is_error": failed})
-        if not self.profiler.tools_running:
-            self.asked = time.perf_counter()
+        # Its text parts as they are, any other part (an image) as its JSON.
+        output = content if isinstance(content, str) else "".join(part["text"] if part.get("type") == "text" else json.dumps(part) for part in content or [])
+        emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["input"], "output": output, "is_error": failed, **({} if parent is None else {"parent": parent})})
+        if parent is None:
+            self.profiler.tool_end(call["id"], is_error=failed)
+            if not self.profiler.tools_running:
+                self.asked = time.perf_counter()
+
+    def subagent(self, parent: str, event: dict[str, Any]) -> None:
+        """A subagent's events, nested under the call that started it (its work is that tool's time). Its
+        messages come whole, a block per event: a new message id is its next model call."""
+        if event["type"] == "assistant":
+            message = event["message"]
+            if self.subagent_calls.get(parent) != message["id"]:
+                self.subagent_calls[parent] = message["id"]
+                emit({"type": "call", "parent": parent})
+            for block in message["content"]:
+                if block["type"] in {"thinking", "text"}:
+                    emit({"type": "delta", "kind": "reasoning" if block["type"] == "thinking" else "content", "text": block[block["type"]], "parent": parent})
+                elif block["type"] == "tool_use":
+                    self.calls[block["id"]] = block
+        elif event["type"] == "user" and isinstance(content := event["message"]["content"], list):
+            for block in content:
+                if block.get("type") == "tool_result":
+                    self.tool_result(block, parent)
 
 
 def _claude_usage(models: dict[str, Any]) -> dict[str, int]:
@@ -476,10 +542,13 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     relay = ClaudeRelay()
     env = {"ANTHROPIC_BASE_URL": base_url.rstrip("/").removesuffix("/v1"), "ANTHROPIC_AUTH_TOKEN": os.environ[key], "ANTHROPIC_API_KEY": ""}
     emit({"type": "prompt", "text": prompt + "\n"})
-    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env)
+    raw = Path(required(options, "raw"))
+    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env, tee=raw / "claude.stdout.jsonl")
     result = relay.result
     if result is None:
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
+    # Claude Code's own session record: ~/.claude/projects/<cwd>/<session>.jsonl, with its subagents'.
+    keep(Path.home() / ".claude" / "projects", raw)
     if not relay.version:
         raise RuntimeError("Claude Code's init event reports no claude_code_version")
     if relay.version != package_version(package):
@@ -506,16 +575,17 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 # ---------------------------------------------------------------------------------------------------
 # codex: the Codex CLI (codex exec --json), a pinned release through npx, with a CODEX_HOME of its own.
 #
-# Its events are relayed as they arrive. The run's profile is built afterwards from the session Codex
-# records, on Codex's own clock: a model call runs from the turn's start, or from the last output of
-# the tools it asked for, to Codex's record of the response, with the usage Codex counted for it.
+# Its errors are relayed as they arrive. The run's profile and its trace are built afterwards from the
+# session Codex records (its rollout), on Codex's own clock: a model call runs from the turn's start, or
+# from the last output of the tools it asked for, to Codex's record of the response, with the usage
+# Codex counted for it. The rollout holds what `exec --json` leaves out: the model's reasoning (its
+# events carry none, even with show_raw_agent_reasoning), the tools by the names the model called them
+# (exec_command, update_plan with the agent's plan, apply_patch), their exit codes, and compactions.
+# The turns Codex injects (its developer messages, its environment context) run.py reads from its requests.
 
 EXIT = re.compile(r"Process exited with code (-?\d+)")
 TOOL_CALLS = {"function_call", "custom_tool_call", "local_shell_call"}
 TOOL_OUTPUTS = {"function_call_output", "custom_tool_call_output", "local_shell_call_output"}
-STREAMED_TOOLS = {"command_execution", "file_change", "mcp_tool_call", "web_search"}
-# The fields of a streamed tool item that say what it was asked to do, as each tool's arguments.
-TOOL_ARGUMENTS = ("command", "changes", "server", "tool", "arguments", "query")
 
 
 class CodexRelay:
@@ -537,20 +607,15 @@ class CodexRelay:
         elif kind == "turn.failed":
             self.failure = json.dumps(event.get("error") or event.get("message"))
             self.failed_at = datetime.now().timestamp()
-        elif kind in {"item.started", "item.completed"}:
-            item = event["item"]
-            if item["type"] in STREAMED_TOOLS:
-                if kind == "item.started":
-                    emit({"type": "tool_start", "id": item["id"], "name": item["type"]})
-                else:
-                    failed = item.get("status") == "failed" or item.get("exit_code") not in (None, 0)
-                    output = item.get("aggregated_output") or json.dumps({k: v for k, v in item.items() if k not in {"id", "type"}})
-                    arguments = {key: item[key] for key in TOOL_ARGUMENTS if key in item}
-                    emit({"type": "tool", "id": item["id"], "name": item["type"], "arguments": arguments, "output": output, "is_error": failed})
-            elif kind == "item.completed" and item["type"] in {"agent_message", "reasoning"}:
-                if item["type"] == "agent_message":
-                    self.answer = item["text"]
-                emit({"type": "delta", "kind": "content" if item["type"] == "agent_message" else "reasoning", "text": item["text"]})
+            emit({"type": "note", "kind": "error", "text": self.failure})
+        elif kind == "error":
+            # A stream Codex reconnects ("Reconnecting... 2/5 ...") is a request it sends again.
+            message = event.get("message", "")
+            emit({"type": "note", "kind": "retry" if message.startswith("Reconnecting") else "error", "text": message})
+        elif kind == "item.completed" and event["item"]["type"] == "error":
+            emit({"type": "note", "kind": "error", "text": event["item"]["message"]})
+        elif kind == "item.completed" and event["item"]["type"] == "agent_message":
+            self.answer = event["item"]["text"]
 
 
 def _tool_failed(payload: dict[str, Any]) -> bool:
@@ -579,8 +644,17 @@ def _codex_usage(counts: dict[str, int]) -> dict[str, int]:
     }
 
 
-def codex_profile(session: Path, started: float, total: dict[str, int] | None, failed_at: float | None) -> tuple[RunProfile, dict[str, Any]]:
-    """The run's profile from Codex's session record, and what Codex reported of itself.
+def _codex_arguments(payload: dict[str, Any]) -> Any:
+    """What a tool call of Codex's asked: a function's JSON arguments, a custom tool's input text (an
+    apply_patch patch), a local shell call's action."""
+    if payload["type"] == "function_call":
+        return json.loads(payload["arguments"])
+    return payload["input"] if payload["type"] == "custom_tool_call" else payload["action"]
+
+
+def codex_session(session: Path, started: float, total: dict[str, int] | None, failed_at: float | None) -> tuple[RunProfile, dict[str, Any]]:
+    """The run's profile from Codex's session record, and what Codex reported of itself; its trace is
+    relayed, each event at its record's time.
 
     Codex records a call's usage (token_count) after the outputs of the tools it asked for, so the next
     call is opened only when its response appears, from when it was asked for: the turn's start, the
@@ -589,6 +663,7 @@ def codex_profile(session: Path, started: float, total: dict[str, int] | None, f
     now = started
     profiler = StreamProfiler(clock=lambda: now)
     calling, asked, reported = False, started, {}
+    calls: dict[str, dict[str, Any]] = {}
     for line in session.read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
         payload = record.get("payload") or {}
@@ -599,19 +674,38 @@ def codex_profile(session: Path, started: float, total: dict[str, int] | None, f
             now, at = asked, now
             profiler.model_start()
             now, calling = at, True
+            emit({"type": "call", "at": now})
         if kind == "task_started":
             asked = now
+        elif kind == "reasoning":
+            # Its raw text when the provider sent it, else its summary.
+            text = "".join(part["text"] for part in payload.get("content") or payload["summary"])
+            emit({"type": "delta", "kind": "reasoning", "text": text, "at": now})
+        elif kind == "message" and payload.get("role") == "assistant":
+            emit({"type": "delta", "kind": "content", "text": "".join(part["text"] for part in payload["content"]), "at": now})
+        elif kind == "compacted":
+            # Its fields but the history it replaced the context with (the requests after it carry that).
+            facts = {name: value for name, value in payload.items() if not name.startswith("replacement_history")}
+            emit({"type": "note", "kind": "compaction", "text": json.dumps(facts), "at": now})
         elif kind in TOOL_CALLS:
             if calling:
                 profiler.model_end()
+            calls[payload["call_id"]] = payload
             profiler.tool_start(payload["call_id"], payload.get("name") or kind)
+            emit({"type": "tool_start", "id": payload["call_id"], "name": payload.get("name") or kind, "at": now})
         elif kind == "token_usage_record" and calling:
             profiler.model_end()
             calling, asked = False, now
         elif kind == "token_count" and payload.get("info"):
             profiler.usage(_codex_usage(payload["info"]["last_token_usage"]))
         elif kind in TOOL_OUTPUTS:
-            profiler.tool_end(payload["call_id"], is_error=_tool_failed(payload))
+            failed = _tool_failed(payload)
+            profiler.tool_end(payload["call_id"], is_error=failed)
+            call, output = calls[payload["call_id"]], payload["output"]
+            output = output if isinstance(output, str) else json.dumps(output)
+            exit_code = {"exit_code": int(found.group(1))} if (found := EXIT.search(output)) else {}
+            name = call.get("name") or call["type"]
+            emit({"type": "tool", "id": payload["call_id"], "name": name, "arguments": _codex_arguments(call), "output": output, "is_error": failed, **exit_code, "at": now})
             if not profiler.tools_running:
                 asked = now
         elif kind == "task_complete":
@@ -639,6 +733,8 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "--disable", "plugins",
         "--model", required(options, "model"),
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
+        # The model's reasoning text as it streams it, not only its summaries.
+        "-c", "show_raw_agent_reasoning=true",
     ]
     relay = CodexRelay()
     try:
@@ -649,13 +745,15 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
             command += ["-c", f"model_instructions_file={json.dumps(str(instructions))}", "-"]
             started = datetime.now().timestamp()
             emit({"type": "prompt", "text": prompt})
-            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home})
+            raw = Path(required(options, "raw"))
+            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={"CODEX_HOME": home}, tee=raw / "codex.stdout.jsonl")
             if relay.thread is None:
                 raise RuntimeError(diagnostics or f"Codex exited with status {status} and started no thread")
             sessions = list(Path(home, "sessions").rglob(f"rollout-*{relay.thread}.jsonl"))
             if len(sessions) != 1:
                 raise RuntimeError(f"Codex recorded {len(sessions)} sessions for thread {relay.thread}")
-            profile, reported = codex_profile(sessions[0], started, relay.usage, relay.failed_at)
+            keep(sessions[0], raw)
+            profile, reported = codex_session(sessions[0], started, relay.usage, relay.failed_at)
     except RuntimeError as error:
         raise HarnessFailure(str(error), version) from error
     failed = status != 0 or relay.failure is not None or relay.usage is None
@@ -671,7 +769,10 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
 
 
 class HermesRelay:
-    """Hermes may run tools on threads, so each event is handled whole under one lock."""
+    """Hermes may run tools on threads, so each event is handled whole under one lock.
+
+    A request carrying a context summary it has not carried before follows a compaction (the summary
+    itself is a turn Hermes injected, which run.py reads from the request as sent)."""
 
     def __init__(self, out: TextIO) -> None:
         self.out = out
@@ -679,39 +780,67 @@ class HermesRelay:
         self.lock = threading.Lock()
         self.depth = 0  # a request method may call the other: only the outer one is the request
         self.agent: Any = None
+        self.summaries: set[str] = set()  # the context summaries requests have carried
+        self.failed: str | None = None  # the last request's failure, when the next one retries it
+        # Once Hermes has answered, the run is over, as `hermes -z` ends there: nothing after is relayed.
+        self.closed = False
 
     def emit(self, event: dict[str, Any]) -> None:
-        self.out.write(json.dumps(event, separators=(",", ":")) + "\n")
-        self.out.flush()
+        if not self.closed:
+            self.out.write(json.dumps(event, separators=(",", ":")) + "\n")
+            self.out.flush()
 
     def step(self, step: StepProfile | None) -> None:
         if step is not None:
             self.emit({"type": "step", "step": step.step, "cost": 0.0, "usage": step.usage, "metrics": step.to_dict()})
 
-    def request(self, call: Any, *, on_first_delta: Any = None) -> Any:
+    def compacted(self, messages: list[dict[str, Any]]) -> None:
+        """A compaction, when the request carries a context summary no request carried before."""
+        from agent.context_compressor import ContextCompressor
+
+        for message in messages:
+            content = message.get("content")
+            if ContextCompressor._is_context_summary_content(content) and json.dumps(content) not in self.summaries:
+                self.summaries.add(json.dumps(content))
+                self.emit({"type": "note", "kind": "compaction", "text": "Hermes compacted its context into a summary, the injected turn below"})
+
+    def request(self, call: Any, api_kwargs: dict[str, Any], *, on_first_delta: Any = None) -> Any:
         with self.lock:
-            self.depth += 1
-            if self.depth == 1:
+            closed = self.closed
+            if not closed:
+                self.depth += 1
+            if self.depth == 1 and not closed:
+                self.compacted(api_kwargs["messages"])
+                if self.failed is not None:
+                    self.emit({"type": "note", "kind": "retry", "text": f"the request is sent again after: {self.failed}"})
+                    self.failed = None
                 self.step(self.profiler.model_start())
 
         def first_delta() -> None:
             with self.lock:
-                self.profiler.first_token()
+                if not self.closed:
+                    self.profiler.first_token()
             if on_first_delta is not None:
                 on_first_delta()
+
+        if closed:
+            return call(first_delta)
 
         try:
             response = call(first_delta)
         except BaseException as error:
             with self.lock:
                 self.depth -= 1
-                if self.depth == 0:
-                    self.profiler.model_end(error=str(error) or type(error).__name__)
+                if self.depth == 0 and not self.closed:
+                    self.failed = str(error) or type(error).__name__
+                    self.profiler.model_end(error=self.failed)
+                    self.emit({"type": "note", "kind": "error", "text": self.failed})
             raise
         with self.lock:
             self.depth -= 1
-            if self.depth == 0:
+            if self.depth == 0 and not self.closed:
                 self.profiler.model_end(usage=self.response_usage(response))
+                self.emit({"type": "call"})
                 self.reply(response)
         return response
 
@@ -734,6 +863,8 @@ class HermesRelay:
 
     def tool_start(self, call_id: str, name: str, arguments: Any) -> None:
         with self.lock:
+            if self.closed:
+                return
             self.profiler.tool_start(call_id, name)
             self.emit({"type": "tool_start", "id": call_id, "name": name})
 
@@ -742,6 +873,8 @@ class HermesRelay:
 
         failed, _ = _detect_tool_failure(name, result if isinstance(result, str) else None)
         with self.lock:
+            if self.closed:
+                return
             self.profiler.tool_end(call_id, is_error=failed)
             output = result if isinstance(result, str) else json.dumps(result, default=str)
             self.emit({"type": "tool", "id": call_id, "name": name, "arguments": arguments, "output": output, "is_error": failed})
@@ -768,10 +901,11 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
             self.tool_complete_callback = relay.tool_complete
 
         def _interruptible_api_call(self, api_kwargs: dict) -> Any:
-            return relay.request(lambda _first: super(ProfiledAgent, self)._interruptible_api_call(api_kwargs))
+            return relay.request(lambda _first: super(ProfiledAgent, self)._interruptible_api_call(api_kwargs), api_kwargs)
 
         def _interruptible_streaming_api_call(self, api_kwargs: dict, *, on_first_delta: Any = None) -> Any:
-            return relay.request(lambda first: super(ProfiledAgent, self)._interruptible_streaming_api_call(api_kwargs, on_first_delta=first), on_first_delta=on_first_delta)
+            call = super()._interruptible_streaming_api_call
+            return relay.request(lambda first: call(api_kwargs, on_first_delta=first), api_kwargs, on_first_delta=on_first_delta)
 
     # Hermes works in the workspace: its shell and file tools start from TERMINAL_CWD. As `hermes -z`
     # sets itself up: no one approves anything, and nothing runs in the background.
@@ -806,8 +940,19 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
             answer, result = oneshot._run_agent(request, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
     finally:
         run_agent.AIAgent = shipped
+    # `hermes -z` prints its answer and exits here, ending the skill review Hermes starts in the background
+    # after a long run (its result is never used): nothing after this point is relayed (main exits as it does).
     with relay.lock:
+        if relay.depth:
+            # A request of the review still in flight, which ends unanswered with the run: a failed attempt.
+            relay.profiler.model_end(error="the run ended before its response, as `hermes -z` does")
         relay.step(relay.profiler.close())
+        relay.closed = True
+    # Hermes's own records: the messages it returned, and its session store (state.db, its WAL with it).
+    raw = Path(required(options, "raw"))
+    (raw / "hermes.messages.json").write_text(json.dumps(result["messages"], indent=2, default=str), encoding="utf-8")
+    for store in (Path.home() / ".hermes").glob("state.db*"):
+        keep(store, raw)
     total = messages_usage(
         result.get("input_tokens") or 0, result.get("output_tokens") or 0, result.get("cache_read_tokens") or 0, result.get("cache_write_tokens") or 0, result.get("reasoning_tokens")
     )
@@ -820,10 +965,13 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 # ---------------------------------------------------------------------------------------------------
 # dsh: DeepSeek Harness in headless mode (--json), a pinned release through npx, with a DSH_HOME of its own.
 #
-# Its events are relayed and profiled as they arrive. Its session-titling side call is off, so the
-# steps' tokens are all the run's. dsh's events leave out a pi-ai route's reasoning tokens, so a preload
-# on the dsh process records each streamed response's own usage, and a step's reasoning tokens are the
-# provider's number for that step's request.
+# Its events are profiled as they arrive. Its session-titling side call is off, so the steps' tokens
+# are all the run's. dsh's events leave out a pi-ai route's reasoning tokens, so a preload on the dsh
+# process records each streamed response's own usage, and a step's reasoning tokens are the provider's
+# number for that step's request. Its trace comes afterwards from its session record (dsh_trace): its
+# events cap every string at 8 KB, with no option to lift the cap (the headless projection is made with
+# no options), and leave out its retried attempts and compactions. The turns dsh injects (its runtime
+# context, its system reminders) run.py reads from its requests as sent.
 
 # Loaded into the dsh process with NODE_OPTIONS: passes every event stream through unchanged and, as a
 # stream ends, appends the usage the provider reported on it.
@@ -870,24 +1018,16 @@ class DshRelay:
         self.tap = tap
         self.requests = 0
         self.profiler = StreamProfiler()
-        self.calls: dict[str, dict[str, Any]] = {}
         self.unmetered: list[int] = []
 
     def __call__(self, event: dict[str, Any]) -> None:
         kind = event.get("type")
         if kind in {"text", "thinking", "tool_call"}:
             self.profiler.model_end()
-        if kind in {"text", "thinking"}:
-            emit({"type": "delta", "kind": "content" if kind == "text" else "reasoning", "text": event["text"]})
-        elif kind == "tool_call":
-            self.calls[event["callId"]] = event
+        if kind == "tool_call":
             self.profiler.tool_start(event["callId"], event["tool"])
-            emit({"type": "tool_start", "id": event["callId"], "name": event["tool"]})
         elif kind == "tool_result":
-            call = self.calls[event["callId"]]
-            failed = event["status"] != "completed"
-            self.profiler.tool_end(event["callId"], is_error=failed)
-            emit({"type": "tool", "id": event["callId"], "name": call["tool"], "arguments": call["input"], "output": event["result"], "is_error": failed})
+            self.profiler.tool_end(event["callId"], is_error=event["status"] != "completed")
         elif kind == "status" and event.get("phase") == "step_start":
             self.profiler.model_start()
         elif kind == "status" and event.get("phase") == "step_end" and self._request_failed(event):
@@ -921,6 +1061,48 @@ class DshRelay:
         if request["output"] != output_tokens:
             raise RuntimeError(f"dsh step reported {output_tokens} output tokens but its request carried {request['output']}")
         return request["reasoning"]
+
+
+def _dsh_parts(content: list[dict[str, Any]]) -> str:
+    """A dsh message's content: its text blocks as they are, any other block (an image) as its JSON."""
+    return "".join(block["text"] if block["type"] == "text" else json.dumps(block) for block in content)
+
+
+def dsh_trace(session: Path) -> None:
+    """Relay the run's trace from dsh's session record (zstd-compressed JSONL, which dsh's own Node reads),
+    each event at its record's time: a committed model call, its reasoning, text and tool calls, the
+    tools' whole results, a discarded attempt dsh retried, and its compactions."""
+    unpacked = subprocess.run(
+        ["node", "-e", "process.stdout.write(require('zlib').zstdDecompressSync(require('fs').readFileSync(process.argv[1])))", str(session)],
+        capture_output=True, check=True,
+    )
+    calls: dict[str, dict[str, Any]] = {}
+    for line in unpacked.stdout.decode().splitlines()[1:]:  # after the session's header, every record is timed
+        record = json.loads(line)
+        kind, data, at = record["type"], record.get("data"), record["time"] / 1000
+        if kind == "assistant/message":
+            emit({"type": "call", "at": at})
+            for block in data["message"]["content"]:
+                if block["type"] in {"reasoning", "text"}:
+                    emit({"type": "delta", "kind": "content" if block["type"] == "text" else "reasoning", "text": block["text"], "at": at})
+                elif block["type"] == "tool-call":
+                    calls[block["id"]] = block
+        elif kind == "tool/call":
+            emit({"type": "tool_start", "id": data["callId"], "name": data["name"], "at": at})
+        elif kind == "tool/result":
+            message = data["message"]
+            call = calls[message["toolCallId"]]
+            emit({"type": "tool", "id": call["id"], "name": call["name"], "arguments": call["arguments"], "output": _dsh_parts(message["content"]), "is_error": message.get("isError") is True, "at": at})
+        elif kind == "assistant/attempt":
+            # What the attempt's stream held besides its deltas: its error, its finish.
+            settled = [entry["chunk"] for entry in data["stream"] if entry["type"] == "chunk"]
+            emit({"type": "note", "kind": "retry", "text": f"dsh discarded step {data['step']}'s attempt and tried again: {json.dumps(settled)}", "at": at})
+        elif kind == "compaction/summary":
+            emit({"type": "note", "kind": "compaction", "text": _dsh_parts(data["summary"]), "at": at})
+        elif kind == "compaction/prune":
+            emit({"type": "note", "kind": "compaction", "text": f"dsh pruned tool results from its context: {json.dumps(data)}", "at": at})
+        elif kind == "compaction/end" and data.get("error"):
+            emit({"type": "note", "kind": "error", "text": f"dsh's compaction failed: {data['error']}", "at": at})
 
 
 def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
@@ -960,9 +1142,16 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             emit({"type": "prompt", "text": prompt})
             command = ["npx", "-y", package, "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
             env = {"DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip()}
-            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env)
-        if final is None:
-            raise RuntimeError(diagnostics or f"dsh exited with status {status} and no final event")
+            raw = Path(required(options, "raw"))
+            status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "dsh.stdout.jsonl")
+            if final is None:
+                raise RuntimeError(diagnostics or f"dsh exited with status {status} and no final event")
+            # dsh's own records: its sessions, the run's among them.
+            keep(home / "sessions", raw)
+            sessions = list((home / "sessions").glob(f"*/{final['sessionId']}/session.v*.jsonl.zstd"))
+            if len(sessions) != 1:
+                raise RuntimeError(f"dsh recorded {len(sessions)} session files for {final['sessionId']}")
+            dsh_trace(sessions[0])
     except RuntimeError as error:
         raise HarnessFailure(str(error), version) from error
     reason = final["reason"]
@@ -992,6 +1181,10 @@ def main(name: str) -> int:
         print(f"{name} failed: {error}", file=sys.stderr)
         version = getattr(error, "version", None)
         emit({"type": "error", "error": f"{name} failed: {error}", **({"version": version} if version else {})})
+    if name == "hermes":
+        # As `hermes -z` ends (hermes_cli.main._exit_after_oneshot): its background threads end with it.
+        sys.stderr.flush()
+        os._exit(0)
     return 0
 
 

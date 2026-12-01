@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 
 import {Agent, type AgentEvent, type ThinkingLevel} from "@earendil-works/pi-agent-core";
-import type {AssistantMessage, Usage} from "@earendil-works/pi-ai";
+import type {AssistantMessage, Message, Usage} from "@earendil-works/pi-ai";
 import {setBedrockProviderModule} from "@earendil-works/pi-ai/api/bedrock-converse-stream.lazy";
 import {bedrockProviderModule} from "@earendil-works/pi-ai/bedrock-provider";
 import {builtinModels} from "@earendil-works/pi-ai/providers/all";
-import {createCodingTools, formatSkillsForPrompt, loadSkills} from "@earendil-works/pi-coding-agent";
+import {createCodingTools, formatSkillsForPrompt, loadSkills, SessionManager} from "@earendil-works/pi-coding-agent";
+import {appendFileSync} from "node:fs";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {Profiler} from "./profile.js";
@@ -43,6 +44,8 @@ export interface PiOptions {
   maxTokens?: number;
   // "coding": PI's own coding tools (read, bash, edit, write) in the request's workspace; else none.
   tools?: "coding";
+  // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
+  raw: string;
 }
 
 // The runner ships as one bundle (build.mjs), so Bedrock's implementation is bundled rather than
@@ -65,6 +68,8 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
   const temperature = value.temperature;
   const maxTokens = value.max_tokens;
   const tools = value.tools;
+  const raw = value.raw;
+  if (typeof raw !== "string" || !raw) throw new Error("PI option 'raw' is required");
   if (typeof provider !== "string" || !provider) throw new Error("PI option 'provider' is required");
   if (typeof model !== "string" || !model) throw new Error("PI option 'model' is required");
   if (apiKeyEnv !== undefined && (typeof apiKeyEnv !== "string" || !apiKeyEnv)) {
@@ -102,6 +107,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     temperature: temperature as number | undefined,
     maxTokens: maxTokens as number | undefined,
     tools,
+    raw,
   };
 }
 
@@ -167,9 +173,9 @@ function codingSection(options: PiOptions, request: RunnerRequest): string {
   return `${formatSkillsForPrompt(skills)}\nCurrent working directory: ${request.workspace!.replace(/\\/g, "/")}\n`;
 }
 
-/** The text of a tool's result. */
+/** A tool's result: its text parts as they are, any other part (an image) as its JSON. */
 function resultText(result: {content?: {type: string; text?: string}[]} | undefined): string {
-  return (result?.content ?? []).filter((part) => part.type === "text").map((part) => part.text ?? "").join("");
+  return (result?.content ?? []).map((part) => (part.type === "text" ? part.text ?? "" : JSON.stringify(part))).join("");
 }
 
 function write(event: Record<string, unknown>): void {
@@ -229,9 +235,23 @@ async function main(): Promise<void> {
     };
     const toolArguments = new Map<string, unknown>();
     let cost = 0;
+    // PI's own records: its session file, kept as PI's coding agent keeps one (every message as it ends), and
+    // its events, each as PI gives it but a message update's running copy of the message so far (the sum of
+    // the deltas before it, which would grow the file with the square of the reply).
+    const session = SessionManager.create(envelope.request.workspace ?? process.cwd(), join(options.raw, "pi-session"));
+    const events = join(options.raw, "pi.events.jsonl");
     agent.subscribe((event: AgentEvent) => {
+      const recorded = event.type === "message_update"
+        ? {type: event.type, assistantMessageEvent: {...event.assistantMessageEvent, partial: undefined}}
+        : event;
+      appendFileSync(events, `${JSON.stringify(recorded)}\n`);
+      if (event.type === "message_end" && ["user", "assistant", "toolResult"].includes(event.message.role)) {
+        session.appendMessage(event.message as Message);
+      }
       if (event.type === "turn_start") {
         passed(profiler.modelStart());
+      } else if (event.type === "message_start" && event.message.role === "assistant") {
+        write({type: "call"});
       } else if (event.type === "message_update") {
         const update = event.assistantMessageEvent;
         if (update.type === "text_delta" || update.type === "thinking_delta" || update.type === "toolcall_delta") {
@@ -246,6 +266,7 @@ async function main(): Promise<void> {
         const message = event.message;
         const failed = message.stopReason === "error" || message.stopReason === "aborted";
         profiler.modelEnd(usageFields(message.usage).usage, failed ? message.errorMessage ?? message.stopReason : null);
+        if (failed) write({type: "note", kind: "error", text: message.errorMessage ?? message.stopReason});
         cost += message.usage.cost.total;
       } else if (event.type === "tool_execution_start") {
         toolArguments.set(event.toolCallId, event.args);
