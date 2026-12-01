@@ -678,13 +678,30 @@ def case_inputs(manifest, root: Path, spec: list[dict[str, Any]], timeout: float
                         raise ValueError(f"the input call {call_key(entry)} failed: {error}") from error
                 else:
                     raise ValueError('each input is {"tool": <a tool>, "arguments": {...}} or {"file": <a plugin file>}')
-            found = sorted(path for path in Path(scratch).rglob("*") if path.is_file())
+            # A virtual environment (a folder holding pyvenv.cfg) and byte code are built, never inputs.
+            venvs = [path.parent for path in Path(scratch).rglob("pyvenv.cfg")]
+            found = sorted(
+                path for path in Path(scratch).rglob("*")
+                if path.is_file() and "__pycache__" not in path.parts and not any(path.is_relative_to(venv) for venv in venvs)
+            )
             made.append(({path.relative_to(scratch).as_posix(): path.read_bytes() for path in found}, {path.relative_to(scratch).as_posix(): path.stat().st_mtime for path in found}))
     if made[0] != made[1]:
         raise ValueError("the inputs differ when made twice (unseeded: their bytes or their modification times), so no case can be pinned on them")
     if not made[0][0]:
         raise ValueError("the inputs leave no file in the workspace")
     plugins.CASE_TIMES.set(made[0][1])
+    # A uv project among the inputs is the case's prepared environment: its packages fetched into the cache now.
+    projects = sorted({str(Path(name).parent) for name in made[0][0] if Path(name).name == "uv.lock" and str(Path(name).parent / "pyproject.toml").removeprefix("./") in made[0][0]})
+    if len(projects) > 1:
+        raise ValueError(f"the inputs hold {len(projects)} uv projects ({projects}); a case has at most one prepared environment")
+    plugins.CASE_ENV.set(projects[0] if projects else None)
+    if projects:
+        with tempfile.TemporaryDirectory() as scratch:
+            for name, content in made[0][0].items():
+                if name.startswith(f"{projects[0]}/") or projects[0] == ".":
+                    (Path(scratch) / name).parent.mkdir(parents=True, exist_ok=True)
+                    (Path(scratch) / name).write_bytes(content)
+            plugins.env_sync(Path(scratch) / projects[0], offline=False)
     return made[0][0]
 
 
@@ -812,6 +829,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     arguments, context = value["input"], value["context"]
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_TIMES.set({})
+                    plugins.CASE_ENV.set(None)
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
                     if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
                         # The inputs' real paths, shown once, so the calls and the context name them exactly.
@@ -1449,7 +1467,10 @@ def rules_check(
     messages = [{"role": "user", "content": config.check_prompt.format(
         description=task.description, instructions=task.instructions, verifier=verifier_source, context=context, data=json.dumps(data, indent=2, ensure_ascii=False),
         expected=json.dumps(expected, ensure_ascii=False), others=json.dumps(others, ensure_ascii=False),
-    ) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
+    ) + ("" if plugins.CASE_ENV.get() is None else (
+        f"\n\nThe case's prepared environment: its Python is Path(workspace) / {json.dumps(plugins.CASE_ENV.get())} / \".venv\" / \"bin\" / \"python\"."
+        " Run the task's tests with it via subprocess (a timeout, an empty environment but PATH, cwd inside the workspace), never the network."
+    )) + ("" if not resources else "\n\nThe task's data files, which check may read (and only these, only so): " + ", ".join(
         f'Path(__file__).parents[1] / "skill" / "{name}" / "{resource}"' for resource in sorted(resources)
     ) + ". Their start: " + "; ".join(f"{name}: {content[:600]}" for name, content in sorted(resources.items())))}]
     error = None
@@ -1704,6 +1725,7 @@ def move(
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
         rules, reference_data, resource_names = context_parts(cases.context)
         plugins.CASE_TIMES.set({})
+        plugins.CASE_ENV.set(None)
         inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
         plugins.CASE_FILES.set(inputs)
         times = plugins.CASE_TIMES.get()
@@ -1841,6 +1863,9 @@ def move(
                 case["files"] = {name: f"use-cases/files/{number}/{name}" for name in sorted(inputs)}
                 # Their modification times, which a run applies when it copies them in.
                 (draft / "use-cases" / "files" / f"{number}.mtimes.json").write_text(json.dumps({name: times[name] for name in sorted(times)}, indent=2) + "\n", encoding="utf-8")
+                if plugins.CASE_ENV.get() is not None:
+                    # The case's prepared environment, which a run builds offline before the agent starts.
+                    (draft / "use-cases" / "files" / f"{number}.env.json").write_text(json.dumps({"project": plugins.CASE_ENV.get()}) + "\n", encoding="utf-8")
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
     # Every file of the task must be tracked by git: one a .gitignore pattern hides (an input *.log) would be lost.
