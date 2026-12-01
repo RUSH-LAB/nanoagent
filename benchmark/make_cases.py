@@ -1725,6 +1725,8 @@ def move(
         for number, expected, data, check in made:
             given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
+                if manifest.hosts and with_files and isinstance(expected, dict) and any(text == content for name, content in expected.items() if name != "answer.json"):
+                    continue  # a file the agent downloads from a host the task declares, as the reference did
                 if derived(text, given):
                     continue  # computed from the case's own words (a repaired record)
                 if structured(text):
