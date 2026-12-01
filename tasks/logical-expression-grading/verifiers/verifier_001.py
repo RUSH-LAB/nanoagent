@@ -66,9 +66,13 @@ def check(workspace):
         "edit_steps",
         "explanation",
     ]
-    missing = [k for k in required if k not in answer]
-    if missing:
-        return {"correct": False, "reason": f"Missing required fields: {missing}."}
+    if set(answer) != set(required):
+        return {"correct": False, "reason": f"answer.json has the fields {sorted(answer)}, not {sorted(required)}."}
+    if not isinstance(answer["passed"], bool):
+        return {"correct": False, "reason": "passed must be true or false."}
+    for field in ("parse_error", "corrected_expression"):
+        if answer[field] is not None and not isinstance(answer[field], str):
+            return {"correct": False, "reason": f"{field} must be text or null."}
 
     # ---- Identity and explanation ----
     if (
@@ -223,6 +227,10 @@ def check(workspace):
     ce = answer["counterexample"]
     if ce is None:
         return {"correct": False, "reason": "The failing answer needs a counterexample."}
+    if not isinstance(ce, dict) or set(ce) != {"assignment", "actual", "expected"}:
+        return {"correct": False, "reason": "counterexample must have exactly assignment, actual and expected."}
+    if not isinstance(ce["actual"], bool) or not isinstance(ce["expected"], bool):
+        return {"correct": False, "reason": "counterexample actual and expected must be true or false."}
     assignment = ce.get("assignment")
     actual = ce.get("actual")
     exp_val = ce.get("expected")
