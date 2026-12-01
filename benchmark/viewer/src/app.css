@@ -65,4 +65,3 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .count:hover { color: var(--color-text-primary); background: var(--color-background-muted); }
 .count select { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .folder { display: block; overflow-wrap: anywhere; margin-top: 4px; color: var(--color-text-secondary); font-size: var(--font-size-xs); }
-.old { font-size: var(--font-size-xs); color: var(--color-text-secondary); font-family: var(--font-family-code); }

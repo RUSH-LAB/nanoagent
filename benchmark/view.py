@@ -6,13 +6,13 @@ The page (viewer/, built with the Astryx design system into viewer/dist/ by inst
 a grid of task / use case × model × harness, and a run's result.json groups (given, result, workspace,
 efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
 type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A plugin's current version is the code hash its tasks/<plugin>/
-folder has now (plugins.codehash); the grid shows runs of other hashes only when asked. The server
+folder has now (plugins.codehash); only runs of it are served, never those of older code. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
 
     GET /                       the page
     GET /<file>                 the page's script, styles and fonts, from viewer/dist/
-    GET /api/runs               each plugin's current code hash, and one line per run, for the grid
+    GET /api/runs               one line per run of its task's current code, for the grid
     GET /api/run?run=<folder>   one run, as the page shows it
 
 A run is a folder of its own, outputs/<plugin>-<codehash>-<usecase>-<harness>-<model>-<start>/; the
@@ -93,22 +93,27 @@ def runs() -> dict:
                 "outcome": outcome(result), "latency": result["efficiency"]["seconds"]["total"], "cost": result["efficiency"]["cost_usd"],
             }
             LINES[path] = (mtime, line)
-        if LINES[path][1] is not None:
+        if LINES[path][1] is not None and current(LINES[path][1]["task"], LINES[path][1]["codehash"]):
             lines.append(LINES[path][1])
-    # A task's current code hash; a run of a task not (or no longer) in tasks/ has none.
-    tasks = sorted({line["task"] for line in lines if (plugins.TASKS / line["task"] / "use-cases").is_dir()})
-    return {"current": {plugin: plugins.codehash(plugin) for plugin in tasks}, "runs": lines}
+    return {"runs": lines}
+
+
+def current(task: str, codehash: str) -> bool:
+    """Whether a run is of its task's current code: only those are shown; a run of older code, or of a task
+    no longer in tasks/, is not."""
+    return (plugins.TASKS / task / "use-cases").is_dir() and codehash == plugins.codehash(task)
 
 
 def run_detail(run: str) -> dict:
-    """The run: its folder, whether its codehash is current, result.json's groups as written, and transcript.json's entries."""
+    """The run, of its task's current code: its folder, result.json's groups as written, and transcript.json's entries."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
+    if not current(r["run"]["task"], r["run"]["codehash"]):
+        raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older code than its task's")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["entries"]
-    task = r["run"]["task"]
     return {
-        "folder": home.name, "current": (plugins.TASKS / task / "use-cases").is_dir() and r["run"]["codehash"] == plugins.codehash(task),
+        "folder": home.name,
         **{name: r[name] for name in FIELDS}, "entries": transcript,
     }
 

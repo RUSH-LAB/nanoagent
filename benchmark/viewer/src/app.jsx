@@ -13,7 +13,6 @@ import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {Markdown} from '@astryxdesign/core/Markdown';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
 import {Selector} from '@astryxdesign/core/Selector';
-import {Switch} from '@astryxdesign/core/Switch';
 import {Spinner} from '@astryxdesign/core/Spinner';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import './app.css';
@@ -59,7 +58,6 @@ function Block({value, title, language}) {
 
 function App() {
   const [data, setData] = useState(null);
-  const [old, setOld] = useState(false);
   const [filters, setFilters] = useState({task: null, model: null, harness: null, outcome: null});
   const [open, setOpen] = useState(fromHash);
 
@@ -75,8 +73,8 @@ function App() {
   }, [open]);
 
   if (data == null) return <div className="center"><Spinner label="Loading runs" /></div>;
-  // Only runs of each plugin's current code hash, unless old versions are asked for.
-  const runs = data.runs.map((r) => ({...r, old: r.codehash !== data.current[r.task]})).filter((r) => old || !r.old);
+  // The server serves only runs of each task's current code.
+  const runs = data.runs;
   const uniq = (key) => [...new Set(runs.map((r) => r[key]))].sort();
   const shown = runs.filter((r) => Object.entries(filters).every(([k, v]) => !v || r[k] === v));
   const filter = (key, label, options) => (
@@ -91,7 +89,6 @@ function App() {
           {filter('model', 'model', uniq('model'))}
           {filter('harness', 'harness', uniq('harness'))}
           {filter('outcome', 'outcome', ['right', 'wrong', 'error'])}
-          <Switch label="old codehash" value={old} onChange={setOld} />
         </div>
       </header>
       <main>
@@ -161,11 +158,10 @@ function Cell({runs, openRun, onOpen}) {
         <label className="count" title="Pick another run of this cell">
           ×{runs.length}
           <select value={r.run} onChange={(e) => { setPicked(e.target.value); onOpen(e.target.value); }}>
-            {runs.map((x) => <option key={x.run} value={x.run}>started_at {x.started_at} · codehash {x.codehash}{x.old ? ' (old)' : ''} · outcome {x.outcome}</option>)}
+            {runs.map((x) => <option key={x.run} value={x.run}>started_at {x.started_at} · codehash {x.codehash} · outcome {x.outcome}</option>)}
           </select>
         </label>
       )}
-      {r.old && <span className="old">old codehash {r.codehash}</span>}
     </div>
   );
 }
@@ -208,7 +204,7 @@ function Run({id, section, skill, onSkill, onClose}) {
           <Button label="← All runs" size="sm" variant="secondary" onClick={onClose} />
           <Heading level={2} weight="semibold">{d.run.task} / {d.run.case} · {d.run.model} · {d.run.harness}</Heading>
         </div>
-        <code className="folder">{d.folder} · codehash {d.run.codehash}{d.current ? '' : ' (old)'}</code>
+        <code className="folder">{d.folder} · codehash {d.run.codehash}</code>
         <nav className="jump">{SECTIONS.map((name) => <button key={name} type="button" onClick={() => jump(name)}>{name}</button>)}</nav>
       </div>
       <div className="dbody">
