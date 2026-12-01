@@ -69,7 +69,7 @@ Write `ns_mp` and `ew_mp` as JSON numbers, not strings. Use a trailing `.0` for 
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {
