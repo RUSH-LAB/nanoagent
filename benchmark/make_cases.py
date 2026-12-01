@@ -1277,6 +1277,8 @@ def case_data(manifest, task, arguments: dict[str, Any], context: str, timeout: 
     for call in calls:
         found.setdefault(call["tool"], []).append(outputs[call_key(call)])
     for tool in data_tools(task) if not calls else []:
+        if not output_schema(manifest.tool(tool).input_type).get("properties"):
+            continue  # a tool that takes no arguments reads its own state, never the case's input
         try:
             build_output(arguments, manifest.tool(tool).input_type)
         except (TypeError, ValueError):
