@@ -1188,7 +1188,7 @@ class UseCase:
         return path
     # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
     files: tuple[tuple[str, Path], ...] = ()
-    # The internet hosts its run may reach (egress.py); none by default.
+    # The internet hosts its run may reach (plugins.egress); none by default.
     hosts: tuple[str, ...] = ()
 
 

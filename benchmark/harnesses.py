@@ -25,7 +25,7 @@ Every runner reaches its model through OpenRouter: Claude Code through its Anthr
 Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
 route) through its chat completions. Each harness runs in a seatbelt sandbox of its own
 (:func:`coding_environment`): its workspace, a private home, the runtimes it needs, and nothing of
-other runs or the caller's home; no network but its model proxy and, through egress.py, its case's hosts.
+other runs or the caller's home; no network but its model proxy and, through plugins.egress, its case's hosts.
 """
 
 from __future__ import annotations
@@ -215,13 +215,14 @@ def _quoted(path: Path) -> str:
 
 
 @contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], egress: str, npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
+def coding_environment(workspace: Path, *, credentials: set[str], egress: str, reads: Sequence[Path] = (), npm_cache: Path | None = None, raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, a private home, an
     npm cache (a copy of ``npm_cache``) and the run's ``raw`` folder (where its runner keeps the harness's
-    own records), reads the runtimes and this checkout's runners, and sees only the variables
+    own records), reads the runtimes, ``reads`` and this checkout's runners, and sees only the variables
     ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
-    ``egress``, the proxy (egress.py) that is its only way to the internet, given as HTTPS_PROXY and
-    HTTP_PROXY (Node too, with NODE_USE_ENV_PROXY); npm works offline, from its cache."""
+    ``egress``, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY
+    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. npm works offline,
+    from its cache."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
@@ -237,7 +238,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, n
         # The runners and their runtimes. benchmark/ itself is listable but not readable, so Python finds
         # harnesses.py's sibling profiler.py and nothing else of it.
         readable = {
-            Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
+            *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
             HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json",
         }
         search = [bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
@@ -269,7 +270,8 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, n
             NODE_USE_ENV_PROXY="1",
             NO_PROXY="127.0.0.1,localhost",
             no_proxy="127.0.0.1,localhost",
-            **{name: egress for name in ("HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy")},
+            HTTPS_PROXY=egress,
+            https_proxy=egress,
         )
         writable = [workspace, private, cache.parent, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
@@ -950,7 +952,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         return requests_send(adapter, request, **kwargs)
 
     requests.adapters.HTTPAdapter.send = requests_proxied
-    # Both would send OpenRouter's address to the sandbox's HTTPS_PROXY (egress.py), which refuses the
+    # Both would send OpenRouter's address to the sandbox's HTTPS_PROXY (plugins.egress), which refuses the
     # proxy's 127.0.0.1, so that address goes direct, where it is rewritten to base_url.
     os.environ.update(NO_PROXY=f"{os.environ['NO_PROXY']},{OPENROUTER_HOST}", no_proxy=f"{os.environ['no_proxy']},{OPENROUTER_HOST}")
     os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=f"https://{OPENROUTER_HOST}{route.path}", OPENROUTER_API_KEY=os.environ[key])
