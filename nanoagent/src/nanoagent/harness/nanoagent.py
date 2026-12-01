@@ -24,6 +24,7 @@ class NanoAgentConfig(Config):
     cost_limit: float | None = MISSING
     token_limit: int | None = MISSING
     context_window: int | None = MISSING
+    recall: bool = MISSING
     hooks: list[str] = MISSING
     skills: str | None = MISSING
     context_files: list[str] = MISSING
@@ -36,6 +37,7 @@ class NanoAgentConfig(Config):
             cost_limit=self.cost_limit,
             token_limit=self.token_limit,
             context_window=self.context_window,
+            recall=self.recall,
             hooks=self.hooks,
             skills=self.skills,
             context_files=self.context_files,

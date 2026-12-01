@@ -53,6 +53,7 @@ from nanoagent.core.compact import (
 from nanoagent.core.dispatch import _is_arg_malformed, _unquote_arg_keys, invoke_tool_call
 from nanoagent.core.hooks import Hooks, RunHooks
 from nanoagent.core.messages import assistant_message, last_assistant_text
+from nanoagent.core.recall import Folds, Recall, current as current_folds
 from nanoagent.core.tool import build_tool_map, tool_progress, Tool
 from nanoagent.profiler import Profiler, RunProfile, StepProfiler
 
@@ -240,6 +241,7 @@ class Agent:
         token_limit: int | None = None,
         context_window: int | None = None,
         compact: bool = False,
+        recall: bool = False,
         hooks: Hooks | None = None,
         events: EventObserver | None = None,
     ) -> None:
@@ -252,7 +254,14 @@ class Agent:
         refuse a tool call — without editing it. ``events`` (see :mod:`nanoagent.execution.events`) is the
         opposite: it only watches, mirroring the run to an NDJSON stream. ``None``, the default
         for both, is not a no-op but no call at all.
+
+        ``recall`` shows each large JSON tool result in full once and folds it in every later
+        request, keeping the records the model's next reply named, and adds the ``recall`` tool
+        that shows any record again (see :mod:`nanoagent.core.recall`). ``False`` sends every tool
+        result in full on every request.
         """
+        if recall:
+            tools = [*tools, Recall()]
         self._tools = build_tool_map(tools)
         self._model = model
         self._tool_specs = [t.to_openai_spec() for t in tools]
@@ -262,6 +271,7 @@ class Agent:
         self._token_limit = token_limit
         self._context_window = context_window
         self._compact = compact
+        self._recall = recall
         self._hooks = hooks
         self._events = events
         for tool in tools:
@@ -342,6 +352,9 @@ class Agent:
         usage: dict[str, int] = {}
         cost = 0.0
         step_durations: list[dict[str, float]] = []
+        # This run's foldable tool results, where its recall tool finds them (see Folds).
+        folds = Folds() if self._recall else None
+        folds_token = current_folds.set(folds) if folds is not None else None
 
         def result(
             steps: int, stop_reason: StopReason, answer: str, error: str | None = None
@@ -527,6 +540,12 @@ class Agent:
                 )
                 call_log.extend(log_rows)
                 transcript.extend(tool_msgs)
+                # The reply just appended read the results the previous step added: fold those now,
+                # by what it named, and take in this step's.
+                if folds is not None:
+                    folds.step(
+                        transcript[-len(tool_msgs) - 1], tool_msgs, {call.id: call.name for call in reply.tool_calls}
+                    )
                 # Compaction (compact=True) runs at the END of the step, once the assistant turn
                 # and ALL its tool results are in: summarizing mid-step could split a tool call
                 # from its results, which the chat API rejects. Its summarization turn is real
@@ -583,6 +602,8 @@ class Agent:
             # ignore_errors, so it can't mask a re-raised exception.
             for tool in self._tools.values():
                 tool.cleanup()
+            if folds_token is not None:
+                current_folds.reset(folds_token)
 
     async def _dispatch(
         self,

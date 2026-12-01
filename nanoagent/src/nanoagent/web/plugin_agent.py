@@ -60,6 +60,7 @@ def task_agent(model: ChatModel, limits: AgentConfig) -> Callable[[str], Agent]:
             cost_limit=limits.cost_limit,
             token_limit=limits.token_limit,
             context_window=limits.context_window,
+            recall=limits.recall,
             hooks=get_hooks(limits.hooks),
         )
 

@@ -227,6 +227,11 @@ class AgentConfig(Config):
     # keeping the system prompt and the most recent exchange (see nanoagent.core.agent.compact_messages).
     # Required (set null to disable).
     context_window: int | None = MISSING
+    # Read once, then recall: show each large JSON tool result in full once, fold it in every
+    # later request to the records the model's next reply named, and give the agent a `recall`
+    # tool that shows any record again (see nanoagent.core.recall). false = every tool result in
+    # full on every request. Required.
+    recall: bool = MISSING
     # Lifecycle hooks, as hook-config YAML paths (each naming a `code:` module; see
     # :func:`~nanoagent.extensions.get_hooks`). They can inject a reminder before a model turn or
     # refuse a tool call, which is how a rule the system prompt merely asks for becomes one the

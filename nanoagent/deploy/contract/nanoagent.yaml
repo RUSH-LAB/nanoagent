@@ -24,6 +24,7 @@ agent > nanoagent.runtime.config.AgentConfig:
   cost_limit: null
   token_limit: 1000
   context_window: null
+  recall: false
   hooks: []
   skills: null
   context_files: []
