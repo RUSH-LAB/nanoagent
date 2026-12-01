@@ -997,9 +997,9 @@ def verify(manifest: PluginManifest, function: str, arguments: list[Any], classe
         reason = completed.stderr.strip().splitlines()[-1:] or [f"exit {completed.returncode}"]
         raise RuntimeError(f"verifier {function}() failed: {reason[0]}")
     result = json.loads(completed.stdout)
-    if isinstance(result, str) and function == "verify_task" and task_interface(root / "verifier") != "current":
-        # An older verifier's verdict string: valid exactly when it is PASS.
-        result = {"valid": result.strip() == "PASS", "message": result.strip()}
+    if (result is None or isinstance(result, str)) and function == "verify_task" and task_interface(root / "verifier") != "current":
+        # An older verifier's verdict: None or PASS when valid; else the problem as text (FAIL and its errors).
+        result = {"valid": result is None or result.strip() == "PASS", "message": "valid" if result is None else result.strip()}
     elif function in ("verify_input", "verify_output") and (result is None or isinstance(result, str)):
         # The host's older value checks: None when the value is valid, else the problem as text.
         result = {"valid": result is None, "message": "valid" if result is None else result}
