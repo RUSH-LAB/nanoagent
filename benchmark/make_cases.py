@@ -2083,6 +2083,16 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
+        # The case's inputs are in every workspace from here on: pinning, proposing and judging alike.
+        plugins.CASE_TIMES.set({})
+        plugins.CASE_ENV.set(None)
+        inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
+        plugins.CASE_FILES.set(inputs)
+        if stored_calls(cases.context)[0]:
+            # The data calls made again: what they log in a hidden folder ships with the case's inputs.
+            data_session(manifest, task, stored_calls(cases.context)[0], config.timeout)
+            inputs = plugins.CASE_FILES.get()
+        plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in inputs_spec(cases.context) or []) else None)
         found, fields, orders, fixed, turned, downloaded, volatile = [], None, {}, set(), set(), set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
@@ -2139,15 +2149,6 @@ def move(
         # What the skill may say: the words of the task's instructions and of the cases' rules (the context before
         # its data) that are no value of a case's data, and the paths of the files the agent writes.
         rules, reference_data, resource_names = context_parts(cases.context)
-        plugins.CASE_TIMES.set({})
-        plugins.CASE_ENV.set(None)
-        inputs = case_inputs(manifest, root, inputs_spec(cases.context), config.timeout) if inputs_spec(cases.context) else {}
-        plugins.CASE_FILES.set(inputs)
-        if stored_calls(cases.context)[0]:
-            # The data calls made again: what they log in a hidden folder ships with the case's inputs.
-            data_session(manifest, task, stored_calls(cases.context)[0], config.timeout)
-            inputs = plugins.CASE_FILES.get()
-        plugins.INPUTS_BY.set(task.reference if any(entry.get("tool") == task.reference for entry in inputs_spec(cases.context) or []) else None)
         times = plugins.CASE_TIMES.get()
         resources = dict(resource_file(root, name) for name in resource_names)
         shipped = {name: resource_file(root, name)[0] for name in resource_names}
