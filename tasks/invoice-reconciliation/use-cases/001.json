@@ -1,0 +1,4 @@
+{
+  "prompt": "Please reconcile the refunds batch using the reconcile-invoices skill: save the report file and put the result in answer.json. The batch is named refunds. There are three invoices: invoice 001 with a charge of 12000 cents, invoice 002 with 200 cents, and invoice 010 with 700 cents. The payments are 10000 cents and -2500 cents for invoice 001, 400 cents for invoice 002, and 600 cents and 100 cents for invoice 010. Negative payments are refunds, and a negative balance (an overpayment) is fine. Include every invoice, even the fully paid ones, and work in whole cents, not dollars.",
+  "verifier": "verifiers/verifier_001.py"
+}

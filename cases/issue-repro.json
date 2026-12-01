@@ -3,7 +3,7 @@
   "plugin": "issue-repro",
   "task": "reproduce-issue",
   "version": "0.2.0",
-  "bug": "the plugin or its task could not be readied: ValueError: `nanoagent.plugin.manifest.ManifestConfig` could not be imported \u2014 no such module or attribute",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the run write_test {\"content\": \"from django.test import SimpleTestCase\\nfrom django.http import HttpResponse\\n\\nclass MemoryViewTest(SimpleTestCase):\\n    def test_memoryview_content(self):\\n        response = HttpResponse(memoryview(b'My Content'))\\n        self.assertEqual(response.content, b'My Content')\\n\", \"mode\": \"create\", \"path\": \"tests/test_issue11133.py\", \"run\": false} failed: | ValueError: the run judge {\"instance\": \"django__django-11133\"} failed: issue-repro judge failed: no instance is set up in this run: call start_instance first (set-up is per run) | ValueError: the verifier rejected the proposed answer and files: judged: No judgement: call judge after your last change",
   "context": null,
   "answer": [],
   "refuse": []
