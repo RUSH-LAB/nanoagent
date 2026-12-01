@@ -100,7 +100,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 Its fields:
 
-- `travelers` (list): One entry per traveler in the delegation, each once, any order
+- `travelers` (list): One entry per traveler in the delegation, each once, sorted by `traveler_id`
   - `traveler_id` (text): The traveler's person id
   - `entitled_cabin` (one of `economy`, `business`): The highest cabin the directive entitles this traveler to on this trip
   - `requested_cabin_allowed` (true or false): The requested cabin is at or below the entitled cabin
