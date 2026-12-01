@@ -39,7 +39,7 @@ Find the earliest time on one of the requested days when every person is free fo
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {

@@ -891,8 +891,11 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
 
 
 # ---------------------------------------------------------------------------------------------------
-# The skill a coding agent is given: plain instructions, with only the answer's shape formatted, by placeholders.
+# Where a skill says to write the answer: the folder the agent started in, never its skill's folder, which is
+# the only other folder a harness names. benchmark/answer_location.py puts it in every existing SKILL.md.
+ANSWER_LOCATION = "Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder"
 
+# The skill a coding agent is given: plain instructions, with only the answer's shape formatted, by placeholders.
 SKILL = """\
 ---
 {frontmatter}---
@@ -903,7 +906,7 @@ SKILL = """\
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+""" + ANSWER_LOCATION + """: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {shape}

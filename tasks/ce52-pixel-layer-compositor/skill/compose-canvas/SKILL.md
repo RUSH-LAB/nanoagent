@@ -57,7 +57,7 @@ The canvas report, with exactly these keys:
 
 ## Your answer
 
-Write `answer.json` in the current directory: the same object as the canvas report, of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: the same object as the canvas report, of this shape, each `<...>` replaced by its value.
 
 ```json
 {

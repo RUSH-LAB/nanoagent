@@ -28,6 +28,11 @@ openrouter > run.OpenRouter:
 # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
 reasoning_effort: medium
 
+# The most output tokens every model call may take, whatever the harness (proxy.py sets it, in each API's own
+# field, over the harness's own default, so none is capped below another): the model's maximum output on the
+# provider, from OpenRouter's endpoints for deepseek/deepseek-v4-flash-0731 on 2026-11-30 (Nebius, fp8: 943718).
+max_output_tokens: 943718
+
 # USD per million tokens, by model: every model a run uses must be here.
 prices > dict[run.Model, run.Prices]:
   # Nebius's prices on OpenRouter for deepseek-v4-flash on 2026-11-30 (cache writes at the input

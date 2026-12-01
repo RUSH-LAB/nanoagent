@@ -11,7 +11,7 @@ verbatim and the task's SKILL.md, installed in the folder of its private home it
 use case's verifier file judges the workspace against its stored EXPECTED. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this code
 (plugins.codehash), case, harness and model, so running again resumes. Every harness reaches OpenRouter
-through proxy.py, which gives every model call the config's one provider and reasoning effort.
+through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
 sweep.py runs many at once; summary.py sums them up.
 
 `run.py prepare` (install.sh) fetches the pinned npx packages of every harness; a run does not, and
@@ -126,6 +126,8 @@ class RunConfig(Config):
     openrouter: OpenRouter = field(default_factory=OpenRouter)
     # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
     reasoning_effort: str = MISSING
+    # The most output tokens every model call may take, whatever the harness (proxy.py sets it).
+    max_output_tokens: int = MISSING
     prices: dict[Model, Prices] = MISSING
     # The system prompt every harness is given.
     system_prompt: str = MISSING
@@ -139,7 +141,7 @@ class Result(Output):
     model: str
     plugin: str
     # The run's folder name, part by part: plugin, codehash (plugins.codehash), case, harness, model and the
-    # local time it started, YYYYMMDDTHHMMSS.
+    # local time it started to the microsecond, YYYYMMDDTHHMMSSffffff, so runs started at once get folders of their own.
     codehash: str
     started_at: str
     # The task (a skill-layout task's skill), the plugin's version and the case's input: a skill-layout
@@ -190,7 +192,8 @@ class Result(Output):
     # model in the run's first request (null when it made none), and the tools that request offered; the
     # prompt it gave the harness's runner (the runner's own wrapping of it is the timeline's prompt event), the
     # skill's name and the SKILL.md it got, the use case, what judged the answer (the case's verifier file,
-    # relative to the task's folder), its timeout, the model's prices and the harness's options.
+    # relative to the task's folder), its timeout, every model call's output token ceiling, the model's prices and the
+    # harness's options.
     system_prompt: dict[str, str | None]
     tools: list[dict[str, Any]]
     prompt: str
@@ -199,6 +202,7 @@ class Result(Output):
     use_case: str
     verifier: str
     timeout_seconds: float
+    max_output_tokens: int
     prices: dict[str, float]
     harness_options: dict[str, str]
 
@@ -232,7 +236,9 @@ def run_prefix(plugin: str, codehash: str, case: str, harness: str, model: str) 
 
 def finished(plugin: str, codehash: str, case: str, harness: str, model: str) -> int:
     """How many runs of this code, case, harness and model have a result.json."""
-    return len(list(OUTPUTS.glob(f"{run_prefix(plugin, codehash, case, harness, model)}-{'[0-9]' * 8}T{'[0-9]' * 6}/result.json")))
+    # Runs started before folders named their start's microseconds end at its seconds.
+    prefix = run_prefix(plugin, codehash, case, harness, model)
+    return sum(len(list(OUTPUTS.glob(f"{prefix}-{'[0-9]' * 8}T{'[0-9]' * digits}/result.json"))) for digits in (6, 12))
 
 
 def cpu() -> float:
@@ -278,7 +284,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     """The harness given the prompt in its sandbox, its model calls through the proxy, timed: what it did,
     before it is put in the standard's terms."""
     route = config.openrouter
-    with Proxy(route.base_url, route.provider, config.reasoning_effort, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy:
+    with Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw, route.max_uploads, OUTPUTS / "upload-slots") as proxy:
         done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
@@ -387,7 +393,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 def fresh(plugin: str, codehash: str, case: str, model: str, harness: str) -> tuple[Path, RunFolder, str]:
     """A new run's folder, outputs/<plugin>-<codehash>-<case>-<harness>-<model>-<start>/, its layout (its
     folders made) and its start."""
-    started = datetime.now().strftime("%Y%m%dT%H%M%S")
+    started = datetime.now().strftime("%Y%m%dT%H%M%S%f")
     home = OUTPUTS / f"{run_prefix(plugin, codehash, case, harness, model)}-{started}"
     home.mkdir(parents=True)
     return home, open_layout(str(home), RunFolder), started
@@ -414,7 +420,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         error=done["error"], profile=own, reported=reported, timeline=done["timeline"],
         system_prompt={"configured": config.system_prompt, "sent": None if done["sent"] is None else done["sent"]["system"]},
         tools=[] if done["sent"] is None else done["sent"]["tools"],
-        timeout_seconds=config.timeout, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(), **case,
+        timeout_seconds=config.timeout, max_output_tokens=config.max_output_tokens, prices=vars(config.prices[config.model]), harness_options=config.harness_options[config.harness].given(), **case,
     )
     folder.result, folder.transcript = result, Transcript(done["messages"])
     close_layout(str(home), folder)

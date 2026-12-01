@@ -1,6 +1,6 @@
 ---
 name: scenario-outcome
-description: Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.
+description: 'Resolves ordinary Survivor tribal councils: counts votes, idols, extra votes and blocks, then computes revotes, deadlocks, rocks or fire. Use when asked who goes home or alliance fate.'
 ---
 
 # Scenario outcome
@@ -70,7 +70,7 @@ Count valid initial ballots after challenge immunity, idol nullification, blocks
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
 
 ```json
 {

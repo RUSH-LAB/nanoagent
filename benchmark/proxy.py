@@ -1,11 +1,12 @@
-"""The one place every harness's model calls take their provider and reasoning effort: a local forwarding
+"""The one place every harness's model calls take their provider, reasoning effort and output token ceiling: a local forwarding
 proxy that run.py starts for each run and points every harness's OpenRouter base URL at.
 
-Each request goes to OpenRouter unchanged but for two settings in its JSON body: the provider
-(``{"order": [provider], "allow_fallbacks": false}``) and the reasoning effort, in the field the
+Each request goes to OpenRouter unchanged but for three settings in its JSON body: the provider
+(``{"order": [provider], "allow_fallbacks": false}``), the reasoning effort, in the field the
 request's API reads it from (``reasoning.effort`` on chat completions and the Responses API;
 ``output_config.effort`` with adaptive thinking on the Anthropic messages API, which ignores
-``reasoning``). The body goes gzipped (``Content-Encoding: gzip``, which OpenRouter decodes on all three APIs).
+``reasoning``), and the most output tokens, in that API's field (``max_completion_tokens``,
+``max_output_tokens``, ``max_tokens``), over whatever the harness asked. The body goes gzipped (``Content-Encoding: gzip``, which OpenRouter decodes on all three APIs).
 The response, streamed or not, goes back byte for byte as it arrives.
 
 Large uploads from this machine sometimes arrive corrupted. On 2026-11-30, over Wi-Fi, 1 to 8 in 100
@@ -148,13 +149,19 @@ def sent_prompt(path: str, body: dict[str, Any]) -> dict[str, Any]:
     return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or []}
 
 
-def pinned(path: str, body: dict[str, Any], provider: str, effort: str) -> dict[str, Any]:
-    """``body`` with the provider and the reasoning effort set for ``path``'s API."""
+def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_output: int) -> dict[str, Any]:
+    """``body`` with the provider, the reasoning effort and the output token ceiling set for ``path``'s API."""
     body = {**body, "provider": {"order": [provider], "allow_fallbacks": False}}
     if path.endswith(MESSAGES):
         body["output_config"] = {**body.get("output_config", {}), "effort": effort}
         body["thinking"] = {"type": "adaptive"}
+        body["max_tokens"] = max_output
     elif path.endswith((CHAT, RESPONSES)):
+        if path.endswith(CHAT):
+            body.pop("max_tokens", None)
+            body["max_completion_tokens"] = max_output
+        else:
+            body["max_output_tokens"] = max_output
         body.pop("reasoning_effort", None)
         # The effort replaces any other way of sizing the reasoning (a token budget, on or off).
         kept = {name: value for name, value in body.get("reasoning", {}).items() if name not in {"effort", "max_tokens", "enabled"}}
@@ -175,11 +182,11 @@ class Server(ThreadingHTTPServer):
 class Proxy:
     """Serves on 127.0.0.1 while in its ``with``; ``base_url`` is OpenRouter's ``upstream`` API root through it."""
 
-    def __init__(self, upstream: str, provider: str, effort: str, raw: Path, max_uploads: int, slots: Path) -> None:
+    def __init__(self, upstream: str, provider: str, effort: str, max_output: int, raw: Path, max_uploads: int, slots: Path) -> None:
         parts = urlsplit(upstream)
         if parts.scheme != "https":
             raise ValueError(f"OpenRouter's base_url must be https: {upstream}")
-        self.host, self.root, self.provider, self.effort, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, raw / "requests.jsonl"
+        self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "requests.jsonl"
         self.bodies = raw / "requests"
         self.bodies.mkdir()
         self.count = 0
@@ -256,7 +263,7 @@ class Proxy:
             def do_POST(self) -> None:
                 raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
                 try:
-                    body = pinned(self.path.split("?")[0], json.loads(raw), proxy.provider, proxy.effort)
+                    body = pinned(self.path.split("?")[0], json.loads(raw), proxy.provider, proxy.effort, proxy.max_output)
                 except ValueError as error:
                     proxy.fail(f"the proxy refused POST {self.path}: {error}")
                     self.reply(400, json.dumps({"error": {"message": str(error)}}).encode())
