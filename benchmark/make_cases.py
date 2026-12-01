@@ -103,6 +103,8 @@ INPUTS_HEADING = "The files this case's workspace starts with, made by these cal
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
 # Text that is code: it starts with a Python definition or import, or an SQL statement.
+# Code anywhere in a text (a resource holding implementations).
+CODE_TEXT = re.compile(r"(?m)^\s*(def |class |lambda\b)|\bdef \w+\(")
 CODE = re.compile(r"\s*(def |class |import |from \w+ import |\w+\s*=\s*lambda\b|(?i:select|with|insert|update|delete)\s)")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
@@ -1173,6 +1175,10 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
+                        if any(isinstance(text, str) and CODE.match(text) for text in leaves(answer)):
+                            # The answer is code the agent writes: no resource may hand it implementations.
+                            if coded := sorted(name for name in value["resources"] if CODE_TEXT.search(resource_file(folder, name)[1])):
+                                raise ValueError(f"the resource {coded[0]} holds code, and the answer is code the agent writes: name no resource that hands it implementations")
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer),
                             "\n".join([
                                 context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()),
@@ -2315,7 +2321,7 @@ def move(
             )
         # When the answer is code the agent writes, no skill resource may hold code (implementations hand it the answer).
         if any(isinstance(text, str) and CODE.match(text) for _, expected, *_ in made for text in leaves(expected or {})):
-            if coded := sorted(name for name, content in resources.items() if re.search(r"(?m)^\s*(def |class |lambda\b)|\bdef \w+\(", content)):
+            if coded := sorted(name for name, content in resources.items() if CODE_TEXT.search(content)):
                 raise ValueError(f"{plugin}: the skill resource {coded[0]} holds code, and the answer is code the agent writes: no resource may hand it implementations")
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, named_as)
         skill = reshaped(skill, output_schema(task.output_type), set().union(*(path_fields(expected) for _, expected, *_ in made)))
