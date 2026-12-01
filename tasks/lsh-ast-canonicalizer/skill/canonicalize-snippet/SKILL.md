@@ -80,3 +80,5 @@ Its fields:
   - `original` (text): The identifier as written in the snippet
   - `canonical` (text): The identifier that replaced it
 - `node_count` (whole number): How many AST nodes the snippet has, before and after renaming
+
+List `variables` and `functions` each in the order of their numbers (`var_0` first, then `var_1`, and so on; likewise `func_0` first), one entry per distinct identifier.

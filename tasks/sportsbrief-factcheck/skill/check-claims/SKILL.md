@@ -55,7 +55,7 @@ The factcheck file must have exactly these keys:
   - `away_team`: the away team name exactly as supplied.
   - `home_score`: the home team's score exactly as supplied.
   - `away_score`: the away team's score exactly as supplied.
-  - `players`: an array of player objects in the supplied order. Each player object must have exactly these keys: `player`, `team`, `minutes`, `points`, `rebounds`, `assists`.
+  - `players`: an array of player objects in the supplied order. Each player object must have exactly these keys: `player`, `team`, `minutes`, `points`, `rebounds`, `assists`. `team` is the player's team's full name, exactly as `home_team` or `away_team` gives it; the four stats are whole numbers.
 - `claims`: an array of claim objects in the supplied order. Each claim object must have exactly these keys: `id` and `text`.
 - `written_at`: the exact timestamp supplied with the case.
 
