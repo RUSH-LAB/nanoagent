@@ -748,6 +748,8 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
         # The model's reasoning text as it streams it, not only its summaries.
         "-c", "show_raw_agent_reasoning=true",
+        # The model's limits, which Codex's own table lacks for it (it would fall back to defaults).
+        "-c", f"model_context_window={required(options, 'context_window')}",
     ]
     relay = CodexRelay()
     try:

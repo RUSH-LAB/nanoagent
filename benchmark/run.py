@@ -45,7 +45,6 @@ import sys
 import tempfile
 import time
 import traceback
-from collections.abc import Callable
 from enum import Enum
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -89,10 +88,12 @@ class HarnessOptions(Config):
     package: str | None = None
     sandbox: str | None = None
     tools: str | None = None
+    # The model's context window, for a harness that cannot look it up itself (codex).
+    context_window: int | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING
 
-    def given(self) -> dict[str, str]:
+    def given(self) -> dict[str, Any]:
         return {name: value for name, value in vars(self).items() if value is not None}
 
 
@@ -168,16 +169,20 @@ class Result(Output):
 
 @dataclass
 class Transcript(Output):
-    """The run's trace, one entry per message: ``user`` (the case's prompt), ``assistant`` (one per model call:
-    its ``reasoning``, ``content`` and ``tool_calls``), ``tool`` (a call's result), and what the harness did
-    besides: ``injected`` (a user, system or developer turn the harness added, its ``source``), ``error`` and
-    ``retry`` (a failed model or API request, and one tried again) and ``compaction`` (the context compacted
-    or summarized). Each has ``t``, seconds since the harness got its work, and a subagent's its ``parent``,
-    the id of the tool call that started it. ``timeline`` is every progress event but streamed text, each
-    stamped with ``t``: what the messages and the run's measures are built from."""
+    """The run's trace: one list of entries in time order (:func:`entries`), each exactly one thing that
+    happened, every entry ``{"t", "agent", "model_call", "type", "content"}``: ``t``, seconds since the harness
+    got its work; ``agent``, "main" or a subagent's id; ``model_call``, the number of the model call that
+    produced it (1, 2, ... in the order the harness made them), null for what no model call produced.
+    The types, each holding one content: system_prompt and tool_definitions (as the harness sent them in
+    its first model request), user_prompt, assistant_reasoning, assistant_message, assistant_tool_call
+    (content {name, arguments}; also tool_call_id), tool_result (the tool's output; also tool_call_id,
+    started_at, is_error and exit_code, null when the harness reports none), injected_system_message,
+    injected_user_message and injected_developer_message (a turn the harness put in its requests),
+    harness_error, harness_retry, context_compaction, subagent_started (the task it was given; also
+    subagent_id and the tool_call_id that started it; its agent is the one that started it) and
+    subagent_finished (its final result; also subagent_id). A subagent's own entries carry its id as agent."""
 
-    messages: list[dict[str, Any]]
-    timeline: list[dict[str, Any]]
+    entries: list[dict[str, Any]]
 
 
 @dataclass
@@ -255,46 +260,13 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     done["sent"] = proxy.sent
     done["clocks"] = list(proxy.clocks)
     # The turns the harness injected, as its requests carried them (the prompt it was handed is the case's).
+    done["injected"] = []
     if proxy.requests:
         handed = next(event["text"] for event in done["timeline"] if event["type"] == "prompt")
-        for turn in proxy.injected(handed):
-            done["messages"].append({"role": "injected", "t": turn["at"] - done["wall"], "content": turn["text"], "source": turn["source"]})
-    # Entries reported after the fact join the others in the order they happened.
-    done["messages"].sort(key=lambda message: message["t"])
+        done["injected"] = [{"t": turn["at"] - done["wall"], "source": turn["source"], "text": turn["text"]} for turn in proxy.injected(handed)]
+    # Events reported after the fact join the others in the order they happened.
     done["timeline"].sort(key=lambda event: event["t"])
     return done
-
-
-def transcript_builder(prompt: str) -> tuple[list[dict[str, Any]], Callable[[dict[str, Any], float], None]]:
-    """The run's transcript (:class:`Transcript`), and what adds each progress event to it at ``t``.
-
-    A ``call`` event opens the assistant message of a model call, to which its ``delta`` and ``tool`` events
-    belong (a subagent's, those with its ``parent``, to its own); a tool's result follows it. A ``note`` is an
-    entry of its own kind."""
-    messages: list[dict[str, Any]] = [{"role": "user", "t": 0.0, "content": prompt}]
-    current: dict[str | None, dict[str, Any]] = {}
-
-    def add(event: dict[str, Any], t: float) -> None:
-        kind, parent = event["type"], event.get("parent")
-        nested = {} if parent is None else {"parent": parent}
-        if kind == "call":
-            current[parent] = {"role": "assistant", "t": t, "reasoning": "", "content": "", "tool_calls": [], **nested}
-            messages.append(current[parent])
-        elif kind == "note":
-            source = {"source": event["source"]} if "source" in event else {}
-            messages.append({"role": event["kind"], "t": t, "content": event["text"], **source, **nested})
-        elif kind in {"delta", "tool"}:
-            if parent not in current:
-                raise RuntimeError(f"the runner sent a {kind} event before any call event" + (f" of subagent {parent}" if parent else ""))
-            message = current[parent]
-            if kind == "delta":
-                message["reasoning" if event["kind"] == "reasoning" else "content"] += event["text"]
-                return
-            message["tool_calls"].append({"id": event["id"], "type": "function", "function": {"name": event["name"], "arguments": event["arguments"]}})
-            exit_code = {"exit_code": event["exit_code"]} if "exit_code" in event else {}
-            messages.append({"role": "tool", "t": t, "tool_call_id": event["id"], "name": event["name"], "content": event["output"], "is_error": event["is_error"], **exit_code, **nested})
-
-    return messages, add
 
 
 async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, pythons: tuple[Path, ...]) -> dict[str, Any]:
@@ -308,7 +280,6 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     package = options.get("package")
     timeline: list[dict[str, Any]] = []
-    messages, add = transcript_builder(prompt)
     started = wall = used = None
     result: RunnerResult | None = None
     version = None
@@ -316,9 +287,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     def stamped(event: dict[str, Any]) -> None:
         # An event a runner reports after the fact, from the harness's own record, carries when it happened (``at``).
         t = time.monotonic() - started if "at" not in event else event["at"] - wall
-        if event["type"] != "delta":
-            timeline.append({"t": t, **event})
-        add(event, t)
+        timeline.append({"t": t, **event})
 
     try:
         with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, npm_cache=npm_package_cache(OUTPUTS, package) if package else None, raw=raw) as (prefix, env):
@@ -347,12 +316,12 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         return {
             "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": finished_steps(timeline, seconds), "timeline": timeline,
             "stop_reason": "timeout" if timeout else "error", "answer": "", "output": None, "refused": None,
-            "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "messages": messages, "wall": wall,
+            "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "wall": wall,
         }
     output, refused, failure = plugins.read_answer(workspace) if result.error is None else (None, None, None)
     return {
         "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline, "stop_reason": result.stop_reason,
-        "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "messages": messages, "wall": wall,
+        "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "wall": wall,
     }
 
 
@@ -371,7 +340,10 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     own = dict(done["profile"])
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
-    steps = own["steps"]
+    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"])
+    # Tool time: each of the main agent's tool results, from its start to its end (a subagent's work is the
+    # time of the tool call that started it).
+    tools_s = sum(item["t"] - item["started_at"] for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
     # The model measures, on the proxy's clock, the same for every harness: model, each request's time from
     # its body sent to its response's last byte, summed; first_token, the first request's time to its
     # response's first event; generation, each response's time from its first event to its last byte, summed.
@@ -396,7 +368,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         workspace=workspace,
         efficiency={
             "seconds": {
-                "total": done["seconds"], "model": model_s, "tools": own["tools_s"], "overhead": max(0.0, done["seconds"] - model_s - own["tools_s"]),
+                "total": done["seconds"], "model": model_s, "tools": tools_s, "overhead": max(0.0, done["seconds"] - model_s - tools_s),
                 "first_token": first_token, "generation": generation,
             },
             "tokens": {
@@ -404,12 +376,77 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
                 "output": tokens["completion_tokens"], "reasoning": tokens["reasoning_tokens"],
             },
             "cost_usd": cost(tokens, config.prices[config.model]),
-            "model_calls": sum(len(step["model_calls"]) for step in steps), "tool_calls": sum(len(step["tool_calls"]) for step in steps),
+            "model_calls": len(clocks), "tool_calls": sum(item["type"] == "assistant_tool_call" for item in trace),
         },
     )
-    folder.result, folder.transcript = result, Transcript(done["messages"], done["timeline"])
+    folder.result, folder.transcript = result, Transcript(trace)
     close_layout(str(home), folder)
     return result
+
+
+NOTE_TYPES = {"error": "harness_error", "retry": "harness_retry", "compaction": "context_compaction"}
+INJECTED_TYPES = {"system": "injected_system_message", "user": "injected_user_message", "developer": "injected_developer_message"}
+
+
+def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str, Any]], sent: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """The run's trace (Transcript.entries), from the runner's timeline (sorted by t), the turns the
+    harness injected in its requests (proxy.injected) and its first request's system prompt and tools."""
+    out: list[dict[str, Any]] = []
+    calls = 0
+    current: dict[str, int] = {}
+    started: dict[str, float] = {}
+    called_by: dict[str, str] = {}
+    subagents: set[str] = set()
+
+    def entry(t: float, agent: str, kind: str, content: Any, model_call: int | None = None, **metadata: Any) -> dict[str, Any]:
+        item = {"t": t, "agent": agent, "model_call": model_call, "type": kind, "content": content, **metadata}
+        out.append(item)
+        return item
+
+    out.append({"t": 0.0, "agent": "main", "model_call": None, "type": "user_prompt", "content": prompt})
+    for event in timeline:
+        t, kind, agent = event["t"], event["type"], event.get("parent") or "main"
+        if agent != "main" and agent not in subagents:
+            if agent not in called_by:
+                raise RuntimeError(f"a subagent's events came before the tool call {agent} that started it")
+            subagents.add(agent)
+            entry(started.get(agent, t), called_by[agent], "subagent_started", None, subagent_id=agent, tool_call_id=agent)
+        if kind == "call":
+            calls += 1
+            current[agent] = calls
+            if calls == 1 and sent is not None:
+                entry(t, "main", "system_prompt", sent["system"])
+                entry(t, "main", "tool_definitions", sent["tools"])
+        elif kind == "delta":
+            wanted = "assistant_reasoning" if event["kind"] == "reasoning" else "assistant_message"
+            last = next((item for item in reversed(out) if item["agent"] == agent), None)
+            if last is not None and last["type"] == wanted and last["model_call"] == current.get(agent):
+                last["content"] += event["text"]
+            else:
+                entry(t, agent, wanted, event["text"], current.get(agent))
+        elif kind == "tool_start":
+            started[event["id"]] = t
+            called_by.setdefault(event["id"], agent)
+        elif kind == "tool":
+            called_by.setdefault(event["id"], agent)
+            begun = started.get(event["id"])
+            entry(t if begun is None else begun, agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, current.get(agent), tool_call_id=event["id"])
+            entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, is_error=event["is_error"], exit_code=event.get("exit_code"))
+            if event["id"] in subagents:
+                entry(t, agent, "subagent_finished", event["output"], subagent_id=event["id"])
+        elif kind == "note":
+            if event["kind"] == "injected":
+                continue
+            entry(t, agent, NOTE_TYPES[event["kind"]], event["text"])
+    for turn in injected:
+        entry(turn["t"], "main", INJECTED_TYPES[turn["source"]], turn["text"])
+    # A subagent's start is filled with its task: the arguments of the call that started it.
+    tasks = {item["tool_call_id"]: item["content"]["arguments"] for item in out if item["type"] == "assistant_tool_call"}
+    for item in out:
+        if item["type"] == "subagent_started":
+            item["content"] = tasks[item["subagent_id"]]
+    out.sort(key=lambda item: item["t"])
+    return out
 
 
 def outcome(result: dict[str, Any]) -> str:

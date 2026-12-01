@@ -106,13 +106,14 @@ def run_detail(run: str) -> dict:
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
-    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["messages"]
+    transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))["entries"]
     run_, given, result, seconds = r["run"], r["given"], r["result"], r["efficiency"]["seconds"]
     return {
         "run": home.name, "task": run_["task"], "case": run_["case"], "model": run_["model"], "harness": run_["harness"],
         "codehash": run_["codehash"], "current": (plugins.TASKS / run_["task"] / "use-cases").is_dir() and run_["codehash"] == plugins.codehash(run_["task"]),
         "system_prompt": given["system_prompt"], "tools": given["tools"], "prompt": given["user_prompt"], "skill_name": given["skill"]["name"], "skill": given["skill"]["text"],
-        "trace": [message for message in transcript if message["role"] != "user"],
+        # The task section shows what the model was given; the trace, everything after.
+        "trace": [entry for entry in transcript if entry["type"] not in {"system_prompt", "tool_definitions", "user_prompt"}],
         "output": result["answer_json"], "error": result["error"],
         "outcome": outcome(r), "verifier": f"tasks/{run_['task']}/{result['verifier']}", "check": result["check"], "expected": result["expected"], "workspace": r["workspace"],
         "efficiency": {

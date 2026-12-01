@@ -50,9 +50,12 @@ result.json       every value stated once, in five groups (run.Result): run (tas
                   result (check's return, error, EXPECTED, answer.json, final message, stop reason),
                   workspace (given, judged and other files) and efficiency (seconds, tokens, cost, calls;
                   model time, first token and generation on the proxy's clock, the same for every harness)
-transcript.json   the trace: one assistant message per model call, each tool's result, and the turns the
-                  harness injected, its errors, retries and compactions; and the timeline, every event
-                  with its time, that the trace and the measures are built from
+transcript.json   the trace: one list of entries in time order, each one thing that happened, holding one
+                  content (run.Transcript): system_prompt, tool_definitions, user_prompt,
+                  assistant_reasoning, assistant_message, assistant_tool_call, tool_result,
+                  injected_system_message, injected_user_message, injected_developer_message,
+                  harness_error, harness_retry, context_compaction, subagent_started, subagent_finished;
+                  each with its time, its agent ("main" or a subagent's id) and its model call
 workspace/        what the harness wrote, its working directory
 raw/              the ground truth, byte for byte, in exactly two folders:
   model/            what the proxy saw, the same for every harness:

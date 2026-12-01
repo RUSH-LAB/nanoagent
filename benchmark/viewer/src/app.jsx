@@ -305,44 +305,46 @@ function parsed(args) {
 // sit under the call that started it, collapsed.
 function Trace({messages}) {
   if (!messages.length) return <Text color="secondary">The harness recorded no turns.</Text>;
-  const nested = Map.groupBy(messages.filter((m) => m.parent), (m) => m.parent);
-  return <Entries messages={messages.filter((m) => !m.parent)} nested={nested} />;
+  const byAgent = Map.groupBy(messages, (m) => m.agent);
+  return <Entries entries={byAgent.get('main') ?? []} byAgent={byAgent} />;
 }
 
-function Entries({messages, nested}) {
+// One entry per thing that happened (run.Transcript): its type, and its one content.
+function Entries({entries, byAgent}) {
   return (
     <div className="timeline">
-      {messages.map((m, i) => {
-        if (m.role === 'assistant') {
+      {entries.map((e, i) => {
+        const call = e.model_call == null ? '' : ` · model call ${e.model_call}`;
+        if (e.type === 'assistant_tool_call') {
           return (
             <div key={i} className="ev assistant">
-              {m.reasoning && <Block title="reasoning" value={m.reasoning} />}
-              {m.content && <Block title="text" value={m.content} />}
-              {m.tool_calls.map((c) => (
-                <div key={c.id} className="call">
-                  <Block title={`call · ${c.function.name}`} value={parsed(c.function.arguments)} language="json" />
-                  {nested.has(c.id) && (
-                    <Collapsible trigger={<Text size="sm" color="secondary">subagent · {nested.get(c.id).length} entries</Text>}>
-                      <div className="subagent"><Entries messages={nested.get(c.id)} nested={nested} /></div>
-                    </Collapsible>
-                  )}
-                </div>
-              ))}
+              <Block title={`assistant_tool_call · ${e.content.name}${call}`} value={parsed(e.content.arguments)} language="json" />
             </div>
           );
         }
-        if (m.role === 'tool') {
-          const exit = m.exit_code == null ? '' : ` · exit ${m.exit_code}`;
+        if (e.type === 'tool_result') {
+          const exit = e.exit_code == null ? '' : ` · exit ${e.exit_code}`;
           return (
-            <div key={i} className={`ev tool${m.is_error ? ' failed' : ''}`}>
-              <Block title={`result · ${m.name}${exit}${m.is_error ? ' · failed' : ''}`} value={m.content} />
+            <div key={i} className={`ev tool${e.is_error ? ' failed' : ''}`}>
+              <Block title={`tool_result${exit}${e.is_error ? ' · failed' : ''}`} value={e.content} />
             </div>
           );
         }
+        if (e.type === 'subagent_started') {
+          const own = byAgent.get(e.subagent_id) ?? [];
+          return (
+            <div key={i} className="ev note">
+              <Collapsible trigger={<Text size="sm" color="secondary">subagent_started · {e.subagent_id} · {own.length} entries</Text>}>
+                <Block title="task" value={parsed(e.content)} language="json" />
+                <div className="subagent"><Entries entries={own} byAgent={byAgent} /></div>
+              </Collapsible>
+            </div>
+          );
+        }
+        const assistant = e.type === 'assistant_reasoning' || e.type === 'assistant_message';
         return (
-          <div key={i} className={`ev note ${m.role}`}>
-            <span className="kind">{m.role}{m.source ? ` · ${m.source}` : ''}</span>
-            <Block value={m.content} />
+          <div key={i} className={assistant ? 'ev assistant' : `ev note ${e.type}`}>
+            <Block title={`${e.type}${call}`} value={e.content} />
           </div>
         );
       })}
