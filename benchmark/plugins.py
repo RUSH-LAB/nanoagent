@@ -767,6 +767,25 @@ async def _call_tool(
     server runs with tracer/sitecustomize.py, which records into the file what the call reads."""
     # Bad input is refused before the plugin is launched.
     check_input(manifest, tool, arguments)
+    return (await _session_calls(manifest, [{"tool": tool, "arguments": arguments}], workspace=workspace, timeout=timeout, trace=trace))[0]
+
+
+async def call_tools(
+    manifest: PluginManifest, calls: list[dict[str, Any]], *, workspace: Path, timeout: float, resolve: Any = None,
+) -> list[dict[str, Any]]:
+    """Several plugin tool calls made in order in ONE session of its server (state a call leaves in the
+    server, such as a run a set-up call starts, is there for the next); each output checked as call_tool
+    checks one. ``resolve(arguments, outputs)`` gives each call's arguments from the earlier outputs."""
+    try:
+        return await _session_calls(manifest, calls, workspace=workspace, timeout=timeout, resolve=resolve)
+    except ExceptionGroup as group:
+        raise RuntimeError(f"{manifest.id} failed: " + "; ".join(f"{type(error).__name__}: {error}" for error in _leaves(group))) from group
+
+
+async def _session_calls(
+    manifest: PluginManifest, calls: list[dict[str, Any]], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None, resolve: Any = None,
+) -> list[dict[str, Any]]:
+    """The calls made in order in one session of the plugin's server, each output checked."""
     env = {**{name: os.environ[name] for name in manifest.env if name in os.environ}, WORKSPACE_ENV: str(workspace.resolve())}
     missing = [name for name in manifest.env if not env.get(name)]
     if missing:
@@ -775,6 +794,7 @@ async def _call_tool(
     if trace is not None:
         readable, writable = [TRACER], [workspace, trace[0].parent]
         env |= {"PYTHONPATH": str(TRACER), "TASKBENCH_TRACE": str(trace[0]), "TASKBENCH_TRACE_TOOLS": ",".join(trace[1]), "TASKBENCH_TRACE_WORKSPACE": str(workspace)}
+    outputs: list[dict[str, Any]] = []
     async with AsyncExitStack() as stack:
         # Its environment was built when it was readied: its runs neither sync it nor reach the package index.
         argv, launch_env = stack.enter_context(
@@ -786,14 +806,25 @@ async def _call_tool(
         with anyio.fail_after(timeout):
             await session.initialize()
             offered = {item.name: item for item in (await session.list_tools()).tools}
-        # The tool called must be served exactly as the manifest declares it; a declared tool the server lacks
-        # fails only when it is called.
-        definition = manifest.tool(tool)
-        served = offered.get(definition.name)
-        if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
-            raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
-        with anyio.fail_after(timeout):
-            result = await session.call_tool(tool, arguments=arguments)
+        for call in calls:
+            tool = call["tool"]
+            arguments = call["arguments"] if resolve is None else resolve(call["arguments"], outputs)
+            check_input(manifest, tool, arguments)
+            # The tool called must be served exactly as the manifest declares it; a declared tool the server lacks
+            # fails only when it is called.
+            definition = manifest.tool(tool)
+            served = offered.get(definition.name)
+            if served is None or served.inputSchema != definition.input or served.outputSchema != definition.output:
+                raise RuntimeError(f"{manifest.id} MCP server does not offer {definition.name!r} as its manifest declares it")
+            with anyio.fail_after(timeout):
+                result = await session.call_tool(tool, arguments=arguments)
+            outputs.append(await _checked(manifest, tool, arguments, result, workspace))
+    return outputs
+
+
+async def _checked(manifest: PluginManifest, tool: str, arguments: dict[str, Any], result: Any, workspace: Path) -> dict[str, Any]:
+    """One call's result as its output, checked: one structured or JSON result of the declared type, naming
+    no workspace folder, and accepted by the plugin's verify_output."""
     text = [item.text for item in result.content if isinstance(item, TextContent)]
     if result.isError:
         raise RuntimeError(f"{manifest.id} {tool} failed: {' '.join(text) or 'no message'}")

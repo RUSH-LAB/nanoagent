@@ -402,16 +402,15 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
     made = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as scratch:
-            outputs = []
             for run in runs:
-                # A run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
-                run = {"tool": run["tool"], "arguments": chained(run["arguments"], outputs)}
                 if run["tool"] not in allowed:
                     raise ValueError(f"{run['tool']} is no tool of this task; its tools are {sorted(allowed)}")
-                try:
-                    outputs.append(asyncio.run(plugins.call_tool(manifest, run["tool"], run["arguments"], workspace=plugins.seeded(Path(scratch)), timeout=timeout)))
-                except (RuntimeError, ValueError, TypeError) as error:
-                    raise ValueError(f"the run {call_key(run)} failed: {error}") from error
+            # The runs share one session of the plugin's server (a set-up call's run is there for the next call),
+            # and a run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
+            try:
+                outputs = asyncio.run(plugins.call_tools(manifest, runs, workspace=plugins.seeded(Path(scratch)), timeout=timeout, resolve=chained))
+            except (RuntimeError, ValueError, TypeError) as error:
+                raise ValueError(f"the runs {', '.join(run['tool'] for run in runs)} failed: {error}") from error
             inputs = plugins.CASE_FILES.get()
             made.append((outputs, {name: content for name, content in workspace_files(Path(scratch)).items() if inputs.get(name) != content.encode("utf-8")}))
     if variants:
@@ -1914,7 +1913,7 @@ def move(
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
     # Every file of the task must be tracked by git: one a .gitignore pattern hides (an input *.log) would be lost.
-    written = [path.relative_to(plugins.ROOT).as_posix() for path in sorted(folder.rglob("*")) if path.is_file()]
+    written = [path.relative_to(plugins.ROOT).as_posix() for path in sorted(folder.rglob("*")) if path.is_file() and "__pycache__" not in path.parts]
     hidden = subprocess.run(["git", "check-ignore", "--stdin"], cwd=plugins.ROOT, input="\n".join(written), capture_output=True, text=True).stdout.split()
     if hidden:
         shutil.rmtree(folder)
