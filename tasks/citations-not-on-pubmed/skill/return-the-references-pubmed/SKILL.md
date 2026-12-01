@@ -30,7 +30,7 @@ When removing duplicates, keep the first occurrence's exact kind and value.
 
 ## resolution.json
 
-Create `resolution.json` in the workspace root. It must contain exactly one JSON object with one key, `"references"`. The value is a list with one entry per input reference, in input order. Each entry has exactly these keys:
+Create `resolution.json` in your working directory root. It must contain exactly one JSON object with one key, `"references"`. The value is a list with one entry per input reference, in input order. Each entry has exactly these keys:
 
 - `"kind"`: `"doi"` or `"citation"`.
 - `"value"`: the input reference exactly as supplied.

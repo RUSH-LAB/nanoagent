@@ -58,7 +58,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "case": <a whole number: the week's number>,
-  "receipt": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "receipt": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<string>",
   "scheduled": <a whole number: how many meetings the saved schedule holds>
 }

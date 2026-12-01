@@ -101,7 +101,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "dv": <a whole number or null: % Daily Value, a whole percent, from the declared amount (0 when less_than); null for trans_fat_g, total_sugars_g and protein_g>
     }
   ],
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

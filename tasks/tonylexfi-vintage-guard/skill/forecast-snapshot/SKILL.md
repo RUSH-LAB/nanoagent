@@ -28,7 +28,7 @@ Build a forecast snapshot from the synthetic release ledger supplied in the mess
 
 ## Output file
 
-Write `result.json` in the workspace. It must be a JSON object whose single key is `rows`, and its value is an array of row objects, sorted ascending by series, then by period. Each row object contains exactly these keys: `series`, `period`, `observation_id`, `value`. The `series` and `period` are strings, `observation_id` is the selected release's identifier, and `value` is the integer value unchanged. Do not add extra properties, duplicate rows, missing rows, or type substitutions. If nothing is eligible, `rows` is an empty array.
+Write `result.json` in your working directory. It must be a JSON object whose single key is `rows`, and its value is an array of row objects, sorted ascending by series, then by period. Each row object contains exactly these keys: `series`, `period`, `observation_id`, `value`. The `series` and `period` are strings, `observation_id` is the selected release's identifier, and `value` is the integer value unchanged. Do not add extra properties, duplicate rows, missing rows, or type substitutions. If nothing is eligible, `rows` is an empty array.
 
 All data is explicitly synthetic; do not claim a live connection. You may compute with your own local tools (for example, a shell or Python) using only the data in the message.
 
@@ -38,12 +38,12 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "count": <a whole number: number of answer rows written>
 }
 ```
 
 Its fields:
 
-- `path` (text): Must be result.json in the workspace
+- `path` (text): Must be result.json in your working directory
 - `count` (whole number): Number of answer rows written

@@ -30,7 +30,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "file": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "file": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "root_cause": "<the candidate root with the largest blast radius, ties to the earlier alert, then the name>",
   "blast_radius": <a whole number: how many alerting services transitively depend on the root cause, not counting the root cause itself>,
   "other_candidates": [

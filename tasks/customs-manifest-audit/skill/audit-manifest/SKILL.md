@@ -62,7 +62,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "findings": [
     {
       "line_id": "<the flagged line>",

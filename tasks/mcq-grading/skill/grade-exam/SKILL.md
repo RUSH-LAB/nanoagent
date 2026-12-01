@@ -38,7 +38,7 @@ The case includes:
 
 ## Output file
 
-- Write the report object as JSON to `reports/grades.json` in the workspace.
+- Write the report object as JSON to `reports/grades.json` in your working directory.
 - The JSON file must contain exactly the same data as the `report` field of `answer.json`.
 - Shape of that JSON file:
   - Top-level keys: `students`, `total_score`, `total_possible`.
@@ -51,7 +51,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "report": {
     "students": [
       {

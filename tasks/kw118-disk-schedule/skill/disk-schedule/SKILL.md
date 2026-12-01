@@ -7,7 +7,7 @@ description: Computes and saves a disk-scheduling result for FCFS, SSTF, or SCAN
 
 ## Job
 
-You are given a disk-scheduling case. Compute the exact service order and total head movement, then write a JSON file named `result.json` in the current workspace. Use your own tools, such as a shell or Python, as needed. Do not invent or guess values; compute the schedule exactly.
+You are given a disk-scheduling case. Compute the exact service order and total head movement, then write a JSON file named `result.json` in your working directory. Use your own tools, such as a shell or Python, as needed. Do not invent or guess values; compute the schedule exactly.
 
 ## Input
 
@@ -54,7 +54,7 @@ All requests are available at time 0, so arrival times do not affect the order.
 
 ## Output file
 
-Write `result.json` in the current workspace. It must be a JSON object with exactly the keys `order`, `path`, and `movement`.
+Write `result.json` in your working directory. It must be a JSON object with exactly the keys `order`, `path`, and `movement`.
 
 - `order`: an array of integers, the request indices in service order.
 - `path`: an array of integers, the head-position history.
@@ -68,7 +68,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "result": {
     "order": [
       <a whole number: integer>

@@ -7,7 +7,7 @@ description: Recovers Hamming(7,4) data by computing parity syndromes, then save
 
 ## Task
 
-For each input codeword, compute the Hamming(7,4) recovery and write the result to `result.json` in the current workspace directory. Use exactly that path and create no other file besides `answer.json`.
+For each input codeword, compute the Hamming(7,4) recovery and write the result to `result.json` in your working directory directory. Use exactly that path and create no other file besides `answer.json`.
 
 ## Input codewords
 
@@ -24,7 +24,7 @@ There is at most one flipped bit per codeword, so the syndrome directly identifi
 
 ## Write `result.json`
 
-Create one JSON file named `result.json` in the current workspace directory. It must contain one JSON object with exactly these keys, sorted alphabetically:
+Create one JSON file named `result.json` in your working directory directory. It must contain one JSON object with exactly these keys, sorted alphabetically:
 
 - `corrected`: array of strings; the corrected 7-character binary words, in the same order as the input codewords.
 - `corrected_positions`: array of integers; the corrected position for each codeword, with 0 meaning no error.
@@ -39,7 +39,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "result": {
     "syndromes": [
       <a whole number: integer>

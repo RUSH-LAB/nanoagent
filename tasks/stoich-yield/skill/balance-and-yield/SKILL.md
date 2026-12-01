@@ -619,7 +619,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
     "<string>"
   ],
   "theoretical_yield_g": <a number: the target's theoretical yield in grams, at least 4 significant figures>,
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

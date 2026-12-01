@@ -41,7 +41,7 @@ If no subset of verified candidates satisfies all constraints (budget, count, an
 
 ## Output File
 
-Write a file named `result.json` in the workspace. This file must be a JSON object with exactly the following keys:
+Write a file named `result.json` in your working directory. This file must be a JSON object with exactly the following keys:
 
 - `rows`: an array of objects, each with a single key `source_id` whose value is the id of a selected candidate. The array must be sorted by `source_id` in ascending lexicographic order. If the problem is infeasible, this array must be empty.
 - `feasible`: a boolean – `true` when a valid subset was found, `false` otherwise.
@@ -62,12 +62,12 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "count": <a whole number: number of answer rows written>
 }
 ```
 
 Its fields:
 
-- `path` (text): Must be result.json in the workspace
+- `path` (text): Must be result.json in your working directory
 - `count` (whole number): Number of answer rows written
