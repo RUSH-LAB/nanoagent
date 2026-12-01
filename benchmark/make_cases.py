@@ -1551,6 +1551,14 @@ def other_answers(task, others: Any) -> list[tuple[dict[str, Any], dict[str, str
         if isinstance(other, dict) and set(other) == {"answer", "files"} and isinstance(other["files"], dict):
             if not all(isinstance(name, str) and isinstance(content, str) for name, content in other["files"].items()):
                 raise ValueError('an entry\'s "files" maps relative paths to their text')
+            for name, content in other["files"].items():
+                try:
+                    if name.endswith(".json"):
+                        json.loads(content)
+                    elif name.endswith(".jsonl"):
+                        [json.loads(line) for line in content.splitlines() if line.strip()]
+                except ValueError as error:
+                    raise ValueError(f"an entry's {name} is no valid JSON{' Lines' if name.endswith('.jsonl') else ''}: {error}") from error
             build_output(other["answer"], task.output_type)
             found.append((other["answer"], other["files"]))
         else:
