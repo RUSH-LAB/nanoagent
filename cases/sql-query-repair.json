@@ -3,7 +3,7 @@
   "plugin": "sql-query-repair",
   "task": "repair-sql",
   "version": "0.1.1",
-  "bug": "no proposal of 5 was kept; the last: ValueError: the verifier rejected the proposed answer and files: report digest does not match file",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: sql-query-repair case 001: EXPECTED holds the text 'SELECT c.region AS region, SUM(p.amount_cents) AS total_cents\\nFROM customers AS c\\nJOIN orders AS o ON o.customer_id = c.customer_id\\nJOIN payments AS p ON p.order_id = o.order_id\\nGROUP BY c.region ORDER BY c.region', which neither the case's data nor the task's rules give, so no agent can be expected to write it",
   "context": null,
   "answer": [],
   "refuse": []

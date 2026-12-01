@@ -1,0 +1,296 @@
+{
+  "games": [
+    {
+      "away": "Bayou Herons",
+      "away_score": 97,
+      "date": "2026-10-20",
+      "home": "Harbor Lynx",
+      "home_score": 104,
+      "id": "g01"
+    },
+    {
+      "away": "Prairie Bison",
+      "away_score": 80,
+      "date": "2026-10-20",
+      "home": "Summit Foxes",
+      "home_score": 88,
+      "id": "g02"
+    },
+    {
+      "away": "Delta Otters",
+      "away_score": 101,
+      "date": "2026-10-20",
+      "home": "Canyon Hawks",
+      "home_score": 95,
+      "id": "g03"
+    },
+    {
+      "away": "Lakeside Cranes",
+      "away_score": 93,
+      "date": "2026-10-20",
+      "home": "Ridge Wolves",
+      "home_score": 90,
+      "id": "g04"
+    },
+    {
+      "away": "Summit Foxes",
+      "away_score": 92,
+      "date": "2026-10-22",
+      "home": "Bayou Herons",
+      "home_score": 99,
+      "id": "g05"
+    },
+    {
+      "away": "Harbor Lynx",
+      "away_score": 91,
+      "date": "2026-10-22",
+      "home": "Prairie Bison",
+      "home_score": 85,
+      "id": "g06"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 96,
+      "date": "2026-10-22",
+      "home": "Delta Otters",
+      "home_score": 102,
+      "id": "g07"
+    },
+    {
+      "away": "Canyon Hawks",
+      "away_score": 89,
+      "date": "2026-10-22",
+      "home": "Lakeside Cranes",
+      "home_score": 87,
+      "id": "g08"
+    },
+    {
+      "away": "Delta Otters",
+      "away_score": 108,
+      "date": "2026-10-24",
+      "home": "Harbor Lynx",
+      "home_score": 110,
+      "id": "g09"
+    },
+    {
+      "away": "Lakeside Cranes",
+      "away_score": 90,
+      "date": "2026-10-24",
+      "home": "Summit Foxes",
+      "home_score": 94,
+      "id": "g10"
+    },
+    {
+      "away": "Canyon Hawks",
+      "away_score": 95,
+      "date": "2026-10-24",
+      "home": "Prairie Bison",
+      "home_score": 97,
+      "id": "g11"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 89,
+      "date": "2026-10-24",
+      "home": "Bayou Herons",
+      "home_score": 100,
+      "id": "g12"
+    },
+    {
+      "away": "Prairie Bison",
+      "away_score": 90,
+      "date": "2026-10-26",
+      "home": "Lakeside Cranes",
+      "home_score": 96,
+      "id": "g13"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 85,
+      "date": "2026-10-26",
+      "home": "Canyon Hawks",
+      "home_score": 94,
+      "id": "g14"
+    },
+    {
+      "away": "Summit Foxes",
+      "away_score": 99,
+      "date": "2026-10-26",
+      "home": "Harbor Lynx",
+      "home_score": 101,
+      "id": "g15"
+    },
+    {
+      "away": "Bayou Herons",
+      "away_score": 100,
+      "date": "2026-10-26",
+      "home": "Delta Otters",
+      "home_score": 105,
+      "id": "g16"
+    },
+    {
+      "away": "Harbor Lynx",
+      "away_score": 94,
+      "date": "2026-10-29",
+      "home": "Ridge Wolves",
+      "home_score": 97,
+      "id": "g17"
+    },
+    {
+      "away": "Delta Otters",
+      "away_score": 99,
+      "date": "2026-10-29",
+      "home": "Prairie Bison",
+      "home_score": 103,
+      "id": "g18"
+    },
+    {
+      "away": "Lakeside Cranes",
+      "away_score": 86,
+      "date": "2026-10-29",
+      "home": "Bayou Herons",
+      "home_score": 91,
+      "id": "g19"
+    },
+    {
+      "away": "Canyon Hawks",
+      "away_score": 84,
+      "date": "2026-10-29",
+      "home": "Summit Foxes",
+      "home_score": 90,
+      "id": "g20"
+    },
+    {
+      "away": "Canyon Hawks",
+      "away_score": 92,
+      "date": "2026-11-01",
+      "home": "Harbor Lynx",
+      "home_score": 99,
+      "id": "g21"
+    },
+    {
+      "away": "Prairie Bison",
+      "away_score": 104,
+      "date": "2026-11-01",
+      "home": "Bayou Herons",
+      "home_score": 108,
+      "id": "g22"
+    },
+    {
+      "away": "Summit Foxes",
+      "away_score": 93,
+      "date": "2026-11-01",
+      "home": "Delta Otters",
+      "home_score": 96,
+      "id": "g23"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 95,
+      "date": "2026-11-01",
+      "home": "Lakeside Cranes",
+      "home_score": 101,
+      "id": "g24"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 83,
+      "date": "2026-11-03",
+      "home": "Summit Foxes",
+      "home_score": 87,
+      "id": "g25"
+    },
+    {
+      "away": "Bayou Herons",
+      "away_score": 89,
+      "date": "2026-11-03",
+      "home": "Canyon Hawks",
+      "home_score": 92,
+      "id": "g26"
+    },
+    {
+      "away": "Lakeside Cranes",
+      "away_score": 94,
+      "date": "2026-11-03",
+      "home": "Delta Otters",
+      "home_score": 100,
+      "id": "g27"
+    },
+    {
+      "away": "Harbor Lynx",
+      "away_score": 96,
+      "date": "2026-11-03",
+      "home": "Prairie Bison",
+      "home_score": 98,
+      "id": "g28"
+    },
+    {
+      "away": "Lakeside Cranes",
+      "away_score": 97,
+      "date": "2026-11-05",
+      "home": "Harbor Lynx",
+      "home_score": 103,
+      "id": "g29"
+    },
+    {
+      "away": "Delta Otters",
+      "away_score": 90,
+      "date": "2026-11-05",
+      "home": "Bayou Herons",
+      "home_score": 95,
+      "id": "g30"
+    },
+    {
+      "away": "Prairie Bison",
+      "away_score": 88,
+      "date": "2026-11-05",
+      "home": "Summit Foxes",
+      "home_score": 91,
+      "id": "g31"
+    },
+    {
+      "away": "Canyon Hawks",
+      "away_score": 96,
+      "date": "2026-11-05",
+      "home": "Ridge Wolves",
+      "home_score": 99,
+      "id": "g32"
+    },
+    {
+      "away": "Harbor Lynx",
+      "away_score": 98,
+      "date": "2026-11-07",
+      "home": "Bayou Herons",
+      "home_score": 102,
+      "id": "g33"
+    },
+    {
+      "away": "Prairie Bison",
+      "away_score": 90,
+      "date": "2026-11-07",
+      "home": "Delta Otters",
+      "home_score": 94,
+      "id": "g34"
+    },
+    {
+      "away": "Summit Foxes",
+      "away_score": 85,
+      "date": "2026-11-07",
+      "home": "Lakeside Cranes",
+      "home_score": 89,
+      "id": "g35"
+    },
+    {
+      "away": "Ridge Wolves",
+      "away_score": 93,
+      "date": "2026-11-07",
+      "home": "Canyon Hawks",
+      "home_score": 97,
+      "id": "g36"
+    }
+  ],
+  "season": "gcbl-2026",
+  "season_sha256": "dec665550018a52d74f5b323808d526c1c689b62d0330b1f67a21e5f7142af51",
+  "through_date": "2026-10-26",
+  "written_at": "2026-11-30T23:51:39Z"
+}
