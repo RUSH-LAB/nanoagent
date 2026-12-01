@@ -372,7 +372,7 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
         except ValueError:
             missing = []
         if missing:
-            raise ValueError(f"the context does not describe what goes in {name}: it never names {missing[:10]}")
+            raise ValueError(f"the context does not describe what goes in {name}: it never names {missing}. The file, whose every key the context must name and explain: {content[:3000]}")
 
     def verdict(answer: dict[str, Any], files: dict[str, str]) -> dict[str, Any]:
         with tempfile.TemporaryDirectory() as scratch:
@@ -423,6 +423,7 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
             except (RuntimeError, ValueError, TypeError) as error:
                 raise ValueError(f"the runs {', '.join(run['tool'] for run in runs)} failed: {error}") from error
             inputs = plugins.CASE_FILES.get()
+            outputs = relative_paths(outputs, Path(scratch))
             made.append((outputs, {name: content for name, content in workspace_files(Path(scratch)).items() if inputs.get(name) != content.encode("utf-8")}))
     if variants:
         return (*made[0], None if made[0] == made[1] else made[1])
@@ -442,6 +443,15 @@ def swapped(value: Any, mapping: dict[str, str]) -> Any:
     if isinstance(value, dict):
         return {swapped(key, mapping): swapped(entry, mapping) for key, entry in value.items()}
     return value
+
+
+def relative_paths(value: Any, workspace: Path) -> Any:
+    """``value`` with every path inside ``workspace`` written relative to it: a run's absolute path names the
+    making's own folder, never the agent's."""
+    text = json.dumps(value, ensure_ascii=False)
+    for prefix in sorted({str(workspace), str(workspace.resolve())}, key=len, reverse=True):
+        text = text.replace(json.dumps(prefix + "/")[1:-1], "").replace(json.dumps(prefix)[1:-1], ".")
+    return json.loads(text)
 
 
 def variant_answer(answer: dict[str, Any], files: dict[str, str], run_files: dict[str, str], first: list[Any], second: tuple) -> tuple[dict[str, Any], dict[str, str]]:
