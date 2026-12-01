@@ -5,7 +5,7 @@ We evaluate coding agents on real-world use cases, all collected in a university
 The \emph{use cases} of a task, by contrast, are specific. A use case pairs an input with an expected output. The input is a prompt a user might type, which holds the data it needs. Some use cases also set up the environment the agent starts in, such as files in its workspace or access to the network hosts they require. We reviewed every use case and its expected output.
 The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, compares this answer with the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every answer is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 
-In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students, with \NumCases{} use cases. \Cref{sec:run} describes what one run looks like, and \cref{sec:numbers} describes what we measure and what we find.
+In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students, with \NumCases{} use cases across them. To compare coding agents, we run every use case with each agent under the same conditions. \Cref{sec:run} describes a single run, and \cref{sec:numbers} defines what we measure and reports the results.
 
 \subsection{A Run}
 \label{sec:run}
