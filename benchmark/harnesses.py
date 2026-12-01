@@ -616,9 +616,9 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         # The model's context window, which Claude Code cannot know for a model not its own.
         "CLAUDE_CODE_MAX_CONTEXT_TOKENS": window, "CLAUDE_CODE_AUTO_COMPACT_WINDOW": window,
     }
-    emit({"type": "prompt", "text": prompt + "\n"})
+    emit({"type": "prompt", "text": prompt})
     raw = Path(required(options, "raw"))
-    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt + "\n", on_event=relay, env=env, tee=raw / "stdout")
+    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env=env, tee=raw / "stdout")
     result = relay.result
     if result is None:
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
@@ -755,6 +755,12 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
     def relay(event: dict[str, Any]) -> None:
         emit(event | nested)
 
+    # Each command Codex ran, by its call id: its output and exit code as Codex reports them.
+    commands = {}
+    for line in session.read_text(encoding="utf-8").splitlines():
+        payload = json.loads(line).get("payload") or {}
+        if payload.get("type") == "item_completed" and payload["item"]["type"] == "CommandExecution":
+            commands[payload["item"]["id"]] = payload["item"]
     for line in session.read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
         payload = record.get("payload") or {}
@@ -804,6 +810,9 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
             call, output = calls[payload["call_id"]], payload["output"]
             output = output if isinstance(output, str) else json.dumps(output)
             exit_code = {"exit_code": int(found.group(1))} if (found := EXIT.search(output)) else {}
+            if payload["call_id"] in commands:
+                command = commands[payload["call_id"]]
+                output, exit_code = command["aggregated_output"], {"exit_code": command["exit_code"]}
             name = call.get("name") or call["type"]
             relay({"type": "tool", "id": payload["call_id"], "name": name, "arguments": _codex_arguments(call), "output": output, "is_error": failed, **exit_code, "at": now})
             if not profiler.tools_running:
@@ -1130,13 +1139,12 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)
     shipped, run_agent.AIAgent = run_agent.AIAgent, ProfiledAgent
-    request = f"Current user request:\n{prompt}"
-    relay.emit({"type": "prompt", "text": request})
+    relay.emit({"type": "prompt", "text": prompt})
     try:
         # Hermes prints as it works; the runner protocol owns stdout, so its prints are kept in raw/.
         raw = Path(required(options, "raw"))
         with (raw / "stdout").open("w", encoding="utf-8") as out, (raw / "stderr").open("w", encoding="utf-8") as err, redirect_stdout(out), redirect_stderr(err):
-            answer, result = oneshot._run_agent(request, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
+            answer, result = oneshot._run_agent(prompt, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
     finally:
         run_agent.AIAgent = shipped
     # `hermes -z` prints its answer and exits here, ending the skill review Hermes starts in the background

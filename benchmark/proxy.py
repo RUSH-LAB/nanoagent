@@ -22,7 +22,7 @@ Every model request is logged to ``raw/model/calls.jsonl`` as sent (its body wit
 and instructions), with OpenRouter's status and generation id and its clock (started_at, first_event_at, ended_at), and kept whole: ``raw/model/NNN.request.json``,
 the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
 the order the requests came. The first model request's system prompt and tools, as sent, are
-:attr:`Proxy.sent`, and the turns the harness put in its requests (:meth:`Proxy.injected`) are read from
+:meth:`Proxy.setup`, and the text the harness put in its requests (:meth:`Proxy.injected`) is read from
 them as sent. A model request OpenRouter does not answer with success,
 or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path is
 refused. Other requests (a GET of the model list) pass through unchanged.
@@ -105,17 +105,54 @@ def bare(value: Any) -> Any:
     return [bare(item) for item in value] if isinstance(value, list) else value
 
 
-def conversation(path: str, body: dict[str, Any], prompt: str) -> list[tuple[str, str, str]]:
+def tool_text(content: Any) -> str:
+    """A tool result's content as sent: its text parts as they are, any other part (an image) as its JSON."""
+    return content if isinstance(content, str) else "".join(part["text"] if part.get("type") in {"text", "input_text", "output_text"} else json.dumps(part) for part in content or [])
+
+
+def added(sent: str, reported: str) -> list[str]:
+    """The text a harness sent around a tool's reported output; it fails when the sent text does not hold that output whole."""
+    if sent == reported:
+        return []
+    if sent.endswith(reported):
+        return [sent[: len(sent) - len(reported)]]
+    if sent.startswith(reported):
+        return [sent[len(reported):]]
+    if reported not in sent:
+        raise RuntimeError(f"the harness sent a tool result that does not hold the output it reported: sent {sent[:500]!r}, reported {reported[:500]!r}")
+    start = sent.index(reported)
+    return [sent[:start], sent[start + len(reported):]]
+
+
+def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[str, str]) -> list[tuple[str, list[dict[str, Any]]]]:
     """A request's conversation, message by message: its key (what it is, to find the beginning two requests
-    share), its role, and the text of a turn the harness put there: a user, system or developer message's
-    text parts but the case's ``prompt`` (empty when it has none: tool results, or the system prompt).
+    share), and the text the harness put there: a whole user, system or developer turn (its text parts
+    joined; source its role); a text part of a user message that also carries the prompt (``prompt``, the
+    part as sent) or tool results (text_in_user); and the text around a tool's ``reported`` output in its
+    result (text_in_tool_result).
     """
     found = []
     for index, item in enumerate(conversation := items(path, body)):
-        role = item.get("role", "")
-        turn = role in {"user", "system", "developer"} and item.get("type", "message") == "message" and not (index == 0 and system_first(path, conversation))
-        said = "\n\n".join(part for part in texts(item.get("content")) if part.strip() != prompt.strip()) if turn else ""
-        found.append((json.dumps(bare(item), sort_keys=True), role, said))
+        role, kind, content = item.get("role", ""), item.get("type", "message"), item.get("content")
+        said: list[dict[str, Any]] = []
+        results = []
+        if kind in {"function_call_output", "custom_tool_call_output"}:
+            results = [(item["call_id"], tool_text(item["output"]))]
+        elif role == "tool":
+            results = [(item["tool_call_id"], tool_text(content))]
+        elif role in {"user", "system", "developer"} and kind == "message" and not (index == 0 and system_first(path, conversation)):
+            parts = [] if isinstance(content, str) else [part for part in content or [] if part.get("type") == "tool_result"]
+            results = [(part["tool_use_id"], tool_text(part.get("content"))) for part in parts]
+            own = [part for part in texts(content) if part != prompt]
+            if parts or len(own) < len(texts(content)):
+                said += [{"source": "text_in_user", "text": part} for part in own]
+            elif own:
+                said.append({"source": role, "text": "\n\n".join(own)})
+        for call, sent in results:
+            if call not in reported:
+                raise RuntimeError(f"the harness sent a result of tool call {call}, which it never reported")
+            said += [{"source": "text_in_tool_result", "text": text, "tool_call_id": call} for text in added(sent, reported[call]) if text]
+        found.append((json.dumps(bare(item), sort_keys=True), said))
     return found
 
 
@@ -141,12 +178,16 @@ def system_first(path: str, conversation: list[dict[str, Any]]) -> bool:
     return not path.endswith(MESSAGES) and bool(conversation) and conversation[0].get("role") in {"system", "developer"}
 
 
-def sent_prompt(path: str, body: dict[str, Any]) -> dict[str, Any]:
-    """The system prompt and tools a model request carries, as sent: the Messages API's ``system``, the
-    Responses API's ``instructions``, and a first system or developer message (:func:`system_first`)."""
+def sent_prompt(path: str, body: dict[str, Any], prompt: str) -> dict[str, Any]:
+    """The system prompt, tools and user prompt a model request carries, as sent: the Messages API's
+    ``system``, the Responses API's ``instructions``, and a first system or developer message
+    (:func:`system_first`); the one text part of a user message that holds the case's ``prompt``."""
     conversation = items(path, body)
     parts = [text(body.get("system")), body.get("instructions") or "", text(conversation[0]["content"]) if system_first(path, conversation) else ""]
-    return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or []}
+    user = [part for item in conversation if item.get("role") == "user" for part in texts(item.get("content")) if prompt in part]
+    if len(user) != 1:
+        raise RuntimeError(f"the harness's first request carries {len(user)} user text parts holding the case's prompt, not one")
+    return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or [], "user": user[0]}
 
 
 def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_output: int) -> dict[str, Any]:
@@ -190,8 +231,6 @@ class Proxy:
         self.bodies = raw
         self.bodies.mkdir(parents=True)
         self.count = 0
-        # The first model request's system prompt and tools, as sent (sent_prompt).
-        self.sent: dict[str, Any] | None = None
         # Every model request in arrival order: when it came, its path and its body as sent.
         self.requests: list[tuple[float, str, dict[str, Any]]] = []
         if max_uploads < 1:
@@ -222,25 +261,29 @@ class Proxy:
         """Numbers a model request in arrival order and keeps its body as sent; the stem its response is kept under."""
         with self.lock:
             self.count += 1
-            if self.sent is None:
-                self.sent = sent_prompt(path, body)
             self.requests.append((time.time(), path, body))
             stem = self.bodies / f"{self.count:03d}"
         stem.with_suffix(".request.json").write_bytes(data)
         return stem
 
-    def injected(self, prompt: str) -> list[dict[str, Any]]:
-        """The turns the harness put in its requests, each once, when it first sent it: a request's turns
-        after the beginning it shares with the earlier request it shares the most with (its conversation
-        so far, which the harness may have rewritten). ``prompt`` is the case's prompt as the harness got it."""
+    def setup(self, prompt: str) -> dict[str, Any]:
+        """The first model request's system prompt, tools and user prompt, as sent (sent_prompt)."""
+        _, path, body = self.requests[0]
+        return sent_prompt(path, body, prompt)
+
+    def injected(self, prompt: str, reported: dict[str, str]) -> list[dict[str, Any]]:
+        """The text the harness put in its requests (:func:`conversation`), each once, when it first sent it:
+        a request's messages after the beginning it shares with the earlier request it shares the most with
+        (its conversation so far, which the harness may have rewritten). ``prompt`` is the user prompt as
+        sent; ``reported``, each tool call's output as the harness reported it."""
         seen: list[list[str]] = []
         turns = []
         for at, path, body in self.requests:
-            messages = conversation(path, body, prompt)
-            keys = [key for key, _, _ in messages]
+            messages = conversation(path, body, prompt, reported)
+            keys = [key for key, _ in messages]
             start = max((shared(keys, earlier) for earlier in seen), default=0)
             seen.append(keys)
-            turns += [{"at": at, "source": role, "text": said} for _, role, said in messages[start:] if said]
+            turns += [{"at": at, **said} for _, found in messages[start:] for said in found]
         return turns
 
     def record(self, entry: dict[str, Any]) -> None:
