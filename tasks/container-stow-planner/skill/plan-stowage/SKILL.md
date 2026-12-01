@@ -55,7 +55,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the saved plan, relative to the current directory>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "plan": [
     {
       "container": "<the container's id>",
@@ -69,7 +69,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `seed` (whole number): The case number, 1 to 100000
-- `path` (text): The saved plan, relative to the current directory
+- `path` (text): The saved plan, relative to your working directory
 - `plan` (list): One placement per container
   - `container` (text): The container's id
   - `stack` (whole number): The stack, 1 to 4

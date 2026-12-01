@@ -46,7 +46,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "incidents_file": "<the past incidents generated for the seed and count, incidents/incidents-<seed>-<count>.jsonl>",
+  "incidents_file": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "new_id": "<one of NEW-1, NEW-2, NEW-3, NEW-4, NEW-5>",
   "match_id": "<the past incident most similar to the new one>",
   "jaccard": <a number: their exact Jaccard similarity, rounded to 4 places>,

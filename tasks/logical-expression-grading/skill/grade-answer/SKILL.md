@@ -60,23 +60,23 @@ Remember: you are the agent that does the computation; you have access to a shel
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "question_id": "<the question ID exactly as given>",
   "student_id": "<the student ID exactly as given>",
   "original_expression": "<string>",
-  "passed": "<true or false, not text: boolean>",
+  "passed": <true or false: boolean>,
   "counterexample": {
     "assignment": {
-      "<key>": "<true or false, not text: boolean>"
+      "<key>": <true or false: boolean>
     },
-    "actual": "<true or false, not text: boolean>",
-    "expected": "<true or false, not text: boolean>"
+    "actual": <true or false: boolean>,
+    "expected": <true or false: boolean>
   },
-  "parse_error": "<string, or null>",
-  "corrected_expression": "<string, or null>",
+  "parse_error": <text or null: string>,
+  "corrected_expression": <text or null: string>,
   "edit_steps": [
     "<string>"
   ],

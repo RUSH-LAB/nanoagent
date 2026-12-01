@@ -38,7 +38,7 @@ The case includes:
 
 ## Output file
 
-- Write the report object as JSON to `reports/grades.json` in the workspace.
+- Write the report object as JSON to `reports/grades.json` in your working directory.
 - The JSON file must contain exactly the same data as the `report` field of `answer.json`.
 - Shape of that JSON file:
   - Top-level keys: `students`, `total_score`, `total_possible`.
@@ -47,29 +47,29 @@ The case includes:
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "path": "reports/grades.json",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "report": {
     "students": [
       {
         "name": "<string>",
         "marks": [
           {
-            "question_number": "<a whole number, not text: integer>",
+            "question_number": <a whole number: integer>,
             "response": "<string>",
             "correct_answer": "<string>",
-            "points": "<a whole number, not text: 1 for the correct letter or identifiable correct option text, otherwise 0>"
+            "points": <a whole number: 1 for the correct letter or identifiable correct option text, otherwise 0>
           }
         ],
-        "score": "<a whole number, not text: integer>",
-        "possible": "<a whole number, not text: integer>"
+        "score": <a whole number: integer>,
+        "possible": <a whole number: integer>
       }
     ],
-    "total_score": "<a whole number, not text: integer>",
-    "total_possible": "<a whole number, not text: integer>"
+    "total_score": <a whole number: integer>,
+    "total_possible": <a whole number: integer>
   }
 }
 ```

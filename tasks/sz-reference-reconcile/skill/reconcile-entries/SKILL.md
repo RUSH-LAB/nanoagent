@@ -22,7 +22,7 @@ Sort references in ascending lexicographic order by Unicode code point. For ASCI
 The total is the sum of the absolute values of all per-reference differences. Positive and negative differences must not cancel. Keep all arithmetic in integer cents; do not round.
 
 ## Result file
-Compute the result yourself from the entries in the message; a shell or Python helps. Write a new UTF-8 JSON file at the destination path the message gives, relative to the workspace, creating any missing parent directories and never overwriting an existing file.
+Compute the result yourself from the entries in the message; a shell or Python helps. Write a new UTF-8 JSON file at the destination path the message gives, relative to your working directory, creating any missing parent directories and never overwriting an existing file.
 
 Its shape is one object with exactly two keys:
 - `records`: the sorted list of records.
@@ -43,7 +43,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the destination path, exactly as the message gives it>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "records": [
     {
       "reference": "<reference shared by the grouped entries>",

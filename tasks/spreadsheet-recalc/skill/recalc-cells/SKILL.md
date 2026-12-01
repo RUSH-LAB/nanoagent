@@ -95,7 +95,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "text": "<string>"
     }
   ],
-  "path": "<the saved file, values/<workbook>-<first 10 hex digits of sha256 of the targets joined by ','>.json>"
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

@@ -42,7 +42,7 @@ Convert the supplied inclusive page interval of the Algebra II Regents exam into
 
 ## Saved files
 
-- Create the transcription file at `transcriptions/questions.json` relative to the workspace, creating the `transcriptions` directory if needed.
+- Create the transcription file at `transcriptions/questions.json` relative to your working directory, creating the `transcriptions` directory if needed.
 - Save it as UTF-8 JSON.
 - The saved JSON has exactly the top-level keys `start_page`, `end_page`, and `questions`.
 - `start_page` and `end_page` are whole numbers.
@@ -56,7 +56,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<saved JSON path relative to the workspace>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "transcription": {
     "start_page": <a whole number: integer>,
     "end_page": <a whole number: integer>,
@@ -77,7 +77,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 Its fields:
 
-- `path` (text): Saved JSON path relative to the workspace
+- `path` (text): Saved JSON path relative to your working directory
 - `transcription` (object): Complete transcription, identical to the saved JSON
   - `start_page` (whole number)
   - `end_page` (whole number)

@@ -64,7 +64,7 @@ If all structural checks pass:
 
 ## Output file
 
-- Write `result.json` in the workspace.
+- Write `result.json` in your working directory.
 - It must contain exactly one JSON object with these keys:
   - `error`: string
   - `version`: whole number
@@ -88,7 +88,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "result.json",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "result": {
     "error": "<error>",
     "version": <a whole number: version>,
@@ -108,7 +108,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 Its fields:
 
-- `path` (text): the path of the result file you wrote, relative to the current directory: `result.json`
+- `path` (text): the path of the result file you wrote, relative to your working directory: `result.json`
 - `result` (object): exactly the same object you wrote to `result.json`
   - `error` (text): error
   - `version` (whole number): version

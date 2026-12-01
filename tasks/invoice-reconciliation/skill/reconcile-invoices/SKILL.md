@@ -39,7 +39,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "batch": "<the batch's name>",
-  "path": "<the saved report's path, reports/result-<digest>.json>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<the SHA-256 of the saved report file, 64 lower-case hexadecimal characters>",
   "count": <a whole number: the number of balances in the report>
 }

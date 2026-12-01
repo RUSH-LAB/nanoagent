@@ -18,7 +18,7 @@ description: Counts the personal authors that PubMed lists on a paper. Use when 
 - Count exactly once, and return that number unchanged.
 
 ## File to write
-- Write `coauthors.json` in the current workspace directory, alongside the answer file.
+- Write `coauthors.json` in your working directory directory, alongside the answer file.
 - It must be a JSON object with exactly these three keys:
   - `pmid`: the paper's PMID, as a string.
   - `byline`: an array of the counted author rows, in the order they appear in the prompt. Each row is an object with exactly two keys:

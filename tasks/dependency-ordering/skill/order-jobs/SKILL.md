@@ -29,7 +29,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "plan": "<the plan's name>",
-  "path": "reports/result-<digest>.json",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<the report's SHA-256, 64 lowercase hex characters>",
   "count": <a whole number: the number of jobs in the report's order>
 }

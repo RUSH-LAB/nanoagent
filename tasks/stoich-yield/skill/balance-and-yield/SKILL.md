@@ -55,7 +55,7 @@ You must write two files: the answer file (as required by the platform) and a wo
     - `<target>` and each `<reactant>` are the formulas as given, but any runs of non-alphanumeric characters (e.g., subscripts) are replaced with underscores (`_`).
     - The reactants are joined with `-` in the order they appear.
     - `<digest>` is a fixed-length string of hexadecimal characters. If the task provides a specific digest value, use that. Otherwise compute it as the first few hexadecimal characters of the SHA-256 hash of the task input (the exact text you received) after converting it to a compact JSON representation with keys sorted alphabetically.
-  - The path must be relative to the plugin workspace (i.e., start with `worksheets/`).
+  - The path must be relative to your working directory (i.e., start with `worksheets/`).
 - **Content**: A JSON object with exactly these keys:
   - `reactants`: list of reactant formulas, as given.
   - `products`: list of product formulas, as given.
@@ -619,7 +619,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
     "<string>"
   ],
   "theoretical_yield_g": <a number: the target's theoretical yield in grams, at least 4 significant figures>,
-  "path": "<the saved worksheet, worksheets/<slug>.json, relative to the plugin workspace>"
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 
@@ -631,4 +631,4 @@ Its fields:
 - `product_coefficients` (list): One positive integer per product, in the order of products
 - `limiting` (list): The limiting reagent(s)
 - `theoretical_yield_g` (number): The target's theoretical yield in grams, at least 4 significant figures
-- `path` (text): The saved worksheet, worksheets/<slug>.json, relative to the plugin workspace
+- `path` (text): The saved worksheet, worksheets/<slug>.json, relative to your working directory

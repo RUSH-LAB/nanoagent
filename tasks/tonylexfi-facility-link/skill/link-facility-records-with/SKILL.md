@@ -33,7 +33,7 @@ Use the case data provided in the message. Match each incoming facility record t
 
 ## Output file
 
-- Write a JSON file named `result.json` in the current workspace.
+- Write a JSON file named `result.json` in your working directory.
 - The file must be a single JSON object with exactly one key, `rows`.
 - `rows` is an array with one object for each incoming record, in the same order as the incoming records.
 - Each row object has exactly these keys:
@@ -48,7 +48,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<string>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "count": <a whole number: number of answer rows written>
 }
 ```

@@ -531,7 +531,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "years_since_batch": <a whole number: as_of_year minus the batch year>,
   "risk_score": <a number: number>,
   "recommendation": "<one of INVEST, FURTHER_DD, PASS>",
-  "path": "<string>"
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

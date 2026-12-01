@@ -33,7 +33,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<the schedule file's path, as the user wrote it>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "records": [
     {
       "job_id": "<job identifier>",

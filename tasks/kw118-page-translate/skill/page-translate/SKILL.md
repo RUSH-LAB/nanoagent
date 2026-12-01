@@ -7,7 +7,7 @@ description: Translates virtual memory addresses to physical ones with fault det
 
 ## Task
 
-Given a page size, the number of virtual pages, a page table, and a list of memory access requests, compute for each request its status and, when successful, its physical address. Write the results to a JSON file named `result.json` in the workspace root. The workspace starts empty; you create the file.
+Given a page size, the number of virtual pages, a page table, and a list of memory access requests, compute for each request its status and, when successful, its physical address. Write the results to a JSON file named `result.json` in your working directory root. The workspace starts empty; you create the file.
 
 ## Input Data
 
@@ -29,7 +29,7 @@ Reading a read‑only page is always allowed. Aliasing (multiple virtual pages m
 
 ## Output File
 
-Write a JSON file named `result.json` in the workspace root. It must contain exactly two keys:
+Write a JSON file named `result.json` in your working directory root. It must contain exactly two keys:
 
 - `statuses`: an array of strings, one per request in the same order as the input. Each string is one of `ok`, `address_fault`, `page_fault`, or `protection_fault`.
 - `physical`: an array of integers, one per request in the same order. For `ok` requests, the value is the computed physical address; for any fault, the value is the sentinel fault indicator.
@@ -42,7 +42,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<path>",
+  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
   "result": {
     "statuses": [
       "<one of ok, address_fault, page_fault, protection_fault>"
