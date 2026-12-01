@@ -1226,9 +1226,32 @@ def case_prompt(
     raise ValueError(f"{task.id}: no prompt of {config.attempts} gave the case's data and nothing else")
 
 
+# The most characters of the reference's own functions the skill model is shown.
+SOURCE_CHARS = 15000
+
+
+def rule_source(root: Path, manifest, task, tool: str, inputs: list[dict[str, Any]], timeout: float) -> str:
+    """The source of every plugin function the reference reaches on the cases' inputs (traced), so the skill
+    states their rules exactly; at most SOURCE_CHARS."""
+    named = set()
+    for arguments in inputs:
+        for read in traced(manifest, task, tool, arguments, timeout, pure=False)[1]:
+            path, _, function = read["read"].partition(":")
+            if function and path.endswith(".py"):
+                named.add((path, function))
+    parts = []
+    for path, function in sorted(named):
+        source = (root / path).read_text(encoding="utf-8")
+        for node in ast.walk(ast.parse(source)):
+            if isinstance(node, ast.FunctionDef) and node.name == function:
+                parts.append(ast.get_source_segment(source, node) or "")
+    return "\n\n".join(parts)[:SOURCE_CHARS]
+
+
 def skill_body(
     config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], orders: dict[str, str | None], files: dict[str, str], terms: set[str], decline: bool,
     forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str], resources: dict[str, str], name: str,
+    source: str = "",
 ) -> tuple[str, str]:
     """The skill's description and general how-to, by the model, each kept only when code finds in it no
     case value and no plugin name; the description must also pass plugins.check_description, and the body
@@ -1247,6 +1270,12 @@ def skill_body(
     if resources:
         described += "\n\nThe skill's folder holds these files of the task's data, beside SKILL.md: the body must name each and say what it holds and how to read it (its format, its fields or columns). Their start:\n" + "\n".join(
             f"{name}:\n{content[:1500]}" for name, content in sorted(resources.items())
+        )
+    if source:
+        described += (
+            "\n\nThe task's own code applies these functions to work out the answer. State every rule of theirs the answer depends on, exactly:"
+            " what is hashed or counted, in which order, with which separators, encoding, rounding or masking, in plain words or exact formulas;"
+            " never name these functions, their files or the plugin.\n" + source
         )
     if terms:
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
@@ -1688,7 +1717,8 @@ def move(
         decline = any(expected is None for _, expected, _, _ in made)
         # A field's description never shows an answer's value (an enum's options are shown anyway).
         hidden = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if len(str(value)) > 1} - {str(value) for value in general}
-        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as)
+        source = rule_source(root, manifest, task, tool, [arguments for arguments, _, _, full, *_ in found if full is not None], config.timeout) if pinned else ""
+        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as, source)
         if resources:
             body += "\n\n## Resource files\n\nThis skill's folder holds these files beside this SKILL.md, the task's own data, the same for every case; read them from there:\n\n" + "\n".join(
                 f"- `{name}`" for name in sorted(resources)
