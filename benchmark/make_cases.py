@@ -505,6 +505,15 @@ def relative_paths(value: Any, workspace: Path) -> Any:
     return json.loads(text)
 
 
+def exact_code(manifest, task, arguments, reference, expected: dict[str, Any], extra: dict[str, Any], files: dict[str, str], code: list[str]) -> bool:
+    """Whether the student's verifier holds the code to its exact text: it rejects the code with one insignificant
+    change (a space before its first comma, else a final newline). Then only one text is correct, exact equality
+    matches the student, and the skill states the rules that build it."""
+    changed = {text: text.replace(",", " ,", 1) if "," in text else text + "\n" for text in code}
+    answer, own = readdressed(expected, swapped(expected, changed), files)
+    return not plugin_accepts(manifest, task, arguments, reference, answer | extra, own)
+
+
 def readdressed(expected: dict[str, Any], answer: dict[str, Any], files: dict[str, str]) -> tuple[dict[str, Any], dict[str, str]]:
     """Another answer with its files kept consistent, as the agent would write them: a text of EXPECTED the answer
     changes (other code) is changed in the files too, the sha256 of a changed text swapped for the new text's,
@@ -2084,8 +2093,10 @@ def move(
                         volatile.add(token)
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
+                if written_code and not any(accepted for _, accepted in judged[1:]) and exact_code(manifest, task, arguments, reference, expected, extra, files, written_code):
+                    written_code = []  # one text only is correct: an ordinary value, checked by equality
                 if written_code and not any(accepted for _, accepted in judged[1:]):
-                    # check of code must be proven to accept other correct code, not only EXPECTED's.
+                    # Code the student's verifier accepts in other forms: check must be proven to accept other correct code too.
                     raise ValueError(f"{plugin} case {number:03d}: its answer is code, and no other implementation the student's verifier accepts was found, so no check can be proven to accept correct code other than EXPECTED's")
                 if written_code or volatile or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
