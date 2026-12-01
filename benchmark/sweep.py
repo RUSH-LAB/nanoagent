@@ -38,12 +38,14 @@ def main(config: SweepConfig) -> int:
         raise ValueError(f"max_parallel must be at least 1, not {config.max_parallel}")
     tasks = config.tasks or sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir() and any(path.glob("use-cases/*.json")))
     combos = [(task, harness.value, model.value) for task in tasks for harness in config.harnesses for model in config.models]
-    running: dict[int, tuple[str, str, str]] = {}
+    # Each running process by its pid, kept until os.wait reaps it: a Popen dropped while its process runs
+    # is reaped by subprocess itself at the next launch, and os.wait would then never see it.
+    running: dict[int, tuple[subprocess.Popen[bytes], tuple[str, str, str]]] = {}
     failed: list[tuple[str, str, str]] = []
 
     def reap() -> None:
         pid, status = os.wait()
-        combo = running.pop(pid)
+        _, combo = running.pop(pid)
         if os.waitstatus_to_exitcode(status):
             failed.append(combo)
         print(f"{' · '.join(combo)}: {'failed' if combo in failed else 'done'}", flush=True)
@@ -55,7 +57,7 @@ def main(config: SweepConfig) -> int:
         log.parent.mkdir(parents=True, exist_ok=True)
         with open(log, "w", encoding="utf-8") as out:
             process = subprocess.Popen([str(plugins.ROOT / "run.sh"), "run", f"task={task}", f"harness={harness}", f"model={model}", f"repeats={config.repeats}"], stdout=out, stderr=subprocess.STDOUT)
-        running[process.pid] = (task, harness, model)
+        running[process.pid] = (process, (task, harness, model))
         print(f"{task} · {harness} · {model}: pid {process.pid}, logging to {log}", flush=True)
     while running:
         reap()
