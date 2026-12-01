@@ -103,7 +103,7 @@ INPUTS_HEADING = "The files this case's workspace starts with, made by these cal
 # The most bytes a resource file may hold.
 RESOURCE_BYTES = 5_000_000
 # Text that is code: it starts with a Python definition or import, or an SQL statement.
-CODE = re.compile(r"\s*(def |class |import |from \w+ import |(?i:select|with|insert|update|delete)\s)")
+CODE = re.compile(r"\s*(def |class |import |from \w+ import |\w+\s*=\s*lambda\b|(?i:select|with|insert|update|delete)\s)")
 # A word of a string: a capitalized word, a lowercase run or a digit run ("C3H8" is C, 3, H, 8).
 TOKEN = re.compile(r"[A-Z][a-z]*|[a-z]+|[0-9]+")
 
@@ -430,6 +430,10 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
         raise ValueError(f"the runs write {unexplained[0]}, which the context never gives or derives: the agent writes that file too, so give each such value (or the rule that computes it) in the context")
     if re.search(r"\b(shown in|from|in) the (run|tool)('s)? output\b|\bthe run produced\b", context, re.I):
         raise ValueError("the context refers to a run's output, which the agent never sees: give what it holds instead")
+    # A file named by the sha256 of the answer's code is a tool's record of that code: the runs make it, never the model.
+    code_digests = {hashlib.sha256(text.encode("utf-8")).hexdigest() for text in leaves(answer) if isinstance(text, str) and CODE.match(text)}
+    if forged := sorted(name for name in files if any(digest in name for digest in code_digests)):
+        raise ValueError(f"{forged[0]} is a tool's record of the answer's code (its name is the code's sha256): make it with your runs (the tool that writes it, given the code), never in \"files\"")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
     files = (run_files or {}) | files
@@ -2196,7 +2200,7 @@ def move(
                     swapped_full, swapped_files = swapped(full, {token: other}), swapped(files, {token: other})
                     if plugin_accepts(manifest, task, arguments, reference, swapped_full, swapped_files, mutated=True):
                         volatile.add(token)
-                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
+                written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*((?i:select|with|insert|update|delete)\s|\w+\s*=\s*lambda\b)", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
                 if written_code and not any(accepted for _, accepted in judged[1:]) and exact_code(manifest, task, arguments, reference, expected, extra, files, written_code):
                     written_code = []  # one text only is correct: an ordinary value, checked by equality
@@ -2267,6 +2271,10 @@ def move(
             body += "\n\n## Reference data\n\nThe task's own data, the same for every case; use these values exactly:\n\n" + "\n\n".join(
                 f"`{name.rsplit('/', 1)[-1]}`:\n\n```\n{content.strip()}\n```" for name, content in re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", reference_data, re.M | re.S)
             )
+        # When the answer is code the agent writes, no skill resource may hold code (implementations hand it the answer).
+        if any(isinstance(text, str) and CODE.match(text) for _, expected, *_ in made for text in leaves(expected or {})):
+            if coded := sorted(name for name, content in resources.items() if re.search(r"(?m)^\s*(def |class |lambda\b)|\bdef \w+\(", content)):
+                raise ValueError(f"{plugin}: the skill resource {coded[0]} holds code, and the answer is code the agent writes: no resource may hand it implementations")
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, named_as)
         skill = reshaped(skill, output_schema(task.output_type), set().union(*(path_fields(expected) for _, expected, *_ in made)))
         verifier_source = "\n".join(f"=== {path.relative_to(root)} ===\n{path.read_text(encoding='utf-8')}" for path in sorted((root / "verifier").rglob("*.py")))
