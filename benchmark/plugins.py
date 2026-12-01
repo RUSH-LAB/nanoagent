@@ -440,6 +440,9 @@ CASE_TIMES: contextvars.ContextVar[dict[str, float]] = contextvars.ContextVar("C
 # inputs, or None. Every workspace made for the case builds its .venv there, offline, from ENV_CACHE; so does
 # every run (use-cases/files/NNN.env.json names it), after install.sh has fetched its packages into ENV_CACHE.
 CASE_ENV: contextvars.ContextVar[str | None] = contextvars.ContextVar("CASE_ENV", default=None)
+# The reference tool whose own written tree is the case's inputs (it makes its tree and never makes it over):
+# it runs in a fresh workspace, as when the tree was made.
+INPUTS_BY: contextvars.ContextVar[str | None] = contextvars.ContextVar("INPUTS_BY", default=None)
 ENV_CACHE = ROOT / "outputs" / "uv-env-cache"
 
 
@@ -474,7 +477,8 @@ async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, A
         return None, None
     with tempfile.TemporaryDirectory() as scratch:
         try:
-            output = await call_tool(manifest, tool, arguments, workspace=seeded(Path(scratch)), timeout=timeout)
+            workspace = Path(scratch) if tool == INPUTS_BY.get() else seeded(Path(scratch))
+            output = await call_tool(manifest, tool, arguments, workspace=workspace, timeout=timeout)
         except (RuntimeError, ValueError) as error:
             if refusal is None:
                 raise RuntimeError(f"{tool} could not answer {json.dumps(arguments)}, a case to answer: {error}") from error
