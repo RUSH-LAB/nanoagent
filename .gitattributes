@@ -1,0 +1,2 @@
+# Git never converts line endings: every checkout has the bytes git stores, so plugins.task_code_hash (which hashes working-tree bytes) is the same on every machine.
+* -text
