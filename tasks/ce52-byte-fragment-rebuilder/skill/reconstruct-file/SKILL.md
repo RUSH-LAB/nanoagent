@@ -39,7 +39,7 @@ First write `reconstructions/<run>.read.json`. It must be a JSON object containi
 
 Then write `reconstructions/<run>.json`. It must be a JSON object containing exactly the keys `run`, `task`, `status`, `cells`, `missing`, and `conflicts`. The `run` value is the same run identifier, and the `task` value is the exact same task input. The `status` value is `complete`, `incomplete`, or `conflict` as computed above. The `cells` value is the cells list. The `missing` and `conflicts` values are the corresponding range lists, each range object having exactly the keys `start` and `end`.
 
-Write the computed values exactly; do not correct or adjust them. For status `complete` only, also write the proposed cells in order as actual bytes in a binary file. Do not write a binary file for `incomplete` or `conflict`.
+Write the computed values exactly; do not correct or adjust them. For status `complete` only, also write the proposed cells in order as actual bytes in the binary file `reconstructions/<run>.bin`. Do not write that binary file for `incomplete` or `conflict`.
 
 After writing the files, send the entire reconstruction report unchanged as the final submission. Keep any reasoning brief.
 

@@ -11,7 +11,7 @@ that it rejected.
 
 import sys
 
-EXPECTED = {'answer.json': {'run': '6f63c71b9c274860a51bf3767290c15d',
+EXPECTED = {'answer.json': {'run': '01477822580e4d93a1929051f40fc034',
                  'task': {'size': 10,
                           'fragments': [{'id': 'head', 'offset': 0, 'data_hex': '41424344'},
                                         {'id': 'mid', 'offset': 4, 'data_hex': '45'},
@@ -22,7 +22,7 @@ EXPECTED = {'answer.json': {'run': '6f63c71b9c274860a51bf3767290c15d',
                  'cells': [65, 66, 67, 68, 69, 70, 71, -2, -1, 74],
                  'missing': [{'start': 8, 'end': 9}],
                  'conflicts': [{'start': 7, 'end': 8}]},
- 'reconstructions/6f63c71b9c274860a51bf3767290c15d.read.json': {'run': '6f63c71b9c274860a51bf3767290c15d',
+ 'reconstructions/01477822580e4d93a1929051f40fc034.read.json': {'run': '01477822580e4d93a1929051f40fc034',
                                                                 'task': {'size': 10,
                                                                          'fragments': [{'id': 'head',
                                                                                         'offset': 0,
@@ -39,7 +39,7 @@ EXPECTED = {'answer.json': {'run': '6f63c71b9c274860a51bf3767290c15d',
                                                                                        {'id': 'tail',
                                                                                         'offset': 9,
                                                                                         'data_hex': '4a'}]}},
- 'reconstructions/6f63c71b9c274860a51bf3767290c15d.json': {'run': '6f63c71b9c274860a51bf3767290c15d',
+ 'reconstructions/01477822580e4d93a1929051f40fc034.json': {'run': '01477822580e4d93a1929051f40fc034',
                                                            'task': {'size': 10,
                                                                     'fragments': [{'id': 'head',
                                                                                    'offset': 0,
@@ -67,7 +67,7 @@ def check(workspace):
     from pathlib import Path
 
     # The exact task and expected run for this case
-    run_expected = "6f63c71b9c274860a51bf3767290c15d"
+    run_expected = "01477822580e4d93a1929051f40fc034"
     task = {
         "size": 10,
         "fragments": [
@@ -179,6 +179,10 @@ def check(workspace):
         return {"correct": False, "reason": "missing ranges are incorrect"}
     if answer["conflicts"] != expected_report["conflicts"]:
         return {"correct": False, "reason": "conflicts ranges are incorrect"}
+
+    # An unresolved reconstruction must not leave a binary file
+    if (ws / "reconstructions" / (run_expected + ".bin")).exists():
+        return {"correct": False, "reason": "an unresolved reconstruction must not write a binary file"}
 
     # Check the read receipt file
     if read_data != {"run": run_expected, "task": task}:
