@@ -433,16 +433,34 @@ def reference_tool(task: TaskDefinition) -> str | None:
 CASE_FILES: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("CASE_FILES", default={})
 # Their modification times, by relative path (a task whose rules read a file's mtime).
 CASE_TIMES: contextvars.ContextVar[dict[str, float]] = contextvars.ContextVar("CASE_TIMES", default={})
+# The case's prepared environment: the workspace folder of a uv project (pyproject.toml and uv.lock) among its
+# inputs, or None. Every workspace made for the case builds its .venv there, offline, from ENV_CACHE; so does
+# every run (use-cases/files/NNN.env.json names it), after install.sh has fetched its packages into ENV_CACHE.
+CASE_ENV: contextvars.ContextVar[str | None] = contextvars.ContextVar("CASE_ENV", default=None)
+ENV_CACHE = ROOT / "outputs" / "uv-env-cache"
+
+
+def env_sync(project: Path, offline: bool, timeout: float = 1800) -> None:
+    """The uv project at ``project`` synced into project/.venv (its lock as it is, no download of Python),
+    from ENV_CACHE: online to fill the cache, or offline from it, as every run does."""
+    command = ["uv", "sync", "--frozen", "--quiet", *(["--offline"] if offline else [])]
+    env = {**{key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}, "UV_CACHE_DIR": str(ENV_CACHE), "UV_PYTHON_DOWNLOADS": "never"}
+    completed = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
+    if completed.returncode:
+        raise RuntimeError(f"the case's environment at {project.name} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
 
 
 def seeded(workspace: Path) -> Path:
-    """``workspace`` holding the case's inputs (CASE_FILES), each with its modification time (CASE_TIMES)."""
+    """``workspace`` holding the case's inputs (CASE_FILES), each with its modification time (CASE_TIMES), and
+    the case's prepared environment built (CASE_ENV)."""
     times = CASE_TIMES.get()
     for name, content in CASE_FILES.get().items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_bytes(content)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
+    if CASE_ENV.get() is not None:
+        env_sync(workspace / CASE_ENV.get(), offline=True)
     return workspace
 
 
