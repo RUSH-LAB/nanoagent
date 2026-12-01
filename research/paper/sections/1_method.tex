@@ -1,9 +1,9 @@
 \section{Benchmark Design}
 \label{sec:method}
 
-We evaluate coding agents on real-world use cases.
+We evaluate coding agents on real-world use cases. We collected all of them in a university course that we teach, and then post-processed them ourselves.
 
-The benchmark is organized as a hierarchy. Each student submits a \emph{task}. We describe each task as a \emph{skill}. A skill is a short natural-language document that states the rules of the task and the exact format of the answer. It may ship data files. It holds no use case data and no answers.
+In that course, each student submits a \emph{task}, and we describe each task as a \emph{skill}: a short natural-language document that states the rules of the task and the exact format of the answer. A skill may ship data files, but it holds no use case data and no answers.
 
 Each task comes with \emph{use cases}, which we derive from the student's own solution. The input of a use case is a prompt a user might type, with all the data it requires. A use case may also provide starting files and declare the network hosts it needs. The expected output is the answer the agent must produce. It comes from the student's own solution and checker.
 
