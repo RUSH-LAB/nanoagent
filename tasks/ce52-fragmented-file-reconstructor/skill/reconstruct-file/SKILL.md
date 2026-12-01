@@ -51,7 +51,7 @@ Write two JSON files in the `reconstructions` directory, using the run token fro
 
 - `reconstructions/<run>.json`: the report JSON object, with keys `run`, `task`, `status`, `cells`, `missing`, and `conflicts`. The `task` value is the same exact task input. `status` is one of `complete`, `incomplete`, or `conflict`. `cells` is the list of integers built above. `missing` is a list of objects with keys `start` and `end`; `conflicts` is the same for conflict ranges.
 
-When the status is complete, also write the reconstructed bytes as a binary file: the `cells` values in order, each as one byte, with no separators. Write this file in the same `reconstructions` directory, named from the run token. Do not write a binary file when the status is incomplete or conflict.
+When the status is complete, also write the reconstructed bytes as a binary file: the `cells` values in order, each as one byte, with no separators. Write this file in the same `reconstructions` directory as `reconstructions/<run>.bin`. Do not write a binary file when the status is incomplete or conflict.
 
 ## Your answer
 
@@ -91,7 +91,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 Its fields:
 
-- `run` (text)
+- `run` (text): the run token
 - `task` (object): Exact task input
   - `size` (whole number): Target size in bytes, from 0 to 24
   - `fragments` (list): At most 8 fragments in arbitrary order; agreeing overlaps are allowed

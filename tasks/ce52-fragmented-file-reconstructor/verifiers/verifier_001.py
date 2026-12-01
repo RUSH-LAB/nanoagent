@@ -111,6 +111,9 @@ def check(workspace):
         if actual != expected_content:
             return {"correct": False, "reason": f"{rel_path} differs from expected"}
 
+    if (ws / "reconstructions" / "00000000000000000000000000000000.bin").exists():
+        return {"correct": False, "reason": "an unresolved reconstruction must not write a binary file"}
+
     return {"correct": True, "reason": "all required files match expected"}
 
 
