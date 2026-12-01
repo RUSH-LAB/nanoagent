@@ -3,7 +3,7 @@
   "plugin": "citibike-nearby",
   "task": "find-live-stations",
   "version": "0.2.0",
-  "bug": "a fresh case was kept, but its task could not be made: ValueError: find-live-stations: no prompt of 5 gave the case's data and nothing else",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the context does not describe what goes in live-3b7a9e6f2c1d4e5f8a0b3c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.json: it never names ['data', 'information_last_updated', 'last_updated', 'source', 'station_information', 'station_status', 'stations', 'status_last_updated', 'url', 'version'] | ValueError: the context does not describe what goes in live-3b7a9e6f2c1d4e5f8a0b3c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.json: it never names ['name', 'url'] | ValueError: the verifier rejected the proposed answer and files: missing or malformed saved live capture | ValueError: the call get_live_snapshot {\"latitude\": 40.741, \"longitude\": -73.989} failed: ValueError: get_live_snapshot left files in its workspace (live-82b6d3d694607625f5a026819d1b209aefb3143f3d0b350a5b4a587532220b3a.json), so it is no pure read | ValueError: the context does not name the file live-edbfeccd27bbeb027ac0ca41379e1c4f62e798f4d4789d603e8ad8d20abbd7cb.json the agent must write",
   "context": null,
   "answer": [],
   "refuse": []
