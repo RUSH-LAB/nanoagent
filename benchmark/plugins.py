@@ -327,6 +327,14 @@ def _second_argument(folder: Path, function: str) -> str | None:
     return names[1] if len(names) > 1 else None
 
 
+def reads_reference(folder: Path) -> bool:
+    """Whether the verifier package's verify_task reads its reference argument at all."""
+    tree = ast.parse((folder / "__init__.py").read_text(encoding="utf-8"))
+    [found] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "verify_task"]
+    names = [arg.arg for arg in found.args.posonlyargs + found.args.args]
+    return "reference" in names and any(isinstance(node, ast.Name) and node.id == "reference" for statement in found.body for node in ast.walk(statement))
+
+
 def task_interface(folder: Path) -> str:
     """Which verify_task the verifier package defines: "current" (task, arguments, output, reference,
     workspace), "older" (OLDER_TASK), "traced" (TRACED_TASK) or "tools" (TOOLS_TASK)."""
