@@ -152,8 +152,7 @@ class Result(Output):
     text). What the harness sent the model (its system prompt and tools) is in the transcript.
     result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
     could run), and what failed (error); the case's EXPECTED, the answer.json the harness wrote
-    (answer_json), its last reply (final_message), why it stopped (stop_reason) and the verifier file,
-    relative to the task's folder.
+    (answer_json), its last reply (final_message) and the verifier file, relative to the task's folder.
     workspace: the workspace's files at the end, each in exactly one group: given (each input file the case
     shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
     (everything else the harness left). The workspace itself is kept as the harness left it.
@@ -321,12 +320,12 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         version = getattr(failure, "version", None) or version
         return {
             "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": finished_steps(timeline, seconds), "timeline": timeline,
-            "stop_reason": "timeout" if timeout else "error", "answer": "", "output": None, "refused": None,
+            "answer": "", "output": None, "refused": None,
             "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "wall": wall,
         }
     output, refused, failure = plugins.read_answer(workspace) if result.error is None else (None, None, None)
     return {
-        "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline, "stop_reason": result.stop_reason,
+        "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline,
         "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "wall": wall,
     }
 
@@ -370,7 +369,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
             "check": check, "error": done["error"], "expected": expected, "answer_json": done["output"], "final_message": done["answer"],
-            "stop_reason": done["stop_reason"], "verifier": str(case.verifier),
+            "verifier": str(case.verifier),
         },
         workspace=workspace,
         efficiency={

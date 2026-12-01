@@ -311,7 +311,6 @@ async function main(): Promise<void> {
       type: "done",
       version: PI_VERSION,
       answer: messageText(final),
-      stop_reason: final.stopReason === "stop" ? "answer" : final.stopReason,
       steps: (profile.steps as unknown[]).length,
       usage: profile.usage,
       cost,

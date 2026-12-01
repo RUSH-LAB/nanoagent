@@ -73,7 +73,6 @@ NOTES = {"injected", "error", "retry", "compaction"}
 @dataclass(frozen=True)
 class RunnerResult:
     answer: str
-    stop_reason: str
     # The version of the harness that ran, as its runner reports it: the release it launched.
     version: str
     usage: dict[str, int]
@@ -89,16 +88,16 @@ class RunnerError(RuntimeError):
 
 
 def _done(event: dict[str, Any]) -> RunnerResult:
-    answer, stop_reason, version = event.get("answer"), event.get("stop_reason"), event.get("version")
-    if not isinstance(answer, str) or not isinstance(stop_reason, str) or not isinstance(version, str) or not version:
-        raise RunnerError("done event needs string answer, stop_reason and version")
+    answer, version = event.get("answer"), event.get("version")
+    if not isinstance(answer, str) or not isinstance(version, str) or not version:
+        raise RunnerError("done event needs string answer and version")
     usage = event.get("usage", {})
     if not isinstance(usage, dict) or any(not isinstance(value, int) for value in usage.values()):
         raise RunnerError("done event usage must map strings to integers")
     error, profile = event.get("error"), event.get("metrics")
     if error is not None and not isinstance(error, str) or profile is not None and not isinstance(profile, dict):
         raise RunnerError("done event error must be a string and metrics an object, or null")
-    return RunnerResult(answer, stop_reason, version, dict(usage), error, profile)
+    return RunnerResult(answer, version, dict(usage), error, profile)
 
 
 def _progress(event: dict[str, Any]) -> dict[str, Any]:
@@ -423,7 +422,6 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
         "type": "done",
         "version": version,
         "answer": answer,
-        "stop_reason": "error" if error else "answer",
         "usage": profile.usage,
         "error": error,
         "metrics": profile.to_dict() | {"reported": reported},
