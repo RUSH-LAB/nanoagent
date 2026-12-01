@@ -1,0 +1,10 @@
+{
+  "_": "plugins.Cases",
+  "plugin": "spec-from-openapi",
+  "task": "spec-from-openapi",
+  "version": "0.1.2",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: spec-from-openapi/verifiers/verifier_001.py line 21: a verifier reads nothing outside its task: no absolute path and no ..",
+  "context": null,
+  "answer": [],
+  "refuse": []
+}
