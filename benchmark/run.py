@@ -291,7 +291,9 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     done["error"] = proxy.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
     # Our runners hand the harness the case's prompt verbatim, so any change to it is the harness's.
-    handed = next(event["text"] for event in done["timeline"] if event["type"] == "prompt")
+    handed = next((event["text"] for event in done["timeline"] if event["type"] == "prompt"), None)
+    if handed is None:
+        raise RuntimeError(f"{harness}'s runner ended before it handed the harness the prompt: {done['error']}")
     if handed != prompt:
         raise RuntimeError(f"{harness}'s runner handed the harness {handed!r}, not the case's prompt verbatim")
     # The setup the harness sent and the text it injected, as its requests carried them.
