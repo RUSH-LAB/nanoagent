@@ -160,6 +160,10 @@ class Result(Output):
     expected_outcome: str
     correct: bool
     check: dict[str, Any] | None
+    # What the workspace holds at the end, each file in exactly one group: given (each input file the case
+    # shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
+    # (everything else the harness left). The workspace itself is kept as the harness left it.
+    workspace: dict[str, Any]
     latency_seconds: float
     model_seconds: float
     tools_seconds: float
@@ -451,6 +455,20 @@ def case_env(case: plugins.UseCase) -> str | None:
     return project
 
 
+def workspace_record(case: plugins.UseCase, expected: Any, workspace: Path) -> dict[str, Any]:
+    """The workspace's files at the end, each in one group: given, judged or other (Result.workspace)."""
+    given = {}
+    for name, stored in case.files:
+        path = workspace / name
+        given[name] = "removed" if not path.is_file() else "unchanged" if path.read_bytes() == (plugins.TASKS / case.plugin / stored).read_bytes() else "changed"
+    named = expected if isinstance(expected, dict) and "answer.json" in expected else {"answer.json": expected}
+    judged = sorted(name for name, content in named.items() if content is not None and name not in given)
+    project = case_env(case)
+    left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file())
+    other = [name for name in left if name not in given and name not in judged and not (project is not None and name.startswith(f"{project}/.venv/"))]
+    return {"given": given, "judged": judged, "other": other}
+
+
 def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the workspace against its EXPECTED."""
@@ -478,6 +496,7 @@ def run_use_case(config: RunConfig, codehash: str, case: plugins.UseCase) -> Res
     return record(
         config, home, folder, done, check, plugin=case.plugin, codehash=codehash, started_at=started, task=case.skill.parent.name, plugin_version=None, case=case.id, arguments=None,
         expected_outcome="refuse" if verifier.EXPECTED is None else "answer", expected=verifier.EXPECTED, reference_error=None, prompt=case.prompt,
+        workspace=workspace_record(case, verifier.EXPECTED, workspace),
         skill_name=case.skill.parent.name, skill=skill, use_case=f"use-cases/{case.id}.json", verifier=str(case.verifier),
     )
 

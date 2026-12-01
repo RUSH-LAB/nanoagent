@@ -223,6 +223,7 @@ function Run({id, section, skill, onSkill, onClose}) {
         {fold('check', <>
           <Pairs items={[['verifier', <code key="v">{d.verifier}</code>]]} />
           {d.check === null ? <Block title="check(workspace) did not run: the run failed" value={d.error} /> : <Block title="check(workspace) returned:" value={d.check} />}
+          <Block title="Workspace at the end (given: the case's input files; judged: the files check reads; other: what the harness left)" value={d.workspace} />
           <div className="compare">
             <Block title="EXPECTED" value={d.expected} />
             <Output d={d} />

@@ -41,7 +41,7 @@ TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf
 # The result.json fields the page shows; a run without all of them is left out.
 FIELDS = (
     "plugin", "codehash", "use_case", "harness", "model", "started_at", "system_prompt", "tools", "prompt", "skill_name", "skill", "verifier",
-    "expected", "check", "output", "refused", "error",
+    "expected", "check", "workspace", "output", "refused", "error",
     "latency_seconds", "model_seconds", "tools_seconds", "overhead_seconds", "input_tokens", "output_tokens", "cost",
 )
 # Each result.json's grid line (None when it is left out), kept while the file is unchanged.
@@ -122,7 +122,7 @@ def run_detail(run: str) -> dict:
         "system_prompt": r["system_prompt"], "tools": r["tools"], "prompt": r["prompt"], "skill_name": r["skill_name"], "skill": r["skill"],
         "trace": [message for message in transcript if message["role"] != "user"],
         "output": r["output"], "refused": r["refused"], "error": r["error"],
-        "outcome": outcome(r), "verifier": f"tasks/{r['plugin']}/{r['verifier']}", "check": r["check"], "expected": r["expected"],
+        "outcome": outcome(r), "verifier": f"tasks/{r['plugin']}/{r['verifier']}", "check": r["check"], "expected": r["expected"], "workspace": r["workspace"],
         "efficiency": {
             "latency": r["latency_seconds"], "model": r["model_seconds"], "tools": r["tools_seconds"], "overhead": r["overhead_seconds"],
             "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"], "cost": r["cost"],
