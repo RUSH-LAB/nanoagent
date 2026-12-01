@@ -772,18 +772,21 @@ async def _call_tool(
 
 async def call_tools(
     manifest: PluginManifest, calls: list[dict[str, Any]], *, workspace: Path, timeout: float, resolve: Any = None,
+    trace: tuple[Path, Sequence[str]] | None = None, after: Any = None,
 ) -> list[dict[str, Any]]:
     """Several plugin tool calls made in order in ONE session of its server (state a call leaves in the
     server, such as a run a set-up call starts, is there for the next); each output checked as call_tool
-    checks one. ``resolve(arguments, outputs)`` gives each call's arguments from the earlier outputs."""
+    checks one. ``resolve(arguments, outputs)`` gives each call's arguments from the earlier outputs, and
+    ``after(call, arguments)`` is called after each (with ``trace``, to split what each call read)."""
     try:
-        return await _session_calls(manifest, calls, workspace=workspace, timeout=timeout, resolve=resolve)
+        return await _session_calls(manifest, calls, workspace=workspace, timeout=timeout, resolve=resolve, trace=trace, after=after)
     except ExceptionGroup as group:
         raise RuntimeError(f"{manifest.id} failed: " + "; ".join(f"{type(error).__name__}: {error}" for error in _leaves(group))) from group
 
 
 async def _session_calls(
     manifest: PluginManifest, calls: list[dict[str, Any]], *, workspace: Path, timeout: float, trace: tuple[Path, Sequence[str]] | None = None, resolve: Any = None,
+    after: Any = None,
 ) -> list[dict[str, Any]]:
     """The calls made in order in one session of the plugin's server, each output checked."""
     env = {**{name: os.environ[name] for name in manifest.env if name in os.environ}, WORKSPACE_ENV: str(workspace.resolve())}
@@ -819,6 +822,8 @@ async def _session_calls(
             with anyio.fail_after(timeout):
                 result = await session.call_tool(tool, arguments=arguments)
             outputs.append(await _checked(manifest, tool, arguments, result, workspace))
+            if after is not None:
+                after(call, arguments)
     return outputs
 
 
@@ -842,9 +847,10 @@ async def _checked(manifest: PluginManifest, tool: str, arguments: dict[str, Any
     roots = {str(workspace), str(workspace.resolve())}
     if any(root in text for text in _strings(response) for root in roots):
         raise RuntimeError(f"invalid output from {tool}: it names the run's workspace folder, which is gone once the run ends")
-    verdict = await anyio.to_thread.run_sync(
-        verify, manifest, "verify_output", [tool, arguments, response, str(workspace.resolve())], [None, definition.input_class, definition.output_class, None], workspace
-    )
+    # The host's older value checks (verify_input(tool, inputs)) take plain JSON, in verify_output too.
+    older = _second_argument(manifest.root / "verifier", "verify_input") == "inputs"
+    classes = [None, None, None, None] if older else [None, definition.input_class, definition.output_class, None]
+    verdict = await anyio.to_thread.run_sync(verify, manifest, "verify_output", [tool, arguments, response, str(workspace.resolve())], classes, workspace)
     if not verdict["valid"]:
         raise RuntimeError(f"plugin output verification failed: {verdict['message']}")
     return response

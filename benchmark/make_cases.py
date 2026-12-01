@@ -524,6 +524,53 @@ def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
     return arguments
 
 
+def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[list[dict[str, Any]]]]:
+    """The model's data calls made in order in ONE session of the plugin's server (a connection or run a call
+    opens is there for the next; {"$from": [i, "field"]} is earlier call i's output field), traced: the calls
+    with their arguments resolved, their outputs, and what each read. Each is any tool of the plugin but the
+    reference; together they must leave no file (but a hidden log or run-id byproducts) and give the same
+    outputs when made again."""
+    tools = {tool.name for tool in manifest.tools}
+    for call in calls:
+        if call["tool"] not in tools or call["tool"] == task.reference:
+            raise ValueError(f"{call['tool']} is no tool of the plugin that a data call may name (its tools, but the reference: {sorted(tools - {task.reference})})")
+    made = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as scratch:
+            workspace, trace = Path(scratch) / "workspace", Path(scratch) / "trace" / "reads.jsonl"
+            workspace.mkdir()
+            plugins.seeded(workspace)
+            trace.parent.mkdir()
+            trace.touch()
+            resolved, reads, seen = [], [], [0]
+
+            def split(call: dict[str, Any], arguments: dict[str, Any]) -> None:
+                lines = trace.read_text(encoding="utf-8").splitlines()
+                reads.append([json.loads(line) for line in lines[seen[0]:]])
+                seen[0] = len(lines)
+                resolved.append({"tool": call["tool"], "arguments": arguments})
+
+            traced_tools = sorted(set(data_tools(task)) | {call["tool"] for call in calls})
+            try:
+                outputs = asyncio.run(plugins.call_tools(manifest, calls, workspace=workspace, timeout=timeout, resolve=chained, trace=(trace, traced_tools), after=split))
+            except (RuntimeError, ValueError, TypeError) as error:
+                raise ValueError(f"the calls {', '.join(call['tool'] for call in calls)} failed: {error}") from error
+            left = sorted(
+                str(path.relative_to(workspace)) for path in workspace.rglob("*")
+                if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+                and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
+            )
+            if left:
+                raise ValueError(f"the calls left files in their workspace ({', '.join(left[:5])}), so they are no pure reads: a call that writes the files the task works on goes in \"inputs\"")
+            for read in (read for call_reads in reads for read in call_reads):
+                if "untraceable" in read:
+                    raise Untraceable(read["untraceable"])
+            made.append((resolved, outputs, reads))
+    if made[0][1] != made[1][1]:
+        raise ValueError("the calls give other outputs when made again, so they are no pure reads: a call that starts a run (a fresh run id) is no data call; use the reads that work without a run")
+    return made[0]
+
+
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """The output of one call the model named, and what it read: a call to any tool of the plugin but the
     task's reference that is a pure read (it leaves no file in its workspace, and gives the same output when
@@ -857,16 +904,15 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         continue
                     build_output(arguments, task.input_type)
                     # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
+                    # The data calls run together, in order, in one session of the plugin's server.
                     new, made = [], []
-                    for call in value["calls"]:
-                        call = {"tool": call["tool"], "arguments": chained(call["arguments"], [outputs[call_key(earlier)] for earlier in made])}
-                        if call_key(call) not in outputs:
-                            try:
-                                outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
-                            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                                raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
-                            new.append(call)
-                        made.append(call)
+                    if value["calls"]:
+                        resolved, session_outputs, session_reads = data_session(manifest, task, value["calls"], config.timeout)
+                        for call, output, call_reads in zip(resolved, session_outputs, session_reads):
+                            if call_key(call) not in outputs:
+                                new.append(call)
+                            outputs[call_key(call)], reads[call_key(call)] = output, call_reads
+                            made.append(call)
                     value["calls"] = made
                     if new:
                         shown = "\n\n".join(call_text(new, outputs))
@@ -1642,6 +1688,16 @@ def file_contents(files: dict[str, str]) -> dict[str, Any]:
 BLOBS: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("BLOBS", default={})
 
 
+def file_text(name: str, content: Any) -> str:
+    """A file as EXPECTED holds it written back as its text: text as it is, a .json file's value as JSON, a
+    .jsonl file's lines each as JSON on its own line (never a Python repr)."""
+    if isinstance(content, str):
+        return content
+    if name.endswith(".jsonl"):
+        return "".join(json.dumps(line) + "\n" for line in content)
+    return json.dumps(content)
+
+
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     """``expected`` written into ``workspace`` as an agent writes it: the answer as answer.json, or, for a
     files verifier, each file (a .json file as JSON, any other as its text)."""
@@ -1652,8 +1708,7 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
             # A binary file held by its sha256: its bytes, or other bytes when the digest is a wrong copy's.
             (workspace / name).write_bytes(BLOBS.get().get(content.get("sha256"), b"(wrong)"))
             continue
-        text = content if isinstance(content, str) else json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content)
-        (workspace / name).write_text(text, encoding="utf-8")
+        (workspace / name).write_text(file_text(name, content), encoding="utf-8")
 
 
 def linted(path: Path) -> None:
@@ -1816,7 +1871,7 @@ def move(
                 if written_code or volatile or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
-                        answer, own = (wrong["answer.json"], {name: json.dumps(content) if name.endswith(".json") else str(content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
+                        answer, own = (wrong["answer.json"], {name: file_text(name, content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
                         try:
                             build_output(answer | extra, task.output_type)
                             accepted = plugin_accepts(manifest, task, arguments, reference, answer | extra, own)
