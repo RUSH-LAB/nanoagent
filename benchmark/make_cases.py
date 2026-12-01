@@ -2165,7 +2165,7 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
         raise
 
 
-PATH_PLACEHOLDER = "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
+PATH_PLACEHOLDER = "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>"
 
 
 def path_fields(expected: Any) -> set[str]:
@@ -2185,6 +2185,7 @@ def reshaped(text: str, schema: dict[str, Any], paths: set[str] = frozenset()) -
     text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
     # Where a file goes is said one way: relative to the agent's working directory.
     text = re.sub(r"relative to the (plugin |current )?(workspace|directory)", "relative to your working directory", text)
+    text = re.sub(r"in the (current |plugin )?workspace\b", "in your working directory", text)
     text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
     match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
     if match is None:
