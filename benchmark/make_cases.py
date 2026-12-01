@@ -1282,7 +1282,7 @@ def case_prompt(
         problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed, volatile)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
-        given = f"{text}\n{task.instructions}".lower()
+        given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
@@ -1808,6 +1808,10 @@ def move(
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
+                # A run-id-like token (12+ hex digits) in the answer or its files' paths that the case does not give is
+                # the agent's own choice, like a run id: volatile, so no one value is pinned.
+                case_text = json.dumps(data, ensure_ascii=False) + "".join(plugins.CASE_FILES.get())
+                volatile |= {token for text in [*(leaf for leaf in leaves(full) if isinstance(leaf, str)), *files] for token in re.findall(r"\b[0-9a-f]{12,}\b", text) if token not in case_text}
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
                 # A run id or digest that differs each making is no one answer: check holds the task's logic.
                 if written_code or volatile or any(accepted for _, accepted in judged[1:]):
