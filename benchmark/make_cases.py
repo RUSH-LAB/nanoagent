@@ -1383,7 +1383,7 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
     sentence (such as a name or a title); a number matched by value, any other word as written. A formula
     fragment (a word with _, +, *, = or ^, such as rsi_period+1) and an answer's value (``computed``) are not data."""
-    given = f"{prompt}\n{skill}"
+    given = f"{prompt}\n{skill}".replace("\u2019", "'").replace("\u2018", "'")  # a curly apostrophe is one (O’Hare)
     numbers = {Decimal(found) for found in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?:e-?\d+)?", given)}
     words = set()
     for found in re.finditer(r"[\w@.+/:-]*[\d@][\w@.+/:-]*", rules):
