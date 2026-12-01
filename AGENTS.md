@@ -12,7 +12,7 @@
 
 ## Paper
 
-Our paper is `research/paper/`, in ICML 2026 style, and has one section: how the benchmark is run. `paper.tex` holds the preamble and inputs it from `sections/1_method.tex`. Every number it states is a macro in `research/paper/tables/numbers.tex`, and every table is a file beside it, which `uv run research/paper/make_tables.py` generates from `submissions/`, `cases/`, `tasks/`, `benchmark/` and the current runs in `outputs/`; never type a count by hand. Build from `research/paper/` with `latexmk -pdf paper.tex`, check the log for errors and undefined references, then `latexmk -c`; `paper.pdf` stays out of git.
+Our paper is `research/paper/`, in ICML 2026 style, and has one section: how the benchmark is run. `paper.tex` holds the preamble and inputs it from `sections/1_method.tex`. Every number it states is a macro in `research/paper/tables/numbers.tex`, and every table is a file beside it, which `uv run research/paper/make_tables.py` generates from `submissions/`, `cases/`, `tasks/`, `benchmark/` and the current runs in `outputs/`; never type a count by hand. Build from `research/paper/` with `latexmk -pdf paper.tex`, check the log for errors and undefined references, then `latexmk -c`, which keeps `paper.pdf`: the built `paper.pdf` is committed with every paper change.
 
 ## Configuration
 

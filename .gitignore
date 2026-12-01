@@ -233,7 +233,6 @@ node_modules/
 benchmark/pi-runner/dist/
 
 # The paper's build.
-research/paper/paper.pdf
 research/paper/paper.bbl
 
 # A task's own files are always tracked, whatever the patterns above (an input log, a skill resource).

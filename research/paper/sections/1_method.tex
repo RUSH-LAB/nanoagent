@@ -1,24 +1,83 @@
 \section{How the Benchmark Is Run}
 \label{sec:method}
 
-\paragraph{Tasks.} Every task comes from a plugin a student wrote: a few tools for some job, tasks that use them, and a checker that decides by code alone whether an answer is right. We collected \NumTasks{} valid tasks from \NumAccounts{} students. A made task stands on its own: a skill that states the task's rules and the exact shape of the answer, one or more cases, each a plain-English request holding all of its data, and for each case a short verifier with the expected answer stored inside it. Nothing of the student's code is used when a task is run or judged.
+\paragraph{Overview.} The benchmark gives coding agents small, well-defined jobs and checks their answers with code. It works in the steps below, in this order; each has its own subsection.
+\begin{enumerate}
+  \item \emph{Collect tasks.} Students wrote plugins, each a job with tools and a checker. We keep the valid ones as tasks.
+  \item \emph{Build each task.} We turn each plugin into a self-contained task: written instructions, one or more requests (cases), and a program that checks the answer to each case.
+  \item \emph{Run.} One run gives one case to one agent using one model, inside a sealed sandbox, with the same settings for every agent.
+  \item \emph{Record and measure.} Each run keeps everything it produced. From these records we judge the answer and measure time, tokens and cost.
+  \item \emph{Count.} We count only runs made with the current benchmark and the current version of each task.
+\end{enumerate}
 
-\paragraph{One run.} A run gives one coding agent one case. The agent gets the same one-line system prompt as every other agent, the case's request word for word, and the task's skill installed where that agent looks for skills. It works in a folder that starts empty but for any files the case provides, inside a sandbox that lets it write only there and reach no network but its model and the few hosts a live case names. The agent writes its answer to a file. The case's verifier then compares that file, and any files the case says the agent must write, with the stored answer, by exact equality unless the task truly allows several answers. No model takes part in any verdict.
+\subsection{Collecting tasks}
 
-\paragraph{The same setup for every agent.} We compare \Harnesses{} agents (claude, codex, hermes, pi and dsh), each at a pinned version, on one model. Every model call passes through a small proxy we run beside the agent, which sets three things on it whatever the agent asked for: the one provider that serves it, with no fallback to another; the reasoning effort, \ReasoningEffort{}; and the output ceiling, \MaxOutputTokens{} tokens, the most the provider allows, so that no agent is held below another. Each setting goes in the field the agent's own API reads. Every agent is also told the model's context window, \ContextWindow{} tokens, so that none guesses it for a model it does not know, and none compacts its history earlier than another for that reason. Each is told in its own way: claude through its environment, codex through an entry in its model catalog, hermes through its configured context length, pi on its model, and dsh on its model entry. Every agent runs as a single agent loop: the tools with which it would start, message or orchestrate other agents are turned off, each through its own setting, and a run in which an agent starts one anyway fails. An agent has \Timeout{} seconds.
+Each task starts as a plugin that a student wrote. A plugin is a few tools for some job, tasks that use them, and a checker that decides by code alone whether an answer is right. We keep a plugin only if it makes a valid task; the others are listed with the reason they were rejected. This leaves \NumTasks{} tasks from \NumAccounts{} students.
 
-\paragraph{What a run leaves.} Each run has a folder of its own, named after its task, the task's code version, its case, agent, model and start, and holding exactly four things. The \emph{result} states every value once, in five groups: which run it is; what the agent was given (the request and the skill); the result (the verifier's verdict and reason, any error, the expected answer, the answer the agent wrote and its last message); the workspace; and efficiency, described below. The \emph{transcript} is one list of entries in time order. Each entry is one thing that happened and holds one piece of content, with its time and the number of the model call that produced it, in one of \EntryTypes{} types in five groups. The setup comes first: the system prompt and the request as the benchmark gives them, the tool definitions the agent sent, and, only when the agent sent the model something different from what it was given, the system prompt or the request as the agent modified it. The model's own output is its reasoning, its message and its tool calls; the agent's is each tool result. What the agent injected on its own is kept apart from what it was given: a whole system, user or developer message it added to its requests, and text it added inside a user message or around a tool's output. Last come the agent's events: an error, a retry and a compaction of the history. Every version of the system prompt, the tools or the request, and every injection, is recorded once, when the agent first sends it, not again each time a later request repeats the conversation. The \emph{workspace} is kept exactly as the agent left it, and the result sorts its files into three groups: the files the case gave (each unchanged, changed or removed), the files the verifier judged, and everything else. Last, the \emph{raw} records are kept untouched, byte for byte, in two places: what the proxy saw, which is each model request in full and its response as it arrived, the same for every agent; and what the agent itself produced, under its own names: its standard output and error and its own session files. The transcript is built from the raw records.
+\subsection{Building a task}
 
-\paragraph{What we measure.} The run's total time runs from handing the agent its work to having its answer. Model time is taken on the proxy's clock, so it is measured the same way for every agent: each request's time from sending its body to the last byte of its response, summed over requests. Time to first token is the first request's time to the first event of its response, and generation time is each response's time from its first event to its last byte, summed. Tool time is the time during which any tool was running, from each tool execution's start to its end, with tools running at once counted once. The rest is the agent's own overhead. We count tokens sent and received, with cache reads, cache writes and reasoning broken out, and compute cost ourselves from those counts at the provider's listed prices, the same for every agent.
+We turn each plugin into a task that stands on its own. A task has these parts.
+\begin{enumerate}
+  \item A \emph{skill}: a short document in plain English. It states the task's rules and the exact format of the answer file. It holds no case data and no answers.
+  \item One or more \emph{cases}. A case is a request a real user might type, with all the data it needs written into it. A case may also come with starting files, and may name the web hosts it needs, if any.
+  \item One \emph{verifier} per case: a short program that holds the expected answer and compares the agent's answer with it. By default the answer must equal the expected one exactly. A verifier accepts other answers only when the case truly has several right ones.
+\end{enumerate}
+Each verifier is tested when it is built. It must accept the expected answer, and it must reject every copy of that answer with one value changed. The student's own checker must also accept the expected answer. Once a task is built, none of the student's code is used again, neither to run the task nor to judge it. There are \NumCases{} cases in all.
 
-\paragraph{Failures and many runs.} A failure before the agent gets its work is the benchmark's fault: it leaves no result and is not counted against the agent. Once the agent has its work, every run has a result: an agent that crashes, whose model call the provider refuses, or that runs out of time is marked wrong, and what it spent is kept. Up to \MaxParallel{} runs go side by side, each independent. A case that already has its result for the current code of its task is not run again, so an interrupted sweep resumes where it stopped.
+\subsection{One run}
 
-\paragraph{Efficiency.} \Cref{tab:efficiency} gives each agent's mean efficiency per run over the \NumRuns{} runs of the current code of every task and of the benchmark, which cover the \NumCases{} cases of the \NumTasks{} tasks. Every column is measured as described above: the seconds split into model time, tool time and the agent's overhead; the model calls and tool calls; the tokens sent, of which cached, and received; and the cost.
+A run is one case, one agent and one model. We compare \Harnesses{} agents (claude, codex, hermes, pi and dsh) on the same model. A run goes like this.
+\begin{enumerate}
+  \item \emph{Prepare a sandbox.} The agent gets a working folder that is empty except for the case's starting files, and a private home folder. It can write only to these and to its own log folder, and it cannot read other runs. It can reach only the model, through our proxy (below), and the hosts the case names.
+  \item \emph{Give the agent its work.} Every agent gets the same one-line system prompt, ``You are a helpful assistant.'' Its first message is the case's request, word for word. The task's skill is installed where that agent normally looks for skills.
+  \item \emph{Let it work.} The agent works alone, as a single loop. Its tools for starting or directing other agents are turned off; a run in which an agent starts one anyway fails. It has \Timeout{} seconds.
+  \item \emph{Judge the answer.} The agent writes its answer to a file. The case's verifier compares that file with the expected answer and returns right or wrong, with a reason. No model takes part in the verdict.
+\end{enumerate}
 
-\paragraph{Difficulty.} We rate a case by the number of tool calls codex made on it, averaged over codex's runs of the case: easy at two or fewer, medium at three or four, hard at five or more. Of the \NumCodexCases{} cases codex has a run for, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard. \Cref{tab:difficulty} gives each agent's share of right answers at each level, over its own runs of those cases.
+\paragraph{The same conditions for every agent.} Every model call from every agent passes through one small proxy that we run beside the agent. Whatever the agent asked for, the proxy sets these on each call:
+\begin{enumerate}
+  \item the provider: the same provider serves every call, with no fallback to another;
+  \item the reasoning effort: \ReasoningEffort{};
+  \item the output limit: \MaxOutputTokens{} tokens, the most this provider allows, so that no agent is held to a lower limit than another.
+\end{enumerate}
+Every agent is also told the model's context window, \ContextWindow{} tokens. Otherwise an agent that does not know the model would have to guess it, and might shorten its history sooner than the others.
+
+Every agent is installed at an exact version from lock files, with exact versions of Node, Python and uv. A run fails if the agent reports a different version from the one it should be.
+
+\subsection{What a run records and what we measure}
+
+Each run gets its own folder, which holds:
+\begin{itemize}
+  \item the \emph{result}: which run it is, what the agent was given, the verifier's verdict and reason, any error, the expected answer, the agent's answer and last message, and the measures below;
+  \item the \emph{transcript}: everything that happened, in time order (below);
+  \item the \emph{workspace}, exactly as the agent left it;
+  \item the \emph{raw records}, kept byte for byte: every model request and response as the proxy saw it, and the agent's own output and session files.
+\end{itemize}
+The transcript is built from the raw records. Each entry is one event, with its time and the model call that produced it. There are \EntryTypes{} types of entry, in these kinds: the setup (the system prompt, request and tool list, plus the agent's own version of the prompt or request when it sent the model something different); what the model wrote (reasoning, messages and tool calls); tool results; text the agent added on its own (whole messages, or text inside a message or around a tool's output), kept apart from what it was given; and the agent's own events (errors, retries and shortening of its history). Each piece of text is recorded once, when it is first sent, although later requests repeat the whole conversation.
+
+\paragraph{The verdict.} A run is right only if the verifier accepts the answer. If the agent crashes, the provider refuses a call, or the agent runs out of time, the run is wrong, and what it spent is still kept. If the benchmark itself fails before the agent gets its work, the run leaves no result and is not counted against the agent.
+
+\paragraph{The measures.} Every run is measured the same way.
+\begin{itemize}
+  \item \emph{Total time}: from giving the agent its work to having its answer.
+  \item \emph{Model time}: for each model call, the time from sending the request to the last byte of the response, summed over calls. It is taken on the proxy's clock, so it is measured alike for every agent.
+  \item \emph{Tool time}: the time during which at least one tool was running. Tools that run at the same time count once.
+  \item \emph{Overhead}: the rest of the total time.
+  \item \emph{Calls}: the number of model calls the proxy answered, and the number of tool calls the model made.
+  \item \emph{Tokens}: tokens sent and received, as the agent reports them, with cache reads, cache writes and reasoning counted separately.
+  \item \emph{Cost}: computed by us from those token counts at the provider's listed prices, alike for every agent.
+\end{itemize}
+
+\subsection{Which runs count}
+
+Each run is labeled with the benchmark's version and a fingerprint of its task's files, which changes whenever any of those files changes. We raise the benchmark's version whenever a change could alter a run's result. Only runs of the current version and the current fingerprint count. So when a task or the benchmark changes, the old runs stop counting and the cases are run again.
+
+A sweep runs every case with every agent, up to \MaxParallel{} runs at once, each independent of the others. It skips any case that already has a counted run, so a stopped sweep picks up where it left off.
+
+\Cref{tab:efficiency} gives each agent's average per run over the \NumRuns{} counted runs of the \NumCases{} cases. \Cref{tab:difficulty} splits the cases by difficulty, rated by how many tool calls codex made on each case (averaged over its runs of the case), with the bounds shown in the table. Of the \NumCodexCases{} cases codex ran, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard.
 
 \begin{table*}[t]
-  \caption{Each agent's mean efficiency per run. Right is the share of runs whose verifier accepted the answer; cost is in US cents.}
+  \caption{Each agent's average per run. Right: share of runs the verifier accepted. Seconds: total time, split into model time, tool time and overhead. Calls: model calls and tool calls. Tokens: sent (of which read from cache) and received, in thousands. Cost: in US cents.}
   \label{tab:efficiency}
   \centering
   \small
@@ -26,7 +85,7 @@
 \end{table*}
 
 \begin{table}[t]
-  \caption{Cases by difficulty, rated by codex's tool calls on them (in parentheses), and each agent's share of right answers at each level.}
+  \caption{Share of right answers by case difficulty. A case's difficulty is the number of tool calls codex made on it, with each level's range in parentheses. Cases: the number of cases at that level.}
   \label{tab:difficulty}
   \centering
   \small
