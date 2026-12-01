@@ -460,12 +460,14 @@ def relative_paths(value: Any, workspace: Path) -> Any:
 
 def readdressed(expected: dict[str, Any], answer: dict[str, Any], files: dict[str, str]) -> tuple[dict[str, Any], dict[str, str]]:
     """Another answer with its files kept consistent, as the agent would write them: a text of EXPECTED the answer
-    changes (other code) is changed in the files too, and a file named by the sha256 of its content is renamed,
-    with that digest swapped wherever the answer holds it."""
+    changes (other code) is changed in the files too, the sha256 of a changed text swapped for the new text's,
+    and a file named by the sha256 of its content renamed, with that digest swapped wherever the answer holds it."""
     changed = {expected[key]: answer[key] for key in expected if isinstance(expected[key], str) and isinstance(answer.get(key), str) and answer[key] != expected[key]}
     escaped = {json.dumps(old, ensure_ascii=False)[1:-1]: json.dumps(new, ensure_ascii=False)[1:-1] for old, new in changed.items()}
     files = {name: swapped(content, escaped) if not content.startswith(BINARY) else content for name, content in files.items()}
-    digests = {}
+    # A digest of a changed text (a record named by the sha256 of the code) is that of the new text.
+    digests = {hashlib.sha256(old.encode("utf-8")).hexdigest(): hashlib.sha256(new.encode("utf-8")).hexdigest() for old, new in changed.items()}
+    files = {name: swapped(content, digests) if not content.startswith(BINARY) else content for name, content in files.items()}
     for name, content in files.items():
         for token in re.findall(r"\b[0-9a-f]{64}\b", name):
             digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
