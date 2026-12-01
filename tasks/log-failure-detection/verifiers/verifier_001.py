@@ -9,6 +9,7 @@ order the skill fixes, text as written, and true or false never taken for a numb
 first value that differs.
 """
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -49,6 +50,9 @@ def check(workspace):
             pending.append((name, json.loads(text) if name.endswith(".json") else text, EXPECTED[name]))
         except json.JSONDecodeError as error:
             return {"correct": False, "reason": f"{name} is not JSON: {error}"}
+    report = EXPECTED["answer.json"]["path"]
+    if hashlib.sha256((Path(workspace) / report).read_bytes()).hexdigest() != EXPECTED["answer.json"]["digest"]:
+        return {"correct": False, "reason": f"the SHA-256 of {report}'s bytes is not its digest"}
     while pending:
         where, got, want = pending.pop()
         if isinstance(want, dict) and isinstance(got, dict):
