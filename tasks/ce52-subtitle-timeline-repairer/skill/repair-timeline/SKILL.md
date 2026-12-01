@@ -52,22 +52,22 @@ The `task` object in both files has `case_id`, `offset_ms`, `duration_ms`, and `
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "run": "<string>",
   "task": {
     "case_id": "<one of tutorial, overlap, edges, empty>",
-    "offset_ms": "<a whole number, not text: integer shift, from -60000 to 60000 milliseconds>",
-    "duration_ms": "<a whole number, not text: video duration, from 1 to 120000 milliseconds>",
-    "gap_ms": "<a whole number, not text: minimum gap between retained cues, from 0 to 5000 milliseconds>"
+    "offset_ms": <a whole number: integer shift, from -60000 to 60000 milliseconds>,
+    "duration_ms": <a whole number: video duration, from 1 to 120000 milliseconds>,
+    "gap_ms": <a whole number: minimum gap between retained cues, from 0 to 5000 milliseconds>
   },
   "subtitles": [
     {
       "id": "<original unique cue ID>",
-      "start_ms": "<a whole number, not text: start in integer milliseconds>",
-      "end_ms": "<a whole number, not text: end in integer milliseconds>",
+      "start_ms": <a whole number: start in integer milliseconds>,
+      "end_ms": <a whole number: end in integer milliseconds>,
       "text": "<exact original subtitle text>"
     }
   ],

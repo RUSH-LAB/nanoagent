@@ -45,11 +45,11 @@ When `catalog.json` is complete, report the number of entries you wrote, as a wh
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "total": "<a whole number, not text: how many current sources match the filter>"
+  "total": <a whole number: how many current sources match the filter>
 }
 ```
 

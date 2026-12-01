@@ -29,11 +29,11 @@ description: Counts the personal authors that PubMed lists on a paper. Use when 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "coauthor_count": "<a whole number, not text: number of personal authors PubMed lists on that paper, including the first>"
+  "coauthor_count": <a whole number: number of personal authors PubMed lists on that paper, including the first>
 }
 ```
 

@@ -69,19 +69,19 @@ Write `ns_mp` and `ew_mp` as JSON numbers, not strings. Use a trailing `.0` for 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "session": "<string>",
-  "board": "<a whole number, not text: integer>",
-  "top": "<a whole number, not text: the top on the board>",
+  "board": <a whole number: integer>,
+  "top": <a whole number: the top on the board>,
   "rows": [
     {
-      "table": "<a whole number, not text: integer>",
-      "ns_score": "<a whole number, not text: north-South's score at the table under Law 77>",
-      "ns_mp": "<a number, not text: north-South's matchpoints>",
-      "ew_mp": "<a number, not text: east-West's matchpoints>"
+      "table": <a whole number: integer>,
+      "ns_score": <a whole number: north-South's score at the table under Law 77>,
+      "ns_mp": <a number: north-South's matchpoints>,
+      "ew_mp": <a number: east-West's matchpoints>
     }
   ],
   "path": "<the saved file, scores/<session>-board<board>.json>"

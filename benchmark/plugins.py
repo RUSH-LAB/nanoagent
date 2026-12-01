@@ -41,6 +41,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import tomllib
 from collections.abc import Iterator, Sequence
 from contextlib import AsyncExitStack, contextmanager
 from dataclasses import dataclass, field
@@ -667,7 +668,18 @@ def prepared_plugin(plugin: str, timeout: float) -> Iterator[Path]:
         with launch(["uv", "lock", "--check", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
             completed = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
         if completed.returncode:
-            raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+            # A lock stale only in the plugin's own version entry is relocked in this copy, never in the submission.
+            before = (root / "uv.lock").read_text(encoding="utf-8").splitlines()
+            with launch(["uv", "lock", "--quiet"], root=root, env={}, writable=[root], hosts=INSTALL_HOSTS) as (argv, env):
+                relocked = subprocess.run(argv, cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+            after = (root / "uv.lock").read_text(encoding="utf-8").splitlines()
+            name = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["name"]
+            changed = [index for index, (old, new) in enumerate(zip(before, after)) if old != new]
+            if relocked.returncode or len(before) != len(after) or not changed or any(
+                not before[index].startswith("version = ") or before[index - 1] != f'name = "{name}"' for index in changed
+            ):
+                raise RuntimeError(f"{plugin}: `uv lock --check` failed: {(completed.stderr or completed.stdout).strip() or f'exit {completed.returncode}'}")
+            print(f"{plugin}: uv.lock was stale only in {name}'s own version; relocked in the copy made for this run", flush=True)
         yield root
 
 
@@ -906,7 +918,7 @@ SKILL = """\
 
 ## Your answer
 
-""" + ANSWER_LOCATION + """: one JSON object of this shape, each `<...>` replaced by its value.
+""" + ANSWER_LOCATION + """: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {shape}
@@ -931,13 +943,37 @@ def _plain(description: str) -> str:
     return re.split(r",? such as |: ", description, maxsplit=1)[0].strip().rstrip(".,")
 
 
+# A placeholder written without quotes (a number's, a boolean's, a nullable value's) is wrapped in UNQUOTED until
+# the shape is written out as JSON (unquoted), which drops the wrapping and its quotes.
+UNQUOTED = "\x00"
+# The type a placeholder written without quotes names.
+PLACEHOLDER_KINDS = {"integer": "a whole number", "number": "a number", "boolean": "true or false"}
+
+
+def unquoted(text: str) -> str:
+    """The JSON text of a shape, its UNQUOTED placeholders written without quotes."""
+    return re.sub(r'"\\u0000(.*?)\\u0000"', r"\1", text)
+
+
+def placeholder(kind: str | None, what: str, nullable: bool) -> str:
+    """A value's placeholder: "<what it is>" for text; for a number, a boolean or a nullable value its type
+    first and no quotes, such as <a whole number: usable addresses> or <a number or null: the score>."""
+    hint = PLACEHOLDER_KINDS.get(kind)
+    if hint is None and not nullable:
+        return f"<{what}>"
+    hint = f"{hint or 'text'} or null" if nullable else hint
+    return f"{UNQUOTED}<{hint}: {what}>{UNQUOTED}"
+
+
 def _shape(schema: dict[str, Any]) -> Any:
-    """The JSON Schema's shape, every value a placeholder: "<what it is>", never an example value; a number's
-    or boolean's placeholder says so, since it is written without quotes."""
+    """The JSON Schema's shape, every value a placeholder (see placeholder()), never an example value."""
     if "anyOf" in schema:
-        shape = _shape(next(option for option in schema["anyOf"] if option.get("type") != "null") | {"description": schema.get("description", "")})
+        option = next(option for option in schema["anyOf"] if option.get("type") != "null") | {"description": schema.get("description", "")}
         nullable = any(option.get("type") == "null" for option in schema["anyOf"])
-        return f"{shape[:-1]}, or null>" if nullable and isinstance(shape, str) else shape
+        if nullable and option.get("type") not in ("object", "array") and "enum" not in option:
+            what = _plain(option.get("description", ""))
+            return placeholder(option.get("type"), what[:1].lower() + what[1:] if what else option.get("type", "value"), True)
+        return _shape(option)
     kind = schema.get("type")
     if kind == "object":
         if not schema.get("properties") and isinstance(schema.get("additionalProperties"), dict):
@@ -948,9 +984,7 @@ def _shape(schema: dict[str, Any]) -> Any:
     if "enum" in schema:
         return "<one of " + ", ".join(_text(value) for value in schema["enum"]) + ">"
     what = _plain(schema.get("description", ""))
-    what = what[:1].lower() + what[1:] if what else kind
-    unquoted = {"integer": "a whole number", "number": "a number", "boolean": "true or false"}.get(kind)
-    return f"<{unquoted}, not text: {what}>" if unquoted else f"<{what}>"
+    return placeholder(kind, what[:1].lower() + what[1:] if what else kind, False)
 
 
 def _fields(schema: dict[str, Any], depth: int = 0) -> list[str]:
@@ -1046,7 +1080,7 @@ def skill_text(
         frontmatter=yaml.safe_dump({"name": name or task.id, "description": check_description(task, description)}, sort_keys=False, allow_unicode=True, width=10000),
         title=(name or task.id).replace("-", " ").capitalize(),
         body=body.strip(),
-        shape=json.dumps(_shape(schema), indent=2),
+        shape=unquoted(json.dumps(_shape(schema), indent=2)),
         fields="\n".join(_fields(schema)),
         order="".join(f"\n{rule}\n" for rule in rules),
         decline=DECLINE if decline else "",

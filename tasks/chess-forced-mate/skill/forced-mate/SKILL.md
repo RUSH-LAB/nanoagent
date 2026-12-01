@@ -63,23 +63,23 @@ Write each move of the line in standard algebraic notation (SAN): the piece lett
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "answer": "<ready-to-display answer, including checked SAN, independently verified with the result>",
   "request": {
     "fen": "<the given FEN, exactly>",
-    "max_moves": "<a whole number, not text: 1, 2, or 3 attacker moves>"
+    "max_moves": <a whole number: 1, 2, or 3 attacker moves>
   },
   "status": "<one of forced_mate, no_forced_mate_within_bound>",
-  "first_move": "<first certified winning UCI move, or null when no mate within the bound, or null>",
+  "first_move": <text or null: first certified winning UCI move, or null when no mate within the bound>,
   "line": [
     {
       "move": "<legal UCI coordinate move, e.g. e2e4, e1g1, a7a8n; never null moves>",
       "fen": "<complete resulting FEN, with en-passant field in strict FEN form>",
-      "in_check": "<true or false, not text: boolean>",
-      "checkmate": "<true or false, not text: boolean>"
+      "in_check": <true or false: boolean>,
+      "checkmate": <true or false: boolean>
     }
   ],
   "line_audit": {
@@ -89,29 +89,29 @@ Write `answer.json` in the folder you were started in (your working directory), 
         "<string>"
       ]
     },
-    "legal": "<true or false, not text: true only if every supplied move is legal from its preceding position>",
-    "first_illegal_index": "<a whole number, not text: zero-based index of first illegal move; null if all are legal, or null>",
+    "legal": <true or false: true only if every supplied move is legal from its preceding position>,
+    "first_illegal_index": <a whole number or null: zero-based index of first illegal move; null if all are legal>,
     "steps": [
       {
         "move": "<legal UCI coordinate move, e.g. e2e4, e1g1, a7a8n; never null moves>",
         "fen": "<complete resulting FEN, with en-passant field in strict FEN form>",
-        "in_check": "<true or false, not text: boolean>",
-        "checkmate": "<true or false, not text: boolean>"
+        "in_check": <true or false: boolean>,
+        "checkmate": <true or false: boolean>
       }
     ],
     "final_fen": "<position after the legal prefix; starting FEN if prefix empty>",
-    "ends_in_checkmate": "<true or false, not text: true only when the entire supplied line is legal and its final position is mate>",
+    "ends_in_checkmate": <true or false: true only when the entire supplied line is legal and its final position is mate>,
     "winner": "<one of white, black, or null>",
-    "is_mating_line": "<true or false, not text: true only for a nonempty legal line ending in checkmate by the original side to move. A mating line alone does not prove the opponent cannot defend differently>"
+    "is_mating_line": <true or false: true only for a nonempty legal line ending in checkmate by the original side to move. A mating line alone does not prove the opponent cannot defend differently>
   },
   "proof": [
     {
-      "winning": "<true or false, not text: whether the original side to move forces mate within the remaining ply bound>",
+      "winning": <true or false: whether the original side to move forces mate within the remaining ply bound>,
       "reason": "<one of branch, checkmate, stalemate, insufficient_material, horizon>",
       "children": [
         {
           "move": "<string>",
-          "child": "<a whole number, not text: index of a later proof node; each non-root node has exactly one parent>"
+          "child": <a whole number: index of a later proof node; each non-root node has exactly one parent>
         }
       ]
     }

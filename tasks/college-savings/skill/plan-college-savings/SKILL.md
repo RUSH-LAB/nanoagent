@@ -85,28 +85,28 @@ If a rate was not supplied and a default was used, show the defaulted value and 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "monthly_plan_possible": "<whether a fixed monthly contribution can fund all annual bills; true also when zero contributions suffice>",
+  "monthly_plan_possible": <true or false: whether a fixed monthly contribution can fund all annual bills; true also when zero contributions suffice>,
   "reason": "<funded or upfront_funding_gap. Affordability is reported separately>",
-  "minimum_monthly_contribution_cents": "<smallest contribution in whole cents; null when enrollment today leaves an upfront funding gap>",
-  "projected_savings_at_enrollment_cents": "<account balance immediately before the first annual bill, including the final pre-enrollment deposit>",
-  "projected_total_college_cost_cents": "<sum of every inflation-adjusted annual college bill, not a present value>",
-  "projected_balance_after_final_payment_cents": "<remaining savings immediately after the final annual bill; null if the current situation cannot fund all bills>",
-  "additional_savings_needed_now_cents": "<minimum extra savings needed today when enrollment is immediate and unfunded; zero otherwise under the proposed monthly plan>",
-  "first_shortfall_month": "<first unfunded bill month, measured from today (0 means now); null for a funded monthly plan>",
-  "fits_monthly_budget": "<whether the minimum plan fits the supplied budget; null if no budget was given, false for an upfront funding gap>",
-  "monthly_budget_shortfall_cents": "<amount the monthly minimum exceeds the budget; null without a budget or without a possible monthly plan>",
+  "minimum_monthly_contribution_cents": <a whole number or null: smallest contribution in whole cents; null when enrollment today leaves an upfront funding gap>,
+  "projected_savings_at_enrollment_cents": <a whole number: account balance immediately before the first annual bill, including the final pre-enrollment deposit>,
+  "projected_total_college_cost_cents": <a whole number: sum of every inflation-adjusted annual college bill, not a present value>,
+  "projected_balance_after_final_payment_cents": <a whole number or null: remaining savings immediately after the final annual bill; null if the current situation cannot fund all bills>,
+  "additional_savings_needed_now_cents": <a whole number: minimum extra savings needed today when enrollment is immediate and unfunded; zero otherwise under the proposed monthly plan>,
+  "first_shortfall_month": <a whole number or null: first unfunded bill month, measured from today (0 means now); null for a funded monthly plan>,
+  "fits_monthly_budget": <true or false or null: whether the minimum plan fits the supplied budget; null if no budget was given, false for an upfront funding gap>,
+  "monthly_budget_shortfall_cents": <a whole number or null: amount the monthly minimum exceeds the budget; null without a budget or without a possible monthly plan>,
   "assumptions": {
-    "months_until_enrollment": "<whole months until enrollment (0 to 360); ask if missing. N months means N month-end deposits before the first bill>",
-    "current_savings_cents": "<current college savings in integer cents; ask if missing. Use one currency>",
-    "annual_college_cost_cents": "<annual all-in college cost in today's money, integer cents; ask if missing. Include tuition/housing as desired>",
-    "college_years": "<number of annual college bills (1 to 10); ask if missing>",
-    "investment_return_bps": "<nominal annual investment return in basis points; null defaults to 500 (5%). Monthly return = annual rate / 12>",
-    "cost_inflation_bps": "<annual college-cost inflation in basis points; null defaults to 400 (4%). Applied at 12-month anniversaries from today>",
-    "monthly_budget_cents": "<optional affordable monthly contribution in cents; null means no budget supplied, not a cap on the required amount>"
+    "months_until_enrollment": <a whole number: whole months until enrollment (0 to 360); ask if missing. N months means N month-end deposits before the first bill>,
+    "current_savings_cents": <a whole number: current college savings in integer cents; ask if missing. Use one currency>,
+    "annual_college_cost_cents": <a whole number: annual all-in college cost in today's money, integer cents; ask if missing. Include tuition/housing as desired>,
+    "college_years": <a whole number: number of annual college bills (1 to 10); ask if missing>,
+    "investment_return_bps": <a whole number: nominal annual investment return in basis points; null defaults to 500 (5%). Monthly return = annual rate / 12>,
+    "cost_inflation_bps": <a whole number: annual college-cost inflation in basis points; null defaults to 400 (4%). Applied at 12-month anniversaries from today>,
+    "monthly_budget_cents": <a whole number or null: optional affordable monthly contribution in cents; null means no budget supplied, not a cap on the required amount>
   },
   "defaults_applied": [
     "<string>"

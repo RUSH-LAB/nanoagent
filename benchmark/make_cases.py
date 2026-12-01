@@ -116,6 +116,9 @@ class MakeCasesConfig(Config):
     move: list[str] = MISSING
     # Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
     remake: list[str] = MISSING
+    # Re-render every made task's answer shape (placeholders of numbers, booleans and nullable values without
+    # quotes) and its working-directory wording, from its contract's types; nothing else of a skill changes.
+    reshape: bool = MISSING
     skill_prompt: str = MISSING
     # The model's request for a case's prompt, with the task's {skill} name and {description} and the case's {data}.
     case_prompt: str = MISSING
@@ -281,9 +284,15 @@ def derived(text: str, given: str) -> bool:
 
 
 def structured(text: str) -> bool:
-    """Whether ``text`` is a JSON object or list: a record built by rules, not prose."""
+    """Whether ``text`` is a JSON object or list, or JSON Lines of objects (a call ledger): a record built by
+    rules, not prose."""
     try:
         return isinstance(json.loads(text), dict | list)
+    except ValueError:
+        pass
+    try:
+        lines = [line for line in text.splitlines() if line.strip()]
+        return bool(lines) and all(isinstance(json.loads(line), dict) for line in lines)
     except ValueError:
         return False
 
@@ -313,6 +322,8 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
     a copy with one value changed."""
     build_output(answer, task.output_type)
+    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/[A-Za-z]", leaf)):
+        raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
     files = (run_files or {}) | files
@@ -456,7 +467,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
-            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
+            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     for read in reads:
         if "untraceable" in read:
@@ -763,7 +774,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     ),
                 },
             ]
-            error, errors, outputs, reads, seen, run_files, run_outputs, variant = None, [], {}, {}, None, {}, [], None
+            error, errors, outputs, reads, seen, run_files, run_outputs, variant, shown_inputs = None, [], {}, {}, None, {}, [], None, None
             # Only rejected proposals count against attempts; a turn that shows the model its calls' outputs does not.
             for attempt in range(1, 3 * config.attempts + 1):
                 if len(errors) >= config.attempts:
@@ -782,6 +793,13 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     arguments, context = value["input"], value["context"]
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
+                    if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
+                        # The inputs' real paths, shown once, so the calls and the context name them exactly.
+                        shown_inputs = json.dumps(value["inputs"], sort_keys=True)
+                        made_paths = {name: len(content) for name, content in plugins.CASE_FILES.get().items()}
+                        messages.append({"role": "user", "content": f"Your inputs wrote these files (path: bytes): {json.dumps(made_paths)}\n\nPropose again, the same JSON object, naming these exact paths."})
+                        error = f"proposal {attempt} named inputs the model had not seen"
+                        continue
                     build_output(arguments, task.input_type)
                     # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
                     new, made = [], []
@@ -843,7 +861,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
                         reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
-                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False)])
+                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())])
                         absent = sorted(
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
                             if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown)
@@ -1146,7 +1164,8 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     missing = []
     for word in sorted(words - {""}):
         word = word.lstrip("+")
-        if re.search(r"[_+*=^]", word) or word in computed:
+        # A formula or code fragment (rsi_period+1, :8, number:02d, hashlib.sha256) is a rule for the skill, not data.
+        if re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
             continue
         try:
             found = Decimal(word) in numbers
@@ -1207,9 +1226,32 @@ def case_prompt(
     raise ValueError(f"{task.id}: no prompt of {config.attempts} gave the case's data and nothing else")
 
 
+# The most characters of the reference's own functions the skill model is shown.
+SOURCE_CHARS = 15000
+
+
+def rule_source(root: Path, manifest, task, tool: str, inputs: list[dict[str, Any]], timeout: float) -> str:
+    """The source of every plugin function the reference reaches on the cases' inputs (traced), so the skill
+    states their rules exactly; at most SOURCE_CHARS."""
+    named = set()
+    for arguments in inputs:
+        for read in traced(manifest, task, tool, arguments, timeout, pure=False)[1]:
+            path, _, function = read["read"].partition(":")
+            if function and path.endswith(".py"):
+                named.add((path, function))
+    parts = []
+    for path, function in sorted(named):
+        source = (root / path).read_text(encoding="utf-8")
+        for node in ast.walk(ast.parse(source)):
+            if isinstance(node, ast.FunctionDef) and node.name == function:
+                parts.append(ast.get_source_segment(source, node) or "")
+    return "\n\n".join(parts)[:SOURCE_CHARS]
+
+
 def skill_body(
     config: MakeCasesConfig, client: OpenAI, task, context: str, fields: list[str], orders: dict[str, str | None], files: dict[str, str], terms: set[str], decline: bool,
     forbidden: set[Any], banned: set[str], data_fields: set[str], tools: set[str], hidden: set[str], resources: dict[str, str], name: str,
+    source: str = "",
 ) -> tuple[str, str]:
     """The skill's description and general how-to, by the model, each kept only when code finds in it no
     case value and no plugin name; the description must also pass plugins.check_description, and the body
@@ -1228,6 +1270,12 @@ def skill_body(
     if resources:
         described += "\n\nThe skill's folder holds these files of the task's data, beside SKILL.md: the body must name each and say what it holds and how to read it (its format, its fields or columns). Their start:\n" + "\n".join(
             f"{name}:\n{content[:1500]}" for name, content in sorted(resources.items())
+        )
+    if source:
+        described += (
+            "\n\nThe task's own code applies these functions to work out the answer. State every rule of theirs the answer depends on, exactly:"
+            " what is hashed or counted, in which order, with which separators, encoding, rounding or masking, in plain words or exact formulas;"
+            " never name these functions, their files or the plugin.\n" + source
         )
     if terms:
         described += f"\n\nThe answers use these terms of the task, which the body must give exactly as written, saying when each applies: {', '.join(sorted(terms))}."
@@ -1456,7 +1504,7 @@ def enum_swaps(answer: dict[str, Any], schema: dict[str, Any]) -> list[dict[str,
 
 
 def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
-    """Copies of the answer with every float moved a hair (by 1e-9 of it) and rounded to 4 places: a student's
+    """Copies of the answer with every float moved a hair (by 1e-9, and by 1e-9 of it) and rounded to 4 places: a student's
     verifier that accepts one judges numbers within a tolerance, so the case has several correct answers."""
     def moved(value: Any, change) -> Any:
         if isinstance(value, float):
@@ -1467,7 +1515,7 @@ def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
             return {key: moved(entry, change) for key, entry in value.items()}
         return value
 
-    copies = [moved(answer, lambda number: number + 1e-9 * max(1.0, abs(number))), moved(answer, lambda number: round(number, 4))]
+    copies = [moved(answer, lambda number: number + 1e-9), moved(answer, lambda number: number + 1e-9 * max(1.0, abs(number))), moved(answer, lambda number: round(number, 4))]
     return [copy for copy in copies if copy != answer]
 
 
@@ -1653,13 +1701,13 @@ def move(
         # holds it, the task's instructions or rules must state it, and then the skill must give it.
         stated = f"{task.instructions}\n{rules}"
         for number, expected, data, check in made:
-            given = "\n".join(str(value) for value in leaves(data))
+            given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
                 if derived(text, given):
                     continue  # computed from the case's own words (a repaired record)
                 if structured(text):
                     # JSON text (a receipt, a hashed record): built by rules, so the skill names every key and says how each is derived.
-                    terms |= json_keys(json.loads(text))
+                    terms |= set().union(*(json_keys(json.loads(line)) for line in text.splitlines() if line.strip())) if "\n" in text.strip() else json_keys(json.loads(text))
                     continue
                 if check is None and text not in stated:
                     raise ValueError(f"{plugin} case {number}: EXPECTED holds the text {text!r}, which neither the case's data nor the task's rules give, so no agent can be expected to write it")
@@ -1669,7 +1717,8 @@ def move(
         decline = any(expected is None for _, expected, _, _ in made)
         # A field's description never shows an answer's value (an enum's options are shown anyway).
         hidden = {str(value) for _, expected, _, _ in made for value in leaves(expected or {}) if len(str(value)) > 1} - {str(value) for value in general}
-        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as)
+        source = rule_source(root, manifest, task, tool, [arguments for arguments, _, _, full, *_ in found if full is not None], config.timeout) if pinned else ""
+        description, body = skill_body(config, client, task, rules, fields, orders, example, terms, decline, forbidden, banned, data_fields - file_keys, tools, hidden, resources, named_as, source)
         if resources:
             body += "\n\n## Resource files\n\nThis skill's folder holds these files beside this SKILL.md, the task's own data, the same for every case; read them from there:\n\n" + "\n".join(
                 f"- `{name}`" for name in sorted(resources)
@@ -1684,7 +1733,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json"], named_as, shipped, tools),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
@@ -1747,6 +1796,54 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
         raise
 
 
+def reshaped(text: str, schema: dict[str, Any]) -> str:
+    """A SKILL.md with its answer shape re-rendered from the output's JSON ``schema`` (each placeholder kept,
+    a number's, a boolean's or a nullable value's written without quotes, with its type first) and every
+    other file's "in the current directory" made "in your working directory (the folder you were started in)";
+    the answer.json clause is left to benchmark/answer_location.py."""
+    # The answer.json clause is benchmark/answer_location.py's (plugins.ANSWER_LOCATION); any other file's location is said plainly.
+    text = text.replace("Write `answer.json` in your working directory (the folder you were started in)", plugins.ANSWER_LOCATION)  # an interim wording
+    text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
+    text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
+    match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
+    if match is None:
+        raise ValueError("the skill has no answer shape under ## Your answer")
+    # A shape already re-rendered has bare placeholders: quoted again, it reads as JSON.
+    # Only a bare placeholder that is a whole value (after "key": or alone on a list's line) is quoted again.
+    shape = json.loads(re.sub(r'(?m)(^\s*|: )<([^<>"\n]*)>(?=,?$)', r'\1"<\2>"', match.group(2)))
+
+    def render(value: Any, entry: dict[str, Any]) -> Any:
+        nullable = any(option.get("type") == "null" for option in entry.get("anyOf", []))
+        entry = next((option for option in entry.get("anyOf", []) if option.get("type") != "null"), entry)
+        if isinstance(value, dict):
+            properties = entry.get("properties", {})
+            return {key: render(item, properties.get(key, {})) if key in properties else item for key, item in value.items()}
+        if isinstance(value, list):
+            return [render(item, entry.get("items", {})) for item in value]
+        if isinstance(value, str) and value.startswith("<") and value.endswith(">") and "enum" not in entry:
+            what = re.sub(r"^(a whole number|a number|true or false|text)( or null)?(, not text)?: ", "", value[1:-1])
+            what = re.sub(r", or null$", "", what)
+            return plugins.placeholder(entry.get("type"), what, nullable)
+        return value
+
+    rendered = plugins.unquoted(json.dumps(render(shape, schema), indent=2, ensure_ascii=False))
+    return text[: match.start(2)] + rendered + text[match.end(2):]
+
+
+def reshape_all() -> None:
+    """Re-render every made task's skill (reshaped), from its plugin's contract: the benchmarked task's output."""
+    for folder in sorted(path for path in plugins.TASKS.iterdir() if path.is_dir()):
+        manifest = plugins.load_manifest(plugins.SUBMISSIONS / folder.name)
+        _, _, task_id = plugin_row(plugins.SUBMISSIONS / folder.name)
+        schema = output_schema(manifest.task(task_id).output_type)
+        for path in folder.glob("skill/*/SKILL.md"):
+            before = path.read_text(encoding="utf-8")
+            after = reshaped(before, schema)
+            if after != before:
+                path.write_text(after, encoding="utf-8")
+                print(f"{folder.name}: answer shape re-rendered", flush=True)
+
+
 def plugin_row(folder: Path) -> tuple[str, str, str]:
     """One plugin of submissions/: its name, its version, and the task it is benchmarked by (empty when it has none)."""
     manifest = yaml.safe_load((folder / plugins.MANIFEST).read_text(encoding="utf-8"))
@@ -1762,6 +1859,9 @@ def plugin_row(folder: Path) -> tuple[str, str, str]:
 
 
 def main(config: MakeCasesConfig) -> int:
+    if config.reshape:
+        reshape_all()
+        return 0
     rows = [plugin_row(folder) for folder in sorted(plugins.SUBMISSIONS.iterdir()) if folder.is_dir()]
     benchmarked = {plugin: task for plugin, _, task in rows if task}
     versions = {plugin: version for plugin, version, _ in rows}

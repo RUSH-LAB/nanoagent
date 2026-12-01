@@ -23,6 +23,8 @@ source_chars: 120000
 move: []
 # Plugins entered as having a bug to make again under these rules, ignoring the bug: a fresh case, then its task.
 remake: []
+# Re-render every made task's answer shape and working-directory wording from its contract (nothing else changes).
+reshape: false
 # The model's request for a case's prompt: what a user would type, which code checks gives every value of
 # the case's data and no answer value.
 case_prompt: |-
@@ -148,7 +150,7 @@ system_prompt: |-
   {{"context": "<text>", "input": {{<the task's input>}}, "calls": [{{"tool": "<data tool>", "arguments": {{<its input>}}}}, ...]}}
   with the keys "answer", "files" and "runs" too when the request asks for them, and always "resources": [] and "inputs": [].
 
-  The inputs: when the task works on files that must be in the workspace before it starts (a log a seeded generator writes, a fixture file the input names by path), list what makes them: {{"tool": <a tool of the plugin>, "arguments": {{...}}}} calls (a generator with a seed) and {{"file": <a plugin file's path>}} copies (to the same path), else []. Code makes them, the same way every time, in every workspace of the case, and the coding agent finds them in its workspace; your context names their paths, and never restates their content.
+  The inputs: when the task works on files that must be in the workspace before it starts (a log a seeded generator writes, a fixture file the input names by path), list what makes them: {{"tool": <a tool of the plugin>, "arguments": {{...}}}} calls (a generator with a seed) and {{"file": <a plugin file's path>}} copies (to the same path), else []. Code makes them, the same way every time, in every workspace of the case, and the coding agent finds them in its workspace; your context names their paths, and never restates their content. A tool that writes files (a generator) always goes here, never in "calls", which are only for pure reads.
 
   The resources: when the agent needs data too big for a message (such as a whole flight network of tens of thousands of flights, where any valid route is accepted), list the plugin files that hold it (paths in the plugin's files, such as a data module), else []. The task ships each in its skill's folder verbatim (a Python data module as its constants in JSON), the skill tells the agent it is there, and the message gives only the question. Never list data a few data calls give.
 

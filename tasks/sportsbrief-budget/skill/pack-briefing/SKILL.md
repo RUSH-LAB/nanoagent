@@ -49,17 +49,17 @@ That file must be one JSON object with exactly these keys:
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "briefing": "<the briefing's name, as given>",
-  "budget_tokens": "<a whole number, not text: the task's budget, as given>",
+  "budget_tokens": <a whole number: the task's budget, as given>,
   "selected": [
     "<string>"
   ],
-  "total_tokens": "<a whole number, not text: the chosen snippets' tokens added up, at most the budget>",
-  "total_importance": "<a whole number, not text: the chosen snippets' importance added up>"
+  "total_tokens": <a whole number: the chosen snippets' tokens added up, at most the budget>,
+  "total_importance": <a whole number: the chosen snippets' importance added up>
 }
 ```
 

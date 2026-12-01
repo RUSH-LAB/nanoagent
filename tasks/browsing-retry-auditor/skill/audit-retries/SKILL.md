@@ -57,7 +57,7 @@ If no group qualifies, the result is empty.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -65,7 +65,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
     {
       "state": "<a canonical page state>",
       "action": "<the action taken, e.g. click:checkout>",
-      "retry_count": "<a whole number, not text: how many times the pair was attempted after an earlier attempt of it failed>"
+      "retry_count": <a whole number: how many times the pair was attempted after an earlier attempt of it failed>
     }
   ]
 }

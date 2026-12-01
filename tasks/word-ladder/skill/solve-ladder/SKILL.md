@@ -21,12 +21,17 @@ Search the dictionary with a short script; do not guess. A breadth-first search 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "solvable": <true or false, not text: whether a ladder from the start word to the end word exists>,
-  "ladder": ["<start word>", "<next word>", "...", "<end word>"]
+  "solvable": <true or false: whether a ladder from the start word to the end word exists>,
+  "ladder": [
+    "<start word>",
+    "<next word>",
+    "...",
+    "<end word>"
+  ]
 }
 ```
 

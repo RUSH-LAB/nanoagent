@@ -57,12 +57,12 @@ Give a brief reason for the decision, then stop.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "run_id": "<string>",
-  "booked": "<true or false, not text: whether a flight is booked>",
+  "booked": <true or false: whether a flight is booked>,
   "refusal": "<one of NONE, NOT_A_TDA, NO_DUPLICATE_HOUSING, ACCOMPANIED, NO_MANAGER_APPROVAL, UNDER_400_MILES, OUTSIDE_ASSIGNMENT, TOO_SOON, UNDER_14_DAYS_ADVANCE, NO_COMPLIANT_FLIGHT>",
   "offer_id": "<the booked offer's id; empty when nothing is booked>"
 }

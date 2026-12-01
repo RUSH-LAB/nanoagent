@@ -36,14 +36,14 @@ description: Finds the single stuck-at fault in a circuit that explains a faulty
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "seed": "<a whole number, not text: the case number, 1 to 100000>",
+  "seed": <a whole number: the case number, 1 to 100000>,
   "path": "<the saved report, relative to the current directory>",
   "net": "<the net suspected of being stuck>",
-  "stuck_value": "<a whole number, not text: the value the net is stuck at, 0 or 1>"
+  "stuck_value": <a whole number: the value the net is stuck at, 0 or 1>
 }
 ```
 

@@ -46,7 +46,7 @@ You may use a shell, Python, or any other available tools to compute the answer.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -55,14 +55,14 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "slug": "<the company's directory slug, the last part of its card link, e.g. rigetti-computing>",
       "name": "<the company's name exactly as its card shows it>",
       "season": "<one of Winter, Summer>",
-      "year": "<the year of its batch pill, e.g. 2013 for Summer 2013>",
+      "year": <a whole number: the year of its batch pill, e.g. 2013 for Summer 2013>,
       "industry": "<the first industry pill after the batch pill, e.g. Consumer>",
       "sub_industry": "<the second industry pill, e.g. Food and Beverage; empty when the card has only one>",
       "city": "<the location's text before its first comma, e.g. San Francisco>",
       "country": "<the location's text after its last comma, e.g. USA>"
     }
   ],
-  "count": "<how many companies match>"
+  "count": <a whole number: how many companies match>
 }
 ```
 

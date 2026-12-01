@@ -34,12 +34,12 @@ All data is explicitly synthetic; do not claim a live connection. You may comput
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "<must be result.json in the workspace>",
-  "count": "<a whole number, not text: number of answer rows written>"
+  "count": <a whole number: number of answer rows written>
 }
 ```
 

@@ -39,14 +39,14 @@ All needed data is in the message. Use your own tools, such as a shell or Python
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "filing": "<one of f1, f2, f3, f4, f5, f6>",
-  "revenue_usd": "<a whole number, not text: total revenues. Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it, or null>",
-  "net_income_usd": "<a whole number, not text: net income (loss). Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it, or null>",
-  "total_assets_usd": "<a whole number, not text: total assets at the period end. Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it, or null>"
+  "revenue_usd": <a whole number or null: total revenues. Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it>,
+  "net_income_usd": <a whole number or null: net income (loss). Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it>,
+  "total_assets_usd": <a whole number or null: total assets at the period end. Full US dollars as an integer (units already multiplied out); negative for a loss; null when the filing does not contain it>
 }
 ```
 

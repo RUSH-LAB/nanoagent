@@ -35,17 +35,17 @@ The file must be exactly what `json.dumps(result, sort_keys=True)` produces with
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "<path>",
   "result": {
     "syndromes": [
-      "<a whole number, not text: integer>"
+      <a whole number: integer>
     ],
     "corrected_positions": [
-      "<a whole number, not text: integer>"
+      <a whole number: integer>
     ],
     "corrected": [
       "<string>"

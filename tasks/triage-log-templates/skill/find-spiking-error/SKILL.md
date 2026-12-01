@@ -47,14 +47,14 @@ Select the template with the largest increase. If two or more templates tie, sel
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "file": "<the log generated for the seed and line count, logs/app-<seed>-<lines>.log>",
   "template": "<the ERROR template whose count grew the most from the first half to the second half>",
-  "first_half_count": "<a whole number, not text: that template's count in lines 1 to lines // 2>",
-  "second_half_count": "<a whole number, not text: that template's count in lines lines // 2 + 1 to lines>"
+  "first_half_count": <a whole number: that template's count in lines 1 to lines // 2>,
+  "second_half_count": <a whole number: that template's count in lines lines // 2 + 1 to lines>
 }
 ```
 

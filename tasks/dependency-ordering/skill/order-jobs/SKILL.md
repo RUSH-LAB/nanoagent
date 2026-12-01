@@ -20,18 +20,18 @@ You are given a plan's name and its jobs, each with the jobs that must be done b
 
 1. Write a JSON object with exactly the keys `plan` (the plan's name), `status` (`ordered` or `cycle`) and `order` (the list of job names). A compact form with sorted keys and a final newline works well, but any valid JSON is fine.
 2. The digest is the SHA-256 of the report's exact bytes, as 64 lowercase hexadecimal characters.
-3. Save the report at `reports/result-<digest>.json` in the current directory. Compute the digest from the bytes you actually save, and do not change the file afterwards.
+3. Save the report at `reports/result-<digest>.json` in your working directory (the folder you were started in). Compute the digest from the bytes you actually save, and do not change the file afterwards.
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "plan": "<the plan's name>",
   "path": "reports/result-<digest>.json",
   "digest": "<the report's SHA-256, 64 lowercase hex characters>",
-  "count": "<a whole number, not text: the number of jobs in the report's order>"
+  "count": <a whole number: the number of jobs in the report's order>
 }
 ```
 

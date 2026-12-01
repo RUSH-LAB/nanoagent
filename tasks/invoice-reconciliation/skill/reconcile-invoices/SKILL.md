@@ -30,18 +30,18 @@ Write its bytes in this one canonical form, so the digest is fixed:
 
 This is what Python's `json.dumps(report, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"`, encoded as UTF-8, produces.
 
-Take the SHA-256 of exactly those bytes, as 64 lower-case hexadecimal characters: that is the digest. Save the bytes at `reports/result-<digest>.json` (in a `reports` folder in the current directory).
+Take the SHA-256 of exactly those bytes, as 64 lower-case hexadecimal characters: that is the digest. Save the bytes at `reports/result-<digest>.json` (in a `reports` folder in your working directory (the folder you were started in)).
 
 ## Your answer
 
-Write `answer.json` in the current directory: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "batch": "<the batch's name>",
   "path": "<the saved report's path, reports/result-<digest>.json>",
   "digest": "<the SHA-256 of the saved report file, 64 lower-case hexadecimal characters>",
-  "count": "<a whole number, not text: the number of balances in the report>"
+  "count": <a whole number: the number of balances in the report>
 }
 ```
 

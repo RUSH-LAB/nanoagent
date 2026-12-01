@@ -89,14 +89,14 @@ Ignore the real handbook's sections on:
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "decision": "<one of book, needs_exception>",
-  "itinerary_id": "<the itinerary to book; null when needs_exception>",
+  "itinerary_id": <text or null: the itinerary to book; null when needs_exception>,
   "cabin": "<one of economy, premium_economy, business>",
-  "reimbursable_amount_cents": "<airfare the university reimburses, USD cents; 0 when needs_exception>",
+  "reimbursable_amount_cents": <a whole number: airfare the university reimburses, USD cents; 0 when needs_exception>,
   "required_documents": [
     "<one of fly_america_exception_form, cost_comparison, bag_justification>"
   ],

@@ -32,7 +32,7 @@ You are given a set of concert data from Houston. It covers two dates that were 
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -42,11 +42,11 @@ Write `answer.json` in the folder you were started in (your working directory), 
     "start": "<the first Houston local date the snapshot covers, YYYY-MM-DD>",
     "end": "<the last Houston local date the snapshot covers, YYYY-MM-DD (30 days after start)>"
   },
-  "total_artists": "<a whole number, not text: how many artists headline a Houston show in the range, before the cut to 20>",
+  "total_artists": <a whole number: how many artists headline a Houston show in the range, before the cut to 20>,
   "concerts": [
     {
       "artist": "<the headliner, as SeatGeek names them>",
-      "listeners": "<a whole number, not text: the artist's Last.fm listener count (all-time unique listeners, Last.fm's popularity figure)>",
+      "listeners": <a whole number: the artist's Last.fm listener count (all-time unique listeners, Last.fm's popularity figure)>,
       "date": "<the date of the artist's first show in the range, YYYY-MM-DD>",
       "venue": "<the venue of that show>"
     }

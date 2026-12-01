@@ -39,7 +39,7 @@ Each record in `records` has exactly these six keys:
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
@@ -47,14 +47,14 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "records": [
     {
       "reference": "<reference shared by the grouped entries>",
-      "bank_present": "<true or false, not text: whether at least one bank entry has this reference>",
-      "ledger_present": "<true or false, not text: whether at least one ledger entry has this reference>",
-      "bank_cents": "<a whole number, not text: sum of bank amounts for the reference>",
-      "ledger_cents": "<a whole number, not text: sum of ledger amounts for the reference>",
-      "difference_cents": "<a whole number, not text: bank sum minus ledger sum>"
+      "bank_present": <true or false: whether at least one bank entry has this reference>,
+      "ledger_present": <true or false: whether at least one ledger entry has this reference>,
+      "bank_cents": <a whole number: sum of bank amounts for the reference>,
+      "ledger_cents": <a whole number: sum of ledger amounts for the reference>,
+      "difference_cents": <a whole number: bank sum minus ledger sum>
     }
   ],
-  "total": "<a whole number, not text: sum of absolute per-reference differences in cents>"
+  "total": <a whole number: sum of absolute per-reference differences in cents>
 }
 ```
 

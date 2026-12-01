@@ -43,14 +43,14 @@ You may use a shell, Python, or any other available tool to parse the data, appl
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "entries": [
     {
       "path": "<normalized fixture-relative file path using '/' separators>",
-      "size": "<a whole number, not text: file size in bytes>",
+      "size": <a whole number: file size in bytes>,
       "sha256": "<lowercase hexadecimal SHA-256 digest of the file bytes>"
     }
   ]

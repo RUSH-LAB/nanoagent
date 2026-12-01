@@ -52,14 +52,14 @@ Convert the supplied inclusive page interval of the Algebra II Regents exam into
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "path": "<saved JSON path relative to the workspace>",
   "transcription": {
-    "start_page": "<a whole number, not text: integer>",
-    "end_page": "<a whole number, not text: integer>",
+    "start_page": <a whole number: integer>,
+    "end_page": <a whole number: integer>,
     "questions": {
       "<key>": {
         "prompt": "<question text, shared setup and any multiple-choice options>",

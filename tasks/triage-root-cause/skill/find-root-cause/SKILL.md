@@ -26,13 +26,13 @@ The JSON file has one top-level key, `services`. Its value is an object with one
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
   "file": "<the outage generated for the seed and service count, outages/outage-<seed>-<services>.json>",
   "root_cause": "<the candidate root with the largest blast radius, ties to the earlier alert, then the name>",
-  "blast_radius": "<a whole number, not text: how many alerting services transitively depend on the root cause, not counting the root cause itself>",
+  "blast_radius": <a whole number: how many alerting services transitively depend on the root cause, not counting the root cause itself>,
   "other_candidates": [
     "<string>"
   ]
