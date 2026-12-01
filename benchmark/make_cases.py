@@ -763,7 +763,9 @@ def not_covered(
         files.update(read["read"].removeprefix("file ") for read in unmade if read["values"] is None and read["read"].startswith("file "))
         unmade = [read for read in unmade if not (read["values"] is None and read["read"].startswith("file "))]
     missing = [
-        f"{read['read']} {json.dumps(read['values'], ensure_ascii=False)[:200]}" if read["values"] is not None else read["read"]
+        # The very strings the case leaves out, not a cut dump of every value (the cut may hide them).
+        f"{read['read']} needs {sorted(leaf[:120] for leaf in leaves(read['values']) if isinstance(leaf, str) and leaf not in shown and not digests_of(leaf, digests))}"
+        if read["values"] is not None else read["read"]
         for read in unmade
         if read["values"] is None or not all(leaf in shown or digests_of(leaf, digests) for leaf in leaves(read["values"]) if isinstance(leaf, str))
     ]
