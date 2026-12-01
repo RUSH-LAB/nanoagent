@@ -1174,7 +1174,11 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                                 answer = last
                         fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs, bool(runs) and takes_answer(value["runs"], answer),
-                            "\n".join([context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())]))
+                            "\n".join([
+                                context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values()),
+                                # In a live case what the runs fetched from the declared hosts the agent fetches too.
+                                json.dumps(outputs_now, ensure_ascii=False) if live and value["runs"] else "",
+                            ]))
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
                         if runs and takes_answer(value["runs"], answer):
