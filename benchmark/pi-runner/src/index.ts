@@ -162,13 +162,15 @@ function codingTools(options: PiOptions, request: RunnerRequest) {
   return createCodingTools(request.workspace);
 }
 
-/** The skills PI finds in its home (~/.pi/agent/skills) and the workspace (.pi/skills), listed as PI adds them
- * to a custom system prompt: only when it has its read tool. (PI also adds the working directory, left out
- * here so the prompt names no machine path.) */
-function skillsSection(options: PiOptions, request: RunnerRequest): string {
+/** What PI's own buildSystemPrompt adds to a custom system prompt when it has its coding tools: the skills it
+ * finds in its home (~/.pi/agent/skills) and the workspace (.pi/skills), then the working directory. Without
+ * that line the only absolute path the model knows is the skill's, so it writes its files there. A skill PI
+ * cannot load (it drops it, with a diagnostic) fails the run. */
+function codingSection(options: PiOptions, request: RunnerRequest): string {
   if (options.tools !== "coding") return "";
-  const {skills} = loadSkills({cwd: request.workspace!, agentDir: join(homedir(), ".pi", "agent"), skillPaths: [], includeDefaults: true});
-  return formatSkillsForPrompt(skills);
+  const {skills, diagnostics} = loadSkills({cwd: request.workspace!, agentDir: join(homedir(), ".pi", "agent"), skillPaths: [], includeDefaults: true});
+  if (diagnostics.length) throw new Error(`PI could not load its skills: ${diagnostics.map((entry) => `${entry.path}: ${entry.message}`).join("; ")}`);
+  return `${formatSkillsForPrompt(skills)}\nCurrent working directory: ${request.workspace!.replace(/\\/g, "/")}\n`;
 }
 
 /** A tool's result: its text parts as they are, any other part (an image) as its JSON. */
@@ -213,7 +215,7 @@ async function main(): Promise<void> {
       throw new Error(`No ${provider} API key is set${options.apiKeyEnv ? ` (${options.apiKeyEnv})` : ""}: add one to run ${model.name}`);
     }
     const instructions = envelope.request.instructions?.trim();
-    const base = options.systemPrompt + skillsSection(options, envelope.request);
+    const base = options.systemPrompt + codingSection(options, envelope.request);
     const systemPrompt = instructions ? `${base.trim()}\n\nApplication instructions:\n${instructions}` : base;
     agent = new Agent({
       initialState: {systemPrompt, model, thinkingLevel: options.thinkingLevel, tools: codingTools(options, envelope.request)},

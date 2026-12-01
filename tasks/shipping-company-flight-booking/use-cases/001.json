@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the shipping-company-flight-booking skill to book a one-way flight for Maya Chen under the shipping company's air-travel policy? Her traveller type is CONSULTANT. The booking run id is a1b2c3d4e5f6, the run started at 2026-11-30 23:59:59.999999, and the booking date is 2026-11-30. She's flying from JFK (John F. Kennedy International Airport, New York, US, North America) to BOG (El Dorado International Airport, Bogota, CO, South America), leaving any day from 2026-12-06 through 2026-12-07, and her dates are flexible. She wants business class and one checked bag. Please write the trip receipt and put the result in answer.json.",
+  "verifier": "verifiers/verifier_001.py"
+}

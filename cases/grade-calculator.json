@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "grade-calculator",
   "task": "final-grades",
-  "version": null,
-  "bug": "no proposal of 3 was answered; the last: RuntimeError: grade_all could not answer {\"syllabus\": \"inputs/syllabus_strict.json\", \"gradebook\": \"inputs/gradebook.json\"}, a case to answer: grade-calculator grade_all failed: no file at inputs/syllabus_strict.json",
+  "version": "0.1.1",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply was empty (finish reason length): think less, then reply | ValueError: the call read_syllabus {\"syllabus\": \"inputs/syllabus.json\"} failed: RuntimeError: read_syllabus could not answer {\"syllabus\": \"inputs/syllabus.json\"}: grade-calculator read_syllabus failed: no file at inputs/syllabus.json | ValueError: the run score_students {\"gradebook\": \"inputs/gradebook.json\", \"syllabus\": \"inputs/syllabus.json\"} failed: grade-calculator score_students failed: no file at inputs/syllabus.json | ValueError: the call read_syllabus {\"syllabus\": \"tests/fixtures/syllabus.json\"} failed: RuntimeError: read_syllabus could not answer {\"syllabus\": \"tests/fixtures/syllabus.json\"}: grade-calculator read_syllabus failed: no file at tests/fixtures/syllabus.json | RuntimeError: grade_all could not answer {\"syllabus\": \"inputs/syllabus.json\", \"gradebook\": \"inputs/gradebook.json\"}: grade-calculator grade_all failed: no file at inputs/syllabus.json",
   "context": null,
   "answer": [],
   "refuse": []

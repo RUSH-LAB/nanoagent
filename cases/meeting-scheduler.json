@@ -3,7 +3,7 @@
   "plugin": "meeting-scheduler",
   "task": "schedule-week",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; the last: JSONDecodeError: Expecting ',' delimiter: line 1 column 2207 (char 2206)",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the reply must be one JSON object with exactly the keys ['answer', 'calls', 'context', 'files', 'input', 'runs'] | ValueError: the runs give different outputs or files when made twice (they are nondeterministic), so nothing they write can be pinned | JSONDecodeError: Expecting ',' delimiter: line 1 column 2578 (char 2577) | ValueError: the verifier rejected the proposed answer and files: The receipt exists and is a save_schedule receipt: it does not hold | ValueError: the reply was empty (finish reason length): think less, then reply",
   "context": null,
   "answer": [],
   "refuse": []

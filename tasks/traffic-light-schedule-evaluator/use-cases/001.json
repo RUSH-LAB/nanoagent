@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, can you run this traffic schedule through the evaluate-traffic-schedule skill and save the output to answer.json? We’ve got two intersections, main-st and oak-ave. main-st starts its green at 0, then runs 20 seconds of green, 5 of yellow and 15 of red. oak-ave starts its green at 7, with 10 seconds of green, 3 of yellow and 7 of red. There are twelve arrivals: a-01 at main-st at 0, a-02 at oak-ave at 17, a-03 at main-st at 25, a-04 at oak-ave at 7, a-05 at main-st at 40, a-06 at oak-ave at 26, a-07 at main-st at 60, a-08 at oak-ave at 37, a-09 at main-st at 79, a-10 at oak-ave at 47, a-11 at main-st at 80, and a-12 at oak-ave at 20. Thanks!",
+  "verifier": "verifiers/verifier_001.py"
+}

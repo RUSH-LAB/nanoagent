@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you use the answer-question skill on the sensor-drift case and write the result to answer.json? The column is \"reading\" and the question is: \"The sensor passes calibration only if its readings sit within 2.0 units of their own average. How far from the average do the readings sit?\" The column has 11 readings: 50, 52, 48, 51, 49, 53, 47, 50, 52, 48, 50. This column has exactly one mode. Pick the summary that answers the question and give its value for the reading column.",
+  "verifier": "verifiers/verifier_001.py"
+}
