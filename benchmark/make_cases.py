@@ -345,7 +345,7 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
     a copy with one value changed."""
     build_output(answer, task.output_type)
-    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/[A-Za-z]", leaf)):
+    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/(Users|var|private|tmp|home|Volumes)/", leaf)):
         raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
@@ -442,6 +442,11 @@ def variant_answer(answer: dict[str, Any], files: dict[str, str], run_files: dic
         raise ValueError("the runs' two makings give outputs of different shapes, so no second answer can be derived")
     mapping = {str(a): str(b) for a, b in zip(one, two) if a != b and isinstance(a, str) and isinstance(b, str)}
     return swapped(answer, mapping), second[1] | swapped({name: content for name, content in files.items() if name not in run_files}, mapping)
+
+
+def volatile_texts(first: list[Any], second: list[Any]) -> set[str]:
+    """The texts the runs' two makings give differently (a run id, a digest, a path holding them)."""
+    return {str(a) for a, b in zip(json_leaves(first), json_leaves(second)) if a != b and isinstance(a, str)}
 
 
 def json_leaves(value: Any) -> list[Any]:
@@ -907,7 +912,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
-                        record["answer"] = (answer, runs | files, reference, sorted(runs))
+                        volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
+                        record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -1212,7 +1218,7 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     return missing
 
 
-def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset()) -> list[str]:
+def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset(), volatile: set[str] = frozenset()) -> list[str]:
     """The value-like words of the case's rules that neither the prompt nor the skill gives: each word holding
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
     sentence (such as a name or a title); a number matched by value, any other word as written. A formula
@@ -1234,7 +1240,7 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     for word in sorted(words - {""}):
         word = word.lstrip("+")
         # A formula or code fragment (rsi_period+1, :8, number:02d, hashlib.sha256) is a rule for the skill, not data.
-        if re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
+        if any(text in word for text in volatile) or re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
             continue
         try:
             found = Decimal(word) in numbers
@@ -1254,7 +1260,7 @@ def free_objects(schema: Any) -> bool:
 
 def case_prompt(
     config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
-    shipped: dict[str, str], tools: set[str],
+    shipped: dict[str, str], tools: set[str], volatile: set[str] = frozenset(),
 ) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
@@ -1273,7 +1279,7 @@ def case_prompt(
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
         computed = {str(value) for value in leaves(answer)}
-        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed)] if missing]
+        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed, volatile)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
         given = f"{text}\n{task.instructions}".lower()
@@ -1288,7 +1294,7 @@ def case_prompt(
         problems += [f"it says whether the case can be done ({', '.join(verdicts)}): that is the agent's to find"] if verdicts else []
         problems += [f"it has {what}" for what, found in (("a code block", fence), ("braces", braces), ("a machine path", "/Users/" in prompt)) if found]
         problems += [f"it never names {needed}" for needed in (name, "answer.json") if needed not in prompt]
-        problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt]
+        problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt and not any(text in path for text in volatile)]
         if not problems:
             return prompt
         print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
@@ -1701,7 +1707,7 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
-        found, fields, orders, fixed, turned, downloaded = [], None, {}, set(), set(), set()
+        found, fields, orders, fixed, turned, downloaded, volatile = [], None, {}, set(), set(), set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
@@ -1714,6 +1720,7 @@ def move(
                     full, files = given[index][:2]
                     # The files the case's runs wrote (a tool's download), not the model.
                     fetched = list(given[index][3]) if len(given[index]) > 3 else []
+                    volatile |= set(given[index][4]) if len(given[index]) > 4 else set()
                     # The reference the answer was proven against when the case was made (its files may postdate it).
                     reference = given[index][2] if len(given[index]) > 2 and given[index][2] is not None else reference
                     others = []
@@ -1802,7 +1809,8 @@ def move(
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
-                if written_code or any(accepted for _, accepted in judged[1:]):
+                # A run id or digest that differs each making is no one answer: check holds the task's logic.
+                if written_code or volatile or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
                         answer, own = (wrong["answer.json"], {name: json.dumps(content) if name.endswith(".json") else str(content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
@@ -1869,7 +1877,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools, volatile),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
