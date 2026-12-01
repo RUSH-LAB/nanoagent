@@ -65,7 +65,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "task": {
-    "conversations": "<the conversations file, relative to the workspace, e.g. conversations.json>"
+    "conversations": "<the conversations file, relative to your working directory, e.g. conversations.json>"
   },
   "run": "<string>",
   "trims": [
@@ -87,7 +87,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `task` (object): The task input, exactly as given
-  - `conversations` (text): The conversations file, relative to the workspace, e.g. conversations.json
+  - `conversations` (text): The conversations file, relative to your working directory, e.g. conversations.json
 - `run` (text)
 - `trims` (list): One entry per conversation, in the file's order
   - `conversation` (text): The conversation's name, exactly as the file writes it
