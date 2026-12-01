@@ -217,7 +217,7 @@ function Run({id, section, skill, onSkill, onClose}) {
           <Block title="User prompt" value={d.prompt} />
           <Skill text={d.skill} isOpen={skill} onOpenChange={onSkill} />
         </>)}
-        {fold('trace', <Trace messages={d.trace} />)}
+        {fold('trace', <Trace entries={d.trace} />)}
         {fold('output', <Output d={d} />)}
         {fold('check', <>
           <Pairs items={[['verifier', <code key="v">{d.verifier}</code>]]} />
@@ -291,6 +291,87 @@ function Pairs({items}) {
   );
 }
 
+// The 15 types an entry of transcript.json can have (run.Transcript); any other is shown as an error.
+const TYPES = new Set(['system_prompt', 'tool_definitions', 'user_prompt', 'assistant_reasoning', 'assistant_message', 'assistant_tool_call', 'tool_result',
+  'injected_system_message', 'injected_user_message', 'injected_developer_message', 'harness_error', 'harness_retry', 'context_compaction',
+  'subagent_started', 'subagent_finished']);
+
+// transcript.json's entries as a tree holding each entry exactly once: an agent's entries in time order, a
+// tool_result right under its assistant_tool_call, a subagent's entries under its subagent_started and its
+// subagent_finished closing them. An entry with no such place (an unknown type, a result with no call, a
+// finish with no start, an agent never started) is an error node.
+function traceTree(entries) {
+  const indexed = entries.map((e, i) => ({...e, i}));
+  const byAgent = Map.groupBy(indexed, (e) => e.agent);
+  const placed = new Set();
+  const take = (e) => {
+    placed.add(e.i);
+    return e;
+  };
+  const unplaced = (agent, test) => byAgent.get(agent).find((x) => !placed.has(x.i) && test(x));
+  const build = (agent) => (byAgent.get(agent) ?? []).flatMap((e) => {
+    if (placed.has(e.i)) return [];
+    if (!TYPES.has(e.type)) return [{kind: 'error', entry: take(e), why: `unknown entry type ${JSON.stringify(e.type)}`}];
+    if (e.type === 'assistant_tool_call') {
+      take(e);
+      const result = unplaced(agent, (r) => r.type === 'tool_result' && r.tool_call_id === e.tool_call_id);
+      return [{kind: 'call', entry: e, result: result && take(result)}];
+    }
+    if (e.type === 'tool_result') return [{kind: 'error', entry: take(e), why: `no assistant_tool_call with tool_call_id ${e.tool_call_id}`}];
+    if (e.type === 'subagent_started') {
+      take(e);
+      const children = build(e.subagent_id);
+      const finish = unplaced(agent, (f) => f.type === 'subagent_finished' && f.subagent_id === e.subagent_id);
+      return [{kind: 'subagent', entry: e, children, finish: finish && take(finish)}];
+    }
+    if (e.type === 'subagent_finished') return [{kind: 'error', entry: take(e), why: `no subagent_started for subagent ${e.subagent_id}`}];
+    return [{kind: 'entry', entry: take(e)}];
+  });
+  const tree = build('main');
+  for (const e of indexed) {
+    if (!placed.has(e.i)) tree.push({kind: 'error', entry: take(e), why: `agent ${JSON.stringify(e.agent)} has no subagent_started`});
+  }
+  return tree;
+}
+
+// The trace: every entry of transcript.json, each labelled by its type, its time and its model call.
+function Trace({entries}) {
+  if (!entries.length) return <Text color="secondary">The harness recorded no entries.</Text>;
+  return <Nodes nodes={traceTree(entries)} />;
+}
+
+function Nodes({nodes}) {
+  return <div className="timeline">{nodes.map((n) => <Node key={n.entry.i} node={n} />)}</div>;
+}
+
+function Node({node}) {
+  const {kind, entry} = node;
+  if (kind === 'call') {
+    return (
+      <div className="pair">
+        <Entry e={entry} />
+        <div className="nested">{node.result ? <Entry e={node.result} /> : <Missing text={`no tool_result for ${entry.tool_call_id}`} />}</div>
+      </div>
+    );
+  }
+  if (kind === 'subagent') {
+    return (
+      <div className="pair">
+        <Entry e={entry} />
+        <div className="nested">
+          <Nodes nodes={node.children} />
+          {node.finish ? <Entry e={node.finish} /> : <Missing text={`no subagent_finished for ${entry.subagent_id}`} />}
+        </div>
+      </div>
+    );
+  }
+  return <Entry e={entry} why={node.why} />;
+}
+
+function Missing({text}) {
+  return <div className="ev error"><Text size="sm">error: {text}</Text></div>;
+}
+
 // Tool-call arguments arrive as a JSON string; shown indented when they parse, as sent when they don't.
 function parsed(args) {
   try {
@@ -300,54 +381,18 @@ function parsed(args) {
   }
 }
 
-// The trace: one assistant message per model call, a tool's result after it, and what the harness did besides
-// (injected turns, errors, retries, compactions), each labelled. A subagent's entries (those with a `parent`)
-// sit under the call that started it, collapsed.
-function Trace({messages}) {
-  if (!messages.length) return <Text color="secondary">The harness recorded no turns.</Text>;
-  const byAgent = Map.groupBy(messages, (m) => m.agent);
-  return <Entries entries={byAgent.get('main') ?? []} byAgent={byAgent} />;
-}
-
-// One entry per thing that happened (run.Transcript): its type, and its one content.
-function Entries({entries, byAgent}) {
+// One entry: its type, time and model call, the metadata it carries, and its whole content.
+function Entry({e, why}) {
+  const head = [why ? `error: ${why} · ${e.type}` : e.type, `t ${Number(e.t).toFixed(2)} s`, e.model_call == null ? 'no model call' : `model call ${e.model_call}`];
+  if (e.type === 'assistant_tool_call') head.push(e.content.name, e.tool_call_id);
+  if (e.type === 'tool_result') head.push(e.tool_call_id, e.exit_code == null ? 'no exit code' : `exit ${e.exit_code}`, ...(e.is_error ? ['is_error'] : []));
+  if (e.type === 'subagent_started' || e.type === 'subagent_finished') head.push(e.subagent_id);
+  const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.type === 'subagent_started' ? parsed(e.content) : e.content;
+  const tone = why || e.type === 'harness_error' || (e.type === 'tool_result' && e.is_error) ? 'error'
+    : e.type.startsWith('assistant_') ? 'assistant' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';
   return (
-    <div className="timeline">
-      {entries.map((e, i) => {
-        const call = e.model_call == null ? '' : ` · model call ${e.model_call}`;
-        if (e.type === 'assistant_tool_call') {
-          return (
-            <div key={i} className="ev assistant">
-              <Block title={`assistant_tool_call · ${e.content.name}${call}`} value={parsed(e.content.arguments)} language="json" />
-            </div>
-          );
-        }
-        if (e.type === 'tool_result') {
-          const exit = e.exit_code == null ? '' : ` · exit ${e.exit_code}`;
-          return (
-            <div key={i} className={`ev tool${e.is_error ? ' failed' : ''}`}>
-              <Block title={`tool_result${exit}${e.is_error ? ' · failed' : ''}`} value={e.content} />
-            </div>
-          );
-        }
-        if (e.type === 'subagent_started') {
-          const own = byAgent.get(e.subagent_id) ?? [];
-          return (
-            <div key={i} className="ev note">
-              <Collapsible trigger={<Text size="sm" color="secondary">subagent_started · {e.subagent_id} · {own.length} entries</Text>}>
-                <Block title="task" value={parsed(e.content)} language="json" />
-                <div className="subagent"><Entries entries={own} byAgent={byAgent} /></div>
-              </Collapsible>
-            </div>
-          );
-        }
-        const assistant = e.type === 'assistant_reasoning' || e.type === 'assistant_message';
-        return (
-          <div key={i} className={assistant ? 'ev assistant' : `ev note ${e.type}`}>
-            <Block title={`${e.type}${call}`} value={e.content} />
-          </div>
-        );
-      })}
+    <div className={`ev ${tone}`} data-entry={e.i}>
+      <Block title={head.join(' · ')} value={value} />
     </div>
   );
 }
