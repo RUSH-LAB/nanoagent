@@ -345,7 +345,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     own = dict(done["profile"])
     usage = normalize_usage(own["usage"])
     tokens = {name: usage.get(name, 0) for name in TOKENS}
-    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"])
+    trace = entries(case.prompt, done["timeline"], done["injected"], done["sent"], {clock["call"]: clock["ended"] - done["wall"] for clock in done["clocks"]})
     # Tool time: the time any of the main agent's tools was running, from each tool result's start to its end,
     # tools running at once counted once (a subagent's work is the time of the tool call that started it).
     spans = sorted((item["started_at"], item["t"]) for item in trace if item["type"] == "tool_result" and item["agent"] == "main" and item["started_at"] is not None)
@@ -394,9 +394,11 @@ NOTE_TYPES = {"error": "harness_error", "retry": "harness_retry", "compaction": 
 INJECTED_TYPES = {"system": "injected_system_message", "user": "injected_user_message", "developer": "injected_developer_message"}
 
 
-def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str, Any]], sent: dict[str, Any] | None) -> list[dict[str, Any]]:
+def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str, Any]], sent: dict[str, Any] | None, ended: dict[int, float]) -> list[dict[str, Any]]:
     """The run's trace (Transcript.entries), from the runner's timeline (sorted by t), the turns the
-    harness injected in its requests (proxy.injected) and its first request's system prompt and tools."""
+    harness injected in its requests (proxy.injected), its first request's system prompt and tools and
+    when each model call ended (``ended``, by call number, on the run's clock). An assistant_tool_call is
+    the model's, at the end of the model call that wrote it; its execution is its tool_result's."""
     out: list[dict[str, Any]] = []
     calls = 0
     current: dict[str, int] = {}
@@ -439,7 +441,10 @@ def entries(prompt: str, timeline: list[dict[str, Any]], injected: list[dict[str
             started[event["id"]] = t
         elif kind == "tool":
             begun = started.get(event["id"])
-            entry(t if begun is None else begun, agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, current.get(agent), tool_call_id=event["id"])
+            call = current.get(agent)
+            if call not in ended:
+                raise RuntimeError(f"tool call {event['id']} came from model call {call}, which the proxy has no clock for")
+            entry(ended[call], agent, "assistant_tool_call", {"name": event["name"], "arguments": event["arguments"]}, call, tool_call_id=event["id"])
             entry(t, agent, "tool_result", event["output"], None, tool_call_id=event["id"], started_at=begun, is_error=event["is_error"], exit_code=event.get("exit_code"))
         elif kind == "note":
             if event["kind"] == "injected":

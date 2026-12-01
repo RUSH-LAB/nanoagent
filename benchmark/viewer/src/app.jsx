@@ -323,42 +323,41 @@ function traceTree(entries) {
   return tree;
 }
 
-// The trace: every entry of transcript.json, each labelled by its type, its time and its model call.
+// The trace: every entry of transcript.json, each headed by its t, type, model_call and details.
 function Trace({entries}) {
   if (!entries.length) return <Text color="secondary">The harness recorded no entries.</Text>;
   return <Nodes nodes={traceTree(entries)} />;
 }
 
-function Nodes({nodes}) {
-  return <div className="timeline">{nodes.map((n) => <Node key={n.entry.i} node={n} />)}</div>;
+// Nesting indents only the details and content, so t, type and model_call stay in one column down the trace.
+function Nodes({nodes, depth = 0}) {
+  return <div className="timeline">{nodes.map((n) => <Node key={n.entry.i} node={n} depth={depth} />)}</div>;
 }
 
-function Node({node}) {
+function Node({node, depth}) {
   const {kind, entry} = node;
   if (kind === 'call') {
     return (
-      <div className="pair">
-        <Entry e={entry} />
-        <div className="nested">{node.result ? <Entry e={node.result} /> : <Missing text={`no tool_result for ${entry.tool_call_id}`} />}</div>
-      </div>
+      <>
+        <Entry e={entry} depth={depth} />
+        {node.result ? <Entry e={node.result} depth={depth + 1} /> : <Missing text={`no tool_result for ${entry.tool_call_id}`} depth={depth + 1} />}
+      </>
     );
   }
   if (kind === 'subagent') {
     return (
-      <div className="pair">
-        <Entry e={entry} />
-        <div className="nested">
-          <Nodes nodes={node.children} />
-          {node.finish ? <Entry e={node.finish} /> : <Missing text={`no subagent_finished for ${entry.subagent_id}`} />}
-        </div>
-      </div>
+      <>
+        <Entry e={entry} depth={depth} />
+        <Nodes nodes={node.children} depth={depth + 1} />
+        {node.finish ? <Entry e={node.finish} depth={depth + 1} /> : <Missing text={`no subagent_finished for ${entry.subagent_id}`} depth={depth + 1} />}
+      </>
     );
   }
-  return <Entry e={entry} why={node.why} />;
+  return <Entry e={entry} why={node.why} depth={depth} />;
 }
 
-function Missing({text}) {
-  return <div className="ev error"><Text size="sm">error: {text}</Text></div>;
+function Missing({text, depth}) {
+  return <div className="ev error" style={{'--depth': depth}}><div className="ev-body"><Text size="sm">error: {text}</Text></div></div>;
 }
 
 // Tool-call arguments arrive as a JSON string; shown indented when they parse, as sent when they don't.
@@ -370,19 +369,38 @@ function parsed(args) {
   }
 }
 
-// One entry: its type (tool_definitions with its count), t, model_call, the metadata it carries by name, and its whole content.
-function Entry({e, why}) {
-  const type = e.type === 'tool_definitions' ? `tool_definitions · ${e.content.length}` : e.type;
-  const head = [why ? `error: ${why} · ${type}` : type, `t ${Number(e.t).toFixed(2)} s`, `model_call ${e.model_call ?? 'null'}`];
-  if (e.type === 'assistant_tool_call') head.push(`name ${e.content.name}`, `tool_call_id ${e.tool_call_id}`);
-  if (e.type === 'tool_result') head.push(`tool_call_id ${e.tool_call_id}`, `exit_code ${e.exit_code ?? 'null'}`, `is_error ${e.is_error}`);
-  if (e.type === 'subagent_started' || e.type === 'subagent_finished') head.push(`subagent_id ${e.subagent_id}`);
+// A header cell: a field of the entry and its value; a null value says it was not reported.
+function Field({name, value}) {
+  return <span className="field"><span className="field-name">{name}:</span> {value ?? 'not reported'}</span>;
+}
+
+// The fields of an entry beyond t, type and model_call, in a fixed order per type; tool_definitions shows how many tools its content lists.
+function details(e) {
+  if (e.type === 'assistant_tool_call') return [['content.name', e.content.name], ['tool_call_id', e.tool_call_id]];
+  if (e.type === 'tool_result') return [['tool_call_id', e.tool_call_id], ['exit_code', e.exit_code], ['is_error', String(e.is_error)]];
+  if (e.type === 'tool_definitions') return [['number of tools', e.content.length]];
+  if (e.type === 'subagent_started') return [['subagent_id', e.subagent_id], ['tool_call_id', e.tool_call_id]];
+  if (e.type === 'subagent_finished') return [['subagent_id', e.subagent_id]];
+  return [];
+}
+
+// One entry: a header row of t, type, the number of the model call that produced it (none for an entry no model call produced) and its details, then its whole content.
+function Entry({e, why, depth}) {
   const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.type === 'subagent_started' ? parsed(e.content) : e.content;
   const tone = why || e.type === 'harness_error' || (e.type === 'tool_result' && e.is_error) ? 'error'
     : e.type.startsWith('assistant_') ? 'assistant' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';
   return (
-    <div className={`ev ${tone}`} data-entry={e.i}>
-      <Block title={head.join(' · ')} value={value} />
+    <div className={`ev ${tone}`} data-entry={e.i} style={{'--depth': depth}}>
+      <div className="ev-head">
+        <span className="ev-t"><Field name="t" value={`${Number(e.t).toFixed(2)} s`} /></span>
+        <span className="ev-type"><Field name="type" value={e.type} /></span>
+        <span className="ev-call"><Field name="model call number" value={e.model_call ?? 'none'} /></span>
+        <span className="ev-details">{details(e).map(([name, v]) => <Field key={name} name={name} value={v} />)}</span>
+      </div>
+      <div className="ev-body">
+        {why && <Text size="sm">error: {why}</Text>}
+        <Block title="content" value={value} />
+      </div>
     </div>
   );
 }

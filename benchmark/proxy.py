@@ -198,7 +198,7 @@ class Proxy:
             raise ValueError(f"max_uploads must be at least 1, not {max_uploads}")
         self.max_uploads, self.slots = max_uploads, slots
         self.failure: str | None = None
-        # Every answered model request's clock, in arrival order: when its body was sent (sent), when the
+        # Every answered model request's clock, in the order they ended: its number (call, the request's NNN), when its body was sent (sent), when the
         # first event of its response (a line starting "data:" or "event:") arrived (first_event, null when
         # none did) and when its last byte did (ended). The run's model measures are these, for every harness.
         self.clocks: list[dict[str, float | None]] = []
@@ -358,7 +358,7 @@ class Proxy:
                         upstream.close()
                 if body is None:
                     return
-                clock = {"sent": sent, "first_event": first_event, "ended": ended}
+                clock = {"call": int(stem.name), "sent": sent, "first_event": first_event, "ended": ended}
                 with proxy.lock:
                     proxy.clocks.append(clock)
                 proxy.record({
