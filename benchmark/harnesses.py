@@ -1167,7 +1167,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
         f"- id: system-prompt\n  config:\n    personaPrefix: {json.dumps(required(options, 'system_prompt'))}\n    includeHarnessIdentity: false\n"
         f"- id: llm-pi-ai\n  config:\n    providers:\n      {json.dumps(provider)}:\n        apiKeyEnv: {json.dumps(key)}\n"
         f"        baseURL: {json.dumps(base_url)}\n"
-        f"        models:\n          - id: {json.dumps(model)}\n"
+        f"        models:\n          - id: {json.dumps(model)}\n            contextWindow: {int(required(options, 'context_window'))}\n"
         f"- id: agent-default-model\n  config:\n    provider: {json.dumps(provider)}\n    model: {json.dumps(model)}\n"
     )
     final: dict[str, Any] | None = None
