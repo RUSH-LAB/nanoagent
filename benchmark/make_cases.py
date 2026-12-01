@@ -1445,9 +1445,10 @@ def case_prompt(
         given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
         # A value inside a path the prompt must name (a fixed token), or a folder of a file the agent writes, is no leak.
         named_paths = "\n".join([*paths, *(name for name in answer if "/" in name)]).lower()
-        # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped) is the case's to give.
+        # A fixed token of the answer (12+ hex digits the student's verifier does not accept swapped, or a formatted id
+        # such as call-0001) is the case's to give.
         # (a 64-digit sha256 is the agent's to compute, never one to give).
-        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b", leaf) if len(token) != 64} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
+        fixed = sorted({token for leaf in leaves(answer) if isinstance(leaf, str) for token in re.findall(r"\b[0-9a-f]{12,}\b|\b[a-z]+-\d{3,}\b", leaf) if len(token) != 64} - {str(value) for value in volatile} - set(re.findall(r"\b[0-9a-f]{12,}\b", text)))
         problems += [f"it leaves out the case's fixed tokens {absent}, which the agent must use exactly" for absent in [[token for token in fixed if token not in prompt]] if absent]
         named_paths += "\n" + "\n".join(fixed)
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given and str(value).lower() not in named_paths})] if leaked]
@@ -2080,6 +2081,7 @@ def move(
                 f"`{name.rsplit('/', 1)[-1]}`:\n\n```\n{content.strip()}\n```" for name, content in re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", reference_data, re.M | re.S)
             )
         skill = plugins.skill_text(task, description, body, fields, orders, sorted(banned | hidden), decline, named_as)
+        skill = reshaped(skill, output_schema(task.output_type), set().union(*(path_fields(expected) for _, expected, *_ in made)))
         verifier_source = "\n".join(f"=== {path.relative_to(root)} ===\n{path.read_text(encoding='utf-8')}" for path in sorted((root / "verifier").rglob("*.py")))
         made = [
             (
@@ -2163,7 +2165,17 @@ def remake(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str) -
         raise
 
 
-def reshaped(text: str, schema: dict[str, Any]) -> str:
+PATH_PLACEHOLDER = "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
+
+
+def path_fields(expected: Any) -> set[str]:
+    """The answer's fields that hold the path of a file the agent writes (a files verifier's EXPECTED)."""
+    if not isinstance(expected, dict) or not isinstance(expected.get("answer.json"), dict):
+        return set()
+    return {key for key, value in expected["answer.json"].items() if isinstance(value, str) and value in expected and value != "answer.json"}
+
+
+def reshaped(text: str, schema: dict[str, Any], paths: set[str] = frozenset()) -> str:
     """A SKILL.md with its answer shape re-rendered from the output's JSON ``schema`` (each placeholder kept,
     a number's, a boolean's or a nullable value's written without quotes, with its type first) and every
     other file's "in the current directory" made "in your working directory (the folder you were started in)";
@@ -2171,6 +2183,8 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
     # The answer.json clause is benchmark/answer_location.py's (plugins.ANSWER_LOCATION); any other file's location is said plainly.
     text = text.replace("Write `answer.json` in your working directory (the folder you were started in)", plugins.ANSWER_LOCATION)  # an interim wording
     text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
+    # Where a file goes is said one way: relative to the agent's working directory.
+    text = re.sub(r"relative to the (plugin |current )?(workspace|directory)", "relative to your working directory", text)
     text = text.replace("each `<...>` replaced by its value.", "each `<...>` replaced by its value (a number, true or false, or null written without quotes).")
     match = re.search(r"(## Your answer\n.*?```json\n)(.*?)(\n```)", text, re.S)
     if match is None:
@@ -2195,6 +2209,8 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
             return plugins.placeholder(entry.get("type"), what, nullable)
         return value
 
+    # A field holding the path of a file the agent writes reads as a relative path, never a case's value.
+    shape = {key: PATH_PLACEHOLDER if key in paths else value for key, value in shape.items()} if isinstance(shape, dict) else shape
     rendered = plugins.unquoted(json.dumps(render(shape, schema), indent=2, ensure_ascii=False))
     return text[: match.start(2)] + rendered + text[match.end(2):]
 
@@ -2205,9 +2221,13 @@ def reshape_all() -> None:
         manifest = plugins.load_manifest(plugins.SUBMISSIONS / folder.name)
         _, _, task_id = plugin_row(plugins.SUBMISSIONS / folder.name)
         schema = output_schema(manifest.task(task_id).output_type)
+        paths = set().union(*(path_fields(plugins.load_verifier(folder / case.verifier).EXPECTED) for case in plugins.use_cases(folder.name)))
         for path in folder.glob("skill/*/SKILL.md"):
             before = path.read_text(encoding="utf-8")
-            after = reshaped(before, schema)
+            if "## Your answer\n" not in before:
+                print(f"{folder.name}: written by hand (no ## Your answer), left as it is", flush=True)
+                continue
+            after = reshaped(before, schema, paths)
             if after != before:
                 path.write_text(after, encoding="utf-8")
                 print(f"{folder.name}: answer shape re-rendered", flush=True)
