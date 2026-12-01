@@ -57,7 +57,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "case": "<one of conservative, moderate, aggressive, all-negative, bad-limits>",
   "status": "<one of ok, invalid-input>",
   "weights": {
-    "<key>": "<a number, not text: number>"
+    "<key>": <a number: number>
   },
   "cash": <a number or null: the cash weight>
 }

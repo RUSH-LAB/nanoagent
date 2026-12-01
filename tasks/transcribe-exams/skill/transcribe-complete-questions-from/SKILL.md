@@ -67,7 +67,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
           "<string>"
         ],
         "pages": [
-          "<a whole number, not text: integer>"
+          <a whole number: integer>
         ]
       }
     }

@@ -1519,6 +1519,21 @@ def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
     return [copy for copy in copies if copy != answer]
 
 
+def unjudged_field(manifest, task, arguments, reference, full: dict[str, Any], files: dict[str, str], name: str) -> bool:
+    """Whether the student's verifier accepts the answer with field ``name`` changed in every way mutations()
+    changes it (and it changes it at least once, as the task's output still): a field it does not judge."""
+    tried = False
+    for wrong in mutations(full[name]):
+        try:
+            build_output(full | {name: wrong}, task.output_type)
+        except (TypeError, ValueError):
+            continue
+        tried = True
+        if not plugin_accepts(manifest, task, arguments, reference, full | {name: wrong}, files):
+            return False
+    return tried
+
+
 def canonical(answer: dict[str, Any], orders: dict[str, str | None]) -> dict[str, Any]:
     """The answer with each list ``orders`` names sorted as the skill says (plugins.order_rule)."""
     return answer | {name: sorted(answer[name], key=(lambda entry: entry[key]) if key is not None else None) for name, key in orders.items() if name in answer}
@@ -1614,7 +1629,14 @@ def move(
                 else:
                     # No tool gives the task's output: the model proposes it, and the plugin's verifier must accept it.
                     full, files, others = proposed_answer(config, client, manifest, task, arguments, reference, cases.context, data, source)
-                fields = fields or [key for key in properties if key not in handles(full, banned)]
+                if fields is None:
+                    fields = [key for key in properties if key not in handles(full, banned)]
+                    # A field the student's verifier accepts with any one value changed is not judged: it leaves
+                    # EXPECTED and the skill, so check never demands what the student's verifier ignores.
+                    unjudged = [name for name in fields if unjudged_field(manifest, task, arguments, reference, full, files, name)]
+                    if unjudged and len(unjudged) < len(fields):
+                        print(f"{plugin}: fields the student's verifier does not judge, left out: {unjudged}", flush=True)
+                        fields = [name for name in fields if name not in unjudged]
                 if pinned or (given and given[index] is not None):
                     others = pinned_others(config, client, task, cases.context, data, {key: full[key] for key in fields}, files)
                 others += (variants or [[]] * (index + 1))[index] if variants and index < len(variants) else []
@@ -1817,6 +1839,8 @@ def reshaped(text: str, schema: dict[str, Any]) -> str:
         entry = next((option for option in entry.get("anyOf", []) if option.get("type") != "null"), entry)
         if isinstance(value, dict):
             properties = entry.get("properties", {})
+            if not properties and isinstance(entry.get("additionalProperties"), dict):
+                return {key: render(item, entry["additionalProperties"]) for key, item in value.items()}  # a map: each value by its schema
             return {key: render(item, properties.get(key, {})) if key in properties else item for key, item in value.items()}
         if isinstance(value, list):
             return [render(item, entry.get("items", {})) for item in value]
