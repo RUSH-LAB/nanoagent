@@ -304,11 +304,15 @@ def derived(text: str, given: str) -> bool:
     return all(word in words for word in re.findall(r"\w+", text.lower()))
 
 
-def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any]) -> None:
+def fetched_in_data(manifest, answer: dict[str, Any], outputs: dict[str, Any], live: bool = False, context: str = "", arguments: dict[str, Any] | None = None) -> None:
     """For a task that reaches the network, the agent fetches what the answer holds: refuse data calls whose
-    outputs already hold an answer text of four words or more (a paper's title), which the prompt would carry."""
+    outputs already hold an answer text of four words or more (a paper's title), which the prompt would carry;
+    and for a live case (no data calls, no inputs), a context holding any answer text the input does not."""
     if not manifest.hosts:
         return
+    given_input = json.dumps(arguments or {}, ensure_ascii=False)
+    if live and (held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text) > 3 and text in context and text not in given_input)):
+        raise ValueError(f"the context gives the answer's {held[0]!r}: in a live case the agent fetches it, so the context gives only the input's reference (such as a title or a query) and what the agent must do")
     given = json.dumps(list(outputs.values()), ensure_ascii=False)
     if held := sorted(text for text in leaves(answer) if isinstance(text, str) and len(text.split()) >= 4 and text in given):
         raise ValueError(f"the data calls already give the answer's {held[0]!r}: in a task that reaches the network the agent fetches it, so name no data call that holds it")
@@ -1022,7 +1026,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             last = {key: outputs_now[-1][key] for key in output_schema(task.output_type)["properties"] if key in outputs_now[-1]}
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
-                        fetched_in_data(manifest, answer, outputs)
+                        fetched_in_data(manifest, answer, outputs, not value["calls"] and not value["inputs"], context, arguments)
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
                         volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
                         record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
@@ -1037,7 +1041,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
                             if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown) and text in stored
                         )
-                        fetched_in_data(manifest, {key: value for key, value in reference.items() if key in output_schema(task.output_type)["properties"]}, outputs)
+                        fetched_in_data(manifest, {key: entry for key, entry in reference.items() if key in output_schema(task.output_type)["properties"]}, outputs, not value["calls"] and not value["inputs"], context, arguments)
                         if absent:
                             raise ValueError(f"the answer holds the text {absent[0]!r}, which no data of the case gives (the agent writes it from what it is given). Add the data calls that give it")
                         needs = tools_needed(manifest, task, tool, arguments, config.timeout)
