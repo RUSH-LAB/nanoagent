@@ -456,7 +456,7 @@ def traced(manifest, task, tool: str, arguments: dict[str, Any], timeout: float,
             if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".") and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
         )
         if pure and left:
-            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read")
+            raise ValueError(f"{tool} left files in its workspace ({', '.join(left[:5])}), so it is no pure read: a call that writes the files the task works on (a seeded generator) goes in \"inputs\", not \"calls\"")
         reads = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     for read in reads:
         if "untraceable" in read:
@@ -763,7 +763,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     ),
                 },
             ]
-            error, errors, outputs, reads, seen, run_files, run_outputs, variant = None, [], {}, {}, None, {}, [], None
+            error, errors, outputs, reads, seen, run_files, run_outputs, variant, shown_inputs = None, [], {}, {}, None, {}, [], None, None
             # Only rejected proposals count against attempts; a turn that shows the model its calls' outputs does not.
             for attempt in range(1, 3 * config.attempts + 1):
                 if len(errors) >= config.attempts:
@@ -782,6 +782,13 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                     arguments, context = value["input"], value["context"]
                     # The case's inputs, made by code, seed every workspace of this proposal from here on.
                     plugins.CASE_FILES.set(case_inputs(manifest, folder, value["inputs"], config.timeout) if value["inputs"] else {})
+                    if value["inputs"] and json.dumps(value["inputs"], sort_keys=True) != shown_inputs:
+                        # The inputs' real paths, shown once, so the calls and the context name them exactly.
+                        shown_inputs = json.dumps(value["inputs"], sort_keys=True)
+                        made_paths = {name: len(content) for name, content in plugins.CASE_FILES.get().items()}
+                        messages.append({"role": "user", "content": f"Your inputs wrote these files (path: bytes): {json.dumps(made_paths)}\n\nPropose again, the same JSON object, naming these exact paths."})
+                        error = f"proposal {attempt} named inputs the model had not seen"
+                        continue
                     build_output(arguments, task.input_type)
                     # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
                     new, made = [], []
@@ -843,7 +850,7 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
                         reference, _ = asyncio.run(pin(manifest, tool, arguments, None, config.timeout))
-                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False)])
+                        shown = "\n".join([context, json.dumps(arguments, ensure_ascii=False), *(content.decode("utf-8", "replace") for content in plugins.CASE_FILES.get().values())])
                         absent = sorted(
                             text for key, value in reference.items() if key in output_schema(task.output_type)["properties"] for text in leaves(value)
                             if isinstance(text, str) and len(text.split()) >= 4 and text not in shown and not structured(text) and not derived(text, shown)
@@ -1457,7 +1464,7 @@ def enum_swaps(answer: dict[str, Any], schema: dict[str, Any]) -> list[dict[str,
 
 
 def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
-    """Copies of the answer with every float moved a hair (by 1e-9 of it) and rounded to 4 places: a student's
+    """Copies of the answer with every float moved a hair (by 1e-9, and by 1e-9 of it) and rounded to 4 places: a student's
     verifier that accepts one judges numbers within a tolerance, so the case has several correct answers."""
     def moved(value: Any, change) -> Any:
         if isinstance(value, float):
@@ -1468,7 +1475,7 @@ def tolerant_copies(answer: dict[str, Any]) -> list[dict[str, Any]]:
             return {key: moved(entry, change) for key, entry in value.items()}
         return value
 
-    copies = [moved(answer, lambda number: number + 1e-9 * max(1.0, abs(number))), moved(answer, lambda number: round(number, 4))]
+    copies = [moved(answer, lambda number: number + 1e-9), moved(answer, lambda number: number + 1e-9 * max(1.0, abs(number))), moved(answer, lambda number: round(number, 4))]
     return [copy for copy in copies if copy != answer]
 
 
@@ -1654,7 +1661,7 @@ def move(
         # holds it, the task's instructions or rules must state it, and then the skill must give it.
         stated = f"{task.instructions}\n{rules}"
         for number, expected, data, check in made:
-            given = "\n".join(str(value) for value in leaves(data))
+            given = "\n".join([*(str(value) for value in leaves(data)), *(content.decode("utf-8", "replace") for content in inputs.values())])
             for text in sorted(value for value in leaves(expected or {}) if isinstance(value, str) and len(value.split()) >= 4 and value not in given):
                 if derived(text, given):
                     continue  # computed from the case's own words (a repaired record)
