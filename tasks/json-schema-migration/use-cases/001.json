@@ -1,0 +1,4 @@
+{
+  "prompt": "Could you use the migrate-users skill to migrate the international batch? Save the report file and put the result in answer.json. There are three legacy records. The first has ID 7, name '  Marie  Curie ', email ' MARIE@EXAMPLE.PL', active '0', zip ' 00-001 ', and country ' pl '. The second has ID 8, name 'Niels  Bohr' with two spaces between the names, email ' niels@EXAMPLE.DK ', active 'TRUE', zip ' 0100 ', and country ' dk'. The third has ID 9, name '李 雷', email ' LEI@example.cn ', active 'False', zip '00100', and country ' cn '. (The quotes just mark where each value starts and ends; the spaces inside them are part of the data.)",
+  "verifier": "verifiers/verifier_001.py"
+}
