@@ -94,7 +94,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 {
   "task": {
     "syllabus": "<string>",
-    "gradebook": "<the gradebook file, relative to the workspace, e.g. inputs/gradebook.json>"
+    "gradebook": "<the gradebook file, relative to your working directory, e.g. inputs/gradebook.json>"
   },
   "run": "<string>",
   "grades": [
@@ -114,7 +114,7 @@ Its fields:
 
 - `task` (object): The task input, exactly as given
   - `syllabus` (text)
-  - `gradebook` (text): The gradebook file, relative to the workspace, e.g. inputs/gradebook.json
+  - `gradebook` (text): The gradebook file, relative to your working directory, e.g. inputs/gradebook.json
 - `run` (text)
 - `grades` (list): One grade per complete student, in the gradebook's order; [] for none
   - `student` (text): The student's name, exactly as the gradebook writes it
