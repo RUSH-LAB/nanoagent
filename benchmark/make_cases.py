@@ -345,7 +345,7 @@ def check_answer(manifest, task, arguments: dict[str, Any], answer: dict[str, An
     names each path and every key of a JSON file; the verifier accepts them in a fresh workspace and rejects
     a copy with one value changed."""
     build_output(answer, task.output_type)
-    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/[A-Za-z]", leaf)):
+    if machine := sorted(leaf for leaf in leaves(answer) if isinstance(leaf, str) and re.match(r"/(Users|var|private|tmp|home|Volumes)/", leaf)):
         raise ValueError(f"the answer holds the machine path {machine[0]!r}: give paths relative to the working directory")
     if overlap := sorted(set(files) & set(run_files or {})):
         raise ValueError(f'"files" may not rewrite what the runs wrote: {overlap}')
@@ -402,16 +402,15 @@ def tool_runs(manifest, allowed: set[str], runs: list[dict[str, Any]], timeout: 
     made = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as scratch:
-            outputs = []
             for run in runs:
-                # A run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
-                run = {"tool": run["tool"], "arguments": chained(run["arguments"], outputs)}
                 if run["tool"] not in allowed:
                     raise ValueError(f"{run['tool']} is no tool of this task; its tools are {sorted(allowed)}")
-                try:
-                    outputs.append(asyncio.run(plugins.call_tool(manifest, run["tool"], run["arguments"], workspace=plugins.seeded(Path(scratch)), timeout=timeout)))
-                except (RuntimeError, ValueError, TypeError) as error:
-                    raise ValueError(f"the run {call_key(run)} failed: {error}") from error
+            # The runs share one session of the plugin's server (a set-up call's run is there for the next call),
+            # and a run's argument {"$from": [i, "field"]} is earlier run i's output field (a run id).
+            try:
+                outputs = asyncio.run(plugins.call_tools(manifest, runs, workspace=plugins.seeded(Path(scratch)), timeout=timeout, resolve=chained))
+            except (RuntimeError, ValueError, TypeError) as error:
+                raise ValueError(f"the runs {', '.join(run['tool'] for run in runs)} failed: {error}") from error
             inputs = plugins.CASE_FILES.get()
             made.append((outputs, {name: content for name, content in workspace_files(Path(scratch)).items() if inputs.get(name) != content.encode("utf-8")}))
     if variants:
@@ -442,6 +441,11 @@ def variant_answer(answer: dict[str, Any], files: dict[str, str], run_files: dic
         raise ValueError("the runs' two makings give outputs of different shapes, so no second answer can be derived")
     mapping = {str(a): str(b) for a, b in zip(one, two) if a != b and isinstance(a, str) and isinstance(b, str)}
     return swapped(answer, mapping), second[1] | swapped({name: content for name, content in files.items() if name not in run_files}, mapping)
+
+
+def volatile_texts(first: list[Any], second: list[Any]) -> set[str]:
+    """The texts the runs' two makings give differently (a run id, a digest, a path holding them)."""
+    return {str(a) for a, b in zip(json_leaves(first), json_leaves(second)) if a != b and isinstance(a, str)}
 
 
 def json_leaves(value: Any) -> list[Any]:
@@ -518,6 +522,53 @@ def chained(arguments: Any, earlier: list[dict[str, Any]]) -> Any:
     if isinstance(arguments, list):
         return [chained(value, earlier) for value in arguments]
     return arguments
+
+
+def data_session(manifest, task, calls: list[dict[str, Any]], timeout: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[list[dict[str, Any]]]]:
+    """The model's data calls made in order in ONE session of the plugin's server (a connection or run a call
+    opens is there for the next; {"$from": [i, "field"]} is earlier call i's output field), traced: the calls
+    with their arguments resolved, their outputs, and what each read. Each is any tool of the plugin but the
+    reference; together they must leave no file (but a hidden log or run-id byproducts) and give the same
+    outputs when made again."""
+    tools = {tool.name for tool in manifest.tools}
+    for call in calls:
+        if call["tool"] not in tools or call["tool"] == task.reference:
+            raise ValueError(f"{call['tool']} is no tool of the plugin that a data call may name (its tools, but the reference: {sorted(tools - {task.reference})})")
+    made = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as scratch:
+            workspace, trace = Path(scratch) / "workspace", Path(scratch) / "trace" / "reads.jsonl"
+            workspace.mkdir()
+            plugins.seeded(workspace)
+            trace.parent.mkdir()
+            trace.touch()
+            resolved, reads, seen = [], [], [0]
+
+            def split(call: dict[str, Any], arguments: dict[str, Any]) -> None:
+                lines = trace.read_text(encoding="utf-8").splitlines()
+                reads.append([json.loads(line) for line in lines[seen[0]:]])
+                seen[0] = len(lines)
+                resolved.append({"tool": call["tool"], "arguments": arguments})
+
+            traced_tools = sorted(set(data_tools(task)) | {call["tool"] for call in calls})
+            try:
+                outputs = asyncio.run(plugins.call_tools(manifest, calls, workspace=workspace, timeout=timeout, resolve=chained, trace=(trace, traced_tools), after=split))
+            except (RuntimeError, ValueError, TypeError) as error:
+                raise ValueError(f"the calls {', '.join(call['tool'] for call in calls)} failed: {error}") from error
+            left = sorted(
+                str(path.relative_to(workspace)) for path in workspace.rglob("*")
+                if path.is_file() and path.relative_to(workspace).as_posix() not in plugins.CASE_FILES.get() and not path.relative_to(workspace).parts[0].startswith(".")
+                and not any(re.fullmatch(r"[0-9a-f]{12,}", part) for part in path.relative_to(workspace).parts[:-1])
+            )
+            if left:
+                raise ValueError(f"the calls left files in their workspace ({', '.join(left[:5])}), so they are no pure reads: a call that writes the files the task works on goes in \"inputs\"")
+            for read in (read for call_reads in reads for read in call_reads):
+                if "untraceable" in read:
+                    raise Untraceable(read["untraceable"])
+            made.append((resolved, outputs, reads))
+    if made[0][1] != made[1][1]:
+        raise ValueError("the calls give other outputs when made again, so they are no pure reads: a call that starts a run (a fresh run id) is no data call; use the reads that work without a run")
+    return made[0]
 
 
 def data_call(manifest, task, call: dict[str, Any], timeout: float) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -853,16 +904,15 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                         continue
                     build_output(arguments, task.input_type)
                     # Calls may chain: an argument {"$from": [i, "field"]} is earlier call i's output field.
+                    # The data calls run together, in order, in one session of the plugin's server.
                     new, made = [], []
-                    for call in value["calls"]:
-                        call = {"tool": call["tool"], "arguments": chained(call["arguments"], [outputs[call_key(earlier)] for earlier in made])}
-                        if call_key(call) not in outputs:
-                            try:
-                                outputs[call_key(call)], reads[call_key(call)] = data_call(manifest, task, call, config.timeout)
-                            except (ValueError, TypeError, RuntimeError, TimeoutError) as failure:
-                                raise ValueError(f"the call {call_key(call)} failed: {type(failure).__name__}: {failure}") from failure
-                            new.append(call)
-                        made.append(call)
+                    if value["calls"]:
+                        resolved, session_outputs, session_reads = data_session(manifest, task, value["calls"], config.timeout)
+                        for call, output, call_reads in zip(resolved, session_outputs, session_reads):
+                            if call_key(call) not in outputs:
+                                new.append(call)
+                            outputs[call_key(call)], reads[call_key(call)] = output, call_reads
+                            made.append(call)
                     value["calls"] = made
                     if new:
                         shown = "\n\n".join(call_text(new, outputs))
@@ -907,7 +957,8 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
                             if set(last) == set(output_schema(task.output_type)["properties"]):
                                 answer = last
                         record["check"] = check_answer(manifest, task, arguments, answer, files, reference, written_context, runs)
-                        record["answer"] = (answer, runs | files, reference, sorted(runs))
+                        volatile = sorted(volatile_texts(outputs_now, variant[0])) if runs and variant is not None else []
+                        record["answer"] = (answer, runs | files, reference, sorted(runs), volatile)
                         if runs and variant is not None:
                             record["variants"] = [variant_answer(answer, files, runs, outputs_now, variant)]
                     else:
@@ -1212,7 +1263,7 @@ def missing_values(prompt: str, data: dict[str, Any]) -> list[str]:
     return missing
 
 
-def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset()) -> list[str]:
+def background_values(rules: str, prompt: str, skill: str, computed: set[str] = frozenset(), volatile: set[str] = frozenset()) -> list[str]:
     """The value-like words of the case's rules that neither the prompt nor the skill gives: each word holding
     a digit or an @ (such as a coordinate, an id or an address) and each capitalized word that does not start a
     sentence (such as a name or a title); a number matched by value, any other word as written. A formula
@@ -1234,7 +1285,7 @@ def background_values(rules: str, prompt: str, skill: str, computed: set[str] = 
     for word in sorted(words - {""}):
         word = word.lstrip("+")
         # A formula or code fragment (rsi_period+1, :8, number:02d, hashlib.sha256) is a rule for the skill, not data.
-        if re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
+        if any(text in word for text in volatile) or re.search(r"[_+*=^]", word) or word in computed or word.startswith(":") or re.search(r":\d*[a-z]", word) or (re.search(r"[A-Za-z]\.[A-Za-z]", word) and "@" not in word):
             continue
         try:
             found = Decimal(word) in numbers
@@ -1254,7 +1305,7 @@ def free_objects(schema: Any) -> bool:
 
 def case_prompt(
     config: MakeCasesConfig, client: OpenAI, task, data: dict[str, Any], rules: str, skill: str, answer: dict[str, Any], general: set[Any], banned: set[str], paths: Sequence[str], name: str,
-    shipped: dict[str, str], tools: set[str],
+    shipped: dict[str, str], tools: set[str], volatile: set[str] = frozenset(),
 ) -> str:
     """A case's prompt as a user would type it, by the model, kept only when code finds every value of the
     case's data in it, and every value-like word of its ``rules`` (the context before its data) in it or the
@@ -1273,10 +1324,10 @@ def case_prompt(
         messages.append({"role": "assistant", "content": prompt})
         problems = [f"it leaves out the case's values {missing}" for missing in [missing_values(prompt, data)] if missing]
         computed = {str(value) for value in leaves(answer)}
-        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed)] if missing]
+        problems += [f"it leaves out the case's background facts {missing}, which the skill does not give" for missing in [background_values(rules, prompt, skill, computed, volatile)] if missing]
         # Only a computed value leaks: one the case's input, data and rules and the task's instructions do not hold (whatever its case).
         # Only the case's own input and data and the task's instructions make a value given; the model's context (rules) never does.
-        given = f"{text}\n{task.instructions}".lower()
+        given = "\n".join([text, task.instructions, *plugins.CASE_FILES.get()]).lower()  # the input files' names are given too
         problems += [f"it gives answer values {leaked}" for leaked in [leaks(prompt, {value for value in leaves(answer) - leaves(data) - general if str(value).lower() not in given})] if leaked]
         problems += [f"it names {found}, which only the plugin knows" for found in [named(prompt, {name for name in banned if name in tools or (name not in text and name not in rules)})] if found]
         # A resource is the skill's file, never the plugin's: the prompt names neither its plugin path nor its file name.
@@ -1288,7 +1339,7 @@ def case_prompt(
         problems += [f"it says whether the case can be done ({', '.join(verdicts)}): that is the agent's to find"] if verdicts else []
         problems += [f"it has {what}" for what, found in (("a code block", fence), ("braces", braces), ("a machine path", "/Users/" in prompt)) if found]
         problems += [f"it never names {needed}" for needed in (name, "answer.json") if needed not in prompt]
-        problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt]
+        problems += [f"it never names the file {path} the agent writes, which the skill does not name" for path in paths if path not in skill and path not in prompt and not any(text in path for text in volatile)]
         if not problems:
             return prompt
         print(f"{task.id}: prompt rejected: {'; '.join(problems)[:300]}", flush=True)
@@ -1637,6 +1688,16 @@ def file_contents(files: dict[str, str]) -> dict[str, Any]:
 BLOBS: contextvars.ContextVar[dict[str, bytes]] = contextvars.ContextVar("BLOBS", default={})
 
 
+def file_text(name: str, content: Any) -> str:
+    """A file as EXPECTED holds it written back as its text: text as it is, a .json file's value as JSON, a
+    .jsonl file's lines each as JSON on its own line (never a Python repr)."""
+    if isinstance(content, str):
+        return content
+    if name.endswith(".jsonl"):
+        return "".join(json.dumps(line) + "\n" for line in content)
+    return json.dumps(content)
+
+
 def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
     """``expected`` written into ``workspace`` as an agent writes it: the answer as answer.json, or, for a
     files verifier, each file (a .json file as JSON, any other as its text)."""
@@ -1647,8 +1708,7 @@ def written_expected(workspace: Path, expected: Any, with_files: bool) -> None:
             # A binary file held by its sha256: its bytes, or other bytes when the digest is a wrong copy's.
             (workspace / name).write_bytes(BLOBS.get().get(content.get("sha256"), b"(wrong)"))
             continue
-        text = content if isinstance(content, str) else json.dumps(content) if name.endswith(".json") else "".join(json.dumps(line) + "\n" for line in content)
-        (workspace / name).write_text(text, encoding="utf-8")
+        (workspace / name).write_text(file_text(name, content), encoding="utf-8")
 
 
 def linted(path: Path) -> None:
@@ -1701,7 +1761,7 @@ def move(
         properties = output_schema(task.output_type)["properties"]
         pinned = tool is not None and answered(manifest, task, tool)
         source = None if pinned else source_text(root, config)
-        found, fields, orders, fixed, turned, downloaded = [], None, {}, set(), set(), set()
+        found, fields, orders, fixed, turned, downloaded, volatile = [], None, {}, set(), set(), set(), set()
         for index, case_id in enumerate(cases.ids()):
             arguments, refusal = cases.case(case_id)
             reference, _ = asyncio.run(pin(manifest, tool, arguments, refusal, config.timeout))
@@ -1714,6 +1774,7 @@ def move(
                     full, files = given[index][:2]
                     # The files the case's runs wrote (a tool's download), not the model.
                     fetched = list(given[index][3]) if len(given[index]) > 3 else []
+                    volatile |= set(given[index][4]) if len(given[index]) > 4 else set()
                     # The reference the answer was proven against when the case was made (its files may postdate it).
                     reference = given[index][2] if len(given[index]) > 2 and given[index][2] is not None else reference
                     others = []
@@ -1801,11 +1862,16 @@ def move(
                 pairs += [(expected | {name: expected[name][::-1]}, files) for name in sorted(turned) if isinstance(expected.get(name), list)]
                 judged = [(form(expected, files), True)] + [(form(answer, own), plugin_accepts(manifest, task, arguments, reference, answer | extra, own)) for answer, own in pairs]
                 # Code the agent writes (not given by the case) is correct in many forms: check holds the task's logic.
+                # A run-id-like token (12+ hex digits) in the answer or its files' paths that the case does not give is
+                # the agent's own choice, like a run id: volatile, so no one value is pinned.
+                case_text = json.dumps(data, ensure_ascii=False) + "".join(plugins.CASE_FILES.get())
+                volatile |= {token for text in [*(leaf for leaf in leaves(full) if isinstance(leaf, str)), *files] for token in re.findall(r"\b[0-9a-f]{12,}\b", text) if token not in case_text}
                 written_code = [text for text in leaves(expected) if isinstance(text, str) and CODE.match(text) and ("\n" in text.strip() or re.match(r"\s*(?i:select|with|insert|update|delete)\s", text)) and text not in json.dumps(data, ensure_ascii=False)]
-                if written_code or any(accepted for _, accepted in judged[1:]):
+                # A run id or digest that differs each making is no one answer: check holds the task's logic.
+                if written_code or volatile or any(accepted for _, accepted in judged[1:]):
                     # Several correct answers: check holds the task's logic, proven to agree with the student's verifier.
                     for wrong in mutations(form(expected, files)):
-                        answer, own = (wrong["answer.json"], {name: json.dumps(content) if name.endswith(".json") else str(content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
+                        answer, own = (wrong["answer.json"], {name: file_text(name, content) for name, content in wrong.items() if name != "answer.json"}) if with_files else (wrong, files)
                         try:
                             build_output(answer | extra, task.output_type)
                             accepted = plugin_accepts(manifest, task, arguments, reference, answer | extra, own)
@@ -1869,7 +1935,7 @@ def move(
             (
                 number,
                 expected,
-                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools),
+                case_prompt(config, client, task, data, rules, skill, expected or {}, general | paths, banned, [name for name in (expected or {}) if with_files and name != "answer.json" and check is None], named_as, shipped, tools, volatile),
                 None if check is None else (rules_check(config, client, task, number, plugin, verifier_source, rules, data, expected, check[0], with_files, resources, named_as), check[1]),
             )
             for number, expected, data, check in made
@@ -1902,7 +1968,7 @@ def move(
             (draft / "use-cases" / f"{number}.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         shutil.copytree(draft, folder)
     # Every file of the task must be tracked by git: one a .gitignore pattern hides (an input *.log) would be lost.
-    written = [path.relative_to(plugins.ROOT).as_posix() for path in sorted(folder.rglob("*")) if path.is_file()]
+    written = [path.relative_to(plugins.ROOT).as_posix() for path in sorted(folder.rglob("*")) if path.is_file() and "__pycache__" not in path.parts]
     hidden = subprocess.run(["git", "check-ignore", "--stdin"], cwd=plugins.ROOT, input="\n".join(written), capture_output=True, text=True).stdout.split()
     if hidden:
         shutil.rmtree(folder)
