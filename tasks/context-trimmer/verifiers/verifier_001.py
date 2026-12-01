@@ -201,8 +201,8 @@ def check(workspace):
         known = {c["name"]: {m["id"] for m in c["messages"]} for c in conversations}
         listed = []
         for entry in trims:
-            if not isinstance(entry, dict):
-                return "every trim entry is an object"
+            if not isinstance(entry, dict) or set(entry) != {"conversation", "kept", "evicted", "total", "status"}:
+                return "every trim entry is an object with exactly conversation, kept, evicted, total and status"
             name = entry.get("conversation")
             if not isinstance(name, str) or name not in known:
                 return f"{name!r} is not a conversation in this file"
@@ -243,6 +243,8 @@ def check(workspace):
         return {"correct": False, "reason": "answer.json is not an object"}
     if "refused" in answer:
         return {"correct": False, "reason": "answer.json is refused"}
+    if set(answer) != {"task", "run", "trims"}:
+        return {"correct": False, "reason": f"answer.json has the fields {sorted(answer)}, not ['run', 'task', 'trims']"}
 
     # Load the conversations file
     source_text, problem = read_relative(REQUIRED_SOURCE)
@@ -258,7 +260,7 @@ def check(workspace):
 
     # Check task field
     task = answer.get("task")
-    if not isinstance(task, dict) or task.get("conversations") != REQUIRED_SOURCE:
+    if task != {"conversations": REQUIRED_SOURCE}:
         return {"correct": False, "reason": "answer.json task does not name tests/fixtures/conversations.json"}
 
     # Check run

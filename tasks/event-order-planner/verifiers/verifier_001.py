@@ -44,6 +44,8 @@ def check(workspace):
 
     if "refused" in answer:
         return {"correct": False, "reason": "answer is refused"}
+    if set(answer) != {"status", "order"}:
+        return {"correct": False, "reason": f"answer.json has the fields {sorted(answer)}, not ['order', 'status']"}
 
     status = answer.get("status")
     order = answer.get("order", []) if isinstance(answer, dict) else None
