@@ -59,6 +59,7 @@ Use only the data in the message. You may use any calculation tools you have.
 ## Policy fields
 
 - Select the reason code from the closed list that most precisely explains the decision. If the selected ticket is not what the traveller asked for, the reason code should explain why the requested choice was not used.
+- Booking the lowest logical economy fare, when nothing the traveller asked for is declined, gives reason `LOWEST_FARE` and section `AIR`.
 - Select the approver role from the closed list. Use the "none" value when the decision relies on no one's sign-off, even if some other sign-off is on file. Use the "not named" value when a sign-off is needed but the handbook names no role.
 - Select the handbook section from the closed list that the decision rests on. Use the "none" value where nothing applies.
 
