@@ -33,6 +33,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
+from run import ENTRY_TYPES
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "viewer" / "dist"
@@ -106,7 +107,8 @@ def current(task: str, task_code_hash: str, benchmark_code_hash: str) -> bool:
 
 
 def run_detail(run: str) -> dict:
-    """The run, when current: its folder, result.json's groups as written, and transcript.json's entries and model_calls."""
+    """The run, when current: its folder, result.json's groups as written, transcript.json's entries and model_calls,
+    and run.ENTRY_TYPES, every type an entry may have and its group."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
         raise Refused(HTTPStatus.NOT_FOUND, f"no run at {run}")
@@ -116,6 +118,7 @@ def run_detail(run: str) -> dict:
     return {
         "folder": home.name,
         **{name: r[name] for name in FIELDS}, "entries": transcript["entries"], "model_calls": transcript["model_calls"],
+        "entry_types": ENTRY_TYPES,
     }
 
 

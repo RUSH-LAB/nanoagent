@@ -92,3 +92,6 @@ table.grid { border-collapse: separate; border-spacing: 0; }
 .count:hover { color: var(--color-text-primary); background: var(--color-background-muted); }
 .count select { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .folder { display: block; overflow-wrap: anywhere; margin-top: 4px; color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+.modified { margin: 0; max-height: 560px; overflow: auto; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-family-code); font-size: var(--font-size-xs);
+  background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-element); }
+.modified mark { background: var(--color-warning-muted); color: var(--color-on-warning-muted); border-radius: 2px; }

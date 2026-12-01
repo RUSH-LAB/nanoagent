@@ -207,10 +207,9 @@ function Run({id, section, onClose}) {
       </div>
       <div className="dbody">
         {fold('given', <>
-          <Block title="user_prompt" value={d.given.user_prompt} />
           <Block title="skill" value={d.given.skill.text} language="markdown" />
         </>)}
-        {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} />)}
+        {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} types={d.entry_types} />)}
         {fold('result', <>
           <Pairs items={[['verifier', <code key="v">tasks/{d.run.task}/{d.result.verifier}</code>]]} />
           {d.result.error != null && <Block title="error" value={d.result.error} />}
@@ -255,22 +254,17 @@ function Pairs({items}) {
   );
 }
 
-// The 15 types an entry of transcript.json can have (run.Transcript); any other is shown as an error.
-const TYPES = new Set(['system_prompt', 'tool_definitions', 'user_prompt', 'assistant_reasoning', 'assistant_message', 'assistant_tool_call', 'tool_result',
-  'injected_system_message', 'injected_user_message', 'injected_developer_message', 'harness_error', 'harness_retry', 'context_compaction',
-  'subagent_started', 'subagent_finished']);
-
 // transcript.json's entries in time order, grouped: each model call (model_calls) holds the entries it
 // produced, from its started_at; each tool execution holds its tool_result, from its started_at; every other entry
-// is a row of its own at its t. An entry with no such place (an unknown type, an entry of a model call
-// model_calls lacks, a tool_result with no assistant_tool_call) is a row marked as an error.
-function traceGroups(entries, modelCalls) {
+// is a row of its own at its t. An entry with no such place (a type outside run.ENTRY_TYPES, an entry of a
+// model call model_calls lacks, a tool_result with no assistant_tool_call) is a row marked as an error.
+function traceGroups(entries, modelCalls, types) {
   const indexed = entries.map((e, i) => ({...e, i}));
   const calls = new Map(modelCalls.map((c) => [c.model_call, {kind: 'call', call: c, entries: [], at: c.started_at, i: Infinity}]));
   const called = new Set(indexed.filter((e) => e.type === 'assistant_tool_call').map((e) => e.tool_call_id));
   const items = [...calls.values()];
   for (const e of indexed) {
-    if (!TYPES.has(e.type)) items.push({kind: 'entry', entry: e, why: `unknown entry type ${JSON.stringify(e.type)}`, at: e.t, i: e.i});
+    if (!Object.hasOwn(types, e.type)) items.push({kind: 'entry', entry: e, why: `entry type ${JSON.stringify(e.type)} is not in run.ENTRY_TYPES`, at: e.t, i: e.i});
     else if (e.type === 'tool_result') {
       items.push({kind: 'tool', entry: e, why: called.has(e.tool_call_id) ? null : `no assistant_tool_call with tool_call_id ${e.tool_call_id}`, at: e.started_at ?? e.t, i: e.i});
     } else if (e.model_call != null && calls.has(e.model_call)) {
@@ -285,17 +279,21 @@ function traceGroups(entries, modelCalls) {
 
 const seconds = (x) => (x == null ? null : `${Number(x).toFixed(2)} s`);
 
-// The trace: model calls and tool executions as groups, every other entry as a row, in time order.
-function Trace({entries, modelCalls}) {
+// The trace: model calls and tool executions as groups, every other entry as a row, in time order. Each
+// entry is colored by its type's group in run.ENTRY_TYPES (types); a *_modified_by_harness entry is shown
+// against the given prompt it modifies, the trace's system_prompt or user_prompt.
+function Trace({entries, modelCalls, types}) {
   if (!entries.length) return <Text color="secondary">The harness recorded no entries.</Text>;
+  const given = Object.fromEntries(entries.filter((e) => e.type === 'system_prompt' || e.type === 'user_prompt').map((e) => [`${e.type}_modified_by_harness`, e.content]));
+  const entry = (e, why, alone) => <Entry key={e.i} e={e} why={why} alone={alone} group={types[e.type]} given={given[e.type]} />;
   return (
     <div className="timeline">
-      {traceGroups(entries, modelCalls).map((item) => {
+      {traceGroups(entries, modelCalls, types).map((item) => {
         if (item.kind === 'call') {
           return (
             <div key={`call-${item.call.model_call}`} className="group assistant">
               <GroupHead label={`model call ${item.call.model_call}`} family="model" fields={[['started_at', seconds(item.call.started_at)], ['ended_at', seconds(item.call.ended_at)]]} />
-              {item.entries.map((e) => <Entry key={e.i} e={e} />)}
+              {item.entries.map((e) => entry(e))}
             </div>
           );
         }
@@ -304,11 +302,11 @@ function Trace({entries, modelCalls}) {
           return (
             <div key={e.i} className={`group ${e.is_error || item.why ? 'error' : 'tool'}`}>
               <GroupHead label="tool execution" family={e.is_error || item.why ? 'error' : 'tool'} fields={[['tool_call_id', e.tool_call_id], ['started_at', seconds(e.started_at)], ['ended_at', seconds(e.ended_at)]]} />
-              <Entry e={e} why={item.why} />
+              {entry(e, item.why)}
             </div>
           );
         }
-        return <Entry key={item.entry.i} e={item.entry} why={item.why} alone />;
+        return entry(item.entry, item.why, true);
       })}
     </div>
   );
@@ -334,23 +332,13 @@ function parsed(args) {
   }
 }
 
-// The family of an entry type, which colors it: setup, the model's output, a tool's execution, a turn the
-// harness added, or an event of the harness.
-const FAMILY = {
-  system_prompt: 'setup', tool_definitions: 'setup', user_prompt: 'setup',
-  assistant_reasoning: 'model', assistant_message: 'model', assistant_tool_call: 'model',
-  tool_result: 'tool',
-  injected_system_message: 'injected', injected_user_message: 'injected', injected_developer_message: 'injected',
-  harness_error: 'error', harness_retry: 'event', context_compaction: 'event',
-  subagent_started: 'event', subagent_finished: 'event',
-};
-
 // A header cell: a field of the entry (its name muted) and its value; a null value says it was not reported.
-// The type's value is a badge colored by its family; a boolean reads green when false is good (is_error).
-function Field({name, value}) {
+// The type's value is a badge colored by its group (a type outside run.ENTRY_TYPES as an error); a boolean
+// reads green when false is good (is_error).
+function Field({name, value, group}) {
   let shown = <span className="field-value">{String(value)}</span>;
   if (value == null) shown = <span className="field-value missing">not reported</span>;
-  else if (name === 'type') shown = <span className={`type-badge ${FAMILY[value] ?? 'error'}`}>{value}</span>;
+  else if (name === 'type') shown = <span className={`type-badge ${group ?? 'error'}`}>{value}</span>;
   else if (name === 'is_error') shown = <span className={`field-value ${value === 'true' ? 'bad' : 'good'}`}>{value}</span>;
   else if (name === 't') shown = <span className="field-value time">{value}</span>;
   return <span className="field"><span className="field-name">{name}</span>{shown}</span>;
@@ -361,25 +349,61 @@ function details(e) {
   if (e.type === 'assistant_tool_call') return [['content.name', e.content.name], ['tool_call_id', e.tool_call_id]];
   if (e.type === 'tool_result') return [['tool_call_id', e.tool_call_id], ['exit_code', e.exit_code], ['is_error', String(e.is_error)]];
   if (e.type === 'tool_definitions') return [['number of tools', e.content.length]];
-  if (e.type === 'subagent_started') return [['subagent_id', e.subagent_id], ['tool_call_id', e.tool_call_id]];
-  if (e.type === 'subagent_finished') return [['subagent_id', e.subagent_id]];
   return [];
 }
 
-// One entry: a header row of t, type and its details, then its whole content; alone, it is a row of its own, outside any group.
-function Entry({e, why, alone}) {
-  const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.type === 'subagent_started' ? parsed(e.content) : e.content;
-  const tone = why || e.type === 'harness_error' ? 'error' : e.type.startsWith('injected_') || e.type === 'harness_retry' ? 'injected' : '';
+// The parts of ``text`` (each {text, added}) that are not in ``given``: a longest common subsequence of their
+// words and whitespace, after their common start and end. A display aid only; the content is stored verbatim.
+function changes(given, text) {
+  const a = given.split(/(\s+)/), b = text.split(/(\s+)/);
+  let start = 0;
+  while (start < a.length && start < b.length && a[start] === b[start]) start++;
+  let end = 0;
+  while (end < a.length - start && end < b.length - start && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
+  const x = a.slice(start, a.length - end), y = b.slice(start, b.length - end);
+  const width = y.length + 1;
+  const lcs = new Uint32Array((x.length + 1) * width);
+  for (let i = x.length - 1; i >= 0; i--) {
+    for (let j = y.length - 1; j >= 0; j--) {
+      lcs[i * width + j] = x[i] === y[j] ? lcs[(i + 1) * width + j + 1] + 1 : Math.max(lcs[(i + 1) * width + j], lcs[i * width + j + 1]);
+    }
+  }
+  const parts = [{text: b.slice(0, start).join(''), added: false}];
+  const push = (word, added) => {
+    const last = parts[parts.length - 1];
+    if (last.added === added) last.text += word;
+    else parts.push({text: word, added});
+  };
+  for (let i = 0, j = 0; j < y.length;) {
+    if (i < x.length && x[i] === y[j]) {
+      push(y[j], false);
+      i++;
+      j++;
+    } else if (i < x.length && lcs[(i + 1) * width + j] >= lcs[i * width + j + 1]) i++;
+    else push(y[j++], true);
+  }
+  push(b.slice(b.length - end).join(''), false);
+  return parts.filter((part) => part.text);
+}
+
+// One entry: a header row of t, type and its details, then its whole content; alone, it is a row of its own,
+// outside any group. A *_modified_by_harness entry says it differs from the given prompt (``given``) and
+// marks the text the harness added or changed.
+function Entry({e, why, alone, group, given}) {
+  const value = e.type === 'assistant_tool_call' ? parsed(e.content.arguments) : e.content;
   return (
-    <div className={`ev${alone ? ' alone' : ''} ${tone}`} data-entry={e.i}>
+    <div className={`ev${alone ? ' alone' : ''} ${why ? 'error' : group}`} data-entry={e.i} data-type={e.type}>
       <div className="ev-head">
         <span className="ev-t"><Field name="t" value={seconds(e.t)} /></span>
-        <span className="ev-type"><Field name="type" value={e.type} /></span>
+        <span className="ev-type"><Field name="type" value={e.type} group={group} /></span>
         <span className="ev-details">{details(e).map(([name, v]) => <Field key={name} name={name} value={v} />)}</span>
       </div>
       <div className="ev-body">
         {why && <Text size="sm">error: {why}</Text>}
-        <Block title="content" value={value} />
+        {given == null ? <Block title="content" value={value} /> : <>
+          <Text size="sm" color="secondary">differs from the given prompt</Text>
+          <pre className="modified">{changes(given, e.content).map((part, i) => (part.added ? <mark key={i}>{part.text}</mark> : part.text))}</pre>
+        </>}
       </div>
     </div>
   );
