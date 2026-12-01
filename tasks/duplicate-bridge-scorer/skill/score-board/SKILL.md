@@ -84,7 +84,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "ew_mp": <a number: east-West's matchpoints>
     }
   ],
-  "path": "<the saved file, scores/<session>-board<board>.json>"
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

@@ -66,7 +66,7 @@ Put the ten nutrient rows in this fixed order: total fat, saturated fat, trans f
 
 ## JSON label file
 
-Create the file at the exact path `labels/silver-dollar-pancakes.json`, relative to the workspace. It is a JSON object with exactly these keys:
+Create the file at the exact path `labels/silver-dollar-pancakes.json`, relative to your working directory. It is a JSON object with exactly these keys:
 
 - `name`: the recipe name as given
 - `servings`: the given serving count
@@ -101,7 +101,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
       "dv": <a whole number or null: % Daily Value, a whole percent, from the declared amount (0 when less_than); null for trans_fat_g, total_sugars_g and protein_g>
     }
   ],
-  "path": "<the saved label file, labels/<slug of the name>.json, relative to the workspace>"
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 
@@ -116,4 +116,4 @@ Its fields:
   - `amount` (number): The declared amount per serving, rounded by the FDA rule; 5 or 1 when less_than
   - `less_than` (true or false): True only for a 'less than 5 mg' (cholesterol) or 'less than 1 g' declaration
   - `dv` (whole number or null): % Daily Value, a whole percent, from the declared amount (0 when less_than); null for trans_fat_g, total_sugars_g and protein_g
-- `path` (text): The saved label file, labels/<slug of the name>.json, relative to the workspace
+- `path` (text): The saved label file, labels/<slug of the name>.json, relative to your working directory

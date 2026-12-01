@@ -40,7 +40,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "batch": "<the batch name>",
-  "path": "reports/result-<digest>.json",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<the report's SHA-256, 64 lowercase hex digits>",
   "count": <a whole number: how many status entries the report has>
 }
@@ -49,6 +49,6 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `batch` (text): the batch name
-- `path` (text): the report's path relative to the current directory
+- `path` (text): the report's path relative to your working directory
 - `digest` (text): the SHA-256 of the report's bytes
 - `count` (whole number): the number of entries in the report's `statuses`

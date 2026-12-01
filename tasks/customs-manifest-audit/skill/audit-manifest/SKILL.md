@@ -43,7 +43,7 @@ Add the per-line duties. If the sum of the included lines’ declared values is 
 
 ## Audit file
 
-Write an audit file at `audits/<seed>.json`, where `<seed>` is the case number from the task. This path is relative to the workspace.
+Write an audit file at `audits/<seed>.json`, where `<seed>` is the case number from the task. This path is relative to your working directory.
 
 The JSON object has exactly three keys:
 
@@ -62,7 +62,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the audit file's path, relative to your working directory>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "findings": [
     {
       "line_id": "<the flagged line>",

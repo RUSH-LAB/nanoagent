@@ -39,7 +39,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 
 ```json
 {
-  "path": "<path>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "result": {
     "syndromes": [
       <a whole number: integer>

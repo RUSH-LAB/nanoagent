@@ -89,7 +89,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
   "qualified": [
     "<string>"
   ],
-  "path": "<the saved file, standings/<tournament>-<group>-md<through_matchday>-<ruleset>.json>"
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>"
 }
 ```
 

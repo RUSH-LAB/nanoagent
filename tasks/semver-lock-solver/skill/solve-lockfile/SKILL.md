@@ -33,7 +33,7 @@ Order the packages alphabetically by name. Process them in that order. For each 
 
 ## Files to write
 
-Write a JSON lockfile at the exact path `locks/<seed>.json` (for example `locks/1.json` for case 1), relative to the current directory. It is one JSON object with exactly these two keys and nothing else:
+Write a JSON lockfile at the exact path `locks/<seed>.json` (for example `locks/1.json` for case 1), relative to your working directory. It is one JSON object with exactly these two keys and nothing else:
 
 - `"seed"`: the case number as an integer.
 - `"pins"`: a list of objects, one for each package in the registry.
@@ -53,7 +53,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 ```json
 {
   "seed": <a whole number: the case number, 1 to 100000>,
-  "path": "<the saved lockfile, relative to the current directory>",
+  "path": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "pins": [
     {
       "package": "<the package>",
@@ -66,7 +66,7 @@ Write `answer.json` in the folder you were started in (your working directory), 
 Its fields:
 
 - `seed` (whole number): The case number, 1 to 100000
-- `path` (text): The saved lockfile, relative to the current directory
+- `path` (text): The saved lockfile, relative to your working directory
 - `pins` (list): One chosen version per package
   - `package` (text): The package
   - `version` (text): The version chosen

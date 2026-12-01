@@ -53,14 +53,14 @@ Serialize the object and each nested placement object with object keys sorted al
 
 ## Your answer
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value.
+Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
 
 ```json
 {
-  "case": "<a whole number, not text: the week's number>",
-  "receipt": "<string>",
+  "case": <a whole number: the week's number>,
+  "receipt": "<the file's path relative to your working directory, such as reports/x.json (never absolute)>",
   "digest": "<string>",
-  "scheduled": "<a whole number, not text: how many meetings the saved schedule holds>"
+  "scheduled": <a whole number: how many meetings the saved schedule holds>
 }
 ```
 
