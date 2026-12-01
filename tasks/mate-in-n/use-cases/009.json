@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve this custom chess puzzle for me? The puzzle id is custom, and the position is 5k2/8/5K2/8/8/8/8/7R w - - 0 1, so White is to move, and it's mate in 1. Use the solve-mate skill. The input is the FEN and the number of moves, which is 1 here, and the puzzle id is always custom. You need to find the key, the first move of the side to move that forces mate within 1 move, and one main line that ends in checkmate – the key, then the opponent's reply and the next move as needed, ending with the mating move. Moves are in UCI notation like e2e4 or e7e8q, with promotion letters q, r, b, or n. The puzzle id in the answer is the input's, so custom. The key must force mate against every defence, and the main line must be legal. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_009.py"
+}

@@ -3,7 +3,7 @@
   "plugin": "connect-and-report",
   "task": "connect-and-report",
   "version": "0.1.2",
-  "bug": "no proposal of 5 was kept; the last: ValueError: case data does not cover what the reference uses: 23 things the reference uses that the case's data does not give: file src/plugin/fixtures/sources.json; file src/plugin/fixtures/credentials.json; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_GLOBEX_KEY_LEGACY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_GLOBEX_API_KEY\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:resolve {\"ref\": \"CONNECT_REPORT_INITECH_KEY_V1\"}; src/plugin/sources.py:is_set {\"ref\": \"CONNECT_REPORT_INITECH_API_KEY\"}. Add the data calls that give these",
+  "bug": "no proposal of 5 was kept; their failures: ValueError: the call fetch_records {\"connection_id\": \"conn-1\", \"cursor\": null} failed: RuntimeError: fetch_records could not answer {\"connection_id\": \"conn-1\", \"cursor\": null}: connect-and-report fetch_records failed: unknown connection: 'conn-1'; call connect first and pass its connection_id | ValueError: case data does not cover what the reference uses: 2 things the reference uses that the case's data does not give: the answer's \"model\", which a plugin data file holds; the answer's \"purchased_on\", which a plugin data file holds. Add the data calls that give these",
   "context": null,
   "answer": [],
   "refuse": []

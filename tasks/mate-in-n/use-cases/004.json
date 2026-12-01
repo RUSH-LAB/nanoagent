@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve this chess puzzle for me using the solve-mate skill? The puzzle ID is custom, and the position is this FEN: r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4. It’s a mate in one. You need to find the key move that forces checkmate in one move, and also give one main line that ends in mate—that means the key move and then the mating move, which is the same move here since it's mate in one. Moves are in UCI notation, like e2e4 for moving a pawn, or e7e8q for a promotion to queen. Please use the solve-mate skill to figure this out and write the result to answer.json. Thanks!",
+  "verifier": "verifiers/verifier_004.py"
+}

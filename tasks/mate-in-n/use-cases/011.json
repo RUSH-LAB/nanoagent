@@ -1,0 +1,4 @@
+{
+  "prompt": "Hey, can you solve this chess mate-in-two puzzle? The puzzle_id is custom, the FEN is 7k/8/8/8/8/8/R7/1R4K1 w - - 0 1, and mate_in is 2. Use the solve-mate skill and put the result in answer.json. For the moves, use UCI notation like e2e4 or e7e8q, including a promotion letter if any. Make sure the key forces mate within two moves against every defence, and the main line ends in checkmate with legal moves.",
+  "verifier": "verifiers/verifier_011.py"
+}

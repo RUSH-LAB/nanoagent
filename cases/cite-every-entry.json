@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "cite-every-entry",
   "task": "cite-every-entry",
-  "version": null,
-  "bug": "needs the plugin's tools: the verifier rejects the reference's own answer in an empty workspace: all-recorded: 8 matching sources are not recorded: src-002, src-007, src-014, src-019, src-026 and 3 more",
+  "version": "0.2.0",
+  "bug": "a fresh case was kept, but its task could not be made: ValueError: cite-every-entry: no skill of 5 was free of case data and plugin names",
   "context": null,
   "answer": [],
   "refuse": []

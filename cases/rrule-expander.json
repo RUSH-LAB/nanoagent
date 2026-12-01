@@ -3,7 +3,7 @@
   "plugin": "rrule-expander",
   "task": "expand-rrule",
   "version": "0.1.0",
-  "bug": "no proposal of 5 was kept; their failures: TypeError: verify_input() must return a mapping with a bool valid and a str message | ValueError: the reply must be one JSON object with exactly the keys ['calls', 'context', 'input']",
+  "bug": "no proposal of 5 was kept; their failures: RuntimeError: expand_rrule could not answer {\"dtstart\": \"20261102T083000Z\", \"rrule\": \"FREQ=DAILY;INTERVAL=2;COUNT=4\", \"window_start\": \"20261104T083000Z\", \"window_end\": \"20261110T083000Z\", \"max_occurrences\": 2}: plugin input verification failed: inputs must be a dictionary | ValueError: \"inputs\" must be a list of {\"tool\", \"arguments\"} calls and {\"file\"} copies | RuntimeError: expand_rrule could not answer {\"dtstart\": \"20261001T120000Z\", \"rrule\": \"FREQ=DAILY;INTERVAL=2;UNTIL=20261011T120000Z\", \"window_start\": \"20261005T120000Z\", \"window_end\": \"20261011T235959Z\", \"max_occurrences\": 4}: plugin input verification failed: inputs must be a dictionary | ValueError: the reply must be one JSON object with exactly the keys ['calls', 'context', 'input', 'inputs', 'resources']",
   "context": null,
   "answer": [],
   "refuse": []

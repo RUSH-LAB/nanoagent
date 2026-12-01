@@ -2,8 +2,8 @@
   "_": "plugins.Cases",
   "plugin": "code-optimize",
   "task": "optimize-code",
-  "version": null,
-  "bug": "no proposal of 3 was kept; the last: ValueError: the verifier rejected the proposed answer: evaluation artifacts or evidence are invalid",
+  "version": "0.4.3",
+  "bug": "no proposal of 5 was kept; their failures: JSONDecodeError: Expecting value: line 1 column 1 (char 0) | ValueError: the context does not name the file optimize/problem.yaml the agent must write | ValueError: the verifier rejected the proposed answer and files: evaluation artifacts or evidence are invalid | ValueError: the context does not describe what goes in assessments/2f9c1e4a7b3d5f8a0c2e4b6d8f1a3c5e/report.json: it never names ['architecture', 'baseline_relative_mad', 'candidate_relative_mad', 'case_id', 'cleanup_confirmed', 'clock', 'elapsed_ns', 'exit_code', 'implementation', 'inputs']",
   "context": null,
   "answer": [],
   "refuse": []

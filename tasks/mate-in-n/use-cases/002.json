@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve this chess mate puzzle? The puzzle id is custom, the FEN is 7k/5Q2/6K1/8/8/8/8/8 w - - 0 1, and it’s mate in 1. Please use the solve-mate skill, and remember moves are in UCI notation, like e2e4 for a normal move or e7e8q for a promotion with a queen, and the puzzle id in the answer stays custom. Put the result in answer.json.",
+  "verifier": "verifiers/verifier_002.py"
+}

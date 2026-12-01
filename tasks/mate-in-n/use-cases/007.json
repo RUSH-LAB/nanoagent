@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you solve this chess puzzle? It's the custom puzzle, with the position given by the FEN 7k/8/5K2/8/8/8/8/6Q1 w - - 0 1, and it's mate in 1. For moves, use UCI notation like e2e4 or e7e8q. Please use the solve-mate skill and put the result in answer.json.",
+  "verifier": "verifiers/verifier_007.py"
+}
