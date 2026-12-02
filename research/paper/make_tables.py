@@ -149,7 +149,7 @@ def mean(values) -> float:
 
 
 def percent_right(results: list[dict]) -> str:
-    """The share of the runs whose verifier accepted the answer; a run that errored before a check is wrong."""
+    """The share of the runs whose verifier judged the workspace correct; a run that errored before a check is wrong."""
     return f"{100 * mean(r['result']['check'] is not None and r['result']['check']['correct'] for r in results):.1f}"
 
 
