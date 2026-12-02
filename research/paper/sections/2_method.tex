@@ -21,7 +21,35 @@ It can reach only the model, through a proxy that fixes the model settings, exce
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
-\textbf{Records.} Every run is stored in a folder of its own, named by the attributes of the run, namely the task, the version of the task files, the benchmark version, the use case, the harness and its version, the model and the start time. A run can thus always be traced to exactly what produced it. The result file result.json holds the verdict with its reason or the error that ended the run, the answer and the metrics of \Cref{sec:metrics}. The transcript file transcript.json lists every entry of the conversation in time order with its type, and the workspace folder keeps the workspace as the harness left it. The raw folder keeps every model request and response as the proxy saw them, along with the session files of the harness, and the transcript is derived from these raw records. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
+\textbf{Records.} Every run gets its own folder, shown in \Cref{fig:folder}, whose name lists the attributes of the run joined by double dashes, namely the task, the hash of the task files, the benchmark version, the use case, the harness and its version, the model and the start time, so each run can be traced to exactly what produced it. The file result.json is written at the end of the run and holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The file transcript.json lists every entry of the conversation in time order with its type and is derived from the raw records. The workspace folder is the working folder of the agent as it left it. The folder raw/model holds every model request and response exactly as the proxy forwarded them, with one line per call in calls.jsonl. The folder raw/codex, named after the harness, holds the output and session files of the harness itself. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
+
+\begin{figure}[t]
+\begin{small}
+\begin{verbatim}
+task-access-control-policy-evaluator
+  --task-code-hash-5921c9de
+  --benchmark-version-0.1.0
+  --case-001
+  --harness-codex
+  --harness-version-0.167.0
+  --model-deepseek_deepseek-v4-flash-0731
+  --started-at-20261201T025002018090/
+    result.json
+    transcript.json
+    workspace/
+    raw/
+      model/
+        calls.jsonl
+        001.request.json
+        001.response
+        ...
+      codex/
+\end{verbatim}
+\end{small}
+\vspace{-1em}
+\caption{The folder of one run.}
+\label{fig:folder}
+\end{figure}
 
 % figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
 \begin{figure}[t]
