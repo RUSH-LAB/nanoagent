@@ -7,7 +7,8 @@ the current runs in outputs/: those of their task's current code and the benchma
 plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
 levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
 harness is and does by default, from the runs' transcript.json and its code; versions.tex is each harness's version, for the
-appendix; model.tex is the model, how every harness reaches it and the time limit of each run.
+appendix; model.tex is the model, how every harness reaches it and the time limit of each run; entry_types.tex is the
+transcript's entry types (run.ENTRY_TYPES) by group, each with its meaning (MEANING).
 """
 
 import json
@@ -33,6 +34,29 @@ NAME = {"claude": "Claude Code", "codex": "Codex CLI", "hermes": "Hermes Agent",
 # Code's compact prompt in its binary, codex core/src/tasks/compact.rs, hermes agent/context_compressor.py, pi dist/core/compaction
 # and dsh dsh-compaction-basic.
 COMPACTS = {"claude": True, "codex": True, "hermes": True, "pi": True, "dsh": True}
+
+# What each transcript entry type holds, from run.py's Transcript docstring and entries() and the runners' notes in harnesses.py.
+GROUP = {"setup": "Setup", "model": "Model", "tool": "Tool", "injected": "Injected", "event": "Event"}
+MEANING = {
+    "system_prompt": "The system prompt we give",
+    "system_prompt_modified_by_harness": "The system prompt the harness actually sent, when it differs",
+    "tool_definitions": "The tools the harness offers the model",
+    "user_prompt": "The user prompt of the use case",
+    "user_prompt_modified_by_harness": "The user prompt as the harness sent it, when it differs",
+    "assistant_reasoning": "The reasoning the model writes",
+    "assistant_message": "A message the model writes",
+    "assistant_tool_call": "A tool call the model makes",
+    "tool_result": "The output of a tool, as the harness reports it",
+    "tool_result_modified_by_harness": "A tool result as the harness sent it, when it differs",
+    "injected_system_message_by_harness": "A whole system message the harness adds",
+    "injected_user_message_by_harness": "A whole user message the harness adds",
+    "injected_developer_message_by_harness": "A whole developer message the harness adds",
+    "injected_text_in_user_message_by_harness": "Text the harness adds inside a user message",
+    "injected_text_in_tool_result_by_harness": "Text the harness adds around a tool result",
+    "harness_error": "An error the harness reports",
+    "harness_retry": "A model request the harness sends again",
+    "context_compaction": "The harness compacts its context",
+}
 
 # A case's level: the first whose bound its mean number of codex tool calls is at most.
 LEVELS = (("Easy", 2), ("Medium", 4), ("Hard", None))
@@ -211,6 +235,22 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
     return tabular("lr" + "r" * len(harnesses), head, rows), numbers
 
 
+def entry_types() -> str:
+    """One row per entry type of run.ENTRY_TYPES, in its order: its group (on the group's first row), its name and MEANING."""
+    missing = set(run.ENTRY_TYPES) - set(MEANING)
+    if missing:
+        raise ValueError(f"MEANING has no description for {sorted(missing)}")
+    lines = ["\\begin{tabular}{@{}lll@{}}", "\\toprule", "Group & Entry type & Meaning \\\\"]
+    previous = None
+    for kind, group in run.ENTRY_TYPES.items():
+        if group != previous:
+            lines.append("\\midrule")
+        name = kind.replace("_", "\\_")
+        lines.append(f"{GROUP[group] if group != previous else ''} & \\texttt{{{name}}} & {MEANING[kind]} \\\\")
+        previous = group
+    return "\n".join([*lines, "\\bottomrule", "\\end{tabular}"]) + "\n"
+
+
 def main() -> None:
     TABLES.mkdir(exist_ok=True)
     harnesses = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())["harnesses"]
@@ -225,6 +265,7 @@ def main() -> None:
     (TABLES / "harnesses.tex").write_text(header + behavior_table)
     (TABLES / "versions.tex").write_text(header + versions(harnesses))
     (TABLES / "model.tex").write_text(header + model())
+    (TABLES / "entry_types.tex").write_text(header + entry_types())
     for name, value in numbers.items():
         print(f"{name} = {value}")
 

@@ -28,10 +28,18 @@ One holds exact copies of every request the harness sent to the model and every 
 The other, named after the harness, holds what the harness printed and the session files it keeps on its own, such as the conversation log that Claude Code saves.
 The workspace is the folder the agent works in, kept as it was at the end of the run. It holds the answer file the agent wrote, the starting files of the use case and any other files the agent created along the way.
 After the run, we build the transcript by post-processing the raw logs.
-We define one set of \EntryTypes{} entry types in five groups, namely the setup of the conversation, what the model writes, tool results, text the harness injects and events of the harness such as errors, retries and compaction, and we parse the raw logs of every harness into these types.
+We define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and we parse the raw logs of every harness into these types.
 Each entry keeps its time and the model call it belongs to, so the transcripts of all harnesses read the same way and can be compared directly.
 We then write the result file, which states whether the answer is correct and why, or which error ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
+
+\begin{table*}[t]
+  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
+  \label{tab:entry-types}
+  \centering
+  \small
+  \input{tables/entry_types}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
