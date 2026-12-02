@@ -46,7 +46,7 @@ Total time comes from our own clock.
 Model time comes from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
 Token counts and cost both come from the usage the provider returns with each model call, as the proxy records it.
 The proxy also counts the model calls, and the transcript counts the tool calls.
-To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} shows one run there.
+To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrate one run there.
 
 \begin{table*}[t]
   \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
@@ -69,3 +69,12 @@ To inspect this output, we built a dashboard that opens each run on one page wit
 \label{sec:metrics}
 
 We measure each run by its accuracy, time and cost. Accuracy is the fraction of runs the verifier judges correct, so a run that ends before the verifier is called counts as incorrect. Time is the wall-clock time from giving the harness its inputs to receiving its answer. We split it into three parts. Model time is the time during which a model call is in flight. Tool time is the time during which at least one tool runs, so tools that run together count once. Overhead is the remaining time. Cost is the price the provider charges for the model calls of the run. We also count the model calls and tool calls of each run.
+
+\begin{table*}[t]
+  \caption{Metrics of each harness, averaged over its runs. \emph{Accuracy} is the share of runs the verifier judged correct. \emph{Seconds} splits the total time into model time, tool time and overhead. \emph{Calls} counts model calls and tool calls. \emph{Tokens} gives the input tokens, the cached part of the input and the output tokens. \emph{Cost} is in US cents.}
+  \label{tab:efficiency}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/efficiency}
+\end{table*}

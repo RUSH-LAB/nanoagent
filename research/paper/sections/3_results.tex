@@ -5,15 +5,6 @@
 
 \Cref{tab:difficulty} breaks accuracy down by the difficulty of the use case. We measure the difficulty of a use case by the number of tool calls Codex CLI made on it. By this measure, the \NumCodexCases{} use cases fall into \NumEasyCases{} easy, \NumMediumCases{} medium and \NumHardCases{} hard ones. Every harness is least accurate on the hard use cases.
 
-\begin{table*}[t]
-  \caption{Metrics of each harness, averaged over its runs. \emph{Accuracy} is the share of runs the verifier judged correct. \emph{Seconds} splits the total time into model time, tool time and overhead. \emph{Calls} counts model calls and tool calls. \emph{Tokens} gives the input tokens, the cached part of the input and the output tokens. \emph{Cost} is in US cents.}
-  \label{tab:efficiency}
-  \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \input{tables/efficiency}
-\end{table*}
-
 \begin{table}[t]
   \caption{Accuracy of each harness by use case difficulty. The level of a use case follows from the number of tool calls Codex CLI made on it, and each level shows its range next to its name. \emph{Use cases} is the number of use cases at each level.}
   \label{tab:difficulty}

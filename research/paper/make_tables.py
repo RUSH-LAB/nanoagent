@@ -252,7 +252,7 @@ def entry_types() -> str:
         if i:
             lines.append("\\cmidrule[0.3pt]{2-3}")
         for j, kind in enumerate(kinds):
-            label = f"\\multirow{{-{len(kinds)}}}{{*}}{{\\textsc{{{GROUP[group]}}}}}" if j == len(kinds) - 1 else ""
+            label = f"\\multirow{{-{len(kinds)}}}{{*}}{{{GROUP[group]}}}" if j == len(kinds) - 1 else ""
             name = kind.replace("_", "\\_")
             lines.append(f"\\cellcolor{{entry{group}}}{label} & {{\\footnotesize\\ttfamily {name}}} & {MEANING[kind]} \\\\")
     return "\n".join([*lines, "\\bottomrule", "\\end{tabularx}"]) + "\n"
