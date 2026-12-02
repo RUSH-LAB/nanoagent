@@ -22,7 +22,7 @@ It cannot see other runs or any verifier or expected output, and it works as a s
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
 \textbf{Records.} Every run is stored in its own folder, shown in \Cref{fig:folder}. 
-The result file is written at the end of the run. It holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The transcript lists every entry of the conversation in time order and is derived from the raw records. The workspace keeps the files as the agent left them. The raw records keep every model request and response as the proxy forwarded them, together with the output and session files of the harness. 
+The folder holds four records, namely a result file, a transcript, the workspace and the raw records. The result file is written at the end of the run. It holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The transcript lists every entry of the conversation in time order and is derived from the raw records. The workspace keeps the files as the agent left them. The raw records keep every model request and response as the proxy forwarded them, together with the output and session files of the harness. 
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
 
 \begin{figure}[t]
