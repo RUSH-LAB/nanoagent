@@ -21,33 +21,47 @@ It can reach only the model, through a proxy that fixes the model settings, exce
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
-\textbf{Records.} Every run is stored in its own folder, shown in \Cref{fig:folder}. 
-The folder holds four records, namely a result file, a transcript, the workspace and the raw records. The result file is written at the end of the run. It holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The transcript lists every entry of the conversation in time order and is derived from the raw records. The workspace keeps the files as the agent left them. The raw records keep every model request and response as the proxy forwarded them, together with the output and session files of the harness. 
+\textbf{Records.} Every run keeps everything it produced in a folder of its own, shown in \Cref{fig:folder}.
+The folder holds four records.
+The raw records keep every model request and response exactly as the proxy forwarded them, together with the files the harness writes itself.
+From these we build the transcript, which lists every entry of the conversation in time order.
+The workspace keeps the files as the agent left them, including its answer.
+At the end of the run, the benchmark writes the result, which holds the verdict with its reason or the error, the answer and the metrics of \Cref{sec:metrics}.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \footnotesize
 \setlength{\unitlength}{1pt}%
 \newcommand*\FTee{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,-4){\line(0,1){13}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
 \newcommand*\FEll{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,2.6){\line(0,1){6.4}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
+\newcommand*\FBar{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,-4){\line(0,1){13}}\end{picture}}%
 \newcommand*\FGap{\hspace{12pt}}%
-\newlength\FName\settowidth\FName{\hspace{12pt}\texttt{transcript.json}\hspace{1em}}%
-\newlength\FNote\settowidth\FNote{\itshape every model request and response}%
+\newlength\FName
 \newcommand*\FRow[3]{\hbox{\makebox[\FName][l]{#1\texttt{#2}}{\color{black!60}\itshape #3}}}%
-\setlength{\fboxsep}{4pt}\fcolorbox{black!35}{black!3}{\parbox{\dimexpr\FName+\FNote\relax}{\vspace{1pt}%
-\baselineskip=13pt\lineskiplimit=-\maxdimen
+\newcommand*\FTree[2]{\vtop{\baselineskip=13pt\lineskiplimit=-\maxdimen\settowidth\FName{\FGap\FGap\texttt{#1}\hspace{0.8em}}\vspace{1pt}#2\vspace{2pt}}}%
+\setlength{\fboxsep}{4pt}\fcolorbox{black!35}{black!3}{\hbox to \dimexpr\textwidth-2\fboxsep-2\fboxrule\relax{\FTree{<given files>}{%
 \FRow{}{<run folder>/}{}
-\FRow{\FTee}{result.json}{verdict, answer and metrics}
+\FRow{\FTee}{result.json}{verdict, reason or error, answer, metrics}
 \FRow{\FTee}{transcript.json}{every entry in time order}
 \FRow{\FTee}{workspace/}{the files as the agent left them}
-\FRow{\FEll}{raw/}{}
-\FRow{\FGap\FTee}{model/}{every model request and response}
-\FRow{\FGap\FEll}{<harness>/}{its output and session files}
-\vspace{2pt}}}
+\FRow{\FBar\FTee}{answer.json}{the answer of the agent}
+\FRow{\FBar\FTee}{<given files>}{the starting files of the use case}
+\FRow{\FBar\FEll}{<other files>}{the files the agent made}
+\FRow{\FEll}{raw/}{shown on the right}}\hfil
+\FTree{001.request.json}{%
+\FRow{}{raw/}{}
+\FRow{\FTee}{model/}{the calls the proxy forwarded}
+\FRow{\FBar\FTee}{calls.jsonl}{each call and its timing}
+\FRow{\FBar\FTee}{001.request.json}{the full request of call 1}
+\FRow{\FBar\FTee}{001.response}{the raw response of call 1}
+\FRow{\FBar\FEll}{\dots}{}
+\FRow{\FEll}{<harness>/}{files the harness writes}
+\FRow{\FGap\FTee}{<output logs>}{what the harness printed}
+\FRow{\FGap\FEll}{<session files>}{its own session records}}}}
 \caption{The folder of one run.}
 \label{fig:folder}
-\end{figure}
+\end{figure*}
 
 % figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
 \begin{figure}[t]
