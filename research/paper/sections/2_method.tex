@@ -1,6 +1,14 @@
 \section{Benchmark Design}
 \label{sec:method}
 
+% figures/run_folder.pdf is exported from figures/run_folder.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_folder.pdf research/paper/figures/run_folder.drawio
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/run_folder.pdf}
+  \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result with the verdict and the metrics.}
+  \label{fig:folder}
+\end{figure*}
+
 \subsection{Tasks and Use Cases}
 \label{sec:tasks}
 
@@ -55,14 +63,6 @@ Model time comes from the proxy, which times every model call, and tool time fro
 Token counts and cost both come from the usage the provider returns with each model call, as the proxy records it.
 The proxy also counts the model calls, and the transcript counts the tool calls.
 To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrate one run there.
-
-% figures/run_folder.pdf is exported from figures/run_folder.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_folder.pdf research/paper/figures/run_folder.drawio
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.92\textwidth]{figures/run_folder.pdf}
-  \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result with the verdict and the metrics.}
-  \label{fig:folder}
-\end{figure*}
 
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
