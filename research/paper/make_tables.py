@@ -27,14 +27,15 @@ sys.path.insert(0, str(ROOT / "benchmark"))
 import plugins  # noqa: E402
 import run  # noqa: E402
 
-# What each harness is, from its installed package's metadata: the npm package.json of claude, codex and dsh
-# (benchmark/harnesses-npm/) and of pi (benchmark/pi-runner/), and hermes-agent's Python package metadata.
+# Each harness's product name and what it is, from its installed package's metadata: the npm package.json of claude, codex
+# and dsh (benchmark/harnesses-npm/) and of pi (benchmark/pi-runner/), and hermes-agent's Python package metadata.
+NAME = {"claude": "Claude Code", "codex": "Codex CLI", "hermes": "Hermes Agent", "pi": "Pi", "dsh": "DeepSeek Harness"}
 WHAT = {
-    "claude": "Claude Code, Anthropic's terminal agent",
-    "codex": "OpenAI's local coding agent CLI",
-    "hermes": "Nous Research's self-improving agent",
-    "pi": "Mario Zechner's coding agent CLI",
-    "dsh": "DeepSeek's harness CLI",
+    "claude": "Terminal agent by Anthropic",
+    "codex": "Local coding agent by OpenAI",
+    "hermes": "Self-improving agent by Nous Research",
+    "pi": "Coding agent CLI by Mario Zechner",
+    "dsh": "Harness CLI by DeepSeek",
 }
 
 # A case's level: the first whose bound its mean number of codex tool calls is at most.
@@ -150,7 +151,7 @@ def efficiency(harnesses: list[str], results: list[dict]) -> str:
     for harness in harnesses:
         mine = [r for r in results if r["run"]["harness"] == harness]
         spent = [r["efficiency"] for r in mine]
-        row = [harness, str(len(mine)), percent_right(mine)]
+        row = [NAME[harness], str(len(mine)), percent_right(mine)]
         row += [f"{mean(e['seconds'][key] for e in spent):.1f}" for key in ("total", "model", "tools", "overhead")]
         row += [f"{mean(e[key] for e in spent):.1f}" for key in ("model_calls", "tool_calls")]
         row += [f"{mean(e['tokens'][key] for e in spent) / 1000:.1f}" for key in ("input", "cached_input", "output")]
@@ -185,10 +186,10 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
                 changed.append(bool(modified))
                 words.append(len((modified or [e["content"] for e in entries if e["type"] == "system_prompt"])[0].split()))
             injected.append([len(e["content"].split()) for e in entries if run.ENTRY_TYPES[e["type"]] == "injected"])
-        row = [f"{harness}\\textsuperscript{{{mark}}}", WHAT[harness], f"{statistics.median(tools):g}", f"{100 * mean(changed):.0f}", thousands(statistics.median(words))]
+        row = [f"{NAME[harness]}\\textsuperscript{{{mark}}}", WHAT[harness], f"{statistics.median(tools):g}", f"{100 * mean(changed):.0f}", thousands(statistics.median(words))]
         row += [f"{100 * mean(bool(made) for made in injected):.0f}", f"{mean(len(made) for made in injected):.1f}", thousands(mean(sum(made) for made in injected))]
         rows.append(row)
-        notes.append(f"\\textsuperscript{{{mark}}}{harness} \\{harness.capitalize()}Version{{}}")
+        notes.append(f"\\textsuperscript{{{mark}}}{NAME[harness]} \\{harness.capitalize()}Version{{}}")
     head = [
         " & & Tools offered & \\multicolumn{2}{c}{System prompt sent} & \\multicolumn{3}{c}{Injected context} \\\\",
         "\\cmidrule(lr){3-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-8}",
@@ -217,7 +218,7 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
     head = [
         f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Right (\\%)}} \\\\",
         f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
-        "Level & Use cases & " + " & ".join(harnesses) + " \\\\",
+        "Level & \\shortstack{Use\\\\cases} & " + " & ".join(f"\\shortstack{{{NAME[harness].replace(' ', '\\\\')}}}" for harness in harnesses) + " \\\\",
     ]
     return tabular("lr" + "r" * len(harnesses), head, rows), numbers
 
