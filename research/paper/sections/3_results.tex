@@ -20,13 +20,22 @@
 \end{table*}
 
 We evaluate \Harnesses{} agents that differ only in their harness and share one model, \Model{}, whose specifications are listed in \Cref{tab:model}.
-Each agent runs every one of the \NumCases{} use cases once, for \NumRuns{} runs in total.
-\Cref{tab:efficiency} reports the accuracy and efficiency of each agent.
+Each agent runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}, for \NumRuns{} runs in total.
+We first describe how much work the tasks require and then compare the agents.
 \todo[inline]{Add more models and more use cases.}
 \todo[inline]{Give every task the same number of use cases.}
 
-We measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its use cases.
+\textbf{Difficulty of the tasks.}
+Tasks differ in how much an agent must do to finish them, from writing a single answer file to inspecting and editing several files first.
+Since each tool call is one action in the environment, we measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its use cases.
 A task is easy if this mean is at most \EasyBound{}, medium if it is between \EasyBound{} and \MediumBound{} and hard if it is over \MediumBound{}.
 \Cref{tab:difficulty} reports the number of tasks at each level, with the mean model time and cost of this agent.
+Both grow with the level, so harder tasks take this agent longer and cost more.
+
+\textbf{Comparison of the agents.}
+\Cref{tab:efficiency} reports the accuracy and efficiency of each agent.
+Because all agents share the model, any difference between them comes from the harness, namely from its tools and its context management described in \Cref{sec:background}.
+Accuracy shows how often an agent gets a use case right, and the efficiency columns show how long it takes, how many calls it makes, how many tokens it sends and what it costs.
+For every agent, model time makes up most of the total time, while tool time takes only a small part.
 
 \clearpage
