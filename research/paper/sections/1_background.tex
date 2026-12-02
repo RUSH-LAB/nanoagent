@@ -5,7 +5,7 @@
 
 \textbf{Tools.} Tools are what a harness offers the model to act with, such as running shell commands, reading and editing files and searching them. 
 Harnesses differ in how many tools they offer and which. 
-These are the default tools of each harness, offered in every run whatever the task, and we add none of our own. The only tools we turn off are those that start or direct other agents.
+These are the default tools of each harness, offered in every run whatever the task.
 Pi offers only a shell and tools to read, write and edit files, 
 whereas DeepSeek Harness and Hermes Agent add tools for searching files, keeping a to-do list and more. The column Tools offered in \Cref{tab:harnesses} gives the number each harness sends.
 
@@ -29,7 +29,7 @@ Pi, DeepSeek Harness and Hermes Agent leave the most recent turns untouched and 
 Before asking for a summary, DeepSeek Harness and Hermes Agent shorten long or old tool outputs by fixed rules, which saves space without calling a model.
 
 \begin{table*}[t]
-  \caption{What each harness adds by default when every harness gets the same skill, user prompt and system prompt, measured over its \NumHarnessRuns{} runs. The exact version of each harness is in a footnote. Under \emph{Tools offered}, \emph{Count} is the median number of tool definitions it sent. Under \emph{System prompt sent}, \emph{Changed} is the share of runs in which the system prompt it sent differs from ours, and \emph{Words} is the median length of the system prompt it sent. Under \emph{Injected context}, \emph{Runs} is the share of runs in which it added text of its own to the conversation, such as extra messages or text around a tool result, \emph{Entries/run} is the mean number of such additions per run, and \emph{Words/run} is their mean total length per run.}
+  \caption{What each harness adds by default when every harness gets the same skill, user prompt and system prompt, measured over its \NumHarnessRuns{} runs; \Cref{app:versions} lists the version of each. Tools offered and system prompt length are medians over runs, and injected texts and words per run are means.}
   \label{tab:harnesses}
   \centering
   \small
