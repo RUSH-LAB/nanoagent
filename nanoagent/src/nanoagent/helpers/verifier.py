@@ -15,7 +15,6 @@ import importlib
 import importlib.util
 import json
 import os
-import resource
 import socket
 import subprocess
 import sys
@@ -65,6 +64,8 @@ def main(argv: list[str]) -> int:
     # Before any plugin code runs. NPROC 0 refuses fork and new threads (not enforced for root); the
     # limits are Linux's, where the verifier runs in the sandbox.
     if sys.platform == "linux":
+        import resource
+
         resource.setrlimit(resource.RLIMIT_AS, (MEMORY_BYTES, MEMORY_BYTES))
         resource.setrlimit(resource.RLIMIT_NPROC, (0, 0))
     request = json.load(sys.stdin)

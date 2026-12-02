@@ -71,3 +71,17 @@ def test_the_verifier_limits_memory_and_processes_before_any_plugin_code(monkeyp
         resource.RLIMIT_AS: (verifier.MEMORY_BYTES, verifier.MEMORY_BYTES),
         resource.RLIMIT_NPROC: (0, 0),
     }
+
+
+def test_the_verifier_helper_runs_without_resource(monkeypatch: pytest.MonkeyPatch) -> None:
+    """resource is Unix-only: on Windows the helper starts without it, and the limits stay Linux's."""
+    import importlib
+    import io
+
+    monkeypatch.setitem(sys.modules, "resource", None)  # import resource raises ImportError, as on Windows
+    monkeypatch.delitem(sys.modules, "nanoagent.helpers.verifier", raising=False)
+    verifier = importlib.import_module("nanoagent.helpers.verifier")
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(sys, "stdin", io.StringIO(""))  # stops main right after the limits, before it reads a request
+    with pytest.raises(ValueError):
+        verifier.main([])

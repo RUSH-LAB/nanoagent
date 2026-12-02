@@ -1622,6 +1622,24 @@ def test_verifier_sources_that_are_not_small_regular_files_are_refused_unread(tm
         load_manifest(tmp_path)
 
 
+def test_verifier_sources_load_on_a_windows_host(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Windows defines neither O_NOFOLLOW nor O_NONBLOCK: a plugin still loads there, and a planted link is still refused."""
+    import os
+    import sys
+
+    from nanoagent.plugin.v0001.verifier import verifier_problems
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.delattr(os, "O_NOFOLLOW", raising=False)
+    monkeypatch.delattr(os, "O_NONBLOCK", raising=False)
+    monkeypatch.setattr(os, "O_BINARY", 0, raising=False)  # Windows' own flag, 0x8000 there
+    write_plugin(tmp_path)
+    folder = tmp_path / "verifier"
+    assert verifier_problems(folder) == []
+    (folder / "zz.py").symlink_to(folder / "__init__.py")
+    assert any(p.startswith("verifier/zz.py:") for p in verifier_problems(folder))
+
+
 def test_a_published_contract_whose_fields_share_their_annotated_text_passes(tmp_path):
     """city-weather, as RUSH's marketplace publishes it: `DATE = "..."` is the Annotated text of two fields."""
     from nanoagent.plugin.v0001.contract import contract_problems
