@@ -84,9 +84,12 @@ def counts() -> dict[str, object]:
 
 def settings() -> dict[str, object]:
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
+    if len(sweep["models"]) != 1:
+        raise ValueError("benchmark/sweep.yaml does not name exactly one model")
     return {
         **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
         "Harnesses": len(sweep["harnesses"]),
+        "Model": sweep["models"][0].replace("_", "\\_"),
         "MaxParallel": sweep["max_parallel"],
         "EntryTypes": len(run.ENTRY_TYPES),
     }
