@@ -10,34 +10,7 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 
 \begin{figure}[t]
   \centering
-  \definecolor{mbg}{HTML}{1C1C1C}
-  \definecolor{mblue}{HTML}{58C4DD}
-  \definecolor{mteal}{HTML}{5CD0B3}
-  \definecolor{myellow}{HTML}{FFFF00}
-  \definecolor{mgreen}{HTML}{83C167}
-  \definecolor{mgold}{HTML}{F0AC5F}
-  \definecolor{mred}{HTML}{FC6255}
-  \begin{tikzpicture}[
-      node distance=3.2mm,
-      box/.style={draw=#1, fill=#1!10!mbg, line width=0.6pt, rounded corners=4pt, text=white,
-        font=\footnotesize, execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }, align=center, text width=0.8\columnwidth, inner xsep=5pt, inner ysep=4pt},
-      flow/.style={-{Stealth[length=1.5mm, width=1.3mm]}, line width=0.5pt, white!65!mbg},
-      show background rectangle,
-      background rectangle/.style={fill=mbg, rounded corners=6pt},
-      inner frame xsep=3.5mm, inner frame ysep=3.5mm,
-    ]
-    \node[box=mblue] (in) {{\color{mblue}\textbf{Inputs}}\\ the skill, the use case with its user prompt, starting files and allowed hosts, the harness, the model settings and the time limit};
-    \node[box=mteal, below=of in] (s1) {A new run folder. The starting files are copied into an empty workspace with their modification times.};
-    \node[box=mteal, below=of s1] (s2) {If the use case has a Python project, its environment is built offline.};
-    \node[box=mteal, below=of s2] (s3) {The model proxy starts and fixes the provider, effort and output limit of every model call. The network gate starts and lets through only the allowed hosts.};
-    \node[box=mteal, below=of s3] (s4) {A sandbox opens with a private home. The skill is installed where the harness loads skills.};
-    \node[box=myellow, below=of s4] (s5) {The harness runs alone with its subagent tools off. It gets the system prompt and the user prompt verbatim and stops at the time limit.};
-    \node[box=mteal, below=of s5] (s6) {The answer is read from answer.json in the workspace.};
-    \node[box=mgreen, below=of s6] (s7) {The verifier judges the workspace.\\ {\color{mred}After a timeout, a crash or a missing answer, the run counts as incorrect.}};
-    \node[box=mgold, below=of s7] (out) {{\color{mgold}\textbf{Outputs}}\\ the verdict and its reason, the answer, the transcript and the measures};
-    \foreach \a/\b in {in/s1, s1/s2, s2/s3, s3/s4, s4/s5, s5/s6, s6/s7, s7/out}
-      \draw[flow] (\a) -- (\b);
-  \end{tikzpicture}
+  \includegraphics[width=0.9\columnwidth]{figures/run_flow.pdf}
   \caption{One run of a harness on a use case, from its inputs to its outputs.}
   \label{fig:run}
 \end{figure}
