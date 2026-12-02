@@ -231,8 +231,8 @@ def versions(harnesses: list[str]) -> str:
 
 
 def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
-    """Each made task at the level of the mean tool calls codex made over its use cases; one row per level with the range
-    of that mean, the number of tasks and codex's mean model seconds and cost per run (means) on its tasks."""
+    """Each made task at the level of the mean tool calls codex made over its use cases; one row per level with the number
+    of tasks, the range of that mean and codex's mean model seconds and cost per run on its tasks."""
     calls: dict[str, list[int]] = {task: [] for task in made_tasks()}
     for r in results:
         if r["run"]["harness"] == "codex" and r["run"]["task"] in calls:
@@ -247,16 +247,16 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
     if len(codex) != counts()["NumCases"]:
         raise ValueError("codex does not have one current run per use case")
     runs = {name: [r for r in codex if level[r["run"]["task"]] == name] for name, _ in LEVELS}
-    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrrr@{}}", "\\toprule",
-             "Level & Mean tool calls & Tasks & Model time (s) & Cost (\\textcent) \\\\", "\\midrule"]
+    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrlrr@{}}", "\\toprule",
+             " & & \\multicolumn{3}{c}{Codex CLI, mean per run} \\\\", "\\cmidrule(lr){3-5}",
+             "Level & Tasks & Tool calls & Model time (s) & Cost (\\textcent) \\\\", "\\midrule"]
     low = None
     for name, bound in LEVELS:
-        span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"Over {low}, up to {bound}"
+        span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"Between {low} and {bound}"
         row = means(runs[name])
-        lines.append(f"{name} & {span} & {list(level.values()).count(name)} & {row['model']:.1f} & {row['cost']:.2f} \\\\")
+        lines.append(f"{name} & {list(level.values()).count(name)} & {span} & {row['model']:.1f} & {row['cost']:.2f} \\\\")
         low = bound
-    row = means(codex)
-    lines += ["\\midrule", f"Total & & {len(level)} & {row['model']:.1f} & {row['cost']:.2f} \\\\", "\\bottomrule", "\\end{tabular*}"]
+    lines += ["\\bottomrule", "\\end{tabular*}"]
     return "\n".join(lines) + "\n", {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
 
 
