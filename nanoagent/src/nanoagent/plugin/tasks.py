@@ -28,6 +28,7 @@ from slimconfig import build_output
 from nanoagent.core.agent import Agent, AgentResult, DecisionModel, Reply, StopReason, ToolCall
 from nanoagent.core.messages import assistant_message
 from nanoagent.core.tool import Tool
+from nanoagent.inference.types import CutOff
 from nanoagent.plugin.dataflow import Answers, Decider, Question, answer_schema, check, fill, values
 from nanoagent.plugin.manifest import SUBMIT, PluginManifest, TaskDefinition
 from nanoagent.plugin.provenance import PARTS, LoopRecorder, NodeType, Provenance
@@ -141,6 +142,10 @@ class ModelDecider:
         timer = step.start_model_call()
         try:
             answer = await self._model.answer([self._messages[0], user], name=ANSWER, schema=answer_schema(questions))
+        except CutOff as error:
+            step.finish_model_call(timer, usage=error.usage, cost=error.cost, error=f"{type(error).__name__}: {error}")
+            step.finish()
+            raise
         except Exception as error:
             step.finish_model_call(timer, error=f"{type(error).__name__}: {error}")
             step.finish()

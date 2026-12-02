@@ -150,6 +150,16 @@ class Response:
     tokens: Tokens | None = None
 
 
+class CutOff(ValueError):
+    """An answer cut off at the token limit. The provider billed it all the same, so it carries the
+    reply's usage and cost for the caller to account."""
+
+    def __init__(self, message: str, *, usage: dict[str, int], cost: float) -> None:
+        super().__init__(message)
+        self.usage = usage
+        self.cost = cost
+
+
 @dataclass(slots=True)
 class Answer:
     """One reply held to a JSON Schema: the decoded object, and what it cost."""

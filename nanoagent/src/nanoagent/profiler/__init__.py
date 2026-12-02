@@ -99,7 +99,8 @@ def normalize_usage(raw: Any) -> dict[str, int]:
 @dataclass(frozen=True, slots=True)
 class ModelCallProfile:
     """One completed model turn. A failed attempt (and so a retry's earlier attempts) is not a call:
-    its time is in the step's ``model_s``. ``started`` is when it began on the profiler's clock,
+    its time is in the step's ``model_s``, and what the provider billed for it (a reply cut off at
+    the token limit) in the step's usage and cost. ``started`` is when it began on the profiler's clock,
     which places a call a tool made (kind ``"tool"``) inside that tool's time."""
 
     kind: str
@@ -350,10 +351,11 @@ class StepProfiler:
         ended = self._owner._clock()
         usage: dict[str, int] = {}
         cost = 0.0
-        for call in self._model_calls:
+        requests = self._model_calls + self._failed_model_calls
+        # A failed request the provider billed (a reply cut off at the token limit) was spent too.
+        for call in requests:
             accumulate_usage(usage, call.usage)
             cost += call.cost
-        requests = self._model_calls + self._failed_model_calls
         model_s = sum(call.duration_s for call in requests)
         # The tool phases' time less the time a model request nested in a tool was running: tools
         # run together, so their nested requests may overlap and count once here.
