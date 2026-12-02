@@ -7,7 +7,7 @@
 Harnesses differ in how many tools they offer and which. 
 These are the default tools of each harness, offered in every run whatever the task.
 Pi offers only a shell and tools to read, write and edit files, 
-whereas DeepSeek Harness and Hermes Agent add tools for searching files, keeping a to-do list and more. The column Default tools in \Cref{tab:harnesses} gives the number each harness offers.
+whereas DeepSeek Harness and Hermes Agent add tools for searching files, keeping a to-do list and more. The column Tools in \Cref{tab:harnesses} gives the number each harness offers.
 
 \textbf{Context management.} 
 Context management is what a harness puts into the conversation and keeps there beyond the inputs it was given. 
@@ -20,7 +20,7 @@ Second, a harness may add text of its own to the conversation itself, beyond the
 This text can be a whole message or a few lines attached to an existing message.
 For example, Claude Code attaches to the user prompt a reminder that tells the model how to sign any git commit or pull request it creates, and Codex CLI places before the output of a command a short header that reports facts about the command, such as its exit code and running time.
 Both are produced by the harness from a fixed template and not by the model, and the reminder is the same in every run.
-The column Injects text in \Cref{tab:harnesses} shows which harnesses add such text.
+The column Injected text in \Cref{tab:harnesses} shows which harnesses add such text.
 Third, a harness may compact its context when the conversation approaches the context window of the model.
 Every harness we test does so by asking a model to summarize the earlier conversation and replacing those turns with the summary, so unlike the other additions this text is written by a model rather than fixed in the code.
 Claude Code and Pi compact once only a fixed reserve of tokens is left in the window and Codex CLI once a configurable token limit is reached, whereas DeepSeek Harness starts at four fifths of the window and Hermes Agent at half of it, or three quarters for smaller windows.
@@ -29,9 +29,11 @@ Pi, DeepSeek Harness and Hermes Agent leave the most recent turns untouched and 
 Before asking for a summary, DeepSeek Harness and Hermes Agent shorten long or old tool outputs by fixed rules, which saves space without calling a model.
 
 \begin{table*}[t]
-  \caption{The default behavior of each harness, namely its default tools, whether it adds its own instructions to the system prompt, whether it injects text into the conversation and whether it compacts its context. \Cref{app:versions} lists the version of each.}
+  \caption{The default behavior of each harness. Tools is the number of tools it offers by default, and a check under System prompt, Injected text or Compaction means that it adds its own instructions to the system prompt, injects text into the conversation or compacts its context. \Cref{app:versions} lists the version of each.}
   \label{tab:harnesses}
   \centering
   \small
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4pt}
   \input{tables/harnesses}
 \end{table*}

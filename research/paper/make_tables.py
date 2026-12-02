@@ -171,8 +171,8 @@ def efficiency(harnesses: list[str], results: list[dict]) -> str:
 
 def behavior(harnesses: list[str], results: list[dict]) -> str:
     """One row per harness: its name and citation, what it is, the tools it offers by default (the first tool_definitions
-    entry of each run's transcript.json, median over runs), Yes if any run's sent system prompt differs from config.yaml's
-    (a system_prompt_modified_by_harness entry), Yes if any run has an injected entry, and whether it compacts (COMPACTS)."""
+    entry of each run's transcript.json, median over runs), a check if any run's sent system prompt differs from config.yaml's
+    (a system_prompt_modified_by_harness entry), a check if any run has an injected entry, and whether it compacts (COMPACTS)."""
     rows = []
     for harness in harnesses:
         tools, changed, injected = [], False, False
@@ -187,15 +187,12 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
             injected |= any(run.ENTRY_TYPES[e["type"]] == "injected" for e in entries)
         row = [f"{NAME[harness]} \\citep{{{CITE[harness]}}}", WHAT[harness], f"{statistics.median(tools):g}"]
         rows.append(row + [yes(changed), yes(injected), yes(COMPACTS[harness])])
-    head = [
-        "Harness & Description & \\shortstack{Default\\\\tools} & \\shortstack{Modifies\\\\system\\\\prompt}"
-        " & \\shortstack{Injects\\\\text} & \\shortstack{Compacts\\\\context} \\\\",
-    ]
-    return tabular("llrccc", head, rows)
+    head = ["Harness & Description & Tools & System prompt & Injected text & Compaction \\\\"]
+    return tabular("@{}llcccc@{}", head, rows)
 
 
 def yes(value: bool) -> str:
-    return "Yes" if value else "No"
+    return "\\checkmark" if value else "--"
 
 
 def versions(harnesses: list[str]) -> str:
