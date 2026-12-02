@@ -1,15 +1,6 @@
 \section{Experimental Results}
 \label{sec:results}
 
-\begin{table}[ht]
-  \caption{Number of tasks at each difficulty level, with the mean tool calls, model time and cost per run of the Codex CLI agent, running \Model{}, whose tool calls define the levels. Cost is in US cents.}
-  \label{tab:difficulty}
-  \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \input{tables/difficulty}
-\end{table}
-
 \begin{table*}[ht]
   \caption{Accuracy and efficiency of each agent, named by its harness, averaged over its \NumCases{} runs. \emph{Accuracy} is the share of runs whose verdict is right. \emph{Time} gives the total time, the model time and the tool time of \Cref{sec:metrics}. \emph{Number of calls} counts model calls and tool calls. \emph{Tokens} counts input, cached input and output tokens. \emph{Cost} is in US cents. Bold marks the highest accuracy and the lowest value in every other column.}
   \label{tab:efficiency}
@@ -18,6 +9,15 @@
   \setlength{\tabcolsep}{4pt}
   \input{tables/efficiency}
 \end{table*}
+
+\begin{table}[ht]
+  \caption{Number of tasks at each difficulty level, with the mean tool calls, model time and cost per run of the Codex CLI agent, running \Model{}, whose tool calls define the levels. Cost is in US cents.}
+  \label{tab:difficulty}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/difficulty}
+\end{table}
 
 We evaluate \Harnesses{} agents that differ only in their harness and share one model, \Model{}, whose specifications are listed in \Cref{tab:model}.
 Each agent runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}, for \NumRuns{} runs in total.
@@ -37,5 +37,3 @@ Both grow with the level, so harder tasks take this agent longer and cost more.
 Because all agents share the model, any difference between them comes from the harness, namely from its tools and its context management described in \Cref{sec:background}.
 Accuracy shows how often an agent gets a use case right, and the efficiency columns show how long it takes, how many calls it makes, how many tokens it sends and what it costs.
 For every agent, model time makes up most of the total time, while tool time takes only a small part.
-
-\clearpage

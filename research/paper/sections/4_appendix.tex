@@ -2,7 +2,7 @@
 \label[appendix]{app:model}
 
 \begin{table}[ht]
-  \caption{The model every harness uses, how we serve it and the time limit of each run.}
+  \caption{Specifications of \Model{}, the model every agent uses, and the time limit of each run.}
   \label{tab:model}
   \centering
   \small
@@ -27,9 +27,9 @@
 \section{A Run in the Dashboard}
 \label[appendix]{app:dashboard}
 
-We inspect runs in a local dashboard that lists every run of the current benchmark in a grid of use cases against harnesses. Opening a run shows its records on one page. The header names the task, the use case, the model and the harness, and five sections below it fold open and closed. The given section shows the user prompt and the skill. The transcript section shows every entry in time order with its type and the time it was recorded, and it groups the entries of each model call and of each tool execution under their start and end times. Entries the harness injected on its own stand out in a color of their own. The result section shows the verifier, its verdict with the reason, the final message of the agent and the expected output beside answer.json, and the efficiency section lists the time, tokens, cost, model calls and tool calls of the run.
+We inspect runs in a local dashboard that lists every run in a grid of use cases against harnesses. Opening a run shows one page with a header that names the task, the use case, the model and the harness, followed by five sections, namely the given inputs, the transcript, the result, the workspace and the efficiency. The transcript lists every entry in time order, grouped by model call and tool execution, and shows entries the harness injected in a color of their own.
 
-The pages that follow show the run page as the dashboard displays it, for the run of Codex CLI on the first use case of the sqlite-query-writer task, whose user prompt asks for an SQLite query over a bookstore schema. Every section, block and entry is shown unfolded, so the pages hold the full run, from the skill and the tool definitions to the workspace. Before the first model call Codex CLI injects a developer message and a user message. In the first model call the model reads the skill with a shell command, in the second it writes answer.json, and in the last it reports the query. Codex CLI adds a short header to each tool result, and the transcript shows it as injected text. The verifier finds answer.json equal to the expected output, so the run is correct.
+The pages that follow show, with every section unfolded, the run of Codex CLI on the first use case of the sqlite-query-writer task, which asks for an SQLite query over a bookstore schema. Before the first model call, Codex CLI injects a developer message and a user message. Over three model calls, the model reads the skill with a shell command, writes answer.json and reports the query. Codex CLI adds a short header to each tool result, which the transcript shows as injected text. The verifier finds answer.json equal to the expected output, so the verdict is right.
 
 \clearpage
 \includepdf[pages=-, scale=0.85, pagecommand={}]{figures/dashboard_run.pdf}
