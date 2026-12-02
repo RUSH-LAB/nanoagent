@@ -38,7 +38,7 @@ Total time runs from the start of the harness to its end on our own clock.
 Model time comes from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
 Token counts and cost both come from the usage the provider returns with each model call, as the proxy records it.
 The proxy also counts the model calls, and the transcript counts the tool calls.
-\Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
+To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} shows one run there.
 
 \begin{table*}[t]
   \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
