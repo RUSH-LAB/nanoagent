@@ -6,8 +6,29 @@ The \emph{use cases} of a task, by contrast, are specific. A use case pairs an i
 The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, compares this answer with the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every answer is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases. The two counts differ because a task may have more than one use case. 
 
-\textbf{Running an agent.} Each coding agent attempts each use case once, and we call one such attempt a \emph{run}. In a run, the agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and, as its first message, the user prompt of the use case, together with any files or network sources the use case provides. The agent receives nothing else about the task. It works on its own for at most \Timeout{} seconds, without reading other runs or starting helper agents, and writes its answer to a file, which the verifier then judges.
+\textbf{Running an agent.} We call one attempt of one harness at one use case a \emph{run}. Each harness attempts each use case once. Every run uses the same model and settings, listed in \Cref{tab:model}. The agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and the user prompt of the use case. It receives nothing else about the task. \Cref{alg:run} gives the steps of a run in the order the benchmark takes them.
 
-\textbf{Agents and model.} Every agent receives the same skill, the same user prompt and the same system prompt. The \Harnesses{} harnesses described in \Cref{sec:background} differ only in their tools and context management, and all use the same model under the same settings, listed in \Cref{tab:model}.
+\begin{algorithm}[t]
+  \caption{One run of a harness on a use case.}
+  \label{alg:run}
+  \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+  \renewcommand{\algorithmicensure}{\textbf{Output:}}
+  \begin{algorithmic}[1]
+    \REQUIRE the skill, the use case with its user prompt, starting files and allowed network hosts, the harness, the model settings and the time limit of \Timeout{} seconds
+    \ENSURE the verdict with its reason, the answer, the transcript and the measures
+    \STATE Create a new run folder with an empty workspace.
+    \STATE Copy the starting files into the workspace, each with its stored modification time.
+    \STATE If the use case comes with a Python project, build its environment offline.
+    \STATE Start the model proxy. It sets the provider, the reasoning effort and the output limit on every model call and records each call.
+    \STATE Start the network gate. It lets the agent reach only the allowed hosts.
+    \STATE Open a sandbox with a private home. The agent can write only to its workspace and this home and can connect only to the proxy and the gate.
+    \STATE Install the skill in the private home, where the harness loads skills.
+    \STATE Start the harness in the workspace with the system prompt and the user prompt, both verbatim, and start the clock.
+    \STATE Stop at the end of the harness or at the time limit. A timeout, a crash or a failed model call is an error.
+    \STATE If there is no error, read the answer from answer.json in the workspace. A missing or invalid file is an error.
+    \STATE If there is still no error, the verifier judges the workspace and gives the verdict and its reason. Otherwise the run counts as incorrect and the reason is the error.
+    \STATE Record the result, the transcript, the measures and the raw model calls.
+  \end{algorithmic}
+\end{algorithm}
 
 \textbf{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls.
