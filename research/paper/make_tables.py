@@ -4,8 +4,8 @@
 
 numbers.tex holds every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs, and
 the current runs in outputs/: those of their task's current code and the benchmark's current version (plugins.task_code_hash,
-plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
-levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
+plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex counts the tasks at each
+level of the mean tool calls codex made over their use cases. harnesses.tex is what each
 harness is and does by default, from the runs' transcript.json and its code; versions.tex is each harness's version, for the
 appendix; model.tex is the model, how every harness reaches it and the time limit of each run; entry_types.tex is the
 transcript's entry types (run.ENTRY_TYPES) by group, each with its meaning (MEANING).
@@ -59,12 +59,17 @@ MEANING = {
     "context_compaction": "The harness compacts its context",
 }
 
-# A case's level: the first whose bound its mean number of codex tool calls is at most.
+# A task's level: the first whose bound the mean number of tool calls codex made over its use cases is at most.
 LEVELS = (("Easy", 2), ("Medium", 4), ("Hard", None))
 
 
 def number(name: str, value) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}\n"
+
+
+def made_tasks() -> list[str]:
+    """The tasks that hold use-cases/."""
+    return [path.name for path in (ROOT / "tasks").iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))]
 
 
 def counts() -> dict[str, object]:
@@ -73,7 +78,7 @@ def counts() -> dict[str, object]:
     if sorted(sources) != submissions:
         raise ValueError("submissions/sources.json does not name exactly the folders in submissions/")
     # A made task holds use-cases/; its student account is the owner of its submission's repo.
-    tasks = [path.name for path in (ROOT / "tasks").iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))]
+    tasks = made_tasks()
     cases = [len(list((ROOT / "tasks" / task).glob("use-cases/*.json"))) for task in tasks]
     return {
         "NumTasks": len(tasks),
@@ -225,28 +230,26 @@ def versions(harnesses: list[str]) -> str:
     return tabular("ll", ["Harness & Version \\\\"], rows)
 
 
-def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str, object]]:
-    """Each case codex ran, at the level of its mean codex tool calls; one row per level with each harness's share right."""
-    calls: dict[tuple[str, str], list[int]] = {}
+def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
+    """Each made task at the level of the mean tool calls codex made over its use cases; one row per level with the range
+    of that mean and the number of tasks."""
+    calls: dict[str, list[int]] = {task: [] for task in made_tasks()}
     for r in results:
-        if r["run"]["harness"] == "codex":
-            calls.setdefault((r["run"]["task"], r["run"]["case"]), []).append(r["efficiency"]["tool_calls"])
-    level = {case: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for case, made in calls.items()}
-    rows, numbers, low = [], {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}, None
+        if r["run"]["harness"] == "codex" and r["run"]["task"] in calls:
+            calls[r["run"]["task"]].append(r["efficiency"]["tool_calls"])
+    missing = sorted(task for task, made in calls.items() if not made)
+    if missing:
+        raise ValueError(f"codex has no current run on {missing}")
+    level = [next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for made in calls.values()]
+    rows, low = [], None
     for name, bound in LEVELS:
-        cases = [case for case in level if level[case] == name]
-        span = f"$\\leq${bound}" if low is None else f"$\\geq${low + 1}" if bound is None else f"{low + 1}--{bound}"
-        row = [f"{name} ({span})", str(len(cases))]
-        for harness in harnesses:
-            row.append(percent_right([r for r in results if r["run"]["harness"] == harness and level.get((r["run"]["task"], r["run"]["case"])) == name]))
-        rows.append(row)
+        span = f"$\\leq {bound}$" if low is None else f"$> {low}$" if bound is None else f"$({low}, {bound}]$"
+        rows.append([name, span, str(level.count(name))])
         low = bound
-    head = [
-        f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Accuracy (\\%)}} \\\\",
-        f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
-        "Level & \\shortstack{Use\\\\cases} & " + " & ".join(f"\\shortstack{{{NAME[harness].replace(' ', '\\\\')}}}" for harness in harnesses) + " \\\\",
-    ]
-    return tabular("lr" + "r" * len(harnesses), head, rows), numbers
+    if len(level) != counts()["NumTasks"]:
+        raise ValueError("the difficulty levels do not hold every task")
+    rows.append(["\\midrule Total", "", str(len(level))])
+    return tabular("llr", ["Level & Tool calls & Tasks \\\\"], rows), {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
 
 
 def entry_types() -> str:
@@ -275,7 +278,7 @@ def main() -> None:
     TABLES.mkdir(exist_ok=True)
     harnesses = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())["harnesses"]
     results = current_runs()
-    difficulty_table, difficulty_numbers = difficulty(harnesses, results)
+    difficulty_table, difficulty_numbers = difficulty(results)
     behavior_table = behavior(harnesses, results)
     rows = {harness: means([r for r in results if r["run"]["harness"] == harness]) for harness in harnesses}
     numbers = counts() | settings() | {"NumRuns": thousands(len(results))} | difficulty_numbers

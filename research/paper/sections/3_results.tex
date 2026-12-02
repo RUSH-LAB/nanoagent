@@ -11,11 +11,10 @@
 \end{table*}
 
 \begin{table}[ht]
-  \caption{Accuracy of each harness by the difficulty level of the use case. The level follows from the number of tool calls Codex CLI made on the use case, within the range shown beside its name. \emph{Use cases} is the number of use cases at each level.}
+  \caption{Number of tasks at each difficulty level. The level of a task follows from the mean number of tool calls the Codex CLI agent made over its use cases.}
   \label{tab:difficulty}
   \centering
   \small
-  \setlength{\tabcolsep}{2pt}
   \input{tables/difficulty}
 \end{table}
 
@@ -24,7 +23,6 @@ Each agent runs every one of the \NumCases{} use cases once, for \NumRuns{} runs
 \Cref{tab:efficiency} reports the accuracy and efficiency of each agent, averaged over its runs.
 \todo[inline]{Add more models and more use cases.}
 \todo[inline]{Give every task the same number of use cases.}
-We measure the difficulty of a task by the number of tool calls the Codex CLI agent, running \Model{}, made on it.
-A task is easy if Codex CLI made at most \EasyBound{} tool calls on it, medium if it made at most \MediumBound{} and hard otherwise.
-\Cref{tab:difficulty} reports the accuracy of each agent at each level.
-\todo[inline]{Measure the difficulty of a task by the average number of tool calls over its use cases, and update the difficulty table to count tasks.}
+We measure the difficulty of a task by the mean number of tool calls the Codex CLI agent, running \Model{}, made over its use cases.
+A task is easy if this mean is at most \EasyBound{}, medium if it is at most \MediumBound{} and hard otherwise.
+\Cref{tab:difficulty} reports how many tasks fall in each level.
