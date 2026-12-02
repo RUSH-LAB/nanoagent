@@ -30,7 +30,8 @@ The workspace is the folder the agent works in, kept as it was at the end of the
 After the run, we build the transcript by post-processing the raw logs.
 We define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and we parse the raw logs of every harness into these types.
 Each entry keeps its time and the model call it belongs to, so the transcripts of all harnesses read the same way and can be compared directly.
-We then write the result file, which states whether the answer is correct and why, or which error ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
+We then judge the answer with the verifier of the use case, a program that itself returns whether the answer is right or wrong together with the reason, so no language model takes part in the verdict.
+The result file records this verdict and its reason, or the error that ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
 
 \begin{table*}[t]
