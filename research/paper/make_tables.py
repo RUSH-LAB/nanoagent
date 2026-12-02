@@ -52,7 +52,12 @@ def counts() -> dict[str, object]:
 def settings() -> dict[str, object]:
     config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
+    if len(sweep["models"]) != 1:
+        raise ValueError("benchmark/sweep.yaml does not name exactly one model")
     return {
+        "Model": "\\texttt{" + sweep["models"][0].replace("_", "\\_") + "}",
+        "Provider": config["openrouter > run.OpenRouter"]["provider"],
+        **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
         "Timeout": f"{config['timeout']:g}",
