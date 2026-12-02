@@ -131,7 +131,7 @@ class Text(Tool):
         return "[not json] " + "x" * 5000
 
 
-def test_text_and_short_results_are_never_folded() -> None:
+def test_text_results_are_never_folded() -> None:
     script = Script(
         [
             Reply(content=None, tool_calls=[_call("c1", "text", {}), _call("c2", "recall", {"result": "r1"})]),

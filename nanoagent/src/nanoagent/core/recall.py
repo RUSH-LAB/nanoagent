@@ -9,7 +9,7 @@ result's message is replaced, for every later request, by a folded view:
 * its fields that are not records, as they were;
 * every record that reply named in its reasoning or text but passed to no tool: one it has yet to act
   on, and a provider may not send its reasoning back, so the result is its only copy;
-* the records that reply passed to a tool, the one passed last first, while they fill at most
+* the records that reply passed to a tool, the one passed last first, each that still fits in
   :data:`FOLD_SHARE` of the result's length: the call's own result tells what came of them (those
   left out are listed by address);
 * for each list of records, how many there are, their fields and how many are folded; for each long
@@ -40,9 +40,9 @@ from typing import Any
 from nanoagent.core.tool import Tool
 
 RECALL = "recall"
-FOLD_MIN_CHARS = 4000  # a shorter result is shown in full every time: folding it saves little
-FOLD_SHARE = 0.25  # the records passed to tools that a folded view keeps fill at most this share of the result
-LONG_TEXT = 200  # a longer string outside a list of records is a record of its own
+FOLD_MIN_CHARS = 4000
+FOLD_SHARE = 0.25
+LONG_TEXT = 200
 MAX_RECALLED = 30  # records one recall call returns at most; it says how many more it found
 _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
@@ -135,7 +135,7 @@ class Result:
 
     def view(self, pending: list[str], acted: list[str], budget: int) -> str:
         """The folded view: the fields, every record in ``pending``, and the records in ``acted``, in
-        that order, while their lines fill at most ``budget`` characters (the rest listed by address)."""
+        that order, each that still fits in ``budget`` characters (the rest listed by address)."""
         shown = set(pending)
         size = 0
         for at in acted:
@@ -184,7 +184,6 @@ class Folds:
             if not result.folded:
                 full = result.message["content"]
                 view = result.view(*named(result, reply), int(len(full) * FOLD_SHARE))
-                # A view no shorter than the result (fields alone can be most of it) saves nothing.
                 if len(view) < len(full):
                     result.message["content"] = view
                 result.folded = True
@@ -192,7 +191,6 @@ class Folds:
             content = message["content"]
             if len(content) < FOLD_MIN_CHARS:
                 continue
-            # Only JSON has records to keep or fold; any other text is shown in full every time.
             try:
                 value = json.loads(content)
             except json.JSONDecodeError:
@@ -233,15 +231,15 @@ class Folds:
         )
 
 
-# The run in progress's folds, set by Agent.run when recall is on: the Agent itself is shared
-# across concurrent runs, so its per-run state cannot live on it or on its tools.
+# The current run's folds, set by Agent.run: an Agent is shared across concurrent runs, so per-run
+# state cannot live on it or on its tools.
 current: ContextVar[Folds | None] = ContextVar("current_folds", default=None)
 
 
 class Recall(Tool):
     """Show records of a folded tool result again."""
 
-    # Its spec is sent with every request, so it says only this; each folded view says how to call it.
+    # Its spec is sent with every request, so it stays short; each folded view says how to call it.
     NAME = RECALL
     PARAMETERS = {
         "type": "object",

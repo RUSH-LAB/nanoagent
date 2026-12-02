@@ -255,10 +255,9 @@ class Agent:
         opposite: it only watches, mirroring the run to an NDJSON stream. ``None``, the default
         for both, is not a no-op but no call at all.
 
-        ``recall`` shows each large JSON tool result in full once and folds it in every later
-        request, keeping the records the model's next reply named, and adds the ``recall`` tool
-        that shows any record again (see :mod:`nanoagent.core.recall`). ``False`` sends every tool
-        result in full on every request.
+        ``recall`` folds each large JSON tool result after the model's next reply and adds the
+        ``recall`` tool that shows it again (see :mod:`nanoagent.core.recall`); ``False`` sends
+        every tool result in full on every request.
         """
         if recall:
             tools = [*tools, Recall()]
@@ -352,7 +351,6 @@ class Agent:
         usage: dict[str, int] = {}
         cost = 0.0
         step_durations: list[dict[str, float]] = []
-        # This run's foldable tool results, where its recall tool finds them (see Folds).
         folds = Folds() if self._recall else None
         folds_token = current_folds.set(folds) if folds is not None else None
 
@@ -540,8 +538,7 @@ class Agent:
                 )
                 call_log.extend(log_rows)
                 transcript.extend(tool_msgs)
-                # The reply just appended read the results the previous step added: fold those now,
-                # by what it named, and take in this step's.
+                # Fold the results the reply just appended has read, then take in this step's.
                 if folds is not None:
                     folds.step(
                         transcript[-len(tool_msgs) - 1], tool_msgs, {call.id: call.name for call in reply.tool_calls}
