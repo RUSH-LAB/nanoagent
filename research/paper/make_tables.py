@@ -232,7 +232,7 @@ def versions(harnesses: list[str]) -> str:
 
 def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
     """Each made task at the level of the mean tool calls codex made over its use cases; one row per level with the range
-    of that mean and the number of tasks."""
+    of that mean, the number of tasks and the mean model seconds and cost per run (means) over all runs on its tasks."""
     calls: dict[str, list[int]] = {task: [] for task in made_tasks()}
     for r in results:
         if r["run"]["harness"] == "codex" and r["run"]["task"] in calls:
@@ -240,17 +240,22 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
     missing = sorted(task for task, made in calls.items() if not made)
     if missing:
         raise ValueError(f"codex has no current run on {missing}")
-    level = [next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for made in calls.values()]
+    level = {task: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for task, made in calls.items()}
     if len(level) != counts()["NumTasks"]:
         raise ValueError("the difficulty levels do not hold every task")
-    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llr@{}}", "\\toprule",
-             "Level & Mean tool calls & Tasks \\\\", "\\midrule"]
+    runs = {name: [r for r in results if level[r["run"]["task"]] == name] for name, _ in LEVELS}
+    if sum(map(len, runs.values())) != len(results):
+        raise ValueError("the difficulty levels do not hold every run")
+    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrrr@{}}", "\\toprule",
+             "Level & Mean tool calls & Tasks & Model time (s) & Cost (\\textcent) \\\\", "\\midrule"]
     low = None
     for name, bound in LEVELS:
         span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"Over {low}, up to {bound}"
-        lines.append(f"{name} & {span} & {level.count(name)} \\\\")
+        row = means(runs[name])
+        lines.append(f"{name} & {span} & {list(level.values()).count(name)} & {row['model']:.1f} & {row['cost']:.2f} \\\\")
         low = bound
-    lines += ["\\midrule", f"Total & & {len(level)} \\\\", "\\bottomrule", "\\end{tabular*}"]
+    row = means(results)
+    lines += ["\\midrule", f"Total & & {len(level)} & {row['model']:.1f} & {row['cost']:.2f} \\\\", "\\bottomrule", "\\end{tabular*}"]
     return "\n".join(lines) + "\n", {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
 
 
