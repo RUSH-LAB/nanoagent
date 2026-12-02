@@ -21,32 +21,27 @@ It can reach only the model, through a proxy that fixes the model settings, exce
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
-\textbf{Records.} Every run gets its own folder, shown in \Cref{fig:folder}, whose name lists the attributes of the run joined by double dashes, namely the task, the hash of the task files, the benchmark version, the use case, the harness and its version, the model and the start time, so each run can be traced to exactly what produced it. The file result.json is written at the end of the run and holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The file transcript.json lists every entry of the conversation in time order with its type and is derived from the raw records. The workspace folder is the working folder of the agent as it left it. The folder raw/model holds every model request and response exactly as the proxy forwarded them, with one line per call in calls.jsonl. The folder raw/codex, named after the harness, holds the output and session files of the harness itself. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
+\textbf{Records.} Every run gets its own folder, shown in \Cref{fig:folder}. The name of the folder joins the attributes of the run with double dashes, namely the task, the hash of the task files, the benchmark version, the use case, the harness and its version, the model and the start time, so each run can be traced to exactly what produced it. One such name is task-access-control-policy-evaluator-{}-\allowbreak{\ldots}\allowbreak-{}-started-at-\allowbreak 20261201T025002018090. The file result.json is written at the end of the run and holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The file transcript.json lists every entry of the conversation in time order with its type and is derived from the raw records. The workspace folder is the working folder of the agent as it left it. The folder raw/model holds every model request and response exactly as the proxy forwarded them, with one line per call in calls.jsonl. The folder named after the harness in raw holds the output and session files of the harness itself. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
 
 \begin{figure}[t]
-\begin{small}
-\begin{verbatim}
-task-access-control-policy-evaluator
-  --task-code-hash-5921c9de
-  --benchmark-version-0.1.0
-  --case-001
-  --harness-codex
-  --harness-version-0.167.0
-  --model-deepseek_deepseek-v4-flash-0731
-  --started-at-20261201T025002018090/
-    result.json
-    transcript.json
-    workspace/
-    raw/
-      model/
-        calls.jsonl
-        001.request.json
-        001.response
-        ...
-      codex/
-\end{verbatim}
-\end{small}
-\vspace{-1em}
+\centering
+\small
+\begin{minipage}{\columnwidth}
+\renewcommand*\DTstyle{\ttfamily}
+\renewcommand*\DTstylecomment{\rmfamily}
+\newlength\DTnote\settowidth\DTnote{every model request and response}
+\renewcommand*\DTcomment[1]{\hskip 0.8em\hfill\makebox[\DTnote][l]{\DTstylecomment#1}}
+\DTsetlength{0.2em}{1em}{0.2em}{0.4pt}{0pt}
+\dirtree{%
+.1 <run folder>/.
+.2 result.json\DTcomment{verdict, answer and metrics}.
+.2 transcript.json\DTcomment{every entry in time order}.
+.2 workspace/\DTcomment{the files as the agent left them}.
+.2 raw/.
+.3 model/\DTcomment{every model request and response}.
+.3 <harness>/\DTcomment{its output and session files}.
+}
+\end{minipage}
 \caption{The folder of one run.}
 \label{fig:folder}
 \end{figure}
