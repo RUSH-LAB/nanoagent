@@ -19,10 +19,9 @@
   \input{tables/difficulty}
 \end{table}
 
-We evaluate \Harnesses{} agents that share one model, \Model{}, and differ only in their harness.
-\Cref{tab:model} lists the model and its specifications.
-Each agent attempts each of the \NumCases{} use cases once, which gives \NumRuns{} runs.
-\Cref{tab:efficiency} reports the accuracy and the efficiency of each agent over its runs.
+We evaluate \Harnesses{} agents that differ only in their harness and share one model, \Model{}, whose specifications are listed in \Cref{tab:model}.
+Each agent runs every one of the \NumCases{} use cases once, for \NumRuns{} runs in total.
+\Cref{tab:efficiency} reports the accuracy and efficiency of each agent, averaged over its runs.
 \todo[inline]{Add more models and more use cases.}
 \todo[inline]{Give every task the same number of use cases.}
 We measure the difficulty of a task by the number of tool calls the Codex CLI agent, running \Model{}, made on it.
