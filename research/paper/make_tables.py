@@ -26,17 +26,9 @@ sys.path.insert(0, str(ROOT / "benchmark"))
 import plugins  # noqa: E402
 import run  # noqa: E402
 
-# Each harness's product name, its citation key in references.bib, and what it is, from its installed package's metadata: the npm package.json of claude, codex
-# and dsh (benchmark/harnesses-npm/) and of pi (benchmark/pi-runner/), and hermes-agent's Python package metadata.
+# Each harness's product name, from its installed package's metadata: the npm package.json of claude, codex and dsh
+# (benchmark/harnesses-npm/) and of pi (benchmark/pi-runner/), and hermes-agent's Python package metadata.
 NAME = {"claude": "Claude Code", "codex": "Codex CLI", "hermes": "Hermes Agent", "pi": "Pi", "dsh": "DeepSeek Harness"}
-CITE = {"claude": "claudecode", "codex": "codexcli", "hermes": "hermesagent", "pi": "pi", "dsh": "deepseekharness"}
-WHAT = {
-    "claude": "Terminal coding agent by Anthropic",
-    "codex": "Coding agent by OpenAI",
-    "hermes": "Self-improving agent by Nous Research",
-    "pi": "Coding agent by Mario Zechner",
-    "dsh": "Coding harness by DeepSeek",
-}
 # Whether each harness compacts its context by asking a model to summarize it, from its code as the Background describes: Claude
 # Code's compact prompt in its binary, codex core/src/tasks/compact.rs, hermes agent/context_compressor.py, pi dist/core/compaction
 # and dsh dsh-compaction-basic.
@@ -170,7 +162,7 @@ def efficiency(harnesses: list[str], results: list[dict]) -> str:
 
 
 def behavior(harnesses: list[str], results: list[dict]) -> str:
-    """One row per harness: its name and citation, what it is, the tools it offers by default (the first tool_definitions
+    """One row per harness: its name, the tools it offers by default (the first tool_definitions
     entry of each run's transcript.json, median over runs), a check if any run's sent system prompt differs from config.yaml's
     (a system_prompt_modified_by_harness entry), a check if any run has an injected entry, and whether it compacts (COMPACTS)."""
     rows = []
@@ -185,10 +177,9 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
                 tools.append(len(sent[0]["content"]))
             changed |= any(e["type"] == "system_prompt_modified_by_harness" for e in entries)
             injected |= any(run.ENTRY_TYPES[e["type"]] == "injected" for e in entries)
-        row = [f"{NAME[harness]} \\citep{{{CITE[harness]}}}", WHAT[harness], f"{statistics.median(tools):g}"]
-        rows.append(row + [yes(changed), yes(injected), yes(COMPACTS[harness])])
-    head = ["Harness & Description & Tools & System prompt & Injected text & Compaction \\\\"]
-    return tabular("@{}llcccc@{}", head, rows)
+        rows.append([NAME[harness], f"{statistics.median(tools):g}", yes(changed), yes(injected), yes(COMPACTS[harness])])
+    head = ["Harness & Number of default tools & Injected system prompt & Injected text & Compaction \\\\"]
+    return tabular("@{}lcccc@{}", head, rows)
 
 
 def yes(value: bool) -> str:
