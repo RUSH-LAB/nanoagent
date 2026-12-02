@@ -15,8 +15,7 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 \textbf{Running an agent on a use case.} 
 A \emph{run} is one agent attempting one use case. 
 Besides the default tools and context management of its harness, the agent receives the skill of the task, the user prompt of the use case and the fixed system prompt ``You are a helpful assistant.'' 
-These inputs are the only task information available to the agent, and each run is bounded by a fixed time limit.
-Each run executes in an isolated sandbox.
+These inputs are the only task information available to the agent, and each run executes in an isolated sandbox within a fixed time limit.
 The agent starts in a fresh workspace that holds only the starting files of the use case.
 It can reach only the model, through a proxy that fixes the model settings, except that the few use cases that need live data may also reach the hosts they name.
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
