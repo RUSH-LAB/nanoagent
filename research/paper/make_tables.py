@@ -36,6 +36,7 @@ NAME = {"claude": "Claude Code", "codex": "Codex CLI", "hermes": "Hermes Agent",
 COMPACTS = {"claude": True, "codex": True, "hermes": True, "pi": True, "dsh": True}
 
 # What each transcript entry type holds, from run.py's Transcript docstring and entries() and the runners' notes in harnesses.py.
+COLOR = {"setup": "DAE8FC", "model": "FFF2CC", "tool": "D5E8D4", "injected": "E1D5E7", "event": "EEEEEE"}
 GROUP = {"setup": "Setup", "model": "Model", "tool": "Tool", "injected": "Injected", "event": "Event"}
 MEANING = {
     "system_prompt": "The system prompt we give",
@@ -236,19 +237,25 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
 
 
 def entry_types() -> str:
-    """One row per entry type of run.ENTRY_TYPES, in its order: its group (on the group's first row), its name and MEANING."""
+    """One row per entry type of run.ENTRY_TYPES, in its order: its name and MEANING, beside its group's label, which spans
+    the group's rows on the group's colour (COLOR, the folder figure's palette)."""
     missing = set(run.ENTRY_TYPES) - set(MEANING)
     if missing:
         raise ValueError(f"MEANING has no description for {sorted(missing)}")
-    lines = ["\\begin{tabular}{@{}lll@{}}", "\\toprule", "Group & Entry type & Meaning \\\\"]
-    previous = None
+    groups: dict[str, list[str]] = {}
     for kind, group in run.ENTRY_TYPES.items():
-        if group != previous:
-            lines.append("\\midrule")
-        name = kind.replace("_", "\\_")
-        lines.append(f"{GROUP[group] if group != previous else ''} & \\texttt{{{name}}} & {MEANING[kind]} \\\\")
-        previous = group
-    return "\n".join([*lines, "\\bottomrule", "\\end{tabular}"]) + "\n"
+        groups.setdefault(group, []).append(kind)
+    lines = [f"\\definecolor{{entry{group}}}{{HTML}}{{{COLOR[group]}}}" for group in groups]
+    lines += ["\\renewcommand{\\arraystretch}{1.2}", "\\begin{tabularx}{\\textwidth}{l@{\\hspace{0.8em}}lX@{}}", "\\toprule",
+              "\\textbf{Group} & \\textbf{Entry type} & \\textbf{What it records} \\\\", "\\midrule"]
+    for i, (group, kinds) in enumerate(groups.items()):
+        if i:
+            lines.append("\\cmidrule[0.3pt]{2-3}")
+        for j, kind in enumerate(kinds):
+            label = f"\\multirow{{-{len(kinds)}}}{{*}}{{\\textsc{{{GROUP[group]}}}}}" if j == len(kinds) - 1 else ""
+            name = kind.replace("_", "\\_")
+            lines.append(f"\\cellcolor{{entry{group}}}{label} & {{\\footnotesize\\ttfamily {name}}} & {MEANING[kind]} \\\\")
+    return "\n".join([*lines, "\\bottomrule", "\\end{tabularx}"]) + "\n"
 
 
 def main() -> None:
