@@ -6,7 +6,8 @@ numbers.tex holds every number the text states, as a macro, from submissions/, t
 the current runs in outputs/: those of their task's current code and the benchmark's current version (plugins.task_code_hash,
 plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
 levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
-harness is, its version as a footnote, and what it sent the model, from the runs' transcript.json.
+harness is, its version as a footnote, and what it sent the model, from the runs' transcript.json; model.tex is the model and
+how every harness reaches it.
 """
 
 import json
@@ -67,30 +68,42 @@ def counts() -> dict[str, object]:
 def settings() -> dict[str, object]:
     config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
+    return {
+        **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
+        "Harnesses": len(sweep["harnesses"]),
+        "MaxParallel": sweep["max_parallel"],
+        "Timeout": f"{config['timeout']:g}",
+        "EntryTypes": len(run.ENTRY_TYPES),
+    }
+
+
+def model() -> str:
+    """The model and how every harness reaches it, from config.yaml and sweep.yaml."""
+    config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
+    sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
     if len(sweep["models"]) != 1:
         raise ValueError("benchmark/sweep.yaml does not name exactly one model")
     # The provider's precision for the model, as config.yaml's comment on the provider records it.
     precision = re.search(r"at the model's (\w+)", (ROOT / "benchmark/config.yaml").read_text())
     if precision is None:
         raise ValueError("benchmark/config.yaml does not record the provider's precision")
+    openrouter = config["openrouter > run.OpenRouter"]
+    if urlparse(openrouter["base_url"]).hostname != "openrouter.ai":
+        raise ValueError("benchmark/config.yaml does not reach the model through openrouter.ai")
     prices = config["prices > dict[run.Model, run.Prices]"][sweep["models"][0]]
-    return {
-        "Model": "\\texttt{" + sweep["models"][0].replace("_", "\\_") + "}",
-        "Provider": config["openrouter > run.OpenRouter"]["provider"],
-        "ApiHost": urlparse(config["openrouter > run.OpenRouter"]["base_url"]).hostname,
-        "Precision": precision.group(1),
-        "PriceInput": f"{prices['input']:g}",
-        "PriceCachedInput": f"{prices['cached_input']:g}",
-        "PriceOutput": f"{prices['output']:g}",
-        **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
-        "Harnesses": len(sweep["harnesses"]),
-        "MaxParallel": sweep["max_parallel"],
-        "Timeout": f"{config['timeout']:g}",
-        "ReasoningEffort": config["reasoning_effort"],
-        "MaxOutputTokens": f"{config['max_output_tokens']:,}".replace(",", "{,}"),
-        "ContextWindow": f"{config['context_window']:,}".replace(",", "{,}"),
-        "EntryTypes": len(run.ENTRY_TYPES),
-    }
+    rows = [
+        ["Model", sweep["models"][0].replace("_", "\\_")],
+        ["API", "OpenRouter"],
+        ["Provider", openrouter["provider"].capitalize()],
+        ["Precision", precision.group(1).upper()],
+        ["Context window (tokens)", thousands(config["context_window"])],
+        ["Output limit (tokens)", thousands(config["max_output_tokens"])],
+        ["Reasoning effort", config["reasoning_effort"].capitalize()],
+        ["Input price", f"\\${prices['input']:g}"],
+        ["Cached input price", f"\\${prices['cached_input']:g}"],
+        ["Output price", f"\\${prices['output']:g}"],
+    ]
+    return tabular("lr", ["Setting & Value \\\\"], rows)
 
 
 def current_runs() -> list[dict]:
@@ -220,6 +233,7 @@ def main() -> None:
     (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, results))
     (TABLES / "difficulty.tex").write_text(header + difficulty_table)
     (TABLES / "harnesses.tex").write_text(header + behavior(harnesses, results))
+    (TABLES / "model.tex").write_text(header + model())
     for name, value in numbers.items():
         print(f"{name} = {value}")
 

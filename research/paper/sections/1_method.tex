@@ -16,6 +16,15 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
   \input{tables/harnesses}
 \end{table*}
 
-\textbf{Agents and model.} We test \Harnesses{} coding agents at exact versions, listed in \Cref{tab:harnesses}. The table also shows what each agent sends the model on its own. This covers the tools it offers, whether it changes the given system prompt, and the text it injects into the conversation. Every agent uses the same model, which is \Model{}. The agents reach it through the OpenRouter API at \texttt{\ApiHost{}}, and every call goes to a single provider, \Provider{}, with no fallback. This provider serves the model at \Precision{} precision. The model has a context window of \ContextWindow{} tokens, and each call may produce up to \MaxOutputTokens{} output tokens. Every call requests \ReasoningEffort{} reasoning effort. The provider charges \$\PriceInput{} per million input tokens, \$\PriceCachedInput{} per million cached input tokens and \$\PriceOutput{} per million output tokens.
+\begin{table}[t]
+  \caption{The model every agent uses and how we serve it, with the price the provider charges per million tokens of each kind.}
+  \label{tab:model}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/model}
+\end{table}
+
+\textbf{Agents and model.} We compare \Harnesses{} coding agents that all use the same model. \Cref{tab:harnesses} lists each agent and what it adds on its own when it talks to the model, namely the tools it offers, its own system prompt and the text it injects into the conversation. \Cref{tab:model} lists the model and how we serve it, so that every agent faces the same model under the same settings. Any difference between the agents therefore comes from the agents themselves and not from the model.
 
 \textbf{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls.
