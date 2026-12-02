@@ -22,13 +22,13 @@ It cannot see other runs or any verifier or expected output, and it works as a s
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
-The folder contains a result file, a transcript file, the workspace and a folder of raw logs.
-The raw logs come in two parts.
-The first holds exact copies of every request the agent sent to the model and every response it received, as the proxy saw them.
-The second, named after the harness, holds what the harness printed and the session files it keeps on its own, such as the conversation log that Claude Code saves.
-From these logs we build the transcript, which lists every step of the conversation in time order.
-The workspace contains the files the agent left behind, including its answer.
-When the run ends, the benchmark writes the result file, which states whether the answer is correct and why, or which error ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
+We describe its parts in the order they are produced.
+While the agent works, the benchmark keeps raw logs in two places.
+One holds exact copies of every request the agent sent to the model and every response it received, as the proxy saw them.
+The other, named after the harness, holds what the harness printed and the session files it keeps on its own, such as the conversation log that Claude Code saves.
+The workspace holds the files the agent leaves behind, including its answer.
+When the run ends, the benchmark builds the transcript from the raw logs, listing every step of the conversation in time order.
+It then writes the result file, which states whether the answer is correct and why, or which error ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
 
 \begin{figure*}[t]
