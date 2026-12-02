@@ -43,7 +43,7 @@ When the run ends, the benchmark writes the result file, which states whether th
 \setlength{\fboxsep}{4pt}\fcolorbox{black!35}{black!3}{\hbox to \dimexpr\textwidth-2\fboxsep-2\fboxrule\relax{\FTree{<given files>}{%
 \FRow{}{<run folder>/}{}
 \FRow{\FTee}{result.json}{verdict, reason or error, answer, metrics}
-\FRow{\FTee}{transcript.json}{every entry in time order}
+\FRow{\FTee}{transcript.json}{every step in time order}
 \FRow{\FTee}{workspace/}{the files as the agent left them}
 \FRow{\FBar\FTee}{answer.json}{the answer of the agent}
 \FRow{\FBar\FTee}{<given files>}{the starting files of the use case}
@@ -51,14 +51,14 @@ When the run ends, the benchmark writes the result file, which states whether th
 \FRow{\FEll}{raw/}{shown on the right}}\hfil
 \FTree{001.request.json}{%
 \FRow{}{raw/}{}
-\FRow{\FTee}{model/}{the calls the proxy forwarded}
+\FRow{\FTee}{model/}{every request and response}
 \FRow{\FBar\FTee}{calls.jsonl}{each call and its timing}
 \FRow{\FBar\FTee}{001.request.json}{the full request of call 1}
 \FRow{\FBar\FTee}{001.response}{the raw response of call 1}
 \FRow{\FBar\FEll}{\dots}{}
 \FRow{\FEll}{<harness>/}{files the harness writes}
 \FRow{\FGap\FTee}{<output logs>}{what the harness printed}
-\FRow{\FGap\FEll}{<session files>}{its own session records}}}}
+\FRow{\FGap\FEll}{<session files>}{its own session files}}}}
 \caption{The folder of one run.}
 \label{fig:folder}
 \end{figure*}
