@@ -160,24 +160,62 @@ def tabular(columns: str, head: list[str], rows: list[list[str]]) -> str:
     return "\n".join([*lines, "\\bottomrule", "\\end{tabular}"]) + "\n"
 
 
-def efficiency(harnesses: list[str], results: list[dict]) -> str:
-    """One row per harness: its runs, share right, and its mean seconds, calls, tokens and cost per run."""
-    rows = []
+def means(results: list[dict]) -> dict[str, float]:
+    """The runs' share right in percent and their mean seconds, calls, tokens in thousands and cost in US cents per run."""
+    spent = [r["efficiency"] for r in results]
+    row = {"accuracy": float(percent_right(results))}
+    row |= {key: mean(e["seconds"][key] for e in spent) for key in ("total", "model", "tools", "overhead")}
+    row |= {key: mean(e[key] for e in spent) for key in ("model_calls", "tool_calls")}
+    row |= {key: mean(e["tokens"][key] for e in spent) / 1000 for key in ("input", "cached_input", "output")}
+    return row | {"cost": 100 * mean(e["cost_usd"] for e in spent)}
+
+
+def efficiency(harnesses: list[str], rows: dict[str, dict[str, float]], runs: dict[str, int]) -> str:
+    """One row per harness: its runs, share right, and its mean seconds, calls, tokens and cost per run (means)."""
+    keys = ("total", "model", "tools", "overhead", "model_calls", "tool_calls", "input", "cached_input", "output")
+    table = []
     for harness in harnesses:
-        mine = [r for r in results if r["run"]["harness"] == harness]
-        spent = [r["efficiency"] for r in mine]
-        row = [NAME[harness], str(len(mine)), percent_right(mine)]
-        row += [f"{mean(e['seconds'][key] for e in spent):.1f}" for key in ("total", "model", "tools", "overhead")]
-        row += [f"{mean(e[key] for e in spent):.1f}" for key in ("model_calls", "tool_calls")]
-        row += [f"{mean(e['tokens'][key] for e in spent) / 1000:.1f}" for key in ("input", "cached_input", "output")]
-        row.append(f"{100 * mean(e['cost_usd'] for e in spent):.2f}")
-        rows.append(row)
+        row = rows[harness]
+        table.append([NAME[harness], str(runs[harness]), f"{row['accuracy']:.1f}", *(f"{row[key]:.1f}" for key in keys), f"{row['cost']:.2f}"])
     head = [
         " & & & \\multicolumn{4}{c}{Seconds} & \\multicolumn{2}{c}{Calls} & \\multicolumn{3}{c}{Tokens (thousands)} & \\\\",
         "\\cmidrule(lr){4-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-12}",
         "Harness & Runs & Accuracy (\\%) & Total & Model & Tools & Overhead & Model & Tool & Input & Cached & Output & Cost (\\textcent) \\\\",
     ]
-    return tabular("lrrrrrrrrrrrr", head, rows)
+    return tabular("lrrrrrrrrrrrr", head, table)
+
+
+def findings(rows: dict[str, dict[str, float]]) -> dict[str, str]:
+    """The numbers the Experimental Results state, each from the means of efficiency.tex at the precision the table shows."""
+    shown = {h: {k: round(v, 2 if k == "cost" else 1) for k, v in row.items()} for h, row in rows.items()}
+
+    def by(key: str) -> list[str]:
+        return sorted(shown, key=lambda h: shown[h][key])
+
+    accuracy, calls, tokens, cost = by("accuracy"), by("model_calls"), by("input"), by("cost")
+    middle = [shown[h]["accuracy"] for h in accuracy[1:-1]]
+    others = [h for h in shown if h != calls[-1]]
+    cached = [100 * row["cached_input"] / row["input"] for row in rows.values()]
+    return {
+        "BestAccuracy": f"{shown[accuracy[-1]]['accuracy']:.1f}",
+        "WorstAccuracy": f"{shown[accuracy[0]]['accuracy']:.1f}",
+        "AccuracySpread": f"{shown[accuracy[-1]]['accuracy'] - shown[accuracy[0]]['accuracy']:.1f}",
+        "MiddleAccuracySpread": f"{max(middle) - min(middle):.1f}",
+        "FastestSeconds": f"{min(row['total'] for row in shown.values()):.1f}",
+        "SlowestSeconds": f"{max(row['total'] for row in shown.values()):.1f}",
+        "MinModelShare": f"{min(100 * row['model'] / row['total'] for row in rows.values()):.0f}",
+        "MaxToolsOverheadSeconds": f"{max(row['tools'] + row['overhead'] for row in rows.values()):.1f}",
+        "MostModelCalls": f"{shown[calls[-1]]['model_calls']:.1f}",
+        "MostToolCalls": f"{shown[calls[-1]]['tool_calls']:.1f}",
+        "OtherModelCalls": f"{max(shown[h]['model_calls'] for h in others):.1f}",
+        "OtherToolCalls": f"{max(shown[h]['tool_calls'] for h in others):.1f}",
+        "MostInput": f"{shown[tokens[-1]]['input']:.1f}",
+        "NextInput": f"{shown[tokens[-2]]['input']:.1f}",
+        "MinCachedShare": f"{min(cached):.0f}",
+        "MaxCachedShare": f"{max(cached):.0f}",
+        "CheapestCost": f"{shown[cost[0]]['cost']:.2f}",
+        "DearestCost": f"{shown[cost[-1]]['cost']:.2f}",
+    }
 
 
 def behavior(harnesses: list[str], results: list[dict]) -> str:
@@ -218,7 +256,7 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
         if r["run"]["harness"] == "codex":
             calls.setdefault((r["run"]["task"], r["run"]["case"]), []).append(r["efficiency"]["tool_calls"])
     level = {case: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for case, made in calls.items()}
-    rows, numbers, low = [], {"NumCodexCases": len(level)}, None
+    rows, numbers, low = [], {"NumCodexCases": len(level), "EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}, None
     for name, bound in LEVELS:
         cases = [case for case in level if level[case] == name]
         span = f"$\\leq${bound}" if low is None else f"$\\geq${low + 1}" if bound is None else f"{low + 1}--{bound}"
@@ -228,6 +266,9 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
         rows.append(row)
         numbers[f"Num{name}Cases"] = len(cases)
         low = bound
+    # How many points each harness's accuracy on the hard cases lies below its accuracy on the easy ones.
+    drops = [float(easy) - float(hard) for easy, hard in zip(rows[0][2:], rows[-1][2:])]
+    numbers |= {"MinHardDrop": f"{min(drops):.1f}", "MaxHardDrop": f"{max(drops):.1f}"}
     head = [
         f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Accuracy (\\%)}} \\\\",
         f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
@@ -264,10 +305,12 @@ def main() -> None:
     results = current_runs()
     difficulty_table, difficulty_numbers = difficulty(harnesses, results)
     behavior_table = behavior(harnesses, results)
-    numbers = counts() | settings() | {"NumRuns": thousands(len(results))} | difficulty_numbers
+    rows = {harness: means([r for r in results if r["run"]["harness"] == harness]) for harness in harnesses}
+    runs = {harness: sum(r["run"]["harness"] == harness for r in results) for harness in harnesses}
+    numbers = counts() | settings() | {"NumRuns": thousands(len(results))} | difficulty_numbers | findings(rows)
     header = "% Generated by make_tables.py from the repo; do not edit.\n"
     (TABLES / "numbers.tex").write_text(header + "".join(number(name, value) for name, value in numbers.items()))
-    (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, results))
+    (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, rows, runs))
     (TABLES / "difficulty.tex").write_text(header + difficulty_table)
     (TABLES / "harnesses.tex").write_text(header + behavior_table)
     (TABLES / "versions.tex").write_text(header + versions(harnesses))
