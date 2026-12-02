@@ -11,7 +11,8 @@ whereas DeepSeek Harness and Hermes Agent add tools for searching files, keeping
 \textbf{Context management.} 
 Context management is what a harness puts into the conversation and keeps there beyond the inputs it was given. 
 First, a harness may add its own instructions to the system prompt it was given.
-Claude Code, Pi, DeepSeek Harness and Hermes Agent all do so, and our system prompt of \GivenSystemWords{} words grows to \ClaudeSystemWords{}, \PiSystemWords{}, \DshSystemWords{} and \HermesSystemWords{} words respectively.
+Claude Code, Pi, DeepSeek Harness and Hermes Agent all do so, adding text such as a statement of who the agent is, guidance on using their tools, the list of available skills and details of the environment such as the working directory, the platform or the date.
+This text is written into the harness itself rather than produced by the model, and it is the same in every run apart from details such as the working directory and the names of the skills.
 Codex CLI alone sends our system prompt unchanged and places its own instructions in separate messages instead.
 Second, a harness may inject text into the conversation, such as reminders or headers around tool results. For example, Claude Code adds a reminder block to the user message, and Codex CLI puts a header with the exit code and running time before the output of a command. The columns under Injected context measure these additions. Third, a harness may shorten its history when the conversation grows long, but no harness did so in any of our runs.
 
