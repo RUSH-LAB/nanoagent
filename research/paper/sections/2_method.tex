@@ -8,9 +8,10 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 
 \textbf{Running an agent.} We call one attempt of one harness at one use case a \emph{run}. Each harness attempts each use case once. Every run uses the same model and settings, listed in \Cref{tab:model}. The agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and the user prompt of the use case. It receives nothing else about the task. \Cref{fig:run} shows the steps of a run in the order the benchmark takes them.
 
+% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\columnwidth]{figures/run_flow.pdf}
+  \includegraphics[width=0.95\columnwidth]{figures/run_flow.pdf}
   \caption{One run of a harness on a use case, from its inputs to its outputs.}
   \label{fig:run}
 \end{figure}
