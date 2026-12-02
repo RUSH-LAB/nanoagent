@@ -27,6 +27,7 @@ from __future__ import annotations
 import ast
 import os
 import stat
+import sys
 from pathlib import Path
 
 # Pure, deterministic standard-library modules: no clock, randomness, environment, network or
@@ -102,14 +103,28 @@ SIGNATURES = {"verify_input": 2, "verify_output": 4, "verify_task": 5}
 BENCHMARK_SIGNATURES = {"verify_benchmark_case": 6, "score_benchmark_suite": 3}
 
 
+def _open_flags() -> int:
+    """Read-only, never through a link and never blocking on a FIFO. Windows has neither O_NOFOLLOW nor
+    O_NONBLOCK (nor FIFOs a publisher can plant): there the lstat() and file-identity checks in
+    _source refuse a link, and O_BINARY keeps the bytes as they are."""
+    if sys.platform == "win32":
+        return os.O_RDONLY | os.O_BINARY
+    return os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+
+
 def _source(path: Path) -> str:
     """The text of a regular file of at most MAX_SOURCE_BYTES: a link, device or FIFO (publisher code can plant one) is refused unread."""
-    if not stat.S_ISREG(path.lstat().st_mode):
+    checked = path.lstat()
+    if not stat.S_ISREG(checked.st_mode):
         raise ValueError("is not a regular file")
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    descriptor = os.open(path, _open_flags())
     with os.fdopen(descriptor, "rb") as handle:
-        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
             raise ValueError("is not a regular file")
+        # The file opened is the one checked: a path swapped for a link or another file in between is refused.
+        if (opened.st_dev, opened.st_ino) != (checked.st_dev, checked.st_ino):
+            raise ValueError("changed while it was opened")
         data = handle.read(MAX_SOURCE_BYTES + 1)
     if len(data) > MAX_SOURCE_BYTES:
         raise ValueError(f"is larger than {MAX_SOURCE_BYTES} bytes")
