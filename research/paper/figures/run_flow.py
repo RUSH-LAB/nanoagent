@@ -1,6 +1,6 @@
 """Figure 1 of the paper, one run from its inputs to its outputs, drawn with Manim Community Edition.
 
-Regenerate from the project root: uv run --with manim manim -s -r 2400,4000 --media_dir .cache/manim research/paper/figures/run_flow.py RunFlow && uv run --with img2pdf img2pdf .cache/manim/images/run_flow/RunFlow_ManimCE_*.png -o research/paper/figures/run_flow.pdf
+Regenerate from the project root: uv run --with manim manim -s -r 2400,4700 --media_dir .cache/manim research/paper/figures/run_flow.py RunFlow && uv run --with img2pdf img2pdf .cache/manim/images/run_flow/RunFlow_ManimCE_*.png -o research/paper/figures/run_flow.pdf
 """
 
 from manim import BLUE, DOWN, GOLD, GREEN, RED, TEAL, WHITE, YELLOW, Arrow, RoundedRectangle, Scene, Text, VGroup
