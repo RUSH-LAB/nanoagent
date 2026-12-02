@@ -422,6 +422,49 @@ Native profiles retain NanoAgent's confirm/yolo/human tool modes. External harne
 tool approval and execution behavior; interactive mode keeps their conversation history and sends
 each follow-up through the selected harness.
 
+## Read once, then recall
+
+The agent loop re-sends every earlier tool result in full with each model request, although the
+agent usually reads a large result once and afterwards uses only a few of its records. With
+`recall: true`, each JSON tool result of at least 4,000 characters is shown in full once. After
+the model's next reply, it is folded in every later request to its plain fields and the records
+that reply referred to, and a `recall` tool shows the folded result, or any of its records, again.
+Every shipped configuration sets `recall: false`, which leaves the loop unchanged.
+
+```yaml
+agent > nanoagent.runtime.config.AgentConfig:
+  recall: true   # false: every tool result in full on every request
+```
+
+- `core/recall.py` splits a JSON result into records (list elements and long strings), builds the
+  folded view and provides the `recall` tool. A folded view keeps the records the reply named only
+  in its text or reasoning, and those it passed to a tool, latest first, up to a quarter of the
+  result's length.
+- `core/agent.py` adds the tool and, at the end of each step, folds the results the last request
+  showed in full.
+- `recall` is a required field of `AgentConfig` and `NanoAgentConfig`.
+- `test/test_recall.py` covers records, folding, the view's contents, recall, results that are not
+  folded, and the switch turned off.
+
+**Evaluation.** Five RUSH Lab plugin tasks (finance-table-qa, lending-db-rewind, mate-in-n,
+jwlieb-ci-repair, and wash-sale-lot-auditor as a control whose results are too small to fold),
+45 cases run 3 times per harness, with the app's settings: temperature 0, at most 2,048 output
+tokens per reply, 6 steps and 65,536 tokens per run. The baseline is `production` at `18945471`;
+each model is compared only with itself.
+
+| | DeepSeek V4 Flash | Claude Haiku 5.5 |
+|---|---|---|
+| Average input tokens per run | −19% | −20% |
+| Same, on the tasks with large results | −22% to −31% | −20% to −32% |
+| Successful runs (of 135) | 107 → 106 | 99 → 87 |
+| Estimated cost per run, at OpenRouter's list price | −11% | −15% |
+
+- **Prompt cache.** Folding changes earlier messages, so the provider's prompt cache can miss, and
+  cost falls less than tokens: −5% for DeepSeek at a provider whose cached input is cheaper.
+- **Step budget.** Re-reading a folded result takes a step. Claude Haiku 5.5 re-reads often
+  (69 `recall` calls in 135 runs, against 11 for DeepSeek); on lending-db-rewind it then ran out of
+  its 6 steps before submitting, and success fell from 29 to 15 of 30.
+
 ## Source layout
 
 - `core`: the NanoAgent agent loop and tool primitives

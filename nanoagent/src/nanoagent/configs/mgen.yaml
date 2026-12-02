@@ -36,6 +36,7 @@ agent > nanoagent.runtime.config.AgentConfig:
   cost_limit: null
   token_limit: null
   context_window: null
+  recall: false
   hooks: []
   skills: null
   # The checkout's own instructions, on by default: a coding agent that has not read them

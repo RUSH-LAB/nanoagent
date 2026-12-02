@@ -121,6 +121,7 @@ def build_agent(
         cost_limit=cfg.agent.cost_limit,
         token_limit=cfg.agent.token_limit,
         context_window=cfg.agent.context_window,
+        recall=cfg.agent.recall,
         hooks=get_hooks(cfg.agent.hooks),
         # One writer for the whole batch: Agent.run splits it per rollout, stamping each line
         # with the task id it was given as `label`.

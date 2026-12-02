@@ -1034,6 +1034,7 @@ timeout: 60.0
   cost_limit: null
   token_limit: null
   context_window: null
+  recall: false
   hooks: []
   skills: null
   context_files: []
