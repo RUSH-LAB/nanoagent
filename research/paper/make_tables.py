@@ -248,7 +248,6 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
         raise ValueError("codex does not have one current run per use case")
     runs = {name: [r for r in codex if level[r["run"]["task"]] == name] for name, _ in LEVELS}
     lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrlrr@{}}", "\\toprule",
-             " & & \\multicolumn{3}{c}{Codex CLI, mean per run} \\\\", "\\cmidrule(lr){3-5}",
              "Level & Tasks & Tool calls & Model time (s) & Cost (\\textcent) \\\\", "\\midrule"]
     low = None
     for name, bound in LEVELS:
