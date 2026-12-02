@@ -1,30 +1,13 @@
 \section{Benchmark Design}
 \label{sec:method}
 
-\paragraph{Tasks and use cases.} We evaluate coding agents on real-world use cases, all collected in a university course that we teach. In that course, each student submits a \emph{task}, which we describe as a \emph{skill}, a short natural-language document that states the steps and rules of the task and the exact format of its answer. The skill is general. It applies equally to every use case of the task and reveals none of their data or answers.
+\textbf{Tasks and use cases.} We evaluate coding agents on real-world use cases, all collected in a university course that we teach. In that course, each student submits a \emph{task}, which we describe as a \emph{skill}, a short natural-language document that states the steps and rules of the task and the exact format of its answer. The skill is general. It applies equally to every use case of the task and reveals none of their data or answers.
 The \emph{use cases} of a task, by contrast, are specific. A use case pairs an input with an expected output. The input is a prompt a user might type, which holds the data it needs. Some use cases also set up the environment the agent starts in, such as files in its workspace or access to the network hosts they require. We reviewed every use case and its expected output.
 The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, compares this answer with the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every answer is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases. The two counts differ because a task may have more than one use case. \NumSingleCaseTasks{} tasks have a single use case, and the other \NumMultiCaseTasks{} have between \MinMultiCases{} and \MaxMultiCases{} each.
 
-\paragraph{Running an agent.} Each coding agent attempts each use case once, and we call one such attempt a \emph{run}. In a run, the agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and, as its first message, the user prompt of the use case. Some use cases also provide additional information, such as files in the workspace of the agent or network sources it may query. The agent receives nothing else about the task. It works on its own for at most \Timeout{} seconds, without reading other runs or starting helper agents, and writes its answer to a file, which the verifier compares with the expected output.
+\textbf{Running an agent.} Each coding agent attempts each use case once, and we call one such attempt a \emph{run}. In a run, the agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and, as its first message, the user prompt of the use case. Some use cases also provide additional information, such as files in the workspace of the agent or network sources it may query. The agent receives nothing else about the task. It works on its own for at most \Timeout{} seconds, without reading other runs or starting helper agents, and writes its answer to a file, which the verifier compares with the expected output.
 
-\paragraph{Agents and model.} We test \Harnesses{} coding agents at exact versions, claude \ClaudeVersion{}, codex \CodexVersion{}, hermes \HermesVersion{}, pi \PiVersion{} and dsh \DshVersion{}. All of them use the same model, \Model{}, served by a single provider, \Provider{}.
+\textbf{Agents and model.} We test \Harnesses{} coding agents at exact versions, claude \ClaudeVersion{}, codex \CodexVersion{}, hermes \HermesVersion{}, pi \PiVersion{} and dsh \DshVersion{}. All of them use the same model, \Model{}, served by a single provider, \Provider{}.
 
-\paragraph{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls. \Cref{tab:efficiency} gives these metrics for each agent, averaged over the \NumRuns{} runs of the \NumCases{} use cases. \Cref{tab:difficulty} gives accuracy by difficulty, which we define as the mean number of tool calls codex made on a use case. Of the \NumCodexCases{} use cases, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard.
-
-\begin{table*}[t]
-  \caption{Per-run averages for each agent. \emph{Right}: fraction of runs whose answer the verifier accepted. \emph{Seconds}: total time, decomposed into model time, tool time and overhead. \emph{Calls}: model calls and tool calls. \emph{Tokens}: input tokens (of which cache reads) and output tokens, in thousands. \emph{Cost}: in US cents.}
-  \label{tab:efficiency}
-  \centering
-  \small
-  \input{tables/efficiency}
-\end{table*}
-
-\begin{table}[t]
-  \caption{Fraction of correct answers by use case difficulty. The difficulty of a use case is the mean number of tool calls codex made on it; the range of each level is given in parentheses. \emph{Use cases}: number of use cases at each level.}
-  \label{tab:difficulty}
-  \centering
-  \small
-  \setlength{\tabcolsep}{3pt}
-  \input{tables/difficulty}
-\end{table}
+\textbf{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls.

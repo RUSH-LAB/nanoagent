@@ -1,0 +1,21 @@
+\section{Experimental Results}
+\label{sec:results}
+
+\Cref{tab:efficiency} reports the evaluation metrics for each agent, averaged over the \NumRuns{} runs of the \NumCases{} use cases. \Cref{tab:difficulty} reports accuracy by difficulty, which we define as the mean number of tool calls codex made on a use case. Of the \NumCodexCases{} use cases, \NumEasyCases{} are easy, \NumMediumCases{} medium and \NumHardCases{} hard.
+
+\begin{table*}[t]
+  \caption{Per-run averages for each agent. \emph{Right}: fraction of runs whose answer the verifier accepted. \emph{Seconds}: total time, decomposed into model time, tool time and overhead. \emph{Calls}: model calls and tool calls. \emph{Tokens}: input tokens (of which cache reads) and output tokens, in thousands. \emph{Cost}: in US cents.}
+  \label{tab:efficiency}
+  \centering
+  \small
+  \input{tables/efficiency}
+\end{table*}
+
+\begin{table}[t]
+  \caption{Fraction of correct answers by use case difficulty. The difficulty of a use case is the mean number of tool calls codex made on it; the range of each level is given in parentheses. \emph{Use cases}: number of use cases at each level.}
+  \label{tab:difficulty}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/difficulty}
+\end{table}
