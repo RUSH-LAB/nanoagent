@@ -241,15 +241,17 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
     if missing:
         raise ValueError(f"codex has no current run on {missing}")
     level = [next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for made in calls.values()]
-    rows, low = [], None
-    for name, bound in LEVELS:
-        span = f"$\\leq {bound}$" if low is None else f"$> {low}$" if bound is None else f"$({low}, {bound}]$"
-        rows.append([name, span, str(level.count(name))])
-        low = bound
     if len(level) != counts()["NumTasks"]:
         raise ValueError("the difficulty levels do not hold every task")
-    rows.append(["\\midrule Total", "", str(len(level))])
-    return tabular("llr", ["Level & Tool calls & Tasks \\\\"], rows), {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
+    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrr@{}}", "\\toprule",
+             "Level & Mean tool calls & Tasks & Share (\\%) \\\\", "\\midrule"]
+    low = None
+    for name, bound in LEVELS:
+        span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"Over {low}, up to {bound}"
+        lines.append(f"{name} & {span} & {level.count(name)} & {100 * level.count(name) / len(level):.1f} \\\\")
+        low = bound
+    lines += ["\\midrule", f"Total & & {len(level)} & 100.0 \\\\", "\\bottomrule", "\\end{tabular*}"]
+    return "\n".join(lines) + "\n", {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
 
 
 def entry_types() -> str:
