@@ -178,7 +178,7 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
             changed |= any(e["type"] == "system_prompt_modified_by_harness" for e in entries)
             injected |= any(run.ENTRY_TYPES[e["type"]] == "injected" for e in entries)
         rows.append([NAME[harness], f"{statistics.median(tools):g}", yes(changed), yes(injected), yes(COMPACTS[harness])])
-    head = ["Harness & Number of default tools & Injected system prompt & Injected text & Compaction \\\\"]
+    head = ["Harness & Number of default tools & Injected system prompt & Injected messages & Compaction \\\\"]
     return tabular("@{}lcccc@{}", head, rows)
 
 
