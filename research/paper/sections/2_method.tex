@@ -67,8 +67,9 @@ To inspect this output, we built a dashboard that opens each run on one page wit
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
-We measure each run by its accuracy, its time and its cost.
-Accuracy is the share of runs the verifier judges correct, and a run that fails before the verifier is called counts as wrong.
+We measure each run by its verdict, its time and its cost.
+The verdict of a run is right or wrong as the verifier judges it, and a run that fails before the verifier is called counts as wrong.
+Over a set of runs, accuracy is the share of runs that are right.
 Total time runs from launching the harness until it ends, and we split it into three parts.
 Model time is the sum of the times of the model calls, each from sending the request to receiving the last byte of the response.
 Tool time is the time during which at least one tool runs, so tools that run at once count only once.
