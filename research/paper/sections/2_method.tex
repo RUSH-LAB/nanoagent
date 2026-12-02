@@ -6,29 +6,40 @@ The \emph{use cases} of a task, by contrast, are specific. A use case pairs an i
 The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, compares this answer with the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every answer is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases. The two counts differ because a task may have more than one use case. 
 
-\textbf{Running an agent.} We call one attempt of one harness at one use case a \emph{run}. Each harness attempts each use case once. Every run uses the same model and settings, listed in \Cref{tab:model}. The agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and the user prompt of the use case. It receives nothing else about the task. \Cref{alg:run} gives the steps of a run in the order the benchmark takes them.
+\textbf{Running an agent.} We call one attempt of one harness at one use case a \emph{run}. Each harness attempts each use case once. Every run uses the same model and settings, listed in \Cref{tab:model}. The agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and the user prompt of the use case. It receives nothing else about the task. \Cref{fig:run} shows the steps of a run in the order the benchmark takes them.
 
-\begin{algorithm}[t]
-  \caption{One run of a harness on a use case.}
-  \label{alg:run}
-  \renewcommand{\algorithmicrequire}{\textbf{Input:}}
-  \renewcommand{\algorithmicensure}{\textbf{Output:}}
-  \begin{algorithmic}[1]
-    \REQUIRE the skill, the use case with its user prompt, starting files and allowed network hosts, the harness, the model settings and the time limit of \Timeout{} seconds
-    \ENSURE the verdict with its reason, the answer, the transcript and the measures
-    \STATE Create a new run folder with an empty workspace.
-    \STATE Copy the starting files into the workspace, each with its stored modification time.
-    \STATE If the use case comes with a Python project, build its environment offline.
-    \STATE Start the model proxy. It sets the provider, the reasoning effort and the output limit on every model call and records each call.
-    \STATE Start the network gate. It lets the agent reach only the allowed hosts.
-    \STATE Open a sandbox with a private home. The agent can write only to its workspace and this home and can connect only to the proxy and the gate.
-    \STATE Install the skill in the private home, where the harness loads skills.
-    \STATE Start the harness in the workspace with the system prompt and the user prompt, both verbatim, and start the clock.
-    \STATE Stop at the end of the harness or at the time limit. A timeout, a crash or a failed model call is an error.
-    \STATE If there is no error, read the answer from answer.json in the workspace. A missing or invalid file is an error.
-    \STATE If there is still no error, the verifier judges the workspace and gives the verdict and its reason. Otherwise the run counts as incorrect and the reason is the error.
-    \STATE Record the result, the transcript, the measures and the raw model calls.
-  \end{algorithmic}
-\end{algorithm}
+\begin{figure}[t]
+  \centering
+  \definecolor{mbg}{HTML}{1C1C1C}
+  \definecolor{mblue}{HTML}{58C4DD}
+  \definecolor{mteal}{HTML}{5CD0B3}
+  \definecolor{myellow}{HTML}{FFFF00}
+  \definecolor{mgreen}{HTML}{83C167}
+  \definecolor{mgold}{HTML}{F0AC5F}
+  \definecolor{mred}{HTML}{FC6255}
+  \begin{tikzpicture}[
+      node distance=3.2mm,
+      box/.style={draw=#1, fill=#1!10!mbg, line width=0.6pt, rounded corners=4pt, text=white,
+        font=\footnotesize, execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }, align=center, text width=0.8\columnwidth, inner xsep=5pt, inner ysep=4pt},
+      flow/.style={-{Stealth[length=1.5mm, width=1.3mm]}, line width=0.5pt, white!65!mbg},
+      show background rectangle,
+      background rectangle/.style={fill=mbg, rounded corners=6pt},
+      inner frame xsep=3.5mm, inner frame ysep=3.5mm,
+    ]
+    \node[box=mblue] (in) {{\color{mblue}\textbf{Inputs}}\\ the skill, the use case with its user prompt, starting files and allowed hosts, the harness, the model settings and the time limit};
+    \node[box=mteal, below=of in] (s1) {A new run folder. The starting files are copied into an empty workspace with their modification times.};
+    \node[box=mteal, below=of s1] (s2) {If the use case has a Python project, its environment is built offline.};
+    \node[box=mteal, below=of s2] (s3) {The model proxy starts and fixes the provider, effort and output limit of every model call. The network gate starts and lets through only the allowed hosts.};
+    \node[box=mteal, below=of s3] (s4) {A sandbox opens with a private home. The skill is installed where the harness loads skills.};
+    \node[box=myellow, below=of s4] (s5) {The harness runs alone with its subagent tools off. It gets the system prompt and the user prompt verbatim and stops at the time limit.};
+    \node[box=mteal, below=of s5] (s6) {The answer is read from answer.json in the workspace.};
+    \node[box=mgreen, below=of s6] (s7) {The verifier judges the workspace.\\ {\color{mred}After a timeout, a crash or a missing answer, the run counts as incorrect.}};
+    \node[box=mgold, below=of s7] (out) {{\color{mgold}\textbf{Outputs}}\\ the verdict and its reason, the answer, the transcript and the measures};
+    \foreach \a/\b in {in/s1, s1/s2, s2/s3, s3/s4, s4/s5, s5/s6, s6/s7, s7/out}
+      \draw[flow] (\a) -- (\b);
+  \end{tikzpicture}
+  \caption{One run of a harness on a use case, from its inputs to its outputs.}
+  \label{fig:run}
+\end{figure}
 
 \textbf{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls.
