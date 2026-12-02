@@ -33,7 +33,6 @@ To do so, we define one set of \EntryTypes{} entry types in five groups, listed 
 Each entry keeps its time and the model call it belongs to, so the transcripts of all harnesses read the same way and can be compared directly.
 We then run the verifier of the use case on the answer, and the verifier itself returns whether the answer is right or wrong together with the reason, so no language model takes part in the verdict.
 Last, we write the result file, which records this verdict and its reason, or the error that ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
-For these metrics, we measure the times ourselves rather than trusting each harness.
 Total time comes from our own clock, model time from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
 Token counts come from the usage each harness reports for its model calls, and we compute cost from them at the prices the provider lists.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
