@@ -8,6 +8,9 @@ kinds, in the order a step produces them::
     {"type": "step",  "step": 3, "usage": {...}, "metrics": {...}}    # a turn finished
     {"type": "done",  "stop_reason": "answer", "answer": ..., ...}    # the run finished
 
+A run started from tool calls (``Agent.run``'s ``prefetch``) first writes those calls and a
+``step`` line numbered 0, a step that made no request.
+
 A delta carries ONLY its fragment, never the message so far. Pi shipped the cumulative form and
 had to remove it in 0.84.0: re-sending the whole message with every token makes the stream grow
 quadratically in the length of the reply, which is exactly the regime a long agent turn is in.

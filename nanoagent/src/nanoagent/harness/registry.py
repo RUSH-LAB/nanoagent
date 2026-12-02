@@ -164,6 +164,10 @@ class RunnerRegistry:
             tools_dir=cfg.tools_dir,
             allowed_tools=cfg.allowed_tools,
         )
+        identity = asdict(definition)
+        if not definition.agent.tables:
+            # Off, the switch leaves a configuration the fingerprint it had before the switch existed.
+            del identity["agent"]["tables"]
         for profile_id, profile_cfg in configs.items():
             runner = build_runner(
                 cfg,
@@ -180,7 +184,7 @@ class RunnerRegistry:
                 configuration_fingerprint=hashlib.sha256(
                     json.dumps(
                         _fingerprint_payload(
-                            {"definition": asdict(definition), "profile": asdict(profile_cfg)}
+                            {"definition": identity, "profile": asdict(profile_cfg)}
                         ),
                         sort_keys=True,
                         separators=(",", ":"),

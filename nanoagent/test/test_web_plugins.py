@@ -58,7 +58,7 @@ def workspaces(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return tmp_path_factory.mktemp("workspaces")
 
 
-def _app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, model: ScriptedModel, workspaces: Path) -> TestClient:
+def _app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, model: ScriptedModel, workspaces: Path, *overrides: str) -> TestClient:
     monkeypatch.chdir(ROOT)
     monkeypatch.setenv("NANOAGENT_API_TOKEN", TOKEN)
     # The echo plugin runs on this Python, so it has nothing to sync.
@@ -74,6 +74,7 @@ def _app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, model: ScriptedModel, 
             f"plugin_python={sys.executable}",
             "host=127.0.0.1",
             "sandbox=none",
+            *overrides,
         ],
     )
     client = TestClient(create_app(config, plugin_model=model), headers={"Authorization": f"Bearer {TOKEN}"})
@@ -606,6 +607,33 @@ def test_a_chat_runs_an_agent_task_and_counts_its_cost(tmp_path: Path, monkeypat
     # The task's agent works with its instructions and only its own tools.
     prompt, names = model.task_agent[0]
     assert "Echo the value with the echo tool." in prompt and names == {"echo", "submit"}
+
+
+class ReadingModel(TaskModel):
+    """A TaskModel that keeps the tool results each request held."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.read: list[list[str]] = []
+
+    async def query(self, messages, tools, on_delta=None, **rest):
+        self.read.append([message["content"] for message in messages if message["role"] == "tool"])
+        return await super().query(messages, tools, on_delta, **rest)
+
+
+def test_a_chat_with_tables_on_sends_its_agents_tool_results_as_tables_writes_them(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, workspaces: Path) -> None:
+    model = ReadingModel()
+    client = _app(tmp_path, monkeypatch, model, workspaces, "agent.tables=true")
+    _install_with_agent_task(client, tmp_path)
+    with client.stream("POST", f"{runs(client)}/runs", json={"input": "echo hi with the agent"}) as response:
+        events = [json.loads(line[len("data: ") :]) for line in response.iter_lines() if line.startswith("data: ")]
+    [tool] = [event for event in events if event["type"] == "tool"]
+    # The task's agent read the echo without its whitespace, and so did the chat the task's result,
+    chat, echoed, submitted, answered, closing = model.read
+    assert (chat, echoed, submitted, answered) == ([], [], ['{"value":"hi"}'], ['{"value":"hi"}', "Submitted."])
+    assert closing[0].startswith('{"output":{"value":"hi"},"verdict":{"valid":true,')
+    # while the run's events keep the text the task returned.
+    assert tool["output"].startswith('{"output": {"value": "hi"}, "verdict": {"valid": true, ')
 
 
 def test_the_page_kit_draws_each_part_as_parts_registers_it():

@@ -53,6 +53,7 @@ from nanoagent.core.compact import (
 from nanoagent.core.dispatch import _is_arg_malformed, _unquote_arg_keys, invoke_tool_call
 from nanoagent.core.hooks import Hooks, RunHooks
 from nanoagent.core.messages import assistant_message, last_assistant_text
+from nanoagent.core.tables import tabulate
 from nanoagent.core.tool import build_tool_map, tool_progress, Tool
 from nanoagent.profiler import Profiler, RunProfile, StepProfiler
 
@@ -102,6 +103,13 @@ _LAST_STEP_PROMPT = (
     "in the format the instructions require. If you are unsure, give your most "
     "likely answer anyway and say how confident you are."
 )
+
+# The reasoning the transcript gives for the calls a run is started from (``Agent.run``'s
+# ``prefetch``): where they came from. It reaches the model where the backend replays a turn's
+# reasoning (the OpenAI-compatible ones, as ``reasoning_content``; Bedrock's sends none). A
+# provider that wants every tool-calling turn's reasoning passed back refuses a turn without any
+# (DeepSeek's thinking mode answers 400).
+_PREFETCH_REASONING = "The harness made this call before the first request, from the values the run was started with."
 
 # Compaction policy constants live in nanoagent.core.compact (re-exported above).
 
@@ -242,6 +250,7 @@ class Agent:
         compact: bool = False,
         hooks: Hooks | None = None,
         events: EventObserver | None = None,
+        tables: bool = False,
     ) -> None:
         """``compact`` picks the ``context_window`` policy: ``False`` (the default, used by every
         batch/benchmark rollout) hard-stops with :attr:`StopReason.CONTEXT_WINDOW` once a reply's
@@ -252,6 +261,10 @@ class Agent:
         refuse a tool call — without editing it. ``events`` (see :mod:`nanoagent.execution.events`) is the
         opposite: it only watches, mirroring the run to an NDJSON stream. ``None``, the default
         for both, is not a no-op but no call at all.
+
+        ``tables`` sends the model each JSON tool result as :func:`~nanoagent.core.tables.tabulate`
+        writes it; the call log, ``after_tool``'s ``tool_output`` and events keep the tool's own text,
+        while the transcript, which hooks read as ``ctx.messages``, holds what the model was sent.
         """
         self._tools = build_tool_map(tools)
         self._model = model
@@ -264,6 +277,7 @@ class Agent:
         self._compact = compact
         self._hooks = hooks
         self._events = events
+        self._tables = tables
         for tool in tools:
             tool.bind(self)
 
@@ -291,6 +305,7 @@ class Agent:
         messages: list[dict[str, Any]] | None = None,
         on_delta: Callable[[str, str], None] | None = None,
         on_tool: Callable[[dict[str, Any]], None] | None = None,
+        prefetch: Sequence[ToolCall] | None = None,
     ) -> AgentResult:
         """Drive the agent until it answers or hits a limit.
 
@@ -310,6 +325,15 @@ class Agent:
         exception the partial result is recorded (``stop_reason="error"``), passed to ``on_step``,
         and re-raised. ``label`` (e.g. the task id) is prefixed to this run's log
         lines so they're attributable when many rollouts log to one console.
+
+        ``prefetch`` is tool calls the caller knows the run starts with. They are dispatched
+        before the first model request, the way a reply's calls are, and the transcript then reads
+        as if the model had made them, so that request already sees their results; the turn's
+        reasoning says the harness made them, where the backend replays reasoning. They are step
+        0, a step with no model request: it has its own entry in ``step_durations`` and the
+        profile, is passed to ``on_step`` with ``steps == 0``, and spends none of ``max_steps``.
+        Hooks see the calls as any others: ``before_tool`` and ``after_tool`` fire before the
+        first ``before_llm``, with the step number 0 that the first request's triggers carry too.
         """
         profiler = Profiler()
         tag = f"[{label}] " if label is not None else ""
@@ -377,6 +401,21 @@ class Agent:
                 profile_step = None
 
         try:
+            if prefetch:
+                calls = list(prefetch)
+                pending = {"model": 0.0, "tools": 0.0}
+                profile_step = profiler.start_step(0)
+                td = time.monotonic()
+                rows, results = await self._dispatch(calls, 0, hooks, profile_step, on_tool)
+                tool_phase = time.monotonic() - td
+                pending["tools"] += tool_phase
+                profile_step.add_tool_phase(tool_phase)
+                transcript.append(assistant_message(Reply(content=None, tool_calls=calls, reasoning=_PREFETCH_REASONING)))
+                call_log.extend(rows)
+                transcript.extend(results)
+                finish_step()
+                if on_step is not None:
+                    on_step(result(0, StopReason.RUNNING, ""))
             for step in range(self._max_steps):
                 if self._cost_limit is not None and cost >= self._cost_limit:
                     return _emit(
@@ -656,7 +695,8 @@ class Agent:
             "output": text,
             "is_error": is_error,
         }
-        message = {"role": "tool", "tool_call_id": call.id, "content": str(text)}
+        content = tabulate(str(text)) if self._tables else str(text)
+        message = {"role": "tool", "tool_call_id": call.id, "content": content}
         # A tool that shows the model a picture (see ToolText) puts it on the message itself.
         images = getattr(text, "images", None)
         if images:

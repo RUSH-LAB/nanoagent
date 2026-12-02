@@ -61,6 +61,7 @@ def task_agent(model: ChatModel, limits: AgentConfig) -> Callable[[str], Agent]:
             token_limit=limits.token_limit,
             context_window=limits.context_window,
             hooks=get_hooks(limits.hooks),
+            tables=limits.tables,
         )
 
     return make_agent
@@ -270,6 +271,7 @@ def plugin_profile(
             token_limit=limits.token_limit,
             context_window=limits.context_window,
             hooks=get_hooks(limits.hooks),
+            tables=limits.tables,
         )
         return agent, prompt
 

@@ -125,4 +125,5 @@ def build_agent(
         # One writer for the whole batch: Agent.run splits it per rollout, stamping each line
         # with the task id it was given as `label`.
         events=EventWriter(cfg.agent.events) if cfg.agent.events else None,
+        tables=cfg.agent.tables,
     )

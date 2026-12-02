@@ -37,6 +37,7 @@ from nanoagent.profiler import Profiler
 
 TaskEvents = Callable[[str, dict[str, Any]], None]
 ANSWER = "answer"  # the name a decider's model answers under
+PREFETCH = "prefetch0"  # the id of the tool call a task is started from
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,24 @@ class SubmitTool(Tool):
         build_output(arguments, self._task.output_type)
         self.output = arguments
         return "Submitted."
+
+
+def first_call(manifest: PluginManifest, task: TaskDefinition, arguments: dict[str, Any]) -> ToolCall | None:
+    """The call of ``task``'s one tool that ``arguments``, the task's validated input, fix, or
+    None when they fix none.
+
+    They do when the task has one tool and declares every field of that tool's input as the tool
+    does, description included: the call's arguments are then the task's own values. That the
+    task starts with this call is for whoever asks for the prefetch to know: nothing here says so.
+    """
+    if len(task.tools) != 1:
+        return None
+    [name] = task.tools
+    wanted = manifest.tool(name).input["properties"]
+    given = task.input["properties"]
+    if any(given.get(key) != schema for key, schema in wanted.items()):
+        return None
+    return ToolCall(id=PREFETCH, name=name, arguments=json.dumps({key: arguments[key] for key in wanted}))
 
 
 def tools_prompt(plugin_name: str, description: str, instructions: str) -> str:
@@ -180,6 +199,7 @@ async def run_task(
     on_event: TaskEvents,
     stage: Callable[[Path], None],
     pinned_reference: PinnedReference | None = None,
+    prefetch: bool = False,
 ) -> TaskOutcome:
     """Run ``task`` in ``workspace`` and judge it.
 
@@ -187,16 +207,26 @@ async def run_task(
     the decider for a decide task (each None when the task does not need it).
     ``stage(folder)`` puts the task's input files into a workspace before anything reads them;
     it is called for ``workspace`` and for the reference tool's scratch workspace.
+    ``prefetch`` starts an agent task from its :func:`first_call`: NanoAgent makes that call
+    before the agent's first request, which then already reads its result. It is refused for a
+    task that is no agent task or whose input fixes no first call.
     """
     try:
         build_output(arguments, task.input_type)
     except ValueError as error:
         raise ValueError(f"invalid input for task {task.id}: {error}") from error
+    first = None
+    if prefetch:
+        if task.runner != "agent":
+            raise ValueError(f"task {task.id} is a {task.runner} task: only an agent task starts from a prefetched call")
+        first = first_call(manifest, task, arguments)
+        if first is None:
+            raise ValueError(f"task {task.id} cannot start from a prefetched call: its input fixes no first call")
     on_event("task.started", {"task": task.id})
     # Its provenance graph, each change a task.graph event as it is made.
     graph = Provenance(lambda patch: on_event("task.graph", patch))
     graph.value("input", NodeType.TASK_INPUT, PARTS[NodeType.TASK_INPUT].label, arguments)
-    return await _run(manifest, task, arguments, workspace, make_agent, make_decider, timeout, on_event, stage, graph, pinned_reference)
+    return await _run(manifest, task, arguments, workspace, make_agent, make_decider, timeout, on_event, stage, graph, pinned_reference, first)
 
 
 async def _run(
@@ -211,6 +241,7 @@ async def _run(
     stage: Callable[[Path], None],
     graph: Provenance,
     pinned_reference: PinnedReference | None,
+    first: ToolCall | None,
 ) -> TaskOutcome:
     stage(workspace)
     match task.runner:
@@ -232,9 +263,14 @@ async def _run(
             agent.add_tool(submit)
             reported = 0
             loop = LoopRecorder(graph, ["system", "input"])
+            # Only the first call of that id is NanoAgent's: a model may give one of its own the same.
+            prefetched = {first.id} if first is not None else set()
 
             def on_tool(event: dict[str, Any]) -> None:
-                if event["type"] == "tool_start":
+                if event["type"] == "tool_start" and event["id"] in prefetched:
+                    prefetched.remove(event["id"])
+                    loop.harness_started(event["id"], event["name"], "input", json.loads(first.arguments))
+                elif event["type"] == "tool_start":
                     loop.tool_started(event["id"], event["name"])
 
             def on_step(partial: AgentResult) -> None:
@@ -260,7 +296,7 @@ async def _run(
             async with PluginSession(manifest, workspace, timeout=timeout) as session:
                 for tool in plugin_tools(manifest, workspace, task.tools, session=session):
                     agent.add_tool(tool)
-                result = await agent.run(user, on_step=on_step, on_delta=on_delta, on_tool=on_tool)
+                result = await agent.run(user, on_step=on_step, on_delta=on_delta, on_tool=on_tool, prefetch=[first] if first is not None else None)
             on_event("task.answer", {"text": result.answer})
             if submit.output is None:
                 raise TaskNotSubmitted(f"the agent ended task {task.id!r} without calling {SUBMIT}")
