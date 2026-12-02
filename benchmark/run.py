@@ -30,7 +30,8 @@ The figures, measured alike for every harness:
     tool time: the time at least one tool runs, so tools running together count once; overhead: the rest. From the harness's standard profile (profiler.py),
     which every runner records from the harness's events. A runner that reports none fails the run.
   * input tokens: every token sent, cached or not (cache reads and writes broken out); output tokens:
-    every token generated (reasoning broken out). Both as the harness accounts them.
+    every token generated (reasoning broken out). Both as the provider reports them with each model call,
+    in the responses the proxy kept (proxy.tokens).
   * cost: those tokens at the config's prices for the model, alike for every harness; the harness's own
     figures (its cost, its own clock) are kept as `reported`.
   * cpu seconds: the CPU time the run's processes used while the harness worked.
@@ -58,8 +59,8 @@ from slimconfig.layouts import close_layout, open_layout
 
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
-from profiler import accumulate_usage, normalize_usage
-from proxy import Proxy
+from profiler import accumulate_usage
+from proxy import Proxy, tokens as proxy_tokens
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
@@ -372,8 +373,7 @@ def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, m
 
 def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
     """The run's result (Result), written with its transcript."""
-    own = dict(done["profile"])
-    usage = normalize_usage(own["usage"])
+    usage = proxy_tokens(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] is not None and done["version"] != harness_version(config.harness.value):

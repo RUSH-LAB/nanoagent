@@ -44,6 +44,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from profiler import accumulate_usage, messages_usage, normalize_usage
+
 # The APIs the harnesses speak, by the path's end, and where each reads the reasoning effort.
 CHAT, RESPONSES, MESSAGES = "/chat/completions", "/responses", "/messages"
 # The bulk of a body, left out of the log: the conversation, the tools and the instructions.
@@ -212,6 +214,48 @@ def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_outp
     else:
         raise ValueError(f"{path} is not a model API the proxy knows (chat completions, responses or messages)")
     return body
+
+
+def events(data: bytes) -> list[dict[str, Any]]:
+    """A streamed response's events: the JSON of each ``data:`` line, but the closing ``[DONE]``."""
+    return [json.loads(line[5:]) for line in data.decode().splitlines() if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
+
+
+def usage(path: str, data: bytes) -> dict[str, int] | None:
+    """The usage a streamed response to ``path``'s API reports (normalize_usage's terms), None when it reports
+    none: the Messages API's message_start usage as its last message_delta updates it, the Responses API's
+    finished response's, the last chat completions chunk's."""
+    found = events(data)
+    if path.endswith(MESSAGES):
+        deltas = [event["usage"] for event in found if event.get("type") == "message_delta"]
+        if not deltas:
+            return None
+        raw = {**next(event["message"]["usage"] for event in found if event.get("type") == "message_start"), **deltas[-1]}
+        return messages_usage(raw["input_tokens"], raw["output_tokens"], raw.get("cache_read_input_tokens") or 0, raw.get("cache_creation_input_tokens") or 0, (raw.get("output_tokens_details") or {}).get("thinking_tokens"))
+    if path.endswith(RESPONSES):
+        done = [event["response"]["usage"] for event in found if event.get("type") in {"response.completed", "response.incomplete"}]
+    else:
+        done = [event["usage"] for event in found if event.get("usage")]
+    return normalize_usage(done[-1]) if done else None
+
+
+def tokens(raw: Path) -> dict[str, int]:
+    """The tokens the provider reports for a run's model calls, from the proxy's record in ``raw``
+    (raw/model): each call it answered with success once, however often it was sent. A response whose
+    stream broke on an error event, reporting no usage, counts none; any other without usage fails."""
+    total: dict[str, int] = {}
+    for line in (raw / "calls.jsonl").read_text(encoding="utf-8").splitlines():
+        call = json.loads(line)
+        if "call" not in call or call["status"] >= 300:
+            continue
+        path, data = call["path"].split("?")[0], (raw / f"{call['call']:03d}.response").read_bytes()
+        found = usage(path, data)
+        if found is None:
+            if not any(event.get("type") in {"error", "response.failed"} or event.get("error") for event in events(data)):
+                raise RuntimeError(f"model call {call['call']:03d} ({path}) was answered with success but its response reports no usage")
+            continue
+        accumulate_usage(total, found)
+    return total
 
 
 class Server(ThreadingHTTPServer):
