@@ -48,38 +48,12 @@ To inspect this output, we built a dashboard that opens each run on one page wit
   \input{tables/entry_types}
 \end{table*}
 
+% figures/run_folder.pdf is exported from figures/run_folder.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_folder.pdf research/paper/figures/run_folder.drawio
 \begin{figure*}[t]
-\centering
-\footnotesize
-\setlength{\unitlength}{1pt}%
-\newcommand*\FTee{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,-4){\line(0,1){13}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
-\newcommand*\FEll{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,2.6){\line(0,1){6.4}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
-\newcommand*\FBar{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,-4){\line(0,1){13}}\end{picture}}%
-\newcommand*\FGap{\hspace{12pt}}%
-\newlength\FName
-\newcommand*\FRow[3]{\hbox{\makebox[\FName][l]{#1\texttt{#2}}{\color{black!60}\itshape #3}}}%
-\newcommand*\FTree[2]{\vtop{\baselineskip=13pt\lineskiplimit=-\maxdimen\settowidth\FName{\FGap\FGap\texttt{#1}\hspace{0.8em}}\vspace{1pt}#2\vspace{2pt}}}%
-\setlength{\fboxsep}{4pt}\fcolorbox{black!35}{black!3}{\hbox to \dimexpr\textwidth-2\fboxsep-2\fboxrule\relax{\FTree{<given files>}{%
-\FRow{}{<run folder>/}{}
-\FRow{\FTee}{result.json}{verdict, reason or error, answer, metrics}
-\FRow{\FTee}{transcript.json}{every step in time order}
-\FRow{\FTee}{workspace/}{the files as the agent left them}
-\FRow{\FBar\FTee}{answer.json}{the answer of the agent}
-\FRow{\FBar\FTee}{<given files>}{the starting files of the use case}
-\FRow{\FBar\FEll}{<other files>}{the files the agent made}
-\FRow{\FEll}{raw/}{shown on the right}}\hfil
-\FTree{001.request.json}{%
-\FRow{}{raw/}{}
-\FRow{\FTee}{model/}{every request and response}
-\FRow{\FBar\FTee}{calls.jsonl}{each call and its timing}
-\FRow{\FBar\FTee}{001.request.json}{the full request of call 1}
-\FRow{\FBar\FTee}{001.response}{the raw response of call 1}
-\FRow{\FBar\FEll}{\dots}{}
-\FRow{\FEll}{<harness>/}{files the harness writes}
-\FRow{\FGap\FTee}{<output logs>}{what the harness printed}
-\FRow{\FGap\FEll}{<session files>}{its own session files}}}}
-\caption{The folder of one run.}
-\label{fig:folder}
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/run_folder.pdf}
+  \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result with the verdict and the metrics.}
+  \label{fig:folder}
 \end{figure*}
 
 % figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
