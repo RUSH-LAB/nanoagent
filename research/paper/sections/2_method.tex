@@ -5,7 +5,7 @@
 \begin{figure*}[ht]
   \centering
   \includegraphics[width=\textwidth]{figures/run_flow.pdf}
-  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
+  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as wrong, and we write the transcript and the result file.}
   \label{fig:run}
 \end{figure*}
 
@@ -13,12 +13,12 @@
 \begin{figure*}[ht]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/run_folder.pdf}
-  \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result with the verdict and the metrics.}
+  \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result file with the verdict and the metrics.}
   \label{fig:folder}
 \end{figure*}
 
 \begin{table*}[ht]
-  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
+  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call that produced it, if any.}
   \label{tab:entry-types}
   \centering
   \small
@@ -29,8 +29,8 @@
 \label{sec:tasks}
 
 To compare harnesses, we build a benchmark of real-world use cases, all collected in a university course that we teach. In that course, each student submits a \emph{task}, which we describe as a \emph{skill}, a short natural-language document that states the steps and rules of the task and the exact format of its answer. The skill is general. It applies equally to every use case of the task and reveals none of their data or answers.
-The \emph{use cases} of a task, by contrast, are specific. A use case pairs an input with an expected output. The input is a prompt a user might type, which holds the data it needs. Some use cases also set up the environment the agent starts in, such as files in its workspace or access to the network hosts they require. We reviewed every use case and its expected output.
-The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, checks the workspace the agent leaves, the answer file and any other files the use case asks for, against the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every run is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
+The \emph{use cases} of a task, by contrast, are specific. A use case pairs an input with an expected output. The input is a user prompt, written as a user might type it, which holds the data it needs. Some use cases also set up the environment the agent starts in, such as starting files in its workspace or access to the network hosts they require. We reviewed every use case and its expected output.
+The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, checks the workspace the agent leaves, namely the answer file and any other files the use case asks for, against the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every run is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases. The two counts differ because a task may have more than one use case. 
 
 \subsection{Running Agents on Use Cases}
@@ -52,27 +52,26 @@ The proxy writes the first one while the agent works, with an exact copy of ever
 The second, named after the harness, holds what the harness prints and the session files it saves on its own, such as the conversation log of Claude Code.
 Meanwhile the agent works in its workspace, which we keep as the agent leaves it.
 It holds the starting files of the use case and whatever the agent changed or added, such as the answer file.
-If the harness ends without an error and leaves a well-formed answer file, we run the verifier of the use case on the workspace.
-The verifier compares the workspace with the expected output by fixed rules and returns whether the run is right or wrong together with the reason, so no language model takes part in the verdict.
+If the harness ends without an error and leaves a well-formed answer file, we run the verifier of the use case on the workspace, and it returns right or wrong together with the reason.
 We then build the transcript from the events the harness reported and the requests the proxy logged.
 To do so, we define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and map the events of every harness onto these types.
-Each entry keeps its time and the model call it belongs to, so the transcripts of all harnesses read the same way and can be compared directly.
+As a result, the transcripts of all harnesses read the same way and can be compared directly.
 Last, we write the transcript together with the result file, which records the verdict and its reason, or else the error, along with the answer and the metrics of \Cref{sec:metrics}.
 Total time comes from our own clock.
 Model time comes from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
 Token counts and cost both come from the usage the provider returns with each model call, as the proxy records it.
 The proxy also counts the model calls, and the transcript counts the tool calls.
-To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrate one run there.
+To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrates one run there.
 
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
 For every run we record its verdict and a set of efficiency numbers.
-The verdict is right or wrong, as the verifier judges the workspace, together with the reason, or the error that failed the run before the verifier ran, which makes the verdict wrong.
+The verdict is right or wrong with the reason the verifier gives, and a run that fails with an error before the verifier runs is wrong, with the error in place of the reason.
 Total time runs from starting the harness until it ends, and we split it into model time, tool time and overhead.
 Model time sums each model call from sending the request to the last byte of the response.
 Tool time is the time during which at least one tool runs, so tools that run at once count once.
 Overhead is the rest of the total time and never falls below zero.
-We also record the time to first token, from sending the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
+We also record the time to first token, from sending the request of the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
 For tokens, we record the input of all model calls with the parts read from and written to the cache, and the output with the part spent on reasoning.
 Finally, we record the cost of all model calls in US dollars, the number of model calls and the number of tool calls the model makes.
