@@ -91,11 +91,11 @@ def model() -> str:
         ["Context window (tokens)", thousands(config["context_window"])],
         ["Output limit (tokens)", thousands(config["max_output_tokens"])],
         ["Reasoning effort", config["reasoning_effort"].capitalize()],
-        ["Input price", f"\\${prices['input']:g}"],
-        ["Cached input price", f"\\${prices['cached_input']:g}"],
-        ["Output price", f"\\${prices['output']:g}"],
+        ["Price per million input tokens", f"\\${prices['input']:.2f}"],
+        ["Price per million cached input tokens", f"\\${prices['cached_input']:.2f}"],
+        ["Price per million output tokens", f"\\${prices['output']:.2f}"],
     ]
-    return tabular("lr", ["Setting & Value \\\\"], rows)
+    return tabular("ll", ["Setting & Value \\\\"], rows)
 
 
 def current_runs() -> list[dict]:
