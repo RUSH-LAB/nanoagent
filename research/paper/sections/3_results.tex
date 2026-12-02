@@ -2,7 +2,7 @@
 \label{sec:results}
 
 \begin{table*}[ht]
-  \caption{Accuracy and efficiency of each harness, averaged over its \NumCases{} runs. \emph{Accuracy} is the share of runs whose verdict is right. \emph{Time} splits into the total, the model time and the tool time. \emph{Number of calls} counts model calls and tool calls. \emph{Tokens} counts input, cached input and output tokens. \emph{Cost} is in US cents. Bold marks the best value in each column.}
+  \caption{Accuracy and efficiency of each agent, named by its harness, averaged over its \NumCases{} runs. \emph{Accuracy} is the share of runs whose verdict is right. \emph{Time} gives the total time, the model time and the tool time of \Cref{sec:metrics}. \emph{Number of calls} counts model calls and tool calls. \emph{Tokens} counts input, cached input and output tokens. \emph{Cost} is in US cents. Bold marks the highest accuracy and the lowest value in every other column.}
   \label{tab:efficiency}
   \centering
   \small
@@ -11,7 +11,7 @@
 \end{table*}
 
 \begin{table}[ht]
-  \caption{Number of tasks at each difficulty level, with the mean tool calls, model time and cost per run of the Codex CLI agent, running \Model{}. The level of a task follows from the mean number of tool calls this agent made over its use cases. Cost is in US cents.}
+  \caption{Number of tasks at each difficulty level, with the mean tool calls, model time and cost per run of the Codex CLI agent, running \Model{}, whose tool calls define the levels. Cost is in US cents.}
   \label{tab:difficulty}
   \centering
   \small
@@ -21,11 +21,12 @@
 
 We evaluate \Harnesses{} agents that differ only in their harness and share one model, \Model{}, whose specifications are listed in \Cref{tab:model}.
 Each agent runs every one of the \NumCases{} use cases once, for \NumRuns{} runs in total.
-\Cref{tab:efficiency} reports the accuracy and efficiency of each agent, averaged over its runs.
+\Cref{tab:efficiency} reports the accuracy and efficiency of each agent.
 \todo[inline]{Add more models and more use cases.}
 \todo[inline]{Give every task the same number of use cases.}
-We measure the difficulty of a task by the mean number of tool calls the Codex CLI agent, running \Model{}, made over its use cases.
-A task is easy if this mean is at most \EasyBound{}, medium if it is at most \MediumBound{} and hard otherwise.
-\Cref{tab:difficulty} reports how many tasks fall in each level.
+
+We measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its use cases.
+A task is easy if this mean is at most \EasyBound{}, medium if it is between \EasyBound{} and \MediumBound{} and hard if it is over \MediumBound{}.
+\Cref{tab:difficulty} reports the number of tasks at each level, with the mean model time and cost of this agent.
 
 \clearpage
