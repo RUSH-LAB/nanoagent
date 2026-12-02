@@ -74,6 +74,7 @@ def settings() -> dict[str, object]:
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
         "Timeout": f"{config['timeout']:g}",
+        "GivenSystemWords": len(config["system_prompt"].split()),
         "EntryTypes": len(run.ENTRY_TYPES),
     }
 
@@ -170,7 +171,8 @@ def behavior(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str, 
     model (the first tool_definitions entry's, median over runs), the share of runs whose sent system prompt differs from
     config.yaml's (a system_prompt_modified_by_harness entry), the median words of the first system prompt it sent, and the
     share of runs with an injected entry and the mean injected entries and words per run. The footnotes, marked by letter,
-    follow the table, so they stay with it wherever it floats. Also the hermes Words cell as HermesSystemWords."""
+    follow the table, so they stay with it wherever it floats. Also the claude, pi, dsh and hermes Words cells as
+    ClaudeSystemWords, PiSystemWords, DshSystemWords and HermesSystemWords."""
     rows, notes, numbers = [], [], {}
     for index, harness in enumerate(harnesses):
         mark = string.ascii_lowercase[index]
@@ -189,8 +191,8 @@ def behavior(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str, 
         row = [f"{NAME[harness]}\\textsuperscript{{{mark}}}", WHAT[harness], f"{statistics.median(tools):g}", f"{100 * mean(changed):.0f}", thousands(statistics.median(words))]
         row += [f"{100 * mean(bool(made) for made in injected):.0f}", f"{mean(len(made) for made in injected):.1f}", thousands(mean(sum(made) for made in injected))]
         rows.append(row)
-        if harness == "hermes":
-            numbers["HermesSystemWords"] = row[4]
+        if harness in ("claude", "pi", "dsh", "hermes"):
+            numbers[f"{harness.capitalize()}SystemWords"] = row[4]
         notes.append(f"\\textsuperscript{{{mark}}}{NAME[harness]} \\{harness.capitalize()}Version{{}}")
     head = [
         " & & Tools offered & \\multicolumn{2}{c}{System prompt sent} & \\multicolumn{3}{c}{Injected context} \\\\",
