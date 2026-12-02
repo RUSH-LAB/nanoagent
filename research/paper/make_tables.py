@@ -5,12 +5,17 @@
 numbers.tex holds every number the text states, as a macro, from submissions/, tasks/, benchmark/ and its configs, and
 the current runs in outputs/: those of their task's current code and the benchmark's current version (plugins.task_code_hash,
 plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
-levels by the tool calls codex made on them and gives each harness's share right at each level.
+levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
+harness is, its version as a footnote, and what it sent the model, from the runs' transcript.json.
 """
 
 import json
+import re
+import statistics
+import string
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 import yaml
 
@@ -20,6 +25,16 @@ sys.path.insert(0, str(ROOT / "benchmark"))
 
 import plugins  # noqa: E402
 import run  # noqa: E402
+
+# What each harness is, from its installed package's metadata: the npm package.json of claude, codex and dsh
+# (benchmark/harnesses-npm/) and of pi (benchmark/pi-runner/), and hermes-agent's Python package metadata.
+WHAT = {
+    "claude": "Claude Code, Anthropic's terminal agent",
+    "codex": "OpenAI's local coding agent CLI",
+    "hermes": "Nous Research's self-improving agent",
+    "pi": "Mario Zechner's coding agent CLI",
+    "dsh": "DeepSeek's harness CLI",
+}
 
 # A case's level: the first whose bound its mean number of codex tool calls is at most.
 LEVELS = (("Easy", 2), ("Medium", 4), ("Hard", None))
@@ -54,9 +69,19 @@ def settings() -> dict[str, object]:
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
     if len(sweep["models"]) != 1:
         raise ValueError("benchmark/sweep.yaml does not name exactly one model")
+    # The provider's precision for the model, as config.yaml's comment on the provider records it.
+    precision = re.search(r"at the model's (\w+)", (ROOT / "benchmark/config.yaml").read_text())
+    if precision is None:
+        raise ValueError("benchmark/config.yaml does not record the provider's precision")
+    prices = config["prices > dict[run.Model, run.Prices]"][sweep["models"][0]]
     return {
         "Model": "\\texttt{" + sweep["models"][0].replace("_", "\\_") + "}",
         "Provider": config["openrouter > run.OpenRouter"]["provider"],
+        "ApiHost": urlparse(config["openrouter > run.OpenRouter"]["base_url"]).hostname,
+        "Precision": precision.group(1),
+        "PriceInput": f"{prices['input']:g}",
+        "PriceCachedInput": f"{prices['cached_input']:g}",
+        "PriceOutput": f"{prices['output']:g}",
         **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
@@ -69,7 +94,8 @@ def settings() -> dict[str, object]:
 
 
 def current_runs() -> list[dict]:
-    """The result.json of every run in outputs/ of its task's current code and the benchmark's current version (plugins.benchmark_version)."""
+    """The result.json of every run in outputs/ of its task's current code and the benchmark's current version
+    (plugins.benchmark_version), with its run folder under "folder"."""
     version = plugins.benchmark_version()
     tasks: dict[str, str] = {}
     results = []
@@ -79,10 +105,14 @@ def current_runs() -> list[dict]:
         if task not in tasks:
             tasks[task] = plugins.task_code_hash(task) if (plugins.TASKS / task / "use-cases").is_dir() else ""
         if result["run"]["task_code_hash"] == tasks[task] and result["run"]["benchmark_version"] == version:
-            results.append(result)
+            results.append(result | {"folder": path.parent})
     if not results:
         raise ValueError("outputs/ holds no run of the current task code and benchmark version")
     return results
+
+
+def thousands(value: float) -> str:
+    return f"{value:,.0f}".replace(",", "{,}")
 
 
 def mean(values) -> float:
@@ -121,6 +151,39 @@ def efficiency(harnesses: list[str], results: list[dict]) -> str:
     return tabular("lrrrrrrrrrrrr", head, rows)
 
 
+def behavior(harnesses: list[str], results: list[dict]) -> str:
+    """One row per harness, from each run's transcript.json: what it is, its version as a footnote, the tools it sent the
+    model (the first tool_definitions entry's, median over runs), the share of runs whose sent system prompt differs from
+    config.yaml's (a system_prompt_modified_by_harness entry), the median words of the first system prompt it sent, and the
+    share of runs with an injected entry and the mean injected entries and words per run. The footnotes, marked by letter,
+    follow the table, so they stay with it wherever it floats."""
+    rows, notes = [], []
+    for index, harness in enumerate(harnesses):
+        mark = string.ascii_lowercase[index]
+        tools, changed, words, injected = [], [], [], []
+        for r in results:
+            if r["run"]["harness"] != harness:
+                continue
+            entries = json.loads((r["folder"] / "transcript.json").read_text())["entries"]
+            sent = [e for e in entries if e["type"] == "tool_definitions"]
+            if sent:
+                tools.append(len(sent[0]["content"]))
+                modified = [e["content"] for e in entries if e["type"] == "system_prompt_modified_by_harness"]
+                changed.append(bool(modified))
+                words.append(len((modified or [e["content"] for e in entries if e["type"] == "system_prompt"])[0].split()))
+            injected.append([len(e["content"].split()) for e in entries if run.ENTRY_TYPES[e["type"]] == "injected"])
+        row = [f"{harness}\\textsuperscript{{{mark}}}", WHAT[harness], f"{statistics.median(tools):g}", f"{100 * mean(changed):.0f}", thousands(statistics.median(words))]
+        row += [f"{100 * mean(bool(made) for made in injected):.0f}", f"{mean(len(made) for made in injected):.1f}", thousands(mean(sum(made) for made in injected))]
+        rows.append(row)
+        notes.append(f"\\textsuperscript{{{mark}}}{harness} \\{harness.capitalize()}Version{{}}")
+    head = [
+        " & & & \\multicolumn{2}{c}{System prompt} & \\multicolumn{3}{c}{Injected} \\\\",
+        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-8}",
+        "Harness & What it is & Tools & Changed (\\%) & Words & Runs (\\%) & Entries & Words \\\\",
+    ]
+    return tabular("llrrrrrr", head, rows) + "\n\\smallskip{\\footnotesize " + " \\quad ".join(notes) + "}\n"
+
+
 def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str, object]]:
     """Each case codex ran, at the level of its mean codex tool calls; one row per level with each harness's share right."""
     calls: dict[tuple[str, str], list[int]] = {}
@@ -156,6 +219,7 @@ def main() -> None:
     (TABLES / "numbers.tex").write_text(header + "".join(number(name, value) for name, value in numbers.items()))
     (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, results))
     (TABLES / "difficulty.tex").write_text(header + difficulty_table)
+    (TABLES / "harnesses.tex").write_text(header + behavior(harnesses, results))
     for name, value in numbers.items():
         print(f"{name} = {value}")
 
