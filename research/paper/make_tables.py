@@ -6,7 +6,7 @@ numbers.tex holds every number the text states, as a macro, from submissions/, t
 the current runs in outputs/: those of their task's current code and the benchmark's current version (plugins.task_code_hash,
 plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
 levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
-harness is and what it sent the model, from the runs' transcript.json; versions.tex is each harness's version, for the
+harness is and does by default, from the runs' transcript.json and its code; versions.tex is each harness's version, for the
 appendix; model.tex is the model and how every harness reaches it.
 """
 
@@ -37,6 +37,10 @@ WHAT = {
     "pi": "Coding agent by Mario Zechner",
     "dsh": "Coding harness by DeepSeek",
 }
+# Whether each harness compacts its context by asking a model to summarize it, from its code as the Background describes: Claude
+# Code's compact prompt in its binary, codex core/src/tasks/compact.rs, hermes agent/context_compressor.py, pi dist/core/compaction
+# and dsh dsh-compaction-basic.
+COMPACTS = {"claude": True, "codex": True, "hermes": True, "pi": True, "dsh": True}
 
 # A case's level: the first whose bound its mean number of codex tool calls is at most.
 LEVELS = (("Easy", 2), ("Medium", 4), ("Hard", None))
@@ -166,13 +170,12 @@ def efficiency(harnesses: list[str], results: list[dict]) -> str:
 
 
 def behavior(harnesses: list[str], results: list[dict]) -> str:
-    """One row per harness, from each run's transcript.json: its name and citation, what it is, the tools it sent the
-    model (the first tool_definitions entry's, median over runs), the share of runs whose sent system prompt differs from
-    config.yaml's (a system_prompt_modified_by_harness entry), the median words of the first system prompt it sent, and the
-    share of runs with an injected entry and the mean injected entries and words per run."""
+    """One row per harness: its name and citation, what it is, the tools it offers by default (the first tool_definitions
+    entry of each run's transcript.json, median over runs), Yes if any run's sent system prompt differs from config.yaml's
+    (a system_prompt_modified_by_harness entry), Yes if any run has an injected entry, and whether it compacts (COMPACTS)."""
     rows = []
     for harness in harnesses:
-        tools, changed, words, injected = [], [], [], []
+        tools, changed, injected = [], False, False
         for r in results:
             if r["run"]["harness"] != harness:
                 continue
@@ -180,20 +183,19 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
             sent = [e for e in entries if e["type"] == "tool_definitions"]
             if sent:
                 tools.append(len(sent[0]["content"]))
-                modified = [e["content"] for e in entries if e["type"] == "system_prompt_modified_by_harness"]
-                changed.append(bool(modified))
-                words.append(len((modified or [e["content"] for e in entries if e["type"] == "system_prompt"])[0].split()))
-            injected.append([len(e["content"].split()) for e in entries if run.ENTRY_TYPES[e["type"]] == "injected"])
-        row = [f"{NAME[harness]} \\citep{{{CITE[harness]}}}", WHAT[harness], f"{statistics.median(tools):g}", f"{100 * mean(changed):.0f}", thousands(statistics.median(words))]
-        row += [f"{100 * mean(bool(made) for made in injected):.0f}", f"{mean(len(made) for made in injected):.1f}", thousands(mean(sum(made) for made in injected))]
-        rows.append(row)
+            changed |= any(e["type"] == "system_prompt_modified_by_harness" for e in entries)
+            injected |= any(run.ENTRY_TYPES[e["type"]] == "injected" for e in entries)
+        row = [f"{NAME[harness]} \\citep{{{CITE[harness]}}}", WHAT[harness], f"{statistics.median(tools):g}"]
+        rows.append(row + [yes(changed), yes(injected), yes(COMPACTS[harness])])
     head = [
-        " & & & \\multicolumn{2}{c}{System prompt} & \\multicolumn{3}{c}{Injected text} \\\\",
-        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-8}",
-        "Harness & Description & \\shortstack{Tools\\\\offered} & \\shortstack{Runs\\\\with its\\\\own (\\%)} & \\shortstack{Length\\\\(words)}"
-        " & \\shortstack{Runs\\\\with\\\\any (\\%)} & \\shortstack{Texts\\\\per run} & \\shortstack{Words\\\\per run} \\\\",
+        "Harness & Description & \\shortstack{Default\\\\tools} & \\shortstack{Modifies\\\\system\\\\prompt}"
+        " & \\shortstack{Injects\\\\text} & \\shortstack{Compacts\\\\context} \\\\",
     ]
-    return tabular("@{}llrrrrrr@{}", head, rows)
+    return tabular("llrccc", head, rows)
+
+
+def yes(value: bool) -> str:
+    return "Yes" if value else "No"
 
 
 def versions(harnesses: list[str]) -> str:
@@ -233,10 +235,7 @@ def main() -> None:
     results = current_runs()
     difficulty_table, difficulty_numbers = difficulty(harnesses, results)
     behavior_table = behavior(harnesses, results)
-    per_harness = {sum(r["run"]["harness"] == harness for r in results) for harness in harnesses}
-    if len(per_harness) != 1:
-        raise ValueError(f"harnesses have different run counts: {per_harness}")
-    numbers = counts() | settings() | {"NumRuns": len(results), "NumHarnessRuns": per_harness.pop()} | difficulty_numbers
+    numbers = counts() | settings() | {"NumRuns": len(results)} | difficulty_numbers
     header = "% Generated by make_tables.py from the repo; do not edit.\n"
     (TABLES / "numbers.tex").write_text(header + "".join(number(name, value) for name, value in numbers.items()))
     (TABLES / "efficiency.tex").write_text(header + efficiency(harnesses, results))
