@@ -19,17 +19,12 @@
   \input{tables/difficulty}
 \end{table}
 
-We evaluate \Harnesses{} agents that share one model and differ only in their harness, so we name each agent by its harness.
+We evaluate \Harnesses{} agents that share one model and differ only in their harness.
 \Cref{tab:model} lists the model and its specifications.
 Each agent attempts each of the \NumCases{} use cases once, which gives \NumRuns{} runs.
 \Cref{tab:efficiency} reports the accuracy and the efficiency of each agent over its runs.
 \todo[inline]{Add more models and more use cases.}
 \todo[inline]{Give every task the same number of use cases.}
-
-\textbf{Difficulty.}
-We measure the difficulty of a use case by the number of tool calls Codex CLI made on it.
-A use case is easy if Codex CLI made at most \EasyBound{} tool calls on it, medium if it made at most \MediumBound{} and hard otherwise.
-Of the \NumCodexCases{} use cases, \NumEasyCases{} are easy, \NumMediumCases{} are medium and \NumHardCases{} are hard.
-Every harness is least accurate on the hard use cases, where its accuracy lies \MinHardDrop{} to \MaxHardDrop{} points below its accuracy on the easy ones.
-Accuracy falls from each level to the next for Hermes Agent, Pi and DeepSeek Harness, whereas Claude Code and Codex CLI are slightly more accurate on the medium use cases than on the easy ones.
-Claude Code is the least accurate harness at every level.
+We measure the difficulty of a task by the number of tool calls Codex CLI made on it.
+A task is easy if Codex CLI made at most \EasyBound{} tool calls on it, medium if it made at most \MediumBound{} and hard otherwise.
+\todo[inline]{Measure the difficulty of a task by the average number of tool calls over its use cases, and update the difficulty table to count tasks.}
