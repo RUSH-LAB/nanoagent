@@ -1,11 +1,7 @@
 \section{Experimental Results}
 \label{sec:results}
 
-\Cref{tab:efficiency} reports the metrics of each harness, averaged over its runs. There are \NumRuns{} runs in total, one for each harness and use case. Hermes Agent is the most accurate harness but also the slowest and the most expensive. It makes more than twice as many model calls as any other harness and sends far more input tokens. Claude Code is the least accurate, and Pi is the fastest and the cheapest. For every harness, model time makes up most of the total time, while tool time and overhead take only a few seconds.
-
-\Cref{tab:difficulty} breaks accuracy down by the difficulty of the use case. We measure the difficulty of a use case by the number of tool calls Codex CLI made on it. By this measure, the \NumCodexCases{} use cases fall into \NumEasyCases{} easy, \NumMediumCases{} medium and \NumHardCases{} hard ones. Every harness is least accurate on the hard use cases.
-
-\begin{table*}[t]
+\begin{table*}[ht]
   \caption{Metrics of each harness, averaged over its runs. \emph{Accuracy} is the share of runs whose verdict is right. \emph{Seconds} splits the total time into model time, tool time and overhead. \emph{Calls} counts model calls and tool calls. \emph{Tokens} gives the input tokens, the cached part of the input and the output tokens. \emph{Cost} is in US cents.}
   \label{tab:efficiency}
   \centering
@@ -14,7 +10,7 @@
   \input{tables/efficiency}
 \end{table*}
 
-\begin{table}[t]
+\begin{table}[ht]
   \caption{Accuracy of each harness by use case difficulty. The level of a use case follows from the number of tool calls Codex CLI made on it, and each level shows its range next to its name. \emph{Use cases} is the number of use cases at each level.}
   \label{tab:difficulty}
   \centering
@@ -22,3 +18,7 @@
   \setlength{\tabcolsep}{2pt}
   \input{tables/difficulty}
 \end{table}
+
+\Cref{tab:efficiency} reports the metrics of each harness, averaged over its runs. There are \NumRuns{} runs in total, one for each harness and use case. Hermes Agent is the most accurate harness but also the slowest and the most expensive. It makes more than twice as many model calls as any other harness and sends far more input tokens. Claude Code is the least accurate, and Pi is the fastest and the cheapest. For every harness, model time makes up most of the total time, while tool time and overhead take only a few seconds.
+
+\Cref{tab:difficulty} breaks accuracy down by the difficulty of the use case. We measure the difficulty of a use case by the number of tool calls Codex CLI made on it. By this measure, the \NumCodexCases{} use cases fall into \NumEasyCases{} easy, \NumMediumCases{} medium and \NumHardCases{} hard ones. Every harness is least accurate on the hard use cases.

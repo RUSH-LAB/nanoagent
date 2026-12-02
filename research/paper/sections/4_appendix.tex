@@ -1,9 +1,7 @@
 \section{Model and Serving}
 \label[appendix]{app:model}
 
-\Cref{tab:model} lists the model every harness uses, how we serve it and the time limit of each run.
-
-\begin{table}[h]
+\begin{table}[ht]
   \caption{The model every harness uses, how we serve it and the time limit of each run.}
   \label{tab:model}
   \centering
@@ -11,12 +9,12 @@
   \input{tables/model}
 \end{table}
 
+\Cref{tab:model} lists the model every harness uses, how we serve it and the time limit of each run.
+
 \section{Harness Versions}
 \label[appendix]{app:versions}
 
-\Cref{tab:versions} lists the version of each harness, and every run installs exactly this version from the lock files of the benchmark.
-
-\begin{table}[h]
+\begin{table}[ht]
   \caption{The version of each harness.}
   \label{tab:versions}
   \centering
@@ -24,30 +22,32 @@
   \input{tables/versions}
 \end{table}
 
+\Cref{tab:versions} lists the version of each harness, and every run installs exactly this version from the lock files of the benchmark.
+
 \section{A Run in the Dashboard}
 \label[appendix]{app:dashboard}
 
-We inspect runs in a local dashboard that lists every run of the current benchmark in a grid of use cases against harnesses. Opening a run shows its records on one page. The header names the task, the use case, the model and the harness, and five sections below it fold open and closed. The given section shows the user prompt and the skill. The transcript section shows every entry in time order with its type and the time it was recorded, and it groups the entries of each model call and of each tool execution under their start and end times. Entries the harness injected on its own stand out in a color of their own. The result section shows the verifier, its verdict with the reason, the final message of the agent and the expected output beside answer.json, and the efficiency section lists the time, tokens, cost, model calls and tool calls of the run.
-
-\Cref{fig:dashboard-given,fig:dashboard-transcript,fig:dashboard-result} show the run of Codex CLI on the first use case of the sqlite-query-writer task, whose user prompt asks for an SQLite query over a bookstore schema. To fit the page we folded the skill, the workspace section and the longest entries, which the dashboard lets a reader open and close. Before the first model call Codex CLI injects a developer message and a user message. In the first model call the model reads the skill with a shell command, in the second it writes answer.json, and in the last it reports the query. Codex CLI adds a short header to each tool result, and the transcript shows it as injected text. The verifier finds answer.json equal to the expected output, so the run is correct.
-
-\begin{figure*}[p]
+\begin{figure*}[ht]
   \centering
   \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/dashboard_run_given.png}
   \caption{The top of the run page for Codex CLI on the first use case of sqlite-query-writer. The header names the run, the given section shows the user prompt with the skill folded, and the transcript opens with the setup entries, the two messages Codex CLI injects and the first model call and tool execution.}
   \label{fig:dashboard-given}
 \end{figure*}
 
-\begin{figure*}[p]
+\begin{figure*}[ht]
   \centering
   \includegraphics[width=\textwidth]{figures/dashboard_run_transcript.png}
   \caption{The rest of the transcript of the same run. The second model call writes answer.json, the tool result shows the written answer followed by the header Codex CLI injects, and the last model call gives the final message.}
   \label{fig:dashboard-transcript}
 \end{figure*}
 
-\begin{figure*}[p]
+\begin{figure*}[ht]
   \centering
   \includegraphics[width=\textwidth]{figures/dashboard_run_result.png}
   \caption{The result and efficiency sections of the same run. The verifier finds answer.json equal to the expected output, and the efficiency section lists the time, tokens, cost and calls of the run.}
   \label{fig:dashboard-result}
 \end{figure*}
+
+We inspect runs in a local dashboard that lists every run of the current benchmark in a grid of use cases against harnesses. Opening a run shows its records on one page. The header names the task, the use case, the model and the harness, and five sections below it fold open and closed. The given section shows the user prompt and the skill. The transcript section shows every entry in time order with its type and the time it was recorded, and it groups the entries of each model call and of each tool execution under their start and end times. Entries the harness injected on its own stand out in a color of their own. The result section shows the verifier, its verdict with the reason, the final message of the agent and the expected output beside answer.json, and the efficiency section lists the time, tokens, cost, model calls and tool calls of the run.
+
+\Cref{fig:dashboard-given,fig:dashboard-transcript,fig:dashboard-result} show the run of Codex CLI on the first use case of the sqlite-query-writer task, whose user prompt asks for an SQLite query over a bookstore schema. To fit the page we folded the skill, the workspace section and the longest entries, which the dashboard lets a reader open and close. Before the first model call Codex CLI injects a developer message and a user message. In the first model call the model reads the skill with a shell command, in the second it writes answer.json, and in the last it reports the query. Codex CLI adds a short header to each tool result, and the transcript shows it as injected text. The verifier finds answer.json equal to the expected output, so the run is correct.

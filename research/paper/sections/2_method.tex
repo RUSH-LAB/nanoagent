@@ -1,13 +1,29 @@
 \section{Benchmark Design}
 \label{sec:method}
 
+% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/run_flow.pdf}
+  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
+  \label{fig:run}
+\end{figure*}
+
 % figures/run_folder.pdf is exported from figures/run_folder.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_folder.pdf research/paper/figures/run_folder.drawio
-\begin{figure*}[t]
+\begin{figure*}[ht]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/run_folder.pdf}
   \caption{The output folder of one run. The proxy and the harness write the raw logs while the agent works in its workspace, and after the run we build the transcript from those logs and write the result with the verdict and the metrics.}
   \label{fig:folder}
 \end{figure*}
+
+\begin{table*}[ht]
+  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
+  \label{tab:entry-types}
+  \centering
+  \small
+  \input{tables/entry_types}
+\end{table*}
 
 \subsection{Tasks and Use Cases}
 \label{sec:tasks}
@@ -19,22 +35,6 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 
 \subsection{Running Agents on Use Cases}
 \label{sec:run}
-
-% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/run_flow.pdf}
-  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
-  \label{fig:run}
-\end{figure*}
-
-\begin{table*}[t]
-  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
-  \label{tab:entry-types}
-  \centering
-  \small
-  \input{tables/entry_types}
-\end{table*}
 
 \textbf{Running an agent on a use case.} 
 A \emph{run} is one agent attempting one use case. 
