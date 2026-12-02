@@ -67,42 +67,12 @@ To inspect this output, we built a dashboard that opens each run on one page wit
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
-For every run we record its verdict and a set of efficiency numbers, listed in \Cref{tab:metrics}.
-
-\begin{table*}[t]
-  \caption{The metrics recorded for each run.}
-  \label{tab:metrics}
-  \centering
-  \small
-  \definecolor{metricverdict}{HTML}{D5E8D4}
-  \definecolor{metricseconds}{HTML}{DAE8FC}
-  \definecolor{metrictokens}{HTML}{FFF2CC}
-  \definecolor{metriccost}{HTML}{E1D5E7}
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\textwidth}{c@{\hspace{0.8em}}lX@{}}
-    \toprule
-    \textbf{Group} & \textbf{Metric} & \textbf{Definition} \\
-    \midrule
-    \cellcolor{metricverdict} & Verdict & Right or wrong, as the verifier judges the workspace \\
-    \cellcolor{metricverdict} & Reason & Why the verifier judged so \\
-    \cellcolor{metricverdict}\multirow{-3}{*}{Verdict} & Error & What failed before the verifier ran, which makes the verdict wrong \\
-    \cmidrule[0.3pt]{2-3}
-    \cellcolor{metricseconds} & Total time & From starting the harness until it ends \\
-    \cellcolor{metricseconds} & Model time & Each model call from sending the request to the last byte of the response, summed \\
-    \cellcolor{metricseconds} & Tool time & The time at least one tool runs, so tools that run at once count once \\
-    \cellcolor{metricseconds} & Overhead & Total time minus model and tool time, never below zero \\
-    \cellcolor{metricseconds} & Time to first token & The first model call from sending the request to the first event of the response \\
-    \cellcolor{metricseconds}\multirow{-6}{*}{Seconds} & Generation time & Each model call from the first event to the last byte of the response, summed \\
-    \cmidrule[0.3pt]{2-3}
-    \cellcolor{metrictokens} & Input tokens & The input of all model calls \\
-    \cellcolor{metrictokens} & Cached input tokens & The part of the input read from the cache \\
-    \cellcolor{metrictokens} & Cache write tokens & The part of the input written to the cache \\
-    \cellcolor{metrictokens} & Output tokens & The output of all model calls \\
-    \cellcolor{metrictokens}\multirow{-5}{*}{Tokens} & Reasoning tokens & The part of the output spent on reasoning \\
-    \cmidrule[0.3pt]{2-3}
-    \cellcolor{metriccost} & Cost in US dollars & The price of all model calls \\
-    \cellcolor{metriccost} & Model calls & The number of model calls \\
-    \cellcolor{metriccost}\multirow{-3}{*}{Cost and calls} & Tool calls & The number of tool calls the model makes \\
-    \bottomrule
-  \end{tabularx}
-\end{table*}
+For every run we record its verdict and a set of efficiency numbers.
+The verdict is right or wrong, as the verifier judges the workspace, together with the reason, or the error that failed the run before the verifier ran, which makes the verdict wrong.
+Total time runs from starting the harness until it ends, and we split it into model time, tool time and overhead.
+Model time sums each model call from sending the request to the last byte of the response.
+Tool time is the time during which at least one tool runs, so tools that run at once count once.
+Overhead is the rest of the total time and never falls below zero.
+We also record the time to first token, from sending the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
+For tokens, we record the input of all model calls with the parts read from and written to the cache, and the output with the part spent on reasoning.
+Finally, we record the cost of all model calls in US dollars, the number of model calls and the number of tool calls the model makes.
