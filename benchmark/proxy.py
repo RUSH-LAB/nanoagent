@@ -221,41 +221,49 @@ def events(data: bytes) -> list[dict[str, Any]]:
     return [json.loads(line[5:]) for line in data.decode().splitlines() if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
 
 
-def usage(path: str, data: bytes) -> dict[str, int] | None:
-    """The usage a streamed response to ``path``'s API reports (normalize_usage's terms), None when it reports
+def reported(path: str, data: bytes) -> dict[str, Any] | None:
+    """The usage a streamed response to ``path``'s API reports, in that API's terms, None when it reports
     none: the Messages API's message_start usage as its last message_delta updates it, the Responses API's
-    finished response's, the last chat completions chunk's."""
+    finished response's, the last chat completions chunk's. OpenRouter puts the call's cost in it (``cost``, USD)."""
     found = events(data)
     if path.endswith(MESSAGES):
         deltas = [event["usage"] for event in found if event.get("type") == "message_delta"]
         if not deltas:
             return None
-        raw = {**next(event["message"]["usage"] for event in found if event.get("type") == "message_start"), **deltas[-1]}
-        return messages_usage(raw["input_tokens"], raw["output_tokens"], raw.get("cache_read_input_tokens") or 0, raw.get("cache_creation_input_tokens") or 0, (raw.get("output_tokens_details") or {}).get("thinking_tokens"))
+        return {**next(event["message"]["usage"] for event in found if event.get("type") == "message_start"), **deltas[-1]}
     if path.endswith(RESPONSES):
         done = [event["response"]["usage"] for event in found if event.get("type") in {"response.completed", "response.incomplete"}]
     else:
         done = [event["usage"] for event in found if event.get("usage")]
-    return normalize_usage(done[-1]) if done else None
+    return done[-1] if done else None
 
 
-def tokens(raw: Path) -> dict[str, int]:
-    """The tokens the provider reports for a run's model calls, from the proxy's record in ``raw``
-    (raw/model): each call it answered with success once, however often it was sent. A response whose
-    stream broke on an error event, reporting no usage, counts none; any other without usage fails."""
+def spent(raw: Path) -> tuple[dict[str, int], float]:
+    """The tokens (normalize_usage's terms) and cost (USD) the provider reports for a run's model calls, from
+    the proxy's record in ``raw`` (raw/model): each call it answered with success once, however often it was
+    sent. A response whose stream broke on an error event, reporting no usage, counts none; any other without
+    usage, or whose usage has no cost, fails."""
     total: dict[str, int] = {}
+    cost = 0.0
     for line in (raw / "calls.jsonl").read_text(encoding="utf-8").splitlines():
         call = json.loads(line)
         if "call" not in call or call["status"] >= 300:
             continue
         path, data = call["path"].split("?")[0], (raw / f"{call['call']:03d}.response").read_bytes()
-        found = usage(path, data)
+        found = reported(path, data)
         if found is None:
             if not any(event.get("type") in {"error", "response.failed"} or event.get("error") for event in events(data)):
                 raise RuntimeError(f"model call {call['call']:03d} ({path}) was answered with success but its response reports no usage")
             continue
-        accumulate_usage(total, found)
-    return total
+        if "cost" not in found:
+            raise RuntimeError(f"model call {call['call']:03d} ({path}) reports usage without its cost")
+        if path.endswith(MESSAGES):
+            found_tokens = messages_usage(found["input_tokens"], found["output_tokens"], found.get("cache_read_input_tokens") or 0, found.get("cache_creation_input_tokens") or 0, (found.get("output_tokens_details") or {}).get("thinking_tokens"))
+        else:
+            found_tokens = normalize_usage(found)
+        accumulate_usage(total, found_tokens)
+        cost += found["cost"]
+    return total, cost
 
 
 class Server(ThreadingHTTPServer):

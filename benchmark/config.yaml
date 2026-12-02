@@ -36,7 +36,8 @@ max_output_tokens: 943718
 # The model's context window, from OpenRouter's model list; every harness is told it (README.md).
 context_window: 1048576
 
-# USD per million tokens, by model: every model a run uses must be here.
+# USD per million tokens, by model, as the provider lists them: every model a run uses must be here. The
+# paper's setup table states them; a run's cost is the one the provider reports with each call (proxy.py).
 prices > dict[run.Model, run.Prices]:
   # Nebius's prices on OpenRouter for deepseek-v4-flash on 2026-11-30 (cache writes at the input
   # price: no cache write price was listed).

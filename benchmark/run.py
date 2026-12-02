@@ -31,9 +31,9 @@ The figures, measured alike for every harness:
     which every runner records from the harness's events. A runner that reports none fails the run.
   * input tokens: every token sent, cached or not (cache reads and writes broken out); output tokens:
     every token generated (reasoning broken out). Both as the provider reports them with each model call,
-    in the responses the proxy kept (proxy.tokens).
-  * cost: those tokens at the config's prices for the model, alike for every harness; the harness's own
-    figures (its cost, its own clock) are kept as `reported`.
+    in the responses the proxy kept (proxy.spent).
+  * cost: the cost the provider reports with each model call, summed, from the same responses, alike for
+    every harness; the harness's own figures (its cost, its own clock) are kept as `reported`.
   * cpu seconds: the CPU time the run's processes used while the harness worked.
 """
 
@@ -60,7 +60,7 @@ from slimconfig.layouts import close_layout, open_layout
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
 from profiler import accumulate_usage
-from proxy import Proxy, tokens as proxy_tokens
+from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
@@ -109,7 +109,8 @@ class OpenRouter(Config):
 
 @dataclass
 class Prices(Config):
-    """USD per million tokens: input sent uncached, read from the provider's cache, written to it, and output."""
+    """USD per million tokens the provider lists: input sent uncached, read from its cache, written to it, and
+    output. The paper's setup table states them; a run's cost is the one the provider reports (proxy.spent)."""
 
     input: float = MISSING
     cached_input: float = MISSING
@@ -271,14 +272,6 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
     }
 
 
-def cost(tokens: dict[str, int], prices: Prices) -> float:
-    """USD for the tokens at the model's prices: cache reads and writes are within the input."""
-    uncached = tokens["prompt_tokens"] - tokens["cached_tokens"] - tokens["cache_write_tokens"]
-    if uncached < 0:
-        raise ValueError(f"the run's cache reads and writes exceed its input tokens: {tokens}")
-    return (uncached * prices.input + tokens["cached_tokens"] * prices.cached_input + tokens["cache_write_tokens"] * prices.cache_write + tokens["completion_tokens"] * prices.output) / 1e6
-
-
 async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], pythons: tuple[Path, ...]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
@@ -373,7 +366,7 @@ def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, m
 
 def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
     """The run's result (Result), written with its transcript."""
-    usage = proxy_tokens(folder.raw / "model")
+    usage, cost_usd = spent(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] is not None and done["version"] != harness_version(config.harness.value):
@@ -413,7 +406,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
                 "input": tokens["prompt_tokens"], "cached_input": tokens["cached_tokens"], "cache_write": tokens["cache_write_tokens"],
                 "output": tokens["completion_tokens"], "reasoning": tokens["reasoning_tokens"],
             },
-            "cost_usd": cost(tokens, config.prices[config.model]),
+            "cost_usd": cost_usd,
             "model_calls": len(clocks), "tool_calls": sum(item["type"] == "assistant_tool_call" for item in trace),
         },
     )
