@@ -50,14 +50,9 @@ def counts() -> dict[str, object]:
     # A made task holds use-cases/; its student account is the owner of its submission's repo.
     tasks = [path.name for path in (ROOT / "tasks").iterdir() if path.is_dir() and any(path.glob("use-cases/*.json"))]
     cases = [len(list((ROOT / "tasks" / task).glob("use-cases/*.json"))) for task in tasks]
-    multi = [count for count in cases if count > 1]
     return {
         "NumTasks": len(tasks),
         "NumCases": sum(cases),
-        "NumSingleCaseTasks": cases.count(1),
-        "NumMultiCaseTasks": len(multi),
-        "MinMultiCases": min(multi),
-        "MaxMultiCases": max(multi),
         "NumAccounts": len({sources[task]["repo"].split("/")[3].lower() for task in tasks}),
     }
 
