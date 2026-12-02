@@ -19,7 +19,15 @@ These inputs are the only task information available to the agent, and each run 
 The agent starts in a fresh workspace that holds only the starting files of the use case.
 It can reach only the model, through a proxy that fixes the model settings, except that the few use cases that need live data may also reach the hosts they name.
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
-When the harness finishes or reaches the time limit, the run is judged as described below.
+When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
+
+% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/run_flow.pdf}
+  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
+  \label{fig:run}
+\end{figure*}
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
@@ -56,13 +64,6 @@ To inspect this output, we built a dashboard that opens each run on one page wit
   \label{fig:folder}
 \end{figure*}
 
-% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.95\columnwidth]{figures/run_flow.pdf}
-  \caption{One run of a harness on a use case, from its inputs to its outputs.}
-  \label{fig:run}
-\end{figure}
 
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
