@@ -12,6 +12,22 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 \subsection{Running Agents on Use Cases}
 \label{sec:run}
 
+% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/run_flow.pdf}
+  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
+  \label{fig:run}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
+  \label{tab:entry-types}
+  \centering
+  \small
+  \input{tables/entry_types}
+\end{table*}
+
 \textbf{Running an agent on a use case.} 
 A \emph{run} is one agent attempting one use case. 
 Besides the default tools and context management of its harness, the agent receives the skill of the task, the user prompt of the use case and the fixed system prompt ``You are a helpful assistant.'' 
@@ -20,14 +36,6 @@ The agent starts in a fresh workspace that holds only the starting files of the 
 It can reach only the model, through a proxy that fixes the model settings, except that the few use cases that need live data may also reach the hosts they name.
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
-
-% figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/run_flow.pdf}
-  \caption{One run of an agent on a use case. The harness works in a sandbox and reaches the model only through the proxy. After the run, the verifier judges the workspace unless the run ended in an error, which counts as incorrect, and we write the transcript and the result file.}
-  \label{fig:run}
-\end{figure*}
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
@@ -48,14 +56,6 @@ Token counts and cost both come from the usage the provider returns with each mo
 The proxy also counts the model calls, and the transcript counts the tool calls.
 To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrate one run there.
 
-\begin{table*}[t]
-  \caption{The entry types of a transcript, by group. Every entry also records its time and the model call it belongs to.}
-  \label{tab:entry-types}
-  \centering
-  \small
-  \input{tables/entry_types}
-\end{table*}
-
 % figures/run_folder.pdf is exported from figures/run_folder.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_folder.pdf research/paper/figures/run_folder.drawio
 \begin{figure*}[t]
   \centering
@@ -64,17 +64,15 @@ To inspect this output, we built a dashboard that opens each run on one page wit
   \label{fig:folder}
 \end{figure*}
 
-
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
-We measure each run by its accuracy, time and cost. Accuracy is the fraction of runs the verifier judges correct, so a run that ends before the verifier is called counts as incorrect. Time is the wall-clock time from giving the harness its inputs to receiving its answer. We split it into three parts. Model time is the time during which a model call is in flight. Tool time is the time during which at least one tool runs, so tools that run together count once. Overhead is the remaining time. Cost is the price the provider charges for the model calls of the run. We also count the model calls and tool calls of each run.
-
-\begin{table*}[t]
-  \caption{Metrics of each harness, averaged over its runs. \emph{Accuracy} is the share of runs the verifier judged correct. \emph{Seconds} splits the total time into model time, tool time and overhead. \emph{Calls} counts model calls and tool calls. \emph{Tokens} gives the input tokens, the cached part of the input and the output tokens. \emph{Cost} is in US cents.}
-  \label{tab:efficiency}
-  \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \input{tables/efficiency}
-\end{table*}
+We measure each run by its accuracy, its time and its cost.
+Accuracy is the share of runs the verifier judges correct, and a run that fails before the verifier is called counts as wrong.
+Total time runs from launching the harness until it ends, and we split it into three parts.
+Model time is the sum of the times of the model calls, each from sending the request to receiving the last byte of the response.
+Tool time is the time during which at least one tool runs, so tools that run at once count only once.
+Overhead is the rest of the total time, and it never falls below zero.
+Tokens count the input of every model call, the part of that input read from the cache, and the output, summed over the run.
+Cost is the price of all the model calls of the run.
+We also count the model calls of the run and the tool calls the model makes.
