@@ -43,7 +43,7 @@ from nanoagent.inference.backend import retry_async, token_cost
 from nanoagent.inference.config import LeanInferConfig
 from nanoagent.inference.http import httpx as _httpx
 from nanoagent.inference.thinking import split_thinking
-from nanoagent.inference.types import Answer, Fidelity, Response, ToolCall
+from nanoagent.inference.types import Answer, CutOff, Fidelity, Response, ToolCall
 from nanoagent.profiler import normalize_usage
 
 # 4xx / auth errors won't succeed on retry — fail fast on these.
@@ -276,15 +276,15 @@ class ChatBackend:
         response = await self._create_with_retry(kwargs)
         choice = response.choices[0]
         finish_reason = getattr(choice, "finish_reason", None)
+        usage = self._usage(response)
         if finish_reason == "length":
-            raise ValueError(f"the answer to {name!r} was cut off at the token limit")
+            raise CutOff(f"the answer to {name!r} was cut off at the token limit", usage=usage, cost=self._cost(usage))
         try:
             value = json.loads(choice.message.content or "")
         except json.JSONDecodeError as error:
             raise ValueError(f"the answer to {name!r} is not JSON: {choice.message.content!r}") from error
         if not isinstance(value, dict):
             raise ValueError(f"the answer to {name!r} is not a JSON object: {value!r}")
-        usage = self._usage(response)
         return Answer(value=value, usage=usage, cost=self._cost(usage), finish_reason=finish_reason)
 
     async def _create_with_retry(self, kwargs: dict[str, Any]) -> Any:

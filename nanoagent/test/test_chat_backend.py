@@ -66,3 +66,12 @@ async def test_an_answer_that_is_not_one_object_raises(content: str, finish_reas
     backend = _backend("sglang", FakeCompletions(content, finish_reason))
     with pytest.raises(ValueError, match=message):
         await backend.answer([{"role": "user", "content": "pick"}], name="decide", schema=SCHEMA)
+
+
+async def test_a_cut_off_answer_carries_what_the_provider_billed() -> None:
+    from nanoagent.inference.types import CutOff
+
+    backend = _backend("sglang", FakeCompletions('{"next": ', "length"))
+    with pytest.raises(CutOff, match="cut off at the token limit") as raised:
+        await backend.answer([{"role": "user", "content": "pick"}], name="decide", schema=SCHEMA)
+    assert raised.value.usage["total_tokens"] == 10 and raised.value.cost == 7 / 1_000_000

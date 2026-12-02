@@ -19,7 +19,7 @@ from typing import Any
 
 from nanoagent.inference.backend import token_cost
 from nanoagent.inference.config import LeanInferConfig
-from nanoagent.inference.types import Answer, Fidelity, Response, ToolCall
+from nanoagent.inference.types import Answer, CutOff, Fidelity, Response, ToolCall
 
 
 class BedrockBackend:
@@ -81,8 +81,10 @@ class BedrockBackend:
         request = self._request(messages, [{"name": name, "parameters": schema}])
         request["toolConfig"]["toolChoice"] = {"tool": {"name": name}}
         reply = await asyncio.to_thread(self._client.converse, **request)
+        usage = _usage(reply)
+        cost = token_cost(usage, self._input_price, self._output_price)
         if reply.get("stopReason") == "max_tokens":
-            raise ValueError(f"the answer to {name!r} was cut off at the token limit")
+            raise CutOff(f"the answer to {name!r} was cut off at the token limit", usage=usage, cost=cost)
         calls = [
             block["toolUse"]
             for block in reply["output"]["message"].get("content", [])
@@ -90,11 +92,10 @@ class BedrockBackend:
         ]
         if len(calls) != 1 or calls[0]["name"] != name:
             raise ValueError(f"Bedrock answered without one call of {name!r} (stop reason {reply.get('stopReason')!r})")
-        usage = _usage(reply)
         return Answer(
             value=calls[0]["input"],
             usage=usage,
-            cost=token_cost(usage, self._input_price, self._output_price),
+            cost=cost,
             finish_reason=reply.get("stopReason"),
         )
 

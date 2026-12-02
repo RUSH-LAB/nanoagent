@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+import pytest
+
 from nanoagent.profiler import Profiler, StreamProfiler, messages_usage, normalize_usage
 
 
@@ -173,3 +175,19 @@ def test_nested_model_requests_of_tools_running_together_leave_their_overlap_onc
     step.add_tool_phase(4.0)
     profile = step.finish()
     assert (profile.model_s, profile.tools_s) == (4.0, 1.0)
+
+
+def test_a_failed_attempt_the_provider_billed_counts_in_usage_and_cost_but_not_as_a_call() -> None:
+    clock = Clock()
+    profiler = Profiler(clock=clock)
+    step = profiler.start_step(1)
+    call = step.start_model_call()
+    clock.now = 1.0
+    step.finish_model_call(call, usage={"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12}, cost=0.1)
+    cut = step.start_model_call()
+    clock.now = 3.0
+    step.finish_model_call(cut, usage={"prompt_tokens": 90, "completion_tokens": 2048, "total_tokens": 2138}, cost=0.4, error="CutOff: cut off")
+    profile = step.finish()
+    assert len(profile.model_calls) == 1 and len(profile.failed_model_calls) == 1
+    assert profile.usage["total_tokens"] == 2150 and profile.cost == pytest.approx(0.5)
+    assert profile.model_s == 3.0

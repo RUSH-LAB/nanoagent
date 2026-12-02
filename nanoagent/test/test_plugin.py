@@ -576,6 +576,28 @@ async def test_a_model_deciders_record_holds_its_requests_cost(tmp_path: Path) -
     to_atif(record, session_id="s", harness="nanoagent", harness_version="0", model="fake")
 
 
+async def test_a_model_deciders_record_holds_what_a_cut_off_request_was_billed() -> None:
+    from nanoagent.inference.types import CutOff
+    from nanoagent.plugin.dataflow import Question
+    from nanoagent.plugin.tasks import ModelDecider
+
+    class _CutOffSecond(_FirstOption):
+        async def answer(self, messages, *, name, schema):
+            if self.requests:
+                self.requests.append(messages)
+                raise CutOff("the answer to 'answer' was cut off at the token limit", usage={"prompt_tokens": 10, "completion_tokens": 2048, "total_tokens": 2058}, cost=0.03)
+            return await super().answer(messages, name=name, schema=schema)
+
+    decider = ModelDecider(_CutOffSecond(), "decide", max_steps=5, cost_limit=None, token_limit=None)
+    question = Question("next", "one", "What comes next?", ("echo", "submit"), "next")
+    await decider.decide({"calls": []}, [question])
+    with pytest.raises(CutOff):
+        await decider.decide({"calls": []}, [question])
+    profile = decider.record().profile
+    assert profile is not None and len(profile.steps) == 2
+    assert (profile.usage["total_tokens"], profile.cost) == (12 + 2058, pytest.approx(0.04))
+
+
 def test_validates_tool_input_before_launch(tmp_path: Path) -> None:
     manifest = load_manifest(write_plugin(tmp_path).parent)
     with pytest.raises(ValueError, match="invalid input"):
