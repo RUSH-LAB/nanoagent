@@ -243,14 +243,14 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
     level = [next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for made in calls.values()]
     if len(level) != counts()["NumTasks"]:
         raise ValueError("the difficulty levels do not hold every task")
-    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrr@{}}", "\\toprule",
-             "Level & Mean tool calls & Tasks & Share (\\%) \\\\", "\\midrule"]
+    lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llr@{}}", "\\toprule",
+             "Level & Mean tool calls & Tasks \\\\", "\\midrule"]
     low = None
     for name, bound in LEVELS:
         span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"Over {low}, up to {bound}"
-        lines.append(f"{name} & {span} & {level.count(name)} & {100 * level.count(name) / len(level):.1f} \\\\")
+        lines.append(f"{name} & {span} & {level.count(name)} \\\\")
         low = bound
-    lines += ["\\midrule", f"Total & & {len(level)} & 100.0 \\\\", "\\bottomrule", "\\end{tabular*}"]
+    lines += ["\\midrule", f"Total & & {len(level)} \\\\", "\\bottomrule", "\\end{tabular*}"]
     return "\n".join(lines) + "\n", {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}
 
 
