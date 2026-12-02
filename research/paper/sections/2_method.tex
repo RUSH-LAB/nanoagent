@@ -69,40 +69,40 @@ To inspect this output, we built a dashboard that opens each run on one page wit
 
 For every run we record its verdict and a set of efficiency numbers, listed in \Cref{tab:metrics}.
 
-\begin{table}[t]
-  \caption{The metrics recorded for each run, as named in its result file.}
+\begin{table*}[t]
+  \caption{The metrics recorded for each run.}
   \label{tab:metrics}
   \centering
   \small
-  \renewcommand{\arraystretch}{1.1}
-  \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \definecolor{metricverdict}{HTML}{D5E8D4}
+  \definecolor{metricseconds}{HTML}{DAE8FC}
+  \definecolor{metrictokens}{HTML}{FFF2CC}
+  \definecolor{metriccost}{HTML}{E1D5E7}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{c@{\hspace{0.8em}}lX@{}}
     \toprule
-    \textbf{Metric} & \textbf{Definition} \\
+    \textbf{Group} & \textbf{Metric} & \textbf{Definition} \\
     \midrule
-    \multicolumn{2}{@{}l}{\emph{Verdict}} \\
-    {\footnotesize\ttfamily check.correct} & Whether the verdict is right \\
-    {\footnotesize\ttfamily check.reason} & Why the verifier judged so \\
-    {\footnotesize\ttfamily error} & What failed before the verifier ran, a wrong verdict \\
-    \midrule
-    \multicolumn{2}{@{}l}{\emph{Seconds}} \\
-    {\footnotesize\ttfamily seconds.total} & Starting the harness until it ends \\
-    {\footnotesize\ttfamily seconds.model} & Each model call from request sent to last byte, summed \\
-    {\footnotesize\ttfamily seconds.tools} & Time with at least one tool running \\
-    {\footnotesize\ttfamily seconds.overhead} & Total minus model and tool time, at least zero \\
-    {\footnotesize\ttfamily seconds.first\_token} & First model call from request sent to first event \\
-    {\footnotesize\ttfamily seconds.generation} & Each call from first event to last byte, summed \\
-    \midrule
-    \multicolumn{2}{@{}l}{\emph{Tokens}} \\
-    {\footnotesize\ttfamily tokens.input} & Input tokens of all model calls \\
-    {\footnotesize\ttfamily tokens.cached\_input} & Input read from the cache \\
-    {\footnotesize\ttfamily tokens.cache\_write} & Input written to the cache \\
-    {\footnotesize\ttfamily tokens.output} & Output tokens of all model calls \\
-    {\footnotesize\ttfamily tokens.reasoning} & Output spent on reasoning \\
-    \midrule
-    \multicolumn{2}{@{}l}{\emph{Cost and calls}} \\
-    {\footnotesize\ttfamily cost\_usd} & Price of all model calls in US dollars \\
-    {\footnotesize\ttfamily model\_calls} & Number of model calls \\
-    {\footnotesize\ttfamily tool\_calls} & Number of tool calls the model makes \\
+    \cellcolor{metricverdict} & Verdict & Right or wrong, as the verifier judges the workspace \\
+    \cellcolor{metricverdict} & Reason & Why the verifier judged so \\
+    \cellcolor{metricverdict}\multirow{-3}{*}{Verdict} & Error & What failed before the verifier ran, which makes the verdict wrong \\
+    \cmidrule[0.3pt]{2-3}
+    \cellcolor{metricseconds} & Total time & From starting the harness until it ends \\
+    \cellcolor{metricseconds} & Model time & Each model call from sending the request to the last byte of the response, summed \\
+    \cellcolor{metricseconds} & Tool time & The time at least one tool runs, so tools that run at once count once \\
+    \cellcolor{metricseconds} & Overhead & Total time minus model and tool time, never below zero \\
+    \cellcolor{metricseconds} & Time to first token & The first model call from sending the request to the first event of the response \\
+    \cellcolor{metricseconds}\multirow{-6}{*}{Seconds} & Generation time & Each model call from the first event to the last byte of the response, summed \\
+    \cmidrule[0.3pt]{2-3}
+    \cellcolor{metrictokens} & Input tokens & The input of all model calls \\
+    \cellcolor{metrictokens} & Cached input tokens & The part of the input read from the cache \\
+    \cellcolor{metrictokens} & Cache write tokens & The part of the input written to the cache \\
+    \cellcolor{metrictokens} & Output tokens & The output of all model calls \\
+    \cellcolor{metrictokens}\multirow{-5}{*}{Tokens} & Reasoning tokens & The part of the output spent on reasoning \\
+    \cmidrule[0.3pt]{2-3}
+    \cellcolor{metriccost} & Cost in US dollars & The price of all model calls \\
+    \cellcolor{metriccost} & Model calls & The number of model calls \\
+    \cellcolor{metriccost}\multirow{-3}{*}{Cost and calls} & Tool calls & The number of tool calls the model makes \\
     \bottomrule
   \end{tabularx}
-\end{table}
+\end{table*}
