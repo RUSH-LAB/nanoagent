@@ -190,9 +190,9 @@ def behavior(harnesses: list[str], results: list[dict]) -> str:
         rows.append(row)
         notes.append(f"\\textsuperscript{{{mark}}}{harness} \\{harness.capitalize()}Version{{}}")
     head = [
-        " & & & \\multicolumn{2}{c}{System prompt} & \\multicolumn{3}{c}{Injected} \\\\",
-        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-8}",
-        "Harness & What it is & Tools & Changed (\\%) & Words & Runs (\\%) & Entries & Words \\\\",
+        " & & Tools offered & \\multicolumn{2}{c}{System prompt sent} & \\multicolumn{3}{c}{Injected context} \\\\",
+        "\\cmidrule(lr){3-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-8}",
+        "Harness & What it is & Count & Changed (\\%) & Words & Runs (\\%) & Entries/run & Words/run \\\\",
     ]
     return tabular("llrrrrrr", head, rows) + "\n\\smallskip{\\footnotesize " + " \\quad ".join(notes) + "}\n"
 

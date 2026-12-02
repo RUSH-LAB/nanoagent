@@ -9,10 +9,11 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 \textbf{Running an agent.} Each coding agent attempts each use case once, and we call one such attempt a \emph{run}. In a run, the agent receives the fixed system prompt ``You are a helpful assistant.'', the skill of the task and, as its first message, the user prompt of the use case. Some use cases also provide additional information, such as files in the workspace of the agent or network sources it may query. The agent receives nothing else about the task. It works on its own for at most \Timeout{} seconds, without reading other runs or starting helper agents, and writes its answer to a file, which the verifier compares with the expected output.
 
 \begin{table*}[t]
-  \caption{The coding agents we test, with the exact version of each in a footnote. The other columns measure what each agent sent the model in its runs. \emph{Tools} is the median number of tool definitions it sent. Under \emph{System prompt}, \emph{Changed} is the share of runs in which the system prompt it sent differs from the given one, and \emph{Words} is the median length of the system prompt it sent. Under \emph{Injected}, \emph{Runs} is the share of runs in which it added text of its own to the conversation, such as extra messages or text around a tool result, \emph{Entries} is the mean number of such additions per run, and \emph{Words} is their mean total length per run.}
+  \caption{What each harness adds by default when every harness gets the same skill, user prompt and system prompt, measured over its counted runs. The exact version of each harness is in a footnote. Under \emph{Tools offered}, \emph{Count} is the median number of tool definitions it sent. Under \emph{System prompt sent}, \emph{Changed} is the share of runs in which the system prompt it sent differs from ours, and \emph{Words} is the median length of the system prompt it sent. Under \emph{Injected context}, \emph{Runs} is the share of runs in which it added text of its own to the conversation, such as extra messages or text around a tool result, \emph{Entries/run} is the mean number of such additions per run, and \emph{Words/run} is their mean total length per run.}
   \label{tab:harnesses}
   \centering
   \small
+  \setlength{\tabcolsep}{4pt}
   \input{tables/harnesses}
 \end{table*}
 
@@ -25,6 +26,6 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
   \input{tables/model}
 \end{table}
 
-\textbf{Agents and model.} We compare \Harnesses{} coding agents that all use the same model. \Cref{tab:harnesses} lists each agent and what it adds on its own when it talks to the model, namely the tools it offers, its own system prompt and the text it injects into the conversation. \Cref{tab:model} lists the model and how we serve it, so that every agent faces the same model under the same settings. Any difference between the agents therefore comes from the agents themselves and not from the model.
+\textbf{Agents and model.} Every agent receives the same skill, the same user prompt and the same system prompt, yet the agents do not pass these to the model unchanged. Each harness adds its own context and its own tools by default. \Cref{tab:harnesses} shows what each of the \Harnesses{} harnesses adds, namely the tools it offers the model, the system prompt it sends in place of ours and the text it injects into the conversation. All harnesses use the same model under the same settings, listed in \Cref{tab:model}, so these defaults are what set one agent apart from another.
 
 \textbf{Evaluation metrics.} We measure each run in three ways. Accuracy is the fraction of runs whose answer the verifier accepts, and a run that crashes or reaches the time limit counts as incorrect. Time is the total time of a run, split into model time, the time spent waiting for the model, tool time, the time during which at least one tool runs, and overhead, the rest. Cost is the price of the tokens the agent sends and receives, at the listed prices of the provider. We also report the number of model calls and tool calls.
