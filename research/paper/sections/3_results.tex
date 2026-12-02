@@ -19,26 +19,10 @@
   \input{tables/difficulty}
 \end{table}
 
-\textbf{Setup.}
-Every agent attempts every use case once, which gives \NumRuns{} runs.
-All agents use the model and settings of \Cref{tab:model}.
+We run every use case with \Harnesses{} harnesses on one model, with the settings of \Cref{tab:model}, which gives \NumRuns{} runs.
 Because every agent uses the same model, we name each agent by its harness.
-\Cref{tab:efficiency} reports the accuracy and the efficiency of each harness over its runs, and \Cref{tab:difficulty} reports its accuracy by the difficulty of the use case.
-
-\textbf{Accuracy.}
-Hermes Agent is the most accurate harness, with \BestAccuracy{} percent of its runs right.
-Claude Code is the least accurate, with \WorstAccuracy{} percent, so the best and the worst harness lie \AccuracySpread{} points apart.
-Codex CLI, DeepSeek Harness and Pi fall between the two and lie within \MiddleAccuracySpread{} points of each other.
-
-\textbf{Efficiency.}
-Pi is the fastest harness, with a total time of \FastestSeconds{} seconds per run, and Hermes Agent is the slowest, with \SlowestSeconds{} seconds.
-For every harness, model time makes up at least \MinModelShare{} percent of the total time, and tool time and overhead together take at most \MaxToolsOverheadSeconds{} seconds per run.
-Hermes Agent also makes the most calls, with \MostModelCalls{} model calls and \MostToolCalls{} tool calls per run, whereas no other harness makes more than \OtherModelCalls{} model calls or \OtherToolCalls{} tool calls.
-It sends the most input tokens as well, \MostInput{} thousand per run against \NextInput{} thousand for Claude Code, the next highest.
-For every harness, most of the input is cached input, from \MinCachedShare{} to \MaxCachedShare{} percent.
-Pi, which offers the fewest default tools in \Cref{tab:harnesses}, sends the fewest input tokens.
-The number of tools does not order the other harnesses, however, since DeepSeek Harness offers the most tools yet sends fewer input tokens than Claude Code and Hermes Agent.
-As with time, Pi is the cheapest harness at \CheapestCost{} cents per run and Hermes Agent the most expensive at \DearestCost{} cents.
+\Cref{tab:efficiency} reports the accuracy and the efficiency of each harness over its runs.
+\todo[inline]{Add more models and more use cases.}
 
 \textbf{Difficulty.}
 We measure the difficulty of a use case by the number of tool calls Codex CLI made on it.
