@@ -24,7 +24,7 @@ When the harness finishes or reaches the time limit, the verifier judges the ans
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
 While the agent works, the benchmark keeps raw logs in two places.
-One holds exact copies of every request the agent sent to the model and every response it received, as the proxy saw them.
+One holds exact copies of every request the harness sent to the model and every response it received, as the proxy saw them.
 The other, named after the harness, holds what the harness printed and the session files it keeps on its own, such as the conversation log that Claude Code saves.
 The workspace holds the files the agent leaves behind, including its answer.
 When the run ends, the benchmark builds the transcript from the raw logs, listing every step of the conversation in time order.
