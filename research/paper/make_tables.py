@@ -223,7 +223,7 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
         if r["run"]["harness"] == "codex":
             calls.setdefault((r["run"]["task"], r["run"]["case"]), []).append(r["efficiency"]["tool_calls"])
     level = {case: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for case, made in calls.items()}
-    rows, numbers, low = [], {"NumCodexCases": len(level), "EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}, None
+    rows, numbers, low = [], {"EasyBound": LEVELS[0][1], "MediumBound": LEVELS[1][1]}, None
     for name, bound in LEVELS:
         cases = [case for case in level if level[case] == name]
         span = f"$\\leq${bound}" if low is None else f"$\\geq${low + 1}" if bound is None else f"{low + 1}--{bound}"
@@ -231,11 +231,7 @@ def difficulty(harnesses: list[str], results: list[dict]) -> tuple[str, dict[str
         for harness in harnesses:
             row.append(percent_right([r for r in results if r["run"]["harness"] == harness and level.get((r["run"]["task"], r["run"]["case"])) == name]))
         rows.append(row)
-        numbers[f"Num{name}Cases"] = len(cases)
         low = bound
-    # How many points each harness's accuracy on the hard cases lies below its accuracy on the easy ones.
-    drops = [float(easy) - float(hard) for easy, hard in zip(rows[0][2:], rows[-1][2:])]
-    numbers |= {"MinHardDrop": f"{min(drops):.1f}", "MaxHardDrop": f"{max(drops):.1f}"}
     head = [
         f" & & \\multicolumn{{{len(harnesses)}}}{{c}}{{Accuracy (\\%)}} \\\\",
         f"\\cmidrule(lr){{3-{2 + len(harnesses)}}}",
