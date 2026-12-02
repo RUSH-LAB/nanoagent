@@ -20,6 +20,10 @@
 \usepackage{comment}
 % \begin{revise} ... \end{revise}, each on a line of its own, shows its text in red in the PDF, marking text to revise.
 \specialcomment{revise}{\begingroup\color{red}}{\endgroup}
+\usepackage{todonotes}
+% \todo{...} puts a note in the margin, \todo[inline]{...} puts it in the text; \missingfigure{...} marks a figure to add. Remove all notes before submission with \usepackage[disable]{todonotes}.
+\setlength{\marginparwidth}{1.6cm}
+\setuptodonotes{color=yellow!40, bordercolor=orange, size=\scriptsize}
 \crefname{appendix}{Appendix}{Appendices}
 \Crefname{appendix}{Appendix}{Appendices}
 
