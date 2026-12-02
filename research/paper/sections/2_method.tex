@@ -21,27 +21,30 @@ It can reach only the model, through a proxy that fixes the model settings, exce
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
-\textbf{Records.} Every run gets its own folder, shown in \Cref{fig:folder}. The name of the folder joins the attributes of the run with double dashes, namely the task, the hash of the task files, the benchmark version, the use case, the harness and its version, the model and the start time, so each run can be traced to exactly what produced it. One such name is task-access-control-policy-evaluator-{}-\allowbreak{\ldots}\allowbreak-{}-started-at-\allowbreak 20261201T025002018090. The file result.json is written at the end of the run and holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The file transcript.json lists every entry of the conversation in time order with its type and is derived from the raw records. The workspace folder is the working folder of the agent as it left it. The folder raw/model holds every model request and response exactly as the proxy forwarded them, with one line per call in calls.jsonl. The folder named after the harness in raw holds the output and session files of the harness itself. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
+\textbf{Records.} Every run is stored in its own folder, shown in \Cref{fig:folder}. 
+The result file is written at the end of the run. It holds the verdict and its reason or the error, the answer and the metrics of \Cref{sec:metrics}. The transcript lists every entry of the conversation in time order and is derived from the raw records. The workspace keeps the files as the agent left them. The raw records keep every model request and response as the proxy forwarded them, together with the output and session files of the harness. 
+\Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
 
 \begin{figure}[t]
 \centering
-\small
-\begin{minipage}{\columnwidth}
-\renewcommand*\DTstyle{\ttfamily}
-\renewcommand*\DTstylecomment{\rmfamily}
-\newlength\DTnote\settowidth\DTnote{every model request and response}
-\renewcommand*\DTcomment[1]{\hskip 0.8em\hfill\makebox[\DTnote][l]{\DTstylecomment#1}}
-\DTsetlength{0.2em}{1em}{0.2em}{0.4pt}{0pt}
-\dirtree{%
-.1 <run folder>/.
-.2 result.json\DTcomment{verdict, answer and metrics}.
-.2 transcript.json\DTcomment{every entry in time order}.
-.2 workspace/\DTcomment{the files as the agent left them}.
-.2 raw/.
-.3 model/\DTcomment{every model request and response}.
-.3 <harness>/\DTcomment{its output and session files}.
-}
-\end{minipage}
+\footnotesize
+\setlength{\unitlength}{1pt}%
+\newcommand*\FTee{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,-4){\line(0,1){13}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
+\newcommand*\FEll{\begin{picture}(12,9)\linethickness{0.5pt}\put(4,2.6){\line(0,1){6.4}}\put(4,2.6){\line(1,0){6}}\end{picture}}%
+\newcommand*\FGap{\hspace{12pt}}%
+\newlength\FName\settowidth\FName{\hspace{12pt}\texttt{transcript.json}\hspace{1em}}%
+\newlength\FNote\settowidth\FNote{\itshape every model request and response}%
+\newcommand*\FRow[3]{\hbox{\makebox[\FName][l]{#1\texttt{#2}}{\color{black!60}\itshape #3}}}%
+\setlength{\fboxsep}{4pt}\fcolorbox{black!35}{black!3}{\parbox{\dimexpr\FName+\FNote\relax}{\vspace{1pt}%
+\baselineskip=13pt\lineskiplimit=-\maxdimen
+\FRow{}{<run folder>/}{}
+\FRow{\FTee}{result.json}{verdict, answer and metrics}
+\FRow{\FTee}{transcript.json}{every entry in time order}
+\FRow{\FTee}{workspace/}{the files as the agent left them}
+\FRow{\FEll}{raw/}{}
+\FRow{\FGap\FTee}{model/}{every model request and response}
+\FRow{\FGap\FEll}{<harness>/}{its output and session files}
+\vspace{2pt}}}
 \caption{The folder of one run.}
 \label{fig:folder}
 \end{figure}
