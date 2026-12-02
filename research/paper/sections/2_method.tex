@@ -23,18 +23,19 @@ When the harness finishes or reaches the time limit, the verifier judges the ans
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
-While the agent works, the benchmark keeps raw logs in two places.
-One holds exact copies of every request the harness sent to the model and every response it received, as the proxy saw them.
-The other, named after the harness, holds what the harness printed and the session files it keeps on its own, such as the conversation log that Claude Code saves.
-The workspace is the folder the agent works in, kept as it was at the end of the run. It holds the answer file the agent wrote, the starting files of the use case and any other files the agent created along the way.
-After the run, we build the transcript by post-processing the raw logs.
-We define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and we parse the raw logs of every harness into these types.
+While the agent works, we keep raw logs in two places.
+One holds exact copies of every request the harness sends to the model and every response it receives, as the proxy sees them.
+The other, named after the harness, holds what the harness prints and the session files it keeps on its own, such as the conversation log that Claude Code saves.
+Also during the run, the agent works in its workspace, which we keep as it is at the end of the run.
+It holds the starting files of the use case, the answer file the agent wrote and any other files the agent created along the way.
+After the run, we build the transcript from the raw logs.
+To do so, we define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and parse the raw logs of every harness into these types.
 Each entry keeps its time and the model call it belongs to, so the transcripts of all harnesses read the same way and can be compared directly.
-We then judge the answer with the verifier of the use case, a program that itself returns whether the answer is right or wrong together with the reason, so no language model takes part in the verdict.
-The result file records this verdict and its reason, or the error that ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
-We measure the times ourselves rather than trusting each harness.
+We then run the verifier of the use case on the answer, and the verifier itself returns whether the answer is right or wrong together with the reason, so no language model takes part in the verdict.
+Last, we write the result file, which records this verdict and its reason, or the error that ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
+For these metrics, we measure the times ourselves rather than trusting each harness.
 Total time comes from our own clock, model time from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
-Token counts come from the usage each harness reports for its model calls, and cost is computed from them at the prices the provider lists.
+Token counts come from the usage each harness reports for its model calls, and we compute cost from them at the prices the provider lists.
 \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
 
 \begin{table*}[t]
