@@ -7,7 +7,7 @@ the current runs in outputs/: those of their task's current code and the benchma
 plugins.benchmark_version). efficiency.tex is each harness's mean efficiency per run; difficulty.tex sorts the cases into
 levels by the tool calls codex made on them and gives each harness's share right at each level. harnesses.tex is what each
 harness is and does by default, from the runs' transcript.json and its code; versions.tex is each harness's version, for the
-appendix; model.tex is the model and how every harness reaches it.
+appendix; model.tex is the model, how every harness reaches it and the time limit of each run.
 """
 
 import json
@@ -58,19 +58,17 @@ def counts() -> dict[str, object]:
 
 
 def settings() -> dict[str, object]:
-    config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
     return {
         **{f"{harness.capitalize()}Version": run.harness_version(harness) for harness in sweep["harnesses"]},
         "Harnesses": len(sweep["harnesses"]),
         "MaxParallel": sweep["max_parallel"],
-        "Timeout": f"{config['timeout']:g}",
         "EntryTypes": len(run.ENTRY_TYPES),
     }
 
 
 def model() -> str:
-    """The model and how every harness reaches it, from config.yaml and sweep.yaml."""
+    """The model, how every harness reaches it and the time limit of each run, from config.yaml and sweep.yaml."""
     config = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text())
     sweep = yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())
     if len(sweep["models"]) != 1:
@@ -91,6 +89,7 @@ def model() -> str:
         ["Context window (tokens)", thousands(config["context_window"])],
         ["Output limit (tokens)", thousands(config["max_output_tokens"])],
         ["Reasoning effort", config["reasoning_effort"].capitalize()],
+        ["Time limit per run (seconds)", f"{config['timeout']:g}"],
         ["Price per million input tokens", f"\\${prices['input']:.2f}"],
         ["Price per million cached input tokens", f"\\${prices['cached_input']:.2f}"],
         ["Price per million output tokens", f"\\${prices['output']:.2f}"],

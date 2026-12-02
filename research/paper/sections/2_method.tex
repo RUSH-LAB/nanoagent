@@ -15,7 +15,7 @@ In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students 
 \textbf{Running an agent on a use case.} 
 A \emph{run} is one agent attempting one use case. 
 Besides the default tools and context management of its harness, the agent receives the skill of the task, the user prompt of the use case and the fixed system prompt ``You are a helpful assistant.'' 
-It receives nothing else about the task and must answer within a fixed time limit of \Timeout{} seconds.
+These inputs are the only task information available to the agent, and each run is bounded by a fixed time limit.
 Every run is recorded in full.
 Its result states whether the verifier accepted the answer, or which error ended the run, together with the answer itself and the metrics defined in \Cref{sec:metrics}.
 The transcript lists in time order every message the model saw and wrote, with the tool definitions, the reasoning, the tool calls and their results. It also records any text the harness added and its errors, retries and compactions. The raw records keep every model request and response byte for byte, along with the session records of the harness. Finally, the workspace is kept as the harness left it. \Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
