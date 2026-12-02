@@ -1,5 +1,5 @@
 \section{Model and Serving}
-\label{app:model}
+\label[appendix]{app:model}
 
 \Cref{tab:model} lists the model every harness uses and how we serve it.
 
@@ -12,7 +12,7 @@
 \end{table}
 
 \section{Harness Versions}
-\label{app:versions}
+\label[appendix]{app:versions}
 
 \Cref{tab:versions} lists the version of each harness, and every run installs exactly this version from the lock files of the benchmark.
 
@@ -25,7 +25,7 @@
 \end{table}
 
 \section{A Run in the Dashboard}
-\label{app:dashboard}
+\label[appendix]{app:dashboard}
 
 We inspect runs in a local dashboard that lists every run of the current benchmark in a grid of use cases against harnesses. Opening a run shows its records on one page. The header names the task, the use case, the model and the harness, and five sections below it fold open and closed. The given section shows the user prompt and the skill. The transcript section shows every entry in time order with its type and the time it was recorded, and it groups the entries of each model call and of each tool execution under their start and end times. Entries the harness injected on its own stand out in a color of their own. The result section shows the verifier, its verdict with the reason, the final message of the agent and the expected output beside answer.json, and the efficiency section lists the time, tokens, cost, model calls and tool calls of the run.
 
