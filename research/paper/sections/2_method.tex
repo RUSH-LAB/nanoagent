@@ -67,13 +67,42 @@ To inspect this output, we built a dashboard that opens each run on one page wit
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
-We measure each run by its verdict, its time and its cost.
-The verdict of a run is right or wrong as the verifier judges it, and a run that fails before the verifier is called counts as wrong.
-Over a set of runs, accuracy is the share of runs that are right.
-Total time runs from launching the harness until it ends, and we split it into three parts.
-Model time is the sum of the times of the model calls, each from sending the request to receiving the last byte of the response.
-Tool time is the time during which at least one tool runs, so tools that run at once count only once.
-Overhead is the rest of the total time, and it never falls below zero.
-Tokens count the input of every model call, the part of that input read from the cache, and the output, summed over the run.
-Cost is the price of all the model calls of the run.
-We also count the model calls of the run and the tool calls the model makes.
+For every run we record its verdict and a set of efficiency numbers, listed in \Cref{tab:metrics}.
+
+\begin{table}[t]
+  \caption{The metrics recorded for each run, as named in its result file.}
+  \label{tab:metrics}
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Definition} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Verdict}} \\
+    {\footnotesize\ttfamily check.correct} & Whether the verdict is right \\
+    {\footnotesize\ttfamily check.reason} & Why the verifier judged so \\
+    {\footnotesize\ttfamily error} & What failed before the verifier ran, a wrong verdict \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Seconds}} \\
+    {\footnotesize\ttfamily seconds.total} & Starting the harness until it ends \\
+    {\footnotesize\ttfamily seconds.model} & Each model call from request sent to last byte, summed \\
+    {\footnotesize\ttfamily seconds.tools} & Time with at least one tool running \\
+    {\footnotesize\ttfamily seconds.overhead} & Total minus model and tool time, at least zero \\
+    {\footnotesize\ttfamily seconds.first\_token} & First model call from request sent to first event \\
+    {\footnotesize\ttfamily seconds.generation} & Each call from first event to last byte, summed \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Tokens}} \\
+    {\footnotesize\ttfamily tokens.input} & Input tokens of all model calls \\
+    {\footnotesize\ttfamily tokens.cached\_input} & Input read from the cache \\
+    {\footnotesize\ttfamily tokens.cache\_write} & Input written to the cache \\
+    {\footnotesize\ttfamily tokens.output} & Output tokens of all model calls \\
+    {\footnotesize\ttfamily tokens.reasoning} & Output spent on reasoning \\
+    \midrule
+    \multicolumn{2}{@{}l}{\emph{Cost and calls}} \\
+    {\footnotesize\ttfamily cost\_usd} & Price of all model calls in US dollars \\
+    {\footnotesize\ttfamily model\_calls} & Number of model calls \\
+    {\footnotesize\ttfamily tool\_calls} & Number of tool calls the model makes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
