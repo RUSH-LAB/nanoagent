@@ -15,7 +15,12 @@ Every harness we test does this except Codex CLI.
 The added text typically says who the agent is, explains how to use its tools, lists the available skills and describes the environment, such as the working directory, the platform or the date.
 It is fixed in the code of the harness rather than written by the model, so it stays the same from run to run apart from details such as the working directory.
 Codex CLI instead leaves our system prompt unchanged and sends its own instructions as separate messages.
-Second, a harness may inject text into the conversation, such as reminders or headers around tool results. For example, Claude Code adds a reminder block to the user message, and Codex CLI puts a header with the exit code and running time before the output of a command. The columns under Injected context measure these additions. Third, a harness may shorten its history when the conversation grows long, but no harness did so in any of our runs.
+Second, a harness may add text of its own to the conversation itself, beyond the system prompt.
+This text can be a whole message or a few lines attached to an existing message.
+For example, Claude Code attaches a reminder block to the user prompt, and Codex CLI places a short header before the output of a command, giving details such as its exit code and running time.
+Like the additions to the system prompt, this text is written by the harness and not by the model, and \Cref{tab:harnesses} measures how much of it each harness adds.
+Third, a harness may shorten the conversation when it grows too long for the model, for instance by summarizing earlier turns.
+No harness did so in any of our runs.
 
 \begin{table*}[t]
   \caption{What each harness adds by default when every harness gets the same skill, user prompt and system prompt, measured over its \NumHarnessRuns{} runs. The exact version of each harness is in a footnote. Under \emph{Tools offered}, \emph{Count} is the median number of tool definitions it sent. Under \emph{System prompt sent}, \emph{Changed} is the share of runs in which the system prompt it sent differs from ours, and \emph{Words} is the median length of the system prompt it sent. Under \emph{Injected context}, \emph{Runs} is the share of runs in which it added text of its own to the conversation, such as extra messages or text around a tool result, \emph{Entries/run} is the mean number of such additions per run, and \emph{Words/run} is their mean total length per run.}
