@@ -17,8 +17,9 @@ It is fixed in the code of the harness rather than written by the model, so it s
 Codex CLI instead leaves our system prompt unchanged and sends its own instructions as separate messages.
 Second, a harness may add text of its own to the conversation itself, beyond the system prompt.
 This text can be a whole message or a few lines attached to an existing message.
-For example, Claude Code attaches a reminder block to the user prompt, and Codex CLI places a short header before the output of a command, giving details such as its exit code and running time.
-Like the additions to the system prompt, this text is written by the harness and not by the model, and \Cref{tab:harnesses} measures how much of it each harness adds.
+For example, Claude Code attaches to the user prompt a reminder that tells the model how to sign any git commit or pull request it creates, and Codex CLI places before the output of a command a short header that reports facts about the command, such as its exit code and running time.
+Both are produced by the harness from a fixed template and not by the model, and the reminder is the same in every run.
+\Cref{tab:harnesses} measures how much such text each harness adds.
 Third, a harness may shorten the conversation when it grows too long for the model, for instance by summarizing earlier turns.
 No harness did so in any of our runs.
 
