@@ -21,13 +21,13 @@ It can reach only the model, through a proxy that fixes the model settings, exce
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the verifier judges the answer, and a timeout, a crash or a missing answer counts as incorrect.
 
-\textbf{Records.} Every run keeps everything it produced in a folder of its own, shown in \Cref{fig:folder}.
-The folder holds four records.
-The raw records keep every model request and response exactly as the proxy forwarded them, together with the files the harness writes itself.
-From these we build the transcript, which lists every entry of the conversation in time order.
-The workspace keeps the files as the agent left them, including its answer.
-At the end of the run, the benchmark writes the result, which holds the verdict with its reason or the error, the answer and the metrics of \Cref{sec:metrics}.
-\Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect these records.
+\textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
+The folder contains a result file, a transcript file, the workspace and a folder of raw logs.
+The raw logs are exact copies of every request the agent sent to the model and every response it received, together with the files the harness writes itself.
+From these logs we build the transcript, which lists every step of the conversation in time order.
+The workspace contains the files the agent left behind, including its answer.
+When the run ends, the benchmark writes the result file, which states whether the answer is correct and why, or which error ended the run, along with the answer and the metrics of \Cref{sec:metrics}.
+\Cref{app:dashboard} shows how one run looks in the dashboard we use to inspect this output.
 
 \begin{figure*}[t]
 \centering
