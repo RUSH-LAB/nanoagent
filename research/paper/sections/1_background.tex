@@ -23,7 +23,9 @@ Both are produced by the harness from a fixed template and not by the model, and
 Third, a harness may compact its context when the conversation approaches the context window of the model.
 Every harness we test does so by asking a model to summarize the earlier conversation and replacing those turns with the summary, so unlike the other additions this text is written by a model rather than fixed in the code.
 Claude Code and Pi compact once only a fixed reserve of tokens is left in the window and Codex CLI once a configurable token limit is reached, whereas DeepSeek Harness starts at four fifths of the window and Hermes Agent at half of it, or three quarters for smaller windows.
-Pi, DeepSeek Harness and Hermes Agent keep the most recent turns verbatim, Hermes Agent keeps the first turns as well, and DeepSeek Harness and Hermes Agent first shorten old tool outputs without a model.
+The harnesses also differ in what they keep.
+Pi, DeepSeek Harness and Hermes Agent leave the most recent turns untouched and summarize only the older ones, and Hermes Agent also keeps the first turns of the conversation.
+Before asking for a summary, DeepSeek Harness and Hermes Agent shorten long or old tool outputs by fixed rules, which saves space without calling a model.
 
 \begin{table*}[t]
   \caption{What each harness adds by default when every harness gets the same skill, user prompt and system prompt, measured over its \NumHarnessRuns{} runs. The exact version of each harness is in a footnote. Under \emph{Tools offered}, \emph{Count} is the median number of tool definitions it sent. Under \emph{System prompt sent}, \emph{Changed} is the share of runs in which the system prompt it sent differs from ours, and \emph{Words} is the median length of the system prompt it sent. Under \emph{Injected context}, \emph{Runs} is the share of runs in which it added text of its own to the conversation, such as extra messages or text around a tool result, \emph{Entries/run} is the mean number of such additions per run, and \emph{Words/run} is their mean total length per run.}
