@@ -1,0 +1,109 @@
+[
+  {
+    "offer_id": "U6UU-YSA2",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 1291",
+        "origin": "LHR",
+        "destination": "DXB",
+        "depart_local": "2025-05-12 08:30",
+        "arrive_local": "2025-05-12 19:25",
+        "depart_utc": "2025-05-12 08:30",
+        "arrive_utc": "2025-05-12 15:25",
+        "scheduled_minutes": 415
+      },
+      {
+        "flight_number": "EK 2811",
+        "origin": "DXB",
+        "destination": "NRT",
+        "depart_local": "2025-05-12 21:30",
+        "arrive_local": "2025-05-13 12:10",
+        "depart_utc": "2025-05-12 17:30",
+        "arrive_utc": "2025-05-13 03:10",
+        "scheduled_minutes": 580
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 995,
+    "elapsed_minutes": 1120,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "J8V7-DPYW",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 515",
+        "origin": "LHR",
+        "destination": "NRT",
+        "depart_local": "2025-05-12 13:00",
+        "arrive_local": "2025-05-13 11:50",
+        "depart_utc": "2025-05-12 13:00",
+        "arrive_utc": "2025-05-13 02:50",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LPW2-25GX",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 71900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 652",
+        "origin": "LHR",
+        "destination": "NRT",
+        "depart_local": "2025-05-12 19:00",
+        "arrive_local": "2025-05-13 17:45",
+        "depart_utc": "2025-05-12 19:00",
+        "arrive_utc": "2025-05-13 08:45",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

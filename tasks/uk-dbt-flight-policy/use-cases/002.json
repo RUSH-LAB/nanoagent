@@ -1,0 +1,8 @@
+{
+  "prompt": "Ines Kowalczyk emailed me this: \"My work at the Expo wraps up on Friday 30 May, but I'd like to stay on in Japan over the weekend and fly Haneda to Heathrow on Monday 2 June instead. The contract manager knows. If the extra days mean the Monday flight can't all go on the contract, book me whichever flight home it does cover. Economy.\"\n\nHer record is trip.json, and I searched both the Friday and the Monday (offers.json). The Monday JAL flight looks fine to me, can I just book that?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "offers.json": "use-cases/files/002/offers.json",
+    "trip.json": "use-cases/files/002/trip.json"
+  }
+}

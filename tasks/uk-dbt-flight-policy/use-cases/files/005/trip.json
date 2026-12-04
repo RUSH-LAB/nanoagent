@@ -1,0 +1,41 @@
+{
+  "traveller_name": "Euan MacLeod",
+  "traveller_title": "Lighting Designer",
+  "supplier": "Kinsale Exhibition Builders Ltd",
+  "origin": {
+    "code": "EDI",
+    "name": "Edinburgh Airport",
+    "city": "Edinburgh",
+    "country": "GB"
+  },
+  "destination": {
+    "code": "HND",
+    "name": "Tokyo Haneda Airport",
+    "city": "Tokyo",
+    "country": "JP"
+  },
+  "travel_date": "2025-04-23",
+  "booking_date": "2025-03-31",
+  "purpose": "Pavilion lighting installation at the Expo site, Osaka (onward by rail from Tokyo)",
+  "trip_kind": "EXPO_SITE_WORK",
+  "requested_cabin": "ECONOMY",
+  "chosen_airline": "",
+  "wants_open_return": false,
+  "date_can_move": false,
+  "leisure_days": 0,
+  "work_only_date": "",
+  "leisure_notified": false,
+  "rail_option": "Edinburgh to London King's Cross by train on the morning of 23 April, then the Heathrow Express; it reaches Heathrow by 12:45, before every afternoon and evening departure from there",
+  "rail_fare_cents": 9850,
+  "rail_to_airport": "LHR",
+  "sign_offs": [
+    {
+      "role": "CONTRACT_MANAGER",
+      "name": "Helen Achterberg",
+      "subject": "PRE_EXPENSE_AUTHORISATION",
+      "cabin": "ECONOMY",
+      "grounds": "",
+      "given_on": "2025-03-26"
+    }
+  ]
+}

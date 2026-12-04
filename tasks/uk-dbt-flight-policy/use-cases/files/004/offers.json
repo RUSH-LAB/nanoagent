@@ -1,0 +1,188 @@
+[
+  {
+    "offer_id": "G3LW-LHPF",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 75600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1224",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 09:25",
+        "arrive_local": "2025-10-02 08:05",
+        "depart_utc": "2025-10-01 09:25",
+        "arrive_utc": "2025-10-01 23:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KCFQ-XD9S",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 401000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1224",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 09:25",
+        "arrive_local": "2025-10-02 08:05",
+        "depart_utc": "2025-10-01 09:25",
+        "arrive_utc": "2025-10-01 23:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MUTS-KFQD",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 2797",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 11:40",
+        "arrive_local": "2025-10-02 10:25",
+        "depart_utc": "2025-10-01 11:40",
+        "arrive_utc": "2025-10-02 01:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MPLU-VAH6",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 408800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 2797",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 11:40",
+        "arrive_local": "2025-10-02 10:25",
+        "depart_utc": "2025-10-01 11:40",
+        "arrive_utc": "2025-10-02 01:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "3LK4-ZXAR",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 1080",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 19:25",
+        "arrive_local": "2025-10-02 18:15",
+        "depart_utc": "2025-10-01 19:25",
+        "arrive_utc": "2025-10-02 09:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EAB7-QE9Q",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 396500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 1080",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-01 19:25",
+        "arrive_local": "2025-10-02 18:15",
+        "depart_utc": "2025-10-01 19:25",
+        "arrive_utc": "2025-10-02 09:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

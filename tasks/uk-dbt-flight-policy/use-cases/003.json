@@ -1,0 +1,8 @@
+{
+  "prompt": "rhys abernethy, the duty manager at the pavilion, has been out in japan since early may and stays until the end of june. he wants haneda to heathrow on friday 13 june so he can spend the weekend at home in london, economy is fine. his record and the search are trip.json and offers.json. which one do i book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "offers.json": "use-cases/files/003/offers.json",
+    "trip.json": "use-cases/files/003/trip.json"
+  }
+}

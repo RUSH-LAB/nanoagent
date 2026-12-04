@@ -1,0 +1,185 @@
+[
+  {
+    "offer_id": "6VQZ-N49S",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 98400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "BA 1649",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-04-23 09:40",
+        "arrive_local": "2025-04-23 11:05",
+        "depart_utc": "2025-04-23 09:40",
+        "arrive_utc": "2025-04-23 11:05",
+        "scheduled_minutes": 85
+      },
+      {
+        "flight_number": "BA 2565",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-04-23 13:30",
+        "arrive_local": "2025-04-24 12:15",
+        "depart_utc": "2025-04-23 13:30",
+        "arrive_utc": "2025-04-24 03:15",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [
+      145
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 910,
+    "elapsed_minutes": 1055,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "X336-NM6H",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 101200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "BA 2266",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-04-23 15:30",
+        "arrive_local": "2025-04-23 16:55",
+        "depart_utc": "2025-04-23 15:30",
+        "arrive_utc": "2025-04-23 16:55",
+        "scheduled_minutes": 85
+      },
+      {
+        "flight_number": "BA 2090",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-04-23 19:05",
+        "arrive_local": "2025-04-24 17:55",
+        "depart_utc": "2025-04-23 19:05",
+        "arrive_utc": "2025-04-24 08:55",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [
+      130
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 915,
+    "elapsed_minutes": 1045,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "V3JF-8GGX",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 2565",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-04-23 13:30",
+        "arrive_local": "2025-04-24 12:15",
+        "depart_utc": "2025-04-23 13:30",
+        "arrive_utc": "2025-04-24 03:15",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "C4QH-MYYP",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 72900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 1284",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-04-23 15:20",
+        "arrive_local": "2025-04-24 14:10",
+        "depart_utc": "2025-04-23 15:20",
+        "arrive_utc": "2025-04-24 05:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LN2H-EFJ2",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1920",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-04-23 19:20",
+        "arrive_local": "2025-04-24 18:10",
+        "depart_utc": "2025-04-23 19:20",
+        "arrive_utc": "2025-04-24 09:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "offer_id": "CA8U-6J46",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 66400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 2624",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-06-13 10:15",
+        "arrive_local": "2025-06-13 16:00",
+        "depart_utc": "2025-06-13 01:15",
+        "arrive_utc": "2025-06-13 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "T2F5-2JZU",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 1665",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-06-13 11:50",
+        "arrive_local": "2025-06-13 17:30",
+        "depart_utc": "2025-06-13 02:50",
+        "arrive_utc": "2025-06-13 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "NBJA-4URW",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1335",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-06-13 13:05",
+        "arrive_local": "2025-06-13 18:55",
+        "depart_utc": "2025-06-13 04:05",
+        "arrive_utc": "2025-06-13 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
