@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one: three-way ranked-choice vote between red, green and blue for the team jersey.\n\n| ballot | 1st | 2nd |\n|---|---|---|\n| 1 | red | |\n| 2 | red | |\n| 3 | red | |\n| 4 | green | |\n| 5 | green | |\n| 6 | blue | green |\n| 7 | blue | green |\n| 8 | blue | |\n| 9 | blue | |\n| 10 | green | |\n| 11 | red | blue |\n\nRun it as instant runoff and give me the winner and the elimination order.",
+  "verifier": "verifiers/verifier_004.py"
+}

@@ -1,69 +1,29 @@
 ---
 name: recount-ranked-choice
-description: Computes instant-runoff rounds and the winner from ranked-choice ballots. Use it when asked to recount a ranked-choice election.
+description: Recount a single-winner ranked-choice (instant-runoff) election from its ballots and report the winner and the elimination order.
 ---
 
-# Recount ranked choice
+# Recount a ranked-choice election
 
-## Job
-Determine every instant-runoff round and the winner from the ranked-choice ballots in the case data. Work from the data in the message; use a shell or Python if that helps.
+Every ballot ranks some or all of the candidates, most preferred first. A ballot may rank only a few candidates, or none.
 
-## Ballots and candidates
-- The case gives the complete set of candidate ids.
-- Each ballot has a ranked list of candidates, from most preferred to least preferred.
-- A ballot may rank only some candidates; unranked candidates are never considered.
-- A ballot may have an empty ranked list.
+## Each round
 
-## Counting a round
-1. Remaining candidates are those not yet eliminated.
-2. Sort the remaining candidate ids lexicographically, as text, to set the round's order.
-3. Count each ballot for the first candidate in its ranked list who is still remaining.
-4. If no candidate in the ballot's ranked list is still remaining, that ballot is exhausted.
-5. Continuing ballots are the total number of ballots minus the number of exhausted ballots.
+1. Count every ballot for the highest-ranked candidate on it who is still in the race.
+2. A ballot with no candidate still in the race is exhausted and no longer counts.
+3. If a candidate has more than half of the ballots that still count (a strict majority), that candidate wins and the count stops.
+4. If only one candidate is left, that candidate wins, majority or not.
+5. Otherwise the candidate with the fewest votes is eliminated. On a tie for fewest, eliminate the tied candidate whose name comes **last** in A to Z order. Then start the next round.
 
-## Winner and elimination
-- A candidate wins by receiving a strict majority of continuing ballots: more than half.
-- If a candidate has a strict majority, that candidate wins and no one is eliminated in that round.
-- If no candidate has a strict majority and more than one candidate remains, eliminate the remaining candidate with the fewest votes.
-- If several candidates tie for fewest votes, eliminate the tied candidate with the lexicographically greatest candidate id.
-- Then continue to the next round.
-- If only one candidate remains, that candidate wins, even without a strict majority.
-- All counts are exact; do not round.
+Count exactly; there is no rounding. Note that the majority is of the ballots still counting in that round, not of all ballots cast.
 
-## Audit trail
-- Keep the rounds in the order they occur.
-- For each round, keep the vote counts aligned with the sorted remaining candidates.
-- The winning round has no eliminated candidate; each earlier round has exactly one eliminated candidate.
+## The reply
 
-## Your answer
+Explain the rounds briefly if useful, then end the reply with these two lines, writing names exactly as the ballots do:
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "rounds": [
-    {
-      "active": [
-        "<string>"
-      ],
-      "tallies": [
-        <a whole number: integer>
-      ],
-      "exhausted": <a whole number: ballots with no active ranked candidate>,
-      "eliminated": "<eliminated candidate, or empty when this round elects the winner>"
-    }
-  ],
-  "winner": "<candidate winning a strict majority or the last active candidate>"
-}
+```
+Eliminated: first-out, second-out, third-out
+Winner: name
 ```
 
-Its fields:
-
-- `rounds` (list): Complete instant-runoff audit trail
-  - `active` (list): Active candidates in sorted order before elimination
-  - `tallies` (list): First-active-preference votes aligned with active
-  - `exhausted` (whole number): Ballots with no active ranked candidate
-  - `eliminated` (text): Eliminated candidate, or empty when this round elects the winner
-- `winner` (text): Candidate winning a strict majority or the last active candidate
-
-If the task cannot be done for the case you are given (for example, a ballot ranks a candidate who is not in the list), write `{"refused": "<why>"}` to `answer.json` instead.
+The eliminated candidates go in the order they were eliminated, comma-separated; write `Eliminated: none` when someone wins in the first round.

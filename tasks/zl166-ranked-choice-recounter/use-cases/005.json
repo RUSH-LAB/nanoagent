@@ -1,0 +1,7 @@
+{
+  "prompt": "The ballots from our co-op board election are in ballots.csv (one row per ballot, first to third choice, blanks where someone didn't rank more). It's ranked choice, instant runoff. Who won, and who was eliminated?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "ballots.csv": "use-cases/files/005/ballots.csv"
+  }
+}
