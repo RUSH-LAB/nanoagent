@@ -1,0 +1,8 @@
+{
+  "prompt": "My OCR pipeline dumped two digit crops as ASCII grids (scan_left.txt and scan_right.txt, 28x28, '.' is background and the symbols are darker ink). I need left times right for a checksum test. What digits are they and what's the product?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "scan_left.txt": "use-cases/files/003/scan_left.txt",
+    "scan_right.txt": "use-cases/files/003/scan_right.txt"
+  }
+}

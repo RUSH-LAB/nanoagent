@@ -1,60 +1,32 @@
 ---
 name: digit-math
-description: Recognizes digits from 28x28 pixel grids and applies a given arithmetic operator (add, subtract, multiply) to them. Use when asked to read two handwritten digit images and compute the result.
+description: Read two handwritten digits drawn as 28x28 text pixel grids and add, subtract or multiply them, reporting each digit read and the result.
 ---
 
 # Digit math
 
-## Read the Input
+## The images
 
-- You are given two images of handwritten digits (0–9) and an operator: `add`, `subtract`, or `multiply`.
-- Each image is presented as 28 rows of 28 characters, top to bottom. Each row is exactly 28 characters long, with no spaces.
-- A `.` (period) represents blank paper; the characters `: - = + * # % @` represent ink from faintest to darkest. Use them only as visual cues.
+Each image is one handwritten digit, 0 to 9 (MNIST style), drawn as 28 rows of 28 characters, top to bottom. `.` is blank paper; `:`, `-`, `=`, `+`, `*`, `#`, `%`, `@` are ink from faintest to darkest. An image may come pasted in the message or as a text file.
 
-## Identify the Digits
+## Reading a digit
 
-- Look at the overall shape of the ink to decide which digit each image shows. Consider loops, strokes, openings, curves, and the position of stroke ends.
-- Digits are handwritten, so they may be slanted, thick, thin, or have broken strokes. Base your decision on the most plausible digit that matches the general pattern.
+Decide from the overall shape of the ink: loops, strokes, openings, where strokes start and end. Handwriting can be slanted, thick, thin or broken; pick the most plausible digit. Do not trace the grid row by row in your reply. You may load the grid in Python to look at it (for example, crop to the inked area or count loops), but the decision is yours.
 
-## Apply the Operator
+## The arithmetic
 
-- The two images are in a specific order: the first image given is the "first" digit, the second is the "second" digit.
-- Use the operator on the two digits you read:
-  - `add`: first_digit + second_digit
-  - `subtract`: first_digit - second_digit (may be negative)
-  - `multiply`: first_digit * second_digit
+The first image is the first digit, the second image the second digit, in the order the person gives them.
 
-## Report the Answer
+- add: first + second
+- subtract: first − second (it can be negative)
+- multiply: first × second
 
-- Your answer must include, in the order they will be listed: the original first image number (as it was given), the original second image number, the operator (exactly as given), the digit you read from the first image, the digit you read from the second image, and the computed result.
-- Echo the image numbers and the operator exactly as they appeared in the input—do not rename or reformat them.
-- The result must be an integer; it may be negative.
+## The reply
 
-## General Rules
+Say briefly what you see in each image, then end with exactly these lines:
 
-- Use any tools you have (Python, shell) to parse, manipulate, or visualize the grids. You are free to write scripts that help you decide the digits.
-- There is always a correct answer for every case; do not decline or say you cannot solve it.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "first": <a whole number: the first image's number, as given>,
-  "second": <a whole number: the second image's number, as given>,
-  "operator": "<one of add, subtract, multiply>",
-  "first_digit": <a whole number: the digit, 0 to 9, that the first image shows, as read from its rows>,
-  "second_digit": <a whole number: the digit, 0 to 9, that the second image shows, as read from its rows>,
-  "result": <a whole number: the operator applied to first_digit and second_digit, e.g. 7 * 3 = 21; may be negative>
-}
 ```
-
-Its fields:
-
-- `first` (whole number): The first image's number, as given
-- `second` (whole number): The second image's number, as given
-- `operator` (one of `add`, `subtract`, `multiply`): The operator, as given
-- `first_digit` (whole number): The digit, 0 to 9, that the first image shows, as read from its rows
-- `second_digit` (whole number): The digit, 0 to 9, that the second image shows, as read from its rows
-- `result` (whole number): The operator applied to first_digit and second_digit, e.g. 7 * 3 = 21; may be negative
+First digit: <digit>
+Second digit: <digit>
+Result: <whole number, with a minus sign if negative>
+```
