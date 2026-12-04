@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you catch me up on the Herons and the Lynx (Bayou Herons, Harbor Lynx)? Last time I looked was 2026-11-04T00:00:00Z. I attached the full log as league_feed.csv. I remember the Herons-Lynx game got postponed at some point, so I'm curious where that stands.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "league_feed.csv": "use-cases/files/004/league_feed.csv"
+  }
+}
