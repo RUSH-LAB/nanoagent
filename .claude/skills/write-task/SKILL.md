@@ -11,13 +11,13 @@ The argument is the task name `<task>`. Its submission is `submissions/<task>/` 
 
 - README.md, section "A task".
 - `submissions/<task>/`: `nanoagent.yaml` (each task's `description`, `instructions`, `tools` and `reference`: the tool that gives the answer key, or `null` when a tool itself computes it), `contract.py` (input and output types), `src/plugin/` (the code that computes answers), `verifier/` (the student's own checks), `README.md`, any bundled data.
-- `tasks/<task>/`: the current `skill/<name>/SKILL.md`, `use-cases/*.json`, `use-cases/files/`, `verifiers/*.py`.
+- `old-versions/<task>/`: the old task, not yet rewritten: its `skill/<name>/SKILL.md`, `use-cases/*.json`, `use-cases/files/`, `verifiers/*.py`. Write the new task to `tasks/<task>/`; a task already in `tasks/` is rewritten in place.
 
 If `submissions/invalid.json` lists the task, or no code in the submission computes the answer, stop and report why.
 
 ## 2. SKILL.md
 
-Rewrite `tasks/<task>/skill/<name>/SKILL.md` (keep `<name>`) as a person would write instructions for this job:
+Write `tasks/<task>/skill/<name>/SKILL.md` (keep the old `<name>`) as a person would write instructions for this job:
 
 - Frontmatter: exactly `name` and a one-line `description` of 30 to 200 characters.
 - The steps and every rule the student's code applies (rounding, ties, order, edge cases), in plain English.
@@ -110,4 +110,4 @@ Then reread SKILL.md and every prompt against README.md's rule and steps 2 and 3
 
 ## 7. Commit
 
-Remove what you replaced: old use cases, their files and sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`, which run.py reads), old verifiers and any `__pycache__/`. Then commit only the task: `git add -A tasks/<task> && git commit -m "<task>: natural skill and 5 use cases"`.
+Copy from the old task only what the new one uses (skill resources, case files); leave out its old use cases, their sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`, which run.py reads), old verifiers and any `__pycache__/`. When it validates, remove the old task in the same commit and commit only the task: `git rm -r -q old-versions/<task> && git add -A tasks/<task> && git commit -m "<task>: natural skill and 5 use cases"` (for a task rewritten in place, leave out the `git rm`).

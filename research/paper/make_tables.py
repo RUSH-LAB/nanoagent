@@ -264,10 +264,13 @@ def difficulty(results: list[dict]) -> tuple[str, dict[str, object]]:
 
 
 def categories() -> tuple[str, dict[str, object]]:
-    """One row per category of categories.yaml, which names every task in tasks/ exactly once, with its number of tasks,
-    most tasks first."""
+    """One row per category of categories.yaml, which names every task in tasks/ and old-versions/ exactly once, with its
+    number of tasks, most tasks first."""
     category = yaml.safe_load((Path(__file__).resolve().parent / "categories.yaml").read_text())
-    tasks = {path.name for path in (ROOT / "tasks").iterdir() if path.is_dir()}
+    new, old = ({path.name for path in (ROOT / folder).iterdir() if path.is_dir()} for folder in ("tasks", "old-versions"))
+    if new & old:
+        raise ValueError(f"both tasks/ and old-versions/ hold {sorted(new & old)}")
+    tasks = new | old
     if set(category) != tasks:
         raise ValueError(f"categories.yaml misses {sorted(tasks - set(category))} and names unknown {sorted(set(category) - tasks)}")
     count: dict[str, int] = {}
