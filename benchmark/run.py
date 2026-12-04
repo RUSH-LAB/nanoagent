@@ -7,7 +7,7 @@ Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 
 (what the harness wrote, its working directory) and raw/, the ground truth: every model request and its
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
 The harness gets the config's system prompt, the use case's prompt
-verbatim and the task's SKILL.md, installed in the folder of its private home it reads skills from; the
+verbatim and the task's skill folder, installed in the folder of its private home it reads skills from; the
 use case's verifier file judges what the run left (its folder: workspace/, transcript.json and raw/) against its stored
 EXPECTED, once transcript.json is written and before result.json is. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this task code
@@ -301,8 +301,8 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
 
 
 async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, pythons: tuple[Path, ...]) -> dict[str, Any]:
-    """``skill`` is the skill's name, its SKILL.md and its folder, whose other files (its resources) are installed
-    beside it; ``pythons``, the installs of the case's prepared environment's Python, which the harness reads."""
+    """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
+    file modes kept); ``pythons``, the installs of the case's prepared environment's Python, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
@@ -321,13 +321,8 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 
     try:
         with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, raw=raw) as (prefix, env):
-            name, text, source = skill
-            installed = Path(env["HOME"]) / given["skills"] / name
-            installed.mkdir(parents=True)
-            (installed / "SKILL.md").write_text(text, encoding="utf-8")
-            for resource in sorted(source.iterdir()):
-                if resource.is_file() and resource.name != "SKILL.md":
-                    (installed / resource.name).write_bytes(resource.read_bytes())
+            name, _, source = skill
+            shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
             runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
             started, wall, used = time.monotonic(), time.time(), cpu()
             try:
