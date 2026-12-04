@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick sanity check on the example.test. zone before I push it. www.example.test. has three A records: 192.0.2.10, 192.0.2.2 and 192.0.2.100 (TTL 300). api.example.test. is a CNAME to www.example.test. (TTL 60) and cdn.example.test. is a CNAME to api.example.test. (TTL 120). That's the whole zone. What do an A lookup for cdn.example.test. and an AAAA lookup for www.example.test. give? Put it in resolutions.csv please.",
+  "verifier": "verifiers/verifier_001.py"
+}

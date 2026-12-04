@@ -1,0 +1,7 @@
+{
+  "prompt": "zone.txt is the lab.test. zone. I'd expect eu.lab.test. to exist since the db1 and db2 boxes live under it, but I'm not sure that's how it works. Can you resolve A for eu.lab.test., db.lab.test., printer.lab.test. and db1.eu.lab.test. (that order) and save resolutions.csv?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "zone.txt": "use-cases/files/005/zone.txt"
+  }
+}

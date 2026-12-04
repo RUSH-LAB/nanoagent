@@ -1,0 +1,5 @@
+$ORIGIN lab.test.
+db1.eu.lab.test.         300   IN  A      192.0.2.11
+db2.eu.lab.test.         300   IN  A      192.0.2.12
+db.lab.test.             300   IN  CNAME  eu.lab.test.
+printer.lab.test.        300   IN  AAAA   2001:db8::5

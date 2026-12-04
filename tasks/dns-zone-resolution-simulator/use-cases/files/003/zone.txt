@@ -1,0 +1,9 @@
+$ORIGIN v6.test.
+app.v6.test.             300   IN  AAAA   2001:db8::10
+app.v6.test.             300   IN  AAAA   2001:db8::1:0
+app.v6.test.             300   IN  AAAA   2001:db8::9
+app.v6.test.             300   IN  AAAA   fe80::1
+app.v6.test.             300   IN  A      203.0.113.9
+app.v6.test.             300   IN  A      10.0.0.200
+app.v6.test.             300   IN  A      9.255.0.1
+www.v6.test.             30    IN  CNAME  app.v6.test.

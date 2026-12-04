@@ -1,0 +1,7 @@
+{
+  "prompt": "Our monitoring dashboard lists the addresses for www.v6.test. in some weird order and I want the real numeric order. The zone is in zone.txt. Resolve www.v6.test. for AAAA first and then for A, and write resolutions.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "zone.txt": "use-cases/files/003/zone.txt"
+  }
+}
