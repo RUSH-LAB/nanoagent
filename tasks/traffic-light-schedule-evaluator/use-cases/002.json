@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm doing a transit delay study. The light timings are in signals.csv (green start time plus green/yellow/red lengths, all in seconds) and the vehicles we logged are in arrivals.csv, same clock. Can you work out for each vehicle what color it hit, if it could go straight through, and the earliest time it could cross plus how long it waited? Save it as crossings.csv, same order as the arrivals file.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "signals.csv": "use-cases/files/002/signals.csv",
+    "arrivals.csv": "use-cases/files/002/arrivals.csv"
+  }
+}

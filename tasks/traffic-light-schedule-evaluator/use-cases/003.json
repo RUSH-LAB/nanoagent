@@ -1,0 +1,4 @@
+{
+  "prompt": "north-gate light: green begins at t=50, 12 s green / 3 s yellow / 15 s red, repeating. Cars came at v1 t=10, v2 t=35, v3 t=49, v4 t=50, v5 t=62. Some of these showed up before the 50 s mark, which I'm not sure how to handle. Write crossings.csv.",
+  "verifier": "verifiers/verifier_003.py"
+}
