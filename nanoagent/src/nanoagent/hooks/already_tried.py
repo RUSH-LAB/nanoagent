@@ -28,9 +28,17 @@ Where it runs
     checks the pair before the action tool runs. It sees only what the agent has already seen.
 
 What the agent sees
-    One line, flagged as a tool error, that says the memory reports the action as already taken
-    and asks for another action. A false positive must not trap the agent, so the block is soft:
-    the same call made again right after it goes through (counted as an override).
+    Two things, both only when the memory has something to say, so a task with nothing to repeat
+    costs nothing extra:
+
+    - ``annotate`` (default on): before each model turn, ``before_llm`` checks every action label
+      of each page that arrived since the last turn against the memory (one membership query per
+      label; a Bloom filter needs no listing of its keys) and, if any were already taken, adds one
+      line naming them and which of them failed. This saves the step a repeat would cost, which
+      matters under a tight step budget such as RUSH Lab's default of 6.
+    - ``block`` (default on): a repeat the agent asks for anyway is not run; the agent gets one
+      line, flagged as a tool error. A false positive must not trap the agent, so the block is
+      soft: the same call made again right after it goes through (counted as an override).
 
 Settings come from the hook's YAML (see ``nanoagent/configs/hooks``); ``make(**settings)``
 returns the hook object. All counts are kept in the run's ``ctx.state["already_tried"]``.
@@ -106,6 +114,14 @@ def page_of(output: str | None) -> dict[str, Any] | None:
     return page if isinstance(page, dict) and isinstance(page.get("url"), str) else None
 
 
+def _status(output: str | None) -> str | None:
+    try:
+        value = json.loads(output or "")
+    except (json.JSONDecodeError, TypeError):
+        return None
+    return value.get("status") if isinstance(value, dict) else None
+
+
 def page_text(page: dict[str, Any]) -> str:
     """A page's state text: its title, lines and actions (its URL is left out)."""
     parts = [str(page.get("title", ""))]
@@ -127,6 +143,8 @@ class AlreadyTried:
         url_field: str = "url",
         action_field: str = "action",
         persist: str | None = None,
+        annotate: bool = True,
+        block: bool = True,
     ) -> None:
         if memory not in ("bloom", "exact"):
             raise ValueError("memory must be bloom or exact")
@@ -138,6 +156,7 @@ class AlreadyTried:
         self.threshold, self.act_tool = int(threshold), act_tool
         self.page_tools = list(page_tools) if page_tools is not None else ["start", act_tool]
         self.url_field, self.action_field, self.persist = url_field, action_field, persist
+        self.annotate, self.block = bool(annotate), bool(block)
 
     # ---- per-run state ----------------------------------------------------------------------
 
@@ -161,6 +180,8 @@ class AlreadyTried:
                 "overrides": 0,
                 "recorded": 0,
                 "skipped_unknown_url": 0,
+                "arrived": [],  # (title, state id, actions) of pages seen since the last model turn
+                "notes": 0,
             }
         return state
 
@@ -185,8 +206,31 @@ class AlreadyTried:
     def session_start(self, ctx: Any) -> None:
         self._state(ctx)
 
+    def before_llm(self, ctx: Any) -> str | None:
+        if not self.annotate:
+            return None
+        state = self._state(ctx)
+        arrived, state["arrived"] = state["arrived"], []
+        parts, done = [], set()
+        for title, sid, actions in arrived:
+            if sid in done:
+                continue
+            done.add(sid)
+            store = state["store"]
+            tried = [action for action in actions if f"{sid}|{action}" in store]
+            if not tried:
+                continue
+            named = ", ".join(
+                f"{action!r} (failed)" if f"{sid}|{action}|failed" in store else repr(action) for action in tried
+            )
+            parts.append(f"on the page {title!r}, the memory reports these actions as already taken: {named}")
+        if not parts:
+            return None
+        state["notes"] += 1
+        return f"{PREFIX} " + "; ".join(parts) + ". Taking them again repeats work already done; prefer an action not taken yet."
+
     def before_tool(self, ctx: Any) -> str | None:
-        if ctx.tool_name != self.act_tool:
+        if ctx.tool_name != self.act_tool or not self.block:
             return None
         state = self._state(ctx)
         url, action = ctx.tool_input.get(self.url_field), ctx.tool_input.get(self.action_field)
@@ -218,13 +262,18 @@ class AlreadyTried:
             sid = state["url_state"].get(url)
             if sid is not None and isinstance(action, str):
                 state["store"].add(f"{sid}|{action}")
+                if ctx.is_error or _status(ctx.tool_output) == "error":
+                    state["store"].add(f"{sid}|{action}|failed")
                 state["recorded"] += 1
                 self._save(state)
         if ctx.tool_name in self.page_tools:
             page = page_of(ctx.tool_output)
             if page is not None:
-                state["url_state"][page["url"]] = self._state_id(state, page)
+                sid = self._state_id(state, page)
+                state["url_state"][page["url"]] = sid
                 state["url_title"][page["url"]] = str(page.get("title", ""))
+                actions = [str(action) for action in page.get("actions", [])]
+                state["arrived"].append((str(page.get("title", "")), sid, actions))
 
 
 def make(**settings: Any) -> AlreadyTried:

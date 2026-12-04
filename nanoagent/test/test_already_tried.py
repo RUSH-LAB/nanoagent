@@ -150,3 +150,44 @@ def test_bad_settings_are_refused():
         AlreadyTried(memory="lru")
     with pytest.raises(ValueError):
         AlreadyTried(memory="exact", persist="x.json")
+
+
+def note(run):
+    return run.hook.before_llm(run.ctx("before_llm"))
+
+
+def test_a_page_with_nothing_tried_adds_no_note():
+    run = Run(AlreadyTried())
+    run.start(page("https://a/s/1", "Home"))
+    assert note(run) is None
+    assert run.counts["notes"] == 0
+
+
+def test_a_failed_action_is_named_before_the_agent_can_repeat_it():
+    run = Run(AlreadyTried())
+    run.start(page("https://a/s/1", "Checkout", "x", ("Place order", "Confirm on the secure page")))
+    assert note(run) is None
+    failed = json.dumps({"status": "error", "message": "503", "page": json.loads(page("https://a/s/1", "Checkout", "x", ("Place order", "Confirm on the secure page")))["page"]})
+    run.act("https://a/s/1", "Place order", failed)
+    text = note(run)
+    assert text is not None and "'Place order' (failed)" in text and "Confirm" not in text
+    assert note(run) is None  # said once per arrival, not every turn
+
+
+def test_a_revisit_under_new_noise_names_what_was_taken_there():
+    run = Run(AlreadyTried(memory="exact"))
+    run.start(page("https://a/s/1", "Home", "x1"))
+    run.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y1", ("Back",)))
+    note(run)
+    run.act("https://a/s/2", "Back", page("https://a/s/9", "Home", "z9"))
+    text = note(run)
+    assert text is not None and "'Next'" in text and "(failed)" not in text
+
+
+def test_annotate_and_block_can_be_turned_off():
+    run = Run(AlreadyTried(annotate=False, block=False))
+    run.start(page("https://a/s/1", "Home"))
+    run.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y", ("Pay",)))
+    assert run.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y", ("Pay",))) is None
+    run.act("https://a/s/2", "Pay", page("https://a/s/1", "Home"))
+    assert note(run) is None
