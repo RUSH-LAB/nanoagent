@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from Dana: \"Before we feed inventory.py into the clone detector, its identifiers need to be canonicalized. Can someone do that today?\" The file is in this folder, could you take care of it?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "inventory.py": "use-cases/files/003/inventory.py"
+  }
+}

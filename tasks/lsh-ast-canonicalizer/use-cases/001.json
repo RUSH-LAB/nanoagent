@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you normalize the variable and function names in word_count.py? It's in this folder. I want to compare it against a few other versions of the script later.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "word_count.py": "use-cases/files/001/word_count.py"
+  }
+}

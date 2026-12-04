@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm grading lab 4 and Maria's and Kevin's submissions look suspiciously alike to me, just with different names and comments. Both files are in this folder. Could you make a name-neutral version of each so I can put them side by side, and tell me whether they come out the same?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "kevin_lab4.py": "use-cases/files/002/kevin_lab4.py",
+    "maria_lab4.py": "use-cases/files/002/maria_lab4.py"
+  }
+}

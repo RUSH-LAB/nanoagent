@@ -1,0 +1,7 @@
+{
+  "prompt": "canonicalize the names in report.py pls",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "report.py": "use-cases/files/004/report.py"
+  }
+}
