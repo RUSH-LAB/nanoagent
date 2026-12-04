@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, can you validate this identifier? It's an IBAN, and the value is exactly \"gb82 west 1234 5698 7654 32\" – all lowercase with spaces. I know the skill says for IBANs we remove spaces, uppercase everything, and the country code has to be in the registry, with lengths like GB having 22, DE also 22, and NO having 15, and so on. Please use the validate-identifier skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
