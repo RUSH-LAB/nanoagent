@@ -1,0 +1,8 @@
+{
+  "prompt": "Another Munich request from Sabine for 9 December, standards meeting the next morning. Record in trip.json, search results in offers.json. Book it or not?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip.json": "use-cases/files/002/trip.json",
+    "offers.json": "use-cases/files/002/offers.json"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Hélène Fabre: \"I'm spending the weekend in Zurich before the Rome meeting on Monday 14 December at 10:00, so please book me from Zurich to Rome on Sunday the 13th.\" Trip record and the searches (Zurich and Paris, both to Rome) are in trip.json and offers.json.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

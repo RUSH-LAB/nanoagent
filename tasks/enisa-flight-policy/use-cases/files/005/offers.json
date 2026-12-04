@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "CA8C-KW6B",
+    "carrier": "Swiss",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 16800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "LX 1496",
+        "origin": "ZRH",
+        "destination": "FCO",
+        "depart_local": "2026-12-13 10:20",
+        "arrive_local": "2026-12-13 11:40",
+        "depart_utc": "2026-12-13 09:20",
+        "arrive_utc": "2026-12-13 10:40",
+        "scheduled_minutes": 80
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 80,
+    "elapsed_minutes": 80,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Q4ZT-BE9U",
+    "carrier": "Swiss",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 15200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "LX 537",
+        "origin": "ZRH",
+        "destination": "FCO",
+        "depart_local": "2026-12-13 17:45",
+        "arrive_local": "2026-12-13 19:05",
+        "depart_utc": "2026-12-13 16:45",
+        "arrive_utc": "2026-12-13 18:05",
+        "scheduled_minutes": 80
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 80,
+    "elapsed_minutes": 80,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "L4F9-HP8P",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 13900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 2871",
+        "origin": "CDG",
+        "destination": "FCO",
+        "depart_local": "2026-12-13 11:05",
+        "arrive_local": "2026-12-13 12:55",
+        "depart_utc": "2026-12-13 10:05",
+        "arrive_utc": "2026-12-13 11:55",
+        "scheduled_minutes": 110
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 110,
+    "elapsed_minutes": 110,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZMFM-9FTJ",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 17100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 1637",
+        "origin": "CDG",
+        "destination": "FCO",
+        "depart_local": "2026-12-13 18:10",
+        "arrive_local": "2026-12-13 20:00",
+        "depart_utc": "2026-12-13 17:10",
+        "arrive_utc": "2026-12-13 19:00",
+        "scheduled_minutes": 110
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 110,
+    "elapsed_minutes": 110,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

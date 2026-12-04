@@ -1,0 +1,59 @@
+{
+  "traveller_name": "Hélène Fabre",
+  "traveller_title": "Market Certification Officer",
+  "passenger": "STAFF_MEMBER",
+  "accompanies": "",
+  "place_of_employment": "Paris, France",
+  "origin": {
+    "code": "ZRH",
+    "name": "Zurich Airport",
+    "city": "Zurich",
+    "country": "CH"
+  },
+  "destination": {
+    "code": "FCO",
+    "name": "Rome Fiumicino Airport",
+    "city": "Rome",
+    "country": "IT"
+  },
+  "travel_date": "2026-12-13",
+  "booking_date": "2026-11-24",
+  "travel_kind": "MISSION",
+  "purpose": "Certification scheme meeting, Rome, 14 December from 10:00",
+  "must_land_by": "",
+  "settledness": "FIRM",
+  "costs_met_by": "AGENCY",
+  "rail_km": 1420,
+  "rail_fare_cents": 29800,
+  "rail_minutes": 660,
+  "planned_return": "Rome to Paris nonstop on 14 December, evening",
+  "planned_return_minutes": [
+    125
+  ],
+  "requested_cabin": "ECONOMY",
+  "wants_changeable_fare": false,
+  "prefers_nonstop": false,
+  "approvals": [
+    {
+      "signer_name": "Claire Dubois",
+      "signer_title": "Head of Unit",
+      "role": "LINE_MANAGER",
+      "subject": "MISSION_ORDER",
+      "outcome": "GRANTED",
+      "wording": "Mission order signed: Paris to Rome and back, 13-14 December, by air.",
+      "given_on": "2026-11-20"
+    },
+    {
+      "signer_name": "Eleni Papadaki",
+      "signer_title": "Head of Resources, authorising officer for commitments",
+      "role": "AUTHORISING_OFFICER",
+      "subject": "MISSION_ORDER",
+      "outcome": "GRANTED",
+      "wording": "Mission order signed: Paris to Rome and back, 13-14 December, by air.",
+      "given_on": "2026-11-20"
+    }
+  ],
+  "notes": [
+    "The traveller spends the weekend in Zurich privately; no leave is booked, and no request to depart from Zurich has been signed."
+  ]
+}
