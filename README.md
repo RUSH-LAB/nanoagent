@@ -51,7 +51,7 @@ def check(run):
 
 ## A run
 
-One case, one harness, one model. The harness gets the system prompt `You are a helpful assistant.`, the case's prompt as the user prompt, and its task's skill installed where it reads skills, and runs as a single agent loop (its subagent tools off). When the harness ends without an error, the case's verifier judges the run's folder, after `transcript.json` is written and before `result.json`. Every model call goes through `benchmark/proxy.py`, with one provider, reasoning effort and output limit for all harnesses.
+One case, one harness, one model. The harness gets the system prompt `You are a helpful assistant.`, the case's prompt as the user prompt, and its task's skill installed where it reads skills, and runs as a single agent loop (its subagent tools off). When the harness ends without an error, the case's verifier judges the run's folder, after `transcript.json` is written and before `result.json`. Every model call goes through `benchmark/proxy.py`, with one provider, reasoning effort and output limit for all harnesses. The proxy answers a request for any other model than the run's with a 404 itself, without failing the run: such a request comes from a program the agent wrote, not from the harness.
 
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`

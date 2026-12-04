@@ -25,7 +25,11 @@ the order the requests came. The first model request's system prompt and tools, 
 :meth:`Proxy.setup`, and the text the harness put in its requests (:meth:`Proxy.injected`) is read from
 them as sent. A model request OpenRouter does not answer with success,
 or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path is
-refused. Other requests (a GET of the model list) pass through unchanged.
+refused. A model request for another model than the run's never goes to OpenRouter: the proxy answers it
+404 itself and logs it (``refused``), and the run goes on. Every harness asks for the run's model; such a
+request comes from a program the agent wrote and ran (one, on 2026-12-04, asked for a Claude model by its
+default name), and what the agent made of the refusal is its own doing, judged with the run. Other requests
+(a GET of the model list) pass through unchanged.
 """
 
 from __future__ import annotations
@@ -277,11 +281,12 @@ class Server(ThreadingHTTPServer):
 class Proxy:
     """Serves on 127.0.0.1 while in its ``with``; ``base_url`` is OpenRouter's ``upstream`` API root through it."""
 
-    def __init__(self, upstream: str, provider: str, effort: str, max_output: int, raw: Path, max_uploads: int, slots: Path) -> None:
+    def __init__(self, upstream: str, model: str, provider: str, effort: str, max_output: int, raw: Path, max_uploads: int, slots: Path) -> None:
         parts = urlsplit(upstream)
         if parts.scheme != "https":
             raise ValueError(f"OpenRouter's base_url must be https: {upstream}")
         self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "calls.jsonl"
+        self.model = model
         self.bodies = raw
         self.bodies.mkdir(parents=True)
         self.count = 0
@@ -376,6 +381,11 @@ class Proxy:
                 except ValueError as error:
                     proxy.fail(f"the proxy refused POST {self.path}: {error}")
                     self.reply(400, json.dumps({"error": {"message": str(error)}}).encode())
+                    return
+                if body.get("model") != proxy.model:
+                    message = f"model {body.get('model')!r} is not available here; the only model is {proxy.model!r}"
+                    proxy.record({"t": time.time(), "path": self.path, "refused": message, "body": {name: value for name, value in body.items() if name not in BULK}})
+                    self.reply(404, json.dumps({"type": "error", "error": {"type": "not_found_error", "message": message}}).encode())
                     return
                 self.forward(body)
 

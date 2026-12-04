@@ -278,7 +278,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
     with (
-        Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
+        Proxy(route.base_url, model, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
         done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", venv, pythons)
