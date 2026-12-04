@@ -1,0 +1,7 @@
+{
+  "prompt": "Our little moneyfmt library had green tests a couple of months ago and now they fail on main, and nobody remembers touching anything important in between. I exported the whole commit history to moneyfmt.json. Could you work out which commit broke the tests?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "moneyfmt.json": "use-cases/files/001/moneyfmt.json"
+  }
+}

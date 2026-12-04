@@ -1,0 +1,7 @@
+{
+  "prompt": "A teammate swears the rounding fix is what broke csvsum's tests and wants it reverted, but I'd rather be sure first. The tests passed on the very first commit and fail now. The history is in csvsum.json. Which commit actually broke them?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "csvsum.json": "use-cases/files/005/csvsum.json"
+  }
+}
