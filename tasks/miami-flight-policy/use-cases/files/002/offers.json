@@ -1,0 +1,182 @@
+[
+  {
+    "offer_id": "9Q8D-RPFM",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 33800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2170",
+        "origin": "MIA",
+        "destination": "DFW",
+        "depart_local": "2027-06-21 07:40",
+        "arrive_local": "2027-06-21 09:30",
+        "depart_utc": "2027-06-21 12:40",
+        "arrive_utc": "2027-06-21 15:30",
+        "scheduled_minutes": 170
+      },
+      {
+        "flight_number": "AA 112",
+        "origin": "DFW",
+        "destination": "DEN",
+        "depart_local": "2027-06-21 10:35",
+        "arrive_local": "2027-06-21 11:35",
+        "depart_utc": "2027-06-21 16:35",
+        "arrive_utc": "2027-06-21 18:35",
+        "scheduled_minutes": 120
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 290,
+    "elapsed_minutes": 355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "TEHP-HGTT",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 49000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2170",
+        "origin": "MIA",
+        "destination": "DFW",
+        "depart_local": "2027-06-21 07:40",
+        "arrive_local": "2027-06-21 09:30",
+        "depart_utc": "2027-06-21 12:40",
+        "arrive_utc": "2027-06-21 15:30",
+        "scheduled_minutes": 170
+      },
+      {
+        "flight_number": "AA 112",
+        "origin": "DFW",
+        "destination": "DEN",
+        "depart_local": "2027-06-21 10:35",
+        "arrive_local": "2027-06-21 11:35",
+        "depart_utc": "2027-06-21 16:35",
+        "arrive_utc": "2027-06-21 18:35",
+        "scheduled_minutes": 120
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 290,
+    "elapsed_minutes": 355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "L3Q9-45FS",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 32400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 1612",
+        "origin": "MIA",
+        "destination": "ATL",
+        "depart_local": "2027-06-21 08:25",
+        "arrive_local": "2027-06-21 10:15",
+        "depart_utc": "2027-06-21 13:25",
+        "arrive_utc": "2027-06-21 15:15",
+        "scheduled_minutes": 110
+      },
+      {
+        "flight_number": "DL 445",
+        "origin": "ATL",
+        "destination": "DEN",
+        "depart_local": "2027-06-21 11:15",
+        "arrive_local": "2027-06-21 12:35",
+        "depart_utc": "2027-06-21 16:15",
+        "arrive_utc": "2027-06-21 19:35",
+        "scheduled_minutes": 200
+      }
+    ],
+    "layover_minutes": [
+      60
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 310,
+    "elapsed_minutes": 370,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "XTGV-SGDJ",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 48800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 1612",
+        "origin": "MIA",
+        "destination": "ATL",
+        "depart_local": "2027-06-21 08:25",
+        "arrive_local": "2027-06-21 10:15",
+        "depart_utc": "2027-06-21 13:25",
+        "arrive_utc": "2027-06-21 15:15",
+        "scheduled_minutes": 110
+      },
+      {
+        "flight_number": "DL 445",
+        "origin": "ATL",
+        "destination": "DEN",
+        "depart_local": "2027-06-21 11:15",
+        "arrive_local": "2027-06-21 12:35",
+        "depart_utc": "2027-06-21 16:15",
+        "arrive_utc": "2027-06-21 19:35",
+        "scheduled_minutes": 200
+      }
+    ],
+    "layover_minutes": [
+      60
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 310,
+    "elapsed_minutes": 370,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

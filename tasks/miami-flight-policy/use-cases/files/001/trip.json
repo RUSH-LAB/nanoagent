@@ -1,0 +1,48 @@
+{
+  "traveller_name": "Marcus Bell",
+  "traveller_title": "Research Computing Analyst",
+  "university_role": "STAFF",
+  "passenger": "TRAVELLER",
+  "accompanies": "",
+  "companion_contribution": "",
+  "origin": {
+    "code": "MIA",
+    "name": "Miami International Airport",
+    "city": "Miami",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "travel_date": "2027-05-17",
+  "return_date": "",
+  "booking_date": "2027-04-12",
+  "business_starts": "2027-05-18 09:00",
+  "purpose": "Research computing workshop in Denver",
+  "purpose_kind": "CONFERENCE",
+  "funding": "Department operating budget",
+  "personal_days": "",
+  "requested_cabin": "PREMIUM_ECONOMY",
+  "requested_routing": "ANY",
+  "requested_airline": "",
+  "desired_departure": "",
+  "stated_reason": "",
+  "abroad_approvals_on_file": false,
+  "sign_offs": [
+    {
+      "role": "SUPERVISOR",
+      "name": "Angela Pruitt",
+      "subject": "TRIP",
+      "covers": "Approves the traveller's trip in advance, as supervisor"
+    },
+    {
+      "role": "VICE_PRESIDENT",
+      "name": "VP Robert Lin",
+      "subject": "TRIP",
+      "covers": "Approves the traveller's trip in advance, as vice president"
+    }
+  ]
+}

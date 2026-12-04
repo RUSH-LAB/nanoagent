@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "LVUX-D552",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 102000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1592",
+        "origin": "MIA",
+        "destination": "LHR",
+        "depart_local": "2027-06-13 18:10",
+        "arrive_local": "2027-06-14 07:55",
+        "depart_utc": "2027-06-13 23:10",
+        "arrive_utc": "2027-06-14 07:55",
+        "scheduled_minutes": 525
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 525,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4M2A-C2RS",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 520000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1592",
+        "origin": "MIA",
+        "destination": "LHR",
+        "depart_local": "2027-06-13 18:10",
+        "arrive_local": "2027-06-14 07:55",
+        "depart_utc": "2027-06-13 23:10",
+        "arrive_utc": "2027-06-14 07:55",
+        "scheduled_minutes": 525
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 525,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BRYL-ZVEU",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 79500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 2834",
+        "origin": "MIA",
+        "destination": "LHR",
+        "depart_local": "2027-06-13 19:00",
+        "arrive_local": "2027-06-14 08:50",
+        "depart_utc": "2027-06-14 00:00",
+        "arrive_utc": "2027-06-14 08:50",
+        "scheduled_minutes": 530
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 530,
+    "elapsed_minutes": 530,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "K4B3-NRKY",
+    "carrier": "Virgin Atlantic",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "VS 1277",
+        "origin": "MIA",
+        "destination": "LHR",
+        "depart_local": "2027-06-13 20:15",
+        "arrive_local": "2027-06-14 10:00",
+        "depart_utc": "2027-06-14 01:15",
+        "arrive_utc": "2027-06-14 10:00",
+        "scheduled_minutes": 525
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 525,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
