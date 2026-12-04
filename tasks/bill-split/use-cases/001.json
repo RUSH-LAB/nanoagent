@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you use the split-bill skill to split last night's dinner bill and write the result to answer.json? There were four of us: Kai, Lena, Mo and Noor. Kai had the curry for $16.00, Lena had the noodles for $14.00, and Mo had two beers at $6.00 each. Kai, Lena and Mo also shared a birthday cake for $8.00; Noor didn't order anything. The curry, noodles and cake are food and the beers are alcohol. Tax is 7.5% on food and 10% on alcohol, and we're tipping 15%. We had a coupon for $6.00 off the curry and noodles together. It was Lena's birthday, so she's our treat: the rest of us cover her share.",
+  "prompt": "Three of us got pizza last night and I want to pay everyone back fairly. Priya and Tom split a margherita pizza ($18.00), Wes had a caesar salad ($11.50), and all three of us shared garlic knots ($7.00). Everything's food, tax is 8.875%, and we tipped 20%. What does each person owe?",
   "verifier": "verifiers/verifier_001.py"
 }
