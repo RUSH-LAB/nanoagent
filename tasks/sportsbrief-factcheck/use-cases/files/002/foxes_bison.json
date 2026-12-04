@@ -1,0 +1,88 @@
+{
+  "home_team": "Summit Foxes",
+  "away_team": "Prairie Bison",
+  "home_score": 88,
+  "away_score": 80,
+  "players": [
+    {
+      "player": "Teo Lindqvist",
+      "team": "Summit Foxes",
+      "minutes": 37,
+      "points": 24,
+      "rebounds": 5,
+      "assists": 6
+    },
+    {
+      "player": "Ada Mensah",
+      "team": "Summit Foxes",
+      "minutes": 32,
+      "points": 17,
+      "rebounds": 9,
+      "assists": 3
+    },
+    {
+      "player": "Felix Oyinlola",
+      "team": "Summit Foxes",
+      "minutes": 29,
+      "points": 15,
+      "rebounds": 7,
+      "assists": 2
+    },
+    {
+      "player": "Hana Sato",
+      "team": "Summit Foxes",
+      "minutes": 30,
+      "points": 20,
+      "rebounds": 4,
+      "assists": 5
+    },
+    {
+      "player": "Marcus Delgado",
+      "team": "Summit Foxes",
+      "minutes": 24,
+      "points": 12,
+      "rebounds": 10,
+      "assists": 1
+    },
+    {
+      "player": "Jalen Petrov",
+      "team": "Prairie Bison",
+      "minutes": 36,
+      "points": 19,
+      "rebounds": 6,
+      "assists": 4
+    },
+    {
+      "player": "Luca Marsh",
+      "team": "Prairie Bison",
+      "minutes": 30,
+      "points": 14,
+      "rebounds": 3,
+      "assists": 7
+    },
+    {
+      "player": "Owen Takahashi",
+      "team": "Prairie Bison",
+      "minutes": 28,
+      "points": 16,
+      "rebounds": 9,
+      "assists": 2
+    },
+    {
+      "player": "Zara Hollis",
+      "team": "Prairie Bison",
+      "minutes": 26,
+      "points": 13,
+      "rebounds": 8,
+      "assists": 3
+    },
+    {
+      "player": "Nico Fontaine",
+      "team": "Prairie Bison",
+      "minutes": 22,
+      "points": 18,
+      "rebounds": 5,
+      "assists": 1
+    }
+  ]
+}

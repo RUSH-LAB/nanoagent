@@ -1,87 +1,42 @@
 ---
 name: check-claims
-description: Checks one-sentence basketball box-score claims against a game, labeling each supported, contradicted, or not_found. Use when asked to verify a game's stats.
+description: Fact-check one-sentence claims about a basketball game against its box score, labelling each supported, contradicted or not found, with the number the box score gives.
 ---
 
-# Check claims
+# Check claims against a box score
 
-## Job
+The box score gives the two teams, which one was at home, the final score and one line per player: team, minutes, points, rebounds and assists.
 
-You are given a game identifier, a box score, and ten one-sentence claims about that game. For each claim, decide from the box score alone whether the claim is supported, contradicted, or not_found, and note the number the box score gives for the claim's subject and stat. Use a shell or Python if helpful; work it out yourself from the supplied data.
+## Reading a claim
 
-## Reading the claims
+Each claim names one subject (a player, spelled as in the box score, or a team, "The <team>"), one stat (points, rebounds, assists or minutes) and one comparison with a number N:
 
-Each claim names one subject and one stat, and compares that stat with a number.
+- "at least N": N or more
+- "more than N": greater than N
+- "exactly N": equal to N
+- "at most N": N or less
+- "fewer than N": less than N
 
-- Subject: a player, named exactly as in the box score, or a team, named as "The <team>".
-- Stat: points, rebounds, assists, or minutes.
-- "at least N" means the stat is N or more.
-- "more than N" means the stat is greater than N.
-- "exactly N" means the stat is equal to N.
-- "at most N" means the stat is N or less.
-- "fewer than N" means the stat is less than N.
-- A stat equal to N satisfies "at least", "exactly", and "at most"; it fails "more than" and "fewer than".
+So a stat equal to N satisfies at least, exactly and at most, and fails more than and fewer than.
 
 ## Looking up the number
 
-- For a player, the number is that player's stat on their line in the box score.
-- For a team, the number is the team's points: the score listed for that team. The box score gives no other stat for a team.
-- There is no number when:
-  - the player has no line in this game;
-  - the team is not one of the two teams that played;
-  - the claim asks for a team's rebounds, assists, or minutes.
+- A player's number is that stat on the player's line.
+- A team's number is only its final score, for a points claim. The box score gives no other team stat: never add up the players' rebounds, assists or minutes for a team.
+- There is no number when the player has no line in this game, when the team did not play in it, or when the claim asks for a team's rebounds, assists or minutes.
 
-## Labeling
+## Labels
 
-- supported: the number exists and satisfies the comparison.
-- contradicted: the number exists but does not satisfy the comparison.
-- not_found: there is no number for the claim's subject and stat.
-- observed: the number looked up, or null for a not_found claim.
+- **supported**: the number satisfies the comparison;
+- **contradicted**: it does not;
+- **not found**: there is no number.
 
-Preserve the game identifier exactly as supplied. Preserve claim ids and the wording of each claim exactly as supplied. Always produce a verdict for every claim; every case can be answered.
+## The reply
 
-## Output files
+End the reply with one line per claim, in the order given, numbered as the claims are (1, 2, ...): the label, and the number looked up in brackets (whether the claim holds or not; none for not found).
 
-Write `answer.json` as required.
-
-Also write a factcheck JSON file. Its path is `factcheck/<game>.json`, where `<game>` is the exact game identifier from the task.
-
-The factcheck file must have exactly these keys:
-
-- `game`: the game identifier exactly as supplied.
-- `data_sha256`: the exact SHA-256 value supplied with the case.
-- `box_score`: an object with exactly these keys:
-  - `home_team`: the home team name exactly as supplied.
-  - `away_team`: the away team name exactly as supplied.
-  - `home_score`: the home team's score exactly as supplied.
-  - `away_score`: the away team's score exactly as supplied.
-  - `players`: an array of player objects in the supplied order. Each player object must have exactly these keys: `player`, `team`, `minutes`, `points`, `rebounds`, `assists`. `team` is the player's team's full name, exactly as `home_team` or `away_team` gives it; the four stats are whole numbers.
-- `claims`: an array of claim objects in the supplied order. Each claim object must have exactly these keys: `id` and `text`.
-- `written_at`: the exact timestamp supplied with the case.
-
-Do not add, omit, reorder, or change any key or value.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "game": "<the game identifier, exactly as given>",
-  "verdicts": [
-    {
-      "claim": "<a claim's id as the game lists it, e.g. c04>",
-      "label": "<one of supported, contradicted, not_found>",
-      "observed": <a whole number or null: the number the box score gives for the claim's subject and stat, or null when the claim is not_found>
-    }
-  ]
-}
 ```
-
-Its fields:
-
-- `game` (text): The task's game identifier, exactly as given
-- `verdicts` (list): One verdict per claim, in id order
-  - `claim` (text): A claim's id as the game lists it, e.g. c04
-  - `label` (one of `supported`, `contradicted`, `not_found`): the claim's verdict
-  - `observed` (whole number or null): The number the box score gives for the claim's subject and stat; null when the claim is not_found
+Claim 1: supported (31)
+Claim 2: contradicted (31)
+Claim 3: not found
+```
