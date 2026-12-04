@@ -1,59 +1,29 @@
 ---
 name: audit-calls
-description: Audits an API call log for model swaps by comparing outputs to known models' reference outputs. Use it when asked whether each call truly came from the model it claims.
+description: Audit an LLM API call log for model swaps by matching each call's output exactly against known models' temperature-0 reference outputs, and save the verdicts as audit.csv.
 ---
 
-# Audit calls
+# Audit an API log for model swaps
 
-## Job
+You get the known models with each one's exact output for every probe prompt at temperature 0 (the references), and a log of API calls, each with its id, the model the API claimed, the prompt id, the temperature and the output.
 
-Audit every call in the API call log supplied in the case. You are given the known models, the probe prompts, each known model's reference output for each probe prompt, and the ordered list of API calls. For each call, decide whether its output matches one or more known model reference outputs and whether the model named by the call is one of those matches. Work from the data in the message; use a shell, Python, or other tools as you like.
+## Each call, in the log's order
 
-## Only verifiable calls can be compared
+1. **Unverifiable**: the temperature is not 0, or the prompt id is not one of the probes. A reference only holds at temperature 0 on a probe, so do not compare such a call at all, even when its output looks exactly like a reference. It matches no model.
+2. Otherwise compare the output with every known model's reference for that probe. A model matches only when the two are **equal character for character**: one changed word, a missing or extra punctuation mark, or a trailing space means no match. Several models can match when they share the same reference.
+3. The verdict:
+   - **genuine**: the claimed model is among the matching models;
+   - **swapped**: some model matches but not the claimed one, including when the claimed model is not a known model at all;
+   - **unknown**: no model matches. Never name the "closest" model for such a call.
 
-A call is `unverifiable` if:
+Read outputs exactly as stored (from the file with code, not by eye), so trailing spaces and punctuation are not lost.
 
-- its temperature is not exactly 0, or
-- its prompt identifier is not one of the probe prompts.
+## The result
 
-Do not compare an unverifiable call's output to any reference output, even if it appears identical.
+Save `audit.csv` in the working folder with the header
 
-## Matching
-
-For each verifiable call, compare its output with every known model's reference output for the same prompt. Equality is exact, character for character. One different word, one punctuation mark, or one trailing space means no match.
-
-The matching models are all known models whose reference output for that prompt equals the call's output exactly. If two known models share the same reference and it matches, both match. Write the matching model names sorted by model name, A to Z.
-
-## Verdicts
-
-- `genuine`: the model the call claims is in the matching models.
-- `swapped`: the matching models are not empty, but the model the call claims is not among them. This includes a call claiming a model that is not one of the known models.
-- `unknown`: the matching models are empty. Do not name a model for an unknown call even if the output is close to a reference.
-- `unverifiable`: temperature not exactly 0, or prompt identifier not one of the probes; matching models are empty.
-
-Submit one audit for each call, in the log's order, with the call's identifier, verdict, and matching models. For `unknown` and `unverifiable`, matching models are empty.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "audits": [
-    {
-      "call_id": "<the call's id in the log>",
-      "verdict": "<one of genuine, swapped, unknown, unverifiable>",
-      "matched_models": [
-        "<string>"
-      ]
-    }
-  ]
-}
+```
+call_id,verdict,matched_models
 ```
 
-Its fields:
-
-- `audits` (list): One audit per call, in the log's order
-  - `call_id` (text): The call's id in the log
-  - `verdict` (one of `genuine`, `swapped`, `unknown`, `unverifiable`): The call's verdict
-  - `matched_models` (list): The known models whose reference output for the call's prompt equals its output exactly, sorted by name; empty for an unverifiable call
+and one row per call in the log's order: the call id as given, the verdict in lower case (`genuine`, `swapped`, `unknown` or `unverifiable`), and the matching models sorted by name and joined with `;` (empty when none).

@@ -1,0 +1,55 @@
+{
+  "models": [
+    "atlas-7b",
+    "borealis-13b",
+    "cobalt-34b",
+    "dynamo-70b"
+  ],
+  "probes": {
+    "p1": {
+      "prompt": "Name the capital of Australia in one word.",
+      "reference_outputs": {
+        "atlas-7b": "Canberra.",
+        "borealis-13b": "Canberra",
+        "cobalt-34b": "The capital is Canberra.",
+        "dynamo-70b": "Canberra is the capital."
+      }
+    },
+    "p2": {
+      "prompt": "Give the next prime number after 11.",
+      "reference_outputs": {
+        "atlas-7b": "13",
+        "borealis-13b": "13.",
+        "cobalt-34b": "The next prime is 13.",
+        "dynamo-70b": "After 11 comes 13."
+      }
+    },
+    "p3": {
+      "prompt": "Translate 'good morning' into French.",
+      "reference_outputs": {
+        "atlas-7b": "Bonjour.",
+        "borealis-13b": "Bonjour!",
+        "cobalt-34b": "Bonjour.",
+        "dynamo-70b": "In French: Bonjour."
+      }
+    },
+    "p4": {
+      "prompt": "What is 17 * 23?",
+      "reference_outputs": {
+        "atlas-7b": "391",
+        "borealis-13b": "17 * 23 = 391",
+        "cobalt-34b": "391.",
+        "dynamo-70b": "The product is 391."
+      }
+    },
+    "p5": {
+      "prompt": "Complete the phrase: the quick brown fox",
+      "reference_outputs": {
+        "atlas-7b": "jumps over the lazy dog.",
+        "borealis-13b": "The quick brown fox jumps over the lazy dog.",
+        "cobalt-34b": "jumps over the lazy dog",
+        "dynamo-70b": "...jumps over the lazy dog."
+      }
+    }
+  }
+}

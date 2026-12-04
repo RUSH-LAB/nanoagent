@@ -1,0 +1,6 @@
+{"call_id": "c01", "model": "atlas-7b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c02", "model": "cobalt-34b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c03", "model": "borealis-13b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c04", "model": "dynamo-70b", "prompt_id": "p3", "temperature": 0.0, "output": "In French: Bonjour."}
+{"call_id": "c05", "model": "cobalt-34b", "prompt_id": "p1", "temperature": 0.0, "output": "The capital is Canberra."}
+{"call_id": "c06", "model": "atlas-7b", "prompt_id": "p2", "temperature": 0.0, "output": "After 11 comes 13."}

@@ -1,53 +1,37 @@
-"""Use case 001 of model-swap-audit: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of model-swap-audit: is audit.csv right?
 
-    python3 tasks/model-swap-audit/verifiers/verifier_001.py <run folder>
-
-answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
-written, and true or false never taken for a number. The reason names the first value that differs.
-EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
+audit.csv must hold the header and exactly EXPECTED's rows in order, whitespace around cells, a BOM and blank lines ignored.
 """
 
-import json
-import sys
+import csv
+import io
 from pathlib import Path
 
-EXPECTED = {'audits': [{'call_id': 'c01', 'verdict': 'genuine', 'matched_models': ['atlas-7b', 'cobalt-34b']},
-            {'call_id': 'c02', 'verdict': 'genuine', 'matched_models': ['atlas-7b', 'cobalt-34b']},
-            {'call_id': 'c03', 'verdict': 'swapped', 'matched_models': ['atlas-7b', 'cobalt-34b']},
-            {'call_id': 'c04', 'verdict': 'genuine', 'matched_models': ['dynamo-70b']},
-            {'call_id': 'c05', 'verdict': 'genuine', 'matched_models': ['cobalt-34b']},
-            {'call_id': 'c06', 'verdict': 'swapped', 'matched_models': ['dynamo-70b']}]}
+EXPECTED = [
+    ["call_id", "verdict", "matched_models"],
+    ["c01", "unknown", ""],
+    ["c02", "unknown", ""],
+    ["c03", "genuine", "dynamo-70b"],
+    ["c04", "unknown", ""],
+    ["c05", "genuine", "atlas-7b"],
+    ["c06", "unknown", ""],
+]
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
+    path = Path(run) / "workspace" / "audit.csv"
+    if not path.is_file():
+        return {"correct": False, "reason": "there is no audit.csv"}
     try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if EXPECTED is None:
-        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
-        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
-    pending = [("answer.json", answer, EXPECTED)]
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "answer.json equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+        rows = [[cell.strip() for cell in row] for row in csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig"))) if any(cell.strip() for cell in row)]
+    except (UnicodeDecodeError, csv.Error) as error:
+        return {"correct": False, "reason": f"audit.csv is not a readable CSV: {error}"}
+    if not rows or rows[0] != EXPECTED[0]:
+        return {"correct": False, "reason": f"audit.csv's header is {rows[0] if rows else None}, not {EXPECTED[0]}"}
+    got, want = rows[1:], EXPECTED[1:]
+    if len(got) != len(want):
+        return {"correct": False, "reason": f"audit.csv has {len(got)} rows, not {len(want)}"}
+    for row, expected in zip(got, want):
+        if row != expected:
+            return {"correct": False, "reason": f"audit.csv has the row {row} where {expected} belongs"}
+    return {"correct": True, "reason": "audit.csv holds the right rows"}
