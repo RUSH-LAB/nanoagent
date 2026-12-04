@@ -558,7 +558,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
-        pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
+        pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
         done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
     finally:
         shutil.rmtree(sandbox)

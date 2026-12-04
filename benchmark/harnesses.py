@@ -206,10 +206,10 @@ async def _stop(process: asyncio.subprocess.Process) -> None:
 # The sandbox a harness runs in.
 
 MACOS_SYSTEM = (
-    "/usr", "/bin", "/sbin", "/System", "/Library", "/private/etc", "/private/var/db/timezone", "/dev",
+    "/usr", "/bin", "/sbin", "/System", "/Library", "/etc", "/var/db/timezone", "/dev",
     # The links /bin/sh and xcode-select (behind /usr/bin's developer tools: git, make, cc) read, which may not
     # exist: each must answer that it does not, not that it may not be looked at.
-    "/private/var/select", "/private/var/db/xcode_select_link",
+    "/var/select", "/var/db/xcode_select_link",
     # Homebrew's prefix: /opt/homebrew on Apple silicon, /usr/local on Intel. Node reads the openssl.cnf
     # of the OpenSSL it links: @3, or @4 since Homebrew moved node to it.
     *(
@@ -222,6 +222,18 @@ MACOS_SYSTEM = (
 
 def _quoted(path: Path) -> str:
     return '"' + str(path).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _spellings(path: Path) -> set[Path]:
+    """``path`` as given and as each link on it resolves in turn, to its real path (/etc/hosts, then
+    /private/etc/hosts). The sandbox checks a path as it is spelled, so a path through a link (the
+    minor-version link uv's Python installs are named by, a venv's python, /etc, /var) is allowed only when
+    every spelling is."""
+    spellings = {path}
+    while link := next((prefix for prefix in [*reversed(path.parents), path] if prefix.is_symlink()), None):
+        path = Path(os.path.normpath(link.parent / os.readlink(link)), path.relative_to(link))
+        spellings.add(path)
+    return spellings
 
 
 def coding_environment(workspace: Path, private: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
@@ -256,7 +268,7 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
         node_bin = Path(node).resolve(strict=True).parent
         search.insert(1, node_bin)
         # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
-        readable.add(node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve())
+        readable |= {Path(node), node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve()}
     search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
     env = {name: os.environ[name] for name in credentials}
     env.update(
@@ -278,10 +290,8 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
     if venv is not None:
         env["VIRTUAL_ENV"] = str(venv)
     writable = [workspace, home, temp, bin_folder, *([] if raw is None else [raw.resolve(strict=True)])]
-    reads = {path.resolve() for path in [*readable, *writable] if path.exists()} | set(map(Path, MACOS_SYSTEM))
-    # A readable folder in /private also by the path through the system's link to it (/etc, /var), which
-    # the sandbox checks unresolved.
-    reads = sorted(reads | {Path("/", *path.relative_to("/private").parts) for path in reads if path.is_relative_to("/private")})
+    reads = [path for path in readable if path.exists()] + writable + list(map(Path, MACOS_SYSTEM))
+    reads = sorted({spelling for path in reads for spelling in _spellings(Path(os.path.abspath(path)))})
     # Every folder above them, itself, not its entries: its metadata, so a path through it resolves.
     above = sorted({parent for path in reads for parent in path.parents})
     profile = [

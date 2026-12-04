@@ -1,6 +1,6 @@
 [project]
 name = "student-benchmark"
-version = "0.5.2"
+version = "0.5.3"
 description = "Coding harnesses on the tasks in tasks/, judged by each use case's verifier"
 requires-python = ">=3.12,<3.15"
 dependencies = [
