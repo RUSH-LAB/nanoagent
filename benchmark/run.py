@@ -65,6 +65,14 @@ from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
+SANDBOXES = plugins.ROOT / ".sandbox"
+# A Python runner: harnesses.py, run without its folder on sys.path (-P), so it never lists benchmark/, which
+# the sandbox refuses; its one sibling module, profiler.py, is loaded from its file.
+RUNNER = (
+    "import importlib.util, runpy, sys; spec = importlib.util.spec_from_file_location('profiler', sys.argv[1]); "
+    "spec.loader.exec_module(sys.modules.setdefault('profiler', importlib.util.module_from_spec(spec))); "
+    "sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')"
+)
 TOKENS = ("prompt_tokens", "completion_tokens", "cached_tokens", "cache_write_tokens", "reasoning_tokens")
 
 
@@ -311,7 +319,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     given = config.harness_options[Harness(harness)].given()
     options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), "input_modalities": ",".join(config.input_modalities), **given}
     (raw / harness).mkdir()
-    command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
+    command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), harness]
     timeline: list[dict[str, Any]] = []
     started = wall = used = None
     result: RunnerResult | None = None
@@ -538,12 +546,14 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
-    # The run's sandbox folder, beside its workspace: the task's Python environment, built offline before the
-    # harness starts, off its clock (the harness reads it and the Python install it runs on), and the harness's
-    # home, temp and bin (coding_environment). Removed once the harness ends: raw/ keeps the harness's records.
+    # The run's sandbox folder, .sandbox/<8 random characters>/, short so a Unix socket's path in its temp folder
+    # fits macOS's 104 bytes (a run folder's path is longer): the task's Python environment, built offline
+    # before the harness starts, off its clock (the harness reads it and the Python install it runs on), and
+    # the harness's home, temp and bin (coding_environment). Removed once the harness ends: raw/ keeps the
+    # harness's records.
     skill = case.skill.read_text(encoding="utf-8")
-    sandbox = home / "sandbox"
-    sandbox.mkdir()
+    SANDBOXES.mkdir(exist_ok=True)
+    sandbox = Path(tempfile.mkdtemp(prefix="", dir=SANDBOXES))
     try:
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)

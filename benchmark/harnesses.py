@@ -207,6 +207,9 @@ async def _stop(process: asyncio.subprocess.Process) -> None:
 
 MACOS_SYSTEM = (
     "/usr", "/bin", "/sbin", "/System", "/Library", "/private/etc", "/private/var/db/timezone", "/dev",
+    # The links /bin/sh and xcode-select (behind /usr/bin's developer tools: git, make, cc) read, which may not
+    # exist: each must answer that it does not, not that it may not be looked at.
+    "/private/var/select", "/private/var/db/xcode_select_link",
     # Homebrew's prefix: /opt/homebrew on Apple silicon, /usr/local on Intel. Node reads the openssl.cnf
     # of the OpenSSL it links: @3, or @4 since Homebrew moved node to it.
     *(
@@ -223,12 +226,14 @@ def _quoted(path: Path) -> str:
 
 def coding_environment(workspace: Path, private: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
-    folders it gets in ``private`` (the run's own folder beside its workspace) and the run's ``raw`` folder
-    (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this checkout's
-    runners (with the npm harnesses' installed packages), and sees only the variables ``credentials`` names
-    of this process's. No folder above its workspace, home, temp or bin is readable but "/" (which every
-    process opens): it lists neither ``private``, nor the run's folder, nor outputs/, nor the system's temp
-    folder. It connects only to localhost: its model proxy, and ``egress``, the HTTPS proxy (plugins.egress)
+    folders it gets in ``private`` (the run's own short folder, run.work_use_case) and the run's ``raw``
+    folder (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this
+    checkout's runners (with the npm harnesses' installed packages), and sees only the variables
+    ``credentials`` names of this process's. Nothing else exists, as it sees it: any other path, there or
+    not, answers that it is missing, whatever is asked of it (read, list, stat, test). Of the folders above
+    the ones it reads only each one's own metadata is seen, so a path through it resolves, and only "/" is
+    listed: dyld opens it to find the system's shared library cache, and no process starts without it.
+    It connects only to localhost: its model proxy, and ``egress``, the HTTPS proxy (plugins.egress)
     that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
     HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
     and first on PATH, so its python and tools are the ones run."""
@@ -239,8 +244,7 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
     home, temp, bin_folder = (private / name for name in ("home", "tmp", "bin"))
     for folder in (home, temp, bin_folder):
         folder.mkdir()
-    # The runners and their runtimes. benchmark/ itself is listable but not readable, so Python finds
-    # harnesses.py's sibling profiler.py and nothing else of it.
+    # The runners and their runtimes: of benchmark/, only the files and folders they read (run.RUNNER).
     readable = {
         *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
         HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
@@ -274,18 +278,30 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
     if venv is not None:
         env["VIRTUAL_ENV"] = str(venv)
     writable = [workspace, home, temp, bin_folder, *([] if raw is None else [raw.resolve(strict=True)])]
-    reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
+    reads = {path.resolve() for path in [*readable, *writable] if path.exists()} | set(map(Path, MACOS_SYSTEM))
+    # A readable folder in /private also by the path through the system's link to it (/etc, /var), which
+    # the sandbox checks unresolved.
+    reads = sorted(reads | {Path("/", *path.relative_to("/private").parts) for path in reads if path.is_relative_to("/private")})
+    # Every folder above them, itself, not its entries: its metadata, so a path through it resolves.
+    above = sorted({parent for path in reads for parent in path.parents})
     profile = [
         "(version 1)",
         "(allow default)",
         # No network but to localhost: no DNS, and no host but through its model proxy and egress.
         "(deny network-outbound)",
         '(allow network-outbound (remote ip "localhost:*"))',
-        "(deny file-read-data file-write* process-info* signal)",
+        # And the Unix sockets in the folders it writes (a Python multiprocessing manager's, in its temp folder).
+        "(allow network-outbound " + " ".join(f"(remote unix-socket (subpath {_quoted(path)}))" for path in writable) + ")",
+        # Every file it may not read does not exist, as it sees it: a path outside answers as a missing one
+        # does, whether or not it is there, and a harness looking for a file above its folders (a .git, a
+        # package.json) finds none.
+        "(deny file-read* file-test-existence (with errno ENOENT))",
+        "(deny file-write* process-info* signal)",
         "(allow process-info* (target self))",
         "(allow signal (target same-sandbox))",
-        # "/" itself (its entries' names, the system's top folders): no process starts without opening it.
-        f'(allow file-read-data (literal "/") (literal {_quoted(HERE)}) ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
+        # "/" whole, its entries' names (the system's top folders): dyld aborts every process it cannot open it in.
+        '(allow file-read* file-test-existence (literal "/") ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
+        "(allow file-read-metadata file-test-existence " + " ".join(f"(literal {_quoted(path)})" for path in above) + ")",
         '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
     ]
     return [executable, "-p", "\n".join(profile)], env
