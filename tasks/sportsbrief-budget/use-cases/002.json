@@ -1,0 +1,7 @@
+{
+  "prompt": "morning_snippets.json has the morning-brief candidates. Budget is 40 tokens, max out the importance. Which snippets?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "morning_snippets.json": "use-cases/files/002/morning_snippets.json"
+  }
+}

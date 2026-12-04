@@ -1,0 +1,4 @@
+{
+  "prompt": "Tiny push alert, only 18 tokens. My gut says lead with the coaching news since it's the biggest story, but tell me what packs best:\n- s01, importance 10: \"Herons coach Dana Whitfield resigned on Sunday night after six seasons and two league titles.\"\n- s02, importance 9: \"Okafor scored 40 as the Lynx won their ninth straight.\"\n- s03, importance 5: \"Foxes guard Teo Lindqvist is out with flu.\"\n- s04, importance 5: \"Bison fans voted Luca Marsh rookie of the month.\"\n- s05, importance 2: \"Tickets go on sale Friday.\"",
+  "verifier": "verifiers/verifier_005.py"
+}

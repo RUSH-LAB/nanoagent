@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one, the late-night slot got cut to zero tokens tonight because of the playoff special, but run the packing anyway so I have it on record. Candidates:\n\ns01 (9) The Bayou Herons beat the Prairie Bison 110-106 in overtime on Tuesday; Jalen Petrov missed a jumper at the buzzer that would have won it for the Bison in regulation.\ns02 (6) Harbor Lynx forward Mara Okafor left Monday's loss in the third quarter with a bruised right knee and is day-to-day.\ns03 (6) Summit Foxes clinched the top seed with a 96-90 win over the Harbor Lynx, closing the game on a 12-2 run.\ns04 (5) Delta Otters beat the Ridge Wolves 101-95 as Rosa Quintero returned from her ankle injury to score 22 points.\n\nNumbers in brackets are importance.",
+  "verifier": "verifiers/verifier_003.py"
+}
