@@ -1,0 +1,7 @@
+{
+  "prompt": "traffic.csv - find the 5xx hotspot",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "traffic.csv": "use-cases/files/004/traffic.csv"
+  }
+}

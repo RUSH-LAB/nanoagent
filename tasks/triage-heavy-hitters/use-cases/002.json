@@ -1,0 +1,7 @@
+{
+  "prompt": "lb_export.csv is from the load balancer during last night's incident. which endpoint is throwing the 500s, how many 5xx total vs from that endpoint, and is it a big-traffic endpoint or a small one?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "lb_export.csv": "use-cases/files/002/lb_export.csv"
+  }
+}

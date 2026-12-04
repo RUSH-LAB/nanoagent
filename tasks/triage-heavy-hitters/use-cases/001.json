@@ -1,7 +1,7 @@
 {
-  "prompt": "We had an incident and I need to know which endpoint was behind the 5xx errors. The access log is at traffic/traffic-2-20000.csv in your working folder: it was generated for seed 2 with 20000 requests, its header is ts,client_ip,user_id,endpoint,status,latency_ms, and it has 20000 rows. Find the endpoint that served the most 5xx responses, how many 5xx responses the whole log has, how many of them that endpoint served, and whether that endpoint also got at least 10% of all requests. Please use the find-error-hotspot skill and put the result in answer.json.",
+  "prompt": "Error rate alarm went off. Can you look at access.csv and tell me which endpoint the 5xx errors are coming from? I also want to know if it's one of our high-traffic endpoints (10%+ of requests).",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "traffic/traffic-2-20000.csv": "use-cases/files/001/traffic/traffic-2-20000.csv"
+    "access.csv": "use-cases/files/001/access.csv"
   }
 }

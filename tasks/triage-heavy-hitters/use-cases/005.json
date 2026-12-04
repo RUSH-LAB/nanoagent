@@ -1,0 +1,7 @@
+{
+  "prompt": "This is only a small sample of our logs (sample.csv, 1000 rows), so not a lot of errors in it. Is there still an endpoint that stands out for 5xx responses? If yes, how many server errors overall, how many from it, and does it get at least 10% of requests?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "sample.csv": "use-cases/files/005/sample.csv"
+  }
+}
