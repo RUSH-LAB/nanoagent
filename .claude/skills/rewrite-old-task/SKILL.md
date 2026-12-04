@@ -16,15 +16,15 @@ Stop and report why if `submissions/invalid.json` lists the task, or if no code 
 
 ## 2. Compute EXPECTED with the student's code
 
-The student's code is the trusted program of write-task's "Expected outputs". Run it from a copy outside the repository, with a short script in `/tmp/wt-calc/` (never in the repository):
+The student's code is the trusted program of write-task's "The expected output". Run it from a copy outside the repository, with a short script in `/tmp/wt-calc-<task>/`, a folder of this task's own so that parallel rewrites never share one (never in the repository):
 
 ```bash
 rm -rf /tmp/wt-<task> && cp -R submissions/<task> /tmp/wt-<task> && rm -rf /tmp/wt-<task>/.venv
 cd /tmp/wt-<task> && uv sync --frozen --quiet
-PYTHONPATH=.:src uv run --frozen python /tmp/wt-calc/<task>.py
+PYTHONPATH=.:src uv run --frozen python /tmp/wt-calc-<task>/calc.py
 ```
 
-The script imports the function that computes the answer, found from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) into `src/plugin/`: e.g. `from plugin.rules import split` (bill-split), `from plugin.recount import recount_election` (zl166-ranked-choice-recounter), `from plugin.grading import graded` (grade-calculator), `from plugin.standings import Table` (group-stage-standings). It builds each case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it. When a case starts with files, write them to `/tmp/wt-calc/<NNN>/`, pass that folder where the code takes a workspace, and copy the same files into `use-cases/files/<NNN>/`. Print each case's result and paste it into EXPECTED unchanged except for writing it in the skill's form. If the code rejects an input, change the case.
+The script imports the function that computes the answer, found from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) into `src/plugin/`: e.g. `from plugin.rules import split` (bill-split), `from plugin.recount import recount_election` (zl166-ranked-choice-recounter), `from plugin.grading import graded` (grade-calculator), `from plugin.standings import Table` (group-stage-standings). It builds each case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it. When a case starts with files, write them to `/tmp/wt-calc-<task>/<NNN>/`, pass that folder where the code takes a workspace, and copy the same files into `use-cases/files/<NNN>/`. Print each case's result and paste it into EXPECTED unchanged except for writing it in the skill's form. If the code rejects an input, change the case.
 
 ## 3. Carry over and drop
 
