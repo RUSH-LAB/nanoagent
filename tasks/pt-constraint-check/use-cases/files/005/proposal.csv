@@ -1,0 +1,8 @@
+ticker,sector,weight
+NVTX,Tech,0.17
+ORBL,Tech,0.20
+QNTM,Tech,0.09
+HLXA,Health,0.14
+PWRG,Energy,0.11
+CRPT,Finance,0.27
+CASH,,0.02

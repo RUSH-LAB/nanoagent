@@ -1,0 +1,4 @@
+{
+  "prompt": "client wants to sit 100% in cash for now, no holdings at all. their limits are 15% max position, 35% max sector, 10% min cash. is that compliant?",
+  "verifier": "verifiers/verifier_004.py"
+}

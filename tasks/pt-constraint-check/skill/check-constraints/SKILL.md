@@ -1,68 +1,37 @@
 ---
 name: check-constraints
-description: Checks a proposed portfolio allocation against investor limits and lists every broken rule with its subject. Use when asked whether an allocation is compliant.
+description: Check a proposed portfolio allocation against an investor's limits and list every rule it breaks, with the holding, sector or line each one is about.
 ---
 
-# Check constraints
+# Check an allocation against investor limits
 
-## Task
+You get the investor's limits (largest weight of one holding, largest total weight of one sector, smallest cash weight, the tickers they allow) and a proposed allocation: each holding's ticker, sector and weight (0.25 means 25%), plus a cash weight.
 
-You are given a proposed allocation with holding weights, each holding identified by its ticker, along with cash, sector totals, the total weight, and the applicable limits: maximum weight per holding, maximum weight per sector, minimum cash, allowed tickers, and a total-weight tolerance. Determine whether the allocation complies and identify every rule that is broken.
+## The six rules
 
-## Rules
+| Rule | Broken when | Subject |
+|---|---|---|
+| `max-position` | a holding's weight is above the largest allowed position | its ticker |
+| `max-sector` | a sector's total weight (the sum of its holdings' weights) is above the largest allowed sector | the sector |
+| `min-cash` | the cash weight is below the smallest allowed cash | `CASH` |
+| `disallowed-ticker` | a held ticker is not in the allowed list | its ticker |
+| `negative-weight` | a holding's weight is below 0 | its ticker |
+| `weights-sum` | all holding weights plus cash differ from 1 by more than 0.000001 | `PORTFOLIO` |
 
-There are six possible violations.
+- A value exactly at its limit is fine: 0.25 against a limit of 0.25 is not a violation. Sums of decimal weights pick up floating-point noise (0.15 + 0.15 + 0.15 is not exactly 0.45 in binary), so add weights exactly (as decimals, or round sums to 12 decimals) and treat anything within 0.000000001 of a limit as at the limit.
+- Check every holding against every rule: one holding can break several (say `max-position` and `disallowed-ticker`).
+- Report each rule and subject once.
+- An allocation with no holdings (all cash) is checked the same way.
+- The allocation is compliant only when nothing is broken.
 
-- **Max position**: a holding's weight is greater than the maximum allowed for a holding. Subject: that holding's ticker.
-- **Max sector**: a sector's total weight is greater than the maximum allowed for a sector. Subject: the sector name.
-- **Min cash**: the cash weight is less than the minimum allowed cash. Subject: `CASH`.
-- **Disallowed ticker**: a holding's ticker is not in the allowed-ticker list. Subject: that holding's ticker.
-- **Negative weight**: a holding's weight is less than zero. Subject: that holding's ticker.
-- **Weights sum**: the total weight differs from `1` by more than `0.000001`. Subject: `PORTFOLIO`.
+## The reply
 
-## Limits and comparisons
+Explain what you found, then end the reply with `Compliant: yes` or `Compliant: no`, followed by one line per violation, the rule name as above then the subject:
 
-- Compare all numbers exactly as they are given. Do not recompute or round sector totals or the total weight.
-- A value exactly equal to a limit is not a violation. If a limit says “at most X”, a value of X is allowed; if a limit says “at least X”, a value of X is allowed.
-- The total weight is within tolerance only if its difference from `1` is no more than `0.000001`.
-
-## Working through the allocation
-
-1. For every holding, check its weight against the maximum holding weight, whether its ticker is allowed, and whether its weight is negative. These checks are independent: one holding can break several rules, and each broken rule is reported separately.
-2. For every sector, check its total weight against the maximum sector weight.
-3. Compare the cash weight to the minimum cash limit.
-4. Compare the total weight to `1` with the given tolerance.
-
-## Reporting violations
-
-- Report each broken rule with its subject. Do not list the same rule and subject twice.
-- A holding that breaks multiple rules yields one violation per broken rule.
-- The allocation is compliant only when there are no violations. If any rule is broken, the allocation is not compliant.
-- When nothing is broken, report that there are no violations.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "case": "<one of main, at-limits, sum-error, all-cash>",
-  "compliant": <true or false: true only when there is no violation>,
-  "violations": [
-    {
-      "rule": "<one of max-position, max-sector, min-cash, disallowed-ticker, negative-weight, weights-sum>",
-      "subject": "<string>"
-    }
-  ]
-}
+```
+Compliant: no
+Violation: max-position NVDA
+Violation: min-cash CASH
 ```
 
-Its fields:
-
-- `case` (one of `main`, `at-limits`, `sum-error`, `all-cash`): The case this report is for, copied from the task
-- `compliant` (true or false): True only when there is no violation
-- `violations` (list): Every broken rule, one entry per rule and subject; [] for none
-  - `rule` (one of `max-position`, `max-sector`, `min-cash`, `disallowed-ticker`, `negative-weight`, `weights-sum`): The rule that is broken
-  - `subject` (text)
-
-List `violations` sorted by `rule`, then by `subject`, A to Z (plain character order, as Python's sorted() gives).
+When the allocation is compliant, write no `Violation:` lines.
