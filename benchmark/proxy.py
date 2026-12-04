@@ -24,12 +24,20 @@ the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as
 the order the requests came. The first model request's system prompt and tools, as sent, are
 :meth:`Proxy.setup`, and the text the harness put in its requests (:meth:`Proxy.injected`) is read from
 them as sent. A model request OpenRouter does not answer with success,
-or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path is
-refused. A model request for another model than the run's never goes to OpenRouter: the proxy answers it
+or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path but a token
+count's (below) is refused. A model request for another model than the run's never goes to OpenRouter: the proxy answers it
 404 itself and logs it (``refused``), and the run goes on. Every harness asks for the run's model; such a
 request comes from a program the agent wrote and ran (one, on 2026-12-04, asked for a Claude model by its
 default name), and what the agent made of the refusal is its own doing, judged with the run. Other requests
 (a GET of the model list) pass through unchanged.
+
+A token count (``/messages/count_tokens``) is no model request. Claude Code asks for one when the Read tool
+reads a file its own rough estimate puts over a quarter of the Read limit (6250 of 25000 tokens), to decide
+whether the file fits; with no answer it decides on that estimate. It goes to OpenRouter like a model
+request, for the run's model only and pinned to the provider, logged (``count_tokens``) but not numbered or
+timed as a model call. On 2026-12-04 OpenRouter answered it 404 Not Found, for any model (it serves no
+token counting), with no generation id: no generation, nothing billed. That answer goes back to Claude Code
+and the run goes on; any other answer fails the run, since what it costs is unknown.
 """
 
 from __future__ import annotations
@@ -52,6 +60,8 @@ from profiler import accumulate_usage, messages_usage, normalize_usage
 
 # The APIs the harnesses speak, by the path's end, and where each reads the reasoning effort.
 CHAT, RESPONSES, MESSAGES = "/chat/completions", "/responses", "/messages"
+# The Messages API's token counting, which Claude Code asks before it hands the model a large file it read.
+COUNT_TOKENS = "/messages/count_tokens"
 # The bulk of a body, left out of the log: the conversation, the tools and the instructions.
 BULK = {"messages", "input", "tools", "system", "instructions"}
 HOP_BY_HOP = {"connection", "keep-alive", "transfer-encoding", "te", "trailer", "upgrade", "proxy-connection", "host", "content-length"}
@@ -199,8 +209,11 @@ def sent_prompt(path: str, body: dict[str, Any], prompt: str, first: bool) -> di
 
 
 def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_output: int) -> dict[str, Any]:
-    """``body`` with the provider, the reasoning effort and the output token ceiling set for ``path``'s API."""
+    """``body`` with the provider, the reasoning effort and the output token ceiling set for ``path``'s API;
+    a token count's with the provider alone."""
     body = {**body, "provider": {"order": [provider], "allow_fallbacks": False}}
+    if path.endswith(COUNT_TOKENS):
+        return body
     if path.endswith(MESSAGES):
         body["output_config"] = {**body.get("output_config", {}), "effort": effort}
         body["thinking"] = {"type": "adaptive"}
@@ -387,7 +400,7 @@ class Proxy:
                     proxy.record({"t": time.time(), "path": self.path, "refused": message, "body": {name: value for name, value in body.items() if name not in BULK}})
                     self.reply(404, json.dumps({"type": "error", "error": {"type": "not_found_error", "message": message}}).encode())
                     return
-                self.forward(body)
+                self.forward(body, self.path.split("?")[0].endswith(COUNT_TOKENS))
 
             def reply(self, status: int, data: bytes) -> None:
                 self.send_response(status)
@@ -396,10 +409,11 @@ class Proxy:
                 self.end_headers()
                 self.wfile.write(data)
 
-            def forward(self, body: dict[str, Any] | None) -> None:
+            def forward(self, body: dict[str, Any] | None, counting: bool = False) -> None:
+                """``body`` is a POST's, None for a GET; ``counting``, a token count's, which is no model request."""
                 started = time.time()
                 encoded = None if body is None else json.dumps(body).encode()
-                stem = None if body is None else proxy.number(self.path.split("?")[0], body, encoded)
+                stem = None if body is None or counting else proxy.number(self.path.split("?")[0], body, encoded)
                 data = None if encoded is None else gzip.compress(encoded)
                 headers = {name: value for name, value in self.headers.items() if name.lower() not in HOP_BY_HOP | {"content-encoding"}}
                 if body is not None:
@@ -472,6 +486,11 @@ class Proxy:
                     if upstream is not None:
                         upstream.close()
                 if body is None:
+                    return
+                if counting:
+                    proxy.record({"t": started, "path": self.path, "status": response.status, "count_tokens": True, "resent": resent, "body": {name: value for name, value in body.items() if name not in BULK}})
+                    if response.status != 404:
+                        proxy.fail(f"OpenRouter answered POST {self.path} with {response.status}, not with the 404 that is known to cost nothing: {excerpt[:2000].decode(errors='replace')}")
                     return
                 clock = {"call": int(stem.name), "started_at": sent, "first_event_at": first_event, "ended_at": ended}
                 with proxy.lock:
