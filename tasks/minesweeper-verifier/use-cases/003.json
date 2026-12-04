@@ -1,0 +1,4 @@
+{
+  "prompt": "Replaying a game from my notes. The board is 5x5, rows and columns 0-4 from the top left, cell index = row*5 + col. Mines at (0,3), (1,4), (3,2) and (4,4), and it opens on (0,0). Reveal order by index: 13, 8, 17, 4, 14, 18, 19, 22, 23, 3, 9, 24. Which clicks actually happened and how did it end?",
+  "verifier": "verifiers/verifier_003.py"
+}

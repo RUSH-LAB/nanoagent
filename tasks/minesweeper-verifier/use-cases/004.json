@@ -1,0 +1,7 @@
+{
+  "prompt": "I exported the round I just played to round.json (board, mines, opening and my click order). Can you replay it and tell me how it ended? I'm pretty sure I was one click away.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "round.json": "use-cases/files/004/round.json"
+  }
+}

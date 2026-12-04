@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you use the play-game skill to play a fresh Minesweeper round as my opponent and write the result to answer.json? The board is 5 by 5, rows and columns numbered 0 to 4 from the top left, and each cell's index is row times 5 plus column. The mines are at row 0 column 3, row 1 column 4, row 3 column 2 and row 4 column 4. The game opens by revealing row 0 column 0. Here is the reveal order to play, by cell index: 13, 8, 18, 14, 4, 23, 19, 22, 24, 3, 9, 17. For the round's identifier, use the nonce 7c1e9a40b2d35f68e0a4c71b9d2f3e85.",
+  "prompt": "Quick Minesweeper replay for me. The board is 5x5, rows and columns 0-4 from the top left, cell index = row*5 + col. Mines at (0,3), (1,4), (3,2) and (4,4), and it opens on (0,0). Then the player clicked these cells in this order: 13, 8, 18, 14, 4, 23, 19, 22, 24, 3, 9, 17. Did they win?",
   "verifier": "verifiers/verifier_001.py"
 }
