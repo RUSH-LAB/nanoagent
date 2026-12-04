@@ -28,9 +28,70 @@ The script imports the function that computes the answer, found from `nanoagent.
 
 ## 3. Carry over and drop
 
-Copy from the old task only what the new one uses: skill resources and case files. Leave out its old use cases, their sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`), old verifiers and any `__pycache__/`. The skill and the prompts never mention `answer.json`. After write-task's validation, also check that no sidecar is left: `ls tasks/<task>/use-cases/files/*.json` must find nothing.
+Copy from the old task only what the new one uses: skill resources and case files. Leave out its old use cases, their sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`), old verifiers and any `__pycache__/`. The skill and the prompts never mention `answer.json`.
 
-## 4. Commit
+## 4. Validate with this script
+
+This script implements write-task's step 5 for our migration, so every migrated task is checked identically. From the project root, set `FORM` to the skill's answer statement, quoted verbatim, and fill in `right` (every valid form an agent may leave for EXPECTED: its first result, reply and workspace, built literally from `FORM`, the rest adding only trivial decoration, e.g. Markdown bullets and bold, a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`. It also checks that no sidecar is left and that neither the skill nor a prompt mentions `answer.json`.
+
+```bash
+uv run python - <task> <<'PY'
+import json, re, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, "benchmark")
+import plugins
+
+
+FORM = """..."""  # the skill's answer statement, verbatim
+
+
+def right(expected):  # a list of results, each {"reply": <final message>, "files": {<workspace path>: <text>}}
+    return [{"reply": "...", "files": {}}]
+
+
+def wrong(expected):  # one result with one value changed
+    return {"reply": "...", "files": {}}
+
+
+def folder(result):
+    run = Path(tempfile.mkdtemp())
+    (run / "workspace").mkdir()
+    for name, text in result["files"].items():
+        (run / "workspace" / name).parent.mkdir(parents=True, exist_ok=True)
+        (run / "workspace" / name).write_text(text)
+    entries = [{"t": 0, "type": "user_prompt", "content": "..."}, {"t": 1, "model_call": 1, "type": "assistant_message", "content": result["reply"]}]
+    (run / "transcript.json").write_text(json.dumps({"entries": entries}))
+    return run
+
+
+task = sys.argv[1]
+cases = plugins.use_cases(task)
+assert [case.id for case in cases] == ["001", "002", "003", "004", "005"], [case.id for case in cases]
+[skill] = (plugins.TASKS / task / "skill").glob("*/SKILL.md")
+front = plugins.skill_frontmatter(skill.read_text())
+assert FORM.strip() and FORM in skill.read_text(), "FORM is not quoted verbatim from SKILL.md"
+assert 30 <= len(front["description"]) <= 200
+for case in cases:
+    assert front["name"] not in case.prompt.lower(), case.id
+    machine = re.findall(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", case.prompt, re.M)
+    assert not machine, (case.id, "machine syntax in the prompt", machine)
+    verifier = plugins.load_verifier(plugins.TASKS / task / case.verifier)
+    for result in right(verifier.EXPECTED):
+        verdict = plugins.run_check(verifier, folder(result))
+        assert verdict["correct"], (case.id, verdict)
+    verdict = plugins.run_check(verifier, folder(wrong(verifier.EXPECTED)))
+    assert not verdict["correct"], (case.id, verdict)
+    print(case.id, "rejects:", verdict["reason"])
+assert not list((plugins.TASKS / task / "use-cases" / "files").glob("*.json")), "a sidecar is left"
+assert "answer.json" not in skill.read_text() and not any("answer.json" in case.prompt for case in cases), "answer.json is mentioned"
+print("ok")
+PY
+uv run ruff check .
+```
+
+Then reread the skill and every prompt against write-task's checklist; the syntax check catches the obvious cases, reading catches the rest (a formula written in words is still a formula).
+
+## 5. Commit
 
 When it validates, remove the old task in the same commit and commit only the task:
 

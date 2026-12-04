@@ -66,62 +66,13 @@ Rules:
 
 ## 5. Validate
 
-From the project root, set `FORM` to the skill's answer statement, quoted verbatim, and fill in `right` (every valid form an agent may leave for EXPECTED: its first result, reply and workspace, built literally from `FORM`, the rest adding only trivial decoration, e.g. Markdown bullets and bold, a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`:
+Before committing, check with code, not by eye:
+- Each verifier says right for a run whose reply and workspace follow the skill's answer statement literally, and also with trivial decoration such as bullets, bold or extra spaces.
+- Each verifier says wrong for the same run with one value changed.
+- No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
+- There are exactly 5 use cases, and none names the skill.
 
-```bash
-uv run python - <task> <<'PY'
-import json, re, sys, tempfile
-from pathlib import Path
-sys.path.insert(0, "benchmark")
-import plugins
-
-
-FORM = """..."""  # the skill's answer statement, verbatim
-
-
-def right(expected):  # a list of results, each {"reply": <final message>, "files": {<workspace path>: <text>}}
-    return [{"reply": "...", "files": {}}]
-
-
-def wrong(expected):  # one result with one value changed
-    return {"reply": "...", "files": {}}
-
-
-def folder(result):
-    run = Path(tempfile.mkdtemp())
-    (run / "workspace").mkdir()
-    for name, text in result["files"].items():
-        (run / "workspace" / name).parent.mkdir(parents=True, exist_ok=True)
-        (run / "workspace" / name).write_text(text)
-    entries = [{"t": 0, "type": "user_prompt", "content": "..."}, {"t": 1, "model_call": 1, "type": "assistant_message", "content": result["reply"]}]
-    (run / "transcript.json").write_text(json.dumps({"entries": entries}))
-    return run
-
-
-task = sys.argv[1]
-cases = plugins.use_cases(task)
-assert [case.id for case in cases] == ["001", "002", "003", "004", "005"], [case.id for case in cases]
-[skill] = (plugins.TASKS / task / "skill").glob("*/SKILL.md")
-front = plugins.skill_frontmatter(skill.read_text())
-assert FORM.strip() and FORM in skill.read_text(), "FORM is not quoted verbatim from SKILL.md"
-assert 30 <= len(front["description"]) <= 200
-for case in cases:
-    assert front["name"] not in case.prompt.lower(), case.id
-    machine = re.findall(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", case.prompt, re.M)
-    assert not machine, (case.id, "machine syntax in the prompt", machine)
-    verifier = plugins.load_verifier(plugins.TASKS / task / case.verifier)
-    for result in right(verifier.EXPECTED):
-        verdict = plugins.run_check(verifier, folder(result))
-        assert verdict["correct"], (case.id, verdict)
-    verdict = plugins.run_check(verifier, folder(wrong(verifier.EXPECTED)))
-    assert not verdict["correct"], (case.id, verdict)
-    print(case.id, "rejects:", verdict["reason"])
-print("ok")
-PY
-uv run ruff check .
-```
-
-Then reread the skill and every prompt against the checklist; the syntax check catches the obvious cases, reading catches the rest (a formula written in words is still a formula).
+Then reread the skill and every prompt against the checklist.
 
 ## 6. Checklist before committing
 
@@ -152,5 +103,6 @@ Expected output and verifier
 - [ ] No live data.
 
 Validation
-- [ ] Each verifier accepts a run built literally from the skill's answer statement and rejects it with one value changed.
-- [ ] The prompt syntax check passes; ruff passes.
+- [ ] Each verifier accepts a run that follows the skill's answer statement literally, also with trivial decoration, and rejects it with one value changed.
+- [ ] No prompt contains code or machine syntax; exactly 5 use cases, none naming the skill.
+- [ ] Any Python tools the skill brings pass `uv run ruff check .`.
