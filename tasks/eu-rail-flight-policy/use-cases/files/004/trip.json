@@ -1,0 +1,53 @@
+{
+  "traveller_name": "Pablo Navarro",
+  "traveller_title": "Safety officer, safety unit",
+  "place_of_employment": "Madrid",
+  "travel_kind": "MISSION",
+  "authorisation_pays_transport": false,
+  "journey": "OUTWARD",
+  "origin": {
+    "code": "MAD",
+    "name": "Adolfo Suarez Madrid-Barajas Airport",
+    "city": "Madrid",
+    "country": "ES"
+  },
+  "destination": {
+    "code": "FCO",
+    "name": "Rome Fiumicino Airport",
+    "city": "Rome",
+    "country": "IT"
+  },
+  "travel_date": "2027-03-03",
+  "booking_date": "2027-02-08",
+  "meeting_start_local": "2027-03-04 09:00",
+  "meeting_end_local": "",
+  "purpose": "Rail safety conference in Rome",
+  "event_role": "PARTICIPANT",
+  "same_dg_participants": 5,
+  "requested_cabin": "ECONOMY",
+  "wants_refundable": false,
+  "risk_of_change": false,
+  "chosen_airline": "",
+  "avoids_unrequired_hours": false,
+  "accompanies": "NOBODY",
+  "accompanied_cabin": "NONE",
+  "rail_km": 0,
+  "rail_fare_cents": 0,
+  "rail_minutes": 0,
+  "air_justification": "",
+  "line_manager_is_authorising_officer": false,
+  "sign_offs": [
+    {
+      "role": "LINE_MANAGER",
+      "name": "Head of unit",
+      "subject": "MISSION_ORDER",
+      "note": "Mission order signed: purpose, dates and place of the mission"
+    },
+    {
+      "role": "AUTHORISING_OFFICER",
+      "name": "Authorising officer",
+      "subject": "MISSION_ORDER",
+      "note": "Mission order signed for the budget: the mission's cost estimate"
+    }
+  ]
+}

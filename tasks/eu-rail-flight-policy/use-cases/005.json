@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, can you handle Sophie Lambert's booking? She needs Paris to Copenhagen on 14 January for the Nordic rail freight forum the next morning and doesn't mind which airline. Everything's in trip.json and offers.json.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

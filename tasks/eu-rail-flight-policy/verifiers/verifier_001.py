@@ -1,70 +1,38 @@
-"""Use case 001 of eu-rail-flight-policy: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of eu-rail-flight-policy: does the reply end with the right decision and offer?
 
-    python3 tasks/eu-rail-flight-policy/verifiers/verifier_001.py <run folder>
-
-This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
-one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
-verifier accepted, and rejected every answer it rejected and every copy of EXPECTED with one value changed
-that it rejected.
+The last "Decision: BOOK|HOLD|REFUSE" line and the last "Offer: <offer id>" line of the final reply count
+(bullets, bold, backticks and letter case of the label optional). The decision must be EXPECTED["decision"];
+for BOOK or HOLD the offer must be one of EXPECTED["offers"] (the offers the rules accept).
 """
 
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'decision': 'REFUSE',
- 'offer_id': '',
- 'cabin': 'NONE',
- 'reason_code': 'RAIL_PREFERRED',
- 'approver': 'NONE',
- 'clause': 'TRANSPORT_BETWEEN_PLACES'}
+EXPECTED = {
+    "decision": "REFUSE",
+    "offers": []
+}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    answer_path = Path(workspace) / "answer.json"
-    try:
-        with answer_path.open("r", encoding="utf-8") as f:
-            answer = json.load(f)
-    except Exception:
-        return {"correct": False, "reason": "missing or invalid answer.json"}
-
-    if not isinstance(answer, dict) or "refused" in answer:
-        return {"correct": False, "reason": "answer is not a valid submission or explicitly refused"}
-
-    # Required fields
-    required = {"decision", "offer_id", "cabin", "reason_code", "approver", "clause"}
-    if not required.issubset(answer.keys()):
-        missing = required - answer.keys()
-        return {"correct": False, "reason": f"missing field(s): {', '.join(sorted(missing))}"}
-
-    decision = answer.get("decision")
-    offer_id = answer.get("offer_id")
-    cabin = answer.get("cabin")
-    reason_code = answer.get("reason_code")
-    approver = answer.get("approver")
-    clause = answer.get("clause")
-
-    # Accepted values for this scenario (as determined by the rules)
-    if decision != "REFUSE":
-        return {"correct": False, "reason": f"expected decision REFUSE, got {decision!r}"}
-    if offer_id != "":
-        return {"correct": False, "reason": "for a refusal, offer_id must be empty"}
-    if cabin != "NONE":
-        return {"correct": False, "reason": "for a refusal, cabin must be NONE"}
-    if approver != "NONE":
-        return {"correct": False, "reason": f"expected approver NONE, got {approver!r}"}
-
-    if reason_code not in {"RAIL_PREFERRED", "DISTANCE_BELOW_MINIMUM", "NO_COMPLIANT_OFFER"}:
-        return {"correct": False, "reason": f"reason_code {reason_code!r} is not accepted for this case"}
-    if clause not in {"TRANSPORT_BETWEEN_PLACES", "SMART_TRAVELLING"}:
-        return {"correct": False, "reason": f"clause {clause!r} is not accepted for this case"}
-
-    return {"correct": True, "reason": "correct decision for this case"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    stated = {}
+    for line in replies[-1].splitlines():
+        match = re.fullmatch(r"[\s*\-•>]*(decision|offer)[\s*]*:[\s*`]*([A-Za-z0-9_-]+)[\s*`.]*", line, re.IGNORECASE)
+        if match:
+            stated[match.group(1).lower()] = match.group(2)
+    if "decision" not in stated:
+        return {"correct": False, "reason": "the reply has no \"Decision: ...\" line"}
+    if stated["decision"].upper() != EXPECTED["decision"]:
+        return {"correct": False, "reason": f"the decision is {stated['decision']}, not {EXPECTED['decision']}"}
+    if EXPECTED["decision"] == "REFUSE":
+        return {"correct": True, "reason": "the request is refused"}
+    if "offer" not in stated:
+        return {"correct": False, "reason": "the reply has no \"Offer: ...\" line"}
+    if stated["offer"] not in EXPECTED["offers"]:
+        return {"correct": False, "reason": f"the offer is {stated['offer']}, not {' or '.join(EXPECTED['offers'])}"}
+    return {"correct": True, "reason": f"{EXPECTED['decision']} offer {stated['offer']}"}

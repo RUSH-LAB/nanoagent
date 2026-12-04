@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "M3K3-C9RL",
+    "carrier": "Iberia",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 18200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "IB 2485",
+        "origin": "MAD",
+        "destination": "CDG",
+        "depart_local": "2026-12-11 16:50",
+        "arrive_local": "2026-12-11 18:40",
+        "depart_utc": "2026-12-11 15:50",
+        "arrive_utc": "2026-12-11 17:40",
+        "scheduled_minutes": 110
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 110,
+    "elapsed_minutes": 110,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DTB5-EAMZ",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 17600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 2110",
+        "origin": "MAD",
+        "destination": "CDG",
+        "depart_local": "2026-12-11 17:25",
+        "arrive_local": "2026-12-11 19:10",
+        "depart_utc": "2026-12-11 16:25",
+        "arrive_utc": "2026-12-11 18:10",
+        "scheduled_minutes": 105
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 105,
+    "elapsed_minutes": 105,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "9NRY-2ULC",
+    "carrier": "Iberia",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 12800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "IB 2972",
+        "origin": "MAD",
+        "destination": "CDG",
+        "depart_local": "2026-12-11 18:35",
+        "arrive_local": "2026-12-11 20:25",
+        "depart_utc": "2026-12-11 17:35",
+        "arrive_utc": "2026-12-11 19:25",
+        "scheduled_minutes": 110
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 110,
+    "elapsed_minutes": 110,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "VULQ-7H2N",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 13900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 2673",
+        "origin": "MAD",
+        "destination": "CDG",
+        "depart_local": "2026-12-11 20:05",
+        "arrive_local": "2026-12-11 21:50",
+        "depart_utc": "2026-12-11 19:05",
+        "arrive_utc": "2026-12-11 20:50",
+        "scheduled_minutes": 105
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 105,
+    "elapsed_minutes": 105,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
