@@ -11,22 +11,38 @@ bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
 ```
 tasks/<plugin>/
   skill/<name>/SKILL.md      how to do the task (and resource files, optional)
-  use-cases/NNN.json         one case each: {"prompt", "verifier"}, maybe "files" and "hosts"
+  use-cases/NNN.json         exactly 5, one per use case: {"prompt", "verifier"}, maybe "files" and "hosts"
   use-cases/files/NNN/...    the files case NNN's workspace starts with (optional)
   verifiers/verifier_NNN.py  one per case
 ```
 
-A task is made by `make_cases.py` from `submissions/<plugin>/` (the student's code, unchanged) and `cases/<plugin>.json` (its case inputs, removed once the task is made). Neither is read when a task is run or judged. `submissions/invalid.json` lists the submissions that are not valid tasks, and why; they get no task.
+Each student writes one task: one skill and its five use cases. The tasks in `tasks/` now were made by `make_cases.py` from `submissions/<plugin>/` and `cases/<plugin>.json` and still use `answer.json`; they stay until the students' tasks replace them. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
 
-- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters); the rules in plain English, then the shape of `answer.json`, with one canonical form wherever several are possible. No case data, answer values, or plugin file, tool or path names.
-- **The prompt**: what a real user would type, in plain English with all the case's data. It names the skill and `answer.json`.
+- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters); the rules in plain English, and what the skill gives back, said naturally: the reply it writes, or the files it writes and their form, with one canonical form wherever several are possible. Never `answer.json`. No case data, answer values, or plugin file, tool or path names.
+- **The prompt**: a real request, written by the student as a user would type it, in plain English with all the case's data. It never names the skill and never mentions `answer.json`.
 - **Workspace files** (`"files"`) are copied into the agent's workspace before it starts. A uv project among them is synced offline before the harness starts, off the clock.
 - **Network**: none but the model, unless the case lists the hosts it needs (`"hosts"`); only those are reachable.
-- **The verifier**: standard-library Python defining only `EXPECTED` and `check(workspace)`, which returns `{"correct": bool, "reason": str}`. By default the check is exact equality with `EXPECTED`; it holds task logic only when a case truly has several correct answers. Each verifier is proven when made: the student's verifier accepts `EXPECTED`, and `check` accepts it and rejects every copy with one value changed.
+- **The verifier**: standard-library Python defining only `EXPECTED` and `check(run)`, which returns `{"correct": bool, "reason": str}`. `run` is the run's folder: `run / "workspace"` holds the files the agent left, untouched, `run / "transcript.json"` every entry of the run, its last reply among them, and `run / "raw"` the exact model requests and responses (outside the workspace: the agent never sees its own logs). It decides every case by code from those, never by a model, and holds task logic only when a case truly has several correct answers. It reads the final reply like this:
+
+```python
+import json
+from pathlib import Path
+
+EXPECTED = "alice"
+
+
+def check(run):
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    correct = EXPECTED in replies[-1].lower()
+    return {"correct": correct, "reason": f"the reply {'names' if correct else 'does not name'} {EXPECTED}"}
+```
 
 ## A run
 
-One case, one harness, one model. The harness gets the system prompt `You are a helpful assistant.`, the case's prompt as the user prompt, and the skill installed where it reads skills, and runs as a single agent loop (its subagent tools off). Every model call goes through `benchmark/proxy.py`, with one provider, reasoning effort and output limit for all harnesses.
+One case, one harness, one model. The harness gets the system prompt `You are a helpful assistant.`, the case's prompt as the user prompt, and its task's skill installed where it reads skills, and runs as a single agent loop (its subagent tools off). When the harness ends without an error, the case's verifier judges the run's folder, after `transcript.json` is written and before `result.json`. Every model call goes through `benchmark/proxy.py`, with one provider, reasoning effort and output limit for all harnesses.
 
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
