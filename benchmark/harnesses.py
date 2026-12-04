@@ -221,13 +221,14 @@ def _quoted(path: Path) -> str:
 
 
 @contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], egress: str, reads: Sequence[Path] = (), raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
+def coding_environment(workspace: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, a private home and the
     run's ``raw`` folder (where its runner keeps the harness's own records), reads the runtimes, ``reads``
     and this checkout's runners (with the npm harnesses' installed packages), and sees only the variables
     ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
     ``egress``, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY
-    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve."""
+    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. ``venv``, the skill's
+    Python environment, is readable, active and first on PATH, so its python and tools are the ones run."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
@@ -243,7 +244,9 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
             *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
             HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
         }
-        search = [bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
+        search = [*([] if venv is None else [venv / "bin"]), bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
+        if venv is not None:
+            readable.add(venv)
         if node := shutil.which("node"):
             node_bin = Path(node).resolve(strict=True).parent
             search.insert(1, node_bin)
@@ -267,6 +270,8 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, r
             HTTPS_PROXY=egress,
             https_proxy=egress,
         )
+        if venv is not None:
+            env["VIRTUAL_ENV"] = str(venv)
         writable = [workspace, private, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
         profile = [

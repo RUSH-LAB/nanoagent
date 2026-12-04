@@ -1,0 +1,6 @@
+[project]
+name = "split-bill"
+version = "0.1.0"
+description = "The Python environment of the split-bill skill."
+requires-python = ">=3.13"
+dependencies = []

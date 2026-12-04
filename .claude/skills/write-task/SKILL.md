@@ -14,6 +14,7 @@ A task is one skill and exactly 5 use cases, each with its own verifier. The ski
 ```
 tasks/<task>/
   skill/<name>/SKILL.md          the skill (and its own resource files or tools, optional)
+  skill/<name>/pyproject.toml    the skill's Python environment, with its uv.lock
   use-cases/NNN.json             001 to 005
   use-cases/files/NNN/...        the files case NNN's workspace starts with (optional)
   verifiers/verifier_NNN.py      one per case
@@ -30,6 +31,7 @@ Write `tasks/<task>/skill/<name>/SKILL.md` the way a person writes instructions 
 - General: it holds no data or answer of any use case.
 - An exact statement of the result, in one canonical form wherever several are possible: what the final reply must be (e.g. "reply with only the total", or "end with exactly these lines: `Serves: 6` then one `ingredient: amount unit` line per ingredient"), and which workspace files must exist (name, columns, order, number format) or must not change. The verifier checks exactly this and nothing else.
 - It may bring its own general tools in its folder (e.g. `scripts/convert_units.py`), holding no case data and described in plain English; the runner installs the whole folder, file modes kept.
+- It must bring `pyproject.toml` and `uv.lock` beside SKILL.md: the Python environment every run gets, preinstalled before the agent starts, so the agent never spends effort setting it up. List in `dependencies` exactly the packages its tools or the job need (often none), then run `uv lock` in the skill folder.
 
 ## 2. The user prompts
 
@@ -87,6 +89,7 @@ Skill
 - [ ] States exactly what the final reply must be.
 - [ ] States exactly which workspace files must exist (name, columns, order, number format) and which must not change, if that matters.
 - [ ] Any tools it brings are general, hold no case data and are described in plain English.
+- [ ] Its folder holds `pyproject.toml` and `uv.lock` with every package its tools or the job need.
 
 User prompt
 - [ ] Plain human language: no code, data syntax, formulas, rule strings, listings, tables, headings or code blocks.

@@ -17,7 +17,7 @@ It reaches no other network but the hosts its use case lists, through plugins.eg
 sweep.py runs many at once.
 
 claude, codex and dsh run from benchmark/harnesses-npm/, which install.sh installs (npm ci) from its
-package-lock.json. `run.py prepare` (install.sh) fetches every case's prepared environment's packages; a
+package-lock.json. `run.py prepare` (install.sh) fetches every skill's Python environment's packages; a
 run does not, and fails when they are missing.
 
 Setup that fails (the plugin, the reference, launching the harness) fails the run with
@@ -273,7 +273,7 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
     }
 
 
-async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], pythons: tuple[Path, ...]) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
@@ -281,7 +281,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
         Proxy(route.base_url, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
-        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", pythons)
+        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", venv, pythons)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
@@ -300,9 +300,9 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, pythons: tuple[Path, ...]) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
-    file modes kept); ``pythons``, the installs of the case's prepared environment's Python, which the harness reads."""
+    file modes kept); ``venv``, the skill's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
@@ -320,7 +320,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         timeline.append({"t": t, **event})
 
     try:
-        with coding_environment(workspace, credentials={key}, egress=egress, reads=pythons, raw=raw) as (prefix, env):
+        with coding_environment(workspace, credentials={key}, egress=egress, venv=venv, reads=pythons, raw=raw) as (prefix, env):
             name, _, source = skill
             shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
             runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
@@ -500,28 +500,14 @@ def outcome(result: dict[str, Any]) -> str:
     return "error" if result["check"] is None else "right" if result["check"]["correct"] else "wrong"
 
 
-def case_env(case: plugins.UseCase) -> str | None:
-    """The workspace folder of the case's prepared environment (use-cases/files/NNN.env.json), a uv project among its files, or None."""
-    sidecar = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.env.json"
-    if not sidecar.is_file():
-        return None
-    value = json.loads(sidecar.read_text(encoding="utf-8"))
-    project = value.get("project") if isinstance(value, dict) and set(value) == {"project"} else None
-    names = {name for name, _ in case.files}
-    if not isinstance(project, str) or Path(project).is_absolute() or ".." in Path(project).parts or not {(Path(project) / name).as_posix() for name in ("pyproject.toml", "uv.lock")} <= names:
-        raise ValueError(f"{sidecar} must be {{\"project\": <a folder of the case's files holding pyproject.toml and uv.lock>}}")
-    return project
-
-
 def workspace_record(case: plugins.UseCase, workspace: Path) -> dict[str, Any]:
     """The workspace's files at the end, each in one group: given or other (Result.workspace)."""
     given = {}
     for name, stored in case.files:
         path = workspace / name
         given[name] = "removed" if not path.is_file() else "unchanged" if path.read_bytes() == (plugins.TASKS / case.plugin / stored).read_bytes() else "changed"
-    project = case_env(case)
     left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file())
-    other = [name for name in left if name not in given and not (project is not None and name.startswith(f"{project}/.venv/"))]
+    other = [name for name in left if name not in given]
     return {"given": given, "other": other}
 
 
@@ -548,15 +534,15 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
-    # The case's prepared environment, built offline before the harness starts, off its clock; the harness
-    # reads the Python install its .venv runs on.
-    pythons: tuple[Path, ...] = ()
-    if (project := case_env(case)) is not None:
-        plugins.env_sync(workspace / project, offline=True)
-        lines = (workspace / project / ".venv" / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
-        pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
+    # The skill's Python environment, built offline before the harness starts, off its clock, outside the
+    # workspace; the harness reads it and the Python install it runs on.
     skill = case.skill.read_text(encoding="utf-8")
-    done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, pythons))
+    with tempfile.TemporaryDirectory(prefix="taskbench-env-") as directory:
+        venv = Path(directory).resolve() / "venv"
+        plugins.env_sync(case.skill.parent, venv, offline=True)
+        lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
+        pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
+        done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
     return record(config, home, folder, done, verifier, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
 
 
@@ -604,19 +590,12 @@ def main(config: RunConfig) -> int:
 
 
 def prepare() -> int:
-    """install.sh: fetch every case's prepared environment's packages into plugins.ENV_CACHE, from a copy of
-    its project, so a run builds it offline."""
-    for task in sorted({path.parents[2].name for path in plugins.TASKS.glob("*/use-cases/files/*.env.json")}):
-        for case in plugins.use_cases(task):
-            if (project := case_env(case)) is None:
-                continue
-            print(f"fetching the environment of {task} case {case.id}")
-            with tempfile.TemporaryDirectory() as scratch:
-                for name, stored in case.files:
-                    if project == "." or Path(name).is_relative_to(project):
-                        (Path(scratch) / name).parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(plugins.TASKS / task / stored, Path(scratch) / name)
-                plugins.env_sync(Path(scratch) / project, offline=False)
+    """install.sh: fetch every skill's Python environment's packages into plugins.ENV_CACHE, so a run builds it offline."""
+    for task in plugins.task_code_hashes():
+        skill = plugins.use_cases(task)[0].skill.parent
+        print(f"fetching the environment of the skill of {task}")
+        with tempfile.TemporaryDirectory() as scratch:
+            plugins.env_sync(skill, Path(scratch) / "venv", offline=False)
     return 0
 
 
