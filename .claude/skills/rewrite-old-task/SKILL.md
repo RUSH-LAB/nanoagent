@@ -28,7 +28,7 @@ The script imports the function that computes the answer, found from `nanoagent.
 
 ## 3. Carry over and drop
 
-Copy from the old task only what the new one uses: skill resources and case files. Give the task its `env/` (`.python-version`, `pyproject.toml`, `uv.lock`), as write-task says. Leave out its old use cases, their sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`), old verifiers and any `__pycache__/`. The skill and the prompts never mention `answer.json`.
+Copy from the old task only what the new one uses: skill tools, into `skill/<name>/tools/`, and case files. Give the task its `env/` (`.python-version`, `pyproject.toml`, `uv.lock`), as write-task says. Leave out its old use cases, their sidecars (`use-cases/files/NNN.mtimes.json`, `NNN.env.json`), old verifiers and any `__pycache__/`. The skill and the prompts never mention `answer.json`.
 
 ## 4. Validate with this script
 

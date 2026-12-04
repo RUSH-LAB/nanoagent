@@ -10,7 +10,8 @@ bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
 
 ```
 tasks/<plugin>/
-  skill/<name>/SKILL.md      how to do the task (and resource files, optional)
+  skill/<name>/SKILL.md      how to do the task
+  skill/<name>/tools/...     general programs the skill gives the agent, any language (optional)
   env/.python-version, pyproject.toml, uv.lock   the Python environment every run gets, preinstalled
   use-cases/NNN.json         exactly 5, one per use case: {"prompt", "verifier"}, maybe "files" and "hosts"
   use-cases/files/NNN/...    the files case NNN's workspace starts with (optional)
@@ -22,7 +23,7 @@ Each student writes five tasks, each one skill and its five use cases. The bench
 - `/write-task <task>` (`.claude/skills/write-task/`) is how to write a task.
 - `/rewrite-old-task <task>` (`.claude/skills/rewrite-old-task/`) migrates a task from `old-versions/<plugin>/`, which the runner ignores, using the student's submission in `submissions/<plugin>/`. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
 
-- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English. It is general (no case data or answers, never `answer.json`), states exactly what the final reply's `<answer> ... </answer>` block at its end must hold and which workspace files must exist (name, columns, order, number format) or must not change, and may bring general tools in its folder, described in plain English.
+- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English. It is general (no case data or answers, never `answer.json`), states exactly what the final reply's `<answer> ... </answer>` block at its end must hold and which workspace files must exist (name, columns, order, number format) or must not change, and may give the agent tools: general programs of any kind in `skill/<name>/tools/`, holding no case data, each described in SKILL.md in plain English.
 - **env/** (required, self-contained): `.python-version` (the exact Python, e.g. `3.13.17`), `pyproject.toml` and `uv.lock` (the exact packages), the Python environment every run of the task gets. The runner builds it offline before the harness starts, off its clock, outside the workspace, and makes it the agent's active `python`, so no agent spends tokens setting up Python. `dependencies` lists exactly what the skill's tools or the job need (often nothing); lock it with `uv lock` in env/.
 - **The prompt**: one clear request in plain human language, with no code, data syntax, tables or code blocks. It is self-contained: small data told in words, anything a person would attach a starting file it mentions naturally. It never names the skill or `answer.json` and never restates a rule the skill decides.
 - **Five cases** that differ in substance (a typical case, edge cases, a tricky rule), each with EXPECTED computed by the student's own code, never by a model, and no live data.
