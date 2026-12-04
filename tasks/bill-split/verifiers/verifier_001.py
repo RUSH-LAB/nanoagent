@@ -1,7 +1,7 @@
-"""Use case 001 of bill-split: does the reply end with each person's share and the total?
+"""Use case 001 of bill-split: does the reply end with each person's share and the total, as SKILL.md states?
 
-Each "Name: $12.34" line (bullets, bold and the $ optional) is read; the last line for each name and for
-"Total" counts, and each must hold EXPECTED's amount.
+The reply must end with one "Name: $12.34" line per person in A to Z order, then "Total: $12.34", names as the
+request writes them. Only blank lines, code-fence lines, bullets, bold and backticks are ignored.
 """
 
 import json
@@ -23,15 +23,10 @@ def check(run):
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
     if not replies:
         return {"correct": False, "reason": "the agent never replied"}
-    stated = {}
-    for line in replies[-1].splitlines():
-        match = re.fullmatch(r"[\s*\-•|]*([A-Za-z][A-Za-z '.-]*?)[\s*]*[:|][\s*]*\$?\s*(\d+\.\d{2})[\s*|]*", line)
-        if match:
-            stated[match.group(1).strip().lower()] = match.group(2)
-    wanted = {**{person.lower(): owes for person, owes in EXPECTED["shares"].items()}, "total": EXPECTED["total"]}
-    for name, amount in wanted.items():
-        if name not in stated:
-            return {"correct": False, "reason": f"the reply has no line \"{name}: $...\""}
-        if stated[name] != amount:
-            return {"correct": False, "reason": f"the reply gives {name} {stated[name]}, not {amount}"}
+    lines = [re.sub(r"^[-*•]\s+", "", line.strip()).replace("**", "").replace("`", "").strip() for line in replies[-1].splitlines() if not line.strip().startswith("```")]
+    lines = [line for line in lines if line]
+    wanted = [f"{name}: ${EXPECTED['shares'][name]}" for name in sorted(EXPECTED["shares"])] + [f"Total: ${EXPECTED['total']}"]
+    got = lines[-len(wanted):]
+    if got != wanted:
+        return {"correct": False, "reason": f"the reply ends with {got}, not {wanted}"}
     return {"correct": True, "reason": "every share and the total are right"}
