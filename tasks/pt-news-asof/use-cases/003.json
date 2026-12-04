@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi, I'm feeding news into the signal model for AAPL and GOOGL. Decision time is 2026-09-09T20:00:00Z and we look back 24 hours. The vendor tagging is a bit messy. Here's what came in:\n\n| id | group | tags | published | available |\n|---|---|---|---|---|\n| p1 | aapl-vision | aapl | 2026-09-09T17:00:00Z | 2026-09-09T17:00:00Z |\n| p2 | aapl-vision | AAPL | 2026-09-09T17:00:00Z | 2026-09-09T17:02:00Z |\n| p3 | aapl-vision | AAPL, GOOG | 2026-09-09T17:00:00Z | 2026-09-09T17:03:00Z |\n| p9 | goog-ads | GOOG | 2026-09-09T18:00:00Z | 2026-09-09T18:00:30Z |\n| p4 | goog-ads | GOOGL | 2026-09-09T18:00:00Z | 2026-09-09T18:00:30Z |\n| p5 | msft-cloud | MSFT | 2026-09-09T19:00:00Z | 2026-09-09T19:00:10Z |\n\nWhich ones go in?",
+  "verifier": "verifiers/verifier_003.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Same snapshot (news_snapshot.json), but now for the chip names: NVDA and AMD, cutoff 2026-11-18T12:00:00Z, looking back 24 hours. which articles survive?",
+  "files": {
+    "news_snapshot.json": "use-cases/files/005/news_snapshot.json"
+  },
+  "verifier": "verifiers/verifier_005.py"
+}

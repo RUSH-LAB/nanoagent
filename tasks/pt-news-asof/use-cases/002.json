@@ -1,0 +1,4 @@
+{
+  "prompt": "Need the TSLA news that our backtest is allowed to use at 2026-12-03T16:00:00Z with a 48h lookback window:\n\nw1 group tsla-recall, tags TSLA, published 2026-12-01T16:00:00Z, available 2026-12-01T16:00:05Z\nw2 group tsla-delivery, tags TSLA, published 2026-12-01T15:59:59Z, available 2026-12-01T16:00:10Z\nw3 group tsla-price, tags TSLA, published 2026-12-03T15:30:00Z, available 2026-12-03T16:00:00Z\nw4 group tsla-factory, tags TSLA, published 2026-12-03T15:45:00Z, available 2026-12-03T16:00:01Z\nw5 group tsla-ceo, tags TSLA, published 2026-12-03T16:00:01Z, available 2026-12-03T16:00:01Z",
+  "verifier": "verifiers/verifier_002.py"
+}
