@@ -1,0 +1,38 @@
+{
+  "traveller_name": "Amina Yusuf",
+  "traveller_title": "Investment Manager",
+  "role": "STAFF",
+  "accompanies": "",
+  "job_grade": 6,
+  "works_remotely": false,
+  "exco_or_board_member": false,
+  "origin": {
+    "code": "NBO",
+    "name": "Jomo Kenyatta International Airport",
+    "city": "Nairobi",
+    "country": "KE"
+  },
+  "destination": {
+    "code": "AMS",
+    "name": "Amsterdam Airport Schiphol",
+    "city": "Amsterdam",
+    "country": "NL"
+  },
+  "travel_date": "2027-02-09",
+  "booking_date": "2027-01-18",
+  "work_starts": "2027-02-10 10:00",
+  "purpose": "Impact investors' forum in Amsterdam",
+  "purpose_kind": "CONFERENCE",
+  "requested_cabin": "BUSINESS",
+  "wants_flexible_fare": false,
+  "dates_may_move": false,
+  "earlier_business_flights": [],
+  "colleagues_booked": [],
+  "sign_offs": [
+    {
+      "role": "PILLAR_HEAD",
+      "name": "Evans Mwangi",
+      "subject": "TRIP"
+    }
+  ]
+}

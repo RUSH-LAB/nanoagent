@@ -1,0 +1,8 @@
+{
+  "prompt": "Helen Ashworth (Board) wants business class London to Nairobi on 15 March for the Board meeting at 10 the next morning. She mentioned three Board colleagues are already on the BA evening flight. Please pick her ticket from offers.json; her record is trip.json.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

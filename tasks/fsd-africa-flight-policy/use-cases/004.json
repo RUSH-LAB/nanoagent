@@ -1,0 +1,8 @@
+{
+  "prompt": "achieng otieno asked us to put her husband James on her flight NBO-LHR on 11 Jan, he's coming along for the week of her conference. files in trip.json / offers.json",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}
