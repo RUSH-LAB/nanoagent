@@ -1,0 +1,7 @@
+offer,airline,cabin,fare_usd,seats,refundable,stops,flights,departs,arrives,flight_minutes,layover_minutes
+96FY-C6UZ,American Airlines,economy,236.00,available,no,0,AA 98 BTR-DFW,2027-01-12 06:00 BTR,2027-01-12 07:15 DFW,75,
+36G2-CTP5,United Airlines,economy,262.00,available,no,1,UA 918 BTR-IAH / UA 1225 IAH-DFW,2027-01-12 07:05 BTR,2027-01-12 10:10 DFW,60 / 55,70
+9525-W6MF,American Airlines,economy,251.00,available,no,0,AA 1666 BTR-DFW,2027-01-12 10:15 BTR,2027-01-12 11:30 DFW,75,
+HXVN-WXCF,American Airlines,economy,766.38,available,no,0,AA 335 BTR-DFW,2027-01-12 14:45 BTR,2027-01-12 16:00 DFW,75,
+8GWH-WA9L,American Airlines,economy,318.00,available,yes,0,AA 1459 BTR-DFW,2027-01-12 15:40 BTR,2027-01-12 16:55 DFW,75,
+FY7X-JK2M,United Airlines,economy,820.26,available,no,1,UA 914 BTR-IAH / UA 2393 IAH-DFW,2027-01-12 16:45 BTR,2027-01-12 20:30 DFW,60 / 55,110

@@ -1,95 +1,58 @@
 ---
 name: book-mississippi-flight
-description: 'Resolves a state-agency flight booking request: buy the cheapest compliant fare, refuse, or hold for approval. Use when asked what to do for a traveller''s trip.'
+description: Decide a Mississippi state traveller's flight under the DFA State Travel Policy - book the right fare, hold it for a missing sign-off, or refuse - from the trip details and flight search results.
 ---
 
-# Book mississippi flight
+# Book a flight under Mississippi's State Travel Policy
 
-## What you are deciding
+You get one traveller's request, the facts of the trip and the flight offers found for it. The state buys one one-way ticket (the return is booked separately). Decide: **book** an offer now, **hold** an offer until a sign-off comes in or an unclear rule is settled, or **refuse** (the state buys nothing).
 
-You are handling one traveller's flight booking request for a state agency. The message gives the request, the trip record, and the flight search results. Work out the one decision yourself, using a shell or Python as you like to compare offers.
+Fares are compared exactly, to the cent. Times are local at each airport; a deadline to land is local time at the destination. Only offers with seats left can be booked or held.
 
-The three possible decisions are:
+## First, is this a ticket the state buys at all?
 
-- buy a ticket now;
-- hold a ticket for approval;
-- refuse to buy any ticket for this request.
+Check these in order; the first that applies decides.
 
-## Ticket scope
+1. **A family member** travelling with an employee: refuse. The policy covers state officers and employees on official business only.
+2. **A vacation** (the trip's primary purpose is personal, even with a courtesy visit tacked on): refuse. Business and personal travel may be combined only when the primary purpose is state business.
+3. **A free ticket coupon** that covers this trip (a bonus earned on state travel): refuse. It must be used to offset this official travel.
 
-The request is for one ticket.
+## The usual answer: the lowest logical fare
 
-- If the trip record gives a return date, the ticket is one round-trip fare.
-- If it gives no return date, the ticket is the one-way outbound fare only. Any return trip is a separate booking and is not part of this decision.
+A *logical* offer has seats left and lands by the time the traveller must be there. Book the cheapest logical economy offer; if several tie at that fare, any of them will do. A cheaper seat that lands too late does not count.
 
-## Offers to consider
+Who flies and where can add conditions:
 
-Use the departure airport, destination airport, and travel date in the trip record.
+- Outside the continental United States (any foreign country, Hawaii, Puerto Rico; Alaska is inside) needs DFA's approval before departure, except for university employees. With it on file, carry on.
+- A board member paid a per diem instead of a salary counts as an officer of the state and is booked like an employee.
 
-If the trip record names an alternate departure airport or alternate travel day, include those offers too, but only when the travel manual allows them to be used.
+## Special requests
 
-Consider only offers that match the relevant trip scope: one-way offers for a one-way ticket, round-trip offers when a return date is present.
+Only one of these applies to a trip.
 
-## What makes an offer compliant
+- **Nonstop wish.** Book the cheapest logical nonstop if it costs the same as the lowest logical fare. If it costs more, book it only when an eWaiver for paying above the lowest fare (the nonstop fare) has been approved by the State Travel Office *and* the agency head specified the nonstop routing; otherwise book the lowest logical fare.
+- **Another departure airport.** Travellers use their local airport. Add the coordinator's estimate of the extra mileage, parking and staff time to the other airport's lowest logical fare. If that total is below the local airport's lowest logical fare, book the other airport's lowest fare (booking the local airport's lowest fare is also acceptable, since the policy can be read that way). If not, book the local airport's lowest logical fare.
+- **A day early for a lower fare.** The state pays the extra lodging and meals only up to the airfare saved. Fly the day before if the saving (business day's lowest logical fare minus the earlier day's) is greater than the extra lodging and meals; otherwise fly on the business day at its lowest logical fare.
+- **Leaving early to spend approved leave first.** Book the earlier day's lowest logical fare if it costs no more than the business day's lowest logical fare (the agency may incur no extra expense); otherwise book the business day's.
+- **Business class.** Business may be authorized only when at least one flight segment exceeds 6 hours (more than 360 minutes in the air), and only if approved in advance: an eWaiver signed by the agency head and approved by the State Travel Office (for a university, the university travel office's own waiver approval instead).
+  - Approved: book the cheapest logical business offer with a segment over 360 minutes (a cheaper business offer without one cannot be authorized).
+  - Signed by the agency head but still waiting for the State Travel Office: hold the cheapest qualifying business offer.
+  - No qualifying business offer at all: book the lowest logical economy fare.
+  - A longest segment of exactly 360 minutes is unclear: the policy says "exceeds 6 hours" but the eWaiver form says "six hours or longer". With the waiver pending and no clearly qualifying business offer cheaper, hold; either the cheapest such business offer or the lowest economy fare is acceptable.
 
-An offer is compliant only when:
+## Approval to attend
 
-- it covers the correct trip scope, airports, and travel day, including an allowed alternate if one is named;
-- it is in the cabin class the traveller is allowed or requested to book, normally economy;
-- it has seats available;
-- it arrives no later than any latest-arrival deadline in the trip record;
-- it meets any other conditions in the trip record or the travel manual, such as a nonstop preference, advance-purchase rule, or permitted carrier.
+Attendance at any convention, association or meeting needs the department head's prior written approval.
 
-## Decision rules
+- A conference or training without that approval on file: **hold** the offer you would otherwise book.
+- A working meeting (not a conference) without it: whether "meeting" reaches it is unclear, so also **hold** that offer.
+- Any other trip, or approval on file: no hold for this.
 
-- Choose buy now when the state can buy a compliant ticket now. Choose the lowest logical fare that satisfies the mission.
-- Choose hold for approval when the ticket could otherwise be booked but must wait for a required sign-off that is not already on file or is still awaited, or when the manual's wording leaves the answer open. For the offer to hold, choose it the same way you would choose an offer to buy.
-- Choose refuse when no compliant offer exists, or when the trip is outside what the organisation will pay for.
+## The reply
 
-The manual requires prior written approval from the department head for an employee's attendance at any convention, association or meeting. If such approval is required and it is not already on file, choose hold for approval rather than buy now.
+Explain your reasoning briefly, then end with exactly these two lines:
 
-## Choosing the fare
-
-Compare fares exactly as given in the data, in the minor unit of the currency (the cent value). Choose the cheapest compliant offer.
-
-If two compliant offers have the same fare, apply any preference stated in the travel manual, such as fewer stops, nonstop, or earlier arrival. If they still tie, choose the offer listed first in the search results.
-
-## Money, times, and dates
-
-- Fares are integers in the minor unit of the currency. Compare them exactly and do not round.
-- Times are shown local at each airport and also in UTC. There is no daylight-saving adjustment.
-- A flight's date is the local date at the airport it leaves from.
-- Day differences are calendar days.
-- A latest-arrival deadline is local time at the destination airport.
-
-## Reason code, approver, and manual section
-
-For every decision, use the exact values from the closed lists supplied with the answer schema.
-
-- The reason code must explain the decision. When you book something other than what the traveller asked for, it must explain why the traveller's requested option is not the one booked.
-- The approver is the role whose sign-off this decision relies on. Use "none" when no one's sign-off is relied on. Use "not named" if a sign-off is needed but no role is named. If a required sign-off is not on file or is awaited, choose hold for approval; if it is already on file, the ticket does not wait for that sign-off.
-- The manual section is the section the decision rests on. Choose the most specific section from the supplied list that supports the decision.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "decision": "<one of BOOK, REFUSE, FLAG_FOR_APPROVAL>",
-  "offer_id": "<string>",
-  "cabin": "<one of ECONOMY, PREMIUM_ECONOMY, BUSINESS, FIRST, NONE>",
-  "reason_code": "<one of LOWEST_FARE, UPGRADE_NOT_ELIGIBLE, CLIENT_REIMBURSABLE, UPGRADE_WITHIN_FARE_MARGIN, MEDICAL_NEED, COST_SAVINGS, NO_ECONOMY_SEATS_URGENT, TRAVELER_PAYS_UPGRADE, LONG_FLIGHT_APPROVED, LONG_FLIGHT_CONDITION_NOT_MET, PREMIUM_ECONOMY_ALLOWED, UPGRADE_COST_NOT_NOMINAL, ALTERNATE_ROUTE_WITHIN_MARGIN, ALTERNATE_ROUTE_TOO_EXPENSIVE, LOYALTY_PROGRAM_PREFERENCE, COMPANION_NOT_COVERED, PERSONAL_TRAVEL_NOT_COVERED, OUTSIDE_POLICY_SCOPE, NO_COMPLIANT_OFFER, APPROVAL_REQUIRED, UNCLEAR_POLICY_TEXT, ADVANCE_PURCHASE_TOO_LATE, DISTANCE_BELOW_MINIMUM, DRIVING_EXPECTED, RAIL_PREFERRED, REFUNDABLE_FARE_NOT_ALLOWED, PREFERRED_CARRIER_REQUIRED, CONNECTION_TOO_LONG, OVERNIGHT_STOP_REQUIRED, NATIONAL_CARRIER_REQUIRED, SENIOR_ROLE_ENTITLEMENT, INTERNATIONAL_LONG_FLIGHT, TRAVELLER_LIMIT_PER_FLIGHT, EWAIVER_APPROVED, WAIVER_NOT_ON_FILE, LOCAL_AIRPORT_REQUIRED, OTHER_AIRPORT_MORE_ECONOMICAL, EARLIER_DAY_SAVES, FEWEST_STOPS, ARRIVES_TOO_LATE, FREE_TICKET_MUST_BE_USED, INTERNATIONAL_TRAVEL_APPROVED, DOMESTIC_TRAVEL, UNIVERSITY_WAIVER_PROCESS, OFFICER_OF_THE_STATE, LEAVE_DAYS_NO_EXTRA_COST, WEEKEND_TRAVEL_HOME, WEEKEND_TRIP_NOT_EARNED, NEXT_OF_KIN_TRAVEL, FLY_AMERICA_US_CARRIER_REQUIRED, OPEN_SKIES_AGREEMENT, CREATIVE_TICKETING, EXTENDED_TRAVEL_SAVINGS, CHANCELLOR_WRITTEN_AUTHORIZATION, DOUBLE_BOOKING_PROHIBITED, CANDIDATE_TRIP_NOT_COVERED>",
-  "approver": "<one of NONE, NOT_NAMED, AGENCY_HEAD, DEPARTMENT_HEAD, EXECUTIVE_DIRECTOR, STATE_TRAVEL_OFFICE, DFA, UNIVERSITY_TRAVEL_OFFICE, TRAVEL_COORDINATOR, SUPERVISOR, CHIEF_FINANCIAL_OFFICER, STATE_AUDITOR>",
-  "clause": "<one of INTRODUCTION, DEFINITIONS, ADMINISTRATION, TRAVEL_REIMBURSEMENT, TRAVEL_ADVANCES, EWAIVER_REQUEST_FORM, TRAVEL_VOUCHER, TRAVEL_ROUTING, COMBINING_PERSONAL_TRAVEL, VEHICLE_TRAVEL, DRIVING_VERSUS_FLYING, PUBLIC_CARRIER, AIRLINE_GENERAL, FREQUENT_FLYER_AWARDS, AIRLINE_PENALTY_FARES, RESERVATION_CHANGES, TRAVEL_CARD, CONFERENCES, CONFERENCE_AIRLINES, CONFERENCE_HOTELS, INTERNATIONAL_TRAVEL, APPROVAL_FORMS, LODGING, LODGING_WITH_NON_EMPLOYEE, MEAL_ALLOWANCES, CONTRACT_TRAVEL_AGENCIES, OTHER_EXPENSES>"
-}
 ```
-
-Its fields:
-
-- `decision` (one of `BOOK`, `REFUSE`, `FLAG_FOR_APPROVAL`): BOOK buys the offer now, REFUSE buys no ticket, FLAG_FOR_APPROVAL holds the offer
-- `offer_id` (text): The id of the offer bought or held; empty when refusing
-- `cabin` (one of `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`, `NONE`): That offer's cabin; NONE when refusing
-- `reason_code` (one of `LOWEST_FARE`, `UPGRADE_NOT_ELIGIBLE`, `CLIENT_REIMBURSABLE`, `UPGRADE_WITHIN_FARE_MARGIN`, `MEDICAL_NEED`, `COST_SAVINGS`, `NO_ECONOMY_SEATS_URGENT`, `TRAVELER_PAYS_UPGRADE`, `LONG_FLIGHT_APPROVED`, `LONG_FLIGHT_CONDITION_NOT_MET`, `PREMIUM_ECONOMY_ALLOWED`, `UPGRADE_COST_NOT_NOMINAL`, `ALTERNATE_ROUTE_WITHIN_MARGIN`, `ALTERNATE_ROUTE_TOO_EXPENSIVE`, `LOYALTY_PROGRAM_PREFERENCE`, `COMPANION_NOT_COVERED`, `PERSONAL_TRAVEL_NOT_COVERED`, `OUTSIDE_POLICY_SCOPE`, `NO_COMPLIANT_OFFER`, `APPROVAL_REQUIRED`, `UNCLEAR_POLICY_TEXT`, `ADVANCE_PURCHASE_TOO_LATE`, `DISTANCE_BELOW_MINIMUM`, `DRIVING_EXPECTED`, `RAIL_PREFERRED`, `REFUNDABLE_FARE_NOT_ALLOWED`, `PREFERRED_CARRIER_REQUIRED`, `CONNECTION_TOO_LONG`, `OVERNIGHT_STOP_REQUIRED`, `NATIONAL_CARRIER_REQUIRED`, `SENIOR_ROLE_ENTITLEMENT`, `INTERNATIONAL_LONG_FLIGHT`, `TRAVELLER_LIMIT_PER_FLIGHT`, `EWAIVER_APPROVED`, `WAIVER_NOT_ON_FILE`, `LOCAL_AIRPORT_REQUIRED`, `OTHER_AIRPORT_MORE_ECONOMICAL`, `EARLIER_DAY_SAVES`, `FEWEST_STOPS`, `ARRIVES_TOO_LATE`, `FREE_TICKET_MUST_BE_USED`, `INTERNATIONAL_TRAVEL_APPROVED`, `DOMESTIC_TRAVEL`, `UNIVERSITY_WAIVER_PROCESS`, `OFFICER_OF_THE_STATE`, `LEAVE_DAYS_NO_EXTRA_COST`, `WEEKEND_TRAVEL_HOME`, `WEEKEND_TRIP_NOT_EARNED`, `NEXT_OF_KIN_TRAVEL`, `FLY_AMERICA_US_CARRIER_REQUIRED`, `OPEN_SKIES_AGREEMENT`, `CREATIVE_TICKETING`, `EXTENDED_TRAVEL_SAVINGS`, `CHANCELLOR_WRITTEN_AUTHORIZATION`, `DOUBLE_BOOKING_PROHIBITED`, `CANDIDATE_TRIP_NOT_COVERED`): Why, from the closed list
-- `approver` (one of `NONE`, `NOT_NAMED`, `AGENCY_HEAD`, `DEPARTMENT_HEAD`, `EXECUTIVE_DIRECTOR`, `STATE_TRAVEL_OFFICE`, `DFA`, `UNIVERSITY_TRAVEL_OFFICE`, `TRAVEL_COORDINATOR`, `SUPERVISOR`, `CHIEF_FINANCIAL_OFFICER`, `STATE_AUDITOR`): The role whose sign-off this decision relies on, whether already on file or still awaited; NONE when this decision relies on no one's sign-off, even if a sign-off for something else is on file; NOT_NAMED when a sign-off is needed but the handbook names no role
-- `clause` (one of `INTRODUCTION`, `DEFINITIONS`, `ADMINISTRATION`, `TRAVEL_REIMBURSEMENT`, `TRAVEL_ADVANCES`, `EWAIVER_REQUEST_FORM`, `TRAVEL_VOUCHER`, `TRAVEL_ROUTING`, `COMBINING_PERSONAL_TRAVEL`, `VEHICLE_TRAVEL`, `DRIVING_VERSUS_FLYING`, `PUBLIC_CARRIER`, `AIRLINE_GENERAL`, `FREQUENT_FLYER_AWARDS`, `AIRLINE_PENALTY_FARES`, `RESERVATION_CHANGES`, `TRAVEL_CARD`, `CONFERENCES`, `CONFERENCE_AIRLINES`, `CONFERENCE_HOTELS`, `INTERNATIONAL_TRAVEL`, `APPROVAL_FORMS`, `LODGING`, `LODGING_WITH_NON_EMPLOYEE`, `MEAL_ALLOWANCES`, `CONTRACT_TRAVEL_AGENCIES`, `OTHER_EXPENSES`): The handbook section the decision rests on
+Decision: <book, hold or refuse>
+Offer: <the offer id to book or hold, or none when refusing>
+```

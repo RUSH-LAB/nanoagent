@@ -1,0 +1,4 @@
+{
+  "prompt": "Need a call on this one. Leon Whitaker, Senior Internal Auditor at Revenue (internal audit division, Picayune; flies out of MSY). Request: \"Please book me to Boston on May 17th for the national government auditors' conference. My attendance approval hasn't been signed yet, but I want to lock in the fare.\" It's the national conference of government internal auditors; he needs to land in Boston by 8 pm on 5/17. His request to the department head to attend is still unsigned. Today's 4/19/2027. Economy. Options I found:\n\noffer | airline | fare | route | departs MSY | arrives BOS\nP4JZ-NCSM | American | $319.00 | MSY-PHL-BOS (155 min + 60 min, 70 min layover) | 06:10 | 11:55\n3ATR-R3ME | JetBlue | $338.00 | nonstop, 185 min | 07:30 | 11:35\n7UJ7-73J6 | Delta | $352.00 | nonstop, 185 min | 11:00 | 15:05\n\nAll economy, seats available, non-refundable.",
+  "verifier": "verifiers/verifier_002.py"
+}
