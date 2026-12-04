@@ -238,3 +238,5 @@ research/paper/paper.bbl
 # A task's own files are always tracked, whatever the patterns above (an input log, a skill resource).
 !tasks/*/use-cases/files/**
 !tasks/*/skill/**
+!old-versions/*/use-cases/files/**
+!old-versions/*/skill/**
