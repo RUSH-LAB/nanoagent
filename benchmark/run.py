@@ -575,7 +575,6 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"prices has no {config.model.value}")
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
-    plugins.isolate()
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
     if not use_cases:
         raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
