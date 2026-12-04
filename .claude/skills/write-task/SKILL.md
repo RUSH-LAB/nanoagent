@@ -5,108 +5,100 @@ description: Write one benchmark task in tasks/<task>/ from scratch, its skill a
 
 # Write a task
 
-The argument is the task name `<task>`. Follow README.md's "A task" rule exactly; it wins over anything here. The examples below belong to an imaginary task (scaling a recipe), not to any real one.
+The argument is the task name `<task>`. The examples belong to an imaginary task, scaling a recipe.
 
-## What a task is
+## 1. What a task is
 
-A task is one skill and exactly 5 use cases, each with its own verifier. The skill tells an agent how to do one kind of job. A use case is a message a real person might send that needs that job done, and its verifier is a small program that decides, from what the agent replied and left in its workspace, whether the result is right.
+A task is one kind of job a real person needs done. It has one skill, which tells an agent how to do the job, and exactly 5 use cases, each a message a real person might send that needs the job done. Every use case has its own verifier, a program that decides from the agent's final reply and the files it left whether the result is right.
 
 ```
 tasks/<task>/
-  skill/<name>/SKILL.md          the skill
-  skill/<name>/tools/...         general programs the skill gives the agent (optional)
-  env/                           the Python environment every run gets: .python-version, pyproject.toml, uv.lock
-  use-cases/NNN.json             001 to 005
-  use-cases/files/NNN/...        the files case NNN's workspace starts with (optional)
-  verifiers/verifier_NNN.py      one per case
+  skill/<name>/SKILL.md        the skill
+  skill/<name>/tools/...       general programs the skill gives the agent (optional)
+  env/.python-version          the exact Python every run gets
+  env/pyproject.toml           the packages every run gets
+  env/uv.lock                  their exact versions
+  use-cases/001.json ... 005.json
+  use-cases/files/NNN/...      the files case NNN's workspace starts with (optional)
+  verifiers/verifier_001.py ... verifier_005.py
 ```
 
-Each `use-cases/NNN.json` holds exactly `{"prompt": <the whole message the agent gets>, "verifier": "verifiers/verifier_NNN.py"}`, plus, only when needed, `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}` (copied into the workspace before the agent starts; the workspace path is relative) and `"hosts": ["<hostname>", ...]` (the only internet hosts the run may reach; none by default).
+Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, and `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach (none by default).
 
-## 1. The skill
+A run gives the agent the skill, installed whole, and one use case's prompt, in a fresh workspace holding that case's files, with `env/` preinstalled as its Python.
 
-Write `tasks/<task>/skill/<name>/SKILL.md` the way a person writes instructions for a colleague:
+## 2. The skill
 
-- Frontmatter: exactly `name` and a one-line `description` of 30 to 200 characters.
-- Plain English: the steps and every rule that decides the answer (rounding, ties, order, edge cases).
-- General: it holds no data or answer of any use case.
-- An exact statement of the result, in one canonical form wherever several are possible: what the final reply must hold, always as the answer between `<answer>` and `</answer>` at its end, so it can be parsed for certain (e.g. "end the reply with `<answer>`, then `Serves: 6` and one `ingredient: amount unit` line per ingredient, then `</answer>`"), and which workspace files must exist (name, columns, order, number format) or must not change. The verifier checks exactly this and nothing else.
-- It may give the agent tools: general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data. SKILL.md says in plain English what each tool does and how to run it. The runner installs the whole skill folder, file modes kept, and the packages a tool needs go in `env/`.
+`skill/<name>/SKILL.md` is written the way a person writes instructions for a colleague. It starts with frontmatter holding exactly `name` and a one-line `description`, then gives in plain English:
 
-The task also needs `env/`, a self-contained Python environment every run gets, preinstalled before the agent starts, so the agent never spends effort setting it up: `.python-version` with the exact Python (e.g. `3.13.17`), and `pyproject.toml` whose `dependencies` list exactly the packages the skill's tools or the job need (often none), locked by running `uv lock` in `env/`.
+- **The steps and every rule that decides the answer**: rounding, ties, order, edge cases. The skill is general: it holds no data or answer of any use case.
+- **The exact form of the result**, one canonical form wherever several are possible:
+  - **The final reply** ends with the answer between `<answer>` and `</answer>`, each on a line of its own, and the skill states exactly the lines inside, e.g. "end your reply with `<answer>`, then `Serves: 6`, then one `ingredient: amount unit` line per ingredient, then `</answer>`". Text outside `<answer> ... </answer>` is free.
+  - **The workspace files**: which must exist (name, columns, order, number format) and which must not change.
 
-## 2. The user prompts
+  The verifier checks exactly this form and nothing else, so the skill must state everything the verifier needs.
+- **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it.
 
-Write each prompt as a real person would type it to an assistant:
+## 3. The environment
 
-- Plain human language: no code, no JSON, CSV or YAML, no formulas or rule strings, no file listings, Markdown tables, headings, bullets or code blocks.
+`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools or the job need, often none. Run `uv lock` in `env/` to write `uv.lock`.
+
+## 4. The use cases
+
+**The prompt** is the whole message the agent gets, as a real person would type it to an assistant:
+
+- Plain human language: no code, no JSON, CSV or YAML, no formulas or rule strings, no Markdown tables, headings, bullets or code blocks.
 - Small data told in words ("I want to make my lasagna for 10 instead of 4; it uses 500 g of pasta and two cans of tomatoes"). Anything a person would attach is a starting file the prompt mentions naturally ("my recipe is in this folder").
-- Never names the skill and never restates a rule the skill decides (the rounding, the tie-break). Hinting at the situation ("some of these are in cups") is fine.
-- One clear request, asking for the result as a person would ("how much of each do I need?", "save the new recipe as recipe.txt"), matching the skill's form.
-- Vary phrasing, length and detail across the five: a terse one-liner, a chatty paragraph, a forwarded message, a file to open.
-- The five differ in substance, not just in numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and a tricky rule that decides the answer.
+- It never names the skill and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
+- One clear request for the result ("how much of each do I need?", "save the new recipe as recipe.txt").
 
-## 3. Expected outputs
+**The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
-- Compute each case's EXPECTED with a program you trust, run on exactly the input the prompt states, and check it; never guess it, never ask a model, never work it out by hand. Keep that program outside the repository (e.g. in `/tmp`).
-- The answer is unique, or the verifier accepts every answer the skill allows.
-- No live data (weather, prices, today's date): freeze it in a starting file or drop the case.
+**The expected output** of each case is computed by a program you trust, run on exactly the input the prompt states, then checked. It is never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. Nothing depends on live data such as weather, prices or today's date: freeze it in a starting file or drop the case.
 
-## 4. The verifiers
+## 5. The verifiers
 
-Write `tasks/<task>/verifiers/verifier_001.py` … `005.py`, each defining the case's `EXPECTED = ...` and `def check(run):`, returning `{"correct": bool, "reason": str}`. A verifier may import whatever it needs; code the five share can live in any module beside them in `verifiers/`.
+`verifiers/verifier_NNN.py` defines the case's `EXPECTED = ...` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. It may import whatever it needs, and code the five share can live in any module beside them in `verifiers/`.
 
-`run` is the run's folder:
+`run` is the run's folder. `run / "workspace"` holds the files the agent left. `run / "transcript.json"` is `{"entries": [...]}`, every entry of the run in time order, each `{"t": ..., "type": ..., "content": ...}`. The final reply is the content of the last `assistant_message` entry, and its answer is the last `<answer> ... </answer>` in it:
 
-- `run / "workspace"` holds the files the agent left, untouched.
-- `run / "transcript.json"` is `{"entries": [...]}`, every entry of the run in time order, each `{"t": ..., "type": ..., "content": ...}`. The final reply is the `"content"` of the last entry with `"type": "assistant_message"` (README.md shows the code); other types include `user_prompt`, `assistant_tool_call` and `tool_result`.
+```python
+import json
+import re
+from pathlib import Path
 
-Rules:
 
-- Deterministic: no model, network, clock or randomness.
-- Parse strictly, then compare to EXPECTED. Check only what the skill states: in a reply, exactly the stated lines inside the last `<answer>` block of the final reply, whitespace and blank lines ignored, whatever text is outside it; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where the skill fixes it.
-- The reason names the first mismatch.
-- Read nothing outside the run folder and the task's own files.
+def answer_lines(run):
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    found = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
+    return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
+```
 
-## 5. Validate
-
-Before committing, check with code, not by eye:
-- Each verifier says right for a run whose reply and workspace follow the skill's answer statement literally, and also with free text around the answer block or extra spaces.
-- Each verifier says wrong for the same run with one value changed.
-- No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
-- There are exactly 5 use cases, and none names the skill.
-
-Then reread the skill and every prompt against the checklist.
+A verifier is deterministic, with no model, network, clock or randomness, and reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
 
 ## 6. Checklist before committing
 
-Every box must hold; step 5 checks the ones code can check.
+Every box must hold. Check the ones marked (code) with a program, not by eye.
 
 Task
-- [ ] Written to `tasks/<task>/` in the layout above, with `env/.python-version`, `env/pyproject.toml` and `env/uv.lock` pinning the Python and every package the skill's tools or the job need.
-- [ ] Exactly 5 use cases that differ in substance (a typical case, edge cases, a tricky rule), not just numbers.
+- [ ] Written to `tasks/<task>/` in the layout of section 1.
+- [ ] `env/` holds `.python-version`, `pyproject.toml` and `uv.lock`, with every package the skill's tools or the job need.
 
 Skill
-- [ ] Plain English, general: no data or answers of any use case.
-- [ ] States exactly what the final reply's `<answer>` block must hold.
-- [ ] States exactly which workspace files must exist (name, columns, order, number format) and which must not change, if that matters.
-- [ ] Any tools it brings are in `tools/`, general, hold no case data and are described in SKILL.md in plain English.
+- [ ] Plain English and general, with every rule that decides the answer.
+- [ ] If the answer is in the reply, it states exactly the lines the reply ends with between `<answer>` and `</answer>`.
+- [ ] If the answer is in files, it states exactly which files must exist (name, columns, order, number format) and which must not change.
+- [ ] Any tools are in `tools/`, general, free of case data and described in SKILL.md.
+- [ ] (code) Any Python tools pass `uv run ruff check .`.
 
-User prompt
-- [ ] Plain human language: no code, data syntax, formulas, rule strings, listings, tables, headings or code blocks.
-- [ ] Never names the skill; does not restate rules the skill decides.
-- [ ] Self-contained: small data in words; attachments as starting files mentioned naturally.
-- [ ] One clear request.
+Use cases
+- [ ] (code) Exactly 5, and no prompt names the skill.
+- [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
+- [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
+- [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
+- [ ] Each EXPECTED comes from a trusted program run on the prompt's exact input, and no case depends on live data.
 
-Expected output and verifier
-- [ ] EXPECTED is computed by a program you trust and checked, never guessed, by a model or by hand.
-- [ ] The answer is unique, or the verifier accepts every answer the skill allows.
-- [ ] Every use case has its own verifier with EXPECTED and `check(run)`.
-- [ ] `check(run)` is deterministic: no model, network, clock or randomness.
-- [ ] `check(run)` checks only what the skill states; its reason names the first mismatch.
-- [ ] No live data.
-
-Validation
-- [ ] Each verifier accepts a run that follows the skill's answer statement literally, also with free text around the answer block, and rejects it with one value changed.
-- [ ] No prompt contains code or machine syntax; exactly 5 use cases, none naming the skill.
-- [ ] Any Python tools the skill brings pass `uv run ruff check .`.
+Verifiers
+- [ ] Each is deterministic and checks only what the skill states.
+- [ ] (code) Each says right for a run that follows the skill literally, also with free text around `<answer> ... </answer>`, and says wrong for the same run with one value changed, naming that value.
