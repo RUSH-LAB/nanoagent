@@ -1,0 +1,7 @@
+home,away,home_goals,away_goals,home_yellow,away_yellow,home_red,away_red
+Riverside,Lakeview,1,1,2,1,0,0
+Northfield,Hillcrest,0,0,1,2,0,0
+Riverside,Hillcrest,2,0,1,0,0,0
+Lakeview,Northfield,0,1,0,1,0,0
+Northfield,Riverside,1,0,0,0,0,0
+Hillcrest,Lakeview,0,2,1,0,0,0
