@@ -1,0 +1,4 @@
+{
+  "prompt": "I've got a conservative investor asking about TLT, bear regime, decision cutoff 2026-12-01T21:00:00Z. The memory store is tiny right now:\n- x1: conservative, TLT, bear, observed 2026-01-05T15:00:00Z, resolved 2026-01-12T15:00:00Z, utility 40\n- x2: conservative, TLT, bear, observed 2026-02-02T15:00:00Z, never resolved, utility 55\n- x3: conservative, IEF, bull, observed 2026-02-10T15:00:00Z, resolved 2026-03-30T15:00:00Z, utility 20\n- x4: aggressive, ARKK, bull, observed 2026-03-01T15:00:00Z, resolved 2026-03-08T15:00:00Z, utility 15\nMemories expire after 60 days. Give me the top 3 to feed into the prompt.",
+  "verifier": "verifiers/verifier_003.py"
+}

@@ -1,63 +1,36 @@
 ---
 name: retrieve-memory
-description: Retrieves resolved, non-expired feedback memories by explicit context score with stable tie-breaks. Use when asked to select matching memories for a context.
+description: Pick which past trade-feedback memories a trading agent should recall for a new decision, scored by profile, symbol and regime match, leaving out expired and unresolved ones.
 ---
 
-# Retrieve memory
+# Retrieve feedback memories
 
-## Task
-- Retrieve the resolved, non-expired feedback memories from the input's list of memories that match the requested context.
-- Use only the data supplied in the input; do not use any external data source.
-- You may use a shell or Python to help compare and sort.
+You get a store of memories (each with an id, investor profile, ticker symbol, market regime, when the decision was observed, when its outcome was resolved, and an audited utility from -100 to 100), plus a query: a profile, a symbol, a regime, a cutoff time, a lifetime in days (the TTL) and how many memories to return at most (k).
 
-## Candidate selection
-- A memory is a candidate only if it has a non-empty resolution timestamp.
-- Treat every timestamp as a UTC instant and compare it as UTC.
-- Include a candidate when its resolution timestamp is:
-  - on or before the cutoff timestamp, and
-  - on or after the cutoff timestamp minus the time-to-live in days times 86,400 seconds.
-- Both bounds are inclusive.
-- If a memory has no resolution timestamp, or its resolution timestamp is outside that window, it is not returned.
-- The observation timestamp, if any, is validated but plays no role in selection or ranking.
+Timestamps are UTC, written like `2026-10-05T21:00:00Z`; compare them to the second.
 
-## Scoring
-- Score each candidate as follows:
-  - 4 if the memory's profile equals the requested profile.
-  - 2 if the memory's symbol equals the requested symbol.
-  - 1 if the memory's regime equals the requested regime.
-- Use exact string comparisons for these checks.
-- Add the matching values; the score is a whole number.
-- No rounding is needed; the score is the exact sum of the matching values.
-- If the score is 0, do not return the memory.
+## Which memories are eligible
 
-## Ordering and limit
-- Sort all candidates with score greater than 0 by:
-  1. score, descending;
-  2. utility value, descending;
-  3. resolution timestamp, descending (more recent first);
-  4. identifier, ascending (lexicographically).
-- After sorting, take only the first N hits, where N is the requested maximum number of hits.
-- If fewer candidates remain than N, return all of them.
-- If N is zero, return no hits.
-- For each returned memory, include every requested output field.
+- An unresolved memory (no resolution time) is never eligible.
+- The outcome must be known by the cutoff: a memory resolved after the cutoff is left out. One resolved exactly at the cutoff counts.
+- It must not have expired: it is eligible only if it was resolved no more than TTL days (TTL × 24 hours) before the cutoff. Exactly TTL days before still counts; one second more does not.
 
-## Your answer
+## Score
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Score each eligible memory: 4 if its profile matches the query's, plus 2 if its symbol matches, plus 1 if its regime matches (exact text matches). A memory scoring 0 is never returned.
 
-```json
-{
-  "hits": [
-    {
-      "id": "<retrieved memory ID>",
-      "score": <a whole number: 4 profile match + 2 symbol match + 1 regime match>
-    }
-  ]
-}
+## Ranking
+
+Rank by score, highest first; then by utility, highest first; then by resolution time, most recent first; then by id in A to Z order. Return the first k (all of them if fewer; none if k is 0).
+
+## The reply
+
+End the reply with one line per returned memory, in rank order, then the count:
+
+```
+Hit: mem-7 (score 7)
+Hit: mem-2 (score 6)
+Hits: 2
 ```
 
-Its fields:
-
-- `hits` (list): Rank score descending, utility descending, resolution descending, id ascending
-  - `id` (text): Retrieved memory ID
-  - `score` (whole number): 4 profile match + 2 symbol match + 1 regime match
+If nothing is returned, write only `Hits: 0`.

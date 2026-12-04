@@ -1,0 +1,4 @@
+{
+  "prompt": "Memory lookup for a balanced profile, SPY, bear regime. Cutoff 2026-12-04T21:00:00Z, TTL 30 days, return up to 10.\n\nid | profile | symbol | regime | observed_at | resolved_at | utility\na1 | balanced | SPY | bear | 2026-11-01T14:30:00Z | 2026-11-04T21:00:00Z | 12\na2 | balanced | SPY | bear | 2026-11-01T14:30:00Z | 2026-11-04T20:59:59Z | 90\na3 | balanced | QQQ | bear | 2026-11-20T14:30:00Z | 2026-12-04T21:00:00Z | 5\na4 | balanced | SPY | bull | 2026-11-25T14:30:00Z | 2026-12-04T21:00:01Z | 50\na5 | balanced | SPY | bear | 2026-11-28T14:30:00Z | (not resolved yet) | 70\n\nSome of these are right on the edge timing-wise, so be careful.",
+  "verifier": "verifiers/verifier_002.py"
+}
