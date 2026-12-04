@@ -1,0 +1,6 @@
+[
+  {"id": 31, "full_name": "Ingrid  Bergström ", "email": " Ingrid@Example.SE", "active": "TRUE", "zip": "114 55", "country": " se"},
+  {"id": 32, "full_name": "  Kwame Mensah", "email": "KWAME@example.gh ", "active": "0", "zip": "00233", "country": "GH"},
+  {"id": 33, "full_name": "Ana\tLúcia  Ferreira", "email": " ana.lucia@EXAMPLE.br ", "active": " yes", "zip": "01310-100", "country": " br "},
+  {"id": 34, "full_name": "Olivier Dubois", "email": "olivier@example.fr", "active": "Y", "zip": "06000", "country": ""}
+]

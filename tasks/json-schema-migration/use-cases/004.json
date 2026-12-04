@@ -1,0 +1,7 @@
+{
+  "prompt": "Run the v2 user migration on users_old.csv and write the result to users_v2.json. I'm wiring this into a nightly job so it needs to work even on a quiet day.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "users_old.csv": "use-cases/files/004/users_old.csv"
+  }
+}

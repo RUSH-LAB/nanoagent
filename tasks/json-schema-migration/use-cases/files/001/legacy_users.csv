@@ -1,0 +1,6 @@
+id,full_name,email,active,zip,country
+2001,"  Priya   Raman ", PRIYA.RAMAN@EXAMPLE.COM ,YES,"02139",us
+2002,Tomás Ortega,tomas@Example.es,no,"28013",ES
+2003,"Wen  Li  ","  wen.li@example.com"," 1 ","00601",
+2004,Joe Black,JOE@EXAMPLE.COM,False,"60614"," US "
+2005,"  Hana   Sato","hana@example.JP",true,"100-0001",jp
