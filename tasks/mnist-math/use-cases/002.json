@@ -1,0 +1,8 @@
+{
+  "prompt": "There are two scanned digits in this folder, left.txt and right.txt. What is the left one minus the right one?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "left.txt": "use-cases/files/002/left.txt",
+    "right.txt": "use-cases/files/002/right.txt"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "prompt": "subtract: first.txt minus second.txt (both are handwritten digits as character grids). they look kinda similar to me",
+  "prompt": "subtract first.txt minus second.txt, both are handwritten digits drawn as character grids. they look kinda similar to me",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "first.txt": "use-cases/files/004/first.txt",

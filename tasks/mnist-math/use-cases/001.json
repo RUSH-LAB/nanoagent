@@ -1,5 +1,5 @@
 {
-  "prompt": "I've got two handwritten digits saved as text pixel art, digit_1.txt and digit_2.txt. Multiply them for me \u2014 first one times second.",
+  "prompt": "I've got two handwritten digits saved as text pixel art, digit_1.txt and digit_2.txt. Multiply them for me, first one times second.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "digit_1.txt": "use-cases/files/001/digit_1.txt",

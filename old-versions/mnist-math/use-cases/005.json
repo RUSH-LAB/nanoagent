@@ -1,8 +1,0 @@
-{
-  "prompt": "Hi! My daughter is learning addition and wrote two digits on a tablet app that exports them as text drawings: top.txt and bottom.txt. Can you tell me what she wrote and what they add up to? Top one first.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "top.txt": "use-cases/files/005/top.txt",
-    "bottom.txt": "use-cases/files/005/bottom.txt"
-  }
-}
