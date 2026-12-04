@@ -53,16 +53,35 @@ def get_tools(yaml_paths: Iterable[str | Path]) -> list[Tool]:
 
 
 def get_hooks(yaml_paths: Iterable[str | Path]) -> Hooks | None:
-    """Load configured lifecycle hook modules; return ``None`` when none are configured."""
+    """Load configured lifecycle hook modules; return ``None`` when none are configured.
+
+    A hook YAML names its ``code`` as a ``.py`` path or, like a tool's, an importable module name,
+    and is itself found from the working directory or among the packaged configs. Its other keys
+    are the hook's settings: a module that defines ``make(**settings)`` is asked for the object
+    whose trigger methods are the hooks, so one module can serve several YAMLs (one per setting).
+    """
     modules = []
     for yaml_path in yaml_paths:
-        spec = OmegaConf.load(yaml_path)
+        spec = OmegaConf.load(resolve_config(yaml_path))
         if "code" not in spec:
             raise FileNotFoundError(f"{yaml_path}: hook spec has no 'code' module path")
-        code = Path(str(cast(Any, spec).code))
-        if not code.is_file():
-            raise FileNotFoundError(f"{yaml_path}: code module {code} does not exist")
-        module = load_module(code)
+        code = str(cast(Any, spec).code)
+        if code.endswith(".py") or "/" in code:
+            path = Path(code)
+            if not path.is_file():
+                raise FileNotFoundError(f"{yaml_path}: code module {path} does not exist")
+            module: Any = load_module(path)
+        else:
+            module = importlib.import_module(code)
+        settings = {
+            str(k): v
+            for k, v in cast(dict, OmegaConf.to_container(spec, resolve=True)).items()
+            if k != "code"
+        }
+        if callable(getattr(module, "make", None)):
+            module = module.make(**settings)
+        elif settings:
+            raise ValueError(f"{yaml_path}: {code} takes no settings (it defines no make), but the spec gives {sorted(settings)}")
         if not any(callable(getattr(module, trigger, None)) for trigger in TRIGGERS):
             expected = ", ".join(TRIGGERS)
             raise ValueError(f"{code} defines no hook function; expected one of {expected}")

@@ -1,0 +1,5 @@
+# The already-tried memory as an exact set: no false positives (control for the Bloom filter).
+code: nanoagent.hooks.already_tried
+memory: exact
+key: simhash
+threshold: 15

@@ -1,0 +1,7 @@
+# A deliberately small Bloom filter (64 bits): frequent false positives, to measure their cost.
+code: nanoagent.hooks.already_tried
+memory: bloom
+bits: 64
+hashes: 3
+key: simhash
+threshold: 15

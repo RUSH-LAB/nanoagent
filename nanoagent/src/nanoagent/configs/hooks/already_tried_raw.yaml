@@ -1,0 +1,4 @@
+# Ablation: an exact set keyed by the page's exact text, without SimHash canonicalization.
+code: nanoagent.hooks.already_tried
+memory: exact
+key: raw

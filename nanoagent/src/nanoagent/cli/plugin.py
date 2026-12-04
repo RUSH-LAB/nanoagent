@@ -37,6 +37,7 @@ from slimconfig import Config, Folder, Layout, Output, Run, load_output, plain_o
 from nanoagent import __version__
 from nanoagent.harness.nanoagent import NanoAgentConfig
 from nanoagent.llm.bedrock import BedrockConfig
+from nanoagent.llm.gateway import GatewayConfig
 from nanoagent.llm.openrouter import OpenRouterConfig
 from nanoagent.core.agent import Agent
 from nanoagent.plugin import PluginError, PluginManifest, load_manifest
@@ -93,6 +94,13 @@ class PluginOpenRouterAgentConfig(PluginAgentConfig):
     # A PluginAgentConfig whose model is on OpenRouter. slimconfig fills a field with one config
     # class only, so the run's `_ >` line picks the model's provider (see `_agent_run`).
     llm: OpenRouterConfig = field(default_factory=OpenRouterConfig)  # type: ignore[assignment]
+
+
+@dataclass
+class PluginGatewayAgentConfig(PluginAgentConfig):
+    # A PluginAgentConfig whose model is behind an OpenAI-compatible gateway (RUSH Lab's terminal),
+    # reached through the URL and key its environment variables hold.
+    llm: GatewayConfig = field(default_factory=GatewayConfig)  # type: ignore[assignment]
 
 
 @dataclass
@@ -263,11 +271,17 @@ class PluginAgent(Run):
                 session_id=str(uuid.uuid4()),
                 harness="nanoagent",
                 harness_version=__version__,
-                model=self.config.llm.model,
+                model=self.config.llm.runtime().model,
             )
         )
         self.layout.verdict = _verdict(task, outcome.verdict)
         return 0 if self.layout.verdict.valid else 1
+
+
+class PluginGatewayAgent(PluginAgent):
+    """A :class:`PluginAgent` whose model is behind an OpenAI-compatible gateway."""
+
+    config: PluginGatewayAgentConfig
 
 
 class PluginOpenRouterAgent(PluginAgent):
@@ -280,6 +294,7 @@ class PluginOpenRouterAgent(PluginAgent):
 _AGENT_RUNS: dict[type, type[PluginAgent]] = {
     PluginAgentConfig: PluginAgent,
     PluginOpenRouterAgentConfig: PluginOpenRouterAgent,
+    PluginGatewayAgentConfig: PluginGatewayAgent,
 }
 
 
