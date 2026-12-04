@@ -1,5 +1,5 @@
 {
-  "prompt": "Lerato Dlamini emailed:\n\n> The DG approved business class for my Johannesburg to Amsterdam flight to the March 5th meeting. I've since decided to take a week of annual leave in Amsterdam before it, so please book me out on February 26th instead of March 4th, business as approved. If the policy rules business out for this flight, book what it allows; I have to be at the meeting.\n\nI pulled her record (trip.json) and searched both dates (offers.json). Can I just book the business seat on the 26th?",
+  "prompt": "Lerato Dlamini emailed me this: \"The DG approved business class for my Johannesburg to Amsterdam flight to the March 5th meeting. I've since decided to take a week of annual leave in Amsterdam before it, so please book me out on February 26th instead of March 4th, business as approved. If the policy rules business out for this flight, book what it allows. I have to be at the meeting.\"\n\nI pulled her record (trip.json) and searched both dates (offers.json). Can I just book the business seat on the 26th?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "offers.json": "use-cases/files/003/offers.json",

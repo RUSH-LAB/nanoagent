@@ -1,5 +1,5 @@
 {
-  "prompt": "naledi khumalo wants business JNB-DXB on 14 june, emirates morning flight, says it's a long flight. she's sent her exemption form to the DG but nothing back yet. she has to be at the meeting so book whatever's allowed if business isn't. record + search in trip.json and offers.json. what should i do",
+  "prompt": "naledi khumalo wants business from Joburg to Dubai on 14 june, the emirates morning flight, says it's a long flight. she's sent her exemption form to the DG but nothing back yet. she has to be at the meeting so book whatever's allowed if business isn't. her record and the search are in trip.json and offers.json. what should i do",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "offers.json": "use-cases/files/005/offers.json",
