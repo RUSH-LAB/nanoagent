@@ -1,8 +1,8 @@
 {
-  "prompt": "I've got two handwritten digits saved as text pixel art, digit_1.txt and digit_2.txt. Multiply them for me, first one times second.",
+  "prompt": "I snapped pictures of two handwritten digits, digit_1.png and digit_2.png. Multiply them for me, first one times second.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "digit_1.txt": "use-cases/files/001/digit_1.txt",
-    "digit_2.txt": "use-cases/files/001/digit_2.txt"
+    "digit_1.png": "use-cases/files/001/digit_1.png",
+    "digit_2.png": "use-cases/files/001/digit_2.png"
   }
 }

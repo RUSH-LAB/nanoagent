@@ -1,17 +1,17 @@
 ---
 name: digit-math
-description: Read two handwritten digits drawn as 28x28 text pixel grids and add, subtract or multiply them, giving each digit and the result.
+description: Read two handwritten digits from images and add, subtract or multiply them, giving each digit and the result.
 ---
 
 # Digit math
 
 ## The images
 
-Each image is one handwritten digit, 0 to 9, from the MNIST dataset, drawn as a text file of 28 rows of 28 characters, top to bottom. `.` is blank paper; `:`, `-`, `=`, `+`, `*`, `#`, `%`, `@` are ink from faintest to darkest.
+Each image is one handwritten digit, 0 to 9, from the MNIST dataset: a 28x28 grayscale PNG, the stroke light on a black background. A pixel's value runs from 0, no ink, to 255, the brightest ink.
 
 ## Reading a digit
 
-Decide from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Handwriting can be slanted, thick, thin or broken; pick the most plausible digit. You may load the grid in Python to look at it, for example to crop it to the inked area or count its loops, but the decision is yours. Do not trace the grid row by row in your reply.
+Look at each image and decide from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Handwriting can be slanted, thick, thin or broken; pick the most plausible digit. Python with Pillow is available if you need an image's pixels, for example to enlarge it, crop it to the inked area or count its loops, but the decision is yours. Do not describe the pixels row by row in your reply.
 
 ## The arithmetic
 

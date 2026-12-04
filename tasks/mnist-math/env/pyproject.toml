@@ -3,4 +3,4 @@ name = "mnist-math"
 version = "0.1.0"
 description = "The Python environment of every run of the mnist-math task."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["pillow"]
