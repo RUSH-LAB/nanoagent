@@ -1,0 +1,4 @@
+{
+  "prompt": "White to move. I have my king on g1 and a rook on a1, Black has his king on g8 with pawns on f7, g7 and h7. Is there a mate in one?",
+  "verifier": "verifiers/verifier_001.py"
+}

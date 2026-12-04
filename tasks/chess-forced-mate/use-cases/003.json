@@ -1,0 +1,4 @@
+{
+  "prompt": "Forwarding this from our chess club chat, Black to move. Black has a king on a8 and a pawn on f2. White has a king on h2, a bishop on g1, a knight on h1 and pawns on g2, g3 and h3. The question is: can Black force mate in two? What's the answer and the first move?",
+  "verifier": "verifiers/verifier_003.py"
+}

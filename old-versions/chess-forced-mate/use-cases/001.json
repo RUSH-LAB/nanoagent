@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the forced-mate skill on a chess puzzle for me and write the result to answer.json? The position is 7k/8/4QK2/8/8/8/8/8 w - - 0 1, all six fields complete: White to move, no castling or en-passant rights, halfmove clock 0, move 1. White is the attacker and wants to checkmate Black within at most 2 White moves, so the horizon is White, Black, White. Please search every legal move, including quiet waiting moves, and prove the result against every Black defense rather than just finding one mating line; a stalemate never counts as a win. Repetition and move-count draws don't apply, and insufficient material ends the game. Don't claim the mate is unique or the shortest.",
-  "verifier": "verifiers/verifier_001.py"
-}

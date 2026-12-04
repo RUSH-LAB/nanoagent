@@ -1,0 +1,4 @@
+{
+  "prompt": "quick one, white king f5, white queen g6, black king alone on h8, white to move. is there a forced mate in two?",
+  "verifier": "verifiers/verifier_005.py"
+}

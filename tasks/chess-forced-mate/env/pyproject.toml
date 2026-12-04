@@ -1,0 +1,6 @@
+[project]
+name = "chess-forced-mate"
+version = "0.1.0"
+description = "The Python environment of every run of the chess-forced-mate task."
+requires-python = ">=3.13"
+dependencies = ["chess>=1.11.2,<2"]

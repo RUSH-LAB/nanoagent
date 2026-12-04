@@ -1,0 +1,4 @@
+{
+  "prompt": "Got this puzzle from a book, White to play. White has the king on e1, a rook on h1 and a knight on c1. Black has his king on f3 and pawns on e3, g3, e4, f4 and g4. Can White force mate in three moves or fewer?",
+  "verifier": "verifiers/verifier_004.py"
+}
