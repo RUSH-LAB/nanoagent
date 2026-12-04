@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you run this on a red-black tree for me? Starting empty, insert 10, 20, 30, 40, 50 and 60 one after another, then delete 50. I need the final shape with each node's color and the total number of rotations.",
+  "verifier": "verifiers/verifier_004.py"
+}

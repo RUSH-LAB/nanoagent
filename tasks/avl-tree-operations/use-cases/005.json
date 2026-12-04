@@ -1,0 +1,4 @@
+{
+  "prompt": "My AVL tree started empty and I inserted 20, 10, 30, -5, 15 and 25. Then I removed 25, and after that 30. Where does everything end up?",
+  "verifier": "verifiers/verifier_005.py"
+}

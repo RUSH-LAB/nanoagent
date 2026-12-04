@@ -1,0 +1,4 @@
+{
+  "prompt": "Forwarding this from my TA: start with an empty AVL tree, insert 8, then 4, then 8 again, then delete 3, delete 4 and delete 8. I think a couple of those steps are meant to trip us up. What's left at the end?",
+  "verifier": "verifiers/verifier_003.py"
+}

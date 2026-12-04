@@ -1,0 +1,4 @@
+{
+  "prompt": "plain binary search tree, no balancing. insert 50, 30, 70, 20, 40, 60, 80, 65, then delete 50. what's the final tree?",
+  "verifier": "verifiers/verifier_002.py"
+}

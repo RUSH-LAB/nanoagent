@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm studying for my data structures exam and want to check my work. Starting from an empty AVL tree, I insert 50, 30, 70, 20, 40, 35, 45 and finally 10, in that order. What does the tree look like at the end, and how many rotations did it take along the way?",
+  "verifier": "verifiers/verifier_001.py"
+}
