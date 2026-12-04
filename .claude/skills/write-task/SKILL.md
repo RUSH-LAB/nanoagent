@@ -23,7 +23,8 @@ Write `tasks/<task>/skill/<name>/SKILL.md` (keep the old `<name>`) as a person w
 - The steps and every rule the student's code applies (rounding, ties, order, edge cases), in plain English.
 - The form of the result, with one canonical form wherever several are possible: a file a person would ask for (e.g. `standings.csv` with this exact header, `occurrences.txt` with one per line), or a reply that ends with fixed lines a verifier can read (e.g. `Name: $12.34` per person, then `Total: $12.34`; or `Winner: name`).
 - State the answer's form exactly, since the verifier checks it and nothing else: a reply's closing lines word for word and in order, or a file's name, header, row order and number format.
-- Never `answer.json`, never a tool, plugin, file or path name of the submission, no data or answer of any use case.
+- Never `answer.json`, no data or answer of any use case.
+- The skill may bring its own tools: general scripts or programs in `tasks/<task>/skill/<name>/` (e.g. `scripts/`) that work for any use case of the task and hold no use-case data or answers, described in plain English in SKILL.md.
 
 ## 3. Use cases
 
