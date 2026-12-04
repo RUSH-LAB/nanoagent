@@ -1,218 +1,46 @@
-"""Use case 001 of access-control-policy-evaluator: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of access-control-policy-evaluator: is the result right?
 
-    python3 tasks/access-control-policy-evaluator/verifiers/verifier_001.py <run folder>
-
-answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
-written, and true or false never taken for a number. The reason names the first value that differs.
-EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
+memberships.csv, decisions.csv must hold exactly EXPECTED's header and rows in this order; whitespace around cells, a BOM and blank lines are ignored.
 """
 
-import json
-import sys
+import csv
+import io
 from pathlib import Path
 
-EXPECTED = {'memberships': [{'user_id': 'alice', 'group_ids': ['eng', 'interns', 'ops', 'staff']},
-                 {'user_id': 'bob', 'group_ids': ['eng', 'interns', 'ops', 'staff']},
-                 {'user_id': 'eve', 'group_ids': ['staff']}],
- 'decisions': [{'user_id': 'alice',
-                'resource_id': 'archive',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'alice',
-                'resource_id': 'archive',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['secret-write-deny']},
-               {'user_id': 'alice',
-                'resource_id': 'docs',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'alice',
-                'resource_id': 'docs',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': ['doc-write'],
-                'deny_rule_ids': ['block-write']},
-               {'user_id': 'alice',
-                'resource_id': 'root',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'alice',
-                'resource_id': 'root',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['block-write']},
-               {'user_id': 'alice',
-                'resource_id': 'secret',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'alice',
-                'resource_id': 'secret',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['secret-write-deny']},
-               {'user_id': 'bob',
-                'resource_id': 'archive',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'bob',
-                'resource_id': 'archive',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': ['archive-write'],
-                'deny_rule_ids': ['secret-write-deny']},
-               {'user_id': 'bob',
-                'resource_id': 'docs',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'bob',
-                'resource_id': 'docs',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['block-write']},
-               {'user_id': 'bob',
-                'resource_id': 'root',
-                'action': 'read',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': ['root-read-deny']},
-               {'user_id': 'bob',
-                'resource_id': 'root',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['block-write']},
-               {'user_id': 'bob',
-                'resource_id': 'secret',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'bob',
-                'resource_id': 'secret',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': ['secret-write-deny']},
-               {'user_id': 'eve',
-                'resource_id': 'archive',
-                'action': 'read',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': ['archive-deny']},
-               {'user_id': 'eve',
-                'resource_id': 'archive',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'default-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': []},
-               {'user_id': 'eve',
-                'resource_id': 'docs',
-                'action': 'read',
-                'allowed': False,
-                'reason': 'explicit-deny',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': ['doc-read-deny']},
-               {'user_id': 'eve',
-                'resource_id': 'docs',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'default-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': []},
-               {'user_id': 'eve',
-                'resource_id': 'root',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['base-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'eve',
-                'resource_id': 'root',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'default-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': []},
-               {'user_id': 'eve',
-                'resource_id': 'secret',
-                'action': 'read',
-                'allowed': True,
-                'reason': 'allow',
-                'allow_rule_ids': ['secret-read'],
-                'deny_rule_ids': []},
-               {'user_id': 'eve',
-                'resource_id': 'secret',
-                'action': 'write',
-                'allowed': False,
-                'reason': 'default-deny',
-                'allow_rule_ids': [],
-                'deny_rule_ids': []}]}
+EXPECTED = {
+    "memberships.csv": [["user", "groups"], ["alice", "engineering"], ["bob", "engineering"], ["carol", "contractors"]],
+    "decisions.csv": [
+        ["user", "resource", "action", "allowed", "reason", "allow_rules", "deny_rules"],
+        ["alice", "wiki", "read", "true", "allow", "wiki-read", ""],
+        ["alice", "wiki", "write", "true", "allow", "wiki-write", ""],
+        ["alice", "wiki/hr", "read", "false", "explicit-deny", "wiki-read", "hr-lockdown"],
+        ["alice", "wiki/hr", "write", "false", "explicit-deny", "wiki-write", "hr-lockdown"],
+        ["bob", "wiki", "read", "true", "allow", "wiki-read", ""],
+        ["bob", "wiki", "write", "false", "default-deny", "", ""],
+        ["bob", "wiki/hr", "read", "false", "explicit-deny", "wiki-read", "hr-lockdown"],
+        ["bob", "wiki/hr", "write", "false", "explicit-deny", "", "hr-lockdown"],
+        ["carol", "wiki", "read", "true", "allow", "contractor-read", ""],
+        ["carol", "wiki", "write", "false", "default-deny", "", ""],
+        ["carol", "wiki/hr", "read", "false", "default-deny", "", ""],
+        ["carol", "wiki/hr", "write", "false", "default-deny", "", ""],
+    ],
+}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if EXPECTED is None:
-        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
-        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
-    pending = [("answer.json", answer, EXPECTED)]
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "answer.json equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    for name, want in EXPECTED.items():
+        path = Path(run) / "workspace" / name
+        if not path.is_file():
+            return {"correct": False, "reason": f"there is no {name}"}
+        try:
+            rows = [[cell.strip() for cell in row] for row in csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig"))) if any(cell.strip() for cell in row)]
+        except (UnicodeDecodeError, csv.Error) as error:
+            return {"correct": False, "reason": f"{name} is not a readable CSV: {error}"}
+        if not rows or rows[0] != want[0]:
+            return {"correct": False, "reason": f"{name}'s header is {rows[0] if rows else None}, not {want[0]}"}
+        if len(rows) != len(want):
+            return {"correct": False, "reason": f"{name} has {len(rows) - 1} rows, not {len(want) - 1}"}
+        for got, expected in zip(rows[1:], want[1:]):
+            if got != expected:
+                return {"correct": False, "reason": f"{name} has the row {got}, not {expected}"}
+    return {"correct": True, "reason": f"{', '.join(EXPECTED)} {'is' if len(EXPECTED) == 1 else 'are'} right"}

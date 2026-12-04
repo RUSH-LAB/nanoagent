@@ -1,0 +1,159 @@
+{
+  "users": [
+    "dana",
+    "eli",
+    "fay",
+    "gus",
+    "hana"
+  ],
+  "actions": [
+    "delete",
+    "read",
+    "write"
+  ],
+  "groups": [
+    {
+      "group_id": "admins",
+      "member_users": [
+        "dana"
+      ],
+      "member_groups": [
+        "sre"
+      ]
+    },
+    {
+      "group_id": "sre",
+      "member_users": [
+        "eli"
+      ],
+      "member_groups": [
+        "admins"
+      ]
+    },
+    {
+      "group_id": "oncall",
+      "member_users": [],
+      "member_groups": [
+        "sre"
+      ]
+    },
+    {
+      "group_id": "ghosts",
+      "member_users": [],
+      "member_groups": [
+        "phantoms"
+      ]
+    },
+    {
+      "group_id": "phantoms",
+      "member_users": [],
+      "member_groups": [
+        "ghosts"
+      ]
+    },
+    {
+      "group_id": "everyone",
+      "member_users": [
+        "fay",
+        "gus"
+      ],
+      "member_groups": [
+        "admins"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "prod",
+      "parent_id": null,
+      "inherit": true
+    },
+    {
+      "resource_id": "prod/db",
+      "parent_id": "prod",
+      "inherit": true
+    },
+    {
+      "resource_id": "prod/db/backups",
+      "parent_id": "prod/db",
+      "inherit": true
+    },
+    {
+      "resource_id": "staging",
+      "parent_id": null,
+      "inherit": true
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "r-everyone-read",
+      "principal_type": "group",
+      "principal_id": "everyone",
+      "resource_id": "prod",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "r-oncall-write",
+      "principal_type": "group",
+      "principal_id": "oncall",
+      "resource_id": "prod/db",
+      "actions": [
+        "write",
+        "delete"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "r-ghost-all",
+      "principal_type": "group",
+      "principal_id": "ghosts",
+      "resource_id": "prod",
+      "actions": [
+        "read",
+        "write",
+        "delete"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "r-backup-nodelete",
+      "principal_type": "group",
+      "principal_id": "everyone",
+      "resource_id": "prod/db/backups",
+      "actions": [
+        "delete"
+      ],
+      "effect": "deny",
+      "propagate": false
+    },
+    {
+      "rule_id": "r-hana-staging",
+      "principal_type": "user",
+      "principal_id": "hana",
+      "resource_id": "staging",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "effect": "allow",
+      "propagate": false
+    },
+    {
+      "rule_id": "r-gus-staging-deny",
+      "principal_type": "user",
+      "principal_id": "gus",
+      "resource_id": "staging",
+      "actions": [
+        "write"
+      ],
+      "effect": "deny",
+      "propagate": true
+    }
+  ]
+}

@@ -1,97 +1,44 @@
 ---
 name: evaluate-access
-description: Evaluates an access-control policy to list group memberships and every user-resource-action decision with matching rule IDs. Use when asked who can access what.
+description: Work out every user's group memberships and allow/deny decision for every resource and action of an access-control policy, saved as memberships.csv and decisions.csv.
 ---
 
-# Evaluate access
+# Evaluate an access policy
 
-## Job
+A policy has users, actions, groups, resources (each with an optional parent and an inherit flag) and rules (each names one user or one group, a resource, a list of actions, allow or deny, and whether it propagates). If nothing is said about inheriting, a resource inherits; if nothing is said about propagating, a rule does not propagate.
 
-Determine, for every user, resource, and action in the supplied access-control policy, whether access is allowed or denied, and list every matching allow and deny rule. Also determine each user's complete group memberships. Work from the supplied policy only; all needed data is inline. You may use a shell or Python to compute the result.
+## Groups
 
-## IDs and sorting
+A group contains its listed users and, transitively, every member of the groups nested inside it. Groups can nest in a cycle; that is fine, but a cycle alone gives nobody membership: only listed users are members, and they reach every group that (directly or through nesting) contains a group they are in.
 
-- Treat IDs as case-sensitive and copy them exactly.
-- Sort IDs in lexicographic code-point order. Do not normalize, case-fold, or ignore whitespace.
+## Which rules apply where
 
-## Group membership
+- A rule always applies to its own resource, whatever its propagate or inherit flags.
+- A propagating rule also applies to descendants of its resource, but only while every resource on the way down, from the child of the rule's resource to the descendant itself, inherits. A resource that does not inherit blocks every rule from above, yet its own propagating rules still flow to its inheriting children.
+- Rules never flow up or sideways. A rule matches its named user, or every effective member of its named group, and only for the actions it lists (no wildcards, no implied actions).
 
-- Start from explicit user memberships in groups.
-- A group also contains every user who is an effective member of any group it directly contains, transitively.
-- Use the least fixed point: keep adding members until no new members appear.
-- Group cycles are legal; a cycle alone creates no members.
-- A user can belong to many groups; each effective group is listed once.
+## Decisions
 
-## Rule matching
+For every user, resource and action, collect every matching allow rule and every matching deny rule (keep overridden allows too).
 
-- A rule names either one user or one group.
-  - For a named user, it matches that user.
-  - For a named group, it matches every effective member of that group.
-- It applies only to the exact actions listed. There are no implied actions, ownership rights, or wildcard expansion.
-- A rule always applies to the resource it names, whether or not it propagates and whether or not that resource inherits.
-- If a rule is marked to propagate, it also applies to descendants of that resource, but only along paths where every edge from the rule's resource to the descendant is marked as inheriting.
-- A resource marked as not inheriting blocks ancestor rules from passing through it, but rules that start on that resource and propagate can still flow to inheriting descendants.
-- Permissions never flow upward or sideways.
+- Any matching deny: not allowed, reason `explicit-deny` (a deny beats every allow, even a direct user allow).
+- Otherwise any matching allow: allowed, reason `allow`.
+- Otherwise: not allowed, reason `default-deny`.
 
-## Decisions and precedence
+## The result
 
-- For each user/resource/action triple, gather every matching allow rule and every matching deny rule.
-- Include all matches, even if an allow is overridden by a deny.
-- Any matching deny overrides all matching allows. This includes a direct allow for the user being overridden by a deny inherited through a group.
-- If no rule matches, access is denied by default.
-- Decision result:
-  - if any deny matches: denied, explicit-deny;
-  - otherwise, if any allow matches: allowed, allow;
-  - otherwise: denied, default-deny, with no rule IDs.
+Save two CSV files in the working folder. IDs are copied exactly; every sort is plain case-sensitive character order.
 
-## Required results
+`memberships.csv`, one row per user sorted by user, groups joined by `;` in sorted order (empty if none):
 
-- Memberships: one entry per user, sorted by the user's ID. Each entry lists the user's effective groups, sorted and deduplicated. Users in no groups still appear.
-- Decisions: one entry for every user/resource/action triple, sorted by user's ID, then resource's ID, then action. Include denied entries and overridden allows. Each entry lists every matching allow-rule ID and deny-rule ID, sorted and deduplicated.
-- If any dimension is empty, there are no decision entries, but memberships still includes every user.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "memberships": [
-    {
-      "user_id": "<string>",
-      "group_ids": [
-        "<string>"
-      ]
-    }
-  ],
-  "decisions": [
-    {
-      "user_id": "<string>",
-      "resource_id": "<string>",
-      "action": "<string>",
-      "allowed": <true or false: boolean>,
-      "reason": "<one of allow, explicit-deny, default-deny>",
-      "allow_rule_ids": [
-        "<string>"
-      ],
-      "deny_rule_ids": [
-        "<string>"
-      ]
-    }
-  ]
-}
+```
+user,groups
 ```
 
-Its fields:
+`decisions.csv`, one row for every user × resource × action, sorted by user, then resource, then action; `allowed` is `true` or `false`; rule IDs sorted and joined by `;` (empty if none):
 
-- `memberships` (list): Exactly one row per user, sorted by user_id
-  - `user_id` (text)
-  - `group_ids` (list): All direct and transitive groups, sorted and deduplicated
-- `decisions` (list): Every user/resource/action triple, sorted by (user_id, resource_id, action)
-  - `user_id` (text)
-  - `resource_id` (text)
-  - `action` (text)
-  - `allowed` (true or false)
-  - `reason` (one of `allow`, `explicit-deny`, `default-deny`)
-  - `allow_rule_ids` (list): Every matching allow rule, even when overridden; sorted and unique
-  - `deny_rule_ids` (list): Every matching deny rule; sorted and unique
+```
+user,resource,action,allowed,reason,allow_rules,deny_rules
+```
+
+With no resources or no actions, `decisions.csv` holds only its header, and `memberships.csv` still lists every user.

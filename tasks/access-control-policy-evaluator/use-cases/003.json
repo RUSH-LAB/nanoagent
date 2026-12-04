@@ -1,0 +1,4 @@
+{
+  "prompt": "users ivan and jo, both in group staff. only action is read.\nfolders: drive (root, inherits) > drive/legal (inheritance turned OFF) > drive/legal/contracts (inherits) > drive/legal/contracts/2024 (inherits)\nrules:\nstaff-read  allow staff read on drive, propagate\nlegal-jo  allow jo read on drive/legal, propagate\ndrive-deny-ivan  deny ivan read on drive, propagate\nneed memberships.csv + decisions.csv please",
+  "verifier": "verifiers/verifier_003.py"
+}
