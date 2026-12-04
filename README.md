@@ -16,7 +16,7 @@ tasks/<plugin>/
   verifiers/verifier_NNN.py  one per case
 ```
 
-Each student writes one task: one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with two project skills:
+Each student writes five tasks, each one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with two project skills:
 
 - `/write-task <task>` (`.claude/skills/write-task/`) is how to write a task.
 - `/rewrite-old-task <task>` (`.claude/skills/rewrite-old-task/`) migrates a task from `old-versions/<plugin>/`, which the runner ignores, using the student's submission in `submissions/<plugin>/`. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.

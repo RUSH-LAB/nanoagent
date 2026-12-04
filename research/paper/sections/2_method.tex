@@ -37,34 +37,41 @@
 \label{sec:tasks}
 
 To compare harnesses, we build a benchmark of real-world use cases, all collected in a university course that we teach.
-Each student submits one \emph{task}, a kind of job from their own work or daily life, together with code that computes its answers.
-For the benchmark, every task consists of a \emph{skill} and five \emph{use cases}.
-The skill is a short natural-language document that tells the agent how to do the job, the way a person writes instructions for a colleague.
-It states the steps and every rule that decides the answer, such as rounding, ties and edge cases, and it states exactly what the result must be, namely what the final reply of the agent must say and which files it must write, with their names, columns and number format.
-The skill is general.
-It applies equally to every use case of the task and reveals none of their data or expected outputs.
-The use cases, by contrast, are specific.
-A use case pairs an input with an expected output.
-The input is a user prompt, one request in plain language as a person would type it to an assistant, with no code, data syntax or tables.
-It holds the small data it needs in words, and anything a person would attach, such as a gradebook or a log, is a starting file in the workspace of the agent, which the prompt mentions naturally.
-A prompt never names the skill and never restates a rule that the skill decides.
-The five use cases of a task differ in substance rather than only in numbers, covering a typical case, edge cases such as an empty result, a tie or a boundary, and at least one case decided by a rule that is easy to overlook.
-Such cases test instruction following.
-The skill states the rule plainly, the obvious answer ignores it, and only an agent that applies the rule gets the case right.
+Each student submits five \emph{tasks}, each a kind of job from their own work or daily life, together with code that computes its answers.
+Every task consists of a \emph{skill} and five \emph{use cases}, and every use case has its own \emph{verifier}.
 
-A \emph{verifier}, a deterministic program rather than a language model, decides each run from its run folder.
-It checks the final reply of the agent and the files it left in its workspace against the expected output by fixed rules, and it checks exactly what the skill states, ignoring only trivial decoration such as whitespace, bullets or bold text.
-It accepts every answer the skill allows and nothing else, and it names the first mismatch as its reason.
-Because every run is judged this way, each use case must have an expected output that can be checked by rule.
-A vague request, such as making a page look good, therefore cannot be a use case, and neither can one that depends on live data such as the weather or today's prices.
+\textbf{Skill.}
+The skill is a short document in plain English that tells the agent how to do the job, the way a person writes instructions for a colleague.
+It states the steps and every rule that decides the answer, such as rounding, ties and edge cases.
+It also states the exact form of the result, namely what the final reply of the agent must say and which files the agent must leave in its workspace, with their names, columns, order and number format.
+The skill is general, so it applies to every use case of the task and holds none of their data or expected outputs.
+
+\textbf{Use case.}
+A use case is one concrete request for the job.
+Its input is a user prompt together with any starting files, and its expected output is the result that the skill prescribes for that input.
+The prompt reads as a person would type it to an assistant, in plain language with no code, data syntax or tables.
+Small data appear in its words, and anything a person would attach, such as a gradebook or a log, is a starting file in the workspace, which the prompt mentions naturally.
+A prompt never names the skill and never restates a rule that the skill decides.
+The five use cases of a task differ in substance rather than only in numbers.
+They cover a typical case, edge cases such as an empty result, a tie or a boundary, and at least one case decided by a rule that is easy to overlook.
+Such a case tests instruction following, since the skill states the rule plainly, the obvious answer ignores it, and only an agent that applies the rule gets the case right.
+Every expected output comes from running the code of the student on exactly the input of the use case, never from a model or by hand.
+
+\textbf{Verifier.}
+The verifier of a use case is a deterministic program, not a language model, that decides whether a run is right or wrong.
+It reads only the run folder, namely the final reply of the agent, which is the last assistant message of the transcript, and the files in the workspace.
+Because the skill fixes the exact form of the result, the verifier can parse the result by fixed rules and compare it with the expected output.
+It checks exactly what the skill states and nothing more, ignoring only trivial decoration such as whitespace, bullets or bold text.
+A run is right when every checked value equals the expected output and wrong otherwise, and the verifier names the first mismatch as its reason.
+When the skill allows several answers, the verifier accepts each of them and nothing else.
+This design requires that every use case has an expected output that can be checked by rule.
+A vague request, such as making a page look good, therefore cannot be a use case, and neither can one that depends on live data such as the weather or current prices.
 
 \textbf{Building a task.}
-We turn each submission into a task by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
-The agent reads the submission and writes the skill and the five prompts by the rules above.
-It never decides an expected output itself.
-Instead, every expected output comes from running the code of the student on exactly the input the prompt states, and a case whose input that code rejects is changed rather than answered by hand.
-The verifiers of a task are generated from one template and differ only in their expected outputs.
-Before a task is accepted, a script checks that it has exactly five use cases, that no prompt names the skill or contains machine syntax, and that each verifier accepts a run following the answer statement of the skill, also with trivial decoration, but rejects the same run with one value changed.
+We turn each submitted task into its skill, use cases and verifiers by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
+The agent reads the submission, writes the skill and the five prompts by the rules above, and runs the code of the student to obtain each expected output.
+If that code rejects an input, the use case is changed rather than answered by hand.
+Before a task is accepted, a script checks that it has exactly five use cases, that no prompt names the skill or contains machine syntax, and that each verifier accepts a run whose reply and files follow the skill exactly, also with trivial decoration, and rejects the same run with one value changed.
 We then read the skill and every prompt against the rules.
 \todo[inline]{The counts below and the results are still those of the earlier, model-proposed use cases; regenerate them once every task is rebuilt by this procedure.}
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases.
@@ -78,6 +85,7 @@ One of its use cases starts with the files syllabus.json and gradebook.json of a
 Running the code of the student on these two files gives the expected output, the three rows \texttt{Priya,84.50,B} and \texttt{Quinn,,INC} and \texttt{Ravi,63.00,D}.
 The row of Quinn is the rule that is easy to overlook, since Quinn has no exam at all and is therefore incomplete rather than failing.
 Its verifier reads grades.csv from the workspace and requires the header and exactly these rows in this order, ignoring whitespace around each cell.
+A run that grades Quinn F, or that writes grades.csv with an extra column, is therefore wrong.
 
 \subsection{Running Agents on Use Cases}
 \label{sec:run}
