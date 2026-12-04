@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "V5S8-N6A3",
+    "carrier": "Aer Lingus",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "EI 1667",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-03-16 18:25",
+        "arrive_local": "2027-03-17 05:25",
+        "depart_utc": "2027-03-16 23:25",
+        "arrive_utc": "2027-03-17 05:25",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KM3R-VY5L",
+    "carrier": "Aer Lingus",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 289000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "EI 1667",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-03-16 18:25",
+        "arrive_local": "2027-03-17 05:25",
+        "depart_utc": "2027-03-16 23:25",
+        "arrive_utc": "2027-03-17 05:25",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SV3P-W7BT",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1740",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-03-16 21:10",
+        "arrive_local": "2027-03-17 08:10",
+        "depart_utc": "2027-03-17 02:10",
+        "arrive_utc": "2027-03-17 08:10",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7AN4-ZPE3",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 301000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1740",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-03-16 21:10",
+        "arrive_local": "2027-03-17 08:10",
+        "depart_utc": "2027-03-17 02:10",
+        "arrive_utc": "2027-03-17 08:10",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

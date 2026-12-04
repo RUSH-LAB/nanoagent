@@ -1,0 +1,8 @@
+{
+  "prompt": "Gregory Nash wrote: \"Dallas to Boston on February 11th for the New England center reviews. After my back surgery I can't sit in coach, and my director signed the certification for a first class seat; it's with the travel agency. First class, please.\"\n\nHis record and the search are attached (trip.json, offers.json).",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

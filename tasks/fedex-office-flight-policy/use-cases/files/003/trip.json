@@ -1,0 +1,49 @@
+{
+  "traveller_name": "Gregory Nash",
+  "traveller_title": "Senior Manager, Center Operations",
+  "job_level": "SENIOR_MANAGER",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "origin": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "destination": {
+    "code": "BOS",
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "country": "US"
+  },
+  "travel_date": "2027-02-11",
+  "business_travel_date": "2027-02-11",
+  "return_date": "",
+  "booking_date": "2027-01-07",
+  "purpose": "New England center operations reviews",
+  "purpose_kind": "CENTER_VISIT",
+  "requested_cabin": "FIRST",
+  "requested_routing": "ANY",
+  "requested_airline": "",
+  "traveller_pays_difference": false,
+  "physical_need_on_file": true,
+  "told_company_beforehand": false,
+  "sign_offs": [
+    {
+      "role": "APPROVING_MANAGER",
+      "name": "Dana Whitfield",
+      "subject": "TRIP",
+      "covers": "The business trip, approved in advance",
+      "on_file_with_agency": true
+    },
+    {
+      "role": "DIRECTOR",
+      "name": "Monica Feld",
+      "subject": "FIRST_CLASS_CERTIFICATION",
+      "covers": "Certifies that recovery from back surgery prevents the traveller from using coach seating",
+      "on_file_with_agency": true
+    }
+  ],
+  "travelling_with": []
+}

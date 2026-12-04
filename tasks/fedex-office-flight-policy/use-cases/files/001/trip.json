@@ -1,0 +1,42 @@
+{
+  "traveller_name": "Grace Nakamura",
+  "traveller_title": "Production Specialist",
+  "job_level": "TEAM_MEMBER",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "origin": {
+    "code": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "city": "Seattle",
+    "country": "US"
+  },
+  "destination": {
+    "code": "MCO",
+    "name": "Orlando International Airport",
+    "city": "Orlando",
+    "country": "US"
+  },
+  "travel_date": "2027-03-03",
+  "business_travel_date": "2027-03-03",
+  "return_date": "",
+  "booking_date": "2027-01-27",
+  "purpose": "Southeast print-production training in Orlando",
+  "purpose_kind": "TRAINING",
+  "requested_cabin": "ECONOMY",
+  "requested_routing": "NONSTOP",
+  "requested_airline": "",
+  "traveller_pays_difference": false,
+  "physical_need_on_file": false,
+  "told_company_beforehand": false,
+  "sign_offs": [
+    {
+      "role": "APPROVING_MANAGER",
+      "name": "Dana Whitfield",
+      "subject": "TRIP",
+      "covers": "The business trip, approved in advance",
+      "on_file_with_agency": true
+    }
+  ],
+  "travelling_with": []
+}
