@@ -1,0 +1,8 @@
+{
+  "prompt": "Iris Kahananui wants Denver to Honolulu on February 22 for the tropical plant disease symposium that opens the next morning. Her supervisor and financial approver already approved the pre-trip request and she wants it booked. trip.json and offers.json attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip.json": "use-cases/files/002/trip.json",
+    "offers.json": "use-cases/files/002/offers.json"
+  }
+}

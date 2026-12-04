@@ -1,0 +1,109 @@
+[
+  {
+    "offer_id": "AD4V-253X",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 38900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 1581",
+        "origin": "DEN",
+        "destination": "BOS",
+        "depart_local": "2027-01-27 07:30",
+        "arrive_local": "2027-01-27 13:30",
+        "depart_utc": "2027-01-27 14:30",
+        "arrive_utc": "2027-01-27 18:30",
+        "scheduled_minutes": 240
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 240,
+    "elapsed_minutes": 240,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "PK8N-GKDV",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 25400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 956",
+        "origin": "DEN",
+        "destination": "MSP",
+        "depart_local": "2027-01-27 09:25",
+        "arrive_local": "2027-01-27 12:30",
+        "depart_utc": "2027-01-27 16:25",
+        "arrive_utc": "2027-01-27 18:30",
+        "scheduled_minutes": 125
+      },
+      {
+        "flight_number": "DL 155",
+        "origin": "MSP",
+        "destination": "BOS",
+        "depart_local": "2027-01-27 13:40",
+        "arrive_local": "2027-01-27 17:25",
+        "depart_utc": "2027-01-27 19:40",
+        "arrive_utc": "2027-01-27 22:25",
+        "scheduled_minutes": 165
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 290,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BYX8-AQ5M",
+    "carrier": "JetBlue",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 34200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "B6 372",
+        "origin": "DEN",
+        "destination": "BOS",
+        "depart_local": "2027-01-27 10:40",
+        "arrive_local": "2027-01-27 16:35",
+        "depart_utc": "2027-01-27 17:40",
+        "arrive_utc": "2027-01-27 21:35",
+        "scheduled_minutes": 235
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 235,
+    "elapsed_minutes": 235,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

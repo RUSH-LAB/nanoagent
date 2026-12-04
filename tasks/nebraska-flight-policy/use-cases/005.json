@@ -1,0 +1,8 @@
+{
+  "prompt": "Grace Okafor is going Denver to Washington Dulles on January 20 for a USDA program meeting the next morning. She'd like premium economy if the university will pay for it, otherwise economy. See trip.json and offers.json - which ticket?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

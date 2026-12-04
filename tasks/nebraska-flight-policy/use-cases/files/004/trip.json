@@ -1,0 +1,52 @@
+{
+  "traveller_name": "Doug Hensley",
+  "traveller_title": "Extension Educator, Youth Programs",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "campus": "Nebraska Extension, Kearney office (drives to Denver to fly)",
+  "origin": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "destination": {
+    "code": "AUS",
+    "name": "Austin-Bergstrom International Airport",
+    "city": "Austin",
+    "country": "US"
+  },
+  "destination_needs_passport": false,
+  "travel_date": "2027-01-25",
+  "return_date": "",
+  "booking_date": "2026-12-03",
+  "purpose": "Southern region extension conference in Austin",
+  "purpose_kind": "EXTENSION_PROGRAM",
+  "must_arrive_by": "",
+  "requested_cabin": "ECONOMY",
+  "traveller_pays_upgrade": false,
+  "requested_mode": "AIRLINE",
+  "wants_to_book_outside": false,
+  "outside_fares": [],
+  "trip_request": {
+    "kind": "BLANKET",
+    "submitted_on": "2026-07-01",
+    "covers": "Extension program visits to county offices across Nebraska for the fiscal year July 2026 to June 2027"
+  },
+  "sign_offs": [
+    {
+      "role": "SUPERVISOR_APPROVER",
+      "name": "Beth Sorensen",
+      "subject": "TRIP_REQUEST",
+      "covers": "The blanket authorization for the fiscal year, approved",
+      "given_on": "2026-07-02"
+    },
+    {
+      "role": "FINANCIAL_APPROVER",
+      "name": "Gary Imhoff",
+      "subject": "TRIP_REQUEST",
+      "covers": "The blanket authorization for the fiscal year, approved; the funding is budgeted",
+      "given_on": "2026-07-02"
+    }
+  ]
+}

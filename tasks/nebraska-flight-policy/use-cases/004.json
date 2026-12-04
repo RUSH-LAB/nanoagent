@@ -1,0 +1,8 @@
+{
+  "prompt": "doug hensley says his blanket travel authorization is approved for the year so just book him DEN to Austin jan 25 for the regional extension conference (opens next morning). record in trip.json, flights in offers.json",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

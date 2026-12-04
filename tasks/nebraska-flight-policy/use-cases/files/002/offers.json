@@ -1,0 +1,64 @@
+[
+  {
+    "offer_id": "DVP7-U2FL",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 41800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2708",
+        "origin": "DEN",
+        "destination": "HNL",
+        "depart_local": "2027-02-22 09:15",
+        "arrive_local": "2027-02-22 13:10",
+        "depart_utc": "2027-02-22 16:15",
+        "arrive_utc": "2027-02-22 23:10",
+        "scheduled_minutes": 415
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 415,
+    "elapsed_minutes": 415,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "6J4E-A7S2",
+    "carrier": "Alaska Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 39600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AS 2522",
+        "origin": "DEN",
+        "destination": "HNL",
+        "depart_local": "2027-02-22 11:40",
+        "arrive_local": "2027-02-22 15:35",
+        "depart_utc": "2027-02-22 18:40",
+        "arrive_utc": "2027-02-23 01:35",
+        "scheduled_minutes": 415
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 415,
+    "elapsed_minutes": 415,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

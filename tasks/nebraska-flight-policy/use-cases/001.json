@@ -1,0 +1,8 @@
+{
+  "prompt": "Lucy Hartmann (Extension, Scottsbluff) needs Denver to Boston on Jan 27 for the conference's evening poster session. She has to land by 5 pm to set up her poster. Her record is trip.json and the agency's fares are in offers.json. What do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

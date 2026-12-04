@@ -1,0 +1,52 @@
+{
+  "traveller_name": "Grace Okafor",
+  "traveller_title": "Extension Specialist, Farm Programs",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "campus": "UNL Panhandle Research, Extension and Education Center, Scottsbluff (drives to Denver to fly)",
+  "origin": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "destination": {
+    "code": "IAD",
+    "name": "Washington Dulles International Airport",
+    "city": "Dulles",
+    "country": "US"
+  },
+  "destination_needs_passport": false,
+  "travel_date": "2027-01-20",
+  "return_date": "",
+  "booking_date": "2026-12-02",
+  "purpose": "USDA extension program meeting in Washington",
+  "purpose_kind": "MEETING",
+  "must_arrive_by": "",
+  "requested_cabin": "PREMIUM_ECONOMY",
+  "traveller_pays_upgrade": false,
+  "requested_mode": "AIRLINE",
+  "wants_to_book_outside": false,
+  "outside_fares": [],
+  "trip_request": {
+    "kind": "SINGLE_TRIP",
+    "submitted_on": "2026-11-17",
+    "covers": "Program meeting in Washington, January 20-22"
+  },
+  "sign_offs": [
+    {
+      "role": "SUPERVISOR_APPROVER",
+      "name": "Craig Whitmore",
+      "subject": "TRIP_REQUEST",
+      "covers": "The trip request, approved",
+      "given_on": "2026-11-19"
+    },
+    {
+      "role": "FINANCIAL_APPROVER",
+      "name": "Lori Baca",
+      "subject": "TRIP_REQUEST",
+      "covers": "The trip request, approved; the funding is budgeted",
+      "given_on": "2026-11-19"
+    }
+  ]
+}

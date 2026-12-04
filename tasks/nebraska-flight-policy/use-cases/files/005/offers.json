@@ -1,0 +1,157 @@
+[
+  {
+    "offer_id": "EPGA-VK8Y",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 26400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2846",
+        "origin": "DEN",
+        "destination": "IAD",
+        "depart_local": "2027-01-20 08:05",
+        "arrive_local": "2027-01-20 13:20",
+        "depart_utc": "2027-01-20 15:05",
+        "arrive_utc": "2027-01-20 18:20",
+        "scheduled_minutes": 195
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 195,
+    "elapsed_minutes": 195,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "U276-HLFE",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 26400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2846",
+        "origin": "DEN",
+        "destination": "IAD",
+        "depart_local": "2027-01-20 08:05",
+        "arrive_local": "2027-01-20 13:20",
+        "depart_utc": "2027-01-20 15:05",
+        "arrive_utc": "2027-01-20 18:20",
+        "scheduled_minutes": 195
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 195,
+    "elapsed_minutes": 195,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KAQF-43UP",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "WN 505",
+        "origin": "DEN",
+        "destination": "IAD",
+        "depart_local": "2027-01-20 10:15",
+        "arrive_local": "2027-01-20 15:30",
+        "depart_utc": "2027-01-20 17:15",
+        "arrive_utc": "2027-01-20 20:30",
+        "scheduled_minutes": 195
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 195,
+    "elapsed_minutes": 195,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DAG4-TAWW",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 30100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2763",
+        "origin": "DEN",
+        "destination": "IAD",
+        "depart_local": "2027-01-20 13:40",
+        "arrive_local": "2027-01-20 18:55",
+        "depart_utc": "2027-01-20 20:40",
+        "arrive_utc": "2027-01-20 23:55",
+        "scheduled_minutes": 195
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 195,
+    "elapsed_minutes": 195,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Q3A6-TQHX",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 38900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2763",
+        "origin": "DEN",
+        "destination": "IAD",
+        "depart_local": "2027-01-20 13:40",
+        "arrive_local": "2027-01-20 18:55",
+        "depart_utc": "2027-01-20 20:40",
+        "arrive_utc": "2027-01-20 23:55",
+        "scheduled_minutes": 195
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 195,
+    "elapsed_minutes": 195,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
