@@ -1,0 +1,7 @@
+{
+  "prompt": "Same Seattle hearing as before but for Ada Nukwak (Hydrologist, DNR, Anchorage): she has to be at the hearing 12:30 p.m. Dec 10, land by noon. Her supervisor Dana Whitfield (Program Manager) signed on 11/20: \"Approved: fly to Seattle the evening of December 9; a winter storm is forecast for Anchorage on the morning of the 10th.\" She wants the evening flight on the 9th. State funds, economy. Today is 11/23.\nApprovals on file (all signed 11/18): Marisol Vega, Section Chief (the division's approving official) for the agency; Peter Ahn, Deputy Commissioner (Commissioner's designee for travel); Ruth Kanaya, Office of the Governor.\nFlights attached as flights.csv. Book, refuse or hold?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "flights.csv": "use-cases/files/003/flights.csv"
+  }
+}

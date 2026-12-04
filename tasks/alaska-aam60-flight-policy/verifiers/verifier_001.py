@@ -1,48 +1,30 @@
-"""Use case 001 of alaska-aam60-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
+"""Use case 001 of alaska-aam60-flight-policy: is the result right?
 
-    python3 tasks/alaska-aam60-flight-policy/verifiers/verifier_001.py <run folder>
-
-The case has several correct answers. answer.json must have exactly EXPECTED's fields, with decision, offer_id
-and cabin equal to EXPECTED's; reason_code, approver and clause may each be any value the policy supports for
-this case. The reason names the first value that is wrong.
+The reply's last line for each label (bullets, bold, $, spaces and letter case ignored) must give EXPECTED's value.
 """
 
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'decision': 'BOOK',
- 'offer_id': '7CYG-MHZC',
- 'cabin': 'ECONOMY',
- 'reason_code': 'E_CERTIFICATE_FOR_STATE_TRAVEL',
- 'approver': 'NONE',
- 'clause': 'PURCHASE_POLICIES'}
+EXPECTED = [["Decision", "book"], ["Flight", "AS 2392"], ["Cabin", "economy"]]
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    accepted = {
-        "reason_code": ["COST_SAVINGS", "E_CERTIFICATE_FOR_STATE_TRAVEL", "LOWEST_FARE"],
-        "approver": ["AGENCY", "COMMISSIONER_OR_DESIGNEE", "GOVERNORS_OFFICE", "NONE"],
-        "clause": ["PURCHASE_POLICIES", "TICKET_CLASS_DEFINITION"],
-    }
-    try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if not isinstance(answer, dict) or set(answer) != set(EXPECTED):
-        fields = sorted(answer) if isinstance(answer, dict) else type(answer).__name__
-        return {"correct": False, "reason": f"answer.json has the fields {fields}, not {sorted(EXPECTED)}"}
-    for field in EXPECTED:
-        wanted = accepted.get(field, [EXPECTED[field]])
-        if answer[field] not in wanted:
-            return {"correct": False, "reason": f"{field} is {json.dumps(answer[field])}, not one of {json.dumps(wanted)}"}
-    return {"correct": True, "reason": "answer.json gives a correct decision"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    found = {}
+    for line in replies[-1].splitlines():
+        line = re.sub(r"^\s*(?:[-*+]|\d+[.)]|#+)\s+", "", re.sub(r"\*\*|__|`", "", line)).strip()
+        match = re.match(r"([^:]+?)\s*:\s*(.*)$", line)
+        if match:
+            found[re.sub(r"\s+", " ", match.group(1)).strip().lower()] = re.sub(r"\s+", "", match.group(2).rstrip().rstrip(".").replace("$", "")).lower()
+    for label, value in EXPECTED:
+        got = found.get(label.lower())
+        if got is None:
+            return {"correct": False, "reason": f"the reply has no '{label}:' line"}
+        if got != re.sub(r"\s+", "", value).lower():
+            return {"correct": False, "reason": f"the reply gives {label}: {got}, not {value}"}
+    return {"correct": True, "reason": "the reply gives " + ", ".join(f"{label}: {value}" for label, value in EXPECTED)}

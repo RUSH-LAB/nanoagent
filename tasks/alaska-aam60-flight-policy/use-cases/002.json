@@ -1,0 +1,7 @@
+{
+  "prompt": "Booking request for Rosa Etuk (Hydrologist, Dept of Natural Resources, Anchorage duty station). She testifies at a Columbia River water rights hearing in Seattle at 12:30 p.m. on December 10, so she must land by noon. She'd like to fly down the evening before, on the 9th; if that isn't allowed, book what the policy allows. State funds, economy, no refundable decision made. Booking today, 2026-11-23.\nApprovals on file (all signed 11/18): Marisol Vega, Section Chief (the division's approving official) for the agency; Peter Ahn, Deputy Commissioner (Commissioner's designee for travel); Ruth Kanaya, Office of the Governor.\nOptions are in flights.csv. What do we do?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "flights.csv": "use-cases/files/002/flights.csv"
+  }
+}

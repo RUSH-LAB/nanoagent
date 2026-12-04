@@ -1,0 +1,4 @@
+{
+  "prompt": "Please book my flight to Vancouver on December 9 for the transboundary rivers meeting. I'm Ellen Hart, Transboundary Rivers Coordinator, Department of Fish and Game, based in Anchorage. My section chief Marisol Vega (the division's approving official) and Deputy Commissioner Peter Ahn (Commissioner's designee) have signed off, both on Nov 18. State funds, economy is fine. It's Nov 23 today.\n\nOptions I found, ANC to YVR on Dec 9:\n- Alaska Airlines AS 1735, nonstop, departs 09:15 arrives 13:15, economy $265.00, nonrefundable\n- Air Canada AC 2027, nonstop, departs 10:00 arrives 14:00, economy $248.00, nonrefundable",
+  "verifier": "verifiers/verifier_004.py"
+}

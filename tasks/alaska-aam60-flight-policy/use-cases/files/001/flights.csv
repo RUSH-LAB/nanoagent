@@ -1,0 +1,4 @@
+flight,airline,departs,arrives,stops,cabin,fare_usd,refundable,seats_left
+AS 2392,Alaska Airlines,2026-12-09 07:15,2026-12-09 11:30,0,economy,300.00,no,yes
+DL 2911,Delta Air Lines,2026-12-09 08:30,2026-12-09 12:45,0,economy,315.00,no,yes
+AS 506,Alaska Airlines,2026-12-09 10:30,2026-12-09 14:45,0,economy,265.00,no,yes
