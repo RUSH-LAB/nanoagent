@@ -22,7 +22,7 @@ Write `tasks/<task>/skill/<name>/SKILL.md` (keep the old `<name>`) as a person w
 - Frontmatter: exactly `name` and a one-line `description` of 30 to 200 characters.
 - The steps and every rule the student's code applies (rounding, ties, order, edge cases), in plain English.
 - The form of the result, with one canonical form wherever several are possible: a file a person would ask for (e.g. `standings.csv` with this exact header, `occurrences.txt` with one per line), or a reply that ends with fixed lines a verifier can read (e.g. `Name: $12.34` per person, then `Total: $12.34`; or `Winner: name`).
-- State the answer's form exactly, since the verifier checks it and nothing else: a reply's closing lines word for word and in order, or a file's name, header, row order and number format.
+- State exactly everything the verifier looks at, since it checks that and nothing else: what the last reply must be ("reply with only the winner's name", or "end your reply with exactly these lines: ..."), and which workspace files must exist with what content and format (name, header, row order, number format), and, if the verifier cares, which files must not be changed or created.
 - Never `answer.json`, no data or answer of any use case.
 - The skill may bring its own tools: general scripts or programs in `tasks/<task>/skill/<name>/` (e.g. `scripts/`) that work for any use case of the task and hold no use-case data or answers, described in plain English in SKILL.md.
 
@@ -54,12 +54,12 @@ Write `tasks/<task>/verifiers/verifier_001.py` … `005.py`: standard-library Py
 
 - A file result: read `Path(run) / "workspace" / "<file>"`. A reply: the last entry of `json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]` with `"type": "assistant_message"`, its `"content"` (README.md shows it).
 - Parse strictly and deterministically, then compare to EXPECTED; the reason says what differed.
-- The verifier is coupled to SKILL.md: it accepts exactly the form SKILL.md states and never requires anything SKILL.md does not say. Accept that form with only trivial decoration and nothing else: in a reply, the closing lines SKILL.md states, at its end and in its order, with optional bullets, bold (`**Total:** $12.34`), backticks and code-fence lines around them; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where SKILL.md fixes it.
+- The verifier is coupled to SKILL.md: it checks only what SKILL.md states, for both the reply and the workspace, accepts exactly that, and never requires anything SKILL.md does not say. Accept that form with only trivial decoration and nothing else: in a reply, the closing lines SKILL.md states, at its end and in its order, with optional bullets, bold (`**Total:** $12.34`), backticks and code-fence lines around them; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where SKILL.md fixes it.
 - No model, no network, nothing outside the run folder (a skill resource only as `Path(__file__).parents[1] / "skill" / ...`).
 
 ## 6. Validate
 
-From the project root, set `FORM` to SKILL.md's answer-form text, quoted verbatim (the sentence and example that state the reply's closing lines or the file's form), and fill in `right` (every valid form an agent may leave for EXPECTED: its first result follows `FORM` literally, the rest add only trivial decoration, e.g. Markdown bullets and bold, a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`:
+From the project root, set `FORM` to SKILL.md's answer statement, quoted verbatim (the text that states the last reply and the workspace files), and fill in `right` (every valid form an agent may leave for EXPECTED: its first result, reply and workspace, is built literally from `FORM`, the rest add only trivial decoration, e.g. Markdown bullets and bold, a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`:
 
 ```bash
 uv run python - <task> <<'PY'
