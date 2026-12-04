@@ -1,8 +1,0 @@
-{
-  "prompt": "Can you work out the final grades for COMP 480 Strict Scale using the final-grades skill and put the result in answer.json? The syllabus is at tests/fixtures/syllabus_strict.json and the gradebook is at tests/fixtures/gradebook.json. The syllabus weights quiz at 30 percent and drops the lowest quiz, homework at 30 percent with no drop, and exam at 40 percent with no drop. Late work loses 10 points per day, up to a maximum of 30 points. The letter cutoffs are A at 93, B at 85, C at 77 and D at 70, the course's own cutoffs rather than the usual 90/80/70/60; anything below D is F. The gradebook lists every student's individual items with points earned, points possible and days late, so the category percentages still have to be worked out from them. Use the run token 6bd791af7bad3dbd and the combined source digest cb6976bcaf6551cab3f0134ca16bfb2b71a5281dfa6c1118d4870a6d10705acc, and write the run, scores and grades reports under reports/6bd791af7bad3dbd/ as well as answer.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "tests/fixtures/gradebook.json": "use-cases/files/001/tests/fixtures/gradebook.json",
-    "tests/fixtures/syllabus_strict.json": "use-cases/files/001/tests/fixtures/syllabus_strict.json"
-  }
-}
