@@ -323,15 +323,16 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         timeline.append({"t": t, **event})
 
     try:
-        with coding_environment(workspace, credentials={key}, egress=egress, venv=venv, reads=pythons, raw=raw) as (prefix, env):
-            name, _, source = skill
-            shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
-            runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
-            started, wall, used = time.monotonic(), time.time(), cpu()
-            try:
-                result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
-            finally:
-                seconds, cpu_seconds = time.monotonic() - started, cpu() - used
+        # The run's sandbox folder, which holds the venv (work_use_case), gets the harness's home, temp and bin.
+        prefix, env = coding_environment(workspace, venv.parent, credentials={key}, egress=egress, venv=venv, reads=pythons, raw=raw)
+        name, _, source = skill
+        shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
+        runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
+        started, wall, used = time.monotonic(), time.time(), cpu()
+        try:
+            result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
+        finally:
+            seconds, cpu_seconds = time.monotonic() - started, cpu() - used
         version = result.version
         if result.profile is None:
             raise RuntimeError(f"{harness}'s runner reports no profile, so the run cannot be profiled")
@@ -537,15 +538,20 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
-    # The task's Python environment, built offline before the harness starts, off its clock, outside the
-    # workspace; the harness reads it and the Python install it runs on.
+    # The run's sandbox folder, beside its workspace: the task's Python environment, built offline before the
+    # harness starts, off its clock (the harness reads it and the Python install it runs on), and the harness's
+    # home, temp and bin (coding_environment). Removed once the harness ends: raw/ keeps the harness's records.
     skill = case.skill.read_text(encoding="utf-8")
-    with tempfile.TemporaryDirectory(prefix="taskbench-env-") as directory:
-        venv = Path(directory).resolve() / "venv"
+    sandbox = home / "sandbox"
+    sandbox.mkdir()
+    try:
+        venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
         done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
+    finally:
+        shutil.rmtree(sandbox)
     return record(config, home, folder, done, verifier, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
 
 

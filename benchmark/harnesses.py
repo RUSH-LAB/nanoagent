@@ -48,7 +48,7 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Sequence
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from datetime import datetime
@@ -221,76 +221,74 @@ def _quoted(path: Path) -> str:
     return '"' + str(path).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-@contextlib.contextmanager
-def coding_environment(workspace: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> Iterator[tuple[list[str], dict[str, str]]]:
-    """The sandbox prefix and environment for a harness: it writes its workspace, a private home and the
-    run's ``raw`` folder (where its runner keeps the harness's own records), reads the runtimes, ``reads``
-    and this checkout's runners (with the npm harnesses' installed packages), and sees only the variables
-    ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
-    ``egress``, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY
-    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. ``venv``, the task's
-    Python environment, is readable, active and first on PATH, so its python and tools are the ones run."""
+def coding_environment(workspace: Path, private: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
+    """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
+    folders it gets in ``private`` (the run's own folder beside its workspace) and the run's ``raw`` folder
+    (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this checkout's
+    runners (with the npm harnesses' installed packages), and sees only the variables ``credentials`` names
+    of this process's. No folder above its workspace, home, temp or bin is readable but "/" (which every
+    process opens): it lists neither ``private``, nor the run's folder, nor outputs/, nor the system's temp
+    folder. It connects only to localhost: its model proxy, and ``egress``, the HTTPS proxy (plugins.egress)
+    that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
+    HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
+    and first on PATH, so its python and tools are the ones run."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:
         raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
-    workspace = workspace.resolve(strict=True)
-    with tempfile.TemporaryDirectory(prefix="taskbench-harness-") as directory:
-        private = Path(directory).resolve()
-        home, temp, bin_folder = (private / name for name in ("home", "tmp", "bin"))
-        for folder in (home, temp, bin_folder):
-            folder.mkdir()
-        # The runners and their runtimes. benchmark/ itself is listable but not readable, so Python finds
-        # harnesses.py's sibling profiler.py and nothing else of it.
-        readable = {
-            *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
-            HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
-        }
-        search = [*([] if venv is None else [venv / "bin"]), bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
-        if venv is not None:
-            readable.add(venv)
-        if node := shutil.which("node"):
-            node_bin = Path(node).resolve(strict=True).parent
-            search.insert(1, node_bin)
-            # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
-            readable.add(node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve())
-        search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
-        env = {name: os.environ[name] for name in credentials}
-        env.update(
-            PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
-            HOME=str(home),
-            TMPDIR=str(temp),
-            TMP=str(temp),
-            TEMP=str(temp),
-            TMPPREFIX=str(temp / "zsh"),
-            CLAUDE_CODE_TMPDIR=str(temp),
-            XDG_CONFIG_HOME=str(home / ".config"),
-            XDG_CACHE_HOME=str(home / ".cache"),
-            NODE_USE_ENV_PROXY="1",
-            NO_PROXY="127.0.0.1,localhost",
-            no_proxy="127.0.0.1,localhost",
-            HTTPS_PROXY=egress,
-            https_proxy=egress,
-        )
-        if venv is not None:
-            env["VIRTUAL_ENV"] = str(venv)
-        writable = [workspace, private, *([] if raw is None else [raw.resolve(strict=True)])]
-        reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
-        # The folders above its private one, each itself (its entries' names, none of their contents): dsh
-        # syncs every folder above its home (in the private temp folder) when it stores an image it read.
-        above = " ".join(f"(literal {_quoted(path)})" for path in private.parents)
-        profile = [
-            "(version 1)",
-            "(allow default)",
-            # No network but to localhost: no DNS, and no host but through its model proxy and egress.
-            "(deny network-outbound)",
-            '(allow network-outbound (remote ip "localhost:*"))',
-            "(deny file-read-data file-write* process-info* signal)",
-            "(allow process-info* (target self))",
-            "(allow signal (target same-sandbox))",
-            f"(allow file-read-data {above} (literal {_quoted(HERE)}) " + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
-            '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
-        ]
-        yield [executable, "-p", "\n".join(profile)], env
+    workspace, private = workspace.resolve(strict=True), private.resolve(strict=True)
+    home, temp, bin_folder = (private / name for name in ("home", "tmp", "bin"))
+    for folder in (home, temp, bin_folder):
+        folder.mkdir()
+    # The runners and their runtimes. benchmark/ itself is listable but not readable, so Python finds
+    # harnesses.py's sibling profiler.py and nothing else of it.
+    readable = {
+        *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
+        HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
+    }
+    search = [*([] if venv is None else [venv / "bin"]), bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
+    if venv is not None:
+        readable.add(venv)
+    if node := shutil.which("node"):
+        node_bin = Path(node).resolve(strict=True).parent
+        search.insert(1, node_bin)
+        # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
+        readable.add(node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve())
+    search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
+    env = {name: os.environ[name] for name in credentials}
+    env.update(
+        PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
+        HOME=str(home),
+        TMPDIR=str(temp),
+        TMP=str(temp),
+        TEMP=str(temp),
+        TMPPREFIX=str(temp / "zsh"),
+        CLAUDE_CODE_TMPDIR=str(temp),
+        XDG_CONFIG_HOME=str(home / ".config"),
+        XDG_CACHE_HOME=str(home / ".cache"),
+        NODE_USE_ENV_PROXY="1",
+        NO_PROXY="127.0.0.1,localhost",
+        no_proxy="127.0.0.1,localhost",
+        HTTPS_PROXY=egress,
+        https_proxy=egress,
+    )
+    if venv is not None:
+        env["VIRTUAL_ENV"] = str(venv)
+    writable = [workspace, home, temp, bin_folder, *([] if raw is None else [raw.resolve(strict=True)])]
+    reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
+    profile = [
+        "(version 1)",
+        "(allow default)",
+        # No network but to localhost: no DNS, and no host but through its model proxy and egress.
+        "(deny network-outbound)",
+        '(allow network-outbound (remote ip "localhost:*"))',
+        "(deny file-read-data file-write* process-info* signal)",
+        "(allow process-info* (target self))",
+        "(allow signal (target same-sandbox))",
+        # "/" itself (its entries' names, the system's top folders): no process starts without opening it.
+        f'(allow file-read-data (literal "/") (literal {_quoted(HERE)}) ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
+        '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
+    ]
+    return [executable, "-p", "\n".join(profile)], env
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1234,6 +1232,27 @@ globalThis.fetch = async (...args) => {
 };
 """
 
+# Loaded into the dsh process with NODE_OPTIONS: when dsh stores an image it read (read_image), it syncs every
+# folder above its DSH_HOME up to / (dsh-attachment-local's ensureDurableHome, which has no setting for where
+# it stops), each opened read-only, and opening a folder is reading it, which the sandbox refuses above the
+# run's temp folder, which holds DSH_HOME (TASKBENCH_DSH_TOP). Each such open opens that folder instead, which
+# dsh syncs: no folder outside the run is opened. Only in the dsh process: the variable is gone before it
+# starts any program.
+DSH_SANDBOX_SYNC = """\
+const fs = require("node:fs");
+const { dirname, resolve } = require("node:path");
+const top = process.env.TASKBENCH_DSH_TOP;
+delete process.env.TASKBENCH_DSH_TOP;
+if (top !== undefined) {
+  const above = new Set();
+  for (let folder = top; dirname(folder) !== folder; folder = dirname(folder)) above.add(dirname(folder));
+  const open = fs.promises.open;
+  fs.promises.open = (path, flags, ...rest) =>
+    open(typeof path === "string" && flags === fs.constants.O_RDONLY && above.has(resolve(path)) ? top : path, flags, ...rest);
+  require("node:module").syncBuiltinESMExports();
+}
+"""
+
 
 class DshRelay:
     """dsh reports a model call when it commits it, with no streamed tokens: a call runs from its step's
@@ -1402,12 +1421,16 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             home = Path(folder)
             tap = home / "usage.jsonl"
             (home / "usage_tap.cjs").write_text(DSH_USAGE_TAP, encoding="utf-8")
+            (home / "sandbox_sync.cjs").write_text(DSH_SANDBOX_SYNC, encoding="utf-8")
             (home / "run.patch.yml").write_text(patch, encoding="utf-8")
             relay = DshRelay(tap)
             # Headless has no one to approve a call: a call that needs approval is refused, not left waiting.
             emit({"type": "prompt", "text": prompt})
             command = [str(NPM / ".bin/dsh"), "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
-            env = {"DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip()}
+            env = {
+                "DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "TASKBENCH_DSH_TOP": str(home.parent),
+                "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} --require={home / 'sandbox_sync.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip(),
+            }
             raw = Path(required(options, "raw"))
             status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=on_event, env=env, tee=raw / "stdout")
             if final is None:
