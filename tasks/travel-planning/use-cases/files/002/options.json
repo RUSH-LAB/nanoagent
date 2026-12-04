@@ -1,0 +1,68 @@
+{
+  "request": {
+    "origin": "Chicago",
+    "destination": "Denver",
+    "budget": 1450,
+    "currency": "USD",
+    "preferences": {
+      "flight_id": "UA-410",
+      "hotel_nights": 4
+    }
+  },
+  "options": {
+    "flights": [
+      {
+        "id": "UA-388",
+        "origin": "Chicago",
+        "destination": "Denver",
+        "price": 289
+      },
+      {
+        "id": "UA-410",
+        "origin": "Chicago",
+        "destination": "Denver",
+        "price": 342
+      },
+      {
+        "id": "WN-1022",
+        "origin": "Chicago",
+        "destination": "Denver",
+        "price": 199
+      },
+      {
+        "id": "UA-415",
+        "origin": "Denver",
+        "destination": "Chicago",
+        "price": 310
+      }
+    ],
+    "hotels": [
+      {
+        "id": "h-larimer",
+        "city": "Denver",
+        "nightly_price": 310
+      },
+      {
+        "id": "h-union",
+        "city": "Denver",
+        "nightly_price": 265
+      },
+      {
+        "id": "h-cherry",
+        "city": "Denver",
+        "nightly_price": 189
+      },
+      {
+        "id": "h-boulder",
+        "city": "Boulder",
+        "nightly_price": 120
+      },
+      {
+        "id": "h-airport",
+        "city": "Denver",
+        "nightly_price": 149
+      }
+    ],
+    "trains": []
+  }
+}

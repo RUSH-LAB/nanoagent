@@ -1,0 +1,58 @@
+[
+  {
+    "action": "load_request",
+    "data": {
+      "origin": "Chicago",
+      "destination": "Denver",
+      "budget": 1450,
+      "currency": "USD"
+    }
+  },
+  {
+    "action": "search_flights",
+    "data": {
+      "flight_ids": [
+        "UA-388",
+        "UA-410",
+        "WN-1022",
+        "UA-415"
+      ],
+      "selected_flight_id": "UA-410"
+    }
+  },
+  {
+    "action": "search_hotels",
+    "data": {
+      "hotel_ids": [
+        "h-larimer",
+        "h-union",
+        "h-cherry",
+        "h-boulder",
+        "h-airport"
+      ],
+      "selected_hotel_id": "h-union"
+    }
+  },
+  {
+    "action": "check_budget",
+    "data": {
+      "flight_price": 342,
+      "nightly_price": 265,
+      "hotel_nights": 4,
+      "lodging_total": 1060,
+      "total_cost": 1402,
+      "budget": 1450,
+      "within_budget": true
+    }
+  },
+  {
+    "action": "validate_selection",
+    "data": {
+      "flight_id": "UA-410",
+      "hotel_id": "h-union",
+      "hotel_nights": 4,
+      "total_cost": 1402,
+      "currency": "USD"
+    }
+  }
+]

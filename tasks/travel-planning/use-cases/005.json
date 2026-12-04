@@ -1,0 +1,4 @@
+{
+  "prompt": "Seattle to Austin for 3 nights. Budget is exactly $999, flight has to be AS-120 ($412.50). DL-77 is $380 if that matters. Austin hotels in the order the site shows them: congress $215/night, soco $195.50/night, domain $160/night. Which hotel do I get and what's the damage?",
+  "verifier": "verifiers/verifier_005.py"
+}

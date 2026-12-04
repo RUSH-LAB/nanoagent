@@ -1,84 +1,38 @@
-"""Use case 001 of travel-planning: are the files in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of travel-planning: does the final reply end with the right booking?
 
-    python3 tasks/travel-planning/verifiers/verifier_001.py <run folder>
-
-EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, a .jsonl file's lines each parsed, a binary file's {"sha256": <hex digest>}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
-order the skill fixes, text as written, and true or false never taken for a number. The reason names the
-first value that differs.
+The reply must carry one `Label: value` line per EXPECTED key (bullets, bold, backticks and letter case aside; the last such line counts). Numbers compare to the cent; text compares case-insensitively.
 """
 
-import hashlib
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'answer.json': {'flight_id': 'fl-2',
-                 'hotel_id': 'ht-1',
-                 'hotel_nights': 3,
-                 'total_cost': 1560,
-                 'currency': 'USD'},
- 'output.json': {'flight_id': 'fl-2',
-                 'hotel_id': 'ht-1',
-                 'hotel_nights': 3,
-                 'total_cost': 1560,
-                 'currency': 'USD'},
- 'action_trace.json': [{'action': 'load_request',
-                        'data': {'origin': 'NYC', 'destination': 'Paris', 'budget': 1800, 'currency': 'USD'}},
-                       {'action': 'search_flights',
-                        'data': {'flight_ids': ['fl-1', 'fl-2'], 'selected_flight_id': 'fl-2'}},
-                       {'action': 'search_hotels',
-                        'data': {'hotel_ids': ['ht-1', 'ht-2'], 'selected_hotel_id': 'ht-1'}},
-                       {'action': 'check_budget',
-                        'data': {'flight_price': 720,
-                                 'nightly_price': 280,
-                                 'hotel_nights': 3,
-                                 'lodging_total': 840,
-                                 'total_cost': 1560,
-                                 'budget': 1800,
-                                 'within_budget': True}}]}
+EXPECTED = {'Flight': 'fl-2', 'Hotel': 'ht-1', 'Nights': 3, 'Total': 1560.0, 'Currency': 'USD', 'Within budget': 'yes'}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    pending = []
-    for name in reversed(list(EXPECTED)):
-        try:
-            data = (Path(workspace) / name).read_bytes()
-        except FileNotFoundError:
-            return {"correct": False, "reason": f"there is no {name}"}
-        want = EXPECTED[name]
-        if isinstance(want, dict) and set(want) == {"sha256"} and not name.endswith((".json", ".jsonl")):
-            digest = hashlib.sha256(data).hexdigest()
-            if digest != want["sha256"]:
-                return {"correct": False, "reason": f"{name} has sha256 {digest}, not {want['sha256']}"}
-            continue
-        try:
-            text = data.decode("utf-8")
-        except UnicodeDecodeError:
-            return {"correct": False, "reason": f"{name} is not UTF-8 text"}
-        try:
-            parsed = text if isinstance(want, str) else json.loads(text) if name.endswith(".json") else [json.loads(line) for line in text.splitlines() if line.strip()] if name.endswith(".jsonl") else text
-            pending.append((name, parsed, EXPECTED[name]))
-        except json.JSONDecodeError as error:
-            return {"correct": False, "reason": f"{name} is not JSON: {error}"}
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "every file equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    found = {}
+    for line in replies[-1].splitlines():
+        line = re.sub(r"[*_`]", "", line).strip().lstrip("-•>").strip()
+        match = re.match(r"([A-Za-z][A-Za-z0-9 ()/'-]*?)\s*:\s*(.+)$", line)
+        if match:
+            found[match.group(1).strip().lower()] = match.group(2).strip()
+    for label, want in EXPECTED.items():
+        got = found.get(label.lower())
+        if got is None:
+            return {"correct": False, "reason": f"the reply has no '{label}:' line"}
+        if isinstance(want, str):
+            correct = got.lower().rstrip(".") == want.lower()
+        else:
+            text = re.sub(r"(?i)^(?:[A-Z]{3}\s*)?[$£€]?\s*|\s*(?:[A-Z]{3})?\.?$", "", got.replace(",", ""))
+            try:
+                correct = abs(float(text) - want) < 0.005
+            except ValueError:
+                correct = False
+        if not correct:
+            return {"correct": False, "reason": f"the reply says '{label}: {got}', not {want}"}
+    return {"correct": True, "reason": "every line matches"}
