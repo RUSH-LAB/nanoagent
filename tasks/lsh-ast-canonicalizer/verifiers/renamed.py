@@ -1,5 +1,5 @@
 """What every lsh-ast-canonicalizer verifier checks: each <stem>_canonical.py holds exactly the expected
-ast.unparse text, trailing whitespace, a BOM and blank lines ignored, and the case's original files are
+text, the original with its names replaced in place, trailing whitespace, a BOM and blank lines ignored, and the case's original files are
 unchanged, as SKILL.md states."""
 
 from pathlib import Path

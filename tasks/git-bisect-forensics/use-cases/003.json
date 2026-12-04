@@ -1,5 +1,5 @@
 {
-  "prompt": "Forwarding this from Lena: \"The iniparse tests passed on every version I checked out last week, but CI is red on the latest commit. Can someone find out which commit did it before I start reverting things?\" I've attached the history export as iniparse.json. Which commit is the culprit?",
+  "prompt": "Forwarding this from Lena: \"The iniparse tests passed on every version I checked out a while ago, but CI is red on the latest commit. Can someone find out which commits did it before I start reverting things?\" I've attached the history export as iniparse.json. Which commits are the culprits?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "iniparse.json": "use-cases/files/003/iniparse.json"

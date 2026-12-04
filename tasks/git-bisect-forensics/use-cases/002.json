@@ -1,5 +1,5 @@
 {
-  "prompt": "dateparse tests are failing, history is in dateparse.json. which commit broke them?",
+  "prompt": "dateparse tests are failing, history is in dateparse.json. which commits broke them?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "dateparse.json": "use-cases/files/002/dateparse.json"

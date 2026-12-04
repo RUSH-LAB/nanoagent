@@ -1,6 +1,6 @@
-"""What every git-bisect-forensics verifier checks: the final reply's last <answer> block holds exactly the lines
-"First bad: <id>", "Last good: <id>" and "Skipped: <ids, oldest first, comma separated>" or "Skipped: none",
-as SKILL.md states, ignoring only whitespace and blank lines."""
+"""What every git-bisect-forensics verifier checks: the final reply's last <answer> block holds exactly one line
+"<test id>: first bad <id>, last good <id>, skipped <ids, oldest first, comma separated, or none>" per test bad
+at the newest commit, in A to Z order of test id, as SKILL.md states, ignoring only whitespace and blank lines."""
 
 import json
 import re
@@ -17,19 +17,15 @@ def answer_lines(run):
     return [line.strip() for line in blocks[-1].splitlines() if line.strip()]
 
 
-def check_culprit(run, expected):
-    """Whether the answer names expected["first_bad"], expected["last_good"] and expected["skipped"]."""
+def check_culprits(run, expected):
+    """Whether the answer has one right line per test of ``expected``, a list of (test, first bad, last good, skipped)."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    wanted = [
-        f"First bad: {expected['first_bad']}",
-        f"Last good: {expected['last_good']}",
-        f"Skipped: {', '.join(expected['skipped']) or 'none'}",
-    ]
-    if len(lines) != len(wanted):
-        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
-    for line, want in zip(lines, wanted, strict=True):
+    wanted = [f"{test}: first bad {first_bad}, last good {last_good}, skipped {', '.join(skipped) or 'none'}" for test, first_bad, last_good, skipped in expected]
+    for line, want in zip(lines, wanted):
         if re.sub(r"\s", "", line) != re.sub(r"\s", "", want):
             return {"correct": False, "reason": f"the answer says {line!r}, not {want!r}"}
-    return {"correct": True, "reason": "; ".join(wanted)}
+    if len(lines) != len(wanted):
+        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
+    return {"correct": True, "reason": "every test's culprit is right"}
