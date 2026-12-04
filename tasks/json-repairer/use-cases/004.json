@@ -1,0 +1,7 @@
+{
+  "prompt": "thermo-7.json was written by a script that dumps missing readings as NaN, and jq chokes on it. Could you turn it into valid JSON and save it to repaired.json?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "thermo-7.json": "use-cases/files/004/thermo-7.json"
+  }
+}

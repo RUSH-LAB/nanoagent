@@ -1,0 +1,37 @@
+{
+  "device": "thermo-7",
+  "unit": "celsius",
+  "readings": [
+    {
+      "t": 0,
+      "value": 21.5,
+      "ok": true
+    },
+    {
+      "t": 60,
+      "value": -4.25,
+      "ok": true
+    },
+    {
+      "t": 120,
+      "value": NaN,
+      "ok": false
+    },
+    {
+      "t": 180,
+      "value": 0.001,
+      "ok": true
+    },
+    {
+      "t": 240,
+      "value": NaN,
+      "ok": false
+    },
+  ],
+  "calibration": {
+    "offset": 0.0,
+    "scale": 1,
+    "reference": 6.02e+23
+  },
+  "alerts": []
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "code": 200,
+  "data": {
+    'users': [
+      {
+        "id": 101,
+        "handle": 'comet_rider',
+        "active": True,
+        "score": -12,
+        "last_login": None
+      },
+      {
+        "id": 102,
+        "handle": "quiet.otter",
+        "active": false,
+        "score": 375.0,
+        "last_login": "2026-10-30T14:22:05Z"
+      }
+    ],
+    "page": 1,
+    "per_page": 2,
+    'has_more': 'false'
+  },
+  "errors": [],
+  'request_id': "req_7f3a9c"
+}

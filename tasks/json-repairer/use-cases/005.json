@@ -1,0 +1,4 @@
+{
+  "prompt": "This translation file won't parse, I think some of the strings got single quotes. Can you fix it and save it as repaired.json?\n\n{\n  \"locale\": \"fr-FR\",\n  \"messages\": {\n    \"greeting\": \"Bonjour, ça va ?\",\n    \"farewell\": \"À bientôt !\",\n    \"season\": 'l\\'été est arrivé',\n    \"quote\": 'Il a dit : \"Salut\"',\n    \"menu\": \"Café ☕ et crêpes 🥞\"\n  },\n  \"plural_rules\": {\n    \"one\": \"{n} élément\",\n    \"other\": \"{n} éléments\"\n  },\n  \"rtl\": false\n}",
+  "verifier": "verifiers/verifier_005.py"
+}

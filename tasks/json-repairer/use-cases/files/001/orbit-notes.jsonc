@@ -1,0 +1,27 @@
+{
+  "name": "orbit-notes",
+  "version": "2.4.1",
+  "debug": false,
+  // temporary override
+  "port": 8080,
+  "timeout_seconds": 30.0,
+  "retry": {
+    // added by hand
+    "attempts": 3,
+    "backoff": 1.5,
+    "max_delay": 60,
+  },
+  "features": [
+    "sync",
+    "offline",
+    "dark-mode"
+  ],
+  "database": {
+    "host": "db.internal.example",
+    "replicas": [],
+    "options": {}
+  },
+  "homepage": "https://orbit-notes.example.com/docs//latest",
+  "log_format": "[{time}] {level}: {message}",
+  "proxy": null
+}

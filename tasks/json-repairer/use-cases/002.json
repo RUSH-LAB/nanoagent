@@ -1,0 +1,7 @@
+{
+  "prompt": "Someone on my team printed an API response from Python and pasted it into response.txt instead of dumping proper JSON, so now it's half Python, half JSON. I need a valid JSON version of it in repaired.json, same data.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "response.txt": "use-cases/files/002/response.txt"
+  }
+}
