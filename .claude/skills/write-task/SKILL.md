@@ -50,7 +50,7 @@ Write each prompt as a real person would type it to an assistant:
 
 ## 4. The verifiers
 
-Write `tasks/<task>/verifiers/verifier_001.py` … `005.py`: standard-library Python holding only a docstring, imports, one `EXPECTED = ...` and `def check(run):` (optionally an `if __name__ == "__main__":` guard), returning `{"correct": bool, "reason": str}`. Generate the five from one template so they differ only in EXPECTED.
+Write `tasks/<task>/verifiers/verifier_001.py` … `005.py`, each defining the case's `EXPECTED = ...` and `def check(run):`, returning `{"correct": bool, "reason": str}`. A verifier may import whatever it needs; code the five share can live in any module beside them in `verifiers/`.
 
 `run` is the run's folder:
 
@@ -62,7 +62,7 @@ Rules:
 - Deterministic: no model, network, clock or randomness.
 - Parse strictly, then compare to EXPECTED. Check only what the skill states, accepting only trivial decoration: in a reply, the stated lines at its end and in its order, with optional bullets, bold, backticks and code-fence lines around them; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where the skill fixes it.
 - The reason names the first mismatch.
-- Read nothing outside the run folder, except a skill resource as `Path(__file__).parents[1] / "skill" / ...`.
+- Read nothing outside the run folder and the task's own files.
 
 ## 5. Validate
 
@@ -98,7 +98,7 @@ Expected output and verifier
 - [ ] EXPECTED is computed by a program you trust and checked, never guessed, by a model or by hand.
 - [ ] The answer is unique, or the verifier accepts every answer the skill allows.
 - [ ] Every use case has its own verifier with EXPECTED and `check(run)`.
-- [ ] `check(run)` is deterministic: standard library only, no model, network, clock or randomness.
+- [ ] `check(run)` is deterministic: no model, network, clock or randomness.
 - [ ] `check(run)` checks only what the skill states; its reason names the first mismatch.
 - [ ] No live data.
 

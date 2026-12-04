@@ -1,14 +1,14 @@
 """Reading a task: tasks/<plugin>/, all a run reads (see :func:`use_cases`), its skill's frontmatter, its
 verifiers and its code hash; a case's prepared Python environment; and the HTTPS egress a run may reach.
 
-A verifier is plain code, never a model: standard-library Python holding EXPECTED and check(run).
+A verifier is plain code, never a model: Python defining EXPECTED and check(run), importing whatever it needs.
 """
 
 from __future__ import annotations
 
-import ast
 import hashlib
 import importlib.util
+import inspect
 import ipaddress
 import json
 import os
@@ -123,7 +123,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 # ---------------------------------------------------------------------------------------------------
 # A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<task>/SKILL.md the general how-to;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-# "verifiers/verifier_NNN.py"}; and that verifier, standard-library Python holding EXPECTED and check(run).
+# "verifiers/verifier_NNN.py"}; and that verifier, Python defining EXPECTED and check(run).
 
 
 def skill_frontmatter(text: str) -> dict[str, str]:
@@ -242,78 +242,41 @@ def use_cases(plugin: str) -> list[UseCase]:
     return cases
 
 
-def _skill_read(name: ast.Name, parent: dict[ast.AST, ast.AST]) -> bool:
-    """Whether the name __file__ stands in Path(__file__).parents[1] / "skill": the task's own skill folder."""
-    call = parent.get(name)
-    attribute = parent.get(call)
-    subscript = parent.get(attribute)
-    division = parent.get(subscript)
-    return (
-        isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "Path" and call.args == [name] and not call.keywords
-        and isinstance(attribute, ast.Attribute) and attribute.attr == "parents" and isinstance(subscript, ast.Subscript) and subscript.value is attribute
-        and isinstance(subscript.slice, ast.Constant) and subscript.slice.value == 1
-        and isinstance(division, ast.BinOp) and isinstance(division.op, ast.Div) and division.left is subscript
-        and isinstance(division.right, ast.Constant) and division.right.value == "skill"
-    )
-
-
-def _main_guard(node: ast.stmt) -> bool:
-    """Whether ``node`` is ``if __name__ == "__main__":`` with no else."""
-    test = node.test if isinstance(node, ast.If) else None
-    return (
-        isinstance(test, ast.Compare) and isinstance(test.left, ast.Name) and test.left.id == "__name__" and len(test.ops) == 1
-        and isinstance(test.ops[0], ast.Eq) and isinstance(test.comparators[0], ast.Constant) and test.comparators[0].value == "__main__" and not node.orelse
-    )
+@contextmanager
+def _importable(folder: Path) -> Iterator[None]:
+    """``folder`` first on sys.path while a verifier is imported or checks a run, so it may import any module
+    beside it; afterwards those modules leave sys.modules, so no other task reuses a module of the same name."""
+    sys.path.insert(0, str(folder))
+    try:
+        yield
+    finally:
+        sys.path.remove(str(folder))
+        for name, module in list(sys.modules.items()):
+            if getattr(module, "__file__", None) and Path(module.__file__).resolve().is_relative_to(folder.resolve()):
+                del sys.modules[name]
 
 
 def load_verifier(path: Path) -> Any:
-    """A case's verifier file, imported, once it is shown to follow the rule: at module level only a
-    docstring, standard-library imports (none relative, and nothing touching sys.path), the one assignment
-    of EXPECTED, the one ``def check(run):`` and ``if __name__ == "__main__":``; nothing else.
-    Otherwise a clear failure. Its check is called through :func:`run_check` with the run's folder: what the
-    agent left in run/workspace, its entries in run/transcript.json and its model calls in run/raw."""
-    tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and (node.level or node.module is None):
-            raise ValueError(f"{path} uses a relative import: a verifier imports only the standard library")
-        names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) else []
-        if outside := [name for name in names if name.split(".")[0] not in sys.stdlib_module_names]:
-            raise ValueError(f"{path} imports {', '.join(outside)}: a verifier imports only the standard library")
-        if isinstance(node, ast.Attribute) and node.attr == "path" and isinstance(node.value, ast.Name) and node.value.id == "sys":
-            raise ValueError(f"{path} touches sys.path: a verifier imports only the standard library")
-    # A check may read the task's own skill resources, only as Path(__file__).parents[1] / "skill" / ...; no
-    # absolute path and no "..".
-    parent = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Name) and node.id == "__file__" and not _skill_read(node, parent):
-            raise ValueError(f"{path} line {node.lineno}: a verifier names __file__ only as Path(__file__).parents[1] / \"skill\" / ..., its task's skill folder")
-        if isinstance(node, ast.Constant) and isinstance(node.value, str) and (re.match(r"^/(Users|var|private|tmp|home|Volumes|etc)/", node.value) or ".." in node.value.split("/")):
-            raise ValueError(f"{path} line {node.lineno}: a verifier reads nothing outside its task: no absolute path and no ..")
-    body = tree.body[1:] if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str) else tree.body
-    expected = [node for node in body if isinstance(node, ast.Assign) and [type(target) for target in node.targets] == [ast.Name] and node.targets[0].id == "EXPECTED"]
-    checks = [node for node in body if isinstance(node, ast.FunctionDef) and node.name == "check"]
-    guards = [node for node in body if _main_guard(node)]
-    others = [node for node in body if not isinstance(node, (ast.Import, ast.ImportFrom)) and node not in expected + checks + guards]
-    if others:
-        raise ValueError(f"{path} line {others[0].lineno}: a verifier holds at module level only imports, EXPECTED, def check(run) and the __main__ guard")
-    if len(expected) != 1:
-        raise ValueError(f"{path} must assign EXPECTED once at module level: a verifier holds the case's expected answer")
-    if len(checks) != 1:
-        raise ValueError(f"{path} must define one module-level `def check(run):`")
-    if len(guards) > 1:
-        raise ValueError(f"{path} has more than one `if __name__ == \"__main__\":`")
-    args = checks[0].args
-    if [arg.arg for arg in args.posonlyargs + args.args] != ["run"] or args.vararg or args.kwarg or args.kwonlyargs or args.defaults:
-        raise ValueError(f"{path}: check must take exactly one argument, run: `def check(run):`")
+    """A case's verifier file, imported with its own folder importable, so it may import anything: the
+    standard library, the benchmark's packages or modules beside it. It must define EXPECTED, the case's
+    expected answer, and check(run); otherwise a clear failure. Its check is called through :func:`run_check`
+    with the run's folder: what the agent left in run/workspace, its entries in run/transcript.json and its
+    model calls in run/raw."""
     spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    with _importable(path.parent):
+        spec.loader.exec_module(module)
+    if not hasattr(module, "EXPECTED"):
+        raise ValueError(f"{path} must define EXPECTED: a verifier holds the case's expected answer")
+    if not callable(getattr(module, "check", None)) or list(inspect.signature(module.check).parameters) != ["run"]:
+        raise ValueError(f"{path} must define `def check(run):` with exactly one argument, run")
     return module
 
 
 def run_check(verifier: Any, run: Path) -> dict[str, Any]:
     """A loaded verifier's check(run), on the run's folder, returned as is, which must be exactly {"correct": bool, "reason": str}."""
-    verdict = verifier.check(run)
+    with _importable(Path(verifier.__file__).parent):
+        verdict = verifier.check(run)
     if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
         raise TypeError(f'{verifier.__file__}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
     return verdict
