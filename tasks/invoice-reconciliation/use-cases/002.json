@@ -1,0 +1,8 @@
+{
+  "prompt": "I exported October's invoices and the payments we've received into invoices.csv and payments.csv (all amounts in cents). Heads up, there's a chargeback on one of them, and Lumen Yoga overpaid. Could you figure out what's left on each invoice and put it in balances.csv?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "invoices.csv": "use-cases/files/002/invoices.csv",
+    "payments.csv": "use-cases/files/002/payments.csv"
+  }
+}

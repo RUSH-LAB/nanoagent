@@ -1,0 +1,4 @@
+{
+  "prompt": "Month-end check, amounts in cents:\n\ninvoice | charge\n010 | 7000\n002 | 200\n001 | 12000\n\npayments received:\n001: 10000\n001: -2500 (partial refund)\n002: 400\n010: 6000\n010: 1000\n\nWrite the per-invoice balances to balances.csv.",
+  "verifier": "verifiers/verifier_004.py"
+}
