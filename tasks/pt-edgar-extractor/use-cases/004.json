@@ -1,0 +1,7 @@
+{
+  "prompt": "Got the Q3 10-Q for Cobalt Ridge Logistics in cobalt_ridge_10q_q3.txt. Could you pull total revenues, net income (loss) and total assets for the latest quarter? Want everything in actual dollars, not thousands.",
+  "files": {
+    "cobalt_ridge_10q_q3.txt": "use-cases/files/004/cobalt_ridge_10q_q3.txt"
+  },
+  "verifier": "verifiers/verifier_004.py"
+}

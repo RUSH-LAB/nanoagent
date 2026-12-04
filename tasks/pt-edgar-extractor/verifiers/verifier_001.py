@@ -1,48 +1,40 @@
-"""Use case 001 of pt-edgar-extractor: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of pt-edgar-extractor: does the reply end with the right revenue, net income and total assets?
 
-    python3 tasks/pt-edgar-extractor/verifiers/verifier_001.py <run folder>
-
-answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
-written, and true or false never taken for a number. The reason names the first value that differs.
-EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
+For each of "Revenue:", "Net income:" and "Total assets:" the last such line counts (bullets, bold, letter case,
+"$" and thousands commas optional); it must hold EXPECTED's whole number of dollars, or "none" where EXPECTED is None.
 """
 
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'filing': 'f6', 'revenue_usd': 1503220000, 'net_income_usd': -8915000, 'total_assets_usd': 5640110000}
+EXPECTED = {
+    "revenue": 4218330000,
+    "net income": 312480000,
+    "total assets": 9870204000,
+}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if EXPECTED is None:
-        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
-        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
-    pending = [("answer.json", answer, EXPECTED)]
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "answer.json equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    stated = {}
+    for line in replies[-1].splitlines():
+        line = line.replace("*", "").replace("`", "").strip(" \t-•|")
+        match = re.fullmatch(r"(?i)(revenue|net income|total assets)\s*:\s*(none|(-)?\s*\$?\s*(-)?(\d{1,3}(?:,\d{3})+|\d+))\.?", line)
+        if match:
+            if match.group(2).lower() == "none":
+                value = None
+            elif match.group(3) and match.group(4):
+                continue
+            else:
+                value = int(match.group(5).replace(",", "")) * (-1 if match.group(3) or match.group(4) else 1)
+            stated[match.group(1).lower()] = value
+    for name, amount in EXPECTED.items():
+        if name not in stated:
+            return {"correct": False, "reason": f"the reply has no line \"{name}: ...\""}
+        if stated[name] != amount:
+            return {"correct": False, "reason": f"the reply gives {name} {stated[name]}, not {amount}"}
+    return {"correct": True, "reason": "all three figures are right"}

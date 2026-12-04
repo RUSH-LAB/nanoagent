@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm building a comps sheet and need three numbers from the Quill & Anchor 10-K excerpt I saved (quill_anchor_10k.txt): total revenue, net income and total assets for FY2025, in full dollars. Heads up, I think they lost money this year.",
+  "files": {
+    "quill_anchor_10k.txt": "use-cases/files/002/quill_anchor_10k.txt"
+  },
+  "verifier": "verifiers/verifier_002.py"
+}
