@@ -37,9 +37,11 @@ Check in this order:
 
 ## Your reply
 
-Explain briefly which rule decides it, then end with these lines (no Offer line for a refusal):
+Explain briefly which rule decides it, then end the reply with the answer between `<answer>` and `</answer>`, on lines of their own, and nothing else inside (no Offer line for a refusal):
 
 ```
+<answer>
 Decision: BOOK | HOLD | REFUSE
 Offer: <offer id>
+</answer>
 ```

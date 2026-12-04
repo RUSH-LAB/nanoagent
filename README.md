@@ -22,28 +22,30 @@ Each student writes five tasks, each one skill and its five use cases. The bench
 - `/write-task <task>` (`.claude/skills/write-task/`) is how to write a task.
 - `/rewrite-old-task <task>` (`.claude/skills/rewrite-old-task/`) migrates a task from `old-versions/<plugin>/`, which the runner ignores, using the student's submission in `submissions/<plugin>/`. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
 
-- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English. It is general (no case data or answers, never `answer.json`), states exactly what the final reply must be and which workspace files must exist (name, columns, order, number format) or must not change, and may bring general tools in its folder, described in plain English.
+- **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English. It is general (no case data or answers, never `answer.json`), states exactly what the final reply's `<answer> ... </answer>` block at its end must hold and which workspace files must exist (name, columns, order, number format) or must not change, and may bring general tools in its folder, described in plain English.
 - **pyproject.toml and uv.lock** (required, beside SKILL.md): the Python environment every run of the skill gets. The runner builds it offline before the harness starts, off its clock, outside the workspace, and makes it the agent's active `python`, so no agent spends tokens setting up Python. `dependencies` lists exactly what the skill's tools or the job need (often nothing); lock it with `uv lock`.
 - **The prompt**: one clear request in plain human language, with no code, data syntax, tables or code blocks. It is self-contained: small data told in words, anything a person would attach a starting file it mentions naturally. It never names the skill or `answer.json` and never restates a rule the skill decides.
 - **Five cases** that differ in substance (a typical case, edge cases, a tricky rule), each with EXPECTED computed by the student's own code, never by a model, and no live data.
 - **Workspace files** (`"files"`) are copied into the agent's workspace before it starts. A uv project among them is synced offline before the harness starts, off the clock.
 - **Network**: none but the model, unless the case lists the hosts it needs (`"hosts"`); only those are reachable.
-- **The verifier**: Python defining `EXPECTED` and `check(run)`, importing whatever it needs (such as code its task's verifiers share, kept beside them in `verifiers/`), which returns `{"correct": bool, "reason": str}`. `run` is the run's folder: `run / "workspace"` holds the files the agent left, untouched, `run / "transcript.json"` every entry of the run, its last reply among them, and `run / "raw"` the exact model requests and responses (outside the workspace: the agent never sees its own logs). Deterministic (no model, network, clock or randomness), it checks only what SKILL.md states, for the reply and the workspace, with only trivial decoration around it (whitespace, Markdown bold, bullets); it accepts every answer the skill allows, and its reason names the first mismatch. It reads the final reply like this:
+- **The verifier**: Python defining `EXPECTED` and `check(run)`, importing whatever it needs (such as code its task's verifiers share, kept beside them in `verifiers/`), which returns `{"correct": bool, "reason": str}`. `run` is the run's folder: `run / "workspace"` holds the files the agent left, untouched, `run / "transcript.json"` every entry of the run, its last reply among them, and `run / "raw"` the exact model requests and responses (outside the workspace: the agent never sees its own logs). Deterministic (no model, network, clock or randomness), it checks only what SKILL.md states, for the reply and the workspace; an answer in the reply is read only from the last `<answer> ... </answer>` block of the final reply, whitespace and blank lines ignored; it accepts every answer the skill allows, and its reason names the first mismatch. It reads the final reply like this:
 
 ```python
 import json
+import re
 from pathlib import Path
 
-EXPECTED = "alice"
+EXPECTED = "Alice"
 
 
 def check(run):
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
-    if not replies:
-        return {"correct": False, "reason": "the agent never replied"}
-    correct = EXPECTED in replies[-1].lower()
-    return {"correct": correct, "reason": f"the reply {'names' if correct else 'does not name'} {EXPECTED}"}
+    blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
+    if not blocks:
+        return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
+    answer = blocks[-1].strip()
+    return {"correct": answer == EXPECTED, "reason": f"the answer is {answer!r}, not {EXPECTED!r}" if answer != EXPECTED else "the answer is right"}
 ```
 
 ## A run

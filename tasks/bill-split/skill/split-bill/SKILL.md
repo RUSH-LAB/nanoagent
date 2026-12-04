@@ -29,12 +29,14 @@ The shares then add up to the total exactly.
 
 ## The reply
 
-End the reply with one line per person at the table, in A to Z order, then the total, each as the name, a colon and dollars with two decimals:
+End the reply with the answer between `<answer>` and `</answer>`, on lines of their own: one line per person at the table, in A to Z order, then the total, each as the name, a colon and dollars with two decimals, and nothing else inside:
 
 ```
+<answer>
 Name: $12.34
 Other name: $0.00
 Total: $12.34
+</answer>
 ```
 
 Write each name exactly as the request gives it, and list people who owe nothing as $0.00.

@@ -29,7 +29,7 @@ Write `tasks/<task>/skill/<name>/SKILL.md` the way a person writes instructions 
 - Frontmatter: exactly `name` and a one-line `description` of 30 to 200 characters.
 - Plain English: the steps and every rule that decides the answer (rounding, ties, order, edge cases).
 - General: it holds no data or answer of any use case.
-- An exact statement of the result, in one canonical form wherever several are possible: what the final reply must be (e.g. "reply with only the total", or "end with exactly these lines: `Serves: 6` then one `ingredient: amount unit` line per ingredient"), and which workspace files must exist (name, columns, order, number format) or must not change. The verifier checks exactly this and nothing else.
+- An exact statement of the result, in one canonical form wherever several are possible: what the final reply must hold, always as the answer between `<answer>` and `</answer>` at its end, so it can be parsed for certain (e.g. "end the reply with `<answer>`, then `Serves: 6` and one `ingredient: amount unit` line per ingredient, then `</answer>`"), and which workspace files must exist (name, columns, order, number format) or must not change. The verifier checks exactly this and nothing else.
 - It may bring its own general tools in its folder (e.g. `scripts/convert_units.py`), holding no case data and described in plain English; the runner installs the whole folder, file modes kept.
 - It must bring `pyproject.toml` and `uv.lock` beside SKILL.md: the Python environment every run gets, preinstalled before the agent starts, so the agent never spends effort setting it up. List in `dependencies` exactly the packages its tools or the job need (often none), then run `uv lock` in the skill folder.
 
@@ -62,14 +62,14 @@ Write `tasks/<task>/verifiers/verifier_001.py` … `005.py`, each defining the c
 Rules:
 
 - Deterministic: no model, network, clock or randomness.
-- Parse strictly, then compare to EXPECTED. Check only what the skill states, accepting only trivial decoration: in a reply, the stated lines at its end and in its order, with optional bullets, bold, backticks and code-fence lines around them; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where the skill fixes it.
+- Parse strictly, then compare to EXPECTED. Check only what the skill states: in a reply, exactly the stated lines inside the last `<answer>` block of the final reply, whitespace and blank lines ignored, whatever text is outside it; in a CSV, the exact header and rows, whitespace around cells, a BOM and blank lines ignored; row order only where the skill fixes it.
 - The reason names the first mismatch.
 - Read nothing outside the run folder and the task's own files.
 
 ## 5. Validate
 
 Before committing, check with code, not by eye:
-- Each verifier says right for a run whose reply and workspace follow the skill's answer statement literally, and also with trivial decoration such as bullets, bold or extra spaces.
+- Each verifier says right for a run whose reply and workspace follow the skill's answer statement literally, and also with free text around the answer block or extra spaces.
 - Each verifier says wrong for the same run with one value changed.
 - No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - There are exactly 5 use cases, and none names the skill.
@@ -86,7 +86,7 @@ Task
 
 Skill
 - [ ] Plain English, general: no data or answers of any use case.
-- [ ] States exactly what the final reply must be.
+- [ ] States exactly what the final reply's `<answer>` block must hold.
 - [ ] States exactly which workspace files must exist (name, columns, order, number format) and which must not change, if that matters.
 - [ ] Any tools it brings are general, hold no case data and are described in plain English.
 - [ ] Its folder holds `pyproject.toml` and `uv.lock` with every package its tools or the job need.
@@ -106,6 +106,6 @@ Expected output and verifier
 - [ ] No live data.
 
 Validation
-- [ ] Each verifier accepts a run that follows the skill's answer statement literally, also with trivial decoration, and rejects it with one value changed.
+- [ ] Each verifier accepts a run that follows the skill's answer statement literally, also with free text around the answer block, and rejects it with one value changed.
 - [ ] No prompt contains code or machine syntax; exactly 5 use cases, none naming the skill.
 - [ ] Any Python tools the skill brings pass `uv run ruff check .`.

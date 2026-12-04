@@ -32,7 +32,7 @@ Copy from the old task only what the new one uses: skill resources and case file
 
 ## 4. Validate with this script
 
-This script implements write-task's step 5 for our migration, so every migrated task is checked identically. From the project root, set `FORM` to the skill's answer statement, quoted verbatim, and fill in `right` (every valid form an agent may leave for EXPECTED: its first result, reply and workspace, built literally from `FORM`, the rest adding only trivial decoration, e.g. Markdown bullets and bold, a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`. It also checks that no sidecar is left and that neither the skill nor a prompt mentions `answer.json`.
+This script implements write-task's step 5 for our migration, so every migrated task is checked identically. From the project root, set `FORM` to the skill's answer statement, quoted verbatim, and fill in `right` (every valid form an agent may leave for EXPECTED: its first result, reply and workspace, built literally from `FORM`, the rest adding only free text around the `<answer>` block, or a CSV with spaces and a BOM) and `wrong` (the same with one value changed), then run until it prints `ok`. It also checks that no sidecar is left and that neither the skill nor a prompt mentions `answer.json`.
 
 ```bash
 uv run python - <task> <<'PY'
