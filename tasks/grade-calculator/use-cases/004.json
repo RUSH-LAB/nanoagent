@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you grade MATH 150? Files: syllabus.json, gradebook.json. A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.",
+  "prompt": "Could you grade MATH 150? I've put the syllabus and the gradebook here. A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "gradebook.json": "use-cases/files/004/gradebook.json",

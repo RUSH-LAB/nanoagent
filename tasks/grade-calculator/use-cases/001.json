@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! Semester's over and I need the final grades for my BIO 101 section. The syllabus and gradebook are in this folder (syllabus.json, gradebook.json). Can you put the grades in a grades.csv for me?",
+  "prompt": "Hi! Semester's over and I need the final grades for my BIO 101 section. The syllabus and the gradebook are in this folder. Can you put the grades in a grades.csv for me?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "gradebook.json": "use-cases/files/001/gradebook.json",
