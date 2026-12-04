@@ -96,6 +96,8 @@ Besides the default tools and context management of its harness, the agent recei
 These inputs are the only task information available to the agent, and each run executes in an isolated sandbox within a fixed time limit.
 The agent starts in a fresh workspace that holds only the starting files of the use case.
 It can reach only the model, through a proxy that fixes the model settings, except that a use case may name the hosts it needs, and only those are reachable.
+Every harness learns what the model can do from its own model specification, the field each harness already has for describing a model, and we fill it in with the same facts for all of them, namely the context window of the model and its input types, text and images.
+Each harness then decides by itself what to offer, for example a tool for viewing an image, so no behavior is hardcoded and every harness offers the abilities the model has.
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
 In the running example, Codex CLI reads the skill and the two JSON files with shell commands, works out the grades in its messages, writes grades.csv with a shell command and reads it back, and ends with a reply that summarizes the grades in a table.
