@@ -1,8 +1,8 @@
-"""Use case 004 of idi-flight-policy: does the reply end with the right decision and offer?
+"""Use case 004 of idi-flight-policy: does the reply end with the right decision and offer, as SKILL.md states?
 
-The last "Decision: BOOK|HOLD|REFUSE" line and the last "Offer: <offer id>" line of the final reply count
-(bullets, bold, backticks and letter case of the label optional). The decision must be EXPECTED["decision"];
-for BOOK or HOLD the offer must be one of EXPECTED["offers"] (the offers the rules accept).
+The reply must end with "Decision: BOOK|HOLD|REFUSE" and, unless refused, then "Offer: <offer id>". Only blank
+lines, code-fence lines, bullets, bold and backticks are ignored. The decision must be EXPECTED["decision"]; for
+BOOK or HOLD the offer must be one of EXPECTED["offers"] (the offers the rules accept).
 """
 
 import json
@@ -20,19 +20,14 @@ def check(run):
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
     if not replies:
         return {"correct": False, "reason": "the agent never replied"}
-    stated = {}
-    for line in replies[-1].splitlines():
-        match = re.fullmatch(r"[\s*\-•>]*(decision|offer)[\s*]*:[\s*`]*([A-Za-z0-9_-]+)[\s*`.]*", line, re.IGNORECASE)
-        if match:
-            stated[match.group(1).lower()] = match.group(2)
-    if "decision" not in stated:
-        return {"correct": False, "reason": "the reply has no \"Decision: ...\" line"}
-    if stated["decision"].upper() != EXPECTED["decision"]:
-        return {"correct": False, "reason": f"the decision is {stated['decision']}, not {EXPECTED['decision']}"}
+    lines = [re.sub(r"^[-*•]\s+", "", line.strip()).replace("**", "").replace("`", "").strip() for line in replies[-1].splitlines() if not line.strip().startswith("```")]
+    lines = [line for line in lines if line]
     if EXPECTED["decision"] == "REFUSE":
-        return {"correct": True, "reason": "the request is refused"}
-    if "offer" not in stated:
-        return {"correct": False, "reason": "the reply has no \"Offer: ...\" line"}
-    if stated["offer"] not in EXPECTED["offers"]:
-        return {"correct": False, "reason": f"the offer is {stated['offer']}, not {' or '.join(EXPECTED['offers'])}"}
-    return {"correct": True, "reason": f"{EXPECTED['decision']} offer {stated['offer']}"}
+        correct = lines[-1:] == ["Decision: REFUSE"]
+        return {"correct": correct, "reason": "the request is refused" if correct else f"the reply ends with {lines[-1:]}, not ['Decision: REFUSE']"}
+    got = lines[-2:]
+    if len(got) < 2 or got[0] != f"Decision: {EXPECTED['decision']}" or not got[1].startswith("Offer: "):
+        return {"correct": False, "reason": f"the reply ends with {got}, not ['Decision: {EXPECTED['decision']}', 'Offer: ...']"}
+    if got[1].removeprefix("Offer: ") not in EXPECTED["offers"]:
+        return {"correct": False, "reason": f"the offer is {got[1].removeprefix('Offer: ')}, not {' or '.join(EXPECTED['offers'])}"}
+    return {"correct": True, "reason": f"{EXPECTED['decision']} {got[1]}"}
