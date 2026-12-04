@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I'm a tutor building flashcards from the Aug 2026 Algebra II Regents. The extracted text is in algebra2_aug2026.txt. Can you go through pages 1-5 and transcribe every complete question into questions.json (keyed by question number, with the prompt, any separately printed sub-parts, and the source pages)? The multiple choice options should stay with the question.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "algebra2_aug2026.txt": "use-cases/files/004/algebra2_aug2026.txt"
+  }
+}

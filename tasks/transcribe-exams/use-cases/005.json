@@ -1,0 +1,7 @@
+{
+  "prompt": "Transcribe the complete questions from pages 12–16 of the exam text in algebra2_aug2026.txt. Save them to questions.json.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "algebra2_aug2026.txt": "use-cases/files/005/algebra2_aug2026.txt"
+  }
+}

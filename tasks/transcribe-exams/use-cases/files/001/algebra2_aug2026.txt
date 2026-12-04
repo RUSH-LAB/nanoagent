@@ -1,0 +1,536 @@
+===== Page 1 =====
+II ALGEBRA 
+The University of the State of New York
+REGENTS HIGH SCHOOL EXAMINATION
+The possession or use of any communications device is strictly prohibited when taking 
+this examination. If you have or use any communications device, no matter how briefly, 
+your examination will be invalidated and no score will be calculated for you.
+Notice …
+A graphing calculator and a straightedge (ruler) must be available for you to use while 
+taking this examination.
+DO NOT OPEN THIS EXAMINATION BOOKLET UNTIL THE SIGNAL IS GIVEN.
+Student Name __________________________________________________________
+School Name ___________________________________________________________
+ALGEBRA
+II
+Print your name and the name of your school on the lines above.
+A separate answer sheet for Part I has been provided to you. Follow the instructions from the 
+proctor for completing the student information on your answer sheet.
+This examination has four parts, with a total of 36 questions. You must answer all questions in this 
+examination. Record your answers to the Part I multiple-choice questions on the separate answer 
+sheet. Write your answers to the questions in Parts II, III, and IV directly in this booklet. All work 
+should be written in pen, except graphs and drawings, which should be done in pencil. Clearly 
+indicate the necessary steps, including appropriate formula substitutions, diagrams, graphs, charts, 
+etc. Utilize the information provided for each question to determine your answer. Note that diagrams 
+are not necessarily drawn to scale.
+The formulas that you may need to answer some questions in this examination are found at the 
+end of the examination. This sheet is perforated so you may remove it from this booklet. 
+Scrap paper is not permitted for any part of this examination, but you may use the blank spaces 
+in this booklet as scrap paper. A perforated sheet of scrap graph paper is provided at the end of this 
+booklet for any question for which graphing may be helpful but is not required. You may remove 
+this sheet from this booklet. Any work done on this sheet of scrap graph paper will not be scored.
+When you have completed the examination, you must sign the statement printed at the end of 
+the answer sheet, indicating that you had no unlawful knowledge of the questions or answers 
+prior to the examination and that you have neither given nor received assistance in answering any of 
+the questions during the examination. Your answer sheet cannot be accepted if you fail to sign this 
+declaration.
+ALGEBRAII
+Tuesday, August 18, 2026 — 12:30 to 3:30 p.m., only
+
+===== Page 2 =====
+Algebra II – Aug. ’26 [2]
+Use this space for 
+computations.
+Part I
+Answer all 24 questions in this part. Each correct answer will receive 2 credits. No partial 
+credit will be allowed. Utilize the information provided for each question to determine your 
+answer. Note that diagrams are not necessarily drawn to scale. For each statement or question, 
+choose the word or expression that, of those given, best completes the statement or answers 
+the question. Record your answers on your separate answer sheet. [48]
+1 The expression 2
+3 2108 is equivalent to
+(1) 224 3 (3) 4i 3
+(2) 24 3 (4) 24i 3
+2 Which statement is true about the graph of y 5 9 2 2x ?
+(1) The x-intercept is (4, 0).
+(2) The y-intercept is (0, 3).
+(3) It is always increasing. 
+(4) The y-values are always negative.
+3 An exponential function that contains the points (0, 20) and (1, 10) is
+(1) f(x) 5 10(2)x (3) f(x) 5 20(0.5)x
+(2) f(x) 5 10(0.5)x (4) f(x) 5 20(2)x
+
+===== Page 3 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [3] [OVER]
+4 If A and B are two events such that P(A and B) 5 0.2, P(A) 5 0.3, and 
+P(B) 5 0.4, what is P(A or B)?
+(1) 0.9 (3) 0.5
+(2) 0.7 (4) 0.1
+5 Which value of x is in the solution set of f(x) , g(x) 
+if f(x) 5 x
+3 and g(x) 5 x3 2 4x?
+(1) 1 (3) 0
+(2) 2 (4) 21
+6 Consider the recursive formula below.
+a
+1 5 200
+an 5 (0.8)an 2 1
+The value of a4 is
+(1) 202.4 (3) 102.4
+(2) 159 (4) 81.92
+
+===== Page 4 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [4]
+7 Antonella is solving a system of equations. Part of her work is shown 
+below.
+(x 2 4)2 1 (y 1 1)2 5 25
+y 5 2x 1 4
+Step 1: (x 2 4)2 1 (2x 1 4 1 1)2 5 25
+Step 2: (x 2 4)2 1 (2x 1 5)2 5 25 
+Step 3: x2 2 8x 1 16 2 x2 2 10x 1 25 5 25
+Which statement best describes Antonella’s work?
+(1) In step 1, she substituted incorrectly.
+(2) In step 2, she added incorrectly.
+(3) In step 3, she multiplied incorrectly.
+(4) Her work is correct.
+8 Given a . 0 and b . 0, the expression a6
+b5
+a5b 3 3
+ is equivalent to
+(1) a
+4
+3
+b
+3
+2 (3) (ab)
+17
+6
+(2) a
+4
+15 2
+b
+3
+5 2
+(4) a
+1
+3
+b
+2
+3
+
+===== Page 5 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [5] [OVER]
+9 Which statement is true for the graph of y 5 2x3 2 2x2 1 11x 1 12?
+(1) As x → `, y → 2`.
+(2) 23 is a zero.
+(3) It always increases on the interval (21, 3).
+(4) y . 0 on the interval (24, 21).
+10 The solution set to the equation 4x
+3
+2 2 2 5 30 is
+(1) {16 2 } (3) 16 { 3 }
+(2) {24, 4} (4) {4}
+11 The value of 2tan 3
+5p ( ) is
+(1) 22
+3
+(3) 22 3
+(2) 2
+3 (4) 2 3
+
+===== Page 6 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [6]
+12 Mark purchased a new car for $26,700. His new car depreciates 
+12% per year. Which equation models the value, V(t), of Mark's car 
+t years after he purchased it? 
+(1) V(t) 5 26,700(1.12)t 2 1 (3) V(t) 5 26,700(0.88)t 2 1
+(2) V(t) 5 26,700(1.12)t (4) V(t) 5 26,700(0.88)t
+13 The table below shows the results of a survey of students regarding 
+their favorite subject and whether or not they have pets at home.
+Math Science English Social 
+Studies Total
+Have Pets 
+at Home 27 35 14 30 106
+Do Not Have 
+Pets at Home 52 49 28 15 144
+Total 79 84 42 45 250
+What is the probability, rounded to the nearest thousandth, that 
+a randomly chosen student from this group prefers math and does not 
+have pets at home? 
+(1) 0.208 (3) 0.658
+(2) 0.316 (4) 0.892
+
+===== Page 7 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [7] [OVER]
+14 For the polynomial p(x), it is determined that p(5) 5 0. Which 
+conclusion about p(x) must be true?
+(1) x 2 5 is a factor of p(x).
+(2) x 1 5 is a factor of p(x).
+(3) When p(x) is divided by 5 the remainder is 0.
+(4) x 5 25 is a zero of p(x).
+15 Given sin(u) 5 21
+29 and u is an angle in standard position that terminates 
+in Quadrant II, what is the value of tan(u)?
+(1) 21
+20 (3) 22029
+(2) 221
+20 (4) 2921
+16 The solution set to the equation 6
+k 1
+k 1 2
+k 1 3 5 2k2 1 3k
+ is
+(1) {23, 0} (3) {24, 4}
+(2) {24} (4) {4}
+
+===== Page 8 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [8]
+17 The weights of 500 ketchup packets used by a restaurant chain are 
+approximately normally distributed with a mean of 0.95 ounces and 
+a standard deviation of 0.04 ounces. What is the approximate number 
+of packets that weigh between 0.91 and 0.99 ounces?
+(1) 68 (3) 341
+(2) 79 (4) 475
+18 A school counselor wants to estimate the proportion of the 503 juniors 
+at her school who plan to attend a SUNY school. The counselor 
+surveys 50 randomly chosen juniors at her school to ask about their 
+post-graduation plans and finds that 38% of them plan to attend 
+a SUNY school. What is the parameter of interest?
+(1) the mean number of juniors who plan to attend a SUNY school 
+(2) the 38 students who responded yes to the survey
+(3) the proportion of students who are not planning to attend a SUNY 
+school 
+(4) the proportion of all juniors from this high school who plan to 
+attend a SUNY school
+
+===== Page 9 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [9] [OVER]
+19 The sport of pickleball has grown by 59% over the three years from 
+2020 to 2023. The equation P(t) 5 5.6(1.59)
+t
+3 can be used to model
+the number of people in a city playing pickleball, where P(t) is 
+measured in millions of people and t is measured in years since 2020. 
+In terms of the yearly growth rate, the number of pickleball players 
+could best be approximated by
+(1) P(t) 5 5.6(1.167)t (3) P(t) 5 5.6(4.019)t
+(2) P(t) 5 5.6(1.167)3t (4) P(t) 5 5.6(4.019)3t
+20 The solutions to x2 1 7
+2 5 2x are
+(1) 21 6 i 6 (3) 21 6 2i 6
+(2) 22 6 i 6 (4) 21 6 i 3
+21 The completely factored form of the expression x6 2 63x3 2 64 is
+(1) (x 2 64)(x 1 1)
+(2) (x3 2 64)(x3 1 1)
+(3) (x 1 8)(x 2 8)(x 1 1)(x 2 1)
+(4) (x 2 4)(x2 1 4x 1 16)(x 1 1)(x2 2 x 1 1)
+
+===== Page 10 =====
+Use this space for 
+computations.
+Algebra II – Aug. ’26 [10]
+22 Which function is odd?
+(1) y 5 sin(2x) (3) y 5 cos(2x)
+(2) y 5 sin(x) 1 2 (4) y 5 cos(x)
+23 What is the inverse of f(x) 5 2x 1 1?
+(1) f 21(x) 5 log2(x 2 1) (3) f 21(x) 5 22x 1 1
+(2) f 21(x) 5 log2(x) 2 1 (4) f 21(x) 5 222x 1 1
+24 Given a . 0 and b . 0, which function’s graph has a period of 4b and 
+a maximum of 2a?
+(1) y 5 3a
+2 cos(4bx) 1
+a
+2 (3) y 5 acos(4bx) 1 a
+(2) y 5 2
+3a
+2 cos( p2b
+x
+) 1
+a
+2 (4) y 5 cos( p2b
+x
+) 1 2a
+
+===== Page 11 =====
+Algebra II – Aug. ’26 [11] [OVER]
+Part II
+Answer all 8 questions in this part. Each correct answer will receive 2 credits. Clearly 
+indicate the necessary steps, including appropriate formula substitutions, diagrams, graphs, 
+charts, etc. Utilize the information provided for each question to determine your answer. 
+Note that diagrams are not necessarily drawn to scale. For all questions in this part, a correct 
+numerical answer with no work shown will receive only 1 credit. All answers should be 
+written in pen, except for graphs and drawings, which should be done in pencil. [16]
+25 In order to keep the store properly stocked with produce, a grocery store manager wants to 
+determine the most popular day of the week for people to buy apples and oranges. She randomly 
+collects a sample of sales records for each day for three consecutive weeks. Is this type of data 
+collection method a survey, an observational study, or an experiment? Explain your reasoning.
+
+===== Page 12 =====
+Algebra II – Aug. ’26 [12]
+26 Given the following functions f(x) 5 2x2 1 3x 2 7 and g(x) 5 2x 2 5, determine f(x) 2 g(x), and 
+express the result in standard form.
+
+===== Page 13 =====
+Algebra II – Aug. ’26 [13] [OVER]
+27 Determine algebraically the zeros of f(x) 5 x3 2 4x2 2 9x 1 36.
+
+===== Page 14 =====
+Algebra II – Aug. ’26 [14]
+28 The graph of y 5 f(x) is shown below. On the same set of axes, graph y 5 f(x 1 3) 2 4.
+y
+x
+
+===== Page 15 =====
+Algebra II – Aug. ’26 [15] [OVER]
+29 Express (22 1 225 )
+2
+ in simplest a 1 bi form. Justify your answer.
+
+===== Page 16 =====
+Algebra II – Aug. ’26 [16]
+30 The most common radioactive form of cesium is cesium-137. The half-life of cesium-137 is 
+30 years. 
+Suppose 2.7 micrograms of cesium-137 are found in a soil sample. Write a function for the amount 
+of cesium-137 remaining, c(t), in micrograms, in terms of the number of years, t, since the soil 
+sample was taken.
+
+===== Page 17 =====
+Algebra II – Aug. ’26 [17] [OVER]
+31 Solve algebraically for x:
+S
+4
+a 5 0
+(ax 2 3) 5 5
+
+===== Page 18 =====
+Algebra II – Aug. ’26 [18]
+32 Given the exponential function y 5 5.381e0.214x, rewrite the function in the form of y 5 a(b)x, 
+rounding values to the nearest thousandth.
+
+===== Page 19 =====
+Algebra II – Aug. ’26 [19] [OVER]
+Part III
+Answer all 3 questions in this part. Each correct answer will receive 4 credits. Clearly 
+indicate the necessary steps, including appropriate formula substitutions, diagrams, graphs, 
+charts, etc. Utilize the information provided for each question to determine your answer. 
+Note that diagrams are not necessarily drawn to scale. For all questions in this part, a correct 
+numerical answer with no work shown will receive only 1 credit. All answers should be 
+written in pen, except for graphs and drawings, which should be done in pencil. [12]
+33 Determine the quotient and remainder of the expression below.
+2x4 2 27x2 1 33x 2 8
+x2 1 3x 2 5
+Express the result in the form q(x) 1
+r(x)
+d(x)
+.
+
+===== Page 20 =====
+Algebra II – Aug. ’26 [20]
+34 The sinusoidal function f is graphed below.
+f(x)
+x
+4
+2
+0
+22
+24
+1 2 3 4
+State the period of the function f. 
+State the amplitude of the function f.
+Write the equation in the form f(x) 5 A sin(Bx) 1 D to represent the sinusoidal function.
+
+===== Page 21 =====
+Algebra II – Aug. ’26 [21] [OVER]
+35 A principal wonders what percentage of parents at her large high school restrict their child’s
+cell phone privileges. The school surveys a random sample of 250 parents at the school and finds 
+that 65% of them restrict their child’s cell phone privileges. The school runs a simulation with
+400 samples of 250 parents, assuming that 65% of them restrict cell phone privileges.
+The simulation results are shown below.
+Sample Proportions
+Frequency
+0
+70
+10
+20
+30
+40
+50
+60 Mean = 0.652
+SD = 0.031
+0.560
+0.570
+0.580
+0.590
+0.600
+0.610
+0.620
+0.630
+0.640
+0.650
+0.660
+0.670
+0.680
+0.690
+0.700
+0.710
+0.720
+0.730
+0.740
+0.750
+Use the simulation to determine an interval containing the middle 95% of simulated proportions. 
+Justify your answer. Round all values to the nearest hundredth.
+The school district’s superintendent worries that less than half of parents restrict their child’s
+cell phone privileges. Do the simulation results support the superintendent’s concern? Explain.
+
+===== Page 22 =====
+Algebra II – Aug. ’26 [22]
+Part IV
+Answer the question in this part. A correct answer will receive 6 credits. Clearly indicate 
+the necessary steps, including appropriate formula substitutions, diagrams, graphs, charts, etc. 
+Utilize the information provided to determine your answer. Note that diagrams are not 
+necessarily drawn to scale. A correct numerical answer with no work shown will receive only
+1 credit. All answers should be written in pen, except for graphs and drawings, which should be 
+done in pencil. [6]
+36 Lubin pours green tea into a cup to cool. The function below can be used to model the temperature,
+in degrees Fahrenheit, of Lubin’s tea x minutes after he pours it into the cup.
+T(x) 5 110e20.0453x 1 74
+State the temperature of the tea, in degrees Fahrenheit, when Lubin poured it into the cup.
+To the nearest tenth, use T(x) to determine the average rate of change in degrees per minute, 
+from x 5 0 to x 5 5.
+Question 36 is continued on the next page.
+
+===== Page 23 =====
+Algebra II – Aug. ’26 [23]
+Question 36 continued
+Interpret the value of the average rate of change within the given context.
+To the nearest tenth of a minute, determine how long Lubin must wait after pouring his tea into 
+the cup before the tea’s temperature reaches 120° Fahrenheit.
+
+===== Page 24 =====
+
+
+===== Page 25 =====
+Scrap Graph Paper — this sheet will not be scored.
+Tear Here Tear Here
+
+===== Page 26 =====
+Scrap Graph Paper — this sheet will not be scored.
+Tear Here Tear Here
+
+===== Page 27 =====
+Algebra II – Aug. ’26 [27]
+Tear Here Tear Here
+Algebra II Reference Sheet (NGLS)
+Quadratic 
+Formula 
+4
+2
+b b ac
+a
+x
+−± − =
+2 Arithmetic 
+Sequence () 1 n a a dn =+ − 1
+Trigonometric 
+Identities 
+sin θ cos θ 1 () () += 22
+() ()
+() () ()()
+() () () ()
+sin θ cos θ
+tan θ cot θ
+cos θ sin θ
+11 csc θ sec θ
+sin θ cos θ
+==
+==
+Arithmetic 
+Series 
+()
+2
+n
+n
+na a
+S
++ = 1
+Geometric 
+Sequence 
+n n a ar − = 1
+1
+Cubic 
+Factorizations 
+a b a b a ab b +=+ −+ ()() 33 2 2
+a b a b a ab b −=− + + ()() 33 2 2
+Geometric 
+Series 
+() 1
+1 ,1
+,1
+n
+n
+n k n k
+ar
+r
+S r
+S ar r −
+=
+−
+− =≠
+=≠ 
+1
+1
+1
+1
+Probability 
+( ) () () ( )
+() ()
+()
+PA B
+PB
+PA B PA PB PA B
+P AB
+=+−
+=
+ 
+
+Exponential 
+Growth and 
+Decay 
+1
+nt
+r
+n
+AP =+  
+rt A Pe =
+1
+2
+t
+h
+AA  =   0 Independence 
+( ) () ()
+() ()
+PA B PA PB
+P AB P A
+=
+=
+ 
+
+===== Page 28 =====
+Tear Here Tear Here
+ALGEBRA II
+II ALGEBRA 
+Printed on Recycled Paper
