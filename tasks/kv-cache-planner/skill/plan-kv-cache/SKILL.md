@@ -1,116 +1,50 @@
 ---
 name: plan-kv-cache
-description: Computes a transformer model's parameter count, weight size, KV cache per token/sequence, and GPU batch capacity. Use for deployment planning when asked how many sequences fit.
+description: From a model's Hugging Face config.json and a GPU, work out the weights' size, the KV cache per token and per sequence, and how many sequences fit.
 ---
 
-# Plan kv cache
+# Plan a model's KV cache on a GPU
 
-## Job
+Do every step in exact integer arithmetic (a script or calculator), never by estimate.
 
-Work out six integer results for the deployment case: the model's total parameter count, its weights' size in bytes, the key/value cache size in bytes for one token, the key/value cache size in bytes for one sequence of the given context length, the GPU bytes left after reserving memory and loading the weights, and how many whole sequences' caches fit in that remaining space.
+## Read the config
 
-The case's data is in your message. Use your own shell or Python for arithmetic. Do every addition, multiplication, subtraction, and division with that tooling, not in your head, and copy exact values.
+- hidden = `hidden_size`, layers = `num_hidden_layers`, heads = `num_attention_heads`, inter = `intermediate_size`, vocab = `vocab_size`.
+- kv_heads = `num_key_value_heads`, or heads when the config has none.
+- head_dim = `head_dim` when the config gives it, otherwise hidden // heads.
+- `attention_bias` and `tie_word_embeddings` are false when not set. Ignore every other key (`max_position_embeddings`, `sliding_window`, `rope_*`, ...).
 
-## Configuration values
+## Parameters and weights
 
-From the supplied model configuration:
+One layer = hidden·heads·head_dim (q) + 2·hidden·kv_heads·head_dim (k and v) + heads·head_dim·hidden (o) + 3·hidden·inter (gate, up, down) + 2·hidden (two norms), plus (heads + 2·kv_heads)·head_dim when `attention_bias` is true.
 
-- `H` = hidden size
-- `L` = number of layers
-- `Q` = number of query heads
-- `I` = intermediate size
-- `V` = vocabulary size
-- `K` = number of key/value heads; if the configuration does not give one, use `K = Q`
-- `D` = head dimension; if the configuration does not give one, use `D = H / Q`
-- `A` = attention-bias flag; false if the configuration does not set it
-- `T` = tied-word-embeddings flag; false if the configuration does not set it
-- Weight dtype from the configuration: float32, bfloat16, float16, or fp8
+parameters = layers·(one layer) + hidden (final norm) + vocab·hidden (embeddings) + vocab·hidden (lm_head), where the lm_head adds nothing when `tie_word_embeddings` is true.
 
-Ignore all other configuration entries.
+Bytes per value: float32 4, bfloat16 2, float16 2, fp8 1. weight bytes = parameters × the bytes of `torch_dtype`.
 
-## Parameter count
+## KV cache
 
-One layer consists of:
+The KV cache's dtype is the one asked for, or `torch_dtype` when it is "auto" or not said.
 
-- Q projection: `H * Q * D`
-- K and V projections: `2 * H * K * D`
-- O projection: `Q * D * H`
-- Gated MLP: `3 * H * I`
-- Two layer norms: `2 * H`
-- Attention-bias parameters, if `A` is true: `(Q + 2 * K) * D`
+- KV bytes per token = 2 (key and value) × layers × kv_heads × head_dim × the bytes of the KV cache's dtype.
+- KV bytes per sequence = KV bytes per token × the context length asked for (not the config's `max_position_embeddings`).
 
-Total parameters:
+## What fits
 
-`L * one_layer + H + V * H + V * H`
+Units: GiB = 1024³ bytes, GB = 1000³, MiB = 1024², MB = 1000².
 
-The final `+ V * H` is the language-model head. If `T` is true, omit that final `+ V * H` because the head is tied to the embeddings.
+- usable bytes = GPU memory − reserved memory − weight bytes. It is negative when the weights do not fit; keep the sign.
+- max batch = usable bytes // KV bytes per sequence (rounded down), or 0 when usable bytes is 0 or less.
 
-## Bytes per value
+## The result
 
-| dtype | bytes per value |
-|---|---|
-| float32 | 4 |
-| bfloat16 | 2 |
-| float16 | 2 |
-| fp8 | 1 |
+End the reply with these six lines, each a whole number of parameters or bytes:
 
-Weight size in bytes = total parameter count × bytes per value for the weight dtype.
-
-For the KV cache, if the case gives a separate cache dtype, use that. If the cache dtype is given as automatic or none is given, use the same dtype as the weights.
-
-## KV cache size
-
-`cache_bytes_per_value = bytes per value for the KV cache dtype`
-
-`KV bytes per token = 2 * L * K * D * cache_bytes_per_value`
-
-The factor `2` accounts for one key and one value.
-
-`KV bytes per sequence = KV bytes per token * context length`
-
-Use the context length from the case, not any maximum-position embedding from the model configuration.
-
-## Memory units
-
-Convert memory quantities to bytes before subtracting:
-
-- 1 GiB = 1024^3 bytes
-- 1 GB = 1000^3 bytes
-- 1 MiB = 1024^2 bytes
-- 1 MB = 1000^2 bytes
-
-`usable bytes = GPU memory bytes - reserved memory bytes - weight bytes`
-
-This can be negative when the weights do not fit.
-
-`maximum batch = floor(usable bytes / KV bytes per sequence)`
-
-If usable bytes is zero or negative, the maximum batch is 0.
-
-## Final values
-
-Report six integers. Keep all byte counts exact. The only rounded-down value is the maximum batch.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "param_count": <a whole number: the model's parameters>,
-  "weight_bytes": <a whole number: the weights' size>,
-  "kv_bytes_per_token": <a whole number: the KV cache one token takes, keys and values over every layer>,
-  "kv_bytes_per_sequence": <a whole number: the KV cache one sequence of context_length tokens takes>,
-  "usable_bytes": <a whole number: GPU memory less reserved memory and the weights; negative when the weights do not fit>,
-  "max_batch": <a whole number: how many whole sequences' KV caches fit in usable_bytes; 0 when usable_bytes is not positive>
-}
 ```
-
-Its fields:
-
-- `param_count` (whole number): The model's parameters
-- `weight_bytes` (whole number): The weights' size
-- `kv_bytes_per_token` (whole number): The KV cache one token takes, keys and values over every layer
-- `kv_bytes_per_sequence` (whole number): The KV cache one sequence of context_length tokens takes
-- `usable_bytes` (whole number): GPU memory less reserved memory and the weights; negative when the weights do not fit
-- `max_batch` (whole number): How many whole sequences' KV caches fit in usable_bytes; 0 when usable_bytes is not positive
+Parameters: <n>
+Weight bytes: <n>
+KV bytes per token: <n>
+KV bytes per sequence: <n>
+Usable bytes: <n>
+Max batch: <n>
+```

@@ -1,0 +1,17 @@
+{
+  "architectures": ["Qwen2ForCausalLM"],
+  "model_type": "qwen2",
+  "hidden_size": 2048,
+  "intermediate_size": 11008,
+  "num_hidden_layers": 36,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 2,
+  "head_dim": 256,
+  "vocab_size": 151936,
+  "max_position_embeddings": 32768,
+  "attention_bias": true,
+  "tie_word_embeddings": true,
+  "sliding_window": 32768,
+  "use_sliding_window": false,
+  "torch_dtype": "bfloat16"
+}

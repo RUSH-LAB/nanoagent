@@ -1,53 +1,36 @@
-"""Use case 001 of kv-cache-planner: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of kv-cache-planner: does the reply end with the six right sizes?
 
-    python3 tasks/kv-cache-planner/verifiers/verifier_001.py <run folder>
-
-answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
-written, and true or false never taken for a number. The reason names the first value that differs.
-EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
+Each "<label>: <integer>" line (bullets, bold, letter case and thousands commas free) is read; the last line for
+each label counts, and each must hold EXPECTED's integer.
 """
 
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'param_count': 8030261248,
- 'weight_bytes': 16060522496,
- 'kv_bytes_per_token': 131072,
- 'kv_bytes_per_sequence': 536870912,
- 'usable_bytes': 65543856128,
- 'max_batch': 122}
+EXPECTED = {
+    "Parameters": 8030261248,
+    "Weight bytes": 16060522496,
+    "KV bytes per token": 131072,
+    "KV bytes per sequence": 1073741824,
+    "Usable bytes": 65543856128,
+    "Max batch": 61,
+}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if EXPECTED is None:
-        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
-        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
-    pending = [("answer.json", answer, EXPECTED)]
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "answer.json equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    stated = {}
+    for line in replies[-1].splitlines():
+        match = re.fullmatch(r"[\s*\-•|]*([A-Za-z][A-Za-z ]*?)[\s*]*[:|][\s*`]*(-?\d{1,3}(?:,\d{3})+|-?\d+)[\s*`|]*", line)
+        if match:
+            stated[" ".join(match.group(1).lower().split())] = int(match.group(2).replace(",", ""))
+    for label, value in EXPECTED.items():
+        if label.lower() not in stated:
+            return {"correct": False, "reason": f"the reply has no line \"{label}: <n>\""}
+        if stated[label.lower()] != value:
+            return {"correct": False, "reason": f"the reply gives {label} {stated[label.lower()]}, not {value}"}
+    return {"correct": True, "reason": "all six sizes are right"}

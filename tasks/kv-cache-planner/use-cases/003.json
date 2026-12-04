@@ -1,0 +1,7 @@
+{
+  "prompt": "My manager wants to know if we can run this one (config.json) on a single 48 GB workstation GPU with 2 GB held back, 4096-token context, default KV dtype. What's the KV cache size and max batch?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "config.json": "use-cases/files/003/config.json"
+  }
+}
