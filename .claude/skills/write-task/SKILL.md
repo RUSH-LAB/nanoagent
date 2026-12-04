@@ -14,7 +14,7 @@ A task is one skill and exactly 5 use cases, each with its own verifier. The ski
 ```
 tasks/<task>/
   skill/<name>/SKILL.md          the skill (and its own resource files or tools, optional)
-  env/pyproject.toml, uv.lock    the Python environment every run gets
+  env/                           the Python environment every run gets: .python-version, pyproject.toml, uv.lock
   use-cases/NNN.json             001 to 005
   use-cases/files/NNN/...        the files case NNN's workspace starts with (optional)
   verifiers/verifier_NNN.py      one per case
@@ -32,7 +32,7 @@ Write `tasks/<task>/skill/<name>/SKILL.md` the way a person writes instructions 
 - An exact statement of the result, in one canonical form wherever several are possible: what the final reply must hold, always as the answer between `<answer>` and `</answer>` at its end, so it can be parsed for certain (e.g. "end the reply with `<answer>`, then `Serves: 6` and one `ingredient: amount unit` line per ingredient, then `</answer>`"), and which workspace files must exist (name, columns, order, number format) or must not change. The verifier checks exactly this and nothing else.
 - It may bring its own general tools in its folder (e.g. `scripts/convert_units.py`), holding no case data and described in plain English; the runner installs the whole folder, file modes kept.
 
-The task also needs `env/pyproject.toml` and `env/uv.lock`: the Python environment every run gets, preinstalled before the agent starts, so the agent never spends effort setting it up. List in `dependencies` exactly the packages the skill's tools or the job need (often none), then run `uv lock` in `env/`.
+The task also needs `env/`, a self-contained Python environment every run gets, preinstalled before the agent starts, so the agent never spends effort setting it up: `.python-version` with the exact Python (e.g. `3.13.17`), and `pyproject.toml` whose `dependencies` list exactly the packages the skill's tools or the job need (often none), locked by running `uv lock` in `env/`.
 
 ## 2. The user prompts
 
@@ -82,7 +82,7 @@ Then reread the skill and every prompt against the checklist.
 Every box must hold; step 5 checks the ones code can check.
 
 Task
-- [ ] Written to `tasks/<task>/` in the layout above, with `env/pyproject.toml` and `env/uv.lock` holding every package the skill's tools or the job need.
+- [ ] Written to `tasks/<task>/` in the layout above, with `env/.python-version`, `env/pyproject.toml` and `env/uv.lock` pinning the Python and every package the skill's tools or the job need.
 - [ ] Exactly 5 use cases that differ in substance (a typical case, edge cases, a tricky rule), not just numbers.
 
 Skill

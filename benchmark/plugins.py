@@ -39,14 +39,14 @@ ENV_CACHE = CACHE / "uv-env"
 
 
 def env_sync(project: Path, environment: Path, offline: bool, timeout: float = 1800) -> None:
-    """The uv project at ``project`` (a task's env/, its pyproject.toml and uv.lock) synced into the virtual
+    """The uv project at ``project`` (a task's env/, its .python-version, pyproject.toml and uv.lock) synced into the virtual
     environment ``environment`` (its lock as it is, no download of Python, nothing written to ``project``),
     from ENV_CACHE: online to fill the cache, or offline from it, as every run does."""
     command = ["uv", "sync", "--frozen", "--quiet", *(["--offline"] if offline else [])]
     env = {**{key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}, "UV_CACHE_DIR": str(ENV_CACHE), "UV_PYTHON_DOWNLOADS": "never", "UV_PROJECT_ENVIRONMENT": str(environment)}
     completed = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
     if completed.returncode:
-        raise RuntimeError(f"the environment {project.relative_to(TASKS)} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
+        raise RuntimeError(f"the environment {project} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -122,7 +122,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 
 
 # ---------------------------------------------------------------------------------------------------
-# A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its pyproject.toml and uv.lock;
+# A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
 # "verifiers/verifier_NNN.py"}; and that verifier, Python defining EXPECTED and check(run).
 
@@ -211,10 +211,10 @@ class UseCase:
 
     @property
     def env(self) -> Path:
-        """The task's env/, which must hold pyproject.toml and uv.lock: the Python environment every run
-        of the task gets, built before the harness starts."""
+        """The task's env/, self-contained: .python-version (the exact Python), pyproject.toml and uv.lock
+        (the exact packages), the Python environment every run of the task gets, built before the harness starts."""
         folder = TASKS / self.plugin / "env"
-        if missing := [name for name in ("pyproject.toml", "uv.lock") if not (folder / name).is_file()]:
+        if missing := [name for name in (".python-version", "pyproject.toml", "uv.lock") if not (folder / name).is_file()]:
             raise FileNotFoundError(f"tasks/{self.plugin}/env/ has no {' or '.join(missing)}: every task brings its Python environment")
         return folder
     # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
