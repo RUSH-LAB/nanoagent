@@ -1,0 +1,28 @@
+{
+ "course": "HIST 210",
+ "categories": [
+  {
+   "name": "essay",
+   "weight": "50",
+   "drop_lowest": 0
+  },
+  {
+   "name": "participation",
+   "weight": "10",
+   "drop_lowest": 0
+  },
+  {
+   "name": "exam",
+   "weight": "40",
+   "drop_lowest": 0
+  }
+ ],
+ "late_points_per_day": "15",
+ "late_points_max": "45",
+ "cutoffs": {
+  "A": "90",
+  "B": "80",
+  "C": "70",
+  "D": "60"
+ }
+}

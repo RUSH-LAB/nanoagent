@@ -1,0 +1,8 @@
+{
+  "prompt": "final grades for COMP 480 -> grades.csv please. syllabus.json + gradebook.json are here. careful, our cutoffs aren't the usual ones.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "gradebook.json": "use-cases/files/002/gradebook.json",
+    "syllabus.json": "use-cases/files/002/syllabus.json"
+  }
+}

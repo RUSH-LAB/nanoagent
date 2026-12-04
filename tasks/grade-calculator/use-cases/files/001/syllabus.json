@@ -1,0 +1,28 @@
+{
+ "course": "BIO 101",
+ "categories": [
+  {
+   "name": "quiz",
+   "weight": "20",
+   "drop_lowest": 1
+  },
+  {
+   "name": "lab",
+   "weight": "30",
+   "drop_lowest": 0
+  },
+  {
+   "name": "exam",
+   "weight": "50",
+   "drop_lowest": 0
+  }
+ ],
+ "late_points_per_day": "5",
+ "late_points_max": "20",
+ "cutoffs": {
+  "A": "90",
+  "B": "80",
+  "C": "70",
+  "D": "60"
+ }
+}

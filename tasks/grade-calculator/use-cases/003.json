@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm a TA for HIST 210 and a bunch of essays came in late this term, so I want to be sure the late penalties are applied right. Everything is in syllabus.json and gradebook.json. Please work out each student's final percentage and letter and save it as grades.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "gradebook.json": "use-cases/files/003/gradebook.json",
+    "syllabus.json": "use-cases/files/003/syllabus.json"
+  }
+}

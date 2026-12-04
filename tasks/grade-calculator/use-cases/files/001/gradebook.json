@@ -1,0 +1,220 @@
+{
+ "students": [
+  {
+   "student": "Maya",
+   "items": [
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "8",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q2",
+     "earned": "6",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q3",
+     "earned": "10",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab1",
+     "earned": "27",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab2",
+     "earned": "25",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "midterm",
+     "earned": "41",
+     "possible": "50",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "88",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Jonah",
+   "items": [
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "5",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q2",
+     "earned": "7",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q3",
+     "earned": "6",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab1",
+     "earned": "20",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab2",
+     "earned": "22",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "midterm",
+     "earned": "33",
+     "possible": "50",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "71",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Sofia",
+   "items": [
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "10",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q2",
+     "earned": "9",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q3",
+     "earned": "9",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab1",
+     "earned": "30",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab2",
+     "earned": "29",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "midterm",
+     "earned": "47",
+     "possible": "50",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "95",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Liam",
+   "items": [
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "4",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q2",
+     "earned": "3",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q3",
+     "earned": "6",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab1",
+     "earned": "18",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "lab",
+     "name": "lab2",
+     "earned": "15",
+     "possible": "30",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "midterm",
+     "earned": "26",
+     "possible": "50",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "58",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  }
+ ]
+}
