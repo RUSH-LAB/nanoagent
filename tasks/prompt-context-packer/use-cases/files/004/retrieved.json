@@ -1,0 +1,53 @@
+{
+  "student_code": "def even_bit_toggle_number(n) : \n    res = 0; count = 0; temp = n \n    while (temp > 0) :     \n        if (count % 2 == 1) : \n            res = res | (1 << count)      \n        count = count + 1\n        temp >>= 1 \n    return n ^ res ",
+  "candidates": [
+    {
+      "example_id": "mbpp-598",
+      "description": "Write a function to check whether the given number is armstrong or not.",
+      "similarity": 0.233,
+      "code": "def armstrong_number(number):\n sum = 0\n times = 0\n temp = number\n while temp > 0:\n           times = times + 1\n           temp = temp // 10\n temp = number\n while temp > 0:\n           reminder = temp % 10\n           sum = sum + (reminder ** times)\n           temp //= 10\n if number == sum:\n           return True\n else:\n           return False"
+    },
+    {
+      "example_id": "mbpp-781",
+      "description": "Write a python function to check whether the count of divisors is even or odd.",
+      "similarity": 0.179,
+      "code": "import math \ndef count_Divisors(n) : \n    count = 0\n    for i in range(1, (int)(math.sqrt(n)) + 2) : \n        if (n % i == 0) : \n            if( n // i == i) : \n                count = count + 1\n            else : \n                count = count + 2\n    if (count % 2 == 0) : \n        return (\"Even\") \n    else : \n        return (\"Odd\") "
+    },
+    {
+      "example_id": "mbpp-768",
+      "description": "Write a python function to check for odd parity of a given number.",
+      "similarity": 0.167,
+      "code": "def check_Odd_Parity(x): \n    parity = 0\n    while (x != 0): \n        x = x & (x - 1) \n        parity += 1\n    if (parity % 2 == 1): \n        return True\n    else: \n        return False"
+    },
+    {
+      "example_id": "mbpp-855",
+      "description": "Write a python function to check for even parity of a given number.",
+      "similarity": 0.167,
+      "code": "def check_Even_Parity(x): \n    parity = 0\n    while (x != 0): \n        x = x & (x - 1) \n        parity += 1\n    if (parity % 2 == 0): \n        return True\n    else: \n        return False"
+    },
+    {
+      "example_id": "mbpp-903",
+      "description": "Write a python function to count the total unset bits from 1 to n.",
+      "similarity": 0.155,
+      "code": "def count_Unset_Bits(n) :  \n    cnt = 0;  \n    for i in range(1,n + 1) : \n        temp = i;  \n        while (temp) :  \n            if (temp % 2 == 0) : \n                cnt += 1;  \n            temp = temp // 2;  \n    return cnt;  "
+    },
+    {
+      "example_id": "mbpp-541",
+      "description": "Write a function to find if the given number is abundant or not.",
+      "similarity": 0.134,
+      "code": "import math \ndef get_sum(n): \n\tsum = 0\n\ti = 1\n\twhile i <= (math.sqrt(n)): \n\t\tif n%i == 0: \n\t\t\tif n/i == i : \n\t\t\t\tsum = sum + i \n\t\t\telse: \n\t\t\t\tsum = sum + i \n\t\t\t\tsum = sum + (n / i ) \n\t\ti = i + 1\n\tsum = sum - n \n\treturn sum\ndef check_abundant(n): \n\tif (get_sum(n) > n): \n\t\treturn True\n\telse: \n\t\treturn False"
+    },
+    {
+      "example_id": "mbpp-547",
+      "description": "Write a python function to find the sum of hamming distances of all consecutive numbers from o to n.",
+      "similarity": 0.13,
+      "code": "def Total_Hamming_Distance(n):   \n    i = 1\n    sum = 0\n    while (n // i > 0):  \n        sum = sum + n // i  \n        i = i * 2     \n    return sum"
+    },
+    {
+      "example_id": "mbpp-634",
+      "description": "Write a python function to find the sum of fourth power of first n even natural numbers.",
+      "similarity": 0.121,
+      "code": "def even_Power_Sum(n): \n    sum = 0; \n    for i in range(1,n + 1): \n        j = 2*i; \n        sum = sum + (j*j*j*j); \n    return sum; "
+    }
+  ]
+}

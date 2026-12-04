@@ -1,0 +1,53 @@
+{
+  "student_code": "def find_Sum(arr,n): \n    return sum([x for x in arr if arr.count(x) > 1])",
+  "candidates": [
+    {
+      "example_id": "mbpp-724",
+      "description": "Write a function to calculate the sum of all digits of the base to the specified power.",
+      "similarity": 0.192,
+      "code": "def power_base_sum(base, power):\n    return sum([int(i) for i in str(pow(base, power))])"
+    },
+    {
+      "example_id": "mbpp-572",
+      "description": "Write a python function to remove two duplicate numbers from a given number of lists.",
+      "similarity": 0.174,
+      "code": "def two_unique_nums(nums):\n  return [i for i in nums if nums.count(i)==1]"
+    },
+    {
+      "example_id": "mbpp-558",
+      "description": "Write a python function to find the digit distance between two integers.",
+      "similarity": 0.16,
+      "code": "def digit_distance_nums(n1, n2):\n         return sum(map(int,str(abs(n1-n2))))"
+    },
+    {
+      "example_id": "mbpp-513",
+      "description": "Write a function to convert tuple into list by adding the given string after every element.",
+      "similarity": 0.154,
+      "code": "def add_str(test_tup, K):\n  res = [ele for sub in test_tup for ele in (sub, K)]\n  return (res) "
+    },
+    {
+      "example_id": "mbpp-667",
+      "description": "Write a python function to count number of vowels in the string.",
+      "similarity": 0.154,
+      "code": "def Check_Vow(string, vowels): \n    final = [each for each in string if each in vowels] \n    return(len(final)) \n"
+    },
+    {
+      "example_id": "mbpp-578",
+      "description": "Write a function to interleave lists of the same length.",
+      "similarity": 0.138,
+      "code": "def interleave_lists(list1,list2,list3):\n    result = [el for pair in zip(list1, list2, list3) for el in pair]\n    return result"
+    },
+    {
+      "example_id": "mbpp-966",
+      "description": "Write a function to remove an empty tuple from a list of tuples.",
+      "similarity": 0.136,
+      "code": "def remove_empty(tuple1): #L = [(), (), ('',), ('a', 'b'), ('a', 'b', 'c'), ('d')]\n   tuple1 = [t for t in tuple1 if t]\n   return tuple1"
+    },
+    {
+      "example_id": "mbpp-869",
+      "description": "Write a function to remove sublists from a given list of lists, which are outside a given range.",
+      "similarity": 0.121,
+      "code": "def remove_list_range(list1, leftrange, rigthrange):\n   result = [i for i in list1 if (min(i)>=leftrange and max(i)<=rigthrange)]\n   return result"
+    }
+  ]
+}

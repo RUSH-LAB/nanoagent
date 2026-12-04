@@ -1,105 +1,44 @@
 ---
 name: pack-context
-description: Selects the best matching worked examples for an explanation prompt within a token budget, by similarity, and renders it. Use it when retrieving examples for code explanations.
+description: Pick which retrieved worked examples go into a code-explanation prompt to get the most similarity within a token budget, and write the prompt file.
 ---
 
-# Pack context
+# Pack examples into an explanation prompt
 
-## Task
+You get a student's code, a query id (such as `q07`), the student's level (beginner, intermediate or advanced), the retrieved candidate examples (each with an id, a task description, a similarity and its code), the token budget for the whole prompt and a minimum similarity.
 
-You are given one case: a student's code, a query identifier, a student level, a list of candidate examples, and limits. Each candidate has an id, a task description, its code, a similarity value, and a token count. You are also told the prompt's token count with no examples, the maximum token budget for the whole prompt, and the minimum similarity a candidate must have to be included.
+## Counting tokens
 
-Choose which candidates to put into an explanation prompt so that the sum of their similarities is as large as possible, while staying within the token budget. Then write the rendered prompt file and a JSON result.
+A token is a run of word characters or a single other non-space character: count the matches of the regex `\w+|[^\w\s]`. Count with code (a shell or Python), never by eye.
 
-## Selection rules
+## The prompt
 
-- Every chosen candidate must be distinct.
-- A candidate may be chosen only if its similarity, rounded to 3 decimal places, is at least the minimum similarity.
-- The chosen examples together may use at most the difference between the maximum token budget and the no-example token count.
-- Round each similarity to 3 decimal places. Compare sums of these rounded similarities, and report the resulting sum rounded to 3 decimal places.
-- Trying the most similar examples first is not guaranteed to give the best sum; you must compare combinations. Use a shell or Python to enumerate, backtrack, or search the combinations if helpful.
-- Use only the candidates supplied in the message; do not invent or fetch others.
-- If no candidate can be chosen, choose none. The empty selection is valid. Every case has a valid answer; do not refuse.
+The prompt is made of parts joined by one blank line (`\n\n`), and the file ends with a single newline:
 
-## Ordering
+1. `# System`, a newline, the level's system text, a newline, then: `Similar examples from the course bank follow the student's code. Use them only for patterns and terminology; they are not the student's code.`
+   - beginner: `You are a patient teaching assistant. The student is a beginner: use plain words, define every technical term, and walk through one small example input.`
+   - intermediate: `You are a teaching assistant. The student is intermediate: explain the control flow, name the data structures used, and give the time complexity informally.`
+   - advanced: `You are a teaching assistant. The student is advanced: be concise, give the algorithm, its time and space complexity in Big-O, and its edge cases.`
+2. `# Student's code`, a newline, then the student's code with surrounding whitespace stripped, in a fence: a line `` ```python ``, the code, a line `` ``` ``.
+3. `# Similar examples (reference only)` on its own.
+4. One part per chosen example, numbered from 1 in prompt order:
+   `### Example <n>: <example id> (similarity <similarity with 3 decimals>)`, a newline, `Task: <description stripped>`, a newline, then the example's stripped code in a `python` fence as above.
+5. `# Request`, a newline, then: `Explain the student's code with the sections What it does, How it works, Key concepts and Watch out for.`
 
-Put the chosen examples in decreasing order of similarity. If two examples have the same rounded similarity, put the one with the smaller id first, using normal string order.
+The prompt with no examples has some number of tokens (the base). Because parts are separated by whitespace, each example part adds exactly its own token count, whatever its position.
 
-This same order is used for the example blocks in the prompt and for the ordered list of example ids in the JSON result.
+## Choosing the examples
 
-## Token counting
+- Use only the candidates given, each at most once.
+- A candidate is allowed only if its similarity is at least the minimum similarity.
+- The base plus the chosen example parts' tokens must be at most the budget.
+- Among all allowed selections that fit, take the one with the largest sum of similarities (compare sums in thousandths, as similarities have 3 decimals). Taking the most similar examples first is often not the best: compare every combination with code.
+- If nothing fits, choose no examples: the prompt then has the examples heading and nothing under it.
 
-Count tokens with the regex `\w+|[^\w\s]`.
+## Order
 
-The token count of the written prompt file is exactly the no-example token count plus the sum of the token counts of the chosen examples. After writing the file, count the file you actually wrote and use that count in the JSON result.
+Put the chosen examples in decreasing order of similarity; equal similarities go in A to Z order of example id (plain string order).
 
-## Prompt file
+## The result
 
-The prompt file's path is `prompts/<query identifier>-<student level>.md`. Write the file there, creating the `prompts` directory if needed.
-
-The file has this exact structure, with sections separated by a single blank line and a trailing newline at the end:
-
-- `# System`  
-  The system text for the given student level, on its own line, exactly:
-  - beginner: "You are a patient teaching assistant. The student is a beginner: use plain words, define every technical term, and walk through one small example input."
-  - intermediate: "You are a teaching assistant. The student is intermediate: explain the control flow, name the data structures used, and give the time complexity informally."
-  - advanced: "You are a teaching assistant. The student is advanced: be concise, give the algorithm, its time and space complexity in Big-O, and its edge cases."
-
-  followed on the next line by this sentence:  
-  "Similar examples from the course bank follow the student's code. Use them only for patterns and terminology; they are not the student's code."
-
-- `# Student's code`  
-  The student's code, stripped, inside a Python code fence.
-
-- `# Similar examples (reference only)`  
-  For each chosen example in prompt order, starting at 1, add a block:
-  - `### Example <number>: <example id> (similarity <similarity rounded to 3 decimals>)`
-  - `Task: <task description>`
-  - The example's code, stripped, inside a Python code fence.
-
-  If no examples were chosen, write the heading with no example blocks below it.
-
-  Each section and each example block is separated from the next by a single blank line; within a section or block, lines follow one another with no blank line (the heading line, then its text, then the code fence).
-
-- `# Request`  
-  This sentence:  
-  "Explain the student's code with the sections What it does, How it works, Key concepts and Watch out for."
-
-## JSON result
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder. It is a flat JSON object with exactly six members:
-
-- the query identifier, as text;
-- the student's level, as text;
-- the chosen example ids, as a list of text, in prompt order;
-- the prompt file path, as text;
-- the total token count of the written prompt file, as a whole number;
-- the similarity sum, as a number rounded to 3 decimal places.
-
-Do not write the answer as a chat message. Finish by writing this JSON file; a run that ends without it has failed.
-
-## Your answer
-
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
-
-```json
-{
-  "query_id": "<string>",
-  "skill_level": "<the student's level, as given>",
-  "example_ids": [
-    "<string>"
-  ],
-  "path": "<the path of the file you wrote besides answer.json, relative to your working directory, such as reports/x.json (never absolute)>",
-  "total_tokens": <a whole number: integer>,
-  "similarity_sum": <a number: the chosen examples' similarities summed, 3 decimals>
-}
-```
-
-Its fields:
-
-- `query_id` (text)
-- `skill_level` (text): The student's level, as given
-- `example_ids` (list): The chosen examples in prompt order
-- `path` (text)
-- `total_tokens` (whole number)
-- `similarity_sum` (number): The chosen examples' similarities summed, 3 decimals
+Write the prompt to `prompts/<query id>-<level>.md` (for example `prompts/q07-beginner.md`), creating `prompts/`, then count the tokens of the file you wrote and check it is within the budget. In the reply, say which examples you chose, in order, the similarity sum and the prompt's token count.
