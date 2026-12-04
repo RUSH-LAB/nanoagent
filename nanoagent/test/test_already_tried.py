@@ -123,14 +123,32 @@ def test_bloom_filter_never_misses_and_errs_near_theory():
     assert abs(rate - theory) < 0.03, (rate, theory)
 
 
-def test_persisted_filter_carries_over(tmp_path):
-    path = tmp_path / "memory.json"
+def failed(url: str, title: str, noise: str = "", actions=("Next", "Back")) -> str:
+    shown = json.loads(page(url, title, noise, actions))
+    return json.dumps({**shown, "status": "error", "message": "500 Internal Server Error"})
+
+
+def test_a_persisted_filter_skips_what_failed_before_but_not_what_worked(tmp_path):
+    path = tmp_path / "memory.bloom"
+    first = Run(AlreadyTried(memory="bloom", persist=str(path)))
+    first.start(page("https://a/s/1", "Home", "x1", ("Next", "Pay now")))
+    first.act("https://a/s/1", "Pay now", failed("https://a/s/1", "Home", "x1", ("Next", "Pay now")))
+    first.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y1", ("Pay",)))
+    # The retry starts on another URL with other noise: the same page, matched by its fingerprint.
+    second = Run(AlreadyTried(memory="bloom", persist=str(path)))
+    second.start(page("https://a/s/9", "Home", "x2", ("Next", "Pay now")))
+    refusal = second.act("https://a/s/9", "Pay now", failed("https://a/s/9", "Home", "x2", ("Next", "Pay now")))
+    assert refusal is not None and "earlier attempt" in refusal
+    assert second.act("https://a/s/9", "Next", page("https://a/s/8", "Cart", "y2", ("Pay",))) is None
+
+
+def test_a_persisted_filter_needs_the_same_size(tmp_path):
+    path = tmp_path / "memory.bloom"
     first = Run(AlreadyTried(memory="bloom", persist=str(path)))
     first.start(page("https://a/s/1", "Home"))
     first.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y", ("Pay",)))
-    second = Run(AlreadyTried(memory="bloom", persist=str(path)))
-    second.start(page("https://a/s/1", "Home"))
-    assert second.act("https://a/s/1", "Next", page("https://a/s/2", "Cart", "y", ("Pay",))) is not None
+    with pytest.raises(ValueError, match="other bits or hashes"):
+        Run(AlreadyTried(memory="bloom", bits=512, persist=str(path))).start(page("https://a/s/1", "Home"))
 
 
 def test_simhash_is_stable_and_near_for_near_texts():

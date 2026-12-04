@@ -55,7 +55,11 @@ class PinnedReference:
 
 
 class TaskNotSubmitted(RuntimeError):
-    """The agent ended without a valid submission."""
+    """The agent ended without a valid submission; ``agent`` is its run, for its record."""
+
+    def __init__(self, message: str, agent: AgentResult) -> None:
+        super().__init__(message)
+        self.agent = agent
 
 
 class SubmitTool(Tool):
@@ -263,7 +267,7 @@ async def _run(
                 result = await agent.run(user, on_step=on_step, on_delta=on_delta, on_tool=on_tool)
             on_event("task.answer", {"text": result.answer})
             if submit.output is None:
-                raise TaskNotSubmitted(f"the agent ended task {task.id!r} without calling {SUBMIT}")
+                raise TaskNotSubmitted(f"the agent ended task {task.id!r} without calling {SUBMIT}", result)
             # The last submission is the output.
             output = loop.arguments[SUBMIT]
             graph.retype(output, NodeType.TASK_OUTPUT, "Task output (submitted)")

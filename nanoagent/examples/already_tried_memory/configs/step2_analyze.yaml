@@ -1,0 +1,9 @@
+_ > step2_analyze.AnalyzeConfig:
+
+grid: examples/already_tried_memory/outputs/step1_run_grid
+plugins_dir: examples/already_tried_memory/outputs/plugins
+baseline: none
+# Task 0 of the assignment: the agent without memory on three seeds of every task.
+task0_seeds: [1, 2, 3]
+resamples: 2000
+random_seed: 0

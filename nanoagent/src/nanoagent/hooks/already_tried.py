@@ -20,6 +20,11 @@ What it stores
     - ``bloom`` (default): a Bloom filter of ``bits`` bits and ``hashes`` hash functions. Its size
       is fixed however long the task runs, it can be saved and merged (``persist``), and it never
       misses a pair that was taken; it can wrongly report one that was not (a false positive).
+
+    With ``persist``, the filter and the state fingerprints are saved to that file after every
+    action and loaded when the next run on the same task starts, so a retry knows what earlier
+    attempts did. From earlier attempts only failures count: an action that failed then is
+    skipped now, while one that worked then may well be the way forward and is not.
     - ``exact``: a Python set, which never errs (the control for the Bloom filter's errors).
 
 Where it runs
@@ -164,15 +169,20 @@ class AlreadyTried:
         state = ctx.state.get("already_tried")
         if state is None:
             if self.memory == "bloom":
-                saved = 0
-                if self.persist and Path(self.persist).is_file():
-                    saved = int(json.loads(Path(self.persist).read_text())["value"], 16)
-                store: BloomFilter | ExactSet = BloomFilter(self.bits, self.hashes, saved)
+                store: BloomFilter | ExactSet = BloomFilter(self.bits, self.hashes)
             else:
                 store = ExactSet()
+            past, states = None, []
+            if self.persist and Path(self.persist).is_file():
+                saved = json.loads(Path(self.persist).read_text())
+                if (saved["bits"], saved["hashes"]) != (self.bits, self.hashes):
+                    raise ValueError(f"{self.persist} holds a filter of other bits or hashes")
+                past = BloomFilter(self.bits, self.hashes, int(saved["value"], 16))
+                states = [(int(fingerprint, 16), sid) for fingerprint, sid in saved["states"]]
             state = ctx.state["already_tried"] = {
-                "store": store,
-                "states": [],  # canonical states: (fingerprint, id)
+                "store": store,  # this run's pairs
+                "past": past,  # earlier runs' pairs (persist), or None
+                "states": states,  # canonical states: (fingerprint, id), earlier runs' first
                 "url_state": {},  # url -> state id
                 "url_title": {},
                 "refused": None,  # the (url, action) refused on the last action call
@@ -199,7 +209,18 @@ class AlreadyTried:
 
     def _save(self, state: dict[str, Any]) -> None:
         if self.persist and isinstance(state["store"], BloomFilter):
-            Path(self.persist).write_text(json.dumps({"bits": self.bits, "hashes": self.hashes, "value": hex(state["store"].value)}))
+            # The union of two Bloom filters of one size is the filter of both runs' keys.
+            value = state["store"].value | (state["past"].value if state["past"] is not None else 0)
+            states = [[hex(fingerprint), sid] for fingerprint, sid in state["states"]]
+            Path(self.persist).write_text(json.dumps({"bits": self.bits, "hashes": self.hashes, "value": hex(value), "states": states}))
+
+    def _known(self, state: dict[str, Any], sid: str, action: str) -> str | None:
+        """"taken" if this run took the pair, "failed before" if an earlier run failed at it, else None."""
+        if f"{sid}|{action}" in state["store"]:
+            return "taken"
+        if state["past"] is not None and f"{sid}|{action}|failed" in state["past"]:
+            return "failed before"
+        return None
 
     # ---- triggers ---------------------------------------------------------------------------
 
@@ -217,11 +238,15 @@ class AlreadyTried:
                 continue
             done.add(sid)
             store = state["store"]
-            tried = [action for action in actions if f"{sid}|{action}" in store]
+            known = {action: self._known(state, sid, action) for action in actions}
+            tried = [action for action in actions if known[action] is not None]
             if not tried:
                 continue
             named = ", ".join(
-                f"{action!r} (failed)" if f"{sid}|{action}|failed" in store else repr(action) for action in tried
+                f"{action!r} (failed in an earlier attempt)" if known[action] == "failed before"
+                else f"{action!r} (failed)" if f"{sid}|{action}|failed" in store
+                else repr(action)
+                for action in tried
             )
             parts.append(f"on the page {title!r}, the memory reports these actions as already taken: {named}")
         if not parts:
@@ -238,7 +263,8 @@ class AlreadyTried:
         if sid is None or not isinstance(action, str):
             state["skipped_unknown_url"] += 1
             return None
-        if f"{sid}|{action}" not in state["store"]:
+        known = self._known(state, sid, action)
+        if known is None:
             state["refused"] = None
             return None
         if state["refused"] == (url, action):  # the agent insists: let it through
@@ -248,9 +274,10 @@ class AlreadyTried:
         state["refused"] = (url, action)
         state["blocked"] += 1
         title = state["url_title"].get(url, "this page")
+        when = "failed in an earlier attempt at this task" if known == "failed before" else "was already taken earlier in this task"
         return (
-            f"{PREFIX} Not run: the memory reports that the action {action!r} was already taken on "
-            f"the page {title!r} earlier in this task, so taking it again would repeat that work. "
+            f"{PREFIX} Not run: the memory reports that the action {action!r} on the page {title!r} "
+            f"{when}, so taking it again would repeat that work. "
             "Choose a different action, or act on another page's url. "
             "If you are sure you need it again, make the same call once more."
         )

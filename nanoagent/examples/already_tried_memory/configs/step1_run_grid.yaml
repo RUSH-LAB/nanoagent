@@ -1,0 +1,61 @@
+_ > step1_run_grid.GridConfig:
+
+# The five webmem plugins, each checked out at the commit runs/step1_run_grid.sh pins.
+plugins_dir: examples/already_tried_memory/outputs/plugins
+tasks:
+  webmem-dead-end-loop: escape-dead-end-loop
+  webmem-broken-checkout: complete-broken-checkout
+  webmem-noisy-catalog: find-catalog-sku
+  webmem-search-dead-links: find-current-policy
+  webmem-linear-signup: finish-linear-signup
+
+# none: no memory. exact: a set of every state and action (the upper bound on what memory can do).
+# bloom: 1024 bits, 4 hashes. bloom_small: 64 bits, 3 hashes, so false positives show.
+# bloom_persist: bloom, carried across the trials of a seed (memory between retries).
+conditions > dict[step1_run_grid.Memory, step1_run_grid.Condition]:
+  none:
+    hooks: []
+    persist: false
+  exact:
+    hooks: [hooks/already_tried_exact.yaml]
+    persist: false
+  bloom:
+    hooks: [hooks/already_tried_bloom.yaml]
+    persist: false
+  bloom_small:
+    hooks: [hooks/already_tried_bloom_small.yaml]
+    persist: false
+  bloom_persist:
+    hooks: [hooks/already_tried_bloom.yaml]
+    persist: true
+
+run_plugins: [webmem-dead-end-loop, webmem-broken-checkout, webmem-noisy-catalog, webmem-search-dead-links, webmem-linear-signup]
+run_conditions: [none, exact, bloom, bloom_small, bloom_persist]
+seeds: [1, 2, 3, 4, 5]
+trials: 3
+parallel: 4
+timeout: 120
+
+# The model RUSH Lab's terminal serves, through its gateway.
+llm > nanoagent.llm.gateway.GatewayConfig:
+  model: null
+  model_env: RUSH_MODEL
+  base_url_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  max_tokens: 4000
+  temperature: null
+  max_attempts: 4
+  read_timeout: 300
+  input_price: 0.0
+  output_price: 0.0
+
+# RUSH Lab's own limits for a task agent (deploy/railway/nanoagent.yaml), so results match the app.
+harness > nanoagent.harness.nanoagent.NanoAgentConfig:
+  max_steps: 6
+  cost_limit: 0.10
+  token_limit: 65536
+  context_window: null
+  hooks: []
+  skills: null
+  context_files: []
+  events: null
