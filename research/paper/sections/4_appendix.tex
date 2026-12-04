@@ -30,6 +30,7 @@
 We inspect runs in a local dashboard that lists every run in a grid of use cases against harnesses. Opening a run shows one page with a header that names the task, the use case, the model and the harness, followed by five sections, namely the given inputs, the transcript, the result, the workspace and the efficiency. The transcript lists every entry in time order, grouped by model call and tool execution, and shows entries the harness injected in a color of their own.
 
 The pages that follow show, with every section unfolded, the run of Codex CLI on the first use case of the sqlite-query-writer task, which asks for an SQLite query over a bookstore schema. Before the first model call, Codex CLI injects a developer message and a user message. Over three model calls, the model reads the skill with a shell command, writes answer.json and reports the query. Codex CLI adds a short header to each tool result, which the transcript shows as injected text. The verifier finds answer.json equal to the expected output, so the verdict is right.
+\todo[inline]{This run is of an earlier task that still answers in answer.json; replace it with a run of a rebuilt task, such as grade-calculator.}
 
 \clearpage
 \includepdf[pages=-, scale=0.85, pagecommand={}]{figures/dashboard_run.pdf}
