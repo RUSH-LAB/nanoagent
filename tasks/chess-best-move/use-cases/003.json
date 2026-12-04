@@ -1,0 +1,4 @@
+{
+  "prompt": "Black to move, there's a mate here somewhere:\n\n| side  | pieces |\n|-------|--------|\n| White | Kg2, Qb8, Bg4 |\n| Black | Ke1, Ne5, Pf2, Pg3, Ph4 |\n\nwhich move?",
+  "verifier": "verifiers/verifier_003.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Position from a game I was watching, white to move:\nWhite: Kg1, Rd6, Ne5\nBlack: Ke3, Re2, Bf3, Pe4, Pf4\nIs there a checkmate in one? Give me the move.",
+  "verifier": "verifiers/verifier_005.py"
+}
