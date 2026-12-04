@@ -1,0 +1,4 @@
+{
+  "prompt": "These three came in on the wire within an hour. Same story? Use 2-word shingles and a 50% bar.\n\nr01 (2026-11-15T02:00:00Z): Summit Foxes beat the Prairie Bison 91-88 behind 26 points from Teo Lindqvist.\nr02 (2026-11-15T02:20:00Z): Summit Foxes beat the Prairie Bison 91-86 behind 26 points from Teo Lindqvist.\nr03 (2026-11-15T02:45:00Z): Summit Foxes beat the Prairie Bison 91-88 behind 28 points from Teo Lindqvist.",
+  "verifier": "verifiers/verifier_004.py"
+}

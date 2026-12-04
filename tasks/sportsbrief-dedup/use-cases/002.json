@@ -1,0 +1,7 @@
+{
+  "prompt": "I exported last week's wire reports to wire_reports.csv. Flag the redundant ones, shingle size 3, threshold 50%. Tell me which earlier report each one repeats.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "wire_reports.csv": "use-cases/files/002/wire_reports.csv"
+  }
+}
