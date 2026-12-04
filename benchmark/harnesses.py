@@ -227,7 +227,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, v
     and this checkout's runners (with the npm harnesses' installed packages), and sees only the variables
     ``credentials`` names of this process's. It connects only to localhost: its model proxy, and
     ``egress``, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY
-    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. ``venv``, the skill's
+    (Node too, with NODE_USE_ENV_PROXY); plain HTTP, never let through, fails to resolve. ``venv``, the task's
     Python environment, is readable, active and first on PATH, so its python and tools are the ones run."""
     executable = shutil.which("sandbox-exec")
     if sys.platform != "darwin" or executable is None:

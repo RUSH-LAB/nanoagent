@@ -1,6 +1,0 @@
-[project]
-name = "book-idi-flight"
-version = "0.1.0"
-description = "The Python environment of the book-idi-flight skill."
-requires-python = ">=3.13"
-dependencies = []

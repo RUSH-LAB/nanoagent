@@ -3,6 +3,6 @@ revision = 5
 requires-python = ">=3.13"
 
 [[package]]
-name = "split-bill"
+name = "bill-split"
 version = "0.1.0"
 source = { virtual = "." }

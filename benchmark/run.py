@@ -17,7 +17,7 @@ It reaches no other network but the hosts its use case lists, through plugins.eg
 sweep.py runs many at once.
 
 claude, codex and dsh run from benchmark/harnesses-npm/, which install.sh installs (npm ci) from its
-package-lock.json. `run.py prepare` (install.sh) fetches every skill's Python environment's packages; a
+package-lock.json. `run.py prepare` (install.sh) fetches every task's Python environment's packages; a
 run does not, and fails when they are missing.
 
 Setup that fails (the plugin, the reference, launching the harness) fails the run with
@@ -302,7 +302,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
 
 async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
-    file modes kept); ``venv``, the skill's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
+    file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
@@ -534,12 +534,12 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
-    # The skill's Python environment, built offline before the harness starts, off its clock, outside the
+    # The task's Python environment, built offline before the harness starts, off its clock, outside the
     # workspace; the harness reads it and the Python install it runs on.
     skill = case.skill.read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="taskbench-env-") as directory:
         venv = Path(directory).resolve() / "venv"
-        plugins.env_sync(case.skill.parent, venv, offline=True)
+        plugins.env_sync(case.env, venv, offline=True)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
         done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
@@ -590,12 +590,11 @@ def main(config: RunConfig) -> int:
 
 
 def prepare() -> int:
-    """install.sh: fetch every skill's Python environment's packages into plugins.ENV_CACHE, so a run builds it offline."""
+    """install.sh: fetch every task's Python environment's packages into plugins.ENV_CACHE, so a run builds it offline."""
     for task in plugins.task_code_hashes():
-        skill = plugins.use_cases(task)[0].skill.parent
-        print(f"fetching the environment of the skill of {task}")
+        print(f"fetching the environment of {task}")
         with tempfile.TemporaryDirectory() as scratch:
-            plugins.env_sync(skill, Path(scratch) / "venv", offline=False)
+            plugins.env_sync(plugins.use_cases(task)[0].env, Path(scratch) / "venv", offline=False)
     return 0
 
 

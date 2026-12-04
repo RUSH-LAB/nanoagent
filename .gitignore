@@ -240,3 +240,6 @@ research/paper/paper.bbl
 !tasks/*/skill/**
 !old-versions/*/use-cases/files/**
 !old-versions/*/skill/**
+
+# A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
+!tasks/*/env/
