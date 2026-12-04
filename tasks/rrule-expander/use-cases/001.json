@@ -1,4 +1,4 @@
 {
-  "prompt": "Hey, can you expand this daily recurrence rule for me? It starts at 20261001T090000, and the rule is FREQ=DAILY;INTERVAL=2;COUNT=6. I want the occurrences that fall inside the window from 20261003T000000 up to 20261013T235959, and I only need the first 3 of them. Please use the expand-rrule skill and put the result in answer.json.",
+  "prompt": "My pottery class starts 20260105T183000 and repeats with RRULE FREQ=DAILY;INTERVAL=2;COUNT=6. I'm away until the 8th, so which sessions fall between 20260108T000000 and 20260131T235959? Put them in occurrences.txt.",
   "verifier": "verifiers/verifier_001.py"
 }

@@ -1,51 +1,21 @@
-"""Use case 001 of rrule-expander: is the answer.json in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of rrule-expander: does occurrences.txt list exactly the right occurrences?
 
-    python3 tasks/rrule-expander/verifiers/verifier_001.py <run folder>
-
-answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
-written, and true or false never taken for a number. The reason names the first value that differs.
-EXPECTED None means the case is to be declined: answer.json must be {"refused": "<why>"}.
+Its nonblank lines, stripped, must be EXPECTED in order.
 """
 
-import json
-import sys
 from pathlib import Path
 
-EXPECTED = {'occurrences': ['20261003T090000', '20261005T090000', '20261007T090000'],
- 'total_count': 3,
- 'truncated': True,
- 'normalized_rrule': 'FREQ=DAILY;INTERVAL=2;COUNT=6'}
+EXPECTED = ["20260109T183000", "20260111T183000", "20260113T183000", "20260115T183000"]
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
+    path = Path(run) / "workspace" / "occurrences.txt"
+    if not path.is_file():
+        return {"correct": False, "reason": "there is no occurrences.txt"}
     try:
-        answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        return {"correct": False, "reason": "there is no answer.json"}
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        return {"correct": False, "reason": f"answer.json is not JSON: {error}"}
-    if EXPECTED is None:
-        declined = isinstance(answer, dict) and set(answer) == {"refused"} and isinstance(answer["refused"], str) and bool(answer["refused"].strip())
-        return {"correct": declined, "reason": "declined" if declined else 'the case is to be declined with {"refused": "<why>"}'}
-    pending = [("answer.json", answer, EXPECTED)]
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "answer.json equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+        lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    except UnicodeDecodeError as error:
+        return {"correct": False, "reason": f"occurrences.txt is not text: {error}"}
+    if lines != EXPECTED:
+        return {"correct": False, "reason": f"occurrences.txt lists {lines}, not {EXPECTED}"}
+    return {"correct": True, "reason": f"occurrences.txt lists the {len(EXPECTED)} right occurrences"}

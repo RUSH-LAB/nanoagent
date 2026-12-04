@@ -1,0 +1,4 @@
+{
+  "prompt": "We set up a weekly-ish check-in as FREQ=DAILY;INTERVAL=7;UNTIL=20261124T090000 starting 20261103T091500. Can you list every occurrence in November (20261101T000000 to 20261130T235959) into occurrences.txt? I want to know if the one on the 24th actually happens.",
+  "verifier": "verifiers/verifier_005.py"
+}
