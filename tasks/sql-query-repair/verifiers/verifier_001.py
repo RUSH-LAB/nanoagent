@@ -1,7 +1,7 @@
 """Use case 001 of sql-query-repair: is the answer.json in a workspace right, with the report it names?
 Standard-library Python.
 
-    python3 tasks/sql-query-repair/verifiers/verifier_001.py <workspace>
+    python3 tasks/sql-query-repair/verifiers/verifier_001.py <run folder>
 
 Any repaired query is correct when, run in SQLite on the case's three test databases, it returns the expected
 columns and rows on every one. check() runs the agent's query, and requires answer.json's results to be what
@@ -77,7 +77,8 @@ EXPECTED = {'answer.json': {'case': 'overdue-count',
                                                                                                  'c.region'}}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     root = Path(workspace)
     want = EXPECTED["answer.json"]
     try:

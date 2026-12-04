@@ -1,7 +1,7 @@
-"""Use case 001 of dinner-plan-verifier: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of dinner-plan-verifier: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/dinner-plan-verifier/verifiers/verifier_001.py <workspace>
+    python3 tasks/dinner-plan-verifier/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -21,7 +21,8 @@ EXPECTED = {'plan': {'kind': 'schedule',
                     {'step_id': 'cook-beans', 'start_minute': 1072, 'equipment_id': 'burner-1'}]}}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     SERVING = 1080
     EARLIEST = 960
     OPTIMAL = 1015

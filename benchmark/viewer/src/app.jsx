@@ -1,5 +1,5 @@
 // The run viewer: a grid of task / use case × model · harness, and one run on a full-window page: result.json's
-// given, transcript.json's entries, then result.json's result, workspace and efficiency, each collapsible.
+// given, transcript.json's entries, then result.json's result (EXPECTED beside the workspace's files) and efficiency, each collapsible.
 // Every label is the name of the field or entry type it shows.
 // #run=<folder>&section=transcript opens a run at that section.
 import {useEffect, useState} from 'react';
@@ -20,8 +20,8 @@ const sec = (x) => `${Number(x).toFixed(x < 10 ? 2 : 1)} s`;
 const usd = (x) => `$${Number(x).toFixed(4)}`;
 const num = (x) => Number(x).toLocaleString();
 const SEP = '\u0000';
-const SECTIONS = ['given', 'transcript', 'result', 'workspace', 'efficiency'];
-const OPEN = {given: true, transcript: false, result: true, workspace: false, efficiency: false};
+const SECTIONS = ['given', 'transcript', 'result', 'efficiency'];
+const OPEN = {given: true, transcript: false, result: true, efficiency: false};
 const STORED = 'viewer.sections';
 
 // Which sections are open, kept in localStorage across runs; the defaults when it can't be read.
@@ -218,10 +218,9 @@ function Run({id, section, onClose}) {
           <Block title="final_message" value={d.result.final_message} />
           <div className="compare">
             <Block title="expected" value={d.result.expected} />
-            <Block title="answer_json" value={d.result.answer_json} />
+            <Block title="workspace" value={d.workspace} />
           </div>
         </>)}
-        {fold('workspace', <Block title="workspace" value={d.workspace} />)}
         {fold('efficiency', (
           <Pairs items={[
             ...Object.entries(d.efficiency.seconds).map(([k, v]) => [`seconds.${k}`, v == null ? 'null' : sec(v)]),

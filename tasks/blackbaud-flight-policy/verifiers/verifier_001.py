@@ -1,6 +1,6 @@
-"""Use case 001 of blackbaud-flight-policy: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of blackbaud-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/blackbaud-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/blackbaud-flight-policy/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers: the decision, offer, cabin and approver must equal EXPECTED, while the
 reason may be either rule the booking rests on (the lowest fare, or the leadership-team limit that ruled out the
@@ -22,7 +22,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

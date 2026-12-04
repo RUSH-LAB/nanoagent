@@ -1,7 +1,7 @@
-"""Use case 001 of logical-expression-grading: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of logical-expression-grading: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/logical-expression-grading/verifiers/verifier_001.py <workspace>
+    python3 tasks/logical-expression-grading/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'question_id': 'garden-watering',
  'student_id': 'synthetic-04',
@@ -24,12 +25,13 @@ EXPECTED = {'question_id': 'garden-watering',
                 'Negating R and adding D yields (F AND D) AND NOT R, which matches the required truth table.'}
 
 
-def check(workspace):
+def check(run):
     """
     Judge an agent's answer for the single case described in the prompt.
 
     Reads workspace/answer.json and checks it against the task's verifier rules.
     """
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import re
     import itertools

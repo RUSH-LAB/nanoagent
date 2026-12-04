@@ -1,7 +1,7 @@
-"""Use case 001 of keyword-rubric: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of keyword-rubric: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/keyword-rubric/verifiers/verifier_001.py <workspace>
+    python3 tasks/keyword-rubric/verifiers/verifier_001.py <run folder>
 
 Many rubrics are right, so check scores the rubric the way the task does: answer.json must hold only
 question_id NQ004 and a valid rubric, and the rubric's scores of the five dataset responses must be within a
@@ -21,7 +21,8 @@ EXPECTED = {'question_id': 'NQ004',
             {'alternatives': [{'all_of': ['popped'], 'none_of': []}]}]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

@@ -1,7 +1,7 @@
-"""Use case 001 of regex-from-examples: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of regex-from-examples: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/regex-from-examples/verifiers/verifier_001.py <workspace>
+    python3 tasks/regex-from-examples/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,11 +10,13 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'format': 'octet', 'pattern': '(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])'}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     from pathlib import Path
 

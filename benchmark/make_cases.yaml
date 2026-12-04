@@ -95,12 +95,12 @@ others_prompt: |-
 
   Reply with exactly one JSON object and nothing else: {{"others": [<up to three other answers, each a complete answer of the same shape>]}}, or {{"others": []}} when the right answer is unique. When the answer comes with files and another answer's files would differ too (such as a receipt under another run id), write that entry as {{"answer": <it>, "files": {{<its files, each path to its exact text>}}}}. Do not list the same answer with its lists in another order. When the answer holds code (a function, a query), always give at least one other correct implementation, written differently.
 
-# The model's request for check(workspace) of a case with several correct answers: code keeps it only when it
+# The model's request for check(run) of a case with several correct answers: code keeps it only when it
 # agrees with the plugin's verifier on EXPECTED, the other answers and every copy with one value changed.
 check_prompt: |-
-  Write the Python function `def check(workspace):` that judges a coding agent's answer to one case of this task. The case has several correct answers, so it must decide by the task's rules, exactly as the task's own verifier (below) does, not by equality with one answer.
+  Write the Python function `def check(run):` that judges a coding agent's answer to one case of this task. The case has several correct answers, so it must decide by the task's rules, exactly as the task's own verifier (below) does, not by equality with one answer.
 
-  It reads workspace/answer.json (Path(workspace) / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. It reads only files under Path(workspace) (and the task's data files when named below): never an absolute path, never "..". A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. When the answer holds code, check judges it by running the task's tests on it, never by comparing its text: write the code and a test script to a temporary folder (tempfile), and run it with subprocess.run([sys.executable, "-I", <script>], cwd=<that folder>, timeout=<seconds>, env={{}}, capture_output=True); any other correct code must pass, and code whose body does nothing must fail. When EXPECTED maps file paths (answer.json among them) to their contents, the agent writes each of those files and check reads and judges each one from the workspace (a .json file as JSON). Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
+  `run` is the run's folder: the agent's files are under Path(run) / "workspace". It reads workspace/answer.json (Path(run) / "workspace" / "answer.json") and returns {{"correct": <bool>, "reason": "<why, naming what is wrong>"}}. It is standard-library Python. Everything it needs goes inside the function: imports, the case's data as literals, any helper as a nested function. A module-level EXPECTED (one correct answer, below) and `import sys` are there already; nothing else is, so import what check uses (json, Path, ...) inside it. It must pass ruff: no unused name. It reads only files under Path(run) / "workspace" (and the task's data files when named below): never an absolute path, never "..". A missing answer.json, one that is not JSON, or {{"refused": ...}} is wrong. When the answer holds code, check judges it by running the task's tests on it, never by comparing its text: write the code and a test script to a temporary folder (tempfile), and run it with subprocess.run([sys.executable, "-I", <script>], cwd=<that folder>, timeout=<seconds>, env={{}}, capture_output=True); any other correct code must pass, and code whose body does nothing must fail. When EXPECTED maps file paths (answer.json among them) to their contents, the agent writes each of those files and check reads and judges each one from the workspace (a .json file as JSON). Fields the answer must hold exactly (such as a flag the skill fixes) must equal EXPECTED's.
 
   The task: {description}
 
@@ -120,7 +120,7 @@ check_prompt: |-
   The task's verifier:
   {verifier}
 
-  Reply with the function only, starting with `def check(workspace):`, in one ```python block.
+  Reply with the function only, starting with `def check(run):`, in one ```python block.
 
 # The model's request for a task's SKILL.md description and body: a general how-to, which code checks holds no case value.
 skill_prompt: |-

@@ -1,7 +1,7 @@
-"""Use case 001 of quake-finder: are the files in a workspace right? Standard-library Python, made by
+"""Use case 001 of quake-finder: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/quake-finder/verifiers/verifier_001.py <workspace>
+    python3 tasks/quake-finder/verifiers/verifier_001.py <run folder>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, a .jsonl file's lines each parsed, a binary file's {"sha256": <hex digest>}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
@@ -33,7 +33,8 @@ EXPECTED = {'answer.json': {'event_ids': ['usp000fjta', 'usp000fjva', 'usp000fjx
                             'sha256': '750e7dea4dda9e93a05bd89ae2cfddd1fefb8a6924b079fd3433dc52da9114d6'}]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         try:

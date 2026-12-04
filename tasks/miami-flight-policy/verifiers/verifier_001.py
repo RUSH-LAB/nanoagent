@@ -1,6 +1,6 @@
-"""Use case 001 of miami-flight-policy: is the answer.json in a workspace right?
+"""Use case 001 of miami-flight-policy: is the answer.json in a run's workspace right?
 
-    python3 tasks/miami-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/miami-flight-policy/verifiers/verifier_001.py <run folder>
 
 The case has several correct answers. answer.json must have exactly EXPECTED's fields; decision, offer_id and
 cabin must equal EXPECTED's, and reason_code, approver and clause must each be one of the values the travel
@@ -14,7 +14,8 @@ from pathlib import Path
 EXPECTED = {"decision": "BOOK", "offer_id": "E35V-AJFC", "cabin": "PREMIUM_ECONOMY", "reason_code": "FARE_WITHIN_TOLERANCE", "approver": "NONE", "clause": "AIR_TRAVEL"}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

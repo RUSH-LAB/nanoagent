@@ -1,7 +1,7 @@
-"""Use case 001 of caption-writer: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of caption-writer: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/caption-writer/verifiers/verifier_001.py <workspace>
+    python3 tasks/caption-writer/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -17,8 +17,9 @@ from pathlib import Path
 EXPECTED = {'caption': 'green in bottom-left'}
 
 
-def check(workspace):
+def check(run):
     # The case's pictures
+    workspace = Path(run) / "workspace"
     first = [
         "WWGGWW",
         "WWGWWW",

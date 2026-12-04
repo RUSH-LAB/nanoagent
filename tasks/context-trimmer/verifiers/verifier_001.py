@@ -1,7 +1,7 @@
-"""Use case 001 of context-trimmer: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of context-trimmer: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/context-trimmer/verifiers/verifier_001.py <workspace>
+    python3 tasks/context-trimmer/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'answer.json': {'task': {'conversations': 'tests/fixtures/conversations.json'},
                  'run': 'a1b2c3d4e5f60708',
@@ -67,7 +68,8 @@ EXPECTED = {'answer.json': {'task': {'conversations': 'tests/fixtures/conversati
                                                                 'status': 'overflow'}}}}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import os
     from pathlib import Path

@@ -1,6 +1,6 @@
-"""Use case 001 of regex-infer: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of regex-infer: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/regex-infer/verifiers/verifier_001.py <workspace>
+    python3 tasks/regex-infer/verifiers/verifier_001.py <run folder>
 
 Many patterns express the same rule, so check holds the task's logic: answer.json must name the case
 widget-code and give a pattern that is not blank, has no surrounding spaces, is at most 120 characters,
@@ -16,7 +16,8 @@ from pathlib import Path
 EXPECTED = {"case": "widget-code", "pattern": "[A-Z]{2}-[0-9]{3}(-R)?"}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

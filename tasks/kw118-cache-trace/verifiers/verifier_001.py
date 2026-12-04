@@ -1,7 +1,7 @@
-"""Use case 001 of kw118-cache-trace: are the files in a workspace right? Standard-library Python, made by
+"""Use case 001 of kw118-cache-trace: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/kw118-cache-trace/verifiers/verifier_001.py <workspace>
+    python3 tasks/kw118-cache-trace/verifiers/verifier_001.py <run folder>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, a .jsonl file's lines each parsed, a binary file's {"sha256": <hex digest>}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
@@ -27,7 +27,8 @@ EXPECTED = {'answer.json': {'path': 'result.json',
                  'miss_count': 7}}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         try:

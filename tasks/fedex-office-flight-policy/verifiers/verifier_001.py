@@ -1,7 +1,7 @@
-"""Use case 001 of fedex-office-flight-policy: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of fedex-office-flight-policy: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/fedex-office-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/fedex-office-flight-policy/verifiers/verifier_001.py <run folder>
 
 The handbook accepts several codes for this case, so check takes each field from the set it accepts;
 EXPECTED is one correct answer. The reason names the first field that is not accepted.
@@ -19,7 +19,8 @@ EXPECTED = {'decision': 'BOOK',
  'clause': 'CLASS_OF_SERVICE'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

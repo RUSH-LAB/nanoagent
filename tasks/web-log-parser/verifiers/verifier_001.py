@@ -1,7 +1,7 @@
-"""Use case 001 of web-log-parser: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of web-log-parser: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/web-log-parser/verifiers/verifier_001.py <workspace>
+    python3 tasks/web-log-parser/verifiers/verifier_001.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
 written, and true or false never taken for a number. The reason names the first value that differs.
@@ -29,7 +29,8 @@ EXPECTED = {'kind': 'error',
  'category': 'timeout'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

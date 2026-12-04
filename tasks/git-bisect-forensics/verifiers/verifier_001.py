@@ -1,7 +1,7 @@
 """Use case 001 of git-bisect-forensics: is the bisect in a workspace right and proven by its receipts?
 Standard-library Python.
 
-    python3 tasks/git-bisect-forensics/verifiers/verifier_001.py <workspace>
+    python3 tasks/git-bisect-forensics/verifiers/verifier_001.py <run folder>
 
 The case has many correct answers: any run id, and any test calls within the budget that prove the answer.
 EXPECTED is one of them. check judges by the task's rules, as the plugin's verifier does: the latest run's
@@ -33,7 +33,8 @@ EXPECTED = {'answer.json': {'repo': 'csvsum',
  'bisect/runs.jsonl': [{'repo': 'csvsum', 'run': '4975a76c96a9d490'}]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     import hashlib
 
     repo = "csvsum"

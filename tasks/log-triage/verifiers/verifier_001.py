@@ -1,7 +1,7 @@
-"""Use case 001 of log-triage: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of log-triage: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/log-triage/verifiers/verifier_001.py <workspace>
+    python3 tasks/log-triage/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -18,7 +18,8 @@ EXPECTED = {'case': 'edge-proxy',
  'evidence': '2026-03-14 16:45:00 ERROR edge: unknown directive "proxy_pas" in /etc/edge/proxy.conf:42'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     expected = EXPECTED
 
     log_lines = [

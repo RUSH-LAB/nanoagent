@@ -1,7 +1,7 @@
-"""Use case 001 of binge-watch-planner: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of binge-watch-planner: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/binge-watch-planner/verifiers/verifier_001.py <workspace>
+    python3 tasks/binge-watch-planner/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers: the run token is the agent's own choice of 16 lowercase hex digits, so
 check() takes EXPECTED with its run token swapped for the one answer.json names and requires every file to equal
@@ -9,6 +9,7 @@ it exactly.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'answer.json': {'task': {'watchlist': 'watchlist.json', 'free_time': 'free_time.json'},
                  'run': '8ff82d4bea3ab23e',
@@ -84,7 +85,8 @@ EXPECTED = {'answer.json': {'task': {'watchlist': 'watchlist.json', 'free_time':
  'reports/8ff82d4bea3ab23e/watchlist.json': {'run': '8ff82d4bea3ab23e', 'watchlist': 'watchlist.json'}}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import re
     from pathlib import Path

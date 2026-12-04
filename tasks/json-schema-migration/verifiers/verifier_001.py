@@ -1,7 +1,7 @@
-"""Use case 001 of json-schema-migration: are the files in a workspace right? Standard-library Python, made by
+"""Use case 001 of json-schema-migration: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/json-schema-migration/verifiers/verifier_001.py <workspace>
+    python3 tasks/json-schema-migration/verifiers/verifier_001.py <run folder>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, a file whose exact bytes matter its {"sha256": <hex digest>}, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
@@ -21,7 +21,8 @@ EXPECTED = {'answer.json': {'batch': 'international',
  'reports/result-55bee9ba6fccb9cd6ea3de06217f098ce1c1efbf99329dbe7b7cf870457b7294.json': {'sha256': '55bee9ba6fccb9cd6ea3de06217f098ce1c1efbf99329dbe7b7cf870457b7294'}}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         try:

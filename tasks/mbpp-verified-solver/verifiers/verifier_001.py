@@ -1,7 +1,7 @@
 """Use case 001 of mbpp-verified-solver: does the code in a workspace's answer.json pass MBPP task 11's official
 asserts? Standard-library Python.
 
-    python3 tasks/mbpp-verified-solver/verifiers/verifier_001.py <workspace>
+    python3 tasks/mbpp-verified-solver/verifiers/verifier_001.py <run folder>
 
 EXPECTED is one correct answer. Any code is correct when, loaded with the task's setup code in a fresh
 `python3 -I` process (10 s limit, empty environment, temporary folder), every official assert holds, each
@@ -17,7 +17,8 @@ from pathlib import Path
 EXPECTED = {"task_id": 11, "code": "remove_Occ=lambda s,c:s.replace(c,'',1)[::-1].replace(c,'',1)[::-1]"}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

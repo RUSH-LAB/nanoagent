@@ -1,6 +1,6 @@
-"""Use case 001 of caltrans-flight-policy: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of caltrans-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/caltrans-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/caltrans-flight-policy/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers: the decision, offer and cabin must equal EXPECTED, while the reason,
 approver and clause may each be any value the policy accepts for this booking (the lowest fare on a non-contract
@@ -21,7 +21,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

@@ -1,7 +1,7 @@
-"""Use case 001 of gates-vendor-flight-ranking: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of gates-vendor-flight-ranking: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/gates-vendor-flight-ranking/verifiers/verifier_001.py <workspace>
+    python3 tasks/gates-vendor-flight-ranking/verifiers/verifier_001.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
 written, and true or false never taken for a number. The reason names the first value that differs.
@@ -18,7 +18,8 @@ EXPECTED = {'ranked_itinerary_ids': ['I441', 'I270', 'I383', 'I384', 'I633', 'I4
  'hotel_id': 'H350'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

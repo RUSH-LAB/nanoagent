@@ -1,7 +1,7 @@
-"""Use case 001 of retrieval-metrics-auditor: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of retrieval-metrics-auditor: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/retrieval-metrics-auditor/verifiers/verifier_001.py <workspace>
+    python3 tasks/retrieval-metrics-auditor/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'run_id': 'run-01-lsh-ast-t03',
  'queries_total': 15,
@@ -23,7 +24,8 @@ EXPECTED = {'run_id': 'run-01-lsh-ast-t03',
  'latency_p95_ms': 1.0}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import math
     from pathlib import Path

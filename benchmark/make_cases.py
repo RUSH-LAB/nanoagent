@@ -136,7 +136,7 @@ class MakeCasesConfig(Config):
     # The model's request for other answers as correct as a pinned one: the task's {description} and
     # {instructions}, the case's {context}, {data} and {answer}.
     others_prompt: str = MISSING
-    # The model's request for a check(workspace) of a case with several correct answers: the task's
+    # The model's request for a check(run) of a case with several correct answers: the task's
     # {description}, {instructions} and plugin {verifier} source, the case's {context}, {data}, {expected}
     # (one correct answer) and {others} (the other answers the plugin's verifier accepts).
     check_prompt: str = MISSING
@@ -1326,14 +1326,14 @@ def make_case(config: MakeCasesConfig, client: OpenAI, spend: Spend, plugin: str
 # ---------------------------------------------------------------------------------------------------
 # Making a task, tasks/<plugin>/ (plugins.py), from cases/<plugin>.json: its skill (the general how-to), a use
 # case per case (the prompt the agent gets, with the case's data in plain English) and a standalone verifier
-# per case (EXPECTED and check(workspace), standard-library Python). The submission is read only here: to
+# per case (EXPECTED and check(run), on the run's folder, standard-library Python). The submission is read only here: to
 # pin each case's answer, to learn the rules, and to prove the verifier right.
 
 VERIFIER = """\
-\"\"\"Use case {id} of {plugin}: is the answer.json in a workspace right? Standard-library Python, made by
+\"\"\"Use case {id} of {plugin}: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
+    python3 tasks/{plugin}/verifiers/verifier_{id}.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
 written, and true or false never taken for a number. The reason names the first value that differs.
@@ -1347,7 +1347,8 @@ from pathlib import Path
 EXPECTED = {expected}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -1381,10 +1382,10 @@ if __name__ == "__main__":
 
 
 VERIFIER_FILES = """\
-\"\"\"Use case {id} of {plugin}: are the files in a workspace right? Standard-library Python, made by
+\"\"\"Use case {id} of {plugin}: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
+    python3 tasks/{plugin}/verifiers/verifier_{id}.py <run folder>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, a .jsonl file's lines each parsed, a binary file's {{"sha256": <hex digest>}}, any other file's exact text,
@@ -1401,7 +1402,8 @@ from pathlib import Path
 EXPECTED = {expected}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         want = EXPECTED[name]
@@ -1449,10 +1451,10 @@ if __name__ == "__main__":
 """
 
 VERIFIER_RULES = """\
-\"\"\"Use case {id} of {plugin}: is the answer.json in a workspace right? Standard-library Python, made by
+\"\"\"Use case {id} of {plugin}: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/{plugin}/verifiers/verifier_{id}.py <workspace>
+    python3 tasks/{plugin}/verifiers/verifier_{id}.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -1962,12 +1964,12 @@ def plugin_accepts(manifest, task, arguments, reference, answer: dict[str, Any],
 
 
 def verdicts(path: Path, answers: list[Any], with_files: bool) -> list[bool]:
-    """The verifier file's verdict on each answer, written as an agent writes it (written_expected)."""
+    """The verifier file's verdict on each answer, written in a run's workspace as an agent writes it (written_expected)."""
     verifier = plugins.load_verifier(path)
     found = []
     for answer in answers:
         with tempfile.TemporaryDirectory() as scratch:
-            written_expected(Path(scratch), answer, with_files)
+            written_expected(Path(scratch) / "workspace", answer, with_files)
             found.append(plugins.run_check(verifier, Path(scratch))["correct"])
     return found
 
@@ -1985,7 +1987,7 @@ def rules_check(
         description=task.description, instructions=task.instructions, verifier=verifier_source, context=context, data=json.dumps(data, indent=2, ensure_ascii=False),
         expected=json.dumps(expected, ensure_ascii=False), others=json.dumps(others, ensure_ascii=False),
     ) + ("" if plugins.CASE_ENV.get() is None else (
-        f"\n\nThe case's prepared environment: its Python is Path(workspace) / {json.dumps(plugins.CASE_ENV.get())} / \".venv\" / \"bin\" / \"python\"."
+        f"\n\nThe case's prepared environment: its Python is Path(run) / \"workspace\" / {json.dumps(plugins.CASE_ENV.get())} / \".venv\" / \"bin\" / \"python\"."
         " Run the task's tests with it via subprocess (a timeout, an empty environment but PATH, cwd inside the workspace), never the network."
     )) + ("" if TOOL_RUNS.get() is None else (
         "\n\nThe plugin's tool record (the files its own tools write from the answer, such as a test run's record or a saved"
@@ -2011,9 +2013,9 @@ def rules_check(
             for resource, content in resources.items():
                 (path.parents[1] / "skill" / name / resource).write_text(content, encoding="utf-8")
             try:
-                head = code.split("def check(workspace):", 1)[0]
-                if "def check(workspace):" not in code or not all(re.match(r"(import|from) \w", line) for line in head.splitlines() if line.strip()):
-                    raise ValueError("the reply must be one function, `def check(workspace):`, with everything it needs inside it (standard-library imports may come before it)")
+                head = code.split("def check(run):", 1)[0]
+                if "def check(run):" not in code or not all(re.match(r"(import|from) \w", line) for line in head.splitlines() if line.strip()):
+                    raise ValueError("the reply must be one function, `def check(run):`, with everything it needs inside it (standard-library imports may come before it)")
                 linted(path)
                 found = verdicts(path, [answer for answer, _ in judged], with_files)
                 wrong = [(answer, accepted) for (answer, accepted), given in zip(judged, found) if given != accepted]
@@ -2180,7 +2182,7 @@ def proven(path: Path, expected: Any, with_files: bool, spared: list[Any] = ()) 
 
     def correct(answer: Any) -> bool:
         with tempfile.TemporaryDirectory() as scratch:
-            written_expected(Path(scratch), answer, with_files)
+            written_expected(Path(scratch) / "workspace", answer, with_files)
             return plugins.run_check(verifier, Path(scratch))["correct"]
 
     if not correct(expected if expected is not None else {"refused": "it cannot be done"}):
@@ -2515,8 +2517,8 @@ def reshaped(text: str, schema: dict[str, Any], paths: set[str] = frozenset()) -
     """A SKILL.md with its answer shape re-rendered from the output's JSON ``schema`` (each placeholder kept,
     a number's, a boolean's or a nullable value's written without quotes, with its type first) and every
     other file's "in the current directory" made "in your working directory (the folder you were started in)";
-    the answer.json clause is left to benchmark/answer_location.py."""
-    # The answer.json clause is benchmark/answer_location.py's (plugins.ANSWER_LOCATION); any other file's location is said plainly.
+    the answer.json clause made plugins.ANSWER_LOCATION."""
+    # The answer.json clause is plugins.ANSWER_LOCATION; any other file's location is said plainly.
     text = text.replace("Write `answer.json` in your working directory (the folder you were started in)", plugins.ANSWER_LOCATION)  # an interim wording
     text = re.sub(r"(?<!Write `answer\.json` )in the current directory", "in your working directory (the folder you were started in)", text)
     # Where a file goes is said one way: relative to the agent's working directory.
@@ -2618,7 +2620,7 @@ def main(config: MakeCasesConfig) -> int:
     for plugin, needs in verdicts.items():
         if needs not in (None, UNCHECKABLE):
             del existing[plugin]
-    # A made task keeps its cases in use-cases/: each verifier file must hold EXPECTED and check(workspace).
+    # A made task keeps its cases in use-cases/: each verifier file must hold EXPECTED and check(run).
     # A made task holds use-cases/*.json; a folder of leftovers only (verifiers/__pycache__) is none.
     made_tasks = sorted(folder.name for folder in plugins.TASKS.iterdir() if folder.is_dir() and any(folder.glob("use-cases/*.json")))
     broken = {}

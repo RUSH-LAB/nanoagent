@@ -1,7 +1,7 @@
-"""Use case 001 of holiday-deadline: are the files in a workspace right? Standard-library Python, made by
+"""Use case 001 of holiday-deadline: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/holiday-deadline/verifiers/verifier_001.py <workspace>
+    python3 tasks/holiday-deadline/verifiers/verifier_001.py <run folder>
 
 EXPECTED maps each file the workspace must hold to its content: a .json file's parsed JSON, a .jsonl file's
 lines each parsed. holidays/receipts.jsonl is the case's input file, which the prompt says to leave
@@ -29,7 +29,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         try:

@@ -1,6 +1,6 @@
-"""Use case 001 of defra-flight-policy: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of defra-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/defra-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/defra-flight-policy/verifiers/verifier_001.py <run folder>
 
 The journey is exactly 5 hours, which the handbook leaves open, so the case has several correct answers.
 EXPECTED is one of them. check accepts a hold (FLAG_FOR_APPROVAL) of either reading's fare, the cheapest
@@ -23,7 +23,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

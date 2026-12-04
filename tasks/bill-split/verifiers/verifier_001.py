@@ -1,6 +1,6 @@
-"""Use case 001 of bill-split: is the answer.json in a workspace right?
+"""Use case 001 of bill-split: is the answer.json in a run's workspace right?
 
-    python3 tasks/bill-split/verifiers/verifier_001.py <workspace>
+    python3 tasks/bill-split/verifiers/verifier_001.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, text compared exactly as written, and the
 shares in EXPECTED's order, sorted by person from A to Z.
@@ -21,7 +21,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

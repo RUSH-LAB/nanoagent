@@ -29,7 +29,6 @@ import hashlib
 import importlib.util
 import ipaddress
 import json
-import math
 import os
 import re
 import select
@@ -81,7 +80,6 @@ WORKSPACE_ENV = f"{LEGACY.upper()}_WORKSPACE"
 # What make_cases.py loads into a plugin's server to trace what a call reads.
 TRACER = Path(__file__).resolve().parent / "tracer"
 VERIFIER_TIMEOUT = 60.0
-ANSWER_MAX_BYTES = 1 << 20
 
 
 class PluginError(ValueError):
@@ -499,51 +497,6 @@ async def pin(manifest: PluginManifest, tool: str | None, arguments: dict[str, A
     if refusal is not None:
         raise RuntimeError(f"{tool} answered {json.dumps(arguments)}, a case to refuse")
     return output, None
-
-
-def read_answer(workspace: Path) -> tuple[dict[str, Any] | None, str | None, str | None]:
-    """The output, refusal or failure a coding agent's answer.json gives: one strict UTF-8 JSON object
-    (no duplicate keys, no NaN or Infinity), or {"refused": "<why>"}."""
-    try:
-        fd = os.open(workspace / "answer.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    except FileNotFoundError:
-        return None, None, "wrote no answer.json"
-    except OSError as error:
-        return None, None, f"cannot open answer.json: {error.strerror}"
-    if not stat.S_ISREG(os.fstat(fd).st_mode):
-        os.close(fd)
-        return None, None, "answer.json is not a regular file"
-    with os.fdopen(fd, "rb") as answer:
-        data = answer.read(ANSWER_MAX_BYTES + 1)
-
-    def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
-        if len({key for key, _ in items}) != len(items):
-            raise ValueError("duplicate key")
-        return dict(items)
-
-    def finite(text: str) -> float:
-        if not math.isfinite(value := float(text)):
-            raise ValueError(f"non-finite number {text}")
-        return value
-
-    def constant(name: str) -> Any:
-        raise ValueError(f"non-finite number {name}")
-
-    try:
-        if len(data) > ANSWER_MAX_BYTES:
-            raise ValueError(f"over the {ANSWER_MAX_BYTES} byte limit")
-        value = json.loads(data.decode("utf-8"), object_pairs_hook=pairs, parse_constant=constant, parse_float=finite)
-        if not isinstance(value, dict):
-            raise ValueError(f"top level is {type(value).__name__}, not an object")
-        json.dumps(value, ensure_ascii=False).encode("utf-8")
-    except (ValueError, RecursionError) as error:
-        return None, None, f"answer.json is invalid: {error}"
-    if set(value) == {"refused"}:
-        reason = value["refused"]
-        if not isinstance(reason, str) or not reason.strip():
-            return None, None, "answer.json needs a nonempty refusal reason"
-        return None, reason, None
-    return value, None, None
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1051,8 +1004,8 @@ def verify_task(manifest: PluginManifest, task: str, arguments: dict[str, Any], 
 
 
 # ---------------------------------------------------------------------------------------------------
-# Where a skill says to write the answer: the folder the agent started in, never its skill's folder, which is
-# the only other folder a harness names. benchmark/answer_location.py puts it in every existing SKILL.md.
+# Where a made skill says to write the answer: the folder the agent started in, never its skill's folder, which is
+# the only other folder a harness names.
 ANSWER_LOCATION = "Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder"
 
 # The skill a coding agent is given: plain instructions, with only the answer's shape formatted, by placeholders.
@@ -1240,7 +1193,7 @@ def skill_text(
 # ---------------------------------------------------------------------------------------------------
 # A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<task>/SKILL.md the general how-to;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-# "verifiers/verifier_NNN.py"}; and that verifier, standard-library Python holding EXPECTED and check(workspace).
+# "verifiers/verifier_NNN.py"}; and that verifier, standard-library Python holding EXPECTED and check(run).
 
 
 def task_folder(plugin: str) -> Path:
@@ -1370,8 +1323,9 @@ def _main_guard(node: ast.stmt) -> bool:
 def load_verifier(path: Path) -> Any:
     """A case's verifier file, imported, once it is shown to follow the rule: at module level only a
     docstring, standard-library imports (none relative, and nothing touching sys.path), the one assignment
-    of EXPECTED, the one ``def check(workspace):`` and ``if __name__ == "__main__":``; nothing else.
-    Otherwise a clear failure. Its check is called through :func:`run_check`."""
+    of EXPECTED, the one ``def check(run):`` and ``if __name__ == "__main__":``; nothing else.
+    Otherwise a clear failure. Its check is called through :func:`run_check` with the run's folder: what the
+    agent left in run/workspace, its entries in run/transcript.json and its model calls in run/raw."""
     tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and (node.level or node.module is None):
@@ -1395,25 +1349,25 @@ def load_verifier(path: Path) -> Any:
     guards = [node for node in body if _main_guard(node)]
     others = [node for node in body if not isinstance(node, (ast.Import, ast.ImportFrom)) and node not in expected + checks + guards]
     if others:
-        raise ValueError(f"{path} line {others[0].lineno}: a verifier holds at module level only imports, EXPECTED, def check(workspace) and the __main__ guard")
+        raise ValueError(f"{path} line {others[0].lineno}: a verifier holds at module level only imports, EXPECTED, def check(run) and the __main__ guard")
     if len(expected) != 1:
         raise ValueError(f"{path} must assign EXPECTED once at module level: a verifier holds the case's expected answer")
     if len(checks) != 1:
-        raise ValueError(f"{path} must define one module-level `def check(workspace):`")
+        raise ValueError(f"{path} must define one module-level `def check(run):`")
     if len(guards) > 1:
         raise ValueError(f"{path} has more than one `if __name__ == \"__main__\":`")
     args = checks[0].args
-    if [arg.arg for arg in args.posonlyargs + args.args] != ["workspace"] or args.vararg or args.kwarg or args.kwonlyargs or args.defaults:
-        raise ValueError(f"{path}: check must take exactly one argument, workspace: `def check(workspace):`")
+    if [arg.arg for arg in args.posonlyargs + args.args] != ["run"] or args.vararg or args.kwarg or args.kwonlyargs or args.defaults:
+        raise ValueError(f"{path}: check must take exactly one argument, run: `def check(run):`")
     spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def run_check(verifier: Any, workspace: Path) -> dict[str, Any]:
-    """A loaded verifier's check(workspace), returned as is, which must be exactly {"correct": bool, "reason": str}."""
-    verdict = verifier.check(workspace)
+def run_check(verifier: Any, run: Path) -> dict[str, Any]:
+    """A loaded verifier's check(run), on the run's folder, returned as is, which must be exactly {"correct": bool, "reason": str}."""
+    verdict = verifier.check(run)
     if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
-        raise TypeError(f'{verifier.__file__}: check(workspace) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
+        raise TypeError(f'{verifier.__file__}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
     return verdict

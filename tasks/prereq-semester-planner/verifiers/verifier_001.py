@@ -1,7 +1,7 @@
-"""Use case 001 of prereq-semester-planner: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of prereq-semester-planner: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/prereq-semester-planner/verifiers/verifier_001.py <workspace>
+    python3 tasks/prereq-semester-planner/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -21,7 +21,8 @@ EXPECTED = {'blocker': None,
                {'courses': ['COMP 321']}]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     courses = [
         {"code": "MATH 101", "credits": 3, "prereqs": []},
         {"code": "COMP 140", "credits": 4, "prereqs": []},

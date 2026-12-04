@@ -1,7 +1,7 @@
-"""Use case 001 of open-ended-rubric-grading: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of open-ended-rubric-grading: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/open-ended-rubric-grading/verifiers/verifier_001.py <workspace>
+    python3 tasks/open-ended-rubric-grading/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the plugin's own rule, not by equality: EXPECTED is
 one correct answer. The receipt the answer names must hash to its id and hold one grade per criterion; each
@@ -10,6 +10,7 @@ the range of the five teachers' totals.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {
     "answer.json": {"receipt_ids": ["fcf7763e1dab9b05f6efb12a4ba4fe9e222bfb08d9c23987276afb6dbffe3017"]},
@@ -34,7 +35,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import hashlib
     import json
     import re

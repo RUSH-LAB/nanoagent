@@ -1,7 +1,7 @@
-"""Use case 001 of ce52-booklet-page-imposer: are the files in a workspace right? Standard-library Python, made by
+"""Use case 001 of ce52-booklet-page-imposer: are the files in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/ce52-booklet-page-imposer/verifiers/verifier_001.py <workspace>
+    python3 tasks/ce52-booklet-page-imposer/verifiers/verifier_001.py <run folder>
 
 EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
 JSON, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
@@ -91,7 +91,8 @@ EXPECTED = {'answer.json': {'run': '0123456789abcdef0123456789abcdef',
                                                                 'back_right': '7'}]}}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     pending = []
     for name in reversed(list(EXPECTED)):
         try:

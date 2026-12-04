@@ -1,6 +1,6 @@
-"""Use case 001 of minesweeper-verifier: is the answer.json in a workspace right?
+"""Use case 001 of minesweeper-verifier: is the answer.json in a run's workspace right?
 
-    python3 tasks/minesweeper-verifier/verifiers/verifier_001.py <workspace>
+    python3 tasks/minesweeper-verifier/verifiers/verifier_001.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, text compared exactly as written, whole
 numbers never taken for text, and the history in the order played.
@@ -26,7 +26,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

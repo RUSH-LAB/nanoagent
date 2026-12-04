@@ -1,7 +1,7 @@
-"""Use case 001 of preference-aware-flight-booking: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of preference-aware-flight-booking: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/preference-aware-flight-booking/verifiers/verifier_001.py <workspace>
+    python3 tasks/preference-aware-flight-booking/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'answer.json': {'run_id': '0123456789ab', 'offer_id': '20261203-10', 'seat': 'WINDOW'},
  'runs/0123456789ab/trip.json': {'booking_date': '2026-12-01',
@@ -41,7 +42,8 @@ EXPECTED = {'answer.json': {'run_id': '0123456789ab', 'offer_id': '20261203-10',
                                      'travel_date': '2026-12-03'}}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     from pathlib import Path
 

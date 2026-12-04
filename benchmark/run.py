@@ -8,7 +8,8 @@ Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
 The harness gets the config's system prompt, the use case's prompt
 verbatim and the task's SKILL.md, installed in the folder of its private home it reads skills from; the
-use case's verifier file judges the workspace against its stored EXPECTED. A run reads only tasks/<plugin>/
+use case's verifier file judges what the run left (its folder: workspace/, transcript.json and raw/) against its stored
+EXPECTED, once transcript.json is written and before result.json is. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this task code
 and benchmark version (plugins.task_code_hash, plugins.benchmark_version), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
@@ -54,7 +55,7 @@ from pathlib import Path
 from typing import Any
 
 from omegaconf import MISSING
-from slimconfig import Config, Layout, Output, Workspace, load_config
+from slimconfig import Config, Layout, Output, Workspace, load_config, write_output
 from slimconfig.layouts import close_layout, open_layout
 
 import plugins
@@ -151,12 +152,12 @@ class Result(Output):
     (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
     given: what the benchmark gives the agent: the use case's prompt (user_prompt) and the skill (name and
     text). What the harness sent the model is in the transcript.
-    result: what the verifier's check(workspace) returned, verbatim (null when the run failed before check
-    could run), and what failed (error); the case's EXPECTED, the answer.json the harness wrote
-    (answer_json), its last reply (final_message) and the verifier file, relative to the task's folder.
+    result: what the verifier's check(run) returned on the run's folder, verbatim (null when the harness
+    failed, so check did not run), and what failed (error); the case's EXPECTED, the harness's last reply
+    (final_message) and the verifier file, relative to the task's folder.
     workspace: the workspace's files at the end, each in exactly one group: given (each input file the case
-    shipped: unchanged, changed or removed), judged (the files EXPECTED names, that check reads) and other
-    (everything else the harness left). The workspace itself is kept as the harness left it.
+    shipped: unchanged, changed or removed) and other (everything else the harness left). The workspace
+    itself is kept as the harness left it.
     efficiency: seconds (total; model, first_token and generation, on the proxy's clock, the same for every
     harness (record); tools; overhead, the rest), tokens, cost_usd, model_calls and tool_calls.
     """
@@ -344,13 +345,12 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         version = getattr(failure, "version", None) or version
         return {
             "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": finished_steps(timeline, seconds), "timeline": timeline,
-            "answer": "", "output": None, "refused": None,
+            "answer": "",
             "error": f"timed out after {config.timeout:g} s" if timeout else described(failure), "version": version, "wall": wall,
         }
-    output, refused, failure = plugins.read_answer(workspace) if result.error is None else (None, None, None)
     return {
         "seconds": seconds, "cpu_seconds": cpu_seconds, "profile": dict(result.profile), "timeline": timeline,
-        "answer": result.answer, "output": output, "refused": refused, "error": result.error or failure, "version": version, "wall": wall,
+        "answer": result.answer, "error": result.error, "version": version, "wall": wall,
     }
 
 
@@ -364,14 +364,17 @@ def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, m
     return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], check: dict[str, Any] | None, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, expected: Any, workspace: dict[str, Any]) -> Result:
-    """The run's result (Result), written with its transcript."""
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], verifier: Any, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
+    """The run's result (Result): its transcript written first, then, when the harness ended without an error,
+    the verifier's check(run) on the run's folder, then result.json."""
     usage, cost_usd = spent(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] is not None and done["version"] != harness_version(config.harness.value):
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
     trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
+    write_output(str(home / "transcript.json"), Transcript(trace, calls))
+    check = None if done["error"] is not None else plugins.run_check(verifier, home)
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
     spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
@@ -393,7 +396,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         },
         given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
-            "check": check, "error": done["error"], "expected": expected, "answer_json": done["output"], "final_message": done["answer"],
+            "check": check, "error": done["error"], "expected": verifier.EXPECTED, "final_message": done["answer"],
             "verifier": str(case.verifier),
         },
         workspace=workspace,
@@ -515,23 +518,21 @@ def case_env(case: plugins.UseCase) -> str | None:
     return project
 
 
-def workspace_record(case: plugins.UseCase, expected: Any, workspace: Path) -> dict[str, Any]:
-    """The workspace's files at the end, each in one group: given, judged or other (Result.workspace)."""
+def workspace_record(case: plugins.UseCase, workspace: Path) -> dict[str, Any]:
+    """The workspace's files at the end, each in one group: given or other (Result.workspace)."""
     given = {}
     for name, stored in case.files:
         path = workspace / name
         given[name] = "removed" if not path.is_file() else "unchanged" if path.read_bytes() == (plugins.TASKS / case.plugin / stored).read_bytes() else "changed"
-    named = expected if isinstance(expected, dict) and "answer.json" in expected else {"answer.json": expected}
-    judged = sorted(name for name, content in named.items() if content is not None and name not in given)
     project = case_env(case)
     left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file())
-    other = [name for name in left if name not in given and name not in judged and not (project is not None and name.startswith(f"{project}/.venv/"))]
-    return {"given": given, "judged": judged, "other": other}
+    other = [name for name in left if name not in given and not (project is not None and name.startswith(f"{project}/.venv/"))]
+    return {"given": given, "other": other}
 
 
 def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
-    standalone verifier file judging the workspace against its EXPECTED."""
+    standalone verifier file judging the run's folder against its EXPECTED."""
     verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness.value)
     try:
@@ -561,8 +562,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).resolve().parent,)
     skill = case.skill.read_text(encoding="utf-8")
     done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, pythons))
-    check = None if done["error"] is not None else plugins.run_check(verifier, workspace)
-    return record(config, home, folder, done, check, case, task_code_hash, benchmark_version, started, skill, verifier.EXPECTED, workspace_record(case, verifier.EXPECTED, workspace))
+    return record(config, home, folder, done, verifier, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
 
 
 def main(config: RunConfig) -> int:

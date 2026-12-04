@@ -1,7 +1,7 @@
-"""Use case 001 of chess-forced-mate: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of chess-forced-mate: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/chess-forced-mate/verifiers/verifier_001.py <workspace>
+    python3 tasks/chess-forced-mate/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'answer': 'White can force checkmate within 2 move(s). Play Qd7 (e6d7). Example: Qd7 Kg8 Qg7#. The line '
            'audit confirms every move is legal and the final move is checkmate. The strategy certificate '
@@ -45,7 +46,8 @@ EXPECTED = {'answer': 'White can force checkmate within 2 move(s). Play Qd7 (e6d
            {'winning': True, 'reason': 'checkmate', 'children': []}]}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import re
     from dataclasses import dataclass

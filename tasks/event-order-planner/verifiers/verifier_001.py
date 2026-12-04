@@ -1,7 +1,7 @@
-"""Use case 001 of event-order-planner: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of event-order-planner: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/event-order-planner/verifiers/verifier_001.py <workspace>
+    python3 tasks/event-order-planner/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -16,8 +16,9 @@ from pathlib import Path
 EXPECTED = {'status': 'ordered', 'order': ['G', 'T', 'N', 'J', 'W', 'R']}
 
 
-def check(workspace):
+def check(run):
     # The graph for this case (g18) is fixed.
+    workspace = Path(run) / "workspace"
     prerequisites = {
         "G": [],
         "J": ["G"],

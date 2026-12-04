@@ -1,6 +1,6 @@
-"""Use case 001 of dependency-ordering: are the files in a workspace right? Standard-library Python.
+"""Use case 001 of dependency-ordering: are the files in a run's workspace right? Standard-library Python.
 
-    python3 tasks/dependency-ordering/verifiers/verifier_001.py <workspace>
+    python3 tasks/dependency-ordering/verifiers/verifier_001.py <run folder>
 
 The case has several correct answers: any order that puts every job after its prerequisites, saved in a
 report whose path names the SHA-256 of its exact bytes. EXPECTED is one of them. check accepts an
@@ -30,7 +30,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     requires = {
         "design": set(),
         "database": set(),

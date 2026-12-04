@@ -1,6 +1,6 @@
-"""Use case 001 of carters-flight-policy: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of carters-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/carters-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/carters-flight-policy/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers. The alternate airport saves exactly $200, not more, so the handbook reads
 both ways: the cheapest flight to the requested airport and the cheapest flight to the alternate are both accepted,
@@ -22,7 +22,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

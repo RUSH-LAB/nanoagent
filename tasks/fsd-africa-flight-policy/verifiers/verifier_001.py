@@ -1,6 +1,6 @@
-"""Use case 001 of fsd-africa-flight-policy: is the answer.json in a workspace right?
+"""Use case 001 of fsd-africa-flight-policy: is the answer.json in a run's workspace right?
 
-    python3 tasks/fsd-africa-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/fsd-africa-flight-policy/verifiers/verifier_001.py <run folder>
 
 answer.json must have exactly EXPECTED's fields. decision, offer_id and cabin must equal EXPECTED's. Several
 reason codes and clauses fit the rule this case applies (any of them is right) and the decision relies on no
@@ -22,7 +22,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

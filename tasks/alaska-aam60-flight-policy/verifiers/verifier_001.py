@@ -1,6 +1,6 @@
-"""Use case 001 of alaska-aam60-flight-policy: is the answer.json in a workspace right? Standard-library Python.
+"""Use case 001 of alaska-aam60-flight-policy: is the answer.json in a run's workspace right? Standard-library Python.
 
-    python3 tasks/alaska-aam60-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/alaska-aam60-flight-policy/verifiers/verifier_001.py <run folder>
 
 The case has several correct answers. answer.json must have exactly EXPECTED's fields, with decision, offer_id
 and cabin equal to EXPECTED's; reason_code, approver and clause may each be any value the policy supports for
@@ -19,7 +19,8 @@ EXPECTED = {'decision': 'BOOK',
  'clause': 'PURCHASE_POLICIES'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     accepted = {
         "reason_code": ["COST_SAVINGS", "E_CERTIFICATE_FOR_STATE_TRAVEL", "LOWEST_FARE"],
         "approver": ["AGENCY", "COMMISSIONER_OR_DESIGNEE", "GOVERNORS_OFFICE", "NONE"],

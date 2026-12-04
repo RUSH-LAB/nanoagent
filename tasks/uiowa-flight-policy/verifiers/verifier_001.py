@@ -1,7 +1,7 @@
-"""Use case 001 of uiowa-flight-policy: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of uiowa-flight-policy: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/uiowa-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/uiowa-flight-policy/verifiers/verifier_001.py <run folder>
 
 EXPECTED is one correct answer. The travel manual makes several approvers or clauses equally right here, so
 check accepts an answer whose every field is one of the values accepted for it.
@@ -19,7 +19,8 @@ EXPECTED = {'decision': 'BOOK',
  'clause': 'CLASS_OF_SERVICE'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     accepted = {
         "decision": {"BOOK"},
         "offer_id": {"UXH7-9TJ5"},

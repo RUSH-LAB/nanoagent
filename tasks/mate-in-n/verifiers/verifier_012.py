@@ -1,7 +1,7 @@
-"""Use case 012 of mate-in-n: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 012 of mate-in-n: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/mate-in-n/verifiers/verifier_012.py <workspace>
+    python3 tasks/mate-in-n/verifiers/verifier_012.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,11 +10,13 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'puzzle_id': 'custom', 'key_move': 'g1a1', 'main_line': ['g1a1', 'h8g8', 'a1a8']}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import re
     from pathlib import Path

@@ -1,7 +1,7 @@
-"""Use case 001 of dollar-general-flight-policy: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of dollar-general-flight-policy: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/dollar-general-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/dollar-general-flight-policy/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -21,7 +21,8 @@ EXPECTED = {'decision': 'BOOK',
  'clause': 'LOWEST_AIRFARE'}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     path = Path(workspace) / "answer.json"
     try:
         raw = path.read_text(encoding="utf-8")

@@ -1,7 +1,7 @@
-"""Use case 001 of bpe-tokenize: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of bpe-tokenize: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/bpe-tokenize/verifiers/verifier_001.py <workspace>
+    python3 tasks/bpe-tokenize/verifiers/verifier_001.py <run folder>
 
 answer.json must equal EXPECTED exactly: the same fields, every list in the order the skill fixes, text as
 written, and true or false never taken for a number. The reason names the first value that differs.
@@ -16,7 +16,8 @@ EXPECTED = {'tokens': ['▁low', 'est', '▁', 'n', 'ew', 'e', 'r', '▁', 'w', 
  'ids': [16, 13, 11, 5, 17, 2, 7, 11, 10, 3, 1, 2, 7, 16]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

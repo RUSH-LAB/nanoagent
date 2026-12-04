@@ -1,6 +1,6 @@
-"""Use case 001 of lsu-pm13-flight-policy: is the answer.json in a workspace right?
+"""Use case 001 of lsu-pm13-flight-policy: is the answer.json in a run's workspace right?
 
-    python3 tasks/lsu-pm13-flight-policy/verifiers/verifier_001.py <workspace>
+    python3 tasks/lsu-pm13-flight-policy/verifiers/verifier_001.py <run folder>
 
 answer.json must have exactly EXPECTED's fields. decision, offer_id, cabin and reason_code must equal
 EXPECTED's. The case has several correct answers: approver may be any role this booking can rely on (the
@@ -21,7 +21,8 @@ EXPECTED = {
 }
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

@@ -1,6 +1,6 @@
-"""Use case 001 of word-ladder: is the answer.json in a workspace right?
+"""Use case 001 of word-ladder: is the answer.json in a run's workspace right?
 
-    python3 tasks/word-ladder/verifiers/verifier_001.py <workspace>
+    python3 tasks/word-ladder/verifiers/verifier_001.py <run folder>
 
 Several ladders are equally short, so check accepts any answer.json that says the ladder exists and gives
 a ladder from EXPECTED's first word to its last with as many words as EXPECTED's: every word in the
@@ -15,7 +15,8 @@ from pathlib import Path
 EXPECTED = {"solvable": True, "ladder": ["love", "lave", "late", "hate"]}
 
 
-def check(workspace):
+def check(run):
+    workspace = Path(run) / "workspace"
     try:
         answer = json.loads((Path(workspace) / "answer.json").read_text(encoding="utf-8"))
     except FileNotFoundError:

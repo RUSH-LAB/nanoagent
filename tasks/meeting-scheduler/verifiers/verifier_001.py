@@ -1,7 +1,7 @@
-"""Use case 001 of meeting-scheduler: is the answer.json in a workspace right? Standard-library Python, made by
+"""Use case 001 of meeting-scheduler: is the answer.json in a run's workspace right? Standard-library Python, made by
 benchmark/make_cases.py.
 
-    python3 tasks/meeting-scheduler/verifiers/verifier_001.py <workspace>
+    python3 tasks/meeting-scheduler/verifiers/verifier_001.py <run folder>
 
 This case has several correct answers, so check() decides by the task's rules, not by equality: EXPECTED is
 one correct answer. When it was made, check accepted EXPECTED and every other answer the plugin's own
@@ -10,6 +10,7 @@ that it rejected.
 """
 
 import sys
+import pathlib
 
 EXPECTED = {'answer.json': {'case': 0,
                  'receipt': 'meeting-scheduler/case-0.json',
@@ -35,7 +36,8 @@ EXPECTED = {'answer.json': {'case': 0,
                                    'digest': 'e4e6f117bfb3592b8a46d87615f3415982b5807631741670d927f7d83b7f3677'}}
 
 
-def check(workspace):
+def check(run):
+    workspace = pathlib.Path(run) / "workspace"
     import json
     import hashlib
     import re
