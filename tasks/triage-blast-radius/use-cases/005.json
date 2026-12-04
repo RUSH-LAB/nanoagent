@@ -1,0 +1,7 @@
+{
+  "prompt": "Look at logs/oct31.csv and tell me where the 5xx blast radius was biggest. A few endpoints barely had errors so don't let that throw you off. Need the endpoint, its affected users and total affected users.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "logs/oct31.csv": "use-cases/files/005/logs/oct31.csv"
+  }
+}

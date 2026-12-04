@@ -1,0 +1,7 @@
+{
+  "prompt": "Incident review time. The full day's access log is in access_log.csv (20k requests). I need the endpoint with the largest blast radius for server errors, the number of users it affected, and the total number of users who got any 5xx. Use the usual HLL numbers so they line up with the dashboard.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "access_log.csv": "use-cases/files/002/access_log.csv"
+  }
+}

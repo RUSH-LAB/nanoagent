@@ -1,0 +1,7 @@
+{
+  "prompt": "Our on-call got paged for elevated 500s. I exported gateway.csv from the load balancer. Search gets by far the most traffic so I assume it's that, but can you check which endpoint actually sent server errors to the most distinct users? Also give me that endpoint's affected-user count and the overall count across all endpoints.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "gateway.csv": "use-cases/files/004/gateway.csv"
+  }
+}

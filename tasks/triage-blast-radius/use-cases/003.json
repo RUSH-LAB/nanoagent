@@ -1,0 +1,7 @@
+{
+  "prompt": "blast radius from requests.csv pls - which endpoint, how many users, total users hit by 5xx",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "requests.csv": "use-cases/files/003/requests.csv"
+  }
+}
