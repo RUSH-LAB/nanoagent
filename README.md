@@ -16,7 +16,10 @@ tasks/<plugin>/
   verifiers/verifier_NNN.py  one per case
 ```
 
-Each student writes one task: one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with the project skill `.claude/skills/write-task/` (`/write-task <task>`), from the student's submission in `submissions/<plugin>/`. Tasks not yet rewritten by it wait in `old-versions/<plugin>/`, which the runner ignores. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
+Each student writes one task: one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with two project skills:
+
+- `/write-task <task>` (`.claude/skills/write-task/`) is how to write a task.
+- `/rewrite-old-task <task>` (`.claude/skills/rewrite-old-task/`) migrates a task from `old-versions/<plugin>/`, which the runner ignores, using the student's submission in `submissions/<plugin>/`. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
 
 - **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English. It is general (no case data or answers, never `answer.json`), states exactly what the final reply must be and which workspace files must exist (name, columns, order, number format) or must not change, and may bring general tools in its folder, described in plain English.
 - **The prompt**: one clear request in plain human language, with no code, data syntax, tables or code blocks. It is self-contained: small data told in words, anything a person would attach a starting file it mentions naturally. It never names the skill or `answer.json` and never restates a rule the skill decides.
