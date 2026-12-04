@@ -1,0 +1,7 @@
+{
+  "prompt": "hey so I trimmed the first 2.5 seconds off my sourdough video and now sourdough.srt is out of sync. everything needs to move 2.5s earlier. video is 1 minute now. I'd like an 80ms gap between captions minimum. anything that doesn't make sense anymore can go",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "sourdough.srt": "use-cases/files/002/sourdough.srt"
+  }
+}

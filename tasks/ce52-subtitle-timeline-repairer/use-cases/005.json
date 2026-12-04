@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm putting captions on a 20-second video of the pre-show announcement at our community theatre. The timing is right where it is (no shift), but whoever typed these up let lines overlap all over the place, and our caption player needs half a second of blank between captions or it glitches. Can you clean it up and save it? Here's what I have:\n\n1\n00:00:01,000 --> 00:00:04,000\nLadies and gentlemen,\n\n2\n00:00:04,200 --> 00:00:04,400\nplease—\n\n3\n00:00:04,300 --> 00:00:06,000\ntake your seats.\n\n4\n00:00:05,000 --> 00:00:06,200\nThe show is about to begin.\n\n5\n00:00:06,600 --> 00:00:09,000\nPhones off, please.\n\n6\n00:00:08,800 --> 00:00:09,300\nThank you.\n\n7\n00:00:09,400 --> 00:00:11,000\nEnjoy the performance.",
+  "verifier": "verifiers/verifier_005.py"
+}

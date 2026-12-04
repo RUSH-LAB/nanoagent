@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you repair the subtitle timeline for the ‘edges’ fixture with the repair-timeline skill? The case id is ‘edges’, the offset is 60 milliseconds, the video duration is 900 milliseconds, and the minimum gap is 50 milliseconds. Use the run token 0123456789abcdef0123456789abcdef.\n\nThe original cues, in processing order, are: the cue ‘first’ from -2000 to -100, saying “Before.”; the cue ‘touch’ from -100 to 0, saying “At zero.”; the cue ‘cross’ from -50 to 300, saying “Across zero.”; the cue ‘unicode’ from 300 to 900, saying “こんにちは — hello!”; the cue ‘out’ from 10000 to 14000, saying “Beyond.”; and the cue ‘late’ from 100 to 200, saying “Out of order.”\n\nPlease write reports/0123456789abcdef0123456789abcdef.read.json and reports/0123456789abcdef0123456789abcdef.json first, then put exactly the same JSON object as reports/0123456789abcdef0123456789abcdef.json in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
