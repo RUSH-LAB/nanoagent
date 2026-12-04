@@ -1,0 +1,9 @@
+person_id,name,grade,unit,reports_to,senior_role
+E1,Mei Chen,president,PRES,,president
+E2,David Mensah,vice_president,FIN,E1,vice_president
+E3,Sofia Rossi,director_general,FIN,E2,executive_committee
+E4,Karan Shah,director_general,ENV,E2,
+E5,Nadia Petrov,director,ENV,E4,
+E6,Ali Rahman,professional,ENV,E7,
+E7,Grace Kim,associate,ENV,E5,
+E8,Jonas Weber,manager,FIN,E3,

@@ -1,0 +1,9 @@
+{
+  "prompt": "Attached the org chart (people.csv, units.csv) and the delegation sheet (delegation.csv, in-air minutes per leg) for the Nairobi climate mission. The trip is planned and paid by ENV. Work out everyone's cabin entitlement, upgrade cost and who signs off, and write it to entitlements.csv in the same traveler order.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "people.csv": "use-cases/files/004/people.csv",
+    "units.csv": "use-cases/files/004/units.csv",
+    "delegation.csv": "use-cases/files/004/delegation.csv"
+  }
+}
