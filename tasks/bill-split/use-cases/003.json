@@ -1,4 +1,4 @@
 {
-  "prompt": "Jo and Kim had lunch: 2 orders of dumplings at $4.50 each that they shared, and Kim got 2 bubble teas at $5.25 each (food, both). Tax 5% on food, 10% on alcohol though there wasn't any, tip 10%. They had a $15 off voucher, but only for the dumplings. Split it for me please.",
+  "prompt": "Jo and Kim had lunch. They shared two orders of dumplings at $4.50 each, and Kim got two bubble teas at $5.25 each, which count as food. Tax is 5% on food and 10% on alcohol, though there wasn't any, and the tip was 10%. They had a $15 off voucher, but only for the dumplings. Split it for me please.",
   "verifier": "verifiers/verifier_003.py"
 }
