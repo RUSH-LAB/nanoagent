@@ -25,6 +25,14 @@
   \input{tables/entry_types}
 \end{table*}
 
+\begin{table}[ht]
+  \caption{Number of tasks in each category, by the domain of the task.}
+  \label{tab:categories}
+  \centering
+  \small
+  \input{tables/categories}
+\end{table}
+
 \subsection{Tasks and Use Cases}
 \label{sec:tasks}
 
@@ -32,6 +40,15 @@ To compare harnesses, we build a benchmark of real-world use cases, all collecte
 The \emph{use cases} of a task, by contrast, are specific. A use case pairs an input with an expected output. The input is a user prompt, written as a user might type it, which holds the data it needs. Some use cases also set up the environment the agent starts in, such as starting files in its workspace or access to the network hosts they require. We reviewed every use case and its expected output.
 The agent answers by writing an answer file in the format the skill specifies. A \emph{verifier}, a deterministic program rather than a language model, checks the workspace the agent leaves, namely the answer file and any other files the use case asks for, against the expected output by fixed rules. For example, it may require an exact match, accept a number within a stated tolerance, or accept each equally valid alternative. Because every run is judged this way, each use case must have an answer that can be checked by rule. A vague request, such as making a page look good, therefore cannot be a use case.
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases. The two counts differ because a task may have more than one use case. 
+We group the tasks into \NumCategories{} categories by their domain, and \Cref{tab:categories} gives the number of tasks in each.
+
+\textbf{A running example.} We illustrate these concepts with the grade-calculator task and return to it throughout the paper.
+Its skill tells the agent how to work out the final percentage and letter grade of every student from a course syllabus and gradebook.
+It fixes the tricky rules, for example that an item with no score counts as zero, that a late item loses percentage points rather than a share of its score, and that a student with no item at all in some category is incomplete.
+It also fixes the answer, a file grades.csv with the header \texttt{student,percent,letter} and one row per student, in which an incomplete student has an empty percentage and the letter INC.
+One of its use cases starts with the files syllabus.json and gradebook.json of a course in the workspace, and its user prompt reads ``Could you grade MATH 150? \ldots{} A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.''
+Its expected output is the three rows \texttt{Priya,84.50,B} and \texttt{Quinn,,INC} and \texttt{Ravi,63.00,D}, since Quinn has no exam at all.
+Its verifier reads grades.csv from the workspace and requires the header and exactly these rows in this order, ignoring whitespace around each cell.
 
 \subsection{Running Agents on Use Cases}
 \label{sec:run}
@@ -44,6 +61,7 @@ The agent starts in a fresh workspace that holds only the starting files of the 
 It can reach only the model, through a proxy that fixes the model settings, except that the few use cases that need live data may also reach the hosts they name.
 It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
+In the running example, Codex CLI reads the skill and the two JSON files with shell commands, works out the grades in its messages, writes grades.csv with a shell command and reads it back, and ends with a reply that summarizes the grades in a table.
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
@@ -53,6 +71,7 @@ The second, named after the harness, holds what the harness prints and the sessi
 Meanwhile the agent works in its workspace, which we keep as the agent leaves it.
 It holds the starting files of the use case and whatever the agent changed or added, such as the answer file.
 If the harness ends without an error and leaves a well-formed answer file, we run the verifier of the use case on the workspace, and it returns right or wrong together with the reason.
+In the running example, the workspace ends with the two starting files and the new grades.csv, which holds the three expected rows, so the verdict is right.
 We then build the transcript from the events the harness reported and the requests the proxy logged.
 To do so, we define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and map the events of every harness onto these types.
 As a result, the transcripts of all harnesses read the same way and can be compared directly.
@@ -75,3 +94,5 @@ Overhead is the rest of the total time and never falls below zero.
 We also record the time to first token, from sending the request of the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
 For tokens, we record the input of all model calls with the parts read from and written to the cache, and the output with the part spent on reasoning.
 Finally, we record the cost of all model calls in US dollars, the number of model calls and the number of tool calls the model makes.
+In the running example, the run of Codex CLI takes \ExampleTotal{} seconds in total, of which \ExampleModel{} seconds are model time and \ExampleTool{} seconds tool time, over \ExampleModelCalls{} model calls and \ExampleToolCalls{} tool calls, and costs \ExampleCost{} US cents.
+On the same use case, Claude Code writes grades.csv with a column for each category and grades Quinn F instead of INC, so its verdict is wrong with the reason that the header of grades.csv is not \texttt{student,percent,letter}.
