@@ -49,10 +49,13 @@ LINES: dict[Path, tuple[float, dict | None]] = {}
 class ViewConfig(Config):
     # The runs' folder, relative to the project root unless absolute.
     outputs: str = MISSING
+    # The tasks whose runs it shows; empty shows every task's.
+    tasks: list[str] = MISSING
 
 
 # Set by main from view.yaml.
 OUTPUTS = Path()
+TASKS: set[str] = set()
 
 
 class Refused(Exception):
@@ -98,7 +101,7 @@ def runs() -> dict:
             }
             LINES[path] = (mtime, line)
         line = LINES[path][1]
-        if line is not None and hashes.get(line["task"]) == line["task_code_hash"] and line["benchmark_version"] == version:
+        if line is not None and (not TASKS or line["task"] in TASKS) and hashes.get(line["task"]) == line["task_code_hash"] and line["benchmark_version"] == version:
             lines.append(line)
     return {"runs": lines}
 
@@ -106,7 +109,7 @@ def runs() -> dict:
 def current(task: str, task_code_hash: str, benchmark_version: str) -> bool:
     """Whether a run is of its task's current code and the benchmark's current version: only those are shown;
     a run of older task code, of another benchmark version, or of a task no longer in tasks/, is not."""
-    return (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_version == plugins.benchmark_version()
+    return (not TASKS or task in TASKS) and (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_version == plugins.benchmark_version()
 
 
 def run_detail(run: str) -> dict:
@@ -166,8 +169,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(config: ViewConfig) -> int:
-    global OUTPUTS
+    global OUTPUTS, TASKS
     OUTPUTS = plugins.ROOT / config.outputs
+    TASKS = set(config.tasks)
+    if missing := sorted(task for task in TASKS if not (plugins.TASKS / task / "use-cases").is_dir()):
+        raise SystemExit(f"view: no such task in tasks/: {', '.join(missing)}")
     if not (PAGE / "index.html").is_file():
         raise SystemExit(f"view: no built page at {PAGE}; run bash install.sh")
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)

@@ -2,3 +2,5 @@ _ > view.ViewConfig:
 
 # The runs' folder, relative to the project root unless absolute.
 outputs: outputs
+# The tasks whose runs it shows (e.g. [bill-split]); empty shows every task's.
+tasks: []
