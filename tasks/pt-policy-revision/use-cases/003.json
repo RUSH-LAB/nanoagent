@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one. Four calibration results so far, all resolved before the 2026-05-10T00:00:00Z cutoff:\nx1 strength 45, correct (decided 2026-05-01T09:00:00Z, resolved 2026-05-02T09:00:00Z)\nx2 strength 55, wrong (decided 2026-05-01T09:00:00Z, resolved 2026-05-02T09:00:00Z)\nx3 strength 65, correct (decided 2026-05-02T09:00:00Z, resolved 2026-05-03T09:00:00Z)\nx4 strength 75, correct (decided 2026-05-02T09:00:00Z, resolved 2026-05-03T09:00:00Z)\nCandidate thresholds 40, 50, 70, 90, 101. Current one is 90. I suspect a couple of candidates come out even, so which do we go with?",
+  "verifier": "verifiers/verifier_003.py"
+}

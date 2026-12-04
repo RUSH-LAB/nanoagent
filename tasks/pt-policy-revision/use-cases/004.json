@@ -1,0 +1,4 @@
+{
+  "prompt": "hey, can you rerun the threshold revision as of 2026-11-25T00:00:00Z? feedback: p1 strength 80 correct, decided 2026-11-20T00:00:00Z, resolved 2026-11-28T00:00:00Z, calibration. p2 strength 60 wrong, decided 2026-11-21T00:00:00Z, resolved 2026-11-29T00:00:00Z, calibration. p3 strength 90 correct, decided 2026-11-01T00:00:00Z, resolved 2026-11-02T00:00:00Z, holdout. candidates 55/60/70/101, currently 60.",
+  "verifier": "verifiers/verifier_004.py"
+}

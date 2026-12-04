@@ -1,0 +1,7 @@
+{
+  "prompt": "July's forecast feedback is in feedback.csv. Revise the threshold as of 2026-07-31T00:00:00Z; candidates are 50, 60, 65, 70, 75, 80 and 101, and we currently run at 65. Show me the cost of each candidate too.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "feedback.csv": "use-cases/files/002/feedback.csv"
+  }
+}
