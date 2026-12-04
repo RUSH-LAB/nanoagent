@@ -28,7 +28,8 @@ Write `tasks/<task>/skill/<name>/SKILL.md` (keep the old `<name>`) as a person w
 
 Write exactly 5: `tasks/<task>/use-cases/001.json` … `005.json`, each `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}` when the workspace starts with files (store them under `use-cases/files/NNN/`) and `"hosts": [...]` only if the run needs the internet.
 
-- Each prompt reads like a real person typing a request: varied phrasing, length and detail across the five (a terse one-liner, a chatty paragraph, a pasted list or table, a file to open, ...). All the case's data is inline or in the starting files; use starting files in at least one case when the job naturally comes with files.
+- Each prompt reads like a real person typing a request: varied phrasing, length and detail across the five (a terse one-liner, a chatty paragraph, a forwarded message, a file to open, ...). All the case's data is inline or in the starting files; use starting files in at least one case when the job naturally comes with files.
+- A prompt is plain human language only: no code, no JSON, CSV, YAML or other machine syntax, no formulas or rule strings (RRULE text, ballot notation like `a>b`), no file listings, no Markdown tables, headings or code blocks. Small data is told in words as a person would say it ("Priya and Tom shared a margherita pizza for $18"); anything a real user would attach as a file goes into a starting file, and the prompt just mentions it naturally ("the gradebook is in this folder").
 - Never name the skill, never mention `answer.json`. Ask for the result as a person would ("who won?", "save it as standings.csv"), matching SKILL.md's form.
 - The five differ in substance: a typical case, edge cases (empty result, zero, tie, boundary) and at least one case where a tricky rule decides the answer. Not just different numbers. The same data under two different rules (e.g. two rulesets) is a good pair.
 - A prompt never spells out a rule SKILL.md gives (the tie-break, the rounding): the skill must decide it. Hinting at the situation ("I think there's a tie") is fine.
@@ -60,7 +61,7 @@ From the project root, fill in `right` (every valid form an agent may leave for 
 
 ```bash
 uv run python - <task> <<'PY'
-import json, sys, tempfile
+import json, re, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "benchmark")
 import plugins
@@ -94,6 +95,8 @@ assert 30 <= len(front["description"]) <= 200 and "answer.json" not in skill.rea
 assert not list((plugins.TASKS / task / "use-cases").glob("files/*.json")), "an old case's sidecar is left"
 for case in cases:
     assert "answer.json" not in case.prompt and front["name"] not in case.prompt.lower(), case.id
+    machine = re.findall(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", case.prompt, re.M)
+    assert not machine, (case.id, "machine syntax in the prompt", machine)
     verifier = plugins.load_verifier(plugins.TASKS / task / case.verifier)
     for result in right(verifier.EXPECTED):
         verdict = plugins.run_check(verifier, folder(result))
@@ -106,7 +109,7 @@ PY
 uv run ruff check .
 ```
 
-Then reread SKILL.md and every prompt against README.md's rule and steps 2 and 3.
+Then reread SKILL.md and every prompt against README.md's rule and steps 2 and 3; the machine-syntax check catches the obvious cases, and reading catches the rest (a formula written in words is still a formula).
 
 ## 7. Commit
 
