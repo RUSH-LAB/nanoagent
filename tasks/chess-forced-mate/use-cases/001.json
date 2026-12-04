@@ -1,4 +1,4 @@
 {
-  "prompt": "White to move. I have my king on g1 and a rook on a1, Black has his king on g8 with pawns on f7, g7 and h7. Is there a mate in one?",
+  "prompt": "Puzzle from a magazine, White to move. White has the king on e1, rooks on a1 and h1, the queen on e6, a knight on h5 and pawns on b6, d7 and f2. Black has the king on d3, a bishop on h3 and pawns on a6, b4, c3, c7, g7 and g3. How quickly can White force mate, and with which first moves?",
   "verifier": "verifiers/verifier_001.py"
 }

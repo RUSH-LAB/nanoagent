@@ -1,6 +1,6 @@
 ---
 name: tree-operations
-description: Apply a sequence of insertions and deletions to a binary search tree, AVL tree or left-leaning red-black tree and report the final tree and its rotations.
+description: Apply a sequence of insertions, deletions and undos to a binary search tree, AVL tree or left-leaning red-black tree and report the final tree and its rotations.
 ---
 
 # Tree operations
@@ -17,6 +17,9 @@ Someone gives you a list of whole-number keys to insert into and delete from a t
 ## Rules for every type
 
 - Apply the operations in exactly the order given. Never sort them or drop repeats: the order decides the shape.
+- An operation on a group of keys described rather than listed, such as "insert 1 through 20", "delete all the even keys" or "delete every key below 50", is one insertion or deletion per key, applied in increasing key order unless the person gives another order. A group described by the keys in the tree ("every key left that is below 50") means the keys in the tree when that operation starts.
+- A deletion that names a position rather than a key ("delete the root", "delete the root's left child", "delete the smallest key", "delete the largest key", "delete the 4th smallest key") deletes the key at that position in the tree as it is when that deletion runs, after every earlier operation, so "delete the root" twice deletes two different keys. If there is no node at that position, it changes nothing.
+- **Undo** (a line `undo` in a log, or "undo" or "hit undo" in a request) takes back the most recent operation that has not been undone yet, so each further undo goes one operation further back. It puts the tree back exactly as it was before that operation, every node's place and color, never by running the opposite insertion or deletion. An operation that changed nothing, including a positional deletion with no node at that position, is still an operation: undoing it changes nothing but uses up that undo. A group is one operation per key, so an undo right after a group takes back only its last key's insertion or deletion, not the whole group. An undo with nothing left to take back changes nothing. An undo is not itself an operation that a later undo takes back.
 - Inserting a key already in the tree changes nothing. Deleting a key not in the tree changes nothing. Neither counts as an error, and neither rotates anything.
 - Smaller keys go left, larger keys go right.
 - Deleting a node with no children removes it. Deleting a node with one child puts that child in its place.
@@ -49,7 +52,7 @@ An empty link counts as black, and a new node is red. The steps below decide eve
 
 ## Counting rotations
 
-Count every single rotation over all the operations. A double rotation counts as two. Color changes are not rotations. A plain binary search tree never rotates.
+Count every single rotation over all the operations. A double rotation counts as two. Rotations made by an operation that is later undone still count: undo never lowers the count, and an undo itself makes no rotation. Color changes are not rotations. A plain binary search tree never rotates.
 
 ## The reply
 

@@ -1,4 +1,7 @@
 {
-  "prompt": "I'm studying for my data structures exam and want to check my work. Starting from an empty AVL tree, I insert 50, 30, 70, 20, 40, 35, 45 and finally 10, in that order. What does the tree look like at the end, and how many rotations did it take along the way?",
-  "verifier": "verifiers/verifier_001.py"
+  "prompt": "I was clicking through an AVL tree visualizer, starting from an empty tree, and exported my session as ops.txt, one action per line in the order I did them, undos included. What does the final tree look like, and how many rotations did it take in total?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "ops.txt": "use-cases/files/001/ops.txt"
+  }
 }

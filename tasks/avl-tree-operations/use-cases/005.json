@@ -1,4 +1,7 @@
 {
-  "prompt": "My AVL tree started empty and I inserted 20, 10, 30, -5, 15 and 25. Then I removed 25, and after that 30. Where does everything end up?",
-  "verifier": "verifiers/verifier_005.py"
+  "prompt": "Forwarding this from my TA: tree-log.txt is a session on a red-black tree that starts empty. Please give the final tree with the color of every node, and the total number of rotations.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "tree-log.txt": "use-cases/files/005/tree-log.txt"
+  }
 }

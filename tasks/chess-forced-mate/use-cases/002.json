@@ -1,4 +1,4 @@
 {
-  "prompt": "I'm teaching my nephew the king and queen ending and we got stuck on this one. White has the king on f6 and the queen on e6, and Black only has his king, tucked in the corner on h8. It's White's move. Can White force checkmate within three moves, and if so, how fast and what should he play first?",
+  "prompt": "White to move in my club game. I have my king on c6, a rook on c7, a bishop on d1 and a pawn on c5. My opponent has his king on b8 and pawns on b5, d5 and g7, and his last move was the pawn from d7 to d5. Is there a mate in three for me?",
   "verifier": "verifiers/verifier_002.py"
 }

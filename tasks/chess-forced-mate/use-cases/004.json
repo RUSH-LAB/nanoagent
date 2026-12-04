@@ -1,4 +1,4 @@
 {
-  "prompt": "Got this puzzle from a book, White to play. White has the king on e1, a rook on h1 and a knight on c1. Black has his king on f3 and pawns on e3, g3, e4, f4 and g4. Can White force mate in three moves or fewer?",
+  "prompt": "Endgame study, Black to move. Black has the king on a8, knights on e2 and g3, and pawns on f2 and h4. White has the king on h2, a bishop on h1 and pawns on g2 and h3. Can Black force mate within two moves? I'd like every first move that works.",
   "verifier": "verifiers/verifier_004.py"
 }

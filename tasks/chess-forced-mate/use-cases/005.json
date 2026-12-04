@@ -1,4 +1,4 @@
 {
-  "prompt": "quick one, white king f5, white queen g6, black king alone on h8, white to move. is there a forced mate in two?",
+  "prompt": "My friend says Black wins by force here. It's Black to move: Black has the king on e6, rooks on d1 and g1 and pawns on e5, e2 and a3. White has the king on b4, a knight on h1 and pawns on a6, b6 and b7. How fast can Black force checkmate, and what are all the first moves that do it?",
   "verifier": "verifiers/verifier_005.py"
 }

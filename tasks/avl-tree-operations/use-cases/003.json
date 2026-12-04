@@ -1,4 +1,7 @@
 {
-  "prompt": "Forwarding this from my TA: start with an empty AVL tree, insert 8, then 4, then 8 again, then delete 3, delete 4 and delete 8. I think a couple of those steps are meant to trip us up. What's left at the end?",
-  "verifier": "verifiers/verifier_003.py"
+  "prompt": "plain binary search tree, no balancing, starts empty. my session log is operations.txt, in order. what's the final tree?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "operations.txt": "use-cases/files/003/operations.txt"
+  }
 }

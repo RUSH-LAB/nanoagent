@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you run this on a red-black tree for me? Starting empty, insert 10, 20, 30, 40, 50 and 60 one after another, then delete 50. I need the final shape with each node's color and the total number of rotations.",
+  "prompt": "Homework question, and it doesn't say what kind of tree. Start with an empty tree, insert 1 through 17 in order, insert 7 again, delete 20, then delete all the multiples of 3 and undo. Then delete the smallest key, delete the smallest key again, delete the 17th smallest key, and finally undo twice. What's the final tree and how many rotations happened? I think a couple of steps are there to trip us up.",
   "verifier": "verifiers/verifier_004.py"
 }
