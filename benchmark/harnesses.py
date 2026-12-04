@@ -40,6 +40,7 @@ import json
 import logging
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -274,6 +275,9 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, v
             env["VIRTUAL_ENV"] = str(venv)
         writable = [workspace, private, *([] if raw is None else [raw.resolve(strict=True)])]
         reads = sorted({path.resolve() for path in [*readable, *writable, *map(Path, MACOS_SYSTEM)] if path.exists()})
+        # The folders above its private one, each itself (its entries' names, none of their contents): dsh
+        # syncs every folder above its home (in the private temp folder) when it stores an image it read.
+        above = " ".join(f"(literal {_quoted(path)})" for path in private.parents)
         profile = [
             "(version 1)",
             "(allow default)",
@@ -283,7 +287,7 @@ def coding_environment(workspace: Path, *, credentials: set[str], egress: str, v
             "(deny file-read-data file-write* process-info* signal)",
             "(allow process-info* (target self))",
             "(allow signal (target same-sandbox))",
-            f'(allow file-read-data (literal "/") (literal {_quoted(HERE)}) ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
+            f"(allow file-read-data {above} (literal {_quoted(HERE)}) " + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
             '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
         ]
         yield [executable, "-p", "\n".join(profile)], env
@@ -325,6 +329,11 @@ def required(options: dict[str, Any], name: str) -> str:
     return value
 
 
+def input_modalities(options: dict[str, Any]) -> list[str]:
+    """What the model takes as input (text, maybe image), as the run's config states it."""
+    return required(options, "input_modalities").split(",")
+
+
 def npm_version(harness: str) -> str:
     """The release of an npm harness installed in harnesses-npm/, from its package.json."""
     return json.loads((NPM / NPM_PACKAGES[harness] / "package.json").read_text(encoding="utf-8"))["version"]
@@ -345,17 +354,18 @@ def keep(source: Path, raw: Path) -> None:
             raise RuntimeError(f"the copy of {original} in raw/ differs from it")
 
 
-def codex_catalog(command: Sequence[str], model: str, window: int) -> dict[str, Any]:
+def codex_catalog(command: Sequence[str], model: str, window: int, modalities: list[str]) -> dict[str, Any]:
     """A model catalog for Codex (model_catalog_json) naming ``model``, so Codex knows its context window
     instead of falling back to generic metadata it warns degrades it. The entry is the one model of Codex's
     bundled catalog on the plain Responses API with its ordinary tools (not responses-lite, not code mode,
-    which are OpenAI's own), given ``model``'s slug and context window."""
+    which are OpenAI's own), given ``model``'s slug, context window and input modalities (Codex offers its
+    view_image tool only to a model that takes images)."""
     listed = subprocess.run([command[0], "debug", "models", "--bundled"], capture_output=True, text=True, check=True)
     plain = [item for item in json.loads(listed.stdout)["models"] if not item.get("use_responses_lite") and item.get("tool_mode") is None]
     if len(plain) != 1:
         raise RuntimeError(f"Codex's bundled catalog has {len(plain)} models on the plain Responses API, not one")
     entry = dict(plain[0])
-    entry.update(slug=model, display_name=model, context_window=window, max_context_window=window)
+    entry.update(slug=model, display_name=model, context_window=window, max_context_window=window, input_modalities=modalities)
     return {"models": [entry]}
 
 
@@ -417,6 +427,11 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 # the Skill tool's result) are in no event it prints: run.py reads them from its requests as sent.
 
 
+# Claude Code's events that report its own state, not the run's: a request being made (status), its running
+# estimate of the thinking tokens streamed so far, the shell commands it runs in the background.
+CLAUDE_UNRECORDED = {("system", "status"), ("system", "thinking_tokens"), ("system", "background_tasks_changed")}
+
+
 class ClaudeRelay:
     def __init__(self) -> None:
         self.profiler = StreamProfiler(clock=time.perf_counter)
@@ -431,6 +446,8 @@ class ClaudeRelay:
         self.subagents: dict[str, str] = {}
         # When each subagent that finished did, by its id.
         self.finished: dict[str, float] = {}
+        # The ids of the shell commands Claude Code ran as tasks of its own.
+        self.shell_tasks: set[str] = set()
         self.session: str | None = None
 
     def start_call(self, at: float | None = None) -> None:
@@ -442,7 +459,14 @@ class ClaudeRelay:
         if kind == "result":
             self.result = event
             return
-        nested = {} if event.get("parent_tool_use_id") is None else {"parent": self.subagents[event["parent_tool_use_id"]]}
+        if kind == "tool_progress" or (kind, subtype) in CLAUDE_UNRECORDED:
+            # A running tool's progress (a heartbeat of a long shell command, under that call's id), or Claude
+            # Code's own state: nothing the transcript holds. A tool's whole result comes in its user message.
+            return
+        parent = event.get("parent_tool_use_id")
+        if parent is not None and parent not in self.subagents:
+            raise RuntimeError(f"Claude Code printed a {kind} event under call {parent}, which started no subagent: {json.dumps(event)[:500]}")
+        nested = {} if parent is None else {"parent": self.subagents[parent]}
         if kind == "system" and subtype == "compact_boundary":
             emit({"type": "note", "kind": "compaction", "text": json.dumps(event.get("compact_metadata")), **nested})
         elif kind == "system" and subtype == "api_retry":
@@ -454,7 +478,12 @@ class ClaudeRelay:
             emit({"type": "subagent_start", "id": event["task_id"], "tool_call_id": event["tool_use_id"], "task": event["prompt"], "at": time.time()})
         elif kind == "system" and subtype == "task_notification" and event["tool_use_id"] in self.subagents:
             self.finished[event["task_id"]] = time.time()
-        elif nested:
+        elif kind == "system" and subtype == "task_started" and event["task_type"] == "local_bash":
+            # A shell command Claude Code runs as a task of its own: its call and result come as any tool's.
+            self.shell_tasks.add(event["task_id"])
+        elif kind == "system" and subtype == "task_notification" and event["task_id"] in self.shell_tasks:
+            pass
+        elif nested and kind in {"stream_event", "assistant", "user"}:
             # A subagent's own messages, which its session record holds whole (claude_subagent).
             pass
         elif kind == "system" and subtype == "init":
@@ -475,6 +504,8 @@ class ClaudeRelay:
             for block in content if isinstance(content, list) else []:
                 if block.get("type") == "tool_result":
                     self.tool_result(block)
+        else:
+            raise RuntimeError(f"Claude Code printed an event of a kind the relay does not know: {json.dumps(event)[:500]}")
 
     def stream(self, event: dict[str, Any]) -> None:
         kind = event["type"]
@@ -836,6 +867,9 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
         # The model's reasoning text as it streams it, not only its summaries.
         "-c", "show_raw_agent_reasoning=true",
+        # Its shell commands run in a non-login shell: a login zsh runs macOS's /etc/zprofile, whose path_helper
+        # puts /usr/bin ahead of the task's environment on PATH.
+        "-c", "allow_login_shell=false",
     ]
     relay = CodexRelay()
     try:
@@ -844,7 +878,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
             instructions = Path(home, "instructions.md")
             instructions.write_text(required(options, "system_prompt"), encoding="utf-8")
             catalog = Path(home, "model_catalog.json")
-            catalog.write_text(json.dumps(codex_catalog(command, required(options, "model"), int(required(options, "context_window")))), encoding="utf-8")
+            catalog.write_text(json.dumps(codex_catalog(command, required(options, "model"), int(required(options, "context_window")), input_modalities(options))), encoding="utf-8")
             command += ["-c", f"model_instructions_file={json.dumps(str(instructions))}", "-c", f"model_catalog_json={json.dumps(str(catalog))}", "-"]
             started = datetime.now().timestamp()
             emit({"type": "prompt", "text": prompt})
@@ -1079,10 +1113,19 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     soul = Path.home() / ".hermes" / "SOUL.md"
     soul.parent.mkdir(parents=True, exist_ok=True)
     soul.write_text(required(options, "system_prompt"), encoding="utf-8")
-    # The model's context window, Hermes's explicit override of its own lookup (model.context_length).
-    # A single agent loop: Hermes's delegation toolset (delegate_task) is suppressed (agent.disabled_toolsets).
+    # The model's context window and whether it takes images, Hermes's explicit overrides of its own lookups
+    # (model.context_length, model.supports_vision). A single agent loop: Hermes's delegation toolset
+    # (delegate_task) is suppressed (agent.disabled_toolsets).
+    vision = "true" if "image" in input_modalities(options) else "false"
+    # Hermes's shell commands source the environment of one login bash it starts first, whose /etc/profile
+    # (macOS's path_helper) puts /usr/bin ahead of the task's environment on PATH: the file it sources in
+    # that shell before taking the environment (terminal.shell_init_files) gives PATH back as Hermes got it.
+    path = soul.parent / "path.sh"
+    path.write_text(f"export PATH={shlex.quote(os.environ['PATH'])}\n", encoding="utf-8")
     (soul.parent / "config.yaml").write_text(
-        f"model:\n  context_length: {int(required(options, 'context_window'))}\nagent:\n  disabled_toolsets: [delegation]\n", encoding="utf-8"
+        f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [delegation]\n"
+        f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n",
+        encoding="utf-8",
     )
     # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
     # for Ollama and LM Studio), so it keeps that address, and its HTTP to it (its model calls, through
@@ -1340,6 +1383,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
         f"- id: llm-pi-ai\n  config:\n    providers:\n      {json.dumps(provider)}:\n        apiKeyEnv: {json.dumps(key)}\n"
         f"        baseURL: {json.dumps(base_url)}\n"
         f"        models:\n          - id: {json.dumps(model)}\n            contextWindow: {int(required(options, 'context_window'))}\n"
+        f"            input: {json.dumps(input_modalities(options))}\n"
         f"- id: agent-default-model\n  config:\n    provider: {json.dumps(provider)}\n    model: {json.dumps(model)}\n"
     )
     final: dict[str, Any] | None = None

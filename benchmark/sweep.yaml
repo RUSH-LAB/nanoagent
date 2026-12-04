@@ -3,7 +3,7 @@ _ > sweep.SweepConfig:
 # Tasks in tasks/ (e.g. [bill-split]); empty runs every one.
 tasks: []
 harnesses: [claude, codex, hermes, pi, dsh]
-models: [deepseek/deepseek-v4-flash-0731]
+models: [deepseek/deepseek-v4.1-flash-1017]
 # The most runs at once.
 max_parallel: 16
 # Finished runs each case needs per harness and model (of the task's current code).

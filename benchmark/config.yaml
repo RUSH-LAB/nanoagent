@@ -1,7 +1,7 @@
 _ > run.RunConfig:
 
 # The run's task in tasks/ (one with use cases), harness and model: required, each given
-# on the command line (task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731).
+# on the command line (task=bill-split harness=pi model=deepseek/deepseek-v4.1-flash-1017).
 task: null
 harness: null
 model: null
@@ -15,8 +15,9 @@ timeout: 900.0
 # Where every harness reaches its model: OpenRouter's API root (Claude Code gets the same server's
 # Anthropic-compatible API, the root without /v1), the variable holding its key (run.sh loads it from
 # .env), and the one provider serving every call, with no fallback (proxy.py sets it). Nebius: on
-# 2026-11-30 DeepSeek did not serve deepseek-v4-flash-0731 on OpenRouter, and Nebius was among those
-# with 100% uptime over the last day, at the model's fp8 and at flat list prices (no discount).
+# 2026-12-04 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort, 100% uptime
+# over the last day, the model's whole context and output (1048576, 943718), at flat list prices (no
+# discount, no time-of-day rates), and it answered an image on all three APIs the harnesses speak.
 openrouter > run.OpenRouter:
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY
@@ -31,21 +32,24 @@ reasoning_effort: medium
 
 # The most output tokens every model call may take, whatever the harness (proxy.py sets it, in each API's own
 # field, over the harness's own default, so none is capped below another): the model's maximum output on the
-# provider, from OpenRouter's endpoints for deepseek/deepseek-v4-flash-0731 on 2026-11-30 (Nebius, fp8: 943718).
+# provider, from OpenRouter's endpoints for deepseek/deepseek-v4.1-flash-1017 on 2026-12-04 (Nebius, fp4: 943718).
 max_output_tokens: 943718
 # The model's context window, from OpenRouter's model list; every harness is told it (README.md).
 context_window: 1048576
+# What the model takes as input, from OpenRouter's model list (its input_modalities: text, image); every
+# harness with a setting for it is told it (README.md), so none offers the model what it cannot read.
+input_modalities: [text, image]
 
 # USD per million tokens, by model, as the provider lists them: every model a run uses must be here. The
 # paper's setup table states them; a run's cost is the one the provider reports with each call (proxy.py).
 prices > dict[run.Model, run.Prices]:
-  # Nebius's prices on OpenRouter for deepseek-v4-flash on 2026-11-30 (cache writes at the input
+  # Nebius's prices on OpenRouter for deepseek-v4.1-flash-1017 on 2026-12-04 (cache writes at the input
   # price: no cache write price was listed).
-  deepseek/deepseek-v4-flash-0731:
-    input: 0.14
-    cached_input: 0.01
-    cache_write: 0.14
-    output: 0.28
+  deepseek/deepseek-v4.1-flash-1017:
+    input: 0.30
+    cached_input: 0.006
+    cache_write: 0.30
+    output: 1.20
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.

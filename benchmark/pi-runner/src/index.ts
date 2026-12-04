@@ -44,6 +44,9 @@ export interface PiOptions {
   maxTokens?: number;
   // The model's context window, in place of the one pi-ai's catalog gives the model.
   contextWindow: number;
+  // What the model takes as input, in place of what pi-ai's catalog says (its `input`): PI's read tool and
+  // pi-ai send an image only to a model that takes images.
+  input: ("text" | "image")[];
   // "coding": PI's own coding tools (read, bash, edit, write) in the request's workspace; else none.
   tools?: "coding";
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
@@ -71,6 +74,10 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
   const maxTokens = value.max_tokens;
   const contextWindow = Number(value.context_window);
   if (!Number.isInteger(contextWindow) || contextWindow < 1) throw new Error("context_window must be a positive integer");
+  const input = String(value.input_modalities ?? "").split(",");
+  if (!input.includes("text") || input.some((modality) => modality !== "text" && modality !== "image")) {
+    throw new Error("input_modalities must hold text and maybe image");
+  }
   const tools = value.tools;
   const raw = value.raw;
   if (typeof raw !== "string" || !raw) throw new Error("PI option 'raw' is required");
@@ -111,6 +118,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     temperature: temperature as number | undefined,
     maxTokens: maxTokens as number | undefined,
     contextWindow,
+    input: input as ("text" | "image")[],
     tools,
     raw,
   };
@@ -210,7 +218,7 @@ async function main(): Promise<void> {
     const models = builtinModels();
     const found = models.getModel(options.provider, options.model);
     if (!found) throw new Error(`PI model not found: ${options.provider}/${options.model}`);
-    const model = {...found, contextWindow: options.contextWindow, ...(options.baseUrl ? {baseUrl: options.baseUrl} : {})};
+    const model = {...found, contextWindow: options.contextWindow, input: options.input, ...(options.baseUrl ? {baseUrl: options.baseUrl} : {})};
     // pi-ai's own error for a provider with no key says only that it is "not configured".
     const keyed = options.apiKeyEnv
       ? Boolean(process.env[options.apiKeyEnv])
@@ -235,7 +243,7 @@ async function main(): Promise<void> {
     process.once("SIGTERM", () => agent?.abort());
     // The model the agent runs, as PI holds it.
     const held = agent.state.model;
-    writeFileSync(join(options.raw, "pi.model.json"), JSON.stringify({provider: held.provider, id: held.id, contextWindow: held.contextWindow, maxTokens: held.maxTokens}));
+    writeFileSync(join(options.raw, "pi.model.json"), JSON.stringify({provider: held.provider, id: held.id, contextWindow: held.contextWindow, input: held.input, maxTokens: held.maxTokens}));
 
     const profiler = new Profiler();
     const passed = (step: Record<string, unknown> | undefined) => {

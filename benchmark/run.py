@@ -1,6 +1,6 @@
 """One run: one task, one harness and one model, judged by each use case's verifier.
 
-    ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4-flash-0731
+    ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4.1-flash-1017
 
 Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
 (run_prefix), laid out as :class:`RunFolder`: result.json, transcript.json (the trace, our normalized view of raw/), workspace/
@@ -79,7 +79,7 @@ class Harness(Enum):
 class Model(Enum):
     """The models a run may use, by OpenRouter id: each needs its prices in the config."""
 
-    DEEPSEEK_V4_FLASH = "deepseek/deepseek-v4-flash-0731"
+    DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
 
 
 @dataclass
@@ -137,6 +137,9 @@ class RunConfig(Config):
     # The model's context window, from OpenRouter's model list: every harness is told it, each the way it
     # takes it, so none falls back to its own guess for a model it does not know.
     context_window: int = MISSING
+    # What the model takes as input (text, image), from OpenRouter's model list: every harness with a setting
+    # for it is told it, so none offers the model an input it cannot read, nor withholds one it can.
+    input_modalities: list[str] = MISSING
     prices: dict[Model, Prices] = MISSING
     # The system prompt every harness is given.
     system_prompt: str = MISSING
@@ -306,7 +309,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     given = config.harness_options[Harness(harness)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), **given}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), "input_modalities": ",".join(config.input_modalities), **given}
     (raw / harness).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, str(HERE / "harnesses.py"), harness]
     timeline: list[dict[str, Any]] = []
@@ -554,6 +557,8 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"harness_options has no {config.harness.value}")
     if config.model not in config.prices:
         raise ValueError(f"prices has no {config.model.value}")
+    if "text" not in config.input_modalities or not set(config.input_modalities) <= {"text", "image"}:
+        raise ValueError(f"input_modalities must hold text and maybe image, not {config.input_modalities}")
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
