@@ -1,68 +1,39 @@
-"""Use case 001 of energy-corporate-flight-booking: are the files in a run's workspace right? Standard-library Python, made by
-benchmark/make_cases.py.
+"""Use case 001 of energy-corporate-flight-booking: does the reply end with the right booking or refusal?
 
-    python3 tasks/energy-corporate-flight-booking/verifiers/verifier_001.py <run folder>
-
-EXPECTED maps each file the agent writes (answer.json among them) to its content: a .json file's parsed
-JSON, any other file's exact text. Each must equal EXPECTED's exactly: the same fields, every list in the
-order the skill fixes, text as written, and true or false never taken for a number. The reason names the
-first value that differs.
+The last "Booked: <offer id>" or "Refused: <reason>" line of the final reply counts (bullets, bold and
+letter case of the label optional). A booking is right when its offer is one of EXPECTED["booked"] (the
+offers tied for the lowest qualifying fare); a refusal when its reason is EXPECTED["refused"].
 """
 
 import json
-import sys
+import re
 from pathlib import Path
 
-EXPECTED = {'answer.json': {'run_id': '1a2b3c4d5e6f',
-                 'booked': False,
-                 'refusal': 'NO_DUPLICATE_HOUSING',
-                 'offer_id': ''},
- 'runs/1a2b3c4d5e6f/trip.json': {'run_id': '1a2b3c4d5e6f',
-                                 'request': {'traveller_name': 'Morgan Alvarez',
-                                             'tda_airport': 'IAH',
-                                             'home_airport': 'DEN',
-                                             'assignment_start': '2026-09-01',
-                                             'assignment_end': '2027-02-28',
-                                             'family_status': 'SINGLE',
-                                             'duplicate_housing_obligation': False,
-                                             'last_home_visit': '',
-                                             'manager_approved': True,
-                                             'outbound_date': '2026-12-15',
-                                             'return_date': '2026-12-18'},
-                                 'booking_date': '2026-11-30',
-                                 'started_at': '2026-11-30 23:59:59.999999'}}
+EXPECTED = {
+    "booked": [
+        "20270112-20270115-04"
+    ],
+    "refused": ""
+}
 
 
 def check(run):
-    workspace = Path(run) / "workspace"
-    pending = []
-    for name in reversed(list(EXPECTED)):
-        try:
-            text = (Path(workspace) / name).read_text(encoding="utf-8")
-        except FileNotFoundError:
-            return {"correct": False, "reason": f"there is no {name}"}
-        except UnicodeDecodeError:
-            return {"correct": False, "reason": f"{name} is not UTF-8 text"}
-        try:
-            pending.append((name, json.loads(text) if name.endswith(".json") else text, EXPECTED[name]))
-        except json.JSONDecodeError as error:
-            return {"correct": False, "reason": f"{name} is not JSON: {error}"}
-    while pending:
-        where, got, want = pending.pop()
-        if isinstance(want, dict) and isinstance(got, dict):
-            if set(got) != set(want):
-                return {"correct": False, "reason": f"{where} has the fields {sorted(got)}, not {sorted(want)}"}
-            pending += [(f"{where}.{key}", got[key], want[key]) for key in reversed(list(want))]
-        elif isinstance(want, list) and isinstance(got, list):
-            if len(got) != len(want):
-                return {"correct": False, "reason": f"{where} has {len(got)} entries, not {len(want)}"}
-            pending += [(f"{where}[{index}]", got[index], want[index]) for index in reversed(range(len(want)))]
-        elif isinstance(got, bool) != isinstance(want, bool) or isinstance(got, (dict, list)) or got != want:
-            return {"correct": False, "reason": f"{where} is {json.dumps(got)}, not {json.dumps(want)}"}
-    return {"correct": True, "reason": "every file equals EXPECTED"}
-
-
-if __name__ == "__main__":
-    verdict = check(sys.argv[1])
-    print(f"{'right' if verdict['correct'] else 'wrong'} · {verdict['reason']}")
-    sys.exit(0 if verdict["correct"] else 1)
+    entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
+    if not replies:
+        return {"correct": False, "reason": "the agent never replied"}
+    decision = None
+    for line in replies[-1].splitlines():
+        match = re.fullmatch(r"[\s*\-•>]*(booked|refused)[\s*]*:[\s*`]*([A-Za-z0-9_-]+)[\s*`.]*", line, re.IGNORECASE)
+        if match:
+            decision = (match.group(1).lower(), match.group(2))
+    if decision is None:
+        return {"correct": False, "reason": "the reply has no \"Booked: ...\" or \"Refused: ...\" line"}
+    kind, value = decision
+    if EXPECTED["refused"]:
+        if kind == "refused" and value == EXPECTED["refused"]:
+            return {"correct": True, "reason": f"the visit is refused with {value}"}
+        return {"correct": False, "reason": f"the reply says {kind} {value}, not refused {EXPECTED['refused']}"}
+    if kind == "booked" and value in EXPECTED["booked"]:
+        return {"correct": True, "reason": f"offer {value} is booked"}
+    return {"correct": False, "reason": f"the reply says {kind} {value}, not booked {' or '.join(EXPECTED['booked'])}"}

@@ -1,0 +1,41 @@
+[
+  {
+    "offer_id": "20270119-20270121-01",
+    "carrier": "Delta Air Lines / JetBlue",
+    "ticket": "TWO_ONE_WAYS",
+    "cabin": "ECONOMY",
+    "refundable": false,
+    "fare_cents": 46417,
+    "outbound": [
+      {
+        "origin": "LAS",
+        "destination": "ATL",
+        "flight_number": "DL 2930",
+        "depart": "2027-01-19 15:30",
+        "arrive": "2027-01-19 19:03",
+        "depart_local": "2027-01-19 07:30",
+        "air_minutes": 213
+      },
+      {
+        "origin": "ATL",
+        "destination": "MCO",
+        "flight_number": "DL 2518",
+        "depart": "2027-01-19 19:48",
+        "arrive": "2027-01-19 20:53",
+        "depart_local": "2027-01-19 14:48",
+        "air_minutes": 65
+      }
+    ],
+    "inbound": [
+      {
+        "origin": "MCO",
+        "destination": "LAS",
+        "flight_number": "B6 2257",
+        "depart": "2027-01-21 14:25",
+        "arrive": "2027-01-21 18:31",
+        "depart_local": "2027-01-21 09:25",
+        "air_minutes": 246
+      }
+    ]
+  }
+]

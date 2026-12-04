@@ -1,0 +1,7 @@
+{
+  "prompt": "Home visit request for Priya Natarajan: assignment at SEA from 2026-10-15 to 2027-06-30, home is Chicago O'Hare (ORD), 2059 driving miles. She's unaccompanied (husband and kids stayed in Chicago, they still own the house). Last trip home left 2027-01-05. Manager approved. Out 2027-01-19, back 2027-01-22. Booking today, 2027-01-05. Offers are in fares.json.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "fares.json": "use-cases/files/002/fares.json"
+  }
+}

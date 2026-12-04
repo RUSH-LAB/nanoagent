@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one - Priya Natarajan wants to go home SEA -> ORD on 2027-01-19, back 2027-01-22. she's single, keeps her place in Chicago, assignment 2026-10-15 to 2027-06-30, last home visit started 2027-01-05, manager ok'd it, ~2059 mi drive. today's 2027-01-05. fares in fares.json. can we book it?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "fares.json": "use-cases/files/003/fares.json"
+  }
+}
