@@ -18,7 +18,7 @@ def check(run):
     found = {}
     for line in replies[-1].splitlines():
         line = re.sub(r"[*_`]", "", line).strip().lstrip("-•>").strip()
-        match = re.match(r"([A-Za-z][A-Za-z0-9 ()/'-]*?)\s*:\s*(.+)$", line)
+        match = re.match(r"([A-Za-z][A-Za-z0-9 ()/%'-]*?)\s*:\s*(.+)$", line)
         if match:
             found[match.group(1).strip().lower()] = match.group(2).strip()
     for label, want in EXPECTED.items():
