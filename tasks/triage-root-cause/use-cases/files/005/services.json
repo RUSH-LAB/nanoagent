@@ -1,0 +1,53 @@
+{
+ "services": {
+  "account-web": {
+   "alert": "2026-10-31T14:02:05Z",
+   "depends_on": [
+    "profile-api"
+   ]
+  },
+  "auth-api": {
+   "alert": "2026-10-31T14:01:15Z",
+   "depends_on": [
+    "auth-svc"
+   ]
+  },
+  "auth-db": {
+   "alert": "2026-10-31T14:00:00Z",
+   "depends_on": []
+  },
+  "auth-svc": {
+   "alert": "2026-10-31T14:00:40Z",
+   "depends_on": [
+    "auth-db"
+   ]
+  },
+  "login-web": {
+   "alert": "2026-10-31T13:59:10Z",
+   "depends_on": [
+    "auth-api"
+   ]
+  },
+  "profile-api": {
+   "alert": "2026-10-31T14:01:30Z",
+   "depends_on": [
+    "auth-svc",
+    "profile-cache"
+   ]
+  },
+  "profile-cache": {
+   "alert": null,
+   "depends_on": []
+  },
+  "search-api": {
+   "alert": null,
+   "depends_on": [
+    "search-db"
+   ]
+  },
+  "search-db": {
+   "alert": null,
+   "depends_on": []
+  }
+ }
+}

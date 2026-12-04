@@ -1,0 +1,7 @@
+{
+  "prompt": "incident-graph.json has all 80 services from this morning's incident, deps + when each one started alerting. root cause + blast radius pls, and list any other candidate roots",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "incident-graph.json": "use-cases/files/002/incident-graph.json"
+  }
+}

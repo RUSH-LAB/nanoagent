@@ -1,0 +1,7 @@
+{
+  "prompt": "Login was broken for a few minutes this afternoon. services.json has the services, what each calls and alert times. Funny thing is login-web alerted before anything else. Can you tell me the root cause, how many alerting services depend on it, and whether there were any other candidate roots?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "services.json": "use-cases/files/005/services.json"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "We're in the middle of an outage, half the dashboards are red. I dumped the dependency graph with alert times into outage.json. Which service actually broke? Also tell me how many alerting services it took down with it and what else looks like it might be an independent source.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "outage.json": "use-cases/files/001/outage.json"
+  }
+}

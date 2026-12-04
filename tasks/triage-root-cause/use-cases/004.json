@@ -1,0 +1,4 @@
+{
+  "prompt": "Pager went off at 09:14 this morning (UTC). Services and what they call:\n- email-svc \u2014 alert 09:14:20, calls nothing\n- orders-db \u2014 alert 09:15:00, calls nothing\n- ledger-db \u2014 alert 09:15:00, calls nothing\n- orders-svc \u2014 no alert, calls orders-db\n- orders-api \u2014 alert 09:16:10, calls orders-svc\n- ledger-api \u2014 alert 09:16:05, calls ledger-db\n- shop-web \u2014 no alert, calls orders-api and ledger-api\n\nThe on-call wants to blame email-svc since it fired first. What's the real root cause, its blast radius, and the other candidates?",
+  "verifier": "verifiers/verifier_004.py"
+}
