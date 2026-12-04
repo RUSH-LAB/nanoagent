@@ -25,6 +25,7 @@ from slimconfig import Config, Folder, Layout, Output, Run, Workspace, write_out
 
 from nanoagent import __version__
 from nanoagent.cli.plugin import PluginVerdict
+from nanoagent.hooks.already_tried import PREFIX
 from nanoagent.harness.nanoagent import NanoAgentConfig
 from nanoagent.llm.gateway import GatewayConfig
 from nanoagent.plugin import load_manifest
@@ -208,7 +209,18 @@ class RunGrid(Run):
             str(folder / "cell.json"),
             Cell(condition, plugin, task.id, seed, trial, model.model, self.config.conditions[Memory(condition)].persist, result, round(wall, 3)),
         )
-        print(f"{condition:12s} {plugin:26s} seed {seed} trial {trial}: {result}{'' if verdict is None else (' valid' if verdict.valid else ' INVALID')} {wall:.0f}s", flush=True)
+        # One line per cell with what step 2 needs most, so a session that ends early keeps it on screen.
+        metrics = trajectory["final_metrics"]
+        calls = [c for step in trajectory["steps"] for c in (step.get("tool_calls") or []) if c["function_name"] == "act"]
+        results = [r for step in trajectory["steps"] for r in ((step.get("observation") or {}).get("results") or [])]
+        blocked = sum(str(r.get("content", "")).startswith(PREFIX) for r in results)
+        notes = sum(PREFIX in str(step.get("message")) for step in trajectory["steps"] if step.get("source") == "user")
+        print(
+            f"{condition:12s} {plugin:26s} seed {seed} trial {trial}: {result}{'' if verdict is None else (' valid' if verdict.valid else ' INVALID')} {wall:.0f}s"
+            f" | in={metrics['total_prompt_tokens']} cached={metrics.get('total_cached_tokens') or 0} out={metrics['total_completion_tokens']}"
+            f" acts={len(calls)} blocked={blocked} notes={notes}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
