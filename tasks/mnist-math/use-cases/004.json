@@ -1,8 +1,8 @@
 {
-  "prompt": "subtract first.png minus second.png, both are photos of handwritten digits. they look kinda similar to me",
+  "prompt": "Our appeal raised the amount in total.png, in pence, and it gets split evenly between the number of member clubs written in people.png. How much does each club get, and how much is left over?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "first.png": "use-cases/files/004/first.png",
-    "second.png": "use-cases/files/004/second.png"
+    "total.png": "use-cases/files/004/total.png",
+    "people.png": "use-cases/files/004/people.png"
   }
 }

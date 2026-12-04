@@ -1,36 +1,46 @@
 ---
 name: digit-math
-description: Read two handwritten digits from images and add, subtract or multiply them, giving each digit and the result.
+description: Read handwritten numbers from images of MNIST digits and add, subtract, multiply, divide or average them, giving each number and the result.
 ---
 
 # Digit math
 
 ## The images
 
-Each image is one handwritten digit, 0 to 9, from the MNIST dataset: a 28x28 grayscale PNG, the stroke light on a black background. A pixel's value runs from 0, no ink, to 255, the brightest ink.
+Each image is one handwritten number, written as a row of handwritten digits from the MNIST dataset. Every digit fills its own 28x28 cell, and the cells sit side by side with no gap, so the image is 28 pixels tall and 28 pixels wide per digit: a 112-pixel-wide image holds a 4-digit number. Cell 1, the leftmost digit, is columns 0 to 27, cell 2 is columns 28 to 55, and so on. Each cell holds exactly one digit, 0 to 9, light ink on a black background (pixel 0 is no ink, 255 the brightest ink).
 
-## Reading a digit
+## Reading a number
 
-Look at each image and decide from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Handwriting can be slanted, thick, thin or broken; pick the most plausible digit. Python with Pillow is available if you need an image's pixels, for example to enlarge it, crop it to the inked area or count its loops, but the decision is yours. Do not describe the pixels row by row in your reply.
+1. Work out how many digits the number has from the image's width (width ÷ 28).
+2. Read each cell on its own: crop it and enlarge it (Python with Pillow is available, e.g. crop the cell and resize it 10 times with nearest-neighbour), then decide the digit from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Do not describe the pixels row by row in your reply.
+3. The number is its digits read left to right. A number may start with one or more 0 cells (forms with fixed boxes are filled that way): those zeros do not change its value, so the cells 0 0 4 7 are the number 47.
+
+Check that you have read exactly one digit for every cell of every image before doing any arithmetic.
 
 ## The arithmetic
 
-The first digit is the image the person names first, the second digit the one they name second, whatever the files are called.
+The numbers are taken in the order the person names the images, whatever the files are called: number 1 is the image named first.
 
-- Add: first + second.
-- Subtract: first − second. Keep this order even when the second digit is larger: the result is then negative. Never swap the digits to make it positive.
-- Multiply: first × second.
+- **Add** (a total or sum): number 1 + number 2 + … + the last.
+- **Subtract**: number 1 minus every later number, in order (number 1 − number 2 − number 3 …). Never reorder them to keep the result positive: it may be negative.
+- **Multiply** (a product): number 1 × number 2 × … × the last.
+- **Divide**: number 1 ÷ number 2 as a whole-number quotient and a remainder: the quotient is rounded down, and the remainder is number 1 − quotient × number 2, so it is at least 0 and less than number 2. If number 2 is 0, there is no result.
+- **Average** (a mean): the sum of all the numbers divided by how many there are, rounded to 2 decimal places; a value exactly halfway is rounded up (2.125 becomes 2.13, 2.375 becomes 2.38, 2.5 stays 2.50).
 
 ## The reply
 
-Say briefly what you see in each image, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly these three lines and nothing else, here for 3 minus 8:
+Say briefly what you read in each image, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly one line per number, in order, and then the result line, and nothing else. Each number is written as its value in plain digits, without leading zeros. Here for 6130 minus 2875:
 
 ```
 <answer>
-First digit: 3
-Second digit: 8
-Result: -5
+Number 1: 6130
+Number 2: 2875
+Result: 3255
 </answer>
 ```
 
-Each digit is one of 0 to 9, and the result is a whole number in plain digits, with a leading `-` when it is negative.
+The result line is:
+
+- for add, subtract and multiply, a whole number in plain digits, with a leading `-` when it is negative, e.g. `Result: -57`;
+- for average, the number with exactly 2 decimal places, e.g. `Result: 61.40`;
+- for divide, the quotient, the word `remainder` and the remainder, e.g. `Result: 10 remainder 3`, or `Result: undefined` when number 2 is 0.

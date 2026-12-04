@@ -1,8 +1,8 @@
 {
-  "prompt": "Oliver Szabo needs Heathrow to Tokyo Narita on 12 May for his meetings with the other suppliers on the UK pavilion. Economy, and he doesn't mind changing planes. His trip record is trip.json and the search is offers.json. Which ticket should I book?",
+  "prompt": "This week's flight requests are in: the travellers' records are in trips.json and I've put all the searches into offers.json. What should I do with each one?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "offers.json": "use-cases/files/001/offers.json",
-    "trip.json": "use-cases/files/001/trip.json"
+    "trips.json": "use-cases/files/001/trips.json"
   }
 }

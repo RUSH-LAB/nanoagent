@@ -1,8 +1,8 @@
 {
-  "prompt": "Bethan Hughes would like business class from Heathrow to Haneda on 1 October for the closing-fortnight stakeholder programme. Her authorisation form went in for economy, and she says she'd rather wait for business than fly economy on this one. Her trip record and the search are attached as trip.json and offers.json. What do I do with this booking?",
+  "prompt": "We have a big batch of people flying for the Expo over the coming months. Their trip records are in trips.json and the search results are in offers.json. Could you go through them and tell me what I can book for each?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "offers.json": "use-cases/files/004/offers.json",
-    "trip.json": "use-cases/files/004/trip.json"
+    "trips.json": "use-cases/files/004/trips.json"
   }
 }

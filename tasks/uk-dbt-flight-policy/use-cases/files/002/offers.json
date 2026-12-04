@@ -1,22 +1,22 @@
 [
   {
-    "offer_id": "NS5N-HCAX",
+    "offer_id": "2MNK-JADS",
     "carrier": "Japan Airlines",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 65520,
-    "seats_available": true,
+    "fare_cents": 55200,
+    "seats_available": false,
     "refundable": false,
     "stops": 0,
     "segments": [
       {
-        "flight_number": "JL 2624",
+        "flight_number": "JL 539",
         "origin": "HND",
         "destination": "LHR",
-        "depart_local": "2025-06-02 10:15",
-        "arrive_local": "2025-06-02 16:00",
-        "depart_utc": "2025-06-02 01:15",
-        "arrive_utc": "2025-06-02 16:00",
+        "depart_local": "2025-05-31 10:15",
+        "arrive_local": "2025-05-31 17:00",
+        "depart_utc": "2025-05-31 01:15",
+        "arrive_utc": "2025-05-31 16:00",
         "scheduled_minutes": 885
       }
     ],
@@ -31,23 +31,23 @@
     "return_elapsed_minutes": 0
   },
   {
-    "offer_id": "Q2TH-F3Q3",
+    "offer_id": "E4RM-T9VZ",
     "carrier": "All Nippon Airways",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 66800,
-    "seats_available": true,
+    "fare_cents": 63700,
+    "seats_available": false,
     "refundable": false,
     "stops": 0,
     "segments": [
       {
-        "flight_number": "NH 1665",
+        "flight_number": "NH 224",
         "origin": "HND",
         "destination": "LHR",
-        "depart_local": "2025-06-02 11:50",
-        "arrive_local": "2025-06-02 17:30",
-        "depart_utc": "2025-06-02 02:50",
-        "arrive_utc": "2025-06-02 17:30",
+        "depart_local": "2025-08-21 11:50",
+        "arrive_local": "2025-08-21 18:30",
+        "depart_utc": "2025-08-21 02:50",
+        "arrive_utc": "2025-08-21 17:30",
         "scheduled_minutes": 880
       }
     ],
@@ -62,21 +62,807 @@
     "return_elapsed_minutes": 0
   },
   {
-    "offer_id": "RLJS-2PNN",
-    "carrier": "British Airways",
+    "offer_id": "DLBA-4V57",
+    "carrier": "All Nippon Airways",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 67450,
+    "fare_cents": 72800,
     "seats_available": true,
     "refundable": false,
     "stops": 0,
     "segments": [
       {
-        "flight_number": "BA 1335",
+        "flight_number": "NH 757",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-19 11:40",
+        "arrive_local": "2025-09-20 09:25",
+        "depart_utc": "2025-09-19 10:40",
+        "arrive_utc": "2025-09-20 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "C5AX-JW2M",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 551",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-19 11:50",
+        "arrive_local": "2025-07-19 18:30",
+        "depart_utc": "2025-07-19 02:50",
+        "arrive_utc": "2025-07-19 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "N2KR-Z74R",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 779",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 19:25",
+        "arrive_local": "2025-10-07 17:15",
+        "depart_utc": "2025-10-06 18:25",
+        "arrive_utc": "2025-10-07 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CXN7-2EQL",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 594",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 19:25",
+        "arrive_local": "2025-06-25 17:15",
+        "depart_utc": "2025-06-24 18:25",
+        "arrive_utc": "2025-06-25 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SA79-6F9B",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 905",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-22 10:15",
+        "arrive_local": "2025-08-22 17:00",
+        "depart_utc": "2025-08-22 01:15",
+        "arrive_utc": "2025-08-22 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "M38S-6KBA",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 72300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 644",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-19 13:05",
+        "arrive_local": "2025-07-19 19:55",
+        "depart_utc": "2025-07-19 04:05",
+        "arrive_utc": "2025-07-19 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CMVC-Y892",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 91900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "BA 957",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-05-26 15:30",
+        "arrive_local": "2025-05-26 16:55",
+        "depart_utc": "2025-05-26 14:30",
+        "arrive_utc": "2025-05-26 15:55",
+        "scheduled_minutes": 85
+      },
+      {
+        "flight_number": "BA 610",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 19:20",
+        "arrive_local": "2025-05-27 17:10",
+        "depart_utc": "2025-05-26 18:20",
+        "arrive_utc": "2025-05-27 08:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [
+      145
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 915,
+    "elapsed_minutes": 1060,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "J95M-GX3F",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 104100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 450",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-10-09 07:30",
+        "arrive_local": "2025-10-09 12:25",
+        "depart_utc": "2025-10-09 06:30",
+        "arrive_utc": "2025-10-09 09:25",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AY 539",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-10-09 13:35",
+        "arrive_local": "2025-10-10 08:45",
+        "depart_utc": "2025-10-09 10:35",
+        "arrive_utc": "2025-10-09 23:45",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1035,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SL7X-4BPP",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 56400,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 570",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-31 11:50",
+        "arrive_local": "2025-05-31 18:30",
+        "depart_utc": "2025-05-31 02:50",
+        "arrive_utc": "2025-05-31 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "A6RW-KTSP",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 109400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 326",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-18 19:25",
+        "arrive_local": "2025-09-19 17:15",
+        "depart_utc": "2025-09-18 18:25",
+        "arrive_utc": "2025-09-19 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SSKE-44DK",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 271",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 19:25",
+        "arrive_local": "2025-06-25 17:15",
+        "depart_utc": "2025-06-24 18:25",
+        "arrive_utc": "2025-06-25 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Y2F4-9TYL",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64800,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 631",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 13:05",
+        "arrive_local": "2025-08-21 19:55",
+        "depart_utc": "2025-08-21 04:05",
+        "arrive_utc": "2025-08-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CLJ9-T7KJ",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 309000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 661",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-08 10:15",
+        "arrive_local": "2025-07-08 17:00",
+        "depart_utc": "2025-07-08 01:15",
+        "arrive_utc": "2025-07-08 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Q5LB-FBL9",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 78000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 969",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-18 19:25",
+        "arrive_local": "2025-09-19 17:15",
+        "depart_utc": "2025-09-18 18:25",
+        "arrive_utc": "2025-09-19 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MMYA-WL9H",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 104300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 777",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 13:05",
+        "arrive_local": "2025-05-21 19:55",
+        "depart_utc": "2025-05-21 04:05",
+        "arrive_utc": "2025-05-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZM3M-YGLE",
+    "carrier": "Loganair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 7800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "LM 657",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-26 08:15",
+        "arrive_local": "2025-06-26 09:45",
+        "depart_utc": "2025-06-26 07:15",
+        "arrive_utc": "2025-06-26 08:45",
+        "scheduled_minutes": 90
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 90,
+    "elapsed_minutes": 90,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "PVP4-PJD5",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 309300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 344",
+        "origin": "LHR",
+        "destination": "IST",
+        "depart_local": "2025-07-26 06:45",
+        "arrive_local": "2025-07-26 12:40",
+        "depart_utc": "2025-07-26 05:45",
+        "arrive_utc": "2025-07-26 09:40",
+        "scheduled_minutes": 235
+      },
+      {
+        "flight_number": "TK 599",
+        "origin": "IST",
+        "destination": "HND",
+        "depart_local": "2025-07-26 14:05",
+        "arrive_local": "2025-07-27 07:35",
+        "depart_utc": "2025-07-26 11:05",
+        "arrive_utc": "2025-07-26 22:35",
+        "scheduled_minutes": 690
+      }
+    ],
+    "layover_minutes": [
+      85
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 925,
+    "elapsed_minutes": 1010,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "59LR-WD33",
+    "carrier": "easyJet",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 5800,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "U2 247",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-26 06:30",
+        "arrive_local": "2025-06-26 07:50",
+        "depart_utc": "2025-06-26 05:30",
+        "arrive_utc": "2025-06-26 06:50",
+        "scheduled_minutes": 80
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 80,
+    "elapsed_minutes": 80,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "NU6P-T4WQ",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 68000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 500",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 10:50",
+        "arrive_local": "2025-05-21 17:30",
+        "depart_utc": "2025-05-21 01:50",
+        "arrive_utc": "2025-05-21 16:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "5J2A-UUNP",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 72500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 430",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 09:25",
+        "arrive_local": "2025-10-10 07:05",
+        "depart_utc": "2025-10-09 08:25",
+        "arrive_utc": "2025-10-09 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "RED5-KGEE",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 79300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 782",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 19:20",
+        "arrive_local": "2025-05-27 17:10",
+        "depart_utc": "2025-05-26 18:20",
+        "arrive_utc": "2025-05-27 08:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7Q7T-CX7Z",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 63200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 594",
+        "origin": "NRT",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 11:30",
+        "arrive_local": "2025-05-21 18:00",
+        "depart_utc": "2025-05-21 02:30",
+        "arrive_utc": "2025-05-21 17:00",
+        "scheduled_minutes": 870
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 870,
+    "elapsed_minutes": 870,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "93YV-67JT",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 963",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 11:40",
+        "arrive_local": "2025-10-07 09:25",
+        "depart_utc": "2025-10-06 10:40",
+        "arrive_utc": "2025-10-07 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "9KUA-AW9C",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 315100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 821",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 13:05",
+        "arrive_local": "2025-09-17 19:55",
+        "depart_utc": "2025-09-17 04:05",
+        "arrive_utc": "2025-09-17 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SFQP-842C",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58700,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 439",
         "origin": "HND",
         "destination": "LHR",
         "depart_local": "2025-06-02 13:05",
-        "arrive_local": "2025-06-02 18:55",
+        "arrive_local": "2025-06-02 19:55",
         "depart_utc": "2025-06-02 04:05",
         "arrive_utc": "2025-06-02 18:55",
         "scheduled_minutes": 890
@@ -93,54 +879,23 @@
     "return_elapsed_minutes": 0
   },
   {
-    "offer_id": "UWQP-A6QM",
+    "offer_id": "74PU-RLAC",
     "carrier": "Japan Airlines",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 66300,
+    "fare_cents": 64900,
     "seats_available": true,
     "refundable": false,
     "stops": 0,
     "segments": [
       {
-        "flight_number": "JL 2624",
+        "flight_number": "JL 669",
         "origin": "HND",
         "destination": "LHR",
-        "depart_local": "2025-05-30 10:15",
-        "arrive_local": "2025-05-30 16:00",
-        "depart_utc": "2025-05-30 01:15",
-        "arrive_utc": "2025-05-30 16:00",
-        "scheduled_minutes": 885
-      }
-    ],
-    "layover_minutes": [],
-    "stopover_nights": [],
-    "flying_minutes": 885,
-    "elapsed_minutes": 885,
-    "return_segments": [],
-    "return_layover_minutes": [],
-    "return_stopover_nights": [],
-    "return_flying_minutes": 0,
-    "return_elapsed_minutes": 0
-  },
-  {
-    "offer_id": "KJNR-X2TZ",
-    "carrier": "All Nippon Airways",
-    "trip_type": "ONE_WAY",
-    "cabin": "ECONOMY",
-    "fare_cents": 65120,
-    "seats_available": true,
-    "refundable": false,
-    "stops": 0,
-    "segments": [
-      {
-        "flight_number": "NH 1665",
-        "origin": "HND",
-        "destination": "LHR",
-        "depart_local": "2025-05-30 11:50",
-        "arrive_local": "2025-05-30 17:30",
-        "depart_utc": "2025-05-30 02:50",
-        "arrive_utc": "2025-05-30 17:30",
+        "depart_local": "2025-05-21 06:45",
+        "arrive_local": "2025-05-21 13:25",
+        "depart_utc": "2025-05-20 21:45",
+        "arrive_utc": "2025-05-21 12:25",
         "scheduled_minutes": 880
       }
     ],
@@ -155,21 +910,3372 @@
     "return_elapsed_minutes": 0
   },
   {
-    "offer_id": "ECSA-QURE",
-    "carrier": "British Airways",
+    "offer_id": "WNQX-MZZ2",
+    "carrier": "All Nippon Airways",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 68900,
+    "fare_cents": 79200,
     "seats_available": true,
     "refundable": false,
     "stops": 0,
     "segments": [
       {
-        "flight_number": "BA 1335",
+        "flight_number": "NH 648",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 11:40",
+        "arrive_local": "2025-06-25 09:25",
+        "depart_utc": "2025-06-24 10:40",
+        "arrive_utc": "2025-06-25 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "AKW3-9UBL",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 65600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 183",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 10:15",
+        "arrive_local": "2025-05-22 17:00",
+        "depart_utc": "2025-05-22 01:15",
+        "arrive_utc": "2025-05-22 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "UWW6-T4NC",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 111800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 717",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2025-06-24 08:00",
+        "arrive_local": "2025-06-24 16:45",
+        "depart_utc": "2025-06-24 07:00",
+        "arrive_utc": "2025-06-24 13:45",
+        "scheduled_minutes": 405
+      },
+      {
+        "flight_number": "QR 226",
+        "origin": "DOH",
+        "destination": "HND",
+        "depart_local": "2025-06-24 18:55",
+        "arrive_local": "2025-06-25 11:05",
+        "depart_utc": "2025-06-24 15:55",
+        "arrive_utc": "2025-06-25 02:05",
+        "scheduled_minutes": 610
+      }
+    ],
+    "layover_minutes": [
+      130
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1015,
+    "elapsed_minutes": 1145,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZND7-NC6D",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 107500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 648",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 11:40",
+        "arrive_local": "2025-10-07 09:25",
+        "depart_utc": "2025-10-06 10:40",
+        "arrive_utc": "2025-10-07 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WYB5-USAK",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 75500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 598",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 13:30",
+        "arrive_local": "2025-05-27 11:15",
+        "depart_utc": "2025-05-26 12:30",
+        "arrive_utc": "2025-05-27 02:15",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "3ZDW-MRB6",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 56900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 274",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-06-02 11:50",
+        "arrive_local": "2025-06-02 18:30",
+        "depart_utc": "2025-06-02 02:50",
+        "arrive_utc": "2025-06-02 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KP7W-GJXP",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 120600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 662",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 19:25",
+        "arrive_local": "2025-10-10 17:15",
+        "depart_utc": "2025-10-09 18:25",
+        "arrive_utc": "2025-10-10 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7ZRX-WLSG",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 303300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 667",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-06-24 07:30",
+        "arrive_local": "2025-06-24 12:30",
+        "depart_utc": "2025-06-24 06:30",
+        "arrive_utc": "2025-06-24 09:30",
+        "scheduled_minutes": 180
+      },
+      {
+        "flight_number": "AY 535",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-06-24 13:35",
+        "arrive_local": "2025-06-25 08:40",
+        "depart_utc": "2025-06-24 10:35",
+        "arrive_utc": "2025-06-24 23:40",
+        "scheduled_minutes": 785
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1030,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S8X2-UZQ4",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 283300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 452",
+        "origin": "LHR",
+        "destination": "DXB",
+        "depart_local": "2025-07-26 08:30",
+        "arrive_local": "2025-07-26 18:25",
+        "depart_utc": "2025-07-26 07:30",
+        "arrive_utc": "2025-07-26 14:25",
+        "scheduled_minutes": 415
+      },
+      {
+        "flight_number": "EK 154",
+        "origin": "DXB",
+        "destination": "HND",
+        "depart_local": "2025-07-26 21:30",
+        "arrive_local": "2025-07-27 12:10",
+        "depart_utc": "2025-07-26 17:30",
+        "arrive_utc": "2025-07-27 03:10",
+        "scheduled_minutes": 580
+      }
+    ],
+    "layover_minutes": [
+      185
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 995,
+    "elapsed_minutes": 1180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "QZXN-6S7T",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 110400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 564",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 11:50",
+        "arrive_local": "2025-08-21 18:30",
+        "depart_utc": "2025-08-21 02:50",
+        "arrive_utc": "2025-08-21 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "8KMG-QFAR",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 617",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-10-06 07:30",
+        "arrive_local": "2025-10-06 12:25",
+        "depart_utc": "2025-10-06 06:30",
+        "arrive_utc": "2025-10-06 09:25",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AY 164",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-10-06 13:35",
+        "arrive_local": "2025-10-07 08:45",
+        "depart_utc": "2025-10-06 10:35",
+        "arrive_utc": "2025-10-06 23:45",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1035,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DYW7-7C84",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 75300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 564",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-18 11:40",
+        "arrive_local": "2025-09-19 09:25",
+        "depart_utc": "2025-09-18 10:40",
+        "arrive_utc": "2025-09-19 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "AXPB-EPRS",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 508",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-05-20 22:20",
+        "arrive_local": "2025-05-21 04:20",
+        "depart_utc": "2025-05-20 13:20",
+        "arrive_utc": "2025-05-21 01:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 649",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 07:30",
+        "arrive_local": "2025-05-21 12:55",
+        "depart_utc": "2025-05-21 04:30",
+        "arrive_utc": "2025-05-21 11:55",
+        "scheduled_minutes": 445
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1165,
+    "elapsed_minutes": 1355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SWQA-JHZW",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 65900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 355",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-08 13:05",
+        "arrive_local": "2025-07-08 19:55",
+        "depart_utc": "2025-07-08 04:05",
+        "arrive_utc": "2025-07-08 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "2SQB-Z4U6",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 665",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 13:05",
+        "arrive_local": "2025-09-17 19:55",
+        "depart_utc": "2025-09-17 04:05",
+        "arrive_utc": "2025-09-17 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MLDK-2X5B",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 290300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 197",
+        "origin": "LHR",
+        "destination": "DXB",
+        "depart_local": "2025-06-24 08:30",
+        "arrive_local": "2025-06-24 18:25",
+        "depart_utc": "2025-06-24 07:30",
+        "arrive_utc": "2025-06-24 14:25",
+        "scheduled_minutes": 415
+      },
+      {
+        "flight_number": "EK 483",
+        "origin": "DXB",
+        "destination": "HND",
+        "depart_local": "2025-06-24 21:30",
+        "arrive_local": "2025-06-25 12:10",
+        "depart_utc": "2025-06-24 17:30",
+        "arrive_utc": "2025-06-25 03:10",
+        "scheduled_minutes": 580
+      }
+    ],
+    "layover_minutes": [
+      185
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 995,
+    "elapsed_minutes": 1180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BS2G-NHXX",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 104300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 100",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "QKE5-BP7L",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 852",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 19:25",
+        "arrive_local": "2025-07-11 17:15",
+        "depart_utc": "2025-07-10 18:25",
+        "arrive_utc": "2025-07-11 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LT3H-2A6U",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 298000,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 491",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-08 11:50",
+        "arrive_local": "2025-07-08 18:30",
+        "depart_utc": "2025-07-08 02:50",
+        "arrive_utc": "2025-07-08 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZCNX-UP7V",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 899",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 19:25",
+        "arrive_local": "2025-05-27 17:15",
+        "depart_utc": "2025-05-26 18:25",
+        "arrive_utc": "2025-05-27 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BV4H-Q5N2",
+    "carrier": "Lufthansa",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 106600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "LH 300",
+        "origin": "LHR",
+        "destination": "FRA",
+        "depart_local": "2025-10-09 06:50",
+        "arrive_local": "2025-10-09 09:25",
+        "depart_utc": "2025-10-09 05:50",
+        "arrive_utc": "2025-10-09 07:25",
+        "scheduled_minutes": 95
+      },
+      {
+        "flight_number": "LH 624",
+        "origin": "FRA",
+        "destination": "HND",
+        "depart_local": "2025-10-09 11:55",
+        "arrive_local": "2025-10-10 06:25",
+        "depart_utc": "2025-10-09 09:55",
+        "arrive_utc": "2025-10-09 21:25",
+        "scheduled_minutes": 690
+      }
+    ],
+    "layover_minutes": [
+      150
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 785,
+    "elapsed_minutes": 935,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DEHG-DJJ2",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 91500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 746",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-31 10:15",
+        "arrive_local": "2025-05-31 17:00",
+        "depart_utc": "2025-05-31 01:15",
+        "arrive_utc": "2025-05-31 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "HXP7-8FSE",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 208",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 11:50",
+        "arrive_local": "2025-09-17 18:30",
+        "depart_utc": "2025-09-17 02:50",
+        "arrive_utc": "2025-09-17 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "GF4E-M3N7",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 686",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-20 11:50",
+        "arrive_local": "2025-05-20 18:30",
+        "depart_utc": "2025-05-20 02:50",
+        "arrive_utc": "2025-05-20 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "QX97-JFVV",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 8700,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 512",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-26 07:05",
+        "arrive_local": "2025-06-26 08:30",
+        "depart_utc": "2025-06-26 06:05",
+        "arrive_utc": "2025-06-26 07:30",
+        "scheduled_minutes": 85
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 85,
+    "elapsed_minutes": 85,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "AGYM-MJVH",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 396300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 368",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-26 19:25",
+        "arrive_local": "2025-07-27 17:15",
+        "depart_utc": "2025-07-26 18:25",
+        "arrive_utc": "2025-07-27 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "HPYJ-5RNP",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 114300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 198",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "UQZ8-JDT7",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 54400,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 349",
+        "origin": "HND",
+        "destination": "DXB",
+        "depart_local": "2025-06-01 22:30",
+        "arrive_local": "2025-06-02 04:20",
+        "depart_utc": "2025-06-01 13:30",
+        "arrive_utc": "2025-06-02 00:20",
+        "scheduled_minutes": 650
+      },
+      {
+        "flight_number": "EK 365",
+        "origin": "DXB",
+        "destination": "LHR",
+        "depart_local": "2025-06-02 07:45",
+        "arrive_local": "2025-06-02 12:35",
+        "depart_utc": "2025-06-02 03:45",
+        "arrive_utc": "2025-06-02 11:35",
+        "scheduled_minutes": 470
+      }
+    ],
+    "layover_minutes": [
+      205
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1120,
+    "elapsed_minutes": 1325,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YTXP-NLF9",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 89700,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "BA 267",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-05-26 07:00",
+        "arrive_local": "2025-05-26 08:25",
+        "depart_utc": "2025-05-26 06:00",
+        "arrive_utc": "2025-05-26 07:25",
+        "scheduled_minutes": 85
+      },
+      {
+        "flight_number": "BA 651",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 10:55",
+        "arrive_local": "2025-05-27 08:40",
+        "depart_utc": "2025-05-26 09:55",
+        "arrive_utc": "2025-05-26 23:40",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [
+      150
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 910,
+    "elapsed_minutes": 1060,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "6KGK-9XVK",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 63600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 654",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 12:55",
+        "arrive_local": "2025-07-11 10:45",
+        "depart_utc": "2025-07-10 11:55",
+        "arrive_utc": "2025-07-11 01:45",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "9NAT-NRL8",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 102400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 952",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 09:25",
+        "arrive_local": "2025-10-07 07:05",
+        "depart_utc": "2025-10-06 08:25",
+        "arrive_utc": "2025-10-06 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7S9Y-NC5L",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 156",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-07-19 07:20",
+        "arrive_local": "2025-07-19 13:20",
+        "depart_utc": "2025-07-18 22:20",
+        "arrive_utc": "2025-07-19 10:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 480",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-07-19 16:30",
+        "arrive_local": "2025-07-19 21:55",
+        "depart_utc": "2025-07-19 13:30",
+        "arrive_utc": "2025-07-19 20:55",
+        "scheduled_minutes": 445
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1165,
+    "elapsed_minutes": 1355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "GZJ8-KXQQ",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 57800,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 306",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-31 13:05",
+        "arrive_local": "2025-05-31 19:55",
+        "depart_utc": "2025-05-31 04:05",
+        "arrive_utc": "2025-05-31 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EE73-R3EX",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 123300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 684",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 19:25",
+        "arrive_local": "2025-06-25 17:15",
+        "depart_utc": "2025-06-24 18:25",
+        "arrive_utc": "2025-06-25 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LQX3-JALU",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 81500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "BA 890",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-07-10 07:00",
+        "arrive_local": "2025-07-10 08:25",
+        "depart_utc": "2025-07-10 06:00",
+        "arrive_utc": "2025-07-10 07:25",
+        "scheduled_minutes": 85
+      },
+      {
+        "flight_number": "BA 749",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 10:55",
+        "arrive_local": "2025-07-11 08:40",
+        "depart_utc": "2025-07-10 09:55",
+        "arrive_utc": "2025-07-10 23:40",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [
+      150
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 910,
+    "elapsed_minutes": 1060,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YVGP-6AN7",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 66600,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 246",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-16 10:15",
+        "arrive_local": "2025-07-16 17:00",
+        "depart_utc": "2025-07-16 01:15",
+        "arrive_utc": "2025-07-16 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "498D-CT7D",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 71500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 357",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-16 13:05",
+        "arrive_local": "2025-07-16 19:55",
+        "depart_utc": "2025-07-16 04:05",
+        "arrive_utc": "2025-07-16 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "NF4A-J866",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 349900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 947",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 13:05",
+        "arrive_local": "2025-08-21 19:55",
+        "depart_utc": "2025-08-21 04:05",
+        "arrive_utc": "2025-08-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4USC-TTT7",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 85800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "KL 227",
+        "origin": "EDI",
+        "destination": "AMS",
+        "depart_local": "2025-05-27 06:10",
+        "arrive_local": "2025-05-27 08:45",
+        "depart_utc": "2025-05-27 05:10",
+        "arrive_utc": "2025-05-27 06:45",
+        "scheduled_minutes": 95
+      },
+      {
+        "flight_number": "KL 320",
+        "origin": "AMS",
+        "destination": "HND",
+        "depart_local": "2025-05-27 11:25",
+        "arrive_local": "2025-05-28 08:25",
+        "depart_utc": "2025-05-27 09:25",
+        "arrive_utc": "2025-05-27 23:25",
+        "scheduled_minutes": 840
+      }
+    ],
+    "layover_minutes": [
+      160
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 935,
+    "elapsed_minutes": 1095,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "6ZC9-UPTT",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 106900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 236",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 10:15",
+        "arrive_local": "2025-08-21 17:00",
+        "depart_utc": "2025-08-21 01:15",
+        "arrive_utc": "2025-08-21 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BJDY-8GB3",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 62300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 622",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 10:15",
+        "arrive_local": "2025-08-21 17:00",
+        "depart_utc": "2025-08-21 01:15",
+        "arrive_utc": "2025-08-21 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S6ND-67GJ",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 267000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 174",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-07-08 22:20",
+        "arrive_local": "2025-07-09 04:20",
+        "depart_utc": "2025-07-08 13:20",
+        "arrive_utc": "2025-07-09 01:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 253",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-07-09 07:30",
+        "arrive_local": "2025-07-09 15:30",
+        "depart_utc": "2025-07-09 04:30",
+        "arrive_utc": "2025-07-09 14:30",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1320,
+    "elapsed_minutes": 1510,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "X8WR-LQLC",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 71400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 860",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-19 10:15",
+        "arrive_local": "2025-07-19 17:00",
+        "depart_utc": "2025-07-19 01:15",
+        "arrive_utc": "2025-07-19 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7QWP-RUZL",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 273",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-05-21 22:20",
+        "arrive_local": "2025-05-22 04:20",
+        "depart_utc": "2025-05-21 13:20",
+        "arrive_utc": "2025-05-22 01:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 891",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 07:30",
+        "arrive_local": "2025-05-22 12:55",
+        "depart_utc": "2025-05-22 04:30",
+        "arrive_utc": "2025-05-22 11:55",
+        "scheduled_minutes": 445
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1165,
+    "elapsed_minutes": 1355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MYTL-GT47",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 114300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 550",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 19:20",
+        "arrive_local": "2025-05-27 17:10",
+        "depart_utc": "2025-05-26 18:20",
+        "arrive_utc": "2025-05-27 08:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S7ZG-5FMN",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 315",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 14:10",
+        "arrive_local": "2025-07-11 11:55",
+        "depart_utc": "2025-07-10 13:10",
+        "arrive_utc": "2025-07-11 02:55",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4LAZ-PB88",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 215",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-16 11:50",
+        "arrive_local": "2025-07-16 18:30",
+        "depart_utc": "2025-07-16 02:50",
+        "arrive_utc": "2025-07-16 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CA62-BV39",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 382",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 13:05",
+        "arrive_local": "2025-05-22 19:55",
+        "depart_utc": "2025-05-22 04:05",
+        "arrive_utc": "2025-05-22 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "A98P-RGUG",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 692300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 410",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KRPP-N792",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 754",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-26 10:15",
+        "arrive_local": "2025-08-26 17:00",
+        "depart_utc": "2025-08-26 01:15",
+        "arrive_utc": "2025-08-26 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "VHVS-5Q57",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 698",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 13:05",
+        "arrive_local": "2025-05-21 19:55",
+        "depart_utc": "2025-05-21 04:05",
+        "arrive_utc": "2025-05-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P8WN-QY3M",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 495",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 19:25",
+        "arrive_local": "2025-10-10 17:15",
+        "depart_utc": "2025-10-09 18:25",
+        "arrive_utc": "2025-10-10 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "HRJP-CAF7",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 112500,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 176",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 09:25",
+        "arrive_local": "2025-10-10 07:05",
+        "depart_utc": "2025-10-09 08:25",
+        "arrive_utc": "2025-10-09 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "K5C4-QMMQ",
+    "carrier": "Cathay Pacific",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 92900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "CX 419",
+        "origin": "HND",
+        "destination": "HKG",
+        "depart_local": "2025-08-21 09:00",
+        "arrive_local": "2025-08-21 12:50",
+        "depart_utc": "2025-08-21 00:00",
+        "arrive_utc": "2025-08-21 04:50",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "CX 439",
+        "origin": "HKG",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 15:30",
+        "arrive_local": "2025-08-21 21:45",
+        "depart_utc": "2025-08-21 07:30",
+        "arrive_utc": "2025-08-21 20:45",
+        "scheduled_minutes": 795
+      }
+    ],
+    "layover_minutes": [
+      160
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1085,
+    "elapsed_minutes": 1245,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BLY3-TQRL",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 317000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 185",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-08 13:05",
+        "arrive_local": "2025-07-08 19:55",
+        "depart_utc": "2025-07-08 04:05",
+        "arrive_utc": "2025-07-08 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "M5JM-K66W",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 102900,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 516",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 13:05",
+        "arrive_local": "2025-08-21 19:55",
+        "depart_utc": "2025-08-21 04:05",
+        "arrive_utc": "2025-08-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "T753-2MAC",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 78100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 975",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-07-26 07:30",
+        "arrive_local": "2025-07-26 12:30",
+        "depart_utc": "2025-07-26 06:30",
+        "arrive_utc": "2025-07-26 09:30",
+        "scheduled_minutes": 180
+      },
+      {
+        "flight_number": "AY 708",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-07-26 13:35",
+        "arrive_local": "2025-07-27 08:40",
+        "depart_utc": "2025-07-26 10:35",
+        "arrive_utc": "2025-07-26 23:40",
+        "scheduled_minutes": 785
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1030,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EWDN-B9SZ",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 508",
+        "origin": "EDI",
+        "destination": "HEL",
+        "depart_local": "2025-07-10 06:00",
+        "arrive_local": "2025-07-10 10:50",
+        "depart_utc": "2025-07-10 05:00",
+        "arrive_utc": "2025-07-10 07:50",
+        "scheduled_minutes": 170
+      },
+      {
+        "flight_number": "AY 783",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-07-10 12:10",
+        "arrive_local": "2025-07-11 07:20",
+        "depart_utc": "2025-07-10 09:10",
+        "arrive_utc": "2025-07-10 22:20",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 960,
+    "elapsed_minutes": 1040,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ASDH-PBB8",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 63000,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 344",
+        "origin": "HND",
+        "destination": "DXB",
+        "depart_local": "2025-05-21 22:30",
+        "arrive_local": "2025-05-22 04:20",
+        "depart_utc": "2025-05-21 13:30",
+        "arrive_utc": "2025-05-22 00:20",
+        "scheduled_minutes": 650
+      },
+      {
+        "flight_number": "EK 167",
+        "origin": "DXB",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 07:45",
+        "arrive_local": "2025-05-22 12:35",
+        "depart_utc": "2025-05-22 03:45",
+        "arrive_utc": "2025-05-22 11:35",
+        "scheduled_minutes": 470
+      }
+    ],
+    "layover_minutes": [
+      205
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1120,
+    "elapsed_minutes": 1325,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "GK54-36JA",
+    "carrier": "Lufthansa",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "LH 214",
+        "origin": "LHR",
+        "destination": "FRA",
+        "depart_local": "2025-10-09 06:50",
+        "arrive_local": "2025-10-09 09:25",
+        "depart_utc": "2025-10-09 05:50",
+        "arrive_utc": "2025-10-09 07:25",
+        "scheduled_minutes": 95
+      },
+      {
+        "flight_number": "LH 913",
+        "origin": "FRA",
+        "destination": "HND",
+        "depart_local": "2025-10-09 11:55",
+        "arrive_local": "2025-10-10 06:25",
+        "depart_utc": "2025-10-09 09:55",
+        "arrive_utc": "2025-10-09 21:25",
+        "scheduled_minutes": 690
+      }
+    ],
+    "layover_minutes": [
+      150
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 785,
+    "elapsed_minutes": 935,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4C88-9NP4",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 383300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 441",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 11:40",
+        "arrive_local": "2025-06-25 09:25",
+        "depart_utc": "2025-06-24 10:40",
+        "arrive_utc": "2025-06-25 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YD4Y-CY8R",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 72200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 403",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-26 13:05",
+        "arrive_local": "2025-08-26 19:55",
+        "depart_utc": "2025-08-26 04:05",
+        "arrive_utc": "2025-08-26 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KDVL-CDFM",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 378300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 290",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-23 11:40",
+        "arrive_local": "2025-06-24 09:25",
+        "depart_utc": "2025-06-23 10:40",
+        "arrive_utc": "2025-06-24 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZUZP-4ZHX",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 391300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 438",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LVX5-WBZS",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 63600,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 148",
+        "origin": "HND",
+        "destination": "HEL",
+        "depart_local": "2025-05-21 09:10",
+        "arrive_local": "2025-05-21 16:50",
+        "depart_utc": "2025-05-21 00:10",
+        "arrive_utc": "2025-05-21 13:50",
+        "scheduled_minutes": 820
+      },
+      {
+        "flight_number": "AY 722",
+        "origin": "HEL",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 18:10",
+        "arrive_local": "2025-05-21 19:30",
+        "depart_utc": "2025-05-21 15:10",
+        "arrive_utc": "2025-05-21 18:30",
+        "scheduled_minutes": 200
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1020,
+    "elapsed_minutes": 1100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "D8KR-R3S9",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 101600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 498",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 06:45",
+        "arrive_local": "2025-05-21 13:25",
+        "depart_utc": "2025-05-20 21:45",
+        "arrive_utc": "2025-05-21 12:25",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FZ3N-DWWK",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 77900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 601",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CP8S-KL5R",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 65100,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 650",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 16:40",
+        "arrive_local": "2025-07-11 14:25",
+        "depart_utc": "2025-07-10 15:40",
+        "arrive_utc": "2025-07-11 05:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "52HS-NJL5",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 400600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 459",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 19:25",
+        "arrive_local": "2025-10-10 17:15",
+        "depart_utc": "2025-10-09 18:25",
+        "arrive_utc": "2025-10-10 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "L2JB-5U4L",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 60100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 647",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-22 11:50",
+        "arrive_local": "2025-08-22 18:30",
+        "depart_utc": "2025-08-22 02:50",
+        "arrive_utc": "2025-08-22 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CGCB-DV9X",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 66300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 526",
+        "origin": "HND",
+        "destination": "IST",
+        "depart_local": "2025-05-21 21:05",
+        "arrive_local": "2025-05-22 04:25",
+        "depart_utc": "2025-05-21 12:05",
+        "arrive_utc": "2025-05-22 01:25",
+        "scheduled_minutes": 800
+      },
+      {
+        "flight_number": "TK 803",
+        "origin": "IST",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 07:10",
+        "arrive_local": "2025-05-22 09:20",
+        "depart_utc": "2025-05-22 04:10",
+        "arrive_utc": "2025-05-22 08:20",
+        "scheduled_minutes": 250
+      }
+    ],
+    "layover_minutes": [
+      165
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1050,
+    "elapsed_minutes": 1215,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "365C-CGDB",
+    "carrier": "easyJet",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 6500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "U2 437",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-26 09:40",
+        "arrive_local": "2025-06-26 11:00",
+        "depart_utc": "2025-06-26 08:40",
+        "arrive_utc": "2025-06-26 10:00",
+        "scheduled_minutes": 80
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 80,
+    "elapsed_minutes": 80,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "SWAE-98LB",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 771",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-07-08 22:20",
+        "arrive_local": "2025-07-09 04:20",
+        "depart_utc": "2025-07-08 13:20",
+        "arrive_utc": "2025-07-09 01:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 811",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-07-09 07:30",
+        "arrive_local": "2025-07-09 15:30",
+        "depart_utc": "2025-07-09 04:30",
+        "arrive_utc": "2025-07-09 14:30",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1320,
+    "elapsed_minutes": 1510,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "UM5E-PFZD",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 59100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 192",
+        "origin": "HND",
+        "destination": "DOH",
+        "depart_local": "2025-06-02 22:20",
+        "arrive_local": "2025-06-03 04:20",
+        "depart_utc": "2025-06-02 13:20",
+        "arrive_utc": "2025-06-03 01:20",
+        "scheduled_minutes": 720
+      },
+      {
+        "flight_number": "QR 484",
+        "origin": "DOH",
+        "destination": "LHR",
+        "depart_local": "2025-06-03 07:30",
+        "arrive_local": "2025-06-03 12:55",
+        "depart_utc": "2025-06-03 04:30",
+        "arrive_utc": "2025-06-03 11:55",
+        "scheduled_minutes": 445
+      }
+    ],
+    "layover_minutes": [
+      190
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1165,
+    "elapsed_minutes": 1355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7VD3-L8AX",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 87100,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 673",
+        "origin": "EDI",
+        "destination": "HEL",
+        "depart_local": "2025-05-26 06:00",
+        "arrive_local": "2025-05-26 10:50",
+        "depart_utc": "2025-05-26 05:00",
+        "arrive_utc": "2025-05-26 07:50",
+        "scheduled_minutes": 170
+      },
+      {
+        "flight_number": "AY 385",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-05-26 12:10",
+        "arrive_local": "2025-05-27 07:20",
+        "depart_utc": "2025-05-26 09:10",
+        "arrive_utc": "2025-05-26 22:20",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 960,
+    "elapsed_minutes": 1040,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FQY5-4MG4",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 60500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 681",
+        "origin": "HND",
+        "destination": "DXB",
+        "depart_local": "2025-05-22 00:20",
+        "arrive_local": "2025-05-22 06:10",
+        "depart_utc": "2025-05-21 15:20",
+        "arrive_utc": "2025-05-22 02:10",
+        "scheduled_minutes": 650
+      },
+      {
+        "flight_number": "EK 744",
+        "origin": "DXB",
+        "destination": "LHR",
+        "depart_local": "2025-05-22 08:15",
+        "arrive_local": "2025-05-22 13:05",
+        "depart_utc": "2025-05-22 04:15",
+        "arrive_utc": "2025-05-22 12:05",
+        "scheduled_minutes": 470
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1120,
+    "elapsed_minutes": 1245,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "C2SW-LQ65",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 300300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 358",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-07-26 07:30",
+        "arrive_local": "2025-07-26 12:30",
+        "depart_utc": "2025-07-26 06:30",
+        "arrive_utc": "2025-07-26 09:30",
+        "scheduled_minutes": 180
+      },
+      {
+        "flight_number": "AY 628",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-07-26 13:35",
+        "arrive_local": "2025-07-27 08:40",
+        "depart_utc": "2025-07-26 10:35",
+        "arrive_utc": "2025-07-26 23:40",
+        "scheduled_minutes": 785
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1030,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "83J4-97XP",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 65800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 964",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-10 13:20",
+        "arrive_local": "2025-07-11 11:05",
+        "depart_utc": "2025-07-10 12:20",
+        "arrive_utc": "2025-07-11 02:05",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7KUR-EYRS",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 106300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 792",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-06-24 06:30",
+        "arrive_local": "2025-06-24 13:30",
+        "depart_utc": "2025-06-24 05:30",
+        "arrive_utc": "2025-06-24 10:30",
+        "scheduled_minutes": 300
+      },
+      {
+        "flight_number": "AY 167",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-06-24 14:35",
+        "arrive_local": "2025-06-25 09:45",
+        "depart_utc": "2025-06-24 11:35",
+        "arrive_utc": "2025-06-25 00:45",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      65
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1090,
+    "elapsed_minutes": 1155,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "96G2-QW3A",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 103",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-18 09:25",
+        "arrive_local": "2025-09-19 07:05",
+        "depart_utc": "2025-09-18 08:25",
+        "arrive_utc": "2025-09-18 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "T2ZG-8YY4",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 79400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 289",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 09:25",
+        "arrive_local": "2025-06-25 07:05",
+        "depart_utc": "2025-06-24 08:25",
+        "arrive_utc": "2025-06-24 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "X6F4-A4HF",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 593",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-09-18 19:20",
+        "arrive_local": "2025-09-19 17:10",
+        "depart_utc": "2025-09-18 18:20",
+        "arrive_utc": "2025-09-19 08:10",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FTGW-UMUJ",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 722300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 987",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 19:25",
+        "arrive_local": "2025-06-25 17:15",
+        "depart_utc": "2025-06-24 18:25",
+        "arrive_utc": "2025-06-25 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "6DZZ-GZQM",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 342",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-26 09:25",
+        "arrive_local": "2025-07-27 07:05",
+        "depart_utc": "2025-07-26 08:25",
+        "arrive_utc": "2025-07-26 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P5JX-GGRS",
+    "carrier": "easyJet",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 4800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "U2 439",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-27 06:30",
+        "arrive_local": "2025-06-27 07:50",
+        "depart_utc": "2025-06-27 05:30",
+        "arrive_utc": "2025-06-27 06:50",
+        "scheduled_minutes": 80
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 80,
+    "elapsed_minutes": 80,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YY2T-9NQ8",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 68600,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 952",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 09:25",
+        "arrive_local": "2025-10-07 07:05",
+        "depart_utc": "2025-10-06 08:25",
+        "arrive_utc": "2025-10-06 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7EWU-TQGT",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 76800,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 170",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-26 11:40",
+        "arrive_local": "2025-07-27 09:25",
+        "depart_utc": "2025-07-26 10:40",
+        "arrive_utc": "2025-07-27 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "JEYA-RLPE",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 131",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 12:40",
+        "arrive_local": "2025-05-27 10:30",
+        "depart_utc": "2025-05-26 11:40",
+        "arrive_utc": "2025-05-27 01:30",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7AU4-9SNL",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 85200,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AF 208",
+        "origin": "EDI",
+        "destination": "CDG",
+        "depart_local": "2025-05-26 06:45",
+        "arrive_local": "2025-05-26 09:30",
+        "depart_utc": "2025-05-26 05:45",
+        "arrive_utc": "2025-05-26 07:30",
+        "scheduled_minutes": 105
+      },
+      {
+        "flight_number": "AF 228",
+        "origin": "CDG",
+        "destination": "HND",
+        "depart_local": "2025-05-26 11:50",
+        "arrive_local": "2025-05-27 08:40",
+        "depart_utc": "2025-05-26 09:50",
+        "arrive_utc": "2025-05-26 23:40",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [
+      140
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 935,
+    "elapsed_minutes": 1075,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WUEJ-PUS7",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 79200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 414",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-26 19:25",
+        "arrive_local": "2025-07-27 17:15",
+        "depart_utc": "2025-07-26 18:25",
+        "arrive_utc": "2025-07-27 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "B6LQ-J86L",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 398800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 217",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-06-24 19:25",
+        "arrive_local": "2025-06-25 17:15",
+        "depart_utc": "2025-06-24 18:25",
+        "arrive_utc": "2025-06-25 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FUJ5-5E4N",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 428",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-07-08 10:15",
+        "arrive_local": "2025-07-08 17:00",
+        "depart_utc": "2025-07-08 01:15",
+        "arrive_utc": "2025-07-08 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S3JQ-X84N",
+    "carrier": "Finnair",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73100,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AY 134",
+        "origin": "LHR",
+        "destination": "HEL",
+        "depart_local": "2025-09-18 07:30",
+        "arrive_local": "2025-09-18 12:25",
+        "depart_utc": "2025-09-18 06:30",
+        "arrive_utc": "2025-09-18 09:25",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AY 807",
+        "origin": "HEL",
+        "destination": "HND",
+        "depart_local": "2025-09-18 13:35",
+        "arrive_local": "2025-09-19 08:45",
+        "depart_utc": "2025-09-18 10:35",
+        "arrive_utc": "2025-09-18 23:45",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 965,
+    "elapsed_minutes": 1035,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "5484-GUJP",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 308100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 816",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 10:15",
+        "arrive_local": "2025-09-17 17:00",
+        "depart_utc": "2025-09-17 01:15",
+        "arrive_utc": "2025-09-17 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WVQP-XRAA",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 57500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 497",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-06-01 10:15",
+        "arrive_local": "2025-06-01 17:00",
+        "depart_utc": "2025-06-01 01:15",
+        "arrive_utc": "2025-06-01 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YAL3-GY92",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 713",
         "origin": "HND",
         "destination": "LHR",
         "depart_local": "2025-05-30 13:05",
-        "arrive_local": "2025-05-30 18:55",
+        "arrive_local": "2025-05-30 19:55",
         "depart_utc": "2025-05-30 04:05",
         "arrive_utc": "2025-05-30 18:55",
         "scheduled_minutes": 890
@@ -179,6 +4285,541 @@
     "stopover_nights": [],
     "flying_minutes": 890,
     "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FZG6-WKK7",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 751",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 10:15",
+        "arrive_local": "2025-09-17 17:00",
+        "depart_utc": "2025-09-17 01:15",
+        "arrive_utc": "2025-09-17 16:00",
+        "scheduled_minutes": 885
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 885,
+    "elapsed_minutes": 885,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "35D9-5AP4",
+    "carrier": "Cathay Pacific",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 59400,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "CX 720",
+        "origin": "HND",
+        "destination": "HKG",
+        "depart_local": "2025-08-21 09:00",
+        "arrive_local": "2025-08-21 12:50",
+        "depart_utc": "2025-08-21 00:00",
+        "arrive_utc": "2025-08-21 04:50",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "CX 485",
+        "origin": "HKG",
+        "destination": "LHR",
+        "depart_local": "2025-08-21 15:30",
+        "arrive_local": "2025-08-21 21:45",
+        "depart_utc": "2025-08-21 07:30",
+        "arrive_utc": "2025-08-21 20:45",
+        "scheduled_minutes": 795
+      }
+    ],
+    "layover_minutes": [
+      160
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1085,
+    "elapsed_minutes": 1245,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4VQ6-BLQP",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 88300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "KL 264",
+        "origin": "EDI",
+        "destination": "AMS",
+        "depart_local": "2025-05-26 06:10",
+        "arrive_local": "2025-05-26 08:45",
+        "depart_utc": "2025-05-26 05:10",
+        "arrive_utc": "2025-05-26 06:45",
+        "scheduled_minutes": 95
+      },
+      {
+        "flight_number": "KL 462",
+        "origin": "AMS",
+        "destination": "HND",
+        "depart_local": "2025-05-26 11:25",
+        "arrive_local": "2025-05-27 08:25",
+        "depart_utc": "2025-05-26 09:25",
+        "arrive_utc": "2025-05-26 23:25",
+        "scheduled_minutes": 840
+      }
+    ],
+    "layover_minutes": [
+      160
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 935,
+    "elapsed_minutes": 1095,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P3P6-4AV6",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 77800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 590",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-05-26 14:10",
+        "arrive_local": "2025-05-27 11:55",
+        "depart_utc": "2025-05-26 13:10",
+        "arrive_utc": "2025-05-27 02:55",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "C3QM-Z25W",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 79400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "KL 246",
+        "origin": "EDI",
+        "destination": "AMS",
+        "depart_local": "2025-07-10 06:10",
+        "arrive_local": "2025-07-10 08:45",
+        "depart_utc": "2025-07-10 05:10",
+        "arrive_utc": "2025-07-10 06:45",
+        "scheduled_minutes": 95
+      },
+      {
+        "flight_number": "KL 870",
+        "origin": "AMS",
+        "destination": "HND",
+        "depart_local": "2025-07-10 11:25",
+        "arrive_local": "2025-07-11 08:25",
+        "depart_utc": "2025-07-10 09:25",
+        "arrive_utc": "2025-07-10 23:25",
+        "scheduled_minutes": 840
+      }
+    ],
+    "layover_minutes": [
+      160
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 935,
+    "elapsed_minutes": 1095,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P8AF-NKZJ",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 571",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-20 13:05",
+        "arrive_local": "2025-08-20 19:55",
+        "depart_utc": "2025-08-20 04:05",
+        "arrive_utc": "2025-08-20 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4MKZ-GGWZ",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 355100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 241",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 13:05",
+        "arrive_local": "2025-05-21 19:55",
+        "depart_utc": "2025-05-21 04:05",
+        "arrive_utc": "2025-05-21 18:55",
+        "scheduled_minutes": 890
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 890,
+    "elapsed_minutes": 890,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "XEG9-MXYK",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 376300,
+    "seats_available": false,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 298",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-07-26 09:25",
+        "arrive_local": "2025-07-27 07:05",
+        "depart_utc": "2025-07-26 08:25",
+        "arrive_utc": "2025-07-26 22:05",
+        "scheduled_minutes": 820
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 820,
+    "elapsed_minutes": 820,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "3QLR-AKZ3",
+    "carrier": "Japan Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 106100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "JL 948",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-06 19:25",
+        "arrive_local": "2025-10-07 17:15",
+        "depart_utc": "2025-10-06 18:25",
+        "arrive_utc": "2025-10-07 08:15",
+        "scheduled_minutes": 830
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 830,
+    "elapsed_minutes": 830,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Z76A-83EF",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 778",
+        "origin": "HND",
+        "destination": "DXB",
+        "depart_local": "2025-09-17 08:00",
+        "arrive_local": "2025-09-17 13:50",
+        "depart_utc": "2025-09-16 23:00",
+        "arrive_utc": "2025-09-17 09:50",
+        "scheduled_minutes": 650
+      },
+      {
+        "flight_number": "EK 284",
+        "origin": "DXB",
+        "destination": "LHR",
+        "depart_local": "2025-09-17 16:45",
+        "arrive_local": "2025-09-17 21:35",
+        "depart_utc": "2025-09-17 12:45",
+        "arrive_utc": "2025-09-17 20:35",
+        "scheduled_minutes": 470
+      }
+    ],
+    "layover_minutes": [
+      175
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1120,
+    "elapsed_minutes": 1295,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4ABK-58AP",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 65400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 326",
+        "origin": "HND",
+        "destination": "DXB",
+        "depart_local": "2025-07-20 00:20",
+        "arrive_local": "2025-07-20 06:10",
+        "depart_utc": "2025-07-19 15:20",
+        "arrive_utc": "2025-07-20 02:10",
+        "scheduled_minutes": 650
+      },
+      {
+        "flight_number": "EK 732",
+        "origin": "DXB",
+        "destination": "LHR",
+        "depart_local": "2025-07-20 08:15",
+        "arrive_local": "2025-07-20 13:05",
+        "depart_utc": "2025-07-20 04:15",
+        "arrive_utc": "2025-07-20 12:05",
+        "scheduled_minutes": 470
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      0
+    ],
+    "flying_minutes": 1120,
+    "elapsed_minutes": 1245,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "5PQW-M6Q2",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 71000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 895",
+        "origin": "HND",
+        "destination": "LHR",
+        "depart_local": "2025-08-26 11:50",
+        "arrive_local": "2025-08-26 18:30",
+        "depart_utc": "2025-08-26 02:50",
+        "arrive_utc": "2025-08-26 17:30",
+        "scheduled_minutes": 880
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 880,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "B2MV-L5SP",
+    "carrier": "All Nippon Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 115000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "NH 942",
+        "origin": "LHR",
+        "destination": "HND",
+        "depart_local": "2025-10-09 11:40",
+        "arrive_local": "2025-10-10 09:25",
+        "depart_utc": "2025-10-09 10:40",
+        "arrive_utc": "2025-10-10 00:25",
+        "scheduled_minutes": 825
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 825,
+    "elapsed_minutes": 825,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4ERR-Q277",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_cents": 14800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 983",
+        "origin": "EDI",
+        "destination": "LHR",
+        "depart_local": "2025-06-26 07:05",
+        "arrive_local": "2025-06-26 08:30",
+        "depart_utc": "2025-06-26 06:05",
+        "arrive_utc": "2025-06-26 07:30",
+        "scheduled_minutes": 85
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 85,
+    "elapsed_minutes": 85,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S7R9-364F",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 64600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 410",
+        "origin": "NRT",
+        "destination": "LHR",
+        "depart_local": "2025-05-21 12:40",
+        "arrive_local": "2025-05-21 19:15",
+        "depart_utc": "2025-05-21 03:40",
+        "arrive_utc": "2025-05-21 18:15",
+        "scheduled_minutes": 875
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 875,
+    "elapsed_minutes": 875,
     "return_segments": [],
     "return_layover_minutes": [],
     "return_stopover_nights": [],

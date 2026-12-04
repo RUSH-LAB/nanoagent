@@ -1,5 +1,5 @@
 """What every mnist-math verifier checks: the final reply's last <answer> block holds exactly the lines
-"First digit: N", "Second digit: N" and "Result: N", in that order, as SKILL.md states."""
+"Number 1: N", "Number 2: N", ... and "Result: ...", in that order, as SKILL.md states."""
 
 import json
 import re
@@ -22,6 +22,9 @@ def check_answer(run, expected):
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
     wanted = [f"{label}: {value}" for label, value in expected.items()]
-    if lines != wanted:
-        return {"correct": False, "reason": f"the answer is {lines}, not {wanted}"}
-    return {"correct": True, "reason": "both digits and the result are right"}
+    for got, want in zip(lines, wanted):
+        if got != want:
+            return {"correct": False, "reason": f"the answer has {got!r} where {want!r} belongs"}
+    if len(lines) != len(wanted):
+        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
+    return {"correct": True, "reason": "every number and the result are right"}
