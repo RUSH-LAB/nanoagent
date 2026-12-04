@@ -1,0 +1,8 @@
+{
+  "prompt": "Meera Iyer wants Delhi to Copenhagen on 11 April for the partnership conference, Qatar morning departure via Doha, in business. The DG signed her exemption \"provided the flight qualifies\", and she says book whatever is allowed otherwise since she has to be there. Her record and the search are trip.json and offers.json. What do we book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "offers.json": "use-cases/files/002/offers.json",
+    "trip.json": "use-cases/files/002/trip.json"
+  }
+}

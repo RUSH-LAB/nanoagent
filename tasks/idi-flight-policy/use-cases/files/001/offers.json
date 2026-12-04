@@ -1,0 +1,92 @@
+[
+  {
+    "offer_id": "JUPT-QFTV",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 610000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 1843",
+        "origin": "DEL",
+        "destination": "DOH",
+        "depart_local": "2027-04-11 20:30",
+        "arrive_local": "2027-04-11 21:30",
+        "depart_utc": "2027-04-11 15:00",
+        "arrive_utc": "2027-04-11 18:30",
+        "scheduled_minutes": 210
+      },
+      {
+        "flight_number": "QR 2480",
+        "origin": "DOH",
+        "destination": "CPH",
+        "depart_local": "2027-04-11 22:45",
+        "arrive_local": "2027-04-12 02:45",
+        "depart_utc": "2027-04-11 19:45",
+        "arrive_utc": "2027-04-12 01:45",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [
+      75
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 570,
+    "elapsed_minutes": 645,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "NYVM-RSLV",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 3380000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "QR 1843",
+        "origin": "DEL",
+        "destination": "DOH",
+        "depart_local": "2027-04-11 20:30",
+        "arrive_local": "2027-04-11 21:30",
+        "depart_utc": "2027-04-11 15:00",
+        "arrive_utc": "2027-04-11 18:30",
+        "scheduled_minutes": 210
+      },
+      {
+        "flight_number": "QR 2480",
+        "origin": "DOH",
+        "destination": "CPH",
+        "depart_local": "2027-04-11 22:45",
+        "arrive_local": "2027-04-12 02:45",
+        "depart_utc": "2027-04-11 19:45",
+        "arrive_utc": "2027-04-12 01:45",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [
+      75
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 570,
+    "elapsed_minutes": 645,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

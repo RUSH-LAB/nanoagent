@@ -1,0 +1,45 @@
+{
+  "traveller_name": "Meera Iyer",
+  "traveller_title": "Senior Manager, SAI Governance",
+  "passenger": "STAFF_MEMBER",
+  "goes_to": "",
+  "based_in": "New Delhi, India",
+  "origin": {
+    "code": "DEL",
+    "name": "Indira Gandhi International Airport",
+    "city": "Delhi",
+    "country": "IN"
+  },
+  "destination": {
+    "code": "CPH",
+    "name": "Copenhagen Airport",
+    "city": "Copenhagen",
+    "country": "DK"
+  },
+  "travel_date": "2027-04-11",
+  "booking_date": "2027-03-15",
+  "purpose": "Nordic SAI partnership conference in Copenhagen",
+  "purpose_kind": "CONFERENCE",
+  "engagement_starts": "2027-04-13 09:00",
+  "requested_cabin": "BUSINESS",
+  "requested_connection": "",
+  "leave_attached": "NONE",
+  "usual_travel_date": "",
+  "medical_certificate_on_file": false,
+  "staff_ill_on_duty": false,
+  "exemption_pending": false,
+  "sign_offs": [
+    {
+      "role": "ASSISTANT_DIRECTOR_GENERAL",
+      "name": "Lars Eide",
+      "subject": "TRAVEL_AUTHORITY",
+      "cabin": "NONE"
+    },
+    {
+      "role": "DIRECTOR_GENERAL",
+      "name": "Marit Aasen",
+      "subject": "CABIN_EXEMPTION",
+      "cabin": "BUSINESS"
+    }
+  ]
+}
