@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you use the simulate-payoff skill to work out how long my mortgage will take to pay off and how much interest I'll pay, and write it to answer.json? The balance is 20000000 cents, the fixed rate is 550 basis points a year, my regular principal-and-interest payment is 150000 cents a month, and I'm adding an extra 25000 cents of principal every month. Please compare it with paying only the regular amount.",
+  "prompt": "Mortgage question: I owe $200,000 at a fixed 5.5%, my P&I payment is $1,500 a month, and I'm thinking of adding $250 extra toward principal every month. How long until it's paid off and how much interest do I pay, versus just paying the $1,500?",
   "verifier": "verifiers/verifier_001.py"
 }

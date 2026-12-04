@@ -1,0 +1,4 @@
+{
+  "prompt": "My lender has me on what they call an interest-only stretch: $300,000 left at 6.00% fixed and I pay $1,500 a month P&I. If I start adding $200 a month extra, when would I actually be done, and how does that compare to keeping things as they are?",
+  "verifier": "verifiers/verifier_003.py"
+}

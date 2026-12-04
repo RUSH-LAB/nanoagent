@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi, I refinanced into something weird. Balance $500,000, fixed 7% APR, monthly principal & interest $2,917.00 (escrow is separate, ignore it). I'm considering putting an extra $50 a month toward principal. Can you run both scenarios \u2014 with the extra $50 and without \u2014 and tell me months to payoff, total interest and what I'd save?",
+  "verifier": "verifiers/verifier_005.py"
+}

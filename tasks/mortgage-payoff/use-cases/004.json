@@ -1,0 +1,4 @@
+{
+  "prompt": "It's a 0% family loan from my parents for $12,345.67 that we're treating like a mortgage. I pay $500 a month and want to add $100. How many months does each way take, and what's the interest (should be none, right)?",
+  "verifier": "verifiers/verifier_004.py"
+}
