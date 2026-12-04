@@ -1,0 +1,8 @@
+{
+  "prompt": "Marc Gagnon is asking for business class Toronto to Bogota on January 19 for the Andean distributor launch, it's the routing through Mexico City. Record and offers attached (trip.json, offers.json). Book, hold or refuse?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

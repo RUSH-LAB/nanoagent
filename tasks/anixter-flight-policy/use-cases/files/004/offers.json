@@ -1,0 +1,92 @@
+[
+  {
+    "offer_id": "NBJ4-BLNM",
+    "carrier": "Aeromexico",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AM 2486",
+        "origin": "YYZ",
+        "destination": "MEX",
+        "depart_local": "2027-01-19 07:20",
+        "arrive_local": "2027-01-19 11:10",
+        "depart_utc": "2027-01-19 12:20",
+        "arrive_utc": "2027-01-19 17:10",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "AM 191",
+        "origin": "MEX",
+        "destination": "BOG",
+        "depart_local": "2027-01-19 12:35",
+        "arrive_local": "2027-01-19 18:10",
+        "depart_utc": "2027-01-19 18:35",
+        "arrive_utc": "2027-01-19 23:10",
+        "scheduled_minutes": 275
+      }
+    ],
+    "layover_minutes": [
+      85
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 565,
+    "elapsed_minutes": 650,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MQPX-BUYD",
+    "carrier": "Aeromexico",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 189000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AM 2486",
+        "origin": "YYZ",
+        "destination": "MEX",
+        "depart_local": "2027-01-19 07:20",
+        "arrive_local": "2027-01-19 11:10",
+        "depart_utc": "2027-01-19 12:20",
+        "arrive_utc": "2027-01-19 17:10",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "AM 191",
+        "origin": "MEX",
+        "destination": "BOG",
+        "depart_local": "2027-01-19 12:35",
+        "arrive_local": "2027-01-19 18:10",
+        "depart_utc": "2027-01-19 18:35",
+        "arrive_utc": "2027-01-19 23:10",
+        "scheduled_minutes": 275
+      }
+    ],
+    "layover_minutes": [
+      85
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 565,
+    "elapsed_minutes": 650,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

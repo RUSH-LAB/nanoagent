@@ -1,0 +1,41 @@
+{
+  "traveller_name": "Rachel Owens",
+  "traveller_title": "Field Sales Engineer",
+  "traveller_reports_to": "Area Sales Manager",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "employing_company": "Anixter Inc.",
+  "home_country": "US",
+  "origin": {
+    "code": "ORD",
+    "name": "Chicago O'Hare International Airport",
+    "city": "Chicago",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "travel_date": "2026-12-09",
+  "return_date": "",
+  "business_return_date": "",
+  "extra_days": "NONE",
+  "extra_days_cost_cents": 0,
+  "booking_date": "2026-12-01",
+  "purpose": "Distributor product training in Denver",
+  "purpose_kind": "TRAINING",
+  "trip_authorized_by": "verbal OK from the traveller's immediate supervisor",
+  "requested_cabin": "ECONOMY",
+  "requested_airline": "",
+  "requested_airline_why": "",
+  "requested_ticket_to": "",
+  "customer_cabin": "NONE",
+  "preferred_airlines": [
+    "United Airlines"
+  ],
+  "non_employee_reason": "",
+  "approvals": [],
+  "notes": []
+}

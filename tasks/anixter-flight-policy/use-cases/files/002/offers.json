@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "TUA2-PD2S",
+    "carrier": "Air Canada",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 38900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AC 50",
+        "origin": "JFK",
+        "destination": "YVR",
+        "depart_local": "2027-02-03 08:45",
+        "arrive_local": "2027-02-03 11:35",
+        "depart_utc": "2027-02-03 13:45",
+        "arrive_utc": "2027-02-03 19:35",
+        "scheduled_minutes": 350
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 350,
+    "elapsed_minutes": 350,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "V4RD-U35S",
+    "carrier": "Air Canada",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 118000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AC 50",
+        "origin": "JFK",
+        "destination": "YVR",
+        "depart_local": "2027-02-03 08:45",
+        "arrive_local": "2027-02-03 11:35",
+        "depart_utc": "2027-02-03 13:45",
+        "arrive_utc": "2027-02-03 19:35",
+        "scheduled_minutes": 350
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 350,
+    "elapsed_minutes": 350,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YDZQ-R93T",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 41200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1631",
+        "origin": "JFK",
+        "destination": "YVR",
+        "depart_local": "2027-02-03 17:20",
+        "arrive_local": "2027-02-03 20:15",
+        "depart_utc": "2027-02-03 22:20",
+        "arrive_utc": "2027-02-04 04:15",
+        "scheduled_minutes": 355
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 355,
+    "elapsed_minutes": 355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "LB9D-4TJ9",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 126000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1631",
+        "origin": "JFK",
+        "destination": "YVR",
+        "depart_local": "2027-02-03 17:20",
+        "arrive_local": "2027-02-03 20:15",
+        "depart_utc": "2027-02-03 22:20",
+        "arrive_utc": "2027-02-04 04:15",
+        "scheduled_minutes": 355
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 355,
+    "elapsed_minutes": 355,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "prompt": "Nora Feld again, same Vancouver trip on Feb 3, business class please, but this time the written sign-off is from Gina Torres. Economy if business is a no. trip.json / offers.json are in the folder. What should I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}
