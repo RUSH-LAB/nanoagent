@@ -1,0 +1,4 @@
+{
+  "prompt": "Testing my rubric on some tricky text before I use it for real. Three groups: \"straße\", \"lifo\", \"café\". Score these:\n\nu1: STRASSE and ＬＩＦＯ at the CAFÉ\nu2: strasse, lifo-ish, cafe\nu3: Die Straße. LIFO. Café.",
+  "verifier": "verifiers/verifier_005.py"
+}

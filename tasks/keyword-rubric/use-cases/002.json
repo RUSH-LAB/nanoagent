@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm grading the hash table quiz question. The student answers are in answers.csv. Here's the keyword rubric, four groups, equal weight:\n\n- group 1: \"hash function\"\n- group 2: any of \"bucket\", \"buckets\", \"slot\"\n- group 3: \"collision\" or \"collisions\", but neither counts if the answer also says \"can't happen\"\n- group 4: any of \"chaining\", \"open addressing\", \"probing\"\n\nWhat does each student get?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "answers.csv": "use-cases/files/002/answers.csv"
+  }
+}

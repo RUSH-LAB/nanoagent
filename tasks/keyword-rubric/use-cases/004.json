@@ -1,0 +1,8 @@
+{
+  "prompt": "Our biology dept exported the photosynthesis rubric to rubric.json and the class's short answers to responses.json. Could you score every response with it? Someone left theirs blank, they should still be on the list.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "rubric.json": "use-cases/files/004/rubric.json",
+    "responses.json": "use-cases/files/004/responses.json"
+  }
+}

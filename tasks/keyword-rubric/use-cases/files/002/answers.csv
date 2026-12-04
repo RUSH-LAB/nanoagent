@@ -1,0 +1,6 @@
+student_id,answer
+A01,"A hash table maps keys to buckets using a hash function. When two keys land in the same bucket that's a collision, and we handle it with chaining."
+A02,"Hashing turns the key into an index. Collisions can't happen if the table is big enough."
+A03,"It uses a hash function to compute an index into an array of buckets; collisions are resolved by open addressing (linear probing)."
+A04,"Lookups are O(1) on average because the hash function jumps straight to the right slot. Worst case is O(n) when everything collides."
+A05,"you store stuff in a table"

@@ -1,0 +1,10 @@
+[
+  {"alternatives": [{"all_of": ["photosynthesis"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["chlorophyll"], "none_of": []}, {"all_of": ["chloroplast"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["carbon dioxide"], "none_of": []}, {"all_of": ["co2"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["water"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["light"], "none_of": ["no light"]}, {"all_of": ["sunlight"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["glucose"], "none_of": []}, {"all_of": ["sugar"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["oxygen"], "none_of": []}]},
+  {"alternatives": [{"all_of": ["energy", "stored"], "none_of": []}]}
+]
