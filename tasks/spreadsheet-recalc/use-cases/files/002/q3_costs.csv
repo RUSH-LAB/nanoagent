@@ -1,0 +1,7 @@
+Item,Units,Unit cost,Total,Share
+Paper,40,2.5,=B2*C2,=D2/D7
+Toner,'3,45,=B3*C3,=D3/D7
+Labels,12,1.25,=B4*C4,=D4/D7
+Staples,0,4,=B5*C5,"=IFERROR(D5/B5,""none"")"
+Misc,,,=B6*C6,=E6
+Total,=SUM(B2:B6),,=SUM(D2:D6),=SUM(E2:E4)

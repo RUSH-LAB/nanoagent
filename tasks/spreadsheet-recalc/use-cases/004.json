@@ -1,0 +1,4 @@
+{
+  "prompt": "Settling an argument at work about how formulas get evaluated. What does each of these give?\nA1: =-2^2\nA2: =2^3^2\nA3: =10-4-3\nA4: =\"b\">\"Apple\"\nA5: =5<\"3\"\nA6: =1<2<3\nA7: =TRUE+TRUE*3\nA8: =2^0.5",
+  "verifier": "verifiers/verifier_004.py"
+}

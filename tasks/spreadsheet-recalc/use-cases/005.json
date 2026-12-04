@@ -1,0 +1,4 @@
+{
+  "prompt": "Column A: A1 7.245, A2 -2.5, A3 '12 (typed with the apostrophe so it's text), A4 TRUE, A5 1234.5. Column C is empty. Formulas in B: B1 =ROUND(A1,2), B2 =ROUND(A2,0), B3 =COUNT(A1:A5,C1), B4 =MIN(A3:A4), B5 =ROUND(A5,-2), B6 =SUM(A3,A1), B7 =MAX(C1:C3)+C1, B8 =AVERAGE(A3:A4). Can you give me B1 to B8?",
+  "verifier": "verifiers/verifier_005.py"
+}

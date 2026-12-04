@@ -1,0 +1,4 @@
+{
+  "prompt": "quick sanity check on my monthly budget sheet. A1 Rent, B1 1450, A2 Groceries, B2 612.38, A3 Utilities, B3 187.9, A4 Fun, B4 240. Then B5 =SUM(B1:B4), B6 =AVERAGE(B1:B4), B7 =ROUND(B6,1), B8 =B5/3, B9 =IF(B5>2500,\"over\",\"ok\"). What do B5 through B9 come out to?",
+  "verifier": "verifiers/verifier_001.py"
+}

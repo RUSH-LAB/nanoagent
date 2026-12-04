@@ -1,0 +1,4 @@
+{
+  "prompt": "My colleague swears this works because the IF never takes the false branch. Cells:\nA1 = 5\nA2 = =IF(A1>0,A1*2,A3)\nA3 = =A2+1\nA4 = =IFERROR(A3,-1)\nA5 = =A1*3\nA6 = =B6\nB6 = =SUM(A1:A6)\nA7 = =A5+A4\n\nWhat are A2, A3, A4, A5, B6 and A7?",
+  "verifier": "verifiers/verifier_003.py"
+}
