@@ -1,0 +1,43 @@
+{
+  "traveller_name": "Derek Simmons",
+  "traveller_title": "Contracts Administrator",
+  "passenger": "STATE_EMPLOYEE",
+  "is_agency_head": false,
+  "accompanies": "",
+  "agency": "Georgia Department of Transportation",
+  "residence": "Charlotte, NC",
+  "primary_workstation": "Agency headquarters, Atlanta, GA",
+  "origin": {
+    "code": "CLT",
+    "name": "Charlotte Douglas International Airport",
+    "city": "Charlotte",
+    "country": "US"
+  },
+  "destination": {
+    "code": "ATL",
+    "name": "Hartsfield-Jackson Atlanta International Airport",
+    "city": "Atlanta",
+    "country": "US"
+  },
+  "travel_date": "2026-12-07",
+  "return_date": "",
+  "business_return_date": "",
+  "booking_date": "2026-11-23",
+  "late_booking_explanation": "",
+  "purpose": "Regular weekly in-office work at headquarters",
+  "must_arrive_by": "",
+  "purpose_kind": "OFFICE_WORK",
+  "funding": "STATE_FUNDS",
+  "requested_cabin": "ECONOMY",
+  "prefers_nonstop": false,
+  "preferred_departure": "",
+  "preference_reason": "",
+  "refundable_reason": "NONE",
+  "loyalty_airline": "",
+  "airline_credits": [],
+  "usable_flights": [],
+  "approvals": [],
+  "notes": [
+    "The agency has declared the Atlanta headquarters the traveller's primary workstation; he has no telework agreement."
+  ]
+}

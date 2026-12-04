@@ -1,0 +1,64 @@
+[
+  {
+    "offer_id": "72QR-VDWZ",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 16500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 960",
+        "origin": "CLT",
+        "destination": "ATL",
+        "depart_local": "2026-12-07 06:30",
+        "arrive_local": "2026-12-07 07:25",
+        "depart_utc": "2026-12-07 11:30",
+        "arrive_utc": "2026-12-07 12:25",
+        "scheduled_minutes": 55
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 55,
+    "elapsed_minutes": 55,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EW46-PLA3",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 15900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2088",
+        "origin": "CLT",
+        "destination": "ATL",
+        "depart_local": "2026-12-07 07:10",
+        "arrive_local": "2026-12-07 08:05",
+        "depart_utc": "2026-12-07 12:10",
+        "arrive_utc": "2026-12-07 13:05",
+        "scheduled_minutes": 55
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 55,
+    "elapsed_minutes": 55,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

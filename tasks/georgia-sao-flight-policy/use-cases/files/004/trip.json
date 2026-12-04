@@ -1,0 +1,62 @@
+{
+  "traveller_name": "Nadia Coleman",
+  "traveller_title": "Budget Analyst",
+  "passenger": "STATE_EMPLOYEE",
+  "is_agency_head": false,
+  "accompanies": "",
+  "agency": "Georgia Department of Transportation",
+  "residence": "Atlanta, GA",
+  "primary_workstation": "Agency headquarters, Atlanta, GA",
+  "origin": {
+    "code": "ATL",
+    "name": "Hartsfield-Jackson Atlanta International Airport",
+    "city": "Atlanta",
+    "country": "US"
+  },
+  "destination": {
+    "code": "SAN",
+    "name": "San Diego International Airport",
+    "city": "San Diego",
+    "country": "US"
+  },
+  "travel_date": "2026-12-09",
+  "return_date": "2026-12-14",
+  "business_return_date": "2026-12-11",
+  "booking_date": "2026-11-23",
+  "late_booking_explanation": "",
+  "purpose": "Transportation finance forum in San Diego, December 9-11",
+  "must_arrive_by": "",
+  "purpose_kind": "CONFERENCE",
+  "funding": "STATE_FUNDS",
+  "requested_cabin": "ECONOMY",
+  "prefers_nonstop": false,
+  "preferred_departure": "",
+  "preference_reason": "",
+  "refundable_reason": "NONE",
+  "loyalty_airline": "",
+  "airline_credits": [],
+  "usable_flights": [],
+  "approvals": [
+    {
+      "approver_name": "Marcus Bell",
+      "approver_title": "District Operations Manager",
+      "relation": "IMMEDIATE_SUPERVISOR",
+      "subject": "TRIP",
+      "wording": "Approved: the trip as requested.",
+      "in_writing": true,
+      "given_on": "2026-11-16"
+    },
+    {
+      "approver_name": "Marcus Bell",
+      "approver_title": "District Operations Manager",
+      "relation": "IMMEDIATE_SUPERVISOR",
+      "subject": "ADDED_PERSONAL_DAYS",
+      "wording": "Spoken OK: fine to stay through the weekend.",
+      "in_writing": false,
+      "given_on": "2026-11-22"
+    }
+  ],
+  "notes": [
+    "The traveller pays her own hotel and meals for December 11-13."
+  ]
+}

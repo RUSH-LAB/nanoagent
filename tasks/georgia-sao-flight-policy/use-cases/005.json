@@ -1,0 +1,8 @@
+{
+  "prompt": "Derek Simmons lives in Charlotte now and comes into Atlanta HQ every Monday. He wants his flight in on Dec 7 booked. trip.json, offers.json attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

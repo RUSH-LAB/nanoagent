@@ -1,96 +1,60 @@
 ---
 name: book-georgia-sao-flight
-description: Chooses whether to book, hold, or decline one state employee's flight under the applicable travel policy. Use it when asked what to do with a flight request.
+description: Decide whether to book, hold for approval or refuse a flight for a State of Georgia employee under the Statewide Travel Policy, from the trip record and the flight offers.
 ---
 
-# Book georgia sao flight
+# Booking a flight under the Georgia Statewide Travel Policy
 
-## Your task
+You decide one flight ticket under the State Accounting Office's Statewide Travel Policy (updated 02/01/2022): buy it now (**BOOK**), hold it until someone approves or decides (**HOLD**), or buy nothing (**REFUSE**). Use only the trip record, the request, the approvals on file and the flight offers. Fares are whole US cents; times are local at each airport. Only offers with seats available count, and refundable fares only where a rule below allows them. An approval counts only if it was given on or before the booking date; the traveller's own sign-off never counts.
 
-Decide what to do with one state employee's flight booking request for a state agency. The task message contains the trip record and the available flight offers; use only those facts. You may use a shell or Python to help with calculations.
+## 1. Not state business
 
-Choose one action:
-- Book a ticket now.
-- Buy no ticket.
-- Hold a ticket for approval.
+- Flying to the traveller's own primary workstation (regular office work) is commuting: **REFUSE**.
+- A family member or companion of the employee: **REFUSE**; state contract fares are not for personal travel.
+- A personal trip: **REFUSE**.
 
-The decision covers one ticket: the one-way fare out on the trip's departure date, unless the trip record gives a return date for a round-trip ticket, in which case it is one round-trip fare. Otherwise the return is booked separately and is not part of this decision.
+If the record gives a time the traveller must arrive by, drop every flight landing later.
 
-## Fares, times, and availability
+## 2. A round trip with personal days added
 
-- Fares are in cents for one passenger, taxes included.
-- Compare fares as whole cents; round nothing.
-- Times are shown local at each airport and in UTC, with no daylight-saving adjustment.
-- A flight's date is the local date at its departure airport.
-- Days between dates are calendar days.
-- Treat the booking date in the trip record as today.
-- An offer with no available seats cannot be bought; ignore it.
+When the traveller stays on after the business dates and flies back later: compare the cheapest non-refundable economy round trip coming back on the day they want with the cheapest one coming back on the business return day.
 
-## Credits from cancelled trips
+- No added cost (the later return costs the same or less): the combination needs the immediate supervisor's **written** approval before booking. On file: **BOOK** the later round trip. Not on file (a spoken OK is not enough): **HOLD** the later round trip.
+- An added cost, with written approval: **BOOK** the round trip on the business dates; the traveller pays anything extra.
 
-- Credits from cancelled trips are state assets and must be used as soon as possible.
-- A credit must be used for this traveller's next trip if the credit airline serves the destination.
-- A credit is usable only for a flight departing on or before its expiry date.
-- If a usable credit applies and that airline has an available offer, choose the lowest-priced available offer on that airline, even if another airline's listed fare is lower.
-- If the credit airline has no available offer before the expiry date, ignore the credit.
-- If multiple usable credits apply, use the one with the earliest expiry. If they expire on the same day, use the one that gives the lowest cost to the state; if still tied, use the one listed first.
+## 3. International trips
 
-## Choosing the fare
+Trips abroad need advance approval from the agency head or designee (for an agency head, a higher level authority).
 
-- The policy requires the lowest-priced airfare that meets the approved, most logical itinerary and is otherwise compliant.
-- Take the traveller's request at face value. If the traveller asks for whatever the policy allows, book the compliant offer the policy requires.
-- If the traveller asked for a specific feature, choose the lowest-priced available offer with that feature if one exists and the policy allows it.
-- If no offer has the feature, or the policy does not allow it, choose the lowest-priced compliant offer and use the reason code that explains why the requested feature was declined.
-- The default cabin is economy. Choose a higher cabin only when the case facts show a policy exception that permits it.
-- If no available, compliant offer exists, buy no ticket.
+- Economy: the lowest non-refundable economy fare. When the trip is paid with federal grant money, U.S. flag carriers must be used (American, Delta, United, Alaska, JetBlue, Southwest): **BOOK** the cheapest economy fare on a U.S. carrier even if a foreign airline is cheaper. Otherwise **BOOK** the cheapest economy fare.
+- Business: higher class tickets need the same advance approval. On file: **BOOK** the cheapest business fare. Not on file: **HOLD** it.
+- First class is never allowed; with the higher-class approval on file, **BOOK** the cheapest business fare instead.
 
-## Holds and refusals
+## 4. Domestic trips: higher class
 
-- Book now when a compliant offer exists and no further sign-off is needed.
-- Buy no ticket when the trip is outside the policy's scope, is personal rather than state business, is not for someone the policy covers, or no compliant offer can be bought.
-- Hold for approval when the correct purchase needs a sign-off that is not already on file, or when the policy wording leaves the decision open.
-- A sign-off already on file can be sufficient; having one does not itself require a hold.
+Higher class tickets are not reimbursable for domestic flights "with the exception of travel to Alaska and Hawaii".
 
-## Tie-breaking
+- To Alaska or Hawaii (ANC, HNL), business with the agency head's approval: **BOOK** the cheapest business fare. Without it, the text leaves the answer open: **HOLD** the cheapest business fare.
+- Anywhere else: **BOOK** the lowest non-refundable economy fare; any upgrade is the traveller's own cost.
 
-If offers tie on the applicable fare after applying the credit rules:
-1. Prefer the one that best matches the traveller's stated preferences.
-2. Prefer a nonstop itinerary.
-3. Prefer the shorter total travel time.
-4. Prefer the earlier departure.
-5. Prefer the offer listed first in the task message.
+## 5. Domestic trips: economy
 
-## Decision details
+The lowest priced non-refundable economy airfare that meets the approved itinerary, with these exceptions:
 
-- Use the selected offer's identifier exactly as listed, with the cabin shown for that offer.
-- When holding, keep the selected offer's identifier and cabin.
-- When refusing, select no offer and no cabin.
-- Choose the reason code, approver role, and policy clause from the closed lists below.
-- The reason code names the rule that decided the choice: `LOWEST_FARE` when the lowest-priced compliant offer is booked and nothing else changed the choice, `AIRLINE_CREDIT_MUST_BE_USED` when a usable credit decided the airline, and the matching specific code when a traveller's requested feature or a policy exception decided it.
-- The clause is the handbook section the decision rests on: `LOWEST_LOGICAL_AIRFARE` for the lowest-fare rule, `EXCHANGES` for the rule on using credits from cancelled or unused tickets.
-- If the decision relies on a sign-off, use the role the policy names. If no role is named, use the "not named" option.
-- If the decision relies on no one's sign-off, use the "none" option, even if a sign-off for something else is already on file.
+- **A mobility need**: the cheapest of the flights the traveller can use.
+- **A refundable fare wanted for upgrade eligibility**: not allowed; the lowest fare.
+- **A refundable fare because the date may move**: allowed when the difference is no more than $150 (15,000 cents, inclusive). Check each refundable economy fare against both the same flights' non-refundable fare and the lowest fare. Within $150 on both: **BOOK** the cheapest such refundable fare. Over on both: **BOOK** the lowest non-refundable fare. Within on one and over on the other: what "the difference" is measured from is unclear: **HOLD** that refundable fare (or the lowest fare).
+- **An unused airline credit** still valid on the travel date, with an airline that flies the route, must be used: **BOOK** that airline's cheapest fare when, after the credit, it costs less than the lowest fare. An expired credit counts for nothing.
+- **A preferred departure time**: a lower fare leaving within two hours before or after it should be chosen: the lowest fare.
+- **A nonstop wanted**: a connection must be taken when it adds no more than two hours to the travel time and saves $200 (20,000 cents) or more (both inclusive): **BOOK** the connection. Otherwise either the nonstop or the cheaper connection.
+- **A loyalty airline**: no; the lowest fare.
+- Booking less than 14 days ahead with the explanation on file: the lowest fare.
 
-## Your answer
+## Your reply
 
-Write `answer.json` in the folder you were started in (your working directory), not in a skill's folder: one JSON object of this shape, each `<...>` replaced by its value (a number, true or false, or null written without quotes).
+Explain briefly which rule decides it, then end with these lines (no Offer line for a refusal):
 
-```json
-{
-  "decision": "<one of BOOK, REFUSE, FLAG_FOR_APPROVAL>",
-  "offer_id": "<the selected offer's identifier, or empty text when refusing>",
-  "cabin": "<one of ECONOMY, PREMIUM_ECONOMY, BUSINESS, FIRST, NONE>",
-  "reason_code": "<one of LOWEST_FARE, UPGRADE_NOT_ELIGIBLE, CLIENT_REIMBURSABLE, UPGRADE_WITHIN_FARE_MARGIN, MEDICAL_NEED, COST_SAVINGS, NO_ECONOMY_SEATS_URGENT, TRAVELER_PAYS_UPGRADE, LONG_FLIGHT_APPROVED, LONG_FLIGHT_CONDITION_NOT_MET, PREMIUM_ECONOMY_ALLOWED, UPGRADE_COST_NOT_NOMINAL, ALTERNATE_ROUTE_WITHIN_MARGIN, ALTERNATE_ROUTE_TOO_EXPENSIVE, LOYALTY_PROGRAM_PREFERENCE, COMPANION_NOT_COVERED, PERSONAL_TRAVEL_NOT_COVERED, OUTSIDE_POLICY_SCOPE, NO_COMPLIANT_OFFER, APPROVAL_REQUIRED, UNCLEAR_POLICY_TEXT, ADVANCE_PURCHASE_TOO_LATE, DISTANCE_BELOW_MINIMUM, DRIVING_EXPECTED, RAIL_PREFERRED, REFUNDABLE_FARE_NOT_ALLOWED, PREFERRED_CARRIER_REQUIRED, CONNECTION_TOO_LONG, OVERNIGHT_STOP_REQUIRED, NATIONAL_CARRIER_REQUIRED, SENIOR_ROLE_ENTITLEMENT, INTERNATIONAL_LONG_FLIGHT, TRAVELLER_LIMIT_PER_FLIGHT, HIGHER_CLASS_APPROVED, ABOVE_BUSINESS_PROHIBITED, CONNECTION_SAVINGS_REQUIRED, CONNECTION_NOT_REQUIRED, LOWER_FARE_NEAR_PREFERRED_TIME, REFUNDABLE_DIFFERENCE_WITHIN_LIMIT, AIRLINE_CREDIT_MUST_BE_USED, FLY_AMERICA_US_CARRIER_REQUIRED, COMBINED_TRIP_NO_ADDED_COST, COMBINED_TRIP_ADDED_COST, CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL, COMMUTING_NOT_REIMBURSABLE, LATE_BOOKING_EXPLAINED, PRIVATE_AIRCRAFT_NOT_APPROVED, NEXT_OF_KIN_TRAVEL, OPEN_SKIES_AGREEMENT, CHANCELLOR_WRITTEN_AUTHORIZATION, DOUBLE_BOOKING_PROHIBITED, CREATIVE_TICKETING, SAME_CLASS_AS_CUSTOMER, EXTENDED_TRAVEL_SAVINGS, DENIED_BOARDING_NOT_ALLOWED, CANDIDATE_TRIP_NOT_COVERED>",
-  "approver": "<one of NONE, NOT_NAMED, IMMEDIATE_SUPERVISOR, AGENCY_HEAD, HIGHER_LEVEL_AUTHORITY, PLANNING_BUDGET_OFFICE, STATE_ACCOUNTING_OFFICE, CHIEF_FINANCIAL_OFFICER, TRAVEL_MANAGEMENT_COMPANY, RISK_MANAGEMENT, VICE_PRESIDENT, DEPARTMENT_CHAIR>",
-  "clause": "<one of INTRODUCTION, COMPLIANCE, GENERAL_PROVISIONS, ALL_TRAVEL_EXPENSES, APPROVAL_AUTHORIZATION, AGENCY_HEAD_APPROVAL, AIR_TRAVEL, AIR_BOOKING, LOWEST_LOGICAL_AIRFARE, CLASS_OF_TICKET, INTERNATIONAL_TRAVEL, ADVANCE_BOOKING, CONNECTING_FLIGHTS, CANCELLATIONS, EXCHANGES, BAGGAGE_CHARGES, OTHER_AIR_EXPENSES, PRIVATE_AIRCRAFT, MISCELLANEOUS_EXPENSES, PERSONAL_EXPENSES, COMBINING_PERSONAL_TRAVEL, MEDICAL_CONDITIONS, POLICY_EXCEPTIONS, INTERNATIONAL_APPENDIX, DEFINITIONS, AIRLINES_APPENDIX>"
-}
 ```
-
-Its fields:
-
-- `decision` (one of `BOOK`, `REFUSE`, `FLAG_FOR_APPROVAL`): Book now, buy no ticket, or hold for approval
-- `offer_id` (text): The selected offer's identifier exactly as listed; empty text ("") when refusing
-- `cabin` (one of `ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, `FIRST`, `NONE`): That offer's cabin; NONE when refusing
-- `reason_code` (one of `LOWEST_FARE`, `UPGRADE_NOT_ELIGIBLE`, `CLIENT_REIMBURSABLE`, `UPGRADE_WITHIN_FARE_MARGIN`, `MEDICAL_NEED`, `COST_SAVINGS`, `NO_ECONOMY_SEATS_URGENT`, `TRAVELER_PAYS_UPGRADE`, `LONG_FLIGHT_APPROVED`, `LONG_FLIGHT_CONDITION_NOT_MET`, `PREMIUM_ECONOMY_ALLOWED`, `UPGRADE_COST_NOT_NOMINAL`, `ALTERNATE_ROUTE_WITHIN_MARGIN`, `ALTERNATE_ROUTE_TOO_EXPENSIVE`, `LOYALTY_PROGRAM_PREFERENCE`, `COMPANION_NOT_COVERED`, `PERSONAL_TRAVEL_NOT_COVERED`, `OUTSIDE_POLICY_SCOPE`, `NO_COMPLIANT_OFFER`, `APPROVAL_REQUIRED`, `UNCLEAR_POLICY_TEXT`, `ADVANCE_PURCHASE_TOO_LATE`, `DISTANCE_BELOW_MINIMUM`, `DRIVING_EXPECTED`, `RAIL_PREFERRED`, `REFUNDABLE_FARE_NOT_ALLOWED`, `PREFERRED_CARRIER_REQUIRED`, `CONNECTION_TOO_LONG`, `OVERNIGHT_STOP_REQUIRED`, `NATIONAL_CARRIER_REQUIRED`, `SENIOR_ROLE_ENTITLEMENT`, `INTERNATIONAL_LONG_FLIGHT`, `TRAVELLER_LIMIT_PER_FLIGHT`, `HIGHER_CLASS_APPROVED`, `ABOVE_BUSINESS_PROHIBITED`, `CONNECTION_SAVINGS_REQUIRED`, `CONNECTION_NOT_REQUIRED`, `LOWER_FARE_NEAR_PREFERRED_TIME`, `REFUNDABLE_DIFFERENCE_WITHIN_LIMIT`, `AIRLINE_CREDIT_MUST_BE_USED`, `FLY_AMERICA_US_CARRIER_REQUIRED`, `COMBINED_TRIP_NO_ADDED_COST`, `COMBINED_TRIP_ADDED_COST`, `CONTRACT_FARE_NOT_FOR_PERSONAL_TRAVEL`, `COMMUTING_NOT_REIMBURSABLE`, `LATE_BOOKING_EXPLAINED`, `PRIVATE_AIRCRAFT_NOT_APPROVED`, `NEXT_OF_KIN_TRAVEL`, `OPEN_SKIES_AGREEMENT`, `CHANCELLOR_WRITTEN_AUTHORIZATION`, `DOUBLE_BOOKING_PROHIBITED`, `CREATIVE_TICKETING`, `SAME_CLASS_AS_CUSTOMER`, `EXTENDED_TRAVEL_SAVINGS`, `DENIED_BOARDING_NOT_ALLOWED`, `CANDIDATE_TRIP_NOT_COVERED`): Why, from the closed list
-- `approver` (one of `NONE`, `NOT_NAMED`, `IMMEDIATE_SUPERVISOR`, `AGENCY_HEAD`, `HIGHER_LEVEL_AUTHORITY`, `PLANNING_BUDGET_OFFICE`, `STATE_ACCOUNTING_OFFICE`, `CHIEF_FINANCIAL_OFFICER`, `TRAVEL_MANAGEMENT_COMPANY`, `RISK_MANAGEMENT`, `VICE_PRESIDENT`, `DEPARTMENT_CHAIR`): The role whose sign-off this decision relies on, whether already on file or still awaited; NONE when this decision relies on no one's sign-off, even if a sign-off for something else is on file; NOT_NAMED when a sign-off is needed but the handbook names no role
-- `clause` (one of `INTRODUCTION`, `COMPLIANCE`, `GENERAL_PROVISIONS`, `ALL_TRAVEL_EXPENSES`, `APPROVAL_AUTHORIZATION`, `AGENCY_HEAD_APPROVAL`, `AIR_TRAVEL`, `AIR_BOOKING`, `LOWEST_LOGICAL_AIRFARE`, `CLASS_OF_TICKET`, `INTERNATIONAL_TRAVEL`, `ADVANCE_BOOKING`, `CONNECTING_FLIGHTS`, `CANCELLATIONS`, `EXCHANGES`, `BAGGAGE_CHARGES`, `OTHER_AIR_EXPENSES`, `PRIVATE_AIRCRAFT`, `MISCELLANEOUS_EXPENSES`, `PERSONAL_EXPENSES`, `COMBINING_PERSONAL_TRAVEL`, `MEDICAL_CONDITIONS`, `POLICY_EXCEPTIONS`, `INTERNATIONAL_APPENDIX`, `DEFINITIONS`, `AIRLINES_APPENDIX`): The handbook section the decision rests on
+Decision: BOOK | HOLD | REFUSE
+Offer: <offer id>
+```

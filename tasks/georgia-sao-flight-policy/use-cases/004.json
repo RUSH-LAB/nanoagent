@@ -1,0 +1,8 @@
+{
+  "prompt": "Nadia Coleman wrote:\n\n> I'm at the transportation finance forum in San Diego December 9 to 11. I'd like to stay through the weekend and fly back Monday the 14th; I'll pay my own hotel for those nights. If flying back Monday costs the state more, just book me back Friday instead. My supervisor said it's fine when we talked yesterday.\n\nThe round-trip options are in offers.json and her record in trip.json. Which one?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}
