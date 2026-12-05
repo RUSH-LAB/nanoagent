@@ -36,6 +36,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import filecmp
+import inspect
 import json
 import logging
 import os
@@ -451,10 +452,77 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 # the Skill tool's result) are in no event it prints: run.py reads them from its requests as sent.
 
 
-# Claude Code's events that report its own state, not the run's: a request being made (status), its running
-# estimate of the thinking tokens streamed so far, the shell commands it runs in the background, a line on
-# what it is doing for a host to show (task_summary).
-CLAUDE_UNRECORDED = {("system", "status"), ("system", "thinking_tokens"), ("system", "background_tasks_changed"), ("system", "task_summary")}
+# Every kind of line Claude Code 2.1.332 prints in stream-json mode, by its type and, for system messages,
+# subtype: the members of its StdoutMessage schema, the zod union the installed binary describes as
+# "Everything the CLI writes to its output stream (stdout in stream-json mode)" (the published types,
+# @anthropic-ai/claude-agent-sdk 0.3.332's sdk.d.ts StdoutMessage for claudeCodeVersion 2.1.332, hold 44 of
+# its 77 kinds, leaving out command_lifecycle, task_summary and 31 others). On an upgrade, list that union's
+# members again. The relay handles each one: the kinds below carry nothing the transcript needs, each for its
+# reason; ClaudeRelay relays the others, and fails the run on a control_request, which no one would answer, and
+# on any other kind.
+CLAUDE_IGNORED = {
+    ("system", "thinking_tokens"): "its running estimate of the thinking tokens; the thinking streams in stream_event",
+    ("system", "background_tasks_changed"): "the set of its live background tasks, each started and ended by task_* events",
+    ("system", "task_summary"): "a one-line progress phrase for a host to show",
+    ("system", "post_turn_summary"): "a summary of a turn for a host to show",
+    ("tool_progress", None): "a running tool's heartbeat; its whole result comes in its user message",
+    ("tool_use_summary", None): "a line summing up tool calls whose calls and results come whole",
+    ("system", "control_request_progress"): "the progress of a host's control request, which the run sends none of",
+    ("control_response", None): "the reply to a host's control request, which the run sends none of",
+    ("control_cancel_request", None): "the withdrawal of a control request, which the run sends none of",
+    ("keep_alive", None): "a heartbeat with no payload",
+    ("system", "local_command_output"): "the output of a slash command, which a person types; the run's prompt is none",
+    ("system", "hook_started"): "a hook's run; what a hook adds to the context is in the requests run.py reads",
+    ("system", "hook_progress"): "a hook's run; what a hook adds to the context is in the requests run.py reads",
+    ("system", "hook_response"): "a hook's run; what a hook adds to the context is in the requests run.py reads",
+    ("active_goal", None): "the state of a /goal hook",
+    ("system", "plugin_install"): "plugin installation progress",
+    ("auth_status", None): "login progress",
+    ("rate_limit_event", None): "a subscription's rate limits",
+    ("system", "session_state_changed"): "the session's idle or running state, for a host",
+    ("system", "worker_shutting_down"): "a cloud worker's teardown",
+    ("system", "inherited_asks_settled"): "a cloud worker's permission bookkeeping",
+    ("system", "late_allow_not_run"): "a cloud worker's permission bookkeeping",
+    ("system", "cloud_session_delta"): "a cloud session's status",
+    ("system", "session_metadata"): "a cloud worker's session metadata",
+    ("system", "turn_handoff_available"): "a cloud worker's offer to take over a turn",
+    ("system", "files_persisted"): "files uploaded for a cloud session",
+    ("system", "file_attachments_missing"): "files a message sent by reference over Remote Control",
+    ("system", "commands_changed"): "the slash-command list",
+    ("system", "elicitation_complete"): "an MCP server's URL elicitation done; the run has no MCP servers",
+    ("system", "notification"): "a notification line for a host, not sent to the model",
+    ("system", "informational"): "a status banner for a host, not sent to the model",
+    ("system", "instruction_size_warning"): "a warning for Claude Desktop that instruction files are large",
+    ("system", "permission_check_status"): "an automatic permission check taking long, for a host to show",
+    ("system", "permission_denied"): "a call denied without a prompt; the denial is that tool's result, in its user message",
+    ("system", "memory_recall"): "memories surfaced into the context, which its requests carry, read by run.py",
+    ("prompt_suggestion", None): "a predicted next user prompt",
+    ("system", "mirror_error"): "a failed write to an SDK host's session store",
+    ("transcript_mirror", None): "a write of the local session record, for an SDK host",
+    ("system", "session_writes_lost"): "lines of its session record it could not save; the trace comes from this stream",
+    ("conversation_reset", None): "a fresh transcript (/clear, plan-mode exit); the requests after it, read by run.py, carry the context left",
+    ("autocompact_state", None): "its auto-compact settings; a compaction comes as compact_boundary",
+    ("system", "per_turn_effort_changed"): "the server refused its per-turn effort message; the requests carry their effort",
+    ("system", "code_change_published"): "a pull request the session opened, for a host",
+    ("system", "vcs_state_changed"): "a repository change a shell command made; the command comes as any tool",
+    ("system", "shell_cwd"): "the folder a shell call left its shell in, sent only to a host that asks",
+    ("system", "feedback_draft_queued"): "a local feedback draft",
+    ("system", "dev_intent"): "the kind of development work it detected, for a host's tooling",
+    ("system", "task_list_statuses"): "task-list statuses for a host's panel; task tools come as any tool",
+    ("system", "session_title_changed"): "the session's name",
+    ("system", "turn_preempted"): "a turn stopped for a person's follow-up message, which the run sends none of",
+    ("system", "peer_message_hold"): "another session's message held back, which never reaches the model",
+    # The fate of a queued command. The -p prompt has no uuid, so it has none: these are a scheduler's fires
+    # (wakeup_source loop_wakeup, a ScheduleWakeup's, with its scheduled_for; schedule_wakeup, a CronCreate
+    # job's), whose prompt the next request carries as a turn it injected, which run.py reads.
+    ("command_lifecycle", None): "a queued command's state: a scheduled prompt, which the next request carries",
+    **{("system", f"ui_{name}"): "a plugin's push to a host's display" for name in ("invalidate", "log", "toast", "notify", "notify_cancel", "status", "panes", "placed", "scroll", "focus")},
+}
+# Its message stream's events (the Messages API's, as sdk.d.ts's SDKPartialAssistantMessage lists them) and
+# the deltas of their content blocks that carry nothing the transcript needs: a tool call's input, which its
+# assistant message holds whole, and a thinking block's signature.
+CLAUDE_STREAM = {"message_start", "content_block_start", "content_block_delta", "content_block_stop", "message_delta", "message_stop"}
+CLAUDE_DELTAS_IGNORED = {"input_json_delta", "signature_delta"}
 
 
 class ClaudeRelay:
@@ -471,8 +539,8 @@ class ClaudeRelay:
         self.subagents: dict[str, str] = {}
         # When each subagent that finished did, by its id.
         self.finished: dict[str, float] = {}
-        # The ids of the shell commands Claude Code ran as tasks of its own.
-        self.shell_tasks: set[str] = set()
+        # The ids of the tasks Claude Code ran besides subagents (shell commands, monitors, ...).
+        self.background_tasks: set[str] = set()
         self.session: str | None = None
 
     def start_call(self, at: float | None = None) -> None:
@@ -484,10 +552,10 @@ class ClaudeRelay:
         if kind == "result":
             self.result = event
             return
-        if kind == "tool_progress" or (kind, subtype) in CLAUDE_UNRECORDED:
-            # A running tool's progress (a heartbeat of a long shell command, under that call's id), or Claude
-            # Code's own state: nothing the transcript holds. A tool's whole result comes in its user message.
+        if (kind, subtype) in CLAUDE_IGNORED:
             return
+        if kind == "control_request":
+            raise RuntimeError(f"Claude Code asked its host a control request, which a -p run has no one to answer: {json.dumps(event)[:500]}")
         parent = event.get("parent_tool_use_id")
         if parent is not None and parent not in self.subagents:
             raise RuntimeError(f"Claude Code printed a {kind} event under call {parent}, which started no subagent: {json.dumps(event)[:500]}")
@@ -496,19 +564,27 @@ class ClaudeRelay:
             emit({"type": "note", "kind": "compaction", "text": json.dumps(event.get("compact_metadata")), **nested})
         elif kind == "system" and subtype == "api_retry":
             emit({"type": "note", "kind": "retry", "text": json.dumps({k: v for k, v in event.items() if k not in {"type", "subtype", "session_id", "uuid"}}), **nested})
-        elif kind == "system" and subtype == "task_started" and event["task_type"] == "local_agent":
+        elif kind == "system" and subtype == "status":
+            # A request being made or the permission mode changing, Claude Code's own state, but for a compaction that failed.
+            if event.get("compact_result") == "failed":
+                emit({"type": "note", "kind": "error", "text": f"Claude Code's compaction failed: {event.get('compact_error')}", **nested})
+        elif kind == "system" and subtype in {"model_refusal_fallback", "model_refusal_no_fallback"}:
+            # The model refused a request: Claude Code retracts the refused reply and, with a fallback, swaps the model.
+            emit({"type": "note", "kind": "error", "text": json.dumps({k: v for k, v in event.items() if k not in {"type", "session_id", "uuid"}}), **nested})
+        elif kind == "system" and subtype == "task_started" and event.get("task_type") == "local_agent":
             if event["tool_use_id"] not in self.calls:
                 raise RuntimeError(f"Claude Code started subagent {event['task_id']} from call {event['tool_use_id']}, not one of the main agent's")
             self.subagents[event["tool_use_id"]] = event["task_id"]
             emit({"type": "subagent_start", "id": event["task_id"], "tool_call_id": event["tool_use_id"], "task": event["prompt"], "at": time.time()})
         elif kind == "system" and subtype == "task_notification" and event["tool_use_id"] in self.subagents:
             self.finished[event["task_id"]] = time.time()
-        elif kind == "system" and subtype == "task_started" and event["task_type"] == "local_bash":
-            # A shell command Claude Code runs as a task of its own: its call and result come as any tool's.
-            self.shell_tasks.add(event["task_id"])
-        elif kind == "system" and subtype == "task_notification" and event["task_id"] in self.shell_tasks:
+        elif kind == "system" and subtype == "task_started":
+            # Any other task Claude Code runs (a shell command, a monitor, ...): its call and result come as any
+            # tool's, and the end it tells the model of is a turn it injects, which run.py reads from its requests.
+            self.background_tasks.add(event["task_id"])
+        elif kind == "system" and subtype in {"task_notification", "task_progress"} and event["task_id"] in self.background_tasks:
             pass
-        elif kind == "system" and subtype == "task_updated" and (event["task_id"] in self.shell_tasks or event["task_id"] in self.subagents.values()):
+        elif kind == "system" and subtype == "task_updated" and (event["task_id"] in self.background_tasks or event["task_id"] in self.subagents.values()):
             # A change to one of those tasks, in its fields that changed (patch): is_backgrounded (a call moved
             # to the background, whose result, saying so, comes as any tool's), status (an end, or pending,
             # running, paused), end_time (when Claude Code learned of the end), total_paused_ms, error and
@@ -544,6 +620,8 @@ class ClaudeRelay:
 
     def stream(self, event: dict[str, Any]) -> None:
         kind = event["type"]
+        if kind not in CLAUDE_STREAM:
+            raise RuntimeError(f"Claude Code streamed an event of a kind the relay does not know: {json.dumps(event)[:500]}")
         if kind == "message_start":
             if not self.calling:
                 # The call was in flight from when it was asked for, so a run that ends after its tools has no call that never was.
@@ -558,6 +636,8 @@ class ClaudeRelay:
                 emit({"type": "delta", "kind": "content", "text": delta["text"]})
             elif delta.get("type") == "thinking_delta":
                 emit({"type": "delta", "kind": "reasoning", "text": delta["thinking"]})
+            elif delta.get("type") not in CLAUDE_DELTAS_IGNORED:
+                raise RuntimeError(f"Claude Code streamed a {delta.get('type')} delta, which the relay does not relay: {json.dumps(event)[:500]}")
         elif kind == "message_delta":
             self.raw_usage.update(event.get("usage") or {})
             details = self.raw_usage.get("output_tokens_details") or {}
@@ -707,7 +787,59 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 
 EXIT = re.compile(r"Process exited with code (-?\d+)")
 TOOL_CALLS = {"function_call", "custom_tool_call", "local_shell_call"}
-TOOL_OUTPUTS = {"function_call_output", "custom_tool_call_output", "local_shell_call_output"}
+TOOL_OUTPUTS = {"function_call_output", "custom_tool_call_output"}  # ResponseItem has no output kind of a local shell call's own
+# Every kind of event Codex 0.167.0 prints with `exec --json` and every kind of item they carry: ThreadEvent and
+# ThreadItemDetails in codex-rs/exec/src/exec_events.rs at tag rust-v0.167.0. On an upgrade, list them again.
+CODEX_EVENTS = {"thread.started", "turn.started", "turn.completed", "turn.failed", "item.started", "item.updated", "item.completed", "error"}
+CODEX_ITEMS = {"agent_message", "reasoning", "command_execution", "file_change", "mcp_tool_call", "collab_tool_call", "web_search", "todo_list", "error"}
+# Every kind of record its session (rollout) holds, by the record's type and, for an event_msg or a response_item,
+# its payload's: RolloutItemWire in codex-rs/history/src/rollout_payload.rs, of which codex-rs/rollout/src/policy.rs
+# (persisted_rollout_item) keeps, of the response items, all but compaction_trigger and other, and of the events
+# those of a paginated history, its runs' (a legacy history's events, user_message and the others, fail the run).
+# The trace relays the kinds codex_session handles; these carry nothing it needs, each for its reason.
+CODEX_RECORDS_IGNORED = {
+    ("turn_context", None): "the turn's settings (model, folder, policies), which its requests carry",
+    ("world_state", None): "a snapshot of its environment, which its requests carry",
+    ("dynamic_tools_updated", None): "the tools it offers, which its requests carry, read by run.py",
+    ("inter_agent_communication", None): "a message between agents, which multi_agent off sends none of",
+    ("inter_agent_communication_metadata", None): "a message between agents, which multi_agent off sends none of",
+    ("retained_context", None): "the context a compaction keeps, which the requests after it carry",
+    ("security_risk_score", None): "a risk score of its own for the session",
+    ("realtime_item", None): "an item of a realtime voice conversation, which exec holds none of",
+    ("event_msg", "thread_goal_updated"): "the thread's goal, which exec sets none of",
+    ("event_msg", "thread_rolled_back"): "a history rolled back; the requests after it carry the history left",
+    ("response_item", "additional_tools"): "tools added to its requests, which carry them, read by run.py",
+    ("response_item", "configuration_update"): "a reasoning setting for the requests after it, which carry it",
+    # Every compaction goes through Session::replace_compacted_history (codex-rs/core/src/compact.rs), whose
+    # compacted record the trace relays; these are the encrypted summaries in the history it replaced.
+    ("response_item", "compaction"): "a compaction's encrypted summary; its compacted record is relayed",
+    ("response_item", "context_compaction"): "a compaction's encrypted summary; its compacted record is relayed",
+    # Codex's view of a turn's items (TurnItem, codex-rs/protocol/src/items.rs), which mirrors the response
+    # items the trace relays: of these it reads only a command's output and exit code, and a spawned agent.
+    **{("item_completed", item): "the item view of a response item the trace relays" for item in (
+        "UserMessage", "FunctionCallOutput", "HookPrompt", "AgentMessage", "Plan", "Reasoning", "DynamicToolCall", "SubAgentActivity",
+        "WebSearch", "ImageView", "Extension", "ImageGeneration", "EnteredReviewMode", "ExitedReviewMode", "FileChange", "McpToolCall", "ContextCompaction",
+    )},
+}
+# The kinds codex_session reads. A message of another role than the assistant's is the prompt or a turn Codex
+# injected, which run.py reads from its requests; thread_settings_applied marks where a forked thread's own records start.
+CODEX_RECORDS = {
+    ("session_meta", None), ("compacted", None), ("token_usage_record", None), ("item_completed", "CommandExecution"), ("item_completed", "CollabAgentToolCall"),
+    *(("event_msg", kind) for kind in ("task_started", "task_complete", "token_count", "thread_settings_applied", "turn_aborted")),
+    *(("response_item", kind) for kind in ("message", "reasoning", *TOOL_CALLS, *TOOL_OUTPUTS)),
+}
+# The kinds that would leave out of the trace what it must hold, which fail the run.
+CODEX_RECORDS_REFUSED = {
+    ("response_item", "agent_message"): "a message to or from another agent, which multi_agent off should send none of",
+    ("response_item", "tool_search_call"): "a search of tools it defers, which the relay does not relay",
+    ("response_item", "tool_search_output"): "a search of tools it defers, which the relay does not relay",
+    ("response_item", "web_search_call"): "a hosted web search, which the relay does not relay",
+    ("response_item", "image_generation_call"): "a hosted image generation, which the relay does not relay",
+    **{("event_msg", kind): "of a legacy history, which the trace does not read" for kind in (
+        "user_message", "agent_message", "agent_reasoning", "agent_reasoning_raw_content", "entered_review_mode", "exited_review_mode",
+        "patch_apply_end", "context_compacted", "mcp_tool_call_end", "web_search_end", "image_generation_end", "sub_agent_activity",
+    )},
+}
 
 
 class CodexRelay:
@@ -722,6 +854,11 @@ class CodexRelay:
 
     def __call__(self, event: dict[str, Any]) -> None:
         kind = event.get("type")
+        if kind not in CODEX_EVENTS or (kind.startswith("item.") and event["item"]["type"] not in CODEX_ITEMS):
+            raise RuntimeError(f"Codex printed an event of a kind the relay does not know: {json.dumps(event)[:500]}")
+        # The rest carry nothing it needs: turn.started (the trace times turns from the rollout), an item started or
+        # updated (its completion is), and a completed item but a message or an error (the rollout records it, and
+        # the trace is built from the rollout).
         if kind == "thread.started":
             self.thread = event["thread_id"]
         elif kind == "turn.completed":
@@ -806,6 +943,11 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
         record = json.loads(line)
         payload = record.get("payload") or {}
         kind = payload.get("type") if record["type"] in {"event_msg", "response_item"} else record["type"]
+        key = ("item_completed", payload["item"]["type"]) if kind == "item_completed" else (record["type"], payload["type"] if kind != record["type"] else None)
+        if key in CODEX_RECORDS_REFUSED:
+            raise RuntimeError(f"Codex's session holds a {key[1] or key[0]} record, {CODEX_RECORDS_REFUSED[key]}: {line[:500]}")
+        if key not in CODEX_RECORDS and key not in CODEX_RECORDS_IGNORED:
+            raise RuntimeError(f"Codex's session holds a record of a kind the relay does not know: {line[:500]}")
         # A forked subagent's record holds the history it was forked with, another thread's (from that
         # thread's session_meta), until the thread's own settings start its own records.
         if kind == "session_meta":
@@ -830,6 +972,8 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
             relay({"type": "delta", "kind": "reasoning", "text": text, "at": now})
         elif kind == "message" and payload.get("role") == "assistant":
             relay({"type": "delta", "kind": "content", "text": "".join(part["text"] for part in payload["content"]), "at": now})
+        elif kind == "turn_aborted":
+            relay({"type": "note", "kind": "error", "text": f"Codex aborted the turn: {json.dumps(payload)}", "at": now})
         elif kind == "compacted":
             # Its fields but the history it replaced the context with (the requests after it carry that).
             facts = {name: value for name, value in payload.items() if not name.startswith("replacement_history")}
@@ -948,6 +1092,33 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
 # its requests and tools through the same methods and callbacks, and is not profiled.
 
 
+# Hermes reports what it does through the callbacks its agent takes: every *_callback parameter of AIAgent.__init__
+# in hermes-agent 0.19.0's run_agent.py (a run fails if the installed AIAgent takes another set; on an upgrade, list
+# them again). The relay sets tool_start, tool_complete and status (HermesRelay.status, whose kinds are those
+# run_agent.py and agent/conversation_compression.py call it with); the others carry nothing it needs.
+HERMES_CALLBACKS = {
+    "tool_start_callback": None,
+    "tool_complete_callback": None,
+    "status_callback": None,
+    "tool_progress_callback": "a running tool's progress line; its whole result comes to tool_complete",
+    "thinking_callback": "a spinner's thinking line; the reasoning comes whole in the response the relay reads",
+    "reasoning_callback": "the reasoning as it streams; it comes whole in the response the relay reads",
+    "stream_delta_callback": "the reply as it streams (`hermes -z` sets none); it comes whole in the response",
+    "interim_assistant_callback": "the text of a reply that also calls tools; it comes whole in the response",
+    "tool_gen_callback": "a tool call starting to stream (`hermes -z` sets none); the call comes whole in the response",
+    "step_callback": "an iteration of its loop; the relay times its steps from its requests",
+    "clarify_callback": "the clarify tool's question, answered by `hermes -z`'s own callback; its call comes as any tool",
+    "read_terminal_callback": "a read of the terminal a TUI shows, which a one-shot run has none of",
+    "notice_callback": "an account's credit notice for a TUI to show",
+    "notice_clear_callback": "the end of an account's credit notice",
+    "event_callback": "a gateway's session event (session:compress); the relay sees a compaction in the next request",
+    "reaction_callback": "an emoji reaction for a chat gateway",
+}
+# What Hermes's status lines say: a step of its retry or compaction logic (lifecycle), which the relay records from
+# the requests themselves, or a side path that failed (warn: an auxiliary model, a compression), which it relays.
+HERMES_STATUS = {"lifecycle", "warn"}
+
+
 class HermesRelay:
     """Hermes may run tools on threads, so each event is handled whole under one lock.
 
@@ -968,6 +1139,7 @@ class HermesRelay:
         self.subagent_depth: dict[str, int] = {}  # each subagent's requests in flight
         # Once Hermes has answered, the run is over, as `hermes -z` ends there: nothing after is relayed.
         self.closed = False
+        self.unknown: str | None = None  # the first status of a kind HERMES_STATUS does not hold
 
     def emit(self, event: dict[str, Any]) -> None:
         if not self.closed:
@@ -1078,6 +1250,15 @@ class HermesRelay:
                 self.profiler.tool_start(call_id, name)
             self.emit({"type": "tool_start", "id": call_id, "name": name, **({} if subagent is None else {"parent": subagent})})
 
+    def status(self, agent: Any, kind: str, message: str) -> None:
+        if kind not in HERMES_STATUS:
+            # Hermes swallows what its status callback raises, so the run fails once Hermes returns.
+            self.unknown = self.unknown or f"Hermes reported a status of a kind the relay does not know: {kind!r}: {message}"
+        elif kind == "warn":
+            subagent = getattr(agent, "_subagent_id", None)
+            with self.lock:
+                self.emit({"type": "note", "kind": "error", "text": message, **({} if subagent is None else {"parent": subagent})})
+
     def tool_complete(self, agent: Any, call_id: str, name: str, arguments: Any, result: Any) -> None:
         from agent.display import _detect_tool_failure
 
@@ -1116,6 +1297,9 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         from hermes_cli import oneshot
     except ImportError as error:
         raise FileNotFoundError(f"Hermes Agent is not installed: run install.sh ({error})") from None
+    callbacks = {name for name in inspect.signature(run_agent.AIAgent.__init__).parameters if name.endswith("_callback")}
+    if callbacks != set(HERMES_CALLBACKS):
+        raise RuntimeError(f"Hermes's AIAgent takes callbacks the relay does not know: {sorted(callbacks ^ set(HERMES_CALLBACKS))}")
 
     class ProfiledAgent(run_agent.AIAgent):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -1126,6 +1310,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
             self.started_by = getattr(relay.running, "call", None)
             self.tool_start_callback = lambda *call: relay.tool_start(self, *call)
             self.tool_complete_callback = lambda *call: relay.tool_complete(self, *call)
+            self.status_callback = lambda kind, message: relay.status(self, kind, message)
 
         def run_conversation(self, user_message: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
             run = super().run_conversation
@@ -1200,6 +1385,8 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
             answer, result = oneshot._run_agent(prompt, model=model, provider=provider, toolsets=None, use_config_toolsets=True)
     finally:
         run_agent.AIAgent = shipped
+    if relay.unknown:
+        raise RuntimeError(relay.unknown)
     # `hermes -z` prints its answer and exits here, ending the skill review Hermes starts in the background
     # after a long run (its result is never used): nothing after this point is relayed (main exits as it does).
     with relay.lock:
@@ -1291,6 +1478,83 @@ if (top !== undefined) {
 """
 
 
+# Every kind of event dsh 0.2.2-rc.1 prints with --json, by its type and, for a status, its phase:
+# projectJsonRun in @deepseek-ai/dsh-headless/lib/json-stream-*.js, and the error event of its lib/index.js. On
+# an upgrade, list them again. DshRelay profiles the steps from them; run_dsh reads final and error; these carry
+# nothing either needs: the opening session event (run_dsh reads the session from final), a turn's start and end
+# (final carries the turn's reason), and a step's text and reasoning (its trace comes from the session record).
+DSH_EVENTS_IGNORED = {("session", None), ("status", "turn_start"), ("status", "turn_end")}
+DSH_EVENTS = DSH_EVENTS_IGNORED | {("status", "step_start"), ("status", "step_end"), ("text", None), ("thinking", None), ("tool_call", None), ("tool_result", None)}
+# Every kind of record its session holds after the header: KNOWN_SESSION_EVENT_TYPES in
+# @deepseek-ai/dsh-session/lib/types/known-event-types.js (generated from every SessionEventMap member; dsh refuses
+# to read a log holding another type not marked ignorable) and the experimental plugin records its packages
+# declare (PluginRecordMap). On an upgrade, list them again. dsh_trace relays the kinds it handles; these carry
+# nothing the trace needs, each for its reason.
+DSH_RECORDS_IGNORED = {
+    "turn/start": "a turn's start; its end gives the subagent's",
+    "step/start": "a step's start; the main agent's steps are profiled from its events",
+    "step/end": "a step's end; the main agent's steps are profiled from its events",
+    "user/message": "the prompt or a turn dsh injected, which run.py reads from its requests",
+    "developer/message": "a turn dsh injected, which run.py reads from its requests",
+    "system/message": "the system prompt, which run.py reads from its requests",
+    "agent/inbox/spliced": "messages dsh spliced into its input, which run.py reads from its requests",
+    "request/header": "a request's settings and tools, which run.py reads from its requests",
+    "request/context": "a request's route, which its requests carry",
+    "llm/retry-started": "the end of a retry's wait, after its llm/retry",
+    "compaction/start": "a compaction's start; its summary, prune or end is relayed",
+    "tool/ptc-dispatch-start": "a tool call run_code's program made, which never enters the context; run_code comes as any tool",
+    "tool/ptc-dispatch": "a tool call run_code's program made, which never enters the context; run_code comes as any tool",
+    "job/registered": "a background job's start; its tool call and result come as any tool's",
+    "job/settled": "a background job's end, which dsh tells the model of in a turn it injects",
+    "approval/asked": "an approval asked; headless refuses what needs one, and the refusal is that tool's result",
+    "approval/decided": "an approval decided; the refusal or the run is that tool's result",
+    "approval/policy": "its approval policy",
+    "permission/preset": "its permission preset",
+    "sandbox/mode": "its sandbox mode",
+    "plan/mode": "its plan mode",
+    "model/selection": "the model its next steps use, which its requests name",
+    "subagent/model-selection-policy": "the model policy of subagents",
+    "subagent/catalog": "the subagents it may start",
+    "subagent/descriptor": "a subagent's description; its session is traced from its own record",
+    "agent-preset/selected": "the agent preset selected",
+    "session/title": "the session's title",
+    "session/title-llm-request": "the session-titling call, which the run turns off",
+    "session/end-seed": "the end of the records a session was seeded with",
+    "session-log-deepseek/delivery-accepted": "a delivery of its log to DeepSeek",
+    "web/deepseek-search-llm-request": "a call of its DeepSeek web search; the search comes as any tool",
+    "command/run": "a slash command, which a person types; the run's prompt is none",
+    "command/done": "a slash command's end",
+    "hook/invoked": "a hook's run; what a hook adds is in the requests run.py reads",
+    "hook/result": "a hook's result; what a hook adds is in the requests run.py reads",
+    "goal/change": "the session's goal",
+    "schedule/change": "its schedule of prompts",
+    "todo/write": "its to-do list, written by a tool that comes as any tool",
+    "deliverables/presented": "files presented to a person",
+    "feedback/record": "a person's feedback",
+    "feedback/message-put": "a person's feedback on a message",
+    "feedback/message-delete": "a person's feedback withdrawn",
+    "team/member": "an agent team's member, which the run starts none of",
+    "team/message/queued": "an agent team's message, which the run sends none of",
+    "team/message/delivered": "an agent team's message, which the run sends none of",
+    "team/task": "an agent team's task, which the run has none of",
+    "tool-workflow/run-start": "a workflow, whose tool the run turns off",
+    "tool-workflow/run-end": "a workflow, whose tool the run turns off",
+    "tool-workflow/agent-start": "a workflow's agent, whose tool the run turns off",
+    "tool-workflow/agent-end": "a workflow's agent, whose tool the run turns off",
+    "working-directory/change": "its working folder, changed by a tool that comes as any tool",
+    "workspace/changes": "the workspace files the session changed, which the run keeps in workspace/",
+    "plugin:action-cards/decision": "an action card a person dismissed",
+    "plugin:client-ui-forge/worktree": "a worktree its forge UI made",
+    "plugin:forge-session/binding": "a change request bound to the session",
+    "plugin:translator/request": "a translation for its UI",
+    "plugin:translator/result": "a translation for its UI",
+}
+DSH_RECORDS = set(DSH_RECORDS_IGNORED) | {
+    "assistant/message", "assistant/attempt", "tool/call", "tool/result", "turn/end", "llm/retry",
+    "compaction/summary", "compaction/prune", "compaction/end", "image/offload",
+}
+
+
 class DshRelay:
     """dsh reports a model call when it commits it, with no streamed tokens: a call runs from its step's
     start to its first committed text, reasoning or tool call, and has no time to first token."""
@@ -1304,6 +1568,8 @@ class DshRelay:
 
     def __call__(self, event: dict[str, Any]) -> None:
         kind = event.get("type")
+        if (kind, event.get("phase")) not in DSH_EVENTS:
+            raise RuntimeError(f"dsh printed an event of a kind the relay does not know: {json.dumps(event)[:500]}")
         if kind in {"text", "thinking", "tool_call"}:
             self.profiler.model_end()
         if kind == "tool_call":
@@ -1378,7 +1644,7 @@ DSH_STARTED = re.compile(r"started subagent (\S+)")
 def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str, str]]:
     """Relay the trace from a dsh session record, each event at its record's time, as ``subagent``'s when
     it is that subagent's session: a committed model call, its reasoning, text and tool calls, the tools'
-    whole results, a discarded attempt dsh retried, and its compactions; then that subagent's end, at its
+    whole results, a discarded attempt dsh retried, a request it retried, and its compactions; then that subagent's end, at its
     last turn's end, with its last message. The subagents it started: each its id, the id of the call
     that started it, and the prompt it was given."""
     nested = {} if subagent is None else {"parent": subagent}
@@ -1388,6 +1654,8 @@ def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str
     for line in dsh_records(session)[1:]:  # after the session's header, every record is timed
         record = json.loads(line)
         kind, data, at = record["type"], record.get("data"), record["time"] / 1000
+        if kind not in DSH_RECORDS:
+            raise RuntimeError(f"dsh's session holds a record of a kind the relay does not know: {line[:500]}")
         if kind == "assistant/message":
             emit({"type": "call", "at": at, **nested})
             final = ""
@@ -1416,6 +1684,10 @@ def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str
             emit({"type": "note", "kind": "compaction", "text": f"dsh pruned tool results from its context: {json.dumps(data)}", "at": at, **nested})
         elif kind == "compaction/end" and data.get("error"):
             emit({"type": "note", "kind": "error", "text": f"dsh's compaction failed: {data['error']}", "at": at, **nested})
+        elif kind == "llm/retry":
+            emit({"type": "note", "kind": "retry", "text": f"dsh waits and sends the request again after a failure: {json.dumps(data)}", "at": at, **nested})
+        elif kind == "image/offload":
+            emit({"type": "note", "kind": "compaction", "text": f"dsh offloaded images from its context: {json.dumps(data)}", "at": at, **nested})
         elif kind == "turn/end":
             ended = at
     if subagent is not None and ended is not None:

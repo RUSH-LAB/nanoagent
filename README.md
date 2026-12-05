@@ -79,6 +79,8 @@ raw/<harness>/    the harness's own output and session files, untouched
 setup_error.txt   only when setup failed before the harness ran
 ```
 
+Each harness's runner relays what the harness reports into the transcript, and knows every kind of event or record it can report at its locked version, listed from the harness's own source or schema (in `benchmark/harnesses.py` and `benchmark/pi-runner/`, each list naming the file it came from): Claude Code's stream-json schema in its binary, Codex's `exec --json` events and session records at its release tag, Hermes's agent callbacks, dsh's `--json` events and session catalog, and pi's event types. Each kind is relayed with its meaning or ignored for a stated reason; a kind outside the list fails the run, which only a new harness version can bring, and its list is then made again from that version's source.
+
 ## Reproducible setup
 
 `install.sh` installs everything from lock files: claude, codex and dsh from `benchmark/harnesses-npm/package-lock.json`, pi from `benchmark/pi-runner/package-lock.json`, hermes and the Python packages from `uv.lock`, at the exact Node, Python and uv versions the repo pins. A run fails if its harness reports another version than the one it is named for.

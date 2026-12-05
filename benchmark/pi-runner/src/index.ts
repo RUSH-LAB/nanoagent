@@ -264,42 +264,86 @@ async function main(): Promise<void> {
       if (event.type === "message_end" && ["user", "assistant", "toolResult"].includes(event.message.role)) {
         session.appendMessage(event.message as Message);
       }
-      if (event.type === "turn_start") {
-        passed(profiler.modelStart());
-      } else if (event.type === "message_start" && event.message.role === "assistant") {
-        write({type: "call"});
-      } else if (event.type === "message_update") {
-        const update = event.assistantMessageEvent;
-        if (update.type === "text_delta" || update.type === "thinking_delta" || update.type === "toolcall_delta") {
-          profiler.firstToken();
+      // Every kind of event pi-agent-core 1.8.0 gives (AgentEvent, its dist/types.d.ts) and every kind of update of a
+      // streaming reply (pi-ai 1.8.0's AssistantMessageEvent): the switches are exhaustive, so a kind the installed
+      // types add fails the build, and one outside them fails the run (a listener's throw fails PI's run with its message).
+      switch (event.type) {
+        case "turn_start":
+          passed(profiler.modelStart());
+          break;
+        case "message_start":
+          // A user or tool-result message: the prompt (handed over as the prompt event) or a tool's result (tool_execution_end).
+          if (event.message.role === "assistant") write({type: "call"});
+          break;
+        case "message_update": {
+          const update = event.assistantMessageEvent;
+          switch (update.type) {
+            case "text_delta":
+              profiler.firstToken();
+              write({type: "delta", kind: "content", text: update.delta});
+              break;
+            case "thinking_delta":
+              profiler.firstToken();
+              write({type: "delta", kind: "reasoning", text: update.delta});
+              break;
+            case "toolcall_delta":
+              // A tool call's arguments as they stream: the call comes whole at tool_execution_start.
+              profiler.firstToken();
+              break;
+            case "start":
+            case "text_start":
+            case "text_end":
+            case "thinking_start":
+            case "thinking_end":
+            case "toolcall_start":
+            case "toolcall_end":
+            case "done":
+            case "error":
+              // A block's bounds, and the reply's end: its deltas carry the text, and message_end its end, error included.
+              break;
+            default:
+              throw new Error(`PI streamed an update of a kind the relay does not know: ${JSON.stringify(update satisfies never).slice(0, 500)}`);
+          }
+          break;
         }
-        if (update.type === "text_delta") {
-          write({type: "delta", kind: "content", text: update.delta});
-        } else if (update.type === "thinking_delta") {
-          write({type: "delta", kind: "reasoning", text: update.delta});
-        }
-      } else if (event.type === "message_end" && event.message.role === "assistant") {
-        const message = event.message;
-        const failed = message.stopReason === "error" || message.stopReason === "aborted";
-        profiler.modelEnd(usageFields(message.usage).usage, failed ? message.errorMessage ?? message.stopReason : null);
-        if (failed) write({type: "note", kind: "error", text: message.errorMessage ?? message.stopReason});
-        cost += message.usage.cost.total;
-      } else if (event.type === "tool_execution_start") {
-        toolArguments.set(event.toolCallId, event.args);
-        profiler.toolStart(event.toolCallId, event.toolName);
-        write({type: "tool_start", id: event.toolCallId, name: event.toolName});
-      } else if (event.type === "tool_execution_end") {
-        profiler.toolEnd(event.toolCallId, event.isError);
-        write({
-          type: "tool",
-          id: event.toolCallId,
-          name: event.toolName,
-          arguments: toolArguments.get(event.toolCallId) ?? {},
-          output: resultText(event.result),
-          is_error: event.isError,
-        });
-      } else if (event.type === "turn_end") {
-        passed(profiler.close());
+        case "message_end":
+          // A user or tool-result message: the prompt or a tool's result, as at message_start.
+          if (event.message.role === "assistant") {
+            const message = event.message;
+            const failed = message.stopReason === "error" || message.stopReason === "aborted";
+            profiler.modelEnd(usageFields(message.usage).usage, failed ? message.errorMessage ?? message.stopReason : null);
+            if (failed) write({type: "note", kind: "error", text: message.errorMessage ?? message.stopReason});
+            cost += message.usage.cost.total;
+          }
+          break;
+        case "tool_execution_start":
+          toolArguments.set(event.toolCallId, event.args);
+          profiler.toolStart(event.toolCallId, event.toolName);
+          write({type: "tool_start", id: event.toolCallId, name: event.toolName});
+          break;
+        case "tool_execution_update":
+          // A running tool's partial result: its whole result comes at tool_execution_end.
+          break;
+        case "tool_execution_end":
+          profiler.toolEnd(event.toolCallId, event.isError);
+          write({
+            type: "tool",
+            id: event.toolCallId,
+            name: event.toolName,
+            arguments: toolArguments.get(event.toolCallId) ?? {},
+            output: resultText(event.result),
+            is_error: event.isError,
+          });
+          break;
+        case "turn_end":
+          passed(profiler.close());
+          break;
+        case "agent_start":
+        case "agent_end":
+          // The run's bounds: the runner hands over the prompt and reads the final message itself.
+          break;
+        default:
+          throw new Error(`PI gave an event of a kind the relay does not know: ${JSON.stringify(event satisfies never).slice(0, 500)}`);
       }
     });
 
