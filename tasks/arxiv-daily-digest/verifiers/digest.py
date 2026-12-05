@@ -111,16 +111,24 @@ def text_pdf(line):
     return out + f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
 
 
-def solve(case, date):
-    """EXPECTED for case NNN on the date (YYYY-MM-DD): the answer's lines and one right set of files, each paper's folder
-    holding a text PDF with its version 1 stamp (any PDF stamped as version 1 of the paper is as right)."""
+def chosen(case, date):
+    """The records of case NNN's digest papers on the date (YYYY-MM-DD), by id."""
     people = watchlist(TASK / f"use-cases/files/{case}/watchlist.csv")
-    chosen = sorted(
+    return sorted(
         (r for r in records(TASK / f"use-cases/files/{case}/arxiv_records.xml") if on_date(r, date) and any(in_areas(r["primary"], areas) and any(name_matches(a, name) for a in r["authors"]) for name, areas in people)),
         key=lambda r: r["id"],
     )
-    lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in chosen] or ["No new papers"]
-    return {"answer": lines, "files": {f"docs/raw/{folder(r, date)}/{r['id']}v1.pdf": text_pdf(stamp(r)) for r in chosen}}
+
+
+def solve(case, date):
+    """EXPECTED for case NNN on the date: the answer's lines and one right set of files, each paper's folder holding a text PDF
+    with its version 1 stamp (any PDF stamped as version 1 of the paper is as right). Each paper is written as version 1 shows it:
+    its title and authors on arxiv.org/abs/<id>v1, which the records (the latest version, in the API's form) cannot give, so they
+    are held in first_versions.json, saved once from those pages by fetch_records.py."""
+    first = json.loads((TASK / "verifiers/first_versions.json").read_text(encoding="utf-8"))
+    papers = [{**r, **first[r["id"]]} for r in chosen(case, date)]
+    lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in papers] or ["No new papers"]
+    return {"answer": lines, "files": {f"docs/raw/{folder(r, date)}/{r['id']}v1.pdf": text_pdf(stamp(r)) for r in papers}}
 
 
 def answer_lines(run):

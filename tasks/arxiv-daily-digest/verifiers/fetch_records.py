@@ -1,16 +1,20 @@
-"""Run once, when the task is built, never by a verifier: writes use-cases/files/NNN/arxiv_records.xml, the arXiv records a case
-starts with, from which the agent and the verifier both work. For every family name on the case's watchlist, the arXiv API's author
+"""Run once, when the task is built, never by a verifier. It writes use-cases/files/NNN/arxiv_records.xml, the arXiv records a case
+starts with, from which the agent and the verifier both work: for every family name on the case's watchlist, the arXiv API's author
 query is run for papers first submitted from the day before the case's date to the day after, and for papers last updated on the
-date; each paper is kept once, as an Atom entry with the API's id, dates, title, authors and categories.
+date, and each paper is kept once, as an Atom entry with the API's id, dates, title, authors and categories. Then it writes
+verifiers/first_versions.json: for each digest paper, the title and authors its version 1 abstract page shows.
 """
 
 import datetime
+import html
+import json
+import re
 import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from digest import ARXIV, ATOM, TASK, entries, name_tokens, watchlist
+from digest import ARXIV, ATOM, TASK, chosen, entries, name_tokens, watchlist
 
 DATES = {"001": "2024-03-19", "002": "2024-03-12", "003": "2024-05-28", "004": "2024-02-08", "005": "2024-07-02"}
 SEARCH = "{http://a9.com/-/spec/opensearch/1.1/}"
@@ -60,6 +64,17 @@ def fetch(case, date):
     write_feed(TASK / f"use-cases/files/{case}/arxiv_records.xml", records.values())
 
 
+def first_version(arxiv_id):
+    """{title, authors} as https://arxiv.org/abs/<id>v1 shows them."""
+    page = urllib.request.urlopen(f"https://arxiv.org/abs/{arxiv_id}v1", timeout=120).read().decode("utf-8")
+    time.sleep(3)
+    title = re.search(r'<h1 class="title mathjax"><span class="descriptor">Title:</span>(.*?)</h1>', page, re.S).group(1)
+    authors = re.search(r'<div class="authors"><span class="descriptor">Authors:</span>(.*?)</div>', page, re.S).group(1)
+    return {"title": " ".join(html.unescape(title).split()), "authors": [html.unescape(name) for name in re.findall(r"<a [^>]*>(.*?)</a>", authors)]}
+
+
 if __name__ == "__main__":
     for case, date in DATES.items():
         fetch(case, date)
+    first = {r["id"]: first_version(r["id"]) for case, date in DATES.items() for r in chosen(case, date)}
+    (TASK / "verifiers/first_versions.json").write_text(json.dumps(dict(sorted(first.items())), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

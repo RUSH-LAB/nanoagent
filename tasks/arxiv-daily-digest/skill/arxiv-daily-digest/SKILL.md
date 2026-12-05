@@ -28,7 +28,11 @@ A paper that matches several watchlisted people is listed once.
 
 Work from the arXiv records saved in the workspace, usually `arxiv_records.xml`, and do not query the arXiv API. The file is an Atom feed of the arXiv API's own entries: for every family name on the watchlist, each paper whose author list contains that word (the API's `au:` search), first submitted from the day before the date to the day after, or last updated on the date. So it also holds papers of other days, revisions, and authors who only share a word with a watchlisted name: apply the rules above to each entry. Each entry gives the paper's `<id>` (its abstract link, ending in its latest version, such as `v2`), `<published>` (when version 1 was submitted, in UTC), `<updated>` (when its latest version was submitted), `<title>`, every `<author><name>`, its `<arxiv:primary_category>` and every `<category>`. It holds no abstracts: write each summary from the title or from the PDF.
 
-`arxiv.org` is the only internet host you can reach, for the PDFs.
+`arxiv.org` is the only internet host you can reach: for the abstract pages and the PDFs below.
+
+## Each paper as it was posted
+
+The digest reports each paper as it was posted on the date, that is its version 1, and the records describe the latest version, in the API's own form. So decide which papers count from the records, then take each counted paper's title and authors from its version 1 abstract page, `https://arxiv.org/abs/<id>v1`: the title is the text after `Title:` in the page's heading, and the authors are the names listed after `Authors:`, in order, each written as the page writes it (decode HTML entities such as `&#39;`). Do this for every paper in the digest, including those with only one version: a page can write a name differently from the records (initials run together, for instance). Everything below that says title or authors means these.
 
 ## The answer
 
@@ -39,8 +43,8 @@ End your reply with `<answer>` on a line of its own, then one line per paper in 
 `<id> | <title> | <authors>`
 
 - `<id>` is the arXiv id without its version, such as `2501.01234`.
-- `<title>` is the paper's title exactly as its record gives it, with every run of whitespace (line breaks included) replaced by a single space and nothing else changed: keep its case, punctuation and any LaTeX as they are.
-- `<authors>` is every author in the record's order, each name exactly as the record gives it, separated by `; `.
+- `<title>` is the title exactly as the version 1 page gives it, with every run of whitespace (line breaks included) replaced by a single space and nothing else changed: keep its case, punctuation and any LaTeX as they are.
+- `<authors>` is every author in the version 1 page's order, each name exactly as that page gives it, separated by `; `.
 
 When no paper counts, the only line between the tags is `No new papers`.
 
@@ -48,8 +52,8 @@ When no paper counts, the only line between the tags is `No new papers`.
 
 For each paper in the digest, create the folder `docs/raw/<first author>-<short title>-<id>-<date>` in the workspace and save in it the PDF of the paper's first version, `https://arxiv.org/pdf/<id>v1`, as `<id>v1.pdf`.
 
-- `<first author>` is the family name of the paper's first listed author: the last word of their name, normalized as in the name rule.
-- `<short title>` is the first three words of the title, joined by `_` (all of its words if it has fewer than three). The words come from the title with accents removed, lowercased, and every run of characters that are not a to z or 0 to 9 replaced by a single space.
+- `<first author>` is the family name of the first author on the version 1 page: the last word of their name, normalized as in the name rule.
+- `<short title>` is the first three words of the version 1 title, joined by `_` (all of its words if it has fewer than three). The words come from the title with accents removed, lowercased, and every run of characters that are not a to z or 0 to 9 replaced by a single space.
 - `<id>` is the arXiv id without its version, and `<date>` the digest's date as `YYYY-MM-DD`.
 
 For example, a paper 2501.01234 by `Zoë Ann-Marie O'Neil; Raj Patel` titled `$k$-Means, Revisited: A Survey` in the digest of 7 January 2025 goes in `docs/raw/oneil-k_means_revisited-2501.01234-2025-01-07/2501.01234v1.pdf`.
