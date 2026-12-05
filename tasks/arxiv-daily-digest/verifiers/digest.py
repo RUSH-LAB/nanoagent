@@ -61,8 +61,35 @@ def folder(record, date):
     return f"{family}-{'_'.join(words)}-{record['id']}-{date}"
 
 
+def stamp(record):
+    """The line arXiv stamps down the side of a version 1 PDF, e.g. arXiv:2501.01234v1  [cs.CL]  7 Jan 2025."""
+    year, month, day = record["published"][:10].split("-")
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return f"arXiv:{record['id']}v1  [{record['primary']}]  {int(day)} {months[int(month) - 1]} {year}"
+
+
+def text_pdf(line):
+    """A minimal valid one-page PDF, all text, whose one content stream (uncompressed) draws ``line``."""
+    content = f"BT /F1 20 Tf 0 1 -1 0 32 232 Tm ({line})Tj ET"
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+        f"<< /Length {len(content)} >>\nstream\n{content}\nendstream",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>",
+    ]
+    out, offsets = "%PDF-1.4\n", []
+    for number, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{number} 0 obj\n{body}\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n" + "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
+    return out + f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
+
+
 def solve(case, date):
-    """(answer lines, {folder name: arXiv id}) for case NNN on the date (YYYY-MM-DD)."""
+    """EXPECTED for case NNN on the date (YYYY-MM-DD): the answer's lines and one right set of files, each paper's folder
+    holding a text PDF with its version 1 stamp (any PDF stamped as version 1 of the paper is as right)."""
     people = watchlist(TASK / f"use-cases/files/{case}/watchlist.csv")
     records = json.loads((TASK / f"verifiers/facts/{case}.json").read_text(encoding="utf-8"))
     chosen = sorted(
@@ -70,7 +97,7 @@ def solve(case, date):
         key=lambda r: r["id"],
     )
     lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in chosen] or ["No new papers"]
-    return lines, {folder(r, date): r["id"] for r in chosen}
+    return {"answer": lines, "files": {f"docs/raw/{folder(r, date)}/{r['id']}v1.pdf": text_pdf(stamp(r)) for r in chosen}}
 
 
 def answer_lines(run):
@@ -81,14 +108,16 @@ def answer_lines(run):
 
 
 def is_first_version_pdf(path, arxiv_id):
-    """A PDF whose arXiv stamp (in one of its compressed streams) names version 1 of the paper."""
+    """A PDF whose arXiv stamp, in one of its streams as it is or inflated, names version 1 of the paper."""
     data = path.read_bytes()
     if not data.startswith(b"%PDF-"):
         return False
-    view, stamp = memoryview(data), f"(arXiv:{arxiv_id}v1 ".encode()
+    view, mark = memoryview(data), f"(arXiv:{arxiv_id}v1 ".encode()
     for match in re.finditer(rb"stream\r?\n", data):
+        if mark in data[match.end() : data.find(b"endstream", match.end())]:
+            return True
         try:
-            if stamp in zlib.decompressobj().decompress(view[match.end() :], 1 << 22):
+            if mark in zlib.decompressobj().decompress(view[match.end() :], 1 << 22):
                 return True
         except zlib.error:
             continue
@@ -96,7 +125,8 @@ def is_first_version_pdf(path, arxiv_id):
 
 
 def check(run, expected):
-    lines, folders = expected
+    lines = expected["answer"]
+    folders = {path.split("/")[2]: path.split("/")[3].removesuffix("v1.pdf") for path in expected["files"]}
     got = answer_lines(run)
     if got is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
