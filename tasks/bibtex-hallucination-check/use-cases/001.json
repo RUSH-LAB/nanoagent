@@ -1,0 +1,8 @@
+{
+  "prompt": "I asked ChatGPT to write the BibTeX for the related-work chapter of my thesis and it's in draft_refs.bib. Our lab keeps a checked library in library.bib. Before I paste anything into the thesis, can you go through the generated file and tell me which entries are real and which ones it made up?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "library.bib": "use-cases/files/001/reference.bib",
+    "draft_refs.bib": "use-cases/files/001/raw.bib"
+  }
+}
