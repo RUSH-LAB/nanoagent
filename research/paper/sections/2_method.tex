@@ -37,14 +37,19 @@
 \label{sec:tasks}
 
 To compare harnesses, we build a benchmark of real-world use cases, all collected in a university course that we teach.
-Each student submits five \emph{tasks}, each a kind of job from their own work or daily life, together with code that computes its answers.
-Every task consists of a \emph{skill} and five \emph{use cases}, and every use case has its own \emph{verifier}.
+Each student submits five \emph{tasks}, each a kind of job from their own work or daily life.
+Every task consists of a \emph{skill}, an \emph{environment} and five \emph{use cases}, and every use case has its own \emph{verifier}.
 
 \textbf{Skill.}
 The skill is a short document in plain English that tells the agent how to do the job, the way a person writes instructions for a colleague.
 It states the steps and every rule that decides the answer, such as rounding, ties and edge cases.
-It also states the exact form of the result, namely what the final reply of the agent must say and which files the agent must leave in its workspace, with their names, columns, order and number format.
+It also states the exact form of the result, namely that the final reply of the agent ends with an answer block between the tags \texttt{<answer>} and \texttt{</answer>}, exactly what goes in that block, and which files the agent must leave in its workspace, with their names, columns, order and number format.
+The skill may also give the agent general programs, each described in plain English, that work for every use case.
 The skill is general, so it applies to every use case of the task and holds none of their data or expected outputs.
+
+\textbf{Environment.}
+Every task pins the Python environment that its runs get, namely the exact Python version and the exact versions of its packages.
+Before the harness starts and off its clock, we install this environment outside the workspace and make it the active Python of the agent, so no agent spends time or tokens setting up Python.
 
 \textbf{Use case.}
 A use case is one concrete request for the job.
@@ -55,36 +60,38 @@ A prompt never names the skill and never restates a rule that the skill decides.
 The five use cases of a task differ in substance rather than only in numbers.
 They cover a typical case, edge cases such as an empty result, a tie or a boundary, and at least one case decided by a rule that is easy to overlook.
 Such a case tests instruction following, since the skill states the rule plainly, the obvious answer ignores it, and only an agent that applies the rule gets the case right.
-Every expected output comes from running the code of the student on exactly the input of the use case, never from a model or by hand.
+No expected output is typed in by hand or produced by a model, since the verifier of the use case computes it, as we describe next.
 
 \textbf{Verifier.}
 The verifier of a use case is a deterministic program, not a language model, that decides whether a run is right or wrong.
-It reads only the run folder, namely the final reply of the agent, which is the last assistant message of the transcript, and the files in the workspace.
-Because the skill fixes the exact form of the result, the verifier can parse the result by fixed rules and compare it with the expected output.
-It checks exactly what the skill states and nothing more, ignoring only trivial decoration such as whitespace, bullets or bold text.
+It computes the expected output itself, with code that applies the rules of the skill to the original input files of the use case, which it reads from the task and not from the workspace of the run.
+Where the input cannot give the answer, the verifier holds only the ground-truth facts and computes the rest, for example the digit that each handwritten image shows in the mnist-math task.
+\todo[inline]{So far only mnist-math and uk-dbt-flight-policy compute their expected outputs, and the other tasks still hold them typed in. Rebuild their verifiers by this rule.}
+It then reads the answer of the agent from the last answer block of the final reply, which is the last assistant message of the transcript, ignoring whitespace and blank lines, and reads any files the skill requires from the workspace.
+Because the skill fixes the exact form of the result, the verifier can parse the result by fixed rules, and it checks exactly what the skill states and nothing more.
 A run is right when every checked value equals the expected output and wrong otherwise, and the verifier names the first mismatch as its reason.
 When the skill allows several answers, the verifier accepts each of them and nothing else.
 This design requires that every use case has an expected output that can be checked by rule.
 A vague request, such as making a page look good, therefore cannot be a use case, and neither can one that depends on live data such as the weather or current prices.
 
 \textbf{Building a task.}
-We turn each submitted task into its skill, use cases and verifiers by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
-The agent reads the submission, writes the skill and the five prompts by the rules above, and runs the code of the student to obtain each expected output.
-If that code rejects an input, the use case is changed rather than answered by hand.
-Before a task is accepted, a script checks that it has exactly five use cases, that no prompt names the skill or contains machine syntax, and that each verifier accepts a run whose reply and files follow the skill exactly, also with trivial decoration, and rejects the same run with one value changed.
+We turn each submitted task into its skill, environment, use cases and verifiers by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
+The agent reads the submission, writes the skill and the five prompts by the rules above, and writes each verifier so that it computes the expected output from the input of its use case.
+\todo[inline]{A script that checks every task before it is accepted is planned, for example that it has exactly five use cases, that no prompt names the skill or contains machine syntax, and that each verifier accepts a run that follows the skill and rejects the same run with one value changed. Describe it here once it exists.}
 We then read the skill and every prompt against the rules.
 \todo[inline]{The counts below and the results are still those of the earlier, model-proposed use cases; regenerate them once every task is rebuilt by this procedure.}
 In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases.
 We group the tasks into \NumCategories{} categories by their domain, and \Cref{tab:categories} gives the number of tasks in each.
 
 \textbf{A running example.} We illustrate these concepts with the grade-calculator task and return to it throughout the paper.
+\todo[inline]{grade-calculator is now in old-versions and not among the current tasks. Move the running example to a current task, here and in the rest of the paper.}
 Its skill tells the agent how to work out the final percentage and letter grade of every student from a course syllabus and gradebook.
 It fixes the tricky rules, for example that an item with no score counts as zero, that a late item loses percentage points rather than a share of its score, and that a student with no item at all in some category is incomplete.
 It also fixes the result, a file grades.csv with the header \texttt{student,percent,letter} and one row per student, in which an incomplete student has an empty percentage and the letter INC.
 One of its use cases starts with the files syllabus.json and gradebook.json of a course in the workspace, and its user prompt reads ``Could you grade MATH 150? \ldots{} A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.''
-Running the code of the student on these two files gives the expected output, the three rows \texttt{Priya,84.50,B} and \texttt{Quinn,,INC} and \texttt{Ravi,63.00,D}.
+Its verifier applies the rules of the skill to the syllabus.json and gradebook.json of the use case and computes the expected output, the three rows \texttt{Priya,84.50,B} and \texttt{Quinn,,INC} and \texttt{Ravi,63.00,D}.
 The row of Quinn is the rule that is easy to overlook, since Quinn has no exam at all and is therefore incomplete rather than failing.
-Its verifier reads grades.csv from the workspace and requires the header and exactly these rows in this order, ignoring whitespace around each cell.
+The verifier then reads grades.csv from the workspace and requires the header and exactly these rows in this order, ignoring whitespace around each cell.
 A run that grades Quinn F, or that writes grades.csv with an extra column, is therefore wrong.
 
 \subsection{Running Agents on Use Cases}
