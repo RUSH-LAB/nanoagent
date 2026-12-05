@@ -4,7 +4,14 @@ unchanged, as SKILL.md states."""
 
 from pathlib import Path
 
+from canonical import canonical
+
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+
+
+def expected(case):
+    """{<stem>_canonical.py: its canonical text} for every Python file case ``case`` starts with."""
+    return {f"{path.stem}_canonical.py": canonical(path.read_bytes().decode("utf-8")) for path in sorted((FILES / case).glob("*.py"))}
 
 
 def lines(text):
