@@ -4,7 +4,9 @@ _ > sweep.SweepConfig:
 tasks: []
 harnesses: [claude, codex, hermes, pi, dsh]
 models: [deepseek/deepseek-v4.1-flash-1017]
-# The most runs at once.
+# The most runs at once. Each keeps one model call in flight, which OpenRouter reserves credit for at the output
+# limit (config.yaml's max_output_tokens); the sweep fails before any run starts if the key cannot
+# pay for them all at once (sweep.check_credit).
 max_parallel: 16
 # Finished runs each case needs per harness and model (of the task's current code).
 repeats: 1

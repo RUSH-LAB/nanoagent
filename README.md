@@ -6,6 +6,8 @@ bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
 ./run.sh view       # the dashboard of the finished runs
 ```
 
+OpenRouter reserves credit for every model call in flight, as much as it could cost at the output limit, and refuses one it cannot reserve for (402), which fails the run. So before any run starts, the sweep checks that the key can pay now for one such call per run going at once, and fails if it cannot.
+
 ## A task
 
 ```

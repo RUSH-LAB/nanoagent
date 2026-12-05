@@ -33,6 +33,7 @@ reasoning_effort: medium
 # The most output tokens every model call may take, whatever the harness (proxy.py sets it, in each API's own
 # field, over the harness's own default, so none is capped below another): the model's maximum output on the
 # provider, from OpenRouter's endpoints for deepseek/deepseek-v4.1-flash-1017 on 2026-12-04 (Nebius, fp4: 943718).
+# OpenRouter reserves credit for every call in flight at this limit (sweep.check_credit).
 max_output_tokens: 943718
 # The model's context window, from OpenRouter's model list; every harness is told it (README.md).
 context_window: 1048576
