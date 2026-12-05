@@ -452,8 +452,9 @@ def done(version: str, answer: str, profile: RunProfile, error: str | None, repo
 
 
 # Claude Code's events that report its own state, not the run's: a request being made (status), its running
-# estimate of the thinking tokens streamed so far, the shell commands it runs in the background.
-CLAUDE_UNRECORDED = {("system", "status"), ("system", "thinking_tokens"), ("system", "background_tasks_changed")}
+# estimate of the thinking tokens streamed so far, the shell commands it runs in the background, a line on
+# what it is doing for a host to show (task_summary).
+CLAUDE_UNRECORDED = {("system", "status"), ("system", "thinking_tokens"), ("system", "background_tasks_changed"), ("system", "task_summary")}
 
 
 class ClaudeRelay:
@@ -506,6 +507,16 @@ class ClaudeRelay:
             # A shell command Claude Code runs as a task of its own: its call and result come as any tool's.
             self.shell_tasks.add(event["task_id"])
         elif kind == "system" and subtype == "task_notification" and event["task_id"] in self.shell_tasks:
+            pass
+        elif kind == "system" and subtype == "task_updated" and (event["task_id"] in self.shell_tasks or event["task_id"] in self.subagents.values()):
+            # A change to one of those tasks, in its fields that changed (patch): is_backgrounded (a call moved
+            # to the background, whose result, saying so, comes as any tool's), status (an end, or pending,
+            # running, paused), end_time (when Claude Code learned of the end), total_paused_ms, error and
+            # description. Claude Code tells the model of an end in a turn it injects, which run.py reads from
+            # its requests: in the next call, or in a turn of its own, with its own init, after the last one ended.
+            pass
+        elif kind == "system" and subtype == "task_progress" and event["task_id"] in self.subagents.values():
+            # A subagent's running totals and last tool: its steps come from its session record (claude_subagent).
             pass
         elif nested and kind in {"stream_event", "assistant", "user"}:
             # A subagent's own messages, which its session record holds whole (claude_subagent).
