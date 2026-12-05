@@ -209,6 +209,20 @@
     <category term="cond-mat.mtrl-sci" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.16753v1</id>
+    <updated>2024-05-27T01:53:53Z</updated>
+    <published>2024-05-27T01:53:53Z</published>
+    <title>Multi-answer Constrained Optimal Querying: Maximum Information Gain Coding</title>
+    <author>
+      <name>Zhefan Li</name>
+    </author>
+    <author>
+      <name>Pingyi Fan</name>
+    </author>
+    <arxiv:primary_category term="cs.IT" />
+    <category term="cs.IT" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.16756v2</id>
     <updated>2024-11-04T22:00:33Z</updated>
     <published>2024-05-27T01:58:23Z</published>
@@ -381,6 +395,36 @@
     <arxiv:primary_category term="cs.CY" />
     <category term="cs.CY" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.16765v1</id>
+    <updated>2024-05-27T02:26:37Z</updated>
+    <published>2024-05-27T02:26:37Z</published>
+    <title>Study of Robust Direction Finding Based on Joint Sparse Representation</title>
+    <author>
+      <name>Y. Li</name>
+    </author>
+    <author>
+      <name>W. Xiao</name>
+    </author>
+    <author>
+      <name>L. Zhao</name>
+    </author>
+    <author>
+      <name>Z. Huang</name>
+    </author>
+    <author>
+      <name>Q. Li</name>
+    </author>
+    <author>
+      <name>L. Li</name>
+    </author>
+    <author>
+      <name>R. C. de Lamare</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="eess.SP" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.16768v2</id>
@@ -878,6 +922,33 @@
     <category term="cs.CL" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.16812v3</id>
+    <updated>2025-02-22T03:28:02Z</updated>
+    <published>2024-05-27T04:11:03Z</published>
+    <title>Enhanced Geological Prediction for Tunnel Excavation Using Full Waveform Inversion Integrating Sobolev Space Regularization with a Quadratic Penalty Method</title>
+    <author>
+      <name>Jiahang Li</name>
+    </author>
+    <author>
+      <name>Junichi Takekawa</name>
+    </author>
+    <author>
+      <name>Keisuke Kurihara</name>
+    </author>
+    <author>
+      <name>Karnallisa Desmy Halim</name>
+    </author>
+    <author>
+      <name>Kazuhiko Masumoto</name>
+    </author>
+    <author>
+      <name>Yasuyuki Miyajima</name>
+    </author>
+    <arxiv:primary_category term="physics.geo-ph" />
+    <category term="physics.geo-ph" />
+    <category term="eess.SP" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.16821v3</id>
     <updated>2025-03-03T04:25:41Z</updated>
     <published>2024-05-27T04:40:56Z</published>
@@ -1189,6 +1260,32 @@
     </author>
     <arxiv:primary_category term="math.CO" />
     <category term="math.CO" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.16840v1</id>
+    <updated>2024-05-27T05:23:27Z</updated>
+    <published>2024-05-27T05:23:27Z</published>
+    <title>Delay Performance Analysis of Delay-Deterministic Wireless Networks with Infinite and Finite Blocklength Transmission</title>
+    <author>
+      <name>Hanxue Ding</name>
+    </author>
+    <author>
+      <name>Shaoyi Xu</name>
+    </author>
+    <author>
+      <name>Ziheng Xu</name>
+    </author>
+    <author>
+      <name>Rongtao Xu</name>
+    </author>
+    <author>
+      <name>Zonghui Li</name>
+    </author>
+    <author>
+      <name>Junhui Zhao</name>
+    </author>
+    <arxiv:primary_category term="math.OC" />
+    <category term="math.OC" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.16845v2</id>
@@ -2115,6 +2212,32 @@
     <category term="cond-mat.mtrl-sci" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.16923v2</id>
+    <updated>2024-05-28T09:57:56Z</updated>
+    <published>2024-05-27T08:15:10Z</published>
+    <title>SA-GS: Semantic-Aware Gaussian Splatting for Large Scene Reconstruction with Geometry Constrain</title>
+    <author>
+      <name>Butian Xiong</name>
+    </author>
+    <author>
+      <name>Xiaoyu Ye</name>
+    </author>
+    <author>
+      <name>Tze Ho Elden Tse</name>
+    </author>
+    <author>
+      <name>Kai Han</name>
+    </author>
+    <author>
+      <name>Shuguang Cui</name>
+    </author>
+    <author>
+      <name>Zhen Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.16925v1</id>
     <updated>2024-05-27T08:18:41Z</updated>
     <published>2024-05-27T08:18:41Z</published>
@@ -2257,6 +2380,27 @@
     <arxiv:primary_category term="gr-qc" />
     <category term="gr-qc" />
     <category term="hep-th" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.16942v1</id>
+    <updated>2024-05-27T08:33:24Z</updated>
+    <published>2024-05-27T08:33:24Z</published>
+    <title>PASTA: Pathology-Aware MRI to PET Cross-Modal Translation with Diffusion Models</title>
+    <author>
+      <name>Yitong Li</name>
+    </author>
+    <author>
+      <name>Igor Yakushev</name>
+    </author>
+    <author>
+      <name>Dennis M. Hedderich</name>
+    </author>
+    <author>
+      <name>Christian Wachinger</name>
+    </author>
+    <arxiv:primary_category term="eess.IV" />
+    <category term="eess.IV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.16944v2</id>
@@ -2542,6 +2686,34 @@
     <category term="cond-mat.stat-mech" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.16979v4</id>
+    <updated>2026-10-20T17:26:42Z</updated>
+    <published>2024-05-27T09:22:03Z</published>
+    <title>Revisiting Gamma conjecture I: counterexamples and modifications</title>
+    <author>
+      <name>Sergey Galkin</name>
+    </author>
+    <author>
+      <name>Jianxun Hu</name>
+    </author>
+    <author>
+      <name>Hiroshi Iritani</name>
+    </author>
+    <author>
+      <name>Huazhong Ke</name>
+    </author>
+    <author>
+      <name>Changzheng Li</name>
+    </author>
+    <author>
+      <name>Zhitong Su</name>
+    </author>
+    <arxiv:primary_category term="math.AG" />
+    <category term="math.AG" />
+    <category term="math-ph" />
+    <category term="math.SG" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.16980v1</id>
     <updated>2024-05-27T09:22:22Z</updated>
     <published>2024-05-27T09:22:22Z</published>
@@ -2570,6 +2742,26 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="eess.IV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.16987v1</id>
+    <updated>2024-05-27T09:31:48Z</updated>
+    <published>2024-05-27T09:31:48Z</published>
+    <title>On Galkin's Lower Bound Conjecture</title>
+    <author>
+      <name>Jianxun Hu</name>
+    </author>
+    <author>
+      <name>Huazhong Ke</name>
+    </author>
+    <author>
+      <name>Changzheng Li</name>
+    </author>
+    <author>
+      <name>Zhitong Su</name>
+    </author>
+    <arxiv:primary_category term="math.AG" />
+    <category term="math.AG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.16995v1</id>
@@ -2890,6 +3082,27 @@
     <category term="eess.SP" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17025v1</id>
+    <updated>2024-05-27T10:25:08Z</updated>
+    <published>2024-05-27T10:25:08Z</published>
+    <title>SWAT: Scalable and Efficient Window Attention-based Transformers Acceleration on FPGAs</title>
+    <author>
+      <name>Zhenyu Bai</name>
+    </author>
+    <author>
+      <name>Pranav Dangi</name>
+    </author>
+    <author>
+      <name>Huize Li</name>
+    </author>
+    <author>
+      <name>Tulika Mitra</name>
+    </author>
+    <arxiv:primary_category term="cs.AR" />
+    <category term="cs.AR" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17028v1</id>
     <updated>2024-05-27T10:30:54Z</updated>
     <published>2024-05-27T10:30:54Z</published>
@@ -3142,6 +3355,23 @@
     <category term="cs.AI" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17052v2</id>
+    <updated>2024-06-18T06:50:30Z</updated>
+    <published>2024-05-27T11:14:55Z</published>
+    <title>SelfCP: Compressing Over-Limit Prompt via the Frozen Large Language Model Itself</title>
+    <author>
+      <name>Jun Gao</name>
+    </author>
+    <author>
+      <name>Ziqiang Cao</name>
+    </author>
+    <author>
+      <name>Wenjie Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17053v2</id>
     <updated>2024-06-15T07:01:54Z</updated>
     <published>2024-05-27T11:18:25Z</published>
@@ -3171,6 +3401,33 @@
     <category term="cs.NI" />
     <category term="cs.AI" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17057v2</id>
+    <updated>2025-05-29T12:34:04Z</updated>
+    <published>2024-05-27T11:27:00Z</published>
+    <title>ReflectionCoder: Learning from Reflection Sequence for Enhanced One-off Code Generation</title>
+    <author>
+      <name>Houxing Ren</name>
+    </author>
+    <author>
+      <name>Mingjie Zhan</name>
+    </author>
+    <author>
+      <name>Zhongyuan Wu</name>
+    </author>
+    <author>
+      <name>Aojun Zhou</name>
+    </author>
+    <author>
+      <name>Junting Pan</name>
+    </author>
+    <author>
+      <name>Hongsheng Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+    <category term="cs.AI" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17060v1</id>
@@ -3383,6 +3640,22 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17092v2</id>
+    <updated>2025-01-27T03:09:59Z</updated>
+    <published>2024-05-27T12:08:49Z</published>
+    <title>Hydrodynamic modes in holographic multiple-axion model</title>
+    <author>
+      <name>Ling-Zheng Xia</name>
+    </author>
+    <author>
+      <name>Wei-Jia Li</name>
+    </author>
+    <arxiv:primary_category term="hep-th" />
+    <category term="hep-th" />
+    <category term="cond-mat.str-el" />
+    <category term="gr-qc" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17098v1</id>
     <updated>2024-05-27T12:12:39Z</updated>
     <published>2024-05-27T12:12:39Z</published>
@@ -3482,6 +3755,27 @@
     <category term="cs.RO" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17103v2</id>
+    <updated>2024-06-14T09:26:41Z</updated>
+    <published>2024-05-27T12:21:48Z</published>
+    <title>Empowering Character-level Text Infilling by Eliminating Sub-Tokens</title>
+    <author>
+      <name>Houxing Ren</name>
+    </author>
+    <author>
+      <name>Mingjie Zhan</name>
+    </author>
+    <author>
+      <name>Zhongyuan Wu</name>
+    </author>
+    <author>
+      <name>Hongsheng Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17104v2</id>
     <updated>2024-05-28T02:17:56Z</updated>
     <published>2024-05-27T12:23:08Z</published>
@@ -3552,6 +3846,24 @@
     <arxiv:primary_category term="cs.IT" />
     <category term="cs.IT" />
     <category term="eess.SP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17121v2</id>
+    <updated>2024-11-18T21:15:52Z</updated>
+    <published>2024-05-27T12:39:08Z</published>
+    <title>Entanglement signature in quantum work statistics in the slow-driving regime</title>
+    <author>
+      <name>Jian Li</name>
+    </author>
+    <author>
+      <name>Mark T. Mitchison</name>
+    </author>
+    <author>
+      <name>Saulo V. Moreira</name>
+    </author>
+    <arxiv:primary_category term="quant-ph" />
+    <category term="quant-ph" />
+    <category term="cond-mat.stat-mech" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17132v1</id>
@@ -3795,6 +4107,39 @@
     <category term="eess.SP" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17152v3</id>
+    <updated>2024-06-19T10:07:02Z</updated>
+    <published>2024-05-27T13:26:59Z</published>
+    <title>CoSLight: Co-optimizing Collaborator Selection and Decision-making to Enhance Traffic Signal Control</title>
+    <author>
+      <name>Jingqing Ruan</name>
+    </author>
+    <author>
+      <name>Ziyue Li</name>
+    </author>
+    <author>
+      <name>Hua Wei</name>
+    </author>
+    <author>
+      <name>Haoyuan Jiang</name>
+    </author>
+    <author>
+      <name>Jiaming Lu</name>
+    </author>
+    <author>
+      <name>Xuantang Xiong</name>
+    </author>
+    <author>
+      <name>Hangyu Mao</name>
+    </author>
+    <author>
+      <name>Rui Zhao</name>
+    </author>
+    <arxiv:primary_category term="cs.MA" />
+    <category term="cs.MA" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17156v2</id>
     <updated>2024-06-17T12:13:21Z</updated>
     <published>2024-05-27T13:31:03Z</published>
@@ -3925,6 +4270,20 @@
     <category term="math.DS" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17175v1</id>
+    <updated>2024-05-27T13:54:23Z</updated>
+    <published>2024-05-27T13:54:23Z</published>
+    <title>Some further progress for existence and boundedness of solutions to a two-dimensional chemotaxis-(Navier-)Stokes system modeling coral fertilization</title>
+    <author>
+      <name>Jiashan Zheng</name>
+    </author>
+    <author>
+      <name>Kaiqiang Li</name>
+    </author>
+    <arxiv:primary_category term="math.AP" />
+    <category term="math.AP" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17176v1</id>
     <updated>2024-05-27T13:55:08Z</updated>
     <published>2024-05-27T13:55:08Z</published>
@@ -3965,6 +4324,23 @@
     <arxiv:primary_category term="cs.GR" />
     <category term="cs.GR" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17186v1</id>
+    <updated>2024-05-27T14:08:48Z</updated>
+    <published>2024-05-27T14:08:48Z</published>
+    <title>Wellposedness of solution for an $N$-D chemotaxis-convection model during tumor angiogenesis</title>
+    <author>
+      <name>Fengxiang Zhao</name>
+    </author>
+    <author>
+      <name>Jiashan Zheng</name>
+    </author>
+    <author>
+      <name>Kaiqiang Li</name>
+    </author>
+    <arxiv:primary_category term="math.AP" />
+    <category term="math.AP" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17187v2</id>
@@ -4176,6 +4552,28 @@
     <category term="math-ph" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17211v3</id>
+    <updated>2025-05-07T04:39:17Z</updated>
+    <published>2024-05-27T14:33:06Z</published>
+    <title>Spectral-Refiner: Accurate Fine-Tuning of Spatiotemporal Fourier Neural Operator for Turbulent Flows</title>
+    <author>
+      <name>Shuhao Cao</name>
+    </author>
+    <author>
+      <name>Francesco Brarda</name>
+    </author>
+    <author>
+      <name>Ruipeng Li</name>
+    </author>
+    <author>
+      <name>Yuanzhe Xi</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="math.NA" />
+    <category term="physics.flu-dyn" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17212v3</id>
     <updated>2024-09-17T13:15:19Z</updated>
     <published>2024-05-27T14:33:28Z</published>
@@ -4198,6 +4596,35 @@
     <arxiv:primary_category term="gr-qc" />
     <category term="gr-qc" />
     <category term="astro-ph.CO" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17216v1</id>
+    <updated>2024-05-27T14:35:10Z</updated>
+    <published>2024-05-27T14:35:10Z</published>
+    <title>Autoformalizing Euclidean Geometry</title>
+    <author>
+      <name>Logan Murphy</name>
+    </author>
+    <author>
+      <name>Kaiyu Yang</name>
+    </author>
+    <author>
+      <name>Jialiang Sun</name>
+    </author>
+    <author>
+      <name>Zhaoyu Li</name>
+    </author>
+    <author>
+      <name>Anima Anandkumar</name>
+    </author>
+    <author>
+      <name>Xujie Si</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+    <category term="cs.LO" />
+    <category term="stat.ML" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17220v3</id>
@@ -4353,6 +4780,25 @@
     </author>
     <arxiv:primary_category term="cs.HC" />
     <category term="cs.HC" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17238v3</id>
+    <updated>2025-04-06T23:46:59Z</updated>
+    <published>2024-05-27T14:53:35Z</published>
+    <title>IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities</title>
+    <author>
+      <name>Ziyang Li</name>
+    </author>
+    <author>
+      <name>Saikat Dutta</name>
+    </author>
+    <author>
+      <name>Mayur Naik</name>
+    </author>
+    <arxiv:primary_category term="cs.CR" />
+    <category term="cs.CR" />
+    <category term="cs.PL" />
+    <category term="cs.SE" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17240v1</id>
@@ -4761,6 +5207,27 @@
     <category term="cs.RO" />
     <category term="cs.AI" />
     <category term="cs.HC" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17282v1</id>
+    <updated>2024-05-27T15:46:52Z</updated>
+    <published>2024-05-27T15:46:52Z</published>
+    <title>R-ODE: Ricci Curvature Tells When You Will be Informed</title>
+    <author>
+      <name>Li Sun</name>
+    </author>
+    <author>
+      <name>Jingbin Hu</name>
+    </author>
+    <author>
+      <name>Mengjie Li</name>
+    </author>
+    <author>
+      <name>Hao Peng</name>
+    </author>
+    <arxiv:primary_category term="cs.SI" />
+    <category term="cs.SI" />
+    <category term="cs.LG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17285v1</id>
@@ -8448,6 +8915,38 @@
     <category term="math.PR" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17355v1</id>
+    <updated>2024-05-27T16:57:27Z</updated>
+    <published>2024-05-27T16:57:27Z</published>
+    <title>Large-scale time-multiplexed nanophotonic parametric oscillators</title>
+    <author>
+      <name>Robert M. Gray</name>
+    </author>
+    <author>
+      <name>Ryoto Sekine</name>
+    </author>
+    <author>
+      <name>Luis Ledezma</name>
+    </author>
+    <author>
+      <name>Gordon H. Y. Li</name>
+    </author>
+    <author>
+      <name>Selina Zhou</name>
+    </author>
+    <author>
+      <name>Arkadev Roy</name>
+    </author>
+    <author>
+      <name>Midya Parto</name>
+    </author>
+    <author>
+      <name>Alireza Marandi</name>
+    </author>
+    <arxiv:primary_category term="physics.optics" />
+    <category term="physics.optics" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17356v1</id>
     <updated>2024-05-27T17:02:16Z</updated>
     <published>2024-05-27T17:02:16Z</published>
@@ -8496,6 +8995,71 @@
     <arxiv:primary_category term="cs.LG" />
     <category term="cs.LG" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17359v1</id>
+    <updated>2024-05-27T17:04:25Z</updated>
+    <published>2024-05-27T17:04:25Z</published>
+    <title>EPOCHS Paper X: Environmental effects on Galaxy Formation and Protocluster Galaxy candidates at $4.5&lt;z&lt;10$ from JWST observations</title>
+    <author>
+      <name>Qiong Li</name>
+    </author>
+    <author>
+      <name>Christopher J. Conselice</name>
+    </author>
+    <author>
+      <name>Florian Sarron</name>
+    </author>
+    <author>
+      <name>Tom Harvey</name>
+    </author>
+    <author>
+      <name>Duncan Austin</name>
+    </author>
+    <author>
+      <name>Nathan Adams</name>
+    </author>
+    <author>
+      <name>James A. A. Trussler</name>
+    </author>
+    <author>
+      <name>Qiao Duan</name>
+    </author>
+    <author>
+      <name>Leonardo Ferreira</name>
+    </author>
+    <author>
+      <name>Lewi Westcott</name>
+    </author>
+    <author>
+      <name>Honor Harris</name>
+    </author>
+    <author>
+      <name>Hervé Dole</name>
+    </author>
+    <author>
+      <name>Norman A. Grogin</name>
+    </author>
+    <author>
+      <name>Brenda Frye</name>
+    </author>
+    <author>
+      <name>Anton M. Koekemoer</name>
+    </author>
+    <author>
+      <name>Clayton Robertson</name>
+    </author>
+    <author>
+      <name>Rogier A. Windhorst</name>
+    </author>
+    <author>
+      <name>Maria del Carmen Polletta</name>
+    </author>
+    <author>
+      <name>Nimish P. Hathi</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.GA" />
+    <category term="astro-ph.GA" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17361v1</id>
@@ -8585,6 +9149,61 @@
     </author>
     <arxiv:primary_category term="cs.LG" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17381v2</id>
+    <updated>2024-06-20T09:12:42Z</updated>
+    <published>2024-05-27T17:38:13Z</published>
+    <title>Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention</title>
+    <author>
+      <name>Zhen Qin</name>
+    </author>
+    <author>
+      <name>Weigao Sun</name>
+    </author>
+    <author>
+      <name>Dong Li</name>
+    </author>
+    <author>
+      <name>Xuyang Shen</name>
+    </author>
+    <author>
+      <name>Weixuan Sun</name>
+    </author>
+    <author>
+      <name>Yiran Zhong</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17383v1</id>
+    <updated>2024-05-27T17:38:55Z</updated>
+    <published>2024-05-27T17:38:55Z</published>
+    <title>Unlocking the Secrets of Linear Complexity Sequence Model from A Unified Perspective</title>
+    <author>
+      <name>Zhen Qin</name>
+    </author>
+    <author>
+      <name>Xuyang Shen</name>
+    </author>
+    <author>
+      <name>Dong Li</name>
+    </author>
+    <author>
+      <name>Weigao Sun</name>
+    </author>
+    <author>
+      <name>Stan Birchfield</name>
+    </author>
+    <author>
+      <name>Richard Hartley</name>
+    </author>
+    <author>
+      <name>Yiran Zhong</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17385v2</id>
@@ -9278,6 +9897,30 @@
     <category term="cond-mat.str-el" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17386v1</id>
+    <updated>2024-05-27T17:41:54Z</updated>
+    <published>2024-05-27T17:41:54Z</published>
+    <title>MindMerger: Efficient Boosting LLM Reasoning in non-English Languages</title>
+    <author>
+      <name>Zixian Huang</name>
+    </author>
+    <author>
+      <name>Wenhao Zhu</name>
+    </author>
+    <author>
+      <name>Gong Cheng</name>
+    </author>
+    <author>
+      <name>Lei Li</name>
+    </author>
+    <author>
+      <name>Fei Yuan</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17390v1</id>
     <updated>2024-05-27T17:42:54Z</updated>
     <published>2024-05-27T17:42:54Z</published>
@@ -9416,6 +10059,28 @@
     <category term="cs.AI" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17404v1</id>
+    <updated>2024-05-27T17:52:12Z</updated>
+    <published>2024-05-27T17:52:12Z</published>
+    <title>Spectral Greedy Coresets for Graph Neural Networks</title>
+    <author>
+      <name>Mucong Ding</name>
+    </author>
+    <author>
+      <name>Yinhan He</name>
+    </author>
+    <author>
+      <name>Jundong Li</name>
+    </author>
+    <author>
+      <name>Furong Huang</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+    <category term="stat.ML" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17405v2</id>
     <updated>2024-09-23T20:52:01Z</updated>
     <published>2024-05-27T17:53:29Z</published>
@@ -9482,6 +10147,36 @@
     <category term="nucl-th" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17414v1</id>
+    <updated>2024-05-27T17:58:01Z</updated>
+    <published>2024-05-27T17:58:01Z</published>
+    <title>Collaborative Video Diffusion: Consistent Multi-video Generation with Camera Control</title>
+    <author>
+      <name>Zhengfei Kuang</name>
+    </author>
+    <author>
+      <name>Shengqu Cai</name>
+    </author>
+    <author>
+      <name>Hao He</name>
+    </author>
+    <author>
+      <name>Yinghao Xu</name>
+    </author>
+    <author>
+      <name>Hongsheng Li</name>
+    </author>
+    <author>
+      <name>Leonidas Guibas</name>
+    </author>
+    <author>
+      <name>Gordon Wetzstein</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+    <category term="cs.GR" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17418v2</id>
     <updated>2025-03-19T03:55:48Z</updated>
     <published>2024-05-27T17:58:48Z</published>
@@ -9546,6 +10241,29 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17424v2</id>
+    <updated>2025-02-05T14:06:21Z</updated>
+    <published>2024-05-27T17:59:32Z</published>
+    <title>LARM: Large Auto-Regressive Model for Long-Horizon Embodied Intelligence</title>
+    <author>
+      <name>Zhuoling Li</name>
+    </author>
+    <author>
+      <name>Xiaogang Xu</name>
+    </author>
+    <author>
+      <name>Zhenhua Xu</name>
+    </author>
+    <author>
+      <name>SerNam Lim</name>
+    </author>
+    <author>
+      <name>Hengshuang Zhao</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17426v2</id>
     <updated>2025-02-01T12:49:41Z</updated>
     <published>2024-05-27T17:59:39Z</published>
@@ -9574,6 +10292,29 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="cs.RO" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17427v2</id>
+    <updated>2025-02-09T07:32:21Z</updated>
+    <published>2024-05-27T17:59:41Z</published>
+    <title>Reason3D: Searching and Reasoning 3D Segmentation via Large Language Model</title>
+    <author>
+      <name>Kuan-Chih Huang</name>
+    </author>
+    <author>
+      <name>Xiangtai Li</name>
+    </author>
+    <author>
+      <name>Lu Qi</name>
+    </author>
+    <author>
+      <name>Shuicheng Yan</name>
+    </author>
+    <author>
+      <name>Ming-Hsuan Yang</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17429v1</id>
@@ -10025,6 +10766,20 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17570v1</id>
+    <updated>2024-05-27T18:06:43Z</updated>
+    <published>2024-05-27T18:06:43Z</published>
+    <title>Estimating Quantum Gravity Corrections to Correlators near Black Holes</title>
+    <author>
+      <name>Ben Freivogel</name>
+    </author>
+    <author>
+      <name>Tianyi Li</name>
+    </author>
+    <arxiv:primary_category term="hep-th" />
+    <category term="hep-th" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17583v1</id>
     <updated>2024-05-27T18:33:37Z</updated>
     <published>2024-05-27T18:33:37Z</published>
@@ -10066,6 +10821,20 @@
     </author>
     <arxiv:primary_category term="stat.ME" />
     <category term="stat.ME" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17594v1</id>
+    <updated>2024-05-27T18:55:09Z</updated>
+    <published>2024-05-27T18:55:09Z</published>
+    <title>Towards Achieving Cooperation Compliance of Human Drivers in Mixed Traffic</title>
+    <author>
+      <name>Anni Li</name>
+    </author>
+    <author>
+      <name>Christos G. Cassandras</name>
+    </author>
+    <arxiv:primary_category term="eess.SY" />
+    <category term="eess.SY" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17596v2</id>
@@ -10481,6 +11250,29 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17664v1</id>
+    <updated>2024-05-27T21:30:52Z</updated>
+    <published>2024-05-27T21:30:52Z</published>
+    <title>Adaptive Device-Edge Collaboration on DNN Inference in AIoT: A Digital Twin-Assisted Approach</title>
+    <author>
+      <name>Shisheng Hu</name>
+    </author>
+    <author>
+      <name>Mushu Li</name>
+    </author>
+    <author>
+      <name>Jie Gao</name>
+    </author>
+    <author>
+      <name>Conghao Zhou</name>
+    </author>
+    <author>
+      <name>Xuemin Shen</name>
+    </author>
+    <arxiv:primary_category term="cs.DC" />
+    <category term="cs.DC" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17678v2</id>
     <updated>2026-08-17T11:49:05Z</updated>
     <published>2024-05-27T22:10:17Z</published>
@@ -10601,6 +11393,18 @@
     <category term="math.RT" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17703v1</id>
+    <updated>2024-05-27T23:22:23Z</updated>
+    <published>2024-05-27T23:22:23Z</published>
+    <title>Mechanistic Interpretability of Binary and Ternary Transformers</title>
+    <author>
+      <name>Jason Li</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.CL" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17705v3</id>
     <updated>2024-11-05T18:02:53Z</updated>
     <published>2024-05-27T23:38:10Z</published>
@@ -10645,6 +11449,35 @@
     </author>
     <arxiv:primary_category term="math.SP" />
     <category term="math.SP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17716v2</id>
+    <updated>2024-05-29T02:08:15Z</updated>
+    <published>2024-05-28T00:15:24Z</published>
+    <title>Soft Multipath Information-Based UWB Tracking in Cluttered Scenarios: Preliminaries and Validations</title>
+    <author>
+      <name>Chenglong Li</name>
+    </author>
+    <author>
+      <name>Zukun Lu</name>
+    </author>
+    <author>
+      <name>Long Huang</name>
+    </author>
+    <author>
+      <name>Shaojie Ni</name>
+    </author>
+    <author>
+      <name>Guangfu Sun</name>
+    </author>
+    <author>
+      <name>Emmeric Tanghe</name>
+    </author>
+    <author>
+      <name>Wout Joseph</name>
+    </author>
+    <arxiv:primary_category term="eess.SP" />
+    <category term="eess.SP" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17718v1</id>
@@ -10730,6 +11563,26 @@
     </author>
     <arxiv:primary_category term="cs.AI" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17725v2</id>
+    <updated>2024-05-29T10:03:06Z</updated>
+    <published>2024-05-28T00:45:35Z</published>
+    <title>Color Shift Estimation-and-Correction for Image Enhancement</title>
+    <author>
+      <name>Yiyu Li</name>
+    </author>
+    <author>
+      <name>Ke Xu</name>
+    </author>
+    <author>
+      <name>Gerhard Petrus Hancke</name>
+    </author>
+    <author>
+      <name>Rynson W. H. Lau</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17726v1</id>
@@ -10988,6 +11841,25 @@
     <category term="stat.ME" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17746v1</id>
+    <updated>2024-05-28T01:59:06Z</updated>
+    <published>2024-05-28T01:59:06Z</published>
+    <title>Rethinking Pruning for Backdoor Mitigation: An Optimization Perspective</title>
+    <author>
+      <name>Nan Li</name>
+    </author>
+    <author>
+      <name>Haiyang Yu</name>
+    </author>
+    <author>
+      <name>Ping Yi</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+    <category term="cs.CR" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17747v1</id>
     <updated>2024-05-28T02:01:41Z</updated>
     <published>2024-05-28T02:01:41Z</published>
@@ -11003,6 +11875,25 @@
     </author>
     <arxiv:primary_category term="astro-ph.SR" />
     <category term="astro-ph.SR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17750v1</id>
+    <updated>2024-05-28T02:05:39Z</updated>
+    <published>2024-05-28T02:05:39Z</published>
+    <title>Magnitude-based Neuron Pruning for Backdoor Defens</title>
+    <author>
+      <name>Nan Li</name>
+    </author>
+    <author>
+      <name>Haoyu Jiang</name>
+    </author>
+    <author>
+      <name>Ping Yi</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+    <category term="cs.CR" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17755v1</id>
@@ -11340,6 +12231,32 @@
     </author>
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17776v1</id>
+    <updated>2024-05-28T03:12:33Z</updated>
+    <published>2024-05-28T03:12:33Z</published>
+    <title>The Binary Quantized Neural Network for Dense Prediction via Specially Designed Upsampling and Attention</title>
+    <author>
+      <name>Xingyu Ding</name>
+    </author>
+    <author>
+      <name>Lianlei Shan</name>
+    </author>
+    <author>
+      <name>Guiqin Zhao</name>
+    </author>
+    <author>
+      <name>Meiqi Wu</name>
+    </author>
+    <author>
+      <name>Wenzhang Zhou</name>
+    </author>
+    <author>
+      <name>Wei Li</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17777v1</id>
@@ -13976,6 +14893,32 @@
     <category term="cs.RO" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17835v3</id>
+    <updated>2024-05-30T12:55:14Z</updated>
+    <published>2024-05-28T05:14:57Z</published>
+    <title>Deform3DGS: Flexible Deformation for Fast Surgical Scene Reconstruction with Gaussian Splatting</title>
+    <author>
+      <name>Shuojue Yang</name>
+    </author>
+    <author>
+      <name>Qian Li</name>
+    </author>
+    <author>
+      <name>Daiyun Shen</name>
+    </author>
+    <author>
+      <name>Bingchen Gong</name>
+    </author>
+    <author>
+      <name>Qi Dou</name>
+    </author>
+    <author>
+      <name>Yueming Jin</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17836v1</id>
     <updated>2024-05-28T05:20:01Z</updated>
     <published>2024-05-28T05:20:01Z</published>
@@ -16289,6 +17232,32 @@
     <category term="math.NT" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17888v3</id>
+    <updated>2024-10-27T20:09:59Z</updated>
+    <published>2024-05-28T07:11:05Z</published>
+    <title>Getting More Juice Out of the SFT Data: Reward Learning from Human Demonstration Improves SFT for LLM Alignment</title>
+    <author>
+      <name>Jiaxiang Li</name>
+    </author>
+    <author>
+      <name>Siliang Zeng</name>
+    </author>
+    <author>
+      <name>Hoi-To Wai</name>
+    </author>
+    <author>
+      <name>Chenliang Li</name>
+    </author>
+    <author>
+      <name>Alfredo Garcia</name>
+    </author>
+    <author>
+      <name>Mingyi Hong</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17890v4</id>
     <updated>2025-04-20T18:07:13Z</updated>
     <published>2024-05-28T07:12:06Z</published>
@@ -16383,6 +17352,28 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17898v1</id>
+    <updated>2024-05-28T07:18:52Z</updated>
+    <published>2024-05-28T07:18:52Z</published>
+    <title>FlashST: A Simple and Universal Prompt-Tuning Framework for Traffic Prediction</title>
+    <author>
+      <name>Zhonghang Li</name>
+    </author>
+    <author>
+      <name>Lianghao Xia</name>
+    </author>
+    <author>
+      <name>Yong Xu</name>
+    </author>
+    <author>
+      <name>Chao Huang</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+    <category term="cs.CY" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17899v1</id>
@@ -16762,6 +17753,39 @@
     <arxiv:primary_category term="cs.AI" />
     <category term="cs.AI" />
     <category term="cs.CY" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17922v3</id>
+    <updated>2025-01-06T14:45:42Z</updated>
+    <published>2024-05-28T07:45:22Z</published>
+    <title>Stochastic Optimization Schemes for Performative Prediction with Nonconvex Loss</title>
+    <author>
+      <name>Qiang Li</name>
+    </author>
+    <author>
+      <name>Hoi-To Wai</name>
+    </author>
+    <arxiv:primary_category term="math.OC" />
+    <category term="math.OC" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17924v1</id>
+    <updated>2024-05-28T07:47:03Z</updated>
+    <published>2024-05-28T07:47:03Z</published>
+    <title>Generative AI Enhances Team Performance and Reduces Need for Traditional Teams</title>
+    <author>
+      <name>Ning Li</name>
+    </author>
+    <author>
+      <name>Huaikang Zhou</name>
+    </author>
+    <author>
+      <name>Kris Mikel-Hong</name>
+    </author>
+    <arxiv:primary_category term="cs.HC" />
+    <category term="cs.HC" />
+    <category term="cs.AI" />
+    <category term="econ.GN" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17932v2</id>
@@ -17269,6 +18293,33 @@
     <category term="cs.SE" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17940v1</id>
+    <updated>2024-05-28T08:11:12Z</updated>
+    <published>2024-05-28T08:11:12Z</published>
+    <title>World Models for General Surgical Grasping</title>
+    <author>
+      <name>Hongbin Lin</name>
+    </author>
+    <author>
+      <name>Bin Li</name>
+    </author>
+    <author>
+      <name>Chun Wai Wong</name>
+    </author>
+    <author>
+      <name>Juan Rojas</name>
+    </author>
+    <author>
+      <name>Xiangyu Chu</name>
+    </author>
+    <author>
+      <name>Kwok Wai Samuel Au</name>
+    </author>
+    <arxiv:primary_category term="cs.RO" />
+    <category term="cs.RO" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17941v1</id>
     <updated>2024-05-28T08:12:18Z</updated>
     <published>2024-05-28T08:12:18Z</published>
@@ -17612,6 +18663,32 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.17987v1</id>
+    <updated>2024-05-28T09:19:52Z</updated>
+    <published>2024-05-28T09:19:52Z</published>
+    <title>BlueSWAT: A Lightweight State-Aware Security Framework for Bluetooth Low Energy</title>
+    <author>
+      <name>Xijia Che</name>
+    </author>
+    <author>
+      <name>Yi He</name>
+    </author>
+    <author>
+      <name>Xuewei Feng</name>
+    </author>
+    <author>
+      <name>Kun Sun</name>
+    </author>
+    <author>
+      <name>Ke Xu</name>
+    </author>
+    <author>
+      <name>Qi Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CR" />
+    <category term="cs.CR" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.17993v1</id>
     <updated>2024-05-28T09:25:34Z</updated>
     <published>2024-05-28T09:25:34Z</published>
@@ -17636,6 +18713,32 @@
     </author>
     <arxiv:primary_category term="astro-ph.GA" />
     <category term="astro-ph.GA" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.17994v1</id>
+    <updated>2024-05-28T09:28:35Z</updated>
+    <published>2024-05-28T09:28:35Z</published>
+    <title>Emergent Oscillating bound states in a semi-infinite linear waveguide with a point-like $Λ$-type quantum emitter driven by a classical field</title>
+    <author>
+      <name>YuPing He</name>
+    </author>
+    <author>
+      <name>Ge Sun</name>
+    </author>
+    <author>
+      <name>Jing Li</name>
+    </author>
+    <author>
+      <name>Ya Yang</name>
+    </author>
+    <author>
+      <name>Ling Lu</name>
+    </author>
+    <author>
+      <name>Lan Zhou</name>
+    </author>
+    <arxiv:primary_category term="quant-ph" />
+    <category term="quant-ph" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.17998v2</id>
@@ -19750,6 +20853,29 @@
     <category term="eess.IV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18014v2</id>
+    <updated>2024-05-29T05:19:15Z</updated>
+    <published>2024-05-28T09:57:03Z</published>
+    <title>Coupled Mamba: Enhanced Multi-modal Fusion with Coupled State Space Model</title>
+    <author>
+      <name>Wenbing Li</name>
+    </author>
+    <author>
+      <name>Hang Zhou</name>
+    </author>
+    <author>
+      <name>Junqing Yu</name>
+    </author>
+    <author>
+      <name>Zikai Song</name>
+    </author>
+    <author>
+      <name>Wei Yang</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18017v3</id>
     <updated>2025-04-01T14:16:24Z</updated>
     <published>2024-05-28T09:59:08Z</published>
@@ -19760,6 +20886,26 @@
     <arxiv:primary_category term="hep-ph" />
     <category term="hep-ph" />
     <category term="hep-ex" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18023v1</id>
+    <updated>2024-05-28T10:11:38Z</updated>
+    <published>2024-05-28T10:11:38Z</published>
+    <title>Generator polynomials of cyclic expurgated or extended Goppa codes</title>
+    <author>
+      <name>Xue Jia</name>
+    </author>
+    <author>
+      <name>Fengwei Li</name>
+    </author>
+    <author>
+      <name>Huan Sun</name>
+    </author>
+    <author>
+      <name>Qin Yue</name>
+    </author>
+    <arxiv:primary_category term="cs.IT" />
+    <category term="cs.IT" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18029v4</id>
@@ -20986,6 +22132,38 @@
     <category term="astro-ph.GA" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18132v1</id>
+    <updated>2024-05-28T12:47:22Z</updated>
+    <published>2024-05-28T12:47:22Z</published>
+    <title>EG4D: Explicit Generation of 4D Object without Score Distillation</title>
+    <author>
+      <name>Qi Sun</name>
+    </author>
+    <author>
+      <name>Zhiyang Guo</name>
+    </author>
+    <author>
+      <name>Ziyu Wan</name>
+    </author>
+    <author>
+      <name>Jing Nathan Yan</name>
+    </author>
+    <author>
+      <name>Shengming Yin</name>
+    </author>
+    <author>
+      <name>Wengang Zhou</name>
+    </author>
+    <author>
+      <name>Jing Liao</name>
+    </author>
+    <author>
+      <name>Houqiang Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18133v2</id>
     <updated>2025-07-09T08:19:28Z</updated>
     <published>2024-05-28T12:47:49Z</published>
@@ -21358,6 +22536,21 @@
     <category term="cs.CR" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18197v1</id>
+    <updated>2024-05-28T14:06:36Z</updated>
+    <published>2024-05-28T14:06:36Z</published>
+    <title>The dynamic of the positons for the reverse space-time nonlocal short pulse equation</title>
+    <author>
+      <name>Jiaqing Shan</name>
+    </author>
+    <author>
+      <name>Maohua Li</name>
+    </author>
+    <arxiv:primary_category term="nlin.SI" />
+    <category term="nlin.SI" />
+    <category term="math-ph" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18203v2</id>
     <updated>2024-06-07T06:41:18Z</updated>
     <published>2024-05-28T14:11:01Z</published>
@@ -21403,6 +22596,18 @@
     <arxiv:primary_category term="eess.SY" />
     <category term="eess.SY" />
     <category term="eess.SP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18210v1</id>
+    <updated>2024-05-28T14:15:40Z</updated>
+    <published>2024-05-28T14:15:40Z</published>
+    <title>On stable equivalences of Morita type and nilpotent blocks</title>
+    <author>
+      <name>Conghui Li</name>
+    </author>
+    <arxiv:primary_category term="math.RT" />
+    <category term="math.RT" />
+    <category term="math.GR" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18212v1</id>
@@ -21819,6 +23024,29 @@
     <category term="cs.CV" />
     <category term="cs.AI" />
     <category term="cs.CL" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18260v1</id>
+    <updated>2024-05-28T15:13:29Z</updated>
+    <published>2024-05-28T15:13:29Z</published>
+    <title>A Vlogger-augmented Graph Neural Network Model for Micro-video Recommendation</title>
+    <author>
+      <name>Weijiang Lai</name>
+    </author>
+    <author>
+      <name>Beihong Jin</name>
+    </author>
+    <author>
+      <name>Beibei Li</name>
+    </author>
+    <author>
+      <name>Yiyuan Zheng</name>
+    </author>
+    <author>
+      <name>Rui Zhao</name>
+    </author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18261v1</id>
@@ -23970,6 +25198,21 @@
     <category term="cs.AI" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18521v3</id>
+    <updated>2026-02-05T00:56:49Z</updated>
+    <published>2024-05-28T18:39:54Z</published>
+    <title>Learning and Communication Towards Unanimous Consent</title>
+    <author>
+      <name>Yingkai Li</name>
+    </author>
+    <author>
+      <name>Boli Xu</name>
+    </author>
+    <arxiv:primary_category term="econ.TH" />
+    <category term="econ.TH" />
+    <category term="cs.GT" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18523v2</id>
     <updated>2024-08-19T08:26:25Z</updated>
     <published>2024-05-28T18:44:15Z</published>
@@ -24018,6 +25261,41 @@
     </author>
     <author>
       <name>Yining Miao</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18525v2</id>
+    <updated>2025-08-27T08:24:52Z</updated>
+    <published>2024-05-28T18:45:10Z</published>
+    <title>REPARO: Compositional 3D Assets Generation with Differentiable 3D Layout Alignment</title>
+    <author>
+      <name>Haonan Han</name>
+    </author>
+    <author>
+      <name>Rui Yang</name>
+    </author>
+    <author>
+      <name>Huan Liao</name>
+    </author>
+    <author>
+      <name>Jiankai Xing</name>
+    </author>
+    <author>
+      <name>Zunnan Xu</name>
+    </author>
+    <author>
+      <name>Xiaoming Yu</name>
+    </author>
+    <author>
+      <name>Junwei Zha</name>
+    </author>
+    <author>
+      <name>Xiu Li</name>
+    </author>
+    <author>
+      <name>Wanhua Li</name>
     </author>
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
@@ -24251,6 +25529,44 @@
     <category term="math.CO" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18551v1</id>
+    <updated>2024-05-28T19:40:27Z</updated>
+    <published>2024-05-28T19:40:27Z</published>
+    <title>Photorealistic Robotic Simulation using Unreal Engine 5 for Agricultural Applications</title>
+    <author>
+      <name>Xingjian Li</name>
+    </author>
+    <author>
+      <name>Lirong Xiang</name>
+    </author>
+    <arxiv:primary_category term="cs.RO" />
+    <category term="cs.RO" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18558v3</id>
+    <updated>2024-08-23T02:00:27Z</updated>
+    <published>2024-05-28T20:05:20Z</published>
+    <title>"Golden Ratio Yoshimura" for Meta-Stable and Massively Reconfigurable Deployment</title>
+    <author>
+      <name>Vishrut Deshpande</name>
+    </author>
+    <author>
+      <name>Yogesh Phalak</name>
+    </author>
+    <author>
+      <name>Ziyang Zhou</name>
+    </author>
+    <author>
+      <name>Ian Walker</name>
+    </author>
+    <author>
+      <name>Suyi Li</name>
+    </author>
+    <arxiv:primary_category term="cs.RO" />
+    <category term="cs.RO" />
+    <category term="eess.SY" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18568v1</id>
     <updated>2024-05-28T20:26:05Z</updated>
     <published>2024-05-28T20:26:05Z</published>
@@ -24267,6 +25583,60 @@
     <arxiv:primary_category term="cs.DS" />
     <category term="cs.DS" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18573v2</id>
+    <updated>2025-03-26T02:04:31Z</updated>
+    <published>2024-05-28T20:48:07Z</published>
+    <title>Programmer Visual Attention During Context-Aware Code Summarization</title>
+    <author>
+      <name>Robert Wallace</name>
+    </author>
+    <author>
+      <name>Aakash Bansal</name>
+    </author>
+    <author>
+      <name>Zachary Karas</name>
+    </author>
+    <author>
+      <name>Ningzhi Tang</name>
+    </author>
+    <author>
+      <name>Yu Huang</name>
+    </author>
+    <author>
+      <name>Toby Jia-Jun Li</name>
+    </author>
+    <author>
+      <name>Collin McMillan</name>
+    </author>
+    <arxiv:primary_category term="cs.SE" />
+    <category term="cs.SE" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18591v1</id>
+    <updated>2024-05-28T21:10:12Z</updated>
+    <published>2024-05-28T21:10:12Z</published>
+    <title>Large Scale Linear Magnetic Holes with Magnetic Mirror Properties in Hybrid Simulations of Solar Wind Turbulence</title>
+    <author>
+      <name>Giuseppe Arrò</name>
+    </author>
+    <author>
+      <name>Francesco Califano</name>
+    </author>
+    <author>
+      <name>Francesco Pucci</name>
+    </author>
+    <author>
+      <name>Tomas Karlsson</name>
+    </author>
+    <author>
+      <name>Hui Li</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.SR" />
+    <category term="astro-ph.SR" />
+    <category term="physics.plasm-ph" />
+    <category term="physics.space-ph" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18609v1</id>
@@ -24474,6 +25844,23 @@
     <category term="cs.LG" />
     <category term="cs.CL" />
     <category term="stat.ML" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18635v1</id>
+    <updated>2024-05-28T22:34:53Z</updated>
+    <published>2024-05-28T22:34:53Z</published>
+    <title>When and How Does In-Distribution Label Help Out-of-Distribution Detection?</title>
+    <author>
+      <name>Xuefeng Du</name>
+    </author>
+    <author>
+      <name>Yiyou Sun</name>
+    </author>
+    <author>
+      <name>Yixuan Li</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18636v1</id>
@@ -24708,6 +26095,50 @@
     <arxiv:primary_category term="q-bio.NC" />
     <category term="q-bio.NC" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18663v1</id>
+    <updated>2024-05-28T23:57:48Z</updated>
+    <published>2024-05-28T23:57:48Z</published>
+    <title>Lifelong Learning and Selective Forgetting via Contrastive Strategy</title>
+    <author>
+      <name>Lianlei Shan</name>
+    </author>
+    <author>
+      <name>Wenzhang Zhou</name>
+    </author>
+    <author>
+      <name>Wei Li</name>
+    </author>
+    <author>
+      <name>Xingyu Ding</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18665v1</id>
+    <updated>2024-05-29T00:02:03Z</updated>
+    <published>2024-05-29T00:02:03Z</published>
+    <title>Refinement of global coronal and interplanetary magnetic field extrapolations constrained by remote-sensing and in-situ observations at the solar minimum</title>
+    <author>
+      <name>Guanglu Shi</name>
+    </author>
+    <author>
+      <name>Li Feng</name>
+    </author>
+    <author>
+      <name>Beili Ying</name>
+    </author>
+    <author>
+      <name>Shuting Li</name>
+    </author>
+    <author>
+      <name>Weiqun Gan</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.SR" />
+    <category term="astro-ph.SR" />
+    <category term="physics.space-ph" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18666v1</id>
@@ -24988,6 +26419,17 @@
     <category term="eess.SY" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18696v1</id>
+    <updated>2024-05-29T02:14:05Z</updated>
+    <published>2024-05-29T02:14:05Z</published>
+    <title>Letter frequency vs factor frequency in pure morphic words</title>
+    <author>
+      <name>Shuo Li</name>
+    </author>
+    <arxiv:primary_category term="math.CO" />
+    <category term="math.CO" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18697v2</id>
     <updated>2024-08-10T08:40:46Z</updated>
     <published>2024-05-29T02:17:24Z</published>
@@ -25142,6 +26584,27 @@
     <category term="cs.NE" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18711v2</id>
+    <updated>2024-12-05T04:01:28Z</updated>
+    <published>2024-05-29T02:44:12Z</published>
+    <title>Calibrating Reasoning in Language Models with Internal Consistency</title>
+    <author>
+      <name>Zhihui Xie</name>
+    </author>
+    <author>
+      <name>Jizhou Guo</name>
+    </author>
+    <author>
+      <name>Tong Yu</name>
+    </author>
+    <author>
+      <name>Shuai Li</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+    <category term="cs.CL" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18712v1</id>
     <updated>2024-05-29T02:45:07Z</updated>
     <published>2024-05-29T02:45:07Z</published>
@@ -25160,6 +26623,26 @@
     </author>
     <arxiv:primary_category term="eess.SY" />
     <category term="eess.SY" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18713v4</id>
+    <updated>2026-10-06T07:54:08Z</updated>
+    <published>2024-05-29T02:48:12Z</published>
+    <title>A Converse to the Skoda $L^2$ Division Theorem</title>
+    <author>
+      <name>Zhi Li</name>
+    </author>
+    <author>
+      <name>Xiankui Meng</name>
+    </author>
+    <author>
+      <name>Jiafu Ning</name>
+    </author>
+    <author>
+      <name>Xiangyu Zhou</name>
+    </author>
+    <arxiv:primary_category term="math.CV" />
+    <category term="math.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18715v2</id>
@@ -25361,6 +26844,21 @@
     <category term="stat.ME" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18723v3</id>
+    <updated>2024-08-27T07:31:44Z</updated>
+    <published>2024-05-29T03:08:30Z</published>
+    <title>Conformal Depression Prediction</title>
+    <author>
+      <name>Yonghong Li</name>
+    </author>
+    <author>
+      <name>Xiuzhuang Zhou</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18724v2</id>
     <updated>2024-08-11T07:02:54Z</updated>
     <published>2024-05-29T03:10:21Z</published>
@@ -25381,6 +26879,30 @@
     <category term="q-bio.QM" />
     <category term="cs.AI" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18725v2</id>
+    <updated>2025-01-08T08:20:07Z</updated>
+    <published>2024-05-29T03:16:12Z</published>
+    <title>Can We Enhance the Quality of Mobile Crowdsensing Data Without Ground Truth?</title>
+    <author>
+      <name>Jiajie Li</name>
+    </author>
+    <author>
+      <name>Bo Gu</name>
+    </author>
+    <author>
+      <name>Shimin Gong</name>
+    </author>
+    <author>
+      <name>Zhou Su</name>
+    </author>
+    <author>
+      <name>Mohsen Guizani</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.MA" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18726v1</id>
@@ -25868,6 +27390,24 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18779v4</id>
+    <updated>2024-10-03T05:21:06Z</updated>
+    <published>2024-05-29T05:39:18Z</published>
+    <title>Categorization of 33 computational methods to detect spatially variable genes from spatially resolved transcriptomics data</title>
+    <author>
+      <name>Guanao Yan</name>
+    </author>
+    <author>
+      <name>Shuo Harper Hua</name>
+    </author>
+    <author>
+      <name>Jingyi Jessica Li</name>
+    </author>
+    <arxiv:primary_category term="q-bio.QM" />
+    <category term="q-bio.QM" />
+    <category term="stat.AP" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18781v2</id>
     <updated>2024-11-01T01:45:27Z</updated>
     <published>2024-05-29T05:41:28Z</published>
@@ -26124,6 +27664,29 @@
     <category term="cs.AI" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18803v1</id>
+    <updated>2024-05-29T06:47:00Z</updated>
+    <published>2024-05-29T06:47:00Z</published>
+    <title>Information Dynamics in Evolving Networks Based on the Birth-Death Process: Random Drift and Natural Selection Perspective</title>
+    <author>
+      <name>Minyu Feng</name>
+    </author>
+    <author>
+      <name>Ziyan Zeng</name>
+    </author>
+    <author>
+      <name>Qin Li</name>
+    </author>
+    <author>
+      <name>Matjaž Perc</name>
+    </author>
+    <author>
+      <name>Jürgen Kurths</name>
+    </author>
+    <arxiv:primary_category term="cs.SI" />
+    <category term="cs.SI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18804v2</id>
     <updated>2024-08-21T14:42:51Z</updated>
     <published>2024-05-29T06:47:34Z</published>
@@ -26176,6 +27739,32 @@
     <category term="physics.bio-ph" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18808v3</id>
+    <updated>2025-09-02T15:25:40Z</updated>
+    <published>2024-05-29T06:50:13Z</published>
+    <title>BRACTIVE: A Brain Activation Approach to Human Visual Brain Learning</title>
+    <author>
+      <name>Xuan-Bac Nguyen</name>
+    </author>
+    <author>
+      <name>Hojin Jang</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Samee U. Khan</name>
+    </author>
+    <author>
+      <name>Pawan Sinha</name>
+    </author>
+    <author>
+      <name>Khoa Luu</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18810v1</id>
     <updated>2024-05-29T06:53:18Z</updated>
     <published>2024-05-29T06:53:18Z</published>
@@ -26201,6 +27790,35 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18812v1</id>
+    <updated>2024-05-29T06:55:03Z</updated>
+    <published>2024-05-29T06:55:03Z</published>
+    <title>MindSemantix: Deciphering Brain Visual Experiences with a Brain-Language Model</title>
+    <author>
+      <name>Ziqi Ren</name>
+    </author>
+    <author>
+      <name>Jie Li</name>
+    </author>
+    <author>
+      <name>Xuetong Xue</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Fan Yang</name>
+    </author>
+    <author>
+      <name>Zhicheng Jiao</name>
+    </author>
+    <author>
+      <name>Xinbo Gao</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18816v4</id>
@@ -26243,6 +27861,24 @@
     <arxiv:primary_category term="cond-mat.mtrl-sci" />
     <category term="cond-mat.mtrl-sci" />
     <category term="cond-mat.str-el" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18821v5</id>
+    <updated>2024-10-15T17:52:48Z</updated>
+    <published>2024-05-29T07:01:37Z</published>
+    <title>Hecke and Artin monoids and their homomorphisms</title>
+    <author>
+      <name>Arkady Berenstein</name>
+    </author>
+    <author>
+      <name>Jacob Greenstein</name>
+    </author>
+    <author>
+      <name>Jian-Rong Li</name>
+    </author>
+    <arxiv:primary_category term="math.RT" />
+    <category term="math.RT" />
+    <category term="math.QA" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18824v1</id>
@@ -26353,6 +27989,35 @@
     </author>
     <author>
       <name>Wei Shen</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18842v3</id>
+    <updated>2025-11-27T15:23:33Z</updated>
+    <published>2024-05-29T07:49:15Z</published>
+    <title>Enhancing Descriptive Image Quality Assessment with A Large-scale Multi-modal Dataset</title>
+    <author>
+      <name>Zhiyuan You</name>
+    </author>
+    <author>
+      <name>Jinjin Gu</name>
+    </author>
+    <author>
+      <name>Xin Cai</name>
+    </author>
+    <author>
+      <name>Zheyuan Li</name>
+    </author>
+    <author>
+      <name>Kaiwen Zhu</name>
+    </author>
+    <author>
+      <name>Chao Dong</name>
+    </author>
+    <author>
+      <name>Tianfan Xue</name>
     </author>
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
@@ -26618,6 +28283,24 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18871v1</id>
+    <updated>2024-05-29T08:31:34Z</updated>
+    <published>2024-05-29T08:31:34Z</published>
+    <title>DFAMiner: Mining minimal separating DFAs from labelled samples</title>
+    <author>
+      <name>Daniele Dell'Erba</name>
+    </author>
+    <author>
+      <name>Yong Li</name>
+    </author>
+    <author>
+      <name>Sven Schewe</name>
+    </author>
+    <arxiv:primary_category term="cs.FL" />
+    <category term="cs.FL" />
+    <category term="cs.LG" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18872v1</id>
     <updated>2024-05-29T08:31:54Z</updated>
     <published>2024-05-29T08:31:54Z</published>
@@ -26627,6 +28310,32 @@
     </author>
     <author>
       <name>Qing Shao</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18880v3</id>
+    <updated>2025-02-13T09:00:13Z</updated>
+    <published>2024-05-29T08:39:31Z</published>
+    <title>EventZoom: A Progressive Approach to Event-Based Data Augmentation for Enhanced Neuromorphic Vision</title>
+    <author>
+      <name>Yiting Dong</name>
+    </author>
+    <author>
+      <name>Xiang He</name>
+    </author>
+    <author>
+      <name>Guobin Shen</name>
+    </author>
+    <author>
+      <name>Dongcheng Zhao</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+    <author>
+      <name>Yi Zeng</name>
     </author>
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
@@ -26872,6 +28581,29 @@
     </author>
     <arxiv:primary_category term="cs.AI" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.18911v3</id>
+    <updated>2024-12-24T08:47:35Z</updated>
+    <published>2024-05-29T09:13:30Z</published>
+    <title>Exploring Human-in-the-Loop Test-Time Adaptation by Synergizing Active Learning and Model Selection</title>
+    <author>
+      <name>Yushu Li</name>
+    </author>
+    <author>
+      <name>Yongyi Su</name>
+    </author>
+    <author>
+      <name>Xulei Yang</name>
+    </author>
+    <author>
+      <name>Kui Jia</name>
+    </author>
+    <author>
+      <name>Xun Xu</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.18912v2</id>
@@ -28450,6 +30182,24 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.18941v1</id>
+    <updated>2024-05-29T09:50:39Z</updated>
+    <published>2024-05-29T09:50:39Z</published>
+    <title>Content-Agnostic Moderation for Stance-Neutral Recommendation</title>
+    <author>
+      <name>Nan Li</name>
+    </author>
+    <author>
+      <name>Bo Kang</name>
+    </author>
+    <author>
+      <name>Tijl De Bie</name>
+    </author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
+    <category term="cs.LG" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.18943v2</id>
     <updated>2024-10-01T04:50:03Z</updated>
     <published>2024-05-29T09:52:02Z</published>
@@ -29541,6 +31291,56 @@
     <category term="hep-ph" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19088v3</id>
+    <updated>2026-04-15T02:26:56Z</updated>
+    <published>2024-05-29T13:51:43Z</published>
+    <title>Cracking the Code of Juxtaposition: Can AI Models Understand the Humorous Contradictions</title>
+    <author>
+      <name>Zhe Hu</name>
+    </author>
+    <author>
+      <name>Tuo Liang</name>
+    </author>
+    <author>
+      <name>Jing Li</name>
+    </author>
+    <author>
+      <name>Yiren Lu</name>
+    </author>
+    <author>
+      <name>Yunlai Zhou</name>
+    </author>
+    <author>
+      <name>Yiran Qiao</name>
+    </author>
+    <author>
+      <name>Jing Ma</name>
+    </author>
+    <author>
+      <name>Yu Yin</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19091v1</id>
+    <updated>2024-05-29T13:53:31Z</updated>
+    <published>2024-05-29T13:53:31Z</published>
+    <title>Weighted Sonine conditions and application</title>
+    <author>
+      <name>Xiangcheng Zheng</name>
+    </author>
+    <author>
+      <name>Shangqin Zhu</name>
+    </author>
+    <author>
+      <name>Yiqun Li</name>
+    </author>
+    <arxiv:primary_category term="math.CA" />
+    <category term="math.CA" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19092v4</id>
     <updated>2024-07-07T17:06:59Z</updated>
     <published>2024-05-29T13:54:12Z</published>
@@ -29604,6 +31404,35 @@
     <arxiv:primary_category term="cs.CL" />
     <category term="cs.CL" />
     <category term="cs.AI" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19099v1</id>
+    <updated>2024-05-29T14:05:19Z</updated>
+    <published>2024-05-29T14:05:19Z</published>
+    <title>DataSafe: Copyright Protection with PUF Watermarking and Blockchain Tracking</title>
+    <author>
+      <name>Xiaolong Xue</name>
+    </author>
+    <author>
+      <name>Guangyong Shang</name>
+    </author>
+    <author>
+      <name>Zhen Ma</name>
+    </author>
+    <author>
+      <name>Minghui Xu</name>
+    </author>
+    <author>
+      <name>Hechuan Guo</name>
+    </author>
+    <author>
+      <name>Kun Li</name>
+    </author>
+    <author>
+      <name>Xiuzhen Cheng</name>
+    </author>
+    <arxiv:primary_category term="cs.CR" />
+    <category term="cs.CR" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19102v1</id>
@@ -29728,6 +31557,25 @@
     <category term="cs.CL" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19115v2</id>
+    <updated>2025-01-22T07:03:16Z</updated>
+    <published>2024-05-29T14:24:21Z</published>
+    <title>Full Asymptotic Expansion of Monodromy Data for the First Painlevé Transcendent: Applications to Connection Problems</title>
+    <author>
+      <name>Wen-Gao Long</name>
+    </author>
+    <author>
+      <name>Yun-Jiang Jiang</name>
+    </author>
+    <author>
+      <name>Yu-Tian Li</name>
+    </author>
+    <arxiv:primary_category term="nlin.SI" />
+    <category term="nlin.SI" />
+    <category term="math.CA" />
+    <category term="math.CV" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19119v3</id>
     <updated>2024-10-26T07:41:36Z</updated>
     <published>2024-05-29T14:26:24Z</published>
@@ -29767,6 +31615,65 @@
     </author>
     <arxiv:primary_category term="cs.LG" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19126v1</id>
+    <updated>2024-05-29T14:31:39Z</updated>
+    <published>2024-05-29T14:31:39Z</published>
+    <title>Revealing Polytypism in 2D Boron Nitride with UV Photoluminescence</title>
+    <author>
+      <name>Jakub Iwański</name>
+    </author>
+    <author>
+      <name>Krzysztof P. Korona</name>
+    </author>
+    <author>
+      <name>Mateusz Tokarczyk</name>
+    </author>
+    <author>
+      <name>Grzegorz Kowalski</name>
+    </author>
+    <author>
+      <name>Aleksandra K. Dąbrowska</name>
+    </author>
+    <author>
+      <name>Piotr Tatarczak</name>
+    </author>
+    <author>
+      <name>Izabela Rogala</name>
+    </author>
+    <author>
+      <name>Marta Bilska</name>
+    </author>
+    <author>
+      <name>Maciej Wójcik</name>
+    </author>
+    <author>
+      <name>Sławomir Kret</name>
+    </author>
+    <author>
+      <name>Anna Reszka</name>
+    </author>
+    <author>
+      <name>Bogdan J. Kowalski</name>
+    </author>
+    <author>
+      <name>Song Li</name>
+    </author>
+    <author>
+      <name>Anton Pershin</name>
+    </author>
+    <author>
+      <name>Adam Gali</name>
+    </author>
+    <author>
+      <name>Johannes Binder</name>
+    </author>
+    <author>
+      <name>Andrzej Wysmołek</name>
+    </author>
+    <arxiv:primary_category term="cond-mat.mtrl-sci" />
+    <category term="cond-mat.mtrl-sci" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19131v1</id>
@@ -29843,6 +31750,23 @@
     <arxiv:primary_category term="cs.NI" />
     <category term="cs.NI" />
     <category term="cs.DC" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19138v2</id>
+    <updated>2025-03-22T14:59:54Z</updated>
+    <published>2024-05-29T14:42:24Z</published>
+    <title>Multi-Channel Multi-Step Spectrum Prediction Using Transformer and Stacked Bi-LSTM</title>
+    <author>
+      <name>Guangliang Pan</name>
+    </author>
+    <author>
+      <name>Jie Li</name>
+    </author>
+    <author>
+      <name>Minglei Li</name>
+    </author>
+    <arxiv:primary_category term="eess.SP" />
+    <category term="eess.SP" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19139v1</id>
@@ -30037,6 +31961,23 @@
     </author>
     <arxiv:primary_category term="physics.acc-ph" />
     <category term="physics.acc-ph" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19155v5</id>
+    <updated>2024-09-25T14:49:22Z</updated>
+    <published>2024-05-29T15:00:17Z</published>
+    <title>Fate of non-Hermitian free fermions with Wannier-Stark ladder</title>
+    <author>
+      <name>Han-Ze Li</name>
+    </author>
+    <author>
+      <name>Minhui Wan</name>
+    </author>
+    <author>
+      <name>Jian-Xin Zhong</name>
+    </author>
+    <arxiv:primary_category term="quant-ph" />
+    <category term="quant-ph" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19161v2</id>
@@ -30417,6 +32358,25 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19237v1</id>
+    <updated>2024-05-29T16:19:37Z</updated>
+    <published>2024-05-29T16:19:37Z</published>
+    <title>ConceptPrune: Concept Editing in Diffusion Models via Skilled Neuron Pruning</title>
+    <author>
+      <name>Ruchika Chavhan</name>
+    </author>
+    <author>
+      <name>Da Li</name>
+    </author>
+    <author>
+      <name>Timothy Hospedales</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+    <category term="cs.AI" />
+    <category term="cs.LG" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19241v2</id>
     <updated>2025-05-01T11:13:26Z</updated>
     <published>2024-05-29T16:23:32Z</published>
@@ -30516,6 +32476,58 @@
     </author>
     <arxiv:primary_category term="math.AP" />
     <category term="math.AP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19253v1</id>
+    <updated>2024-05-29T16:37:25Z</updated>
+    <published>2024-05-29T16:37:25Z</published>
+    <title>Seasonal and longitudinal variability in Io's SO2 atmosphere from 22 years of IRTF/TEXES observations</title>
+    <author>
+      <name>Rohini S. Giles</name>
+    </author>
+    <author>
+      <name>John R. Spencer</name>
+    </author>
+    <author>
+      <name>Constantine C. C. Tsang</name>
+    </author>
+    <author>
+      <name>Thomas K. Greathouse</name>
+    </author>
+    <author>
+      <name>Emmanuel Lellouch</name>
+    </author>
+    <author>
+      <name>Miguel A. López-Valverde</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.EP" />
+    <category term="astro-ph.EP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19255v3</id>
+    <updated>2024-09-06T20:04:22Z</updated>
+    <published>2024-05-29T16:40:31Z</published>
+    <title>Towards Next-Generation Urban Decision Support Systems through AI-Powered Construction of Scientific Ontology using Large Language Models -- A Case in Optimizing Intermodal Freight Transportation</title>
+    <author>
+      <name>Jose Tupayachi</name>
+    </author>
+    <author>
+      <name>Haowen Xu</name>
+    </author>
+    <author>
+      <name>Olufemi A. Omitaomu</name>
+    </author>
+    <author>
+      <name>Mustafa Can Camur</name>
+    </author>
+    <author>
+      <name>Aliza Sharmin</name>
+    </author>
+    <author>
+      <name>Xueping Li</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19257v1</id>
@@ -30775,6 +32787,38 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19291v2</id>
+    <updated>2024-10-31T02:43:00Z</updated>
+    <published>2024-05-29T17:19:15Z</published>
+    <title>Grasp as You Say: Language-guided Dexterous Grasp Generation</title>
+    <author>
+      <name>Yi-Lin Wei</name>
+    </author>
+    <author>
+      <name>Jian-Jian Jiang</name>
+    </author>
+    <author>
+      <name>Chengyi Xing</name>
+    </author>
+    <author>
+      <name>Xian-Tuo Tan</name>
+    </author>
+    <author>
+      <name>Xiao-Ming Wu</name>
+    </author>
+    <author>
+      <name>Hao Li</name>
+    </author>
+    <author>
+      <name>Mark Cutkosky</name>
+    </author>
+    <author>
+      <name>Wei-Shi Zheng</name>
+    </author>
+    <arxiv:primary_category term="cs.RO" />
+    <category term="cs.RO" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19295v1</id>
     <updated>2024-05-29T17:23:51Z</updated>
     <published>2024-05-29T17:23:51Z</published>
@@ -30802,6 +32846,57 @@
     </author>
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19297v3</id>
+    <updated>2025-12-16T16:30:09Z</updated>
+    <published>2024-05-29T17:25:59Z</published>
+    <title>Genuine Retrieval of the AGN Host Stellar Population (GRAHSP)</title>
+    <author>
+      <name>Johannes Buchner</name>
+    </author>
+    <author>
+      <name>Hattie Starck</name>
+    </author>
+    <author>
+      <name>Mara Salvato</name>
+    </author>
+    <author>
+      <name>Hagai Netzer</name>
+    </author>
+    <author>
+      <name>Zsofi Igo</name>
+    </author>
+    <author>
+      <name>Brivael Laloux</name>
+    </author>
+    <author>
+      <name>Antonis Georgakakis</name>
+    </author>
+    <author>
+      <name>Isabelle Gauger</name>
+    </author>
+    <author>
+      <name>Anna Olechowska</name>
+    </author>
+    <author>
+      <name>Nicolas Lopez</name>
+    </author>
+    <author>
+      <name>Suraj D Shankar</name>
+    </author>
+    <author>
+      <name>Junyao Li</name>
+    </author>
+    <author>
+      <name>Kirpal Nandra</name>
+    </author>
+    <author>
+      <name>Andrea Merloni</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.GA" />
+    <category term="astro-ph.GA" />
+    <category term="astro-ph.HE" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19298v1</id>
@@ -30841,6 +32936,29 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="eess.IV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19299v1</id>
+    <updated>2024-05-29T17:26:52Z</updated>
+    <published>2024-05-29T17:26:52Z</published>
+    <title>Expert-Guided Extinction of Toxic Tokens for Debiased Generation</title>
+    <author>
+      <name>Xueyao Sun</name>
+    </author>
+    <author>
+      <name>Kaize Shi</name>
+    </author>
+    <author>
+      <name>Haoran Tang</name>
+    </author>
+    <author>
+      <name>Guandong Xu</name>
+    </author>
+    <author>
+      <name>Qing Li</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19308v1</id>
@@ -30900,6 +33018,34 @@
     </author>
     <arxiv:primary_category term="cond-mat.mes-hall" />
     <category term="cond-mat.mes-hall" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19315v2</id>
+    <updated>2024-06-07T03:39:04Z</updated>
+    <published>2024-05-29T17:39:42Z</published>
+    <title>Matryoshka Query Transformer for Large Vision-Language Models</title>
+    <author>
+      <name>Wenbo Hu</name>
+    </author>
+    <author>
+      <name>Zi-Yi Dou</name>
+    </author>
+    <author>
+      <name>Liunian Harold Li</name>
+    </author>
+    <author>
+      <name>Amita Kamath</name>
+    </author>
+    <author>
+      <name>Nanyun Peng</name>
+    </author>
+    <author>
+      <name>Kai-Wei Chang</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+    <category term="cs.CL" />
+    <category term="cs.LG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19322v1</id>
@@ -31345,6 +33491,20 @@
     <category term="cs.CV" />
     <category term="cs.MM" />
     <category term="cs.SD" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19372v1</id>
+    <updated>2024-05-28T09:08:27Z</updated>
+    <published>2024-05-28T09:08:27Z</published>
+    <title>On a conjecture about generalized integration operators on Hardy spaces</title>
+    <author>
+      <name>Rong Yang</name>
+    </author>
+    <author>
+      <name>Songxiao Li</name>
+    </author>
+    <arxiv:primary_category term="math.FA" />
+    <category term="math.FA" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19373v1</id>
@@ -32248,6 +34408,32 @@
     <category term="math.OC" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19464v2</id>
+    <updated>2024-08-06T18:32:39Z</updated>
+    <published>2024-05-29T19:23:07Z</published>
+    <title>Leveraging Generative AI for Urban Digital Twins: A Scoping Review on the Autonomous Generation of Urban Data, Scenarios, Designs, and 3D City Models for Smart City Advancement</title>
+    <author>
+      <name>Haowen Xu</name>
+    </author>
+    <author>
+      <name>Femi Omitaomu</name>
+    </author>
+    <author>
+      <name>Soheil Sabri</name>
+    </author>
+    <author>
+      <name>Sisi Zlatanova</name>
+    </author>
+    <author>
+      <name>Xiao Li</name>
+    </author>
+    <author>
+      <name>Yongze Song</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19465v1</id>
     <updated>2024-05-29T19:23:53Z</updated>
     <published>2024-05-29T19:23:53Z</published>
@@ -32630,6 +34816,58 @@
     <category term="math.OC" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19510v5</id>
+    <updated>2024-12-02T17:00:07Z</updated>
+    <published>2024-05-29T20:48:20Z</published>
+    <title>Significant mutual inclinations between the stellar spin and the orbits of both planets in the HAT-P-11 system</title>
+    <author>
+      <name>Qier An</name>
+    </author>
+    <author>
+      <name>Tiger Lu</name>
+    </author>
+    <author>
+      <name>G. Mirek Brandt</name>
+    </author>
+    <author>
+      <name>Timothy D Brandt</name>
+    </author>
+    <author>
+      <name>Gongjie Li</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.EP" />
+    <category term="astro-ph.EP" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19511v2</id>
+    <updated>2024-12-05T18:33:19Z</updated>
+    <published>2024-05-29T20:48:24Z</published>
+    <title>Planet-Planet Scattering and ZLK Migration -- The Dynamical History of HAT-P-11</title>
+    <author>
+      <name>Tiger Lu</name>
+    </author>
+    <author>
+      <name>Qier An</name>
+    </author>
+    <author>
+      <name>Gongjie Li</name>
+    </author>
+    <author>
+      <name>Sarah C. Millholland</name>
+    </author>
+    <author>
+      <name>Malena Rice</name>
+    </author>
+    <author>
+      <name>G. Mirek Brandt</name>
+    </author>
+    <author>
+      <name>Timothy D. Brandt</name>
+    </author>
+    <arxiv:primary_category term="astro-ph.EP" />
+    <category term="astro-ph.EP" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19516v1</id>
     <updated>2024-05-29T20:52:59Z</updated>
     <published>2024-05-29T20:52:59Z</published>
@@ -32891,6 +35129,36 @@
     <category term="cs.LG" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19544v3</id>
+    <updated>2024-11-22T05:55:58Z</updated>
+    <published>2024-05-29T22:12:52Z</published>
+    <title>One-Shot Safety Alignment for Large Language Models via Optimal Dualization</title>
+    <author>
+      <name>Xinmeng Huang</name>
+    </author>
+    <author>
+      <name>Shuo Li</name>
+    </author>
+    <author>
+      <name>Edgar Dobriban</name>
+    </author>
+    <author>
+      <name>Osbert Bastani</name>
+    </author>
+    <author>
+      <name>Hamed Hassani</name>
+    </author>
+    <author>
+      <name>Dongsheng Ding</name>
+    </author>
+    <arxiv:primary_category term="cs.AI" />
+    <category term="cs.AI" />
+    <category term="cs.CL" />
+    <category term="cs.LG" />
+    <category term="math.OC" />
+    <category term="stat.ML" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19547v2</id>
     <updated>2024-12-20T04:54:04Z</updated>
     <published>2024-05-29T22:19:57Z</published>
@@ -32921,6 +35189,32 @@
     <category term="cs.CV" />
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2405.19548v2</id>
+    <updated>2025-04-25T01:53:37Z</updated>
+    <published>2024-05-29T22:23:20Z</published>
+    <title>RLeXplore: Accelerating Research in Intrinsically-Motivated Reinforcement Learning</title>
+    <author>
+      <name>Mingqi Yuan</name>
+    </author>
+    <author>
+      <name>Roger Creus Castanyer</name>
+    </author>
+    <author>
+      <name>Bo Li</name>
+    </author>
+    <author>
+      <name>Xin Jin</name>
+    </author>
+    <author>
+      <name>Wenjun Zeng</name>
+    </author>
+    <author>
+      <name>Glen Berseth</name>
+    </author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2405.19549v1</id>
     <updated>2024-05-29T22:24:40Z</updated>
     <published>2024-05-29T22:24:40Z</published>
@@ -32949,6 +35243,26 @@
     <arxiv:primary_category term="cs.LG" />
     <category term="cs.LG" />
     <category term="stat.ML" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19564v2</id>
+    <updated>2025-01-27T18:22:08Z</updated>
+    <published>2024-05-29T23:13:57Z</published>
+    <title>Parity-controlled gate in a two-dimensional neutral-atom array</title>
+    <author>
+      <name>F. Q. Guo</name>
+    </author>
+    <author>
+      <name>S. L. Su</name>
+    </author>
+    <author>
+      <name>Weibin Li</name>
+    </author>
+    <author>
+      <name>X. Q. Shao</name>
+    </author>
+    <arxiv:primary_category term="quant-ph" />
+    <category term="quant-ph" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.19565v1</id>
@@ -32997,6 +35311,111 @@
     </author>
     <arxiv:primary_category term="cond-mat.mtrl-sci" />
     <category term="cond-mat.mtrl-sci" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19568v1</id>
+    <updated>2024-05-29T23:22:12Z</updated>
+    <published>2024-05-29T23:22:12Z</published>
+    <title>Organizing Background to Explore Latent Classes for Incremental Few-shot Semantic Segmentation</title>
+    <author>
+      <name>Lianlei Shan</name>
+    </author>
+    <author>
+      <name>Wenzhang Zhou</name>
+    </author>
+    <author>
+      <name>Wei Li</name>
+    </author>
+    <author>
+      <name>Xingyu Ding</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.19573v1</id>
+    <updated>2024-05-29T23:39:58Z</updated>
+    <published>2024-05-29T23:39:58Z</published>
+    <title>Performance of large-scale 6Li-doped pulse-shape discriminating plastic scintillators</title>
+    <author>
+      <name>C. Roca</name>
+    </author>
+    <author>
+      <name>N. S. Bowden</name>
+    </author>
+    <author>
+      <name>L. Carman</name>
+    </author>
+    <author>
+      <name>S. A. Dazeley</name>
+    </author>
+    <author>
+      <name>S. R. Durham</name>
+    </author>
+    <author>
+      <name>O. M. Falana</name>
+    </author>
+    <author>
+      <name>M. J. Ford</name>
+    </author>
+    <author>
+      <name>A. M. Glenn</name>
+    </author>
+    <author>
+      <name>C. Hurlbut</name>
+    </author>
+    <author>
+      <name>V. A. Li</name>
+    </author>
+    <author>
+      <name>M. P. Mendenhall</name>
+    </author>
+    <author>
+      <name>K. Shipp</name>
+    </author>
+    <author>
+      <name>F. Sutanto</name>
+    </author>
+    <author>
+      <name>N. P. Zaitseva</name>
+    </author>
+    <arxiv:primary_category term="physics.ins-det" />
+    <category term="physics.ins-det" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.20224v3</id>
+    <updated>2024-12-06T11:34:57Z</updated>
+    <published>2024-05-29T04:59:27Z</published>
+    <title>EvaGaussians: Event Stream Assisted Gaussian Splatting from Blurry Images</title>
+    <author>
+      <name>Wangbo Yu</name>
+    </author>
+    <author>
+      <name>Chaoran Feng</name>
+    </author>
+    <author>
+      <name>Jiye Tang</name>
+    </author>
+    <author>
+      <name>Jiashu Yang</name>
+    </author>
+    <author>
+      <name>Zhenyu Tang</name>
+    </author>
+    <author>
+      <name>Xu Jia</name>
+    </author>
+    <author>
+      <name>Yuchao Yang</name>
+    </author>
+    <author>
+      <name>Li Yuan</name>
+    </author>
+    <author>
+      <name>Yonghong Tian</name>
+    </author>
+    <arxiv:primary_category term="cs.CV" />
+    <category term="cs.CV" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2405.20351v3</id>
@@ -33172,6 +35591,39 @@
     <category term="cs.CL" />
     <category term="cs.AI" />
     <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.00037v1</id>
+    <updated>2024-05-27T14:21:31Z</updated>
+    <published>2024-05-27T14:21:31Z</published>
+    <title>Aligning LLMs through Multi-perspective User Preference Ranking-based Feedback for Programming Question Answering</title>
+    <author>
+      <name>Hongyu Yang</name>
+    </author>
+    <author>
+      <name>Liyang He</name>
+    </author>
+    <author>
+      <name>Min Hou</name>
+    </author>
+    <author>
+      <name>Shuanghong Shen</name>
+    </author>
+    <author>
+      <name>Rui Li</name>
+    </author>
+    <author>
+      <name>Jiahui Hou</name>
+    </author>
+    <author>
+      <name>Jianhui Ma</name>
+    </author>
+    <author>
+      <name>Junda Zhao</name>
+    </author>
+    <arxiv:primary_category term="cs.CL" />
+    <category term="cs.CL" />
+    <category term="cs.AI" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2406.00044v1</id>
@@ -33577,6 +36029,32 @@
     <arxiv:primary_category term="cs.CV" />
     <category term="cs.CV" />
     <category term="eess.IV" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.18559v1</id>
+    <updated>2024-05-27T17:54:51Z</updated>
+    <published>2024-05-27T17:54:51Z</published>
+    <title>Revision Matters: Generative Design Guided by Revision Edits</title>
+    <author>
+      <name>Tao Li</name>
+    </author>
+    <author>
+      <name>Chin-Yi Cheng</name>
+    </author>
+    <author>
+      <name>Amber Xie</name>
+    </author>
+    <author>
+      <name>Gang Li</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+    <arxiv:primary_category term="cs.HC" />
+    <category term="cs.HC" />
+    <category term="cs.AI" />
+    <category term="cs.CV" />
+    <category term="cs.LG" />
   </entry>
   <entry>
     <id>http://arxiv.org/abs/2406.18562v1</id>
