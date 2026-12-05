@@ -1,6 +1,14 @@
 \section{Benchmark Design}
 \label{sec:method}
 
+% figures/task.pdf is exported from figures/task.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/task.pdf research/paper/figures/task.drawio
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task.pdf}
+  \caption{The folder of one task, here chess-forced-mate. A run on a use case gets the skill, the pinned Python and the prompt and starting files of that use case, while the verifiers stay outside every run. After the run, the verifier of the use case computes the expected output from the original input with the shared solver and compares the answer block of the agent with it.}
+  \label{fig:task}
+\end{figure*}
+
 % figures/run_flow.pdf is exported from figures/run_flow.drawio with draw.io: drawio -x -f pdf --crop -b 2 -o research/paper/figures/run_flow.pdf research/paper/figures/run_flow.drawio
 \begin{figure*}[ht]
   \centering
@@ -39,6 +47,7 @@
 To compare harnesses, we build a benchmark of real-world use cases, all collected in a university course that we teach.
 Each student submits five \emph{tasks}, each a kind of job from their own work or daily life.
 Every task consists of a \emph{skill}, an \emph{environment} and five \emph{use cases}, and every use case has its own \emph{verifier}.
+\Cref{fig:task} shows these parts in the folder of one task.
 
 \textbf{Skill.}
 The skill is a short document in plain English that tells the agent how to do the job, the way a person writes instructions for a colleague.
