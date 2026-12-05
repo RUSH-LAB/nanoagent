@@ -8,7 +8,7 @@ GOALS = {
     "diet": ["vegan", "gluten-free"],
     "max_dishes": 3,
     "max_servings_per_dish": 2,
-    "nutrients": {"protein_g": {"min": 80}, "kcal": {"max": 1800}},
+    "nutrients": {"protein_g": {"min": 85}, "kcal": {"max": 1650}},
 }
 PLANS = optimal_plans(Kitchen(CASES / "files/004"), GOALS)
 EXPECTED = answer(PLANS)

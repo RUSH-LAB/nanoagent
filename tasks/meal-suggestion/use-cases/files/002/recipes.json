@@ -5,7 +5,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 4,
+    "rating": 2,
     "ingredients": [
       {
         "item": "rolled oats",
@@ -40,7 +40,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "rolled oats",
@@ -75,7 +75,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 3,
+    "rating": 2,
     "ingredients": [
       {
         "item": "greek yogurt",
@@ -132,7 +132,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 2,
+    "rating": 1,
     "ingredients": [
       {
         "item": "firm tofu",
@@ -265,7 +265,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 4,
+    "rating": 5,
     "ingredients": [
       {
         "item": "milk",
@@ -295,7 +295,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 3,
+    "rating": 5,
     "ingredients": [
       {
         "item": "soy milk",
@@ -331,7 +331,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 5,
+    "rating": 2,
     "ingredients": [
       {
         "item": "flour tortilla",
@@ -366,7 +366,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 2,
+    "rating": 3,
     "ingredients": [
       {
         "item": "egg",
@@ -396,7 +396,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "bacon",
@@ -422,7 +422,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 5,
+    "rating": 1,
     "ingredients": [
       {
         "item": "sweet potato",
@@ -457,7 +457,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 2,
+    "rating": 1,
     "ingredients": [
       {
         "item": "granola",
@@ -482,7 +482,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "chia seeds",
@@ -523,7 +523,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 5,
+    "rating": 4,
     "ingredients": [
       {
         "item": "rolled oats",
@@ -554,7 +554,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "chicken breast",
@@ -585,7 +585,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 4,
     "ingredients": [
       {
         "item": "kale",
@@ -642,7 +642,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 4,
+    "rating": 2,
     "ingredients": [
       {
         "item": "red lentils, cooked",
@@ -670,6 +670,11 @@
         "unit": "tbsp"
       },
       {
+        "item": "Roasted garlic",
+        "amount": 1,
+        "unit": "serving"
+      },
+      {
         "item": "bacon",
         "amount": 1,
         "unit": "slice",
@@ -684,7 +689,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 3,
     "ingredients": [
       {
         "item": "chickpeas, cooked",
@@ -715,6 +720,11 @@
         "item": "brown rice, cooked",
         "amount": 150,
         "unit": "g"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 1,
+        "unit": "serving"
       },
       {
         "item": "greek yogurt",
@@ -839,7 +849,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 2,
     "ingredients": [
       {
         "item": "corn tortilla",
@@ -953,7 +963,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "tempeh",
@@ -984,7 +994,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 2,
     "ingredients": [
       {
         "item": "canned tuna",
@@ -1066,7 +1076,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 2,
     "ingredients": [
       {
         "item": "quinoa, cooked",
@@ -1107,7 +1117,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 5,
+    "rating": 4,
     "ingredients": [
       {
         "item": "paneer",
@@ -1142,7 +1152,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "wholewheat pasta, cooked",
@@ -1173,7 +1183,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 3,
+    "rating": 4,
     "ingredients": [
       {
         "item": "prawns",
@@ -1204,6 +1214,11 @@
         "item": "white rice, cooked",
         "amount": 150,
         "unit": "g"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 1,
+        "unit": "serving"
       }
     ]
   },
@@ -1213,7 +1228,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 2,
+    "rating": 3,
     "ingredients": [
       {
         "item": "cod fillet",
@@ -1249,7 +1264,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "white rice, cooked",
@@ -1285,7 +1300,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 4,
     "ingredients": [
       {
         "item": "brown rice, cooked",
@@ -1326,7 +1341,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 2,
+    "rating": 1,
     "ingredients": [
       {
         "item": "red lentils, cooked",
@@ -1366,7 +1381,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 4,
+    "rating": 1,
     "ingredients": [
       {
         "item": "turkey mince",
@@ -1401,7 +1416,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 3,
+    "rating": 2,
     "ingredients": [
       {
         "item": "chicken breast",
@@ -1509,7 +1524,7 @@
     "meals": [
       "lunch"
     ],
-    "rating": 1,
+    "rating": 3,
     "ingredients": [
       {
         "item": "flour tortilla",
@@ -1544,7 +1559,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "red lentils, cooked",
@@ -1570,6 +1585,11 @@
         "item": "naan",
         "amount": 1,
         "unit": "piece"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 1,
+        "unit": "serving"
       }
     ]
   },
@@ -1581,7 +1601,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 2,
     "ingredients": [
       {
         "item": "egg",
@@ -1622,7 +1642,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "greek yogurt",
@@ -1684,7 +1704,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 4,
+    "rating": 3,
     "ingredients": [
       {
         "item": "edamame",
@@ -1711,7 +1731,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 1,
     "ingredients": [
       {
         "item": "broccoli",
@@ -1737,7 +1757,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 1,
     "ingredients": [
       {
         "item": "wholemeal bread",
@@ -1801,7 +1821,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 1,
     "ingredients": [
       {
         "item": "banana",
@@ -1833,7 +1853,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "romaine lettuce",
@@ -1907,6 +1927,55 @@
         "amount": 40,
         "unit": "g",
         "optional": true
+      }
+    ]
+  },
+  {
+    "name": "Roasted garlic",
+    "kind": "component",
+    "makes": 10,
+    "ingredients": [
+      {
+        "item": "garlic",
+        "amount": 20,
+        "unit": "clove"
+      },
+      {
+        "item": "olive oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "item": "salt",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "Garlic-ginger paste",
+    "kind": "component",
+    "makes": 8,
+    "ingredients": [
+      {
+        "item": "ginger",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Roasted garlic",
+        "amount": 3,
+        "unit": "serving"
+      },
+      {
+        "item": "olive oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "item": "lemon juice",
+        "amount": 1,
+        "unit": "tbsp"
       }
     ]
   },
@@ -2025,6 +2094,11 @@
         "item": "lemon juice",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 1,
+        "unit": "serving"
       }
     ]
   },
@@ -2054,9 +2128,9 @@
         "unit": "tbsp"
       },
       {
-        "item": "garlic",
+        "item": "Roasted garlic",
         "amount": 2,
-        "unit": "clove"
+        "unit": "serving"
       },
       {
         "item": "salt",
@@ -2081,9 +2155,9 @@
         "unit": "tbsp"
       },
       {
-        "item": "garlic",
+        "item": "Garlic-ginger paste",
         "amount": 2,
-        "unit": "clove"
+        "unit": "serving"
       },
       {
         "item": "lemon juice",
@@ -2111,6 +2185,11 @@
         "item": "vegetable stock",
         "amount": 200,
         "unit": "ml"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 2,
+        "unit": "serving"
       }
     ]
   },
@@ -2135,9 +2214,9 @@
         "unit": "g"
       },
       {
-        "item": "garlic",
-        "amount": 4,
-        "unit": "clove"
+        "item": "Roasted garlic",
+        "amount": 3,
+        "unit": "serving"
       },
       {
         "item": "salt",
@@ -2175,6 +2254,11 @@
         "item": "salt",
         "amount": 2,
         "unit": "g"
+      },
+      {
+        "item": "Roasted garlic",
+        "amount": 1,
+        "unit": "serving"
       }
     ]
   },
@@ -2207,6 +2291,11 @@
         "item": "lemon juice",
         "amount": 2,
         "unit": "tbsp"
+      },
+      {
+        "item": "Garlic-ginger paste",
+        "amount": 2,
+        "unit": "serving"
       }
     ]
   },

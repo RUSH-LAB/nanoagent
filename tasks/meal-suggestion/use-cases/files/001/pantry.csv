@@ -1,84 +1,82 @@
 ingredient,on_hand_g
 "chickpeas, cooked",1200
-"black beans, cooked",1500
-"red lentils, cooked",1320
-firm tofu,600
-tempeh,840
-"quinoa, cooked",720
+"black beans, cooked",230
+"red lentils, cooked",880
+firm tofu,2000
+tempeh,420
+"quinoa, cooked",360
 "brown rice, cooked",1800
-"wholewheat pasta, cooked",1200
+"white rice, cooked",300
+"wholewheat pasta, cooked",400
 "rice noodles, cooked",1800
-"ramen noodles, cooked",400
+"ramen noodles, cooked",1200
 rolled oats,600
-wholemeal bread,720
-corn tortilla,470
-flour tortilla,140
-naan,270
-egg,450
-greek yogurt,2000
-milk,390
-soy milk,380
-oat milk,390
-parmesan,60
-feta,90
+wholemeal bread,150
+corn tortilla,320
+flour tortilla,450
+naan,900
+greek yogurt,300
+milk,2580
+soy milk,260
+oat milk,1530
+parmesan,120
+feta,300
 mozzarella,120
-cheddar,30
-paneer,720
+cheddar,150
+paneer,1200
 butter,30
-ghee,30
-olive oil,1080
-sesame oil,60
-tahini,540
+ghee,80
+olive oil,110
+sesame oil,110
+tahini,900
 peanut butter,580
-almonds,20
+almonds,40
 pine nuts,240
-cashews,600
-coconut milk,2330
+coconut milk,590
 chia seeds,30
+hemp seeds,90
 honey,630
 maple syrup,200
-soy sauce,320
+soy sauce,200
 tamari,440
-Worcestershire sauce,30
+Worcestershire sauce,20
 anchovy fillet,70
-miso paste,280
-green curry paste,600
+miso paste,210
+green curry paste,240
 vegetable stock,2500
-chicken stock,6400
-gelatine leaf,40
-mayonnaise,840
-breadcrumbs,80
-croutons,60
-granola,180
-whey protein,50
+chicken stock,1600
+gelatine leaf,10
+mayonnaise,510
+breadcrumbs,200
+granola,360
+whey protein,30
 pea protein,300
-chicken breast,230
+chicken breast,1500
 turkey mince,150
-beef mince,230
-bacon,230
+beef mince,1500
+bacon,80
+salmon fillet,1400
 canned tuna,1000
 prawns,1500
-cod fillet,180
-spinach,360
-kale,600
-broccoli,2000
-romaine lettuce,360
-tomato,800
-canned tomatoes,4800
-garlic,80
+cod fillet,1800
+spinach,120
+kale,150
+broccoli,300
+romaine lettuce,240
+tomato,320
+onion,1500
+garlic,600
 bell pepper,800
 carrot,800
-sweet potato,2500
-potato,2500
-avocado,140
-cucumber,120
-mushrooms,1500
-courgette,150
+sweet potato,1500
+potato,1000
+cucumber,800
+mushrooms,230
 frozen peas,480
-edamame,150
+edamame,230
 banana,240
 apple,280
-blueberries,150
-lemon juice,750
-basil,600
-salt,30
+blueberries,300
+lemon juice,450
+basil,360
+salt,40

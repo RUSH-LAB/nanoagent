@@ -8,7 +8,7 @@ GOALS = {
     "diet": ["vegan"],
     "max_dishes": 2,
     "max_servings_per_dish": 2,
-    "nutrients": {"protein_g": {"min": 45}, "kcal": {"max": 1200}, "fiber_g": {"min": 18}},
+    "nutrients": {"protein_g": {"min": 35}, "kcal": {"max": 1200}, "fiber_g": {"min": 20}},
 }
 PLANS = optimal_plans(Kitchen(CASES / "files/003"), GOALS)
 EXPECTED = answer(PLANS)

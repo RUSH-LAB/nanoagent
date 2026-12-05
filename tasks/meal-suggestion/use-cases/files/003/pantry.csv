@@ -1,82 +1,85 @@
 ingredient,on_hand_g
-"chickpeas, cooked",4000
+"chickpeas, cooked",800
 "black beans, cooked",1500
-"red lentils, cooked",1320
-firm tofu,2000
-tempeh,210
-"quinoa, cooked",1800
-"brown rice, cooked",360
+firm tofu,200
+tempeh,1400
+"quinoa, cooked",360
+"brown rice, cooked",1800
 "white rice, cooked",2000
-"rice noodles, cooked",540
-"ramen noodles, cooked",2000
-rolled oats,360
+"wholewheat pasta, cooked",2000
+"rice noodles, cooked",1800
+"ramen noodles, cooked",600
+rolled oats,60
 wholemeal bread,440
-corn tortilla,240
-flour tortilla,450
-naan,360
-egg,150
-greek yogurt,1200
-milk,2580
-soy milk,260
-oat milk,2550
-parmesan,80
-feta,60
-mozzarella,240
-cheddar,100
-paneer,720
-butter,30
-ghee,130
-olive oil,650
-sesame oil,170
-tahini,180
-peanut butter,960
-pine nuts,80
-cashews,450
+corn tortilla,160
+flour tortilla,70
+naan,270
+egg,1500
+greek yogurt,2000
+milk,390
+soy milk,510
+oat milk,1020
+parmesan,240
+feta,300
+mozzarella,600
+cheddar,50
+paneer,180
+butter,90
+ghee,20
+olive oil,1080
+sesame oil,110
+tahini,90
+peanut butter,100
+almonds,40
+pine nuts,120
+cashews,600
 coconut milk,3880
-chia seeds,120
+chia seeds,300
 hemp seeds,90
-honey,190
+honey,630
 maple syrup,80
-tamari,330
+soy sauce,320
+tamari,110
+Worcestershire sauce,30
 anchovy fillet,160
-miso paste,140
-green curry paste,60
-vegetable stock,1500
+miso paste,280
+green curry paste,600
+vegetable stock,2500
 chicken stock,4800
 gelatine leaf,10
-mayonnaise,840
-breadcrumbs,120
-croutons,20
+mayonnaise,170
+breadcrumbs,200
 granola,90
-whey protein,180
-pea protein,50
-chicken breast,1500
-turkey mince,1500
-bacon,750
-salmon fillet,210
-canned tuna,600
+whey protein,60
+pea protein,180
+chicken breast,450
+turkey mince,300
+beef mince,230
+bacon,230
+salmon fillet,840
+canned tuna,400
 prawns,1500
-cod fillet,180
-spinach,120
-kale,1000
-broccoli,300
-romaine lettuce,480
-tomato,800
-canned tomatoes,8000
-onion,450
-garlic,80
-bell pepper,160
-carrot,160
-sweet potato,1000
-potato,750
-avocado,280
-cucumber,800
+cod fillet,360
+spinach,180
+kale,200
+broccoli,1200
+romaine lettuce,1200
+tomato,320
+canned tomatoes,1600
+onion,1500
+garlic,600
+bell pepper,320
+carrot,800
+sweet potato,750
+potato,1500
+cucumber,320
+mushrooms,230
 courgette,1000
-frozen peas,320
-edamame,450
+frozen peas,800
 banana,1180
 apple,280
-blueberries,300
-lemon juice,120
+blueberries,1000
+lemon juice,750
 basil,360
-salt,50
+ginger,90
+salt,60
