@@ -1,14 +1,13 @@
 """Reading a task: tasks/<plugin>/, all a run reads (see :func:`use_cases`), its skill's frontmatter, its
 verifiers and its code hash; a case's prepared Python environment; and the HTTPS egress a run may reach.
 
-A verifier is plain code, never a model: Python defining EXPECTED and check(run), importing whatever it needs.
+A verifier is plain code, never a model: Python defining EXPECTED and check(run), importing whatever its task's
+env/ holds, run by that environment's Python (:func:`judge`).
 """
 
 from __future__ import annotations
 
 import hashlib
-import importlib.util
-import inspect
 import ipaddress
 import json
 import os
@@ -17,7 +16,6 @@ import select
 import socket
 import socketserver
 import subprocess
-import sys
 import threading
 import tomllib
 from collections.abc import Iterator, Sequence
@@ -252,41 +250,42 @@ def use_cases(plugin: str) -> list[UseCase]:
     return cases
 
 
-@contextmanager
-def _importable(folder: Path) -> Iterator[None]:
-    """``folder`` first on sys.path while a verifier is imported or checks a run, so it may import any module
-    beside it; afterwards those modules leave sys.modules, so no other task reuses a module of the same name."""
-    sys.path.insert(0, str(folder))
-    try:
-        yield
-    finally:
-        sys.path.remove(str(folder))
-        for name, module in list(sys.modules.items()):
-            if getattr(module, "__file__", None) and Path(module.__file__).resolve().is_relative_to(folder.resolve()):
-                del sys.modules[name]
+# What judge runs in the task's Python: the verifier file imported with its own folder first on sys.path, then
+# its EXPECTED and, given a run's folder, check(run), written as JSON to the stdout it started with. What the
+# verifier, or a process it starts, prints goes to stderr.
+JUDGE = """
+import importlib.util, inspect, json, os, sys
+from pathlib import Path
+out = os.fdopen(os.dup(1), "w")
+os.dup2(2, 1)
+path = Path(sys.argv[1])
+sys.path.insert(0, str(path.parent))
+spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+if not hasattr(module, "EXPECTED"):
+    raise SystemExit(f"{path} must define EXPECTED: a verifier holds the case's expected answer")
+if not callable(getattr(module, "check", None)) or list(inspect.signature(module.check).parameters) != ["run"]:
+    raise SystemExit(f"{path} must define `def check(run):` with exactly one argument, run")
+json.dump({"expected": module.EXPECTED, "check": module.check(Path(sys.argv[2])) if len(sys.argv) > 2 else None}, out)
+out.close()
+"""
 
 
-def load_verifier(path: Path) -> Any:
-    """A case's verifier file, imported with its own folder importable, so it may import anything: the
-    standard library, the benchmark's packages or modules beside it. It must define EXPECTED, the case's
-    expected answer, and check(run); otherwise a clear failure. Its check is called through :func:`run_check`
-    with the run's folder: what the agent left in run/workspace, its entries in run/transcript.json and its
-    model calls in run/raw."""
-    spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
-    module = importlib.util.module_from_spec(spec)
-    with _importable(path.parent):
-        spec.loader.exec_module(module)
-    if not hasattr(module, "EXPECTED"):
-        raise ValueError(f"{path} must define EXPECTED: a verifier holds the case's expected answer")
-    if not callable(getattr(module, "check", None)) or list(inspect.signature(module.check).parameters) != ["run"]:
-        raise ValueError(f"{path} must define `def check(run):` with exactly one argument, run")
-    return module
-
-
-def run_check(verifier: Any, run: Path) -> dict[str, Any]:
-    """A loaded verifier's check(run), on the run's folder, returned as is, which must be exactly {"correct": bool, "reason": str}."""
-    with _importable(Path(verifier.__file__).parent):
-        verdict = verifier.check(run)
-    if not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str):
-        raise TypeError(f'{verifier.__file__}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
-    return verdict
+def judge(path: Path, environment: Path, run: Path | None = None) -> dict[str, Any]:
+    """A case's verifier file run in ``environment``, its task's env/ synced by :func:`env_sync` (the Python the
+    agent got), by its python, isolated (``-I``), with only the verifier's own folder importable:
+    ``{"expected": EXPECTED, "check": check(run)}``, check on the run's folder (what the agent left in
+    run/workspace, its entries in run/transcript.json and its model calls in run/raw), null without ``run``.
+    The verifier must define EXPECTED, which JSON holds, and check(run), which returns exactly {"correct": bool,
+    "reason": str}; a verifier that fails or returns anything else is a clear failure."""
+    command = [str(environment / "bin" / "python"), "-I", "-c", JUDGE, str(path), *([] if run is None else [str(run)])]
+    env = {key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}
+    completed = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
+    if completed.returncode:
+        raise RuntimeError(f"the verifier {path} failed: {completed.stderr.strip()[-2000:]}")
+    judged = json.loads(completed.stdout)
+    verdict = judged["check"]
+    if run is not None and (not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str)):
+        raise TypeError(f'{path}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
+    return judged

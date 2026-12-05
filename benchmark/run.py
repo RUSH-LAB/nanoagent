@@ -8,8 +8,9 @@ Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
 The harness gets the config's system prompt, the use case's prompt
 verbatim and the task's skill folder, installed in the folder of its private home it reads skills from; the
-use case's verifier file judges what the run left (its folder: workspace/, transcript.json and raw/) against its stored
-EXPECTED, once transcript.json is written and before result.json is. A run reads only tasks/<plugin>/
+use case's verifier file, run by the task's Python environment the agent got (plugins.judge), judges what the run left
+(its folder: workspace/, transcript.json and raw/) against its EXPECTED, once transcript.json is written and before
+result.json is. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this task code
 and benchmark version (plugins.task_code_hash, plugins.benchmark_version), case, harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
@@ -371,9 +372,10 @@ def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, m
     return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], verifier: Any, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
-    """The run's result (Result): its transcript written first, then, when the harness ended without an error,
-    the verifier's check(run) on the run's folder, then result.json."""
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], venv: Path, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
+    """The run's result (Result): its transcript written first, then the verifier, run in ``venv``, the task's
+    Python environment the agent got: its EXPECTED and, when the harness ended without an error, its check(run)
+    on the run's folder; then result.json."""
     usage, cost_usd = spent(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
@@ -381,7 +383,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
     trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
     write_output(str(home / "transcript.json"), Transcript(trace, calls))
-    check = None if done["error"] is not None else plugins.run_check(verifier, home)
+    judged = plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, None if done["error"] is not None else home)
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
     spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
@@ -403,7 +405,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         },
         given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
-            "check": check, "error": done["error"], "expected": verifier.EXPECTED, "final_message": done["answer"],
+            "check": judged["check"], "error": done["error"], "expected": judged["expected"], "final_message": done["answer"],
             "verifier": str(case.verifier),
         },
         workspace=workspace,
@@ -526,17 +528,16 @@ def workspace_record(case: plugins.UseCase, workspace: Path) -> dict[str, Any]:
 def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the run's folder against its EXPECTED."""
-    verifier = plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
     home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness.value)
     try:
-        return work_use_case(config, task_code_hash, benchmark_version, case, verifier, home, folder, started)
+        return work_use_case(config, task_code_hash, benchmark_version, case, home, folder, started)
     except Exception:
         # Setup that fails leaves the run no result: its error is kept in the run's folder.
         (home / "setup_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
         raise
 
 
-def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase, verifier: Any, home: Path, folder: RunFolder, started: str) -> Result:
+def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase, home: Path, folder: RunFolder, started: str) -> Result:
     workspace = folder.workspace.resolve()
     # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
     times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
@@ -549,20 +550,22 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
     # The run's sandbox folder, .sandbox/<8 random characters>/, short so a Unix socket's path in its temp folder
     # fits macOS's 104 bytes (a run folder's path is longer): the task's Python environment, built offline
     # before the harness starts, off its clock (the harness reads it and the Python install it runs on), and
-    # the harness's home, temp and bin (coding_environment). Removed once the harness ends: raw/ keeps the
-    # harness's records.
+    # the harness's home, temp and bin (coding_environment). The verifier runs in that environment too, which the
+    # harness cannot write: once before the harness starts, so a verifier that cannot compute its EXPECTED fails
+    # the setup, and once its run is recorded. Removed then: raw/ keeps the harness's records.
     skill = case.skill.read_text(encoding="utf-8")
     SANDBOXES.mkdir(exist_ok=True)
     sandbox = Path(tempfile.mkdtemp(prefix="", dir=SANDBOXES))
     try:
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
+        plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
         done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
+        return record(config, home, folder, done, venv, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
     finally:
         shutil.rmtree(sandbox)
-    return record(config, home, folder, done, verifier, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
 
 
 def main(config: RunConfig) -> int:
@@ -581,7 +584,6 @@ def main(config: RunConfig) -> int:
     if not use_cases:
         raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
     for case in use_cases.values():
-        plugins.load_verifier(plugins.TASKS / case.plugin / case.verifier)
         # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
         plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     ids = list(use_cases)

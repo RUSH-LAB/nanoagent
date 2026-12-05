@@ -58,7 +58,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 ## 5. The verifiers
 
-`verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. It may import whatever it needs; a package the benchmark's Python lacks goes into the root `pyproject.toml`.
+`verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`; `EXPECTED` is a JSON value. It runs in the task's `env/`, so it imports only the standard library, the modules beside it and the packages `env/` lists: a package it needs goes into `env/pyproject.toml`, never the root one.
 
 `EXPECTED` is never a pasted answer. The verifier computes it with code from the case's original input: its starting files, read from `tasks/<task>/use-cases/` and never from the run's workspace, which the agent may have changed, or the data its prompt tells in words. The solver, written from the skill's rules, sits beside the verifiers in `verifiers/` and is shared by the five cases:
 
@@ -95,7 +95,7 @@ Every box must hold. Check the ones marked (code) with a program, not by eye.
 
 Task
 - [ ] Written to `tasks/<task>/` in the layout of section 1.
-- [ ] `env/` holds `.python-version`, `pyproject.toml` and `uv.lock`, with every package the skill's tools or the job need.
+- [ ] `env/` holds `.python-version`, `pyproject.toml` and `uv.lock`, with every package the skill's tools, the job or the verifiers need.
 
 Skill
 - [ ] Plain English and general, with every rule that decides the answer.

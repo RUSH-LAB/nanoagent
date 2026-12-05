@@ -16,7 +16,7 @@ Stop and report why if `submissions/invalid.json` lists the task, or if no code 
 
 ## 2. Compute EXPECTED with the student's code
 
-The student's code is the solver of write-task's verifiers. Find the function that computes the answer from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) in `src/plugin/`: e.g. `plugin.rules.split` (bill-split), `plugin.recount.recount_election` (zl166-ranked-choice-recounter), `plugin.grading.graded` (grade-calculator), `plugin.standings.Table` (group-stage-standings). Copy it, with the submission's modules it imports (`contract.py` among them when it needs its types), into `tasks/<task>/verifiers/`, unchanged except for its imports and what `uv run ruff check .` reports, and add any package it needs to the root `pyproject.toml`. Each verifier builds its case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it, its starting files read from `use-cases/files/<NNN>/`, calls that code and sets EXPECTED to the result written in the skill's form. If the code rejects an input, change the case.
+The student's code is the solver of write-task's verifiers. Find the function that computes the answer from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) in `src/plugin/`: e.g. `plugin.rules.split` (bill-split), `plugin.recount.recount_election` (zl166-ranked-choice-recounter), `plugin.grading.graded` (grade-calculator), `plugin.standings.Table` (group-stage-standings). Copy it, with the submission's modules it imports (`contract.py` among them when it needs its types), into `tasks/<task>/verifiers/`, unchanged except for its imports and what `uv run ruff check .` reports, and add any package it needs to the task's `env/pyproject.toml`. Each verifier builds its case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it, its starting files read from `use-cases/files/<NNN>/`, calls that code and sets EXPECTED to the result written in the skill's form. If the code rejects an input, change the case.
 
 ## 3. Carry over and drop
 
@@ -59,6 +59,8 @@ def folder(result):
 task = sys.argv[1]
 cases = plugins.use_cases(task)
 assert [case.id for case in cases] == ["001", "002", "003", "004", "005"], [case.id for case in cases]
+env = Path(tempfile.mkdtemp()) / "venv"
+plugins.env_sync(cases[0].env, env, offline=False)  # the task's env/, which its verifiers run in
 [skill] = (plugins.TASKS / task / "skill").glob("*/SKILL.md")
 front = plugins.skill_frontmatter(skill.read_text())
 assert FORM.strip() and FORM in skill.read_text(), "FORM is not quoted verbatim from SKILL.md"
@@ -67,11 +69,12 @@ for case in cases:
     assert front["name"] not in case.prompt.lower(), case.id
     machine = re.findall(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", case.prompt, re.M)
     assert not machine, (case.id, "machine syntax in the prompt", machine)
-    verifier = plugins.load_verifier(plugins.TASKS / task / case.verifier)
-    for result in right(verifier.EXPECTED):
-        verdict = plugins.run_check(verifier, folder(result))
+    verifier = plugins.TASKS / task / case.verifier
+    expected = plugins.judge(verifier, env)["expected"]
+    for result in right(expected):
+        verdict = plugins.judge(verifier, env, folder(result))["check"]
         assert verdict["correct"], (case.id, verdict)
-    verdict = plugins.run_check(verifier, folder(wrong(verifier.EXPECTED)))
+    verdict = plugins.judge(verifier, env, folder(wrong(expected)))["check"]
     assert not verdict["correct"], (case.id, verdict)
     print(case.id, "rejects:", verdict["reason"])
 assert not list((plugins.TASKS / task / "use-cases" / "files").glob("*.json")), "a sidecar is left"
@@ -85,10 +88,10 @@ Then reread the skill and every prompt against write-task's checklist; the synta
 
 ## 5. Commit
 
-When it validates, remove the old task in the same commit and commit only the task, with any package its verifiers added:
+When it validates, remove the old task in the same commit and commit only the task:
 
 ```bash
-git rm -r -q old-versions/<task> && git add -A tasks/<task> pyproject.toml uv.lock && git commit -m "<task>: natural skill and 5 use cases"
+git rm -r -q old-versions/<task> && git add -A tasks/<task> && git commit -m "<task>: natural skill and 5 use cases"
 ```
 
 For a task rewritten in place, leave out the `git rm`.
