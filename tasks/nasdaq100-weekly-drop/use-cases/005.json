@@ -5,6 +5,7 @@
     "constituents.json": "use-cases/files/005/constituents.json",
     "notices.txt": "use-cases/files/005/notices.txt",
     "calendar.csv": "use-cases/files/005/calendar.csv",
-    "trades.csv": "use-cases/files/005/trades.csv"
+    "trades.csv": "use-cases/files/005/trades.csv",
+    "trade_corrections.csv": "use-cases/files/005/trade_corrections.csv"
   }
 }

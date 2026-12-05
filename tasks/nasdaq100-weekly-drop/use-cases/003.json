@@ -1,10 +1,11 @@
 {
-  "prompt": "Forwarding this from our risk desk: \"Please send back the Nasdaq-100 constituents that dropped 5% or more over the past week, as of 10:00 am Eastern on Thursday, December 3, 2026. The data snapshot we took at that time is attached: members, the notices feed, the trading calendar and the full trade tape.\" Can you work it out for me?",
+  "prompt": "Forwarding this from our risk desk: \"Please send back the Nasdaq-100 constituents that dropped 5% or more over the past week, as of 10:00 am Eastern on Thursday, December 3, 2026. The data snapshot we took at that time is attached: members, the notices feed, the trading calendar, the full trade tape and the trade corrections.\" Can you work it out for me?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "constituents.json": "use-cases/files/003/constituents.json",
     "notices.txt": "use-cases/files/003/notices.txt",
     "calendar.csv": "use-cases/files/003/calendar.csv",
-    "trades.csv": "use-cases/files/003/trades.csv"
+    "trades.csv": "use-cases/files/003/trades.csv",
+    "trade_corrections.csv": "use-cases/files/003/trade_corrections.csv"
   }
 }

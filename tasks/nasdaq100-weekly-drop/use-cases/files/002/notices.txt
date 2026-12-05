@@ -4,6 +4,12 @@ NXP Semiconductors N.V. Announces Stock Split
 NXP Semiconductors N.V. (Nasdaq: NXPI) today announced that its Board of Directors approved a forward stock split of its common stock. Shareholders of record as of the close of business on Thursday, November 12, 2026 will receive three additional shares for each share held, distributed after the close of trading on Thursday, November 19, 2026.
 ------------------------------------------------------------------------
 
+Published: 2026-11-10 20:00 ET
+Okta, Inc. to Join the Nasdaq-100 Index Beginning Monday, December 7, 2026
+
+Nasdaq announced today that Okta, Inc. (Nasdaq: OKTA) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Monday, December 7, 2026. Okta, Inc. will replace DexCom, Inc. (Nasdaq: DXCM) in the Nasdaq-100 Index after it no longer met the index's eligibility criteria.
+------------------------------------------------------------------------
+
 Published: 2026-11-13 21:00 ET
 Docusign, Inc. to Join the Nasdaq-100 Index Beginning Monday, December 21, 2026
 
@@ -22,6 +28,12 @@ Cisco Systems, Inc. Declares Quarterly Cash Dividend
 Cisco Systems, Inc. (Nasdaq: CSCO) today declared a quarterly cash dividend of $0.41 per share, payable on Tuesday, December 15, 2026 to shareholders of record as of Tuesday, November 24, 2026. The ex-dividend date is Tuesday, November 24, 2026.
 ------------------------------------------------------------------------
 
+Published: 2026-11-17 19:00 ET
+Update: Effective Date Changed for Okta, Inc. Addition to the Nasdaq-100 Index
+
+Nasdaq today announced that the effective date of the previously announced addition of Okta, Inc. (Nasdaq: OKTA) to the Nasdaq-100 Index (NDX), replacing DexCom, Inc. (Nasdaq: DXCM), has been changed. Okta, Inc. will now become a component of the Nasdaq-100 Index prior to market open on Tuesday, November 24, 2026, instead of Monday, December 7, 2026 as previously announced.
+------------------------------------------------------------------------
+
 Published: 2026-11-18 20:00 ET
 Super Micro Computer, Inc. to Join the Nasdaq Next Generation 100 Index Beginning Monday, November 23, 2026
 
@@ -32,4 +44,10 @@ Published: 2026-11-19 08:30 ET
 NVIDIA Corporation to Report Quarterly Results
 
 NVIDIA Corporation (Nasdaq: NVDA) will report its quarterly financial results after the market closes on Tuesday, November 24, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-20 19:30 ET
+Update: Effective Date Changed for Okta, Inc. Addition to the Nasdaq-100 Index
+
+Nasdaq today announced that the effective date of the previously announced addition of Okta, Inc. (Nasdaq: OKTA) to the Nasdaq-100 Index (NDX), replacing DexCom, Inc. (Nasdaq: DXCM), has been changed. Okta, Inc. will now become a component of the Nasdaq-100 Index prior to market open on Monday, December 14, 2026, instead of Tuesday, November 24, 2026 as previously announced.
 ------------------------------------------------------------------------

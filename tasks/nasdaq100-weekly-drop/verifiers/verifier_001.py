@@ -12,9 +12,11 @@ NOTICES = [
     {"published": "2026-10-05 20:00", "kind": "index", "index": "Nasdaq-100", "add": "WDC", "remove": "CSGP", "effective": "2026-10-12"},
     {"published": "2026-10-05 20:05", "kind": "index", "index": "Nasdaq Q-50", "add": "INSM", "remove": "NTAP", "effective": "2026-10-12"},
     {"published": "2026-10-06 18:00", "kind": "index", "index": "Nasdaq-100", "add": "STX", "remove": "BIIB", "effective": "2026-10-19"},
+    {"published": "2026-10-06 20:30", "kind": "index", "index": "Nasdaq-100", "add": "ALGN", "remove": "ROST", "effective": "2026-10-14"},
     {"published": "2026-10-07 16:15", "kind": "dividend", "symbol": "KDP", "amount": "3.00", "ex": "2026-10-14"},
     {"published": "2026-10-07 16:30", "kind": "split", "symbol": "TTD", "phrase": "for", "n": 2, "m": 1, "record": "2026-10-08", "payable": "2026-10-13", "trading": "2026-10-14"},
     {"published": "2026-10-08 08:00", "kind": "other"},
+    {"published": "2026-10-09 18:00", "kind": "withdrawn", "add": "ALGN", "remove": "ROST"},
 ]
 EXPECTED = weekly_drops("001", "2026-10-17 09:00", NOTICES)
 
