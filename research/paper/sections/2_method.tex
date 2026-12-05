@@ -66,7 +66,6 @@ No expected output is typed in by hand or produced by a model, since the verifie
 The verifier of a use case is a deterministic program, not a language model, that decides whether a run is right or wrong.
 It computes the expected output itself, with code that applies the rules of the skill to the original input files of the use case, which it reads from the task and not from the workspace of the run.
 Where the input cannot give the answer, the verifier holds only the ground-truth facts and computes the rest, for example the digit that each handwritten image shows in the mnist-math task.
-\todo[inline]{So far only mnist-math and uk-dbt-flight-policy compute their expected outputs, and the other tasks still hold them typed in. Rebuild their verifiers by this rule.}
 It then reads the answer of the agent from the last answer block of the final reply, which is the last assistant message of the transcript, ignoring whitespace and blank lines, and reads any files the skill requires from the workspace.
 Because the skill fixes the exact form of the result, the verifier can parse the result by fixed rules, and it checks exactly what the skill states and nothing more.
 A run is right when every checked value equals the expected output and wrong otherwise, and the verifier names the first mismatch as its reason.
