@@ -1,0 +1,11 @@
+{
+  "prompt": "As of 7 am New York time on Monday, July 6, 2026, which Nasdaq-100 stocks are down 5% or more over the past week? The files are in this folder.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "constituents.json": "use-cases/files/005/constituents.json",
+    "index_changes.csv": "use-cases/files/005/index_changes.csv",
+    "corporate_actions.csv": "use-cases/files/005/corporate_actions.csv",
+    "calendar.csv": "use-cases/files/005/calendar.csv",
+    "trades.csv": "use-cases/files/005/trades.csv"
+  }
+}

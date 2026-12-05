@@ -1,0 +1,11 @@
+{
+  "prompt": "It's 8 in the morning on Tuesday, January 20, 2026, New York time, and I want to know which Nasdaq-100 stocks lost 5% or more over the past week. I dumped the member list, the index changes, corporate actions, the exchange calendar and the trade tape into this folder.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "constituents.json": "use-cases/files/004/constituents.json",
+    "index_changes.csv": "use-cases/files/004/index_changes.csv",
+    "corporate_actions.csv": "use-cases/files/004/corporate_actions.csv",
+    "calendar.csv": "use-cases/files/004/calendar.csv",
+    "trades.csv": "use-cases/files/004/trades.csv"
+  }
+}

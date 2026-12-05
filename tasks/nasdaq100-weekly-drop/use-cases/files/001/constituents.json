@@ -1,0 +1,409 @@
+{
+  "as_of": "2026-10-02 20:00",
+  "members": [
+    {
+      "symbol": "AAPL",
+      "company": "Apple Inc."
+    },
+    {
+      "symbol": "ABNB",
+      "company": "Airbnb, Inc."
+    },
+    {
+      "symbol": "ADBE",
+      "company": "Adobe Inc."
+    },
+    {
+      "symbol": "ADI",
+      "company": "Analog Devices, Inc."
+    },
+    {
+      "symbol": "ADP",
+      "company": "Automatic Data Processing, Inc."
+    },
+    {
+      "symbol": "ADSK",
+      "company": "Autodesk, Inc."
+    },
+    {
+      "symbol": "AEP",
+      "company": "American Electric Power Company, Inc."
+    },
+    {
+      "symbol": "AMAT",
+      "company": "Applied Materials, Inc."
+    },
+    {
+      "symbol": "AMD",
+      "company": "Advanced Micro Devices, Inc."
+    },
+    {
+      "symbol": "AMGN",
+      "company": "Amgen Inc."
+    },
+    {
+      "symbol": "AMZN",
+      "company": "Amazon.com, Inc."
+    },
+    {
+      "symbol": "APP",
+      "company": "AppLovin Corporation"
+    },
+    {
+      "symbol": "ARM",
+      "company": "Arm Holdings plc"
+    },
+    {
+      "symbol": "ASML",
+      "company": "ASML Holding N.V."
+    },
+    {
+      "symbol": "AVGO",
+      "company": "Broadcom Inc."
+    },
+    {
+      "symbol": "AXON",
+      "company": "Axon Enterprise, Inc."
+    },
+    {
+      "symbol": "AZN",
+      "company": "AstraZeneca PLC"
+    },
+    {
+      "symbol": "BIIB",
+      "company": "Biogen Inc."
+    },
+    {
+      "symbol": "BKNG",
+      "company": "Booking Holdings Inc."
+    },
+    {
+      "symbol": "BKR",
+      "company": "Baker Hughes Company"
+    },
+    {
+      "symbol": "CCEP",
+      "company": "Coca-Cola Europacific Partners PLC"
+    },
+    {
+      "symbol": "CDNS",
+      "company": "Cadence Design Systems, Inc."
+    },
+    {
+      "symbol": "CDW",
+      "company": "CDW Corporation"
+    },
+    {
+      "symbol": "CEG",
+      "company": "Constellation Energy Corporation"
+    },
+    {
+      "symbol": "CHTR",
+      "company": "Charter Communications, Inc."
+    },
+    {
+      "symbol": "CMCSA",
+      "company": "Comcast Corporation"
+    },
+    {
+      "symbol": "COST",
+      "company": "Costco Wholesale Corporation"
+    },
+    {
+      "symbol": "CPRT",
+      "company": "Copart, Inc."
+    },
+    {
+      "symbol": "CRWD",
+      "company": "CrowdStrike Holdings, Inc."
+    },
+    {
+      "symbol": "CSCO",
+      "company": "Cisco Systems, Inc."
+    },
+    {
+      "symbol": "CSGP",
+      "company": "CoStar Group, Inc."
+    },
+    {
+      "symbol": "CSX",
+      "company": "CSX Corporation"
+    },
+    {
+      "symbol": "CTAS",
+      "company": "Cintas Corporation"
+    },
+    {
+      "symbol": "CTSH",
+      "company": "Cognizant Technology Solutions Corporation"
+    },
+    {
+      "symbol": "DASH",
+      "company": "DoorDash, Inc."
+    },
+    {
+      "symbol": "DDOG",
+      "company": "Datadog, Inc."
+    },
+    {
+      "symbol": "DXCM",
+      "company": "DexCom, Inc."
+    },
+    {
+      "symbol": "EA",
+      "company": "Electronic Arts Inc."
+    },
+    {
+      "symbol": "EXC",
+      "company": "Exelon Corporation"
+    },
+    {
+      "symbol": "FANG",
+      "company": "Diamondback Energy, Inc."
+    },
+    {
+      "symbol": "FAST",
+      "company": "Fastenal Company"
+    },
+    {
+      "symbol": "FTNT",
+      "company": "Fortinet, Inc."
+    },
+    {
+      "symbol": "GEHC",
+      "company": "GE HealthCare Technologies Inc."
+    },
+    {
+      "symbol": "GFS",
+      "company": "GlobalFoundries Inc."
+    },
+    {
+      "symbol": "GILD",
+      "company": "Gilead Sciences, Inc."
+    },
+    {
+      "symbol": "GOOG",
+      "company": "Alphabet Inc. Class C"
+    },
+    {
+      "symbol": "GOOGL",
+      "company": "Alphabet Inc. Class A"
+    },
+    {
+      "symbol": "HON",
+      "company": "Honeywell International Inc."
+    },
+    {
+      "symbol": "IDXX",
+      "company": "IDEXX Laboratories, Inc."
+    },
+    {
+      "symbol": "INTC",
+      "company": "Intel Corporation"
+    },
+    {
+      "symbol": "INTU",
+      "company": "Intuit Inc."
+    },
+    {
+      "symbol": "ISRG",
+      "company": "Intuitive Surgical, Inc."
+    },
+    {
+      "symbol": "KDP",
+      "company": "Keurig Dr Pepper Inc."
+    },
+    {
+      "symbol": "KLAC",
+      "company": "KLA Corporation"
+    },
+    {
+      "symbol": "LIN",
+      "company": "Linde plc"
+    },
+    {
+      "symbol": "LRCX",
+      "company": "Lam Research Corporation"
+    },
+    {
+      "symbol": "LULU",
+      "company": "Lululemon Athletica Inc."
+    },
+    {
+      "symbol": "MAR",
+      "company": "Marriott International, Inc."
+    },
+    {
+      "symbol": "MCHP",
+      "company": "Microchip Technology Incorporated"
+    },
+    {
+      "symbol": "MDB",
+      "company": "MongoDB, Inc."
+    },
+    {
+      "symbol": "MDLZ",
+      "company": "Mondelez International, Inc."
+    },
+    {
+      "symbol": "MELI",
+      "company": "MercadoLibre, Inc."
+    },
+    {
+      "symbol": "META",
+      "company": "Meta Platforms, Inc."
+    },
+    {
+      "symbol": "MNST",
+      "company": "Monster Beverage Corporation"
+    },
+    {
+      "symbol": "MRVL",
+      "company": "Marvell Technology, Inc."
+    },
+    {
+      "symbol": "MSFT",
+      "company": "Microsoft Corporation"
+    },
+    {
+      "symbol": "MSTR",
+      "company": "Strategy Inc"
+    },
+    {
+      "symbol": "MU",
+      "company": "Micron Technology, Inc."
+    },
+    {
+      "symbol": "NFLX",
+      "company": "Netflix, Inc."
+    },
+    {
+      "symbol": "NVDA",
+      "company": "NVIDIA Corporation"
+    },
+    {
+      "symbol": "NXPI",
+      "company": "NXP Semiconductors N.V."
+    },
+    {
+      "symbol": "ODFL",
+      "company": "Old Dominion Freight Line, Inc."
+    },
+    {
+      "symbol": "ON",
+      "company": "ON Semiconductor Corporation"
+    },
+    {
+      "symbol": "ORLY",
+      "company": "O'Reilly Automotive, Inc."
+    },
+    {
+      "symbol": "PANW",
+      "company": "Palo Alto Networks, Inc."
+    },
+    {
+      "symbol": "PAYX",
+      "company": "Paychex, Inc."
+    },
+    {
+      "symbol": "PCAR",
+      "company": "PACCAR Inc"
+    },
+    {
+      "symbol": "PDD",
+      "company": "PDD Holdings Inc."
+    },
+    {
+      "symbol": "PEP",
+      "company": "PepsiCo, Inc."
+    },
+    {
+      "symbol": "PLTR",
+      "company": "Palantir Technologies Inc."
+    },
+    {
+      "symbol": "PYPL",
+      "company": "PayPal Holdings, Inc."
+    },
+    {
+      "symbol": "QCOM",
+      "company": "QUALCOMM Incorporated"
+    },
+    {
+      "symbol": "REGN",
+      "company": "Regeneron Pharmaceuticals, Inc."
+    },
+    {
+      "symbol": "ROP",
+      "company": "Roper Technologies, Inc."
+    },
+    {
+      "symbol": "ROST",
+      "company": "Ross Stores, Inc."
+    },
+    {
+      "symbol": "SBUX",
+      "company": "Starbucks Corporation"
+    },
+    {
+      "symbol": "SHOP",
+      "company": "Shopify Inc."
+    },
+    {
+      "symbol": "SNPS",
+      "company": "Synopsys, Inc."
+    },
+    {
+      "symbol": "TEAM",
+      "company": "Atlassian Corporation"
+    },
+    {
+      "symbol": "TMUS",
+      "company": "T-Mobile US, Inc."
+    },
+    {
+      "symbol": "TRI",
+      "company": "Thomson Reuters Corporation"
+    },
+    {
+      "symbol": "TSLA",
+      "company": "Tesla, Inc."
+    },
+    {
+      "symbol": "TTD",
+      "company": "The Trade Desk, Inc."
+    },
+    {
+      "symbol": "TTWO",
+      "company": "Take-Two Interactive Software, Inc."
+    },
+    {
+      "symbol": "TXN",
+      "company": "Texas Instruments Incorporated"
+    },
+    {
+      "symbol": "VRSK",
+      "company": "Verisk Analytics, Inc."
+    },
+    {
+      "symbol": "VRTX",
+      "company": "Vertex Pharmaceuticals Incorporated"
+    },
+    {
+      "symbol": "WBD",
+      "company": "Warner Bros. Discovery, Inc."
+    },
+    {
+      "symbol": "WDAY",
+      "company": "Workday, Inc."
+    },
+    {
+      "symbol": "XEL",
+      "company": "Xcel Energy Inc."
+    },
+    {
+      "symbol": "ZS",
+      "company": "Zscaler, Inc."
+    }
+  ]
+}
