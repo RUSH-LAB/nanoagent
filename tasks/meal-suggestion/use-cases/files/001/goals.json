@@ -7,10 +7,10 @@
   "max_servings_per_dish": 2,
   "nutrients": {
     "protein_g": {
-      "min": 70
+      "min": 60
     },
     "kcal": {
-      "max": 1500
+      "max": 1600
     },
     "fiber_g": {
       "min": 35

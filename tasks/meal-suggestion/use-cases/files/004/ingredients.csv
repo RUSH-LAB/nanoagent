@@ -1,89 +1,89 @@
-name,unit,per,kcal,protein_g,carbs_g,fat_g,fiber_g,sodium_mg,cost_cents,tags
-"chickpeas, cooked",g,100,164,8.9,27.4,2.6,7.6,7,45,
-"black beans, cooked",g,100,132,8.9,23.7,0.5,8.7,2,40,
-"red lentils, cooked",g,100,116,9,20.1,0.4,7.9,2,35,
-firm tofu,g,100,144,15.8,3.5,8.7,2.3,14,90,soy
-tempeh,g,100,192,20.3,7.6,10.8,5,9,160,soy
-"quinoa, cooked",g,100,120,4.4,21.3,1.9,2.8,7,60,
-"brown rice, cooked",g,100,123,2.7,25.6,1,1.6,4,25,
-"white rice, cooked",g,100,130,2.7,28.2,0.3,0.4,1,20,
-"wholewheat pasta, cooked",g,100,149,5.8,30.1,1.7,3.9,4,30,gluten
-"rice noodles, cooked",g,100,108,1.8,24,0.2,1,19,35,
-"ramen noodles, cooked",g,100,138,4.5,25,2,1.2,80,40,gluten
-rolled oats,g,100,379,13.2,67.7,6.5,10.1,6,30,gluten
-wholemeal bread,slice,1,81,4,13.8,1.1,1.9,146,25,gluten
-corn tortilla,piece,1,52,1.4,10.7,0.7,1.5,11,15,
-flour tortilla,piece,1,140,3.7,23.6,3.5,1.4,340,20,gluten
-naan,piece,1,262,8.7,45.4,5.1,2,418,40,gluten dairy
-egg,piece,1,72,6.3,0.4,4.8,0,71,30,egg
-greek yogurt,g,100,73,9.9,3.9,2,0,34,70,dairy
-milk,ml,100,50,3.4,4.8,2,0,44,12,dairy
-soy milk,ml,100,33,2.9,1.8,1.6,0.4,40,16,soy
-oat milk,ml,100,46,1,6.6,1.5,0.8,42,18,
-parmesan,g,100,392,35.8,3.2,25.8,0,1600,250,dairy animal_rennet
-feta,g,100,264,14.2,4.1,21.3,0,917,150,dairy
-mozzarella,g,100,280,27.5,3.1,17.1,0,627,130,dairy
-cheddar,g,100,403,24.9,1.3,33.1,0,621,140,dairy animal_rennet
-paneer,g,100,296,20,3.6,22,0,18,160,dairy
-butter,tbsp,1,100,0.1,0,11.4,0,1,12,dairy
-ghee,tbsp,1,112,0,0,12.7,0,0,18,dairy
-olive oil,tbsp,1,119,0,0,13.5,0,0,15,
-sesame oil,tbsp,1,120,0,0,13.6,0,0,20,sesame
-tahini,tbsp,1,89,2.6,3.2,8.1,1.4,17,20,sesame
-peanut butter,tbsp,1,94,4,3.1,8.1,1,73,12,peanut
-almonds,g,100,579,21.2,21.6,49.9,12.5,1,200,tree_nut
-pine nuts,g,100,673,13.7,13.1,68.4,3.7,2,600,tree_nut
-cashews,g,100,553,18.2,30.2,43.9,3.3,12,230,tree_nut
-coconut milk,ml,100,197,2,2.8,21.3,0,13,30,
-chia seeds,g,100,486,16.5,42.1,30.7,34.4,16,120,
-hemp seeds,g,100,553,31.6,8.7,48.8,4,5,300,
-honey,tbsp,1,64,0.1,17.3,0,0,1,10,honey
-maple syrup,tbsp,1,52,0,13.4,0,0,2,25,
-soy sauce,tbsp,1,9,1.3,0.8,0.1,0.1,879,5,soy gluten
-tamari,tbsp,1,11,1.9,1,0,0.1,1005,9,soy
-fish sauce,tbsp,1,6,0.9,0.7,0,0,1413,6,fish
-Worcestershire sauce,tbsp,1,13,0,3.3,0,0,167,6,fish
-anchovy fillet,piece,1,8,1.2,0,0.4,0,147,15,fish
-miso paste,tbsp,1,34,2.2,4.3,1,0.9,634,10,soy
-green curry paste,tbsp,1,18,0.4,2.4,0.9,0.6,450,20,shellfish
-vegetable stock,ml,100,6,0.2,1.1,0.1,0,220,5,
-chicken stock,ml,100,15,1.6,1.2,0.5,0,280,6,poultry
-gelatine leaf,piece,1,7,1.7,0,0,0,4,20,gelatin
-mayonnaise,tbsp,1,94,0.1,0.1,10.3,0,88,8,egg
-breadcrumbs,g,100,395,13.4,71.9,5.3,4.5,732,30,gluten
-croutons,g,100,407,11.9,73.5,6.6,5.1,698,60,gluten
-granola,g,100,471,10,64,20,7,26,90,gluten tree_nut honey
-whey protein,g,100,400,80,8,6,0,200,300,dairy
-pea protein,g,100,380,80,4,6,1,750,280,
-chicken breast,g,100,165,31,0,3.6,0,74,110,poultry
-turkey mince,g,100,170,21,0,9.4,0,72,95,poultry
-beef mince,g,100,137,21.4,0,5,0,66,120,meat
-bacon,slice,1,43,3,0.1,3.3,0,137,30,meat
-salmon fillet,g,100,208,20.4,0,13.4,0,59,250,fish
-canned tuna,g,100,116,25.5,0,0.8,0,247,120,fish
-prawns,g,100,99,24,0.2,0.3,0,111,280,shellfish
-cod fillet,g,100,82,17.8,0,0.7,0,54,200,fish
-spinach,g,100,23,2.9,3.6,0.4,2.2,79,40,
-kale,g,100,49,4.3,8.8,0.9,3.6,38,45,
-broccoli,g,100,34,2.8,6.6,0.4,2.6,33,30,
-romaine lettuce,g,100,17,1.2,3.3,0.3,2.1,8,25,
-tomato,g,100,18,0.9,3.9,0.2,1.2,5,30,
-canned tomatoes,g,100,21,1,4,0.1,1,140,20,
-onion,g,100,40,1.1,9.3,0.1,1.7,4,15,
-garlic,clove,1,4,0.2,1,0,0.1,1,5,
-bell pepper,g,100,31,1,6,0.3,2.1,4,35,
-carrot,g,100,41,0.9,9.6,0.2,2.8,69,12,
-sweet potato,g,100,86,1.6,20.1,0.1,3,55,20,
-potato,g,100,77,2,17.5,0.1,2.2,6,10,
-avocado,g,100,160,2,8.5,14.7,6.7,7,120,
-cucumber,g,100,15,0.7,3.6,0.1,0.5,2,15,
-mushrooms,g,100,22,3.1,3.3,0.3,1,5,50,
-courgette,g,100,17,1.2,3.1,0.3,1,8,25,
-frozen peas,g,100,81,5.4,14.5,0.4,5.1,5,20,
-edamame,g,100,121,11.9,8.9,5.2,5.2,6,60,soy
-banana,piece,1,105,1.3,27,0.4,3.1,1,20,
-apple,piece,1,95,0.5,25.1,0.3,4.4,2,30,
-blueberries,g,100,57,0.7,14.5,0.3,2.4,1,120,
-lemon juice,tbsp,1,3,0.1,1,0,0,0,5,
-basil,g,100,23,3.2,2.7,0.6,1.6,4,300,
-salt,g,1,0,0,0,0,0,387,0.2,
+name,kcal,protein_g,carbs_g,fat_g,fiber_g,sodium_mg,cost_cents,tags
+"chickpeas, cooked",164,8.9,27.4,2.6,7.6,7,45,
+"black beans, cooked",132,8.9,23.7,0.5,8.7,2,40,
+"red lentils, cooked",116,9,20.1,0.4,7.9,2,35,
+firm tofu,144,15.8,3.5,8.7,2.3,14,90,soy
+tempeh,192,20.3,7.6,10.8,5,9,160,soy
+"quinoa, cooked",120,4.4,21.3,1.9,2.8,7,60,
+"brown rice, cooked",123,2.7,25.6,1,1.6,4,25,
+"white rice, cooked",130,2.7,28.2,0.3,0.4,1,20,
+"wholewheat pasta, cooked",149,5.8,30.1,1.7,3.9,4,30,gluten
+"rice noodles, cooked",108,1.8,24,0.2,1,19,35,
+"ramen noodles, cooked",138,4.5,25,2,1.2,80,40,gluten
+rolled oats,379,13.2,67.7,6.5,10.1,6,30,gluten
+wholemeal bread,225,11.1,38.3,3.1,5.3,405.6,69.4,gluten
+corn tortilla,200,5.4,41.2,2.7,5.8,42.3,57.7,
+flour tortilla,311,8.2,52.4,7.8,3.1,755.6,44.4,gluten
+naan,291,9.7,50.4,5.7,2.2,464.4,44.4,gluten dairy
+egg,144,12.6,0.8,9.6,0,142,60,egg
+greek yogurt,73,9.9,3.9,2,0,34,70,dairy
+milk,49,3.3,4.7,1.9,0,42.7,11.7,dairy
+soy milk,33,2.9,1.8,1.6,0.4,39.6,15.8,soy
+oat milk,45,1,6.5,1.5,0.8,41.2,17.6,
+parmesan,392,35.8,3.2,25.8,0,1600,250,dairy animal_rennet
+feta,264,14.2,4.1,21.3,0,917,150,dairy
+mozzarella,280,27.5,3.1,17.1,0,627,130,dairy
+cheddar,403,24.9,1.3,33.1,0,621,140,dairy animal_rennet
+paneer,296,20,3.6,22,0,18,160,dairy
+butter,714,0.7,0,81.4,0,7.1,85.7,dairy
+ghee,862,0,0,97.7,0,0,138.5,dairy
+olive oil,881,0,0,100,0,0,111.1,
+sesame oil,882,0,0,100,0,0,147.1,sesame
+tahini,593,17.3,21.3,54,9.3,113.3,133.3,sesame
+peanut butter,588,25,19.4,50.6,6.2,456.2,75,peanut
+almonds,579,21.2,21.6,49.9,12.5,1,200,tree_nut
+pine nuts,673,13.7,13.1,68.4,3.7,2,600,tree_nut
+cashews,553,18.2,30.2,43.9,3.3,12,230,tree_nut
+coconut milk,203,2.1,2.9,22,0,13.4,30.9,
+chia seeds,486,16.5,42.1,30.7,34.4,16,120,
+hemp seeds,553,31.6,8.7,48.8,4,5,300,
+honey,305,0.5,82.4,0,0,4.8,47.6,honey
+maple syrup,260,0,67,0,0,10,125,
+soy sauce,56,8.1,5,0.6,0.6,5493.8,31.2,soy gluten
+tamari,61,10.6,5.6,0,0.6,5583.3,50,soy
+fish sauce,33,5,3.9,0,0,7850,33.3,fish
+Worcestershire sauce,76,0,19.4,0,0,982.4,35.3,fish
+anchovy fillet,200,30,0,10,0,3675,375,fish
+miso paste,200,12.9,25.3,5.9,5.3,3729.4,58.8,soy
+green curry paste,120,2.7,16,6,4,3000,133.3,shellfish
+vegetable stock,6,0.2,1.1,0.1,0,220,5,
+chicken stock,15,1.6,1.2,0.5,0,280,6,poultry
+gelatine leaf,350,85,0,0,0,200,1000,gelatin
+mayonnaise,671,0.7,0.7,73.6,0,628.6,57.1,egg
+breadcrumbs,395,13.4,71.9,5.3,4.5,732,30,gluten
+croutons,407,11.9,73.5,6.6,5.1,698,60,gluten
+granola,471,10,64,20,7,26,90,gluten tree_nut honey
+whey protein,400,80,8,6,0,200,300,dairy
+pea protein,380,80,4,6,1,750,280,
+chicken breast,165,31,0,3.6,0,74,110,poultry
+turkey mince,170,21,0,9.4,0,72,95,poultry
+beef mince,137,21.4,0,5,0,66,120,meat
+bacon,172,12,0.4,13.2,0,548,120,meat
+salmon fillet,208,20.4,0,13.4,0,59,250,fish
+canned tuna,116,25.5,0,0.8,0,247,120,fish
+prawns,99,24,0.2,0.3,0,111,280,shellfish
+cod fillet,82,17.8,0,0.7,0,54,200,fish
+spinach,23,2.9,3.6,0.4,2.2,79,40,
+kale,49,4.3,8.8,0.9,3.6,38,45,
+broccoli,34,2.8,6.6,0.4,2.6,33,30,
+romaine lettuce,17,1.2,3.3,0.3,2.1,8,25,
+tomato,18,0.9,3.9,0.2,1.2,5,30,
+canned tomatoes,21,1,4,0.1,1,140,20,
+onion,40,1.1,9.3,0.1,1.7,4,15,
+garlic,133,6.7,33.3,0,3.3,33.3,166.7,
+bell pepper,31,1,6,0.3,2.1,4,35,
+carrot,41,0.9,9.6,0.2,2.8,69,12,
+sweet potato,86,1.6,20.1,0.1,3,55,20,
+potato,77,2,17.5,0.1,2.2,6,10,
+avocado,160,2,8.5,14.7,6.7,7,120,
+cucumber,15,0.7,3.6,0.1,0.5,2,15,
+mushrooms,22,3.1,3.3,0.3,1,5,50,
+courgette,17,1.2,3.1,0.3,1,8,25,
+frozen peas,81,5.4,14.5,0.4,5.1,5,20,
+edamame,121,11.9,8.9,5.2,5.2,6,60,soy
+banana,89,1.1,22.9,0.3,2.6,0.8,16.9,
+apple,52,0.3,13.8,0.2,2.4,1.1,16.5,
+blueberries,57,0.7,14.5,0.3,2.4,1,120,
+lemon juice,20,0.7,6.7,0,0,0,33.3,
+basil,23,3.2,2.7,0.6,1.6,4,300,
+salt,0,0,0,0,0,38700,20,

@@ -1,7 +1,7 @@
 """What every meal-suggestion verifier checks: the final reply's last <answer> block holds one "Dish: servings" line
 per dish of an optimal meal, in any order, or only "No plan", as SKILL.md states. The optimal meals come from
-optimal_plans, which follows SKILL.md's rules exactly, in whole numbers (Fractions scaled to integers); EXPECTED is
-the first of them, and any of them is right."""
+optimal_plans, which follows SKILL.md's rules exactly, in exact fractions; EXPECTED is the first of them, and any
+of them is right."""
 
 import csv
 import json
@@ -26,71 +26,120 @@ EXCLUDES = {
 CASES = Path(__file__).resolve().parent.parent / "use-cases"
 
 
-def dishes(folder):
-    """Every dish of folder's recipes.json: {name: {"meals", "rating", "tags", "cost", nutrient: per serving}},
-    exact, with the tags of every ingredient at any depth of its components."""
-    ingredients = {}
-    with open(folder / "ingredients.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            ingredients[row["name"]] = {
-                "unit": row["unit"],
-                "per": Fraction(row["per"]),
-                "tags": set(row["tags"].split()),
-                "cost": Fraction(row["cost_cents"]),
-                **{nutrient: Fraction(row[nutrient]) for nutrient in NUTRIENTS},
-            }
-    recipes = {recipe["name"]: recipe for recipe in json.loads((folder / "recipes.json").read_text(encoding="utf-8"))}
+def rows(path):
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
 
-    def serving(name):
-        """Tags, cost and nutrients of one serving of the recipe name."""
-        recipe = recipes[name]
-        facts = {"tags": set(), "cost": Fraction(0), **{nutrient: Fraction(0) for nutrient in NUTRIENTS}}
-        for item in recipe["ingredients"]:
-            amount = Fraction(str(item["amount"]))
-            if item["item"] in ingredients:
-                source = ingredients[item["item"]]
-                if item["unit"] != source["unit"]:
-                    raise ValueError(f"{name}: {item['item']} is in {item['unit']}, its nutrition in {source['unit']}")
-                share = amount / source["per"]
-            else:
-                if item["unit"] != "serving" or recipes[item["item"]]["kind"] != "component":
-                    raise ValueError(f"{name}: {item['item']} is used as {item['unit']}, not a serving of a component")
-                source, share = serving(item["item"]), amount
-            facts["tags"] |= source["tags"]
-            for key in ["cost", *NUTRIENTS]:
-                facts[key] += share * source[key]
+
+class Kitchen:
+    """A case's files: what one serving of each dish holds and what a meal takes from the pantry."""
+
+    def __init__(self, folder):
+        self.ingredients = {
+            row["name"]: {"tags": set(row["tags"].split()), "cost": Fraction(row["cost_cents"]), **{nutrient: Fraction(row[nutrient]) for nutrient in NUTRIENTS}}
+            for row in rows(folder / "ingredients.csv")
+        }
+        self.weights = {(row["ingredient"], row["unit"]): Fraction(row["grams"]) for row in rows(folder / "units.csv")}
+        self.pantry = {row["ingredient"]: Fraction(row["on_hand_g"]) for row in rows(folder / "pantry.csv")}
+        self.recipes = {recipe["name"]: recipe for recipe in json.loads((folder / "recipes.json").read_text(encoding="utf-8"))}
+        # Per serving of a dish, or per batch of a component: the grams of each ingredient and the servings of each
+        # component it uses, leaving out optional ingredients.
+        self.grams, self.uses = {}, {}
+        for name, recipe in self.recipes.items():
+            self.grams[name], self.uses[name] = {}, {}
+            for item in recipe["ingredients"]:
+                if item.get("optional"):
+                    continue
+                amount = Fraction(str(item["amount"]))
+                if item["unit"] == "serving":
+                    if self.recipes[item["item"]]["kind"] != "component":
+                        raise ValueError(f"{name} uses a serving of {item['item']}, which is no component")
+                    self.uses[name][item["item"]] = self.uses[name].get(item["item"], 0) + amount
+                else:
+                    grams = amount if item["unit"] == "g" else amount * self.weights[(item["item"], item["unit"])]
+                    self.grams[name][item["item"]] = self.grams[name].get(item["item"], 0) + grams
+        # Components ordered so that each comes before every component it uses.
+        self.order = []
+
+        def visit(name):
+            if name not in self.order:
+                for user in self.recipes:
+                    if name in self.uses[user] and self.recipes[user]["kind"] == "component":
+                        visit(user)
+                self.order.append(name)
+
+        for name, recipe in self.recipes.items():
+            if recipe["kind"] == "component":
+                visit(name)
+
+    def serving(self, name):
+        """Tags and nutrients of one eaten serving of the recipe name (a component's: its batch divided by makes)."""
+        recipe = self.recipes[name]
+        facts = {"tags": set(), **{nutrient: Fraction(0) for nutrient in NUTRIENTS}}
+        for ingredient, grams in self.grams[name].items():
+            facts["tags"] |= self.ingredients[ingredient]["tags"]
+            for nutrient in NUTRIENTS:
+                facts[nutrient] += grams * self.ingredients[ingredient][nutrient] / 100
+        for component, servings in self.uses[name].items():
+            inner = self.serving(component)
+            facts["tags"] |= inner["tags"]
+            for nutrient in NUTRIENTS:
+                facts[nutrient] += servings * inner[nutrient]
         makes = recipe["makes"] if recipe["kind"] == "component" else 1
-        return {"tags": facts["tags"], **{key: facts[key] / makes for key in ["cost", *NUTRIENTS]}}
+        return {"tags": facts["tags"], **{nutrient: facts[nutrient] / makes for nutrient in NUTRIENTS}}
 
-    return {name: {"meals": recipe["meals"], "rating": recipe["rating"], **serving(name)} for name, recipe in recipes.items() if recipe["kind"] == "dish"}
+    def taken(self, plan):
+        """The grams of each ingredient a meal ({dish: servings}) takes, making each component in whole batches."""
+        grams, needed = {}, {}
+        for dish, count in plan.items():
+            for ingredient, amount in self.grams[dish].items():
+                grams[ingredient] = grams.get(ingredient, 0) + count * amount
+            for component, servings in self.uses[dish].items():
+                needed[component] = needed.get(component, 0) + count * servings
+        for component in self.order:
+            if needed.get(component):
+                batches = math.ceil(needed[component] / self.recipes[component]["makes"])
+                for ingredient, amount in self.grams[component].items():
+                    grams[ingredient] = grams.get(ingredient, 0) + batches * amount
+                for inner, servings in self.uses[component].items():
+                    needed[inner] = needed.get(inner, 0) + batches * servings
+        return grams
+
+    def fits(self, grams):
+        return all(amount <= self.pantry.get(ingredient, 0) for ingredient, amount in grams.items())
+
+    def cost(self, grams):
+        return sum(amount * self.ingredients[ingredient]["cost"] / 100 for ingredient, amount in grams.items())
 
 
-def optimal_plans(menu, goals):
-    """Every optimal meal for goals among menu's dishes, each its answer lines ("Dish: servings", in name order), in
-    order; empty if none qualifies. Optimal: the highest sum of the served dishes' ratings, then the lowest cost."""
+def optimal_plans(kitchen, goals):
+    """Every optimal meal for goals, each its answer lines ("Dish: servings", in name order), in order; empty if none
+    qualifies. Optimal: the highest sum of the served dishes' ratings, then the lowest cost."""
     excluded = set().union(*(EXCLUDES[diet] for diet in goals["diet"]))
-    allowed = [name for name, dish in menu.items() if goals["meal"] in dish["meals"] and not dish["tags"] & excluded]
-    keys = ["cost", *goals["nutrients"]]
-    scale = {key: math.lcm(*(menu[name][key].denominator for name in allowed), 1) for key in keys}
-    value = {name: {key: int(menu[name][key] * scale[key]) for key in keys} for name in allowed}
-    bounds = [(key, side, Fraction(str(limit)) * scale[key]) for key, sides in goals["nutrients"].items() for side, limit in sides.items()]
+    menu = {name: kitchen.serving(name) for name, recipe in kitchen.recipes.items() if recipe["kind"] == "dish"}
+    # A dish one serving of which the pantry cannot make is in no meal, since a meal takes at least that.
+    allowed = [name for name, dish in menu.items() if goals["meal"] in kitchen.recipes[name]["meals"] and not dish["tags"] & excluded and kitchen.fits(kitchen.taken({name: 1}))]
+    bounds = [(key, side, Fraction(str(limit))) for key, sides in goals["nutrients"].items() for side, limit in sides.items()]
     most = goals["max_servings_per_dish"]
     groups = {}
     for size in range(1, goals["max_dishes"] + 1):
         for group in combinations(allowed, size):
-            groups.setdefault(sum(menu[name]["rating"] for name in group), []).append(group)
+            groups.setdefault(sum(kitchen.recipes[name]["rating"] for name in group), []).append(group)
     for score in sorted(groups, reverse=True):
         best, plans = None, []
         for group in groups[score]:
-            if any(sum(value[name][key] * (most if side == "min" else 1) for name in group) < limit if side == "min" else sum(value[name][key] for name in group) > limit for key, side, limit in bounds):
-                continue
             for servings in product(range(1, most + 1), repeat=len(group)):
-                totals = {key: sum(count * value[name][key] for name, count in zip(group, servings)) for key in keys}
-                if all(totals[key] >= limit if side == "min" else totals[key] <= limit for key, side, limit in bounds):
-                    if best is None or totals["cost"] < best:
-                        best, plans = totals["cost"], []
-                    if totals["cost"] == best:
-                        plans.append(sorted(f"{name}: {count}" for name, count in zip(group, servings)))
+                totals = {key: sum(count * menu[name][key] for name, count in zip(group, servings)) for key, _, _ in bounds}
+                if not all(totals[key] >= limit if side == "min" else totals[key] <= limit for key, side, limit in bounds):
+                    continue
+                grams = kitchen.taken(dict(zip(group, servings)))
+                if not kitchen.fits(grams):
+                    continue
+                cost = kitchen.cost(grams)
+                if best is None or cost < best:
+                    best, plans = cost, []
+                if cost == best:
+                    plans.append(sorted(f"{name}: {count}" for name, count in zip(group, servings)))
         if plans:
             return sorted(plans)
     return []

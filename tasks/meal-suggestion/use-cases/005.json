@@ -1,9 +1,11 @@
 {
-  "prompt": "Forwarding this from my partner, can you help? \"Hey, could you work out my lunch for Saturday? The nutritionist's targets are in goals.json, and our usual recipe book and the ingredient list are in the same folder. Whatever comes out best, I'll make.\"",
+  "prompt": "Forwarding this from my partner, can you help? \"Hey, could you work out my lunch for Saturday? The nutritionist's targets are in goals.json, and our usual recipe book, the pantry list and the ingredient info are in the same folder. Whatever comes out best, I'll make.\"",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "goals.json": "use-cases/files/005/goals.json",
     "ingredients.csv": "use-cases/files/005/ingredients.csv",
-    "recipes.json": "use-cases/files/005/recipes.json"
+    "pantry.csv": "use-cases/files/005/pantry.csv",
+    "recipes.json": "use-cases/files/005/recipes.json",
+    "units.csv": "use-cases/files/005/units.csv"
   }
 }

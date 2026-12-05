@@ -8,19 +8,10 @@
   "max_servings_per_dish": 2,
   "nutrients": {
     "protein_g": {
-      "min": 65
+      "min": 55
     },
     "kcal": {
-      "max": 1200
-    },
-    "fiber_g": {
-      "min": 15
-    },
-    "fat_g": {
-      "max": 45
-    },
-    "sodium_mg": {
-      "max": 1000
+      "max": 1100
     }
   }
 }

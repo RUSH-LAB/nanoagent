@@ -5,7 +5,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 4,
+    "rating": 3,
     "ingredients": [
       {
         "item": "rolled oats",
@@ -75,7 +75,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 5,
+    "rating": 2,
     "ingredients": [
       {
         "item": "greek yogurt",
@@ -101,7 +101,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 3,
+    "rating": 4,
     "ingredients": [
       {
         "item": "egg",
@@ -132,7 +132,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "firm tofu",
@@ -158,6 +158,12 @@
         "item": "tamari",
         "amount": 0.5,
         "unit": "tbsp"
+      },
+      {
+        "item": "cheddar",
+        "amount": 15,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -167,7 +173,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 5,
+    "rating": 3,
     "ingredients": [
       {
         "item": "wholemeal bread",
@@ -198,7 +204,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 2,
+    "rating": 1,
     "ingredients": [
       {
         "item": "wholemeal bread",
@@ -219,6 +225,12 @@
         "item": "cucumber",
         "amount": 60,
         "unit": "g"
+      },
+      {
+        "item": "feta",
+        "amount": 15,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -228,7 +240,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 2,
+    "rating": 3,
     "ingredients": [
       {
         "item": "wholemeal bread",
@@ -253,7 +265,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "milk",
@@ -283,7 +295,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 4,
+    "rating": 2,
     "ingredients": [
       {
         "item": "soy milk",
@@ -319,7 +331,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 1,
+    "rating": 4,
     "ingredients": [
       {
         "item": "flour tortilla",
@@ -384,7 +396,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "bacon",
@@ -410,7 +422,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 1,
+    "rating": 3,
     "ingredients": [
       {
         "item": "sweet potato",
@@ -445,7 +457,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 5,
+    "rating": 3,
     "ingredients": [
       {
         "item": "granola",
@@ -470,7 +482,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 4,
+    "rating": 1,
     "ingredients": [
       {
         "item": "chia seeds",
@@ -496,6 +508,12 @@
         "item": "maple syrup",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "almonds",
+        "amount": 10,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -505,7 +523,7 @@
     "meals": [
       "breakfast"
     ],
-    "rating": 1,
+    "rating": 5,
     "ingredients": [
       {
         "item": "rolled oats",
@@ -536,7 +554,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 2,
     "ingredients": [
       {
         "item": "chicken breast",
@@ -650,6 +668,12 @@
         "item": "olive oil",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "bacon",
+        "amount": 1,
+        "unit": "slice",
+        "optional": true
       }
     ]
   },
@@ -660,7 +684,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 3,
+    "rating": 1,
     "ingredients": [
       {
         "item": "chickpeas, cooked",
@@ -691,6 +715,12 @@
         "item": "brown rice, cooked",
         "amount": 150,
         "unit": "g"
+      },
+      {
+        "item": "greek yogurt",
+        "amount": 30,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -701,7 +731,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 3,
     "ingredients": [
       {
         "item": "firm tofu",
@@ -773,7 +803,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 3,
     "ingredients": [
       {
         "item": "ramen noodles, cooked",
@@ -835,6 +865,12 @@
         "item": "lemon juice",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "feta",
+        "amount": 20,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -845,7 +881,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 1,
     "ingredients": [
       {
         "item": "beef mince",
@@ -917,7 +953,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 3,
+    "rating": 4,
     "ingredients": [
       {
         "item": "tempeh",
@@ -948,7 +984,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 3,
     "ingredients": [
       {
         "item": "canned tuna",
@@ -989,7 +1025,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "quinoa, cooked",
@@ -1056,6 +1092,12 @@
         "item": "Tahini dressing",
         "amount": 1,
         "unit": "serving"
+      },
+      {
+        "item": "feta",
+        "amount": 25,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -1065,7 +1107,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 4,
+    "rating": 2,
     "ingredients": [
       {
         "item": "paneer",
@@ -1131,7 +1173,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "prawns",
@@ -1243,7 +1285,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 4,
+    "rating": 1,
     "ingredients": [
       {
         "item": "brown rice, cooked",
@@ -1269,6 +1311,12 @@
         "item": "Ginger-miso dressing",
         "amount": 1,
         "unit": "serving"
+      },
+      {
+        "item": "prawns",
+        "amount": 60,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -1318,7 +1366,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 3,
+    "rating": 5,
     "ingredients": [
       {
         "item": "turkey mince",
@@ -1353,7 +1401,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 2,
+    "rating": 5,
     "ingredients": [
       {
         "item": "chicken breast",
@@ -1389,7 +1437,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 4,
+    "rating": 2,
     "ingredients": [
       {
         "item": "wholewheat pasta, cooked",
@@ -1420,7 +1468,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 2,
     "ingredients": [
       {
         "item": "quinoa, cooked",
@@ -1446,6 +1494,12 @@
         "item": "avocado",
         "amount": 50,
         "unit": "g"
+      },
+      {
+        "item": "parmesan",
+        "amount": 10,
+        "unit": "g",
+        "optional": true
       }
     ]
   },
@@ -1455,7 +1509,7 @@
     "meals": [
       "lunch"
     ],
-    "rating": 2,
+    "rating": 4,
     "ingredients": [
       {
         "item": "flour tortilla",
@@ -1490,7 +1544,7 @@
     "meals": [
       "dinner"
     ],
-    "rating": 5,
+    "rating": 4,
     "ingredients": [
       {
         "item": "red lentils, cooked",
@@ -1599,7 +1653,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 3,
     "ingredients": [
       {
         "item": "romaine lettuce",
@@ -1630,7 +1684,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 5,
+    "rating": 1,
     "ingredients": [
       {
         "item": "edamame",
@@ -1641,6 +1695,12 @@
         "item": "salt",
         "amount": 1,
         "unit": "g"
+      },
+      {
+        "item": "sesame oil",
+        "amount": 0.5,
+        "unit": "tbsp",
+        "optional": true
       }
     ]
   },
@@ -1677,7 +1737,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 3,
+    "rating": 5,
     "ingredients": [
       {
         "item": "wholemeal bread",
@@ -1703,7 +1763,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 1,
+    "rating": 2,
     "ingredients": [
       {
         "item": "apple",
@@ -1724,7 +1784,7 @@
       "breakfast",
       "lunch"
     ],
-    "rating": 4,
+    "rating": 3,
     "ingredients": [
       {
         "item": "egg",
@@ -1757,6 +1817,12 @@
         "item": "apple",
         "amount": 1,
         "unit": "piece"
+      },
+      {
+        "item": "honey",
+        "amount": 1,
+        "unit": "tbsp",
+        "optional": true
       }
     ]
   },
@@ -1798,6 +1864,12 @@
         "item": "lemon juice",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "anchovy fillet",
+        "amount": 2,
+        "unit": "piece",
+        "optional": true
       }
     ]
   },
@@ -1808,7 +1880,7 @@
       "lunch",
       "dinner"
     ],
-    "rating": 1,
+    "rating": 4,
     "ingredients": [
       {
         "item": "sweet potato",
@@ -1829,6 +1901,12 @@
         "item": "lemon juice",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "item": "greek yogurt",
+        "amount": 40,
+        "unit": "g",
+        "optional": true
       }
     ]
   },

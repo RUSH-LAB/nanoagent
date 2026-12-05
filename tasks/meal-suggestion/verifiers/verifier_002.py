@@ -2,10 +2,10 @@
 
 import json
 
-from meals import CASES, answer, check_plan, dishes, optimal_plans
+from meals import CASES, Kitchen, answer, check_plan, optimal_plans
 
 FOLDER = CASES / "files/002"
-PLANS = optimal_plans(dishes(FOLDER), json.loads((FOLDER / "goals.json").read_text(encoding="utf-8")))
+PLANS = optimal_plans(Kitchen(FOLDER), json.loads((FOLDER / "goals.json").read_text(encoding="utf-8")))
 EXPECTED = answer(PLANS)
 
 

@@ -1,6 +1,6 @@
 """Use case 003 of meal-suggestion: breakfast, the goals told in the prompt."""
 
-from meals import CASES, answer, check_plan, dishes, optimal_plans
+from meals import CASES, Kitchen, answer, check_plan, optimal_plans
 
 # The goals as the prompt tells them.
 GOALS = {
@@ -8,9 +8,9 @@ GOALS = {
     "diet": ["vegan"],
     "max_dishes": 2,
     "max_servings_per_dish": 2,
-    "nutrients": {"protein_g": {"min": 40}, "kcal": {"max": 1100}, "fiber_g": {"min": 20}},
+    "nutrients": {"protein_g": {"min": 45}, "kcal": {"max": 1200}, "fiber_g": {"min": 18}},
 }
-PLANS = optimal_plans(dishes(CASES / "files/003"), GOALS)
+PLANS = optimal_plans(Kitchen(CASES / "files/003"), GOALS)
 EXPECTED = answer(PLANS)
 
 

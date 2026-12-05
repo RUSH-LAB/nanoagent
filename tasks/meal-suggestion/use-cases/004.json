@@ -1,8 +1,10 @@
 {
-  "prompt": "Dinner tonight has to be vegan and gluten-free. I'm aiming for at least 85 grams of protein and 55 grams of fibre, but no more than 1650 calories and 1800 milligrams of sodium. I'll make three different dishes at most, and no more than two servings of any one of them. The pantry list and our recipe book are in the folder. What should I make?",
+  "prompt": "Dinner tonight has to be vegan and gluten-free. I'm aiming for at least 80 grams of protein and no more than 1800 calories. I'll make three different dishes at most, and no more than two servings of any one of them. What's in the pantry, the nutrition list, the unit weights and our recipe book are all in the folder. What should I make?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "ingredients.csv": "use-cases/files/004/ingredients.csv",
-    "recipes.json": "use-cases/files/004/recipes.json"
+    "pantry.csv": "use-cases/files/004/pantry.csv",
+    "recipes.json": "use-cases/files/004/recipes.json",
+    "units.csv": "use-cases/files/004/units.csv"
   }
 }
