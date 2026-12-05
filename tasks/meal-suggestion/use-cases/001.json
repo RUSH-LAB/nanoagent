@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm trying to plan tonight's dinner and I keep going round in circles. Everything is in this folder: the nutrition list for what's in our pantry, our family recipe book with everyone's ratings, and my goals file from the dietitian. What should I cook, and how many servings of each?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "goals.json": "use-cases/files/001/goals.json",
+    "ingredients.csv": "use-cases/files/001/ingredients.csv",
+    "recipes.json": "use-cases/files/001/recipes.json"
+  }
+}

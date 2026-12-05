@@ -1,0 +1,26 @@
+{
+  "meal": "lunch",
+  "diet": [
+    "dairy-free",
+    "nut-free"
+  ],
+  "max_dishes": 3,
+  "max_servings_per_dish": 2,
+  "nutrients": {
+    "protein_g": {
+      "min": 65
+    },
+    "kcal": {
+      "max": 1200
+    },
+    "fiber_g": {
+      "min": 15
+    },
+    "fat_g": {
+      "max": 45
+    },
+    "sodium_mg": {
+      "max": 1000
+    }
+  }
+}

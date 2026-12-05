@@ -1,0 +1,22 @@
+{
+  "meal": "dinner",
+  "diet": [
+    "vegetarian"
+  ],
+  "max_dishes": 3,
+  "max_servings_per_dish": 2,
+  "nutrients": {
+    "protein_g": {
+      "min": 70
+    },
+    "kcal": {
+      "max": 1500
+    },
+    "fiber_g": {
+      "min": 35
+    },
+    "sodium_mg": {
+      "max": 1400
+    }
+  }
+}

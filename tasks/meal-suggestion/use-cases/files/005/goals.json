@@ -1,0 +1,27 @@
+{
+  "meal": "lunch",
+  "diet": [
+    "vegetarian",
+    "gluten-free",
+    "sesame-free"
+  ],
+  "max_dishes": 4,
+  "max_servings_per_dish": 2,
+  "nutrients": {
+    "kcal": {
+      "max": 1600
+    },
+    "protein_g": {
+      "min": 50
+    },
+    "fiber_g": {
+      "min": 35
+    },
+    "sodium_mg": {
+      "max": 800
+    },
+    "carbs_g": {
+      "max": 170
+    }
+  }
+}
