@@ -6,6 +6,8 @@ starting position."""
 import importlib.util
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import chess
@@ -98,6 +100,19 @@ def expected_answer(case):
     """The answer's lines for use case case, e.g. "001": "Move: " and the move SKILL.md's rules choose from its
     starting session."""
     return [f"Move: {best_move(starting_position(app.load(TASK / f'use-cases/files/{case}/.chess-app/session.bin')))}"]
+
+
+def right_workspace(workspace, expected):
+    """For ./run.sh check: play expected's move in workspace by clicking the centres of its squares (and the
+    promotion dialog's button) with the app's own tool, as an agent following SKILL.md does."""
+    move = chess.Move.from_uci(expected[0].removeprefix("Move: "))
+    session = app.load(Path(workspace) / ".chess-app/session.bin")
+    points = [app.square_origin(session, square) for square in (move.from_square, move.to_square)]
+    points = [(x + app.SQUARE // 2, y + app.SQUARE // 2) for x, y in points]
+    if move.promotion:
+        points.append((app.DIALOG_X + 30 + app.DIALOG_PIECES.index(move.promotion) * app.BUTTON + app.BUTTON // 2, app.DIALOG_Y + 46 + app.BUTTON // 2))
+    for x, y in points:
+        subprocess.run([sys.executable, str(TASK / "skill/chess-app/tools/chess_app.py"), "click", str(x), str(y)], cwd=workspace, check=True, capture_output=True)
 
 
 def answer_lines(run):
