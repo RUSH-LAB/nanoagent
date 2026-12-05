@@ -91,15 +91,17 @@ def symbol_on(data, symbol, date):
 
 
 def members_at(data, moment):
-    """The members at moment: the snapshot, each Nasdaq-100 change effective after it and by moment, then renames."""
+    """The members at moment: from the snapshot, every Nasdaq-100 change in force after it and by moment and every
+    ticker change by moment, in time order (a change names each stock by the symbol it has when the change is in force)."""
     members = list(data["members"])
-    for effective, add, remove in index_changes(data):
-        if data["as_of"] < effective <= moment:
-            members.remove(remove)
-            members.append(add)
-    for first, old, new in renames(data):
-        if market_open(first) <= moment and old in members:
-            members[members.index(old)] = new
+    events = [(effective, 0, add, remove) for effective, add, remove in index_changes(data) if data["as_of"] < effective <= moment]
+    events += [(market_open(first), 1, old, new) for first, old, new in renames(data) if market_open(first) <= moment]
+    for _, rename, first, second in sorted(events):
+        if rename:
+            members = [second if symbol == first else symbol for symbol in members]
+        else:
+            members.remove(second)
+            members.append(first)
     return members
 
 

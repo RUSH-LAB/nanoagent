@@ -1,7 +1,91 @@
+Published: 2026-10-24 19:10 ET
+CDW Corporation Declares Special Cash Dividend
+
+CDW Corporation (Nasdaq: CDW) today declared a special one-time cash dividend of $0.23 per share, payable on Sunday, December 6, 2026 to shareholders of record as of Friday, November 13, 2026. The ex-dividend date is Friday, November 13, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-10-24 19:10 ET
+Datadog, Inc. Declares Quarterly Cash Dividend
+
+Datadog, Inc. (Nasdaq: DDOG) today declared a quarterly cash dividend of $0.27 per share, payable on Friday, December 4, 2026 to shareholders of record as of Friday, November 13, 2026. The ex-dividend date is Friday, November 13, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-10-26 20:00 ET
+Booking Holdings Inc. Declares Quarterly Cash Dividend
+
+Booking Holdings Inc. (Nasdaq: BKNG) today declared a quarterly cash dividend of $1.42 per share, payable on Wednesday, December 9, 2026 to shareholders of record as of Friday, November 13, 2026. The ex-dividend date is Friday, November 13, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-10-27 20:30 ET
+Airbnb, Inc. Declares Quarterly Cash Dividend
+
+Airbnb, Inc. (Nasdaq: ABNB) today declared a quarterly cash dividend of $1.04 per share, payable on Tuesday, December 8, 2026 to shareholders of record as of Monday, November 16, 2026. The ex-dividend date is Monday, November 16, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-01 20:05 ET
+Baker Hughes Company Announces Stock Split
+
+Baker Hughes Company (Nasdaq: BKR) today announced that its Board of Directors approved a 3-for-2 forward stock split. Shareholders of record as of the close of business on Wednesday, November 11, 2026 will receive one additional share for each two shares held, distributed after the close of trading on Monday, November 16, 2026. Trading is expected to begin on a split-adjusted basis on Tuesday, November 17, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-03 20:00 ET
+Warner Bros. Discovery, Inc. Announces Stock Split
+
+Warner Bros. Discovery, Inc. (Nasdaq: WBD) today announced that its Board of Directors approved a 2-for-1 forward stock split. Shareholders of record as of the close of business on Wednesday, November 11, 2026 will receive one additional share for each share held, distributed after the close of trading on Monday, November 16, 2026. Trading is expected to begin on a split-adjusted basis on Tuesday, November 17, 2026.
+------------------------------------------------------------------------
+
 Published: 2026-11-05 16:10 ET
 NXP Semiconductors N.V. Announces Stock Split
 
 NXP Semiconductors N.V. (Nasdaq: NXPI) today announced that its Board of Directors approved a forward stock split of its common stock. Shareholders of record as of the close of business on Thursday, November 12, 2026 will receive three additional shares for each share held, distributed after the close of trading on Thursday, November 19, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-06 16:30 ET
+Fastenal Company Announces Stock Split
+
+Fastenal Company (Nasdaq: FAST) today announced that its Board of Directors approved a forward stock split of its common stock. Shareholders of record as of the close of business on Thursday, November 12, 2026 will receive one additional share for each share held, distributed after the close of trading on Tuesday, November 17, 2026. Trading is expected to begin on a split-adjusted basis on Wednesday, November 18, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-06 17:00 ET
+The Trade Desk, Inc. to Join the Nasdaq-100 Index Beginning Wednesday, November 11, 2026
+
+Nasdaq announced today that The Trade Desk, Inc. (Nasdaq: TTD) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Wednesday, November 11, 2026. The Trade Desk, Inc. will replace Exact Sciences Corporation (Nasdaq: EXAS) in the Nasdaq-100 Index as part of a scheduled replacement.
+------------------------------------------------------------------------
+
+Published: 2026-11-07 17:00 ET
+NVIDIA Corporation Announces Stock Split
+
+NVIDIA Corporation (Nasdaq: NVDA) today announced that its Board of Directors approved a 3-for-1 forward stock split. Shareholders of record as of the close of business on Tuesday, November 17, 2026 will receive two additional shares for each share held, distributed after the close of trading on Friday, November 20, 2026. Trading is expected to begin on a split-adjusted basis on Monday, November 23, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-07 18:00 ET
+KLA Corporation Announces One-for-Twenty Reverse Stock Split
+
+KLA Corporation (Nasdaq: KLAC) today announced a 1-for-20 reverse stock split of its common stock: every twenty shares will be combined into one share. The reverse stock split will become effective at 12:01 a.m. Eastern Time on Wednesday, November 18, 2026, and the common stock will begin trading on a split-adjusted basis at market open that day.
+------------------------------------------------------------------------
+
+Published: 2026-11-08 17:05 ET
+Palantir Technologies Inc. Declares Quarterly Cash Dividend
+
+Palantir Technologies Inc. (Nasdaq: PLTR) today declared a quarterly cash dividend of $0.12 per share, payable on Wednesday, December 2, 2026 to shareholders of record as of Monday, November 16, 2026. The ex-dividend date is Monday, November 16, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-09 16:10 ET
+PACCAR Inc Declares Quarterly Cash Dividend
+
+PACCAR Inc (Nasdaq: PCAR) today declared a quarterly cash dividend of $0.27 per share, payable on Monday, December 21, 2026 to shareholders of record as of Monday, November 23, 2026. The ex-dividend date is Monday, November 23, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-10 17:30 ET
+Electronic Arts Inc. Announces Stock Split
+
+Electronic Arts Inc. (Nasdaq: EA) today announced that its Board of Directors approved a 50% stock dividend on its common stock. Shareholders of record as of the close of business on Friday, November 20, 2026 will receive 50% more shares, distributed after the close of trading on Wednesday, November 25, 2026. Trading is expected to begin on a split-adjusted basis on Friday, November 27, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-10 18:30 ET
+Shopify Inc. Announces One-for-Five Reverse Stock Split
+
+Shopify Inc. (Nasdaq: SHOP) today announced a 1-for-5 reverse stock split of its common stock: every five shares will be combined into one share. The reverse stock split will become effective at 12:01 a.m. Eastern Time on Wednesday, November 25, 2026, and the common stock will begin trading on a split-adjusted basis at market open that day.
 ------------------------------------------------------------------------
 
 Published: 2026-11-10 20:00 ET
@@ -10,10 +94,106 @@ Okta, Inc. to Join the Nasdaq-100 Index Beginning Monday, December 7, 2026
 Nasdaq announced today that Okta, Inc. (Nasdaq: OKTA) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Monday, December 7, 2026. Okta, Inc. will replace DexCom, Inc. (Nasdaq: DXCM) in the Nasdaq-100 Index after it no longer met the index's eligibility criteria.
 ------------------------------------------------------------------------
 
+Published: 2026-11-11 19:10 ET
+Broadcom Inc. Announces Stock Split
+
+Broadcom Inc. (Nasdaq: AVGO) today announced that its Board of Directors approved a 25% stock dividend on its common stock. Shareholders of record as of the close of business on Wednesday, November 18, 2026 will receive 25% more shares, distributed after the close of trading on Monday, November 23, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-11 20:30 ET
+Amgen Inc. Declares Quarterly Cash Dividend
+
+Amgen Inc. (Nasdaq: AMGN) today declared a quarterly cash dividend of $1.27 per share, payable on Friday, December 25, 2026 to shareholders of record as of Tuesday, December 1, 2026. The ex-dividend date is Tuesday, December 1, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-12 16:10 ET
+Texas Instruments Incorporated Declares Quarterly Cash Dividend
+
+Texas Instruments Incorporated (Nasdaq: TXN) today declared a quarterly cash dividend of $0.27 per share, payable on Friday, December 11, 2026 to shareholders of record as of Wednesday, November 25, 2026. The ex-dividend date is Wednesday, November 25, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-12 18:10 ET
+The Kraft Heinz Company to Change Ticker Symbol to "RVNT"
+
+The Kraft Heinz Company (Nasdaq: KHC) today announced that its common stock will begin trading under the new ticker symbol "RVNT" at market open on Friday, November 20, 2026. Its shares currently trade under "KHC". The company's CUSIP number will not change, and no action is required by shareholders.
+------------------------------------------------------------------------
+
+Published: 2026-11-13 18:10 ET
+CrowdStrike Holdings, Inc. Declares Quarterly Cash Dividend
+
+CrowdStrike Holdings, Inc. (Nasdaq: CRWD) today declared a quarterly cash dividend of $0.61 per share, payable on Sunday, December 27, 2026 to shareholders of record as of Wednesday, December 2, 2026. The ex-dividend date is Wednesday, December 2, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-13 19:00 ET
+Amazon.com, Inc. to Report Quarterly Results
+
+Amazon.com, Inc. (Nasdaq: AMZN) will report its quarterly financial results after the market closes on Thursday, December 3, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-13 20:05 ET
+Synopsys, Inc. to Report Quarterly Results
+
+Synopsys, Inc. (Nasdaq: SNPS) will report its quarterly financial results after the market closes on Tuesday, December 1, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
 Published: 2026-11-13 21:00 ET
 Docusign, Inc. to Join the Nasdaq-100 Index Beginning Monday, December 21, 2026
 
 Nasdaq announced today that Docusign, Inc. (Nasdaq: DOCU) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Monday, December 21, 2026. Docusign, Inc. will replace Keurig Dr Pepper Inc. (Nasdaq: KDP) in the Nasdaq-100 Index as part of the annual reconstitution.
+------------------------------------------------------------------------
+
+Published: 2026-11-14 16:00 ET
+Apple Inc. Declares Quarterly Cash Dividend
+
+Apple Inc. (Nasdaq: AAPL) today declared a quarterly cash dividend of $0.48 per share, payable on Friday, December 11, 2026 to shareholders of record as of Wednesday, November 25, 2026. The ex-dividend date is Wednesday, November 25, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-14 16:10 ET
+Mondelez International, Inc. Announces One-for-Ten Reverse Stock Split
+
+Mondelez International, Inc. (Nasdaq: MDLZ) today announced a 1-for-10 reverse stock split of its common stock: every ten shares will be combined into one share. The reverse stock split will become effective at 12:01 a.m. Eastern Time on Friday, November 27, 2026, and the common stock will begin trading on a split-adjusted basis at market open that day.
+------------------------------------------------------------------------
+
+Published: 2026-11-14 17:00 ET
+Honeywell International Inc. Declares Quarterly Cash Dividend
+
+Honeywell International Inc. (Nasdaq: HON) today declared a quarterly cash dividend of $0.16 per share, payable on Tuesday, December 8, 2026 to shareholders of record as of Tuesday, November 24, 2026. The ex-dividend date is Tuesday, November 24, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-15 19:00 ET
+Axon Enterprise, Inc. to Report Quarterly Results
+
+Axon Enterprise, Inc. (Nasdaq: AXON) will report its quarterly financial results after the market closes on Thursday, December 3, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-16 16:10 ET
+Advanced Micro Devices, Inc. Declares Quarterly Cash Dividend
+
+Advanced Micro Devices, Inc. (Nasdaq: AMD) today declared a quarterly cash dividend of $0.49 per share, payable on Tuesday, December 22, 2026 to shareholders of record as of Wednesday, December 2, 2026. The ex-dividend date is Wednesday, December 2, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-16 16:30 ET
+Analog Devices, Inc. Declares Quarterly Cash Dividend
+
+Analog Devices, Inc. (Nasdaq: ADI) today declared a quarterly cash dividend of $1.30 per share, payable on Tuesday, December 15, 2026 to shareholders of record as of Tuesday, November 24, 2026. The ex-dividend date is Tuesday, November 24, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-16 17:10 ET
+GE HealthCare Technologies Inc. to Report Quarterly Results
+
+GE HealthCare Technologies Inc. (Nasdaq: GEHC) will report its quarterly financial results after the market closes on Wednesday, December 2, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-16 18:30 ET
+T-Mobile US, Inc. to Report Quarterly Results
+
+T-Mobile US, Inc. (Nasdaq: TMUS) will report its quarterly financial results after the market closes on Tuesday, December 1, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-16 19:30 ET
+BioMarin Pharmaceutical Inc. to Join the Nasdaq Next Generation 100 Index Beginning Wednesday, November 25, 2026
+
+Nasdaq announced today that BioMarin Pharmaceutical Inc. (Nasdaq: BMRN) will become a component of the Nasdaq Next Generation 100 Index (NGX) prior to market open on Wednesday, November 25, 2026. BioMarin Pharmaceutical Inc. will replace Neurocrine Biosciences, Inc. (Nasdaq: NBIX) in the Nasdaq Next Generation 100 Index.
 ------------------------------------------------------------------------
 
 Published: 2026-11-16 20:00 ET
@@ -28,10 +208,28 @@ Cisco Systems, Inc. Declares Quarterly Cash Dividend
 Cisco Systems, Inc. (Nasdaq: CSCO) today declared a quarterly cash dividend of $0.41 per share, payable on Tuesday, December 15, 2026 to shareholders of record as of Tuesday, November 24, 2026. The ex-dividend date is Tuesday, November 24, 2026.
 ------------------------------------------------------------------------
 
+Published: 2026-11-17 16:10 ET
+Atlassian Corporation to Report Quarterly Results
+
+Atlassian Corporation (Nasdaq: TEAM) will report its quarterly financial results after the market closes on Thursday, December 3, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+------------------------------------------------------------------------
+
+Published: 2026-11-17 17:10 ET
+Zscaler, Inc. Declares Quarterly Cash Dividend
+
+Zscaler, Inc. (Nasdaq: ZS) today declared a quarterly cash dividend of $0.11 per share, payable on Thursday, December 24, 2026 to shareholders of record as of Wednesday, December 2, 2026. The ex-dividend date is Wednesday, December 2, 2026.
+------------------------------------------------------------------------
+
 Published: 2026-11-17 19:00 ET
 Update: Effective Date Changed for Okta, Inc. Addition to the Nasdaq-100 Index
 
 Nasdaq today announced that the effective date of the previously announced addition of Okta, Inc. (Nasdaq: OKTA) to the Nasdaq-100 Index (NDX), replacing DexCom, Inc. (Nasdaq: DXCM), has been changed. Okta, Inc. will now become a component of the Nasdaq-100 Index prior to market open on Tuesday, November 24, 2026, instead of Monday, December 7, 2026 as previously announced.
+------------------------------------------------------------------------
+
+Published: 2026-11-17 19:30 ET
+United Therapeutics Corporation to Join the Nasdaq Q-50 Index Beginning Tuesday, November 24, 2026
+
+Nasdaq announced today that United Therapeutics Corporation (Nasdaq: UTHR) will become a component of the Nasdaq Q-50 Index (NXTQ) prior to market open on Tuesday, November 24, 2026. United Therapeutics Corporation will replace LKQ Corporation (Nasdaq: LKQ) in the Nasdaq Q-50 Index.
 ------------------------------------------------------------------------
 
 Published: 2026-11-18 20:00 ET
@@ -46,8 +244,32 @@ NVIDIA Corporation to Report Quarterly Results
 NVIDIA Corporation (Nasdaq: NVDA) will report its quarterly financial results after the market closes on Tuesday, November 24, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
+Published: 2026-11-19 20:05 ET
+Microsoft Corporation to Change Ticker Symbol to "IVRA"
+
+Microsoft Corporation (Nasdaq: MSFT) today announced that its common stock will begin trading under the new ticker symbol "IVRA" at market open on Wednesday, November 25, 2026. Its shares currently trade under "MSFT". The company's CUSIP number will not change, and no action is required by shareholders.
+------------------------------------------------------------------------
+
+Published: 2026-11-20 18:00 ET
+CoStar Group, Inc. Declares Quarterly Cash Dividend
+
+CoStar Group, Inc. (Nasdaq: CSGP) today declared a quarterly cash dividend of $0.88 per share, payable on Tuesday, December 15, 2026 to shareholders of record as of Monday, November 30, 2026. The ex-dividend date is Monday, November 30, 2026.
+------------------------------------------------------------------------
+
+Published: 2026-11-20 18:05 ET
+Applied Materials, Inc. Declares Quarterly Cash Dividend
+
+Applied Materials, Inc. (Nasdaq: AMAT) today declared a quarterly cash dividend of $0.86 per share, payable on Sunday, December 13, 2026 to shareholders of record as of Friday, November 27, 2026. The ex-dividend date is Friday, November 27, 2026.
+------------------------------------------------------------------------
+
 Published: 2026-11-20 19:30 ET
 Update: Effective Date Changed for Okta, Inc. Addition to the Nasdaq-100 Index
 
 Nasdaq today announced that the effective date of the previously announced addition of Okta, Inc. (Nasdaq: OKTA) to the Nasdaq-100 Index (NDX), replacing DexCom, Inc. (Nasdaq: DXCM), has been changed. Okta, Inc. will now become a component of the Nasdaq-100 Index prior to market open on Monday, December 14, 2026, instead of Tuesday, November 24, 2026 as previously announced.
+------------------------------------------------------------------------
+
+Published: 2026-11-21 20:10 ET
+Alphabet Inc. Class C to Change Ticker Symbol to "BRVN"
+
+Alphabet Inc. Class C (Nasdaq: GOOG) today announced that its common stock will begin trading under the new ticker symbol "BRVN" at market open on Wednesday, November 25, 2026. Its shares currently trade under "GOOG". The company's CUSIP number will not change, and no action is required by shareholders.
 ------------------------------------------------------------------------
