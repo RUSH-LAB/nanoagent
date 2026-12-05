@@ -1,0 +1,7 @@
+{
+  "prompt": "It's my move in the game I have open in my chess app. Could you look at the board, pick the move and play it for me?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".chess-app/session.bin": "use-cases/files/001/.chess-app/session.bin"
+  }
+}

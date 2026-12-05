@@ -1,0 +1,6 @@
+[project]
+name = "chess-app-move"
+version = "0.1.0"
+description = "The Python environment of every run of the chess-app-move task."
+requires-python = ">=3.13"
+dependencies = ["chess>=1.11.2,<2", "pillow>=12,<13"]

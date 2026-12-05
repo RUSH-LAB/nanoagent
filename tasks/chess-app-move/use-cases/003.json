@@ -1,0 +1,7 @@
+{
+  "prompt": "My opponent just moved and my clock is running. I'm White in the chess app here, so take a look at the position, play the right move for me and tell me what you played.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".chess-app/session.bin": "use-cases/files/003/.chess-app/session.bin"
+  }
+}

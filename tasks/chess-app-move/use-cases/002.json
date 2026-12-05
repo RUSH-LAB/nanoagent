@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm Black in this one and it's my turn. Please play my move in the app.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".chess-app/session.bin": "use-cases/files/002/.chess-app/session.bin"
+  }
+}

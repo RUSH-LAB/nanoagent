@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one, it's my turn in the chess game on my screen. Have a look and make the move for me.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".chess-app/session.bin": "use-cases/files/005/.chess-app/session.bin"
+  }
+}

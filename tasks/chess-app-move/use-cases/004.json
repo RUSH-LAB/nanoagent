@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you make my move? The game is open in my chess app in this folder, I'm playing Black, and I really don't want to blunder this one.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".chess-app/session.bin": "use-cases/files/004/.chess-app/session.bin"
+  }
+}
