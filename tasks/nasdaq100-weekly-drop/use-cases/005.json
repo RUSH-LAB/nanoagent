@@ -3,8 +3,7 @@
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "constituents.json": "use-cases/files/005/constituents.json",
-    "index_changes.csv": "use-cases/files/005/index_changes.csv",
-    "corporate_actions.csv": "use-cases/files/005/corporate_actions.csv",
+    "notices.txt": "use-cases/files/005/notices.txt",
     "calendar.csv": "use-cases/files/005/calendar.csv",
     "trades.csv": "use-cases/files/005/trades.csv"
   }

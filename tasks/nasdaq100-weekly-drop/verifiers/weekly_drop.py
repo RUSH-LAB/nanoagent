@@ -1,7 +1,16 @@
 """The solver every nasdaq100-weekly-drop verifier shares, written from SKILL.md: the Nasdaq-100 members at the moment
 asked about whose split-adjusted change from the start session's close to the end session's close, rounded to two
 decimals half away from zero, is -5.00% or lower. Also what every verifier checks: the final reply's last <answer>
-block holds exactly those symbols, one per line, in ascending order."""
+block holds exactly those symbols, one per line, in ascending order.
+
+The structured files (calendar.csv, trades.csv, constituents.json) are read from the case's starting files. What the
+case's notices.txt says, in prose, is held by each verifier as NOTICES, one dict per notice in the order published:
+    {"kind": "index", "index": name, "add": symbol, "remove": symbol, "effective": date}   (a change, or its revision)
+    {"kind": "split", "symbol": s, "phrase": "for" | "additional" | "stock_dividend", "n": n, "m": m,
+     "payable": date, "trading": date or None}   n-for-m, n additional for each m held, or an n% stock dividend
+    {"kind": "rename", "symbol": old, "new": new, "date": date}
+    {"kind": "dividend", ...}                                                              never adjusts anything
+"""
 
 import csv
 import json
@@ -12,12 +21,11 @@ from pathlib import Path
 
 getcontext().prec = 50
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
-STAMP = "%Y-%m-%d %H:%M:%S"
 
 
 def stamp(text):
     """A 'YYYY-MM-DD HH:MM[:SS]' New York time as a datetime."""
-    return datetime.strptime(text if text.count(":") == 2 else text + ":00", STAMP)
+    return datetime.strptime(text if text.count(":") == 2 else text + ":00", "%Y-%m-%d %H:%M:%S")
 
 
 def rows(path):
@@ -25,8 +33,8 @@ def rows(path):
         return list(csv.DictReader(file))
 
 
-def load(case):
-    """The case's starting files, read from tasks/nasdaq100-weekly-drop/use-cases/files/<case>/."""
+def load(case, notices):
+    """The case's starting files, read from tasks/nasdaq100-weekly-drop/use-cases/files/<case>/, and its notices."""
     folder = FILES / case
     sessions = [(row["date"], stamp(f"{row['date']} {row['open']}"), stamp(f"{row['date']} {row['close']}")) for row in rows(folder / "calendar.csv")]
     trades = {}
@@ -38,8 +46,7 @@ def load(case):
         "trades": {symbol: sorted(prints) for symbol, prints in trades.items()},
         "as_of": stamp(snapshot["as_of"]),
         "members": [member["symbol"] for member in snapshot["members"]],
-        "changes": sorted(rows(folder / "index_changes.csv"), key=lambda row: stamp(row["effective"])),
-        "actions": rows(folder / "corporate_actions.csv"),
+        "notices": notices,
     }
 
 
@@ -48,9 +55,23 @@ def last_closed(sessions, moment):
     return max(i for i, (_, _, close) in enumerate(sessions) if close <= moment)
 
 
+def market_open(date):
+    """A notice's "prior to market open on" or "at market open on" a date: in force from 09:30 that day."""
+    return stamp(date + " 09:30")
+
+
+def index_changes(data):
+    """[(effective moment, added, removed)] of the Nasdaq-100 itself, each change at its latest published date."""
+    latest = {}
+    for notice in data["notices"]:
+        if notice["kind"] == "index" and notice["index"] == "Nasdaq-100":
+            latest[notice["add"], notice["remove"]] = notice["effective"]
+    return sorted((market_open(date), add, remove) for (add, remove), date in latest.items())
+
+
 def renames(data):
     """[(first date under the new symbol, old, new)] in date order."""
-    return sorted((row["date"], row["symbol"], row["value"]) for row in data["actions"] if row["action"] == "rename")
+    return sorted((notice["date"], notice["symbol"], notice["new"]) for notice in data["notices"] if notice["kind"] == "rename")
 
 
 def symbol_on(data, symbol, date):
@@ -62,16 +83,14 @@ def symbol_on(data, symbol, date):
 
 
 def members_at(data, moment):
-    """The members at moment: the snapshot, then each index change effective after it and by moment, then renames."""
+    """The members at moment: the snapshot, each Nasdaq-100 change effective after it and by moment, then renames."""
     members = list(data["members"])
-    for change in data["changes"]:
-        if data["as_of"] < stamp(change["effective"]) <= moment:
-            if change["action"] == "add":
-                members.append(change["symbol"])
-            else:
-                members.remove(change["symbol"])
+    for effective, add, remove in index_changes(data):
+        if data["as_of"] < effective <= moment:
+            members.remove(remove)
+            members.append(add)
     for first, old, new in renames(data):
-        if stamp(first + " 00:00") <= moment and old in members:
+        if market_open(first) <= moment and old in members:
             members[members.index(old)] = new
     return members
 
@@ -83,13 +102,26 @@ def session_close(data, symbol, index):
     return regular[-1] if regular else session_close(data, symbol, index - 1)
 
 
+def ratio(notice):
+    """(new shares, old shares) of a split notice."""
+    n, m = notice["n"], notice["m"]
+    return {"for": (n, m), "additional": (n + m, m), "stock_dividend": (100 + n, 100)}[notice["phrase"]]
+
+
+def ex_date(data, notice):
+    """The first session at the new price: the date the notice gives, else the first session after the payable date."""
+    return notice["trading"] or min(day for day, _, _ in data["sessions"] if day > notice["payable"])
+
+
 def split_factor(data, symbol, start_date, end_date):
     """What the start close is multiplied by: M/N for each N-for-M split dated after the start session, by the end session."""
     factor = Decimal(1)
-    for row in data["actions"]:
-        if row["action"] == "split" and start_date < row["date"] <= end_date and row["symbol"] == symbol_on(data, symbol, row["date"]):
-            new, old = (Decimal(part) for part in row["value"].split("-for-"))
-            factor *= old / new
+    for notice in data["notices"]:
+        if notice["kind"] == "split":
+            date = ex_date(data, notice)
+            if start_date < date <= end_date and notice["symbol"] == symbol_on(data, symbol, date):
+                new, old = ratio(notice)
+                factor *= Decimal(old) / Decimal(new)
     return factor
 
 
@@ -108,9 +140,9 @@ def changes(data, moment):
     return out
 
 
-def weekly_drops(case, moment):
+def weekly_drops(case, moment, notices):
     """The members at moment (New York time, 'YYYY-MM-DD HH:MM') down 5.00% or more over the week, in ascending order."""
-    return sorted(symbol for symbol, change in changes(load(case), stamp(moment)).items() if change <= Decimal("-5.00"))
+    return sorted(symbol for symbol, change in changes(load(case, notices), stamp(moment)).items() if change <= Decimal("-5.00"))
 
 
 def check(run, expected):
