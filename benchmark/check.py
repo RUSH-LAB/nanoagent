@@ -13,7 +13,9 @@ for the same run with one value changed, naming it.
 
 EXPECTED is the result in the skill's form, so the right run is built from it alone: a list of the lines inside the
 final reply's <answer> ... </answer>, or {workspace path: text} for the files the agent must leave. The made-up
-run's workspace starts with the case's files, as a run's does.
+run's workspace starts with the case's files, as a run's does; a verifier whose result the task's tools must
+produce (such as moves played by clicking in an app) may define ``right_workspace(workspace, expected)``, which
+makes that result in the made-up run's workspace with those tools, and is never used when judging a real run.
 """
 
 import json
@@ -90,16 +92,40 @@ def made_up(case: plugins.UseCase, reply: str, files: dict[str, str], folder: Pa
     return folder
 
 
+# Runs a verifier's right_workspace(workspace, EXPECTED), if it defines one, in its task's env/ as plugins.JUDGE runs it.
+RIGHT_WORKSPACE = """
+import importlib.util, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+sys.path.insert(0, str(path.parent))
+spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+if hasattr(module, "right_workspace"):
+    module.right_workspace(Path(sys.argv[2]), module.EXPECTED)
+"""
+
+
+def right_workspace(verifier: Path, environment: Path, run: Path) -> Path:
+    """``run``, its workspace given the result the verifier's right_workspace makes with the task's tools, if it defines one."""
+    command = [str(environment / "bin" / "python"), "-I", "-c", RIGHT_WORKSPACE, str(verifier), str(run / "workspace")]
+    env = {key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}
+    completed = subprocess.run(command, cwd=plugins.ROOT, env=env, capture_output=True, text=True)
+    if completed.returncode:
+        raise RuntimeError(f"its right_workspace failed: {completed.stderr.strip()[-2000:]}")
+    return run
+
+
 def check_verifier(case: plugins.UseCase, verifier: Path, environment: Path, expected) -> str:
     """What the case's verifier says of the wrong run, after it said right for the right ones; a failure otherwise."""
     (answer, files), (wrong_answer, wrong_files), word = runs(expected)
     with tempfile.TemporaryDirectory() as folder:
         for index, reply in enumerate(replies(answer)):
-            verdict = plugins.judge(verifier, environment, made_up(case, reply, files, Path(folder) / f"right-{index}"))["check"]
+            verdict = plugins.judge(verifier, environment, right_workspace(verifier, environment, made_up(case, reply, files, Path(folder) / f"right-{index}")))["check"]
             if not verdict["correct"]:
                 given = "the answer's lines" if files == {} else "the files the agent leaves"
                 raise ValueError(f"says wrong for a right run{' with free text around the answer' if index else ''}, taking EXPECTED as {given}: {verdict['reason']}")
-        verdict = plugins.judge(verifier, environment, made_up(case, replies(wrong_answer)[1], wrong_files, Path(folder) / "wrong"))["check"]
+        verdict = plugins.judge(verifier, environment, right_workspace(verifier, environment, made_up(case, replies(wrong_answer)[1], wrong_files, Path(folder) / "wrong")))["check"]
     if verdict["correct"]:
         raise ValueError(f"says right for a run with {word!r} changed: {verdict['reason']}")
     if word not in verdict["reason"]:

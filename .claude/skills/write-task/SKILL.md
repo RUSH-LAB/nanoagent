@@ -72,6 +72,8 @@ EXPECTED = scale(Path(__file__).resolve().parent.parent / "use-cases/files/001/l
 
 Where the input cannot give the answer (such as what an image depicts), the verifier holds only those ground-truth facts and computes the rest from them. `check(run)` compares the agent's answer with `EXPECTED`.
 
+Optionally, and only when the result is something the task's tools must produce (such as moves played by clicking in an app the skill's tool simulates), a verifier also defines `def right_workspace(workspace, expected):`, which makes the right result with those tools in a copy of the case's starting workspace. `./run.sh check` uses it to build a right run; it is never used when judging a real run.
+
 `run` is the run's folder. `run / "workspace"` holds the files the agent left. `run / "transcript.json"` is `{"entries": [...]}`, every entry of the run in time order, each `{"t": ..., "type": ..., "content": ...}`. The final reply is the content of the last `assistant_message` entry, and its answer is the last `<answer> ... </answer>` in it:
 
 ```python
