@@ -116,12 +116,14 @@ class RunGrid(Run):
     layout: GridLayout
 
     def main(self) -> None:
+        # Conditions innermost: the cells a comparison pairs run back to back, so a session that
+        # ends early leaves whole pairs, run under the same gateway load.
         names = [
             (str(condition), str(plugin), seed, trial)
-            for condition in self.config.run_conditions
             for plugin in self.config.run_plugins
             for seed in self.config.seeds
             for trial in range(1, self.config.trials + 1)
+            for condition in self.config.run_conditions
         ]
         asyncio.run(self._run_all(names))
         # Every cell recorded in this folder, from this run or an earlier one on another part of the grid.
