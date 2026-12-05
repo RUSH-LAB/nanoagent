@@ -1,12 +1,12 @@
 """Use case 004 of mnist-math."""
 
-from answer import check_answer
+from answer import check_answer, solve
 
-EXPECTED = {
-    "Number 1": "31900044",
-    "Number 2": "754",
-    "Result": "42307 remainder 566",
-}
+# The digits each image was drawn from, cell by cell, in the order the prompt names the images.
+DIGITS = [
+    "31900044", "754",
+]
+EXPECTED = solve("divide", DIGITS)
 
 
 def check(run):

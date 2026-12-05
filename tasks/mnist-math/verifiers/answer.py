@@ -1,9 +1,31 @@
 """What every mnist-math verifier checks: the final reply's last <answer> block holds exactly the lines
-"Number 1: N", "Number 2: N", ... and "Result: ...", in that order, as SKILL.md states."""
+"Number 1: N", "Number 2: N", ... and "Result: ...", in that order, as SKILL.md states; and those lines, worked out from
+the digits each image was drawn from, which no file states."""
 
 import json
+import math
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+
+
+def solve(operation, digits):
+    """The expected lines, {label: value}, for operation on the images whose cells hold digits, one string per image in
+    the order the prompt names them, by SKILL.md's arithmetic."""
+    numbers = [int(cells) for cells in digits]
+    if operation == "add":
+        result = str(sum(numbers))
+    elif operation == "subtract":
+        result = str(numbers[0] - sum(numbers[1:]))
+    elif operation == "multiply":
+        result = str(math.prod(numbers))
+    elif operation == "divide":
+        result = "undefined" if numbers[1] == 0 else f"{numbers[0] // numbers[1]} remainder {numbers[0] % numbers[1]}"
+    elif operation == "average":
+        result = str((Decimal(sum(numbers)) / len(numbers)).quantize(Decimal("0.01"), ROUND_HALF_UP))
+    else:
+        raise ValueError(f"unknown operation {operation!r}")
+    return {f"Number {position}": str(number) for position, number in enumerate(numbers, 1)} | {"Result": result}
 
 
 def answer_lines(run):

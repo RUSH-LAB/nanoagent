@@ -1,46 +1,15 @@
 """Use case 002 of mnist-math."""
 
-from answer import check_answer
+from answer import check_answer, solve
 
-EXPECTED = {
-    "Number 1": "236176",
-    "Number 2": "8696",
-    "Number 3": "6646",
-    "Number 4": "6061",
-    "Number 5": "6924",
-    "Number 6": "7215",
-    "Number 7": "6078",
-    "Number 8": "6857",
-    "Number 9": "6252",
-    "Number 10": "5275",
-    "Number 11": "8956",
-    "Number 12": "4366",
-    "Number 13": "9633",
-    "Number 14": "8073",
-    "Number 15": "9246",
-    "Number 16": "7601",
-    "Number 17": "5169",
-    "Number 18": "9745",
-    "Number 19": "4293",
-    "Number 20": "5395",
-    "Number 21": "6522",
-    "Number 22": "6969",
-    "Number 23": "9661",
-    "Number 24": "6472",
-    "Number 25": "3594",
-    "Number 26": "8136",
-    "Number 27": "5936",
-    "Number 28": "7845",
-    "Number 29": "8086",
-    "Number 30": "8877",
-    "Number 31": "5953",
-    "Number 32": "5667",
-    "Number 33": "3368",
-    "Number 34": "4187",
-    "Number 35": "7526",
-    "Number 36": "6800",
-    "Result": "-1904",
-}
+# The digits each image was drawn from, cell by cell, in the order the prompt names the images.
+DIGITS = [
+    "236176", "8696", "6646", "6061", "6924", "7215", "6078", "6857", "6252", "5275",
+    "8956", "4366", "9633", "8073", "9246", "7601", "5169", "9745", "4293", "5395",
+    "6522", "6969", "9661", "6472", "3594", "8136", "5936", "7845", "8086", "8877",
+    "5953", "5667", "3368", "4187", "7526", "6800",
+]
+EXPECTED = solve("subtract", DIGITS)
 
 
 def check(run):
