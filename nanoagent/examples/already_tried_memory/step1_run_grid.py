@@ -7,7 +7,7 @@ ends without a submission is recorded too, with its conversation: it is a failur
 other error stops the grid; cells already recorded are skipped, so a rerun resumes where it stopped.
 
 A condition is a list of hook YAMLs. A persisting one gets a Bloom filter file per plugin and seed,
-shared by its trials in order: trial T starts with what trials 1..T-1 tried.
+shared by its trials in order: a trial starts with what the earlier trials of its seed tried.
 """
 
 from __future__ import annotations
@@ -71,7 +71,8 @@ class GridConfig(Config):
     run_plugins: list[Plugin] = MISSING
     run_conditions: list[Memory] = MISSING
     seeds: list[int] = MISSING
-    trials: int = MISSING
+    # Trial numbers to run, so a later session can add trials without rerunning earlier ones.
+    trials: list[int] = MISSING
     # Cells run at once.
     parallel: int = MISSING
     # Seconds a plugin tool call may take.
@@ -122,7 +123,7 @@ class RunGrid(Run):
             (str(condition), str(plugin), seed, trial)
             for plugin in self.config.run_plugins
             for seed in self.config.seeds
-            for trial in range(1, self.config.trials + 1)
+            for trial in self.config.trials
             for condition in self.config.run_conditions
         ]
         asyncio.run(self._run_all(names))

@@ -23,9 +23,9 @@ The model and its gateway come from the terminal's `$RUSH_MODEL`, `$OPENAI_BASE_
 ```bash
 git clone --depth 1 -b already-tried-memory https://github.com/cccjoshua/nanoagent && cd nanoagent
 (cd nanoagent && uv sync)
-# Step 1: the grid (5 conditions x 5 tasks x 5 seeds x 3 trials). It resumes where it stopped,
-# and overrides run a part of it, e.g. Task 0 alone:
-bash nanoagent/examples/already_tried_memory/runs/step1_run_grid.sh "run_conditions=[none]" "seeds=[1,2,3]" trials=1
+# Step 1: the grid (5 conditions x 5 tasks x 5 seeds x 3 trials), then step 2 on what is recorded.
+# It resumes where it stopped, and overrides run a part of it, e.g. Task 0 alone:
+bash nanoagent/examples/already_tried_memory/runs/step1_run_grid.sh "run_conditions=[none]" "seeds=[1,2,3]" "trials=[1]"
 # Step 2: tables and the main figure, in nanoagent/examples/already_tried_memory/outputs/step2_analyze/report/
 bash nanoagent/examples/already_tried_memory/runs/step2_analyze.sh
 ```

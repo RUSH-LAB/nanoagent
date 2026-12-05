@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run the grid. Extra arguments are overrides, e.g. to run one condition per terminal:
+# Run the grid, then step 2 on every cell recorded so far (its tables and cell rows are printed, so
+# they survive a RUSH Lab session that is wiped when it ends). Extra arguments are overrides, e.g.:
 #   bash examples/already_tried_memory/runs/step1_run_grid.sh "run_conditions=[none]"
 # A rerun with the same folder skips the cells already recorded.
 
@@ -26,3 +27,4 @@ done
     config=examples/already_tried_memory/configs/step1_run_grid.yaml \
     home=$out/step1_run_grid \
     -- "$@"
+bash examples/already_tried_memory/runs/step2_analyze.sh

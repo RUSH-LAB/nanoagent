@@ -32,7 +32,7 @@ conditions > dict[step1_run_grid.Memory, step1_run_grid.Condition]:
 run_plugins: [webmem-dead-end-loop, webmem-broken-checkout, webmem-noisy-catalog, webmem-search-dead-links, webmem-linear-signup]
 run_conditions: [none, exact, bloom, bloom_small, bloom_persist]
 seeds: [1, 2, 3, 4, 5]
-trials: 3
+trials: [1, 2, 3]
 # One cell at a time: RUSH Lab's terminal has one CPU, and four cells at once (eight plugin
 # processes) starved it until the session lost its lease (403 lease_lost). It also keeps the
 # wall time of a cell its own, as Task 0's latency needs.
