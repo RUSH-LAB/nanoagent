@@ -526,11 +526,24 @@ CLAUDE_IGNORED = {
     ("command_lifecycle", None): "a queued command's state: a scheduled prompt, which the next request carries",
     **{("system", f"ui_{name}"): "a plugin's push to a host's display" for name in ("invalidate", "log", "toast", "notify", "notify_cancel", "status", "panes", "placed", "scroll", "focus")},
 }
-# Its message stream's events (the Messages API's, as sdk.d.ts's SDKPartialAssistantMessage lists them) and
-# the deltas of their content blocks that carry nothing the transcript needs: a tool call's input, which its
-# assistant message holds whole, and a thinking block's signature.
-CLAUDE_STREAM = {"message_start", "content_block_start", "content_block_delta", "content_block_stop", "message_delta", "message_stop"}
-CLAUDE_DELTAS_IGNORED = {"input_json_delta", "signature_delta"}
+# Every kind of event in a stream_event (its event), which Claude Code's schema does not define: the Messages API's
+# raw stream events as the @anthropic-ai/sdk 0.128.0 bundled in Claude Code 2.1.332 yields them, which Claude Code
+# passes through, and the ones it makes itself. That SDK yields the six of BetaRawMessageStreamEvent
+# (resources/beta/messages/messages.d.ts), drops the API's ping and throws its error as an APIError (by their SSE
+# event names, core/streaming), which Claude Code retries (an api_retry, relayed) or ends the run with (a failed
+# result). Claude Code makes a ping itself after 30 s with no event (its stream heartbeat, heartbeatMs 30000), and a
+# content_block_stop, message_delta or message_stop when it ends a stream it gave up on. An error is never passed
+# through, but would fail the run with its message. On an upgrade of Claude Code, list them again, from the SDK
+# version it bundles (its X-Stainless-Package-Version) and from the stream_events it builds itself.
+CLAUDE_STREAM = {"message_start", "content_block_start", "content_block_delta", "content_block_stop", "message_delta", "message_stop", "ping", "error"}
+# Every kind of delta of a content block (BetaRawContentBlockDelta, the same file) that carries nothing the
+# transcript needs, each for its reason; text_delta and thinking_delta are relayed.
+CLAUDE_DELTAS_IGNORED = {
+    "input_json_delta": "a tool call's input, which its assistant message holds whole",
+    "signature_delta": "a thinking block's signature",
+    "citations_delta": "a citation of a text block, whose text comes in its text_delta",
+    "compaction_delta": "a server-side compaction's summary, which the run's requests carry after it",
+}
 
 
 class ClaudeRelay:
@@ -637,6 +650,12 @@ class ClaudeRelay:
                 self.asked = None
             self.raw_usage = dict(event.get("message", {}).get("usage") or {})
             emit({"type": "call"})
+        elif kind == "error":
+            raise RuntimeError(f"the model's stream failed: {json.dumps(event.get('error'))[:500]}")
+        elif kind in {"ping", "content_block_start", "content_block_stop"}:
+            # A heartbeat with no payload, and a content block's bounds: its deltas carry its text, and its
+            # assistant message the block whole.
+            pass
         elif kind == "content_block_delta":
             self.profiler.first_token()
             delta = event["delta"]

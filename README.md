@@ -79,7 +79,7 @@ raw/<harness>/    the harness's own output and session files, untouched
 setup_error.txt   only when setup failed before the harness ran
 ```
 
-Each harness's runner relays what the harness reports into the transcript, and knows every kind of event or record it can report at its locked version, listed from the harness's own source or schema (in `benchmark/harnesses.py` and `benchmark/pi-runner/`, each list naming the file it came from): Claude Code's stream-json schema in its binary, Codex's `exec --json` events and session records at its release tag, Hermes's agent callbacks, dsh's `--json` events and session catalog, and pi's event types. Each kind is relayed with its meaning or ignored for a stated reason; a kind outside the list fails the run, which only a new harness version can bring, and its list is then made again from that version's source.
+Each harness's runner relays what the harness reports into the transcript, and knows every kind of event or record it can report at its locked version, listed from the harness's own source or schema (in `benchmark/harnesses.py` and `benchmark/pi-runner/`, each list naming the file it came from): Claude Code's stream-json schema in its binary, with the Messages API stream events it passes through from the Anthropic SDK it bundles, Codex's `exec --json` events and session records at its release tag, Hermes's agent callbacks, dsh's `--json` events and session catalog, and pi's event types. Each kind is relayed with its meaning or ignored for a stated reason; a kind outside the list fails the run, which only a new harness version can bring, and its list is then made again from that version's source.
 
 ## Reproducible setup
 
