@@ -1595,6 +1595,16 @@ DSH_RECORDS_IGNORED = {
     "plugin:translator/request": "a translation for its UI",
     "plugin:translator/result": "a translation for its UI",
 }
+# Every kind of content block a message holds: ContentBlockMap in @deepseek-ai/dsh-llm 0.2.2-rc.1's
+# lib/types/types.d.ts. On an upgrade, list them again. In an assistant message dsh_trace relays text and
+# reasoning and keeps a tool call for its result; these fail the run, each for its reason.
+DSH_ASSISTANT_BLOCKS = {"text", "reasoning", "tool-call"}
+DSH_ASSISTANT_BLOCKS_REFUSED = {
+    "image": "an image in the model's reply, which the relay does not relay (pi-ai's replies hold none)",
+    "file": "a file in the model's reply, which the relay does not relay (pi-ai's replies hold none)",
+    "tool-addition": "a tool made active, which belongs in a developer message, not the model's reply",
+    "tool-removal": "a tool removed, which belongs in a developer message, not the model's reply",
+}
 DSH_RECORDS = set(DSH_RECORDS_IGNORED) | {
     "assistant/message", "assistant/attempt", "tool/call", "tool/result", "turn/end", "llm/retry",
     "compaction/summary", "compaction/prune", "compaction/end", "image/offload",
@@ -1706,6 +1716,10 @@ def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str
             emit({"type": "call", "at": at, **nested})
             final = ""
             for block in data["message"]["content"]:
+                if block["type"] in DSH_ASSISTANT_BLOCKS_REFUSED:
+                    raise RuntimeError(f"dsh's session holds a {block['type']} block in an assistant message, {DSH_ASSISTANT_BLOCKS_REFUSED[block['type']]}: {line[:500]}")
+                if block["type"] not in DSH_ASSISTANT_BLOCKS:
+                    raise RuntimeError(f"dsh's session holds an assistant message block of a kind the relay does not know: {line[:500]}")
                 if block["type"] in {"reasoning", "text"}:
                     emit({"type": "delta", "kind": "content" if block["type"] == "text" else "reasoning", "text": block["text"], "at": at, **nested})
                     final += block["text"] if block["type"] == "text" else ""
