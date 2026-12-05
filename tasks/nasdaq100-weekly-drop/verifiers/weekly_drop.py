@@ -5,11 +5,13 @@ block holds exactly those symbols, one per line, in ascending order.
 
 The structured files (calendar.csv, trades.csv, trade_corrections.csv, constituents.json) are read from the case's starting files. What the
 case's notices.txt says, in prose, is held by each verifier as NOTICES, one dict per notice in the order published:
-    {"kind": "index", "index": name, "add": symbol, "remove": symbol, "effective": date}   (a change, or its revision)
+    {"kind": "index", "index": name, "add": symbol, "remove": symbol, "effective": date, "when": "open" | "close"}
+                                                     a change "prior to market open on" or "after the close of trading on" a date, or its revision
     {"kind": "withdrawn", "add": symbol, "remove": symbol}            a Nasdaq-100 change announced earlier will not happen
     {"kind": "split", "symbol": s (as of when published), "phrase": "for" | "additional" | "stock_dividend", "n": n, "m": m,
      "payable": date, "trading": date or None}   n-for-m, n additional for each m held, or an n% stock dividend
     {"kind": "rename", "symbol": old, "new": new, "date": date}
+    {"kind": "spinoff", "symbol": s (as of when published), "ex": date, "factor": "0.8420"}
     {"kind": "dividend", ...}                                                              never adjusts anything
 """
 
@@ -66,15 +68,20 @@ def market_open(date):
     return stamp(date + " 09:30")
 
 
+def market_close(data, date):
+    """A notice's "after the close of trading on" a date: in force from that session's close time."""
+    return next(closes for day, _, closes in data["sessions"] if day == date)
+
+
 def index_changes(data):
     """[(effective moment, added, removed)] of the Nasdaq-100 itself, each change at its latest published date, unless withdrawn."""
     latest = {}
     for notice in data["notices"]:
         if notice["kind"] == "index" and notice["index"] == "Nasdaq-100":
-            latest[notice["add"], notice["remove"]] = notice["effective"]
+            latest[notice["add"], notice["remove"]] = market_open(notice["effective"]) if notice["when"] == "open" else market_close(data, notice["effective"])
         if notice["kind"] == "withdrawn":
             del latest[notice["add"], notice["remove"]]
-    return sorted((market_open(date), add, remove) for (add, remove), date in latest.items())
+    return sorted((moment, add, remove) for (add, remove), moment in latest.items())
 
 
 def renames(data):
@@ -124,9 +131,12 @@ def ex_date(data, notice):
 
 
 def split_factor(data, symbol, start_date, end_date):
-    """What the start close is multiplied by: M/N for each N-for-M split dated after the start session, by the end session."""
+    """What the start close is multiplied by: M/N for each N-for-M split, and the factor of each spin-off, whose ex-date is
+    after the start session's date and on or before the end session's date."""
     factor = Decimal(1)
     for notice in data["notices"]:
+        if notice["kind"] == "spinoff" and start_date < notice["ex"] <= end_date and notice["symbol"] == symbol_on(data, symbol, notice["published"][:10]):
+            factor *= Decimal(notice["factor"])
         if notice["kind"] == "split":
             date = ex_date(data, notice)
             if start_date < date <= end_date and notice["symbol"] == symbol_on(data, symbol, notice["published"][:10]):
