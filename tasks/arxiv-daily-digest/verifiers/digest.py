@@ -1,18 +1,17 @@
-"""The digest the skill asks for, computed from a case's watchlist and the arXiv records held for it, and the check of a run.
-
-A case's arXiv records (verifiers/facts/NNN.json, written once by fetch_facts.py) are every paper the arXiv API listed, when the
-task was built, for an author query on each watchlisted family name, first submitted from the day before the date to the day after
-or updated on the date. They are the ground truth the watchlist cannot give; everything else is computed here by the skill's rules.
+"""The digest the skill asks for, computed by the skill's rules from a case's starting files, its watchlist.csv and its
+arxiv_records.xml (the arXiv API's records for the watchlist's family names, saved once by fetch_records.py), and the check of a run.
 """
 
 import csv
 import json
 import re
 import unicodedata
+import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
 TASK = Path(__file__).resolve().parent.parent
+ATOM, ARXIV = "{http://www.w3.org/2005/Atom}", "{http://arxiv.org/schemas/atom}"
 
 
 def fold(text):
@@ -48,6 +47,31 @@ def watchlist(path):
     """[(name, areas)] from a watchlist.csv: columns name and areas, the areas separated by spaces."""
     with open(path, newline="", encoding="utf-8") as file:
         return [(row["name"].strip(), row["areas"].split()) for row in csv.DictReader(file)]
+
+
+def records(path):
+    """The papers of an arxiv_records.xml."""
+    return entries(ET.parse(path).getroot())
+
+
+def entries(feed):
+    """The papers of an arXiv API Atom feed, each {id, version, published, updated, title, authors, primary, categories}."""
+    out = []
+    for entry in feed.findall(ATOM + "entry"):
+        arxiv_id, version = entry.find(ATOM + "id").text.rsplit("/", 1)[1].split("v")
+        out.append(
+            {
+                "id": arxiv_id,
+                "version": int(version),
+                "published": entry.find(ATOM + "published").text,
+                "updated": entry.find(ATOM + "updated").text,
+                "title": entry.find(ATOM + "title").text,
+                "authors": [author.find(ATOM + "name").text for author in entry.findall(ATOM + "author")],
+                "primary": entry.find(ARXIV + "primary_category").get("term"),
+                "categories": [category.get("term") for category in entry.findall(ATOM + "category")],
+            }
+        )
+    return out
 
 
 def title_line(title):
@@ -91,9 +115,8 @@ def solve(case, date):
     """EXPECTED for case NNN on the date (YYYY-MM-DD): the answer's lines and one right set of files, each paper's folder
     holding a text PDF with its version 1 stamp (any PDF stamped as version 1 of the paper is as right)."""
     people = watchlist(TASK / f"use-cases/files/{case}/watchlist.csv")
-    records = json.loads((TASK / f"verifiers/facts/{case}.json").read_text(encoding="utf-8"))
     chosen = sorted(
-        (r for r in records if on_date(r, date) and any(in_areas(r["primary"], areas) and any(name_matches(a, name) for a in r["authors"]) for name, areas in people)),
+        (r for r in records(TASK / f"use-cases/files/{case}/arxiv_records.xml") if on_date(r, date) and any(in_areas(r["primary"], areas) and any(name_matches(a, name) for a in r["authors"]) for name, areas in people)),
         key=lambda r: r["id"],
     )
     lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in chosen] or ["No new papers"]

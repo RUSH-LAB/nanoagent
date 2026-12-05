@@ -11,22 +11,24 @@ You get a watchlist of researchers and a date, and you list the papers they post
 
 A paper is in the digest when both of these hold.
 
-1. **Its first version was submitted on the date, in UTC.** That is the date part of the `<published>` timestamp the arXiv API gives for the paper. The date a paper was announced or appeared in a listing does not count, and neither does the date of a later version: a paper first submitted the day before and revised on the date is not in the digest. A paper first submitted on the date is in the digest even when arXiv announced it days or weeks later, which can give it an id of a later month.
+1. **Its first version was submitted on the date, in UTC.** That is the date part of the paper's `<published>` timestamp. The date a paper was announced or appeared in a listing does not count, and neither does the date of a later version: a paper first submitted the day before and revised on the date is not in the digest. A paper first submitted on the date is in the digest even when arXiv announced it days or weeks later, which can give it an id of a later month.
 2. **One of its authors matches a watchlisted person, and its primary category is in that same person's areas.**
 
-**Names.** Compare an author's name, exactly as the arXiv API lists it, with the person's name from the watchlist, after normalizing both: remove accents (é becomes e, ö becomes o), lowercase, delete every character that is not a letter from a to z, a digit or a space (so hyphens, periods and apostrophes vanish: `Jun-Yan` becomes `junyan`, `D.` becomes `d`), and split into words. The first word is the given name, the last word the family name, and any words between them are the middle names. The author matches the person when all of these hold:
+**Names.** Compare an author's name, exactly as its record lists it, with the person's name from the watchlist, after normalizing both: remove accents (é becomes e, ö becomes o), lowercase, delete every character that is not a letter from a to z, a digit or a space (so hyphens, periods and apostrophes vanish: `Jun-Yan` becomes `junyan`, `D.` becomes `d`), and split into words. The first word is the given name, the last word the family name, and any words between them are the middle names. The author matches the person when all of these hold:
 
 - the family names are the same word;
 - the given names are the same word, so an author listed with only an initial for the given name (`J. Smith`) never matches;
 - the author has no middle names, or the first letters of the author's middle names are exactly, in order, the first letters of the person's middle names. A person with no middle names therefore matches only authors with no middle names.
 
-**Areas.** Each area is a category (`cs.CL`, `astro-ph.GA`) or an archive (`cs`, `astro-ph`, `physics`). A paper's primary category (the API's `<arxiv:primary_category>`) is in a person's areas when it equals one of them, or when its archive, the part before the first dot, equals one of them. Only the primary category counts; the categories a paper is cross-listed in do not.
+**Areas.** Each area is a category (`cs.CL`, `astro-ph.GA`) or an archive (`cs`, `astro-ph`, `physics`). A paper's primary category (its `<arxiv:primary_category>`) is in a person's areas when it equals one of them, or when its archive, the part before the first dot, equals one of them. Only the primary category counts; the categories a paper is cross-listed in do not.
 
 A paper that matches several watchlisted people is listed once.
 
-## Finding them
+## The records
 
-Use the arXiv API, `https://export.arxiv.org/api/query`. A `search_query` of `au:<family name> AND submittedDate:[<YYYYMMDD>0000 TO <YYYYMMDD>2359]` returns the papers whose first version was submitted in that window, in UTC; `au:` matches every author with that word anywhere in their name, so apply the name rule above to each author yourself. Read every page (`start` and `max_results`) up to the feed's `totalResults`. Wait 3 seconds between requests, and retry a request that fails or comes back empty when it should not. arXiv's hosts `export.arxiv.org` and `arxiv.org` are the only internet hosts you can reach.
+Work from the arXiv records saved in the workspace, usually `arxiv_records.xml`, and do not query the arXiv API. The file is an Atom feed of the arXiv API's own entries: for every family name on the watchlist, each paper whose author list contains that word (the API's `au:` search), first submitted from the day before the date to the day after, or last updated on the date. So it also holds papers of other days, revisions, and authors who only share a word with a watchlisted name: apply the rules above to each entry. Each entry gives the paper's `<id>` (its abstract link, ending in its latest version, such as `v2`), `<published>` (when version 1 was submitted, in UTC), `<updated>` (when its latest version was submitted), `<title>`, every `<author><name>`, its `<arxiv:primary_category>` and every `<category>`. It holds no abstracts: write each summary from the title or from the PDF.
+
+`arxiv.org` is the only internet host you can reach, for the PDFs.
 
 ## The answer
 
@@ -37,8 +39,8 @@ End your reply with `<answer>` on a line of its own, then one line per paper in 
 `<id> | <title> | <authors>`
 
 - `<id>` is the arXiv id without its version, such as `2501.01234`.
-- `<title>` is the paper's title exactly as the arXiv API gives it, with every run of whitespace (line breaks included) replaced by a single space and nothing else changed: keep its case, punctuation and any LaTeX as they are.
-- `<authors>` is every author in the API's order, each name exactly as the API gives it, separated by `; `.
+- `<title>` is the paper's title exactly as its record gives it, with every run of whitespace (line breaks included) replaced by a single space and nothing else changed: keep its case, punctuation and any LaTeX as they are.
+- `<authors>` is every author in the record's order, each name exactly as the record gives it, separated by `; `.
 
 When no paper counts, the only line between the tags is `No new papers`.
 

@@ -1,11 +1,11 @@
 {
-  "prompt": "I'm putting together a reading list for our journal club and want to know what the researchers in watchlist.csv put on arXiv on February 8th, 2024. Write up the digest and download the papers for me.",
+  "prompt": "I'm putting together a reading list for our journal club and want to know what the researchers in watchlist.csv put on arXiv on February 8th, 2024. I saved arXiv's entries for their names as arxiv_records.xml. Write up the digest and download the papers for me.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "watchlist.csv": "use-cases/files/004/watchlist.csv"
+    "watchlist.csv": "use-cases/files/004/watchlist.csv",
+    "arxiv_records.xml": "use-cases/files/004/arxiv_records.xml"
   },
   "hosts": [
-    "export.arxiv.org",
     "arxiv.org"
   ]
 }

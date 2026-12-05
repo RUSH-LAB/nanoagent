@@ -1,0 +1,65 @@
+"""Run once, when the task is built, never by a verifier: writes use-cases/files/NNN/arxiv_records.xml, the arXiv records a case
+starts with, from which the agent and the verifier both work. For every family name on the case's watchlist, the arXiv API's author
+query is run for papers first submitted from the day before the case's date to the day after, and for papers last updated on the
+date; each paper is kept once, as an Atom entry with the API's id, dates, title, authors and categories.
+"""
+
+import datetime
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+from digest import ARXIV, ATOM, TASK, entries, name_tokens, watchlist
+
+DATES = {"001": "2024-03-19", "002": "2024-03-12", "003": "2024-05-28", "004": "2024-02-08", "005": "2024-07-02"}
+SEARCH = "{http://a9.com/-/spec/opensearch/1.1/}"
+
+
+def query(search):
+    records, start = [], 0
+    while True:
+        url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"search_query": search, "start": start, "max_results": 500})
+        root = ET.fromstring(urllib.request.urlopen(url, timeout=120).read())
+        time.sleep(3)
+        found = entries(root)
+        records += found
+        start += len(found)
+        if not found or start >= int(root.find(SEARCH + "totalResults").text):
+            return records
+
+
+def write_feed(path, records):
+    """The records as an Atom feed in the API's own elements, sorted by id."""
+    ET.register_namespace("", ATOM[1:-1])
+    ET.register_namespace("arxiv", ARXIV[1:-1])
+    feed = ET.Element(ATOM + "feed")
+    for r in sorted(records, key=lambda r: r["id"]):
+        entry = ET.SubElement(feed, ATOM + "entry")
+        ET.SubElement(entry, ATOM + "id").text = f"http://arxiv.org/abs/{r['id']}v{r['version']}"
+        ET.SubElement(entry, ATOM + "updated").text = r["updated"]
+        ET.SubElement(entry, ATOM + "published").text = r["published"]
+        ET.SubElement(entry, ATOM + "title").text = r["title"]
+        for name in r["authors"]:
+            ET.SubElement(ET.SubElement(entry, ATOM + "author"), ATOM + "name").text = name
+        ET.SubElement(entry, ARXIV + "primary_category", term=r["primary"])
+        for term in r["categories"]:
+            ET.SubElement(entry, ATOM + "category", term=term)
+    ET.indent(feed)
+    ET.ElementTree(feed).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def fetch(case, date):
+    day = datetime.date.fromisoformat(date)
+    before, after, on = ((day + datetime.timedelta(days)).strftime("%Y%m%d") for days in (-1, 1, 0))
+    records = {}
+    for family in sorted({name_tokens(name)[-1] for name, _ in watchlist(TASK / f"use-cases/files/{case}/watchlist.csv")}):
+        for search in (f"au:{family} AND submittedDate:[{before}0000 TO {after}2359]", f"au:{family} AND lastUpdatedDate:[{on}0000 TO {on}2359]"):
+            for record in query(search):
+                records[record["id"]] = record
+    write_feed(TASK / f"use-cases/files/{case}/arxiv_records.xml", records.values())
+
+
+if __name__ == "__main__":
+    for case, date in DATES.items():
+        fetch(case, date)
