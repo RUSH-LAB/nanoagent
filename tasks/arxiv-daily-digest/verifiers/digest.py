@@ -1,5 +1,6 @@
 """The digest the skill asks for, computed by the skill's rules from a case's starting files, its watchlist.csv and its
-arxiv_records.xml (the arXiv API's records for the watchlist's family names, saved once by fetch_records.py), and the check of a run.
+arxiv_records.xml (the arXiv API's records for the watchlist's family names, saved once when the task was built by
+nanoagent-taskgen/arxiv-daily-digest/fetch_records.py, outside this repo), and the check of a run.
 """
 
 import csv
@@ -124,7 +125,7 @@ def solve(case, date):
     """EXPECTED for case NNN on the date: the answer's lines and one right set of files, each paper's folder holding a text PDF
     with its version 1 stamp (any PDF stamped as version 1 of the paper is as right). Each paper is written as version 1 shows it:
     its title and authors on arxiv.org/abs/<id>v1, which the records (the latest version, in the API's form) cannot give, so they
-    are held in first_versions.json, saved once from those pages by fetch_records.py."""
+    are held in first_versions.json, saved once from those pages when the task was built."""
     first = json.loads((TASK / "verifiers/first_versions.json").read_text(encoding="utf-8"))
     papers = [{**r, **first[r["id"]]} for r in chosen(case, date)]
     lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in papers] or ["No new papers"]
