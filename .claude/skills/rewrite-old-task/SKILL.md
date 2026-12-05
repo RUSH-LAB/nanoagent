@@ -16,15 +16,7 @@ Stop and report why if `submissions/invalid.json` lists the task, or if no code 
 
 ## 2. Compute EXPECTED with the student's code
 
-The student's code is the trusted program of write-task's "The expected output". Run it from a copy outside the repository, with a short script in `/tmp/wt-calc-<task>/`, a folder of this task's own so that parallel rewrites never share one (never in the repository):
-
-```bash
-rm -rf /tmp/wt-<task> && cp -R submissions/<task> /tmp/wt-<task> && rm -rf /tmp/wt-<task>/.venv
-cd /tmp/wt-<task> && uv sync --frozen --quiet
-PYTHONPATH=.:src uv run --frozen python /tmp/wt-calc-<task>/calc.py
-```
-
-The script imports the function that computes the answer, found from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) into `src/plugin/`: e.g. `from plugin.rules import split` (bill-split), `from plugin.recount import recount_election` (zl166-ranked-choice-recounter), `from plugin.grading import graded` (grade-calculator), `from plugin.standings import Table` (group-stage-standings). It builds each case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it. When a case starts with files, write them to `/tmp/wt-calc-<task>/<NNN>/`, pass that folder where the code takes a workspace, and copy the same files into `use-cases/files/<NNN>/`. Print each case's result and paste it into EXPECTED unchanged except for writing it in the skill's form. If the code rejects an input, change the case.
+The student's code is the solver of write-task's verifiers. Find the function that computes the answer from `nanoagent.yaml` (the `reference` tool or, when `reference` is `null`, the task's tool) in `src/plugin/`: e.g. `plugin.rules.split` (bill-split), `plugin.recount.recount_election` (zl166-ranked-choice-recounter), `plugin.grading.graded` (grade-calculator), `plugin.standings.Table` (group-stage-standings). Copy it, with the submission's modules it imports (`contract.py` among them when it needs its types), into `tasks/<task>/verifiers/`, unchanged except for its imports and what `uv run ruff check .` reports, and add any package it needs to the root `pyproject.toml`. Each verifier builds its case's input with `contract.py`'s types (or the plugin's own dataclasses) exactly as the prompt states it, its starting files read from `use-cases/files/<NNN>/`, calls that code and sets EXPECTED to the result written in the skill's form. If the code rejects an input, change the case.
 
 ## 3. Carry over and drop
 
@@ -93,10 +85,10 @@ Then reread the skill and every prompt against write-task's checklist; the synta
 
 ## 5. Commit
 
-When it validates, remove the old task in the same commit and commit only the task:
+When it validates, remove the old task in the same commit and commit only the task, with any package its verifiers added:
 
 ```bash
-git rm -r -q old-versions/<task> && git add -A tasks/<task> && git commit -m "<task>: natural skill and 5 use cases"
+git rm -r -q old-versions/<task> && git add -A tasks/<task> pyproject.toml uv.lock && git commit -m "<task>: natural skill and 5 use cases"
 ```
 
 For a task rewritten in place, leave out the `git rm`.

@@ -54,11 +54,23 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 **The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
-**The expected output** of each case is computed by a program you trust, run on exactly the input the prompt states, then checked. It is never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. Nothing depends on live data such as weather, prices or today's date: freeze it in a starting file or drop the case.
+**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. Nothing depends on live data such as weather, prices or today's date: freeze it in a starting file or drop the case.
 
 ## 5. The verifiers
 
-`verifiers/verifier_NNN.py` defines the case's `EXPECTED = ...` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. It may import whatever it needs, and code the five share can live in any module beside them in `verifiers/`.
+`verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. It may import whatever it needs; a package the benchmark's Python lacks goes into the root `pyproject.toml`.
+
+`EXPECTED` is never a pasted answer. The verifier computes it with code from the case's original input: its starting files, read from `tasks/<task>/use-cases/` and never from the run's workspace, which the agent may have changed, or the data its prompt tells in words. The solver, written from the skill's rules, sits beside the verifiers in `verifiers/` and is shared by the five cases:
+
+```python
+from pathlib import Path
+
+from recipe import scale  # verifiers/recipe.py
+
+EXPECTED = scale(Path(__file__).resolve().parent.parent / "use-cases/files/001/lasagna.txt", serves=10)
+```
+
+Where the input cannot give the answer (such as what an image depicts), the verifier holds only those ground-truth facts and computes the rest from them. `check(run)` compares the agent's answer with `EXPECTED`.
 
 `run` is the run's folder. `run / "workspace"` holds the files the agent left. `run / "transcript.json"` is `{"entries": [...]}`, every entry of the run in time order, each `{"t": ..., "type": ..., "content": ...}`. The final reply is the content of the last `assistant_message` entry, and its answer is the last `<answer> ... </answer>` in it:
 
@@ -75,7 +87,7 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 ```
 
-A verifier is deterministic, with no model, network, clock or randomness, and reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
+A verifier is deterministic, with no model, network, clock or randomness, and fast: a case's computation takes well under a minute. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
 
 ## 6. Checklist before committing
 
@@ -97,8 +109,10 @@ Use cases
 - [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
-- [ ] Each EXPECTED comes from a trusted program run on the prompt's exact input, and no case depends on live data.
+- [ ] No case depends on live data.
 
 Verifiers
+- [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.
 - [ ] Each is deterministic and checks only what the skill states.
+- [ ] (code) Each computes its EXPECTED in well under a minute.
 - [ ] (code) Each says right for a run that follows the skill literally, also with free text around `<answer> ... </answer>`, and says wrong for the same run with one value changed, naming that value.

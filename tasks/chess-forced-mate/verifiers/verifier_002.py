@@ -1,8 +1,8 @@
-"""Use case 002 of chess-forced-mate: 1k6/2R3p1/2K5/1pPp4/8/8/8/3B4 w - d6 0 1, searched to 3."""
+"""Use case 002 of chess-forced-mate: the prompt's position, with en passant on d6, searched to 3."""
 
-from mate import check_mate
+from mate import check_mate, solve
 
-EXPECTED = {"mate_in": 3, "first_moves": ["c5d6", "c6b6", "d1g4"]}
+EXPECTED = solve("1k6/2R3p1/2K5/1pPp4/8/8/8/3B4 w - d6 0 1", 3)
 
 
 def check(run):

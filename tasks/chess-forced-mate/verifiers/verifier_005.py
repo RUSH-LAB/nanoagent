@@ -1,8 +1,8 @@
-"""Use case 005 of chess-forced-mate: 8/1P6/PP2k3/4p3/1K6/p7/4p3/3r2rN b - - 0 1, searched to 4."""
+"""Use case 005 of chess-forced-mate: the prompt's position, Black to move, searched to 4, since it names no limit."""
 
-from mate import check_mate
+from mate import check_mate, solve
 
-EXPECTED = {"mate_in": 4, "first_moves": ["d1b1", "d1d4", "e2e1q", "g1g4"]}
+EXPECTED = solve("8/1P6/PP2k3/4p3/1K6/p7/4p3/3r2rN b - - 0 1", 4)
 
 
 def check(run):
