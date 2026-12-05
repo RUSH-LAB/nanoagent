@@ -1,0 +1,8327 @@
+[
+ {
+  "id": "2403.11375",
+  "version": 1,
+  "published": "2024-03-18T00:02:48Z",
+  "updated": "2024-03-18T00:02:48Z",
+  "title": "Path-GPTOmic: A Balanced Multi-modal Learning Framework for Survival Outcome Prediction",
+  "authors": [
+   "Hongxiao Wang",
+   "Yang Yang",
+   "Zhuo Zhao",
+   "Pengfei Gu",
+   "Nishchal Sapkota",
+   "Danny Z. Chen"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG",
+   "q-bio.GN"
+  ]
+ },
+ {
+  "id": "2403.11380",
+  "version": 1,
+  "published": "2024-03-18T00:13:41Z",
+  "updated": "2024-03-18T00:13:41Z",
+  "title": "Boosting Order-Preserving and Transferability for Neural Architecture Search: a Joint Architecture Refined Search and Fine-tuning Approach",
+  "authors": [
+   "Beichen Zhang",
+   "Xiaoxing Wang",
+   "Xiaohan Qin",
+   "Junchi Yan"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11384",
+  "version": 3,
+  "published": "2024-03-18T00:22:30Z",
+  "updated": "2024-03-26T08:40:12Z",
+  "title": "Towards Massive Interaction with Generalist Robotics: A Systematic Review of XR-enabled Remote Human-Robot Interaction Systems",
+  "authors": [
+   "Xian Wang",
+   "Luyao Shen",
+   "Lik-Hang Lee"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11400",
+  "version": 2,
+  "published": "2024-03-18T01:18:34Z",
+  "updated": "2025-11-16T09:13:13Z",
+  "title": "Spatially Randomized Designs Can Enhance Policy Evaluation",
+  "authors": [
+   "Ying Yang",
+   "Chengchun Shi",
+   "Fang Yao",
+   "Shouyang Wang",
+   "Hongtu Zhu"
+  ],
+  "primary": "math.ST",
+  "categories": [
+   "math.ST"
+  ]
+ },
+ {
+  "id": "2403.11408",
+  "version": 1,
+  "published": "2024-03-18T01:48:50Z",
+  "updated": "2024-03-18T01:48:50Z",
+  "title": "Layer-diverse Negative Sampling for Graph Neural Networks",
+  "authors": [
+   "Wei Duan",
+   "Jie Lu",
+   "Yu Guang Wang",
+   "Junyu Xuan"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11423",
+  "version": 1,
+  "published": "2024-03-18T02:38:55Z",
+  "updated": "2024-03-18T02:38:55Z",
+  "title": "VmambaIR: Visual State Space Model for Image Restoration",
+  "authors": [
+   "Yuan Shi",
+   "Bin Xia",
+   "Xiaoyu Jin",
+   "Xing Wang",
+   "Tianyu Zhao",
+   "Xin Xia",
+   "Xuefeng Xiao",
+   "Wenming Yang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11429",
+  "version": 2,
+  "published": "2024-03-18T02:48:06Z",
+  "updated": "2024-05-23T17:58:23Z",
+  "title": "Long-range Ising model for regional-scale seismic risk analysis",
+  "authors": [
+   "Sebin Oh",
+   "Sang-ri Yi",
+   "Ziqi Wang"
+  ],
+  "primary": "stat.AP",
+  "categories": [
+   "stat.AP"
+  ]
+ },
+ {
+  "id": "2403.11435",
+  "version": 1,
+  "published": "2024-03-18T03:10:36Z",
+  "updated": "2024-03-18T03:10:36Z",
+  "title": "InsCL: A Data-efficient Continual Learning Paradigm for Fine-tuning Large Language Models with Instructions",
+  "authors": [
+   "Yifan Wang",
+   "Yafei Liu",
+   "Chufan Shi",
+   "Haoling Li",
+   "Chen Chen",
+   "Haonan Lu",
+   "Yujiu Yang"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.11436",
+  "version": 2,
+  "published": "2024-03-18T03:12:40Z",
+  "updated": "2025-05-30T12:20:14Z",
+  "title": "Deep Holes of Twisted Reed-Solomon Codes",
+  "authors": [
+   "Weijun Fang",
+   "Jingke Xu",
+   "Ruiqi Zhu"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT"
+  ]
+ },
+ {
+  "id": "2403.11437",
+  "version": 3,
+  "published": "2024-03-18T03:17:17Z",
+  "updated": "2024-07-21T12:08:15Z",
+  "title": "Formalization of Complexity Analysis of the First-order Algorithms for Convex Optimization",
+  "authors": [
+   "Chenyi Li",
+   "Ziyu Wang",
+   "Wanyi He",
+   "Yuxuan Wu",
+   "Shengyang Xu",
+   "Zaiwen Wen"
+  ],
+  "primary": "math.OC",
+  "categories": [
+   "math.OC",
+   "math.NA"
+  ]
+ },
+ {
+  "id": "2403.11440",
+  "version": 1,
+  "published": "2024-03-18T03:28:01Z",
+  "updated": "2024-03-18T03:28:01Z",
+  "title": "Boosting Continuous Emotion Recognition with Self-Pretraining using Masked Autoencoders, Temporal Convolutional Networks, and Transformers",
+  "authors": [
+   "Weiwei Zhou",
+   "Jiada Lu",
+   "Chenkun Ling",
+   "Weifeng Wang",
+   "Shaowei Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11441",
+  "version": 2,
+  "published": "2024-03-18T03:29:18Z",
+  "updated": "2024-08-27T14:52:38Z",
+  "title": "Experimental Quantum Byzantine Agreement on a Three-User Quantum Network with Integrated Photonics",
+  "authors": [
+   "Xu Jing",
+   "Cheng Qian",
+   "Chen-Xun Weng",
+   "Bing-Hong Li",
+   "Zhe Chen",
+   "Chen-Quan Wang",
+   "Jie Tang",
+   "Xiao-Wen Gu",
+   "Yue-Chan Kong",
+   "Tang-Sheng Chen",
+   "Hua-Lei Yin",
+   "Dong Jiang",
+   "Bin Niu",
+   "Liang-Liang Lu"
+  ],
+  "primary": "quant-ph",
+  "categories": [
+   "quant-ph"
+  ]
+ },
+ {
+  "id": "2403.11444",
+  "version": 2,
+  "published": "2024-03-18T03:41:51Z",
+  "updated": "2024-05-24T01:59:05Z",
+  "title": "Impact of local CP-odd domain in hot QCD on axionic domain-wall interpretation for NANOGrav 15-year Data",
+  "authors": [
+   "Linlin Huang",
+   "Yuanyuan Wang",
+   "He-Xu Zhang",
+   "Shinya Matsuzaki",
+   "Hiroyuki Ishida",
+   "Mamiya Kawaguchi",
+   "Akio Tomiya"
+  ],
+  "primary": "hep-ph",
+  "categories": [
+   "hep-ph",
+   "astro-ph.CO"
+  ]
+ },
+ {
+  "id": "2403.11447",
+  "version": 1,
+  "published": "2024-03-18T03:46:26Z",
+  "updated": "2024-03-18T03:46:26Z",
+  "title": "Motion-aware 3D Gaussian Splatting for Efficient Dynamic Scene Reconstruction",
+  "authors": [
+   "Zhiyang Guo",
+   "Wengang Zhou",
+   "Li Li",
+   "Min Wang",
+   "Houqiang Li"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11450",
+  "version": 1,
+  "published": "2024-03-18T03:59:24Z",
+  "updated": "2024-03-18T03:59:24Z",
+  "title": "Zero-shot Compound Expression Recognition with Visual Language Model at the 6th ABAW Challenge",
+  "authors": [
+   "Jiahe Wang",
+   "Jiale Huang",
+   "Bingzhao Cai",
+   "Yifan Cao",
+   "Xin Yun",
+   "Shangfei Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11453",
+  "version": 2,
+  "published": "2024-03-18T04:01:26Z",
+  "updated": "2025-02-19T03:20:12Z",
+  "title": "Hybrid Explicit Representation for Ultra-Realistic Head Avatars",
+  "authors": [
+   "Hongrui Cai",
+   "Yuting Xiao",
+   "Xuan Wang",
+   "Jiafei Li",
+   "Yudong Guo",
+   "Yanbo Fan",
+   "Shenghua Gao",
+   "Juyong Zhang"
+  ],
+  "primary": "cs.GR",
+  "categories": [
+   "cs.GR",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11461",
+  "version": 2,
+  "published": "2024-03-18T04:26:52Z",
+  "updated": "2024-03-19T03:32:15Z",
+  "title": "VIHE: Virtual In-Hand Eye Transformer for 3D Robotic Manipulation",
+  "authors": [
+   "Weiyao Wang",
+   "Yutian Lei",
+   "Shiyu Jin",
+   "Gregory D. Hager",
+   "Liangjun Zhang"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11465",
+  "version": 1,
+  "published": "2024-03-18T04:33:48Z",
+  "updated": "2024-03-18T04:33:48Z",
+  "title": "Ultra-Long Homochiral Graphene Nanoribbons Grown Within h-BN Stacks for High-Performance Electronics",
+  "authors": [
+   "Bosai Lyu",
+   "Jiajun Chen",
+   "Sen Wang",
+   "Shuo Lou",
+   "Peiyue Shen",
+   "Jingxu Xie",
+   "Lu Qiu",
+   "Izaac Mitchell",
+   "Can Li",
+   "Cheng Hu",
+   "Xianliang Zhou",
+   "Kenji Watanabe",
+   "Takashi Taniguchi",
+   "Xiaoqun Wang",
+   "Jinfeng Jia",
+   "Qi Liang",
+   "Guorui Chen",
+   "Tingxin Li",
+   "Shiyong Wang",
+   "Wengen Ouyang",
+   "Oded Hod",
+   "Feng Ding",
+   "Michael Urbakh",
+   "Zhiwen Shi"
+  ],
+  "primary": "cond-mat.mes-hall",
+  "categories": [
+   "cond-mat.mes-hall",
+   "cond-mat.mtrl-sci"
+  ]
+ },
+ {
+  "id": "2403.11468",
+  "version": 2,
+  "published": "2024-03-18T04:41:38Z",
+  "updated": "2025-02-06T12:55:33Z",
+  "title": "CollagePrompt: A Benchmark for Budget-Friendly Visual Recognition with GPT-4V",
+  "authors": [
+   "Siyu Xu",
+   "Yunke Wang",
+   "Daochang Liu",
+   "Bo Du",
+   "Chang Xu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.11479",
+  "version": 2,
+  "published": "2024-03-18T04:55:00Z",
+  "updated": "2025-06-09T09:31:49Z",
+  "title": "A priori estimates for parabolic Monge-Ampère type equations",
+  "authors": [
+   "Yang Zhou",
+   "Ruixuan Zhu"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.11482",
+  "version": 2,
+  "published": "2024-03-18T05:10:13Z",
+  "updated": "2024-09-19T01:28:10Z",
+  "title": "SeisFusion: Constrained Diffusion Model with Input Guidance for 3D Seismic Data Interpolation and Reconstruction",
+  "authors": [
+   "Shuang Wang",
+   "Fei Deng",
+   "Peifan Jiang",
+   "Zishan Gong",
+   "Xiaolin Wei",
+   "Yuqing Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "physics.geo-ph"
+  ]
+ },
+ {
+  "id": "2403.11483",
+  "version": 1,
+  "published": "2024-03-18T05:12:54Z",
+  "updated": "2024-03-18T05:12:54Z",
+  "title": "Open-World Semi-Supervised Learning for Node Classification",
+  "authors": [
+   "Yanling Wang",
+   "Jing Zhang",
+   "Lingxi Zhang",
+   "Lixin Liu",
+   "Yuxiao Dong",
+   "Cuiping Li",
+   "Hong Chen",
+   "Hongzhi Yin"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.SI"
+  ]
+ },
+ {
+  "id": "2403.11484",
+  "version": 3,
+  "published": "2024-03-18T05:14:40Z",
+  "updated": "2025-02-11T06:18:11Z",
+  "title": "Robot Navigation in Unknown and Cluttered Workspace with Dynamical System Modulation in Starshaped Roadmap",
+  "authors": [
+   "Kai Chen",
+   "Haichao Liu",
+   "Yulin Li",
+   "Jianghua Duan",
+   "Lei Zhu",
+   "Jun Ma"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11492",
+  "version": 2,
+  "published": "2024-03-18T05:53:20Z",
+  "updated": "2024-03-19T17:04:35Z",
+  "title": "SmartRefine: A Scenario-Adaptive Refinement Framework for Efficient Motion Prediction",
+  "authors": [
+   "Yang Zhou",
+   "Hao Shao",
+   "Letian Wang",
+   "Steven L. Waslander",
+   "Hongsheng Li",
+   "Yu Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11497",
+  "version": 2,
+  "published": "2024-03-18T06:04:02Z",
+  "updated": "2024-11-02T04:58:15Z",
+  "title": "A Sober Look at the Robustness of CLIPs to Spurious Features",
+  "authors": [
+   "Qizhou Wang",
+   "Yong Lin",
+   "Yongqiang Chen",
+   "Ludwig Schmidt",
+   "Bo Han",
+   "Tong Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.11502",
+  "version": 2,
+  "published": "2024-03-18T06:18:54Z",
+  "updated": "2025-01-07T12:20:00Z",
+  "title": "Accelerating Handover in Mobile Satellite Network",
+  "authors": [
+   "Jiasheng Wu",
+   "Shaojie Su",
+   "Xiong Wang",
+   "Jingjing Zhang",
+   "Yue Gao"
+  ],
+  "primary": "cs.NI",
+  "categories": [
+   "cs.NI"
+  ]
+ },
+ {
+  "id": "2403.11503",
+  "version": 2,
+  "published": "2024-03-18T06:18:59Z",
+  "updated": "2024-07-13T11:28:09Z",
+  "title": "Diffusion Models are Geometry Critics: Single Image 3D Editing Using Pre-Trained Diffusion Priors",
+  "authors": [
+   "Ruicheng Wang",
+   "Jianfeng Xiang",
+   "Jiaolong Yang",
+   "Xin Tong"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11507",
+  "version": 2,
+  "published": "2024-03-18T06:25:41Z",
+  "updated": "2025-10-24T01:05:06Z",
+  "title": "Circle Representation for Medical Instance Object Segmentation",
+  "authors": [
+   "Juming Xiong",
+   "Ethan H. Nguyen",
+   "Yilin Liu",
+   "Ruining Deng",
+   "Regina N Tyree",
+   "Hernan Correa",
+   "Girish Hiremath",
+   "Yaohong Wang",
+   "Haichun Yang",
+   "Agnes B. Fogo",
+   "Yuankai Huo"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11516",
+  "version": 2,
+  "published": "2024-03-18T07:06:03Z",
+  "updated": "2024-08-20T08:12:49Z",
+  "title": "Perceptual learning in contour detection transfer across changes in contour path and orientation",
+  "authors": [
+   "Yue Ding",
+   "Hongqiao Shi",
+   "Shuang Song",
+   "Yonghui Wang",
+   "Ya Li"
+  ],
+  "primary": "q-bio.NC",
+  "categories": [
+   "q-bio.NC"
+  ]
+ },
+ {
+  "id": "2403.11517",
+  "version": 2,
+  "published": "2024-03-18T07:10:52Z",
+  "updated": "2024-08-01T11:16:16Z",
+  "title": "Inter-individual and inter-site neural code conversion without shared stimuli",
+  "authors": [
+   "Haibao Wang",
+   "Jun Kai Ho",
+   "Fan L. Cheng",
+   "Shuntaro C. Aoki",
+   "Yusuke Muraki",
+   "Misato Tanaka",
+   "Yukiyasu Kamitani"
+  ],
+  "primary": "q-bio.NC",
+  "categories": [
+   "q-bio.NC",
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.11518",
+  "version": 1,
+  "published": "2024-03-18T07:11:04Z",
+  "updated": "2024-03-18T07:11:04Z",
+  "title": "Optical manipulation of the topological phase in ZrTe5 revealed by time- and angle-resolved photoemission",
+  "authors": [
+   "Chaozhi Huang",
+   "Chengyang Xu",
+   "Fengfeng Zhu",
+   "Shaofeng Duan",
+   "Jianzhe Liu",
+   "Lingxiao Gu",
+   "Shichong Wang",
+   "Haoran Liu",
+   "Dong Qian",
+   "Weidong Luo",
+   "Wentao Zhang"
+  ],
+  "primary": "cond-mat.mtrl-sci",
+  "categories": [
+   "cond-mat.mtrl-sci",
+   "cond-mat.str-el"
+  ]
+ },
+ {
+  "id": "2403.11530",
+  "version": 2,
+  "published": "2024-03-18T07:33:56Z",
+  "updated": "2024-07-18T09:23:36Z",
+  "title": "Continual Forgetting for Pre-trained Vision Models",
+  "authors": [
+   "Hongbo Zhao",
+   "Bolin Ni",
+   "Haochen Wang",
+   "Junsong Fan",
+   "Fei Zhu",
+   "Yuxi Wang",
+   "Yuntao Chen",
+   "Gaofeng Meng",
+   "Zhaoxiang Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11535",
+  "version": 2,
+  "published": "2024-03-18T07:41:19Z",
+  "updated": "2024-08-23T07:02:50Z",
+  "title": "AICL: Action In-Context Learning for Video Diffusion Model",
+  "authors": [
+   "Jianzhi Liu",
+   "Junchen Zhu",
+   "Lianli Gao",
+   "Heng Tao Shen",
+   "Jingkuan Song"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11544",
+  "version": 2,
+  "published": "2024-03-18T07:54:11Z",
+  "updated": "2024-03-20T01:22:11Z",
+  "title": "RL in Markov Games with Independent Function Approximation: Improved Sample Complexity Bound under the Local Access Model",
+  "authors": [
+   "Junyi Fan",
+   "Yuxuan Han",
+   "Jialin Zeng",
+   "Jian-Feng Cai",
+   "Yang Wang",
+   "Yang Xiang",
+   "Jiheng Zhang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11549",
+  "version": 2,
+  "published": "2024-03-18T08:00:23Z",
+  "updated": "2024-06-03T07:45:33Z",
+  "title": "Boosting Continual Learning of Vision-Language Models via Mixture-of-Experts Adapters",
+  "authors": [
+   "Jiazuo Yu",
+   "Yunzhi Zhuge",
+   "Lu Zhang",
+   "Ping Hu",
+   "Dong Wang",
+   "Huchuan Lu",
+   "You He"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11550",
+  "version": 1,
+  "published": "2024-03-18T08:01:23Z",
+  "updated": "2024-03-18T08:01:23Z",
+  "title": "TARN-VIST: Topic Aware Reinforcement Network for Visual Storytelling",
+  "authors": [
+   "Weiran Chen",
+   "Xin Li",
+   "Jiaqi Su",
+   "Guiqian Zhu",
+   "Ying Li",
+   "Yi Ji",
+   "Chunping Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11552",
+  "version": 3,
+  "published": "2024-03-18T08:03:47Z",
+  "updated": "2024-08-21T09:46:35Z",
+  "title": "LLM3:Large Language Model-based Task and Motion Planning with Motion Failure Reasoning",
+  "authors": [
+   "Shu Wang",
+   "Muzhi Han",
+   "Ziyuan Jiao",
+   "Zeyu Zhang",
+   "Ying Nian Wu",
+   "Song-Chun Zhu",
+   "Hangxin Liu"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.11556",
+  "version": 1,
+  "published": "2024-03-18T08:13:26Z",
+  "updated": "2024-03-18T08:13:26Z",
+  "title": "Hierarchical Frequency-based Upsampling and Refining for Compressed Video Quality Enhancement",
+  "authors": [
+   "Qianyu Zhang",
+   "Bolun Zheng",
+   "Xinying Chen",
+   "Quan Chen",
+   "Zhunjie Zhu",
+   "Canjin Wang",
+   "Zongpeng Li",
+   "Chengang Yan"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11561",
+  "version": 2,
+  "published": "2024-03-18T08:29:47Z",
+  "updated": "2024-07-16T09:25:19Z",
+  "title": "Learning Unified Reference Representation for Unsupervised Multi-class Anomaly Detection",
+  "authors": [
+   "Liren He",
+   "Zhengkai Jiang",
+   "Jinlong Peng",
+   "Liang Liu",
+   "Qiangang Du",
+   "Xiaobin Hu",
+   "Wenbing Zhu",
+   "Mingmin Chi",
+   "Yabiao Wang",
+   "Chengjie Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11568",
+  "version": 2,
+  "published": "2024-03-18T08:42:08Z",
+  "updated": "2024-06-05T07:05:15Z",
+  "title": "EffiVED:Efficient Video Editing via Text-instruction Diffusion Models",
+  "authors": [
+   "Zhenghao Zhang",
+   "Zuozhuo Dai",
+   "Long Qin",
+   "Weizhi Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11569",
+  "version": 1,
+  "published": "2024-03-18T08:42:53Z",
+  "updated": "2024-03-18T08:42:53Z",
+  "title": "Sensitivity Assessment of Multi-Criteria Decision-Making Methods in Chemical Engineering Optimization Applications",
+  "authors": [
+   "Seyed Reza Nabavi",
+   "Zhiyuan Wang",
+   "Gade Pandu Rangaiah"
+  ],
+  "primary": "physics.chem-ph",
+  "categories": [
+   "physics.chem-ph"
+  ]
+ },
+ {
+  "id": "2403.11574",
+  "version": 2,
+  "published": "2024-03-18T08:50:30Z",
+  "updated": "2024-10-31T16:29:10Z",
+  "title": "Offline Multitask Representation Learning for Reinforcement Learning",
+  "authors": [
+   "Haque Ishfaq",
+   "Thanh Nguyen-Tang",
+   "Songtao Feng",
+   "Raman Arora",
+   "Mengdi Wang",
+   "Ming Yin",
+   "Doina Precup"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11575",
+  "version": 1,
+  "published": "2024-03-18T08:52:14Z",
+  "updated": "2024-03-18T08:52:14Z",
+  "title": "Task-Oriented Hybrid Beamforming for OFDM-DFRC Systems with Flexibly Controlled Space-Frequency Spectra",
+  "authors": [
+   "Lingyun Xu",
+   "Bowen Wang",
+   "Ziyang Cheng"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.11586",
+  "version": 2,
+  "published": "2024-03-18T08:58:48Z",
+  "updated": "2024-07-22T12:16:22Z",
+  "title": "DynoSurf: Neural Deformation-based Temporally Consistent Dynamic Surface Reconstruction",
+  "authors": [
+   "Yuxin Yao",
+   "Siyu Ren",
+   "Junhui Hou",
+   "Zhi Deng",
+   "Juyong Zhang",
+   "Wenping Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11607",
+  "version": 1,
+  "published": "2024-03-18T09:31:59Z",
+  "updated": "2024-03-18T09:31:59Z",
+  "title": "AGRNav: Efficient and Energy-Saving Autonomous Navigation for Air-Ground Robots in Occlusion-Prone Environments",
+  "authors": [
+   "Junming Wang",
+   "Zekai Sun",
+   "Xiuxian Guan",
+   "Tianxiang Shen",
+   "Zongyuan Zhang",
+   "Tianyang Duan",
+   "Dong Huang",
+   "Shixiong Zhao",
+   "Heming Cui"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11625",
+  "version": 3,
+  "published": "2024-03-18T09:56:48Z",
+  "updated": "2025-02-04T10:50:04Z",
+  "title": "GaussNav: Gaussian Splatting for Visual Navigation",
+  "authors": [
+   "Xiaohan Lei",
+   "Min Wang",
+   "Wengang Zhou",
+   "Houqiang Li"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11627",
+  "version": 2,
+  "published": "2024-03-18T09:58:52Z",
+  "updated": "2024-07-11T02:30:02Z",
+  "title": "LoRA-Composer: Leveraging Low-Rank Adaptation for Multi-Concept Customization in Training-Free Diffusion Models",
+  "authors": [
+   "Yang Yang",
+   "Wen Wang",
+   "Liang Peng",
+   "Chaotian Song",
+   "Yao Chen",
+   "Hengjia Li",
+   "Xiaolong Yang",
+   "Qinglin Lu",
+   "Deng Cai",
+   "Boxi Wu",
+   "Wei Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11631",
+  "version": 1,
+  "published": "2024-03-18T10:09:28Z",
+  "updated": "2024-03-18T10:09:28Z",
+  "title": "Compositional Kronecker Context Optimization for Vision-Language Models",
+  "authors": [
+   "Kun Ding",
+   "Xiaohui Li",
+   "Qiang Yu",
+   "Ying Wang",
+   "Haojian Zhang",
+   "Shiming Xiang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11635",
+  "version": 3,
+  "published": "2024-03-18T10:17:05Z",
+  "updated": "2024-04-24T07:36:42Z",
+  "title": "The FAST Galactic Plane Pulsar Snapshot Survey -- V. PSR J1901+0658 in a double neutron star system",
+  "authors": [
+   "W. Q. Su",
+   "J. L. Han",
+   "Z. L. Yang",
+   "P. F. Wang",
+   "J. P. Yuan",
+   "C. Wang",
+   "D. J. Zhou",
+   "T. Wang",
+   "Y. Yan",
+   "W. C. Jing",
+   "N. N. Cai",
+   "L. Xie",
+   "J. Xu",
+   "H. G. Wang",
+   "R. X. Xu",
+   "X. P. You"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE"
+  ]
+ },
+ {
+  "id": "2403.11646",
+  "version": 2,
+  "published": "2024-03-18T10:42:24Z",
+  "updated": "2025-04-15T09:56:49Z",
+  "title": "MedMerge: Merging Models for Effective Transfer Learning to Medical Imaging Tasks",
+  "authors": [
+   "Ibrahim Almakky",
+   "Santosh Sanjeev",
+   "Anees Ur Rehman Hashmi",
+   "Mohammad Areeb Qazi",
+   "Hu Wang",
+   "Mohammad Yaqub"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11650",
+  "version": 2,
+  "published": "2024-03-18T10:45:50Z",
+  "updated": "2024-07-16T18:13:07Z",
+  "title": "Prioritized Semantic Learning for Zero-shot Instance Navigation",
+  "authors": [
+   "Xinyu Sun",
+   "Lizhao Liu",
+   "Hongyan Zhi",
+   "Ronghe Qiu",
+   "Junwei Liang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11656",
+  "version": 2,
+  "published": "2024-03-18T10:53:00Z",
+  "updated": "2024-03-27T09:34:44Z",
+  "title": "LocalStyleFool: Regional Video Style Transfer Attack Using Segment Anything Model",
+  "authors": [
+   "Yuxin Cao",
+   "Jinghao Li",
+   "Xi Xiao",
+   "Derui Wang",
+   "Minhui Xue",
+   "Hao Ge",
+   "Wei Liu",
+   "Guangwu Hu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11659",
+  "version": 1,
+  "published": "2024-03-18T10:58:02Z",
+  "updated": "2024-03-18T10:58:02Z",
+  "title": "Effective Computation of the Heegaard Genus of 3-Manifolds",
+  "authors": [
+   "Benjamin A. Burton",
+   "Finn Thompson"
+  ],
+  "primary": "math.GT",
+  "categories": [
+   "math.GT"
+  ]
+ },
+ {
+  "id": "2403.11662",
+  "version": 1,
+  "published": "2024-03-18T11:07:15Z",
+  "updated": "2024-03-18T11:07:15Z",
+  "title": "FE-DeTr: Keypoint Detection and Tracking in Low-quality Image Frames with Events",
+  "authors": [
+   "Xiangyuan Wang",
+   "Kuangyi Chen",
+   "Wen Yang",
+   "Lei Yu",
+   "Yannan Xing",
+   "Huai Yu"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.11693",
+  "version": 4,
+  "published": "2024-03-18T11:48:02Z",
+  "updated": "2025-07-21T08:45:27Z",
+  "title": "Beamforming Design for Semantic-Bit Coexisting Communication System",
+  "authors": [
+   "Maojun Zhang",
+   "Guangxu Zhu",
+   "Richeng Jin",
+   "Xiaoming Chen",
+   "Qingjiang Shi",
+   "Caijun Zhong",
+   "Kaibin Huang"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.11699",
+  "version": 1,
+  "published": "2024-03-18T11:56:32Z",
+  "updated": "2024-03-18T11:56:32Z",
+  "title": "A Spatial-Temporal Progressive Fusion Network for Breast Lesion Segmentation in Ultrasound Videos",
+  "authors": [
+   "Zhengzheng Tu",
+   "Zigang Zhu",
+   "Yayang Duan",
+   "Bo Jiang",
+   "Qishun Wang",
+   "Chaoxue Zhang"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11700",
+  "version": 2,
+  "published": "2024-03-18T11:56:35Z",
+  "updated": "2024-03-22T08:13:11Z",
+  "title": "Virbo: Multimodal Multilingual Avatar Video Generation in Digital Marketing",
+  "authors": [
+   "Juan Zhang",
+   "Jiahao Chen",
+   "Cheng Wang",
+   "Zhiwang Yu",
+   "Tangquan Qi",
+   "Can Liu",
+   "Di Wu"
+  ],
+  "primary": "cs.MM",
+  "categories": [
+   "cs.MM"
+  ]
+ },
+ {
+  "id": "2403.11757",
+  "version": 2,
+  "published": "2024-03-18T13:11:10Z",
+  "updated": "2024-03-19T18:14:35Z",
+  "title": "Efficient Feature Extraction and Late Fusion Strategy for Audiovisual Emotional Mimicry Intensity Estimation",
+  "authors": [
+   "Jun Yu",
+   "Wangyuan Zhu",
+   "Jichao Zhu"
+  ],
+  "primary": "cs.MM",
+  "categories": [
+   "cs.MM",
+   "cs.LG",
+   "cs.SD",
+   "eess.AS"
+  ]
+ },
+ {
+  "id": "2403.11758",
+  "version": 1,
+  "published": "2024-03-18T13:12:29Z",
+  "updated": "2024-03-18T13:12:29Z",
+  "title": "Demystifying the DAO Governance Process",
+  "authors": [
+   "Junjie Ma",
+   "Muhui Jiang",
+   "Jinan Jiang",
+   "Xiapu Luo",
+   "Yufeng Hu",
+   "Yajin Zhou",
+   "Qi Wang",
+   "Fengwei Zhang"
+  ],
+  "primary": "cs.SE",
+  "categories": [
+   "cs.SE"
+  ]
+ },
+ {
+  "id": "2403.11763",
+  "version": 1,
+  "published": "2024-03-18T13:20:38Z",
+  "updated": "2024-03-18T13:20:38Z",
+  "title": "Convex Co-Design of Control Barrier Function and Safe Feedback Controller Under Input Constraints",
+  "authors": [
+   "Han Wang",
+   "Kostas Margellos",
+   "Antonis Papachristodoulou",
+   "Claudio De Persis"
+  ],
+  "primary": "math.OC",
+  "categories": [
+   "math.OC",
+   "eess.SY"
+  ]
+ },
+ {
+  "id": "2403.11773",
+  "version": 7,
+  "published": "2024-03-18T13:31:03Z",
+  "updated": "2026-02-05T13:00:04Z",
+  "title": "Scaling limit of heavy tailed nearly unstable cumulative INAR($\\infty$) processes and rough fractional diffusions",
+  "authors": [
+   "Yingli Wang",
+   "Chunhao Cai",
+   "Ping He",
+   "QingHua Wang"
+  ],
+  "primary": "math.PR",
+  "categories": [
+   "math.PR"
+  ]
+ },
+ {
+  "id": "2403.11776",
+  "version": 1,
+  "published": "2024-03-18T13:34:22Z",
+  "updated": "2024-03-18T13:34:22Z",
+  "title": "DVN-SLAM: Dynamic Visual Neural SLAM Based on Local-Global Encoding",
+  "authors": [
+   "Wenhua Wu",
+   "Guangming Wang",
+   "Ting Deng",
+   "Sebastian Aegidius",
+   "Stuart Shanks",
+   "Valerio Modugno",
+   "Dimitrios Kanoulas",
+   "Hesheng Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11777",
+  "version": 1,
+  "published": "2024-03-18T13:34:46Z",
+  "updated": "2024-03-18T13:34:46Z",
+  "title": "Ultralarge polarization in ferroelectric hafnia-based thin films",
+  "authors": [
+   "Han Wu",
+   "Kun Lin",
+   "Qinghua Zhang",
+   "Qian Yu",
+   "Xiaoqian Fu",
+   "Qiang Li",
+   "Meera Cheviri",
+   "Oswaldo Dieguez",
+   "Shuai Xu",
+   "Lin Gu",
+   "Yili Cao",
+   "Jiaou Wang",
+   "Zhen Wang",
+   "Yu Chen",
+   "Huanhua Wang",
+   "Jinxia Deng",
+   "Jun Miao",
+   "Xianran Xing"
+  ],
+  "primary": "cond-mat.mtrl-sci",
+  "categories": [
+   "cond-mat.mtrl-sci"
+  ]
+ },
+ {
+  "id": "2403.11780",
+  "version": 3,
+  "published": "2024-03-18T13:39:05Z",
+  "updated": "2025-01-06T09:08:24Z",
+  "title": "Prompt-Singer: Controllable Singing-Voice-Synthesis with Natural Language Prompt",
+  "authors": [
+   "Yongqi Wang",
+   "Ruofan Hu",
+   "Rongjie Huang",
+   "Zhiqing Hong",
+   "Ruiqi Li",
+   "Wenrui Liu",
+   "Fuming You",
+   "Tao Jin",
+   "Zhou Zhao"
+  ],
+  "primary": "cs.SD",
+  "categories": [
+   "cs.SD",
+   "cs.AI",
+   "cs.LG",
+   "eess.AS"
+  ]
+ },
+ {
+  "id": "2403.11781",
+  "version": 1,
+  "published": "2024-03-18T13:39:53Z",
+  "updated": "2024-03-18T13:39:53Z",
+  "title": "Infinite-ID: Identity-preserved Personalization via ID-semantics Decoupling Paradigm",
+  "authors": [
+   "Yi Wu",
+   "Ziqiang Li",
+   "Heliang Zheng",
+   "Chaoyue Wang",
+   "Bin Li"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11789",
+  "version": 1,
+  "published": "2024-03-18T13:46:52Z",
+  "updated": "2024-03-18T13:46:52Z",
+  "title": "EMIE-MAP: Large-Scale Road Surface Reconstruction Based on Explicit Mesh and Implicit Encoding",
+  "authors": [
+   "Wenhua Wu",
+   "Qi Wang",
+   "Guangming Wang",
+   "Junping Wang",
+   "Tiankun Zhao",
+   "Yang Liu",
+   "Dongchao Gao",
+   "Zhe Liu",
+   "Hesheng Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11803",
+  "version": 1,
+  "published": "2024-03-18T14:02:53Z",
+  "updated": "2024-03-18T14:02:53Z",
+  "title": "Federated Modality-specific Encoders and Multimodal Anchors for Personalized Brain Tumor Segmentation",
+  "authors": [
+   "Qian Dai",
+   "Dong Wei",
+   "Hong Liu",
+   "Jinghan Sun",
+   "Liansheng Wang",
+   "Yefeng Zheng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11807",
+  "version": 7,
+  "published": "2024-03-18T14:04:47Z",
+  "updated": "2025-03-06T18:58:23Z",
+  "title": "How Far Are We on the Decision-Making of LLMs? Evaluating LLMs' Gaming Ability in Multi-Agent Environments",
+  "authors": [
+   "Jen-tse Huang",
+   "Eric John Li",
+   "Man Ho Lam",
+   "Tian Liang",
+   "Wenxuan Wang",
+   "Youliang Yuan",
+   "Wenxiang Jiao",
+   "Xing Wang",
+   "Zhaopeng Tu",
+   "Michael R. Lyu"
+  ],
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.11808",
+  "version": 2,
+  "published": "2024-03-18T14:05:52Z",
+  "updated": "2024-10-16T14:18:53Z",
+  "title": "Dynamic Tuning Towards Parameter and Inference Efficiency for ViT Adaptation",
+  "authors": [
+   "Wangbo Zhao",
+   "Jiasheng Tang",
+   "Yizeng Han",
+   "Yibing Song",
+   "Kai Wang",
+   "Gao Huang",
+   "Fan Wang",
+   "Yang You"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11815",
+  "version": 2,
+  "published": "2024-03-18T14:17:27Z",
+  "updated": "2024-03-19T05:46:08Z",
+  "title": "Cyclotron line evolution revealed with pulse-to-pulse analysis in the 2020 outburst of 1A 0535+262",
+  "authors": [
+   "Qingcang Shui",
+   "Shu Zhang",
+   "Pengju Wang",
+   "Alexander Mushtukov",
+   "Andrea Santangelo",
+   "Shuangnan Zhang",
+   "Lingda Kong",
+   "Long Ji",
+   "Yupeng Chen",
+   "Victor Doroshenko",
+   "Fillipo Frontera",
+   "Zhi Chang",
+   "Jingqiang Peng",
+   "Hongxing Yin",
+   "Jinlu Qu",
+   "Lian Tao",
+   "Mingyu Ge",
+   "Jian Li",
+   "Wentao Ye",
+   "Panping Li"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE"
+  ]
+ },
+ {
+  "id": "2403.11831",
+  "version": 2,
+  "published": "2024-03-18T14:43:04Z",
+  "updated": "2024-03-19T11:31:44Z",
+  "title": "BAD-Gaussians: Bundle Adjusted Deblur Gaussian Splatting",
+  "authors": [
+   "Lingzhe Zhao",
+   "Peng Wang",
+   "Peidong Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11841",
+  "version": 1,
+  "published": "2024-03-18T14:51:19Z",
+  "updated": "2024-03-18T14:51:19Z",
+  "title": "Pessimistic Causal Reinforcement Learning with Mediators for Confounded Offline Data",
+  "authors": [
+   "Danyang Wang",
+   "Chengchun Shi",
+   "Shikai Luo",
+   "Will Wei Sun"
+  ],
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11845",
+  "version": 1,
+  "published": "2024-03-18T14:55:52Z",
+  "updated": "2024-03-18T14:55:52Z",
+  "title": "Simplified Self-homodyne Coherent System Based on Alamouti Coding and Digital Subcarrier Multiplexing",
+  "authors": [
+   "Wei Wang",
+   "Dongdong Zou",
+   "Zhenpeng Wu",
+   "Qi Sui",
+   "Xingwen Yi",
+   "Fan Li",
+   "Chao Lu",
+   "Zhaohui Li"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.11848",
+  "version": 4,
+  "published": "2024-03-18T15:00:38Z",
+  "updated": "2025-03-13T06:23:17Z",
+  "title": "GraphBEV: Towards Robust BEV Feature Alignment for Multi-Modal 3D Object Detection",
+  "authors": [
+   "Ziying Song",
+   "Lei Yang",
+   "Shaoqing Xu",
+   "Lin Liu",
+   "Dongyang Xu",
+   "Caiyan Jia",
+   "Feiyang Jia",
+   "Li Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11868",
+  "version": 10,
+  "published": "2024-03-18T15:22:09Z",
+  "updated": "2025-02-17T04:31:54Z",
+  "title": "View-Consistent 3D Editing with Gaussian Splatting",
+  "authors": [
+   "Yuxuan Wang",
+   "Xuanyu Yi",
+   "Zike Wu",
+   "Na Zhao",
+   "Long Chen",
+   "Hanwang Zhang"
+  ],
+  "primary": "cs.GR",
+  "categories": [
+   "cs.GR",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11870",
+  "version": 1,
+  "published": "2024-03-18T15:23:48Z",
+  "updated": "2024-03-18T15:23:48Z",
+  "title": "IDF-CR: Iterative Diffusion Process for Divide-and-Conquer Cloud Removal in Remote-sensing Images",
+  "authors": [
+   "Meilin Wang",
+   "Yexing Song",
+   "Pengxu Wei",
+   "Xiaoyu Xian",
+   "Yukai Shi",
+   "Liang Lin"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "eess.IV"
+  ]
+ },
+ {
+  "id": "2403.11873",
+  "version": 1,
+  "published": "2024-03-18T15:26:32Z",
+  "updated": "2024-03-18T15:26:32Z",
+  "title": "CO3: Low-resource Contrastive Co-training for Generative Conversational Query Rewrite",
+  "authors": [
+   "Yifei Yuan",
+   "Chen Shi",
+   "Runze Wang",
+   "Liyi Chen",
+   "Renjun Hu",
+   "Zengming Zhang",
+   "Feijun Jiang",
+   "Wai Lam"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.11876",
+  "version": 2,
+  "published": "2024-03-18T15:28:35Z",
+  "updated": "2024-09-27T14:18:56Z",
+  "title": "Deep Bayesian Future Fusion for Self-Supervised, High-Resolution, Off-Road Mapping",
+  "authors": [
+   "Shubhra Aich",
+   "Wenshan Wang",
+   "Parv Maheshwari",
+   "Matthew Sivaprakasam",
+   "Samuel Triest",
+   "Cherie Ho",
+   "Jason M. Gregory",
+   "John G. Rogers",
+   "Sebastian Scherer"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11882",
+  "version": 1,
+  "published": "2024-03-18T15:33:06Z",
+  "updated": "2024-03-18T15:33:06Z",
+  "title": "ReGenNet: Towards Human Action-Reaction Synthesis",
+  "authors": [
+   "Liang Xu",
+   "Yizhou Zhou",
+   "Yichao Yan",
+   "Xin Jin",
+   "Wenhan Zhu",
+   "Fengyun Rao",
+   "Xiaokang Yang",
+   "Wenjun Zeng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.11887",
+  "version": 1,
+  "published": "2024-03-18T15:40:36Z",
+  "updated": "2024-03-18T15:40:36Z",
+  "title": "SuperLoRA: Parameter-Efficient Unified Adaptation of Multi-Layer Attention Modules",
+  "authors": [
+   "Xiangyu Chen",
+   "Jing Liu",
+   "Ye Wang",
+   "Pu Perry Wang",
+   "Matthew Brand",
+   "Guanghui Wang",
+   "Toshiaki Koike-Akino"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.11890",
+  "version": 1,
+  "published": "2024-03-18T15:47:14Z",
+  "updated": "2024-03-18T15:47:14Z",
+  "title": "Dual-Energy Cone-Beam CT Using Two Complementary Limited-Angle Scans with A Projection-Consistent Diffusion Model",
+  "authors": [
+   "Junbo Peng",
+   "Chih-Wei Chang",
+   "Richard L. J. Qiu",
+   "Tonghe Wang",
+   "Justin Roper",
+   "Beth Ghavidel",
+   "Xiangyang Tang",
+   "Xiaofeng Yang"
+  ],
+  "primary": "physics.med-ph",
+  "categories": [
+   "physics.med-ph"
+  ]
+ },
+ {
+  "id": "2403.11895",
+  "version": 2,
+  "published": "2024-03-18T15:54:02Z",
+  "updated": "2024-03-20T12:51:49Z",
+  "title": "Thermal Tensor Network Approach for Spin-Lattice Relaxation in Quantum Magnets",
+  "authors": [
+   "Ning Xi",
+   "Yuan Gao",
+   "Chengchen Li",
+   "Shuang Liang",
+   "Rong Yu",
+   "Xiaoqun Wang",
+   "Wei Li"
+  ],
+  "primary": "cond-mat.str-el",
+  "categories": [
+   "cond-mat.str-el"
+  ]
+ },
+ {
+  "id": "2403.11905",
+  "version": 4,
+  "published": "2024-03-18T16:06:30Z",
+  "updated": "2025-02-22T01:33:54Z",
+  "title": "Tur[k]ingBench: A Challenge Benchmark for Web Agents",
+  "authors": [
+   "Kevin Xu",
+   "Yeganeh Kordi",
+   "Tanay Nayak",
+   "Adi Asija",
+   "Yizhong Wang",
+   "Kate Sanders",
+   "Adam Byerly",
+   "Jingyu Zhang",
+   "Benjamin Van Durme",
+   "Daniel Khashabi"
+  ],
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL",
+   "cs.CV",
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.11929",
+  "version": 1,
+  "published": "2024-03-18T16:28:28Z",
+  "updated": "2024-03-18T16:28:28Z",
+  "title": "LayerDiff: Exploring Text-guided Multi-layered Composable Image Synthesis via Layer-Collaborative Diffusion Model",
+  "authors": [
+   "Runhui Huang",
+   "Kaixin Cai",
+   "Jianhua Han",
+   "Xiaodan Liang",
+   "Renjing Pei",
+   "Guansong Lu",
+   "Songcen Xu",
+   "Wei Zhang",
+   "Hang Xu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.11932",
+  "version": 1,
+  "published": "2024-03-18T16:31:21Z",
+  "updated": "2024-03-18T16:31:21Z",
+  "title": "Consistency of Value of Information: Effects of Packet Loss and Time Delay in Networked Control Systems Tasks",
+  "authors": [
+   "Touraj Soleymani",
+   "John S. Baras",
+   "Siyi Wang",
+   "Sandra Hirche",
+   "Karl H. Johansson"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.11940",
+  "version": 2,
+  "published": "2024-03-18T16:36:01Z",
+  "updated": "2024-09-06T21:58:59Z",
+  "title": "Multistep Inverse Is Not All You Need",
+  "authors": [
+   "Alexander Levine",
+   "Peter Stone",
+   "Amy Zhang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "eess.SY"
+  ]
+ },
+ {
+  "id": "2403.11942",
+  "version": 2,
+  "published": "2024-03-18T16:36:54Z",
+  "updated": "2024-03-19T17:20:59Z",
+  "title": "Exploring Facial Expression Recognition through Semi-Supervised Pretraining and Temporal Modeling",
+  "authors": [
+   "Jun Yu",
+   "Zhihong Wei",
+   "Zhongpeng Cai",
+   "Gongpeng Zhao",
+   "Zerui Zhang",
+   "Yongqi Wang",
+   "Guochen Xie",
+   "Jichao Zhu",
+   "Wangyuan Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.11959",
+  "version": 2,
+  "published": "2024-03-18T16:56:47Z",
+  "updated": "2024-03-20T11:58:23Z",
+  "title": "IVAC-P2L: Leveraging Irregular Repetition Priors for Improving Video Action Counting",
+  "authors": [
+   "Hang Wang",
+   "Zhi-Qi Cheng",
+   "Youtian Du",
+   "Lei Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.MM"
+  ]
+ },
+ {
+  "id": "2403.11968",
+  "version": 1,
+  "published": "2024-03-18T17:08:24Z",
+  "updated": "2024-03-18T17:08:24Z",
+  "title": "Unveil Conditional Diffusion Models with Classifier-free Guidance: A Sharp Statistical Theory",
+  "authors": [
+   "Hengyu Fu",
+   "Zhuoran Yang",
+   "Mengdi Wang",
+   "Minshuo Chen"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "math.ST",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.11982",
+  "version": 2,
+  "published": "2024-03-18T17:17:28Z",
+  "updated": "2024-04-24T08:46:01Z",
+  "title": "Enhanced Electron Extraction in Co-Doped TiO2 Quantified by Drift-Diffusion Simulation for Stable CsPbI3 Solar Cells",
+  "authors": [
+   "Thomas W. Gries",
+   "Davide Regaldo",
+   "Hans Koebler",
+   "Titan Noor Hartono Putri",
+   "Gennaro V. Sannino",
+   "Emilio Gutierrez Partida",
+   "Roberto Felix",
+   "Elif Huesam",
+   "Ahmed Saleh",
+   "Regan G. Wilks",
+   "Zafar Iqbal",
+   "Zahra Loghman Nia",
+   "Florian Ruske",
+   "Martin Stolterfoht",
+   "Dieter Neher",
+   "Marcus Baer",
+   "Stefan A. Weber",
+   "Paola Delli Veneri",
+   "Philip Schulz",
+   "Jean-Baptiste Puel",
+   "Jean-Paul Kleider",
+   "Qiong Wang",
+   "Eva Unger",
+   "Artem Musiienko",
+   "Antonio Abate"
+  ],
+  "primary": "cond-mat.mtrl-sci",
+  "categories": [
+   "cond-mat.mtrl-sci",
+   "physics.app-ph"
+  ]
+ },
+ {
+  "id": "2403.11990",
+  "version": 1,
+  "published": "2024-03-18T17:25:36Z",
+  "updated": "2024-03-18T17:25:36Z",
+  "title": "GetMesh: A Controllable Model for High-quality Mesh Generation and Manipulation",
+  "authors": [
+   "Zhaoyang Lyu",
+   "Ben Fei",
+   "Jinyi Wang",
+   "Xudong Xu",
+   "Ya Zhang",
+   "Weidong Yang",
+   "Bo Dai"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12004",
+  "version": 1,
+  "published": "2024-03-18T17:42:25Z",
+  "updated": "2024-03-18T17:42:25Z",
+  "title": "The Value, Benefits, and Concerns of Generative AI-Powered Assistance in Writing",
+  "authors": [
+   "Zhuoyan Li",
+   "Chen Liang",
+   "Jing Peng",
+   "Ming Yin"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.12010",
+  "version": 1,
+  "published": "2024-03-18T17:48:15Z",
+  "updated": "2024-03-18T17:48:15Z",
+  "title": "VideoMV: Consistent Multi-View Generation Based on Large Video Generative Model",
+  "authors": [
+   "Qi Zuo",
+   "Xiaodong Gu",
+   "Lingteng Qiu",
+   "Yuan Dong",
+   "Zhengyi Zhao",
+   "Weihao Yuan",
+   "Rui Peng",
+   "Siyu Zhu",
+   "Zilong Dong",
+   "Liefeng Bo",
+   "Qixing Huang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.GR"
+  ]
+ },
+ {
+  "id": "2403.12011",
+  "version": 1,
+  "published": "2024-03-18T17:48:31Z",
+  "updated": "2024-03-18T17:48:31Z",
+  "title": "HOIDiffusion: Generating Realistic 3D Hand-Object Interaction Data",
+  "authors": [
+   "Mengqi Zhang",
+   "Yang Fu",
+   "Zheng Ding",
+   "Sifei Liu",
+   "Zhuowen Tu",
+   "Xiaolong Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12013",
+  "version": 1,
+  "published": "2024-03-18T17:50:41Z",
+  "updated": "2024-03-18T17:50:41Z",
+  "title": "GeoWizard: Unleashing the Diffusion Priors for 3D Geometry Estimation from a Single Image",
+  "authors": [
+   "Xiao Fu",
+   "Wei Yin",
+   "Mu Hu",
+   "Kaixuan Wang",
+   "Yuexin Ma",
+   "Ping Tan",
+   "Shaojie Shen",
+   "Dahua Lin",
+   "Xiaoxiao Long"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12035",
+  "version": 1,
+  "published": "2024-03-18T17:59:27Z",
+  "updated": "2024-03-18T17:59:27Z",
+  "title": "CoCoCo: Improving Text-Guided Video Inpainting for Better Consistency, Controllability and Compatibility",
+  "authors": [
+   "Bojia Zi",
+   "Shihao Zhao",
+   "Xianbiao Qi",
+   "Jianan Wang",
+   "Yukai Shi",
+   "Qianyu Chen",
+   "Bin Liang",
+   "Kam-Fai Wong",
+   "Lei Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12036",
+  "version": 1,
+  "published": "2024-03-18T17:59:40Z",
+  "updated": "2024-03-18T17:59:40Z",
+  "title": "One-Step Image Translation with Text-to-Image Models",
+  "authors": [
+   "Gaurav Parmar",
+   "Taesung Park",
+   "Srinivasa Narasimhan",
+   "Jun-Yan Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.GR",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12038",
+  "version": 1,
+  "published": "2024-03-18T17:59:47Z",
+  "updated": "2024-03-18T17:59:47Z",
+  "title": "Zero-Shot Image Feature Consensus with Deep Functional Maps",
+  "authors": [
+   "Xinle Cheng",
+   "Congyue Deng",
+   "Adam Harley",
+   "Yixin Zhu",
+   "Leonidas Guibas"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12042",
+  "version": 2,
+  "published": "2024-03-18T17:59:58Z",
+  "updated": "2024-07-06T04:32:58Z",
+  "title": "Exploring Pre-trained Text-to-Video Diffusion Models for Referring Video Object Segmentation",
+  "authors": [
+   "Zixin Zhu",
+   "Xuelu Feng",
+   "Dongdong Chen",
+   "Junsong Yuan",
+   "Chunming Qiao",
+   "Gang Hua"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12115",
+  "version": 1,
+  "published": "2024-03-18T15:43:45Z",
+  "updated": "2024-03-18T15:43:45Z",
+  "title": "Deep learning automates Cobb angle measurement compared with multi-expert observers",
+  "authors": [
+   "Keyu Li",
+   "Hanxue Gu",
+   "Roy Colglazier",
+   "Robert Lark",
+   "Elizabeth Hubbard",
+   "Robert French",
+   "Denise Smith",
+   "Jikai Zhang",
+   "Erin McCrum",
+   "Anthony Catanzano",
+   "Joseph Cao",
+   "Leah Waldman",
+   "Maciej A. Mazurowski",
+   "Benjamin Alman"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12130",
+  "version": 1,
+  "published": "2024-03-18T18:00:01Z",
+  "updated": "2024-03-18T18:00:01Z",
+  "title": "Almost Optically Dark Galaxies in DECaLS (I): Detection, Optical Properties and Possible Origins",
+  "authors": [
+   "Lin Du",
+   "Wei Du",
+   "Cheng Cheng",
+   "Ming Zhu",
+   "Haiyang Yu",
+   "Hong Wu"
+  ],
+  "primary": "astro-ph.GA",
+  "categories": [
+   "astro-ph.GA"
+  ]
+ },
+ {
+  "id": "2403.12131",
+  "version": 2,
+  "published": "2024-03-18T18:00:01Z",
+  "updated": "2024-06-27T01:23:12Z",
+  "title": "The Surprising Effectiveness of Weyl Gravity in Probing Quantum Corrections to AdS Black Holes",
+  "authors": [
+   "Liang Ma",
+   "Peng-Ju Hu",
+   "Yi Pang",
+   "Hong Lu"
+  ],
+  "primary": "hep-th",
+  "categories": [
+   "hep-th",
+   "gr-qc"
+  ]
+ },
+ {
+  "id": "2403.12140",
+  "version": 2,
+  "published": "2024-03-18T18:00:17Z",
+  "updated": "2024-10-05T15:11:11Z",
+  "title": "A unified model for the clustering of quasars and galaxies at $z\\approx6$",
+  "authors": [
+   "Elia Pizzati",
+   "Joseph F. Hennawi",
+   "Joop Schaye",
+   "Matthieu Schaller",
+   "Anna-Christina Eilers",
+   "Feige Wang",
+   "Carlos S. Frenk",
+   "Willem Elbers",
+   "John C. Helly",
+   "Ruari Mackenzie",
+   "Jorryt Matthee",
+   "Rongmon Bordoloi",
+   "Daichi Kashino",
+   "Rohan P. Naidu",
+   "Minghao Yue"
+  ],
+  "primary": "astro-ph.GA",
+  "categories": [
+   "astro-ph.GA",
+   "astro-ph.CO"
+  ]
+ },
+ {
+  "id": "2403.12141",
+  "version": 3,
+  "published": "2024-03-18T18:00:20Z",
+  "updated": "2025-03-12T16:58:45Z",
+  "title": "Fractionalization Signatures in the Dynamics of Quantum Spin Liquids",
+  "authors": [
+   "Kang Wang",
+   "Shi Feng",
+   "Penghao Zhu",
+   "Runze Chi",
+   "Hai-Jun Liao",
+   "Nandini Trivedi",
+   "Tao Xiang"
+  ],
+  "primary": "cond-mat.str-el",
+  "categories": [
+   "cond-mat.str-el"
+  ]
+ },
+ {
+  "id": "2403.12152",
+  "version": 1,
+  "published": "2024-03-18T18:09:22Z",
+  "updated": "2024-03-18T18:09:22Z",
+  "title": "Development of Automated Neural Network Prediction for Echocardiographic Left ventricular Ejection Fraction",
+  "authors": [
+   "Yuting Zhang",
+   "Boyang Liu",
+   "Karina V. Bunting",
+   "David Brind",
+   "Alexander Thorley",
+   "Andreas Karwath",
+   "Wenqi Lu",
+   "Diwei Zhou",
+   "Xiaoxia Wang",
+   "Alastair R. Mobley",
+   "Otilia Tica",
+   "Georgios Gkoutos",
+   "Dipak Kotecha",
+   "Jinming Duan"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12165",
+  "version": 3,
+  "published": "2024-03-18T18:29:08Z",
+  "updated": "2026-04-08T07:08:34Z",
+  "title": "Non-Martingale Fixed-Point Processes for Iterated Monodromy Groups",
+  "authors": [
+   "Jianfei He",
+   "Zheng Zhu"
+  ],
+  "primary": "math.NT",
+  "categories": [
+   "math.NT",
+   "math.DS",
+   "math.PR"
+  ]
+ },
+ {
+  "id": "2403.12170",
+  "version": 1,
+  "published": "2024-03-18T18:39:51Z",
+  "updated": "2024-03-18T18:39:51Z",
+  "title": "Sim2Real Manipulation on Unknown Objects with Tactile-based Reinforcement Learning",
+  "authors": [
+   "Entong Su",
+   "Chengzhe Jia",
+   "Yuzhe Qin",
+   "Wenxuan Zhou",
+   "Annabella Macaluso",
+   "Binghao Huang",
+   "Xiaolong Wang"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12171",
+  "version": 1,
+  "published": "2024-03-18T18:39:53Z",
+  "updated": "2024-03-18T18:39:53Z",
+  "title": "EasyJailbreak: A Unified Framework for Jailbreaking Large Language Models",
+  "authors": [
+   "Weikang Zhou",
+   "Xiao Wang",
+   "Limao Xiong",
+   "Han Xia",
+   "Yingshuang Gu",
+   "Mingxu Chai",
+   "Fukang Zhu",
+   "Caishuang Huang",
+   "Shihan Dou",
+   "Zhiheng Xi",
+   "Rui Zheng",
+   "Songyang Gao",
+   "Yicheng Zou",
+   "Hang Yan",
+   "Yifan Le",
+   "Ruohui Wang",
+   "Lijun Li",
+   "Jing Shao",
+   "Tao Gui",
+   "Qi Zhang",
+   "Xuanjing Huang"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12205",
+  "version": 1,
+  "published": "2024-03-18T19:41:02Z",
+  "updated": "2024-03-18T19:41:02Z",
+  "title": "BACQ -- Application-oriented Benchmarks for Quantum Computing",
+  "authors": [
+   "Frédéric Barbaresco",
+   "Laurent Rioux",
+   "Christophe Labreuche",
+   "Michel Nowak",
+   "Noé Olivier",
+   "Damien Nicolazic",
+   "Olivier Hess",
+   "Anne-Lise Guilmin",
+   "Robert Wang",
+   "Tanguy Sassolas",
+   "Stéphane Louise",
+   "Kyrylo Snizhko",
+   "Grégoire Misguich",
+   "Alexia Auffèves",
+   "Robert Whitney",
+   "Emmanuelle Vergnaud",
+   "Félicien Schopfer"
+  ],
+  "primary": "quant-ph",
+  "categories": [
+   "quant-ph"
+  ]
+ },
+ {
+  "id": "2403.12219",
+  "version": 2,
+  "published": "2024-03-18T20:06:20Z",
+  "updated": "2024-03-25T14:53:03Z",
+  "title": "High-precision astrometry with VVV -- II. A near-infrared extension of Gaia into the Galactic plane",
+  "authors": [
+   "M. Griggio",
+   "M. Libralato",
+   "A. Bellini",
+   "L. R. Bedin",
+   "J. Anderson",
+   "L. C. Smith",
+   "D. Minniti"
+  ],
+  "primary": "astro-ph.GA",
+  "categories": [
+   "astro-ph.GA",
+   "astro-ph.IM",
+   "astro-ph.SR"
+  ]
+ },
+ {
+  "id": "2403.12226",
+  "version": 1,
+  "published": "2024-03-18T20:18:32Z",
+  "updated": "2024-03-18T20:18:32Z",
+  "title": "Large-scale flood modeling and forecasting with FloodCast",
+  "authors": [
+   "Qingsong Xu",
+   "Yilei Shi",
+   "Jonathan Bamber",
+   "Chaojun Ouyang",
+   "Xiao Xiang Zhu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CV",
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "id": "2403.12265",
+  "version": 2,
+  "published": "2024-03-18T21:23:38Z",
+  "updated": "2024-06-14T14:17:40Z",
+  "title": "Quasi-van der Waals Epitaxial Growth of γ'-GaSe Thin Films on GaAs(111)B Substrates",
+  "authors": [
+   "Mingyu Yu",
+   "Sahani Amaya Iddawela",
+   "Jiayang Wang",
+   "Maria Hilse",
+   "Jessica L. Thompson",
+   "Danielle Reifsnyder Hickey",
+   "Susan B Sinnott",
+   "Stephanie Law"
+  ],
+  "primary": "cond-mat.mtrl-sci",
+  "categories": [
+   "cond-mat.mtrl-sci"
+  ]
+ },
+ {
+  "id": "2403.12268",
+  "version": 2,
+  "published": "2024-03-18T21:33:19Z",
+  "updated": "2024-05-26T14:37:02Z",
+  "title": "Near-Field Channel Modeling for Electromagnetic Information Theory",
+  "authors": [
+   "Zhongzhichao Wan",
+   "Jieao Zhu",
+   "Linglong Dai"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12284",
+  "version": 1,
+  "published": "2024-03-18T22:09:48Z",
+  "updated": "2024-03-18T22:09:48Z",
+  "title": "The Wreaths of KHAN: Uniform Graph Feature Selection with False Discovery Rate Control",
+  "authors": [
+   "Jiajun Liang",
+   "Yue Liu",
+   "Doudou Zhou",
+   "Sinian Zhang",
+   "Junwei Lu"
+  ],
+  "primary": "math.ST",
+  "categories": [
+   "math.ST",
+   "q-bio.QM",
+   "stat.AP",
+   "stat.ME"
+  ]
+ },
+ {
+  "id": "2403.12292",
+  "version": 1,
+  "published": "2024-03-18T22:32:39Z",
+  "updated": "2024-03-18T22:32:39Z",
+  "title": "Long time regularity of the $p$-Gauss curvature flow with flat side",
+  "authors": [
+   "G. Huang",
+   "X. -J. Wang",
+   "Y. Zhou"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP",
+   "math.DG"
+  ]
+ },
+ {
+  "id": "2403.12293",
+  "version": 1,
+  "published": "2024-03-18T22:33:11Z",
+  "updated": "2024-03-18T22:33:11Z",
+  "title": "Computational modeling of the physical features that influence breast cancer invasion into adipose tissue",
+  "authors": [
+   "Yitong Zheng",
+   "Dong Wang",
+   "Garrett Beeghly",
+   "Claudia Fischbach",
+   "Mark D. Shattuck",
+   "Corey S. O'Hern"
+  ],
+  "primary": "physics.bio-ph",
+  "categories": [
+   "physics.bio-ph"
+  ]
+ },
+ {
+  "id": "2403.12320",
+  "version": 1,
+  "published": "2024-03-18T23:23:50Z",
+  "updated": "2024-03-18T23:23:50Z",
+  "title": "Approximated Likelihood Ratio: A Forward-Only and Parallel Framework for Boosting Neural Network Training",
+  "authors": [
+   "Zeliang Zhang",
+   "Jinyang Jiang",
+   "Zhuo Liu",
+   "Susan Liang",
+   "Yijie Peng",
+   "Chenliang Xu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12327",
+  "version": 1,
+  "published": "2024-03-18T23:45:18Z",
+  "updated": "2024-03-18T23:45:18Z",
+  "title": "GT-Rain Single Image Deraining Challenge Report",
+  "authors": [
+   "Howard Zhang",
+   "Yunhao Ba",
+   "Ethan Yang",
+   "Rishi Upadhyay",
+   "Alex Wong",
+   "Achuta Kadambi",
+   "Yun Guo",
+   "Xueyao Xiao",
+   "Xiaoxiong Wang",
+   "Yi Li",
+   "Yi Chang",
+   "Luxin Yan",
+   "Chaochao Zheng",
+   "Luping Wang",
+   "Bin Liu",
+   "Sunder Ali Khowaja",
+   "Jiseok Yoon",
+   "Ik-Hyun Lee",
+   "Zhao Zhang",
+   "Yanyan Wei",
+   "Jiahuan Ren",
+   "Suiyi Zhao",
+   "Huan Zheng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12329",
+  "version": 1,
+  "published": "2024-03-19T00:03:40Z",
+  "updated": "2024-03-19T00:03:40Z",
+  "title": "FedFisher: Leveraging Fisher Information for One-Shot Federated Learning",
+  "authors": [
+   "Divyansh Jhunjhunwala",
+   "Shiqiang Wang",
+   "Gauri Joshi"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.DC",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.12331",
+  "version": 2,
+  "published": "2024-03-19T00:07:48Z",
+  "updated": "2025-10-16T16:10:31Z",
+  "title": "Deep Few-view High-resolution Photon-counting CT at Halved Dose for Extremity Imaging",
+  "authors": [
+   "Mengzhou Li",
+   "Chuang Niu",
+   "Ge Wang",
+   "Maya R Amma",
+   "Krishna M Chapagain",
+   "Stefan Gabrielson",
+   "Andrew Li",
+   "Kevin Jonker",
+   "Niels de Ruiter",
+   "Jennifer A Clark",
+   "Phil Butler",
+   "Anthony Butler",
+   "Hengyong Yu"
+  ],
+  "primary": "physics.med-ph",
+  "categories": [
+   "physics.med-ph",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12339",
+  "version": 1,
+  "published": "2024-03-19T01:07:53Z",
+  "updated": "2024-03-19T01:07:53Z",
+  "title": "Entity6K: A Large Open-Domain Evaluation Dataset for Real-World Entity Recognition",
+  "authors": [
+   "Jielin Qiu",
+   "William Han",
+   "Winfred Wang",
+   "Zhengyuan Yang",
+   "Linjie Li",
+   "Jianfeng Wang",
+   "Christos Faloutsos",
+   "Lei Li",
+   "Lijuan Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12354",
+  "version": 3,
+  "published": "2024-03-19T01:58:14Z",
+  "updated": "2024-08-17T00:50:26Z",
+  "title": "Sim2Real in Reconstructive Spectroscopy: Deep Learning with Augmented Device-Informed Data Simulation",
+  "authors": [
+   "Jiyi Chen",
+   "Pengyu Li",
+   "Yutong Wang",
+   "Pei-Cheng Ku",
+   "Qing Qu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12356",
+  "version": 1,
+  "published": "2024-03-19T01:58:59Z",
+  "updated": "2024-03-19T01:58:59Z",
+  "title": "MoodSmith: Enabling Mood-Consistent Multimedia for AI-Generated Advocacy Campaigns",
+  "authors": [
+   "Samia Menon",
+   "Sitong Wang",
+   "Lydia Chilton"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.12362",
+  "version": 1,
+  "published": "2024-03-19T02:16:32Z",
+  "updated": "2024-03-19T02:16:32Z",
+  "title": "DMAD: Dual Memory Bank for Real-World Anomaly Detection",
+  "authors": [
+   "Jianlong Hu",
+   "Xu Chen",
+   "Zhenye Gan",
+   "Jinlong Peng",
+   "Shengchuan Zhang",
+   "Jiangning Zhang",
+   "Yabiao Wang",
+   "Chengjie Wang",
+   "Liujuan Cao",
+   "Rongrong Ji"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12368",
+  "version": 1,
+  "published": "2024-03-19T02:25:29Z",
+  "updated": "2024-03-19T02:25:29Z",
+  "title": "Characteristic AI Agents via Large Language Models",
+  "authors": [
+   "Xi Wang",
+   "Hongliang Dai",
+   "Shen Gao",
+   "Piji Li"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12369",
+  "version": 2,
+  "published": "2024-03-19T02:28:32Z",
+  "updated": "2025-01-27T02:20:03Z",
+  "title": "Near-Field Communications with Block-Dominant Compressed Sensing: Fundamentals, Approaches, and Future Directions",
+  "authors": [
+   "Liyang Lu",
+   "Ke Ma",
+   "Yue Wang",
+   "Zhaocheng Wang"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12373",
+  "version": 3,
+  "published": "2024-03-19T02:34:18Z",
+  "updated": "2024-03-22T06:18:54Z",
+  "title": "RankPrompt: Step-by-Step Comparisons Make Language Models Better Reasoners",
+  "authors": [
+   "Chi Hu",
+   "Yuan Ge",
+   "Xiangnan Ma",
+   "Hang Cao",
+   "Qiang Li",
+   "Yonghua Yang",
+   "Tong Xiao",
+   "Jingbo Zhu"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12374",
+  "version": 1,
+  "published": "2024-03-19T02:34:33Z",
+  "updated": "2024-03-19T02:34:33Z",
+  "title": "Improving Generalizability of Extracting Social Determinants of Health Using Large Language Models through Prompt-tuning",
+  "authors": [
+   "Cheng Peng",
+   "Zehao Yu",
+   "Kaleb E Smith",
+   "Wei-Hsuan Lo-Ciganic",
+   "Jiang Bian",
+   "Yonghui Wu"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12379",
+  "version": 2,
+  "published": "2024-03-19T02:46:33Z",
+  "updated": "2025-01-30T23:14:36Z",
+  "title": "Probabilistic reachable sets of stochastic nonlinear systems with contextual uncertainties",
+  "authors": [
+   "Xun Shen",
+   "Ye Wang",
+   "Kazumune Hashimoto",
+   "Yuhu Wu",
+   "Sebastien Gros"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY",
+   "math.DS",
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.12383",
+  "version": 2,
+  "published": "2024-03-19T02:47:58Z",
+  "updated": "2024-04-13T03:08:22Z",
+  "title": "New Regularity Criteria for Navier-Stokes and SQG Equations in Critical Spaces",
+  "authors": [
+   "Yiran Xu",
+   "Ly Kim Ha",
+   "Haina Li",
+   "Zexi Wang"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.12391",
+  "version": 1,
+  "published": "2024-03-19T02:59:50Z",
+  "updated": "2024-03-19T02:59:50Z",
+  "title": "FairSTG: Countering performance heterogeneity via collaborative sample-level optimization",
+  "authors": [
+   "Gengyu Lin",
+   "Zhengyang Zhou",
+   "Qihe Huang",
+   "Kuo Yang",
+   "Shifen Cheng",
+   "Yang Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12393",
+  "version": 1,
+  "published": "2024-03-19T03:00:03Z",
+  "updated": "2024-03-19T03:00:03Z",
+  "title": "Dr3: Ask Large Language Models Not to Give Off-Topic Answers in Open Domain Multi-Hop Question Answering",
+  "authors": [
+   "Yuan Gao",
+   "Yiheng Zhu",
+   "Yuanbin Cao",
+   "Yinzhi Zhou",
+   "Zhen Wu",
+   "Yujie Chen",
+   "Shenglan Wu",
+   "Haoyuan Hu",
+   "Xinyu Dai"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12394",
+  "version": 3,
+  "published": "2024-03-19T03:06:57Z",
+  "updated": "2024-03-29T14:17:09Z",
+  "title": "Calculus of variations on hypergraphs",
+  "authors": [
+   "Mengqiu Shao",
+   "Yulu Tian",
+   "Liang Zhao"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP",
+   "math.CO"
+  ]
+ },
+ {
+  "id": "2403.12396",
+  "version": 1,
+  "published": "2024-03-19T03:09:24Z",
+  "updated": "2024-03-19T03:09:24Z",
+  "title": "OV9D: Open-Vocabulary Category-Level 9D Object Pose and Size Estimation",
+  "authors": [
+   "Junhao Cai",
+   "Yisheng He",
+   "Weihao Yuan",
+   "Siyu Zhu",
+   "Zilong Dong",
+   "Liefeng Bo",
+   "Qifeng Chen"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12398",
+  "version": 1,
+  "published": "2024-03-19T03:11:42Z",
+  "updated": "2024-03-19T03:11:42Z",
+  "title": "Hierarchical Digital Twin for Efficient 6G Network Orchestration via Adaptive Attribute Selection and Scalable Network Modeling",
+  "authors": [
+   "Pengyi Jia",
+   "Xianbin Wang",
+   "Xuemin Shen"
+  ],
+  "primary": "cs.NI",
+  "categories": [
+   "cs.NI"
+  ]
+ },
+ {
+  "id": "2403.12400",
+  "version": 1,
+  "published": "2024-03-19T03:16:52Z",
+  "updated": "2024-03-19T03:16:52Z",
+  "title": "Finding the Missing Data: A BERT-inspired Approach Against Package Loss in Wireless Sensing",
+  "authors": [
+   "Zijian Zhao",
+   "Tingwei Chen",
+   "Fanyi Meng",
+   "Hang Li",
+   "Xiaoyang Li",
+   "Guangxu Zhu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12401",
+  "version": 2,
+  "published": "2024-03-19T03:19:07Z",
+  "updated": "2026-05-22T16:27:01Z",
+  "title": "RT-NeRV: Rethinking Hybrid Neural Representations for Video via Residual Tokenization",
+  "authors": [
+   "Yunjie Xu",
+   "Xiang Feng",
+   "Chengkai Wang",
+   "Alan Wee-Chung Liew",
+   "Xuefei Yin",
+   "Yanming Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12402",
+  "version": 1,
+  "published": "2024-03-19T03:22:28Z",
+  "updated": "2024-03-19T03:22:28Z",
+  "title": "An Empirical Study of Speech Language Models for Prompt-Conditioned Speech Synthesis",
+  "authors": [
+   "Yifan Peng",
+   "Ilia Kulikov",
+   "Yilin Yang",
+   "Sravya Popuri",
+   "Hui Lu",
+   "Changhan Wang",
+   "Hongyu Gong"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.SD",
+   "eess.AS"
+  ]
+ },
+ {
+  "id": "2403.12404",
+  "version": 2,
+  "published": "2024-03-19T03:27:01Z",
+  "updated": "2024-05-29T09:59:36Z",
+  "title": "Understanding and Improving Training-free Loss-based Diffusion Guidance",
+  "authors": [
+   "Yifei Shen",
+   "Xinyang Jiang",
+   "Yezhen Wang",
+   "Yifan Yang",
+   "Dongqi Han",
+   "Dongsheng Li"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12406",
+  "version": 2,
+  "published": "2024-03-19T03:34:23Z",
+  "updated": "2024-08-03T06:36:17Z",
+  "title": "Offline Imitation of Badminton Player Behavior via Experiential Contexts and Brownian Motion",
+  "authors": [
+   "Kuang-Da Wang",
+   "Wei-Yao Wang",
+   "Ping-Chun Hsieh",
+   "Wen-Chih Peng"
+  ],
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12407",
+  "version": 1,
+  "published": "2024-03-19T03:35:18Z",
+  "updated": "2024-03-19T03:35:18Z",
+  "title": "Cross-Lingual Transfer for Natural Language Inference via Multilingual Prompt Translator",
+  "authors": [
+   "Xiaoyu Qiu",
+   "Yuechen Wang",
+   "Jiaxin Shi",
+   "Wengang Zhou",
+   "Houqiang Li"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12408",
+  "version": 1,
+  "published": "2024-03-19T03:35:20Z",
+  "updated": "2024-03-19T03:35:20Z",
+  "title": "MSLM-S2ST: A Multitask Speech Language Model for Textless Speech-to-Speech Translation with Speaker Style Preservation",
+  "authors": [
+   "Yifan Peng",
+   "Ilia Kulikov",
+   "Yilin Yang",
+   "Sravya Popuri",
+   "Hui Lu",
+   "Changhan Wang",
+   "Hongyu Gong"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.SD",
+   "eess.AS"
+  ]
+ },
+ {
+  "id": "2403.12409",
+  "version": 1,
+  "published": "2024-03-19T03:39:43Z",
+  "updated": "2024-03-19T03:39:43Z",
+  "title": "ComboVerse: Compositional 3D Assets Creation Using Spatially-Aware Diffusion Guidance",
+  "authors": [
+   "Yongwei Chen",
+   "Tengfei Wang",
+   "Tong Wu",
+   "Xingang Pan",
+   "Kui Jia",
+   "Ziwei Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12413",
+  "version": 1,
+  "published": "2024-03-19T03:53:47Z",
+  "updated": "2024-03-19T03:53:47Z",
+  "title": "Third-Party Language Model Performance Prediction from Instruction",
+  "authors": [
+   "Rahul Nadkarni",
+   "Yizhong Wang",
+   "Noah A. Smith"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12414",
+  "version": 1,
+  "published": "2024-03-19T03:54:46Z",
+  "updated": "2024-03-19T03:54:46Z",
+  "title": "Development of low-radon ultra-pure water for the Jiangmen Underground Neutrino Observatory",
+  "authors": [
+   "T. Y. Guan",
+   "Y. P. Zhang",
+   "B. Wang",
+   "C. Guo",
+   "J. C. Liu",
+   "Q. Tang",
+   "C. G. Yang",
+   "C. Li"
+  ],
+  "primary": "physics.ins-det",
+  "categories": [
+   "physics.ins-det",
+   "hep-ex"
+  ]
+ },
+ {
+  "id": "2403.12415",
+  "version": 1,
+  "published": "2024-03-19T03:55:39Z",
+  "updated": "2024-03-19T03:55:39Z",
+  "title": "VisionGPT: LLM-Assisted Real-Time Anomaly Detection for Safe Visual Navigation",
+  "authors": [
+   "Hao Wang",
+   "Jiayou Qin",
+   "Ashish Bastola",
+   "Xiwen Chen",
+   "John Suchanek",
+   "Zihao Gong",
+   "Abolfazl Razi"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.12416",
+  "version": 3,
+  "published": "2024-03-19T03:59:14Z",
+  "updated": "2024-06-14T03:18:18Z",
+  "title": "Eye-gaze Guided Multi-modal Alignment for Medical Representation Learning",
+  "authors": [
+   "Chong Ma",
+   "Hanqi Jiang",
+   "Wenting Chen",
+   "Yiwei Li",
+   "Zihao Wu",
+   "Xiaowei Yu",
+   "Zhengliang Liu",
+   "Lei Guo",
+   "Dajiang Zhu",
+   "Tuo Zhang",
+   "Dinggang Shen",
+   "Tianming Liu",
+   "Xiang Li"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12418",
+  "version": 4,
+  "published": "2024-03-19T04:02:57Z",
+  "updated": "2024-05-18T11:58:16Z",
+  "title": "STG-Mamba: Spatial-Temporal Graph Learning via Selective State Space Model",
+  "authors": [
+   "Lincan Li",
+   "Hanchen Wang",
+   "Wenjie Zhang",
+   "Adelle Coster"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12420",
+  "version": 1,
+  "published": "2024-03-19T04:07:45Z",
+  "updated": "2024-03-19T04:07:45Z",
+  "title": "Bin Packing Optimization via Deep Reinforcement Learning",
+  "authors": [
+   "Baoying Wang",
+   "Huixu Dong"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12421",
+  "version": 2,
+  "published": "2024-03-19T04:08:18Z",
+  "updated": "2024-05-06T03:26:26Z",
+  "title": "Dexterous Functional Pre-Grasp Manipulation with Diffusion Policy",
+  "authors": [
+   "Tianhao Wu",
+   "Yunchong Gan",
+   "Mingdong Wu",
+   "Jingbo Cheng",
+   "Yaodong Yang",
+   "Yixin Zhu",
+   "Hao Dong"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12422",
+  "version": 2,
+  "published": "2024-03-19T04:09:11Z",
+  "updated": "2024-07-21T02:23:00Z",
+  "title": "Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization",
+  "authors": [
+   "Haocheng Xi",
+   "Yuxiang Chen",
+   "Kang Zhao",
+   "Kai Jun Teh",
+   "Jianfei Chen",
+   "Jun Zhu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12425",
+  "version": 2,
+  "published": "2024-03-19T04:25:54Z",
+  "updated": "2024-03-20T13:56:56Z",
+  "title": "Multimodal Fusion Method with Spatiotemporal Sequences and Relationship Learning for Valence-Arousal Estimation",
+  "authors": [
+   "Jun Yu",
+   "Gongpeng Zhao",
+   "Yongqi Wang",
+   "Zhihong Wei",
+   "Yang Zheng",
+   "Zerui Zhang",
+   "Zhongpeng Cai",
+   "Guochen Xie",
+   "Jichao Zhu",
+   "Wangyuan Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.SD",
+   "eess.AS"
+  ]
+ },
+ {
+  "id": "2403.12435",
+  "version": 1,
+  "published": "2024-03-19T04:48:07Z",
+  "updated": "2024-03-19T04:48:07Z",
+  "title": "Astronomical Test with CMOS on the 60-cm Telescope at the Xinglong Observatory, NAOC",
+  "authors": [
+   "Hai-Yang Mu",
+   "Zhou Fan",
+   "Yi-Nan Zhu",
+   "Yu Zhang",
+   "Hong Wu"
+  ],
+  "primary": "astro-ph.IM",
+  "categories": [
+   "astro-ph.IM"
+  ]
+ },
+ {
+  "id": "2403.12448",
+  "version": 1,
+  "published": "2024-03-19T05:17:47Z",
+  "updated": "2024-03-19T05:17:47Z",
+  "title": "Do Generated Data Always Help Contrastive Learning?",
+  "authors": [
+   "Yifei Wang",
+   "Jizhe Zhang",
+   "Yisen Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CV",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.12453",
+  "version": 1,
+  "published": "2024-03-19T05:23:48Z",
+  "updated": "2024-03-19T05:23:48Z",
+  "title": "Deep Learning-Based CSI Feedback for RIS-Aided Massive MIMO Systems with Time Correlation",
+  "authors": [
+   "Zhangjie Peng",
+   "Zhaotian Li",
+   "Ruijing Liu",
+   "Cunhua Pan",
+   "Feiniu Yuan",
+   "Jiangzhou Wang"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12455",
+  "version": 3,
+  "published": "2024-03-19T05:27:04Z",
+  "updated": "2024-10-08T10:21:31Z",
+  "title": "CLIP-VIS: Adapting CLIP for Open-Vocabulary Video Instance Segmentation",
+  "authors": [
+   "Wenqi Zhu",
+   "Jiale Cao",
+   "Jin Xie",
+   "Shuangming Yang",
+   "Yanwei Pang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12456",
+  "version": 3,
+  "published": "2024-03-19T05:27:24Z",
+  "updated": "2026-01-28T12:41:22Z",
+  "title": "Inflation Target at Risk: A Time-varying Parameter Distributional Regression",
+  "authors": [
+   "Yunyun Wang",
+   "Tatsushi Oka",
+   "Dan Zhu"
+  ],
+  "primary": "econ.EM",
+  "categories": [
+   "econ.EM",
+   "stat.ME"
+  ]
+ },
+ {
+  "id": "2403.12457",
+  "version": 1,
+  "published": "2024-03-19T05:27:52Z",
+  "updated": "2024-03-19T05:27:52Z",
+  "title": "Privacy-Preserving Face Recognition Using Trainable Feature Subtraction",
+  "authors": [
+   "Yuxi Mi",
+   "Zhizhou Zhong",
+   "Yuge Huang",
+   "Jiazhen Ji",
+   "Jianqing Xu",
+   "Jun Wang",
+   "Shaoming Wang",
+   "Shouhong Ding",
+   "Shuigeng Zhou"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12459",
+  "version": 3,
+  "published": "2024-03-19T05:30:50Z",
+  "updated": "2024-04-22T21:28:17Z",
+  "title": "Non-negative Contrastive Learning",
+  "authors": [
+   "Yifei Wang",
+   "Qi Zhang",
+   "Yaoyu Guo",
+   "Yisen Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CV",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.12467",
+  "version": 4,
+  "published": "2024-03-19T05:52:21Z",
+  "updated": "2024-08-12T13:30:52Z",
+  "title": "Digital Twin Channel for 6G: Concepts, Architectures and Potential Applications",
+  "authors": [
+   "Heng Wang",
+   "Jianhua Zhang",
+   "Gaofeng Nie",
+   "Li Yu",
+   "Zhiqiang Yuan",
+   "Tongjie Li",
+   "Jialin Wang",
+   "Guangyi Liu"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12471",
+  "version": 1,
+  "published": "2024-03-19T06:07:01Z",
+  "updated": "2024-03-19T06:07:01Z",
+  "title": "Theoretical Modeling and Bio-inspired Trajectory Optimization of A Multiple-locomotion Origami Robot",
+  "authors": [
+   "Keqi Zhu",
+   "Haotian Guo",
+   "Wei Yu",
+   "Hassen Nigatu",
+   "Tong Li",
+   "Huixu Dong"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12482",
+  "version": 2,
+  "published": "2024-03-19T06:39:47Z",
+  "updated": "2024-05-23T06:29:00Z",
+  "title": "Embodied LLM Agents Learn to Cooperate in Organized Teams",
+  "authors": [
+   "Xudong Guo",
+   "Kaixuan Huang",
+   "Jiale Liu",
+   "Wenhui Fan",
+   "Natalia Vélez",
+   "Qingyun Wu",
+   "Huazheng Wang",
+   "Thomas L. Griffiths",
+   "Mengdi Wang"
+  ],
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL",
+   "cs.CY",
+   "cs.MA"
+  ]
+ },
+ {
+  "id": "2403.12488",
+  "version": 3,
+  "published": "2024-03-19T06:54:33Z",
+  "updated": "2024-07-23T07:14:54Z",
+  "title": "DetToolChain: A New Prompting Paradigm to Unleash Detection Ability of MLLM",
+  "authors": [
+   "Yixuan Wu",
+   "Yizhou Wang",
+   "Shixiang Tang",
+   "Wenhao Wu",
+   "Tong He",
+   "Wanli Ouyang",
+   "Philip Torr",
+   "Jian Wu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12494",
+  "version": 2,
+  "published": "2024-03-19T07:02:08Z",
+  "updated": "2024-03-24T03:17:24Z",
+  "title": "Task-Customized Mixture of Adapters for General Image Fusion",
+  "authors": [
+   "Pengfei Zhu",
+   "Yang Sun",
+   "Bing Cao",
+   "Qinghua Hu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12505",
+  "version": 2,
+  "published": "2024-03-19T07:11:53Z",
+  "updated": "2024-03-22T15:41:20Z",
+  "title": "Semantics, Distortion, and Style Matter: Towards Source-free UDA for Panoramic Segmentation",
+  "authors": [
+   "Xu Zheng",
+   "Pengyuan Zhou",
+   "Athanasios V. Vasilakos",
+   "Lin Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12506",
+  "version": 1,
+  "published": "2024-03-19T07:13:17Z",
+  "updated": "2024-03-19T07:13:17Z",
+  "title": "Sparse Estimation for XL-MIMO with Unified LoS/NLoS Representation",
+  "authors": [
+   "Xu Shi",
+   "Xuehan Wang",
+   "Jingbo Tan",
+   "Jintao Wang"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12518",
+  "version": 2,
+  "published": "2024-03-19T07:41:37Z",
+  "updated": "2024-06-06T03:09:55Z",
+  "title": "Neural canonical transformations for vibrational spectra of molecules",
+  "authors": [
+   "Qi Zhang",
+   "Rui-Si Wang",
+   "Lei Wang"
+  ],
+  "primary": "physics.chem-ph",
+  "categories": [
+   "physics.chem-ph",
+   "physics.comp-ph"
+  ]
+ },
+ {
+  "id": "2403.12520",
+  "version": 2,
+  "published": "2024-03-19T07:43:59Z",
+  "updated": "2024-07-15T04:37:23Z",
+  "title": "First Measurement of the $ν_e$ and $ν_μ$ Interaction Cross Sections at the LHC with FASER's Emulsion Detector",
+  "authors": [
+   " FASER Collaboration",
+   "Roshan Mammen Abraham",
+   "John Anders",
+   "Claire Antel",
+   "Akitaka Ariga",
+   "Tomoko Ariga",
+   "Jeremy Atkinson",
+   "Florian U. Bernlochner",
+   "Tobias Boeckh",
+   "Jamie Boyd",
+   "Lydia Brenner",
+   "Angela Burger",
+   "Franck Cadoux",
+   "Roberto Cardella",
+   "David W. Casper",
+   "Charlotte Cavanagh",
+   "Xin Chen",
+   "Andrea Coccaro",
+   "Stephane Debieux",
+   "Monica D'Onofrio",
+   "Ansh Desai",
+   "Sergey Dmitrievsky",
+   "Sinead Eley",
+   "Yannick Favre",
+   "Deion Fellers",
+   "Jonathan L. Feng",
+   "Carlo Alberto Fenoglio",
+   "Didier Ferrere",
+   "Max Fieg",
+   "Wissal Filali",
+   "Haruhi Fujimori",
+   "Ali Garabaglu",
+   "Stephen Gibson",
+   "Sergio Gonzalez-Sevilla",
+   "Yuri Gornushkin",
+   "Carl Gwilliam",
+   "Daiki Hayakawa",
+   "Shih-Chieh Hsu",
+   "Zhen Hu",
+   "Giuseppe Iacobucci",
+   "Tomohiro Inada",
+   "Luca Iodice",
+   "Sune Jakobsen",
+   "Hans Joos",
+   "Enrique Kajomovitz",
+   "Takumi Kanai",
+   "Hiroaki Kawahara",
+   "Alex Keyken",
+   "Felix Kling",
+   "Daniela Kock",
+   "Pantelis Kontaxakis",
+   "Umut Kose",
+   "Rafaella Kotitsa",
+   "Susanne Kuehn",
+   "Thanushan Kugathasan",
+   "Helena Lefebvre",
+   "Lorne Levinson",
+   "Ke Li",
+   "Jinfeng Liu",
+   "Margaret S. Lutz",
+   "Jack MacDonald",
+   "Chiara Magliocca",
+   "Fulvio Martinelli",
+   "Lawson McCoy",
+   "Josh McFayden",
+   "Andrea Pizarro Medina",
+   "Matteo Milanesio",
+   "Theo Moretti",
+   "Magdalena Munker",
+   "Mitsuhiro Nakamura",
+   "Toshiyuki Nakano",
+   "Friedemann Neuhaus",
+   "Laurie Nevay",
+   "Motoya Nonaka",
+   "Kazuaki Okui",
+   "Ken Ohashi",
+   "Hidetoshi Otono",
+   "Hao Pang",
+   "Lorenzo Paolozzi",
+   "Brian Petersen",
+   "Markus Prim",
+   "Michaela Queitsch-Maitland",
+   "Hiroki Rokujo",
+   "Elisa Ruiz-Choliz",
+   "André Rubbia",
+   "Jorge Sabater-Iglesias",
+   "Osamu Sato",
+   "Paola Scampoli",
+   "Kristof Schmieden",
+   "Matthias Schott",
+   "Anna Sfyrla",
+   "Mansoora Shamim",
+   "Savannah Shively",
+   "Yosuke Takubo",
+   "Noshin Tarannum",
+   "Ondrej Theiner",
+   "Eric Torrence",
+   "Svetlana Vasina",
+   "Benedikt Vormwald",
+   "Di Wang",
+   "Yuxiao Wang",
+   "Eli Welch",
+   "Samuel Zahorec",
+   "Stefano Zambito",
+   "Shunliang Zhang"
+  ],
+  "primary": "hep-ex",
+  "categories": [
+   "hep-ex",
+   "hep-ph",
+   "physics.ins-det"
+  ]
+ },
+ {
+  "id": "2403.12532",
+  "version": 1,
+  "published": "2024-03-19T08:09:27Z",
+  "updated": "2024-03-19T08:09:27Z",
+  "title": "UniBind: LLM-Augmented Unified and Balanced Representation Space to Bind Them All",
+  "authors": [
+   "Yuanhuiyi Lyu",
+   "Xu Zheng",
+   "Jiazhou Zhou",
+   "Lin Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12533",
+  "version": 3,
+  "published": "2024-03-19T08:09:44Z",
+  "updated": "2025-04-24T14:28:14Z",
+  "title": "To Help or Not to Help: LLM-based Attentive Support for Human-Robot Group Interactions",
+  "authors": [
+   "Daniel Tanneberg",
+   "Felix Ocker",
+   "Stephan Hasler",
+   "Joerg Deigmoeller",
+   "Anna Belardinelli",
+   "Chao Wang",
+   "Heiko Wersing",
+   "Bernhard Sendhoff",
+   "Michael Gienger"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12534",
+  "version": 1,
+  "published": "2024-03-19T08:15:53Z",
+  "updated": "2024-03-19T08:15:53Z",
+  "title": "ExACT: Language-guided Conceptual Reasoning and Uncertainty Estimation for Event-based Action Recognition and More",
+  "authors": [
+   "Jiazhou Zhou",
+   "Xu Zheng",
+   "Yuanhuiyi Lyu",
+   "Lin Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12537",
+  "version": 2,
+  "published": "2024-03-19T08:23:12Z",
+  "updated": "2026-07-17T22:32:51Z",
+  "title": "Prompt-Guided Foundation Model Tuning for Pathology Image Classification",
+  "authors": [
+   "Yi Lin",
+   "Zhengjie Zhu",
+   "Kwang-Ting Cheng",
+   "Hao Chen"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12541",
+  "version": 2,
+  "published": "2024-03-19T08:37:13Z",
+  "updated": "2024-07-10T05:49:48Z",
+  "title": "Marlin: Knowledge-Driven Analysis of Provenance Graphs for Efficient and Robust Detection of Cyber Attacks",
+  "authors": [
+   "Zhenyuan Li",
+   "Yangyang Wei",
+   "Xiangmin Shen",
+   "Lingzhi Wang",
+   "Yan Chen",
+   "Haitao Xu",
+   "Shouling Ji",
+   "Fan Zhang",
+   "Liang Hou",
+   "Wenmao Liu",
+   "Xuhong Zhang",
+   "Jianwei Ying"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR"
+  ]
+ },
+ {
+  "id": "2403.12543",
+  "version": 1,
+  "published": "2024-03-19T08:40:19Z",
+  "updated": "2024-03-19T08:40:19Z",
+  "title": "HCPM: Hierarchical Candidates Pruning for Efficient Detector-Free Matching",
+  "authors": [
+   "Ying Chen",
+   "Yong Liu",
+   "Kai Wu",
+   "Qiang Nie",
+   "Shang Xu",
+   "Huifang Ma",
+   "Bing Wang",
+   "Chengjie Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12544",
+  "version": 1,
+  "published": "2024-03-19T08:40:21Z",
+  "updated": "2024-03-19T08:40:21Z",
+  "title": "AffineQuant: Affine Transformation Quantization for Large Language Models",
+  "authors": [
+   "Yuexiao Ma",
+   "Huixia Li",
+   "Xiawu Zheng",
+   "Feng Ling",
+   "Xuefeng Xiao",
+   "Rui Wang",
+   "Shilei Wen",
+   "Fei Chao",
+   "Rongrong Ji"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12549",
+  "version": 3,
+  "published": "2024-03-19T08:48:22Z",
+  "updated": "2025-09-22T11:35:44Z",
+  "title": "Treewidth of generalized Hamming graph, bipartite Kneser graph and generalized Petersen graph",
+  "authors": [
+   "Yichen Wang",
+   "Mengyu Cao",
+   "Zequn Lv",
+   "Mei Lu"
+  ],
+  "primary": "math.CO",
+  "categories": [
+   "math.CO"
+  ]
+ },
+ {
+  "id": "2403.12552",
+  "version": 1,
+  "published": "2024-03-19T08:54:52Z",
+  "updated": "2024-03-19T08:54:52Z",
+  "title": "M2DA: Multi-Modal Fusion Transformer Incorporating Driver Attention for Autonomous Driving",
+  "authors": [
+   "Dongyang Xu",
+   "Haokun Li",
+   "Qingfan Wang",
+   "Ziying Song",
+   "Lei Chen",
+   "Hanming Deng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12566",
+  "version": 1,
+  "published": "2024-03-19T09:20:43Z",
+  "updated": "2024-03-19T09:20:43Z",
+  "title": "Context-based Fast Recommendation Strategy for Long User Behavior Sequence in Meituan Waimai",
+  "authors": [
+   "Zhichao Feng",
+   "Junjiie Xie",
+   "Kaiyuan Li",
+   "Yu Qin",
+   "Pengfei Wang",
+   "Qianzhong Li",
+   "Bin Yin",
+   "Xiang Li",
+   "Wei Lin",
+   "Shangguang Wang"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR"
+  ]
+ },
+ {
+  "id": "2403.12568",
+  "version": 1,
+  "published": "2024-03-19T09:22:50Z",
+  "updated": "2024-03-19T09:22:50Z",
+  "title": "Memory-Efficient and Secure DNN Inference on TrustZone-enabled Consumer IoT Devices",
+  "authors": [
+   "Xueshuo Xie",
+   "Haoxu Wang",
+   "Zhaolong Jian",
+   "Tao Li",
+   "Wei Wang",
+   "Zhiwei Xu",
+   "Guiling Wang"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12570",
+  "version": 1,
+  "published": "2024-03-19T09:28:19Z",
+  "updated": "2024-03-19T09:28:19Z",
+  "title": "Adapting Visual-Language Models for Generalizable Anomaly Detection in Medical Images",
+  "authors": [
+   "Chaoqin Huang",
+   "Aofan Jiang",
+   "Jinghao Feng",
+   "Ya Zhang",
+   "Xinchao Wang",
+   "Yanfeng Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12572",
+  "version": 1,
+  "published": "2024-03-19T09:30:56Z",
+  "updated": "2024-03-19T09:30:56Z",
+  "title": "Compound Expression Recognition via Multi Model Ensemble",
+  "authors": [
+   "Jun Yu",
+   "Jichao Zhu",
+   "Wangyuan Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12574",
+  "version": 2,
+  "published": "2024-03-19T09:34:11Z",
+  "updated": "2024-08-24T16:04:52Z",
+  "title": "EAS-SNN: End-to-End Adaptive Sampling and Representation for Event-based Detection with Recurrent Spiking Neural Networks",
+  "authors": [
+   "Ziming Wang",
+   "Ziling Wang",
+   "Huaning Li",
+   "Lang Qin",
+   "Runhao Jiang",
+   "De Ma",
+   "Huajin Tang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.NE"
+  ]
+ },
+ {
+  "id": "2403.12578",
+  "version": 1,
+  "published": "2024-03-19T09:38:39Z",
+  "updated": "2024-03-19T09:38:39Z",
+  "title": "Self-Orthogonal Codes from Vectorial Dual-Bent Functions",
+  "authors": [
+   "Jiaxin Wang",
+   "Yadi Wei",
+   "Fang-Wei Fu",
+   "Juan Li"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT"
+  ]
+ },
+ {
+  "id": "2403.12580",
+  "version": 1,
+  "published": "2024-03-19T09:44:41Z",
+  "updated": "2024-03-19T09:44:41Z",
+  "title": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection",
+  "authors": [
+   "Chengjie Wang",
+   "Wenbing Zhu",
+   "Bin-Bin Gao",
+   "Zhenye Gan",
+   "Jianning Zhang",
+   "Zhihao Gu",
+   "Shuguang Qian",
+   "Mingang Chen",
+   "Lizhuang Ma"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12599",
+  "version": 1,
+  "published": "2024-03-19T10:09:41Z",
+  "updated": "2024-03-19T10:09:41Z",
+  "title": "Preventing Eviction-Caused Homelessness through ML-Informed Distribution of Rental Assistance",
+  "authors": [
+   "Catalina Vajiac",
+   "Arun Frey",
+   "Joachim Baumann",
+   "Abigail Smith",
+   "Kasun Amarasinghe",
+   "Alice Lai",
+   "Kit Rodolfa",
+   "Rayid Ghani"
+  ],
+  "primary": "cs.CY",
+  "categories": [
+   "cs.CY",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12602",
+  "version": 1,
+  "published": "2024-03-19T10:12:30Z",
+  "updated": "2024-03-19T10:12:30Z",
+  "title": "Integrated distributed sensing and quantum communication networks",
+  "authors": [
+   "Yuehan Xu",
+   "Tao Wang",
+   "Peng Huang",
+   "Guihua Zeng"
+  ],
+  "primary": "quant-ph",
+  "categories": [
+   "quant-ph"
+  ]
+ },
+ {
+  "id": "2403.12620",
+  "version": 3,
+  "published": "2024-03-19T10:40:18Z",
+  "updated": "2024-09-03T02:33:42Z",
+  "title": "Near-Field Channel Estimation in Dual-Band XL-MIMO with Side Information-Assisted Compressed Sensing",
+  "authors": [
+   "Haochen Wu",
+   "Liyang Lu",
+   "Zhaocheng Wang"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12630",
+  "version": 2,
+  "published": "2024-03-19T10:57:17Z",
+  "updated": "2024-09-05T03:46:17Z",
+  "title": "Reproducing the Acoustic Velocity Vectors in a Circular Listening Area",
+  "authors": [
+   "Jiarui Wang",
+   "Thushara Abhayapala",
+   "Jihui Aimee Zhang",
+   "Prasanga Samarasinghe"
+  ],
+  "primary": "eess.AS",
+  "categories": [
+   "eess.AS",
+   "cs.SD"
+  ]
+ },
+ {
+  "id": "2403.12639",
+  "version": 1,
+  "published": "2024-03-19T11:20:16Z",
+  "updated": "2024-03-19T11:20:16Z",
+  "title": "Imaging and spectroscopic observations of a confined solar filament eruption with two-stage evolution",
+  "authors": [
+   "Zhe Xu",
+   "Xiaoli Yan",
+   "Liheng Yang",
+   "Zhike Xue",
+   "Jincheng Wang",
+   "Yian Zhou"
+  ],
+  "primary": "astro-ph.SR",
+  "categories": [
+   "astro-ph.SR"
+  ]
+ },
+ {
+  "id": "2403.12641",
+  "version": 3,
+  "published": "2024-03-19T11:24:14Z",
+  "updated": "2024-10-23T11:54:42Z",
+  "title": "Automated Contrastive Learning Strategy Search for Time Series",
+  "authors": [
+   "Baoyu Jing",
+   "Yansen Wang",
+   "Guoxin Sui",
+   "Jing Hong",
+   "Jingrui He",
+   "Yuqing Yang",
+   "Dongsheng Li",
+   "Kan Ren"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12646",
+  "version": 1,
+  "published": "2024-03-19T11:30:30Z",
+  "updated": "2024-03-19T11:30:30Z",
+  "title": "Prompt-fused framework for Inductive Logical Query Answering",
+  "authors": [
+   "Zezhong Xu",
+   "Peng Ye",
+   "Lei Liang",
+   "Huajun Chen",
+   "Wen Zhang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12648",
+  "version": 1,
+  "published": "2024-03-19T11:31:28Z",
+  "updated": "2024-03-19T11:31:28Z",
+  "title": "Revisiting Local Computation of PageRank: Simple and Optimal",
+  "authors": [
+   "Hanzhi Wang",
+   "Zhewei Wei",
+   "Ji-Rong Wen",
+   "Mingji Yang"
+  ],
+  "primary": "cs.DS",
+  "categories": [
+   "cs.DS"
+  ]
+ },
+ {
+  "id": "2403.12649",
+  "version": 1,
+  "published": "2024-03-19T11:34:15Z",
+  "updated": "2024-03-19T11:34:15Z",
+  "title": "InBox: Recommendation with Knowledge Graph using Interest Box Embedding",
+  "authors": [
+   "Zezhong Xu",
+   "Yincen Qu",
+   "Wen Zhang",
+   "Lei Liang",
+   "Huajun Chen"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12658",
+  "version": 1,
+  "published": "2024-03-19T11:48:35Z",
+  "updated": "2024-03-19T11:48:35Z",
+  "title": "Tuning-Free Image Customization with Image and Text Guidance",
+  "authors": [
+   "Pengzhi Li",
+   "Qiang Nie",
+   "Ying Chen",
+   "Xi Jiang",
+   "Kai Wu",
+   "Yuhuan Lin",
+   "Yong Liu",
+   "Jinlong Peng",
+   "Chengjie Wang",
+   "Feng Zheng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12660",
+  "version": 3,
+  "published": "2024-03-19T11:49:35Z",
+  "updated": "2024-06-19T12:48:25Z",
+  "title": "ERASE: Benchmarking Feature Selection Methods for Deep Recommender Systems",
+  "authors": [
+   "Pengyue Jia",
+   "Yejing Wang",
+   "Zhaocheng Du",
+   "Xiangyu Zhao",
+   "Yichao Wang",
+   "Bo Chen",
+   "Wanyu Wang",
+   "Huifeng Guo",
+   "Ruiming Tang"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.12676",
+  "version": 2,
+  "published": "2024-03-19T12:21:23Z",
+  "updated": "2024-08-29T14:37:22Z",
+  "title": "In-Hand Following of Deformable Linear Objects Using Dexterous Fingers with Tactile Sensing",
+  "authors": [
+   "Mingrui Yu",
+   "Boyuan Liang",
+   "Xiang Zhang",
+   "Xinghao Zhu",
+   "Lingfeng Sun",
+   "Changhao Wang",
+   "Shiji Song",
+   "Xiang Li",
+   "Masayoshi Tomizuka"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12686",
+  "version": 3,
+  "published": "2024-03-19T12:45:18Z",
+  "updated": "2024-04-05T02:34:01Z",
+  "title": "WaterVG: Waterway Visual Grounding based on Text-Guided Vision and mmWave Radar",
+  "authors": [
+   "Runwei Guan",
+   "Liye Jia",
+   "Fengyufan Yang",
+   "Shanliang Yao",
+   "Erick Purwanto",
+   "Xiaohui Zhu",
+   "Eng Gee Lim",
+   "Jeremy Smith",
+   "Ka Lok Man",
+   "Xuming Hu",
+   "Yutao Yue"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.MM",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12697",
+  "version": 1,
+  "published": "2024-03-19T12:55:18Z",
+  "updated": "2024-03-19T12:55:18Z",
+  "title": "Optimal estimate of electromagnetic field concentration between two nearly-touching inclusions in the quasi-static regime",
+  "authors": [
+   "Youjun Deng",
+   "Hongyu Liu",
+   "Liyan Zhu"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.12715",
+  "version": 1,
+  "published": "2024-03-19T13:25:59Z",
+  "updated": "2024-03-19T13:25:59Z",
+  "title": "Bayesian uncertainty evaluation applied to the tilted-wave interferometer",
+  "authors": [
+   "Manuel Marschall",
+   "Ines Fortmeier",
+   "Manuel Stavridis",
+   "Finn Hughes",
+   "Clemens Elster"
+  ],
+  "primary": "physics.optics",
+  "categories": [
+   "physics.optics",
+   "stat.AP",
+   "stat.CO"
+  ]
+ },
+ {
+  "id": "2403.12716",
+  "version": 1,
+  "published": "2024-03-19T13:26:34Z",
+  "updated": "2024-03-19T13:26:34Z",
+  "title": "A New Reduction Method from Multivariate Polynomials to Univariate Polynomials",
+  "authors": [
+   "Cancan Wang",
+   "Ming Su",
+   "Gang Wang",
+   "Qingpo Zhang"
+  ],
+  "primary": "cs.CC",
+  "categories": [
+   "cs.CC"
+  ]
+ },
+ {
+  "id": "2403.12722",
+  "version": 1,
+  "published": "2024-03-19T13:39:05Z",
+  "updated": "2024-03-19T13:39:05Z",
+  "title": "HUGS: Holistic Urban 3D Scene Understanding via Gaussian Splatting",
+  "authors": [
+   "Hongyu Zhou",
+   "Jiahao Shao",
+   "Lu Xu",
+   "Dongfeng Bai",
+   "Weichao Qiu",
+   "Bingbing Liu",
+   "Yue Wang",
+   "Andreas Geiger",
+   "Yiyi Liao"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12728",
+  "version": 1,
+  "published": "2024-03-19T13:43:27Z",
+  "updated": "2024-03-19T13:43:27Z",
+  "title": "Diffusion-Driven Self-Supervised Learning for Shape Reconstruction and Pose Estimation",
+  "authors": [
+   "Jingtao Sun",
+   "Yaonan Wang",
+   "Mingtao Feng",
+   "Chao Ding",
+   "Mike Zheng Shou",
+   "Ajmal Saeed Mian"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12735",
+  "version": 1,
+  "published": "2024-03-19T13:52:33Z",
+  "updated": "2024-03-19T13:52:33Z",
+  "title": "To blow-up or not to blow-up for a granular kinetic equation",
+  "authors": [
+   "José A. Carrillo",
+   "Ruiwen Shu",
+   "Li Wang",
+   "Wuzhe Xu"
+  ],
+  "primary": "math.NA",
+  "categories": [
+   "math.NA",
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.12766",
+  "version": 3,
+  "published": "2024-03-18T17:32:32Z",
+  "updated": "2025-04-23T12:52:18Z",
+  "title": "NovelQA: Benchmarking Question Answering on Documents Exceeding 200K Tokens",
+  "authors": [
+   "Cunxiang Wang",
+   "Ruoxi Ning",
+   "Boqi Pan",
+   "Tonghui Wu",
+   "Qipeng Guo",
+   "Cheng Deng",
+   "Guangsheng Bao",
+   "Xiangkun Hu",
+   "Zheng Zhang",
+   "Qian Wang",
+   "Yue Zhang"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12771",
+  "version": 1,
+  "published": "2024-03-19T14:34:57Z",
+  "updated": "2024-03-19T14:34:57Z",
+  "title": "TYC 3340-2437-1: A Quadruple System with A Massive Star",
+  "authors": [
+   "Jiao Li",
+   "Chao Liu",
+   "Changqing Luo",
+   "Bo Zhang",
+   "Jiang-Dan Li",
+   "Jia-Dong Li",
+   "Zhan-Wen Han",
+   "Xue-Fei Chen",
+   "Lu-Qian Wang",
+   "Min Fang",
+   "Li-Feng Xing",
+   "Xi-Liang Zhang",
+   "Chichuan Jin"
+  ],
+  "primary": "astro-ph.SR",
+  "categories": [
+   "astro-ph.SR"
+  ]
+ },
+ {
+  "id": "2403.12778",
+  "version": 2,
+  "published": "2024-03-19T14:45:17Z",
+  "updated": "2024-11-14T11:21:09Z",
+  "title": "ViTGaze: Gaze Following with Interaction Features in Vision Transformers",
+  "authors": [
+   "Yuehao Song",
+   "Xinggang Wang",
+   "Jingfeng Yao",
+   "Wenyu Liu",
+   "Jinglin Zhang",
+   "Xiangmin Xu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12781",
+  "version": 1,
+  "published": "2024-03-19T14:48:10Z",
+  "updated": "2024-03-19T14:48:10Z",
+  "title": "Large-Scale RIS Enabled Air-Ground Channels: Near-Field Modeling and Analysis",
+  "authors": [
+   "Hao Jiang",
+   "Wangqi Shi",
+   "Zaichen Zhang",
+   "Cunhua Pan",
+   "Qingqing Wu",
+   "Feng Shu",
+   "Ruiqi Liu",
+   "Jiangzhou Wang"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12787",
+  "version": 1,
+  "published": "2024-03-19T14:51:01Z",
+  "updated": "2024-03-19T14:51:01Z",
+  "title": "DDSB: An Unsupervised and Training-free Method for Phase Detection in Echocardiography",
+  "authors": [
+   "Zhenyu Bu",
+   "Yang Liu",
+   "Jiayu Huo",
+   "Jingjing Peng",
+   "Kaini Wang",
+   "Guangquan Zhou",
+   "Rachel Sparks",
+   "Prokar Dasgupta",
+   "Alejandro Granados",
+   "Sebastien Ourselin"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12813",
+  "version": 1,
+  "published": "2024-03-19T15:12:56Z",
+  "updated": "2024-03-19T15:12:56Z",
+  "title": "Knowledge and Data Dual-Driven Channel Estimation and Feedback for Ultra-Massive MIMO Systems under Hybrid Field Beam Squint Effect",
+  "authors": [
+   "Kuiyu Wang",
+   "Zhen Gao",
+   "Sheng Chen",
+   "Boyu Ning",
+   "Gaojie Chen",
+   "Yu Su",
+   "Zhaocheng Wang",
+   "H. Vincent Poor"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.12817",
+  "version": 1,
+  "published": "2024-03-19T15:17:16Z",
+  "updated": "2024-03-19T15:17:16Z",
+  "title": "Searching for Lepton Flavor Violation with the CMS Experiment",
+  "authors": [
+   "Jian Wang"
+  ],
+  "primary": "hep-ex",
+  "categories": [
+   "hep-ex"
+  ]
+ },
+ {
+  "id": "2403.12830",
+  "version": 2,
+  "published": "2024-03-19T15:37:27Z",
+  "updated": "2024-04-30T23:20:41Z",
+  "title": "Towards Lifecycle Unlearning Commitment Management: Measuring Sample-level Approximate Unlearning Completeness",
+  "authors": [
+   "Cheng-Long Wang",
+   "Qi Li",
+   "Zihang Xiang",
+   "Yinzhi Cao",
+   "Di Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CR"
+  ]
+ },
+ {
+  "id": "2403.12835",
+  "version": 1,
+  "published": "2024-03-19T15:41:39Z",
+  "updated": "2024-03-19T15:41:39Z",
+  "title": "AnySkill: Learning Open-Vocabulary Physical Skill for Interactive Agents",
+  "authors": [
+   "Jieming Cui",
+   "Tengyu Liu",
+   "Nian Liu",
+   "Yaodong Yang",
+   "Yixin Zhu",
+   "Siyuan Huang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12839",
+  "version": 2,
+  "published": "2024-03-19T15:45:54Z",
+  "updated": "2024-09-13T05:44:20Z",
+  "title": "Global-guided Focal Neural Radiance Field for Large-scale Scene Rendering",
+  "authors": [
+   "Mingqi Shao",
+   "Feng Xiong",
+   "Hang Zhang",
+   "Shuang Yang",
+   "Mu Xu",
+   "Wei Bian",
+   "Xueqian Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12840",
+  "version": 1,
+  "published": "2024-03-19T15:46:18Z",
+  "updated": "2024-03-19T15:46:18Z",
+  "title": "Optical properties of Euler-Heisenberg black hole in the Cold Dark Matter Halo",
+  "authors": [
+   "Lei You",
+   "Rui-bo Wang",
+   "Shi-Jie Ma",
+   "Jian-Bo Deng",
+   "Xian-Ru Hu"
+  ],
+  "primary": "gr-qc",
+  "categories": [
+   "gr-qc"
+  ]
+ },
+ {
+  "id": "2403.12851",
+  "version": 2,
+  "published": "2024-03-19T15:56:37Z",
+  "updated": "2024-05-28T09:44:16Z",
+  "title": "Observation of spectral lines in the exceptional GRB 221009A",
+  "authors": [
+   "Yan-Qiu Zhang",
+   "Shao-Lin Xiong",
+   "Ji-Rong Mao",
+   "Shuang-Nan Zhang",
+   "Wang-Chen Xue",
+   "Chao Zheng",
+   "Jia-Cong Liu",
+   "Zhen Zhang",
+   "Xi-Lu Wang",
+   "Ming-Yu Ge",
+   "Shu-Xu Yi",
+   "Li-Ming Song",
+   "Zheng-Hua An",
+   "Ce Cai",
+   "Xin-Qiao Li",
+   "Wen-Xi Peng",
+   "Wen-Jun Tan",
+   "Chen-Wei Wang",
+   "Xiang-Yang Wen",
+   "Yue Wang",
+   "Shuo Xiao",
+   "Fan Zhang",
+   "Peng Zhang",
+   "Shi-Jie Zheng"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE"
+  ]
+ },
+ {
+  "id": "2403.12852",
+  "version": 2,
+  "published": "2024-03-19T15:57:04Z",
+  "updated": "2024-05-24T07:47:04Z",
+  "title": "Generative Enhancement for 3D Medical Images",
+  "authors": [
+   "Lingting Zhu",
+   "Noel Codella",
+   "Dongdong Chen",
+   "Zhenchao Jin",
+   "Lu Yuan",
+   "Lequan Yu"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12857",
+  "version": 2,
+  "published": "2024-03-19T16:02:35Z",
+  "updated": "2024-03-20T04:21:10Z",
+  "title": "Average circuit eigenvalue sampling on NISQ devices",
+  "authors": [
+   "Emilio Pelaez",
+   "Victory Omole",
+   "Pranav Gokhale",
+   "Rich Rines",
+   "Kaitlin N. Smith",
+   "Michael A. Perlin",
+   "Akel Hashim"
+  ],
+  "primary": "quant-ph",
+  "categories": [
+   "quant-ph"
+  ]
+ },
+ {
+  "id": "2403.12859",
+  "version": 2,
+  "published": "2024-03-19T16:03:03Z",
+  "updated": "2025-03-21T17:54:32Z",
+  "title": "Primal Methods for Variational Inequality Problems with Functional Constraints",
+  "authors": [
+   "Liang Zhang",
+   "Niao He",
+   "Michael Muehlebach"
+  ],
+  "primary": "math.OC",
+  "categories": [
+   "math.OC",
+   "cs.LG",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.12881",
+  "version": 1,
+  "published": "2024-03-19T16:26:10Z",
+  "updated": "2024-03-19T16:26:10Z",
+  "title": "Agent-FLAN: Designing Data and Methods of Effective Agent Tuning for Large Language Models",
+  "authors": [
+   "Zehui Chen",
+   "Kuikun Liu",
+   "Qiuchen Wang",
+   "Wenwei Zhang",
+   "Jiangning Liu",
+   "Dahua Lin",
+   "Kai Chen",
+   "Feng Zhao"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12883",
+  "version": 1,
+  "published": "2024-03-19T16:29:59Z",
+  "updated": "2024-03-19T16:29:59Z",
+  "title": "Confusing Pair Correction Based on Category Prototype for Domain Adaptation under Noisy Environments",
+  "authors": [
+   "Churan Zhi",
+   "Junbao Zhuo",
+   "Shuhui Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12884",
+  "version": 2,
+  "published": "2024-03-19T16:31:30Z",
+  "updated": "2024-07-21T08:48:55Z",
+  "title": "HYDRA: A Hyper Agent for Dynamic Compositional Visual Reasoning",
+  "authors": [
+   "Fucai Ke",
+   "Zhixi Cai",
+   "Simindokht Jahangard",
+   "Weiqing Wang",
+   "Pari Delir Haghighi",
+   "Hamid Rezatofighi"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12895",
+  "version": 1,
+  "published": "2024-03-19T16:48:40Z",
+  "updated": "2024-03-19T16:48:40Z",
+  "title": "mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding",
+  "authors": [
+   "Anwen Hu",
+   "Haiyang Xu",
+   "Jiabo Ye",
+   "Ming Yan",
+   "Liang Zhang",
+   "Bo Zhang",
+   "Chen Li",
+   "Ji Zhang",
+   "Qin Jin",
+   "Fei Huang",
+   "Jingren Zhou"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12906",
+  "version": 1,
+  "published": "2024-03-19T17:02:07Z",
+  "updated": "2024-03-19T17:02:07Z",
+  "title": "TexDreamer: Towards Zero-Shot High-Fidelity 3D Human Texture Generation",
+  "authors": [
+   "Yufei Liu",
+   "Junwei Zhu",
+   "Junshu Tang",
+   "Shijie Zhang",
+   "Jiangning Zhang",
+   "Weijian Cao",
+   "Chengjie Wang",
+   "Yunsheng Wu",
+   "Dongjin Huang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12910",
+  "version": 1,
+  "published": "2024-03-19T17:08:24Z",
+  "updated": "2024-03-19T17:08:24Z",
+  "title": "Yell At Your Robot: Improving On-the-Fly from Language Corrections",
+  "authors": [
+   "Lucy Xiaoyang Shi",
+   "Zheyuan Hu",
+   "Tony Z. Zhao",
+   "Archit Sharma",
+   "Karl Pertsch",
+   "Jianlan Luo",
+   "Sergey Levine",
+   "Chelsea Finn"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12918",
+  "version": 1,
+  "published": "2024-03-19T17:21:29Z",
+  "updated": "2024-03-19T17:21:29Z",
+  "title": "Generalizable and Stable Finetuning of Pretrained Language Models on Low-Resource Texts",
+  "authors": [
+   "Sai Ashish Somayajula",
+   "Youwei Liang",
+   "Abhishek Singh",
+   "Li Zhang",
+   "Pengtao Xie"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12922",
+  "version": 3,
+  "published": "2024-03-19T17:27:55Z",
+  "updated": "2025-04-15T13:30:02Z",
+  "title": "Contextual AD Narration with Interleaved Multimodal Sequence",
+  "authors": [
+   "Hanlin Wang",
+   "Zhan Tong",
+   "Kecheng Zheng",
+   "Yujun Shen",
+   "Limin Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12924",
+  "version": 1,
+  "published": "2024-03-19T17:28:51Z",
+  "updated": "2024-03-19T17:28:51Z",
+  "title": "Supporting Energy Policy Research with Large Language Models",
+  "authors": [
+   "Grant Buster",
+   "Pavlo Pinchuk",
+   "Jacob Barrons",
+   "Ryan McKeever",
+   "Aaron Levine",
+   "Anthony Lopez"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.12933",
+  "version": 1,
+  "published": "2024-03-19T17:36:28Z",
+  "updated": "2024-03-19T17:36:28Z",
+  "title": "Zero-Reference Low-Light Enhancement via Physical Quadruple Priors",
+  "authors": [
+   "Wenjing Wang",
+   "Huan Yang",
+   "Jianlong Fu",
+   "Jiaying Liu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12945",
+  "version": 2,
+  "published": "2024-03-19T17:48:38Z",
+  "updated": "2025-04-22T17:57:51Z",
+  "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+  "authors": [
+   "Alexander Khazatsky",
+   "Karl Pertsch",
+   "Suraj Nair",
+   "Ashwin Balakrishna",
+   "Sudeep Dasari",
+   "Siddharth Karamcheti",
+   "Soroush Nasiriany",
+   "Mohan Kumar Srirama",
+   "Lawrence Yunliang Chen",
+   "Kirsty Ellis",
+   "Peter David Fagan",
+   "Joey Hejna",
+   "Masha Itkina",
+   "Marion Lepert",
+   "Yecheng Jason Ma",
+   "Patrick Tree Miller",
+   "Jimmy Wu",
+   "Suneel Belkhale",
+   "Shivin Dass",
+   "Huy Ha",
+   "Arhan Jain",
+   "Abraham Lee",
+   "Youngwoon Lee",
+   "Marius Memmel",
+   "Sungjae Park",
+   "Ilija Radosavovic",
+   "Kaiyuan Wang",
+   "Albert Zhan",
+   "Kevin Black",
+   "Cheng Chi",
+   "Kyle Beltran Hatch",
+   "Shan Lin",
+   "Jingpei Lu",
+   "Jean Mercat",
+   "Abdul Rehman",
+   "Pannag R Sanketi",
+   "Archit Sharma",
+   "Cody Simpson",
+   "Quan Vuong",
+   "Homer Rich Walke",
+   "Blake Wulfe",
+   "Ted Xiao",
+   "Jonathan Heewon Yang",
+   "Arefeh Yavary",
+   "Tony Z. Zhao",
+   "Christopher Agia",
+   "Rohan Baijal",
+   "Mateo Guaman Castro",
+   "Daphne Chen",
+   "Qiuyu Chen",
+   "Trinity Chung",
+   "Jaimyn Drake",
+   "Ethan Paul Foster",
+   "Jensen Gao",
+   "Vitor Guizilini",
+   "David Antonio Herrera",
+   "Minho Heo",
+   "Kyle Hsu",
+   "Jiaheng Hu",
+   "Muhammad Zubair Irshad",
+   "Donovon Jackson",
+   "Charlotte Le",
+   "Yunshuang Li",
+   "Kevin Lin",
+   "Roy Lin",
+   "Zehan Ma",
+   "Abhiram Maddukuri",
+   "Suvir Mirchandani",
+   "Daniel Morton",
+   "Tony Nguyen",
+   "Abigail O'Neill",
+   "Rosario Scalise",
+   "Derick Seale",
+   "Victor Son",
+   "Stephen Tian",
+   "Emi Tran",
+   "Andrew E. Wang",
+   "Yilin Wu",
+   "Annie Xie",
+   "Jingyun Yang",
+   "Patrick Yin",
+   "Yunchu Zhang",
+   "Osbert Bastani",
+   "Glen Berseth",
+   "Jeannette Bohg",
+   "Ken Goldberg",
+   "Abhinav Gupta",
+   "Abhishek Gupta",
+   "Dinesh Jayaraman",
+   "Joseph J Lim",
+   "Jitendra Malik",
+   "Roberto Martín-Martín",
+   "Subramanian Ramamoorthy",
+   "Dorsa Sadigh",
+   "Shuran Song",
+   "Jiajun Wu",
+   "Michael C. Yip",
+   "Yuke Zhu",
+   "Thomas Kollar",
+   "Sergey Levine",
+   "Chelsea Finn"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.12946",
+  "version": 2,
+  "published": "2024-03-19T17:48:42Z",
+  "updated": "2024-06-27T03:16:30Z",
+  "title": "Sample Complexity of Offline Distributionally Robust Linear Markov Decision Processes",
+  "authors": [
+   "He Wang",
+   "Laixi Shi",
+   "Yuejie Chi"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "math.ST"
+  ]
+ },
+ {
+  "id": "2403.12952",
+  "version": 2,
+  "published": "2024-03-19T17:54:34Z",
+  "updated": "2024-12-10T22:53:16Z",
+  "title": "Just Shift It: Test-Time Prototype Shifting for Zero-Shot Generalization with Vision-Language Models",
+  "authors": [
+   "Elaine Sui",
+   "Xiaohan Wang",
+   "Serena Yeung-Levy"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.12953",
+  "version": 2,
+  "published": "2024-03-19T17:55:22Z",
+  "updated": "2025-01-16T18:58:31Z",
+  "title": "FutureDepth: Learning to Predict the Future Improves Video Depth Estimation",
+  "authors": [
+   "Rajeev Yasarla",
+   "Manish Kumar Singh",
+   "Hong Cai",
+   "Yunxiao Shi",
+   "Jisoo Jeong",
+   "Yinhao Zhu",
+   "Shizhong Han",
+   "Risheek Garrepalli",
+   "Fatih Porikli"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.12959",
+  "version": 1,
+  "published": "2024-03-19T17:58:02Z",
+  "updated": "2024-03-19T17:58:02Z",
+  "title": "WHAC: World-grounded Humans and Cameras",
+  "authors": [
+   "Wanqi Yin",
+   "Zhongang Cai",
+   "Ruisi Wang",
+   "Fanzhou Wang",
+   "Chen Wei",
+   "Haiyi Mei",
+   "Weiye Xiao",
+   "Zhitao Yang",
+   "Qingping Sun",
+   "Atsushi Yamashita",
+   "Ziwei Liu",
+   "Lei Yang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.GR",
+   "cs.LG",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13016",
+  "version": 2,
+  "published": "2024-03-18T04:43:39Z",
+  "updated": "2024-03-27T13:31:34Z",
+  "title": "Neural Downscaling for Complex Systems: from Large-scale to Small-scale by Neural Operator",
+  "authors": [
+   "Pengyu Lai",
+   "Jing Wang",
+   "Rui Wang",
+   "Dewu Yang",
+   "Haoqi Fei",
+   "Hui Xu"
+  ],
+  "primary": "physics.comp-ph",
+  "categories": [
+   "physics.comp-ph",
+   "nlin.AO",
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "id": "2403.13017",
+  "version": 1,
+  "published": "2024-03-18T07:22:56Z",
+  "updated": "2024-03-18T07:22:56Z",
+  "title": "Impart: An Imperceptible and Effective Label-Specific Backdoor Attack",
+  "authors": [
+   "Jingke Zhao",
+   "Zan Wang",
+   "Yongwei Wang",
+   "Lanjun Wang"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13027",
+  "version": 2,
+  "published": "2024-03-19T01:57:09Z",
+  "updated": "2026-04-07T05:57:22Z",
+  "title": "Towards Better Statistical Understanding of Watermarking LLMs",
+  "authors": [
+   "Zhongze Cai",
+   "Shang Liu",
+   "Hanzhao Wang",
+   "Huaiyang Zhong",
+   "Xiaocheng Li"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CR",
+   "cs.IT",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.13030",
+  "version": 3,
+  "published": "2024-03-19T04:19:11Z",
+  "updated": "2024-05-21T03:58:39Z",
+  "title": "Super-High-Fidelity Image Compression via Hierarchical-ROI and Adaptive Quantization",
+  "authors": [
+   "Jixiang Luo",
+   "Yan Wang",
+   "Hongwei Qin"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13043",
+  "version": 2,
+  "published": "2024-03-19T17:58:39Z",
+  "updated": "2024-07-18T02:54:35Z",
+  "title": "When Do We Not Need Larger Vision Models?",
+  "authors": [
+   "Baifeng Shi",
+   "Ziyang Wu",
+   "Maolin Mao",
+   "Xin Wang",
+   "Trevor Darrell"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13048",
+  "version": 2,
+  "published": "2024-03-19T18:00:00Z",
+  "updated": "2024-10-03T18:51:30Z",
+  "title": "Magnetic field morphology and evolution in the Central Molecular Zone and its effect on gas dynamics",
+  "authors": [
+   "R. G. Tress",
+   "M. C. Sormani",
+   "P. Girichidis",
+   "S. C. O. Glover",
+   "R. S. Klessen",
+   "R. J. Smith",
+   "E. Sobacchi",
+   "L. Armillotta",
+   "A. T. Barnes",
+   "C. Battersby",
+   "K. R. J. Bogue",
+   "N. Brucy",
+   "L. Colzi",
+   "C. Federrath",
+   "P. García",
+   "A. Ginsburg",
+   "J. Göller",
+   "H P. Hatchfield",
+   "C. Henkel",
+   "P. Hennebelle",
+   "J. D. Henshaw",
+   "M. Hirschmann",
+   "Y. Hu",
+   "J. Kauffmann",
+   "J. M. D. Kruijssen",
+   "A. Lazarian",
+   "D. Lipman",
+   "S. N. Longmore",
+   "M. R. Morris",
+   "F. Nogueras-Lara",
+   "M. A. Petkova",
+   "T. G. S. Pillai",
+   "V. M. Rivilla",
+   "Á. Sánchez-Monge",
+   "J. D. Soler",
+   "D. Whitworth",
+   "Q. Zhang"
+  ],
+  "primary": "astro-ph.GA",
+  "categories": [
+   "astro-ph.GA"
+  ]
+ },
+ {
+  "id": "2403.13055",
+  "version": 2,
+  "published": "2024-03-19T18:00:03Z",
+  "updated": "2024-06-24T10:07:41Z",
+  "title": "Combining Gaia and GRAVITY: Characterising five new Directly Detected Substellar Companions",
+  "authors": [
+   "T. O. Winterhalder",
+   "S. Lacour",
+   "A. Mérand",
+   "A. -L. Maire",
+   "J. Kammerer",
+   "T. Stolker",
+   "N. Pourré",
+   "C. Babusiaux",
+   "R. Abuter",
+   "A. Amorim",
+   "R. Asensio-Torres",
+   "W. O. Balmer",
+   "M. Benisty",
+   "J. -P. Berger",
+   "H. Beust",
+   "S. Blunt",
+   "A. Boccaletti",
+   "M. Bonnefoy",
+   "H. Bonnet",
+   "M. S. Bordoni",
+   "G. Bourdarot",
+   "W. Brandner",
+   "F. Cantalloube",
+   "P. Caselli",
+   "B. Charnay",
+   "G. Chauvin",
+   "A. Chavez",
+   "E. Choquet",
+   "V. Christiaens",
+   "Y. Clénet",
+   "V. Coudé du Foresto",
+   "A. Cridland",
+   "R. Davies",
+   "R. Dembet",
+   "J. Dexter",
+   "A. Drescher",
+   "G. Duvert",
+   "A. Eckart",
+   "F. Eisenhauer",
+   "N. M. Förster Schreiber",
+   "P. Garcia",
+   "R. Garcia Lopez",
+   "T. Gardner",
+   "E. Gendron",
+   "R. Genzel",
+   "S. Gillessen",
+   "J. H. Girard",
+   "S. Grant",
+   "X. Haubois",
+   "G. Heißel",
+   "Th. Henning",
+   "S. Hinkley",
+   "S. Hippler",
+   "M. Houllé",
+   "Z. Hubert",
+   "L. Jocou",
+   "M. Keppler",
+   "P. Kervella",
+   "L. Kreidberg",
+   "N. T. Kurtovic",
+   "A. -M. Lagrange",
+   "V. Lapeyrère",
+   "J. -B. Le Bouquin",
+   "D. Lutz",
+   "F. Mang",
+   "G. -D. Marleau",
+   "P. Mollière",
+   "J. D. Monnier",
+   "C. Mordasini",
+   "D. Mouillet",
+   "E. Nasedkin",
+   "M. Nowak",
+   "T. Ott",
+   "G. P. P. L. Otten",
+   "C. Paladini",
+   "T. Paumard",
+   "K. Perraut",
+   "G. Perrin",
+   "O. Pfuhl",
+   "L. Pueyo",
+   "D. C. Ribeiro",
+   "E. Rickman",
+   "Z. Rustamkulov",
+   "J. Shangguan",
+   "T. Shimizu",
+   "D. Sing",
+   "J. Stadler",
+   "O. Straub",
+   "C. Straubmeier",
+   "E. Sturm",
+   "L. J. Tacconi",
+   "E. F. van Dishoeck",
+   "A. Vigan",
+   "F. Vincent",
+   "S. D. von Fellenberg",
+   "J. J. Wang",
+   "F. Widmann",
+   "J. Woillez",
+   "Ş. Yazıcı"
+  ],
+  "primary": "astro-ph.EP",
+  "categories": [
+   "astro-ph.EP",
+   "astro-ph.IM",
+   "astro-ph.SR"
+  ]
+ },
+ {
+  "id": "2403.13067",
+  "version": 1,
+  "published": "2024-03-19T18:05:05Z",
+  "updated": "2024-03-19T18:05:05Z",
+  "title": "Weakly elliptic damping gives sharp decay",
+  "authors": [
+   "Lassi Paunonen",
+   "Nicolas Vanspranghe",
+   "Ruoyu P. T. Wang"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP",
+   "math.FA"
+  ]
+ },
+ {
+  "id": "2403.13081",
+  "version": 1,
+  "published": "2024-03-19T18:26:39Z",
+  "updated": "2024-03-19T18:26:39Z",
+  "title": "Parameter Estimation from Single Patient, Single Time-Point Sequencing Data of Recurrent Tumors",
+  "authors": [
+   "Kevin Leder",
+   "Ruping Sun",
+   "Zicheng Wang",
+   "Xuanming Zhang"
+  ],
+  "primary": "stat.AP",
+  "categories": [
+   "stat.AP",
+   "math.PR",
+   "q-bio.PE"
+  ]
+ },
+ {
+  "id": "2403.13093",
+  "version": 1,
+  "published": "2024-03-19T18:42:22Z",
+  "updated": "2024-03-19T18:42:22Z",
+  "title": "Graph Neural Network-based Multi-agent Reinforcement Learning for Resilient Distributed Coordination of Multi-Robot Systems",
+  "authors": [
+   "Anthony Goeckner",
+   "Yueyuan Sui",
+   "Nicolas Martinet",
+   "Xinliang Li",
+   "Qi Zhu"
+  ],
+  "primary": "cs.MA",
+  "categories": [
+   "cs.MA",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13112",
+  "version": 3,
+  "published": "2024-03-19T19:27:23Z",
+  "updated": "2024-11-16T20:39:46Z",
+  "title": "Efficient Encoder-Decoder Transformer Decoding for Decomposable Tasks",
+  "authors": [
+   "Bo-Ru Lu",
+   "Nikita Haduong",
+   "Chien-Yu Lin",
+   "Hao Cheng",
+   "Noah A. Smith",
+   "Mari Ostendorf"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.13127",
+  "version": 1,
+  "published": "2024-03-19T19:57:00Z",
+  "updated": "2024-03-19T19:57:00Z",
+  "title": "Timing analysis of the newly discovered black hole candidate Swift J1727.8-1613 with Insight-HXMT",
+  "authors": [
+   "Wei Yu",
+   "Qing-Cui Bu",
+   "Shuang-Nan Zhang",
+   "He-Xin Liu",
+   "Liang Zhang",
+   "Lorenzo Ducci",
+   "Lian Tao",
+   "Andrea Santangelo",
+   "Victor Doroshenko",
+   "Yue Huang",
+   "Zi-Xu Yang",
+   "Jin-Lu Qu"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE"
+  ]
+ },
+ {
+  "id": "2403.13135",
+  "version": 1,
+  "published": "2024-03-19T20:10:50Z",
+  "updated": "2024-03-19T20:10:50Z",
+  "title": "A Parallel Workflow for Polar Sea-Ice Classification using Auto-labeling of Sentinel-2 Imagery",
+  "authors": [
+   "Jurdana Masuma Iqrah",
+   "Wei Wang",
+   "Hongjie Xie",
+   "Sushil Prasad"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.DC",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13138",
+  "version": 3,
+  "published": "2024-03-19T20:16:40Z",
+  "updated": "2025-07-26T04:36:13Z",
+  "title": "Max- and min-stability under first-order stochastic dominance",
+  "authors": [
+   "Christopher Chambers",
+   "Alan Miller",
+   "Ruodu Wang",
+   "Qinyu Wu"
+  ],
+  "primary": "q-fin.MF",
+  "categories": [
+   "q-fin.MF",
+   "math.PR"
+  ]
+ },
+ {
+  "id": "2403.13140",
+  "version": 1,
+  "published": "2024-03-19T20:22:57Z",
+  "updated": "2024-03-19T20:22:57Z",
+  "title": "Constrained Bayesian optimization with merit functions",
+  "authors": [
+   "J. Wang",
+   "C. G. Petra",
+   "J. L. Peterson"
+  ],
+  "primary": "math.OC",
+  "categories": [
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.13161",
+  "version": 3,
+  "published": "2024-03-19T21:29:26Z",
+  "updated": "2025-10-10T18:22:31Z",
+  "title": "Sharp local propagation of chaos for mean field particles with $W^{-1,\\infty}$ kernels",
+  "authors": [
+   "Songbo Wang"
+  ],
+  "primary": "math.PR",
+  "categories": [
+   "math.PR",
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.13178",
+  "version": 1,
+  "published": "2024-03-19T22:18:19Z",
+  "updated": "2024-03-19T22:18:19Z",
+  "title": "Fast Value Tracking for Deep Reinforcement Learning",
+  "authors": [
+   "Frank Shih",
+   "Faming Liang"
+  ],
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13196",
+  "version": 2,
+  "published": "2024-03-19T23:13:40Z",
+  "updated": "2025-02-07T18:04:48Z",
+  "title": "ADAPT to Robustify Prompt Tuning Vision Transformers",
+  "authors": [
+   "Masih Eskandar",
+   "Tooba Imtiaz",
+   "Zifeng Wang",
+   "Jennifer Dy"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CV",
+   "stat.ML"
+  ]
+ },
+ {
+  "id": "2403.13212",
+  "version": 1,
+  "published": "2024-03-20T00:15:34Z",
+  "updated": "2024-03-20T00:15:34Z",
+  "title": "Stability for a multi-frequency inverse random source problem",
+  "authors": [
+   "Tianjiao Wang",
+   "Xiang Xu",
+   "Yue Zhao"
+  ],
+  "primary": "math.AP",
+  "categories": [
+   "math.AP"
+  ]
+ },
+ {
+  "id": "2403.13219",
+  "version": 1,
+  "published": "2024-03-20T00:41:12Z",
+  "updated": "2024-03-20T00:41:12Z",
+  "title": "Diffusion Model for Data-Driven Black-Box Optimization",
+  "authors": [
+   "Zihao Li",
+   "Hui Yuan",
+   "Kaixuan Huang",
+   "Chengzhuo Ni",
+   "Yinyu Ye",
+   "Minshuo Chen",
+   "Mengdi Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.13229",
+  "version": 1,
+  "published": "2024-03-20T01:23:14Z",
+  "updated": "2024-03-20T01:23:14Z",
+  "title": "Extended Spreading of Saline Droplets upon Impact on a Frosty Surface",
+  "authors": [
+   "Hao Zeng",
+   "Feng Wang",
+   "Chao Sun"
+  ],
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn",
+   "cond-mat.soft"
+  ]
+ },
+ {
+  "id": "2403.13231",
+  "version": 4,
+  "published": "2024-03-20T01:41:42Z",
+  "updated": "2024-06-13T15:12:10Z",
+  "title": "Design, construction, and operation of a 1-ton Water-based Liquid scintillator detector at Brookhaven National Laboratory",
+  "authors": [
+   "X. Xiang",
+   "G. Yang",
+   "S. Andrade",
+   "M. Askins",
+   "D. M. Asner",
+   "A. Baldoni",
+   "D. Cowen",
+   "M. V. Diwan",
+   "S. Gokhale",
+   "S. Hans",
+   "J. Jerome",
+   "G. Lawley",
+   "S. Linden",
+   "G. D. Orebi Gann",
+   "C. Reyes",
+   "R. Rosero",
+   "N. Seberg",
+   "M. Smiley",
+   "N. Speece-Moyer",
+   "B. Walsh",
+   "J. J. Wang",
+   "M. Wilking",
+   "M. Yeh"
+  ],
+  "primary": "physics.ins-det",
+  "categories": [
+   "physics.ins-det",
+   "hep-ex",
+   "nucl-ex"
+  ]
+ },
+ {
+  "id": "2403.13236",
+  "version": 1,
+  "published": "2024-03-20T01:57:38Z",
+  "updated": "2024-03-20T01:57:38Z",
+  "title": "Safety-Aware Reinforcement Learning for Electric Vehicle Charging Station Management in Distribution Network",
+  "authors": [
+   "Jiarong Fan",
+   "Ariel Liebman",
+   "Hao Wang"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY",
+   "cs.AI",
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.13238",
+  "version": 3,
+  "published": "2024-03-20T01:59:43Z",
+  "updated": "2025-06-16T09:18:52Z",
+  "title": "Learning Coherent Matrixized Representation in Latent Space for Volumetric 4D Generation",
+  "authors": [
+   "Qitong Yang",
+   "Mingtao Feng",
+   "Zijie Wu",
+   "Shijie Sun",
+   "Weisheng Dong",
+   "Yaonan Wang",
+   "Ajmal Mian"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13241",
+  "version": 2,
+  "published": "2024-03-20T02:11:28Z",
+  "updated": "2024-04-28T08:29:21Z",
+  "title": "Tackling Noisy Labels with Network Parameter Additive Decomposition",
+  "authors": [
+   "Jingyi Wang",
+   "Xiaobo Xia",
+   "Long Lan",
+   "Xinghao Wu",
+   "Jun Yu",
+   "Wenjing Yang",
+   "Bo Han",
+   "Tongliang Liu"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13244",
+  "version": 4,
+  "published": "2024-03-20T02:15:55Z",
+  "updated": "2024-10-10T04:20:55Z",
+  "title": "Instruction Multi-Constraint Molecular Generation Using a Teacher-Student Large Language Model",
+  "authors": [
+   "Peng Zhou",
+   "Jianmin Wang",
+   "Chunyan Li",
+   "Zixu Wang",
+   "Yiping Liu",
+   "Siqi Sun",
+   "Jianxin Lin",
+   "Leyi Wei",
+   "Xibao Cai",
+   "Houtim Lai",
+   "Wei Liu",
+   "Longyue Wang",
+   "Yuansheng Liu",
+   "Xiangxiang Zeng"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13245",
+  "version": 2,
+  "published": "2024-03-20T02:16:54Z",
+  "updated": "2024-04-07T19:25:47Z",
+  "title": "Federated reinforcement learning for robot motion planning with zero-shot generalization",
+  "authors": [
+   "Zhenyuan Yuan",
+   "Siyuan Xu",
+   "Minghui Zhu"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY",
+   "cs.AI",
+   "cs.DC",
+   "cs.LG",
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13246",
+  "version": 1,
+  "published": "2024-03-20T02:17:16Z",
+  "updated": "2024-03-20T02:17:16Z",
+  "title": "Divide-Conquer Transformer Learning for Predicting Electric Vehicle Charging Events Using Smart Meter Data",
+  "authors": [
+   "Fucai Ke",
+   "Hao Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CY"
+  ]
+ },
+ {
+  "id": "2403.13248",
+  "version": 3,
+  "published": "2024-03-20T02:19:21Z",
+  "updated": "2024-10-03T22:13:39Z",
+  "title": "Mora: Enabling Generalist Video Generation via A Multi-Agent Framework",
+  "authors": [
+   "Zhengqing Yuan",
+   "Yixin Liu",
+   "Yihan Cao",
+   "Weixiang Sun",
+   "Haolong Jia",
+   "Ruoxi Chen",
+   "Zhaoxu Li",
+   "Bin Lin",
+   "Li Yuan",
+   "Lifang He",
+   "Chi Wang",
+   "Yanfang Ye",
+   "Lichao Sun"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13249",
+  "version": 1,
+  "published": "2024-03-20T02:21:44Z",
+  "updated": "2024-03-20T02:21:44Z",
+  "title": "A Unified and General Framework for Continual Learning",
+  "authors": [
+   "Zhenyi Wang",
+   "Yan Li",
+   "Li Shen",
+   "Heng Huang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13255",
+  "version": 1,
+  "published": "2024-03-20T02:34:21Z",
+  "updated": "2024-03-20T02:34:21Z",
+  "title": "Network-Aware Value Stacking of Community Battery via Asynchronous Distributed Optimization",
+  "authors": [
+   "Canchen Jiang",
+   "Hao Wang"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY",
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.13258",
+  "version": 1,
+  "published": "2024-03-20T02:39:15Z",
+  "updated": "2024-03-20T02:39:15Z",
+  "title": "SAMCT: Segment Any CT Allowing Labor-Free Task-Indicator Prompts",
+  "authors": [
+   "Xian Lin",
+   "Yangyang Xiang",
+   "Zhehao Wang",
+   "Kwang-Ting Cheng",
+   "Zengqiang Yan",
+   "Li Yu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13261",
+  "version": 2,
+  "published": "2024-03-20T02:58:45Z",
+  "updated": "2024-03-21T15:40:16Z",
+  "title": "Self-Supervised Class-Agnostic Motion Prediction with Spatial and Temporal Consistency Regularizations",
+  "authors": [
+   "Kewei Wang",
+   "Yizheng Wu",
+   "Jun Cen",
+   "Zhiyu Pan",
+   "Xingyi Li",
+   "Zhe Wang",
+   "Zhiguo Cao",
+   "Guosheng Lin"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13267",
+  "version": 1,
+  "published": "2024-03-20T03:06:22Z",
+  "updated": "2024-03-20T03:06:22Z",
+  "title": "Dynamic Information Dissemination Model Incorporating Non-Adjacent Node Interaction",
+  "authors": [
+   "Xinyu Li",
+   "Jinyang Huang",
+   "Xiang Zhang",
+   "Peng Zhao",
+   "Meng Wang",
+   "Guohang Zhuang",
+   "Huan Yan",
+   "Xiao Sun",
+   "Meng Wang"
+  ],
+  "primary": "cs.SI",
+  "categories": [
+   "cs.SI"
+  ]
+ },
+ {
+  "id": "2403.13274",
+  "version": 1,
+  "published": "2024-03-20T03:17:07Z",
+  "updated": "2024-03-20T03:17:07Z",
+  "title": "UNO Push: Unified Nonprehensile Object Pushing via Non-Parametric Estimation and Model Predictive Control",
+  "authors": [
+   "Gaotian Wang",
+   "Kejia Ren",
+   "Kaiyu Hang"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13276",
+  "version": 1,
+  "published": "2024-03-20T03:24:48Z",
+  "updated": "2024-03-20T03:24:48Z",
+  "title": "All-magnonic repeater based on bistability",
+  "authors": [
+   "Qi Wang",
+   "Roman Verba",
+   "Kristyna Davidkova",
+   "Bjorn Heinz",
+   "Shixian Tian",
+   "Yiheng Rao",
+   "Mengying Guo",
+   "Xueyu Guo",
+   "Carsten Dubs",
+   "Philipp Pirro",
+   "Andrii V. Chumak"
+  ],
+  "primary": "physics.app-ph",
+  "categories": [
+   "physics.app-ph",
+   "cond-mat.other"
+  ]
+ },
+ {
+  "id": "2403.13282",
+  "version": 2,
+  "published": "2024-03-20T03:47:53Z",
+  "updated": "2024-06-14T07:00:30Z",
+  "title": "AdaViPro: Region-based Adaptive Visual Prompt for Large-Scale Models Adapting",
+  "authors": [
+   "Mengyu Yang",
+   "Ye Tian",
+   "Lanshan Zhang",
+   "Xiao Liang",
+   "Xuming Ran",
+   "Wendong Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13286",
+  "version": 2,
+  "published": "2024-03-20T03:56:22Z",
+  "updated": "2025-02-26T06:34:22Z",
+  "title": "A Sampling-based Framework for Hypothesis Testing on Large Attributed Graphs",
+  "authors": [
+   "Yun Wang",
+   "Chrysanthi Kosyfaki",
+   "Sihem Amer-Yahia",
+   "Reynold Cheng"
+  ],
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.DB",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13295",
+  "version": 3,
+  "published": "2024-03-20T04:32:28Z",
+  "updated": "2024-05-31T15:23:14Z",
+  "title": "Interaction-Induced Dimensional Crossover through Full 3D to 1D",
+  "authors": [
+   "Tao Yu",
+   "Xiaoran Ye",
+   "Zhaoxin Liang"
+  ],
+  "primary": "cond-mat.quant-gas",
+  "categories": [
+   "cond-mat.quant-gas"
+  ]
+ },
+ {
+  "id": "2403.13300",
+  "version": 2,
+  "published": "2024-03-20T04:57:27Z",
+  "updated": "2024-03-30T16:58:59Z",
+  "title": "Kernel Multigrid: Accelerate Back-fitting via Sparse Gaussian Process Regression",
+  "authors": [
+   "Lu Zou",
+   "Liang Ding"
+  ],
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13301",
+  "version": 1,
+  "published": "2024-03-20T04:57:32Z",
+  "updated": "2024-03-20T04:57:32Z",
+  "title": "Reading Users' Minds from What They Say: An Investigation into LLM-based Empathic Mental Inference",
+  "authors": [
+   "Qihao Zhu",
+   "Leah Chong",
+   "Maria Yang",
+   "Jianxi Luo"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.CL"
+  ]
+ },
+ {
+  "id": "2403.13304",
+  "version": 1,
+  "published": "2024-03-20T04:58:03Z",
+  "updated": "2024-03-20T04:58:03Z",
+  "title": "DetDiffusion: Synergizing Generative and Perceptive Models for Enhanced Data Generation and Perception",
+  "authors": [
+   "Yibo Wang",
+   "Ruiyuan Gao",
+   "Kai Chen",
+   "Kaiqiang Zhou",
+   "Yingjie Cai",
+   "Lanqing Hong",
+   "Zhenguo Li",
+   "Lihui Jiang",
+   "Dit-Yan Yeung",
+   "Qiang Xu",
+   "Kai Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13306",
+  "version": 2,
+  "published": "2024-03-20T05:06:21Z",
+  "updated": "2024-10-01T12:41:03Z",
+  "title": "Thermodynamic origin of the phonon Hall effect in a honeycomb antiferromagnet",
+  "authors": [
+   "Qingkai Meng",
+   "Xiaokang Li",
+   "Jie Liu",
+   "Lingxiao Zhao",
+   "Chao Dong",
+   "Zengwei Zhu",
+   "Liang Li",
+   "Kamran Behnia"
+  ],
+  "primary": "cond-mat.str-el",
+  "categories": [
+   "cond-mat.str-el",
+   "cond-mat.other",
+   "cond-mat.quant-gas",
+   "cond-mat.stat-mech"
+  ]
+ },
+ {
+  "id": "2403.13307",
+  "version": 2,
+  "published": "2024-03-20T05:11:10Z",
+  "updated": "2024-03-21T13:06:49Z",
+  "title": "LaserHuman: Language-guided Scene-aware Human Motion Generation in Free Environment",
+  "authors": [
+   "Peishan Cong",
+   "Ziyi Wang",
+   "Zhiyang Dou",
+   "Yiming Ren",
+   "Wei Yin",
+   "Kai Cheng",
+   "Yujing Sun",
+   "Xiaoxiao Long",
+   "Xinge Zhu",
+   "Yuexin Ma"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13317",
+  "version": 2,
+  "published": "2024-03-20T05:38:50Z",
+  "updated": "2024-04-01T05:24:43Z",
+  "title": "Flickr30K-CFQ: A Compact and Fragmented Query Dataset for Text-image Retrieval",
+  "authors": [
+   "Haoyu Liu",
+   "Yaoxian Song",
+   "Xuwu Wang",
+   "Zhu Xiangru",
+   "Zhixu Li",
+   "Wei Song",
+   "Tiefeng Li"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR"
+  ]
+ },
+ {
+  "id": "2403.13318",
+  "version": 2,
+  "published": "2024-03-20T05:46:56Z",
+  "updated": "2025-07-10T15:36:30Z",
+  "title": "A Survey of Machine Learning for Estimating Workload: Considering Unknown Tasks",
+  "authors": [
+   "Josh Bhagat Smith",
+   "Julie A. Adams"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.HC"
+  ]
+ },
+ {
+  "id": "2403.13324",
+  "version": 1,
+  "published": "2024-03-20T06:04:05Z",
+  "updated": "2024-03-20T06:04:05Z",
+  "title": "Out-of-Distribution Detection Using Peer-Class Generated by Large Language Model",
+  "authors": [
+   "K Huang",
+   "G Song",
+   "Hanwen Su",
+   "Jiyan Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13325",
+  "version": 1,
+  "published": "2024-03-20T06:09:30Z",
+  "updated": "2024-03-20T06:09:30Z",
+  "title": "Harnessing Large Language Models for Text-Rich Sequential Recommendation",
+  "authors": [
+   "Zhi Zheng",
+   "Wenshuo Chao",
+   "Zhaopeng Qiu",
+   "Hengshu Zhu",
+   "Hui Xiong"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR"
+  ]
+ },
+ {
+  "id": "2403.13333",
+  "version": 1,
+  "published": "2024-03-20T06:35:05Z",
+  "updated": "2024-03-20T06:35:05Z",
+  "title": "Repeating X-ray bursts: Interaction between a neutron star and clumps partially disrupted from a planet",
+  "authors": [
+   "Abdusattar Kurban",
+   "Xia Zhou",
+   "Na Wang",
+   "Yong-Feng Huang",
+   "Yu-Bin Wang",
+   "Nurimangul Nurmamat"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE"
+  ]
+ },
+ {
+  "id": "2403.13348",
+  "version": 2,
+  "published": "2024-03-20T07:19:53Z",
+  "updated": "2024-09-15T21:28:24Z",
+  "title": "MULAN-WC: Multi-Robot Localization Uncertainty-aware Active NeRF with Wireless Coordination",
+  "authors": [
+   "Weiying Wang",
+   "Victor Cai",
+   "Stephanie Gil"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13349",
+  "version": 2,
+  "published": "2024-03-20T07:21:37Z",
+  "updated": "2024-07-04T14:07:12Z",
+  "title": "Hierarchical Gaussian Mixture Normalizing Flow Modeling for Unified Anomaly Detection",
+  "authors": [
+   "Xincheng Yao",
+   "Ruoqi Li",
+   "Zefeng Qian",
+   "Lu Wang",
+   "Chongyang Zhang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13351",
+  "version": 1,
+  "published": "2024-03-20T07:25:24Z",
+  "updated": "2024-03-20T07:25:24Z",
+  "title": "OrthCaps: An Orthogonal CapsNet with Sparse Attention Routing and Pruning",
+  "authors": [
+   "Xinyu Geng",
+   "Jiaming Wang",
+   "Jiawei Gong",
+   "Yuerong Xue",
+   "Jun Xu",
+   "Fanglin Chen",
+   "Xiaolin Huang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13352",
+  "version": 6,
+  "published": "2024-03-20T07:31:07Z",
+  "updated": "2025-01-01T05:33:01Z",
+  "title": "AGFSync: Leveraging AI-Generated Feedback for Preference Optimization in Text-to-Image Generation",
+  "authors": [
+   "Jingkun An",
+   "Yinghao Zhu",
+   "Zongjian Li",
+   "Enshen Zhou",
+   "Haoran Feng",
+   "Xijie Huang",
+   "Bohua Chen",
+   "Yemin Shi",
+   "Chengwei Pan"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13355",
+  "version": 1,
+  "published": "2024-03-20T07:34:18Z",
+  "updated": "2024-03-20T07:34:18Z",
+  "title": "BadEdit: Backdooring large language models by model editing",
+  "authors": [
+   "Yanzhou Li",
+   "Tianlin Li",
+   "Kangjie Chen",
+   "Jian Zhang",
+   "Shangqing Liu",
+   "Wenhan Wang",
+   "Tianwei Zhang",
+   "Yang Liu"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13358",
+  "version": 2,
+  "published": "2024-03-20T07:36:43Z",
+  "updated": "2024-04-09T07:55:41Z",
+  "title": "GeRM: A Generalist Robotic Model with Mixture-of-experts for Quadruped Robot",
+  "authors": [
+   "Wenxuan Song",
+   "Han Zhao",
+   "Pengxiang Ding",
+   "Can Cui",
+   "Shangke Lyu",
+   "Yaning Fan",
+   "Donglin Wang"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13365",
+  "version": 1,
+  "published": "2024-03-20T07:48:32Z",
+  "updated": "2024-03-20T07:48:32Z",
+  "title": "ManiPose: A Comprehensive Benchmark for Pose-aware Object Manipulation in Robotics",
+  "authors": [
+   "Qiaojun Yu",
+   "Ce Hao",
+   "Junbo Wang",
+   "Wenhai Liu",
+   "Liu Liu",
+   "Yao Mu",
+   "Yang You",
+   "Hengxu Yan",
+   "Cewu Lu"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13368",
+  "version": 1,
+  "published": "2024-03-20T08:01:22Z",
+  "updated": "2024-03-20T08:01:22Z",
+  "title": "Computational Models to Study Language Processing in the Human Brain: A Survey",
+  "authors": [
+   "Shaonan Wang",
+   "Jingyuan Sun",
+   "Yunhao Zhang",
+   "Nan Lin",
+   "Marie-Francine Moens",
+   "Chengqing Zong"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13388",
+  "version": 1,
+  "published": "2024-03-20T08:29:57Z",
+  "updated": "2024-03-20T08:29:57Z",
+  "title": "Optimal VPPI strategy under Omega ratio with stochastic benchmark",
+  "authors": [
+   "Guohui Guan",
+   "Lin He",
+   "Zongxia Liang",
+   "Litian Zhang"
+  ],
+  "primary": "econ.GN",
+  "categories": [
+   "econ.GN"
+  ]
+ },
+ {
+  "id": "2403.13405",
+  "version": 1,
+  "published": "2024-03-20T08:47:51Z",
+  "updated": "2024-03-20T08:47:51Z",
+  "title": "DOR3D-Net: Dense Ordinal Regression Network for 3D Hand Pose Estimation",
+  "authors": [
+   "Yamin Mao",
+   "Zhihua Liu",
+   "Weiming Li",
+   "SoonYong Cho",
+   "Qiang Wang",
+   "Xiaoshuai Hao"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13427",
+  "version": 1,
+  "published": "2024-03-20T09:16:20Z",
+  "updated": "2024-03-20T09:16:20Z",
+  "title": "Observation of non-volatile anomalous Nernst effect in altermagnet with collinear Néel vector",
+  "authors": [
+   "Lei Han",
+   "Xizhi Fu",
+   "Wenqing He",
+   "Yuxiang Zhu",
+   "Jiankun Dai",
+   "Wenfeng Yang",
+   "Wenxuan Zhu",
+   "Hua Bai",
+   "Chong Chen",
+   "Caihua Wan",
+   "Xiufeng Han",
+   "Cheng Song",
+   "Junwei Liu",
+   "Feng Pan"
+  ],
+  "primary": "cond-mat.mtrl-sci",
+  "categories": [
+   "cond-mat.mtrl-sci"
+  ]
+ },
+ {
+  "id": "2403.13430",
+  "version": 2,
+  "published": "2024-03-20T09:17:22Z",
+  "updated": "2024-05-30T03:23:13Z",
+  "title": "MTP: Advancing Remote Sensing Foundation Model via Multi-Task Pretraining",
+  "authors": [
+   "Di Wang",
+   "Jing Zhang",
+   "Minqiang Xu",
+   "Lin Liu",
+   "Dongsheng Wang",
+   "Erzhong Gao",
+   "Chengxi Han",
+   "Haonan Guo",
+   "Bo Du",
+   "Dacheng Tao",
+   "Liangpei Zhang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13433",
+  "version": 2,
+  "published": "2024-03-20T09:21:32Z",
+  "updated": "2024-04-04T07:40:31Z",
+  "title": "AgentGroupChat: An Interactive Group Chat Simulacra For Better Eliciting Emergent Behavior",
+  "authors": [
+   "Zhouhong Gu",
+   "Xiaoxuan Zhu",
+   "Haoran Guo",
+   "Lin Zhang",
+   "Yin Cai",
+   "Hao Shen",
+   "Jiangjie Chen",
+   "Zheyu Ye",
+   "Yifei Dai",
+   "Yan Gao",
+   "Yao Hu",
+   "Hongwei Feng",
+   "Yanghua Xiao"
+  ],
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL",
+   "cs.CY"
+  ]
+ },
+ {
+  "id": "2403.13436",
+  "version": 1,
+  "published": "2024-03-20T09:23:37Z",
+  "updated": "2024-03-20T09:23:37Z",
+  "title": "Multi-photon super-linear image scanning microscopy using upconversion nanoparticles",
+  "authors": [
+   "Yao Wang",
+   "Baolei Liu",
+   "Lei Ding",
+   "Chaohao Chen",
+   "Xuchen Shan",
+   "Dajing Wang",
+   "Menghan Tian",
+   "Jiaqi Song",
+   "Ze Zheng",
+   "Xiaoxue Xu",
+   "Xiaolan Zhong",
+   "Fan Wang"
+  ],
+  "primary": "physics.optics",
+  "categories": [
+   "physics.optics",
+   "physics.app-ph"
+  ]
+ },
+ {
+  "id": "2403.13437",
+  "version": 2,
+  "published": "2024-03-20T09:24:03Z",
+  "updated": "2024-04-14T07:53:49Z",
+  "title": "Search for $ΔS=2$ nonleptonic hyperon decays $Ω^-\\toΣ^{0}π^{-}$ and $Ω^-\\to nK^{-}$",
+  "authors": [
+   " BESIII Collaboration",
+   "M. Ablikim",
+   "M. N. Achasov",
+   "P. Adlarson",
+   "O. Afedulidis",
+   "X. C. Ai",
+   "R. Aliberti",
+   "A. Amoroso",
+   "Q. An",
+   "Y. Bai",
+   "O. Bakina",
+   "I. Balossino",
+   "Y. Ban",
+   "H. -R. Bao",
+   "V. Batozskaya",
+   "K. Begzsuren",
+   "N. Berger",
+   "M. Berlowski",
+   "M. Bertani",
+   "D. Bettoni",
+   "F. Bianchi",
+   "E. Bianco",
+   "A. Bortone",
+   "I. Boyko",
+   "R. A. Briere",
+   "A. Brueggemann",
+   "H. Cai",
+   "X. Cai",
+   "A. Calcaterra",
+   "G. F. Cao",
+   "N. Cao",
+   "S. A. Cetin",
+   "J. F. Chang",
+   "G. R. Che",
+   "G. Chelkov",
+   "C. Chen",
+   "C. H. Chen",
+   "Chao Chen",
+   "G. Chen",
+   "H. S. Chen",
+   "H. Y. Chen",
+   "M. L. Chen",
+   "S. J. Chen",
+   "S. L. Chen",
+   "S. M. Chen",
+   "T. Chen",
+   "X. R. Chen",
+   "X. T. Chen",
+   "Y. B. Chen",
+   "Y. Q. Chen",
+   "Z. J. Chen",
+   "Z. Y. Chen",
+   "S. K. Choi",
+   "G. Cibinetto",
+   "F. Cossio",
+   "J. J. Cui",
+   "H. L. Dai",
+   "J. P. Dai",
+   "A. Dbeyssi",
+   "R. E. de Boer",
+   "D. Dedovich",
+   "C. Q. Deng",
+   "Z. Y. Deng",
+   "A. Denig",
+   "I. Denysenko",
+   "M. Destefanis",
+   "F. De Mori",
+   "B. Ding",
+   "X. X. Ding",
+   "Y. Ding",
+   "Y. Ding",
+   "J. Dong",
+   "L. Y. Dong",
+   "M. Y. Dong",
+   "X. Dong",
+   "M. C. Du",
+   "S. X. Du",
+   "Y. Y. Duan",
+   "Z. H. Duan",
+   "P. Egorov",
+   "Y. H. Fan",
+   "J. Fang",
+   "J. Fang",
+   "S. S. Fang",
+   "W. X. Fang",
+   "Y. Fang",
+   "Y. Q. Fang",
+   "R. Farinelli",
+   "L. Fava",
+   "F. Feldbauer",
+   "G. Felici",
+   "C. Q. Feng",
+   "J. H. Feng",
+   "Y. T. Feng",
+   "M. Fritsch",
+   "C. D. Fu",
+   "J. L. Fu",
+   "Y. W. Fu",
+   "H. Gao",
+   "X. B. Gao",
+   "Y. N. Gao",
+   "Yang Gao",
+   "S. Garbolino",
+   "I. Garzia",
+   "L. Ge",
+   "P. T. Ge",
+   "Z. W. Ge",
+   "C. Geng",
+   "E. M. Gersabeck",
+   "A. Gilman",
+   "K. Goetzen",
+   "L. Gong",
+   "W. X. Gong",
+   "W. Gradl",
+   "S. Gramigna",
+   "M. Greco",
+   "M. H. Gu",
+   "Y. T. Gu",
+   "C. Y. Guan",
+   "A. Q. Guo",
+   "L. B. Guo",
+   "M. J. Guo",
+   "R. P. Guo",
+   "Y. P. Guo",
+   "A. Guskov",
+   "J. Gutierrez",
+   "K. L. Han",
+   "T. T. Han",
+   "F. Hanisch",
+   "X. Q. Hao",
+   "F. A. Harris",
+   "K. K. He",
+   "K. L. He",
+   "F. H. Heinsius",
+   "C. H. Heinz",
+   "Y. K. Heng",
+   "C. Herold",
+   "T. Holtmann",
+   "P. C. Hong",
+   "G. Y. Hou",
+   "X. T. Hou",
+   "Y. R. Hou",
+   "Z. L. Hou",
+   "B. Y. Hu",
+   "H. M. Hu",
+   "J. F. Hu",
+   "S. L. Hu",
+   "T. Hu",
+   "Y. Hu",
+   "G. S. Huang",
+   "K. X. Huang",
+   "L. Q. Huang",
+   "X. T. Huang",
+   "Y. P. Huang",
+   "Y. S. Huang",
+   "T. Hussain",
+   "F. Hölzken",
+   "N. Hüsken",
+   "N. in der Wiesche",
+   "J. Jackson",
+   "S. Janchiv",
+   "J. H. Jeong",
+   "Q. Ji",
+   "Q. P. Ji",
+   "W. Ji",
+   "X. B. Ji",
+   "X. L. Ji",
+   "Y. Y. Ji",
+   "X. Q. Jia",
+   "Z. K. Jia",
+   "D. Jiang",
+   "H. B. Jiang",
+   "P. C. Jiang",
+   "S. S. Jiang",
+   "T. J. Jiang",
+   "X. S. Jiang",
+   "Y. Jiang",
+   "J. B. Jiao",
+   "J. K. Jiao",
+   "Z. Jiao",
+   "S. Jin",
+   "Y. Jin",
+   "M. Q. Jing",
+   "X. M. Jing",
+   "T. Johansson",
+   "S. Kabana",
+   "N. Kalantar-Nayestanaki",
+   "X. L. Kang",
+   "X. S. Kang",
+   "M. Kavatsyuk",
+   "B. C. Ke",
+   "V. Khachatryan",
+   "A. Khoukaz",
+   "R. Kiuchi",
+   "O. B. Kolcu",
+   "B. Kopf",
+   "M. Kuessner",
+   "X. Kui",
+   "N. Kumar",
+   "A. Kupsc",
+   "W. Kühn",
+   "J. J. Lane",
+   "P. Larin",
+   "L. Lavezzi",
+   "T. T. Lei",
+   "Z. H. Lei",
+   "M. Lellmann",
+   "T. Lenz",
+   "C. Li",
+   "C. Li",
+   "C. H. Li",
+   "Cheng Li",
+   "D. M. Li",
+   "F. Li",
+   "G. Li",
+   "H. B. Li",
+   "H. J. Li",
+   "H. N. Li",
+   "Hui Li",
+   "J. R. Li",
+   "J. S. Li",
+   "K. Li",
+   "L. J. Li",
+   "L. K. Li",
+   "Lei Li",
+   "M. H. Li",
+   "P. R. Li",
+   "Q. M. Li",
+   "Q. X. Li",
+   "R. Li",
+   "S. X. Li",
+   "T. Li",
+   "W. D. Li",
+   "W. G. Li",
+   "X. Li",
+   "X. H. Li",
+   "X. L. Li",
+   "X. Y. Li",
+   "X. Z. Li",
+   "Y. G. Li",
+   "Z. J. Li",
+   "Z. Y. Li",
+   "C. Liang",
+   "H. Liang",
+   "H. Liang",
+   "Y. F. Liang",
+   "Y. T. Liang",
+   "G. R. Liao",
+   "L. Z. Liao",
+   "Y. P. Liao",
+   "J. Libby",
+   "A. Limphirat",
+   "C. C. Lin",
+   "D. X. Lin",
+   "T. Lin",
+   "B. J. Liu",
+   "B. X. Liu",
+   "C. Liu",
+   "C. X. Liu",
+   "F. Liu",
+   "F. H. Liu",
+   "Feng Liu",
+   "G. M. Liu",
+   "H. Liu",
+   "H. B. Liu",
+   "H. H. Liu",
+   "H. M. Liu",
+   "Huihui Liu",
+   "J. B. Liu",
+   "J. Y. Liu",
+   "K. Liu",
+   "K. Y. Liu",
+   "Ke Liu",
+   "L. Liu",
+   "L. C. Liu",
+   "Lu Liu",
+   "M. H. Liu",
+   "P. L. Liu",
+   "Q. Liu",
+   "S. B. Liu",
+   "T. Liu",
+   "W. K. Liu",
+   "W. M. Liu",
+   "X. Liu",
+   "X. Liu",
+   "Y. Liu",
+   "Y. Liu",
+   "Y. B. Liu",
+   "Z. A. Liu",
+   "Z. D. Liu",
+   "Z. Q. Liu",
+   "X. C. Lou",
+   "F. X. Lu",
+   "H. J. Lu",
+   "J. G. Lu",
+   "X. L. Lu",
+   "Y. Lu",
+   "Y. P. Lu",
+   "Z. H. Lu",
+   "C. L. Luo",
+   "J. R. Luo",
+   "M. X. Luo",
+   "T. Luo",
+   "X. L. Luo",
+   "X. R. Lyu",
+   "Y. F. Lyu",
+   "F. C. Ma",
+   "H. Ma",
+   "H. L. Ma",
+   "J. L. Ma",
+   "L. L. Ma",
+   "M. M. Ma",
+   "Q. M. Ma",
+   "R. Q. Ma",
+   "T. Ma",
+   "X. T. Ma",
+   "X. Y. Ma",
+   "Y. Ma",
+   "Y. M. Ma",
+   "F. E. Maas",
+   "M. Maggiora",
+   "S. Malde",
+   "Y. J. Mao",
+   "Z. P. Mao",
+   "S. Marcello",
+   "Z. X. Meng",
+   "J. G. Messchendorp",
+   "G. Mezzadri",
+   "H. Miao",
+   "T. J. Min",
+   "R. E. Mitchell",
+   "X. H. Mo",
+   "B. Moses",
+   "N. Yu. Muchnoi",
+   "J. Muskalla",
+   "Y. Nefedov",
+   "F. Nerling",
+   "L. S. Nie",
+   "I. B. Nikolaev",
+   "Z. Ning",
+   "S. Nisar",
+   "Q. L. Niu",
+   "W. D. Niu",
+   "Y. Niu",
+   "S. L. Olsen",
+   "Q. Ouyang",
+   "S. Pacetti",
+   "X. Pan",
+   "Y. Pan",
+   "A. Pathak",
+   "P. Patteri",
+   "Y. P. Pei",
+   "M. Pelizaeus",
+   "H. P. Peng",
+   "Y. Y. Peng",
+   "K. Peters",
+   "J. L. Ping",
+   "R. G. Ping",
+   "S. Plura",
+   "V. Prasad",
+   "F. Z. Qi",
+   "H. Qi",
+   "H. R. Qi",
+   "M. Qi",
+   "T. Y. Qi",
+   "S. Qian",
+   "W. B. Qian",
+   "C. F. Qiao",
+   "X. K. Qiao",
+   "J. J. Qin",
+   "L. Q. Qin",
+   "L. Y. Qin",
+   "X. S. Qin",
+   "Z. H. Qin",
+   "J. F. Qiu",
+   "Z. H. Qu",
+   "C. F. Redmer",
+   "K. J. Ren",
+   "A. Rivetti",
+   "M. Rolo",
+   "G. Rong",
+   "Ch. Rosner",
+   "S. N. Ruan",
+   "N. Salone",
+   "A. Sarantsev",
+   "Y. Schelhaas",
+   "K. Schoenning",
+   "M. Scodeggio",
+   "K. Y. Shan",
+   "W. Shan",
+   "X. Y. Shan",
+   "Z. J. Shang",
+   "J. F. Shangguan",
+   "L. G. Shao",
+   "M. Shao",
+   "C. P. Shen",
+   "H. F. Shen",
+   "W. H. Shen",
+   "X. Y. Shen",
+   "B. A. Shi",
+   "H. Shi",
+   "H. C. Shi",
+   "J. L. Shi",
+   "J. Y. Shi",
+   "Q. Q. Shi",
+   "S. Y. Shi",
+   "X. Shi",
+   "J. J. Song",
+   "T. Z. Song",
+   "W. M. Song",
+   "Y. J. Song",
+   "Y. X. Song",
+   "S. Sosio",
+   "S. Spataro",
+   "F. Stieler",
+   "Y. J. Su",
+   "G. B. Sun",
+   "G. X. Sun",
+   "H. Sun",
+   "H. K. Sun",
+   "J. F. Sun",
+   "K. Sun",
+   "L. Sun",
+   "S. S. Sun",
+   "T. Sun",
+   "W. Y. Sun",
+   "Y. Sun",
+   "Y. J. Sun",
+   "Y. Z. Sun",
+   "Z. Q. Sun",
+   "Z. T. Sun",
+   "C. J. Tang",
+   "G. Y. Tang",
+   "J. Tang",
+   "M. Tang",
+   "Y. A. Tang",
+   "L. Y. Tao",
+   "Q. T. Tao",
+   "M. Tat",
+   "J. X. Teng",
+   "V. Thoren",
+   "W. H. Tian",
+   "Y. Tian",
+   "Z. F. Tian",
+   "I. Uman",
+   "Y. Wan",
+   "S. J. Wang",
+   "B. Wang",
+   "B. L. Wang",
+   "Bo Wang",
+   "D. Y. Wang",
+   "F. Wang",
+   "H. J. Wang",
+   "J. J. Wang",
+   "J. P. Wang",
+   "K. Wang",
+   "L. L. Wang",
+   "M. Wang",
+   "N. Y. Wang",
+   "S. Wang",
+   "S. Wang",
+   "T. Wang",
+   "T. J. Wang",
+   "W. Wang",
+   "W. Wang",
+   "W. P. Wang",
+   "X. Wang",
+   "X. F. Wang",
+   "X. J. Wang",
+   "X. L. Wang",
+   "X. N. Wang",
+   "Y. Wang",
+   "Y. D. Wang",
+   "Y. F. Wang",
+   "Y. L. Wang",
+   "Y. N. Wang",
+   "Y. Q. Wang",
+   "Yaqian Wang",
+   "Yi Wang",
+   "Z. Wang",
+   "Z. L. Wang",
+   "Z. Y. Wang",
+   "Ziyi Wang",
+   "D. H. Wei",
+   "F. Weidner",
+   "S. P. Wen",
+   "Y. R. Wen",
+   "U. Wiedner",
+   "G. Wilkinson",
+   "M. Wolke",
+   "L. Wollenberg",
+   "C. Wu",
+   "J. F. Wu",
+   "L. H. Wu",
+   "L. J. Wu",
+   "X. Wu",
+   "X. H. Wu",
+   "Y. Wu",
+   "Y. H. Wu",
+   "Y. J. Wu",
+   "Z. Wu",
+   "L. Xia",
+   "X. M. Xian",
+   "B. H. Xiang",
+   "T. Xiang",
+   "D. Xiao",
+   "G. Y. Xiao",
+   "S. Y. Xiao",
+   "Y. L. Xiao",
+   "Z. J. Xiao",
+   "C. Xie",
+   "X. H. Xie",
+   "Y. Xie",
+   "Y. G. Xie",
+   "Y. H. Xie",
+   "Z. P. Xie",
+   "T. Y. Xing",
+   "C. F. Xu",
+   "C. J. Xu",
+   "G. F. Xu",
+   "H. Y. Xu",
+   "M. Xu",
+   "Q. J. Xu",
+   "Q. N. Xu",
+   "W. Xu",
+   "W. L. Xu",
+   "X. P. Xu",
+   "Y. C. Xu",
+   "Z. P. Xu",
+   "Z. S. Xu",
+   "F. Yan",
+   "L. Yan",
+   "W. B. Yan",
+   "W. C. Yan",
+   "X. Q. Yan",
+   "H. J. Yang",
+   "H. L. Yang",
+   "H. X. Yang",
+   "T. Yang",
+   "Y. Yang",
+   "Y. F. Yang",
+   "Y. F. Yang",
+   "Y. X. Yang",
+   "Z. W. Yang",
+   "Z. P. Yao",
+   "M. Ye",
+   "M. H. Ye",
+   "J. H. Yin",
+   "Z. Y. You",
+   "B. X. Yu",
+   "C. X. Yu",
+   "G. Yu",
+   "J. S. Yu",
+   "T. Yu",
+   "X. D. Yu",
+   "Y. C. Yu",
+   "C. Z. Yuan",
+   "J. Yuan",
+   "J. Yuan",
+   "L. Yuan",
+   "S. C. Yuan",
+   "Y. Yuan",
+   "Z. Y. Yuan",
+   "C. X. Yue",
+   "A. A. Zafar",
+   "F. R. Zeng",
+   "S. H. Zeng",
+   "X. Zeng",
+   "Y. Zeng",
+   "Y. J. Zeng",
+   "Y. J. Zeng",
+   "X. Y. Zhai",
+   "Y. C. Zhai",
+   "Y. H. Zhan",
+   "A. Q. Zhang",
+   "B. L. Zhang",
+   "B. X. Zhang",
+   "D. H. Zhang",
+   "G. Y. Zhang",
+   "H. Zhang",
+   "H. Zhang",
+   "H. C. Zhang",
+   "H. H. Zhang",
+   "H. H. Zhang",
+   "H. Q. Zhang",
+   "H. R. Zhang",
+   "H. Y. Zhang",
+   "J. Zhang",
+   "J. Zhang",
+   "J. J. Zhang",
+   "J. L. Zhang",
+   "J. Q. Zhang",
+   "J. S. Zhang",
+   "J. W. Zhang",
+   "J. X. Zhang",
+   "J. Y. Zhang",
+   "J. Z. Zhang",
+   "Jianyu Zhang",
+   "L. M. Zhang",
+   "Lei Zhang",
+   "P. Zhang",
+   "Q. Y. Zhang",
+   "R. Y. Zhang",
+   "S. H. Zhang",
+   "Shulei Zhang",
+   "X. D. Zhang",
+   "X. M. Zhang",
+   "X. Y. Zhang",
+   "Y. Zhang",
+   "Y. Zhang",
+   "Y. T. Zhang",
+   "Y. H. Zhang",
+   "Y. M. Zhang",
+   "Yan Zhang",
+   "Z. D. Zhang",
+   "Z. H. Zhang",
+   "Z. L. Zhang",
+   "Z. Y. Zhang",
+   "Z. Y. Zhang",
+   "Z. Z. Zhang",
+   "G. Zhao",
+   "J. Y. Zhao",
+   "J. Z. Zhao",
+   "L. Zhao",
+   "Lei Zhao",
+   "M. G. Zhao",
+   "N. Zhao",
+   "R. P. Zhao",
+   "S. J. Zhao",
+   "Y. B. Zhao",
+   "Y. X. Zhao",
+   "Z. G. Zhao",
+   "A. Zhemchugov",
+   "B. Zheng",
+   "B. M. Zheng",
+   "J. P. Zheng",
+   "W. J. Zheng",
+   "Y. H. Zheng",
+   "B. Zhong",
+   "X. Zhong",
+   "H. Zhou",
+   "J. Y. Zhou",
+   "L. P. Zhou",
+   "S. Zhou",
+   "X. Zhou",
+   "X. K. Zhou",
+   "X. R. Zhou",
+   "X. Y. Zhou",
+   "Y. Z. Zhou",
+   "J. Zhu",
+   "K. Zhu",
+   "K. J. Zhu",
+   "K. S. Zhu",
+   "L. Zhu",
+   "L. X. Zhu",
+   "S. H. Zhu",
+   "S. Q. Zhu",
+   "T. J. Zhu",
+   "W. D. Zhu",
+   "Y. C. Zhu",
+   "Z. A. Zhu",
+   "J. H. Zou",
+   "J. Zu"
+  ],
+  "primary": "hep-ex",
+  "categories": [
+   "hep-ex"
+  ]
+ },
+ {
+  "id": "2403.13446",
+  "version": 4,
+  "published": "2024-03-20T09:42:29Z",
+  "updated": "2025-11-17T03:37:59Z",
+  "title": "IndiTag: An Online Media Bias Analysis System Using Fine-Grained Bias Indicators",
+  "authors": [
+   "Luyang Lin",
+   "Lingzhi Wang",
+   "Jinsong Guo",
+   "Jing Li",
+   "Kam-Fai Wong"
+  ],
+  "primary": "cs.CY",
+  "categories": [
+   "cs.CY"
+  ]
+ },
+ {
+  "id": "2403.13455",
+  "version": 1,
+  "published": "2024-03-20T10:01:52Z",
+  "updated": "2024-03-20T10:01:52Z",
+  "title": "FACT: Fast and Active Coordinate Initialization for Vision-based Drone Swarms",
+  "authors": [
+   "Yuan Li",
+   "Anke Zhao",
+   "Yingjian Wang",
+   "Ziyi Xu",
+   "Xin Zhou",
+   "Jinni Zhou",
+   "Chao Xu",
+   "Fei Gao"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13481",
+  "version": 1,
+  "published": "2024-03-20T10:35:05Z",
+  "updated": "2024-03-20T10:35:05Z",
+  "title": "Molecular Dynamics Simulations of Microscopic Structural Transition and Macroscopic Mechanical Properties of Magnetic Gels",
+  "authors": [
+   "Xuefeng Wei",
+   "Gaspard Junot",
+   "Ramin Golestanian",
+   "Xin Zhou",
+   "Yanting Wang",
+   "Pietro Tierno",
+   "Fanlong Meng"
+  ],
+  "primary": "cond-mat.soft",
+  "categories": [
+   "cond-mat.soft"
+  ]
+ },
+ {
+  "id": "2403.13491",
+  "version": 2,
+  "published": "2024-03-20T10:48:00Z",
+  "updated": "2025-02-20T18:09:53Z",
+  "title": "Dimensionality-Reduction Techniques for Approximate Nearest Neighbor Search: A Survey and Evaluation",
+  "authors": [
+   "Zeyu Wang",
+   "Haoran Xiong",
+   "Qitong Wang",
+   "Zhenying He",
+   "Peng Wang",
+   "Themis Palpanas",
+   "Wei Wang"
+  ],
+  "primary": "cs.DB",
+  "categories": [
+   "cs.DB"
+  ]
+ },
+ {
+  "id": "2403.13492",
+  "version": 2,
+  "published": "2024-03-20T10:48:29Z",
+  "updated": "2024-04-23T13:00:10Z",
+  "title": "Secure Query Processing with Linear Complexity",
+  "authors": [
+   "Qiyao Luo",
+   "Yilei Wang",
+   "Wei Dong",
+   "Ke Yi"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR",
+   "cs.DB"
+  ]
+ },
+ {
+  "id": "2403.13507",
+  "version": 2,
+  "published": "2024-03-20T11:05:07Z",
+  "updated": "2024-03-21T08:54:27Z",
+  "title": "FMM-Attack: A Flow-based Multi-modal Adversarial Attack on Video-based LLMs",
+  "authors": [
+   "Jinmin Li",
+   "Kuofeng Gao",
+   "Yang Bai",
+   "Jingyun Zhang",
+   "Shu-tao Xia",
+   "Yisen Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13522",
+  "version": 3,
+  "published": "2024-03-20T11:48:10Z",
+  "updated": "2025-12-17T11:16:13Z",
+  "title": "REAL: Representation Enhanced Analytic Learning for Exemplar-free Class-incremental Learning",
+  "authors": [
+   "Run He",
+   "Di Fang",
+   "Yizhu Chen",
+   "Kai Tong",
+   "Cen Chen",
+   "Yi Wang",
+   "Lap-pui Chau",
+   "Huiping Zhuang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13532",
+  "version": 4,
+  "published": "2024-03-20T12:03:53Z",
+  "updated": "2025-02-28T07:24:04Z",
+  "title": "Unveiling the Composition of the Single-Charm Molecular Pentaquarks: Insights from Radiative Decay and Magnetic Moment",
+  "authors": [
+   "Fu-Lai Wang",
+   "Si-Qiang Luo",
+   "Xiang Liu"
+  ],
+  "primary": "hep-ph",
+  "categories": [
+   "hep-ph"
+  ]
+ },
+ {
+  "id": "2403.13550",
+  "version": 1,
+  "published": "2024-03-20T12:40:06Z",
+  "updated": "2024-03-20T12:40:06Z",
+  "title": "The Tribal Theater Model: Social Regulation for Dynamic User Adaptation in Virtual Interactive Environments",
+  "authors": [
+   "H. Zhang",
+   "B. Duan",
+   "H. Wang",
+   "Z. Qiao",
+   "J. Yin"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.SI"
+  ]
+ },
+ {
+  "id": "2403.13553",
+  "version": 1,
+  "published": "2024-03-20T12:46:02Z",
+  "updated": "2024-03-20T12:46:02Z",
+  "title": "VCounselor: A Psychological Intervention Chat Agent Based on a Knowledge-Enhanced Large Language Model",
+  "authors": [
+   "H. Zhang",
+   "Z. Qiao",
+   "H. Wang",
+   "B. Duan",
+   "J. Yin"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13561",
+  "version": 2,
+  "published": "2024-03-20T12:53:28Z",
+  "updated": "2024-09-23T09:30:47Z",
+  "title": "Accurate Power Spectrum Estimation toward Nyquist limit",
+  "authors": [
+   "Yipeng Wang",
+   "Yu Yu"
+  ],
+  "primary": "astro-ph.CO",
+  "categories": [
+   "astro-ph.CO",
+   "astro-ph.IM"
+  ]
+ },
+ {
+  "id": "2403.13562",
+  "version": 4,
+  "published": "2024-03-20T12:54:05Z",
+  "updated": "2024-08-19T11:37:02Z",
+  "title": "Augmented LRFS-based Filter: Holistic Tracking of Group Objects",
+  "authors": [
+   "Chaoqun Yang",
+   "Xiaowei Liang",
+   "Zhiguo Shi",
+   "Heng Zhang",
+   "Xianghui Cao"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY"
+  ]
+ },
+ {
+  "id": "2403.13563",
+  "version": 2,
+  "published": "2024-03-20T12:56:40Z",
+  "updated": "2024-05-23T11:34:45Z",
+  "title": "DL2Fence: Integrating Deep Learning and Frame Fusion for Enhanced Detection and Localization of Refined Denial-of-Service in Large-Scale NoCs",
+  "authors": [
+   "Haoyu Wang",
+   "Basel Halak",
+   "Jianjie Ren",
+   "Ahmad Atamli"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR",
+   "cs.AR",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13570",
+  "version": 2,
+  "published": "2024-03-20T13:09:54Z",
+  "updated": "2024-07-11T07:59:02Z",
+  "title": "Portrait4D-v2: Pseudo Multi-View Data Creates Better 4D Head Synthesizer",
+  "authors": [
+   "Yu Deng",
+   "Duomin Wang",
+   "Baoyuan Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13573",
+  "version": 2,
+  "published": "2024-03-20T13:12:59Z",
+  "updated": "2024-04-03T08:40:16Z",
+  "title": "Movable Antenna Enabled Interference Network: Joint Antenna Position and Beamforming Design",
+  "authors": [
+   "Honghao Wang",
+   "Qingqing Wu",
+   "Wen Chen"
+  ],
+  "primary": "cs.IT",
+  "categories": [
+   "cs.IT",
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.13586",
+  "version": 1,
+  "published": "2024-03-20T13:35:56Z",
+  "updated": "2024-03-20T13:35:56Z",
+  "title": "Non-Equilibrium and Self-Organization Evolution in Hot-Spot Ignition Processes",
+  "authors": [
+   "X. -Y. Fu",
+   "Z. -Y. Guo",
+   "Q. -H. Wang",
+   "R. -C. Wang",
+   "D. Wu",
+   "J. Zhang"
+  ],
+  "primary": "physics.plasm-ph",
+  "categories": [
+   "physics.plasm-ph"
+  ]
+ },
+ {
+  "id": "2403.13597",
+  "version": 3,
+  "published": "2024-03-20T13:44:30Z",
+  "updated": "2025-06-21T16:01:37Z",
+  "title": "LaPuda: LLM-Enabled Policy-Based Query Optimizer for Multi-modal Data",
+  "authors": [
+   "Yifan Wang",
+   "Haodi Ma",
+   "Daisy Zhe Wang"
+  ],
+  "primary": "cs.DB",
+  "categories": [
+   "cs.DB",
+   "cs.AI",
+   "cs.IR"
+  ]
+ },
+ {
+  "id": "2403.13601",
+  "version": 1,
+  "published": "2024-03-20T13:49:06Z",
+  "updated": "2024-03-20T13:49:06Z",
+  "title": "Lattice piecewise affine approximation of explicit model predictive control with application to satellite attitude control",
+  "authors": [
+   "Zhengqi Xu",
+   "Jun Xu",
+   "Ai-Guo Wu",
+   "Shuning Wang"
+  ],
+  "primary": "eess.SY",
+  "categories": [
+   "eess.SY"
+  ]
+ },
+ {
+  "id": "2403.13606",
+  "version": 1,
+  "published": "2024-03-20T13:56:51Z",
+  "updated": "2024-03-20T13:56:51Z",
+  "title": "The bicoherence study of quasi-periodic oscillations in MAXI J1535-571",
+  "authors": [
+   "Ziyuan Zhu",
+   "Xiao Chen",
+   "Wei Wang"
+  ],
+  "primary": "astro-ph.HE",
+  "categories": [
+   "astro-ph.HE",
+   "astro-ph.SR"
+  ]
+ },
+ {
+  "id": "2403.13623",
+  "version": 2,
+  "published": "2024-03-20T14:15:40Z",
+  "updated": "2024-03-21T06:13:34Z",
+  "title": "Fast delivery of heralded atom-photon quantum correlation over 12km fiber through multiplexing enhancement",
+  "authors": [
+   "Sheng Zhang",
+   "Jixuan Shi",
+   "Yibo Liang",
+   "Yuedong Sun",
+   "Yukai Wu",
+   "Luming Duan",
+   "Yunfei Pu"
+  ],
+  "primary": "quant-ph",
+  "categories": [
+   "quant-ph"
+  ]
+ },
+ {
+  "id": "2403.13640",
+  "version": 1,
+  "published": "2024-03-20T14:43:51Z",
+  "updated": "2024-03-20T14:43:51Z",
+  "title": "LaCE-LHMP: Airflow Modelling-Inspired Long-Term Human Motion Prediction By Enhancing Laminar Characteristics in Human Flow",
+  "authors": [
+   "Yufei Zhu",
+   "Han Fan",
+   "Andrey Rudenko",
+   "Martin Magnusson",
+   "Erik Schaffernicht",
+   "Achim J. Lilienthal"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13642",
+  "version": 1,
+  "published": "2024-03-20T14:49:52Z",
+  "updated": "2024-03-20T14:49:52Z",
+  "title": "H-vmunet: High-order Vision Mamba UNet for Medical Image Segmentation",
+  "authors": [
+   "Renkai Wu",
+   "Yinghao Liu",
+   "Pengchen Liang",
+   "Qing Chang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13660",
+  "version": 2,
+  "published": "2024-03-20T15:08:57Z",
+  "updated": "2024-03-26T09:09:15Z",
+  "title": "ProMamba: Prompt-Mamba for polyp segmentation",
+  "authors": [
+   "Jianhao Xie",
+   "Ruofan Liao",
+   "Ziang Zhang",
+   "Sida Yi",
+   "Yuesheng Zhu",
+   "Guibo Luo"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13663",
+  "version": 1,
+  "published": "2024-03-20T15:14:22Z",
+  "updated": "2024-03-20T15:14:22Z",
+  "title": "T-Pixel2Mesh: Combining Global and Local Transformer for 3D Mesh Generation from a Single Image",
+  "authors": [
+   "Shijie Zhang",
+   "Boyan Jiang",
+   "Keke He",
+   "Junwei Zhu",
+   "Ying Tai",
+   "Chengjie Wang",
+   "Yinda Zhang",
+   "Yanwei Fu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13667",
+  "version": 1,
+  "published": "2024-03-20T15:24:57Z",
+  "updated": "2024-03-20T15:24:57Z",
+  "title": "DanceCamera3D: 3D Camera Movement Synthesis with Music and Dance",
+  "authors": [
+   "Zixuan Wang",
+   "Jia Jia",
+   "Shikun Sun",
+   "Haozhe Wu",
+   "Rong Han",
+   "Zhenyu Li",
+   "Di Tang",
+   "Jiaqing Zhou",
+   "Jiebo Luo"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.MM"
+  ]
+ },
+ {
+  "id": "2403.13674",
+  "version": 2,
+  "published": "2024-03-20T15:32:56Z",
+  "updated": "2025-01-15T11:27:53Z",
+  "title": "Reward-Driven Automated Curriculum Learning for Interaction-Aware Self-Driving at Unsignalized Intersections",
+  "authors": [
+   "Zengqi Peng",
+   "Xiao Zhou",
+   "Lei Zheng",
+   "Yubin Wang",
+   "Jun Ma"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "id": "2403.13678",
+  "version": 1,
+  "published": "2024-03-20T15:37:19Z",
+  "updated": "2024-03-20T15:37:19Z",
+  "title": "AUD-TGN: Advancing Action Unit Detection with Temporal Convolution and GPT-2 in Wild Audiovisual Contexts",
+  "authors": [
+   "Jun Yu",
+   "Zerui Zhang",
+   "Zhihong Wei",
+   "Gongpeng Zhao",
+   "Zhongpeng Cai",
+   "Yongqi Wang",
+   "Guochen Xie",
+   "Jichao Zhu",
+   "Wangyuan Zhu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13684",
+  "version": 3,
+  "published": "2024-03-20T15:41:39Z",
+  "updated": "2025-03-12T08:14:35Z",
+  "title": "SPTNet: An Efficient Alternative Framework for Generalized Category Discovery with Spatial Prompt Tuning",
+  "authors": [
+   "Hongjun Wang",
+   "Sagar Vaze",
+   "Kai Han"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.13693",
+  "version": 1,
+  "published": "2024-03-20T15:56:09Z",
+  "updated": "2024-03-20T15:56:09Z",
+  "title": "Analysis of the background signal in Tianwen-1 MINPA",
+  "authors": [
+   "Ziyang Wang",
+   "Bin Miao",
+   "Yuming Wang",
+   "Chenglong Shen",
+   "Linggao Kong",
+   "Wenya Li",
+   "Binbin Tang",
+   "Jijie Ma",
+   "Fuhao Qiao",
+   "Limin Wang",
+   "Aibing Zhang",
+   "Lei Li"
+  ],
+  "primary": "physics.space-ph",
+  "categories": [
+   "physics.space-ph"
+  ]
+ },
+ {
+  "id": "2403.13714",
+  "version": 1,
+  "published": "2024-03-20T16:20:54Z",
+  "updated": "2024-03-20T16:20:54Z",
+  "title": "DBA-Fusion: Tightly Integrating Deep Dense Visual Bundle Adjustment with Multiple Sensors for Large-Scale Localization and Mapping",
+  "authors": [
+   "Yuxuan Zhou",
+   "Xingxing Li",
+   "Shengyu Li",
+   "Xuanbin Wang",
+   "Shaoquan Feng",
+   "Yuxuan Tan"
+  ],
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13745",
+  "version": 1,
+  "published": "2024-03-20T16:53:45Z",
+  "updated": "2024-03-20T16:53:45Z",
+  "title": "Be-Your-Outpainter: Mastering Video Outpainting through Input-Specific Adaptation",
+  "authors": [
+   "Fu-Yun Wang",
+   "Xiaoshi Wu",
+   "Zhaoyang Huang",
+   "Xiaoyu Shi",
+   "Dazhong Shen",
+   "Guanglu Song",
+   "Yu Liu",
+   "Hongsheng Li"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13756",
+  "version": 2,
+  "published": "2024-03-20T17:03:38Z",
+  "updated": "2024-10-15T13:43:57Z",
+  "title": "Enhancing Gait Video Analysis in Neurodegenerative Diseases by Knowledge Augmentation in Vision Language Model",
+  "authors": [
+   "Diwei Wang",
+   "Kun Yuan",
+   "Candice Muller",
+   "Frédéric Blanc",
+   "Nicolas Padoy",
+   "Hyewon Seo"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13761",
+  "version": 1,
+  "published": "2024-03-20T17:20:48Z",
+  "updated": "2024-03-20T17:20:48Z",
+  "title": "HierCode: A Lightweight Hierarchical Codebook for Zero-shot Chinese Text Recognition",
+  "authors": [
+   "Yuyi Zhang",
+   "Yuanzhi Zhu",
+   "Dezhi Peng",
+   "Peirong Zhang",
+   "Zhenhua Yang",
+   "Zhibo Yang",
+   "Cong Yao",
+   "Lianwen Jin"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13787",
+  "version": 2,
+  "published": "2024-03-20T17:49:54Z",
+  "updated": "2024-06-08T16:40:12Z",
+  "title": "RewardBench: Evaluating Reward Models for Language Modeling",
+  "authors": [
+   "Nathan Lambert",
+   "Valentina Pyatkin",
+   "Jacob Morrison",
+   "LJ Miranda",
+   "Bill Yuchen Lin",
+   "Khyathi Chandu",
+   "Nouha Dziri",
+   "Sachin Kumar",
+   "Tom Zick",
+   "Yejin Choi",
+   "Noah A. Smith",
+   "Hannaneh Hajishirzi"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13803",
+  "version": 1,
+  "published": "2024-03-20T17:59:16Z",
+  "updated": "2024-03-20T17:59:16Z",
+  "title": "Bounding Box Stability against Feature Dropout Reflects Detector Generalization across Environments",
+  "authors": [
+   "Yang Yang",
+   "Wenhai Wang",
+   "Zhe Chen",
+   "Jifeng Dai",
+   "Liang Zheng"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2403.13805",
+  "version": 2,
+  "published": "2024-03-20T17:59:55Z",
+  "updated": "2026-05-15T05:14:37Z",
+  "title": "RAR: Retrieving And Ranking Augmented MLLMs for Visual Recognition",
+  "authors": [
+   "Ziyu Liu",
+   "Zeyi Sun",
+   "Yuhang Zang",
+   "Wei Li",
+   "Pan Zhang",
+   "Xiaoyi Dong",
+   "Yuanjun Xiong",
+   "Dahua Lin",
+   "Jiaqi Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2403.13850",
+  "version": 3,
+  "published": "2024-03-18T14:57:47Z",
+  "updated": "2026-12-01T07:38:17Z",
+  "title": "Spatio-Temporal Fluid Dynamics Modeling via Physical-Awareness and Parameter Diffusion Guidance for Governance",
+  "authors": [
+   "An Zhang",
+   "Sheng Chen",
+   "Pengcheng Wu",
+   "Chao Wu",
+   "Hao Wu",
+   "Fan Xu",
+   "Kun Wang"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "id": "2403.13956",
+  "version": 1,
+  "published": "2024-03-20T19:56:03Z",
+  "updated": "2024-03-20T19:56:03Z",
+  "title": "Epitaxially defined Luttinger liquids on MoS$_2$ bicrystals",
+  "authors": [
+   "Bingchen Deng",
+   "Heonsu Ahn",
+   "Jue Wang",
+   "Gunho Moon",
+   "Ninad Dongre",
+   "Chao Lei",
+   "Giovanni Scuri",
+   "Jiho Sung",
+   "Elise Brutschea",
+   "Kenji Watanabe",
+   "Takashi Taniguchi",
+   "Fan Zhang",
+   "Moon-Ho Jo",
+   "Hongkun Park"
+  ],
+  "primary": "cond-mat.mes-hall",
+  "categories": [
+   "cond-mat.mes-hall",
+   "cond-mat.mtrl-sci"
+  ]
+ },
+ {
+  "id": "2403.13961",
+  "version": 1,
+  "published": "2024-03-20T20:14:57Z",
+  "updated": "2024-03-20T20:14:57Z",
+  "title": "A Gap in the Densities of Small Planets Orbiting M Dwarfs: Rigorous Statistical Confirmation Using the Open-source Code RhoPop",
+  "authors": [
+   "J. G. Schulze",
+   "Ji Wang",
+   "J. A. Johnson",
+   "B. S. Gaudi",
+   "R. Rodriguez Martinez",
+   "C. T. Unterborn",
+   "W. R. Panero"
+  ],
+  "primary": "astro-ph.EP",
+  "categories": [
+   "astro-ph.EP",
+   "astro-ph.IM"
+  ]
+ },
+ {
+  "id": "2403.13963",
+  "version": 1,
+  "published": "2024-03-20T20:31:23Z",
+  "updated": "2024-03-20T20:31:23Z",
+  "title": "Modal analysis of the triadic interactions in the dynamics of a transitional shock wave boundary layer interaction",
+  "authors": [
+   "Ismaïl Ben Hassan Saïdi",
+   "Stéphane Wang",
+   "Guillaume Fournier",
+   "Christian Tenaud",
+   "Jean-Christophe Robinet"
+  ],
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "id": "2403.14023",
+  "version": 3,
+  "published": "2024-03-20T22:49:00Z",
+  "updated": "2025-06-30T21:42:39Z",
+  "title": "A system capable of verifiably and privately screening global DNA synthesis",
+  "authors": [
+   "Carsten Baum",
+   "Jens Berlips",
+   "Walther Chen",
+   "Helena Cozzarini",
+   "Hongrui Cui",
+   "Ivan Damgård",
+   "Jiangbin Dong",
+   "Kevin M. Esvelt",
+   "Leonard Foner",
+   "Mingyu Gao",
+   "Dana Gretton",
+   "Martin Kysel",
+   "Juanru Li",
+   "Xiang Li",
+   "Omer Paneth",
+   "Ronald L. Rivest",
+   "Francesca Sage-Ling",
+   "Adi Shamir",
+   "Yue Shen",
+   "Meicen Sun",
+   "Vinod Vaikuntanathan",
+   "Lynn Van Hauwe",
+   "Theia Vogel",
+   "Benjamin Weinstein-Raun",
+   "Yun Wang",
+   "Daniel Wichs",
+   "Stephen Wooster",
+   "Andrew C. Yao",
+   "Yu Yu",
+   "Haoling Zhang",
+   "Kaiyi Zhang"
+  ],
+  "primary": "cs.CR",
+  "categories": [
+   "cs.CR"
+  ]
+ },
+ {
+  "id": "2403.14044",
+  "version": 1,
+  "published": "2024-03-20T23:48:27Z",
+  "updated": "2024-03-20T23:48:27Z",
+  "title": "Statistical tests for comparing the associations of multiple exposures with a common outcome in Cox proportional hazard models",
+  "authors": [
+   "Rikuta Hamaya",
+   "Peilu Wang",
+   "Lin Ge",
+   "Edward L. Giovannucci",
+   "Molin Wang"
+  ],
+  "primary": "stat.ME",
+  "categories": [
+   "stat.ME",
+   "stat.AP"
+  ]
+ },
+ {
+  "id": "2403.14045",
+  "version": 4,
+  "published": "2024-03-20T23:57:38Z",
+  "updated": "2024-04-12T15:24:14Z",
+  "title": "Accelerated Objective Gap and Gradient Norm Convergence for Gradient Descent via Long Steps",
+  "authors": [
+   "Benjamin Grimmer",
+   "Kevin Shu",
+   "Alex L. Wang"
+  ],
+  "primary": "math.OC",
+  "categories": [
+   "math.OC"
+  ]
+ },
+ {
+  "id": "2403.15447",
+  "version": 3,
+  "published": "2024-03-18T01:38:19Z",
+  "updated": "2024-06-04T05:40:12Z",
+  "title": "Decoding Compressed Trust: Scrutinizing the Trustworthiness of Efficient LLMs Under Compression",
+  "authors": [
+   "Junyuan Hong",
+   "Jinhao Duan",
+   "Chenhui Zhang",
+   "Zhangheng Li",
+   "Chulin Xie",
+   "Kelsey Lieberman",
+   "James Diffenderfer",
+   "Brian Bartoldson",
+   "Ajay Jaiswal",
+   "Kaidi Xu",
+   "Bhavya Kailkhura",
+   "Dan Hendrycks",
+   "Dawn Song",
+   "Zhangyang Wang",
+   "Bo Li"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.15452",
+  "version": 1,
+  "published": "2024-03-18T17:20:07Z",
+  "updated": "2024-03-18T17:20:07Z",
+  "title": "What Are Tools Anyway? A Survey from the Language Model Perspective",
+  "authors": [
+   "Zhiruo Wang",
+   "Zhoujun Cheng",
+   "Hao Zhu",
+   "Daniel Fried",
+   "Graham Neubig"
+  ],
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ]
+ },
+ {
+  "id": "2403.15466",
+  "version": 1,
+  "published": "2024-03-20T03:42:15Z",
+  "updated": "2024-03-20T03:42:15Z",
+  "title": "Using Super-Resolution Imaging for Recognition of Low-Resolution Blurred License Plates: A Comparative Study of Real-ESRGAN, A-ESRGAN, and StarSRGAN",
+  "authors": [
+   "Ching-Hsiang Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG",
+   "eess.IV"
+  ]
+ },
+ {
+  "id": "2403.15468",
+  "version": 1,
+  "published": "2024-03-20T07:50:03Z",
+  "updated": "2024-03-20T07:50:03Z",
+  "title": "Human Detection in Realistic Through-the-Wall Environments using Raw Radar ADC Data and Parametric Neural Networks",
+  "authors": [
+   "Wei Wang",
+   "Naike Du",
+   "Yuchao Guo",
+   "Chao Sun",
+   "Jingyang Liu",
+   "Rencheng Song",
+   "Xiuzhu Ye"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP"
+  ]
+ },
+ {
+  "id": "2403.17974",
+  "version": 1,
+  "published": "2024-03-20T17:34:52Z",
+  "updated": "2024-03-20T17:34:52Z",
+  "title": "Coherent Modulation of Two-Dimensional Moiré States with On-Chip THz Waves",
+  "authors": [
+   "Yiliu Li",
+   "Eric A. Arsenault",
+   "Birui Yang",
+   "Xi Wang",
+   "Heonjoon Park",
+   "Yinjie Guo",
+   "Takashi Taniguchi",
+   "Kenji Watanabe",
+   "Daniel Gamelin",
+   "James C. Hone",
+   "Cory R. Dean",
+   "Sebastian F. Maehrlein",
+   "Xiaodong Xu",
+   "Xiaoyang Zhu"
+  ],
+  "primary": "cond-mat.mes-hall",
+  "categories": [
+   "cond-mat.mes-hall",
+   "cond-mat.str-el"
+  ]
+ },
+ {
+  "id": "2404.00021",
+  "version": 1,
+  "published": "2024-03-19T13:38:26Z",
+  "updated": "2024-03-19T13:38:26Z",
+  "title": "Evaluatology: The Science and Engineering of Evaluation",
+  "authors": [
+   "Jianfeng Zhan",
+   "Lei Wang",
+   "Wanling Gao",
+   "Hongxiao Li",
+   "Chenxi Wang",
+   "Yunyou Huang",
+   "Yatao Li",
+   "Zhengxin Yang",
+   "Guoxin Kang",
+   "Chunjie Luo",
+   "Hainan Ye",
+   "Shaopeng Dai",
+   "Zhifei Zhang"
+  ],
+  "primary": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.CE",
+   "cs.CY",
+   "cs.PF"
+  ]
+ },
+ {
+  "id": "2404.04268",
+  "version": 1,
+  "published": "2024-03-19T18:17:46Z",
+  "updated": "2024-03-19T18:17:46Z",
+  "title": "The Use of Generative Search Engines for Knowledge Work and Complex Tasks",
+  "authors": [
+   "Siddharth Suri",
+   "Scott Counts",
+   "Leijie Wang",
+   "Chacha Chen",
+   "Mengting Wan",
+   "Tara Safavi",
+   "Jennifer Neville",
+   "Chirag Shah",
+   "Ryen W. White",
+   "Reid Andersen",
+   "Georg Buscher",
+   "Sathish Manivannan",
+   "Nagu Rangan",
+   "Longqi Yang"
+  ],
+  "primary": "cs.IR",
+  "categories": [
+   "cs.IR",
+   "cs.AI",
+   "cs.CY",
+   "cs.SI"
+  ]
+ },
+ {
+  "id": "2404.07943",
+  "version": 2,
+  "published": "2024-03-18T06:47:35Z",
+  "updated": "2025-03-26T17:52:45Z",
+  "title": "A Pretraining-Finetuning Computational Framework for Material Homogenization",
+  "authors": [
+   "Yizheng Wang",
+   "Xiang Li",
+   "Ziming Yan",
+   "Shuaifeng Ma",
+   "Jinshuai Bai",
+   "Bokai Liu",
+   "Timon Rabczuk",
+   "Yinghua Liu"
+  ],
+  "primary": "cs.CE",
+  "categories": [
+   "cs.CE",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2404.07950",
+  "version": 3,
+  "published": "2024-03-18T16:50:23Z",
+  "updated": "2024-08-06T02:42:32Z",
+  "title": "Reinforcement Learning with Generalizable Gaussian Splatting",
+  "authors": [
+   "Jiaxu Wang",
+   "Qiang Zhang",
+   "Jingkai Sun",
+   "Jiahang Cao",
+   "Gang Han",
+   "Wen Zhao",
+   "Weining Zhang",
+   "Yecheng Shao",
+   "Yijie Guo",
+   "Renjing Xu"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2404.07951",
+  "version": 2,
+  "published": "2024-03-19T10:26:48Z",
+  "updated": "2024-07-04T16:39:22Z",
+  "title": "Visualization for physics analysis improvement and applications in BESIII",
+  "authors": [
+   "Zhi-Jun Li",
+   "Ming-Kuan Yuan",
+   "Yun-Xuan Song",
+   "Yan-Gu Li",
+   "Jing-Shu Li",
+   "Sheng-Sen Sun",
+   "Xiao-Long Wang",
+   "Zheng-Yun You",
+   "Ya-Jun Mao"
+  ],
+  "primary": "physics.data-an",
+  "categories": [
+   "physics.data-an",
+   "hep-ex"
+  ]
+ },
+ {
+  "id": "2404.15289",
+  "version": 2,
+  "published": "2024-03-20T15:04:21Z",
+  "updated": "2024-05-20T08:54:19Z",
+  "title": "EEGDiR: Electroencephalogram denoising network for temporal information storage and global modeling through Retentive Network",
+  "authors": [
+   "Bin Wang",
+   "Fei Deng",
+   "Peifan Jiang"
+  ],
+  "primary": "eess.SP",
+  "categories": [
+   "eess.SP",
+   "cs.LG"
+  ]
+ },
+ {
+  "id": "2404.16852",
+  "version": 1,
+  "published": "2024-03-18T07:10:33Z",
+  "updated": "2024-03-18T07:10:33Z",
+  "title": "A Disease Labeler for Chinese Chest X-Ray Report Generation",
+  "authors": [
+   "Mengwei Wang",
+   "Ruixin Yan",
+   "Zeyi Hou",
+   "Ning Lang",
+   "Xiuzhuang Zhou"
+  ],
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL",
+   "eess.IV"
+  ]
+ },
+ {
+  "id": "2405.05261",
+  "version": 1,
+  "published": "2024-03-18T23:32:02Z",
+  "updated": "2024-03-18T23:32:02Z",
+  "title": "3D Holistic OR Anonymization",
+  "authors": [
+   "Tony Danjun Wang"
+  ],
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2405.18435",
+  "version": 2,
+  "published": "2024-03-19T17:57:24Z",
+  "updated": "2024-06-24T15:07:34Z",
+  "title": "QUBIQ: Uncertainty Quantification for Biomedical Image Segmentation Challenge",
+  "authors": [
+   "Hongwei Bran Li",
+   "Fernando Navarro",
+   "Ivan Ezhov",
+   "Amirhossein Bayat",
+   "Dhritiman Das",
+   "Florian Kofler",
+   "Suprosanna Shit",
+   "Diana Waldmannstetter",
+   "Johannes C. Paetzold",
+   "Xiaobin Hu",
+   "Benedikt Wiestler",
+   "Lucas Zimmer",
+   "Tamaz Amiranashvili",
+   "Chinmay Prabhakar",
+   "Christoph Berger",
+   "Jonas Weidner",
+   "Michelle Alonso-Basant",
+   "Arif Rashid",
+   "Ujjwal Baid",
+   "Wesam Adel",
+   "Deniz Ali",
+   "Bhakti Baheti",
+   "Yingbin Bai",
+   "Ishaan Bhatt",
+   "Sabri Can Cetindag",
+   "Wenting Chen",
+   "Li Cheng",
+   "Prasad Dutand",
+   "Lara Dular",
+   "Mustafa A. Elattar",
+   "Ming Feng",
+   "Shengbo Gao",
+   "Henkjan Huisman",
+   "Weifeng Hu",
+   "Shubham Innani",
+   "Wei Jiat",
+   "Davood Karimi",
+   "Hugo J. Kuijf",
+   "Jin Tae Kwak",
+   "Hoang Long Le",
+   "Xiang Lia",
+   "Huiyan Lin",
+   "Tongliang Liu",
+   "Jun Ma",
+   "Kai Ma",
+   "Ting Ma",
+   "Ilkay Oksuz",
+   "Robbie Holland",
+   "Arlindo L. Oliveira",
+   "Jimut Bahan Pal",
+   "Xuan Pei",
+   "Maoying Qiao",
+   "Anindo Saha",
+   "Raghavendra Selvan",
+   "Linlin Shen",
+   "Joao Lourenco Silva",
+   "Ziga Spiclin",
+   "Sanjay Talbar",
+   "Dadong Wang",
+   "Wei Wang",
+   "Xiong Wang",
+   "Yin Wang",
+   "Ruiling Xia",
+   "Kele Xu",
+   "Yanwu Yan",
+   "Mert Yergin",
+   "Shuang Yu",
+   "Lingxi Zeng",
+   "YingLin Zhang",
+   "Jiachen Zhao",
+   "Yefeng Zheng",
+   "Martin Zukovec",
+   "Richard Do",
+   "Anton Becker",
+   "Amber Simpson",
+   "Ender Konukoglu",
+   "Andras Jakab",
+   "Spyridon Bakas",
+   "Leo Joskowicz",
+   "Bjoern Menze"
+  ],
+  "primary": "eess.IV",
+  "categories": [
+   "eess.IV",
+   "cs.CV"
+  ]
+ },
+ {
+  "id": "2406.15354",
+  "version": 1,
+  "published": "2024-03-19T00:59:12Z",
+  "updated": "2024-03-19T00:59:12Z",
+  "title": "Can Specific THz Fields Induce Collective Base-Flipping in DNA? A Stochastic Averaging and Resonant Enhancement Investigation Based on a New Mesoscopic Model",
+  "authors": [
+   "Wang Sang Koon",
+   "Houman Owhadi",
+   "Molei Tao",
+   "Tomohiro Yanao"
+  ],
+  "primary": "physics.bio-ph",
+  "categories": [
+   "physics.bio-ph"
+  ]
+ }
+]
