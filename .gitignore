@@ -238,6 +238,8 @@ research/paper/paper.bbl
 # A task's own files are always tracked, whatever the patterns above (an input log, a skill resource).
 !tasks/*/use-cases/files/**
 !tasks/*/skill/**
+# ...except the bytecode Python writes when a skill's tool runs.
+tasks/*/skill/**/__pycache__/
 !old-versions/*/use-cases/files/**
 !old-versions/*/skill/**
 
