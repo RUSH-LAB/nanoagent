@@ -12,10 +12,11 @@ it computes EXPECTED in under LIMIT seconds, says right for a made-up run that l
 for the same run with one value changed, naming it.
 
 EXPECTED is the result in the skill's form, so the right run is built from it alone: a list of the lines inside the
-final reply's <answer> ... </answer>, or {workspace path: text} for the files the agent must leave. The made-up
-run's workspace starts with the case's files, as a run's does; a verifier whose result the task's tools must
-produce (such as moves played by clicking in an app) may define ``right_workspace(workspace, expected)``, which
-makes that result in the made-up run's workspace with those tools, and is never used when judging a real run.
+final reply's <answer> ... </answer>, {workspace path: text} for the files the agent must leave, or both as
+{"answer": lines, "files": {workspace path: text}}. The made-up run's workspace starts with the case's files, as a
+run's does; a verifier whose result the task's tools must produce (such as moves played by clicking in an app) may
+define ``right_workspace(workspace, expected)``, which makes that result in the made-up run's workspace with those
+tools, and is never used when judging a real run.
 """
 
 import json
@@ -68,7 +69,15 @@ def runs(expected) -> tuple[tuple[str | None, dict[str, str]], tuple[str | None,
         last = sorted(expected)[-1]
         text, word = changed(expected[last])
         return (None, expected), (None, {**expected, last: text}), word
-    raise ValueError(f"EXPECTED must be the answer's lines (a nonempty list of str) or the files left ({{workspace path: text}}), not {expected!r}")
+    if isinstance(expected, dict) and set(expected) == {"answer", "files"}:
+        (answer, _), (wrong, _), word = runs(expected["answer"])
+        files = expected["files"]
+        if not (isinstance(files, dict) and files and all(isinstance(name, str) and isinstance(text, str) for name, text in files.items())):
+            raise ValueError(f"EXPECTED's files must be {{workspace path: text}}, not {files!r}")
+        return (answer, files), (wrong, files), word
+    raise ValueError(
+        f"EXPECTED must be the answer's lines (a nonempty list of str), the files left ({{workspace path: text}}) or both ({{\"answer\": lines, \"files\": files}}), not {expected!r}"
+    )
 
 
 def replies(answer: str | None) -> list[str]:
