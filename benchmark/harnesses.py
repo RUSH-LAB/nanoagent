@@ -270,9 +270,17 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
         search.insert(1, node_bin)
         # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
         readable |= {Path(node), node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve()}
-    search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
+    # macOS's developer tools in /usr/bin (git, make, cc) are xcrun shims, which write a lookup cache in the
+    # system's temp folder on every call (an error line each, as the sandbox hides it) and run the tool with
+    # TMPDIR set to that folder: the tools themselves, in the active developer folder, come before /usr/bin,
+    # with the SDK the shim would give them.
+    developer = Path(subprocess.run(["xcode-select", "--print-path"], capture_output=True, text=True, check=True).stdout.strip())
+    sdk = subprocess.run(["xcrun", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
+    readable.add(developer)
+    search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", developer / "usr/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
     env = {name: os.environ[name] for name in credentials}
     env.update(
+        SDKROOT=sdk,
         PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
         HOME=str(home),
         TMPDIR=str(temp),
@@ -1284,6 +1292,23 @@ class HermesRelay:
         return result
 
 
+# Hermes 0.19.0's execute_code binds its RPC socket in /tmp on macOS (always, to keep the path under 104
+# bytes), which the sandbox hides, so every call failed with ENOENT, and has no setting for it. Its socket
+# goes where Linux's goes, tempfile.gettempdir(): the run's short temp folder (TMPDIR).
+HERMES_SOCKET_DIR = '    _sock_tmpdir = "/tmp" if sys.platform == "darwin" else tempfile.gettempdir()\n'
+
+
+def hermes_socket_in_temp(module: Any) -> None:
+    """Redefines ``module.execute_code`` (Hermes's registry calls it by name) with its socket folder the
+    run's temp folder; fails if the shipped line is not there exactly once."""
+    function = module.execute_code
+    source = inspect.getsource(function)
+    if source.count(HERMES_SOCKET_DIR) != 1:
+        raise RuntimeError(f"Hermes's execute_code ({module.__file__}) no longer chooses its socket folder as 0.19.0 does")
+    patched = source.replace(HERMES_SOCKET_DIR, "    _sock_tmpdir = tempfile.gettempdir()\n")
+    exec(compile("\n" * (function.__code__.co_firstlineno - 1) + patched, module.__file__, "exec"), module.__dict__)
+
+
 def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
     model, provider = required(options, "model"), required(options, "provider")
     base_url, key = required(options, "base_url"), required(options, "api_key_env")
@@ -1295,6 +1320,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         import run_agent
         from gateway.session_context import declare_stateless_channel
         from hermes_cli import oneshot
+        from tools import code_execution_tool
     except ImportError as error:
         raise FileNotFoundError(f"Hermes Agent is not installed: run install.sh ({error})") from None
     callbacks = {name for name in inspect.signature(run_agent.AIAgent.__init__).parameters if name.endswith("_callback")}
@@ -1374,6 +1400,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # proxy's 127.0.0.1, so that address goes direct, where it is rewritten to base_url.
     os.environ.update(NO_PROXY=f"{os.environ['NO_PROXY']},{OPENROUTER_HOST}", no_proxy=f"{os.environ['no_proxy']},{OPENROUTER_HOST}")
     os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=f"https://{OPENROUTER_HOST}{route.path}", OPENROUTER_API_KEY=os.environ[key])
+    hermes_socket_in_temp(code_execution_tool)
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)
     shipped, run_agent.AIAgent = run_agent.AIAgent, ProfiledAgent

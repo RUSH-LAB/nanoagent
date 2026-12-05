@@ -244,5 +244,3 @@ research/paper/paper.bbl
 # A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
 !tasks/*/env/
 
-# Each running harness's sandbox folder (run.work_use_case), removed when it ends.
-.sandbox/

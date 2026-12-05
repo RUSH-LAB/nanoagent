@@ -66,7 +66,11 @@ from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
-SANDBOXES = plugins.ROOT / ".sandbox"
+# Every run's sandbox folder is ~/.cache/taskbench/<8 random characters>/: a short path whatever the checkout's, so
+# the Unix sockets a harness binds in its temp folder fit macOS's 104 bytes (103 and the closing NUL). The longest
+# is Hermes's execute_code's, tmp/hermes_rpc_<32 hex>.sock (harnesses.hermes_socket_in_temp).
+SANDBOXES = Path.home() / ".cache" / "taskbench"
+LONGEST_SOCKET = Path("x" * 8, "tmp", f"hermes_rpc_{'0' * 32}.sock")
 # A Python runner: harnesses.py, run without its folder on sys.path (-P), so it never lists benchmark/, which
 # the sandbox refuses; its one sibling module, profiler.py, is loaded from its file.
 RUNNER = (
@@ -547,14 +551,14 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
-    # The run's sandbox folder, .sandbox/<8 random characters>/, short so a Unix socket's path in its temp folder
-    # fits macOS's 104 bytes (a run folder's path is longer): the task's Python environment, built offline
+    # The run's sandbox folder (SANDBOXES), short so a Unix socket's path in its temp folder fits macOS's 104 bytes
+    # (a run folder's path is longer): the task's Python environment, built offline
     # before the harness starts, off its clock (the harness reads it and the Python install it runs on), and
     # the harness's home, temp and bin (coding_environment). The verifier runs in that environment too, which the
     # harness cannot write: once before the harness starts, so a verifier that cannot compute its EXPECTED fails
     # the setup, and once its run is recorded. Removed then: raw/ keeps the harness's records.
     skill = case.skill.read_text(encoding="utf-8")
-    SANDBOXES.mkdir(exist_ok=True)
+    SANDBOXES.mkdir(parents=True, exist_ok=True)
     sandbox = Path(tempfile.mkdtemp(prefix="", dir=SANDBOXES))
     try:
         venv = sandbox / "venv"
@@ -580,6 +584,9 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"input_modalities must hold text and maybe image, not {config.input_modalities}")
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
+    socket = os.fsencode(SANDBOXES.resolve() / LONGEST_SOCKET)
+    if len(socket) > 103:
+        raise ValueError(f"a run's longest Unix socket, {os.fsdecode(socket)}, is {len(socket)} bytes, over macOS's 103: the home folder's path is too long")
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
     if not use_cases:
         raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
