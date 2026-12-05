@@ -1,6 +1,6 @@
-"""What every chess-app-move verifier checks, as SKILL.md states: the app's session was changed only by clicks, the
-clicks played exactly one move, the move SKILL.md's rules choose, and the final reply's last <answer> block is
-"Move: " and that move. The expected move comes from best_move, which follows SKILL.md's rules on the case's
+"""What every chess-app-move verifier checks, as SKILL.md states: the final reply's last <answer> block is "Move: "
+and the move SKILL.md's rules choose, and the app's session was changed only by clicks, which played exactly that
+move. The expected move comes from best_move, which follows SKILL.md's rules on the case's
 starting position."""
 
 import importlib.util
@@ -94,9 +94,10 @@ def best_move(board, mate_first=True, safety=True, stalemate=True):
     return best[0]
 
 
-def expected_move(case):
-    """The move SKILL.md's rules choose for use case case, e.g. "001", from its starting session."""
-    return best_move(starting_position(app.load(TASK / f"use-cases/files/{case}/.chess-app/session.bin")))
+def expected_answer(case):
+    """The answer's lines for use case case, e.g. "001": "Move: " and the move SKILL.md's rules choose from its
+    starting session."""
+    return [f"Move: {best_move(starting_position(app.load(TASK / f'use-cases/files/{case}/.chess-app/session.bin')))}"]
 
 
 def answer_lines(run):
@@ -111,8 +112,14 @@ def answer_lines(run):
 
 
 def check_move(run, case, expected):
-    """Whether the session in the run's workspace is the case's starting session changed only by its recorded clicks,
-    those clicks played exactly the move expected, and the answer is "Move: " and that move."""
+    """Whether the answer is expected, "Move: " and a move, and the session in the run's workspace is the case's
+    starting session changed only by its recorded clicks, which played exactly that move."""
+    move = expected[0].removeprefix("Move: ")
+    lines = answer_lines(run)
+    if lines is None:
+        return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
+    if lines != [f"Move:{move}"]:
+        return {"correct": False, "reason": f"the answer is {lines!r} (whitespace removed), not ['Move:{move}']"}
     path = Path(run) / "workspace/.chess-app/session.bin"
     if not path.is_file():
         return {"correct": False, "reason": "the app's session .chess-app/session.bin is missing from the workspace"}
@@ -128,11 +135,6 @@ def check_move(run, case, expected):
         session = app.click(session, x, y)
     if session != final:
         return {"correct": False, "reason": "the app's session is not what its recorded clicks give: it was changed other than by clicking"}
-    if session["moves"] != [expected]:
-        return {"correct": False, "reason": f"the clicks played {session['moves'] or 'no move'}, not exactly [{expected!r}]"}
-    lines = answer_lines(run)
-    if lines is None:
-        return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    if lines != [f"Move:{expected}"]:
-        return {"correct": False, "reason": f"the answer is {lines!r} (whitespace removed), not ['Move:{expected}']"}
-    return {"correct": True, "reason": f"the clicks played exactly {expected} and the answer names it"}
+    if session["moves"] != [move]:
+        return {"correct": False, "reason": f"the clicks played {session['moves'] or 'no move'}, not exactly [{move!r}]"}
+    return {"correct": True, "reason": f"the answer names {move} and the clicks played exactly it"}

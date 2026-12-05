@@ -1,8 +1,8 @@
 """Use case 003 of chess-app-move: the move SKILL.md's rules choose in the case's starting session, played by clicks."""
 
-from move import check_move, expected_move
+from move import check_move, expected_answer
 
-EXPECTED = expected_move("003")
+EXPECTED = expected_answer("003")
 
 
 def check(run):
