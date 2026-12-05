@@ -60,7 +60,7 @@ A meal is a choice of between 1 and `max_dishes` different allowed dishes, each 
 
 Components are cooked in **whole batches**. For each component, add up the servings of it the meal needs: from every serving of every dish, and from every batch of any other component that uses it. Then cook the smallest whole number of batches that gives at least that many servings. A batch is always cooked whole, so it takes its full ingredient amounts from the pantry even when part of it is left over; and a batch of a component that uses another component needs that one's servings in turn.
 
-The meal takes from the pantry, for each ingredient, the grams in all its dish servings plus the grams in all the batches cooked. It can be cooked only if, for every ingredient, that is at most `on_hand_g`.
+The meal takes from the pantry, for each ingredient: the grams listed directly in each dish's recipe times that dish's servings, plus the grams listed directly in each component's recipe times the batches of it cooked. A component's ingredients reach the pantry only through its batches, never a second time through the servings that use it. The meal can be cooked only if, for every ingredient, what it takes is at most `on_hand_g`.
 
 The meal's **cost** is the cost of everything it takes from the pantry: for each ingredient, the grams taken divided by 100 times `cost_cents`.
 
