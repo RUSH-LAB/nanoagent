@@ -1,0 +1,4 @@
+_ > check.CheckConfig:
+
+# The task in tasks/ to check (e.g. task=bill-split): required, given on the command line.
+task: null

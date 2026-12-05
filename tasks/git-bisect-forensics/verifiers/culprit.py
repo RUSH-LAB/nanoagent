@@ -69,7 +69,8 @@ def statuses(files):
 
 
 def solve(history_file):
-    """[(test, first bad, last good, skipped)] for every test bad at the newest commit of ``history_file``, A to Z."""
+    """The answer's lines: "<test>: first bad <id>, last good <id>, skipped <ids or none>" for every test bad at the
+    newest commit of ``history_file``, A to Z."""
     commits = json.loads(Path(history_file).read_text(encoding="utf-8"))["commits"]
     by_id = {commit["id"]: commit for commit in commits}
     main = [commits[-1]]
@@ -94,7 +95,7 @@ def solve(history_file):
         last_good = next(index for index in range(newest, -1, -1) if status(test, index) == "good")
         first_bad = next(index for index in range(last_good + 1, newest + 1) if status(test, index) == "bad")
         skipped = [main[index]["id"] for index in range(last_good + 1, first_bad) if status(test, index) == "skip"]
-        expected.append((test, main[first_bad]["id"], main[last_good]["id"], skipped))
+        expected.append(f"{test}: first bad {main[first_bad]['id']}, last good {main[last_good]['id']}, skipped {', '.join(skipped) or 'none'}")
     return expected
 
 
@@ -109,14 +110,13 @@ def answer_lines(run):
 
 
 def check_culprits(run, expected):
-    """Whether the answer has one right line per test of ``expected``, a list of (test, first bad, last good, skipped)."""
+    """Whether the answer is the expected lines, whitespace ignored."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    wanted = [f"{test}: first bad {first_bad}, last good {last_good}, skipped {', '.join(skipped) or 'none'}" for test, first_bad, last_good, skipped in expected]
-    for line, want in zip(lines, wanted):
+    for line, want in zip(lines, expected):
         if re.sub(r"\s", "", line) != re.sub(r"\s", "", want):
             return {"correct": False, "reason": f"the answer says {line!r}, not {want!r}"}
-    if len(lines) != len(wanted):
-        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
+    if len(lines) != len(expected):
+        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}: {lines}"}
     return {"correct": True, "reason": "every test's culprit is right"}

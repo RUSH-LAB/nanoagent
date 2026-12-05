@@ -9,12 +9,14 @@ FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 
 
 def solve(case, facts):
-    """{name: (decision, offer id or None)}, in the order of case's trip records; facts is {name: what the request says}."""
+    """The answer's lines, "<name>: <decision>" and, unless it is REFUSE, " <offer id>", in the order of case's trip
+    records; facts is {name: what the request says}."""
     trips = json.loads((FILES / case / "trips.json").read_text(encoding="utf-8"))
     offers = [offer for offer in json.loads((FILES / case / "offers.json").read_text(encoding="utf-8")) if offer["seats_available"]]
     if list(facts) != [trip["traveller_name"] for trip in trips]:
         raise ValueError(f"case {case}: the facts must name the travellers of trips.json, in order")
-    return {trip["traveller_name"]: decide(trip, facts[trip["traveller_name"]], offers) for trip in trips}
+    decisions = [(trip["traveller_name"], *decide(trip, facts[trip["traveller_name"]], offers)) for trip in trips]
+    return [f"{name}: {decision}" + (f" {offer}" if offer else "") for name, decision, offer in decisions]
 
 
 def route(offer):

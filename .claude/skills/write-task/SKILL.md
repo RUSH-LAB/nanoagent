@@ -58,7 +58,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 ## 5. The verifiers
 
-`verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`; `EXPECTED` is a JSON value. It runs in the task's `env/`, so it imports only the standard library, the modules beside it and the packages `env/` lists: a package it needs goes into `env/pyproject.toml`, never the root one.
+`verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. `EXPECTED` is the result in the skill's form, so a right run can be built from it alone: the list of lines inside `<answer> ... </answer>` (e.g. `["Serves: 10", "pasta: 1250 g", ...]`), or, when the answer is files the agent leaves, `{workspace path: text}`. It runs in the task's `env/`, so it imports only the standard library, the modules beside it and the packages `env/` lists: a package it needs goes into `env/pyproject.toml`, never the root one.
 
 `EXPECTED` is never a pasted answer. The verifier computes it with code from the case's original input: its starting files, read from `tasks/<task>/use-cases/` and never from the run's workspace, which the agent may have changed, or the data its prompt tells in words. The solver, written from the skill's rules, sits beside the verifiers in `verifiers/` and is shared by the five cases:
 
@@ -67,7 +67,7 @@ from pathlib import Path
 
 from recipe import scale  # verifiers/recipe.py
 
-EXPECTED = scale(Path(__file__).resolve().parent.parent / "use-cases/files/001/lasagna.txt", serves=10)
+EXPECTED = scale(Path(__file__).resolve().parent.parent / "use-cases/files/001/lasagna.txt", serves=10)  # the answer's lines
 ```
 
 Where the input cannot give the answer (such as what an image depicts), the verifier holds only those ground-truth facts and computes the rest from them. `check(run)` compares the agent's answer with `EXPECTED`.
@@ -87,25 +87,27 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 ```
 
-A verifier is deterministic, with no model, network, clock or randomness, and fast: a case's computation takes well under a minute. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
+A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
 
 ## 6. Checklist before committing
 
-Every box must hold. Check the ones marked (code) with a program, not by eye.
+Every box must hold. The ones marked (code) are checked by `./run.sh check task=<task>`, which must pass; check the rest by reading.
 
 Task
-- [ ] Written to `tasks/<task>/` in the layout of section 1.
-- [ ] `env/` holds `.python-version`, `pyproject.toml` and `uv.lock`, with every package the skill's tools, the job or the verifiers need.
+- [ ] (code) Written to `tasks/<task>/` in the layout of section 1.
+- [ ] (code) `env/` holds `.python-version` (one exact Python), `pyproject.toml` and a current `uv.lock`.
+- [ ] `env/` lists every package the skill's tools, the job or the verifiers need.
 
 Skill
+- [ ] (code) Its frontmatter holds its folder's name and a one-line description of 30 to 200 characters, and it never mentions `answer.json`.
 - [ ] Plain English and general, with every rule that decides the answer.
 - [ ] If the answer is in the reply, it states exactly the lines the reply ends with between `<answer>` and `</answer>`.
 - [ ] If the answer is in files, it states exactly which files must exist (name, columns, order, number format) and which must not change.
 - [ ] Any tools are in `tools/`, general, free of case data and described in SKILL.md.
-- [ ] (code) Any Python tools pass `uv run ruff check .`.
+- [ ] (code) The task's Python, its tools and verifiers, passes ruff.
 
 Use cases
-- [ ] (code) Exactly 5, and no prompt names the skill.
+- [ ] (code) Exactly 5, and no prompt names the skill or `answer.json`.
 - [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
@@ -114,5 +116,7 @@ Use cases
 Verifiers
 - [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.
 - [ ] Each is deterministic and checks only what the skill states.
-- [ ] (code) Each computes its EXPECTED in well under a minute.
+- [ ] (code) Each computes its EXPECTED, in the skill's form, in under 30 seconds.
 - [ ] (code) Each says right for a run that follows the skill literally, also with free text around `<answer> ... </answer>`, and says wrong for the same run with one value changed, naming that value.
+
+Then pilot the task as README.md's "Submitting a task" says.

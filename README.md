@@ -4,6 +4,7 @@
 bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
 ./run.sh sweep      # every task × harness × model in benchmark/sweep.yaml, 16 at once
 ./run.sh view       # the dashboard of the finished runs
+./run.sh check task=<task>   # whether a task may be submitted, with no model call
 ```
 
 OpenRouter reserves credit for every model call in flight, as much as it could cost at the output limit, and refuses one it cannot reserve for (402), which fails the run. So before any run starts, the sweep checks that the key can pay now for one such call per run going at once, and fails if it cannot.
@@ -31,7 +32,7 @@ Each student writes five tasks, each one skill and its five use cases. The bench
 - **Five cases** that differ in substance (a typical case, edge cases, a tricky rule), each with EXPECTED computed by its verifier's code, never by a model, and no live data.
 - **Workspace files** (`"files"`) are copied into the agent's workspace before it starts. A uv project among them is synced offline before the harness starts, off the clock.
 - **Network**: none but the model, unless the case lists the hosts it needs (`"hosts"`); only those are reachable.
-- **The verifier**: Python defining `EXPECTED` (a JSON value) and `check(run)`, which returns `{"correct": bool, "reason": str}`. It runs in its task's env/, in a Python of its own (`plugins.judge`: `-I`, with only its own folder importable), so it imports only the standard library, env/'s packages and the modules beside it. `EXPECTED` is never a pasted answer: the verifier computes it with code from the case's original input, its starting files read from `tasks/<task>/use-cases/` (never from the run's workspace, which the agent may have changed) or the data its prompt tells in words, with the solver its five cases share beside them in `verifiers/`. Only what the input cannot give (such as what an image depicts) is held as ground-truth facts, and the rest is computed from them. `check(run)` compares the agent's answer with `EXPECTED`. `run` is the run's folder: `run / "workspace"` holds the files the agent left, untouched, `run / "transcript.json"` every entry of the run, its last reply among them, and `run / "raw"` the exact model requests and responses (outside the workspace: the agent never sees its own logs). Deterministic (no model, network, clock or randomness) and fast (a case's computation well under a minute), it checks only what SKILL.md states, for the reply and the workspace; an answer in the reply is read only from the last `<answer> ... </answer>` block of the final reply, whitespace and blank lines ignored; it accepts every answer the skill allows, and its reason names the first mismatch. It computes EXPECTED and reads the final reply like this:
+- **The verifier**: Python defining `EXPECTED` and `check(run)`, which returns `{"correct": bool, "reason": str}`. It runs in its task's env/, in a Python of its own (`plugins.judge`: `-I`, with only its own folder importable), so it imports only the standard library, env/'s packages and the modules beside it. `EXPECTED` is the result in the skill's form: the list of lines inside the final reply's `<answer> ... </answer>`, or, when the answer is files the agent leaves, `{workspace path: text}`. It is never a pasted answer: the verifier computes it with code from the case's original input, its starting files read from `tasks/<task>/use-cases/` (never from the run's workspace, which the agent may have changed) or the data its prompt tells in words, with the solver its five cases share beside them in `verifiers/`. Only what the input cannot give (such as what an image depicts) is held as ground-truth facts, and the rest is computed from them. `check(run)` compares the agent's answer with `EXPECTED`. `run` is the run's folder: `run / "workspace"` holds the files the agent left, untouched, `run / "transcript.json"` every entry of the run, its last reply among them, and `run / "raw"` the exact model requests and responses (outside the workspace: the agent never sees its own logs). Deterministic (no model, network, clock or randomness) and fast (it computes EXPECTED in under 30 seconds), it checks only what SKILL.md states, for the reply and the workspace; an answer in the reply is read only from the last `<answer> ... </answer>` block of the final reply, whitespace and blank lines ignored; it accepts every answer the skill allows, and its reason names the first mismatch. It computes EXPECTED and reads the final reply like this:
 
 ```python
 import json
@@ -40,7 +41,7 @@ from pathlib import Path
 
 from payments import top_payer  # the solver the five cases share, in verifiers/payments.py
 
-EXPECTED = top_payer(Path(__file__).resolve().parent.parent / "use-cases/files/001/payments.csv")
+EXPECTED = [f"Top payer: {top_payer(Path(__file__).resolve().parent.parent / 'use-cases/files/001/payments.csv')}"]
 
 
 def check(run):
@@ -49,9 +50,13 @@ def check(run):
     blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
     if not blocks:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    answer = blocks[-1].strip()
-    return {"correct": answer == EXPECTED, "reason": f"the answer is {answer!r}, not {EXPECTED!r}" if answer != EXPECTED else "the answer is right"}
+    lines = [line.strip() for line in blocks[-1].splitlines() if line.strip()]
+    return {"correct": lines == EXPECTED, "reason": f"the answer is {lines!r}, not {EXPECTED!r}" if lines != EXPECTED else "the answer is right"}
 ```
+
+## Submitting a task
+
+A student adds `tasks/<task>/` in a pull request. It must pass `./run.sh check task=<task>` (`benchmark/check.py`), which checks what write-task's checklist marks (code): the layout, SKILL.md's frontmatter, env/ and its lock, ruff, the prompts, and every verifier, run in the task's env/: it computes EXPECTED in under 30 seconds, says right for a made-up run that gives EXPECTED, literally and with free text around the answer, and says wrong for the same run with one value changed, naming it. Then a pilot runs its cases on every harness: `./run.sh sweep 'tasks=[<task>]'`. A task every harness solves in all 5 cases does not separate harnesses and goes back for revision.
 
 ## A run
 

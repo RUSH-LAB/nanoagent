@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def solve(operation, digits):
-    """The expected lines, {label: value}, for operation on the images whose cells hold digits, one string per image in
+    """The answer's lines, "Number 1: N", ... and "Result: ...", for operation on the images whose cells hold digits, one string per image in
     the order the prompt names them, by SKILL.md's arithmetic."""
     numbers = [int(cells) for cells in digits]
     if operation == "add":
@@ -25,7 +25,7 @@ def solve(operation, digits):
         result = str((Decimal(sum(numbers)) / len(numbers)).quantize(Decimal("0.01"), ROUND_HALF_UP))
     else:
         raise ValueError(f"unknown operation {operation!r}")
-    return {f"Number {position}": str(number) for position, number in enumerate(numbers, 1)} | {"Result": result}
+    return [f"Number {position}: {number}" for position, number in enumerate(numbers, 1)] + [f"Result: {result}"]
 
 
 def answer_lines(run):
@@ -39,14 +39,13 @@ def answer_lines(run):
 
 
 def check_answer(run, expected):
-    """Whether the answer is expected's lines, in order."""
+    """Whether the answer is the expected lines, in order."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    wanted = [f"{label}: {value}" for label, value in expected.items()]
-    for got, want in zip(lines, wanted):
+    for got, want in zip(lines, expected):
         if got != want:
             return {"correct": False, "reason": f"the answer has {got!r} where {want!r} belongs"}
-    if len(lines) != len(wanted):
-        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
+    if len(lines) != len(expected):
+        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}: {lines}"}
     return {"correct": True, "reason": "every number and the result are right"}

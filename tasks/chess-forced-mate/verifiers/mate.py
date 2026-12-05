@@ -11,8 +11,8 @@ import chess
 
 
 def solve(fen, most):
-    """{"mate_in": the fewest attacker moves, up to most, that force mate from the position, or None, "first_moves":
-    every first move that forces it, in alphabetical order}."""
+    """The answer's lines: "Mate in: N", the fewest attacker moves, up to most, that force mate from the position, and
+    "First moves: " with every first move that forces it, in alphabetical order; or only "Mate in: none"."""
     proven = {}
 
     def mates(board, n):
@@ -45,8 +45,8 @@ def solve(fen, most):
     for n in range(1, most + 1):
         firsts = sorted(move.uci() for move in list(board.legal_moves) if mates_with(board, move, n))
         if firsts:
-            return {"mate_in": n, "first_moves": firsts}
-    return {"mate_in": None, "first_moves": []}
+            return [f"Mate in: {n}", "First moves: " + ", ".join(firsts)]
+    return ["Mate in: none"]
 
 
 def answer_lines(run):
@@ -61,14 +61,11 @@ def answer_lines(run):
 
 
 def check_mate(run, expected):
-    """Whether the answer is expected["mate_in"] (None for none) with exactly expected["first_moves"], in order."""
+    """Whether the answer is the expected lines, whitespace ignored."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    if expected["mate_in"] is None:
-        wanted = ["Matein:none"]
-    else:
-        wanted = [f"Matein:{expected['mate_in']}", "Firstmoves:" + ",".join(expected["first_moves"])]
+    wanted = ["".join(line.split()) for line in expected]
     for index, (got, want) in enumerate(zip(lines, wanted), 1):
         if got != want:
             return {"correct": False, "reason": f"answer line {index} is {got!r} (whitespace removed), not {want!r}"}

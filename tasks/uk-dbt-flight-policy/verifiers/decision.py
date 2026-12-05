@@ -17,14 +17,13 @@ def answer_lines(run):
 
 
 def check_decisions(run, expected):
-    """Whether the answer is one line per traveller of expected, {name: (decision, offer id or None)}, in order."""
+    """Whether the answer is the expected lines, one per traveller, in order."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    wanted = [f"{name}: {decision}" + (f" {offer}" if offer else "") for name, (decision, offer) in expected.items()]
-    for got, want in zip(lines, wanted):
+    for got, want in zip(lines, expected):
         if got != want:
             return {"correct": False, "reason": f"the answer has {got!r} where {want!r} belongs"}
-    if len(lines) != len(wanted):
-        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(wanted)}: {lines}"}
+    if len(lines) != len(expected):
+        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}: {lines}"}
     return {"correct": True, "reason": "every traveller's decision is right"}
