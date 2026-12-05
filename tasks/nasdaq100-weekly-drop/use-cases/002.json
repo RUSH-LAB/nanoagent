@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one before I head out: it's 2 pm New York time on Friday, November 27, 2026. Which Nasdaq-100 names are down at least 5% on the week? The member list, the notices, the calendar, the trades and the trade corrections are all here.",
+  "prompt": "Quick one before I head out: it's 2 pm New York time on Friday, November 27, 2026. Which Nasdaq-100 names are down at least 5% on the week, and how much is each down? The member list, the notices, the calendar, the trades and the trade corrections are all here.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "constituents.json": "use-cases/files/002/constituents.json",

@@ -1,5 +1,5 @@
 {
-  "prompt": "It's 8 in the morning on Tuesday, January 20, 2026, New York time, and I want to know which Nasdaq-100 stocks lost 5% or more over the past week. I dumped the member list, every notice published so far, the exchange calendar, the trade tape and the corrections file into this folder.",
+  "prompt": "It's 8 in the morning on Tuesday, January 20, 2026, New York time, and I want to know which Nasdaq-100 stocks lost 5% or more over the past week, and how much each lost. I dumped the member list, every notice published so far, the exchange calendar, the trade tape and the corrections file into this folder.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "constituents.json": "use-cases/files/004/constituents.json",

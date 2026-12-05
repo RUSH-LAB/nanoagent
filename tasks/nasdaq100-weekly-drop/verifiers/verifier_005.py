@@ -39,7 +39,7 @@ NOTICES = [
     {"published": "2026-06-22 17:10", "kind": "other"},
     {"published": "2026-06-22 19:05", "kind": "other"},
     {"published": "2026-06-22 19:30", "kind": "rename", "symbol": "ADSK", "new": "RVNT", "date": "2026-07-01"},
-    {"published": "2026-06-22 20:00", "kind": "index", "index": "Nasdaq-100", "add": "TER", "remove": "LIN", "effective": "2026-06-29", "when": "open"},
+    {"published": "2026-06-22 20:00", "kind": "index", "index": "Nasdaq-100", "add": "TER", "remove": "LIN", "effective": "2026-06-30", "when": "open"},
     {"published": "2026-06-22 20:10", "kind": "index", "index": "Nasdaq Next Generation 100", "add": "INSM", "remove": "ZM", "effective": "2026-06-29", "when": "open"},
     {"published": "2026-06-23 16:30", "kind": "rename", "symbol": "SHOP", "new": "SHPF", "date": "2026-06-29"},
     {"published": "2026-06-24 16:10", "kind": "rename", "symbol": "NXPI", "new": "KOVA", "date": "2026-07-01"},
