@@ -28,8 +28,14 @@ or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any 
 count's (below) is refused. A model request for another model than the run's never goes to OpenRouter: the proxy answers it
 404 itself and logs it (``refused``), and the run goes on. Every harness asks for the run's model; such a
 request comes from a program the agent wrote and ran (one, on 2026-12-04, asked for a Claude model by its
-default name), and what the agent made of the refusal is its own doing, judged with the run. Other requests
-(a GET of the model list) pass through unchanged.
+default name), and what the agent made of the refusal is its own doing, judged with the run.
+
+The proxy alone holds the OpenRouter key. The harness gets a token of the run's own (:attr:`Proxy.token`),
+good only at this proxy, which every POST must carry (``Authorization: Bearer``) and which the proxy
+replaces with the key; one without it is answered 401 and logged (``refused``). The only GET is of
+OpenRouter's public model list (Hermes's, sent with no credential), which goes on with none; any other
+(``/credits``, ``/key``) is answered 404 and logged (``refused``). Neither fails the run: only a program the
+agent wrote sends one.
 
 A token count (``/messages/count_tokens``) is no model request. Claude Code asks for one when the Read tool
 reads a file its own rough estimate puts over a quarter of the Read limit (6250 of 25000 tokens), to decide
@@ -48,6 +54,7 @@ import gzip
 import http.client
 import json
 import os
+import secrets
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -67,6 +74,9 @@ BULK = {"messages", "input", "tools", "system", "instructions"}
 HOP_BY_HOP = {"connection", "keep-alive", "transfer-encoding", "te", "trailer", "upgrade", "proxy-connection", "host", "content-length"}
 # The most times a request no response began for is sent again.
 RESENDS = 3
+# The one GET a harness makes (Hermes, for its model metadata, with no credential): OpenRouter's public
+# model list, below its API root. It passes through with no credential; any other GET is refused.
+MODELS = "/models"
 
 
 class Unanswered(Exception):
@@ -294,12 +304,14 @@ class Server(ThreadingHTTPServer):
 class Proxy:
     """Serves on 127.0.0.1 while in its ``with``; ``base_url`` is OpenRouter's ``upstream`` API root through it."""
 
-    def __init__(self, upstream: str, model: str, provider: str, effort: str, max_output: int, raw: Path, max_uploads: int, slots: Path) -> None:
+    def __init__(self, upstream: str, key: str, model: str, provider: str, effort: str, max_output: int, raw: Path, max_uploads: int, slots: Path) -> None:
         parts = urlsplit(upstream)
         if parts.scheme != "https":
             raise ValueError(f"OpenRouter's base_url must be https: {upstream}")
         self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "calls.jsonl"
-        self.model = model
+        self.model, self.key = model, key
+        # The one credential the harness gets, good only here for this run: the proxy alone holds the key.
+        self.token = f"taskbench-{secrets.token_hex(24)}"
         self.bodies = raw
         self.bodies.mkdir(parents=True)
         self.count = 0
@@ -384,11 +396,27 @@ class Proxy:
                 with contextlib.suppress(ConnectionError):
                     super().handle()
 
+            def refused(self, status: int, message: str, body: dict[str, Any] | None = None) -> None:
+                """Answers a request the proxy does not send on, logged (``refused``); the run goes on."""
+                proxy.record({"t": time.time(), "command": self.command, "path": self.path, "refused": message, **({} if body is None else {"body": {name: value for name, value in body.items() if name not in BULK}})})
+                self.reply(status, json.dumps({"type": "error", "error": {"type": "not_found_error" if status == 404 else "authentication_error", "message": message}}).encode())
+
+            def authorized(self) -> bool:
+                if self.headers.get("Authorization") == f"Bearer {proxy.token}":
+                    return True
+                self.refused(401, "the request does not carry this run's token")
+                return False
+
             def do_GET(self) -> None:
+                if self.path.split("?")[0] != f"{proxy.root}{MODELS}":
+                    self.refused(404, f"GET {self.path} is not served here; the only GET is {proxy.root}{MODELS}")
+                    return
                 self.forward(None)
 
             def do_POST(self) -> None:
                 raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                if not self.authorized():
+                    return
                 try:
                     body = pinned(self.path.split("?")[0], json.loads(raw), proxy.provider, proxy.effort, proxy.max_output)
                 except ValueError as error:
@@ -396,9 +424,7 @@ class Proxy:
                     self.reply(400, json.dumps({"error": {"message": str(error)}}).encode())
                     return
                 if body.get("model") != proxy.model:
-                    message = f"model {body.get('model')!r} is not available here; the only model is {proxy.model!r}"
-                    proxy.record({"t": time.time(), "path": self.path, "refused": message, "body": {name: value for name, value in body.items() if name not in BULK}})
-                    self.reply(404, json.dumps({"type": "error", "error": {"type": "not_found_error", "message": message}}).encode())
+                    self.refused(404, f"model {body.get('model')!r} is not available here; the only model is {proxy.model!r}", body)
                     return
                 self.forward(body, self.path.split("?")[0].endswith(COUNT_TOKENS))
 
@@ -415,9 +441,10 @@ class Proxy:
                 encoded = None if body is None else json.dumps(body).encode()
                 stem = None if body is None or counting else proxy.number(self.path.split("?")[0], body, encoded)
                 data = None if encoded is None else gzip.compress(encoded)
-                headers = {name: value for name, value in self.headers.items() if name.lower() not in HOP_BY_HOP | {"content-encoding"}}
+                headers = {name: value for name, value in self.headers.items() if name.lower() not in HOP_BY_HOP | {"content-encoding", "authorization", "x-api-key"}}
                 if body is not None:
                     headers["Content-Encoding"] = "gzip"
+                    headers["Authorization"] = f"Bearer {proxy.key}"
                 upstream, sent, resent = None, None, []
                 # The harness may hang up before the stream ends (codex does once it has the response's last event).
                 # That is the harness's choice, not a failed call: the rest goes unwritten, but the response is still

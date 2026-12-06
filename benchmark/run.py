@@ -294,10 +294,10 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
     route = config.openrouter
     with (
-        Proxy(route.base_url, model, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
+        Proxy(route.base_url, os.environ[route.api_key_env], model, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
-        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, f"http://127.0.0.1:{egress}", venv, pythons)
+        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons)
     # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
@@ -316,7 +316,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, egress: str, venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
     file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
@@ -337,7 +337,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 
     try:
         # The run's sandbox folder, which holds the venv (work_use_case), gets the harness's home, temp and bin.
-        prefix, env = coding_environment(workspace, venv.parent, credentials={key}, egress=egress, venv=venv, reads=pythons, raw=raw)
+        prefix, env = coding_environment(workspace, venv.parent, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=pythons, raw=raw)
         name, _, source = skill
         shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
         runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )

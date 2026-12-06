@@ -28,7 +28,7 @@ Every runner reaches its model through OpenRouter: Claude Code through its Anthr
 Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
 route) through its chat completions. Each harness runs in a seatbelt sandbox of its own
 (:func:`coding_environment`): its workspace, a private home, the runtimes it needs, and nothing of
-other runs or the caller's home; no network but its model proxy and, through plugins.egress, its case's hosts.
+other runs or the caller's home, no other process; no network but its model proxy and, through plugins.egress, its case's hosts.
 """
 
 from __future__ import annotations
@@ -56,6 +56,7 @@ from datetime import datetime
 from importlib.metadata import version as installed_version
 from pathlib import Path
 from typing import Any, TextIO
+from urllib.parse import urlsplit
 
 from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage
 
@@ -237,17 +238,17 @@ def _spellings(path: Path) -> set[Path]:
     return spellings
 
 
-def coding_environment(workspace: Path, private: Path, *, credentials: set[str], egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
+def coding_environment(workspace: Path, private: Path, *, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
     folders it gets in ``private`` (the run's own short folder, run.work_use_case) and the run's ``raw``
     folder (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this
-    checkout's runners (with the npm harnesses' installed packages), and sees only the variables
-    ``credentials`` names of this process's. Nothing else exists, as it sees it: any other path, there or
+    checkout's runners (with the npm harnesses' installed packages), and gets the variables ``credentials``
+    gives (the run's own token for its model proxy, never the OpenRouter key) and none of this process's. Nothing else exists, as it sees it: any other path, there or
     not, answers that it is missing, whatever is asked of it (read, list, stat, test). Of the folders above
     the ones it reads only each one's own metadata is seen, so a path through it resolves, and only "/" is
     listed: dyld opens it to find the system's shared library cache, and no process starts without it.
-    It connects only to localhost: its model proxy, and ``egress``, the HTTPS proxy (plugins.egress)
-    that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
+    It can list no process and read no process's arguments, its own included. It connects only to two ports of localhost: ``proxy``'s, its
+    model proxy, and ``egress``'s, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
     HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
     and first on PATH, so its python and tools are the ones run."""
     executable = shutil.which("sandbox-exec")
@@ -278,7 +279,7 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
     sdk = subprocess.run(["xcrun", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
     readable.add(developer)
     search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", developer / "usr/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
-    env = {name: os.environ[name] for name in credentials}
+    env = dict(credentials)
     env.update(
         SDKROOT=sdk,
         PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
@@ -306,9 +307,9 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
     profile = [
         "(version 1)",
         "(allow default)",
-        # No network but to localhost: no DNS, and no host but through its model proxy and egress.
+        # No network but its model proxy and egress, on localhost: no DNS, no other local service.
         "(deny network-outbound)",
-        '(allow network-outbound (remote ip "localhost:*"))',
+        "(allow network-outbound " + " ".join(f'(remote ip "localhost:{urlsplit(url).port}")' for url in (proxy, egress)) + ")",
         # And the Unix sockets in the folders it writes (a Python multiprocessing manager's, in its temp folder).
         "(allow network-outbound " + " ".join(f"(remote unix-socket (subpath {_quoted(path)}))" for path in writable) + ")",
         # Every file it may not read does not exist, as it sees it: a path outside answers as a missing one
@@ -317,6 +318,10 @@ def coding_environment(workspace: Path, private: Path, *, credentials: set[str],
         "(deny file-read* file-test-existence (with errno ENOENT))",
         "(deny file-write* process-info* signal)",
         "(allow process-info* (target self))",
+        # No other process's argv, name or id: the kernel's process table and arguments (sysctl kern.proc.*,
+        # kern.procargs2, which no process-info rule covers) and sysmond, which pgrep asks for every process.
+        '(deny sysctl-read (sysctl-name-prefix "kern.proc"))',
+        '(deny mach-lookup (global-name "com.apple.sysmond"))',
         "(allow signal (target same-sandbox))",
         # "/" whole, its entries' names (the system's top folders): dyld aborts every process it cannot open it in.
         '(allow file-read* file-test-existence (literal "/") ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
