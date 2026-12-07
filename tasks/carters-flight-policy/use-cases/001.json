@@ -1,6 +1,7 @@
 {
-  "prompt": "Dana Ortiz from Wholesale needs to get from Atlanta to New York on December 22 for market week at our Times Square office. She'd like LaGuardia since it's closest, but Newark is fine with her too (it's about 16 miles from the office, LaGuardia about 9). The booking tool's results are attached. What should I book?",
+  "prompt": "Dana Ortiz from Wholesale needs to get from Atlanta to New York on {{+16d|%B %-d}} for market week at our Times Square office. She'd like LaGuardia since it's closest, but Newark is fine with her too (it's about 16 miles from the office, LaGuardia about 9). The booking tool's results are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

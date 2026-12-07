@@ -1,8 +1,8 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-9CXE-PQ5Z,Spirit Airlines,Economy,199.00,Sold out,No,Outbound,NK 1021,ATL,2026-12-16 06:30,LAS,2026-12-16 08:10,4h 40m
-B4KU-YWSX,Frontier Airlines,Economy,241.00,Available,No,Outbound,F9 2290,ATL,2026-12-16 07:05,DEN,2026-12-16 08:20,3h 15m
-B4KU-YWSX,Frontier Airlines,Economy,241.00,Available,No,Outbound,F9 1415,DEN,2026-12-16 09:10,LAS,2026-12-16 10:00,1h 50m
-QZWA-ME2Y,American Airlines,Economy,297.00,Available,No,Outbound,AA 1688,ATL,2026-12-16 08:00,DFW,2026-12-16 09:25,2h 25m
-QZWA-ME2Y,American Airlines,Economy,297.00,Available,No,Outbound,AA 2471,DFW,2026-12-16 10:15,LAS,2026-12-16 11:20,3h 5m
-8EG3-CPSG,Delta Air Lines,Economy,318.00,Available,No,Outbound,DL 1559,ATL,2026-12-16 09:20,LAS,2026-12-16 11:05,4h 45m
-S4TL-6YC9,Southwest Airlines,Economy,229.00,Available,Yes,Outbound,WN 3302,ATL,2026-12-16 10:45,LAS,2026-12-16 12:35,4h 50m
+9CXE-PQ5Z,Spirit Airlines,Economy,199.00,Sold out,No,Outbound,NK 1021,ATL,{{+10d}} 06:30,LAS,{{+10d}} 08:10,4h 40m
+B4KU-YWSX,Frontier Airlines,Economy,241.00,Available,No,Outbound,F9 2290,ATL,{{+10d}} 07:05,DEN,{{+10d}} 08:20,3h 15m
+B4KU-YWSX,Frontier Airlines,Economy,241.00,Available,No,Outbound,F9 1415,DEN,{{+10d}} 09:10,LAS,{{+10d}} 10:00,1h 50m
+QZWA-ME2Y,American Airlines,Economy,297.00,Available,No,Outbound,AA 1688,ATL,{{+10d}} 08:00,DFW,{{+10d}} 09:25,2h 25m
+QZWA-ME2Y,American Airlines,Economy,297.00,Available,No,Outbound,AA 2471,DFW,{{+10d}} 10:15,LAS,{{+10d}} 11:20,3h 5m
+8EG3-CPSG,Delta Air Lines,Economy,318.00,Available,No,Outbound,DL 1559,ATL,{{+10d}} 09:20,LAS,{{+10d}} 11:05,4h 45m
+S4TL-6YC9,Southwest Airlines,Economy,229.00,Available,Yes,Outbound,WN 3302,ATL,{{+10d}} 10:45,LAS,{{+10d}} 12:35,4h 50m

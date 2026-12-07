@@ -1,10 +1,10 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-EQA4-2R7Y,Delta Air Lines,Economy,248.00,Sold out,No,Outbound,DL 2210,ATL,2026-12-21 06:00,MSP,2026-12-21 07:40,2h 40m
-EQA4-2R7Y,Delta Air Lines,Economy,248.00,Sold out,No,Outbound,DL 1470,MSP,2026-12-21 08:20,SEA,2026-12-21 10:05,3h 45m
-MVG3-97VE,American Airlines,Economy,289.00,Available,No,Outbound,AA 1102,ATL,2026-12-21 06:40,DFW,2026-12-21 08:05,2h 25m
-MVG3-97VE,American Airlines,Economy,289.00,Available,No,Outbound,AA 2810,DFW,2026-12-21 09:05,SEA,2026-12-21 11:30,4h 25m
-WBMT-WT4B,United Airlines,Economy,336.00,Available,No,Outbound,UA 1520,ATL,2026-12-21 07:00,DEN,2026-12-21 08:20,3h 20m
-WBMT-WT4B,United Airlines,Economy,336.00,Available,No,Outbound,UA 931,DEN,2026-12-21 09:45,SEA,2026-12-21 11:35,2h 50m
-7JCF-667N,Delta Air Lines,Economy,462.00,Available,No,Outbound,DL 1745,ATL,2026-12-21 08:30,SEA,2026-12-21 11:20,5h 50m
-56N7-6WKM,Delta Air Lines,Economy,798.00,Available,Yes,Outbound,DL 1745,ATL,2026-12-21 08:30,SEA,2026-12-21 11:20,5h 50m
-SYC7-T7DH,Alaska Airlines,Economy,471.00,Available,No,Outbound,AS 763,ATL,2026-12-21 10:10,SEA,2026-12-21 12:55,5h 45m
+EQA4-2R7Y,Delta Air Lines,Economy,248.00,Sold out,No,Outbound,DL 2210,ATL,{{+15d}} 06:00,MSP,{{+15d}} 07:40,2h 40m
+EQA4-2R7Y,Delta Air Lines,Economy,248.00,Sold out,No,Outbound,DL 1470,MSP,{{+15d}} 08:20,SEA,{{+15d}} 10:05,3h 45m
+MVG3-97VE,American Airlines,Economy,289.00,Available,No,Outbound,AA 1102,ATL,{{+15d}} 06:40,DFW,{{+15d}} 08:05,2h 25m
+MVG3-97VE,American Airlines,Economy,289.00,Available,No,Outbound,AA 2810,DFW,{{+15d}} 09:05,SEA,{{+15d}} 11:30,4h 25m
+WBMT-WT4B,United Airlines,Economy,336.00,Available,No,Outbound,UA 1520,ATL,{{+15d}} 07:00,DEN,{{+15d}} 08:20,3h 20m
+WBMT-WT4B,United Airlines,Economy,336.00,Available,No,Outbound,UA 931,DEN,{{+15d}} 09:45,SEA,{{+15d}} 11:35,2h 50m
+7JCF-667N,Delta Air Lines,Economy,462.00,Available,No,Outbound,DL 1745,ATL,{{+15d}} 08:30,SEA,{{+15d}} 11:20,5h 50m
+56N7-6WKM,Delta Air Lines,Economy,798.00,Available,Yes,Outbound,DL 1745,ATL,{{+15d}} 08:30,SEA,{{+15d}} 11:20,5h 50m
+SYC7-T7DH,Alaska Airlines,Economy,471.00,Available,No,Outbound,AS 763,ATL,{{+15d}} 10:10,SEA,{{+15d}} 12:55,5h 45m

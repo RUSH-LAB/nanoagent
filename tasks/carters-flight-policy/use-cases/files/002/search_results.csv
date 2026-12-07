@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-CC6R-YFLJ,Spirit Airlines,Economy,249.00,Sold out,No,Outbound,NK 845,ATL,2026-12-18 06:00,ORD,2026-12-18 07:05,2h 5m
-SC35-V4LP,Delta Air Lines,Economy,268.00,Available,No,Outbound,DL 1180,ATL,2026-12-18 07:15,ORD,2026-12-18 08:20,2h 5m
-L9T8-4LCX,Delta Air Lines,Business,719.00,Available,No,Outbound,DL 1180,ATL,2026-12-18 07:15,ORD,2026-12-18 08:20,2h 5m
-GKRN-L4UM,American Airlines,Economy,291.00,Available,No,Outbound,AA 2231,ATL,2026-12-18 08:05,ORD,2026-12-18 09:10,2h 5m
-5TDA-EY57,United Airlines,Economy,305.00,Available,No,Outbound,UA 640,ATL,2026-12-18 09:30,ORD,2026-12-18 10:40,2h 10m
-ZY4U-2TG5,Delta Air Lines,Economy,334.00,Available,No,Outbound,DL 2245,ATL,2026-12-18 12:40,ORD,2026-12-18 13:45,2h 5m
+CC6R-YFLJ,Spirit Airlines,Economy,249.00,Sold out,No,Outbound,NK 845,ATL,{{+12d}} 06:00,ORD,{{+12d}} 07:05,2h 5m
+SC35-V4LP,Delta Air Lines,Economy,268.00,Available,No,Outbound,DL 1180,ATL,{{+12d}} 07:15,ORD,{{+12d}} 08:20,2h 5m
+L9T8-4LCX,Delta Air Lines,Business,719.00,Available,No,Outbound,DL 1180,ATL,{{+12d}} 07:15,ORD,{{+12d}} 08:20,2h 5m
+GKRN-L4UM,American Airlines,Economy,291.00,Available,No,Outbound,AA 2231,ATL,{{+12d}} 08:05,ORD,{{+12d}} 09:10,2h 5m
+5TDA-EY57,United Airlines,Economy,305.00,Available,No,Outbound,UA 640,ATL,{{+12d}} 09:30,ORD,{{+12d}} 10:40,2h 10m
+ZY4U-2TG5,Delta Air Lines,Economy,334.00,Available,No,Outbound,DL 2245,ATL,{{+12d}} 12:40,ORD,{{+12d}} 13:45,2h 5m

@@ -1,6 +1,7 @@
 {
-  "prompt": "marcus bell (store ops) has to be in seattle dec 21 for the new store opening. he flies out of atlanta and really wants a nonstop if at all possible. search results are attached, what should i book",
+  "prompt": "marcus bell (store ops) has to be in seattle {{+15d|%b %-d}} for the new store opening. he flies out of atlanta and really wants a nonstop if at all possible. search results are attached, what should i book",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

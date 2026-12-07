@@ -1,6 +1,7 @@
 {
-  "prompt": "Jess Okafor in Merchandise Planning is going to the Kidswear Sourcing Summit in Las Vegas on December 16, leaving from Atlanta. Her manager has already OK'd the trip and she just needs a regular economy seat. I've attached the search results. Which flight do I book?",
+  "prompt": "Jess Okafor in Merchandise Planning is going to the Kidswear Sourcing Summit in Las Vegas on {{+10d|%B %-d}}, leaving from Atlanta. Her manager has already OK'd the trip and she just needs a regular economy seat. I've attached the search results. Which flight do I book?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }
