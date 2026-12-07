@@ -1,0 +1,4 @@
+{
+  "prompt": "Mate in one, White to play: 7B/8/8/1p1Q1P2/1R6/1K6/P3B3/2k5 w - - 0 1\nWhich move mates? I keep finding moves that don't.",
+  "verifier": "verifiers/verifier_003.py"
+}

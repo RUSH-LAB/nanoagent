@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, could you please use the solve-mate skill to solve this chess puzzle? The puzzle id is custom, and the fen is k7/8/1K6/8/8/8/8/7R w - - 0 1. It’s mate in 1, and white is to move. The position is exactly the one given by that fen. I need the key move that forces checkmate within 1 move against any defense, and a legal main line that ends in checkmate, using UCI moves like e2e4 or e7e8q. When you put the answer in answer.json, use the same puzzle id custom.",
-  "verifier": "verifiers/verifier_010.py"
-}
