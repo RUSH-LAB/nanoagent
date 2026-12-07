@@ -5,16 +5,13 @@ description: Apply a sequence of insertions, deletions and undos to a binary sea
 
 # Tree operations
 
-Someone gives you a list of whole-number keys to insert into and delete from a tree, starting from an empty tree, and wants to know what the tree looks like at the end and how many rotations it took. Replay the operations exactly; a short Python script that follows the rules below is the safest way. Never guess a shape in your head.
+People come to you with a list of whole-number keys to insert into and delete from a tree that starts empty, and want to know what the tree looks like at the end and how many rotations it took. Replay the operations exactly rather than guessing a shape in your head; a short Python script that follows the rules below is the safest way.
 
-## The tree type
+## Which tree
 
-- A plain or ordinary binary search tree gets no balancing at all.
-- An AVL tree is balanced by the AVL rules below.
-- A red-black tree is the left-leaning red-black tree (the 2-3 variant), balanced by the red-black rules below, not the textbook variant with red right links.
-- If the request names no type, use an AVL tree and say so.
+A plain or ordinary binary search tree gets no balancing at all. An AVL tree is balanced by the AVL rules below. A red-black tree means the left-leaning red-black tree (the 2-3 variant), balanced by the red-black rules below, not the textbook variant with red right links. If the request names no type, use an AVL tree and say so.
 
-## Rules for every type
+## Rules for every tree
 
 - Apply the operations in exactly the order given. Never sort them or drop repeats: the order decides the shape.
 - An operation on a group of keys described rather than listed, such as "insert 1 through 20", "delete all the even keys" or "delete every key below 50", is one insertion or deletion per key, applied in increasing key order unless the person gives another order. A group described by the keys in the tree ("every key left that is below 50") means the keys in the tree when that operation starts.
@@ -54,9 +51,9 @@ An empty link counts as black, and a new node is red. The steps below decide eve
 
 Count every single rotation over all the operations. A double rotation counts as two. Rotations made by an operation that is later undone still count: undo never lowers the count, and an undo itself makes no rotation. Color changes are not rotations. A plain binary search tree never rotates.
 
-## The reply
+## Output format
 
-End your reply with `<answer>` on a line of its own, then `Root: ` and the final root's key (or `none` if the tree is empty), then `Rotations: ` and the total number of rotations, then one line per node of the final tree in increasing key order, `key: left L, right R`, where L and R are its children's keys or `none`, followed for a red-black tree by `, red` or `, black`, then `</answer>` on a line of its own.
+Your reply may say anything first, and ends with the answer: `<answer>` on a line of its own, then `Root: ` and the final root's key (or `none` if the tree is empty), then `Rotations: ` and the total number of rotations, then one line per node of the final tree in increasing key order, `key: left L, right R`, where L and R are its children's keys or `none`, followed for a red-black tree by `, red` or `, black`, then `</answer>` on a line of its own. Nothing else goes between `<answer>` and `</answer>`.
 
 For example, an AVL tree built by inserting 30, 20 and 10:
 

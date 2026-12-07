@@ -10,7 +10,7 @@ Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of 
 ## The files
 
 - `nasdaq100_YYYY-MM-DD.csv` (`Symbol,Company Name`): the index members as Nasdaq's website listed them, saved after trading on the date in the file's name. It holds every membership change in force by the end of that date.
-- `notices.txt`: the news published up to the moment, oldest first, each item starting `Published: YYYY-MM-DD HH:MM ET`: index changes, stock splits, spin-offs, ticker changes, dividends and other company news, in their own words. Read every one; Step 2 and Step 3 say which ones matter and how.
+- `notices.txt`: the news published up to the moment, oldest first, each item starting `Published: YYYY-MM-DD HH:MM ET`: index changes, stock splits, spin-offs, ticker changes, dividends and other company news, in their own words. Read every one; the sections on members and on each member's change say which ones matter and how.
 - `calendar.csv` (`date,open,close`): every trading session, with its open and close time. A date not listed has no session (a weekend or a market holiday). Some sessions close early.
 - `trades.csv` (`time,symbol,type,price,orig_time,orig_price`): the tick data up to the moment, in time order, from pre-market (from 04:00) through after-hours (until 20:00). All times are New York time (`YYYY-MM-DD HH:MM:SS`). A `trade` row is a trade at `price`, under the symbol the stock traded under at that time. A `cancel` or `correction` row, at the time it was reported, fixes the earlier trade of its symbol at `orig_time` and `orig_price`: after a `cancel` that trade never happened, so drop it; after a `correction` it happened at this row's `price` instead. Apply every cancel and correction before you use the trades.
 
@@ -23,7 +23,7 @@ Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of 
 
 You may read `trades.csv` directly instead. Either way, the cancels, the corrections and the rules below decide which trade is a stock's close.
 
-## Step 1: the week
+## Finding the week
 
 - A session has closed once its close time on its date has passed; a close at exactly the moment counts as closed.
 - **The end session** is the latest session that closed at or before the moment.
@@ -31,7 +31,7 @@ You may read `trades.csv` directly instead. Either way, the cancels, the correct
 
 The week is never counted in sessions (a week with a holiday has fewer) and never as "the same weekday last week" when that session had not yet closed at that clock time.
 
-## Step 2: the members
+## Who is a member
 
 Start from the members in the saved member list. Only a notice that a stock will become a component of the **Nasdaq-100 Index** (NDX) itself, replacing another, changes membership. Nasdaq's other indexes (the Nasdaq Q-50, the Nasdaq Next Generation 100 and the like) never do, whatever stocks they name.
 
@@ -39,11 +39,11 @@ Start from the members in the saved member list. Only a notice that a stock will
 - A notice may name a stock by its company name alone; the member list gives each member's company name.
 - When a later notice changes the date of a change announced earlier, the latest notice's date is the one that holds. When a later notice says a change announced earlier will not take place, it never happens.
 - Apply, in date order, every change in force after the end of the date the member list was saved and at or before the moment: the new stock joins and the stock it replaces leaves. A change in force only after the moment has not happened yet: ignore it.
-- A stock that joined during the week is a member, measured only from when it joined (Step 3); a stock removed by the moment is not in the answer.
+- A stock that joined during the week is a member, measured only from when it joined (see the next section); a stock removed by the moment is not in the answer.
 
 A ticker change does not change membership: from 09:30 on the date the notice says the new symbol starts trading, the member is known by its new symbol, and its trades before that date are under its old one. Use the symbol a stock has at the moment in the answer, and the symbol it traded under on each date when you look up its trades.
 
-## Step 3: each member's change
+## How much each member moved
 
 - **A stock's close in a session** is the price of its last trade from the session's open to its close time, both included, on that date. Pre-market and after-hours trades never count, and neither does any trade after the close time, even on a day that closes early. If the stock has no trade in that session (for example, trading was halted all day), its close is its close in the previous session, going back as many sessions as needed.
 - **A stock that joined during the week** (its Nasdaq-100 addition came into force after the start session's close and at or before the moment) is measured only for the time it has been a member. Its own start session is the latest session that closed at or before the moment its addition came into force, and it takes the place of the start session everywhere below, splits and spin-offs included. That may be the start session itself, or even the end session (a change of 0.00%). Every other member uses the start session.
@@ -54,9 +54,11 @@ A ticker change does not change membership: from 09:30 on the date the notice sa
 - **The change** is (end close − adjusted start close) / adjusted start close × 100, in percent. Round no intermediate value; round only the change, to two decimals, half away from zero (−4.995 becomes −5.00, −4.994 becomes −4.99).
 - A stock **fell 5% or more** exactly when its rounded change is −5.00 or lower.
 
-## Your reply
+In your reply, explain briefly how you found the week, the members and any adjustment.
 
-Explain briefly how you found the week, the members and any adjustment, then end the reply with `<answer>`, then one line for every member that fell 5% or more, then `</answer>`, each on a line of its own and nothing else inside. Each line is the stock's symbol at the moment, a space, and its rounded change with exactly two decimals, a hyphen-minus sign (`-`) and a percent sign, in alphabetical order of symbol. If no member fell 5% or more, put nothing between the two lines. For example:
+## Output format
+
+Your reply may say anything first, and ends with `<answer>`, then one line for every member that fell 5% or more, then `</answer>`, each on a line of its own and nothing else inside. Each line is the stock's symbol at the moment, a space, and its rounded change with exactly two decimals, a hyphen-minus sign (`-`) and a percent sign, in alphabetical order of symbol. If no member fell 5% or more, put nothing between the two lines. For example:
 
 ```
 <answer>
