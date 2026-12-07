@@ -12,7 +12,7 @@ RECORD = {
     'on_leadership_team': False,
     'origin': 'BOS',
     'destination': 'HNL',
-    'travel_date': dated('+29d'),
+    'travel_date': dated('+29d>work'),
     'return_date': '',
     'booking_date': dated('+0d'),
     'purpose': 'Customer conference in Honolulu',

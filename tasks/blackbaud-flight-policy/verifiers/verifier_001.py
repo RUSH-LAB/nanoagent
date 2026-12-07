@@ -12,7 +12,7 @@ RECORD = {
     'on_leadership_team': False,
     'origin': 'ORD',
     'destination': 'LAX',
-    'travel_date': dated('+28d'),
+    'travel_date': dated('+28d>work'),
     'return_date': '',
     'booking_date': dated('+0d'),
     'purpose': 'Nonprofit customer conference in Los Angeles',

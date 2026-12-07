@@ -1,9 +1,9 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-94GV-GRYF,United Airlines,Economy,259.00,Available,Yes,Outbound,UA 1911,ORD,{{+28d}} 07:15,LAX,{{+28d}} 09:05,3h 50m
-P467-L4U5,American Airlines,Economy,284.00,Available,No,Outbound,AA 2292,ORD,{{+28d}} 09:50,LAX,{{+28d}} 11:40,3h 50m
-B9VC-7T3Y,United Airlines,Economy,301.00,Available,No,Outbound,UA 800,ORD,{{+28d}} 13:30,LAX,{{+28d}} 15:20,3h 50m
-ACPF-ES5J,Southwest Airlines,Economy,733.64,Available,No,Outbound,WN 1717,ORD,{{+28d}} 16:15,DEN,{{+28d}} 17:25,2h 10m
-ACPF-ES5J,Southwest Airlines,Economy,733.64,Available,No,Outbound,WN 1249,DEN,{{+28d}} 18:50,LAX,{{+28d}} 20:00,2h 10m
-XPLW-GPYJ,Alaska Airlines,Economy,731.60,Available,No,Outbound,AS 1081,ORD,{{+28d}} 16:35,SFO,{{+28d}} 18:35,4h 00m
-XPLW-GPYJ,Alaska Airlines,Economy,731.60,Available,No,Outbound,AS 2293,SFO,{{+28d}} 19:30,LAX,{{+28d}} 20:40,1h 10m
-S3RR-ER23,Alaska Airlines,Economy,863.28,Available,No,Outbound,AS 2877,ORD,{{+28d}} 21:55,LAX,{{+28d}} 23:45,3h 50m
+94GV-GRYF,United Airlines,Economy,259.00,Available,Yes,Outbound,UA 1911,ORD,{{+28d>work}} 07:15,LAX,{{+28d>work}} 09:05,3h 50m
+P467-L4U5,American Airlines,Economy,284.00,Available,No,Outbound,AA 2292,ORD,{{+28d>work}} 09:50,LAX,{{+28d>work}} 11:40,3h 50m
+B9VC-7T3Y,United Airlines,Economy,301.00,Available,No,Outbound,UA 800,ORD,{{+28d>work}} 13:30,LAX,{{+28d>work}} 15:20,3h 50m
+ACPF-ES5J,Southwest Airlines,Economy,733.64,Available,No,Outbound,WN 1717,ORD,{{+28d>work}} 16:15,DEN,{{+28d>work}} 17:25,2h 10m
+ACPF-ES5J,Southwest Airlines,Economy,733.64,Available,No,Outbound,WN 1249,DEN,{{+28d>work}} 18:50,LAX,{{+28d>work}} 20:00,2h 10m
+XPLW-GPYJ,Alaska Airlines,Economy,731.60,Available,No,Outbound,AS 1081,ORD,{{+28d>work}} 16:35,SFO,{{+28d>work}} 18:35,4h 00m
+XPLW-GPYJ,Alaska Airlines,Economy,731.60,Available,No,Outbound,AS 2293,SFO,{{+28d>work}} 19:30,LAX,{{+28d>work}} 20:40,1h 10m
+S3RR-ER23,Alaska Airlines,Economy,863.28,Available,No,Outbound,AS 2877,ORD,{{+28d>work}} 21:55,LAX,{{+28d>work}} 23:45,3h 50m

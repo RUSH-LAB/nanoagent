@@ -1,5 +1,5 @@
 {
-  "prompt": "kevin duarte in customer marketing is going out to the nonprofit customer conference in LA. he's in our chicago office, so o'hare to lax on {{+28d|%B %-d}}, economy. he said he doesn't care about times as long as it's cheap. search is attached, which one do i pick?",
+  "prompt": "kevin duarte in customer marketing is going out to the nonprofit customer conference in LA. he's in our chicago office, so o'hare to lax on {{+28d>work|%B %-d}}, economy. he said he doesn't care about times as long as it's cheap. search is attached, which one do i pick?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
