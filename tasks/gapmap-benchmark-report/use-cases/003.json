@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you summarize this benchmark log? It's the edge-case set and a bunch of runs crashed. Need at least 3 ok runs per method before a number counts.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "results.csv": "use-cases/files/003/results.csv"
+  }
+}

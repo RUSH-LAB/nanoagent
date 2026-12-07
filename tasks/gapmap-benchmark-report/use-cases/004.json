@@ -1,0 +1,7 @@
+{
+  "prompt": "results.csv is the edge-case benchmark set. My advisor says 2 successful runs per method is fine for this set, so can you do the per-size summary with that?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "results.csv": "use-cases/files/004/results.csv"
+  }
+}

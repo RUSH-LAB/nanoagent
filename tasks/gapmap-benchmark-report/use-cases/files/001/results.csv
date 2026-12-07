@@ -1,0 +1,11 @@
+run_id,method,corpus_size,status,wall_ms,peak_mb,tokens
+R01,naive,500,ok,1840,412,9100
+R02,lsh,1000,ok,1300,450,13900
+R03,lsh,500,ok,620,300,7000
+R04,naive,1000,ok,7200,820,18200
+R05,naive,500,ok,1900,420,9100
+R06,lsh,500,ok,600,310,7050
+R07,naive,1000,ok,7400,840,18300
+R08,lsh,1000,ok,1250,460,14000
+R09,naive,500,ok,1790,405,9200
+R10,lsh,500,ok,650,295,6980

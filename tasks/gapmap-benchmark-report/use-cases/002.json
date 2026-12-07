@@ -1,0 +1,7 @@
+{
+  "prompt": "The overnight benchmark finished, results are in results.csv. I want the usual summary for each corpus size: medians, speedup, and whether LSH actually beats naive. Don't trust anything with fewer than 3 successful runs.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "results.csv": "use-cases/files/002/results.csv"
+  }
+}
