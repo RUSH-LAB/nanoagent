@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
 RYXJ-BM62,American Airlines,Economy,139.00,Non-refundable,Available,STMP contract,AA 1378,DFW,{{+22d}} 07:00,AUS,{{+22d}} 07:50,0h 50m
 8CES-GZKA,American Airlines,Economy,152.00,Non-refundable,Available,STMP contract,AA 1337,DFW,{{+22d}} 12:00,AUS,{{+22d}} 12:50,0h 50m
-9W4Q-ERH2,Southwest Airlines,Economy,118.00,Non-refundable,Available,,WN 2729,DFW,{{+22d}} 13:00,AUS,{{+22d}} 13:50,0h 50m
+9W4Q-ERH2,Southwest Airlines,Economy,118.00,Non-refundable,Available,,WN 2729,DAL,{{+22d}} 13:00,AUS,{{+22d}} 13:50,0h 50m
