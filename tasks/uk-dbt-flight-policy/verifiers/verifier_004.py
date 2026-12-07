@@ -13,15 +13,6 @@ FACTS = {
     "Arjun Hussain": {"cabin": "ECONOMY", "flexible": False},
     "Lucy Duffy": {"cabin": "FIRST", "flexible": False},
     "Aled Rees": {"cabin": "ECONOMY", "flexible": False, "home": True},
-    "Ffion Sutherland": {"cabin": "ECONOMY", "flexible": False},
-    "Ffion Mensah": {"cabin": "BUSINESS", "flexible": False},
-    "Ravi Fraser": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
-    "Bronwen Mahmood": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-10-10 11:50", "fare_cents": 11200}},
-    "Stuart Kerr": {"cabin": "PREMIUM_ECONOMY", "flexible": False, "work_only_date": "2025-10-04"},
-    "Freya Hussain": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
-    "Freya Baird": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-09-18 11:20", "fare_cents": 11200}},
-    "Sian Lindsay": {"cabin": "ECONOMY", "flexible": True},
-    "Leah McAllister": {"cabin": "ECONOMY", "flexible": False},
 }
 EXPECTED = solve("004", FACTS)
 

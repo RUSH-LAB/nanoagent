@@ -9,19 +9,8 @@ from policy import solve
 FACTS = {
     "Bronwen Iqbal": {"cabin": "ECONOMY", "flexible": True},
     "Niamh Nolan": {"cabin": "FIRST", "flexible": False},
-    "Aled Lindsay": {"cabin": "BUSINESS", "flexible": False},
-    "Chloe Chowdhury": {"cabin": "BUSINESS", "flexible": False},
     "Tariq Sutherland": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-05-26 11:50", "fare_cents": 11200}},
-    "Sian Morrison": {"cabin": "ECONOMY", "flexible": False},
-    "Stuart Achebe": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
-    "Yusuf Mensah": {"cabin": "PREMIUM_ECONOMY", "flexible": False, "work_only_date": "2025-10-09"},
-    "Megan Quinn": {"cabin": "ECONOMY", "flexible": False},
-    "Maya Sutherland": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-07-10 11:20", "fare_cents": 11200}},
-    "Kwame Kaur": {"cabin": "ECONOMY", "flexible": False},
-    "Owen Price": {"cabin": "ECONOMY", "flexible": False, "work_only_date": "2025-07-16"},
     "Sian Campbell": {"cabin": "ECONOMY", "flexible": False, "home": True},
-    "Isla Sutherland": {"cabin": "ECONOMY", "flexible": False},
-    "Maya Morrison": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
 }
 EXPECTED = solve("002", FACTS)
 

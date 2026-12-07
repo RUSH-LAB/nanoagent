@@ -1,5 +1,5 @@
 {
-  "prompt": "Last batch of requests before the audit: fifteen travellers in the request log export, and the fares I pulled from the booking tool. What's the call on each?",
+  "prompt": "Rory's request came in late, just him on his own. His row from the request log is attached with the fares I pulled from the booking tool. What should I book for him?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv",
