@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been in Lisbon and Tokyo for work this year and my contacts are a mess now, lots of people saved twice from business cards and emails. Google export attached, what are the duplicate groups?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "google_contacts.csv": "use-cases/files/010/google_contacts.csv"
+  }
+}

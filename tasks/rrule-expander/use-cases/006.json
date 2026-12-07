@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm on the ops migration team and keep losing track of these check-ins. The invite is attached. Which of them fall in July 2027?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "standup.ics": "use-cases/files/006/standup.ics"
+  }
+}

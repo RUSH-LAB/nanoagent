@@ -1,0 +1,7 @@
+{
+  "prompt": "Exported my Google contacts to merge them into my new work account. Could you find which ones are duplicates first?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "contacts.csv": "use-cases/files/007/contacts.csv"
+  }
+}

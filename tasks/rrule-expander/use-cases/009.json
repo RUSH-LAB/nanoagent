@@ -1,0 +1,7 @@
+{
+  "prompt": "My inhaler filter reminder has been running since spring 2025, calendar file attached. When does it come up in January 2027?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "inhaler.ics": "use-cases/files/009/inhaler.ics"
+  }
+}

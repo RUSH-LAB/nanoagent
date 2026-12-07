@@ -1,0 +1,7 @@
+{
+  "prompt": "For the reprint meeting I want a query listing the books that are out of stock and were published before 2015. Title and year published, newest first, then by title. Database attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "bookstore.db": "use-cases/files/007/bookstore.db"
+  }
+}

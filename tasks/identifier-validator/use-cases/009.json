@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the vendor sheet for next month's book fair, with each vendor's IBAN for payouts and one ISBN from their catalogue. People filled it in by hand, so please check every identifier and save what you find as results.csv.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "book_fair_vendors.csv": "use-cases/files/009/book_fair_vendors.csv"
+  }
+}

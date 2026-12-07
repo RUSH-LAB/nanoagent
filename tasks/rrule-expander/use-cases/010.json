@@ -1,0 +1,7 @@
+{
+  "prompt": "Signed up for the library's conversational Spanish group, the invite is attached. Which sessions are there in September 2027?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "spanish.ics": "use-cases/files/010/spanish.ics"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My cofounder keeps saying we should have looked harder at Embark Trucks back in 2019, so I want to see what our own screening rubric said then. The YC export is attached. Who are its competitors in there, and what risk score and recommendation does it get as of 2019?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

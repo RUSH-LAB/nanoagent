@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm doing the companies outside the Bay Area this week: Meesho, Groww, Bird (the messaging one in Amsterdam), Ginkgo Bioworks and Sendwave, in that order. Edges from the attached YC export, please.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

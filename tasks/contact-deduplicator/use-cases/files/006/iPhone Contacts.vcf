@@ -1,0 +1,61 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Okafor;Danielle;;;
+FN:Danielle Okafor
+EMAIL;type=INTERNET;type=HOME;type=pref:dani.okafor@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:+1 (617) 555-0142
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Park;John;;;
+FN:John Park
+EMAIL;type=INTERNET;type=HOME;type=pref:jpark@parkdental.com
+TEL;type=CELL;type=VOICE;type=pref:(617) 555-0190
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:O;Dani;;;
+FN:Dani O
+TEL;type=CELL;type=VOICE;type=pref:+1 617-555-0142
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Danielle;Okafor;;;
+FN:Okafor Danielle (work)
+EMAIL;type=INTERNET;type=HOME;type=pref:d.okafor@heliosbio.com
+TEL;type=CELL;type=VOICE;type=pref:1 617 555 0142
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Park;John;;;
+FN:John Park
+EMAIL;type=INTERNET;type=HOME;type=pref:john.park88@yahoo.com
+TEL;type=CELL;type=VOICE;type=pref:(857) 555-0117
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Okafor;D;;;
+FN:D Okafor Helios
+EMAIL;type=INTERNET;type=HOME;type=pref:D.Okafor@HeliosBio.com
+TEL;type=CELL;type=VOICE;type=pref:(617) 555-0168
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Vega;Marisol;;;
+FN:Marisol Vega
+EMAIL;type=INTERNET;type=HOME;type=pref:marisol.vega@outlook.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:;Helios front desk;;;
+FN:Helios front desk
+TEL;type=CELL;type=VOICE;type=pref:617.555.0168
+END:VCARD

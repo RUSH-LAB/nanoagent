@@ -1,0 +1,7 @@
+{
+  "prompt": "We're sending a newsletter to our customers in Germany. Write me a query for the name and email of each German customer we actually have an email for, in alphabetical order by name.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "bookstore.db": "use-cases/files/008/bookstore.db"
+  }
+}
