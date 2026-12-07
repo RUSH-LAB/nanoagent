@@ -1,0 +1,8 @@
+{
+  "prompt": "Our auditor wants a reconciliation of these June claims as of July 31. Which ones are fully paid, and what's outstanding or overpaid? Both reports from the billing system are attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "open_claims.csv": "use-cases/files/004/open_claims.csv",
+    "payment_postings.csv": "use-cases/files/004/payment_postings.csv"
+  }
+}

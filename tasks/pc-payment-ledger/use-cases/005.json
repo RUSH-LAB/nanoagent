@@ -1,0 +1,8 @@
+{
+  "prompt": "August close, as of the 31st. Reconcile the expected vs paid on each claim from the attached open claims and payment postings, please.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "open_claims.csv": "use-cases/files/005/open_claims.csv",
+    "payment_postings.csv": "use-cases/files/005/payment_postings.csv"
+  }
+}

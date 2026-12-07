@@ -1,0 +1,8 @@
+{
+  "prompt": "Doing the October close for the clinic. Attached are the open claims report and the payment postings export. Can you reconcile insurer payments against what we expected on each claim as of Oct 31 and tell me which are short, over or balanced?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "open_claims.csv": "use-cases/files/001/open_claims.csv",
+    "payment_postings.csv": "use-cases/files/001/payment_postings.csv"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you reconcile our payment ledger as of 2026-10-25 using the reconcile-ledger skill and put the result in answer.json? All amounts are in cents. The claims are a, b, c and d, with expected amounts of 10000, 4000, 2000 and 0. On claim a: a payment p1 for 3000 posted on 2026-10-01, which appears twice in the ledger as two identical rows; a payment p2 for 2500 on 2026-10-15; a reversal r1 for 2500 on 2026-10-20 that reverses p2; and a payment p3 for 1000 on 2026-10-30. On claim b: a payment p4 for 5000 on 2026-10-05; a reversal r2 for 5000 on 2026-10-06 that reverses p4; a payment p5 for 2000 on 2026-10-10; a payment p6 for 2000 on 2026-10-11; and a payment p8 for 500 on 2026-11-01. On claim c: a payment p9 for 2500 posted on 2026-10-12, which appears twice in the ledger as two identical rows. Claim d has no events at all. None of the payments reverses anything.",
-  "verifier": "verifiers/verifier_001.py"
-}
