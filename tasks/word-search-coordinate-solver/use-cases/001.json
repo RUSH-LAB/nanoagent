@@ -1,0 +1,7 @@
+{
+  "prompt": "I made this word search for my second graders and need an answer key. For each word in the bank, where does it start and end, and which way does it run? I have a feeling the generator dropped one of the words, so tell me if any are missing.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "ocean_animals.txt": "use-cases/files/001/ocean_animals.txt"
+  }
+}

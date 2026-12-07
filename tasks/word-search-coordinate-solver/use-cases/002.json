@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's a word search I put together by hand for our pets unit. I know I got a little carried away and some words show up more than once. Can you make me the answer key with just one spot per word?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "pets_puzzle.txt": "use-cases/files/002/pets_puzzle.txt"
+  }
+}

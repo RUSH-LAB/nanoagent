@@ -1,0 +1,7 @@
+{
+  "prompt": "Fun one for the spelling club: every word in this puzzle is a palindrome. I need the answer sheet with where each word starts and ends and its direction.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "palindromes.txt": "use-cases/files/003/palindromes.txt"
+  }
+}

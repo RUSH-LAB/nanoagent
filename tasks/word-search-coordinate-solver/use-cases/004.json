@@ -1,0 +1,7 @@
+{
+  "prompt": "Answer key please for the attached garden word search. Start cell, end cell and direction for each bank word, and flag anything that isn't actually in the grid.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "garden_wordsearch.txt": "use-cases/files/004/garden_wordsearch.txt"
+  }
+}

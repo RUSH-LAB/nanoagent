@@ -1,4 +1,0 @@
-{
-  "prompt": "Could you solve this word search for me? It's four lines: ABCA, BCDB, CDAC, DABD. The words to look for are AB, BCD, AD, AC, DA, BA, CDA, ABCD, A, BAB. Use the solve-word-search skill and save the output to answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

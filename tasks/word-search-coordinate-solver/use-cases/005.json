@@ -1,0 +1,7 @@
+{
+  "prompt": "My students are doing the attached states word search for homework tomorrow. Could you work out the answer key? I want the row and column where each state begins and ends, counting from the top left, and the direction.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "states_15x15.txt": "use-cases/files/005/states_15x15.txt"
+  }
+}
