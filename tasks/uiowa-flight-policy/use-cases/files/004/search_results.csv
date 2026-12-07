@@ -1,3 +1,3 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-RPPH-HNEJ,American Airlines,Economy,218.00,Available,No,Outbound,AA 1126,ORD,2027-02-09 07:30,DCA,2027-02-09 10:10,1h 40m
-LAFQ-QK37,United Airlines,Economy,233.00,Available,No,Outbound,UA 945,ORD,2027-02-09 09:00,DCA,2027-02-09 11:40,1h 40m
+RPPH-HNEJ,American Airlines,Economy,218.00,Available,No,Outbound,AA 1126,ORD,{{+50d}} 07:30,DCA,{{+50d}} 10:10,1h 40m
+LAFQ-QK37,United Airlines,Economy,233.00,Available,No,Outbound,UA 945,ORD,{{+50d}} 09:00,DCA,{{+50d}} 11:40,1h 40m

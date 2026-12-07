@@ -1,6 +1,6 @@
 """Use case 005 of uiowa-flight-policy (the student's scenario kelp-orrery): the cheapest coach fare lands at 12:05, after the noon deadline; the next cheapest lands in time."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -8,13 +8,13 @@ RECORD = {
     'traveller_title': 'Associate Professor of Public Health',
     'origin': 'ORD',
     'destination': 'BOS',
-    'travel_date': '2027-01-13',
-    'booking_date': '2026-12-03',
+    'travel_date': dated("+41d"),
+    'booking_date': dated("+0d"),
     'purpose': 'Presenting at the afternoon session of the New England public health forum',
     'business_destination': 'BOS',
-    'business_dates': '2027-01-13 to 2027-01-14',
+    'business_dates': dated("+41d") + " to " + dated("+42d"),
     'personal_plans': '',
-    'must_arrive_by': '2027-01-13 12:00',
+    'must_arrive_by': dated("+41d") + " 12:00",
     'requested_cabin': 'ECONOMY',
     'requested_airline': '',
     'upgrade_plan': '',

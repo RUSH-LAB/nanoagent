@@ -1,6 +1,6 @@
 """Use case 003 of uiowa-flight-policy (the student's scenario gorse-thimble): Economy Plus costs a dollar more than the lowest coach fare: an additional cost, so coach."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -8,11 +8,11 @@ RECORD = {
     'traveller_title': 'Assistant Professor of Mechanical Engineering',
     'origin': 'ORD',
     'destination': 'PHX',
-    'travel_date': '2027-02-24',
-    'booking_date': '2027-01-11',
+    'travel_date': dated("+44d"),
+    'booking_date': dated("+0d"),
     'purpose': 'Materials engineering conference in Phoenix',
     'business_destination': 'PHX',
-    'business_dates': '2027-02-25 to 2027-02-27',
+    'business_dates': dated("+45d") + " to " + dated("+47d"),
     'personal_plans': '',
     'must_arrive_by': '',
     'requested_cabin': 'PREMIUM_ECONOMY',

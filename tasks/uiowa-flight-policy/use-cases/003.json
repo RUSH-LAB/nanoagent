@@ -1,6 +1,7 @@
 {
-  "prompt": "Priya Nair (Assistant Professor, Mechanical Engineering) is flying O'Hare to Phoenix on February 24th for the materials engineering conference that opens the next morning and runs through the 27th. Priya's note: \"I'd love an Economy Plus seat if the policy allows it. Otherwise coach.\" The trip is approved in workflow by our chair, Raj Patel. I'm booking it today, January 11th, and the search results are attached. What do I book?",
+  "prompt": "Priya Nair (Assistant Professor, Mechanical Engineering) is flying O'Hare to Phoenix on {{+44d|%B %o}} for the materials engineering conference that opens the next morning and runs through the {{+47d|%o}}. Priya's note: \"I'd love an Economy Plus seat if the policy allows it. Otherwise coach.\" The trip is approved in workflow by our chair, Raj Patel. The search results are attached. What do I book?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

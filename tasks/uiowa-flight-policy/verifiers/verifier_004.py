@@ -1,6 +1,6 @@
 """Use case 004 of uiowa-flight-policy (the student's scenario vellum-crest): the dean approved their own trip; it waits for the Vice-President's approval."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -8,11 +8,11 @@ RECORD = {
     'traveller_title': 'Dean of the College of Pharmacy',
     'origin': 'ORD',
     'destination': 'DCA',
-    'travel_date': '2027-02-09',
-    'booking_date': '2026-12-21',
+    'travel_date': dated("+50d"),
+    'booking_date': dated("+0d"),
     'purpose': "Pharmacy deans' annual meeting in Washington",
     'business_destination': 'DCA',
-    'business_dates': '2027-02-10 to 2027-02-11',
+    'business_dates': dated("+51d") + " to " + dated("+52d"),
     'personal_plans': '',
     'must_arrive_by': '',
     'requested_cabin': 'ECONOMY',

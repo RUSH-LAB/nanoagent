@@ -1,6 +1,7 @@
 {
-  "prompt": "Can you book a flight for Daniel Kim, a Professor of Physics here? Daniel needs to fly from O'Hare to Tokyo Narita on March 8th for the neutrino physics workshop, which runs March 10 to 12. Daniel wrote: \"Business class has been approved for this trip, so please book it. If business isn't allowed, book coach. I have to be at the workshop.\" Our department chair, Alan Wu, signed off on business class for the trip, and Dean Carla Ruiz approved the trip itself in workflow. I'm booking today, January 25th. The booking tool's results are attached. What should I book?",
+  "prompt": "Can you book a flight for Daniel Kim, a Professor of Physics here? Daniel needs to fly from O'Hare to Tokyo Narita on {{+42d|%B %o}} for the neutrino physics workshop, which runs {{+44d|%B %-d}} to {{+46d|%B %-d}}. Daniel wrote: \"Business class has been approved for this trip, so please book it. If business isn't allowed, book coach. I have to be at the workshop.\" Our department chair, Alan Wu, signed off on business class for the trip, and Dean Carla Ruiz approved the trip itself in workflow. The booking tool's results are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

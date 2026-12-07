@@ -1,6 +1,6 @@
 """Use case 001 of uiowa-flight-policy (the student's scenario iris-mortar): business class signed off by the department chair, not the Travel department, so coach."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -8,11 +8,11 @@ RECORD = {
     'traveller_title': 'Professor of Physics',
     'origin': 'ORD',
     'destination': 'NRT',
-    'travel_date': '2027-03-08',
-    'booking_date': '2027-01-25',
+    'travel_date': dated("+42d"),
+    'booking_date': dated("+0d"),
     'purpose': 'Neutrino physics workshop in Tokyo',
     'business_destination': 'NRT',
-    'business_dates': '2027-03-10 to 2027-03-12',
+    'business_dates': dated("+44d") + " to " + dated("+46d"),
     'personal_plans': '',
     'must_arrive_by': '',
     'requested_cabin': 'BUSINESS',
