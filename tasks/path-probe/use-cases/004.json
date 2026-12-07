@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you calculate the OSPF best path and total metric from site-01 to site-08 in this topology?",
+  "prompt": "I'm new on the team and still learning the network. If traffic goes from harbor-br1 to hq-edge, which way will OSPF send it and what's the total metric? The topology export is attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "topology.csv": "use-cases/files/004/topology.csv"

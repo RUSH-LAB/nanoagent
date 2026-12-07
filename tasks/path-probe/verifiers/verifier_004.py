@@ -3,7 +3,7 @@
 from ospf import check_path, expected
 
 # What the message says: the routers at each end, and any link it says is down.
-START, GOAL, DOWN = 'site-01', 'site-08', []
+START, GOAL, DOWN = 'harbor-br1', 'hq-edge', []
 EXPECTED = expected("004", START, GOAL, DOWN)
 
 
