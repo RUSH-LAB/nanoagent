@@ -1,5 +1,5 @@
 {
-  "prompt": "{{-1m|%B}} close, as of the {{+0m-1d|%o}}. Reconcile the expected vs paid on each claim from the attached open claims and payment postings, please.",
+  "prompt": "My bookkeeper is out this week, so I'm closing {{-1m|%B}} myself and could use help. I need expected versus paid on each claim as of the {{+0m-1d|%o}}. The open claims report and the payment postings are attached, and honestly I'm not sure how the reversals in there should be treated.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
