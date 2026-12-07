@@ -30,6 +30,7 @@ One row per flight. An option with a connection has one row per flight, all with
    Of the business options, the most economical is chosen. Permitted and approved: **BOOK** it. Permitted but not yet approved by the Executive Director: **HOLD** it. Not permitted: the economy routing of rule 3.
 8. **Approvals on the price.**
    - A fare above the Annex 2 maximum needs the Head of Financial Control's prior written approval (or the Finance Director's in their absence).
+     Annex 2's maxima, in euros, by where the trip runs: within Europe or within North America, 800; within South America, Africa or South-East Asia, 1,200; Europe to North America's East Coast, Asia or Africa, North America to South America, Africa or Asia, and Asia to Africa, 1,600; Europe to North America's West Coast, Oceania, South America or Japan, and South America to Asia, Africa or Europe, 2,400. An intercontinental trip adds 800 for each stop beyond the first flight's destination.
    - Every ticket above EUR 5,000 must be approved before purchase by the Strategy and Operations Director. Without that approval on file, **HOLD** the ticket for it, even when everything else is approved.
 
 ## Output format

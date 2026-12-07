@@ -26,7 +26,7 @@ The duration hook. Three thresholds, each measured the way its clause says:
 The scheduled minutes stand for the flying time: nothing else is known when the ticket is bought.
 
 Annex 2 (lines 304-317): the air-cost ceilings came out of the PDF with the amounts on lines apart from their
-routes and one row garbled, so no scenario depends on reading the table. Every economy or premium economy
+routes and one row garbled; SKILL.md states its rows as they read, and no scenario depends on the table. Every economy or premium economy
 fare a case books or holds is under the lowest amount any reading of the table gives its trip (800 euros for a
 trip within one continent, 1,200 euros between continents); every business fare above that has the Head of
 Financial Control's written approval of the trip's air cost on file (lines 108-111). `ceiling_checked` raises
