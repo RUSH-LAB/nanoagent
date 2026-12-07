@@ -1,0 +1,7 @@
+{
+  "prompt": "My Hobby to LAX watch has a $200 target. I think it pinged me too many times, can you tell me which checks in the export were supposed to alert?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "fare_history.csv": "use-cases/files/002/fare_history.csv"
+  }
+}

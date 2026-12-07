@@ -1,0 +1,7 @@
+{
+  "prompt": "Dallas to Boston around the end of February, target price $205. The price check log is attached. Which checks would have sent alerts?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "fare_history.csv": "use-cases/files/005/fare_history.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I set a fare alert at $250 for Houston to New York in December and the tracker's history is attached. Which of these price checks should have sent me an alert?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "fare_history.csv": "use-cases/files/001/fare_history.csv"
+  }
+}

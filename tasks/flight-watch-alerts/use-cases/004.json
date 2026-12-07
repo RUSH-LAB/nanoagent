@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm watching Houston to Chicago for January with a target of $150. Attached is everything the tracker logged so far. Did any of these checks trigger an alert?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "fare_history.csv": "use-cases/files/004/fare_history.csv"
+  }
+}
