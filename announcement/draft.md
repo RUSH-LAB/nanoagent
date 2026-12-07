@@ -10,6 +10,20 @@ A few things to know up front:
 - We will share Codex baseline results and an updated paper soon.
 - The `outputs.zip` we shared earlier no longer matches the benchmark, so please don't compare against it.
 
+The fastest way: let a coding agent do it end to end
+
+1. Fork https://github.com/RUSH-LAB/nanoagent with its `student-benchmark` branch, and clone your fork.
+2. Install it with `bash install.sh`, and put your OpenRouter key in `.env` (step 1 below has the details).
+3. Open the folder in Claude Code, or another coding agent, and give it a prompt like this one, filled in:
+
+```text
+Read this repository's code, README.md and announcement/draft.md, then follow the announcement end to end. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names> (if I didn't list them, find them by matching my GitHub repositories to submissions/). First, find my tasks in tasks/, or their drop reasons in submissions/invalid.json, check each against the /write-task checklist, and fix what fails. Then choose five tasks for my final project and run the reference harnesses on them on at least two models for Task 0. My idea is <your idea in a sentence>: build it with /write-harness and compare it with its baseline on the same model and cases. Write the final report as a PDF following the announcement's Final Report Format, with every number taken from the runs, and open a pull request as step 5 describes.
+```
+
+4. Review everything it did before you submit: the report, its numbers against `./run.sh view`, and your task changes. You are responsible for the result.
+
+We list your task names in the prompt because the repo doesn't record which GitHub ID wrote which submission.
+
 1. Get the current benchmark
 
 Pull the latest `student-benchmark` branch into your fork and follow its README to install:
@@ -68,6 +82,8 @@ To improve a harness or add your own, open the repo in Claude Code and type `/wr
 - Add a new harness: your own agent, or a fork of an existing one when you change how it works inside (its loop, memory or context handling). It must be a command-line program (CLI). You pin its version and write a short runner so the benchmark can start it and record what it does. The skill walks you through it with a small, complete example.
 
 Then compare it against its original with `./run.sh sweep` on the same tasks and model, and look at both in `./run.sh view`.
+
+The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in section 6, Harness Modifications. Not using the NanoAgent harness is 100% fine.
 
 **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
@@ -168,7 +184,7 @@ Be concrete. For example:
 
 "We added a Bloom filter module and a command-line flag that enables or disables it."
 
-Explain where your changes fit into the existing harness and how they affect its behavior.
+Explain where your changes fit into the existing harness and how they affect its behavior. If you brought in the Rush Lab NanoAgent harness (step 4), describe its command-line interface and how you wired it into the runner here.
 
 7. Evaluation Metrics
 
