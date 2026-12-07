@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+FNDW-3N4Y,American Airlines,Economy,589.00,Available,No,Outbound,AA 2523,BOS,2027-03-02 06:15,MIA,2027-03-02 09:10,2h 55m
+FNDW-3N4Y,American Airlines,Economy,589.00,Available,No,Outbound,AA 2436,MIA,2027-03-02 11:05,BOG,2027-03-02 14:30,3h 25m
+5UKH-6V7P,American Airlines,Business,2050.00,Available,No,Outbound,AA 2523,BOS,2027-03-02 06:15,MIA,2027-03-02 09:10,2h 55m
+5UKH-6V7P,American Airlines,Business,2050.00,Available,No,Outbound,AA 2436,MIA,2027-03-02 11:05,BOG,2027-03-02 14:30,3h 25m
+ZK4Q-JHQZ,American Airlines,Economy,604.00,Available,No,Outbound,AA 1724,BOS,2027-03-02 12:05,MIA,2027-03-02 15:00,2h 55m
+ZK4Q-JHQZ,American Airlines,Economy,604.00,Available,No,Outbound,AA 1554,MIA,2027-03-02 16:55,BOG,2027-03-02 20:20,3h 25m
+BDPE-XA3B,American Airlines,Business,2190.00,Available,No,Outbound,AA 1724,BOS,2027-03-02 12:05,MIA,2027-03-02 15:00,2h 55m
+BDPE-XA3B,American Airlines,Business,2190.00,Available,No,Outbound,AA 1554,MIA,2027-03-02 16:55,BOG,2027-03-02 20:20,3h 25m

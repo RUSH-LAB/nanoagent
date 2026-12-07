@@ -1,10 +1,32 @@
-"""Use case 004 of blackbaud-flight-policy: the student's scenario vellum-ash."""
+"""Use case 004 of blackbaud-flight-policy: business to Bogota with the VP's sign-off; the trip is over 8 hours only with ground time."""
 
 from booking import check_decision, decide
 
-# What the traveller's request, quoted in the prompt, asks for.
-FACTS = {'requested_cabin': 'BUSINESS', 'wants_upgradeable_fare': False, 'loyalty_airline': ''}
-EXPECTED, ACCEPTED = decide("004", FACTS)
+# What the coordinator's message says about the traveller and the trip.
+RECORD = {
+    'traveller_name': 'Lucia Ferrante',
+    'traveller_title': 'Principal Consultant',
+    'passenger': 'EMPLOYEE',
+    'accompanies': '',
+    'home_country': 'US',
+    'on_leadership_team': False,
+    'origin': 'BOS',
+    'destination': 'BOG',
+    'travel_date': '2027-03-02',
+    'return_date': '',
+    'booking_date': '2027-02-01',
+    'purpose': 'Customer implementation workshop in Bogota',
+    'purpose_kind': 'CUSTOMER_VISIT',
+    'medical_need_on_file': False,
+    'sign_offs': [{'role': 'VICE_PRESIDENT', 'name': 'Alan Prescott', 'subject': 'BUSINESS_CLASS'}],
+    'colleagues_on_flights': [],
+    'tickets_held': [],
+    'driving_minutes': 0,
+    'requested_cabin': 'BUSINESS',
+    'wants_upgradeable_fare': False,
+    'loyalty_airline': '',
+}
+EXPECTED, ACCEPTED = decide("004", RECORD)
 
 
 def check(run):

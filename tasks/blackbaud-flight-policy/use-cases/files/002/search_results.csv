@@ -1,0 +1,14 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+S4DA-5PXC,JetBlue,Economy,289.00,Available,No,Outbound,B6 1540,AUS,2027-01-19 07:00,BOS,2027-01-19 11:45,3h 45m
+468H-6M9X,Delta Air Lines,Economy,312.00,Available,No,Outbound,DL 2904,AUS,2027-01-19 09:15,BOS,2027-01-19 14:00,3h 45m
+HXYQ-KLUL,Southwest Airlines,Economy,335.00,Available,No,Outbound,WN 2820,AUS,2027-01-19 11:40,BOS,2027-01-19 16:25,3h 45m
+3R7A-TJ94,American Airlines,Economy,786.00,Available,No,Outbound,AA 35,AUS,2027-01-19 13:50,LGA,2027-01-19 18:15,3h 25m
+3R7A-TJ94,American Airlines,Economy,786.00,Available,No,Outbound,AA 1358,LGA,2027-01-19 20:05,BOS,2027-01-19 20:55,0h 50m
+SAU9-8PAW,American Airlines,Business,2075.04,Available,No,Outbound,AA 35,AUS,2027-01-19 13:50,LGA,2027-01-19 18:15,3h 25m
+SAU9-8PAW,American Airlines,Business,2075.04,Available,No,Outbound,AA 1358,LGA,2027-01-19 20:05,BOS,2027-01-19 20:55,0h 50m
+WVAB-CG8X,JetBlue,Economy,858.70,Available,No,Outbound,B6 484,AUS,2027-01-19 18:30,JFK,2027-01-19 22:55,3h 25m
+WVAB-CG8X,JetBlue,Economy,858.70,Available,No,Outbound,B6 808,JFK,2027-01-20 01:25,BOS,2027-01-20 02:15,0h 50m
+6M52-8SGC,United Airlines,Economy,838.66,Available,No,Outbound,UA 1234,AUS,2027-01-19 21:50,EWR,2027-01-20 02:15,3h 25m
+6M52-8SGC,United Airlines,Economy,838.66,Available,No,Outbound,UA 504,EWR,2027-01-20 03:15,BOS,2027-01-20 04:10,0h 55m
+DHEP-93SF,United Airlines,Business,3077.88,Available,No,Outbound,UA 1234,AUS,2027-01-19 21:50,EWR,2027-01-20 02:15,3h 25m
+DHEP-93SF,United Airlines,Business,3077.88,Available,No,Outbound,UA 504,EWR,2027-01-20 03:15,BOS,2027-01-20 04:10,0h 55m

@@ -1,10 +1,32 @@
-"""Use case 002 of blackbaud-flight-policy: the student's scenario kelp-meadow."""
+"""Use case 002 of blackbaud-flight-policy: a leadership-team member whose cheapest flight already carries three of the team."""
 
 from booking import check_decision, decide
 
-# What the traveller's request, quoted in the prompt, asks for.
-FACTS = {'requested_cabin': 'ECONOMY', 'wants_upgradeable_fare': False, 'loyalty_airline': ''}
-EXPECTED, ACCEPTED = decide("002", FACTS)
+# What the coordinator's message says about the traveller and the trip.
+RECORD = {
+    'traveller_name': 'Thomas Reyes',
+    'traveller_title': 'Chief Revenue Officer',
+    'passenger': 'EMPLOYEE',
+    'accompanies': '',
+    'home_country': 'US',
+    'on_leadership_team': True,
+    'origin': 'AUS',
+    'destination': 'BOS',
+    'travel_date': '2027-01-19',
+    'return_date': '',
+    'booking_date': '2026-12-15',
+    'purpose': 'Leadership offsite at the Cambridge office',
+    'purpose_kind': 'INTERNAL_MEETING',
+    'medical_need_on_file': False,
+    'sign_offs': [],
+    'colleagues_on_flights': [{'name': 'Sandra Kim', 'title': 'Chief Financial Officer', 'on_leadership_team': True, 'flight_number': 'B6 1540', 'date': '2027-01-19'}, {'name': 'Victor Hale', 'title': 'Chief Technology Officer', 'on_leadership_team': True, 'flight_number': 'B6 1540', 'date': '2027-01-19'}, {'name': 'Nora Patel', 'title': 'Chief People Officer', 'on_leadership_team': True, 'flight_number': 'B6 1540', 'date': '2027-01-19'}],
+    'tickets_held': [],
+    'driving_minutes': 0,
+    'requested_cabin': 'ECONOMY',
+    'wants_upgradeable_fare': False,
+    'loyalty_airline': '',
+}
+EXPECTED, ACCEPTED = decide("002", RECORD)
 
 
 def check(run):

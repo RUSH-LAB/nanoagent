@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+HZXS-DYSU,American Airlines,Economy,696.40,Available,No,Outbound,AA 2371,AUS,2027-01-21 08:05,DFW,2027-01-21 08:55,0h 50m
+HZXS-DYSU,American Airlines,Economy,696.40,Available,No,Outbound,AA 134,DFW,2027-01-21 11:05,ORD,2027-01-21 13:05,2h 00m
+HRG3-BGHG,United Airlines,Economy,264.00,Available,No,Outbound,UA 1983,AUS,2027-01-21 10:15,ORD,2027-01-21 12:35,2h 20m
+3RXN-JH9F,American Airlines,Economy,279.00,Available,No,Outbound,AA 2626,AUS,2027-01-21 18:40,ORD,2027-01-21 21:00,2h 20m
+CXGY-B74R,Southwest Airlines,Economy,807.82,Available,No,Outbound,WN 630,AUS,2027-01-21 19:10,ORD,2027-01-21 21:30,2h 20m
+487G-JYEP,United Airlines,Economy,807.82,Available,No,Outbound,UA 2676,AUS,2027-01-21 19:35,ORD,2027-01-21 21:55,2h 20m

@@ -1,35 +1,67 @@
-"""What every verifier of a handbook flight-policy task shares (copied into tasks/<task>/verifiers/booking.py):
-a case's trip.json and offers.json, with what the traveller's request says (the verifier's facts), turned into the
-student's contract types, decided by the student's rules.solve, and the check of the final reply's answer."""
+"""What every verifier of blackbaud-flight-policy shares: a case's search_results.csv (the booking tool's export) read
+into the student's Offers, the traveller and trip as the coordinator's message gives them (the verifier's RECORD) into
+the student's Trip, decided by the student's rules.solve, and the check of the final reply's answer."""
 
+import csv
 import json
 import re
 from pathlib import Path
 
-from contract import FareRule, Offer, Trip
+from contract import Cabin, FareRule, Offer, Segment, Trip, TripType
 from rules import solve
 from scenarios import build
+from world import minute_text, utc_minute, utc_offset
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+CABIN = {"Economy": Cabin.ECONOMY, "Economy (upgradeable)": Cabin.ECONOMY, "Premium Economy": Cabin.PREMIUM_ECONOMY,
+         "Business": Cabin.BUSINESS, "First": Cabin.FIRST}
 
 
-def load(case, facts):
-    """The case's Trip and offers: trip.json is the travel system's record, offers.json the search as the booking
-    tool lists it (its `upgradeable` flag is the airline's fare rule, which the student's record keeps as
-    upgradeable_fares); facts are what the request asks for: requested_cabin, wants_upgradeable_fare, loyalty_airline."""
-    record = json.loads((FILES / case / "trip.json").read_text(encoding="utf-8"))
-    listed = json.loads((FILES / case / "offers.json").read_text(encoding="utf-8"))
-    offers = [build(Offer, {key: value for key, value in offer.items() if key != "upgradeable"}, "offer") for offer in listed]
-    upgradeable = [FareRule(flight_number=offer.segments[0].flight_number, fare_cents=offer.fare_cents)
-                   for offer, plain in zip(offers, listed) if plain["upgradeable"]]
-    record = {**record, **facts, "upgradeable_fares": upgradeable,
-              "origin": record["origin"]["code"], "destination": record["destination"]["code"]}
-    return build(Trip, record, "trip"), offers
+def minutes(text):
+    hours, rest = text.split("h ")
+    return int(hours) * 60 + int(rest.rstrip("m"))
 
 
-def decide(case, facts):
+def utc(local, code):
+    return minute_text(utc_minute(local) - utc_offset(code))
+
+
+def segment(row):
+    return Segment(row["Flight"], row["From"], row["To"], row["Departs"], row["Arrives"], utc(row["Departs"], row["From"]),
+                   utc(row["Arrives"], row["To"]), minutes(row["Duration"]))
+
+
+def offer(rows):
+    first = rows[0]
+    out = [segment(row) for row in rows]
+    ground = [utc_minute(after.depart_utc) - utc_minute(before.arrive_utc) for before, after in zip(out, out[1:])]
+    flying = sum(s.scheduled_minutes for s in out)
+    return Offer(
+        offer_id=first["Option"], carrier=first["Airline"], trip_type=TripType.ONE_WAY, cabin=CABIN[first["Cabin"]],
+        fare_cents=round(float(first["Fare (USD)"]) * 100), seats_available=first["Availability"] == "Available",
+        refundable=first["Refundable"] == "Yes", stops=len(out) - 1, segments=out, layover_minutes=ground,
+        stopover_nights=[False] * (len(out) - 1), flying_minutes=flying, elapsed_minutes=flying + sum(ground),
+        return_segments=[], return_layover_minutes=[], return_stopover_nights=[], return_flying_minutes=0,
+        return_elapsed_minutes=0)
+
+
+def load(case, record):
+    """The case's Trip and offers: every option of search_results.csv, one row per flight, an option's rows together
+    (an upgradeable economy fare, whose Cabin reads "Economy (upgradeable)", goes into the Trip's upgradeable_fares as
+    the student's record keeps it); record is what the message says."""
+    groups = {}
+    with open(FILES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            groups.setdefault(row["Option"], []).append(row)
+    offers = [offer(rows) for rows in groups.values()]
+    upgradeable = [FareRule(flight_number=rows[0]["Flight"], fare_cents=round(float(rows[0]["Fare (USD)"]) * 100))
+                   for rows in groups.values() if rows[0]["Cabin"] == "Economy (upgradeable)"]
+    return build(Trip, {**record, "upgradeable_fares": upgradeable}, "trip"), offers
+
+
+def decide(case, record):
     """(EXPECTED, every offer id the rules accept): EXPECTED is the answer's lines with the first accepted offer."""
-    trip, offers = load(case, facts)
+    trip, offers = load(case, record)
     key = solve(trip, offers, {})
     accepted = key["offer_ids"]
     return [f"Decision: {key['decision'].value}", *[f"Offer: {offer}" for offer in accepted[:1]]], accepted

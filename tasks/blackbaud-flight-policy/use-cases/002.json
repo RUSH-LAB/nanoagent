@@ -1,8 +1,7 @@
 {
-  "prompt": "Thomas Reyes just emailed: \"I'm going Austin to Boston on January 19th for the leadership offsite in Cambridge. Book me the cheapest economy flight. Most of the team is already ticketed on the early JetBlue.\" Trip record and flight search attached. What should I book for him?",
+  "prompt": "Thomas Reyes, our CRO (so he's on the ELT), just emailed from Austin: \"I'm going Austin to Boston on January 19th for the leadership offsite in Cambridge. Book me the cheapest economy flight.\" Heads up that Sandra Kim, Victor Hale and Nora Patel (CFO, CTO and Chief People Officer, all ELT) are already ticketed on the 7am JetBlue that day. Flight search attached. What should I book for him?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
+    "search_results.csv": "use-cases/files/002/search_results.csv"
   }
 }
