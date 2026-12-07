@@ -5,8 +5,9 @@ model call.
 
 It checks the layout (one skill, env/, exactly use-cases/001.json ... 005.json, each with its
 verifiers/verifier_NNN.py, and nothing else in use-cases/ but the cases' files/NNN/); SKILL.md's frontmatter (its
-folder's name and a description of 30-200 characters); env/ (an exact .python-version, pyproject.toml and a current
-uv.lock); that the task's Python passes ruff; that no prompt names the skill or holds machine syntax, and neither
+folder's name and a description of 30-200 characters) and its one line `## Output format`, heading a section that
+isn't empty; env/ (an exact .python-version, pyproject.toml and a current
+uv.lock); that the task's Python passes ruff; that no prompt names the skill, says "skill" or holds machine syntax, and neither
 the skill nor a prompt mentions answer.json; and every verifier, run in the task's env/ as in a run (plugins.judge):
 it computes EXPECTED in under LIMIT seconds, says right for a made-up run that leaves EXPECTED, literally and with free text around the answer, and says wrong
 for the same run with one value changed, naming it.
@@ -41,6 +42,8 @@ CASES = ["001", "002", "003", "004", "005"]
 # Code or machine syntax no prompt holds: code blocks, braces, brackets, operators, headings, tables and bullets.
 MACHINE = re.compile(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", re.M)
 # Each character a changed value takes the next of.
+# The word "skill" or "skills", which no prompt says.
+SKILL_WORD = re.compile(r"\bskills?\b", re.I)
 NEXT = "01234567890abcdefghijklmnopqrstuvwxyzaABCDEFGHIJKLMNOPQRSTUVWXYZA"
 
 
@@ -160,6 +163,17 @@ def check(task: str) -> list[str]:
         problems.append(str(error))
     if "answer.json" in text:
         problems.append("SKILL.md mentions answer.json")
+    lines = text.splitlines()
+    if len(headings := [at for at, line in enumerate(lines) if line == "## Output format"]) != 1:
+        problems.append(f"SKILL.md must have exactly one line '## Output format', not {len(headings)}")
+    else:
+        section = []
+        for line in lines[headings[0] + 1:]:
+            if re.match(r"#{1,2} ", line):
+                break
+            section.append(line)
+        if not "".join(section).strip():
+            problems.append("SKILL.md's ## Output format section is empty")
 
     env, current = folder / "env", False
     if missing := [file for file in (".python-version", "pyproject.toml", "uv.lock") if not (env / file).is_file()]:
@@ -191,6 +205,8 @@ def check(task: str) -> list[str]:
     for case in cases:
         if name.lower() in case.prompt.lower():
             problems.append(f"case {case.id}: the prompt names the skill, {name}")
+        if said := SKILL_WORD.findall(case.prompt):
+            problems.append(f"case {case.id}: the prompt says {said[0]!r}")
         if "answer.json" in case.prompt:
             problems.append(f"case {case.id}: the prompt mentions answer.json")
         if machine := MACHINE.findall(case.prompt):
