@@ -124,6 +124,11 @@
     "category": "not a real request",
     "reason": "its rule, pin every package in the registry, even unused ones, choosing versions in A-to-Z priority, is no real resolver's behaviour, so no real person asks for this lock"
   },
+  "sportsbrief-changes": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "its input is a league event-log CSV, which a sports fan does not have and no real source publishes"
+  },
   "stat-pick": {
     "valid": false,
     "category": "no code computes the answer",

@@ -1,7 +1,0 @@
-{
-  "prompt": "I follow the Ridge Wolves, Prairie Bison and Summit Foxes and haven't looked since 6 p.m. on Monday, November 9th. I'm in Chicago. Here's the league log. Catch me up?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "league_feed.csv": "use-cases/files/005/league_feed.csv"
-  }
-}

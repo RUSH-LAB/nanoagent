@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you catch me up on the Herons and the Lynx? I haven't looked since 4 in the afternoon on November 3rd, Pacific time. The full log is attached. I remember their game against each other got postponed at some point, so I'm curious where that stands.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "league_feed.csv": "use-cases/files/004/league_feed.csv"
-  }
-}

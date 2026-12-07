@@ -1,7 +1,0 @@
-{
-  "prompt": "Following just the Bayou Herons. The last time I checked was 9:15 on Friday night, November 6th, Eastern time, right as their game result came in. Anything I need to know? Log attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "league_feed.csv": "use-cases/files/003/league_feed.csv"
-  }
-}

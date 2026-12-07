@@ -54,7 +54,7 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 | the answer changes over time | The right answer depends on when the run happens: current availability, today's prices or weather, the newest papers. A saved snapshot is a stand-in nobody has. | citibike-nearby |
 | not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
 | runs the agent's code | The job's answer is code the agent writes, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. A query the verifier runs read-only, under an authorizer that allows only reads and a step budget (as sql-query-repair does), is not this. | mbpp-verified-solver |
-| not a real request | No real person makes this request, or has its input in that form, so the task can't simulate a real user. | semver-lock-solver |
+| not a real request | No real person makes this request, or has its input in that form, so the task can't simulate a real user. | semver-lock-solver, sportsbrief-changes |
 
 These are final for the job as submitted.
 
