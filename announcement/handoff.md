@@ -36,11 +36,14 @@ The benchmark runs every harness in a Linux sandbox (bubblewrap), so on Windows 
    curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
    ```
 
-5. **Clone your fork into Linux's home**, not `/mnt/c`, which is slow and breaks the sandbox's paths. Your fork is the one Step 1 of `announcement/final-project.md` has you make, and your tasks, harness and runs go on a branch of it, for your pull request against `student-benchmark`:
+5. **Clone your fork into Linux's home**, not `/mnt/c`, which is slow and breaks the sandbox's paths. Your fork is the one Step 1 of `announcement/final-project.md` has you make, and your tasks, harness and runs go on a branch of it, for your pull request against `student-benchmark`. A fork usually copies only the default branch, so take `student-benchmark` from the course repository, `upstream`, which is also how you pull its later updates:
 
    ```bash
-   git clone --branch student-benchmark https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark
+   git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark
    cd ~/student-benchmark
+   git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
+   git fetch upstream student-benchmark
+   git switch -c student-benchmark upstream/student-benchmark
    echo 'OPENROUTER_API_KEY=<your key>' > .env
    bash install.sh
    ```

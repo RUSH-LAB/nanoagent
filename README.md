@@ -101,13 +101,15 @@ Its pull request holds `harnesses/<name>/` (or the pin and the runner) and its c
 
 ## Windows (WSL2)
 
-On Windows the benchmark runs in WSL2's Ubuntu, with the same steps as on macOS. In PowerShell, `wsl --install` (or `wsl --set-version <distro> 2` for a WSL1 one), then in Ubuntu:
+On Windows the benchmark runs in WSL2's Ubuntu, with the same steps as on macOS; `announcement/handoff.md`'s "Setting up on Windows" goes through them one by one. In PowerShell, `wsl --install -d Ubuntu` (or `wsl --set-version Ubuntu 2` for a WSL1 one), then open Ubuntu once to make your Linux user, and as that user, not root:
 
 ```bash
 sudo apt install bubblewrap git curl build-essential
 # Node 26.12.1 (nvm install 26.12.1) and uv 0.13.10 (curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh)
-git clone <this repository> ~/student-benchmark   # in Linux's home, not /mnt/c
-cd ~/student-benchmark && bash install.sh
+git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark   # your fork, in Linux's home, not /mnt/c
+cd ~/student-benchmark && git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
+git fetch upstream student-benchmark && git switch -c student-benchmark upstream/student-benchmark
+bash install.sh
 ```
 
 `install.sh` stops if bubblewrap cannot make its namespaces, naming the fix: on Ubuntu 23.10 and later AppArmor refuses them until `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`. `./run.sh view` prints its URL, which the Windows browser opens (WSL2 forwards localhost).
