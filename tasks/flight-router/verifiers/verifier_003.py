@@ -1,9 +1,9 @@
-"""Use case 003 of flight-router: Birmingham in England to Paris, Texas."""
+"""Use case 003 of flight-router: Edinburgh to Newcastle in South Africa, whose airport no flight reaches."""
 
 from route import answer, check_answer
 
 # The trip as the prompt names it.
-ORIGIN, DESTINATION = "Birmingham, United Kingdom", "Paris, United States"
+ORIGIN, DESTINATION = "Edinburgh", "Newcastle, South Africa"
 EXPECTED = answer(ORIGIN, DESTINATION)
 
 
