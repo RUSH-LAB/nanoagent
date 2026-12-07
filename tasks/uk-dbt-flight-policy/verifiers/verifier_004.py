@@ -7,12 +7,12 @@ from policy import solve
 # in the middle of a posting, the work-only date and the train that could replace the first flight (airport, arrival
 # in local time, fare in pence). An airline or an open return asked for never changes the decision, so neither is here.
 FACTS = {
-    "Callum Iqbal": {"cabin": "BUSINESS", "flexible": False},
-    "Amelia Owusu": {"cabin": "ECONOMY", "flexible": False},
+    "Callum Reid": {"cabin": "BUSINESS", "flexible": False},
+    "Amelia Hart": {"cabin": "ECONOMY", "flexible": False},
     "Nikhil Bhatt": {"cabin": "ECONOMY", "flexible": False, "work_only_date": "2025-07-20"},
-    "Arjun Hussain": {"cabin": "ECONOMY", "flexible": False},
-    "Lucy Duffy": {"cabin": "FIRST", "flexible": False},
-    "Aled Rees": {"cabin": "ECONOMY", "flexible": False, "home": True},
+    "Sam Hussain": {"cabin": "ECONOMY", "flexible": False},
+    "Lucy Carmichael": {"cabin": "FIRST", "flexible": False},
+    "Tom Rees": {"cabin": "ECONOMY", "flexible": False, "home": True},
 }
 EXPECTED = solve("004", FACTS)
 

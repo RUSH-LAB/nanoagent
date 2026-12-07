@@ -1,12 +1,12 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-B35H-N5RF,British Airways,Economy,790.00,Available,No,Outbound,BA 890,EDI,2025-07-02 07:00,LHR,2025-07-02 08:25,1h 25m
-B35H-N5RF,British Airways,Economy,790.00,Available,No,Outbound,BA 749,LHR,2025-07-02 10:55,HND,2025-07-03 08:40,13h 45m
-YG8N-YU3X,British Airways,Economy,650.00,Available,No,Outbound,BA 315,LHR,2025-07-02 14:10,HND,2025-07-03 11:55,13h 45m
-Z6P9-N843,Japan Airlines,Economy,666.00,Available,No,Outbound,JL 852,LHR,2025-07-02 19:25,HND,2025-07-03 17:15,13h 50m
-VAP7-64MK,Finnair,Economy,777.00,Available,No,Outbound,AY 508,EDI,2025-07-02 06:00,HEL,2025-07-02 10:50,2h 50m
-VAP7-64MK,Finnair,Economy,777.00,Available,No,Outbound,AY 783,HEL,2025-07-02 12:10,HND,2025-07-03 07:20,13h 10m
-8SPC-HDA2,All Nippon Airways,Economy,633.00,Available,No,Outbound,NH 964,LHR,2025-07-02 13:20,HND,2025-07-03 11:05,13h 45m
-XPTB-4KCU,KLM,Economy,745.00,Available,No,Outbound,KL 246,EDI,2025-07-02 06:10,AMS,2025-07-02 08:45,1h 35m
-XPTB-4KCU,KLM,Economy,745.00,Available,No,Outbound,KL 870,AMS,2025-07-02 11:25,HND,2025-07-03 08:25,14h 00m
-TXG6-SKUW,Japan Airlines,Economy,611.00,Available,No,Outbound,JL 654,LHR,2025-07-02 12:55,HND,2025-07-03 10:45,13h 50m
-S7EZ-KEAN,British Airways,Economy,626.00,Sold out,No,Outbound,BA 650,LHR,2025-07-02 16:40,HND,2025-07-03 14:25,13h 45m
+B35H-N5RF,British Airways,Economy,790.00,Available,No,Outbound,BA 1431,EDI,2025-07-02 07:00,LHR,2025-07-02 08:25,1h 25m
+B35H-N5RF,British Airways,Economy,790.00,Available,No,Outbound,BA 5,LHR,2025-07-02 10:55,HND,2025-07-03 08:40,13h 45m
+YG8N-YU3X,British Airways,Economy,650.00,Available,No,Outbound,BA 7,LHR,2025-07-02 14:10,HND,2025-07-03 11:55,13h 45m
+Z6P9-N843,Japan Airlines,Economy,666.00,Available,No,Outbound,JL 44,LHR,2025-07-02 19:25,HND,2025-07-03 17:15,13h 50m
+VAP7-64MK,Finnair,Economy,777.00,Available,No,Outbound,AY 1364,EDI,2025-07-02 06:00,HEL,2025-07-02 10:50,2h 50m
+VAP7-64MK,Finnair,Economy,777.00,Available,No,Outbound,AY 63,HEL,2025-07-02 12:10,HND,2025-07-03 07:20,13h 10m
+8SPC-HDA2,All Nippon Airways,Economy,633.00,Available,No,Outbound,NH 212,LHR,2025-07-02 13:20,HND,2025-07-03 11:05,13h 45m
+XPTB-4KCU,KLM,Economy,745.00,Available,No,Outbound,KL 1276,EDI,2025-07-02 06:10,AMS,2025-07-02 08:45,1h 35m
+XPTB-4KCU,KLM,Economy,745.00,Available,No,Outbound,KL 861,AMS,2025-07-02 11:25,HND,2025-07-03 08:25,14h 00m
+TXG6-SKUW,Japan Airlines,Economy,611.00,Available,No,Outbound,JL 42,LHR,2025-07-02 12:55,HND,2025-07-03 10:45,13h 50m
+S7EZ-KEAN,British Airways,Economy,626.00,Sold out,No,Outbound,BA 7,LHR,2025-07-02 16:40,HND,2025-07-03 14:25,13h 45m

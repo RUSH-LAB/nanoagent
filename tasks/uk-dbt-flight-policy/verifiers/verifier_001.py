@@ -7,20 +7,20 @@ from policy import solve
 # in the middle of a posting, the work-only date and the train that could replace the first flight (airport, arrival
 # in local time, fare in pence). An airline or an open return asked for never changes the decision, so neither is here.
 FACTS = {
-    "Sian Rees": {"cabin": "ECONOMY", "flexible": False},
-    "Ffion Mahmood": {"cabin": "PREMIUM_ECONOMY", "flexible": False, "work_only_date": "2025-06-24"},
-    "Anya Lindsay": {"cabin": "ECONOMY", "flexible": False},
-    "Maya Murray": {"cabin": "ECONOMY", "flexible": False, "home": True},
+    "Bethan Rees": {"cabin": "ECONOMY", "flexible": False},
+    "Ffion Pritchard": {"cabin": "PREMIUM_ECONOMY", "flexible": False, "work_only_date": "2025-06-24"},
+    "Tom Lindsay": {"cabin": "ECONOMY", "flexible": False},
+    "Joanna Fitch": {"cabin": "ECONOMY", "flexible": False, "home": True},
     "Eilidh Campbell": {"cabin": "BUSINESS", "flexible": False},
-    "Declan Sutherland": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-06-12 11:20", "fare_cents": 11200}},
-    "Isla Murray": {"cabin": "ECONOMY", "flexible": False, "work_only_date": "2025-10-08"},
-    "Maya Campbell": {"cabin": "ECONOMY", "flexible": False},
-    "Callum Kerr": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
-    "Rory Duffy": {"cabin": "BUSINESS", "flexible": False},
-    "Owen Kerr": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-07-04 11:50", "fare_cents": 11200}},
-    "Arjun Ritchie": {"cabin": "ECONOMY", "flexible": True},
+    "Callum Baird": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-06-12 11:20", "fare_cents": 11200}},
+    "Isla Grant": {"cabin": "ECONOMY", "flexible": False, "work_only_date": "2025-10-08"},
+    "Ben Okafor": {"cabin": "ECONOMY", "flexible": False},
+    "Graeme Kerr": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
+    "Hannah Duffy": {"cabin": "BUSINESS", "flexible": False},
+    "Owen Mackay": {"cabin": "ECONOMY", "flexible": False, "train": {"airport": "LHR", "arrives": "2025-07-04 11:50", "fare_cents": 11200}},
+    "Arjun Patel": {"cabin": "ECONOMY", "flexible": True},
     "Declan Quinn": {"cabin": "PREMIUM_ECONOMY", "flexible": False},
-    "Imran Morrison": {"cabin": "ECONOMY", "flexible": False},
+    "Imran Siddiqui": {"cabin": "ECONOMY", "flexible": False},
     "Stuart Morrison": {"cabin": "FIRST", "flexible": False},
 }
 EXPECTED = solve("001", FACTS)
