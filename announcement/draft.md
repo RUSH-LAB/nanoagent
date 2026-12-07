@@ -6,10 +6,10 @@ The student benchmark has changed a lot since our last announcement, and this on
 
 What changed, in short:
 
-- The benchmark now has 249 tasks. Each one is a plain-English skill, exactly 5 natural use cases, and one code verifier per case (1,245 cases in total).
-- 31 submissions were dropped. Each is listed in `submissions/invalid.json` with its category and reason: no code computes the answer (9), the answer changes over time (6), not made fair (6), not verifiable by design (3), needs an account (2), not natural without a repository (2), not a real request (2), runs the agent's code (1).
+- The benchmark now has 220 tasks. Each one is a plain-English skill, exactly 5 natural use cases, and one code verifier per case (1,100 cases in total).
+- 60 submissions were dropped. Each is listed in `submissions/invalid.json` with its category and reason: duplicate of another task (29), no code computes the answer (9), the answer changes over time (6), not made fair (6), not verifiable by design (3), needs an account (2), not natural without a repository (2), not a real request (2), runs the agent's code (1).
 - `old-versions/` and the `rewrite-old-task` skill are gone. The only way to write or fix a task is the project skill `/write-task <task>` (`.claude/skills/write-task/SKILL.md`).
-- The runs changed too: version 0.6.0 of the benchmark, model `deepseek/deepseek-v4.1-flash-1017`, five harnesses (claude, codex, hermes, pi, dsh), and `./run.sh sweep` runs one case per run, up to 8 at once.
+- The runs changed too: version 0.6.2 of the benchmark, model `deepseek/deepseek-v4.1-flash-1017`, five harnesses (claude, codex, hermes, pi, dsh), and `./run.sh sweep` runs one case per run, up to 8 at once.
 - **Baseline results for the current version will be shared later.** The outputs.zip we shared earlier comes from an older version: its tasks, model and settings no longer match, so don't use it for comparisons. We will run the five reference harnesses on the current version and share the results.
 - **An updated paper will follow.** Until then, the README is the reference: the current paper's tables and counts describe the earlier version.
 
@@ -19,50 +19,81 @@ Update your fork to the latest `student-benchmark` branch and read its README:
 
 https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark
 
-Then run `bash install.sh`, which installs the exact harness, Node, Python and uv versions from the lock files. Put your OpenRouter key in `.env` as `OPENROUTER_API_KEY=...`. `./run.sh` reads it, and it needs the key even for `check`. Runs work on macOS and Windows.
+Then run `bash install.sh`, which installs the exact harness, Node, Python and uv versions from the lock files. Put your OpenRouter key in `.env` as `OPENROUTER_API_KEY=...`. `./run.sh` reads it, and it needs the key even for `check`. Runs work on macOS and Linux, and on Windows through WSL2 (see the README's "Windows (WSL2)" section).
 
 2. Find your task, or the reason it was dropped
 
 Your original submission is still in `submissions/<name>/`. Every submission is in exactly one of two places:
 
-- `tasks/<name>/`, a task with the same name that was rewritten under the new rules. Its form may be different from what you submitted. For example, data you put in a file may now be said in the prompt, a JSON export may be replaced by the file a person really has, or a case may be redone so that a plausible mistake changes its answer. Read the whole task: the skill, all 5 prompts, the starting files and the verifiers.
+- `tasks/<name>/`, a task with the same name that was rewritten under the new rules. Its form may be different from what you submitted. For example, data you put in a file may now be said in the prompt, a JSON export may be replaced by the file a person really has, or a case may be redone so that a plausible mistake changes its answer. Read the whole task: the skill, all 5 prompts, the starting files and the verifiers. `./run.sh review` writes a browsable site of every task, with each case's prompt, files and expected answer, without calling a model.
 - `submissions/invalid.json`, an entry under your submission's name with its category and the reason it was dropped. Drops are final.
 
-These 31 submissions were dropped. If yours is listed, its full reason is in `submissions/invalid.json`:
+These 60 submissions were dropped. If yours is listed, its full reason is in `submissions/invalid.json`:
 
 | Submission | Reason |
 |---|---|
+| anixter-flight-policy | duplicate of another task |
+| caltrans-flight-policy | duplicate of another task |
+| carters-flight-policy | duplicate of another task |
+| ce52-fragmented-file-reconstructor | duplicate of another task |
+| ce52-grid-game-replay-validator | duplicate of another task |
+| ce52-subtitle-gap-planner | duplicate of another task |
+| chess-best-move | duplicate of another task |
 | cite-every-entry | needs an account |
 | citibike-nearby | the answer changes over time |
+| city-weather | duplicate of another task |
 | code-optimize | not verifiable by design |
 | commit-semver-bump | not natural without a repository |
 | connect-and-report | needs an account |
 | dep-upgrade | not verifiable by design |
 | duplicate-question-triage | not made fair |
+| enisa-flight-policy | duplicate of another task |
 | etf-finder | the answer changes over time |
+| eu-rail-flight-policy | duplicate of another task |
+| fedex-office-flight-policy | duplicate of another task |
 | file-organizer | not made fair |
+| georgia-sao-flight-policy | duplicate of another task |
 | git-bisect-forensics | not natural without a repository |
 | gitignore-decision-explainer | no code computes the answer |
+| goodman-networks-flight-policy | duplicate of another task |
+| hillrom-flight-policy | duplicate of another task |
 | houston-concerts | the answer changes over time |
 | issue-repro | not verifiable by design |
+| iucn-flight-policy | duplicate of another task |
 | json-repairer | no code computes the answer |
 | ledger-reconcile | not made fair |
 | log-triage | no code computes the answer |
 | lsh-similar-pairs | not made fair |
+| lsu-pm13-flight-policy | duplicate of another task |
+| mate-in-n | duplicate of another task |
 | mbpp-verified-solver | runs the agent's code |
 | mcq-grading | no code computes the answer |
+| miami-flight-policy | duplicate of another task |
+| mississippi-flight-policy | duplicate of another task |
 | nasdaq-drops | the answer changes over time |
+| njc-v328-flight-policy | duplicate of another task |
+| oas-flight-policy | duplicate of another task |
+| ontario-travel-flight-policy | duplicate of another task |
 | open-ended-rubric-grading | no code computes the answer |
+| opml-flight-policy | duplicate of another task |
 | paraphrase-check | no code computes the answer |
+| pharma-distributor-flight-booking | duplicate of another task |
 | product-match | no code computes the answer |
 | pubmed-related-paper | the answer changes over time |
 | regex-infer | not made fair |
 | semver-lock-solver | not a real request |
 | sportsbrief-changes | not a real request |
+| standex-flight-policy | duplicate of another task |
 | stat-pick | no code computes the answer |
 | telecommunications-flight-booking | not made fair |
+| thornton-tomasetti-flight-policy | duplicate of another task |
 | tool-index-selector | no code computes the answer |
 | top-ncbi-cite | the answer changes over time |
+| uc-g28-flight-policy | duplicate of another task |
+| ucf-flight-policy | duplicate of another task |
+| vumc-flight-policy | duplicate of another task |
+
+"Duplicate of another task" means a look-alike: the same job and rules as a task already in the benchmark, with another organization's names or numbers. Of look-alikes we keep only the unique ones, and the reason names the task that covers yours.
 
 You may still contribute a new task in its place (step 3).
 
@@ -75,9 +106,10 @@ Check that the rewritten task still does what you meant, under the rules every t
 - The skill reads like instructions a person writes for a colleague: general, with no case data or answers, and with every rule that decides the answer (rounding, ties, order, edge cases).
 - The skill has a section headed exactly `## Output format`. It says exactly what goes in the final reply's `<answer> ... </answer>` block and which workspace files must exist or must not change. The verifiers check that section and nothing else.
 - Each prompt is a natural message a real person would send, in plain language. It never mentions the skill and never restates a rule the skill decides. What the person would simply say, such as names to watch or a date, is in the message, not in a file made for the task. Starting files are what the person actually has, in the form they have it.
+- No prompt is generated from a template: each is written by hand as its own person in their own situation. Starting files hold real or realistic data, never seeded random filler.
 - The 5 cases differ in substance: a typical case, edge cases, and at least one case decided by an easy-to-overlook rule of the skill.
 - Each verifier computes EXPECTED with code from the case's original input. There is no LLM judge and no hand-typed answer, and verifiers are deterministic.
-- No prompt says today's date. A case whose answer depends on the date uses `"dates": "relative"`: its dates are placeholders filled in for the day of the run, so the answer is the same whenever it runs. A few tasks query a live public service whose answer for that case is fixed (a past date, a published record). Those cases list the service's hosts in `"hosts"`.
+- No prompt says today's date. A case whose answer depends on the date uses `"dates": "relative"`: its dates are placeholders filled in for the day of the run, so the answer is the same whenever it runs. Work events in those cases (a meeting, a flight, a deadline) land on ordinary weekdays. A few tasks query a live public service whose answer for that case is fixed (a past date, a published record). Those cases list the service's hosts in `"hosts"`.
 
 To propose a change, edit `tasks/<name>/` in your fork, ideally with Claude Code and `/write-task <name>`. Then make sure it passes:
 

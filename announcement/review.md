@@ -1,15 +1,15 @@
 # Review: the benchmark-review announcement against the current code
 
-Checked against `student-benchmark` at 79b6960b2 (benchmark version 0.6.0), today, December 7, 2026.
+Checked against `student-benchmark` at 4201990e1 (benchmark version 0.6.2), today, December 7, 2026.
 
 ## Statements that are now wrong or outdated
 
 1. "we are sharing the evaluation paper, benchmark code, and results from five reference harnesses"
-   - Why it's wrong: there are no results for the current version. `outputs/` is empty, and no sweep has run at 0.6.0. The old results are from an earlier benchmark version, task set and model, and README says only runs of the current task code hash and benchmark version count.
+   - Why it's wrong: there are no results for the current version. `outputs/` is empty, and no sweep has run at 0.6.2. The old results are from an earlier benchmark version, task set and model, and README says only runs of the current task code hash and benchmark version count.
    - Replacement: "There are no baseline results for the current version yet. Until we share them, run the reference harnesses yourself (`./run.sh sweep 'tasks=[<task>]'`)."
 
 2. "Read the attached paper in full ... It explains the evaluation procedure, difficulty categories, efficiency metrics, and interpretation of the results."
-   - Why it's wrong: the paper is stale. `research/paper/tables/numbers.tex` says 269 tasks, 305 cases, model `deepseek/deepseek-v4-flash-0731`, MaxParallel 16, pi 0.84.4 and 1,525 runs. The repo now has 249 tasks, 1,245 cases, `deepseek/deepseek-v4.1-flash-1017`, max_parallel 8 and pi 1.8.0 (`@earendil-works/pi-coding-agent`), with no runs. It was last changed December 5.
+   - Why it's wrong: the paper is stale. `research/paper/tables/numbers.tex` says 269 tasks, 305 cases, model `deepseek/deepseek-v4-flash-0731`, MaxParallel 16, pi 0.84.4 and 1,525 runs. The repo now has 220 tasks, 1,100 cases, `deepseek/deepseek-v4.1-flash-1017`, max_parallel 8 and pi 1.8.0 (`@earendil-works/pi-coding-agent`), with no runs. It was last changed December 5.
    - Replacement: "The paper describes an earlier version, so its tables and counts are out of date; the README is current." Or attach a regenerated [paper PDF].
 
 3. "Download the attached outputs.zip containing the recorded baseline results." / "Extract outputs.zip ... Locate your tasks' runs across the five reference harnesses."
@@ -21,7 +21,7 @@ Checked against `student-benchmark` at 79b6960b2 (benchmark version 0.6.0), toda
    - Replacement: the "Find your task" and "Check your task" steps in the draft.
 
 5. "If you cannot locate your task, contact the course staff"
-   - Why it's incomplete: it doesn't say that 31 submissions were dropped. Each has a category and reason in `submissions/invalid.json`. Every submission is either `tasks/<same name>/` or an entry there.
+   - Why it's incomplete: it doesn't say that 60 submissions were dropped. Each has a category and reason in `submissions/invalid.json`. Every submission is either `tasks/<same name>/` or an entry there.
    - Replacement: "If it's not in tasks/, look up its name in submissions/invalid.json. If it's in neither, contact staff."
 
 6. "Determine each task's difficulty using the Codex CLI–based definition in Section 3 of the paper." / "Easy tasks: Please revise them ... Medium tasks: Revision is optional." / "confirm that they are no longer in the easy category" / "The resulting difficulty category for new or revised tasks."
@@ -37,7 +37,7 @@ Checked against `student-benchmark` at 79b6960b2 (benchmark version 0.6.0), toda
    - Replacement: the write-task summary in the draft.
 
 9. "add the necessary integration in your fork. Ensure that it is compatible with the benchmark's command-line interface"
-   - Why it's incomplete: it leaves out what integration now requires. Runs go through `./run.sh`, in macOS `sandbox-exec`, through the model proxy, and a runner must relay every event kind its harness reports.
+   - Why it's incomplete: it leaves out what integration now requires. Runs go through `./run.sh`, in a sandbox (macOS `sandbox-exec`, bubblewrap on Linux and in WSL2), through the model proxy, and a runner must relay every event kind its harness reports.
    - Replacement: step 5 of the draft.
 
 10. "You may run evaluations in your own terminal. Using the RUSH Lab app is not required."
@@ -55,9 +55,9 @@ Checked against `student-benchmark` at 79b6960b2 (benchmark version 0.6.0), toda
 ## Open decisions for staff
 
 1. The new deadline for task contributions ([DATE]). The old one is today, December 7.
-2. Whether baseline outputs for the current version (0.6.0, `deepseek/deepseek-v4.1-flash-1017`, five harnesses) will be shared, and when. None exist yet, since no full sweep has run.
+2. Whether baseline outputs for the current version (0.6.2, `deepseek/deepseek-v4.1-flash-1017`, five harnesses) will be shared, and when. None exist yet, since no full sweep has run.
 3. Whether the paper will be updated before the announcement goes out. Its tables and counts are stale. Otherwise the announcement points to the README instead.
 4. How the final project's Task 0 ("the Rush Lab app ... with different LLMs") fits the benchmark, which runs one model through `./run.sh`: in the app, with `./run.sh`, or either, and whether other models are allowed if each comparison keeps the model fixed.
-5. Whether students without a Mac can run the benchmark (runs need macOS `sandbox-exec`), or should send PRs that only pass `./run.sh check`.
+5. Settled: students without a Mac run the benchmark on Linux, or on Windows through WSL2 (README, "Windows (WSL2)").
 6. Whether students may appeal a drop in `submissions/invalid.json`. write-task calls the categories final for the job as submitted.
 7. The signature (the old announcement was signed by Agniva).
