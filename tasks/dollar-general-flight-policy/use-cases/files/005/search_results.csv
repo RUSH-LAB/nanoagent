@@ -1,14 +1,14 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-ZQL4-BUT2,Delta Air Lines,Economy,324.00,Available,No,Outbound,DL 11,ATL,{{+33d>sat+2d}} 07:45,DEN,{{+33d>sat+2d}} 08:35,2h 50m
-UNHJ-ED6T,Southwest Airlines,Economy,359.00,Available,No,Outbound,WN 1814,ATL,{{+33d>sat+2d}} 09:00,DEN,{{+33d>sat+2d}} 09:50,2h 50m
-WKNN-VUBB,Southwest Airlines,Economy,339.00,Available,No,Outbound,WN 169,ATL,{{+33d>sat+2d}} 11:20,DEN,{{+33d>sat+2d}} 12:10,2h 50m
-RVWT-TPB4,United Airlines,Economy,388.00,Available,No,Outbound,UA 748,ATL,{{+33d>sat+2d}} 17:10,DEN,{{+33d>sat+2d}} 18:00,2h 50m
-6FUK-UK8A,American Airlines,Economy,412.00,Available,No,Outbound,AA 1046,ATL,{{+33d>sat+2d}} 20:10,DFW,{{+33d>sat+2d}} 21:05,1h 55m
-6FUK-UK8A,American Airlines,Economy,412.00,Available,No,Outbound,AA 863,DFW,{{+33d>sat+2d}} 23:35,DEN,{{+33d>sat+3d}} 00:20,1h 45m
-SSVX-GT8Q,Delta Air Lines,Economy,369.00,Available,No,Outbound,DL 2478,ATL,{{+33d>sat}} 09:10,DEN,{{+33d>sat}} 10:00,2h 50m
-B4W4-9ERT,Southwest Airlines,Economy,449.00,Available,No,Outbound,WN 2101,ATL,{{+33d>sat}} 11:30,AUS,{{+33d>sat}} 12:35,2h 05m
-B4W4-9ERT,Southwest Airlines,Economy,449.00,Available,No,Outbound,WN 165,AUS,{{+33d>sat}} 14:20,DEN,{{+33d>sat}} 15:20,2h 00m
-PZEQ-RSEH,United Airlines,Economy,395.00,Available,No,Outbound,UA 2197,ATL,{{+33d>sat}} 13:35,DEN,{{+33d>sat}} 14:25,2h 50m
-VVWC-JD3F,American Airlines,Economy,436.00,Available,No,Outbound,AA 1652,ATL,{{+33d>sat}} 14:20,DFW,{{+33d>sat}} 15:15,1h 55m
-VVWC-JD3F,American Airlines,Economy,436.00,Available,No,Outbound,AA 2581,DFW,{{+33d>sat}} 17:15,DEN,{{+33d>sat}} 18:00,1h 45m
-J7XF-PXTD,United Airlines,Economy,418.00,Available,No,Outbound,UA 1672,ATL,{{+33d>sat}} 16:20,DEN,{{+33d>sat}} 17:10,2h 50m
+ZQL4-BUT2,Delta Air Lines,Economy,324.00,Available,No,Outbound,DL 11,ATL,{{+33d>sat+2d>work}} 07:45,DEN,{{+33d>sat+2d>work}} 08:35,2h 50m
+UNHJ-ED6T,Southwest Airlines,Economy,359.00,Available,No,Outbound,WN 1814,ATL,{{+33d>sat+2d>work}} 09:00,DEN,{{+33d>sat+2d>work}} 09:50,2h 50m
+WKNN-VUBB,Southwest Airlines,Economy,339.00,Available,No,Outbound,WN 169,ATL,{{+33d>sat+2d>work}} 11:20,DEN,{{+33d>sat+2d>work}} 12:10,2h 50m
+RVWT-TPB4,United Airlines,Economy,388.00,Available,No,Outbound,UA 748,ATL,{{+33d>sat+2d>work}} 17:10,DEN,{{+33d>sat+2d>work}} 18:00,2h 50m
+6FUK-UK8A,American Airlines,Economy,412.00,Available,No,Outbound,AA 1046,ATL,{{+33d>sat+2d>work}} 20:10,DFW,{{+33d>sat+2d>work}} 21:05,1h 55m
+6FUK-UK8A,American Airlines,Economy,412.00,Available,No,Outbound,AA 863,DFW,{{+33d>sat+2d>work}} 23:35,DEN,{{+33d>sat+2d>work+1d}} 00:20,1h 45m
+SSVX-GT8Q,Delta Air Lines,Economy,369.00,Available,No,Outbound,DL 2478,ATL,{{+33d>sat+2d>work-6d>sat}} 09:10,DEN,{{+33d>sat+2d>work-6d>sat}} 10:00,2h 50m
+B4W4-9ERT,Southwest Airlines,Economy,449.00,Available,No,Outbound,WN 2101,ATL,{{+33d>sat+2d>work-6d>sat}} 11:30,AUS,{{+33d>sat+2d>work-6d>sat}} 12:35,2h 05m
+B4W4-9ERT,Southwest Airlines,Economy,449.00,Available,No,Outbound,WN 165,AUS,{{+33d>sat+2d>work-6d>sat}} 14:20,DEN,{{+33d>sat+2d>work-6d>sat}} 15:20,2h 00m
+PZEQ-RSEH,United Airlines,Economy,395.00,Available,No,Outbound,UA 2197,ATL,{{+33d>sat+2d>work-6d>sat}} 13:35,DEN,{{+33d>sat+2d>work-6d>sat}} 14:25,2h 50m
+VVWC-JD3F,American Airlines,Economy,436.00,Available,No,Outbound,AA 1652,ATL,{{+33d>sat+2d>work-6d>sat}} 14:20,DFW,{{+33d>sat+2d>work-6d>sat}} 15:15,1h 55m
+VVWC-JD3F,American Airlines,Economy,436.00,Available,No,Outbound,AA 2581,DFW,{{+33d>sat+2d>work-6d>sat}} 17:15,DEN,{{+33d>sat+2d>work-6d>sat}} 18:00,1h 45m
+J7XF-PXTD,United Airlines,Economy,418.00,Available,No,Outbound,UA 1672,ATL,{{+33d>sat+2d>work-6d>sat}} 16:20,DEN,{{+33d>sat+2d>work-6d>sat}} 17:10,2h 50m

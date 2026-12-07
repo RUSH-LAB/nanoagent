@@ -1,5 +1,5 @@
 {
-  "prompt": "Calvin Shaw in Real Estate (Store Support Center) is doing new-site visits around Dallas and needs Philadelphia to DFW on {{+35d|%B %o}}, economy. He said he'd like to be wheels up around 8 in the morning so he has the afternoon for the sites. Angela Moss, his senior manager, approved the trip. Fares are attached, which flight should he be on?",
+  "prompt": "Calvin Shaw in Real Estate (Store Support Center) is doing new-site visits around Dallas and needs Philadelphia to DFW on {{+35d>work|%B %o}}, economy. He said he'd like to be wheels up around 8 in the morning so he has the afternoon for the sites. Angela Moss, his senior manager, approved the trip. Fares are attached, which flight should he be on?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

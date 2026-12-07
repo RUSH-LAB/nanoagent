@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 2758,DEN,{{+35d}} 07:05,ORD,{{+35d}} 10:15,2h 10m
-TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 674,ORD,{{+35d}} 11:25,BOS,{{+35d}} 14:35,2h 10m
-DLMP-6TCV,United Airlines,Economy,418.00,Available,No,Outbound,UA 2505,DEN,{{+35d}} 08:20,BOS,{{+35d}} 14:10,3h 50m
-UFCS-42R2,Delta Air Lines,Economy,445.00,Available,No,Outbound,DL 765,DEN,{{+35d}} 12:40,BOS,{{+35d}} 18:30,3h 50m
-7WR9-FN35,United Airlines,Economy,489.00,Available,No,Outbound,UA 108,DEN,{{+35d}} 17:10,BOS,{{+35d}} 23:00,3h 50m
-D5SJ-9BSE,United Airlines,Business,1180.00,Available,No,Outbound,UA 108,DEN,{{+35d}} 17:10,BOS,{{+35d}} 23:00,3h 50m
+TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 2758,DEN,{{+35d>work}} 07:05,ORD,{{+35d>work}} 10:15,2h 10m
+TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 674,ORD,{{+35d>work}} 11:25,BOS,{{+35d>work}} 14:35,2h 10m
+DLMP-6TCV,United Airlines,Economy,418.00,Available,No,Outbound,UA 2505,DEN,{{+35d>work}} 08:20,BOS,{{+35d>work}} 14:10,3h 50m
+UFCS-42R2,Delta Air Lines,Economy,445.00,Available,No,Outbound,DL 765,DEN,{{+35d>work}} 12:40,BOS,{{+35d>work}} 18:30,3h 50m
+7WR9-FN35,United Airlines,Economy,489.00,Available,No,Outbound,UA 108,DEN,{{+35d>work}} 17:10,BOS,{{+35d>work}} 23:00,3h 50m
+D5SJ-9BSE,United Airlines,Business,1180.00,Available,No,Outbound,UA 108,DEN,{{+35d>work}} 17:10,BOS,{{+35d>work}} 23:00,3h 50m

@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WCBB-YPDK,American Airlines,Economy,304.00,Available,No,Outbound,AA 714,PHL,{{+35d}} 07:10,DFW,{{+35d}} 09:10,3h 00m
-7ZPS-HVF4,American Airlines,Economy,249.00,Available,No,Outbound,AA 1375,PHL,{{+35d}} 10:05,DFW,{{+35d}} 12:05,3h 00m
-WW3R-AVLD,American Airlines,Economy,275.00,Available,No,Outbound,AA 2129,PHL,{{+35d}} 15:30,DFW,{{+35d}} 17:30,3h 00m
-P7K9-G65L,American Airlines,Economy,338.00,Available,No,Outbound,AA 2702,PHL,{{+35d}} 15:45,CLT,{{+35d}} 17:05,1h 20m
-P7K9-G65L,American Airlines,Economy,338.00,Available,No,Outbound,AA 2057,CLT,{{+35d}} 19:10,DFW,{{+35d}} 20:25,2h 15m
-YB4W-2P2Z,American Airlines,Economy,229.00,Available,No,Outbound,AA 2389,PHL,{{+35d}} 19:45,DFW,{{+35d}} 21:45,3h 00m
+WCBB-YPDK,American Airlines,Economy,304.00,Available,No,Outbound,AA 714,PHL,{{+35d>work}} 07:10,DFW,{{+35d>work}} 09:10,3h 00m
+7ZPS-HVF4,American Airlines,Economy,249.00,Available,No,Outbound,AA 1375,PHL,{{+35d>work}} 10:05,DFW,{{+35d>work}} 12:05,3h 00m
+WW3R-AVLD,American Airlines,Economy,275.00,Available,No,Outbound,AA 2129,PHL,{{+35d>work}} 15:30,DFW,{{+35d>work}} 17:30,3h 00m
+P7K9-G65L,American Airlines,Economy,338.00,Available,No,Outbound,AA 2702,PHL,{{+35d>work}} 15:45,CLT,{{+35d>work}} 17:05,1h 20m
+P7K9-G65L,American Airlines,Economy,338.00,Available,No,Outbound,AA 2057,CLT,{{+35d>work}} 19:10,DFW,{{+35d>work}} 20:25,2h 15m
+YB4W-2P2Z,American Airlines,Economy,229.00,Available,No,Outbound,AA 2389,PHL,{{+35d>work}} 19:45,DFW,{{+35d>work}} 21:45,3h 00m

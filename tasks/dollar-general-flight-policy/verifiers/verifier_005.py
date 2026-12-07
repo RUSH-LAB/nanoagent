@@ -13,7 +13,7 @@ RECORD = {
     'is_officer': False,
     'origin': 'ATL',
     'destination': 'DEN',
-    'travel_date': dated('+33d>sat+2d'),
+    'travel_date': dated('+33d>sat+2d>work'),
     'booking_date': dated('+0d'),
     'purpose': 'Inventory planning summit in Denver, Monday morning',
     'purpose_kind': 'CONFERENCE',
@@ -25,7 +25,7 @@ RECORD = {
     'requested_time': '',
     'requested_time_is_arrival': False,
     'preferred_airline': '',
-    'personal_travel_date': dated('+33d>sat'),
+    'personal_travel_date': dated('+33d>sat+2d>work-6d>sat'),
     'late_booking_reason': '',
 }
 EXPECTED, ACCEPTED = decide("005", RECORD)

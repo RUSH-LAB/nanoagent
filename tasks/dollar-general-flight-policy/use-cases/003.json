@@ -1,5 +1,5 @@
 {
-  "prompt": "One more for the vendor line review in Atlanta on {{+28d|%B %o}}. Lauren Pike (buyer, Merchandising, support center) is flying in from Chicago and just wants the cheapest economy seat. Karen Holt signed off on her trip and on the group travel for the team.\n\nSo far I have Maya Lopez, Ryan Hart, Ellen Shaw and Victor Huang on Delta 1857, and Erin Walsh, Jacob Stone, Priya Nair and Tom Becker on Delta 580, all Merchandising, nobody an officer. Search is attached, which one is Lauren's?",
+  "prompt": "One more for the vendor line review in Atlanta on {{+28d>work|%B %o}}. Lauren Pike (buyer, Merchandising, support center) is flying in from Chicago and just wants the cheapest economy seat. Karen Holt signed off on her trip and on the group travel for the team.\n\nSo far I have Maya Lopez, Ryan Hart, Ellen Shaw and Victor Huang on Delta 1857, and Erin Walsh, Jacob Stone, Priya Nair and Tom Becker on Delta 580, all Merchandising, nobody an officer. Search is attached, which one is Lauren's?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

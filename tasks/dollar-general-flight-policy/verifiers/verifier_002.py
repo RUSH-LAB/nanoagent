@@ -13,7 +13,7 @@ RECORD = {
     'is_officer': False,
     'origin': 'DEN',
     'destination': 'BOS',
-    'travel_date': dated('+35d'),
+    'travel_date': dated('+35d>work'),
     'booking_date': dated('+0d'),
     'purpose': 'Pricing workshop with the Northeast region',
     'purpose_kind': 'INTERNAL_MEETING',

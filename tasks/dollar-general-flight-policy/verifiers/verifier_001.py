@@ -13,7 +13,7 @@ RECORD = {
     'is_officer': False,
     'origin': 'PHL',
     'destination': 'DFW',
-    'travel_date': dated('+35d'),
+    'travel_date': dated('+35d>work'),
     'booking_date': dated('+0d'),
     'purpose': 'Site visits for new store locations around Dallas',
     'purpose_kind': 'SITE_SELECTION',
