@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm building a near-duplicate checker for intro CS homework. Can you compute the AST 3-shingles of fizzbuzz.py and save them as shingles.csv?",
+  "prompt": "I'm building a near-duplicate checker for intro CS homework. Can you compute the AST 3-shingles of the attached fizzbuzz submission and save them as shingles.csv?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "fizzbuzz.py": "use-cases/files/001/fizzbuzz.py"

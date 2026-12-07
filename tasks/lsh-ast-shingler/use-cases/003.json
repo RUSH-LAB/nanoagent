@@ -1,5 +1,5 @@
 {
-  "prompt": "Please compute 4-shingles over the AST node types of grades.py and write them to shingles.csv. It's one of the submissions in our plagiarism batch.",
+  "prompt": "Please compute 4-shingles over the AST node types of the attached script and write them to shingles.csv. It's one of the submissions in our plagiarism batch.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "grades.py": "use-cases/files/003/grades.py"
