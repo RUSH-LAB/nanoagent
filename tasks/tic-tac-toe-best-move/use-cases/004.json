@@ -1,0 +1,4 @@
+{
+  "prompt": "We play tic tac toe on a 4 by 4 grid where you need four in a row, across, down or corner to corner. I'm X and it's my turn. Top row: an O in the far left square, the rest empty. Second row: O, O, O, then my X on the right. Third row: O, X, empty, X. Bottom row: X, empty, X, empty. What should I play?",
+  "verifier": "verifiers/verifier_004.py"
+}

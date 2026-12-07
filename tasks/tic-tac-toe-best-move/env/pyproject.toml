@@ -1,0 +1,6 @@
+[project]
+name = "tic-tac-toe-best-move"
+version = "0.1.0"
+description = "The Python environment of every run of the tic-tac-toe-best-move task."
+requires-python = ">=3.13"
+dependencies = []

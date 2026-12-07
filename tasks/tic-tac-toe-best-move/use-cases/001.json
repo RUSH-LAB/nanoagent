@@ -1,0 +1,4 @@
+{
+  "prompt": "Playing noughts and crosses with my niece and she's got me stuck. I'm X and it's my turn. The top row is O, O, X from left to right. The middle row is X, then an empty centre, then O. The bottom row is empty, X, empty. Where should I go?",
+  "verifier": "verifiers/verifier_001.py"
+}

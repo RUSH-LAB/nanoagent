@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick tic tac toe question. I'm X and it's my move. I have the top middle square and the bottom left corner. O has the left and right squares of the middle row. Everything else is open. What's my best move?",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Four in a row on a 4 by 4 board against my brother, and he's looking far too pleased with himself. I'm O and it's my go. Top row: just an X in the second square from the left. Second row: empty, X, O, O. Third row: empty, empty, X, empty. Bottom row: O in the far left square, two empties, and an X in the far right. Where do I go?",
+  "verifier": "verifiers/verifier_005.py"
+}

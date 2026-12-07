@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm writing a little tic tac toe bot and want to sanity check one position by hand. X has the top right corner and the left square of the middle row. O has the bottom right corner. It's O's turn. Which move is best for O?",
+  "verifier": "verifiers/verifier_003.py"
+}
