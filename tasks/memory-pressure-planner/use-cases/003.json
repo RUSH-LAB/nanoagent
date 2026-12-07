@@ -1,4 +1,4 @@
 {
-  "prompt": "Do I need to close anything to get under 8000 MB? System overhead is about 1800 MB. Open apps: Terminal, the one I'm working in, uses 300 MB and takes 1 s to reopen. Firefox uses 2100 MB and takes 7 s to reopen. Zoom uses 800 MB and takes 10 s to reopen. Calendar uses 200 MB and takes 2 s to reopen.",
+  "prompt": "Do I need to close anything to get under 8000 MB? System overhead is about 1800 MB. I'm in Terminal (300 MB), and I've also got Firefox at 2100 MB, Zoom at 800 MB and Calendar at 200 MB. Reopening takes about 1 second for Terminal, 7 for Firefox, 10 for Zoom and 2 for Calendar.",
   "verifier": "verifiers/verifier_003.py"
 }

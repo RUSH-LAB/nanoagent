@@ -1,4 +1,4 @@
 {
-  "prompt": "Can I get my workstation down to 7000 MB used without losing anything? The OS uses 3000 MB. Running: Blender, the one I'm working in, uses 5200 MB and takes 35 s to reopen. Krita, which has unsaved work, uses 1800 MB and takes 9 s to reopen. Discord uses 700 MB and takes 8 s to reopen. Steam uses 900 MB and takes 20 s to reopen. Chrome uses 1100 MB and takes 5 s to reopen.",
+  "prompt": "Can I get my workstation down to 7000 MB used without losing anything? The OS uses 3000 MB. I'm in the middle of a Blender scene (5200 MB, 35 s to reopen) and Krita has a painting I haven't saved (1800 MB, 9 s). Besides those there's Chrome at 1100 MB, Steam at 900 MB and Discord at 700 MB, which take 5, 20 and 8 seconds to come back.",
   "verifier": "verifiers/verifier_005.py"
 }
