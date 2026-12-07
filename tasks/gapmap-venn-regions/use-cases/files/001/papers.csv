@@ -1,9 +1,9 @@
-Paper,Tags
-P1,deep learning; nlp
-P2,computer vision; deep learning
-P3,deep learning; nlp; speech
-P4,nlp
-P5,computer vision; image classification
-P6,deep learning
-P7,nlp; speech
-P8,computer vision; deep learning; nlp
+Paper,Title,Tags
+1303.5778,Speech Recognition with Deep Recurrent Neural Networks,nlp; speech
+1409.1556,Very Deep Convolutional Networks for Large-Scale Image Recognition,computer vision; image classification
+1412.6980,Adam: A Method for Stochastic Optimization,deep learning
+1512.03385,Deep Residual Learning for Image Recognition,computer vision; deep learning
+1706.03762,Attention Is All You Need,deep learning; nlp
+2103.00020,Learning Transferable Visual Models From Natural Language Supervision,computer vision; deep learning; nlp
+2212.04356,Robust Speech Recognition via Large-Scale Weak Supervision,deep learning; nlp; speech
+cs/0205070,Thumbs up? Sentiment Classification using Machine Learning Techniques,nlp

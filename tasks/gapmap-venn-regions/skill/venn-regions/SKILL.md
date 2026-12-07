@@ -37,4 +37,4 @@ all three: <ids>
 </answer>
 ```
 
-`<ids>` is the region's paper ids, exactly as in the `Paper` column, separated by `, `, in the order the sheet lists them. Write `none` for an empty region. For example, with the tags nlp, speech and vision: `nlp and speech only: P1, P7`.
+`<ids>` is the region's paper ids, exactly as in the `Paper` column, separated by `, `, in the order the sheet lists them. Write `none` for an empty region. For example, with the tags nlp, speech and vision: `nlp and speech only: 1303.5778, 2212.04356`.

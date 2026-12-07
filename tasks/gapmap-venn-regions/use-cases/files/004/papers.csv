@@ -1,13 +1,13 @@
-Paper,Tags
-E1,large language model; transformer
-E10,llms; transformer; vision
-E11,language model; retrieval; transformer
-E12,language model; llm; transformer
-E2,retrieval; transformer
-E3,reasoning; transformer
-E4,large language model; retrieval; transformer
-E5,large language model; reasoning; transformer
-E6,reasoning; retrieval; transformer
-E7,large language model; reasoning; retrieval; transformer
-E8,
-E9,llm; transformer
+Paper,Title,Tags
+2001.08361,Scaling Laws for Neural Language Models,language model; llm; transformer
+2002.08909,REALM: Retrieval-Augmented Language Model Pre-Training,language model; retrieval; transformer
+2004.12832,ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT,retrieval; transformer
+2112.04426,Improving language models by retrieving from trillions of tokens,large language model; retrieval; transformer
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,large language model; reasoning; transformer
+2206.14858,Solving Quantitative Reasoning Problems with Language Models,reasoning; transformer
+2210.03629,ReAct: Synergizing Reasoning and Acting in Language Models,large language model; reasoning; retrieval; transformer
+2212.10509,Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions,reasoning; retrieval; transformer
+2302.13971,LLaMA: Open and Efficient Foundation Language Models,large language model; transformer
+2304.08485,Visual Instruction Tuning,llms; transformer; vision
+2305.10601,Tree of Thoughts: Deliberate Problem Solving with Large Language Models,
+2307.09288,Llama 2: Open Foundation and Fine-Tuned Chat Models,llm; transformer

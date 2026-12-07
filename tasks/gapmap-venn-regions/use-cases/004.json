@@ -1,5 +1,5 @@
 {
-  "prompt": "Our reading group tagged its papers in the attached list. Please sort the papers into a Venn diagram of large language model, retrieval and reasoning.",
+  "prompt": "reading group sheet attached, we tag papers as we go. venn diagram of large language model, retrieval and reasoning please, which papers go where?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "papers.csv": "use-cases/files/004/papers.csv"

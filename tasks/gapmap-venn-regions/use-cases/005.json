@@ -1,5 +1,5 @@
 {
-  "prompt": "From the reading group's attached paper list, I need the Venn diagram regions for llm, transformer and quantum computing. I suspect nobody has touched quantum computing yet.",
+  "prompt": "Someone in the reading group asked whether we've ever read anything on quantum computing. Using our tagged list (attached), can you give me the Venn regions for llm, transformer and quantum computing? My guess is the quantum circle will be empty.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "papers.csv": "use-cases/files/005/papers.csv"
