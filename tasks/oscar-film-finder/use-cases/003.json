@@ -1,0 +1,7 @@
+{
+  "prompt": "For my film history class: which films of the 1950s won the Oscar for both cinematography and costume design?",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm putting together a movie night of animated films that won the Oscar for Animated Feature and were also up for Best Picture but lost. Which ones are there, from the start of the animated award through the 2024 films?",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

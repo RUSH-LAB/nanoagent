@@ -1,0 +1,7 @@
+{
+  "prompt": "Which films won Best Actress at the very first Academy Awards?",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Which films from 2000 through 2024 won Best Picture but didn't win Best Director? Settling an argument with my brother.",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

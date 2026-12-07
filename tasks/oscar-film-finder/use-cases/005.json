@@ -1,0 +1,7 @@
+{
+  "prompt": "Casting got its own Oscar for the first time this year. Did any film of 2025 win it without also winning Best Picture? If so which?",
+  "verifier": "verifiers/verifier_005.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}
