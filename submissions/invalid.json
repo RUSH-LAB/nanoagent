@@ -39,6 +39,11 @@
     "category": "not natural without a repository",
     "reason": "its natural input is a git repository, which a case cannot hold (a case's files are single stored files); the stand-in, a JSON export of the commit history, fails write-task's real-chat test, since nobody hands over their history that way"
   },
+  "houston-concerts": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "Upcoming Houston concerts from SeatGeek ranked by current Last.fm listeners: the right answer depends on when the run happens, and the bundled snapshot is a stand-in nobody has."
+  },
   "issue-repro": {
     "valid": false,
     "category": "not verifiable by design",
