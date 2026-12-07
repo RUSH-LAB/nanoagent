@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you reconcile April for me? Bank statement and the cash account from the ledger are attached. Match them up by reference and tell me what's off.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "bank_statement.csv": "use-cases/files/002/bank_statement.csv",
+    "ledger.csv": "use-cases/files/002/ledger.csv"
+  }
+}

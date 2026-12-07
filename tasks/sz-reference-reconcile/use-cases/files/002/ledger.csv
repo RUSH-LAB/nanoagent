@@ -1,0 +1,6 @@
+Date,Entry No,Account,Reference,Memo,Amount
+2027-04-01,JE-401,Telephone,DD-5501,Clearline April,-89.99
+2027-04-03,JE-402,Accounts receivable,INV-3310,Orrin Group,2400.00
+2027-04-09,JE-403,Accounts receivable,REF-0077,Refund to Tarn Ltd,-500.00
+2027-04-12,JE-404,Accounts receivable,REF-0077,"Refund reversed, posted twice",500.00
+2027-04-14,JE-405,Accounts receivable,INV-3311,Moss & Dale,1100.00

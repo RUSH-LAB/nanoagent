@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you reconcile July? I've attached the bank statement and the ledger export. For each reference I'd like both sides and the difference, and then the total that's out.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "bank_statement.csv": "use-cases/files/005/bank_statement.csv",
+    "ledger.csv": "use-cases/files/005/ledger.csv"
+  }
+}

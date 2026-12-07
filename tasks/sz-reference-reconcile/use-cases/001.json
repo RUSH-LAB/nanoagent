@@ -1,0 +1,8 @@
+{
+  "prompt": "Month end for March. Can you reconcile the bank statement against our ledger by payment reference? Both exports are attached. I need to see where they don't agree and the total gap.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "bank_statement.csv": "use-cases/files/001/bank_statement.csv",
+    "ledger.csv": "use-cases/files/001/ledger.csv"
+  }
+}

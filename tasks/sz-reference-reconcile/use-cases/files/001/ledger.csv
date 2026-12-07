@@ -1,0 +1,6 @@
+Date,Entry No,Account,Reference,Memo,Amount
+2027-03-02,JE-301,Accounts receivable,INV-2041,Hollis Ltd,1250.00
+2027-03-08,JE-302,Accounts receivable,INV-2042,Kade & Co,1200.00
+2027-03-11,JE-303,Accounts payable,PAY-0310,Northwind Supply,-480.00
+2027-03-24,JE-304,Accounts receivable,INV-2045,Bramble Cafe,350.00
+2027-03-29,JE-305,Accounts payable,CHQ-1187,Cheque to Pellow Print,-275.00

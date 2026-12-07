@@ -1,0 +1,8 @@
+{
+  "prompt": "The June bank statement and ledger balance to the penny overall, but I want to be sure every payment matches. Can you reconcile them by reference? Exports attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "bank_statement.csv": "use-cases/files/004/bank_statement.csv",
+    "ledger.csv": "use-cases/files/004/ledger.csv"
+  }
+}

@@ -1,0 +1,7 @@
+Date,Entry No,Account,Reference,Memo,Amount
+2027-05-04,JE-501,Sales,SET-0504,Card takings 1-3 May,812.40
+2027-05-05,JE-502,Accounts receivable,INV-4102,Lindqvist deposit,250.00
+2027-05-05,JE-503,Accounts receivable,INV-4102,Lindqvist balance,500.00
+2027-05-12,JE-504,Sales returns,RFD-0112,Refund order 8841,-64.50
+2027-05-18,JE-505,VAT control,VAT-0518,VAT quarter to March,-2210.00
+2027-05-27,JE-506,Sales,SET-0527,Card takings 24-26 May,604.00

@@ -1,0 +1,8 @@
+{
+  "prompt": "hey, can you do the bank rec for may? statement and ledger exports attached. go by the reference on each line",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "bank_statement.csv": "use-cases/files/003/bank_statement.csv",
+    "ledger.csv": "use-cases/files/003/ledger.csv"
+  }
+}
