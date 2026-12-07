@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm editing a recap of the Raptors' 110-97 home win over the Celtics last night. The box score is attached. Can you check each of these claims from the draft against it?\n\n1. RJ Barrett scored 22 points.\n2. RJ Barrett topped 22 points.\n3. Scottie Barnes dished out 9 assists.\n4. Jakob Poeltl pulled down fewer than 10 rebounds.\n5. The Boston Celtics were held under 100 points.\n6. Jayson Tatum logged over 30 minutes.\n7. Dejounte Murray added 10 or more points.\n8. Chris Boucher grabbed 10 rebounds.\n9. The Toronto Raptors put up 110 points.\n10. Ochai Agbaji had no more than 1 assist.",
+  "prompt": "I'm editing a recap of the Raptors' 110-97 home win over the Celtics on January 15, 2025. The box score is attached. Can you check each of these claims from the draft against it?\n\n1. RJ Barrett scored 22 points.\n2. RJ Barrett topped 22 points.\n3. Scottie Barnes dished out 9 assists.\n4. Jakob Poeltl pulled down fewer than 10 rebounds.\n5. The Boston Celtics were held under 100 points.\n6. Jayson Tatum logged over 30 minutes.\n7. Dejounte Murray added 10 or more points.\n8. Chris Boucher grabbed 10 rebounds.\n9. The Toronto Raptors put up 110 points.\n10. Ochai Agbaji had no more than 1 assist.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "raptors_celtics_box.csv": "use-cases/files/001/raptors_celtics_box.csv"
