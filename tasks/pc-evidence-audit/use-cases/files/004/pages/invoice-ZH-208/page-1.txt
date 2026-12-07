@@ -1,3 +1,5 @@
+COMMERCIAL INVOICE 商业发票
+Invoice No. ZH-208
 seller=上海明华贸易有限公司
 buyer=Kühne Logistik GmbH
 total=12 480,00

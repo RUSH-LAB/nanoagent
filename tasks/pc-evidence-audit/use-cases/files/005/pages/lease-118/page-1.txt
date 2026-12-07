@@ -1,3 +1,5 @@
+ASSURED SHORTHOLD TENANCY AGREEMENT
+Property: Flat 2, 9 Quay Street, Bristol
 tenant=Sam O'Neil
 landlord=Harbour Lets Ltd
 rent=1450

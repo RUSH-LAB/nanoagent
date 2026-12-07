@@ -1,3 +1,5 @@
+RIVERSIDE CLINICAL LABORATORY
+Final Report
 patient=J. Okafor
 sample_id=S-5521
 hba1c=6.1

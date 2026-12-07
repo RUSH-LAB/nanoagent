@@ -1,4 +1,5 @@
-COVERAGE LIMITS
-limit=100000
-limit=200000
-status=active
+COVERAGE SUMMARY
+liability_limit=100000
+liability_limit=250000
+coverage_status=active
+Limits apply per occurrence unless stated otherwise.

@@ -1,3 +1,5 @@
+UNIFORM RESIDENTIAL LOAN APPLICATION
+Section 1: Borrower Information
 applicant=Maria Gonzalez
 co_applicant=
 loan_amount=420000
