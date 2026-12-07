@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, trace.jsonl is from the shopper agent's last run. we added retry logic last week and I want to see what it actually did. for every action it retried after a failure, how many more attempts did it make?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trace.jsonl": "use-cases/files/005/trace.jsonl"
+  }
+}

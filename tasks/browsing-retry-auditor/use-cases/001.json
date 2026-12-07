@@ -1,0 +1,7 @@
+{
+  "prompt": "Our shopping agent ran against staging overnight and its trace is in run-2025-11-28.jsonl. Which actions did it retry after they had failed, and how many times each?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "run-2025-11-28.jsonl": "use-cases/files/001/run-2025-11-28.jsonl"
+  }
+}

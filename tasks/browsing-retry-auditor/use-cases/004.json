@@ -1,0 +1,7 @@
+{
+  "prompt": "I exported the steps of run 4471 from our test dashboard (run_4471_export.csv). Which actions got retried after a failure, and how often?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "run_4471_export.csv": "use-cases/files/004/run_4471_export.csv"
+  }
+}

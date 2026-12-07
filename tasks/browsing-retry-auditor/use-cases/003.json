@@ -1,0 +1,7 @@
+{
+  "prompt": "This morning's run died after a few minutes, the trace is run-2025-11-28-0915.jsonl. Before I kick it off again: did the agent retry anything that had failed? If so, what, and how many times?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "run-2025-11-28-0915.jsonl": "use-cases/files/003/run-2025-11-28-0915.jsonl"
+  }
+}

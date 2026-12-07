@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you go through shopper.log for me? I want to know where the agent kept retrying things after they failed, and how many extra attempts each one got.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "shopper.log": "use-cases/files/002/shopper.log"
+  }
+}
