@@ -1,5 +1,5 @@
 {
-  "prompt": "Only three papers came in this week so I'll just type them out. R0412 has the keywords Knowledge Graphs, KGs and Entity Linking, R0415 has Knowledge Graph, Question Answering and Analyses, and R0419 has Entity-Linking, Biases and Classes. Our synonym list is attached. Plurals merged as usual, and save it as concepts.csv please.",
+  "prompt": "Only three papers came in this week so I'll just type them out. R0412 has the keywords Knowledge Graphs, KGs and Entity Linking, R0415 has Knowledge Graph, Question Answering and Analyses, and R0419 has Entity-Linking, Biases and Ontologies. Our synonym list is attached. Plurals merged as usual, and save it as concepts.csv please.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "synonyms.csv": "use-cases/files/005/synonyms.csv"

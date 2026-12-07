@@ -1,9 +1,9 @@
 study_id,year,author_keywords
 E1,2023,Large-Language Model; large language model; LARGE_LANGUAGE/MODEL; LLMs
 E2,2021,
-E3,2022,GANs; Nets; Gas
-E4,2020,NMT; GPT
+E3,2022,GANs; Data Augmentation; Low-Resource Languages; Political Ads
+E4,2020,NMT; GPT; Back-Translation
 E5,2024,News; Bias; Gender Stereotypes
-E6,2019,Sentiment Analysis; Parallel Corpus; Word Class; Case Studies; Ties
-E7,2022,Q&A; Word Vectors; Word Embeddings; Graphs Neural Network
-E8,2023,Generative Pretrained Transformer; Decoder-Only Transformers; Libraries
+E6,2019,Sentiment Analysis; Parallel Corpus; Code-Switching; Case Studies
+E7,2022,Q&A; Word Vectors; Word Embeddings; Graph Neural Networks
+E8,2023,Generative Pretrained Transformer; Decoder-Only Transformers; Open-Source Libraries
