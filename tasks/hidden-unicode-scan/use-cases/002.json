@@ -1,0 +1,7 @@
+{
+  "prompt": "Reviewing a pull request and this access.py looks off, like the code doesn't match what it shows. Could you check it for invisible or direction-changing characters and list every one?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "access.py": "use-cases/files/002/access.py"
+  }
+}
