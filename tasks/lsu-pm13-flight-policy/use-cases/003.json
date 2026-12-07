@@ -1,5 +1,5 @@
 {
-  "prompt": "Isabel Cormier, assistant professor in Plant Pathology on the Baton Rouge campus, is flying Houston to Mexico City on Monday, January 25, then driving to the research plots in Guerrero state for two weeks of field sampling. Economy is fine. Her trip authorization (Dana Thibodeaux) and the Global Travel office's approval for travel outside the US (Renee Fontenot) are signed. Note the State Department has Guerrero at Level 4, Do Not Travel. Search results attached. Can I go ahead and ticket her?",
+  "prompt": "Before I ticket this one, can you take a look? Isabel Cormier, assistant professor in Plant Pathology here on the Baton Rouge campus, is flying Houston to Mexico City on Monday, January 25 in economy, then driving out to her research plots in Guerrero state for two weeks of field sampling. Dana Thibodeaux signed the trip authorization and Renee Fontenot approved the travel outside the US. The only thing nagging me is that the State Department has Guerrero at Level 4, Do Not Travel. Search results are attached. OK to ticket?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
