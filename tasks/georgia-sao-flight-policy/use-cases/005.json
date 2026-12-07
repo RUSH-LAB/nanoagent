@@ -1,0 +1,7 @@
+{
+  "prompt": "Sofia's going to the wildfire incident command training in Denver on December 29th. She asked if we could get her a nonstop if possible. Paul approved the trip on the 4th. Results from the booking tool are attached. What should I book for her?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

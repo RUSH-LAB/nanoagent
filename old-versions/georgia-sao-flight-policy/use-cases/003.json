@@ -1,8 +1,0 @@
-{
-  "prompt": "Julia Mendez: \"Book me to Frankfurt on December 17 for the connected-vehicle research exchange, economy. The trip is paid from our USDOT research grant.\" See trip.json and offers.json.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
-  }
-}

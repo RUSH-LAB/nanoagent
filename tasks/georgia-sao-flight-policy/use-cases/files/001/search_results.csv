@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+NQAZ-GK4V,Delta Air Lines,Economy,262.00,Sold out,No,Outbound,DL 2284,ATL,2026-12-21 06:00,PHL,2026-12-21 08:10,2h 10m
+MPKS-WN68,Delta Air Lines,Economy,289.00,Available,No,Outbound,DL 1420,ATL,2026-12-21 07:15,PHL,2026-12-21 09:25,2h 10m
+Z4JJ-7WXT,Delta Air Lines,Economy,449.00,Available,Yes,Outbound,DL 1420,ATL,2026-12-21 07:15,PHL,2026-12-21 09:25,2h 10m
+CXFJ-M3VL,Delta Air Lines,Business,690.00,Available,No,Outbound,DL 1420,ATL,2026-12-21 07:15,PHL,2026-12-21 09:25,2h 10m
+GJH2-H244,American Airlines,Economy,305.00,Available,No,Outbound,AA 1893,ATL,2026-12-21 09:40,PHL,2026-12-21 11:45,2h 05m
+MC2Z-4CHY,American Airlines,Economy,468.00,Available,Yes,Outbound,AA 1893,ATL,2026-12-21 09:40,PHL,2026-12-21 11:45,2h 05m

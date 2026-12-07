@@ -1,0 +1,7 @@
+{
+  "prompt": "Terrence needs a one-way to Chicago on Tuesday the 22nd for the multistate tax commission meeting. Dana approved it on the 2nd. FYI he still has a $180 Delta credit from the Nashville trip we cancelled in October, it's good through March 31. Search results attached, which one do I book?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Grace Holloway (GDOT) needs to get to Philadelphia on December 10 for an administrative hearing. The hearing date may still move so she wants a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Her trip record is trip.json and the search results are offers.json. What should I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}
