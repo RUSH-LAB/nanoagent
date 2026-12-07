@@ -1,5 +1,5 @@
 {
-  "prompt": "box score: foxes_bison.json\n\nclaims to verify:\n1. Teo Lindqvist scored more than 20 points.\n2. Teo Lindqvist handed out at least 7 assists.\n3. Marcus Delgado grabbed exactly 10 rebounds.\n4. The Prairie Bison scored at least 80 points.\n5. The Prairie Bison scored more than 80 points.\n6. Luca Marsh played fewer than 30 minutes.\n7. Mara Okafor scored at least 20 points.\n8. Nico Fontaine scored at most 18 points.\n9. Hana Sato played exactly 30 minutes.\n10. The Summit Foxes grabbed at least 30 rebounds.",
+  "prompt": "box score attached\n\nclaims to verify:\n1. Teo Lindqvist scored more than 20 points.\n2. Teo Lindqvist handed out at least 7 assists.\n3. Marcus Delgado grabbed exactly 10 rebounds.\n4. The Prairie Bison scored at least 80 points.\n5. The Prairie Bison scored more than 80 points.\n6. Luca Marsh played fewer than 30 minutes.\n7. Mara Okafor scored at least 20 points.\n8. Nico Fontaine scored at most 18 points.\n9. Hana Sato played exactly 30 minutes.\n10. The Summit Foxes grabbed at least 30 rebounds.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "foxes_bison.json": "use-cases/files/002/foxes_bison.json"

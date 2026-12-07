@@ -1,5 +1,5 @@
 {
-  "prompt": "A reader emailed us five 'facts' about Lynx vs Herons (Lynx won 104-97 at home) and I want to answer properly. Box score is in box_score.csv. Some of these might not even be checkable from it, tell me if so.\n\n1. The Bayou Herons grabbed at least 30 rebounds.\n2. The Canyon Hawks scored fewer than 100 points.\n3. Celeste Varga handed out more than 7 assists.\n4. Imani Laurent played fewer than 27 minutes.\n5. The Harbor Lynx scored at most 104 points.",
+  "prompt": "A reader emailed us five 'facts' about Lynx vs Herons (Lynx won 104-97 at home) and I want to answer properly. Box score attached. Some of these might not even be checkable from it, tell me if so.\n\n1. The Bayou Herons grabbed at least 30 rebounds.\n2. The Canyon Hawks scored fewer than 100 points.\n3. Celeste Varga handed out more than 7 assists.\n4. Imani Laurent played fewer than 27 minutes.\n5. The Harbor Lynx scored at most 104 points.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "box_score.csv": "use-cases/files/004/box_score.csv"
