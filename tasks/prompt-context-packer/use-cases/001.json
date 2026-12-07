@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you pack the explanation prompt for q07? It's for a beginner. The student's code and the retrieved candidates are attached. The whole prompt has to stay within 530 tokens, min similarity 0.15 as usual. Save it with the others and tell me what went in.",
+  "prompt": "One more for the tutoring queue: q07, from a beginner. The retriever output is attached. The model we use for beginners has a small context, so the full prompt can't go over 530 tokens, and keep the usual 0.15 similarity floor. Save it with the others and tell me which examples made it in.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "retrieved.json": "use-cases/files/001/retrieved.json"

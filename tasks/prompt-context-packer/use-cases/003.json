@@ -1,5 +1,5 @@
 {
-  "prompt": "q03, intermediate level. Candidates attached. We had to cut the context window hard for this one: the whole prompt can be at most 194 tokens. Min similarity 0.15 as always. Can you pack it?",
+  "prompt": "We're trying a much smaller model for the intermediate students, so the whole prompt for q03 has to fit in 194 tokens. Same 0.15 similarity floor as always. The retrieved candidates are attached. What can you fit?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "retrieved.json": "use-cases/files/003/retrieved.json"

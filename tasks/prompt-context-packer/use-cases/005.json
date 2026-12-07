@@ -1,5 +1,5 @@
 {
-  "prompt": "Same q04 intermediate prompt as before (same retriever output, 339-token budget), but we've raised the similarity floor to 0.17 because the low-scoring examples were confusing students. Can you redo the prompt file with that threshold?",
+  "prompt": "Students told us the loosely related examples in the q04 explanation confused them, so we're raising the similarity floor to 0.17 for that one. Everything else stays the same: intermediate level, 339 tokens for the whole prompt, and the same retriever output, attached again. Can you redo the prompt file?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "retrieved.json": "use-cases/files/005/retrieved.json"
