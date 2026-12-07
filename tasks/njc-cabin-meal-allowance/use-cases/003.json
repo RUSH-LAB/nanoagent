@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Raman is going to Nairobi for the water-monitoring workshop, staying at the conference hotel. Her itinerary is attached. Status starts 18:00 on March 1 and ends 06:59 on March 5. The hotel provides breakfast and dinner on the 2nd, nothing else is provided. Her manager says the five-hour wait at Heathrow splits the journey into two short flights so they're booking economy. Is that right? And what are her allowances?",
+  "prompt": "Priya Raman is going to Nairobi for the water-monitoring workshop, staying at the conference hotel. Her itinerary is attached. Status starts 18:00 on March 1 and ends when she gets home at 06:40 on March 5. The hotel provides breakfast and dinner on the 2nd, nothing else is provided. Her manager says the five-hour wait at Heathrow splits the journey into two short flights so they're booking economy. Is that right? And what are her allowances?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "itinerary.csv": "use-cases/files/003/itinerary.csv"
