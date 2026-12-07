@@ -11,6 +11,8 @@ The argument is the task name `<task>`. The examples belong to an imaginary task
 
 A task is one kind of job a real person needs done. It has one skill, which tells an agent how to do the job, and exactly 5 use cases, each a message a real person might send that needs the job done. Every use case has its own verifier, a program that decides from the agent's final reply and the files it left whether the result is right.
 
+**The rule above all others: the skill and every prompt are as natural as possible.** The skill reads like instructions a person writes for a colleague, and each prompt like a message a person really sends, with the files they really have. The one fixed part is the skill's `## Output format` section, which states exactly the form of the result; the verifiers check that form and nothing else. A prompt never mentions the skill (no "use the recipe skill to ..."): the person asks for the job, and the agent finds the skill itself.
+
 ```
 tasks/<task>/
   skill/<name>/SKILL.md        the skill
@@ -32,11 +34,11 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 `skill/<name>/SKILL.md` is written the way a person writes instructions for a colleague. It starts with frontmatter holding exactly `name` and a one-line `description`, then gives in plain English:
 
 - **The steps and every rule that decides the answer**: rounding, ties, order, edge cases. The skill is general: it holds no data or answer of any use case.
-- **The exact form of the result**, one canonical form wherever several are possible:
+- **The exact form of the result**, in a section headed exactly `## Output format`, one canonical form wherever several are possible:
   - **The final reply** ends with the answer between `<answer>` and `</answer>`, each on a line of its own, and the skill states exactly the lines inside, e.g. "end your reply with `<answer>`, then `Serves: 6`, then one `ingredient: amount unit` line per ingredient, then `</answer>`". Text outside `<answer> ... </answer>` is free.
   - **The workspace files**: which must exist (name, columns, order, number format) and which must not change.
 
-  The verifier checks exactly this form and nothing else, so the skill must state everything the verifier needs.
+  The verifier checks exactly what `## Output format` states and nothing else, so that section must state everything the verifier needs, and the rest of the skill stays free prose.
 - **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it.
 
 ## 3. The environment
@@ -49,7 +51,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 - Plain human language: no code, no JSON, CSV or YAML, no formulas or rule strings, no Markdown tables, headings, bullets or code blocks.
 - Small data told in words ("I want to make my lasagna for 10 instead of 4; it uses 500 g of pasta and two cans of tomatoes"). Anything a person would attach is a starting file the prompt mentions naturally ("my recipe is in this folder").
-- It never names the skill and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
+- It never mentions the skill, by name or as "the skill" (no "use the recipe skill to ..."), and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
 - One clear request for the result ("how much of each do I need?", "save the new recipe as recipe.txt").
 
 **The situation is real**, which matters as much as the wording. Write the case from the person first, then build the data they would have:
@@ -95,7 +97,7 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 ```
 
-A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
+A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill's `## Output format` states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
 
 ## 6. Checklist before committing
 
@@ -108,14 +110,15 @@ Task
 
 Skill
 - [ ] (code) Its frontmatter holds its folder's name and a one-line description of 30 to 200 characters, and it never mentions `answer.json`.
-- [ ] Plain English and general, with every rule that decides the answer.
+- [ ] As natural as possible: plain English a person would write for a colleague, general, with every rule that decides the answer.
+- [ ] (code) It has a section headed exactly `## Output format`, which states the whole form of the result.
 - [ ] If the answer is in the reply, it states exactly the lines the reply ends with between `<answer>` and `</answer>`.
 - [ ] If the answer is in files, it states exactly which files must exist (name, columns, order, number format) and which must not change.
 - [ ] Any tools are in `tools/`, general, free of case data and described in SKILL.md.
 - [ ] (code) The task's Python, its tools and verifiers, passes ruff.
 
 Use cases
-- [ ] (code) Exactly 5, and no prompt names the skill or `answer.json`.
+- [ ] (code) Exactly 5, and no prompt names the skill, says "skill" or mentions `answer.json`.
 - [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
 - [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, and no sentence exists only to make the task work.
@@ -124,7 +127,7 @@ Use cases
 
 Verifiers
 - [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.
-- [ ] Each is deterministic and checks only what the skill states.
+- [ ] Each is deterministic and checks only what the skill's `## Output format` states.
 - [ ] (code) Each computes its EXPECTED, in the skill's form, in under 30 seconds.
 - [ ] (code) Each says right for a run that follows the skill literally, also with free text around `<answer> ... </answer>`, and says wrong for the same run with one value changed, naming that value.
 
