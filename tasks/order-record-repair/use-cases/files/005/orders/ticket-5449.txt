@@ -1,0 +1,1 @@
+{"order_id": "ORD-10007", "email": "gina@example.com", "quantity": "2.5", "unit_price": "3,99", "country": "México", "ship_date": "December 1, 2026", "express": ""}

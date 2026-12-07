@@ -1,0 +1,1 @@
+{"order_id": "ord_10295", "email": "sana@mail.example.net", "quantity": "1", "unit_price": "1,045.00", "country": "usa", "ship_date": "Dec 1, 2026"}

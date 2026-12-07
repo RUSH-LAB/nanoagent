@@ -1,0 +1,13 @@
+{
+  "prompt": "Attached is a folder of orders our support people copied out of tickets and emails before we switched shop platforms. I need them normalized for the import, with the fields that can't be fixed left empty for follow-up.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "orders/ticket-4945.txt": "use-cases/files/002/orders/ticket-4945.txt",
+    "orders/ticket-4964.txt": "use-cases/files/002/orders/ticket-4964.txt",
+    "orders/ticket-4972.txt": "use-cases/files/002/orders/ticket-4972.txt",
+    "orders/ticket-4981.txt": "use-cases/files/002/orders/ticket-4981.txt",
+    "orders/ticket-5016.txt": "use-cases/files/002/orders/ticket-5016.txt",
+    "orders/ticket-5036.txt": "use-cases/files/002/orders/ticket-5036.txt",
+    "orders/ticket-5048.txt": "use-cases/files/002/orders/ticket-5048.txt"
+  }
+}

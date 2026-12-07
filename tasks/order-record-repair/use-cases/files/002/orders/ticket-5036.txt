@@ -1,0 +1,1 @@
+{order_id: "ord_10271", email: " Rosa@Example.COM ", quantity: "2.5", unit_price: "1,045.00", country: "Great Britain", ship_date: "03/04/2027", express: "N"}

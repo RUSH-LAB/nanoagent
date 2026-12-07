@@ -1,0 +1,6 @@
+order_id: ORD-10343
+email: yara@mail.example.net
+quantity: 99
+unit_price: $0.99
+ship_date: Dec 1, 2026
+express: no

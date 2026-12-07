@@ -1,0 +1,12 @@
+{
+  "prompt": "We're moving our order history from the old shop into the new system, and the support team saved these orders as text files over the years, in whatever shape they came in (they're in the orders folder). Can you clean them up into the import format? Leave anything you can't repair blank so we know what to chase.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "orders/ticket-4813.txt": "use-cases/files/001/orders/ticket-4813.txt",
+    "orders/ticket-4834.txt": "use-cases/files/001/orders/ticket-4834.txt",
+    "orders/ticket-4851.txt": "use-cases/files/001/orders/ticket-4851.txt",
+    "orders/ticket-4867.txt": "use-cases/files/001/orders/ticket-4867.txt",
+    "orders/ticket-4896.txt": "use-cases/files/001/orders/ticket-4896.txt",
+    "orders/ticket-4932.txt": "use-cases/files/001/orders/ticket-4932.txt"
+  }
+}

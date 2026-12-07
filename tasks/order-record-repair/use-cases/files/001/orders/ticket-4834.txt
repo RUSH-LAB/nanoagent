@@ -1,0 +1,7 @@
+order_id: ORD#10238
+email: mara@example.com
+quantity: 2
+unit_price: 19.99
+country: Holland
+ship_date: 2026-13-01
+express: 0

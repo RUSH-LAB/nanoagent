@@ -1,0 +1,13 @@
+{
+  "prompt": "Can you normalize the order files in the orders folder for import into the new shop? They came from a mix of exports and pasted emails. Anything that can't be fixed should stay blank so the team can look it up.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "orders/ticket-5449.txt": "use-cases/files/005/orders/ticket-5449.txt",
+    "orders/ticket-5487.txt": "use-cases/files/005/orders/ticket-5487.txt",
+    "orders/ticket-5501.txt": "use-cases/files/005/orders/ticket-5501.txt",
+    "orders/ticket-5538.txt": "use-cases/files/005/orders/ticket-5538.txt",
+    "orders/ticket-5546.txt": "use-cases/files/005/orders/ticket-5546.txt",
+    "orders/ticket-5549.txt": "use-cases/files/005/orders/ticket-5549.txt",
+    "orders/ticket-5554.txt": "use-cases/files/005/orders/ticket-5554.txt"
+  }
+}

@@ -1,0 +1,7 @@
+order_id: ORD#10312
+email:  Ines@Example.COM 
+quantity: 12.0
+unit_price: $12.30
+country: Great Britain
+ship_date: 11/04/2026
+express: 0

@@ -1,0 +1,6 @@
+order_id: ord 10316
+email: keiko@mail.example.net
+quantity: 1
+country: Japan
+ship_date: 2027-03-14
+express: no

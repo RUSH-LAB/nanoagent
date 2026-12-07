@@ -1,0 +1,1 @@
+Order ORD-10297 for kim@example.com, 2 units at $14.50, ship to Canada on 2027-01-08, express

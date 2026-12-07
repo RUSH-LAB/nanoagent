@@ -1,0 +1,13 @@
+{
+  "prompt": "Before Friday's migration I need these saved orders cleaned into the new store's import format. They're in the orders folder, one file each, copied from old exports and support tickets, so they're messy. Blank out anything that can't be repaired.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "orders/ticket-5079.txt": "use-cases/files/003/orders/ticket-5079.txt",
+    "orders/ticket-5114.txt": "use-cases/files/003/orders/ticket-5114.txt",
+    "orders/ticket-5154.txt": "use-cases/files/003/orders/ticket-5154.txt",
+    "orders/ticket-5161.txt": "use-cases/files/003/orders/ticket-5161.txt",
+    "orders/ticket-5194.txt": "use-cases/files/003/orders/ticket-5194.txt",
+    "orders/ticket-5223.txt": "use-cases/files/003/orders/ticket-5223.txt",
+    "orders/ticket-5263.txt": "use-cases/files/003/orders/ticket-5263.txt"
+  }
+}

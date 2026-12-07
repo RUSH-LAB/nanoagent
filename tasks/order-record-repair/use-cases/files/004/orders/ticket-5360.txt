@@ -1,0 +1,7 @@
+order_id: ord 10315
+email: mailto:omar@shop.co.uk
+quantity: 3
+unit_price: $12.30
+country: U.S.A
+ship_date: Dec 1, 2026
+express: TRUE
