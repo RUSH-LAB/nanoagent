@@ -1,0 +1,49 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - data/raw/reviews.csv
+    - src/prepare.py
+    params:
+    - prepare.split
+    - prepare.seed
+    outs:
+    - data/prepared
+  featurize:
+    cmd: python src/featurize.py
+    deps:
+    - data/prepared
+    - src/featurize.py
+    params:
+    - featurize.max_features
+    - featurize.ngrams
+    outs:
+    - data/features
+  train:
+    cmd: python src/train.py
+    deps:
+    - data/features
+    - src/train.py
+    params:
+    - train.seed
+    - train.n_est
+    - train.min_split
+    outs:
+    - model.pkl
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - model.pkl
+    - data/features
+    - src/evaluate.py
+    outs:
+    - eval/metrics.json
+  explain:
+    cmd: python src/explain.py
+    deps:
+    - model.pkl
+    - src/explain.py
+    params:
+    - explain.samples
+    outs:
+    - eval/shap.png

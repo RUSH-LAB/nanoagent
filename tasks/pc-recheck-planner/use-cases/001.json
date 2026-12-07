@@ -1,0 +1,8 @@
+{
+  "prompt": "I bumped featurize.ngrams in params.yaml. Going by dvc.yaml and dvc.lock, which stages will have to run again and which can be reused from the cache?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "dvc.yaml": "use-cases/files/001/dvc.yaml",
+    "dvc.lock": "use-cases/files/001/dvc.lock"
+  }
+}

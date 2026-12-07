@@ -1,0 +1,8 @@
+{
+  "prompt": "I changed table.digits in params.yaml. Which stages of the pipeline (dvc.yaml, last run in dvc.lock) have to run again and which can come from the cache? Note we killed the last run partway through.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "dvc.yaml": "use-cases/files/004/dvc.yaml",
+    "dvc.lock": "use-cases/files/004/dvc.lock"
+  }
+}

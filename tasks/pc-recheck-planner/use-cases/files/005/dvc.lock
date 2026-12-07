@@ -1,0 +1,114 @@
+schema: '2.0'
+stages:
+  fetch:
+    cmd: python fetch.py
+    deps:
+    - path: fetch.py
+      md5: 76aa2ec9233bb51d5fdb29f5cf16998f
+      size: 7976
+    params:
+      params.yaml:
+        fetch.tickers: 34
+        fetch.start: 10
+    outs:
+    - path: raw/prices.csv
+      md5: 9d4634c674acba1c31d168a4874ab3ba
+      size: 14182
+  returns:
+    cmd: python returns.py
+    deps:
+    - path: raw/prices.csv
+      md5: f263a70b503c47d53d9cf5f874aee9bd
+      size: 13958
+    - path: returns.py
+      md5: 729199ee716f8287af35efdb2ad3cb82
+      size: 9970
+    params:
+      params.yaml:
+        returns.freq: 6
+    outs:
+    - path: data/returns.csv
+      md5: 1fe54f5a908b45f90a8dad41c20d2833
+      size: 16208
+  risk:
+    cmd: python risk.py
+    deps:
+    - path: data/returns.csv
+      md5: d8bcf728201a3eb9608af58f57f4a70a
+      size: 15952
+    - path: risk.py
+      md5: 24dce6ac25c3503d14154d4c7aeccd5b
+      size: 6979
+    params:
+      params.yaml:
+        risk.window: 37
+        risk.shrink: 35
+    outs:
+    - path: data/cov.npy
+      md5: 2526458a58be5b34ac4c02b509b1f07f
+      size: 12156
+  optimize:
+    cmd: python optimize.py
+    deps:
+    - path: data/returns.csv
+      md5: d8bcf728201a3eb9608af58f57f4a70a
+      size: 15952
+    - path: data/cov.npy
+      md5: 7e436a515f4f4eb4ed3afd9dc92a6e56
+      size: 11964
+    - path: optimize.py
+      md5: 27604a164df618d22cd052c695688417
+      size: 10967
+    params:
+      params.yaml:
+        opt.max_weight: 13
+        opt.risk_aversion: 28
+    outs:
+    - path: out/weights.csv
+      md5: a690131cbf827c1a5917394e2eb2681b
+      size: 15195
+  backtest:
+    cmd: python backtest.py
+    deps:
+    - path: out/weights.csv
+      md5: f7a771306b21b1d9d765b231c57b6459
+      size: 14955
+    - path: raw/prices.csv
+      md5: f263a70b503c47d53d9cf5f874aee9bd
+      size: 13958
+    - path: backtest.py
+      md5: 1b56766ed069c8e7a05714d46ca97499
+      size: 10967
+    params:
+      params.yaml:
+        bt.costs: 7
+    outs:
+    - path: out/backtest.csv
+      md5: 4df287b181d22b07ef2cf6be02673e4b
+      size: 16208
+  report:
+    cmd: python report.py
+    deps:
+    - path: out/backtest.csv
+      md5: 27f3e60b38e95f5b39ef4ba8ecb96a02
+      size: 15952
+    - path: report.py
+      md5: a97b1dcfff5aa91448ffad79b2527107
+      size: 8973
+    outs:
+    - path: out/report.pdf
+      md5: 41bbdb094a93017b36cdd7af8bbdeac2
+      size: 14182
+  sanity:
+    cmd: python sanity.py
+    deps:
+    - path: raw/prices.csv
+      md5: f263a70b503c47d53d9cf5f874aee9bd
+      size: 13958
+    - path: sanity.py
+      md5: 6c663ff535368a1b2cd0ad786c389dca
+      size: 8973
+    outs:
+    - path: out/sanity.txt
+      md5: 4fc1e23379c5e9d3152a0ec1e72bbb28
+      size: 14182

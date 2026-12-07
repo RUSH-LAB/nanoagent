@@ -1,0 +1,8 @@
+{
+  "prompt": "I've only changed gb.depth. The pipeline is in dvc.yaml and the last run's dvc.lock is attached too. What reruns on the next dvc repro, and what gets reused?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "dvc.yaml": "use-cases/files/002/dvc.yaml",
+    "dvc.lock": "use-cases/files/002/dvc.lock"
+  }
+}

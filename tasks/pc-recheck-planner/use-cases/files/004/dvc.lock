@@ -1,0 +1,67 @@
+schema: '2.0'
+stages:
+  tokenize:
+    cmd: python tok.py
+    deps:
+    - path: corpus
+      md5: 74b265a2d5ad0493c2133d45e141f014
+      size: 5982
+    - path: tok.py
+      md5: 0e62b46192b36fbd615b5c5b114043ce
+      size: 5982
+    params:
+      params.yaml:
+        tok.vocab_size: 16
+    outs:
+    - path: tokens
+      md5: c5d2140190afbc5d7c7637e4d1650a9d
+      size: 6078
+  pretrain:
+    cmd: python pretrain.py
+    deps:
+    - path: tokens
+      md5: e1346349ba1853a5da149f659765b77d
+      size: 5982
+    - path: pretrain.py
+      md5: 9e10155b2b63d91dff14662a4ce6c0fb
+      size: 10967
+    params:
+      params.yaml:
+        pretrain.steps: 48
+        pretrain.lr: 32
+    outs:
+    - path: ckpt/base
+      md5: d670f1214aa7914ed86818b040f51ecd
+      size: 9117
+  eval_base:
+    cmd: python evaluate.py ckpt/base
+    deps:
+    - path: ckpt/base
+      md5: c79accd11481567f698c4619bbfb5914
+      size: 8973
+    - path: evaluate.py
+      md5: d355793630bbd0af7e572fedfca4a04e
+      size: 10967
+    outs:
+    - path: results/base.json
+      md5: 7c83cfcd5bdf23b2e815e979a0425baa
+      size: 17221
+  table:
+    cmd: python table.py
+    deps:
+    - path: results/base.json
+      md5: 6a55702a1c0882913dc3ac5389887df4
+      size: 16949
+    - path: results/ft.json
+      md5: b02b5c7ba031c1ff1e168a5b80ac50ed
+      size: 14955
+    - path: table.py
+      md5: f6db1419b2123aea43a1cdd16fd9bdb8
+      size: 7976
+    params:
+      params.yaml:
+        table.digits: 44
+    outs:
+    - path: paper/table.tex
+      md5: bd33c1dc6567644f11039c8ce9ca9cd8
+      size: 15195

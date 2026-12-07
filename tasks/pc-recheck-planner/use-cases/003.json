@@ -1,0 +1,8 @@
+{
+  "prompt": "Two params changed this morning: dashboard.theme and dedupe.threshold. Using dvc.yaml and dvc.lock, can you tell me which stages need to rerun and which are still good from cache?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "dvc.yaml": "use-cases/files/003/dvc.yaml",
+    "dvc.lock": "use-cases/files/003/dvc.lock"
+  }
+}

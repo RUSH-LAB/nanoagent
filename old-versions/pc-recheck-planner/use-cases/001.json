@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the plan-rechecks skill to work out which of our cached checks need to run again, and put the plan in answer.json? The only field that changed is external_rating. Here are the checks, in this order:\n- source: cached, no dependencies, reads policy.\n- left: cached, depends on source, reads nothing.\n- right: cached, depends on source, reads claims.\n- merge: cached, depends on left and right, reads nothing.\n- summary: cached, depends on merge, reads nothing.\n- raw_scan: not cached, no dependencies, reads nothing.\n- audit: cached, depends on raw_scan and summary, reads external_rating.\n- report: cached, depends on audit, reads outlier_flag.\n- publish: cached, depends on report, reads nothing.\n- independent: cached, no dependencies, reads manual_review.\n- independent_child: cached, depends on independent, reads manual_review.\nThat's the whole graph.",
-  "verifier": "verifiers/verifier_001.py"
-}

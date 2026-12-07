@@ -1,0 +1,59 @@
+stages:
+  ingest:
+    cmd: python -m etl.ingest
+    deps:
+    - etl/ingest.py
+    - sources.txt
+    params:
+    - ingest.since
+    outs:
+    - data/ingested
+  dedupe:
+    cmd: python -m etl.dedupe
+    deps:
+    - data/ingested
+    - etl/dedupe.py
+    params:
+    - dedupe.threshold
+    outs:
+    - data/deduped
+  geocode:
+    cmd: python -m etl.geocode
+    deps:
+    - data/deduped
+    - etl/geocode.py
+    outs:
+    - data/geocoded
+  enrich:
+    cmd: python -m etl.enrich
+    deps:
+    - data/deduped
+    - etl/enrich.py
+    params:
+    - enrich.fields
+    outs:
+    - data/enriched
+  join:
+    cmd: python -m etl.join
+    deps:
+    - data/geocoded
+    - data/enriched
+    - etl/join.py
+    outs:
+    - data/joined
+  dashboard:
+    cmd: python -m etl.dashboard
+    deps:
+    - data/joined
+    - etl/dashboard.py
+    params:
+    - dashboard.theme
+    outs:
+    - site/index.html
+  export:
+    cmd: python -m etl.export
+    deps:
+    - data/joined
+    - etl/export.py
+    outs:
+    - exports/joined.csv

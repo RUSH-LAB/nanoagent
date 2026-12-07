@@ -1,0 +1,66 @@
+stages:
+  download:
+    cmd: python get_data.py
+    deps:
+    - get_data.py
+    outs:
+    - data/raw
+  clean:
+    cmd: python clean.py
+    deps:
+    - data/raw
+    - clean.py
+    params:
+    - clean.drop_na
+    - clean.min_year
+    outs:
+    - data/clean.parquet
+  split:
+    cmd: python split.py
+    deps:
+    - data/clean.parquet
+    - split.py
+    params:
+    - split.test_size
+    - seed
+    outs:
+    - data/train.parquet
+    - data/test.parquet
+  train_lr:
+    cmd: python train.py --model lr
+    deps:
+    - data/train.parquet
+    - train.py
+    params:
+    - lr.C
+    outs:
+    - models/lr.joblib
+  train_gb:
+    cmd: python train.py --model gb
+    deps:
+    - data/train.parquet
+    - train.py
+    params:
+    - gb.depth
+    - gb.rounds
+    - seed
+    outs:
+    - models/gb.joblib
+  compare:
+    cmd: python compare.py
+    deps:
+    - models/lr.joblib
+    - models/gb.joblib
+    - data/test.parquet
+    - compare.py
+    outs:
+    - reports/compare.md
+  plots:
+    cmd: python plots.py
+    deps:
+    - data/clean.parquet
+    - plots.py
+    params:
+    - plots.bins
+    outs:
+    - reports/eda.png

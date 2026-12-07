@@ -1,0 +1,64 @@
+stages:
+  fetch:
+    cmd: python fetch.py
+    deps:
+    - fetch.py
+    params:
+    - fetch.tickers
+    - fetch.start
+    outs:
+    - raw/prices.csv
+  returns:
+    cmd: python returns.py
+    deps:
+    - raw/prices.csv
+    - returns.py
+    params:
+    - returns.freq
+    outs:
+    - data/returns.csv
+  risk:
+    cmd: python risk.py
+    deps:
+    - data/returns.csv
+    - risk.py
+    params:
+    - risk.window
+    - risk.shrink
+    outs:
+    - data/cov.npy
+  optimize:
+    cmd: python optimize.py
+    deps:
+    - data/returns.csv
+    - data/cov.npy
+    - optimize.py
+    params:
+    - opt.max_weight
+    - opt.risk_aversion
+    outs:
+    - out/weights.csv
+  backtest:
+    cmd: python backtest.py
+    deps:
+    - out/weights.csv
+    - raw/prices.csv
+    - backtest.py
+    params:
+    - bt.costs
+    outs:
+    - out/backtest.csv
+  report:
+    cmd: python report.py
+    deps:
+    - out/backtest.csv
+    - report.py
+    outs:
+    - out/report.pdf
+  sanity:
+    cmd: python sanity.py
+    deps:
+    - raw/prices.csv
+    - sanity.py
+    outs:
+    - out/sanity.txt

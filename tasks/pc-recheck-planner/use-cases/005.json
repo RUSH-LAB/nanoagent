@@ -1,0 +1,8 @@
+{
+  "prompt": "We moved risk.window and bt.costs in params.yaml. Looking at dvc.yaml and dvc.lock, which stages rerun and which are reused?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "dvc.yaml": "use-cases/files/005/dvc.yaml",
+    "dvc.lock": "use-cases/files/005/dvc.lock"
+  }
+}

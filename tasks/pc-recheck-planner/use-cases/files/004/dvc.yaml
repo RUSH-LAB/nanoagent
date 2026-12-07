@@ -1,0 +1,55 @@
+stages:
+  tokenize:
+    cmd: python tok.py
+    deps:
+    - corpus
+    - tok.py
+    params:
+    - tok.vocab_size
+    outs:
+    - tokens
+  pretrain:
+    cmd: python pretrain.py
+    deps:
+    - tokens
+    - pretrain.py
+    params:
+    - pretrain.steps
+    - pretrain.lr
+    outs:
+    - ckpt/base
+  finetune:
+    cmd: python finetune.py
+    deps:
+    - ckpt/base
+    - tasks
+    - finetune.py
+    params:
+    - finetune.lr
+    - finetune.epochs
+    outs:
+    - ckpt/ft
+  eval_base:
+    cmd: python evaluate.py ckpt/base
+    deps:
+    - ckpt/base
+    - evaluate.py
+    outs:
+    - results/base.json
+  eval_ft:
+    cmd: python evaluate.py ckpt/ft
+    deps:
+    - ckpt/ft
+    - evaluate.py
+    outs:
+    - results/ft.json
+  table:
+    cmd: python table.py
+    deps:
+    - results/base.json
+    - results/ft.json
+    - table.py
+    params:
+    - table.digits
+    outs:
+    - paper/table.tex
