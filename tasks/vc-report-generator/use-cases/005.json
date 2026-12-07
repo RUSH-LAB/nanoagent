@@ -1,5 +1,5 @@
 {
-  "prompt": "Looking back at Bird, the Amsterdam messaging company, as of 2017. Using the attached YC directory export, list its competitors and give me the rubric's risk score and recommendation for that year.",
+  "prompt": "I'm writing up the deals that came across our desk in 2017, and one was Bird, the messaging company in Amsterdam (not the scooters). From the YC directory export attached, who were its competitors, and what risk score and recommendation would the rubric have given it that year?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
