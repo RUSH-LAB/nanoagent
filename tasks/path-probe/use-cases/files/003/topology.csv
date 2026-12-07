@@ -1,0 +1,9 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+lab-gw,Gi0/0/0,core-a,Gi0/0/0,10
+core-a,Gi0/0/1,core-b,Gi0/0/0,10
+core-b,Gi0/0/1,inet-edge,Gi0/0/0,200
+lab-gw,Gi0/0/1,dist-3,Gi0/0/0,50
+dist-3,Gi0/0/1,dist-4,Gi0/0/0,20
+dist-4,Gi0/0/1,inet-edge,Gi0/0/1,20
+core-a,Gi0/0/2,lab-sw2,Gi0/0/0,10
+lab-sw2,Gi0/0/1,dist-4,Gi0/0/2,60

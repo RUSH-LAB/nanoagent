@@ -1,0 +1,7 @@
+{
+  "prompt": "I'd have guessed traffic from lab-gw goes out over the cheap link to core-a, but a colleague says it doesn't. Can you work out the actual best OSPF path from lab-gw to inet-edge, and its cost, from our topology export?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "topology.csv": "use-cases/files/003/topology.csv"
+  }
+}

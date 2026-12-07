@@ -1,0 +1,7 @@
+{
+  "prompt": "What path will OSPF pick from br-east to dc-edge? Topology export with the costs attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "topology.csv": "use-cases/files/001/topology.csv"
+  }
+}

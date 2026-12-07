@@ -1,0 +1,8 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+wh-rtr1,Gi0/0/0,agg-n,Gi0/0/0,30
+wh-rtr1,Gi0/0/1,agg-s,Gi0/0/0,30
+agg-n,Gi0/0/1,core-1,Gi0/0/0,40
+agg-s,Gi0/0/1,core-1,Gi0/0/1,40
+core-1,Gi0/0/2,dc-edge,Gi0/0/0,20
+wh-rtr1,Gi0/0/2,dc-edge,Gi0/0/1,100
+agg-s,Gi0/0/2,wh-lab,Gi0/0/0,10

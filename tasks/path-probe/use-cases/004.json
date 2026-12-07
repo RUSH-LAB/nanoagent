@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you calculate the OSPF best path and total metric from site-01 to site-08 in this topology?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "topology.csv": "use-cases/files/004/topology.csv"
+  }
+}

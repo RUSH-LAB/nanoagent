@@ -1,0 +1,14 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+site-01,Gi0/0/0,site-02,Gi0/0/0,20
+site-01,Gi0/0/1,dist-1,Gi0/0/0,50
+site-02,Gi0/0/1,dist-1,Gi0/0/1,20
+site-02,Gi0/0/2,dist-2,Gi0/0/0,70
+dist-1,Gi0/0/2,dist-2,Gi0/0/1,30
+dist-1,Gi0/0/3,dist-4,Gi0/0/0,60
+dist-2,Gi0/0/2,dist-4,Gi0/0/1,10
+dist-2,Gi0/0/3,core-1,Gi0/0/0,40
+dist-4,Gi0/0/2,core-1,Gi0/0/1,20
+dist-4,Gi0/0/3,core-2,Gi0/0/0,80
+core-1,Gi0/0/2,core-2,Gi0/0/1,30
+core-2,Gi0/0/2,site-08,Gi0/0/0,20
+core-1,Gi0/0/3,site-08,Gi0/0/1,90

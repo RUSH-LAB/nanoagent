@@ -1,0 +1,7 @@
+{
+  "prompt": "We're taking the dist-2 to dist-4 link down for maintenance tonight. With it out, which path will traffic from site-01 to site-08 take and what will the cost be? Topology attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "topology.csv": "use-cases/files/005/topology.csv"
+  }
+}

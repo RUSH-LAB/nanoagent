@@ -1,0 +1,7 @@
+{
+  "prompt": "Traffic from wh-rtr1 to dc-edge shows up on different links in our captures. Which path should OSPF be using and what's the total cost? topology.csv is the export from our docs.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "topology.csv": "use-cases/files/002/topology.csv"
+  }
+}
