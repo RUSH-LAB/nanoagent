@@ -1,0 +1,6 @@
+[project]
+name = "vt-airfare-policy-booking"
+version = "0.1.0"
+description = "The Python environment of every run of the vt-airfare-policy-booking task."
+requires-python = ">=3.13"
+dependencies = []

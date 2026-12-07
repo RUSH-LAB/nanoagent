@@ -1,0 +1,242 @@
+[
+ {
+  "code": "ATL",
+  "city": "Atlanta",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "AUS",
+  "city": "Austin",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Chicago"
+ },
+ {
+  "code": "BWI",
+  "city": "Baltimore/Washington",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "CDG",
+  "city": "Paris Charles de Gaulle",
+  "country": "FR",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Paris"
+ },
+ {
+  "code": "CLT",
+  "city": "Charlotte",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "DCA",
+  "city": "Washington National",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "DEN",
+  "city": "Denver",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Denver"
+ },
+ {
+  "code": "DOH",
+  "city": "Doha",
+  "country": "QA",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Qatar"
+ },
+ {
+  "code": "DUB",
+  "city": "Dublin",
+  "country": "IE",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Dublin"
+ },
+ {
+  "code": "EWR",
+  "city": "Newark",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "FRA",
+  "city": "Frankfurt",
+  "country": "DE",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Berlin"
+ },
+ {
+  "code": "GSO",
+  "city": "Greensboro",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "HND",
+  "city": "Tokyo Haneda",
+  "country": "JP",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Tokyo"
+ },
+ {
+  "code": "HNL",
+  "city": "Honolulu",
+  "country": "US",
+  "continental_us": false,
+  "us_50_states_dc": true,
+  "timezone": "Pacific/Honolulu"
+ },
+ {
+  "code": "IAD",
+  "city": "Washington Dulles",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "ICN",
+  "city": "Seoul Incheon",
+  "country": "KR",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Asia/Seoul"
+ },
+ {
+  "code": "IST",
+  "city": "Istanbul",
+  "country": "TR",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Istanbul"
+ },
+ {
+  "code": "LAX",
+  "city": "Los Angeles",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Los_Angeles"
+ },
+ {
+  "code": "LHR",
+  "city": "London Heathrow",
+  "country": "GB",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/London"
+ },
+ {
+  "code": "LIS",
+  "city": "Lisbon",
+  "country": "PT",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Lisbon"
+ },
+ {
+  "code": "MUC",
+  "city": "Munich",
+  "country": "DE",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Berlin"
+ },
+ {
+  "code": "ORD",
+  "city": "Chicago O'Hare",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Chicago"
+ },
+ {
+  "code": "PHX",
+  "city": "Phoenix",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Phoenix"
+ },
+ {
+  "code": "RDU",
+  "city": "Raleigh-Durham",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "RIC",
+  "city": "Richmond",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "ROA",
+  "city": "Roanoke",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/New_York"
+ },
+ {
+  "code": "SAN",
+  "city": "San Diego",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Los_Angeles"
+ },
+ {
+  "code": "SEA",
+  "city": "Seattle",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Los_Angeles"
+ },
+ {
+  "code": "SFO",
+  "city": "San Francisco",
+  "country": "US",
+  "continental_us": true,
+  "us_50_states_dc": true,
+  "timezone": "America/Los_Angeles"
+ },
+ {
+  "code": "ZRH",
+  "city": "Zurich",
+  "country": "CH",
+  "continental_us": false,
+  "us_50_states_dc": false,
+  "timezone": "Europe/Zurich"
+ }
+]

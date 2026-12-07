@@ -1,0 +1,34 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+I624-Y,Lufthansa,Economy,932.00,Available,No,Outbound,LH 415,IAD,2026-12-14 15:50,MUC,2026-12-15 05:45,7h 55m
+I624-W,Lufthansa,Premium Economy,1680.00,Available,No,Outbound,LH 415,IAD,2026-12-14 15:50,MUC,2026-12-15 05:45,7h 55m
+I624-J,Lufthansa,Business,4100.00,Available,No,Outbound,LH 415,IAD,2026-12-14 15:50,MUC,2026-12-15 05:45,7h 55m
+I955-Y,Delta Air Lines,Economy,764.00,Available,No,Outbound,DL 130,ATL,2026-12-14 17:25,MUC,2026-12-15 08:30,9h 05m
+I955-W,Delta Air Lines,Premium Economy,1499.00,Available,No,Outbound,DL 130,ATL,2026-12-14 17:25,MUC,2026-12-15 08:30,9h 05m
+I955-J,Delta Air Lines,Business,3880.00,Available,No,Outbound,DL 130,ATL,2026-12-14 17:25,MUC,2026-12-15 08:30,9h 05m
+I409-Y,United Airlines,Economy,887.60,Available,No,Outbound,UA 106,IAD,2026-12-14 17:40,MUC,2026-12-15 07:40,8h 00m
+I409-W,United Airlines,Premium Economy,1643.00,Available,No,Outbound,UA 106,IAD,2026-12-14 17:40,MUC,2026-12-15 07:40,8h 00m
+I409-J,United Airlines,Business,4021.00,Available,No,Outbound,UA 106,IAD,2026-12-14 17:40,MUC,2026-12-15 07:40,8h 00m
+I118-Y,Lufthansa,Economy,915.40,Available,No,Outbound,LH 419,IAD,2026-12-14 18:00,FRA,2026-12-15 07:45,7h 45m
+I118-Y,Lufthansa,Economy,915.40,Available,No,Outbound,LH 98,FRA,2026-12-15 09:30,MUC,2026-12-15 10:25,0h 55m
+I118-W,Lufthansa,Premium Economy,1702.00,Available,No,Outbound,LH 419,IAD,2026-12-14 18:00,FRA,2026-12-15 07:45,7h 45m
+I118-W,Lufthansa,Premium Economy,1702.00,Available,No,Outbound,LH 98,FRA,2026-12-15 09:30,MUC,2026-12-15 10:25,0h 55m
+I118-J,Lufthansa,Business,4158.00,Available,No,Outbound,LH 419,IAD,2026-12-14 18:00,FRA,2026-12-15 07:45,7h 45m
+I118-J,Lufthansa,Business,4158.00,Available,No,Outbound,LH 98,FRA,2026-12-15 09:30,MUC,2026-12-15 10:25,0h 55m
+I863-Y,British Airways,Economy,899.90,Available,No,Outbound,BA 216,IAD,2026-12-14 18:05,LHR,2026-12-15 06:00,6h 55m
+I863-Y,British Airways,Economy,899.90,Available,No,Outbound,BA 954,LHR,2026-12-15 08:30,MUC,2026-12-15 11:20,1h 50m
+I863-W,British Airways,Premium Economy,1638.00,Available,No,Outbound,BA 216,IAD,2026-12-14 18:05,LHR,2026-12-15 06:00,6h 55m
+I863-W,British Airways,Premium Economy,1638.00,Available,No,Outbound,BA 954,LHR,2026-12-15 08:30,MUC,2026-12-15 11:20,1h 50m
+I863-J,British Airways,Business,4050.00,Available,No,Outbound,BA 216,IAD,2026-12-14 18:05,LHR,2026-12-15 06:00,6h 55m
+I863-J,British Airways,Business,4050.00,Available,No,Outbound,BA 954,LHR,2026-12-15 08:30,MUC,2026-12-15 11:20,1h 50m
+I228-Y,American Airlines,Economy,908.00,Available,No,Outbound,AA 720,CLT,2026-12-14 18:35,LHR,2026-12-15 06:50,7h 15m
+I228-Y,British Airways,Economy,908.00,Available,No,Outbound,BA 950,LHR,2026-12-15 09:40,MUC,2026-12-15 12:35,1h 55m
+I228-W,American Airlines,Premium Economy,1660.00,Available,No,Outbound,AA 720,CLT,2026-12-14 18:35,LHR,2026-12-15 06:50,7h 15m
+I228-W,British Airways,Premium Economy,1660.00,Available,No,Outbound,BA 950,LHR,2026-12-15 09:40,MUC,2026-12-15 12:35,1h 55m
+I228-J,American Airlines,Business,4090.00,Available,No,Outbound,AA 720,CLT,2026-12-14 18:35,LHR,2026-12-15 06:50,7h 15m
+I228-J,British Airways,Business,4090.00,Available,No,Outbound,BA 950,LHR,2026-12-15 09:40,MUC,2026-12-15 12:35,1h 55m
+I780-Y,United Airlines,Economy,923.00,Available,No,Outbound,UA 988,IAD,2026-12-14 22:15,FRA,2026-12-15 12:05,7h 50m
+I780-Y,Lufthansa,Economy,923.00,Available,No,Outbound,LH 108,FRA,2026-12-15 13:30,MUC,2026-12-15 14:25,0h 55m
+I780-W,United Airlines,Premium Economy,1719.00,Available,No,Outbound,UA 988,IAD,2026-12-14 22:15,FRA,2026-12-15 12:05,7h 50m
+I780-W,Lufthansa,Premium Economy,1719.00,Available,No,Outbound,LH 108,FRA,2026-12-15 13:30,MUC,2026-12-15 14:25,0h 55m
+I780-J,United Airlines,Business,4190.00,Available,No,Outbound,UA 988,IAD,2026-12-14 22:15,FRA,2026-12-15 12:05,7h 50m
+I780-J,Lufthansa,Business,4190.00,Available,No,Outbound,LH 108,FRA,2026-12-15 13:30,MUC,2026-12-15 14:25,0h 55m

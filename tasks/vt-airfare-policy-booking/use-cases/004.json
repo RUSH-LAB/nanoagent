@@ -1,0 +1,7 @@
+{
+  "prompt": "Drew Lindqvist in Engineering Education, based in Roanoke, sent this today, November 2nd: \"Booking San Diego for the ASEE meeting, December 4 to 6, flying out December 3, and I'm staying three extra vacation days afterwards. Business class please, add travel insurance, and pay the $45 for seat 3A. I'm bringing 2 checked bags, luggage plus a poster tube. The business-only ticket quoted today was $412.30. Southwest from Baltimore is the cheapest I found.\" It's department money, not federal. Here's what the booking tool shows for December 3rd.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

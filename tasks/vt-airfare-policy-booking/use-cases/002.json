@@ -1,0 +1,7 @@
+{
+  "prompt": "Riley Chen in Physics, Blacksburg-based, needs a flight to Munich on December 14th for the Max Planck workshop. Department money, one bag, straight there and back. Today's the 2nd of November. Riley says: \"The nonstop is a full eight hours in the air, so premium economy please. Delta out of Atlanta has a cheap premium economy fare too.\" Flight options attached. What do I book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}
