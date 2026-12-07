@@ -1,0 +1,8 @@
+{
+  "prompt": "QA says none of the shots in this peek test should register. Settings are 80ms interpolation, 300ms max rewind, radius 4. Shot log and the peeker's position history attached, can you confirm whether any of them hit and which would be first?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "shots.csv": "use-cases/files/003/shots.csv",
+    "target_history.csv": "use-cases/files/003/target_history.csv"
+  }
+}

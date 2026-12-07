@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you redo the lag compensation for these six shots by hand? Server settings: 50 ms interp delay, max rewind 200 ms, hitbox radius 6. I want to know which ones register as hits and which hit is the earliest in game time, the log and the target track are attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "shots.csv": "use-cases/files/002/shots.csv",
+    "target_history.csv": "use-cases/files/002/target_history.csv"
+  }
+}

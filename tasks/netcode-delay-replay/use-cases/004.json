@@ -1,0 +1,8 @@
+{
+  "prompt": "Two players are arguing over who got the kill. Interp delay is 100 ms, the server rewinds at most 300 ms and the hit radius is 8. From the attached shot log and target history, which shots hit, and which hit came first in game time?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "shots.csv": "use-cases/files/004/shots.csv",
+    "target_history.csv": "use-cases/files/004/target_history.csv"
+  }
+}
