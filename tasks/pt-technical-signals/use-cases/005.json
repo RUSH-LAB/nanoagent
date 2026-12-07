@@ -1,0 +1,7 @@
+{
+  "prompt": "PNWD barely trades, so I'm curious what the indicators say. Using PNWD.csv from Yahoo, what were the 10-day and 20-day SMAs, the 14-day RSI and the signal as of October 23, 2025?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "PNWD.csv": "use-cases/files/005/PNWD.csv"
+  }
+}

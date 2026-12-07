@@ -1,0 +1,7 @@
+{
+  "prompt": "VRTA did a 2-for-1 split in June. With the Yahoo download in VRTA.csv, what are the 5-day and 20-day SMAs and the 14-day RSI as of July 3, 2025, and the signal?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "VRTA.csv": "use-cases/files/004/VRTA.csv"
+  }
+}

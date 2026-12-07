@@ -1,0 +1,4 @@
+{
+  "prompt": "Small example to check my spreadsheet. Closes: 100 on Jan 5 2026, 102 on Jan 6, 99 on Jan 7, 101 on Jan 8, 104 on Jan 9, 103 on Jan 12, 107 on Jan 13 and 50 on Jan 14 (that last one is a bad tick, it came in after the cutoff anyway). As of Jan 13, what are the 2-day and 4-day SMAs, the 3-day RSI and the signal?",
+  "verifier": "verifiers/verifier_003.py"
+}
