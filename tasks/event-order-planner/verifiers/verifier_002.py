@@ -4,11 +4,11 @@ from ordering import answer, check_answer
 
 # The tasks and what each comes after, as the prompt tells them.
 TASKS = {
-    "Set the date": [],
-    "Book the venue": ["Set the date"],
-    "Finalise the guest list": ["Book the venue"],
-    "Send the invitations": ["Finalise the guest list", "Book the venue"],
-    "Order the cake": ["Cake tasting"],
+    "setting the date": [],
+    "booking the venue": ["setting the date"],
+    "finalising the guest list": ["booking the venue"],
+    "sending the invitations": ["finalising the guest list", "booking the venue"],
+    "ordering the cake": ["setting the date"],
 }
 EXPECTED = answer(TASKS)
 

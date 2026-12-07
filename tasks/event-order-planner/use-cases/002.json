@@ -1,4 +1,4 @@
 {
-  "prompt": "Wedding planning question. What's left is setting the date, booking the venue, finalising the guest list, sending the invitations and ordering the cake. The venue can only be booked once the date is set, the guest list has to wait for the venue, the invitations need both the guest list and the venue, and the cake can only be ordered after the cake tasting. What order should we do these in?",
+  "prompt": "Wedding planning question. What's left is setting the date, booking the venue, finalising the guest list, sending the invitations and ordering the cake. The venue can only be booked once the date is set, the guest list has to wait for the venue, the invitations need both the guest list and the venue, and the cake can't be ordered until we have a date. What order should we do these in?",
   "verifier": "verifiers/verifier_002.py"
 }
