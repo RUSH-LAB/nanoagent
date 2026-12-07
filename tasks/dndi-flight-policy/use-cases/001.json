@@ -1,5 +1,5 @@
 {
-  "prompt": "Esther Chebet (Clinical Trial Manager, Nairobi office) needs Nairobi to Johannesburg on {{+64d|%-d %B}} for the clinical-trial investigators' meeting on the {{+65d|%o}}. Her message: \"Five of our team are already booked on the Kenya Airways morning flight, KQ 1460. Book me on whatever the handbook prefers.\" Search results attached, which one do I book?",
+  "prompt": "Can you sort out Esther Chebet's ticket? She's our Clinical Trial Manager here in Nairobi and needs to be in Johannesburg for the investigators' meeting on {{+65d|%-d %B}}, flying down the day before. Joseph, Mercy, Peter, Lucy and Daniel from her team are already ticketed on the Kenya Airways morning flight, KQ 1460, and she assumed she'd just go with them, but she told me she's happy with whatever the handbook wants. The search is attached.",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

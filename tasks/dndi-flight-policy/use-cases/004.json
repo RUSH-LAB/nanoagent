@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, I need to book Thandiwe Nkosi, one of our health economics consultants. She's flying Johannesburg to London Heathrow on {{+99d|%-d %B}} for meetings with our UK funding partners, which start on the afternoon of the {{+100d|%o}}, and she wants business class. Laurent, our Executive Director, already approved business class for this trip, and Anna (Head of Financial Control) approved the air cost in writing. The search results are attached. Can I go ahead and book?",
+  "prompt": "Thandiwe Nkosi, the health economics consultant we use in Johannesburg, is coming to London to meet our UK funding partners on the afternoon of {{+100d|%-d %B}}. She wants to take the overnight to Heathrow on the {{+99d|%-d}}, in business. Laurent has already approved business class for this trip as Executive Director, and Anna, our Head of Financial Control, approved the air cost in writing. The fares are attached. Am I good to book her business seat?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {
