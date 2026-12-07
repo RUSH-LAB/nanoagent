@@ -1,5 +1,5 @@
 {
-  "prompt": "Before we pay out on the attached claims I need the version and terms in force on each loss date. The policy versions and endorsements exports from the admin system are attached too.",
+  "prompt": "Before I release payment on these three auto claims I need the version and terms in force on each loss date. The exports from the admin system are attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "policy_versions.csv": "use-cases/files/005/policy_versions.csv",

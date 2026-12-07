@@ -1,5 +1,5 @@
 {
-  "prompt": "Our auditors want to know which coverage terms applied to each of these claims, using the policy versions with the endorsements applied. All three exports are attached.",
+  "prompt": "Our auditors pulled a sample of group health claims and want to know which coverage terms applied on each loss date, meaning the policy version with its endorsements applied. The three exports from the admin system are attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "policy_versions.csv": "use-cases/files/003/policy_versions.csv",
