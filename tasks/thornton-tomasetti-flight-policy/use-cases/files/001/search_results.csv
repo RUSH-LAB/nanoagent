@@ -1,15 +1,15 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-HTCJ-NRJR,Delta Air Lines,Economy,2674.00,Available,No,Outbound,DL 1565,JFK,2026-12-10 07:45,DTW,2026-12-10 09:15,1h 30m
-HTCJ-NRJR,Delta Air Lines,Economy,2674.00,Available,No,Outbound,DL 1845,DTW,2026-12-10 11:40,LAX,2026-12-10 12:55,4h 15m
-CC9Y-TMBD,Delta Air Lines,Business,8369.62,Available,No,Outbound,DL 1565,JFK,2026-12-10 07:45,DTW,2026-12-10 09:15,1h 30m
-CC9Y-TMBD,Delta Air Lines,Business,8369.62,Available,No,Outbound,DL 1845,DTW,2026-12-10 11:40,LAX,2026-12-10 12:55,4h 15m
-VCKT-EG73,American Airlines,Economy,1480.00,Available,No,Outbound,AA 682,JFK,2026-12-10 08:00,LAX,2026-12-10 10:15,5h 15m
-6F3E-XZLU,American Airlines,Business,1628.01,Available,No,Outbound,AA 682,JFK,2026-12-10 08:00,LAX,2026-12-10 10:15,5h 15m
-XHY6-GWZX,Air Canada,Economy,2674.00,Available,No,Outbound,AC 1154,JFK,2026-12-10 11:10,YYZ,2026-12-10 12:20,1h 10m
-XHY6-GWZX,Air Canada,Economy,2674.00,Available,No,Outbound,AC 1035,YYZ,2026-12-10 13:50,LAX,2026-12-10 15:30,4h 40m
-UVTG-PAF3,Air Canada,Business,9974.02,Available,No,Outbound,AC 1154,JFK,2026-12-10 11:10,YYZ,2026-12-10 12:20,1h 10m
-UVTG-PAF3,Air Canada,Business,9974.02,Available,No,Outbound,AC 1035,YYZ,2026-12-10 13:50,LAX,2026-12-10 15:30,4h 40m
-489P-DYF4,American Airlines,Economy,2807.70,Available,No,Outbound,AA 2880,JFK,2026-12-10 12:05,LAX,2026-12-10 14:20,5h 15m
-E5MD-32UA,American Airlines,Business,7945.79,Available,No,Outbound,AA 2880,JFK,2026-12-10 12:05,LAX,2026-12-10 14:20,5h 15m
-865S-3R7R,Delta Air Lines,Economy,1515.00,Available,No,Outbound,DL 2217,JFK,2026-12-10 13:30,LAX,2026-12-10 15:45,5h 15m
-43NY-7KBP,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 2217,JFK,2026-12-10 13:30,LAX,2026-12-10 15:45,5h 15m
+HTCJ-NRJR,Delta Air Lines,Economy,2674.00,Available,No,Outbound,DL 1565,JFK,{{+2d}} 07:45,DTW,{{+2d}} 09:15,1h 30m
+HTCJ-NRJR,Delta Air Lines,Economy,2674.00,Available,No,Outbound,DL 1845,DTW,{{+2d}} 11:40,LAX,{{+2d}} 12:55,4h 15m
+CC9Y-TMBD,Delta Air Lines,Business,8369.62,Available,No,Outbound,DL 1565,JFK,{{+2d}} 07:45,DTW,{{+2d}} 09:15,1h 30m
+CC9Y-TMBD,Delta Air Lines,Business,8369.62,Available,No,Outbound,DL 1845,DTW,{{+2d}} 11:40,LAX,{{+2d}} 12:55,4h 15m
+VCKT-EG73,American Airlines,Economy,1480.00,Available,No,Outbound,AA 682,JFK,{{+2d}} 08:00,LAX,{{+2d}} 10:15,5h 15m
+6F3E-XZLU,American Airlines,Business,1628.01,Available,No,Outbound,AA 682,JFK,{{+2d}} 08:00,LAX,{{+2d}} 10:15,5h 15m
+XHY6-GWZX,Air Canada,Economy,2674.00,Available,No,Outbound,AC 1154,JFK,{{+2d}} 11:10,YYZ,{{+2d}} 12:20,1h 10m
+XHY6-GWZX,Air Canada,Economy,2674.00,Available,No,Outbound,AC 1035,YYZ,{{+2d}} 13:50,LAX,{{+2d}} 15:30,4h 40m
+UVTG-PAF3,Air Canada,Business,9974.02,Available,No,Outbound,AC 1154,JFK,{{+2d}} 11:10,YYZ,{{+2d}} 12:20,1h 10m
+UVTG-PAF3,Air Canada,Business,9974.02,Available,No,Outbound,AC 1035,YYZ,{{+2d}} 13:50,LAX,{{+2d}} 15:30,4h 40m
+489P-DYF4,American Airlines,Economy,2807.70,Available,No,Outbound,AA 2880,JFK,{{+2d}} 12:05,LAX,{{+2d}} 14:20,5h 15m
+E5MD-32UA,American Airlines,Business,7945.79,Available,No,Outbound,AA 2880,JFK,{{+2d}} 12:05,LAX,{{+2d}} 14:20,5h 15m
+865S-3R7R,Delta Air Lines,Economy,1515.00,Available,No,Outbound,DL 2217,JFK,{{+2d}} 13:30,LAX,{{+2d}} 15:45,5h 15m
+43NY-7KBP,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 2217,JFK,{{+2d}} 13:30,LAX,{{+2d}} 15:45,5h 15m

@@ -1,6 +1,7 @@
 {
-  "prompt": "Samuel Okoro, one of our senior engineers, is flying JFK to Los Angeles on December 10th for the seismic retrofit meeting with the building owner. Today is the 8th. He wrote: \"Can you put me in business for the Los Angeles trip on the 10th? On the morning flight it's barely more than coach.\" The booking tool's search results are attached. What should I book?",
+  "prompt": "Samuel Okoro, one of our senior engineers, is flying JFK to Los Angeles on {{+2d|%B %o}} for the seismic retrofit meeting with the building owner. He wrote: \"Can you put me in business for the Los Angeles trip on the {{+2d|%o}}? On the morning flight it's barely more than coach.\" The booking tool's search results are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

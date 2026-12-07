@@ -1,17 +1,17 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-ELGD-VGR3,Aer Lingus,Economy,1936.96,Available,No,Outbound,EI 1477,JFK,2026-12-08 09:30,DUB,2026-12-08 21:05,6h 35m
-ELGD-VGR3,Aer Lingus,Economy,1936.96,Available,No,Outbound,EI 1999,DUB,2026-12-08 22:10,DXB,2026-12-09 09:45,7h 35m
-UYZ8-ZJYN,Aer Lingus,Business,8090.00,Available,No,Outbound,EI 1477,JFK,2026-12-08 09:30,DUB,2026-12-08 21:05,6h 35m
-UYZ8-ZJYN,Aer Lingus,Business,8090.00,Available,No,Outbound,EI 1999,DUB,2026-12-08 22:10,DXB,2026-12-09 09:45,7h 35m
-MXBK-TZA9,EgyptAir,Economy,1914.00,Available,No,Outbound,MS 1729,JFK,2026-12-08 10:10,CAI,2026-12-09 04:25,11h 15m
-MXBK-TZA9,EgyptAir,Economy,1914.00,Available,No,Outbound,MS 1585,CAI,2026-12-09 06:35,DXB,2026-12-09 12:00,3h 25m
-TG4Y-7RWE,EgyptAir,Business,8090.00,Available,No,Outbound,MS 1729,JFK,2026-12-08 10:10,CAI,2026-12-09 04:25,11h 15m
-TG4Y-7RWE,EgyptAir,Business,8090.00,Available,No,Outbound,MS 1585,CAI,2026-12-09 06:35,DXB,2026-12-09 12:00,3h 25m
-LMQL-QK79,Emirates,Economy,980.00,Available,No,Outbound,EK 1894,JFK,2026-12-08 11:00,DXB,2026-12-09 08:40,12h 40m
-9XCA-S3DH,Emirates,Business,5200.00,Available,No,Outbound,EK 1894,JFK,2026-12-08 11:00,DXB,2026-12-09 08:40,12h 40m
-QGDQ-XE6N,Iberia,Economy,2145.59,Available,No,Outbound,IB 2181,JFK,2026-12-08 19:50,MAD,2026-12-09 09:10,7h 20m
-QGDQ-XE6N,Iberia,Economy,2145.59,Available,No,Outbound,IB 539,MAD,2026-12-09 10:50,DXB,2026-12-09 21:05,7h 15m
-MQQS-UGWE,Iberia,Business,8090.00,Available,No,Outbound,IB 2181,JFK,2026-12-08 19:50,MAD,2026-12-09 09:10,7h 20m
-MQQS-UGWE,Iberia,Business,8090.00,Available,No,Outbound,IB 539,MAD,2026-12-09 10:50,DXB,2026-12-09 21:05,7h 15m
-5PN4-Z2BD,Emirates,Economy,1040.00,Available,No,Outbound,EK 980,JFK,2026-12-08 22:50,DXB,2026-12-09 21:25,13h 35m
-8YWX-7WLC,Emirates,Business,5600.00,Available,No,Outbound,EK 980,JFK,2026-12-08 22:50,DXB,2026-12-09 21:25,13h 35m
+ELGD-VGR3,Aer Lingus,Economy,1936.96,Available,No,Outbound,EI 1477,JFK,{{+5d}} 09:30,DUB,{{+5d}} 21:05,6h 35m
+ELGD-VGR3,Aer Lingus,Economy,1936.96,Available,No,Outbound,EI 1999,DUB,{{+5d}} 22:10,DXB,{{+6d}} 09:45,7h 35m
+UYZ8-ZJYN,Aer Lingus,Business,8090.00,Available,No,Outbound,EI 1477,JFK,{{+5d}} 09:30,DUB,{{+5d}} 21:05,6h 35m
+UYZ8-ZJYN,Aer Lingus,Business,8090.00,Available,No,Outbound,EI 1999,DUB,{{+5d}} 22:10,DXB,{{+6d}} 09:45,7h 35m
+MXBK-TZA9,EgyptAir,Economy,1914.00,Available,No,Outbound,MS 1729,JFK,{{+5d}} 10:10,CAI,{{+6d}} 04:25,11h 15m
+MXBK-TZA9,EgyptAir,Economy,1914.00,Available,No,Outbound,MS 1585,CAI,{{+6d}} 06:35,DXB,{{+6d}} 12:00,3h 25m
+TG4Y-7RWE,EgyptAir,Business,8090.00,Available,No,Outbound,MS 1729,JFK,{{+5d}} 10:10,CAI,{{+6d}} 04:25,11h 15m
+TG4Y-7RWE,EgyptAir,Business,8090.00,Available,No,Outbound,MS 1585,CAI,{{+6d}} 06:35,DXB,{{+6d}} 12:00,3h 25m
+LMQL-QK79,Emirates,Economy,980.00,Available,No,Outbound,EK 1894,JFK,{{+5d}} 11:00,DXB,{{+6d}} 08:40,12h 40m
+9XCA-S3DH,Emirates,Business,5200.00,Available,No,Outbound,EK 1894,JFK,{{+5d}} 11:00,DXB,{{+6d}} 08:40,12h 40m
+QGDQ-XE6N,Iberia,Economy,2145.59,Available,No,Outbound,IB 2181,JFK,{{+5d}} 19:50,MAD,{{+6d}} 09:10,7h 20m
+QGDQ-XE6N,Iberia,Economy,2145.59,Available,No,Outbound,IB 539,MAD,{{+6d}} 10:50,DXB,{{+6d}} 21:05,7h 15m
+MQQS-UGWE,Iberia,Business,8090.00,Available,No,Outbound,IB 2181,JFK,{{+5d}} 19:50,MAD,{{+6d}} 09:10,7h 20m
+MQQS-UGWE,Iberia,Business,8090.00,Available,No,Outbound,IB 539,MAD,{{+6d}} 10:50,DXB,{{+6d}} 21:05,7h 15m
+5PN4-Z2BD,Emirates,Economy,1040.00,Available,No,Outbound,EK 980,JFK,{{+5d}} 22:50,DXB,{{+6d}} 21:25,13h 35m
+8YWX-7WLC,Emirates,Business,5600.00,Available,No,Outbound,EK 980,JFK,{{+5d}} 22:50,DXB,{{+6d}} 21:25,13h 35m

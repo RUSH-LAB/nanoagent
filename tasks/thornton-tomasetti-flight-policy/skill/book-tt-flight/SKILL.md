@@ -9,7 +9,7 @@ Each request is one one-way ticket. You have the coordinator's message, which pa
 
 ## What the message tells you
 
-Who flies and their title, or their relation to the employee; the route, date and purpose; today's date; the cabin asked for and any wish for the nonstop; whether the trip is charged to a project and whether a client pays the firm back for it; who has signed off a better cabin and whether they wrote that the extra fare is reasonable; any medical or accessibility need on file; whether the trip is an emergency that cannot be moved; whether the traveller must sleep on board to work on landing; what extra hotel, meal or overtime cost the cheapest ticket would cause; whether the traveller pays an upgrade themselves; and the traveller's earlier flights on file. Nothing the message does not mention is on file.
+Who flies and their title, or their relation to the employee; the route, date and purpose; the cabin asked for and any wish for the nonstop; whether the trip is charged to a project and whether a client pays the firm back for it; who has signed off a better cabin and whether they wrote that the extra fare is reasonable; any medical or accessibility need on file; whether the trip is an emergency that cannot be moved; whether the traveller must sleep on board to work on landing; what extra hotel, meal or overtime cost the cheapest ticket would cause; whether the traveller pays an upgrade themselves; and the traveller's earlier flights on file. Nothing the message does not mention is on file.
 
 ## The search results
 
