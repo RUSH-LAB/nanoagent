@@ -1,8 +1,7 @@
 {
-  "prompt": "For the club newsletter I need the group table as it stood after matchday 2, under the FIFA tiebreakers we use. Everything's in teams.csv and results.csv (one game got postponed).",
+  "prompt": "For the club newsletter I need the group table as it stood after matchday 2, under the FIFA tiebreakers we use. Our seeds are 1 Elm Park, 2 Railway Inn XI, 3 Foundry Lane and 4 The Gasworks. Results sheet attached (one game got postponed).",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "teams.csv": "use-cases/files/003/teams.csv",
     "results.csv": "use-cases/files/003/results.csv"
   }
 }

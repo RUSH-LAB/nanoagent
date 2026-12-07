@@ -1,8 +1,7 @@
 {
-  "prompt": "Forwarding from our league secretary: \"Group D is done. We go by UEFA's rules for ties. Could someone give me the final table? teams.csv and results.csv attached.\"",
+  "prompt": "Forwarding from our league secretary: \"Group D is done. We go by UEFA's rules for ties, and the draw seeded Lakeside Lions, Moor Lane, Bridgefield and Quarry Bank in that order. Could someone give me the final table? Results attached.\"",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "teams.csv": "use-cases/files/005/teams.csv",
     "results.csv": "use-cases/files/005/results.csv"
   }
 }

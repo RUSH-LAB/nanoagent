@@ -9,9 +9,10 @@ from group import read
 from standings import Table, counted
 
 
-def answer(case: str, ruleset: str, through_matchday: int | None = None) -> list[str]:
-    """The skill's answer lines: one `position. team: points` line per team, in rank order."""
-    group = read(case)
+def answer(case: str, teams: list[str], ruleset: str, through_matchday: int | None = None) -> list[str]:
+    """The skill's answer lines: one `position. team: points` line per team, in rank order. ``teams``: best seed
+    first."""
+    group = read(case, teams)
     last = max(game.matchday for game in group.games)
     table = Table(group, counted(group, last if through_matchday is None else through_matchday))
     order = table.fifa() if Ruleset(ruleset) is Ruleset.FIFA else table.uefa()

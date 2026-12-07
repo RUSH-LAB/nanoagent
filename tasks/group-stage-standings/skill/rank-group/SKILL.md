@@ -5,7 +5,7 @@ description: Rank a football tournament's group from its results under the FIFA 
 
 # Ranking a group
 
-You get the group's teams with their seeds from the draw (usually `teams.csv`, columns `team` and `seed`, seed 1 best) and its results (usually `results.csv`, columns `matchday`, `home`, `away`, `status` (`played` or `postponed`), `home_goals`, `away_goals`, and each side's cards: `home_yellow`, `home_second_yellow`, `home_red`, `home_yellow_red` and the same for `away`). Work the table out in code: the tiebreakers are easy to get subtly wrong by eye.
+You get the group's teams with their seeds from the draw (seed 1 best) and its results (usually a results sheet with columns `matchday`, `home`, `away`, `status` (`played` or `postponed`), `home_goals`, `away_goals`, and each side's cards: `home_yellow`, `home_second_yellow`, `home_red`, `home_yellow_red` and the same for `away`). Work the table out in code: the tiebreakers are easy to get subtly wrong by eye.
 
 ## Counted matches
 

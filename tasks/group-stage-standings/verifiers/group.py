@@ -1,7 +1,7 @@
-"""A group's teams and matches: the student's data.py types (Game, Group, the card points), read from a case's
-teams.csv and results.csv instead of the bundled tournaments.
+"""A group's teams and matches: the student's data.py types (Game, Group, the card points), read from the teams
+the prompt names, in seed order, and a case's results.csv instead of the bundled tournaments.
 
-teams.csv has columns team and seed; results.csv has columns matchday, home, away, status (played or postponed),
+results.csv has columns matchday, home, away, status (played or postponed),
 home_goals, away_goals and each side's cards: home_yellow, home_second_yellow, home_red, home_yellow_red and the
 same for away.
 """
@@ -41,10 +41,10 @@ class Group:
     games: tuple[Game, ...]  # by matchday, then as listed
 
 
-def read(case: str) -> Group:
+def read(case: str, teams: list[str]) -> Group:
+    """``teams``: the group's teams, best seed first."""
     folder = FILES / case
-    with (folder / "teams.csv").open(newline="", encoding="utf-8") as file:
-        seeds = {row["team"]: int(row["seed"]) for row in csv.DictReader(file)}
+    seeds = {team: seed for seed, team in enumerate(teams, 1)}
     games = []
     with (folder / "results.csv").open(newline="", encoding="utf-8") as file:
         for n, row in enumerate(csv.DictReader(file), 1):

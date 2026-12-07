@@ -1,8 +1,7 @@
 {
-  "prompt": "I'm running the stats for our charity five-a-side tournament and we use the UEFA tiebreak rules for the group stage. Group A's teams are in teams.csv (with their seeding from the draw) and every result is in results.csv. What's the final group table?",
+  "prompt": "I'm running the stats for our charity five-a-side tournament and we use the UEFA tiebreak rules for the group stage. Group A is Riverside Rovers, Hillcrest United, Old Mill Athletic and Canal Street FC, seeded in that order in the draw, and every result is in the attached results sheet. What's the final group table?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "teams.csv": "use-cases/files/001/teams.csv",
     "results.csv": "use-cases/files/001/results.csv"
   }
 }

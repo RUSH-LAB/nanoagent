@@ -2,8 +2,9 @@
 
 from table import answer, check_answer
 
-# The tiebreakers the prompt names, and the matchday it asks about.
-EXPECTED = answer("002", "fifa")
+# The teams the prompt names, best seed first, the tiebreakers it names, and the matchday it asks about.
+TEAMS = ['Northgate Wanderers', "St Anne's Juniors", 'Parkside Albion', 'Harbour Lights']
+EXPECTED = answer("002", TEAMS, "fifa")
 
 
 def check(run):
