@@ -1,0 +1,8 @@
+{
+  "prompt": "One of our parts failed final test. I've attached the gate-level netlist and the tester's datalog. Which single stuck-at fault explains the failures?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "dut.v": "use-cases/files/001/dut.v",
+    "datalog.csv": "use-cases/files/001/datalog.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you diagnose this failing die? Netlist and datalog from the tester are attached, and we're assuming a single stuck-at fault.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "dut.v": "use-cases/files/002/dut.v",
+    "datalog.csv": "use-cases/files/002/datalog.csv"
+  }
+}

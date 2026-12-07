@@ -1,0 +1,8 @@
+# QX-4417 lot 7 wafer 12 die 31, final test, site 2
+pattern,abcd,expected_y0y1,observed_y0y1,result
+1,0100,10,10,PASS
+2,0110,11,10,FAIL
+3,0001,10,10,PASS
+4,1111,00,00,PASS
+5,0011,11,10,FAIL
+6,1001,11,11,PASS

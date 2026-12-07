@@ -1,0 +1,8 @@
+{
+  "prompt": "Before we send this part for failure analysis I'd like a fault hypothesis. Here's the netlist and the ATE datalog. Which single stuck-at fault fits every pattern?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "dut.v": "use-cases/files/004/dut.v",
+    "datalog.csv": "use-cases/files/004/datalog.csv"
+  }
+}
