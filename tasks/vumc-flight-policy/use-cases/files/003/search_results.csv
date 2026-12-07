@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-NPLL-6HXK,United Airlines,Economy,219.00,Non-refundable,Available,UA 740,CLT,2027-02-17 07:20,DEN,2027-02-17 08:25,3h 05m
-NPLL-6HXK,United Airlines,Economy,219.00,Non-refundable,Available,UA 424,DEN,2027-02-17 09:50,AUS,2027-02-17 12:50,2h 00m
-SK84-266K,American Airlines,Economy,231.00,Non-refundable,Available,AA 2223,CLT,2027-02-17 09:10,AUS,2027-02-17 10:40,2h 30m
-6HF8-BVN5,Southwest Airlines,Economy,247.00,Non-refundable,Available,WN 1029,CLT,2027-02-17 12:40,AUS,2027-02-17 14:10,2h 30m
+NPLL-6HXK,United Airlines,Economy,219.00,Non-refundable,Available,UA 740,CLT,{{+73d}} 07:20,DEN,{{+73d}} 08:25,3h 05m
+NPLL-6HXK,United Airlines,Economy,219.00,Non-refundable,Available,UA 424,DEN,{{+73d}} 09:50,AUS,{{+73d}} 12:50,2h 00m
+SK84-266K,American Airlines,Economy,231.00,Non-refundable,Available,AA 2223,CLT,{{+73d}} 09:10,AUS,{{+73d}} 10:40,2h 30m
+6HF8-BVN5,Southwest Airlines,Economy,247.00,Non-refundable,Available,WN 1029,CLT,{{+73d}} 12:40,AUS,{{+73d}} 14:10,2h 30m

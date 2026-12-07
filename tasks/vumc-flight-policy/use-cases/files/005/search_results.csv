@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-SAPB-JLLU,Delta Air Lines,Economy,365.00,Non-refundable,Available,DL 1516,SEA,2027-03-08 08:00,BOS,2027-03-08 16:20,5h 20m
-2NW7-Q4C5,United Airlines,Economy,289.00,Non-refundable,Available,UA 2914,SEA,2027-03-08 21:50,ORD,2027-03-09 03:55,4h 05m
-2NW7-Q4C5,United Airlines,Economy,289.00,Non-refundable,Available,UA 2468,ORD,2027-03-09 07:15,BOS,2027-03-09 10:30,2h 15m
-6LKL-TV35,Alaska Airlines,Economy,338.00,Non-refundable,Available,AS 329,SEA,2027-03-08 22:40,BOS,2027-03-09 07:05,5h 25m
+SAPB-JLLU,Delta Air Lines,Economy,365.00,Non-refundable,Available,DL 1516,SEA,{{+92d}} 08:00,BOS,{{+92d}} 16:20,5h 20m
+2NW7-Q4C5,United Airlines,Economy,289.00,Non-refundable,Available,UA 2914,SEA,{{+92d}} 21:50,ORD,{{+93d}} 03:55,4h 05m
+2NW7-Q4C5,United Airlines,Economy,289.00,Non-refundable,Available,UA 2468,ORD,{{+93d}} 07:15,BOS,{{+93d}} 10:30,2h 15m
+6LKL-TV35,Alaska Airlines,Economy,338.00,Non-refundable,Available,AS 329,SEA,{{+92d}} 22:40,BOS,{{+93d}} 07:05,5h 25m

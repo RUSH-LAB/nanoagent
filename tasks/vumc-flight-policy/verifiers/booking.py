@@ -1,5 +1,6 @@
 """The case input as the student's solver (rules.solve) takes it: the booking tool's search export read into Offers,
-the request's facts into a Trip, and the solver's key written as the skill's answer lines."""
+the request's facts into a Trip, and the solver's key written as the skill's answer lines. Every case's dates move
+with the run: every request is booked on the run's date (rundate.today) and the other dates are counted from it."""
 
 import csv
 import json
@@ -8,13 +9,13 @@ from pathlib import Path
 
 from contract import Approver, Cabin, Decision, Funding, Offer, OutsideOption, Passenger, Purpose, Segment, SignOff
 from contract import SignOffSubject, Trip, TripType
+from rundate import day, render, today
 from rules import solve
 from world import airport, clock_minutes, day_number, minute_text, utc_offset
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 CABIN = {"Economy": Cabin.ECONOMY, "Premium Economy": Cabin.PREMIUM_ECONOMY, "Business": Cabin.BUSINESS, "First": Cabin.FIRST}
 WORD = {Decision.BOOK: "BOOK", Decision.FLAG_FOR_APPROVAL: "HOLD", Decision.REFUSE: "REFUSE"}
-BOOKING_DATE = "2026-12-06"  # every request is booked today
 
 
 def minutes(text):
@@ -45,12 +46,16 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_export(case):
-    """Every option of the case's search_results.csv (one row per flight, an option's rows together)."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered; one row per flight, an option's rows together)."""
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
@@ -65,7 +70,7 @@ def trip(name, title, origin, destination, travel_date, purpose, purpose_kind, s
     return Trip(
         traveller_name=name, traveller_title=title, passenger=Passenger.EMPLOYEE, accompanies="",
         origin=airport(origin), destination=airport(destination), travel_date=travel_date, return_date="",
-        booking_date=BOOKING_DATE, must_arrive_by=must_arrive_by, purpose=purpose, purpose_kind=Purpose(purpose_kind),
+        booking_date=dated("+0d"), must_arrive_by=must_arrive_by, purpose=purpose, purpose_kind=Purpose(purpose_kind),
         funding=Funding(funding), sponsor=sponsor, sponsor_terms=[], requested_cabin=Cabin(requested_cabin),
         preferred_airline=preferred_airline, self_paid_upgrade=Cabin.NONE, outside_option=OutsideOption.NONE,
         outside_option_detail="", sign_offs=list(sign_offs), travelling_with=[], notes=[])

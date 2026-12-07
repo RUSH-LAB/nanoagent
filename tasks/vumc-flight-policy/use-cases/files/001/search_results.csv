@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-YHZ8-C4KZ,United Airlines,Economy,241.00,Non-refundable,Available,UA 981,DFW,2027-02-17 07:30,DEN,2027-02-17 08:35,2h 05m
-YHZ8-C4KZ,United Airlines,Economy,241.00,Non-refundable,Available,UA 2097,DEN,2027-02-17 09:45,SFO,2027-02-17 11:15,2h 30m
-PAF5-E7EN,United Airlines,Business,905.00,Non-refundable,Available,UA 981,DFW,2027-02-17 07:30,DEN,2027-02-17 08:35,2h 05m
-PAF5-E7EN,United Airlines,Business,905.00,Non-refundable,Available,UA 2097,DEN,2027-02-17 09:45,SFO,2027-02-17 11:15,2h 30m
-MN5M-PSU4,American Airlines,Economy,268.00,Non-refundable,Available,AA 390,DFW,2027-02-17 09:10,SFO,2027-02-17 11:10,4h 00m
-8V7T-F538,American Airlines,Business,1190.00,Non-refundable,Available,AA 390,DFW,2027-02-17 09:10,SFO,2027-02-17 11:10,4h 00m
+YHZ8-C4KZ,United Airlines,Economy,241.00,Non-refundable,Available,UA 981,DFW,{{+73d}} 07:30,DEN,{{+73d}} 08:35,2h 05m
+YHZ8-C4KZ,United Airlines,Economy,241.00,Non-refundable,Available,UA 2097,DEN,{{+73d}} 09:45,SFO,{{+73d}} 11:15,2h 30m
+PAF5-E7EN,United Airlines,Business,905.00,Non-refundable,Available,UA 981,DFW,{{+73d}} 07:30,DEN,{{+73d}} 08:35,2h 05m
+PAF5-E7EN,United Airlines,Business,905.00,Non-refundable,Available,UA 2097,DEN,{{+73d}} 09:45,SFO,{{+73d}} 11:15,2h 30m
+MN5M-PSU4,American Airlines,Economy,268.00,Non-refundable,Available,AA 390,DFW,{{+73d}} 09:10,SFO,{{+73d}} 11:10,4h 00m
+8V7T-F538,American Airlines,Business,1190.00,Non-refundable,Available,AA 390,DFW,{{+73d}} 09:10,SFO,{{+73d}} 11:10,4h 00m

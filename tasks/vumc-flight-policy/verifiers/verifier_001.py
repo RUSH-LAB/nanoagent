@@ -1,9 +1,9 @@
 """Use case 001 of vumc-flight-policy, gorse-inlet: business approved only if the trip qualifies, on a 4-hour nonstop and a connection of 4h 35m."""
 
-from booking import check_answer, expected, signed, trip
+from booking import check_answer, dated, expected, signed, trip
 
 # The trip as the message describes it, with the sign-offs on file.
-EXPECTED = expected("001", trip("Jorge Castillo", "Director of Clinic Operations", "DFW", "SFO", "2027-02-17",
+EXPECTED = expected("001", trip("Jorge Castillo", "Director of Clinic Operations", "DFW", "SFO", dated("+73d"),
               "Site visit at a partner clinic", "SITE_VISIT", [
                   signed("SUPERVISOR", "Elena Ruiz", "Vice President, Ambulatory Operations", "TRIP", "Approved the trip."),
                   signed("OFFICER", "Dr. Elena Ruiz", "Vice President, Ambulatory Operations", "PREMIUM_CABIN",

@@ -1,9 +1,9 @@
 """Use case 002 of vumc-flight-policy, maple-tor: a Department of Defense award, and the traveller asks for Lufthansa under Open Skies."""
 
-from booking import check_answer, expected, signed, trip
+from booking import check_answer, dated, expected, signed, trip
 
 # The trip as the message describes it, with the sign-offs on file.
-EXPECTED = expected("002", trip("Brian Kowalski", "Associate Professor of Orthopaedic Surgery", "ORD", "MUC", "2027-06-14",
+EXPECTED = expected("002", trip("Brian Kowalski", "Associate Professor of Orthopaedic Surgery", "ORD", "MUC", dated("+190d"),
               "Present trauma research at a military medicine symposium", "CONFERENCE", [
                   signed("SUPERVISOR", "Diane Mercer", "Chair, Orthopaedic Surgery", "TRIP", "Approved the trip."),
                   signed("EXPORT_COMPLIANCE", "VUMC Export Compliance", "Export Compliance Office",

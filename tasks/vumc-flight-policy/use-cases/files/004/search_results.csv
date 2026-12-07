@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-JY2X-ARWT,Delta Air Lines,Economy,1045.00,Non-refundable,Available,DL 114,ATL,2027-02-08 17:30,CDG,2027-02-09 08:05,8h 35m
-G5KU-E9M9,Delta Air Lines,Business,4620.00,Non-refundable,Available,DL 114,ATL,2027-02-08 17:30,CDG,2027-02-09 08:05,8h 35m
-ULCM-CRVM,Air France,Economy,980.00,Non-refundable,Available,AF 2974,ATL,2027-02-08 19:10,CDG,2027-02-09 09:50,8h 40m
-KPYX-NZX3,Air France,Business,4385.00,Non-refundable,Available,AF 2974,ATL,2027-02-08 19:10,CDG,2027-02-09 09:50,8h 40m
+JY2X-ARWT,Delta Air Lines,Economy,1045.00,Non-refundable,Available,DL 114,ATL,{{+64d}} 17:30,CDG,{{+65d}} 08:05,8h 35m
+G5KU-E9M9,Delta Air Lines,Business,4620.00,Non-refundable,Available,DL 114,ATL,{{+64d}} 17:30,CDG,{{+65d}} 08:05,8h 35m
+ULCM-CRVM,Air France,Economy,980.00,Non-refundable,Available,AF 2974,ATL,{{+64d}} 19:10,CDG,{{+65d}} 09:50,8h 40m
+KPYX-NZX3,Air France,Business,4385.00,Non-refundable,Available,AF 2974,ATL,{{+64d}} 19:10,CDG,{{+65d}} 09:50,8h 40m

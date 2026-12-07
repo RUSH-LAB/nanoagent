@@ -1,6 +1,7 @@
 {
-  "prompt": "Jorge Castillo, our Director of Clinic Operations, needs Dallas to San Francisco on February 17 for a site visit at a partner clinic the next morning. He asked for business if it qualifies, otherwise economy is fine. His VP, Dr. Elena Ruiz, approved the trip, and she signed off on business class provided the trip meets one of the policy's conditions for it. Department funds. The search export is attached.",
+  "prompt": "Jorge Castillo, our Director of Clinic Operations, needs Dallas to San Francisco on {{+73d|%B %-d}} for a site visit at a partner clinic the next morning. He asked for business if it qualifies, otherwise economy is fine. His VP, Dr. Elena Ruiz, approved the trip, and she signed off on business class provided the trip meets one of the policy's conditions for it. Department funds. The search export is attached.",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }
