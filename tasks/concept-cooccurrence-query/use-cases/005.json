@@ -1,0 +1,7 @@
+{
+  "prompt": "For my lit review I tagged the eight papers from our reading group with the lab's taxonomy (attached). The first is tagged machine translation, neural machine translation and low-resource languages. The second neural machine translation, low-resource languages and data augmentation. The third machine translation, neural machine translation and data augmentation. The fourth low-resource languages, data augmentation and neural machine translation. The fifth sentiment analysis and low-resource languages. The sixth machine translation, neural machine translation and human evaluation. The seventh sentiment analysis, data augmentation and low-resource languages. And the eighth human evaluation and machine translation. Which pairs of concepts come up together in at least three of them?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "taxonomy.csv": "use-cases/files/005/taxonomy.csv"
+  }
+}

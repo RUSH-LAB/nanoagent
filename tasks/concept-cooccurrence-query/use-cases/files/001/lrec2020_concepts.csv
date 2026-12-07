@@ -1,0 +1,260 @@
+paper_id,year,concepts
+2020.lrec-1.112,2020,digital humanities; annotation tools
+2020.lrec-1.119,2020,transliteration; low-resource languages
+2020.lrec-1.128,2020,evaluation metrics; discourse parsing
+2020.lrec-1.130,2020,multi-task learning; argument mining
+2020.lrec-1.131,2020,machine translation; discourse parsing
+2020.lrec-1.139,2020,semi-supervised learning; discourse parsing
+2020.lrec-1.14,2020,sentiment analysis; long short-term memory; benchmark datasets
+2020.lrec-1.140,2020,relation extraction; reading comprehension; temporal reasoning; machine reading
+2020.lrec-1.141,2020,question answering; conversational question answering; dialogue systems; pragmatics; crowdsourcing
+2020.lrec-1.143,2020,argument mining; persuasion
+2020.lrec-1.151,2020,author profiling; crowdsourcing
+2020.lrec-1.152,2020,stance detection; sentence embeddings; large language models; transfer learning; transformer architecture
+2020.lrec-1.154,2020,author profiling; psycholinguistics
+2020.lrec-1.157,2020,long short-term memory; robustness; automated essay scoring
+2020.lrec-1.165,2020,word embeddings; dialect identification
+2020.lrec-1.167,2020,sentiment analysis; email classification
+2020.lrec-1.172,2020,text classification; transfer learning; catastrophic forgetting
+2020.lrec-1.177,2020,entity linking; psycholinguistics
+2020.lrec-1.180,2020,hate speech detection; speech recognition; crowdsourcing
+2020.lrec-1.184,2020,fake news detection; crowdsourcing
+2020.lrec-1.191,2020,text classification; word embeddings
+2020.lrec-1.198,2020,dialogue systems; human evaluation; chatbots; dialogue evaluation
+2020.lrec-1.199,2020,distant supervision; human evaluation
+2020.lrec-1.207,2020,sentence embeddings; word embeddings; contextual embeddings; low-resource languages
+2020.lrec-1.210,2020,human evaluation; robustness; coherence modeling
+2020.lrec-1.217,2020,reading comprehension; evaluation metrics
+2020.lrec-1.218,2020,timeline summarization; reproducibility
+2020.lrec-1.222,2020,text summarization; abstractive summarization; evaluation metrics; headline generation; reproducibility
+2020.lrec-1.223,2020,named entity recognition; part-of-speech tagging; sentiment analysis; code-switching; language identification; low-resource languages
+2020.lrec-1.224,2020,machine translation; neural machine translation; evaluation metrics; human evaluation; data selection; paraphrase generation
+2020.lrec-1.229,2020,translation quality estimation; cross-attention
+2020.lrec-1.231,2020,sentiment analysis; word embeddings; benchmark datasets
+2020.lrec-1.232,2020,question answering; natural language inference; transformer architecture; recurrent neural networks; adversarial examples; robustness
+2020.lrec-1.235,2020,entity linking; distant supervision; transfer learning
+2020.lrec-1.237,2020,information retrieval; reproducibility
+2020.lrec-1.240,2020,named entity recognition; relation extraction
+2020.lrec-1.241,2020,entity linking; weak supervision
+2020.lrec-1.243,2020,event extraction; word embeddings; transfer learning; cross-lingual transfer
+2020.lrec-1.244,2020,event extraction; domain adaptation
+2020.lrec-1.248,2020,question answering; conversational question answering
+2020.lrec-1.254,2020,sentiment analysis; aspect-based sentiment analysis; topic modeling
+2020.lrec-1.256,2020,question answering; word embeddings; recurrent neural networks
+2020.lrec-1.259,2020,sentiment analysis; text classification
+2020.lrec-1.26,2020,machine translation; neural machine translation; statistical machine translation; grammatical error correction
+2020.lrec-1.261,2020,entity linking; word embeddings
+2020.lrec-1.268,2020,entity linking; human evaluation; word sense disambiguation
+2020.lrec-1.269,2020,information retrieval; machine reading
+2020.lrec-1.27,2020,entity linking; relation extraction; coreference resolution; crowdsourcing
+2020.lrec-1.270,2020,relation extraction; distant supervision; reading comprehension; transfer learning
+2020.lrec-1.279,2020,named entity recognition; relation extraction
+2020.lrec-1.285,2020,pruning; knowledge graphs
+2020.lrec-1.291,2020,named entity recognition; entity linking; knowledge graphs
+2020.lrec-1.293,2020,word segmentation; question answering
+2020.lrec-1.294,2020,language modeling; transliteration
+2020.lrec-1.296,2020,word embeddings; domain adaptation
+2020.lrec-1.297,2020,language modeling; multilingual language models
+2020.lrec-1.301,2020,named entity recognition; dependency parsing; part-of-speech tagging; transfer learning
+2020.lrec-1.302,2020,text classification; natural language inference; word sense disambiguation
+2020.lrec-1.307,2020,speech recognition; low-resource languages
+2020.lrec-1.309,2020,machine translation; fake news detection; data augmentation
+2020.lrec-1.31,2020,text summarization; robustness; crowdsourcing
+2020.lrec-1.312,2020,machine translation; neural machine translation
+2020.lrec-1.313,2020,word embeddings; low-resource languages
+2020.lrec-1.316,2020,fake news detection; language modeling; transfer learning; low-resource languages; benchmark datasets
+2020.lrec-1.317,2020,self-attention; recurrent neural networks
+2020.lrec-1.318,2020,machine translation; speech synthesis
+2020.lrec-1.319,2020,speech recognition; end-to-end speech recognition
+2020.lrec-1.325,2020,machine translation; neural machine translation; statistical machine translation
+2020.lrec-1.327,2020,machine translation; statistical machine translation
+2020.lrec-1.329,2020,language modeling; low-resource languages
+2020.lrec-1.330,2020,word embeddings; lexicon induction
+2020.lrec-1.335,2020,named entity recognition; word embeddings
+2020.lrec-1.340,2020,machine translation; neural machine translation; slot filling
+2020.lrec-1.341,2020,machine translation; neural machine translation; word embeddings
+2020.lrec-1.343,2020,low-resource languages; crowdsourcing
+2020.lrec-1.344,2020,morphological analysis; lemmatization
+2020.lrec-1.345,2020,machine translation; low-resource languages
+2020.lrec-1.346,2020,sentiment analysis; transfer learning
+2020.lrec-1.348,2020,sentiment analysis; topic modeling; transfer learning; active learning
+2020.lrec-1.349,2020,fake news detection; low-resource languages
+2020.lrec-1.350,2020,machine translation; speech recognition; speech synthesis; code-switching
+2020.lrec-1.36,2020,dialogue systems; crowdsourcing
+2020.lrec-1.361,2020,named entity recognition; long short-term memory
+2020.lrec-1.362,2020,event extraction; word sense disambiguation
+2020.lrec-1.364,2020,transliteration; BLEU score
+2020.lrec-1.366,2020,word embeddings; lexical semantics
+2020.lrec-1.367,2020,word embeddings; low-resource languages; language acquisition
+2020.lrec-1.37,2020,named entity recognition; crowdsourcing
+2020.lrec-1.375,2020,word segmentation; psycholinguistics
+2020.lrec-1.378,2020,machine translation; information retrieval
+2020.lrec-1.38,2020,chatbots; crowdsourcing
+2020.lrec-1.392,2020,machine translation; low-resource machine translation; low-resource languages
+2020.lrec-1.393,2020,dependency parsing; part-of-speech tagging; word embeddings
+2020.lrec-1.398,2020,pragmatics; word sense disambiguation
+2020.lrec-1.4,2020,coreference resolution; word embeddings; lexical semantics
+2020.lrec-1.400,2020,word embeddings; automated essay scoring
+2020.lrec-1.404,2020,machine translation; data augmentation; readability assessment; text simplification; back-translation
+2020.lrec-1.412,2020,sentiment analysis; annotation tools
+2020.lrec-1.418,2020,machine translation; speech recognition; speech synthesis
+2020.lrec-1.427,2020,fake news detection; word embeddings
+2020.lrec-1.428,2020,word embeddings; low-resource languages; BLEU score; human evaluation; text simplification
+2020.lrec-1.429,2020,subword tokenization; byte-pair encoding; multilingual language models
+2020.lrec-1.432,2020,language identification; query understanding
+2020.lrec-1.436,2020,optical character recognition; digital humanities
+2020.lrec-1.437,2020,word embeddings; low-resource languages
+2020.lrec-1.441,2020,speech translation; speech recognition
+2020.lrec-1.442,2020,machine translation; neural machine translation; domain adaptation
+2020.lrec-1.443,2020,machine translation; neural machine translation
+2020.lrec-1.444,2020,machine translation; neural machine translation; self-attention; BLEU score
+2020.lrec-1.445,2020,machine translation; neural machine translation; domain adaptation
+2020.lrec-1.446,2020,machine translation; neural machine translation; statistical machine translation
+2020.lrec-1.447,2020,machine translation; neural machine translation; evaluation metrics
+2020.lrec-1.448,2020,machine translation; lemmatization
+2020.lrec-1.449,2020,machine translation; domain adaptation; reproducibility
+2020.lrec-1.450,2020,machine translation; neural machine translation; transfer learning
+2020.lrec-1.451,2020,machine translation; neural machine translation
+2020.lrec-1.452,2020,machine translation; neural machine translation; word sense disambiguation
+2020.lrec-1.454,2020,machine translation; neural machine translation; transfer learning
+2020.lrec-1.455,2020,machine translation; neural machine translation; evaluation metrics
+2020.lrec-1.456,2020,machine translation; neural machine translation
+2020.lrec-1.457,2020,machine translation; neural machine translation
+2020.lrec-1.458,2020,machine translation; neural machine translation; low-resource languages
+2020.lrec-1.460,2020,machine translation; neural machine translation; speech translation
+2020.lrec-1.461,2020,machine translation; machine translation evaluation
+2020.lrec-1.462,2020,machine translation; cross-lingual retrieval
+2020.lrec-1.463,2020,machine translation; neural machine translation; truecasing
+2020.lrec-1.465,2020,machine translation; neural machine translation
+2020.lrec-1.466,2020,machine translation; neural machine translation; self-attention; recurrent neural networks; reproducibility
+2020.lrec-1.468,2020,machine translation; neural machine translation
+2020.lrec-1.469,2020,machine translation; neural machine translation
+2020.lrec-1.471,2020,machine translation; neural machine translation; data augmentation; human evaluation
+2020.lrec-1.486,2020,machine translation; statistical machine translation; pruning; speech recognition
+2020.lrec-1.492,2020,part-of-speech tagging; subword tokenization
+2020.lrec-1.495,2020,word embeddings; robustness
+2020.lrec-1.499,2020,sentiment analysis; word embeddings; low-resource languages
+2020.lrec-1.5,2020,event extraction; information retrieval
+2020.lrec-1.501,2020,word embeddings; benchmark datasets
+2020.lrec-1.502,2020,machine translation; machine translation evaluation
+2020.lrec-1.506,2020,sentiment analysis; low-resource languages
+2020.lrec-1.508,2020,spelling correction; text normalization
+2020.lrec-1.509,2020,event extraction; text classification; low-resource languages
+2020.lrec-1.51,2020,dialogue systems; task-oriented dialogue
+2020.lrec-1.515,2020,distant supervision; semantic parsing; cross-lingual transfer
+2020.lrec-1.518,2020,machine translation; image captioning; multimodal machine translation
+2020.lrec-1.519,2020,machine translation; low-resource languages
+2020.lrec-1.520,2020,transfer learning; speech recognition; language identification; crowdsourcing
+2020.lrec-1.523,2020,speech recognition; code-switching
+2020.lrec-1.526,2020,question answering; visual question answering
+2020.lrec-1.528,2020,entity linking; relation extraction
+2020.lrec-1.531,2020,word embeddings; transfer learning; evaluation metrics
+2020.lrec-1.536,2020,question answering; benchmark datasets; video question answering
+2020.lrec-1.54,2020,dialogue systems; information retrieval; recommendation systems; conversational recommendation; proactive dialogue
+2020.lrec-1.543,2020,machine translation; information retrieval; speech recognition
+2020.lrec-1.544,2020,psycholinguistics; language acquisition
+2020.lrec-1.548,2020,transfer learning; cross-lingual transfer; crowdsourcing
+2020.lrec-1.549,2020,named entity recognition; word embeddings; recurrent neural networks
+2020.lrec-1.55,2020,question answering; conversational question answering; cross-lingual transfer; low-resource languages
+2020.lrec-1.553,2020,named entity recognition; relation extraction
+2020.lrec-1.556,2020,named entity recognition; speech recognition
+2020.lrec-1.558,2020,named entity recognition; question answering
+2020.lrec-1.565,2020,named entity recognition; cross-lingual transfer; robustness
+2020.lrec-1.568,2020,named entity recognition; word embeddings
+2020.lrec-1.570,2020,named entity recognition; optical character recognition
+2020.lrec-1.577,2020,sequence-to-sequence models; text simplification
+2020.lrec-1.579,2020,word embeddings; long short-term memory; low-resource languages; BLEU score
+2020.lrec-1.582,2020,text classification; contextual embeddings
+2020.lrec-1.583,2020,entity disambiguation; sentiment analysis; text classification; topic modeling; language modeling
+2020.lrec-1.584,2020,language modeling; recurrent neural networks
+2020.lrec-1.586,2020,sentiment analysis; sarcasm detection; word embeddings
+2020.lrec-1.589,2020,word embeddings; evaluation metrics
+2020.lrec-1.592,2020,contextual embeddings; domain adaptation
+2020.lrec-1.593,2020,machine translation; neural machine translation; long short-term memory
+2020.lrec-1.594,2020,named entity recognition; word embeddings
+2020.lrec-1.599,2020,named entity recognition; relation extraction
+2020.lrec-1.6,2020,coreference resolution; benchmark datasets
+2020.lrec-1.60,2020,question answering; dialogue systems
+2020.lrec-1.607,2020,sentiment analysis; aspect-based sentiment analysis; transfer learning; domain adaptation; robustness
+2020.lrec-1.608,2020,sentiment analysis; opinion mining
+2020.lrec-1.609,2020,sentiment analysis; opinion mining
+2020.lrec-1.612,2020,sentiment analysis; aspect-based sentiment analysis
+2020.lrec-1.614,2020,pragmatics; opinion mining
+2020.lrec-1.617,2020,sentiment analysis; aspect-based sentiment analysis; low-resource languages; opinion mining
+2020.lrec-1.621,2020,sentiment analysis; long short-term memory
+2020.lrec-1.624,2020,sentiment analysis; word embeddings
+2020.lrec-1.625,2020,sentiment analysis; word embeddings
+2020.lrec-1.64,2020,dialogue systems; human evaluation; dialogue evaluation
+2020.lrec-1.640,2020,dependency parsing; word embeddings
+2020.lrec-1.66,2020,voice assistants; crowdsourcing
+2020.lrec-1.660,2020,reading comprehension; machine reading
+2020.lrec-1.663,2020,question answering; reading comprehension; language modeling; domain adaptation; multi-task learning
+2020.lrec-1.667,2020,reading comprehension; machine reading; interpretability
+2020.lrec-1.669,2020,question answering; dialogue systems; task-oriented dialogue; natural language inference; information retrieval
+2020.lrec-1.670,2020,question answering; video question answering
+2020.lrec-1.671,2020,question answering; multi-hop reasoning
+2020.lrec-1.672,2020,coreference resolution; question answering; robustness; chatbots
+2020.lrec-1.673,2020,question answering; annotation tools
+2020.lrec-1.674,2020,reading comprehension; machine reading
+2020.lrec-1.675,2020,question answering; reading comprehension
+2020.lrec-1.676,2020,word embeddings; contextual embeddings
+2020.lrec-1.678,2020,question answering; visual question answering
+2020.lrec-1.679,2020,question answering; reading comprehension; machine reading
+2020.lrec-1.68,2020,dialogue systems; word embeddings; recurrent neural networks
+2020.lrec-1.681,2020,word embeddings; robustness
+2020.lrec-1.682,2020,word embeddings; robustness
+2020.lrec-1.683,2020,part-of-speech tagging; interpretability; reproducibility
+2020.lrec-1.686,2020,human evaluation; text simplification
+2020.lrec-1.688,2020,evaluation metrics; reproducibility
+2020.lrec-1.69,2020,dialogue systems; multimodal dialogue
+2020.lrec-1.691,2020,machine translation; neural machine translation; byte-pair encoding; BLEU score
+2020.lrec-1.692,2020,knowledge graphs; knowledge graph embedding
+2020.lrec-1.71,2020,self-attention; chatbots
+2020.lrec-1.714,2020,semantic parsing; text-to-SQL
+2020.lrec-1.720,2020,word embeddings; evaluation metrics; word sense disambiguation
+2020.lrec-1.726,2020,word embeddings; metaphor detection
+2020.lrec-1.727,2020,semantic role labeling; morphological analysis
+2020.lrec-1.728,2020,word embeddings; word sense disambiguation
+2020.lrec-1.73,2020,distant supervision; dialogue systems; human evaluation
+2020.lrec-1.732,2020,word embeddings; benchmark datasets; word sense disambiguation
+2020.lrec-1.74,2020,word embeddings; data augmentation; long short-term memory
+2020.lrec-1.746,2020,low-resource languages; gesture recognition
+2020.lrec-1.748,2020,long short-term memory; rumor detection
+2020.lrec-1.754,2020,lemmatization; lexical semantics
+2020.lrec-1.755,2020,distant supervision; fake news detection; benchmark datasets
+2020.lrec-1.76,2020,dialogue systems; multi-party dialogue
+2020.lrec-1.775,2020,stance detection; fake news detection
+2020.lrec-1.777,2020,recurrent neural networks; long short-term memory; text normalization
+2020.lrec-1.778,2020,transfer learning; speech recognition
+2020.lrec-1.779,2020,speech recognition; punctuation restoration; crowdsourcing
+2020.lrec-1.782,2020,speech synthesis; tool use
+2020.lrec-1.783,2020,speech recognition; annotation tools
+2020.lrec-1.786,2020,speech recognition; speech synthesis; spoken language understanding
+2020.lrec-1.790,2020,speech recognition; data selection
+2020.lrec-1.792,2020,speech synthesis; reproducibility
+2020.lrec-1.793,2020,speech recognition; low-resource languages
+2020.lrec-1.796,2020,speech recognition; gender bias; end-to-end speech recognition
+2020.lrec-1.797,2020,dialogue systems; speech recognition
+2020.lrec-1.799,2020,speech recognition; human evaluation
+2020.lrec-1.811,2020,speech recognition; speaker diarization
+2020.lrec-1.818,2020,speech recognition; speech synthesis
+2020.lrec-1.823,2020,topic modeling; text summarization
+2020.lrec-1.825,2020,text summarization; abstractive summarization; self-attention
+2020.lrec-1.829,2020,text summarization; robustness; meeting summarization
+2020.lrec-1.835,2020,grammatical error correction; spelling correction
+2020.lrec-1.840,2020,sentiment analysis; aspect-based sentiment analysis; opinion mining
+2020.lrec-1.842,2020,natural language inference; paraphrase generation
+2020.lrec-1.843,2020,textual entailment; adversarial examples
+2020.lrec-1.844,2020,natural language inference; textual entailment
+2020.lrec-1.846,2020,natural language inference; adversarial examples; adversarial training
+2020.lrec-1.847,2020,natural language inference; semantic textual similarity; word embeddings
+2020.lrec-1.848,2020,pruning; crowdsourcing
+2020.lrec-1.851,2020,machine translation; question answering; information retrieval
+2020.lrec-1.852,2020,reading comprehension; machine reading; slot filling
+2020.lrec-1.868,2020,named entity recognition; sentiment analysis; dialect identification
+2020.lrec-1.876,2020,task-oriented dialogue; crowdsourcing
+2020.lrec-1.878,2020,transfer learning; sentence boundary detection
+2020.lrec-1.881,2020,active learning; annotation tools
+2020.lrec-1.9,2020,coreference resolution; benchmark datasets
+2020.lrec-1.90,2020,named entity recognition; text classification; question answering; chatbots
+2020.lrec-1.97,2020,optical character recognition; digital humanities; text segmentation

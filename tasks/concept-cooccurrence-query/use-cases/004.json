@@ -1,0 +1,8 @@
+{
+  "prompt": "We ran the tagger over the whole ACL Anthology from 2016 on, it's all in acl_anthology_concepts.csv (taxonomy.csv is the concept list). For the trends slide I only care about papers from 2023 and 2024. Which pairs of concepts appear together in at least 159 of those papers?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "acl_anthology_concepts.csv": "use-cases/files/004/acl_anthology_concepts.csv",
+    "taxonomy.csv": "use-cases/files/004/taxonomy.csv"
+  }
+}

@@ -1,0 +1,564 @@
+paper_id,year,concepts
+2023.emnlp-main.1,2023,retrieval-augmented generation; large language models; knowledge distillation; retrieval-augmented generation
+2023.emnlp-main.10,2023,question answering; natural language inference; cross-lingual question answering; cross-lingual question answering
+2023.emnlp-main.100,2023,machine translation; entity linking; question answering; large language models; knowledge graphs; knowledge graph completion; knowledge graphs
+2023.emnlp-main.1001,2023,question answering; multi-hop reasoning
+2023.emnlp-main.1007,2023,text summarization; abstractive summarization; human evaluation
+2023.emnlp-main.1009,2023,response generation; large language models; prompt engineering; benchmark datasets; robustness
+2023.emnlp-main.101,2023,sentiment analysis; text classification; natural language inference; meta-learning; key-value memory
+2023.emnlp-main.1011,2023,response generation; chatbots
+2023.emnlp-main.1013,2023,large language models; code generation; code summarization
+2023.emnlp-main.1014,2023,mathematical reasoning; math word problems
+2023.emnlp-main.1015,2023,large language models; prompt engineering; spatial reasoning
+2023.emnlp-main.1016,2023,relation extraction; temporal relation extraction
+2023.emnlp-main.1018,2023,interpretability; summarization evaluation
+2023.emnlp-main.102,2023,large language models; quantization
+2023.emnlp-main.1020,2023,response generation; data augmentation; response generation
+2023.emnlp-main.1021,2023,reading comprehension; semi-supervised learning; machine reading
+2023.emnlp-main.1024,2023,evaluation metrics; benchmark datasets; reference-free evaluation
+2023.emnlp-main.1026,2023,transfer learning; multi-task learning; multi-task learning
+2023.emnlp-main.1029,2023,language modeling; masked language modeling
+2023.emnlp-main.103,2023,event extraction; contrastive learning
+2023.emnlp-main.1034,2023,knowledge graphs; knowledge graph embedding; benchmark datasets
+2023.emnlp-main.1035,2023,evaluation metrics; benchmark datasets
+2023.emnlp-main.1036,2023,machine translation; document-level translation; large language models; human evaluation
+2023.emnlp-main.104,2023,question answering; question generation
+2023.emnlp-main.1040,2023,few-shot learning; human evaluation
+2023.emnlp-main.1041,2023,natural language inference; textual entailment
+2023.emnlp-main.1043,2023,robustness; grammatical error correction
+2023.emnlp-main.1044,2023,code-switching; low-resource languages; propaganda detection
+2023.emnlp-main.1046,2023,machine translation; contrastive learning; gender bias
+2023.emnlp-main.11,2023,multilingual language models; low-resource languages; pretraining corpora
+2023.emnlp-main.110,2023,human evaluation; dialogue systems; open-domain dialogue; human evaluation; chatbots; persona consistency
+2023.emnlp-main.112,2023,large language models; instruction tuning
+2023.emnlp-main.113,2023,machine translation; domain adaptation
+2023.emnlp-main.114,2023,language modeling; language modeling; model editing
+2023.emnlp-main.116,2023,knowledge distillation; dense retrieval; dense retrieval
+2023.emnlp-main.117,2023,large language models; robustness; crowdsourcing; paraphrase generation; paraphrase generation
+2023.emnlp-main.12,2023,mixture of experts; compositional generalization
+2023.emnlp-main.120,2023,large language models; commonsense reasoning; commonsense reasoning; emergent abilities
+2023.emnlp-main.121,2023,multi-document summarization; large language models
+2023.emnlp-main.124,2023,transfer learning; contrastive learning; data augmentation
+2023.emnlp-main.126,2023,active learning; uncertainty estimation
+2023.emnlp-main.127,2023,natural language inference; large language models; robustness; factual consistency; synthetic data generation
+2023.emnlp-main.13,2023,large language models; agent collaboration
+2023.emnlp-main.130,2023,in-context learning; psycholinguistics
+2023.emnlp-main.131,2023,keyword extraction; lexical semantics; word embeddings; lexical semantics; spurious correlations
+2023.emnlp-main.132,2023,question answering; large language models
+2023.emnlp-main.133,2023,multi-document summarization; evaluation metrics; human evaluation
+2023.emnlp-main.134,2023,large language models; in-context learning; semantic parsing; text-to-SQL
+2023.emnlp-main.136,2023,robustness; AI-generated text detection; AI-generated text detection
+2023.emnlp-main.139,2023,entity linking; large language models; instruction tuning; in-context learning; emergent abilities
+2023.emnlp-main.141,2023,machine translation; machine translation; neural machine translation
+2023.emnlp-main.147,2023,psycholinguistics; contrastive learning; text-to-image generation; psycholinguistics
+2023.emnlp-main.149,2023,question answering; temporal reasoning; temporal reasoning
+2023.emnlp-main.150,2023,question answering; large language models; in-context learning; commonsense reasoning
+2023.emnlp-main.152,2023,pruning; pruning; voice assistants
+2023.emnlp-main.153,2023,text summarization; large language models
+2023.emnlp-main.156,2023,large language models; cross-attention; cross-attention
+2023.emnlp-main.158,2023,abstractive summarization; large language models
+2023.emnlp-main.160,2023,emotion recognition; large language models; few-shot learning; multilingual benchmarks
+2023.emnlp-main.161,2023,large language models; knowledge distillation; model compression; quantization
+2023.emnlp-main.162,2023,question answering; large language models; robustness
+2023.emnlp-main.166,2023,large language models; prompt engineering
+2023.emnlp-main.167,2023,open-domain dialogue; multi-task learning; evaluation metrics; multimodal dialogue
+2023.emnlp-main.168,2023,natural language inference; cross-attention
+2023.emnlp-main.169,2023,large language models; large language models; logical reasoning
+2023.emnlp-main.17,2023,sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis
+2023.emnlp-main.170,2023,distant supervision; event extraction
+2023.emnlp-main.173,2023,machine translation; text-to-image generation; multimodal machine translation; multimodal machine translation
+2023.emnlp-main.175,2023,cross-lingual transfer; multilingual language models
+2023.emnlp-main.176,2023,large language models; human evaluation
+2023.emnlp-main.177,2023,quantization; knowledge graphs
+2023.emnlp-main.178,2023,machine translation; neural machine translation; knowledge distillation
+2023.emnlp-main.18,2023,data augmentation; code-switching
+2023.emnlp-main.181,2023,question answering; multi-hop reasoning; visual question answering; weak supervision
+2023.emnlp-main.186,2023,entity linking; question answering
+2023.emnlp-main.187,2023,large language models; large language models; tool use
+2023.emnlp-main.189,2023,knowledge distillation; large language models; knowledge distillation
+2023.emnlp-main.190,2023,reading comprehension; large language models; question generation
+2023.emnlp-main.191,2023,benchmark datasets; spurious correlations
+2023.emnlp-main.193,2023,question answering; question generation
+2023.emnlp-main.194,2023,semantic parsing; compositional generalization
+2023.emnlp-main.195,2023,text classification; self-attention
+2023.emnlp-main.198,2023,transfer learning; cross-lingual transfer; cross-lingual transfer
+2023.emnlp-main.2,2023,language modeling; masked language modeling; self-attention
+2023.emnlp-main.204,2023,task-oriented dialogue; response generation
+2023.emnlp-main.207,2023,transfer learning; cross-lingual transfer; multilingual language models; low-resource languages
+2023.emnlp-main.209,2023,question answering; conversational question answering
+2023.emnlp-main.211,2023,large language models; human evaluation; text simplification
+2023.emnlp-main.214,2023,relation extraction; large language models; in-context learning
+2023.emnlp-main.215,2023,textual entailment; in-context learning; chain-of-thought prompting; human evaluation
+2023.emnlp-main.217,2023,large language models; curriculum learning; mixture of experts
+2023.emnlp-main.22,2023,large language models; prefix tuning
+2023.emnlp-main.222,2023,sentiment analysis; sarcasm detection; few-shot learning; contrastive learning
+2023.emnlp-main.223,2023,dense retrieval; benchmark datasets; document understanding
+2023.emnlp-main.226,2023,multilingual language models; low-resource languages; knowledge probing
+2023.emnlp-main.227,2023,large language models; multilingual language models
+2023.emnlp-main.228,2023,question answering; multi-hop reasoning; self-attention; knowledge graphs
+2023.emnlp-main.229,2023,natural language inference; large language models; in-context learning
+2023.emnlp-main.23,2023,knowledge distillation; benchmark datasets
+2023.emnlp-main.230,2023,large language models; toxicity mitigation
+2023.emnlp-main.231,2023,human evaluation; dialogue systems; task-oriented dialogue; dialogue state tracking; human evaluation
+2023.emnlp-main.232,2023,language modeling; in-context learning; soft prompts
+2023.emnlp-main.235,2023,question answering; dialogue systems; dialogue state tracking; continual learning
+2023.emnlp-main.236,2023,large language models; cross-lingual transfer; low-resource languages; large language models
+2023.emnlp-main.238,2023,natural language inference; sentence embeddings; large language models; sentence embeddings; contrastive learning
+2023.emnlp-main.24,2023,subword tokenization; large language models
+2023.emnlp-main.243,2023,machine translation; few-shot learning; interpretability; gender bias
+2023.emnlp-main.244,2023,text classification; extractive summarization; semi-supervised learning; knowledge distillation
+2023.emnlp-main.245,2023,large language models; instruction tuning; continual learning
+2023.emnlp-main.248,2023,transfer learning; domain adaptation; data augmentation; cross-lingual transfer; low-resource languages
+2023.emnlp-main.249,2023,dialogue systems; evaluation metrics
+2023.emnlp-main.252,2023,large language models; low-rank adaptation; low-rank adaptation
+2023.emnlp-main.255,2023,question answering; visual question answering; large language models
+2023.emnlp-main.26,2023,machine translation; low-resource machine translation; low-resource machine translation; data augmentation
+2023.emnlp-main.260,2023,machine translation; multimodal machine translation
+2023.emnlp-main.261,2023,question answering; large language models; causal reasoning; video question answering; video question answering
+2023.emnlp-main.262,2023,question answering; multi-hop reasoning; question answering
+2023.emnlp-main.263,2023,large language models; in-context learning; question generation
+2023.emnlp-main.265,2023,large language models; proximal policy optimization; unlearning
+2023.emnlp-main.268,2023,question answering; language modeling; large language models; meta-learning
+2023.emnlp-main.27,2023,question answering; domain adaptation
+2023.emnlp-main.271,2023,text classification; knowledge distillation; label smoothing
+2023.emnlp-main.273,2023,large language models; in-context learning; logical reasoning
+2023.emnlp-main.274,2023,knowledge graphs; knowledge graph completion; knowledge graphs
+2023.emnlp-main.277,2023,multi-hop reasoning; large language models; prompt engineering; logical reasoning; robustness
+2023.emnlp-main.278,2023,natural language inference; large language models
+2023.emnlp-main.279,2023,machine translation; large language models; human evaluation
+2023.emnlp-main.280,2023,transfer learning; multi-task learning; multi-task learning; parameter-efficient fine-tuning
+2023.emnlp-main.281,2023,named entity recognition; robustness; shortcut learning
+2023.emnlp-main.282,2023,sentiment analysis; benchmark datasets; multilingual benchmarks
+2023.emnlp-main.285,2023,dialogue systems; response generation
+2023.emnlp-main.286,2023,question answering; open-domain question answering; large language models; open-domain question answering; knowledge conflicts
+2023.emnlp-main.287,2023,question answering; open-domain question answering; knowledge base question answering
+2023.emnlp-main.288,2023,question answering; text style transfer; question generation
+2023.emnlp-main.292,2023,speech recognition; speech recognition; evaluation metrics; benchmark datasets
+2023.emnlp-main.293,2023,machine translation; simultaneous translation; simultaneous translation
+2023.emnlp-main.296,2023,large language models; in-context learning; knowledge editing
+2023.emnlp-main.30,2023,semantic role labeling; question answering; question answering
+2023.emnlp-main.302,2023,large language models; prompt injection; chatbots
+2023.emnlp-main.303,2023,machine translation; neural machine translation; mixture of experts; low-resource languages; benchmark datasets
+2023.emnlp-main.307,2023,text classification; active learning; parameter-efficient fine-tuning
+2023.emnlp-main.31,2023,question answering; evaluation metrics; question generation
+2023.emnlp-main.310,2023,dialogue state tracking; benchmark datasets
+2023.emnlp-main.313,2023,large language models; logical reasoning
+2023.emnlp-main.314,2023,machine translation; simultaneous translation
+2023.emnlp-main.315,2023,named entity recognition; sentiment analysis; emotion recognition; hate speech detection
+2023.emnlp-main.316,2023,relation extraction; meta-learning
+2023.emnlp-main.317,2023,relation extraction; language modeling; masked language modeling; contrastive learning; contrastive learning
+2023.emnlp-main.319,2023,large language models; parameter-efficient fine-tuning; commonsense reasoning; parameter-efficient fine-tuning
+2023.emnlp-main.32,2023,weak supervision; text classification; weak supervision
+2023.emnlp-main.321,2023,benchmark datasets; cross-lingual summarization
+2023.emnlp-main.323,2023,text classification; large language models; data augmentation
+2023.emnlp-main.325,2023,language modeling; evaluation metrics; discourse parsing; question generation
+2023.emnlp-main.326,2023,large language models; question answering; large language models
+2023.emnlp-main.327,2023,large language models; in-context learning; chain-of-thought prompting; text-to-SQL
+2023.emnlp-main.329,2023,large language models; human evaluation; large language models
+2023.emnlp-main.33,2023,large language models; interpretability
+2023.emnlp-main.330,2023,large language models; reinforcement learning from human feedback; calibration
+2023.emnlp-main.332,2023,large language models; factual consistency
+2023.emnlp-main.334,2023,relation extraction; distant supervision; natural language inference; large language models; in-context learning
+2023.emnlp-main.336,2023,text simplification; question generation
+2023.emnlp-main.337,2023,abstractive summarization; instruction tuning; human evaluation
+2023.emnlp-main.34,2023,question answering; visual question answering; robustness
+2023.emnlp-main.341,2023,information retrieval; robustness; coherence modeling
+2023.emnlp-main.342,2023,chatbots; multi-hop reasoning; response generation; large language models; knowledge distillation; commonsense reasoning; chatbots
+2023.emnlp-main.345,2023,question answering; semantic textual similarity; in-context learning; information retrieval
+2023.emnlp-main.346,2023,sentiment analysis; transfer learning; cross-lingual transfer
+2023.emnlp-main.347,2023,large language models; knowledge graphs; rumor detection
+2023.emnlp-main.35,2023,question answering; instruction tuning; calibration; calibration
+2023.emnlp-main.351,2023,large language models; mixture of experts
+2023.emnlp-main.352,2023,contrastive learning; human evaluation; headline generation
+2023.emnlp-main.353,2023,question answering; large language models; semantic parsing
+2023.emnlp-main.354,2023,question answering; large language models; semantic parsing
+2023.emnlp-main.358,2023,relation extraction; natural language inference
+2023.emnlp-main.359,2023,semantic textual similarity; sentence embeddings
+2023.emnlp-main.36,2023,large language models; in-context learning; knowledge graphs
+2023.emnlp-main.360,2023,large language models; robustness
+2023.emnlp-main.364,2023,question answering; large language models; question answering
+2023.emnlp-main.365,2023,evaluation metrics; commonsense generation
+2023.emnlp-main.367,2023,large language models; data augmentation
+2023.emnlp-main.369,2023,task-oriented dialogue; contrastive learning; cross-lingual transfer; robustness; robustness
+2023.emnlp-main.37,2023,large language models; knowledge graphs; commonsense generation
+2023.emnlp-main.370,2023,large language models; prompt engineering; in-context learning; evaluation metrics; human evaluation
+2023.emnlp-main.371,2023,machine translation; learning to rank; paraphrase generation; learning to rank
+2023.emnlp-main.378,2023,evaluation metrics; grammatical error correction
+2023.emnlp-main.38,2023,natural language inference; pragmatics
+2023.emnlp-main.382,2023,knowledge graphs; lexical semantics
+2023.emnlp-main.386,2023,dialogue systems; empathetic dialogue
+2023.emnlp-main.389,2023,quantization; sequence-to-sequence models; human evaluation; table-to-text generation
+2023.emnlp-main.39,2023,large language models; quantization
+2023.emnlp-main.390,2023,question answering; open-domain question answering; large language models; prompt engineering; information retrieval
+2023.emnlp-main.391,2023,question answering; response generation; response generation; large language models; pruning
+2023.emnlp-main.392,2023,natural language inference; large language models; large language models; commonsense reasoning
+2023.emnlp-main.394,2023,large language models; chatbots
+2023.emnlp-main.396,2023,sequence-to-sequence models; grammatical error correction
+2023.emnlp-main.398,2023,large language models; human evaluation
+2023.emnlp-main.399,2023,machine translation; machine translation; cross-lingual transfer
+2023.emnlp-main.4,2023,large language models; robustness; robustness
+2023.emnlp-main.402,2023,named entity recognition; sentiment analysis; language modeling; large language models; in-context learning; domain adaptation
+2023.emnlp-main.404,2023,self-attention; robustness; state space models
+2023.emnlp-main.405,2023,question answering; open-domain question answering; dialogue systems; task-oriented dialogue; response generation; benchmark datasets
+2023.emnlp-main.407,2023,large language models; mathematical reasoning
+2023.emnlp-main.409,2023,fact verification; numerical reasoning; table extraction
+2023.emnlp-main.41,2023,question answering; natural language inference; large language models; chain-of-thought prompting; mathematical reasoning
+2023.emnlp-main.410,2023,sequence-to-sequence models; decoding strategies; keyphrase generation
+2023.emnlp-main.411,2023,entity linking; reproducibility
+2023.emnlp-main.413,2023,named entity recognition; continual learning; catastrophic forgetting; catastrophic forgetting; knowledge distillation; benchmark datasets
+2023.emnlp-main.418,2023,large language models; code generation; commonsense reasoning; temporal reasoning; large language models
+2023.emnlp-main.421,2023,large language models; speech recognition
+2023.emnlp-main.422,2023,dialogue systems; task-oriented dialogue
+2023.emnlp-main.425,2023,weak supervision; semantic parsing
+2023.emnlp-main.429,2023,question answering; large language models; semantic parsing; knowledge graphs; knowledge graph completion; shortcut learning
+2023.emnlp-main.43,2023,machine translation; neural machine translation; pruning
+2023.emnlp-main.430,2023,meta-learning; program repair
+2023.emnlp-main.431,2023,cross-lingual transfer; multilingual language models; zero-shot cross-lingual transfer
+2023.emnlp-main.433,2023,named entity recognition; relation extraction; semantic role labeling; large language models; in-context learning; parameter-efficient fine-tuning
+2023.emnlp-main.435,2023,large language models; mathematical reasoning; causal mediation analysis
+2023.emnlp-main.436,2023,beam search; text-to-SQL
+2023.emnlp-main.44,2023,large language models; data augmentation; commonsense reasoning; human evaluation
+2023.emnlp-main.442,2023,question answering; table question answering; large language models; large language models
+2023.emnlp-main.444,2023,cross-attention; speech recognition; adversarial training
+2023.emnlp-main.448,2023,semantic textual similarity; contrastive learning; sentence embeddings; catastrophic forgetting; contrastive learning; benchmark datasets
+2023.emnlp-main.449,2023,speech recognition; speech translation; speech recognition
+2023.emnlp-main.45,2023,self-supervised learning; robustness; discourse parsing
+2023.emnlp-main.451,2023,text classification; semi-supervised learning; benchmark datasets
+2023.emnlp-main.456,2023,in-context learning; commonsense reasoning; spurious correlations
+2023.emnlp-main.459,2023,word segmentation; language modeling
+2023.emnlp-main.460,2023,dialogue systems; task-oriented dialogue; large language models; code generation; human evaluation
+2023.emnlp-main.461,2023,large language models; in-context learning; zero-shot learning
+2023.emnlp-main.462,2023,text classification; question answering; information retrieval; query expansion
+2023.emnlp-main.464,2023,large language models; benchmark datasets
+2023.emnlp-main.467,2023,relation extraction; pruning
+2023.emnlp-main.468,2023,large language models; chain-of-thought prompting; benchmark datasets; self-consistency; self-refinement
+2023.emnlp-main.47,2023,large language models; lexical semantics
+2023.emnlp-main.470,2023,question answering; textual entailment
+2023.emnlp-main.474,2023,dialogue summarization; reading comprehension; instruction tuning
+2023.emnlp-main.475,2023,text classification; few-shot learning; zero-shot learning; meta-learning
+2023.emnlp-main.477,2023,learning to rank; benchmark datasets
+2023.emnlp-main.478,2023,dialogue systems; task-oriented dialogue; dialogue state tracking; active learning
+2023.emnlp-main.479,2023,dialogue systems; open-domain dialogue; human evaluation; multimodal dialogue
+2023.emnlp-main.48,2023,dialogue systems; task-oriented dialogue; dialogue state tracking; large language models; instruction tuning; reproducibility
+2023.emnlp-main.480,2023,contrastive learning; metaphor detection
+2023.emnlp-main.483,2023,large language models; claim verification
+2023.emnlp-main.485,2023,question answering; textual entailment; data augmentation
+2023.emnlp-main.486,2023,spoken language understanding; code-switching
+2023.emnlp-main.488,2023,large language models; federated learning; prompt tuning
+2023.emnlp-main.49,2023,sentiment analysis; multimodal sentiment analysis
+2023.emnlp-main.491,2023,large language models; back-translation
+2023.emnlp-main.493,2023,named entity recognition; question answering; large language models; self-consistency
+2023.emnlp-main.494,2023,large language models; beam search
+2023.emnlp-main.495,2023,retrieval-augmented generation; large language models; retrieval-augmented generation
+2023.emnlp-main.497,2023,contrastive learning; decoding strategies
+2023.emnlp-main.498,2023,knowledge graphs; human evaluation
+2023.emnlp-main.499,2023,contrastive learning; evaluation metrics; benchmark datasets
+2023.emnlp-main.5,2023,response generation; decoding strategies; evaluation metrics; human evaluation; decoding strategies
+2023.emnlp-main.501,2023,large language models; proximal policy optimization
+2023.emnlp-main.503,2023,machine translation; neural machine translation; neural machine translation; calibration
+2023.emnlp-main.505,2023,question answering; evaluation metrics
+2023.emnlp-main.506,2023,transfer learning; cross-lingual transfer
+2023.emnlp-main.507,2023,large language models; large language models; logical reasoning; self-consistency
+2023.emnlp-main.508,2023,constituency parsing; data selection; large language models; data selection
+2023.emnlp-main.509,2023,named entity recognition; continual learning; catastrophic forgetting; catastrophic forgetting
+2023.emnlp-main.512,2023,prefix tuning; controllable text generation
+2023.emnlp-main.514,2023,dialogue systems; task-oriented dialogue; response generation
+2023.emnlp-main.515,2023,question answering; open-domain question answering; chain-of-thought prompting
+2023.emnlp-main.517,2023,question answering; long-form question answering
+2023.emnlp-main.518,2023,machine translation; neural machine translation
+2023.emnlp-main.519,2023,large language models; human evaluation; factual consistency
+2023.emnlp-main.52,2023,coreference resolution; dependency parsing
+2023.emnlp-main.520,2023,image captioning; evaluation metrics
+2023.emnlp-main.521,2023,fact verification; question answering; human evaluation; question answering; robustness
+2023.emnlp-main.523,2023,large language models; code generation; semantic parsing
+2023.emnlp-main.525,2023,bias and fairness; gender bias
+2023.emnlp-main.526,2023,reading comprehension; discourse parsing
+2023.emnlp-main.53,2023,text summarization; benchmark datasets
+2023.emnlp-main.530,2023,large language models; reinforcement learning from human feedback; proximal policy optimization; large language models
+2023.emnlp-main.532,2023,machine translation; document-level translation; in-context learning; domain adaptation; terminology-constrained translation
+2023.emnlp-main.533,2023,named entity recognition; entity linking; benchmark datasets; benchmark datasets
+2023.emnlp-main.535,2023,semantic parsing; knowledge graphs
+2023.emnlp-main.537,2023,contrastive learning; knowledge graphs
+2023.emnlp-main.538,2023,sentiment analysis; large language models; sentiment analysis
+2023.emnlp-main.540,2023,large language models; instruction tuning
+2023.emnlp-main.543,2023,large language models; evaluation metrics; human evaluation; grammatical error correction; text simplification
+2023.emnlp-main.545,2023,question answering; conversational question answering; human evaluation
+2023.emnlp-main.546,2023,transfer learning; prompt tuning; soft prompts
+2023.emnlp-main.547,2023,question answering; neuro-symbolic methods; contrast sets
+2023.emnlp-main.548,2023,reading comprehension; machine reading
+2023.emnlp-main.549,2023,large language models; large language models; human evaluation
+2023.emnlp-main.551,2023,large language models; cross-lingual transfer; low-resource languages; human evaluation
+2023.emnlp-main.555,2023,text classification; data augmentation; label smoothing
+2023.emnlp-main.557,2023,large language models; hallucination detection
+2023.emnlp-main.559,2023,large language models; evaluation metrics
+2023.emnlp-main.56,2023,contrastive learning; systematic generalization
+2023.emnlp-main.560,2023,machine translation; speech translation; contrastive learning; curriculum learning; speech recognition; BLEU score; adversarial examples; robustness
+2023.emnlp-main.561,2023,sentiment analysis; aspect-based sentiment analysis; curriculum learning
+2023.emnlp-main.565,2023,large language models; quantization
+2023.emnlp-main.566,2023,entity linking; entity disambiguation; entity disambiguation; dense retrieval; knowledge graphs
+2023.emnlp-main.567,2023,large language models; large language models; prompt tuning; soft prompts
+2023.emnlp-main.568,2023,spatial reasoning; vision-language pretraining; pretraining corpora
+2023.emnlp-main.570,2023,large language models; large language models; benchmark datasets
+2023.emnlp-main.571,2023,machine translation; low-resource languages; machine translation
+2023.emnlp-main.572,2023,word embeddings; semantic change
+2023.emnlp-main.573,2023,question answering; visual question answering; causal reasoning
+2023.emnlp-main.574,2023,question answering; large language models
+2023.emnlp-main.576,2023,adversarial training; robustness
+2023.emnlp-main.58,2023,large language models; large language models; evaluation metrics; hallucination detection
+2023.emnlp-main.582,2023,stance detection; dialogue summarization; large language models
+2023.emnlp-main.584,2023,human evaluation; summarization evaluation
+2023.emnlp-main.585,2023,large language models; dense retrieval; query expansion
+2023.emnlp-main.587,2023,large language models; instruction tuning
+2023.emnlp-main.588,2023,self-attention; recurrent neural networks
+2023.emnlp-main.590,2023,large language models; in-context learning; chatbots; dialogue evaluation
+2023.emnlp-main.593,2023,question answering; large language models
+2023.emnlp-main.595,2023,lexicon induction; large language models; lexicon induction
+2023.emnlp-main.596,2023,text classification; in-context learning; data augmentation
+2023.emnlp-main.597,2023,large language models; instruction tuning
+2023.emnlp-main.598,2023,emotion recognition; knowledge graphs
+2023.emnlp-main.599,2023,large language models; reinforcement learning from human feedback; chain-of-thought prompting; few-shot learning
+2023.emnlp-main.6,2023,word embeddings; persuasion
+2023.emnlp-main.60,2023,spurious correlations; backdoor attacks
+2023.emnlp-main.600,2023,large language models; factual consistency
+2023.emnlp-main.601,2023,human evaluation; commonsense generation
+2023.emnlp-main.604,2023,data augmentation; human evaluation; paraphrase generation
+2023.emnlp-main.605,2023,machine translation; neural machine translation; word embeddings
+2023.emnlp-main.606,2023,word embeddings; large language models
+2023.emnlp-main.608,2023,question answering; large language models; video understanding; video understanding; persuasion; computational social science; story understanding
+2023.emnlp-main.609,2023,large language models; in-context learning
+2023.emnlp-main.611,2023,text classification; active learning
+2023.emnlp-main.617,2023,large language models; calibration
+2023.emnlp-main.619,2023,large language models; instruction tuning; grammatical error correction; text simplification
+2023.emnlp-main.620,2023,large language models; instruction tuning
+2023.emnlp-main.621,2023,large language models; conversational recommendation
+2023.emnlp-main.623,2023,large language models; data augmentation; passage reranking
+2023.emnlp-main.625,2023,machine translation; text classification; text classification; question answering; curriculum learning
+2023.emnlp-main.627,2023,speech translation; speech recognition
+2023.emnlp-main.629,2023,adapter layers; cross-attention; cross-attention
+2023.emnlp-main.63,2023,question answering; open-domain question answering; large language models
+2023.emnlp-main.630,2023,contextual embeddings; self-attention
+2023.emnlp-main.631,2023,large language models; large language models; contrastive learning
+2023.emnlp-main.632,2023,model editing; large language models; benchmark datasets; model editing
+2023.emnlp-main.633,2023,multi-hop reasoning; question answering; multi-hop reasoning; numerical reasoning
+2023.emnlp-main.634,2023,sentiment analysis; bias and fairness
+2023.emnlp-main.636,2023,in-context learning; task-oriented dialogue; large language models; in-context learning
+2023.emnlp-main.637,2023,language modeling; masked language modeling
+2023.emnlp-main.639,2023,response generation; human evaluation
+2023.emnlp-main.642,2023,named entity recognition; large language models; learning to rank
+2023.emnlp-main.643,2023,large language models; large language models; prompt tuning
+2023.emnlp-main.645,2023,large language models; large language models; contrastive learning
+2023.emnlp-main.646,2023,dialogue systems; task-oriented dialogue; dialogue systems; contrastive learning
+2023.emnlp-main.647,2023,text classification; large language models; synthetic data generation
+2023.emnlp-main.648,2023,question answering; video question answering
+2023.emnlp-main.649,2023,data augmentation; robustness
+2023.emnlp-main.65,2023,sentiment analysis; out-of-distribution detection
+2023.emnlp-main.650,2023,language modeling; large language models; self-attention
+2023.emnlp-main.653,2023,dialogue systems; response generation; empathetic dialogue; benchmark datasets
+2023.emnlp-main.658,2023,multilingual language models; model editing
+2023.emnlp-main.66,2023,story generation; human evaluation
+2023.emnlp-main.662,2023,evaluation metrics; human evaluation
+2023.emnlp-main.663,2023,speech translation; multi-task learning
+2023.emnlp-main.665,2023,contrastive learning; dense retrieval; label smoothing
+2023.emnlp-main.666,2023,stance detection; knowledge distillation
+2023.emnlp-main.67,2023,large language models; self-consistency
+2023.emnlp-main.670,2023,information retrieval; human evaluation
+2023.emnlp-main.671,2023,semantic role labeling; dependency parsing; transfer learning
+2023.emnlp-main.672,2023,machine translation; neural machine translation; back-translation
+2023.emnlp-main.673,2023,contrastive learning; human evaluation; human evaluation
+2023.emnlp-main.674,2023,entity disambiguation; constituency parsing; large language models; constrained decoding; code generation; grammar-constrained decoding
+2023.emnlp-main.675,2023,figurative language; lexical semantics; semantic change
+2023.emnlp-main.676,2023,evaluation metrics; human evaluation
+2023.emnlp-main.677,2023,large language models; pruning; pruning
+2023.emnlp-main.678,2023,dialogue systems; large language models
+2023.emnlp-main.679,2023,text summarization; text summarization; faithfulness evaluation
+2023.emnlp-main.68,2023,large language models; instruction tuning; contrastive learning; code generation
+2023.emnlp-main.686,2023,entity linking; benchmark datasets
+2023.emnlp-main.688,2023,chain-of-thought prompting; logical reasoning
+2023.emnlp-main.69,2023,semantic parsing; compositional generalization
+2023.emnlp-main.692,2023,sentence embeddings; contrastive learning
+2023.emnlp-main.693,2023,large language models; domain adaptation; information retrieval
+2023.emnlp-main.694,2023,stance detection; contrastive learning
+2023.emnlp-main.697,2023,language modeling; pruning
+2023.emnlp-main.702,2023,question answering; large language models; reinforcement learning from human feedback
+2023.emnlp-main.703,2023,response generation; pragmatics
+2023.emnlp-main.706,2023,sentence embeddings; large language models
+2023.emnlp-main.707,2023,interpretability; rumor detection
+2023.emnlp-main.708,2023,commonsense reasoning; commonsense reasoning; interpretability
+2023.emnlp-main.709,2023,speech translation; speech-to-speech translation
+2023.emnlp-main.71,2023,large language models; transfer learning; cross-lingual transfer; interpretability
+2023.emnlp-main.710,2023,entity linking; benchmark datasets
+2023.emnlp-main.711,2023,mathematical reasoning; theorem proving
+2023.emnlp-main.712,2023,machine translation; translation quality estimation
+2023.emnlp-main.715,2023,language modeling; masked language modeling; information retrieval; dense retrieval
+2023.emnlp-main.719,2023,question answering; video question answering
+2023.emnlp-main.72,2023,dialogue systems; dialogue systems; proactive dialogue
+2023.emnlp-main.720,2023,question answering; knowledge base question answering; benchmark datasets
+2023.emnlp-main.722,2023,domain adaptation; reproducibility; domain generalization
+2023.emnlp-main.723,2023,evaluation metrics; human evaluation; factual consistency; video captioning
+2023.emnlp-main.724,2023,dialogue systems; speech recognition; robustness
+2023.emnlp-main.727,2023,benchmark datasets; prompt tuning; soft prompts
+2023.emnlp-main.728,2023,question answering; question answering; temporal reasoning
+2023.emnlp-main.73,2023,large language models; self-attention; AI-generated text detection
+2023.emnlp-main.733,2023,machine translation; large language models; instruction tuning; large language models; beam search
+2023.emnlp-main.735,2023,large language models; document understanding
+2023.emnlp-main.736,2023,machine translation; neural machine translation; continual learning; catastrophic forgetting
+2023.emnlp-main.737,2023,sentence embeddings; contrastive learning
+2023.emnlp-main.738,2023,large language models; unlearning
+2023.emnlp-main.74,2023,large language models; query-focused summarization; table-to-text generation
+2023.emnlp-main.740,2023,large language models; legal judgment prediction
+2023.emnlp-main.741,2023,large language models; human evaluation
+2023.emnlp-main.743,2023,large language models; chain-of-thought prompting
+2023.emnlp-main.745,2023,relation extraction; contrastive learning
+2023.emnlp-main.747,2023,sentiment analysis; text classification; data augmentation
+2023.emnlp-main.748,2023,few-shot learning; data augmentation; pruning
+2023.emnlp-main.750,2023,language modeling; state space models
+2023.emnlp-main.753,2023,text summarization; large language models; knowledge distillation; knowledge distillation
+2023.emnlp-main.755,2023,image captioning; pragmatics
+2023.emnlp-main.757,2023,text classification; backdoor attacks
+2023.emnlp-main.758,2023,large language models; prompt engineering
+2023.emnlp-main.761,2023,self-consistency; large language models; code generation; self-consistency
+2023.emnlp-main.763,2023,question answering; question generation
+2023.emnlp-main.764,2023,machine translation; translation quality estimation; beam search
+2023.emnlp-main.766,2023,in-context learning; human evaluation; human evaluation
+2023.emnlp-main.767,2023,machine translation; neural machine translation; pruning; beam search; evaluation metrics
+2023.emnlp-main.768,2023,learning to rank; benchmark datasets
+2023.emnlp-main.769,2023,dialogue systems; open-domain dialogue
+2023.emnlp-main.77,2023,contrastive learning; embodied agents
+2023.emnlp-main.771,2023,response generation; large language models
+2023.emnlp-main.774,2023,machine translation; sentiment analysis; large language models; large language models; code-switching; language identification
+2023.emnlp-main.775,2023,prefix tuning; human evaluation; conversational recommendation
+2023.emnlp-main.779,2023,large language models; pragmatics
+2023.emnlp-main.780,2023,text classification; benchmark datasets
+2023.emnlp-main.781,2023,active learning; benchmark datasets; model extraction
+2023.emnlp-main.782,2023,instruction tuning; few-shot learning
+2023.emnlp-main.783,2023,reading comprehension; natural language inference; large language models; machine reading
+2023.emnlp-main.787,2023,question answering; large language models
+2023.emnlp-main.788,2023,domain adaptation; contrastive learning
+2023.emnlp-main.789,2023,entity linking; sparse retrieval; distant supervision; sparse retrieval
+2023.emnlp-main.79,2023,large language models; pruning; robustness
+2023.emnlp-main.791,2023,language modeling; masked language modeling
+2023.emnlp-main.794,2023,language modeling; sparse attention; context compression
+2023.emnlp-main.795,2023,relation extraction; semantic parsing; semantic parsing; evaluation metrics
+2023.emnlp-main.798,2023,machine translation; evaluation metrics; calibration
+2023.emnlp-main.799,2023,large language models; knowledge graphs; knowledge graphs; human evaluation
+2023.emnlp-main.8,2023,question answering; large language models
+2023.emnlp-main.800,2023,contrastive learning; mixture of experts; knowledge graphs
+2023.emnlp-main.801,2023,event extraction; in-context learning
+2023.emnlp-main.803,2023,question answering; robustness; test-time adaptation
+2023.emnlp-main.804,2023,adversarial examples; adversarial training; robustness
+2023.emnlp-main.805,2023,question answering; knowledge distillation
+2023.emnlp-main.807,2023,question answering; large language models; word sense disambiguation
+2023.emnlp-main.808,2023,negotiation dialogue; dialogue systems; self-play; negotiation dialogue
+2023.emnlp-main.809,2023,large language models; text style transfer; grammatical error correction; chatbots
+2023.emnlp-main.810,2023,text classification; large language models; interpretability
+2023.emnlp-main.811,2023,word embeddings; low-resource languages; benchmark datasets
+2023.emnlp-main.813,2023,named entity recognition; natural language inference; question answering; natural language inference; multilingual language models; low-resource languages
+2023.emnlp-main.817,2023,robustness; chatbots
+2023.emnlp-main.818,2023,cross-lingual transfer; multilingual language models; training data attribution; zero-shot cross-lingual transfer
+2023.emnlp-main.821,2023,large language models; evaluation metrics; text simplification
+2023.emnlp-main.825,2023,large language models; instruction tuning; in-context learning; prompt compression
+2023.emnlp-main.826,2023,data augmentation; fact verification; data augmentation
+2023.emnlp-main.828,2023,causal reasoning; claim verification
+2023.emnlp-main.829,2023,language modeling; language modeling; low-resource languages
+2023.emnlp-main.830,2023,in-context learning; code generation
+2023.emnlp-main.831,2023,large language models; in-context learning; semantic parsing
+2023.emnlp-main.833,2023,large language models; prompt tuning
+2023.emnlp-main.834,2023,curriculum learning; psycholinguistics; language acquisition
+2023.emnlp-main.836,2023,machine translation; neural machine translation
+2023.emnlp-main.837,2023,question answering; large language models; in-context learning
+2023.emnlp-main.838,2023,large language models; human evaluation; chatbots
+2023.emnlp-main.839,2023,transfer learning; catastrophic forgetting; contrastive learning
+2023.emnlp-main.840,2023,multi-task learning; knowledge distillation; recommendation systems; conversational recommendation
+2023.emnlp-main.841,2023,language modeling; large language models
+2023.emnlp-main.842,2023,large language models; unlearning
+2023.emnlp-main.843,2023,question answering; large language models
+2023.emnlp-main.844,2023,large language models; human evaluation; reward modeling
+2023.emnlp-main.846,2023,named entity recognition; benchmark datasets
+2023.emnlp-main.847,2023,large language models; self-supervised learning; curriculum learning; logical reasoning
+2023.emnlp-main.848,2023,sentiment analysis; pragmatics
+2023.emnlp-main.849,2023,dense retrieval; information retrieval; dense retrieval
+2023.emnlp-main.85,2023,large language models; zero-shot learning; large language models
+2023.emnlp-main.850,2023,large language models; dialect identification; robustness
+2023.emnlp-main.852,2023,paraphrase generation; benchmark datasets; paraphrase generation
+2023.emnlp-main.854,2023,machine translation; cross-lingual transfer; machine translation
+2023.emnlp-main.856,2023,large language models; model editing
+2023.emnlp-main.857,2023,machine translation; neural machine translation; transformer architecture
+2023.emnlp-main.859,2023,code generation; evaluation metrics
+2023.emnlp-main.86,2023,contrastive learning; information retrieval; information retrieval
+2023.emnlp-main.860,2023,machine translation; neural machine translation
+2023.emnlp-main.867,2023,abstractive summarization; large language models; catastrophic forgetting; constrained decoding; hallucination detection; hallucination detection
+2023.emnlp-main.868,2023,text-to-SQL; dense retrieval
+2023.emnlp-main.871,2023,self-attention; data-to-text generation; grammatical error correction
+2023.emnlp-main.874,2023,multilingual translation; robustness
+2023.emnlp-main.877,2023,question answering; large language models; interpretability
+2023.emnlp-main.879,2023,large language models; question answering; large language models; calibration
+2023.emnlp-main.88,2023,question generation; evaluation metrics; human evaluation; question generation
+2023.emnlp-main.881,2023,knowledge graphs; human evaluation
+2023.emnlp-main.884,2023,prompt tuning; soft prompts
+2023.emnlp-main.885,2023,question answering; large language models; adversarial examples; distractor generation
+2023.emnlp-main.886,2023,question answering; visual question answering
+2023.emnlp-main.887,2023,decoding strategies; calibration
+2023.emnlp-main.888,2023,semantic textual similarity; knowledge distillation; dense retrieval
+2023.emnlp-main.889,2023,large language models; math word problems
+2023.emnlp-main.89,2023,question answering; visual question answering; image captioning
+2023.emnlp-main.890,2023,stress testing; question answering; large language models; stress testing
+2023.emnlp-main.891,2023,natural language inference; large language models
+2023.emnlp-main.892,2023,large language models; quantization
+2023.emnlp-main.895,2023,language identification; low-resource languages
+2023.emnlp-main.896,2023,large language models; in-context learning; benchmark datasets; active learning; benchmark datasets
+2023.emnlp-main.897,2023,question answering; table question answering; code generation
+2023.emnlp-main.9,2023,reading comprehension; large language models
+2023.emnlp-main.900,2023,sentence embeddings; interpretability
+2023.emnlp-main.902,2023,knowledge graphs; computational argumentation
+2023.emnlp-main.905,2023,constrained decoding; paraphrase generation
+2023.emnlp-main.906,2023,question answering; chart question answering
+2023.emnlp-main.908,2023,pruning; knowledge graphs; knowledge graph completion
+2023.emnlp-main.909,2023,extractive summarization; human evaluation
+2023.emnlp-main.91,2023,large language models; scaling laws; emergent abilities
+2023.emnlp-main.910,2023,large language models; large language models; quantization; calibration
+2023.emnlp-main.912,2023,logical reasoning; large language models; logical reasoning
+2023.emnlp-main.913,2023,relation extraction; large language models; prompt tuning
+2023.emnlp-main.914,2023,question answering; large language models; question answering; logical reasoning
+2023.emnlp-main.915,2023,response generation; large language models; human evaluation
+2023.emnlp-main.919,2023,question answering; visual question answering; question answering; in-context learning
+2023.emnlp-main.921,2023,interpretability; retrieval-based language models
+2023.emnlp-main.922,2023,machine translation; task-oriented dialogue; constrained decoding
+2023.emnlp-main.923,2023,large language models; information retrieval; data contamination
+2023.emnlp-main.924,2023,large language models; compositional generalization
+2023.emnlp-main.925,2023,question answering; visual question answering
+2023.emnlp-main.926,2023,relation extraction; information retrieval
+2023.emnlp-main.927,2023,large language models; logical reasoning; math word problems
+2023.emnlp-main.928,2023,question answering; large language models
+2023.emnlp-main.929,2023,evaluation metrics; human evaluation
+2023.emnlp-main.930,2023,language modeling; large language models; mixture of experts
+2023.emnlp-main.932,2023,information retrieval; image-text retrieval; linear probing
+2023.emnlp-main.940,2023,large language models; causal reasoning
+2023.emnlp-main.943,2023,machine translation; neural machine translation; document-level translation; document-level translation
+2023.emnlp-main.944,2023,question answering; large language models
+2023.emnlp-main.945,2023,fact verification; question answering
+2023.emnlp-main.947,2023,large language models; instruction tuning
+2023.emnlp-main.948,2023,large language models; prompt engineering; robustness; data selection
+2023.emnlp-main.949,2023,large language models; hallucination detection
+2023.emnlp-main.950,2023,relation extraction; event extraction; large language models; in-context learning; active learning; self-consistency
+2023.emnlp-main.953,2023,data augmentation; transformer architecture; low-resource languages
+2023.emnlp-main.958,2023,relation extraction; large language models; catastrophic forgetting; robustness
+2023.emnlp-main.96,2023,synthetic data generation; large language models; human evaluation; synthetic data generation
+2023.emnlp-main.960,2023,interpretability; psycholinguistics
+2023.emnlp-main.961,2023,question answering; large language models
+2023.emnlp-main.964,2023,machine translation; domain adaptation; neural machine translation; domain adaptation; adapter layers
+2023.emnlp-main.966,2023,language modeling; contrastive learning
+2023.emnlp-main.968,2023,large language models; in-context learning
+2023.emnlp-main.969,2023,few-shot learning; contrastive learning; data augmentation; knowledge graphs
+2023.emnlp-main.97,2023,multilingual translation; mixture of experts
+2023.emnlp-main.970,2023,named entity recognition; benchmark datasets; key-value memory
+2023.emnlp-main.971,2023,question answering; large language models; knowledge editing
+2023.emnlp-main.972,2023,stance detection; benchmark datasets
+2023.emnlp-main.974,2023,large language models; human evaluation; large language models
+2023.emnlp-main.977,2023,question answering; benchmark datasets; query-focused summarization; long-form question answering
+2023.emnlp-main.978,2023,text classification; adversarial training; adversarial training
+2023.emnlp-main.983,2023,large language models; model compression; model compression; robustness
+2023.emnlp-main.987,2023,language modeling; robustness
+2023.emnlp-main.99,2023,text-to-SQL; human evaluation
+2023.emnlp-main.991,2023,large language models; few-shot learning
+2023.emnlp-main.996,2023,emotion recognition; contrastive learning; benchmark datasets
+2023.emnlp-main.999,2023,sentiment analysis; emotion recognition; meta-learning

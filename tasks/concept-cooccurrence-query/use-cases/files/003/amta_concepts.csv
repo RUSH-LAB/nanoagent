@@ -1,0 +1,76 @@
+paper_id,year,concepts
+2016.amta-researchers.1,2016,machine translation; information retrieval
+2016.amta-researchers.10,2016,machine translation; neural machine translation; speech translation; domain adaptation; BLEU score
+2016.amta-researchers.11,2016,machine translation; neural machine translation; byte-pair encoding
+2016.amta-researchers.12,2016,machine translation; statistical machine translation
+2016.amta-researchers.14,2016,machine translation; statistical machine translation; low-resource languages
+2016.amta-researchers.15,2016,machine translation; statistical machine translation
+2016.amta-researchers.2,2016,machine translation; BLEU score
+2016.amta-researchers.4,2016,machine translation; statistical machine translation
+2016.amta-researchers.7,2016,machine translation; statistical machine translation; domain adaptation; BLEU score
+2016.amta-researchers.8,2016,machine translation; neural machine translation; statistical machine translation; data selection
+2016.amta-researchers.9,2016,machine translation; neural machine translation
+2022.amta-coco4mt.1,2022,machine translation; neural machine translation; data augmentation
+2022.amta-coco4mt.4,2022,machine translation; low-resource languages
+2022.amta-research.1,2022,machine translation; sentence embeddings
+2022.amta-research.10,2022,machine translation; neural machine translation; catastrophic forgetting; low-resource languages; character-level models
+2022.amta-research.11,2022,machine translation; low-resource machine translation; word embeddings; domain adaptation; data augmentation; lexicon induction; back-translation
+2022.amta-research.12,2022,machine translation; neural machine translation; data augmentation; evaluation metrics; robustness
+2022.amta-research.14,2022,machine translation; neural machine translation; catastrophic forgetting
+2022.amta-research.15,2022,word embeddings; quantization; cross-lingual transfer; low-resource languages; lexicon induction
+2022.amta-research.19,2022,machine translation; neural machine translation; speech translation
+2022.amta-research.2,2022,machine translation; data augmentation; human evaluation; back-translation
+2022.amta-research.20,2022,machine translation; multilingual language models
+2022.amta-research.21,2022,machine translation; word embeddings; transfer learning; evaluation metrics; human evaluation; gender bias
+2022.amta-research.22,2022,machine translation; low-resource languages
+2022.amta-research.24,2022,machine translation; human evaluation; calibration
+2022.amta-research.25,2022,machine translation; information retrieval
+2022.amta-research.3,2022,machine translation; domain adaptation; sequence-to-sequence models
+2022.amta-research.4,2022,machine translation; large language models
+2022.amta-research.5,2022,machine translation; neural machine translation; BLEU score; human evaluation
+2022.amta-research.7,2022,machine translation; neural machine translation; low-resource languages; BLEU score; chatbots
+2022.amta-research.8,2022,machine translation; neural machine translation
+2022.amta-research.9,2022,machine translation; neural machine translation; byte-pair encoding; cross-attention; evaluation metrics
+2022.amta-upg.1,2022,machine translation; human evaluation
+2022.amta-upg.12,2022,machine translation; translation quality estimation
+2022.amta-upg.15,2022,machine translation; neural machine translation
+2022.amta-upg.16,2022,machine translation; neural machine translation; knowledge distillation
+2022.amta-upg.19,2022,machine translation; translation quality estimation
+2022.amta-upg.2,2022,machine translation; human evaluation
+2022.amta-upg.20,2022,machine translation; neural machine translation; data augmentation
+2022.amta-upg.21,2022,machine translation; neural machine translation
+2022.amta-upg.22,2022,machine translation; neural machine translation
+2022.amta-upg.24,2022,machine translation; neural machine translation
+2022.amta-upg.28,2022,machine translation; neural machine translation
+2022.amta-upg.32,2022,machine translation; speech translation; speech recognition; robustness
+2022.amta-upg.33,2022,machine translation; speech translation
+2022.amta-upg.4,2022,machine translation; data selection
+2022.amta-upg.6,2022,machine translation; speech recognition
+2022.amta-upg.7,2022,large language models; prompt engineering
+2024.amta-presentations.11,2024,code-switching; evaluation metrics
+2024.amta-presentations.12,2024,machine translation; large language models
+2024.amta-presentations.13,2024,speech translation; evaluation metrics; speech-to-speech translation
+2024.amta-presentations.14,2024,large language models; prompt tuning
+2024.amta-presentations.15,2024,machine translation; large language models; human evaluation
+2024.amta-presentations.16,2024,machine translation; large language models
+2024.amta-presentations.17,2024,machine translation; large language models
+2024.amta-presentations.18,2024,machine translation; speech translation; large language models; low-resource languages; speech-to-speech translation
+2024.amta-presentations.3,2024,machine translation; neural machine translation; large language models
+2024.amta-presentations.7,2024,language modeling; large language models
+2024.amta-presentations.8,2024,large language models; human evaluation
+2024.amta-presentations.9,2024,machine translation; neural machine translation; low-resource languages; human evaluation
+2024.amta-research.10,2024,machine translation; neural machine translation; continual learning
+2024.amta-research.12,2024,machine translation; neural machine translation; large language models; benchmark datasets
+2024.amta-research.13,2024,machine translation; neural machine translation; self-attention; cross-attention; low-resource languages
+2024.amta-research.14,2024,machine translation; neural machine translation; word sense disambiguation; multimodal machine translation
+2024.amta-research.15,2024,machine translation; speech translation; speech synthesis
+2024.amta-research.17,2024,machine translation; human evaluation
+2024.amta-research.18,2024,machine translation; translation quality estimation; word embeddings
+2024.amta-research.2,2024,machine translation; large language models; low-resource languages
+2024.amta-research.20,2024,machine translation; large language models
+2024.amta-research.21,2024,large language models; human evaluation
+2024.amta-research.3,2024,machine translation; adapter layers; multimodal machine translation
+2024.amta-research.4,2024,machine translation; visual grounding; multimodal machine translation
+2024.amta-research.5,2024,machine translation; neural machine translation
+2024.amta-research.7,2024,machine translation; large language models; prompt engineering
+2024.amta-research.9,2024,machine translation; large language models; in-context learning

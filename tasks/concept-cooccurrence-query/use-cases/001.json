@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm doing a co-word analysis of LREC 2020 for a workshop paper. Our concept tagger's output for the proceedings is lrec2020_concepts.csv and the taxonomy it tags with is taxonomy.csv. Which concept pairs show up together in at least 4 papers?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "lrec2020_concepts.csv": "use-cases/files/001/lrec2020_concepts.csv",
+    "taxonomy.csv": "use-cases/files/001/taxonomy.csv"
+  }
+}
