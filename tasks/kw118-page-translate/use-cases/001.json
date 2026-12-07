@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you check my answers for this OS homework problem? Page size is 8 bytes, there are 4 virtual pages and 2 physical frames. Page table: page 0 is valid, frame 1, writable. Page 1 is valid, frame 0, read only. Page 2 is not valid. Page 3 is valid, frame 1, read only. Translate these accesses in order: read 0, write 7, read 8, write 9, read 15, read 16, write 23, read 24, write 30, read 31, read 32.",
+  "verifier": "verifiers/verifier_001.py"
+}

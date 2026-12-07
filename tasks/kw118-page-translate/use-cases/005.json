@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick paging question. 16 byte pages, 8 virtual pages, 4 frames. Only pages 0 to 3 have page table entries so far: page 0 is in frame 3 and read only, page 1 is in frame 0 and writable, page 2 is swapped out (writable), page 3 is in frame 2 and writable. What happens on read 5, write 5, write 20, read 33, write 63, read 64, write 100, read 127, read 128, write 48?",
+  "verifier": "verifiers/verifier_005.py"
+}

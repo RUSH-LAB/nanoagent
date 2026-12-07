@@ -1,0 +1,4 @@
+{
+  "prompt": "Lab 6 question 2. 1 KB pages, 8 virtual pages, 4 frames. Page table: 0 present in frame 2, read/write. 1 not present, read only. 2 present in frame 2, read only. 3 present in frame 0, read/write. 4 not present, read/write. 5 present in frame 3, read only. 6 present in frame 1, read/write. 7 not present, read only. Accesses: W 1500, R 2100, W 2100, W 100, R 5000, W 3071, W 7200, W 5120, R 8191, R 8192, R 6143. Which ones fault and what kind, and what are the physical addresses for the rest?",
+  "verifier": "verifiers/verifier_003.py"
+}
