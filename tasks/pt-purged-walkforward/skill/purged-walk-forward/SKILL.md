@@ -31,7 +31,7 @@ End your reply with `<answer>`, then one line per fold, first fold first, then `
 
 ```
 <answer>
-Fold 1: train 2024-01-02 to 2024-06-24; validation 2024-07-05 to 2024-08-29; test 2024-09-11 to 2024-10-08
+Fold 1: train 2019-03-04 to 2019-08-23; validation 2019-09-05 to 2019-10-30; test 2019-11-12 to 2019-12-10
 </answer>
 ```
 
