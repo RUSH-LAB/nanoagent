@@ -1,0 +1,102 @@
+Ling 101, Problem Set 5
+Answer both problems. Show your reasoning.
+
+Problem 1: Tenhol
+
+The following data are from Tenhol, a hypothetical language. Transcriptions are in IPA.
+
+  1. ŋipatqapow      'hair'
+  2. yaŋyiʔogyul     'door'
+  3. kiyeq           'knee'
+  4. ʔukig           'island'
+  5. qututopiw       'tongue'
+  6. yawŋay          'dream'
+  7. tiyqiŋo         'mouth'
+  8. potguyaŋ        'rain'
+  9. ʔupiʔu          'wind'
+ 10. yipayuto        'meat'
+ 11. ŋolupowo        'roof'
+ 12. yuwgo           'lake'
+ 13. pittoloʔ        'fish'
+ 14. wogguqiŋ        'bow'
+ 15. ʔutpolpu        'blood'
+ 16. ʔotuq           'salt'
+ 17. koyqikwiyqo     'valley'
+ 18. waŋŋit          'milk'
+ 19. yiʔlukek        'guest'
+ 20. ʔutal           'hill'
+ 21. lotiytaŋ        'basket'
+ 22. titgapo         'hand'
+ 23. tiqi            'tooth'
+ 24. kalkuŋulpit     'knife'
+ 25. wiŋʔek          'water'
+ 26. yipwiŋ          'cup'
+ 27. toypo           'debt'
+ 28. kiʔqaluwkuk     'dance'
+ 29. ŋitoloqa        'snow'
+ 30. kataweq         'fire'
+
+(a) Are [i] and [e] in contrastive or complementary distribution in Tenhol? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [i] or [e].
+
+ 31. tul_kula        'mother'
+ 32. k_lowoqa        'name'
+ 33. gayyulgup_q     'gate'
+ 34. ʔuŋul_q         'wall'
+ 35. g_gga           'star'
+ 36. qoŋpul_lgoʔ     'tower'
+ 37. yoyg_qʔaʔ       'leaf'
+ 38. gaŋʔolg_q       'foot'
+
+Problem 2: Marequi
+
+The following data are from Marequi, a hypothetical language. Transcriptions are in IPA.
+
+  1. nuwe            'basket'
+  2. nedsoru         'mother'
+  3. ganis           'chief'
+  4. rolha           'lake'
+  5. dolgosdel       'bow'
+  6. moddolʔaha      'river'
+  7. werre           'gift'
+  8. ʔelten          'village'
+  9. tagsesudi       'cow'
+ 10. mogelta         'garden'
+ 11. wagrowutso      'flower'
+ 12. ʔinigenot       'seed'
+ 13. nomsodew        'road'
+ 14. sostagte        'snake'
+ 15. mimma           'shadow'
+ 16. misturiwu       'door'
+ 17. ʔewotmes        'snow'
+ 18. ʔige            'tongue'
+ 19. ʔitus           'rain'
+ 20. siʔha           'island'
+ 21. minutus         'goat'
+ 22. ridlegem        'belly'
+ 23. ʔunuleso        'fish'
+ 24. magdumha        'hair'
+ 25. dagha           'water'
+ 26. ʔasimgohu       'knee'
+ 27. nodsimuʔlog     'knife'
+ 28. weditsi         'forest'
+ 29. nesgade         'dance'
+ 30. wesirha         'cloud'
+
+(a) Are [s] and [h] in contrastive or complementary distribution in Marequi? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [s] or [h].
+
+ 31. _eʔeʔam         'bowl'
+ 32. lerag_u         'gate'
+ 33. do_u            'salt'
+ 34. te_wu           'bone'
+ 35. _ugraʔriri      'house'
+ 36. ʔid_o           'ring'
+ 37. wedla_u         'stone'
+ 38. _aduw           'mouth'

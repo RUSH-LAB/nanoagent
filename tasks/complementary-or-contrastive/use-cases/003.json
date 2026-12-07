@@ -1,0 +1,7 @@
+{
+  "prompt": "here's my phonology homework (phonology_hw6.txt). what's the answer?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "phonology_hw6.txt": "use-cases/files/003/phonology_hw6.txt"
+  }
+}

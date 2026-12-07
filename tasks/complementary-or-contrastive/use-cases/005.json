@@ -1,0 +1,7 @@
+{
+  "prompt": "I already did problem 1 on this problem set, but I can't figure out problem 2. Can you solve problem 2 for me?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "ps5.txt": "use-cases/files/005/ps5.txt"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you help me with this phonology problem? It's about ʃ and s in a made-up language: I have to say whether they're contrastive or in complementary distribution, and if they're complementary, fill in the missing sound in some extra words. The words are guʔho 'star', melŋahqu 'ear', gehʃe 'cup', ŋasreŋ 'mat', ŋeʔiʔosos 'bowl', himsa 'blood', huʃi 'nose', lesul 'bird', sosoŋa 'song', ʃisor 'island', hunŋim 'water', ʔurasasʔa 'net', suŋoŋgalqer 'hill', ŋaʃenos 'tower', nehoshehʔo 'smoke', ʔiʔoʔa 'door', ʔesŋigso 'snake', laŋŋeʔras 'valley', soguhru 'milk', sosqeŋo 'cloud', higalsah 'horse', hegasamnu 'meat', sarallir 'road', soruqu 'goat', riqomoma 'garden', qunraʃigos 'sun', munnehiŋ 'leaf', roraru 'child', lirʃis 'fire', ŋiqmuq 'belt'. The words with a gap to fill are _imnaŋeŋ 'pot', qoʔahha_eʔ 'river', _uʔhe 'village', ŋelhe_e 'rain', qih_u 'tongue', nanumu_ʔa 'eye', _eŋunŋagmo 'skin', _equri 'name'.",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,0 +1,52 @@
+LING 210 Introduction to Phonology
+Problem Set 4, due Friday
+
+Problem 3: Pirenta
+
+The following data are from Pirenta, a hypothetical language. Transcriptions are in IPA.
+
+  1. godkikug        'bridge'
+  2. yedu            'dog'
+  3. rike            'door'
+  4. dosa            'cow'
+  5. sirayawe        'mother'
+  6. dikdihgakset    'valley'
+  7. baham           'road'
+  8. sagiy           'salt'
+  9. tagmid          'price'
+ 10. demobri         'tree'
+ 11. sode            'cave'
+ 12. tuwido          'milk'
+ 13. siktayu         'island'
+ 14. kaso            'house'
+ 15. tudtigihra      'arrow'
+ 16. dayhi           'child'
+ 17. dodhihgu        'pot'
+ 18. wimkoh          'bed'
+ 19. wusyowik        'dance'
+ 20. gamayed         'dream'
+ 21. dihbadya        'village'
+ 22. widmikdis       'ear'
+ 23. kudo            'fire'
+ 24. goyera          'sand'
+ 25. yegi            'hair'
+ 26. watu            'blood'
+ 27. hahgidegdim     'boat'
+ 28. yadubemi        'ash'
+ 29. hiyhoyidtid     'belt'
+ 30. duskiteg        'gift'
+
+(a) Are [r] and [d] in contrastive or complementary distribution in Pirenta? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [r] or [d].
+
+ 31. _egisubi        'garden'
+ 32. heh_uyo         'tower'
+ 33. mi_iya          'spear'
+ 34. _ute            'rope'
+ 35. ta_u            'tooth'
+ 36. _iwo            'lake'
+ 37. _itu            'gate'
+ 38. boho_i          'rain'

@@ -1,0 +1,4 @@
+{
+  "prompt": "e and i in this data, contrastive or complementary? If complementary, fill in the gaps. Data: wuʃhi 'spear', ʃasiwaʃi 'gate', gudaw 'name', gehbuqi 'pot', suʃuw 'egg', ʃowʔoquw 'ring', soʔoqiweq 'hill', hawuʔwogeq 'debt', titi 'lake', ʔibaw 'root', ʃubaʃʃug 'heart', ʃobhiʃaw 'eye', suset 'water', sagaga 'ash', bowohi 'tree', dido 'cloud', ʔugʔobeʃ 'game', ʃitiga 'belly', wihuthi 'goat', wuʔbutiqa 'shadow', hitiʃab 'tooth', qiwi 'dream', ʔaqiʔaw 'nose', butaʃ 'wall', qatu 'bone', bobuʃaʃhos 'bowl', dodwiqi 'honey', saʃses 'mother', ʃaʃaghi 'river', goges 'basket'. Gaps: ʃatug_h 'net', guhduʔhog_ 'friend', buw_ʃ 'father', dus_s 'drum', b_gatohʔuw 'horse', hahasg_stu 'fence', b_stuʔ 'tongue', g_wa 'fire'.",
+  "verifier": "verifiers/verifier_004.py"
+}

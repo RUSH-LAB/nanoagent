@@ -1,0 +1,6 @@
+[project]
+name = "complementary-or-contrastive"
+version = "0.1.0"
+description = "The Python environment of every run of the complementary-or-contrastive task."
+requires-python = ">=3.13"
+dependencies = []

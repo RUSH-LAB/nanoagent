@@ -1,0 +1,49 @@
+Homework 6: Sukawi
+
+The following data are from Sukawi, a hypothetical language. Transcriptions are in IPA.
+
+  1. puʃhurʔawhe     'rope'
+  2. soŋu            'island'
+  3. peror           'foot'
+  4. ʃerʔiwaʔ        'boat'
+  5. welarpawʃe      'dance'
+  6. ʃimiʃʔe         'knee'
+  7. pushurʔalhe     'name'
+  8. saʃaʔasos       'tongue'
+  9. ʃahuremliw      'valley'
+ 10. ʃeʃuʔwu         'ash'
+ 11. ŋuso            'fence'
+ 12. ʃisip           'basket'
+ 13. sepiʃiʃel       'price'
+ 14. warmoʃa         'bridge'
+ 15. ʃopuhpus        'road'
+ 16. luŋhuʃ          'father'
+ 17. ŋilʃuʃuʔŋu      'forest'
+ 18. laʔpemo         'blood'
+ 19. relaʔʃa         'wind'
+ 20. warmosa         'snow'
+ 21. hiʃpeʃoŋ        'house'
+ 22. riʔpeʃpeʃ       'tooth'
+ 23. ʔelo            'spear'
+ 24. ruʃo            'hand'
+ 25. ruso            'stone'
+ 26. mesusepo        'moon'
+ 27. ʃeʃʔilul        'lake'
+ 28. sohʃiʃaʃes      'bone'
+ 29. seŋisiʃel       'tree'
+ 30. lese            'snake'
+
+(a) Are [s] and [ʃ] in contrastive or complementary distribution in Sukawi? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [s] or [ʃ].
+
+ 31. me_u            'belt'
+ 32. ŋe_ah           'rain'
+ 33. halu_ohŋu       'knife'
+ 34. _eriŋu          'bowl'
+ 35. _iŋo            'star'
+ 36. le_op           'bird'
+ 37. ŋuho_o          'village'
+ 38. _opwe           'ear'

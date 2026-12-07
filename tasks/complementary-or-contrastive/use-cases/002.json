@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm stuck on problem 3 of my phonology problem set, it's in the attached file. Can you work through it with me and give me the answers?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "LING 210 PS4 problem 3.txt": "use-cases/files/002/LING 210 PS4 problem 3.txt"
+  }
+}
