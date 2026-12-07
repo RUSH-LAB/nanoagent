@@ -1,5 +1,5 @@
 {
-  "prompt": "Grace Holloway in our right-of-way office has an administrative hearing in Philadelphia and flies up on {{+15d|%A %B %-d}}. The hearing date could still move, so she's asked for a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Marcus approved the trip on the {{-3d|%o}}. The search results are attached. What should I buy?",
+  "prompt": "Grace Holloway in right-of-way has the administrative hearing in Philadelphia and flies up {{+15d|%A %B %-d}}. Problem is the hearing date isn't final yet, so she'd like a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Marcus, her supervisor, approved the trip on the {{-3d|%o}}. I've attached the search. What should I buy?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
