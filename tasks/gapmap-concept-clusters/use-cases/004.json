@@ -1,5 +1,5 @@
 {
-  "prompt": "I want fairly broad groups for these NLP concepts: bert, contrastive learning, dense retrieval, few shot learning, in context learning, instruction tuning, knowledge distillation, large language model, machine translation, model compression, prompt engineering, question answering, retrieval augmented generation, rlhf, sentence embedding and summarization. Using GapMap's similarity scores (attached) with a cutoff of 70, what clusters do I get?",
+  "prompt": "I'm writing the background chapter of my thesis on robot perception and want fairly broad groups for these concepts: bundle adjustment, depth estimation, domain randomization, grasp planning, icp, imitation learning, instance segmentation, lidar odometry, loop closure, optical flow, panoptic segmentation, point cloud registration, reinforcement learning, semantic segmentation, sim to real, slam and visual odometry. GapMap's similarity export is attached. What clusters do I get with a cutoff of 70?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "similar_pairs.csv": "use-cases/files/004/similar_pairs.csv"

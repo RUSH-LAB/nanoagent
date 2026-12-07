@@ -1,21 +1,23 @@
 concept_a,concept_b,similarity
-bert,sentence embedding,84
-contrastive learning,sentence embedding,87
-dense retrieval,question answering,80
-dense retrieval,retrieval augmented generation,91
-dense retrieval,sentence embedding,76
-few shot learning,in context learning,93
-in context learning,prompt engineering,89
-instruction tuning,large language model,72
-instruction tuning,rlhf,86
-knowledge distillation,large language model,55
-knowledge distillation,model compression,95
-large language model,prompt engineering,70
-large language model,rlhf,78
-machine translation,large language model,45
-machine translation,summarization,62
-question answering,retrieval augmented generation,85
-rlhf,instruction tuning,68
-sentence embedding,bert,90
-summarization,question answering,69
-summarization,summarization,99
+slam,visual odometry,88
+visual odometry,loop closure,64
+slam,loop closure,91
+loop closure,bundle adjustment,70
+bundle adjustment,visual odometry,68
+point cloud registration,icp,95
+icp,lidar odometry,77
+lidar odometry,slam,66
+lidar odometry,point cloud registration,69
+semantic segmentation,instance segmentation,84
+instance segmentation,panoptic segmentation,89
+semantic segmentation,panoptic segmentation,58
+depth estimation,optical flow,62
+optical flow,visual odometry,55
+depth estimation,semantic segmentation,49
+sim to real,domain randomization,81
+domain randomization,reinforcement learning,52
+imitation learning,reinforcement learning,74
+reinforcement learning,imitation learning,61
+imitation learning,grasp planning,67
+grasp planning,grasp planning,100
+sim to real,reinforcement learning,63

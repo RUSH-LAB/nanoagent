@@ -1,5 +1,5 @@
 {
-  "prompt": "My advisor wants to see which of these model and embedding names GapMap thinks belong together: attention, bert, elmo, fasttext, glove, gpt 35, gpt 4, gpt 4o, llama 13b, llama 7b, ontology, roberta, seq2seq, tokenization, transformer and word2vec. Please cluster them at similarity 60 or above. GapMap's export is attached.",
+  "prompt": "For our scoping review my supervisor wants the topics grouped by GapMap's similarity, keeping any pair at 60 or more. The topics are air pollution, asthma, covid, health literacy, loneliness, long covid, mental health, misinformation, post viral fatigue, rural access, social media, telehealth, trust in science and vaccine hesitancy, and the export is attached. How do they cluster?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "similar_pairs.csv": "use-cases/files/005/similar_pairs.csv"

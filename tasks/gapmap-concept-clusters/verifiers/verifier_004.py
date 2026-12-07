@@ -1,8 +1,8 @@
-"""Use case 004 of gapmap-concept-clusters: the student's standard graph."""
+"""Use case 004 of gapmap-concept-clusters: the robot-perception graph."""
 
 from graph import check_clusters, cluster_lines
 
-CONCEPTS = ['bert', 'contrastive learning', 'dense retrieval', 'few shot learning', 'in context learning', 'instruction tuning', 'knowledge distillation', 'large language model', 'machine translation', 'model compression', 'prompt engineering', 'question answering', 'retrieval augmented generation', 'rlhf', 'sentence embedding', 'summarization']  # the concepts the researcher lists
+CONCEPTS = ['bundle adjustment', 'depth estimation', 'domain randomization', 'grasp planning', 'icp', 'imitation learning', 'instance segmentation', 'lidar odometry', 'loop closure', 'optical flow', 'panoptic segmentation', 'point cloud registration', 'reinforcement learning', 'semantic segmentation', 'sim to real', 'slam', 'visual odometry']  # the concepts the researcher lists
 THRESHOLD = 70  # the similarity cutoff the researcher names
 EXPECTED = cluster_lines("004", CONCEPTS, THRESHOLD)
 

@@ -1,15 +1,20 @@
 concept_a,concept_b,similarity
-bert,roberta,60
-bert,transformer,84
-elmo,fasttext,69
-fasttext,glove,70
-gpt 35,gpt 4,88
-gpt 35,gpt 4o,40
-gpt 4,gpt 4o,86
-gpt 4o,llama 7b,0
-llama 7b,llama 13b,100
-roberta,bert,90
-seq2seq,attention,90
-tokenization,tokenization,100
-transformer,seq2seq,85
-word2vec,glove,72
+vaccine hesitancy,misinformation,78
+misinformation,social media,83
+vaccine hesitancy,social media,57
+vaccine hesitancy,trust in science,60
+trust in science,health literacy,59
+health literacy,misinformation,54
+covid,long covid,72
+long covid,post viral fatigue,86
+covid,post viral fatigue,48
+covid,vaccine hesitancy,58
+loneliness,mental health,65
+telehealth,rural access,61
+rural access,telehealth,66
+telehealth,mental health,52
+air pollution,asthma,59
+mental health,loneliness,41
+asthma,air pollution,64
+health literacy,health literacy,100
+social media,loneliness,46
