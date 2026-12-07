@@ -1,5 +1,5 @@
 {
-  "prompt": "q03, intermediate level. Candidates are in retrieved.json. We had to cut the context window hard for this one: the whole prompt can be at most 194 tokens. Min similarity 0.15 as always. Please write the prompt file anyway, even if hardly anything fits.",
+  "prompt": "q03, intermediate level. Candidates attached. We had to cut the context window hard for this one: the whole prompt can be at most 194 tokens. Min similarity 0.15 as always. Please write the prompt file anyway, even if hardly anything fits.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "retrieved.json": "use-cases/files/003/retrieved.json"

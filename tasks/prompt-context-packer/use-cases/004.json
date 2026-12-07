@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm putting together the explanation prompt for query q04 (intermediate student). The retrieved examples are in retrieved.json. Budget: 339 tokens for the full prompt, minimum similarity 0.15. A couple of the candidates have the same score, fyi. Save it under prompts/ and tell me what you picked.",
+  "prompt": "I'm putting together the explanation prompt for query q04 (intermediate student). The retrieved examples are attached. Budget: 339 tokens for the full prompt, minimum similarity 0.15. A couple of the candidates have the same score, fyi. Save it with the others and tell me what you picked.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "retrieved.json": "use-cases/files/004/retrieved.json"

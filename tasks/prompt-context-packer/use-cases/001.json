@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you pack the explanation prompt for q07? It's for a beginner. The student's code and the retrieved candidates are in retrieved.json. The whole prompt has to stay within 530 tokens, min similarity 0.15 as usual. Save it in prompts/ like the others and tell me what went in.",
+  "prompt": "Can you pack the explanation prompt for q07? It's for a beginner. The student's code and the retrieved candidates are attached. The whole prompt has to stay within 530 tokens, min similarity 0.15 as usual. Save it with the others and tell me what went in.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "retrieved.json": "use-cases/files/001/retrieved.json"
