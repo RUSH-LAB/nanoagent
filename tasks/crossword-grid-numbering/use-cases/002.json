@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the grid for this week's Sunday mini (sunday_mini.txt, # are the black squares). Can you give me the clue numbers for the across and down answers, with how many letters each one has?",
+  "prompt": "Here's the grid for this week's Sunday mini (attached, # are the black squares). Can you give me the clue numbers for the across and down answers, with how many letters each one has?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "sunday_mini.txt": "use-cases/files/002/sunday_mini.txt"
