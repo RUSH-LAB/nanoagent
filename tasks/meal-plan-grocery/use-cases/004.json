@@ -1,0 +1,8 @@
+{
+  "prompt": "Just omelettes for 2 and pancakes for 2 this week. I think we have everything already, can you check against the pantry sheet?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "recipes.csv": "use-cases/files/004/recipes.csv",
+    "pantry.csv": "use-cases/files/004/pantry.csv"
+  }
+}

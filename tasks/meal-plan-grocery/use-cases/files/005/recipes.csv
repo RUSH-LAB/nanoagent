@@ -1,0 +1,22 @@
+Recipe,Serves,Ingredient,Amount,Unit
+pancakes,4,flour,1.5,cup
+pancakes,4,milk,1.25,cup
+pancakes,4,egg,2,count
+pancakes,4,sugar,2,tbsp
+pancakes,4,oil,1,tbsp
+pancakes,4,butter,30,g
+omelette,1,egg,3,count
+omelette,1,milk,2,tbsp
+omelette,1,oil,2,tsp
+omelette,1,cheese,1,oz
+tomato soup,4,tomato,6,count
+tomato soup,4,onion,1,count
+tomato soup,4,oil,2,tbsp
+tomato soup,4,stock,1,l
+custard,4,egg,150,g
+custard,4,milk,500,ml
+custard,4,sugar,80,g
+lentil stew,2,lentil,150,g
+lentil stew,2,onion,2,count
+lentil stew,2,stock,500,ml
+lentil stew,2,carrot,3,count

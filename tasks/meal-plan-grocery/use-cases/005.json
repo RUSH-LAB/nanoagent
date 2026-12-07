@@ -1,0 +1,8 @@
+{
+  "prompt": "We're doing omelettes for 3 people and a custard for 4. Recipes and pantry are in the sheets, what should go on the shopping list?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "recipes.csv": "use-cases/files/005/recipes.csv",
+    "pantry.csv": "use-cases/files/005/pantry.csv"
+  }
+}

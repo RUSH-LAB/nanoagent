@@ -1,0 +1,8 @@
+{
+  "prompt": "Batch cooking this weekend: lentil stew for 4 and tomato soup for 2. Going by the recipe and pantry sheets attached, what's left to buy?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "recipes.csv": "use-cases/files/003/recipes.csv",
+    "pantry.csv": "use-cases/files/003/pantry.csv"
+  }
+}
