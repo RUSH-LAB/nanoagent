@@ -1,8 +1,8 @@
 {
   "users": [
-    "kim",
-    "lee",
-    "max"
+    "kim.osei",
+    "priya.raman",
+    "tom.becker"
   ],
   "actions": [
     "approve",
@@ -12,13 +12,13 @@
     {
       "group_id": "finance",
       "member_users": [
-        "kim"
+        "kim.osei"
       ]
     },
     {
       "group_id": "auditors",
       "member_users": [
-        "lee"
+        "priya.raman"
       ],
       "member_groups": [
         "finance"
@@ -27,7 +27,7 @@
     {
       "group_id": "interns",
       "member_users": [
-        "max"
+        "tom.becker"
       ]
     }
   ],
@@ -60,7 +60,7 @@
     {
       "rule_id": "kim-approve-q4",
       "principal_type": "user",
-      "principal_id": "kim",
+      "principal_id": "kim.osei",
       "resource_id": "ledger/q4",
       "actions": [
         "approve"
@@ -91,7 +91,7 @@
     {
       "rule_id": "max-q4",
       "principal_type": "user",
-      "principal_id": "max",
+      "principal_id": "tom.becker",
       "resource_id": "ledger/q4",
       "actions": [
         "approve",

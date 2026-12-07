@@ -1,10 +1,10 @@
 {
   "users": [
-    "dana",
-    "eli",
-    "fay",
-    "gus",
-    "hana"
+    "dkowalski",
+    "eabara",
+    "fnguyen",
+    "gmorales",
+    "hsato"
   ],
   "actions": [
     "delete",
@@ -15,7 +15,7 @@
     {
       "group_id": "admins",
       "member_users": [
-        "dana"
+        "dkowalski"
       ],
       "member_groups": [
         "sre"
@@ -24,7 +24,7 @@
     {
       "group_id": "sre",
       "member_users": [
-        "eli"
+        "eabara"
       ],
       "member_groups": [
         "admins"
@@ -38,24 +38,24 @@
       ]
     },
     {
-      "group_id": "ghosts",
+      "group_id": "ops-legacy",
       "member_users": [],
       "member_groups": [
-        "phantoms"
+        "legacy-ops"
       ]
     },
     {
-      "group_id": "phantoms",
+      "group_id": "legacy-ops",
       "member_users": [],
       "member_groups": [
-        "ghosts"
+        "ops-legacy"
       ]
     },
     {
       "group_id": "everyone",
       "member_users": [
-        "fay",
-        "gus"
+        "fnguyen",
+        "gmorales"
       ],
       "member_groups": [
         "oncall"
@@ -107,9 +107,9 @@
       "propagate": true
     },
     {
-      "rule_id": "r-ghost-all",
+      "rule_id": "r-ops-legacy-all",
       "principal_type": "group",
-      "principal_id": "ghosts",
+      "principal_id": "ops-legacy",
       "resource_id": "prod",
       "actions": [
         "read",
@@ -133,7 +133,7 @@
     {
       "rule_id": "r-hana-staging",
       "principal_type": "user",
-      "principal_id": "hana",
+      "principal_id": "hsato",
       "resource_id": "staging",
       "actions": [
         "read",
@@ -145,7 +145,7 @@
     {
       "rule_id": "r-gus-staging-deny",
       "principal_type": "user",
-      "principal_id": "gus",
+      "principal_id": "gmorales",
       "resource_id": "staging",
       "actions": [
         "write"

@@ -5,13 +5,13 @@ from acl import check_files, expected
 
 # What the message says: the users, the actions and the groups, with no resources and no rules.
 POLICY = {
-    "users": ["nia", "oscar", "pat", "quinn"],
+    "users": ["hannah", "ravi", "sofia", "theo"],
     "actions": ["read", "write"],
     "groups": [
-        {"group_id": "everyone", "member_users": ["pat"], "member_groups": ["design-team"]},
-        {"group_id": "design-team", "member_users": ["oscar"], "member_groups": ["Leads"]},
-        {"group_id": "Leads", "member_users": ["nia"]},
-        {"group_id": "reviewers", "member_users": ["quinn"], "member_groups": ["reviewers"]},
+        {"group_id": "everyone", "member_users": ["sofia"], "member_groups": ["design-team"]},
+        {"group_id": "design-team", "member_users": ["ravi"], "member_groups": ["Leads"]},
+        {"group_id": "Leads", "member_users": ["hannah"]},
+        {"group_id": "reviewers", "member_users": ["theo"], "member_groups": ["reviewers"]},
     ],
     "resources": [],
     "rules": [],

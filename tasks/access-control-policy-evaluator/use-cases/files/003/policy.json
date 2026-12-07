@@ -1,8 +1,8 @@
 {
   "users": [
-    "ivan",
-    "jo",
-    "kai"
+    "ivan.petrov",
+    "jo.whitaker",
+    "kai.lindqvist"
   ],
   "actions": [
     "read",
@@ -12,15 +12,15 @@
     {
       "group_id": "staff",
       "member_users": [
-        "ivan",
-        "jo",
-        "kai"
+        "ivan.petrov",
+        "jo.whitaker",
+        "kai.lindqvist"
       ]
     },
     {
       "group_id": "legal",
       "member_users": [
-        "jo"
+        "jo.whitaker"
       ]
     }
   ],
@@ -67,7 +67,7 @@
     {
       "rule_id": "ivan-deny",
       "principal_type": "user",
-      "principal_id": "ivan",
+      "principal_id": "ivan.petrov",
       "resource_id": "drive",
       "actions": [
         "read",
@@ -100,7 +100,7 @@
     {
       "rule_id": "kai-contracts",
       "principal_type": "user",
-      "principal_id": "kai",
+      "principal_id": "kai.lindqvist",
       "resource_id": "drive/legal/contracts",
       "actions": [
         "read"
