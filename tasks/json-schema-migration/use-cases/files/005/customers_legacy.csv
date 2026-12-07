@@ -1,0 +1,5 @@
+id,full_name,email,active,zip,country
+900,"Zoë   van  der Berg ","  ZOE@EXAMPLE.NL",enabled,1012 AB,nl
+77,Raj Patel,raj@example.in,TrUe,000001,IN
+78," Lee  ",LEE@example.com,false,  00000 ,
+79,"Ola Nordmann",ola@example.no,y,0150,NO

@@ -1,4 +1,0 @@
-{
-  "prompt": "Quick one, migrate these two legacy users to v2 and save as users_v2.json:\n\n{\"id\": 5, \"full_name\": \" Sam  O'Neil\", \"email\": \"Sam.ONeil@Example.IE \", \"active\": \"No\", \"zip\": \"D02 X285\", \"country\": \"ie\"}\n{\"id\": 6, \"full_name\": \"Bea Kim\", \"email\": \"BEA@EXAMPLE.KR\", \"active\": \"1\", \"zip\": \"04524\", \"country\": \"  \"}",
-  "verifier": "verifiers/verifier_003.py"
-}

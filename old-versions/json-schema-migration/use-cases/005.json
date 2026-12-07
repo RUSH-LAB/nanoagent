@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you migrate these legacy rows to the v2 user schema? Output in users_v2.json.\n\nid | full_name | email | active | zip | country\n900 | \"Zoë   van  der Berg \" | \"  ZOE@EXAMPLE.NL\" | \"enabled\" | \"1012 AB\" | \"nl\"\n77 | \"Raj Patel\" | \"raj@example.in\" | \"TrUe\" | \"000001\" | \"IN\"\n78 | \" Lee  \" | \"LEE@example.com\" | \"false\" | \" 00000 \" | \"\"\n\n(quotes are there so you can see the spaces)",
-  "verifier": "verifiers/verifier_005.py"
-}

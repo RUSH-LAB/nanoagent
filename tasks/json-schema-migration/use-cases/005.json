@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you migrate customers_legacy.csv to the v2 user schema? Output in users_v2.json please. Heads up, the active column is all over the place, people typed whatever they wanted in the old admin panel.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "customers_legacy.csv": "use-cases/files/005/customers_legacy.csv"
+  }
+}
