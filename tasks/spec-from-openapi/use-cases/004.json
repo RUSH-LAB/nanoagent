@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you put together the source spec for the Aqua Metrics regions list? The OpenAPI file is in the folder.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "aqua-metrics-openapi.json": "use-cases/files/004/aqua-metrics-openapi.json",
+    ".api/session.bin": "use-cases/files/004/.api/session.bin"
+  }
+}

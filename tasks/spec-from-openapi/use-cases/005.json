@@ -1,0 +1,8 @@
+{
+  "prompt": "We only want the high severity alerts from Aqua Metrics in the warehouse. Could you write the source spec for that? Their OpenAPI document is attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "aqua-metrics-openapi.json": "use-cases/files/005/aqua-metrics-openapi.json",
+    ".api/session.bin": "use-cases/files/005/.api/session.bin"
+  }
+}

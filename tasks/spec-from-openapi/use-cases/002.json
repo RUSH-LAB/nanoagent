@@ -1,0 +1,8 @@
+{
+  "prompt": "I need a source spec that pulls the water-quality observations for station ST-002 from the Aqua Metrics API. Their OpenAPI doc is attached, but I don't fully trust it, so check it against the API.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "aqua-metrics-openapi.json": "use-cases/files/002/aqua-metrics-openapi.json",
+    ".api/session.bin": "use-cases/files/002/.api/session.bin"
+  }
+}

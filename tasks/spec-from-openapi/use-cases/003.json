@@ -1,0 +1,8 @@
+{
+  "prompt": "Write me a source spec for the Aqua Metrics monitoring stations in Norway only (country code NO). The OpenAPI document is attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "aqua-metrics-openapi.json": "use-cases/files/003/aqua-metrics-openapi.json",
+    ".api/session.bin": "use-cases/files/003/.api/session.bin"
+  }
+}

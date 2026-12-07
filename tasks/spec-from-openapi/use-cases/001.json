@@ -1,0 +1,8 @@
+{
+  "prompt": "We're adding Aqua Metrics to our ingestion platform. Can you write the source spec for their alerts? The vendor's OpenAPI document is attached, and you can hit their API to check how it actually behaves.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "aqua-metrics-openapi.json": "use-cases/files/001/aqua-metrics-openapi.json",
+    ".api/session.bin": "use-cases/files/001/.api/session.bin"
+  }
+}
