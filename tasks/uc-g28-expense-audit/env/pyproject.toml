@@ -1,0 +1,6 @@
+[project]
+name = "uc-g28-expense-audit"
+version = "0.1.0"
+description = "The Python environment of every run of the uc-g28-expense-audit task."
+requires-python = ">=3.13"
+dependencies = []

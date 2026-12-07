@@ -1,0 +1,8 @@
+Line,Date,Expense Type,Vendor,Amount,Receipt ID,Business/Personal,Nights,Nightly Rate,Taxes & Fees,Conference Hotel,Price Comparison,Cabin,Coach Fare,Cabin Justification
+L01,08/18/2026,Airfare,"Coastline Air, SNA-BOS overnight","$1,480.00",R-CSA-10457,Business,,,,,,Business,$462.00,"Overnight, no normal rest"
+L02,08/19/2026,Lodging,Back Bay Harborview Hotel,$733.70,R-BBH-3301,Business,2,$319.00,$95.70,No,No,,,
+L03,08/19/2026,Meals,Beacon Hill Bakery,$26.50,R-BHB-0819,Business,,,,,,,,
+L04,08/19/2026,Meals,North End Trattoria,$54.00,R-NET-2214,Business,,,,,,,,
+L05,08/20/2026,Meals,Commonwealth Salad Kitchen,$31.00,R-CSK-0820,Business,,,,,,,,
+L06,08/21/2026,Airfare,"Coastline Air, BOS-SNA daytime","$1,390.00",R-CSA-10988,Business,,,,,,Business,$418.00,Long flight
+L07,08/21/2026,Meals,Logan Airport newsstand,$19.00,,Business,,,,,,,,

@@ -1,0 +1,8 @@
+Line,Date,Expense Type,Vendor,Amount,Receipt ID,Business/Personal,Nights,Nightly Rate,Taxes & Fees,Conference Hotel,Price Comparison,Cabin,Coach Fare,Cabin Justification
+L01,07/06/2026,Airfare,Coastline Air,$298.40,R-CSA-20331,Business,,,,,,Coach,$298.40,
+L02,07/06/2026,Lodging,Pearl District Residence Suites,"$10,451.60",R-PRS-0706,Business,29,$340.00,$591.60,No,No,,,
+L03,07/06/2026,Meals,Hawthorne Bistro,$42.00,R-HBK-1915,Business,,,,,,,,
+L04,07/18/2026,Meals,Portland Farmers Market (groceries),$48.01,R-PFM-1230,Business,,,,,,,,
+L05,07/25/2026,Meals,Willamette Brewhouse (department dinner),$92.01,R-WBH-2010,Business,,,,,,,,
+L06,08/04/2026,Gift to Host,Powell's Books (gift for host),$24.99,,Business,,,,,,,,
+L07,08/05/2026,Meals,PDX Concourse D Cafe,$26.00,R-PDX-0630,Business,,,,,,,,

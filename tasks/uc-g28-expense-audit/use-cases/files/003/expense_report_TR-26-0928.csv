@@ -1,0 +1,12 @@
+Line,Date,Expense Type,Vendor,Amount,Receipt ID,Business/Personal,Nights,Nightly Rate,Taxes & Fees,Conference Hotel,Price Comparison,Cabin,Coach Fare,Cabin Justification
+L01,09/28/2026,Airfare,Valley Link Air,$198.70,R-VLA-3391,Business,,,,,,Coach,$198.70,
+L02,09/28/2026,Meals,Market Street Bistro,$74.99,,Business,,,,,,,,
+L03,09/28/2026,Gift to Host,Mission Florist,$25.00,,Business,,,,,,,,
+L04,09/29/2026,Meals,Valencia Roasters,$6.50,R-VRS-0929A,Business,,,,,,,,
+L05,09/29/2026,Meals,Valencia Roasters,$6.50,R-VRS-0929A,Business,,,,,,,,
+L06,09/29/2026,Meals,Valencia Roasters,$6.50,R-VRS-0929B,Business,,,,,,,,
+L07,09/30/2026,Meals,North Beach Trattoria,$75.00,,Business,,,,,,,,
+L08,09/30/2026,Meals,Chinatown Dim Sum House,$62.00,R-CDS-0930,Companion,,,,,,,,
+L09,09/30/2026,Miscellaneous,SF Historical Archive photo reproductions,$75.00,R-SFA-4410,Business,,,,,,,,
+L10,10/01/2026,Local Transportation,BART,$10.60,,Business,,,,,,,,
+L11,10/01/2026,Meals,Ferry Building Deli,$23.00,R-FBD-1220,Business,,,,,,,,

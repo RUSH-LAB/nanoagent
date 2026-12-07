@@ -1,0 +1,9 @@
+Line,Date,Expense Type,Vendor,Amount,Receipt ID,Business/Personal,Nights,Nightly Rate,Taxes & Fees,Conference Hotel,Price Comparison,Cabin,Coach Fare,Cabin Justification
+L01,11/03/2026,Airfare,"Desert Sky Air, SBA-PHX",$612.00,R-DSA-40417,Business,,,,,,Business,$219.00,Coach costlier or longer
+L02,11/03/2026,Lodging,Camelback Corridor Inn,$286.35,,Business,1,$249.00,$37.35,No,No,,,
+L03,11/03/2026,Meals,Roosevelt Row Sandwich Bar,$29.00,R-RSB-1215,Business,,,,,,,,
+L04,11/03/2026,Meals,Copper Grill,$61.00,R-CGK-1930,Business,,,,,,,,
+L05,11/03/2026,Local Transportation,"Rideshare, PHX to Camelback Corridor",$74.99,,Business,,,,,,,,
+L06,11/04/2026,Meals,Camelback Corridor Inn cafe,$18.00,R-CCI-0700,Business,,,,,,,,
+L07,11/04/2026,Registration,Western Admissions Counselors forum,$125.00,R-WAC-0411,Business,,,,,,,,
+L08,11/04/2026,Miscellaneous,PHX Terminal 4 gift shop,$32.00,R-PHX-0815,Personal,,,,,,,,

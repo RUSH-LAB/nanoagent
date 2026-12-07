@@ -1,0 +1,12 @@
+Line,Date,Expense Type,Vendor,Amount,Receipt ID,Business/Personal,Nights,Nightly Rate,Taxes & Fees,Conference Hotel,Price Comparison,Cabin,Coach Fare,Cabin Justification
+L01,09/14/2026,Airfare,Pacific Crest Air,$318.40,R-PCA-55102,Business,,,,,,Coach,$318.40,
+L02,09/14/2026,Lodging,Embarcadero Bay Hotel,$647.36,R-EBH-2207,Business,2,$289.00,$69.36,No,No,,,
+L03,09/14/2026,Registration,Entomological Society annual meeting,$595.00,R-ESA-0091,Business,,,,,,,,
+L04,09/14/2026,Incidentals,Embarcadero Bay Hotel bell desk (tip),$10.00,,Business,,,,,,,,
+L05,09/14/2026,Meals,Harborline Fish House,$46.50,R-HFH-7781,Business,,,,,,,,
+L06,09/15/2026,Meals,Gaslamp Bagel Co.,$18.50,R-GBC-1032,Business,,,,,,,,
+L07,09/15/2026,Meals,Convention Center Deli,$24.00,R-CCD-4410,Business,,,,,,,,
+L08,09/15/2026,Meals,Coronado Grill,$49.50,R-CGR-0915,Business,,,,,,,,
+L09,09/16/2026,Meals,Gaslamp Bagel Co.,$21.00,R-GBC-1188,Business,,,,,,,,
+L10,09/16/2026,Incidentals,Airport shuttle driver (tip),$5.00,,Business,,,,,,,,
+L11,09/16/2026,Meals,"Skyline Sushi, SAN Terminal 2",$66.01,R-SKY-3012,Business,,,,,,,,

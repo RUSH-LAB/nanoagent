@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you audit this travel report against G-28 for me? It's Dr. Priya Raman's trip to the entomology meeting in San Diego. The expense report export is attached. Travel was Monday September 14 at 6:30 am to Wednesday September 16 at 9:10 pm, local time, and the combined federal per diem for San Diego is $275 a day. The traveler's note on the report says:\n\n\"Hi! Receipts attached for everything that matters. The sushi at the airport on the last night came to $66.01. I know that nudges the day a hair over, but San Diego's federal per diem is way above $92 and I stayed well under the hotel cap, so it should net out. The bell desk and shuttle tips are just tips, not meals. Thanks! Priya\"\n\nWhich lines don't get paid in full, and what's the corrected total?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "expense_report_TR-26-0914.csv": "use-cases/files/001/expense_report_TR-26-0914.csv"
+  }
+}
