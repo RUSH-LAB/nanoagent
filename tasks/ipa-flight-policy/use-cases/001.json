@@ -1,6 +1,7 @@
 {
-  "prompt": "Faith from our Kenya office needs to fly Nairobi to Johannesburg on 11 January for the partner workshop that starts the next morning at 9. Samuel (her supervisor) signed her travel request yesterday. The Country Director is travelling and hasn't looked at it yet. Search results attached, what should I do?",
+  "prompt": "Faith from our Kenya office needs to fly Nairobi to Johannesburg on {{+36d|%-d %B}} for the partner workshop that starts the next morning at 9. Samuel (her supervisor) signed her travel request yesterday. The Country Director is travelling and hasn't looked at it yet. Search results attached, what should I do?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

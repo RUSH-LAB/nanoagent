@@ -1,5 +1,6 @@
 """The case input as the student's solver (rules.solve) takes it: the booking tool's export read into Offers, the
-request's facts into a Trip, and the solver's key written as the skill's answer lines."""
+request's facts into a Trip, and the solver's key written as the skill's answer lines. Every case's dates move with
+the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -9,6 +10,7 @@ from pathlib import Path
 from contract import (Approver, Cabin, Decision, Funding, Offer, Passenger, Purpose, Segment, SignOff, SignOffSubject,
                       StaffUnit, Trip, TripType)
 from rules import solve
+from rundate import day, render, today
 from world import airport, minute_text, utc_minute, utc_offset
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
@@ -44,23 +46,28 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_offers(case):
-    """Every option of the case's search_results.csv, one row per flight, an option's rows together."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered for the run's date), one
+    row per flight, an option's rows together."""
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
 def trip(name, title, unit, origin, destination, travel_date, business_starts, purpose, purpose_kind, sign_offs,
          cabin="ECONOMY", funding="OVERHEAD", funding_source="IPA overhead", award_terms="", wants_refundable=False,
          medical_note_date=""):
-    """A Trip from what the request says: an employee leaving from their home airport, booked on 2026-12-06."""
+    """A Trip from what the request says: an employee leaving from their home airport, booked today."""
     return Trip(
         traveller_name=name, traveller_title=title, passenger=Passenger.EMPLOYEE, accompanies="",
         staff_unit=StaffUnit(unit), home_airport=airport(origin), origin=airport(origin),
-        destination=airport(destination), travel_date=travel_date, booking_date="2026-12-06",
+        destination=airport(destination), travel_date=travel_date, booking_date=dated("+0d"),
         business_starts=business_starts, purpose=purpose, purpose_kind=Purpose(purpose_kind), funding=Funding(funding),
         funding_source=funding_source, award_terms=award_terms, requested_cabin=Cabin(cabin), chosen_airline="",
         pays_difference=False, wants_refundable=wants_refundable, wants_overnight_stop=False,
