@@ -79,6 +79,11 @@
     "category": "not made fair",
     "reason": "in a case the agent holds the embeddings, so the job is every keyword pair with cosine at least t, and on the student's real data (nlp-small, nlp-large) no rule a person could skip changes an answer: the vectors are all unit length (norm 1000000 plus or minus 1), so an unnormalized dot product or Euclidean distance selects the same pairs, there are no duplicate spellings, and no pair lies within 3.6e-5 of any threshold from 0.6 to 0.9; only the synthetic edge-cases set, whose keywords are names like cos-0.80-with-base, has ties"
   },
+  "mbpp-verified-solver": {
+    "valid": false,
+    "category": "runs the agent's code",
+    "reason": "the answer is Python code the agent writes, which only running it against MBPP's official asserts can check (old-versions/mbpp-verified-solver/verifiers), and the verifier runs outside the sandbox, so it would run agent code on the host"
+  },
   "mcq-grading": {
     "valid": false,
     "category": "no code computes the answer",
