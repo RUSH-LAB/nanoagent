@@ -1,0 +1,7 @@
+{
+  "prompt": "Our reading group tagged its papers in papers.csv, though people weren't very consistent with the tag names. Please sort the papers into a Venn diagram of large language model, retrieval and reasoning.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "papers.csv": "use-cases/files/004/papers.csv"
+  }
+}

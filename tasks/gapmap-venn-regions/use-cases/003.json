@@ -1,0 +1,7 @@
+{
+  "prompt": "Using our survey's papers.csv, where does each paper fall in a Venn diagram of instruction tuning, reinforcement learning and large language model? I want to see where the gaps are.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "papers.csv": "use-cases/files/003/papers.csv"
+  }
+}
