@@ -1,5 +1,5 @@
 {
-  "prompt": "Here are rocket_2.png and rocket_3.png from my game's level folder. The player should end up picking rocket_2. What clue should the level show?",
+  "prompt": "My son drew two rockets for our game, rocket_2.png and rocket_3.png, and he wants rocket_2 to be the one players have to find. What clue should the level show?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "rocket_2.png": "use-cases/files/003/rocket_2.png",
