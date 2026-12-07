@@ -64,6 +64,11 @@
     "category": "not made fair",
     "reason": "the answer includes a receipt only the plugin's save_reconciliation tool writes; after the generator learned to judge such tool records, 3 remakes (up to 10 proposals each) still produced no valid case: proposals gave malformed answers, hand-written receipts, or left the receipt's format, generator and case_sha256 rules unstated"
   },
+  "log-triage": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "the four incidents are hand-labelled logs: incidents.py types in each fault and evidence line, and its own docstring says no rule in the plugin can find the cause"
+  },
   "telecommunications-flight-booking": {
     "valid": false,
     "category": "not made fair",
