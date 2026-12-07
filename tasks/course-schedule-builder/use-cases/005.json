@@ -1,0 +1,7 @@
+{
+  "prompt": "My advisor signed off on an overload, so I can take up to 21 credits this spring. I'd like COMP 215, ELEC 220, MATH 211, BIOS 201, CHEM 121 and PSYC 101. I've done COMP 140, COMP 182 and MATH 212. The spring listing is attached, which sections should I register for?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "spring_2027_schedule.csv": "use-cases/files/005/spring_2027_schedule.csv"
+  }
+}

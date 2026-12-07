@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, can you figure out my spring schedule? I want COMP 321, COMP 301 and Linear Algebra. I've finished COMP 140, 182, 215 and MATH 212. the course list is in the csv",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "spring_2027_schedule.csv": "use-cases/files/002/spring_2027_schedule.csv"
+  }
+}

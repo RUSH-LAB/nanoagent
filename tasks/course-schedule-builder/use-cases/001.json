@@ -1,0 +1,7 @@
+{
+  "prompt": "Registration opens tomorrow and I want to take COMP 215, MATH 355, PHYS 101 and DSCI 101 next spring. So far I've done COMP 140, COMP 182 and MATH 212. The spring schedule is attached, which sections should I sign up for?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "spring_2027_schedule.csv": "use-cases/files/001/spring_2027_schedule.csv"
+  }
+}

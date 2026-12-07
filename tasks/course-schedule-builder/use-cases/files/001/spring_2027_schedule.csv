@@ -1,0 +1,31 @@
+CRN,Subject,Course,Section,Title,Credits,Days,Time,Instructor,Room,Prerequisites
+24406,BIOS,201,001,Introductory Biology I,4,MWF,03:00PM-03:50PM,Sarkar,DCH 1055,
+20464,CHEM,121,001,General Chemistry I,3,MWF,08:00AM-08:50AM,Rixner,HBH 227,
+26089,CHEM,121,002,General Chemistry I,3,TR,08:00AM-09:15AM,Ayala,BRK 101,
+21774,COMP,140,001,Computational Thinking,4,MWF,09:00AM-09:50AM,Durand,HRZ 212,
+20222,COMP,140,002,Computational Thinking,4,TR,10:50AM-12:05PM,Ensor,DCH 1070,
+23006,COMP,182,001,Algorithmic Thinking,4,MWF,10:00AM-10:50AM,Riedi,KCK 100,COMP 140
+25697,COMP,182,002,Algorithmic Thinking,4,MWF,01:00PM-01:50PM,Okafor,KCK 100,COMP 140
+24533,COMP,215,001,Introduction to Program Design,4,TR,09:25AM-10:40AM,Mayer,HRZ 212,COMP 182
+25597,COMP,215,002,Introduction to Program Design,4,MWF,11:00AM-11:50AM,Mayer,HRZ 212,COMP 182
+24173,COMP,301,001,Functional Programming,3,TR,01:00PM-02:15PM,Burns,DCH 1070,COMP 215
+24470,COMP,310,001,Advanced Object-Oriented Programming,4,MWF,10:00AM-10:50AM,Moreno,HRZ 212,COMP 215
+21287,COMP,310,002,Advanced Object-Oriented Programming,4,TR,02:30PM-03:45PM,Okafor,DCH 1070,COMP 215
+28289,COMP,321,001,Introduction to Computer Systems,4,TR,02:30PM-03:45PM,Sarkar,KCK 100,COMP 215 and ELEC 220
+21118,COMP,382,001,Reasoning about Algorithms,4,TR,10:50AM-12:05PM,Boles,SEW 301,COMP 182 and MATH 212
+29306,DSCI,101,001,Tools and Models for Data Science,3,MWF,10:50AM-11:40AM,Wong,KCK 100,
+28813,ECON,100,001,Principles of Economics,3,TR,09:25AM-10:40AM,Rixner,HRZ 212,
+29994,ECON,100,002,Principles of Economics,3,MWF,12:00PM-12:50PM,Warren,HBH 227,
+25531,ELEC,220,001,Fundamentals of Computer Engineering,4,TR,09:25AM-10:40AM,Chaudhuri,SEW 301,COMP 140
+27577,ELEC,305,001,Introduction to Physical Electronics,4,MWF,11:00AM-11:50AM,Cox,DCH 1070,ELEC 220 and PHYS 101
+27421,HIST,117,001,American History since 1877,3,TR,04:00PM-05:15PM,Rixner,KCK 100,
+23565,MATH,211,001,Ordinary Differential Equations,3,MWF,01:00PM-01:50PM,Nakhleh,HRZ 212,MATH 212
+24963,MATH,211,002,Ordinary Differential Equations,3,TR,09:25AM-10:40AM,Moreno,HRZ 212,MATH 212
+26521,MATH,212,001,Multivariable Calculus,3,MWF,09:00AM-09:50AM,Durand,DCH 1070,
+22687,MATH,212,002,Multivariable Calculus,3,TR,01:00PM-02:15PM,Durand,HBH 227,
+25163,MATH,355,001,Linear Algebra,3,TR,10:50AM-12:05PM,Okafor,HRZ 212,MATH 212
+27554,MUSI,100,001,Music Theory Fundamentals,3,MWF,01:00PM-01:50PM,Hewlett,MCH 102,
+27796,PHYS,101,001,Mechanics,3,MWF,11:00AM-11:50AM,Burns,HRZ 212,
+24480,PHYS,101,002,Mechanics,3,TR,01:00PM-02:15PM,Kalai,DCH 1070,
+28216,PSYC,101,001,Introduction to Psychology,3,MWF,02:00PM-02:50PM,Riedi,MCH 102,
+23136,STAT,310,001,Probability and Statistics,3,TR,10:00AM-11:15AM,Nakhleh,HBH 227,MATH 212

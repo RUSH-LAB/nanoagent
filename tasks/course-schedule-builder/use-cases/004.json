@@ -1,0 +1,7 @@
+{
+  "prompt": "Ambitious plan for spring: COMP 310, COMP 382, ELEC 220, BIOS 201 and HIST 117. Courses I've completed are COMP 140, COMP 182, COMP 215 and MATH 212. Schedule attached. Can you pick my sections?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "spring_2027_schedule.csv": "use-cases/files/004/spring_2027_schedule.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm trying to fit COMP 182, DSCI 101, MUSI 100 and ECON 100 into next semester. I've already passed COMP 140. Here's the schedule export from the registrar. What sections work?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "spring_2027_schedule.csv": "use-cases/files/003/spring_2027_schedule.csv"
+  }
+}
