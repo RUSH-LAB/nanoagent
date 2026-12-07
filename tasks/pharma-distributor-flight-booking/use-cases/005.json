@@ -1,0 +1,7 @@
+{
+  "prompt": "Priya Nair is flying Atlanta to Miami on May 21 for a late client dinner and wants to land between 9 and 10 pm. Today is May 11, no SVP approval. search_results.csv has the options. What do I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

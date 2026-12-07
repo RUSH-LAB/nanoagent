@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Refundable,Change fee (USD),Flight,From,Departs,To,Arrives
+AA-7QF2,American Airlines,Economy,289.00,No,200.00,AA 2097,ORD,2026-12-04 10:05,JFK,2026-12-04 13:47
+AA-7QF2,American Airlines,Economy,289.00,No,200.00,AA 2570,JFK,2026-12-04 15:02,BOS,2026-12-04 16:13
+DL-K3M8,Delta Air Lines,Economy,164.18,No,75.00,DL 599,ORD,2026-12-04 15:20,BOS,2026-12-04 18:30
+UA-R9T1,United Airlines,Economy,139.00,No,99.00,UA 1120,ORD,2026-12-04 15:45,BOS,2026-12-04 18:41
+B6-W2H5,JetBlue,Economy,118.00,No,100.00,B6 912,ORD,2026-12-04 06:00,BOS,2026-12-04 09:05
+AA-P4C6,American Airlines,Business,512.00,Yes,0.00,AA 17,ORD,2026-12-04 12:10,BOS,2026-12-04 15:12
