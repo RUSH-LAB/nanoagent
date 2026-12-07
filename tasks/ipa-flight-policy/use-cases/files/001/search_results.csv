@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-9A9U-BCEH,Kenya Airways,Economy,410.00,Available,No,Outbound,KQ 762,NBO,{{+36d}} 07:10,JNB,{{+36d}} 10:20,4h 10m
-8VKZ-83PJ,Kenya Airways,Economy,640.00,Available,Yes,Outbound,KQ 762,NBO,{{+36d}} 07:10,JNB,{{+36d}} 10:20,4h 10m
-WW5K-4GW7,Kenya Airways,Business,1240.00,Available,No,Outbound,KQ 762,NBO,{{+36d}} 07:10,JNB,{{+36d}} 10:20,4h 10m
-KBBH-BAG5,South African Airways,Economy,445.00,Available,No,Outbound,SA 183,NBO,{{+36d}} 13:00,JNB,{{+36d}} 16:15,4h 15m
-CY99-PF8L,South African Airways,Economy,389.00,Sold out,No,Outbound,SA 187,NBO,{{+36d}} 18:40,JNB,{{+36d}} 21:55,4h 15m
+9A9U-BCEH,Kenya Airways,Economy,410.00,Available,No,Outbound,KQ 762,NBO,{{+37d>work-1d}} 07:10,JNB,{{+37d>work-1d}} 10:20,4h 10m
+8VKZ-83PJ,Kenya Airways,Economy,640.00,Available,Yes,Outbound,KQ 762,NBO,{{+37d>work-1d}} 07:10,JNB,{{+37d>work-1d}} 10:20,4h 10m
+WW5K-4GW7,Kenya Airways,Business,1240.00,Available,No,Outbound,KQ 762,NBO,{{+37d>work-1d}} 07:10,JNB,{{+37d>work-1d}} 10:20,4h 10m
+KBBH-BAG5,South African Airways,Economy,445.00,Available,No,Outbound,SA 183,NBO,{{+37d>work-1d}} 13:00,JNB,{{+37d>work-1d}} 16:15,4h 15m
+CY99-PF8L,South African Airways,Economy,389.00,Sold out,No,Outbound,SA 187,NBO,{{+37d>work-1d}} 18:40,JNB,{{+37d>work-1d}} 21:55,4h 15m

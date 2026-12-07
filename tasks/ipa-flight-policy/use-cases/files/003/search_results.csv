@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-R9NF-GY2Y,American Airlines,Economy,701.00,Available,No,Outbound,AA 100,JFK,{{+11d}} 18:15,LHR,{{+12d}} 06:10,6h 55m
-VUT6-KFL7,British Airways,Economy,612.00,Available,No,Outbound,BA 112,JFK,{{+11d}} 18:30,LHR,{{+12d}} 06:15,6h 45m
-WLDX-LTEA,Virgin Atlantic,Economy,634.00,Available,No,Outbound,VS 4,JFK,{{+11d}} 19:45,LHR,{{+12d}} 07:35,6h 50m
-LLJK-PGSQ,United Airlines,Economy,689.00,Sold out,No,Outbound,UA 14,EWR,{{+11d}} 20:00,LHR,{{+12d}} 07:50,6h 50m
-8PGY-7FX9,Delta Air Lines,Economy,728.00,Available,No,Outbound,DL 1,JFK,{{+11d}} 21:30,LHR,{{+12d}} 09:30,7h 00m
+R9NF-GY2Y,American Airlines,Economy,701.00,Available,No,Outbound,AA 100,JFK,{{+12d>work-1d}} 18:15,LHR,{{+12d>work}} 06:10,6h 55m
+VUT6-KFL7,British Airways,Economy,612.00,Available,No,Outbound,BA 112,JFK,{{+12d>work-1d}} 18:30,LHR,{{+12d>work}} 06:15,6h 45m
+WLDX-LTEA,Virgin Atlantic,Economy,634.00,Available,No,Outbound,VS 4,JFK,{{+12d>work-1d}} 19:45,LHR,{{+12d>work}} 07:35,6h 50m
+LLJK-PGSQ,United Airlines,Economy,689.00,Sold out,No,Outbound,UA 14,EWR,{{+12d>work-1d}} 20:00,LHR,{{+12d>work}} 07:50,6h 50m
+8PGY-7FX9,Delta Air Lines,Economy,728.00,Available,No,Outbound,DL 1,JFK,{{+12d>work-1d}} 21:30,LHR,{{+12d>work}} 09:30,7h 00m

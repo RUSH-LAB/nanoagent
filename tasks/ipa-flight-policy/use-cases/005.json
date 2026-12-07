@@ -1,5 +1,5 @@
 {
-  "prompt": "keisha needs to get to atlanta the morning of {{+9d|%b %-d}} for the finance systems training (starts 3pm). she'd like a refundable ticket in case the date moves. her supervisor tom approved the trip. search attached",
+  "prompt": "keisha needs to get to atlanta the morning of {{+9d>work|%b %-d}} for the finance systems training (starts 3pm). she'd like a refundable ticket in case the date moves. her supervisor tom approved the trip. search attached",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

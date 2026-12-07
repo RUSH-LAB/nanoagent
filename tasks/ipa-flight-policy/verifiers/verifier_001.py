@@ -3,9 +3,9 @@
 from booking import check_answer, dated, expected, trip
 
 # What the message says: Faith Wambui, research manager in the Kenya country office, to a partner workshop in
-# Johannesburg starting 09:00 37 days after the booking day, flying the day before; Samuel Kiprop, her Assignment
+# Johannesburg starting 09:00 37 days after the booking day or the next working day, flying the day before; Samuel Kiprop, her Assignment
 # Supervisor, has signed the travel request; the Country Director has not yet.
-RECORD = trip("Faith Wambui", "Research Manager", "COUNTRY_OFFICE", "NBO", "JNB", dated('+36d'), dated('+37d') + " 09:00",
+RECORD = trip("Faith Wambui", "Research Manager", "COUNTRY_OFFICE", "NBO", "JNB", dated('+37d>work-1d'), dated('+37d>work') + " 09:00",
               "Partner workshop in Johannesburg", "PARTNER_MEETING",
               [("ASSIGNMENT_SUPERVISOR", "Samuel Kiprop", "TRIP")])
 EXPECTED = expected("001", RECORD)

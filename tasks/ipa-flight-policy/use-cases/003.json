@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya is going to London for the FCDO partner meeting on the {{+12d|%o}} (starts at 1pm), flying out of JFK the evening of the {{+11d|%o}}. It's charged to the USAID award. Mark, her supervisor, and Helen, our Global Team Director, have both signed off. Here are the flights, which should I buy?",
+  "prompt": "Priya is going to London for the FCDO partner meeting on the {{+12d>work|%o}} (starts at 1pm), flying out of JFK the evening of the {{+12d>work-1d|%o}}. It's charged to the USAID award. Mark, her supervisor, and Helen, our Global Team Director, have both signed off. Here are the flights, which should I buy?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
