@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm backtesting our nowcast and need the data exactly as it stood at 23:59:59 UTC on September 30, 2026, just for jobs and permits. Attached is the release log our data team keeps, every release and revision. Which value was current for each month at that point?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "release_log.csv": "use-cases/files/001/release_log.csv"
+  }
+}

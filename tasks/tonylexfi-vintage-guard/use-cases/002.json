@@ -1,0 +1,7 @@
+{
+  "prompt": "Same release log as last week (attached again). This time I need the jobs and permits vintage as of midnight UTC at the start of September 25, 2026. What was current for each month?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "release_log.csv": "use-cases/files/002/release_log.csv"
+  }
+}

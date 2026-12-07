@@ -1,0 +1,7 @@
+{
+  "prompt": "For a forecast evaluation I need CPI and retail sales as they stood at 2pm UTC on March 3, 2026, the moment our model was run. The release log export from our database is attached. What was the current reading for each month?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "release_log.csv": "use-cases/files/003/release_log.csv"
+  }
+}
