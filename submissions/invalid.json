@@ -113,5 +113,10 @@
     "valid": false,
     "category": "not made fair",
     "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
+  },
+  "pubmed-related-paper": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "the job is the article PubMed currently ranks most related to a PMID (ELink neighbor_score over pubmed_pubmed); NCBI recomputes neighbors as new articles are indexed, so the top neighbor drifts, which is why the submission pins it right before each run (src/plugin/pin.py)"
   }
 }
