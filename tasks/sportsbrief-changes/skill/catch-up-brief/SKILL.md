@@ -5,7 +5,7 @@ description: Catch a fan up on what changed for the teams they follow since thei
 
 # Catching a fan up from the league's event log
 
-A fan names the teams they follow and when they last checked, and attaches the league's event log (`league_feed.csv`). Brief them on what changed since then.
+A fan names the teams they follow and when they last checked, and attaches the league's event log, a CSV. Brief them on what changed since then.
 
 ## The log
 
@@ -20,7 +20,7 @@ Columns a kind does not use are empty.
 
 ## Steps
 
-1. Keep only events published **strictly after** the last visit. An event at exactly the visit time was already seen.
+1. The fan gives their last visit in their own local time; convert it to UTC (with the offset in force on that date, e.g. New York is UTC−5 in November). Keep only events published **strictly after** it. An event at exactly the visit time was already seen.
 2. Keep only events about a followed team: the home **or** away team of a game event, the player's team of an availability event.
 3. **Finals.** For each game with a kept final, report its latest final (the last in the log).
 4. **Schedule changes.** For each game with a kept postponed or rescheduled event, take the latest such event. Report it only if the game has no kept final that comes after it in the log; a later final settles the game.

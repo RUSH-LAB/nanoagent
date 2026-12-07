@@ -1,5 +1,5 @@
 {
-  "prompt": "I've been away for a few days. I follow the Harbor Lynx and the Delta Otters, and I last checked at midnight UTC going into November 3rd. The league's event log is attached. What did I miss?",
+  "prompt": "I've been away for a few days. I follow the Harbor Lynx and the Delta Otters, and I last checked on Monday, November 2nd, at 7 in the evening, New York time. The league's event log is attached. What did I miss?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "league_feed.csv": "use-cases/files/001/league_feed.csv"
