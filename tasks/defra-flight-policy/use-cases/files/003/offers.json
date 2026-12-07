@@ -1,0 +1,188 @@
+[
+  {
+    "offer_id": "LFM9-GTVW",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 39800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "QR 218",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 08:00",
+        "arrive_local": "2027-01-26 17:45",
+        "depart_utc": "2027-01-26 08:00",
+        "arrive_utc": "2027-01-26 14:45",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EFJH-RG39",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 189000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "QR 218",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 08:00",
+        "arrive_local": "2027-01-26 17:45",
+        "depart_utc": "2027-01-26 08:00",
+        "arrive_utc": "2027-01-26 14:45",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FRVU-PSG7",
+    "carrier": "Qatar Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 342000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "QR 218",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 08:00",
+        "arrive_local": "2027-01-26 17:45",
+        "depart_utc": "2027-01-26 08:00",
+        "arrive_utc": "2027-01-26 14:45",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZHRP-ZJS7",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 43600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 2276",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 09:15",
+        "arrive_local": "2027-01-26 19:00",
+        "depart_utc": "2027-01-26 09:15",
+        "arrive_utc": "2027-01-26 16:00",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "H49T-EQKX",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 205000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 2276",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 09:15",
+        "arrive_local": "2027-01-26 19:00",
+        "depart_utc": "2027-01-26 09:15",
+        "arrive_utc": "2027-01-26 16:00",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WXTA-D3EC",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 368000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 2276",
+        "origin": "LHR",
+        "destination": "DOH",
+        "depart_local": "2027-01-26 09:15",
+        "arrive_local": "2027-01-26 19:00",
+        "depart_utc": "2027-01-26 09:15",
+        "arrive_utc": "2027-01-26 16:00",
+        "scheduled_minutes": 405
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 405,
+    "elapsed_minutes": 405,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

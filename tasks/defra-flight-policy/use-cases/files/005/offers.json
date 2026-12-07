@@ -1,0 +1,95 @@
+[
+  {
+    "offer_id": "NA79-VUSK",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 32500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "TK 231",
+        "origin": "IST",
+        "destination": "LHR",
+        "depart_local": "2026-12-04 09:10",
+        "arrive_local": "2026-12-04 10:05",
+        "depart_utc": "2026-12-04 06:10",
+        "arrive_utc": "2026-12-04 10:05",
+        "scheduled_minutes": 235
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 235,
+    "elapsed_minutes": 235,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DQU9-4P74",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 365",
+        "origin": "IST",
+        "destination": "LHR",
+        "depart_local": "2026-12-04 13:45",
+        "arrive_local": "2026-12-04 14:45",
+        "depart_utc": "2026-12-04 10:45",
+        "arrive_utc": "2026-12-04 14:45",
+        "scheduled_minutes": 240
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 240,
+    "elapsed_minutes": 240,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "XKUL-8PSQ",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 21800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "TK 2415",
+        "origin": "IST",
+        "destination": "LHR",
+        "depart_local": "2026-12-04 18:30",
+        "arrive_local": "2026-12-04 19:25",
+        "depart_utc": "2026-12-04 15:30",
+        "arrive_utc": "2026-12-04 19:25",
+        "scheduled_minutes": 235
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 235,
+    "elapsed_minutes": 235,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

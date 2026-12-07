@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "42J9-TLQD",
+    "carrier": "Air China",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 54600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "CA 2666",
+        "origin": "LHR",
+        "destination": "PEK",
+        "depart_local": "2027-02-23 12:00",
+        "arrive_local": "2027-02-24 06:00",
+        "depart_utc": "2027-02-23 12:00",
+        "arrive_utc": "2027-02-23 22:00",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 600,
+    "elapsed_minutes": 600,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "9W4V-JKZ2",
+    "carrier": "Air China",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 298000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "CA 2666",
+        "origin": "LHR",
+        "destination": "PEK",
+        "depart_local": "2027-02-23 12:00",
+        "arrive_local": "2027-02-24 06:00",
+        "depart_utc": "2027-02-23 12:00",
+        "arrive_utc": "2027-02-23 22:00",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 600,
+    "elapsed_minutes": 600,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "AQ38-SAH9",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 59900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1752",
+        "origin": "LHR",
+        "destination": "PEK",
+        "depart_local": "2027-02-23 13:30",
+        "arrive_local": "2027-02-24 07:30",
+        "depart_utc": "2027-02-23 13:30",
+        "arrive_utc": "2027-02-23 23:30",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 600,
+    "elapsed_minutes": 600,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "UHP7-9BPM",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 315000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1752",
+        "origin": "LHR",
+        "destination": "PEK",
+        "depart_local": "2027-02-23 13:30",
+        "arrive_local": "2027-02-24 07:30",
+        "depart_utc": "2027-02-23 13:30",
+        "arrive_utc": "2027-02-23 23:30",
+        "scheduled_minutes": 600
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 600,
+    "elapsed_minutes": 600,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

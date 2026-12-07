@@ -1,0 +1,8 @@
+{
+  "prompt": "Grace Adeyemi wants a flight for the enforcement conference. Her message: \"Heathrow to Singapore on 30 November: I need to be at the opening session of the wildlife trade enforcement conference at 14:00 on 1 December. Cheapest economy that gets me there in time, please.\" Her trip is exported in trip.json and the fares from the booking tool are in offers.json. Which one should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

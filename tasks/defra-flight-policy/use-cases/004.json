@@ -1,0 +1,8 @@
+{
+  "prompt": "ruth adebayo's johannesburg request came in: \"Heathrow to Johannesburg on 23 March for the SADC biodiversity forum, which starts on the 25th. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" trip.json and offers.json are attached, what should I do with it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

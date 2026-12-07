@@ -1,0 +1,171 @@
+[
+  {
+    "offer_id": "WNQT-78MB",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1257",
+        "origin": "LHR",
+        "destination": "SIN",
+        "depart_local": "2026-11-30 11:05",
+        "arrive_local": "2026-12-01 08:15",
+        "depart_utc": "2026-11-30 11:05",
+        "arrive_utc": "2026-12-01 00:15",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 790,
+    "elapsed_minutes": 790,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BFQY-5MWD",
+    "carrier": "British Airways",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 391000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "BA 1257",
+        "origin": "LHR",
+        "destination": "SIN",
+        "depart_local": "2026-11-30 11:05",
+        "arrive_local": "2026-12-01 08:15",
+        "depart_utc": "2026-11-30 11:05",
+        "arrive_utc": "2026-12-01 00:15",
+        "scheduled_minutes": 790
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 790,
+    "elapsed_minutes": 790,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "87E4-NHLD",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 52800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "EK 2937",
+        "origin": "LHR",
+        "destination": "DXB",
+        "depart_local": "2026-11-30 14:30",
+        "arrive_local": "2026-12-01 01:35",
+        "depart_utc": "2026-11-30 14:30",
+        "arrive_utc": "2026-11-30 21:35",
+        "scheduled_minutes": 425
+      },
+      {
+        "flight_number": "EK 1575",
+        "origin": "DXB",
+        "destination": "SIN",
+        "depart_local": "2026-12-01 03:55",
+        "arrive_local": "2026-12-01 15:25",
+        "depart_utc": "2026-11-30 23:55",
+        "arrive_utc": "2026-12-01 07:25",
+        "scheduled_minutes": 450
+      }
+    ],
+    "layover_minutes": [
+      140
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 875,
+    "elapsed_minutes": 1015,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "ZM6G-FMRA",
+    "carrier": "Singapore Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "SQ 403",
+        "origin": "LHR",
+        "destination": "SIN",
+        "depart_local": "2026-11-30 20:40",
+        "arrive_local": "2026-12-01 17:40",
+        "depart_utc": "2026-11-30 20:40",
+        "arrive_utc": "2026-12-01 09:40",
+        "scheduled_minutes": 780
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 780,
+    "elapsed_minutes": 780,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "S5LB-FVJD",
+    "carrier": "Singapore Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 405000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "SQ 403",
+        "origin": "LHR",
+        "destination": "SIN",
+        "depart_local": "2026-11-30 20:40",
+        "arrive_local": "2026-12-01 17:40",
+        "depart_utc": "2026-11-30 20:40",
+        "arrive_utc": "2026-12-01 09:40",
+        "scheduled_minutes": 780
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 780,
+    "elapsed_minutes": 780,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

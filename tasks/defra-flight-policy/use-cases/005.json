@@ -1,0 +1,8 @@
+{
+  "prompt": "Urgent one. Joseph Kariuki just messaged from Istanbul: \"There were violent protests outside my hotel last night and I don't feel safe here. Please get me on the first flight back to Heathrow today, it's 06:30 here now. My manager is on leave and I can't reach anyone to approve it.\" I've pulled his trip and today's flights into this folder. Which flight do I put him on?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

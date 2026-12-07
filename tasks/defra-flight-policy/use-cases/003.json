@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you sort out Eleanor Rhys's Doha flight? She wrote: \"Heathrow to Doha on 26 January. I go from the plane straight to the ministerial working dinner at 20:00 where the food security agreement is negotiated. I'd like first class, but if that isn't allowed, book what the policy allows. I have to be at the dinner.\" Trip and fares are in the folder.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}
