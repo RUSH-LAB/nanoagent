@@ -1,0 +1,4 @@
+{
+  "prompt": "Tiny push alert, only 18 tokens. My gut says lead with the coaching news since it's the biggest story, but tell me what packs best:\n\ns01 (10) Herons coach Dana Whitfield resigned on Sunday night after six seasons and two league titles.\ns02 (9) Okafor scored 40 as the Lynx won their ninth straight.\ns03 (5) Foxes guard Teo Lindqvist is out with flu.\ns04 (5) Bison fans voted Luca Marsh rookie of the month.\ns05 (2) Tickets go on sale Friday.",
+  "verifier": "verifiers/verifier_005.py"
+}
