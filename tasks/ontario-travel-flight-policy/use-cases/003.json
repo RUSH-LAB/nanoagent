@@ -1,0 +1,7 @@
+{
+  "prompt": "Priyanka Shah, a transit planning analyst at Municipal Affairs, needs to get to Boston on January 20 for the northeast transit planning summit, which opens at 9 the next morning. Her manager, Tom Ellis, approved the trip last week, and the security assessment is done. Economy please, here are the flights.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

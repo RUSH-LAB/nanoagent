@@ -1,0 +1,7 @@
+{
+  "prompt": "Ethan Clarke transcribes hearings for us under contract at the Provincial Land and Licensing Hearings Commission. He needs Toronto to Halifax on January 27 for the Atlantic licensing hearings at 9 a.m. on the 28th, booked on the commission's account. Daniel Mercer, our CEO, approved the trip. Ethan mentioned his contract covers his fees only, not travel costs. Flights attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

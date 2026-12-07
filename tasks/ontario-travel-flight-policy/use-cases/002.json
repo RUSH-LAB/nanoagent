@@ -1,0 +1,7 @@
+{
+  "prompt": "Please book the Deputy Minister, Catherine Doyle (Agriculture and Food), Toronto to Ottawa on the morning of February 16. The federal-provincial committee of deputies meets at 10:30 a.m. that day. Economy. Search results are attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}
