@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you look at parcel 1Z88A41? The carrier's tracking events export and our shipment state machine are attached. Its history doesn't pass validation. What's the one event we'd need to fix?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "shipment.machine.json": "use-cases/files/005/shipment.machine.json",
+    "tracking_events.csv": "use-cases/files/005/tracking_events.csv"
+  }
+}

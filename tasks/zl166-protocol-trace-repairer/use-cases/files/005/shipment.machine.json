@@ -1,0 +1,31 @@
+{
+  "id": "shipment",
+  "initial": "label_created",
+  "states": {
+    "label_created": {
+      "on": {
+        "PICKUP": "in_transit"
+      }
+    },
+    "in_transit": {
+      "on": {
+        "ARRIVE": "at_hub",
+        "OUT_FOR_DELIVERY": "out_for_delivery"
+      }
+    },
+    "at_hub": {
+      "on": {
+        "DEPART": "in_transit"
+      }
+    },
+    "out_for_delivery": {
+      "on": {
+        "DELIVER": "delivered",
+        "FAIL_ATTEMPT": "at_hub"
+      }
+    },
+    "delivered": {
+      "type": "final"
+    }
+  }
+}

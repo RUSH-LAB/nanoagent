@@ -1,0 +1,26 @@
+{
+  "id": "expense",
+  "initial": "draft",
+  "states": {
+    "draft": {
+      "on": {
+        "submit": "submitted"
+      }
+    },
+    "submitted": {
+      "on": {
+        "approve": "approved",
+        "auto_approve": "approved",
+        "reject": "draft"
+      }
+    },
+    "approved": {
+      "on": {
+        "pay": "paid"
+      }
+    },
+    "paid": {
+      "type": "final"
+    }
+  }
+}

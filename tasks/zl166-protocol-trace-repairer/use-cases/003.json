@@ -1,0 +1,8 @@
+{
+  "prompt": "Finance flagged expense report ER-2207 as paid without a valid history. I've attached our expense state machine and this week's events export. What one change would make ER-2207's history valid?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "expense.machine.json": "use-cases/files/003/expense.machine.json",
+    "events.csv": "use-cases/files/003/events.csv"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ticket",
+  "initial": "new",
+  "states": {
+    "new": {
+      "on": {
+        "ASSIGN": "open"
+      }
+    },
+    "open": {
+      "on": {
+        "REPLY": "pending",
+        "RESOLVE": "resolved"
+      }
+    },
+    "pending": {
+      "on": {
+        "CUSTOMER_REPLY": "open"
+      }
+    },
+    "resolved": {
+      "on": {
+        "CLOSE": "closed",
+        "REOPEN": "open"
+      }
+    },
+    "closed": {
+      "type": "final"
+    }
+  }
+}

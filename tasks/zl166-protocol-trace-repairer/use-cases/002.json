@@ -1,0 +1,7 @@
+{
+  "prompt": "Ticket 30418 fails our lifecycle check. Its history is ASSIGN, REPLY, REPLY, CUSTOMER_REPLY, RESOLVE, CLOSE. I've attached the ticket state machine from our repo. Which single change to the history fixes it?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "ticket.machine.json": "use-cases/files/002/ticket.machine.json"
+  }
+}

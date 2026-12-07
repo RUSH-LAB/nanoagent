@@ -1,0 +1,4 @@
+{
+  "prompt": "quick sanity check. subscriptions start in trial. trial goes to active on convert or to expired on expire, active goes to paused on pause or cancelled on cancel, and paused goes back to active on resume. cancelled and expired are the end states. one customer's events were convert, pause, resume, cancel. my colleague thinks something's missing, what needs fixing?",
+  "verifier": "verifiers/verifier_004.py"
+}
