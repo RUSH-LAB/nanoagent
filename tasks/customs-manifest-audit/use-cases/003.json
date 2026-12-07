@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, I'm covering for Dana this week and have to sign off on this shipment. The manifest, the tariff schedule and the trade measures notice are attached. Which lines have problems, and what duty is due?",
+  "prompt": "Hi, I'm covering for Dana while she's out and I have to sign off on this shipment today. I've attached the manifest, our tariff schedule and the notice that's in force. Which lines have problems, and what duty is due?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "manifest.csv": "use-cases/files/003/manifest.csv",

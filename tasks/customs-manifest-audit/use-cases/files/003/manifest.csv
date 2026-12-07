@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,Borosilicate glass vials,medical,glass,7010.90,662.24,15.383,TUR,IL-2025-4905
-L2,Aluminium pump housings,machinery,aluminum,8413.91,551.73,18.155,CHN,
-L3,"Silk scarves, printed",textile,silk,6214.10,541.50,4.732,TUR,IL-2025-5167
-L4,"Merino wool yarn, cones",textile,wool,5107.10,296.81,4.944,IRN,
-L5,Polymer catheter sets,medical,polymer,9018.39,372.87,14.397,IND,
-L6,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,48.31,1.937,MEX,
-L7,"Epoxy resin, two-part kits",chemical,resin,7010.90,238.35,11.338,CHN,IL-2025-5691
+L1,"Cotton poplin fabric, bolts",textile,cotton,5208.32,4725.00,1050.000,BGD,IL-2025-8831
+L2,"Silk scarves, printed",textile,silk,6214.10,960.00,31.200,CHN,IL-2025-8840
+L3,"Merino wool yarn, cones",textile,wool,5107.10,2612.50,209.000,TUR,IL-2025-8852
+L4,Aluminium pump housings,machinery,aluminum,8483.40,1870.00,140.600,VNM,
+L5,"Silk scarves, printed",textile,silk,6214.10,640.00,28.000,CUB,IL-2025-8861
+L6,"Cotton poplin fabric, bolts",textile,cotton,5208.32,2300.00,498.700,PAK,
+L7,Polymer catheter sets,medical,polymer,9018.39,3960.00,61.000,IND,

@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,218.88,15.907,VNM,IL-2025-2026
-L2,Borosilicate glass vials,medical,glass,7010.90,1532.27,17.663,IRN,
-L3,"Merino wool yarn, cones",textile,wool,5107.10,173.96,5.521,TUR,IL-2025-2288
-L4,Polymer catheter sets,medical,polymer,8483.40,672.29,16.315,MEX,IL-2025-2419
-L5,"Epoxy resin, two-part kits",chemical,resin,3907.30,263.74,4.144,TUR,
-L6,Steel gear assemblies,machinery,steel,8483.40,463.77,14.818,DEU,
-L7,"Cotton poplin fabric, bolts",textile,cotton,5208.32,1447.24,15.849,TUR,
+L1,Steel gear assemblies,machinery,steel,8483.40,6240.00,812.000,CHN,
+L2,Aluminium pump housings,machinery,aluminum,8413.91,2980.50,286.400,DEU,
+L3,Polymer catheter sets,medical,polymer,9018.39,2450.00,30.800,MYS,IL-2025-1187
+L4,Borosilicate glass vials,medical,glass,7010.90,1240.00,214.500,CHN,
+L5,"Industrial solvent, 200 l drums",chemical,solvent,3907.30,840.00,1640.000,IND,IL-2025-1203
+L6,"Epoxy resin, two-part kits",chemical,resin,3814.00,3410.00,418.250,IRN,IL-2025-1215
+L7,Steel gear assemblies,machinery,steel,8483.40,1503.00,250.500,DEU,

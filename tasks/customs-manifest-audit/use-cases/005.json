@@ -1,5 +1,5 @@
 {
-  "prompt": "Before we clear this one, can you go through the manifest line by line against the tariff schedule and the trade measures notice? List the issues and the duty payable.",
+  "prompt": "Customs queried our last entry for this importer, so I want this one checked properly before we clear it. Could you go through the manifest line by line against the tariff schedule and the trade measures notice, and list every issue and the duty payable?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "manifest.csv": "use-cases/files/005/manifest.csv",

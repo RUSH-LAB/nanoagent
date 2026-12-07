@@ -1,16 +1,15 @@
-CUSTOMS NOTICE 2025/14 - TRADE MEASURES IN FORCE
+CUSTOMS NOTICE 2025/19 - TRADE MEASURES IN FORCE
 
 1. Licensing
-   An import licence is required for all machinery and textile goods.
+   An import licence is required for all chemical and medical goods.
 
 2. Prohibitions
-   Imports originating in PRK and IRN are prohibited.
+   Imports originating in IRN and SYR are prohibited.
 
 3. Additional duties
    Goods originating in the following countries pay, on top of the duty rate in the tariff schedule:
-   CHN: an additional 2.75 percentage points
-   VNM: an additional 1.25 percentage points
-   IND: an additional 2 percentage points
+   BLR: an additional 15 percentage points
+   CHN: an additional 25 percentage points
 
 4. De minimis
-   A shipment with a total declared value of 3,236.80 USD or less is free of duty.
+   A shipment with a total declared value of 2,500.00 USD or less is free of duty.

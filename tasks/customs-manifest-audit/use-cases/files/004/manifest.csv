@@ -1,8 +1,7 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,Steel gear assemblies,machinery,steel,8483.40,536.83,10.430,TUR,IL-2025-6439
-L2,Borosilicate glass vials,medical,glass,6214.10,447.90,15.552,IRN,
-L3,Aluminium pump housings,machinery,aluminum,8413.91,40.52,7.365,MEX,
-L4,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,341.58,4.687,CHN,
-L5,"Silk scarves, printed",textile,silk,6214.10,345.09,5.851,VNM,
-L6,"Epoxy resin, two-part kits",chemical,resin,9018.39,597.25,10.821,MEX,IL-2025-7094
-L7,Polymer catheter sets,medical,polymer,8413.91,602.14,19.955,CHN,
+L1,"Epoxy resin, two-part kits",chemical,resin,3907.30,412.80,96.000,CHN,
+L2,Polymer catheter sets,medical,polymer,9018.39,380.00,9.200,VNM,
+L3,"Silk scarves, printed",textile,silk,6214.10,615.00,14.800,IRN,
+L4,Borosilicate glass vials,medical,glass,9018.39,298.00,61.400,MEX,IL-2025-3307
+L5,"Cotton poplin fabric, bolts",textile,cotton,5208.32,520.80,124.000,TUR,
+L6,Steel gear assemblies,machinery,steel,8483.40,345.00,48.200,DEU,

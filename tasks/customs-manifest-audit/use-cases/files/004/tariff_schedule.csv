@@ -1,10 +1,10 @@
 Category,Material,HS code,Duty rate (%),Minimum value (USD per kg)
-machinery,steel,8483.40,7.75,51.47
-medical,glass,7010.90,4.25,21.90
-machinery,aluminum,8413.91,6.25,10.45
-chemical,solvent,3814.00,8.5,43.75
-textile,silk,6214.10,11,32.73
-chemical,resin,3907.30,11.25,40.38
-medical,polymer,9018.39,6,40.80
-textile,cotton,5208.32,10.25,54.21
-textile,wool,5107.10,5.5,59.31
+chemical,solvent,3814.00,5.5,1.10
+chemical,resin,3907.30,6.1,2.75
+textile,wool,5107.10,6,12.50
+textile,cotton,5208.32,8.5,4.20
+textile,silk,6214.10,6.3,38.00
+medical,glass,7010.90,3.5,3.80
+machinery,aluminum,8413.91,2.5,9.50
+machinery,steel,8483.40,2.8,6.00
+medical,polymer,9018.39,2.9,45.00

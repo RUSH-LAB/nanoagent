@@ -8,9 +8,9 @@ CUSTOMS NOTICE 2025/14 - TRADE MEASURES IN FORCE
 
 3. Additional duties
    Goods originating in the following countries pay, on top of the duty rate in the tariff schedule:
-   CHN: an additional 0.25 percentage points
-   VNM: an additional 2.25 percentage points
-   IND: an additional 0.75 percentage points
+   CHN: an additional 25 percentage points
+   IND: an additional 7.5 percentage points
+   VNM: an additional 10 percentage points
 
 4. De minimis
-   A shipment with a total declared value of 3,438.18 USD or less is free of duty.
+   A shipment with a total declared value of 2,500.00 USD or less is free of duty.

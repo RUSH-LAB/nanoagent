@@ -1,5 +1,5 @@
 {
-  "prompt": "The forwarder just sent the manifest for our next container. Can you check it against the tariff schedule and the current trade measures notice before I file the entry? I need every problem on it and the duty we'll actually owe.",
+  "prompt": "The forwarder just sent the manifest for our next container. Before I file the entry, can you check it against our tariff reference and the trade measures notice that's in force? I need every problem on it and the duty we'll actually owe.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "manifest.csv": "use-cases/files/001/manifest.csv",

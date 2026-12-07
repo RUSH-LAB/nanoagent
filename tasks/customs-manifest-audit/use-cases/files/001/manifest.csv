@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Merino wool yarn, cones",textile,wool,5107.10,585.47,17.110,VNM,
-L2,"Silk scarves, printed",textile,silk,6214.10,318.48,11.120,PRK,
-L3,"Cotton poplin fabric, bolts",textile,cotton,8483.40,1272.26,11.574,TUR,
-L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,61.46,1.591,TUR,
-L5,"Industrial solvent, 200 l drums",chemical,solvent,8413.91,199.25,5.168,MEX,IL-2025-6939
-L6,Polymer catheter sets,medical,polymer,9018.39,139.67,16.648,IND,IL-2025-7070
-L7,Borosilicate glass vials,medical,glass,7010.90,1181.01,15.155,CHN,
+L1,"Merino wool yarn, cones",textile,wool,5107.10,3480.00,212.400,TUR,IL-2025-4471
+L2,"Silk scarves, printed",textile,silk,6214.10,2140.00,41.600,PRK,
+L3,"Cotton poplin fabric, bolts",textile,cotton,5107.10,1890.00,380.250,VNM,IL-2025-4502
+L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,96.00,61.500,TUR,
+L5,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,1108.80,1008.000,MEX,
+L6,Polymer catheter sets,medical,polymer,9018.39,1320.00,22.450,IND,
+L7,"Merino wool yarn, cones",textile,wool,5107.10,410.00,58.300,CHN,

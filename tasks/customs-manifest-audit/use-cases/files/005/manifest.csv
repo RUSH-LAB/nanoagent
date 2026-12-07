@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,Borosilicate glass vials,medical,glass,7010.90,309.60,4.334,IND,
-L2,"Epoxy resin, two-part kits",chemical,resin,6214.10,930.96,19.530,CHN,
-L3,"Cotton poplin fabric, bolts",textile,cotton,5208.32,135.87,4.668,IND,
-L4,Polymer catheter sets,medical,polymer,8483.40,567.62,7.472,IND,IL-2025-4087
-L5,"Merino wool yarn, cones",textile,wool,5107.10,697.83,14.529,CHN,
-L6,Aluminium pump housings,machinery,aluminum,8413.91,259.54,7.315,IRN,IL-2025-4349
-L7,Steel gear assemblies,machinery,steel,8483.40,880.19,10.601,TUR,
+L1,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,2750.00,2080.000,IND,IL-2025-5521
+L2,"Merino wool yarn, cones",textile,wool,5107.10,1980.00,186.750,CHN,
+L3,Steel gear assemblies,machinery,steel,8413.91,2210.00,301.300,CHN,
+L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,1320.00,480.000,SYR,IL-2025-5530
+L5,Borosilicate glass vials,medical,glass,7010.90,1090.00,286.840,TUR,
+L6,Polymer catheter sets,medical,polymer,9018.39,610.00,18.350,KOR,
+L7,"Cotton poplin fabric, bolts",textile,cotton,5208.32,3200.00,702.400,PAK,IL-2025-5536
