@@ -1,5 +1,5 @@
 {
-  "prompt": "For the vineyard insurance report: on 18 June 2025, which of these regions had frost, meaning a low below 0\u00b0C, or wind of 8 m/s or more? Santiago, Buenos Aires, Cape Town, Perth, Sydney and Auckland.",
+  "prompt": "For the vineyard insurance report: on 14 June 2025, which of these regions had frost, meaning a low below 0\u00b0C, or wind of 8 m/s or more? Santiago, Buenos Aires, Cape Town, Perth, Sydney and Auckland.",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "archive-api.open-meteo.com",
