@@ -1,5 +1,5 @@
 {
-  "prompt": "A vendor sent us this reminder.txt and our mail filter flagged it as possibly carrying invisible characters. Can you go through it and tell me exactly what's hidden in there and where?",
+  "prompt": "A vendor sent us this reminder and our mail filter flagged it as possibly carrying invisible characters. Can you go through it and tell me exactly what's hidden in there and where?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "reminder.txt": "use-cases/files/001/reminder.txt"
