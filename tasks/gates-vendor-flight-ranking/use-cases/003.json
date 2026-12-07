@@ -1,5 +1,5 @@
 {
-  "prompt": "tomas herrera (vendor, seattle) is a panelist at the maize-fortification summit in mexico city, flying down jan 19, ideally around 8am. he says economy is fine, he doesn't want to look extravagant, so just book the cheapest seat and note economy as his cabin. flights and hotels attached. what flight, cabin and hotel?",
+  "prompt": "tomas herrera (vendor, seattle) is a panelist at the maize-fortification summit in mexico city, flying down jan 19, ideally around 8am. he says he's happy in economy, doesn't want to look extravagant. flights and hotels attached. what flight, cabin and hotel?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "flight_search.csv": "use-cases/files/003/flight_search.csv",

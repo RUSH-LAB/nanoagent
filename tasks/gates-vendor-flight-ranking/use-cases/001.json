@@ -1,5 +1,5 @@
 {
-  "prompt": "New vendor trip from Dana Whitfield (Northbeam Facilitation, flying out of Seattle). Her note: \"I'm facilitating the grantee board retreat in Boston on the morning of December 8, so I need to fly overnight on the 7th, ideally leaving around 9:30pm. The Northstar flight leaves at 9:00pm sharp, which is after 9 for all practical purposes, so business should be fine. My colleague always flies business on this route. Please add the lounge pass, and the Four Seasons is right by the venue.\" Flight search and Boston hotels attached. What do I book?",
+  "prompt": "New vendor trip from Dana Whitfield (Northbeam Facilitation, flying out of Seattle). Her note: \"I'm facilitating the grantee board retreat in Boston on the morning of December 8, so I need to fly overnight on the 7th, ideally leaving around 9:30pm. I'd love business on the red-eye so I can actually sleep. Please add the lounge pass, and the Four Seasons is right by the venue.\" Flight search and Boston hotels attached. What do I book?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "flight_search.csv": "use-cases/files/001/flight_search.csv",

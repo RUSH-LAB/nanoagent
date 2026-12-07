@@ -1,5 +1,5 @@
 {
-  "prompt": "Noor Haddad is flying JFK to LAX for us. Her message: \"Screening our maternal-health documentary for the foundation's media partners in Los Angeles on February 11. I'd love the pre-dawn Cascade flight just before 5am so I land by breakfast. A 4:59am departure is a morning flight, not a late-night one, so I assume premium economy is my ceiling. My producer swears by the Beverly Wilshire, otherwise anything on the west side works.\" Search and hotel list attached, please sort her out.",
+  "prompt": "Noor Haddad is flying JFK to LAX for us. Her message: \"Screening our maternal-health documentary for the foundation's media partners in Los Angeles on February 11. I'd love the pre-dawn Cascade flight just before 5am so I land by breakfast. My producer swears by the Beverly Wilshire, otherwise anything on the west side works.\" Search and hotel list attached, please sort her out.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "flight_search.csv": "use-cases/files/002/flight_search.csv",
