@@ -1,6 +1,7 @@
 """What every tsp-map verifier shares: the places as the prompt states them (name and position in metres), the
 student's tour rules (verifier/tsp.py: distance, table, tour_length and shortest_tour, copied below unchanged), and
-the reply's route checked: any shortest round trip from the start is right."""
+the reply's route checked: any shortest round trip from the start is right. A place is written as the person names
+it: capitals and a leading "the" don't matter."""
 
 import json
 import re
@@ -68,6 +69,11 @@ def answer(places, start):
     return [f"Route: {', '.join(route + route[:1])}", f"Length: {length} m"]
 
 
+def spelling(name):
+    """A place name as compared: case folded, a leading "the" dropped ("the north gate" is "North gate")."""
+    return re.sub(r"^the\s+", "", name.strip().casefold())
+
+
 def check_answer(run, places, start):
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
@@ -77,8 +83,9 @@ def check_answer(run, places, start):
     got = [" ".join(line.split()) for line in found[-1].splitlines() if line.strip()]
     if len(got) != 2 or not got[0].startswith("Route: ") or not re.fullmatch(r"Length: \d+ m", got[1]):
         return {"correct": False, "reason": f"the answer is not a Route line and a Length line: {got}"}
-    names = [name for name, _ in places]
-    route = got[0][len("Route: "):].split(", ")
+    names = [spelling(name) for name, _ in places]
+    start = spelling(start)
+    route = [spelling(name) for name in got[0][len("Route: "):].split(", ")]
     if route[0] != start or route[-1] != start:
         return {"correct": False, "reason": f"the route does not begin and end at {start}: {route}"}
     if sorted(route[1:-1]) != sorted(name for name in names if name != start):
