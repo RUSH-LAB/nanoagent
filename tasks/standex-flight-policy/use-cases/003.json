@@ -1,0 +1,7 @@
+{
+  "prompt": "Rita Szabo, our purchasing manager, has a supplier visit in Atlanta and flies Boston to Atlanta on Thursday, January 14. Today's December 21. She asked: \"Please put me on Delta, I collect their miles.\" Economy, no particular time. The search is attached. Which flight do I buy?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

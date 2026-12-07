@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
+RE3N-2VY2,American Airlines,Economy,246.00,Available,No,AA 39,BOS,2027-01-26 08:20,MIA,2027-01-26 11:19,2h 59m
+S4EJ-YCTH,American Airlines,Premium Economy,398.00,Available,No,AA 39,BOS,2027-01-26 08:20,MIA,2027-01-26 11:19,2h 59m
+UYF8-VXXY,Delta Air Lines,Economy,259.00,Available,No,DL 2140,BOS,2027-01-26 11:05,MIA,2027-01-26 14:04,2h 59m
+W7TV-FN5T,Delta Air Lines,Premium Economy,412.00,Available,No,DL 2140,BOS,2027-01-26 11:05,MIA,2027-01-26 14:04,2h 59m

@@ -1,0 +1,7 @@
+{
+  "prompt": "Arjun Mehta, Supplier Development Manager, needs Chicago O'Hare to Hong Kong on Monday, February 22, for the supplier development program. I'm booking today, January 25. He said: \"Business class please, it's a very long flight.\" Nobody has signed anything for this trip yet. The search results are attached. What do I do?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

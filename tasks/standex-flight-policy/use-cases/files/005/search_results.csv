@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
+UG6R-EXN2,Cathay Pacific,Economy,1210.00,Available,No,CX 2897,ORD,2027-02-22 12:40,HKG,2027-02-23 18:10,15h 30m
+4V5K-TTAE,Cathay Pacific,Business,7500.00,Available,No,CX 2897,ORD,2027-02-22 12:40,HKG,2027-02-23 18:10,15h 30m
+355H-TX3D,American Airlines,Economy,1265.00,Available,No,AA 867,ORD,2027-02-22 14:15,HKG,2027-02-23 19:55,15h 40m
+NAVL-XKU3,American Airlines,Business,7840.00,Available,No,AA 867,ORD,2027-02-22 14:15,HKG,2027-02-23 19:55,15h 40m

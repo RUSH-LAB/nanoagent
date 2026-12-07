@@ -1,0 +1,7 @@
+{
+  "prompt": "Nora Alvarez in Marketing Communications is working our booth at the trade show in Las Vegas, and her husband Ben would like to come along and see the sights while she's working. Can I book his flight, Boston to Las Vegas on Tuesday, March 9, economy, on the company account? I'm booking today, February 9. Search results attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Hannah Okafor (Channel Marketing Manager) is going to the regional distributor meeting in Miami, Boston to Miami on Tuesday, January 26. I'm booking it today, January 4. Her note: \"I'd like premium economy if I'm allowed it on this flight, otherwise regular economy.\" No sign-offs on file. Search results attached. What should I book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}
