@@ -1,0 +1,7 @@
+{
+  "prompt": "We deployed the new API build at 2:15 this afternoon (server time). Can you go through the attached nginx error log and count what's gone wrong since the deploy, by type?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "error.log": "use-cases/files/002/error.log"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, can you parse one Web server log line for me? Please use the analyze-log skill and put the result in answer.json. It's an error record, not an access record, so it's in Nginx error log format rather than Apache Combined Log Format. The timestamp part uses YYYY/MM/DD HH:MM:SS. Here is the line, alone on the last line of this message, exactly as logged:\n\n2026/11/20 13:55:37 [error] 1234#5678: *10 upstream timed out (110: Connection timed out) while reading response header",
-  "verifier": "verifiers/verifier_001.py"
-}

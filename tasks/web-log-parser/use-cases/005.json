@@ -1,0 +1,7 @@
+{
+  "prompt": "Is our backend refusing connections? Users are complaining about the media site and someone said the app server keeps refusing. I've attached the nginx error log. Can you count up what kinds of errors are actually in there?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "error.log": "use-cases/files/005/error.log"
+  }
+}

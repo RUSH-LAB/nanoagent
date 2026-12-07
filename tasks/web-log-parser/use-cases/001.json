@@ -1,0 +1,7 @@
+{
+  "prompt": "Our shop site had a rough night. The nginx error log from the server is attached. Can you tell me what kinds of problems it shows and how many of each?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "error.log": "use-cases/files/001/error.log"
+  }
+}

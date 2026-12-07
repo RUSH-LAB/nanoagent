@@ -1,0 +1,7 @@
+{
+  "prompt": "hi, my blog started throwing 502s this morning after I moved it to a new server. here's the nginx error log. what kinds of errors are in it and how many of each?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "error.log": "use-cases/files/003/error.log"
+  }
+}

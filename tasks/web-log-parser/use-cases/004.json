@@ -1,0 +1,7 @@
+{
+  "prompt": "The booking site was slow between 9 and 10 this morning and I have to write it up for the incident review. From the attached nginx error log, how many errors of each kind happened in that hour?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "error.log": "use-cases/files/004/error.log"
+  }
+}
