@@ -8,7 +8,7 @@ APPROVED = [("SUPERVISOR_APPROVER", "Craig Whitmore", "TRIP_REQUEST", "The trip 
           ("FINANCIAL_APPROVER", "Lori Baca", "TRIP_REQUEST", "The trip request, approved; the funding is budgeted")]
 RECORD = trip("Hannah Kessler", "Extension Educator, Soil Health",
               "UNL Panhandle Research, Extension and Education Center, Scottsbluff (drives to Denver to fly)", "ORD",
-              dated('+8d'), "Soil health workshop in Chicago", "WORKSHOP",
+              dated('+8d>work'), "Soil health workshop in Chicago", "WORKSHOP",
               "Extension program travel for the year", APPROVED, request="BLANKET")
 EXPECTED = expected("001", RECORD)
 

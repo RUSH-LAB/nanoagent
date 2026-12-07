@@ -9,7 +9,7 @@ APPROVED = [("SUPERVISOR_APPROVER", "Craig Whitmore", "TRIP_REQUEST", "The trip 
           ("FINANCIAL_APPROVER", "Lori Baca", "TRIP_REQUEST", "The trip request, approved; the funding is budgeted")]
 RECORD = trip("Mark Olsen", "Range Management Specialist",
               "UNL West Central Research, Extension and Education Center, North Platte (drives to Denver to fly)", "SEA",
-              dated('+10d'), "Rangeland research meeting in Seattle", "RESEARCH", "Research meeting in Seattle, " + dated('+10d') + " to " + dated('+12d'),
+              dated('+10d>work'), "Rangeland research meeting in Seattle", "RESEARCH", "Research meeting in Seattle, " + dated('+10d>work') + " to " + dated('+10d>work+2d'),
               APPROVED, wants_to_book_outside=True, outside_fares=[("alaskaair.com", "AS 351", 17900, dated('-2d'))])
 EXPECTED = expected("004", RECORD)
 

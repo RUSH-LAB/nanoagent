@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-HLXZ-YLMR,Frontier Airlines,Economy,162.00,Sold out,No,Outbound,F9 1270,DEN,{{+8d}} 06:00,ORD,{{+8d}} 09:30,2h 30m
-6B4F-JDQS,United Airlines,Economy,189.00,Available,No,Outbound,UA 2218,DEN,{{+8d}} 07:15,ORD,{{+8d}} 10:45,2h 30m
-VY3V-HRTN,United Airlines,Business,520.00,Available,No,Outbound,UA 2218,DEN,{{+8d}} 07:15,ORD,{{+8d}} 10:45,2h 30m
-D48E-YHFU,American Airlines,Economy,214.00,Available,No,Outbound,AA 1611,DEN,{{+8d}} 09:40,ORD,{{+8d}} 13:15,2h 35m
-8VD3-NZJ4,Southwest Airlines,Economy,201.00,Available,Yes,Outbound,WN 3304,DEN,{{+8d}} 12:05,ORD,{{+8d}} 15:35,2h 30m
+HLXZ-YLMR,Frontier Airlines,Economy,162.00,Sold out,No,Outbound,F9 1270,DEN,{{+8d>work}} 06:00,ORD,{{+8d>work}} 09:30,2h 30m
+6B4F-JDQS,United Airlines,Economy,189.00,Available,No,Outbound,UA 2218,DEN,{{+8d>work}} 07:15,ORD,{{+8d>work}} 10:45,2h 30m
+VY3V-HRTN,United Airlines,Business,520.00,Available,No,Outbound,UA 2218,DEN,{{+8d>work}} 07:15,ORD,{{+8d>work}} 10:45,2h 30m
+D48E-YHFU,American Airlines,Economy,214.00,Available,No,Outbound,AA 1611,DEN,{{+8d>work}} 09:40,ORD,{{+8d>work}} 13:15,2h 35m
+8VD3-NZJ4,Southwest Airlines,Economy,201.00,Available,Yes,Outbound,WN 3304,DEN,{{+8d>work}} 12:05,ORD,{{+8d>work}} 15:35,2h 30m

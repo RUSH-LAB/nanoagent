@@ -8,8 +8,8 @@ APPROVED = [("SUPERVISOR_APPROVER", "Craig Whitmore", "TRIP_REQUEST", "The trip 
           ("FINANCIAL_APPROVER", "Lori Baca", "TRIP_REQUEST", "The trip request, approved; the funding is budgeted")]
 RECORD = trip("Tom Becker", "Extension Specialist, Beef Systems",
               "UNL West Central Research, Extension and Education Center, North Platte (drives to Denver to fly)", "BOS",
-              dated('+36d'), "Extension advisory board meeting in Boston", "MEETING", "Board meeting in Boston, " + dated('+36d') + " to " + dated('+37d'),
-              APPROVED, must_arrive_by=dated('+36d') + " 18:30")
+              dated('+36d>work'), "Extension advisory board meeting in Boston", "MEETING", "Board meeting in Boston, " + dated('+36d>work') + " to " + dated('+36d>work+1d'),
+              APPROVED, must_arrive_by=dated('+36d>work') + " 18:30")
 EXPECTED = expected("003", RECORD)
 
 

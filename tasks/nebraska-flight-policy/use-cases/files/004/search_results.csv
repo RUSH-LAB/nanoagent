@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-A923-GAUF,Southwest Airlines,Economy,189.00,Sold out,No,Outbound,WN 2967,DEN,{{+10d}} 06:15,SEA,{{+10d}} 08:05,2h 50m
-ZLVU-3L6W,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 3891,DEN,{{+10d}} 07:00,SLC,{{+10d}} 08:25,1h 25m
-ZLVU-3L6W,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 1520,SLC,{{+10d}} 09:30,SEA,{{+10d}} 10:25,1h 55m
-3PYG-8MGV,Alaska Airlines,Economy,226.00,Available,No,Outbound,AS 351,DEN,{{+10d}} 08:25,SEA,{{+10d}} 10:15,2h 50m
-T37H-YSVH,United Airlines,Economy,204.00,Available,No,Outbound,UA 1182,DEN,{{+10d}} 10:50,SEA,{{+10d}} 12:45,2h 55m
+A923-GAUF,Southwest Airlines,Economy,189.00,Sold out,No,Outbound,WN 2967,DEN,{{+10d>work}} 06:15,SEA,{{+10d>work}} 08:05,2h 50m
+ZLVU-3L6W,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 3891,DEN,{{+10d>work}} 07:00,SLC,{{+10d>work}} 08:25,1h 25m
+ZLVU-3L6W,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 1520,SLC,{{+10d>work}} 09:30,SEA,{{+10d>work}} 10:25,1h 55m
+3PYG-8MGV,Alaska Airlines,Economy,226.00,Available,No,Outbound,AS 351,DEN,{{+10d>work}} 08:25,SEA,{{+10d>work}} 10:15,2h 50m
+T37H-YSVH,United Airlines,Economy,204.00,Available,No,Outbound,UA 1182,DEN,{{+10d>work}} 10:50,SEA,{{+10d>work}} 12:45,2h 55m

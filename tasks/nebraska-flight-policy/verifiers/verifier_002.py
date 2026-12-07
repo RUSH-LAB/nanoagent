@@ -7,8 +7,8 @@ from booking import check_answer, dated, expected, trip
 APPROVED = [("SUPERVISOR_APPROVER", "Susan Mott", "TRIP_REQUEST", "The trip request, approved"),
           ("FINANCIAL_APPROVER", "Gary Lind", "TRIP_REQUEST", "The trip request, approved; the funding is budgeted")]
 RECORD = trip("Raj Patel", "Associate Professor of Biology", "University of Nebraska at Kearney (drives to Denver to fly)",
-              "LHR", dated('+43d'), "Presenting at a conference in London", "CONFERENCE",
-              "Conference in London, " + dated('+44d') + " to " + dated('+47d'), APPROVED)
+              "LHR", dated('+44d>work-1d'), "Presenting at a conference in London", "CONFERENCE",
+              "Conference in London, " + dated('+44d>work') + " to " + dated('+44d>work+3d'), APPROVED)
 EXPECTED = expected("002", RECORD)
 
 
