@@ -1,0 +1,4 @@
+Claim,Type,Deductible,Deductible used,Coinsurance,Cap
+H-2291,health,"2,000.00","2,400.00",10%,"10,000.00"
+A-0874,auto,"1,000.00",,,"8,000.00"
+H-2302,health,500.00,0.00,30%,400.00

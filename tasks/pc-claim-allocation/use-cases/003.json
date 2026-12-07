@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you allocate this morning's batch? Claim terms are in claims.csv and the line items in lines.csv. I need the insurer and member share for each claim.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "claims.csv": "use-cases/files/003/claims.csv",
+    "lines.csv": "use-cases/files/003/lines.csv"
+  }
+}
