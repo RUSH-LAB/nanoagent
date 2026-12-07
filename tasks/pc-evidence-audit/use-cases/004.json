@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you run the evidence audit on the invoice and packing list extraction? Facts in extracted.jsonl, pages in pages/. I need audit.csv with one outcome per fact.",
+  "prompt": "Can you run the evidence audit on the invoice and packing list extraction? The extracted facts and the page text are attached. I need audit.csv with one outcome per fact.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "extracted.jsonl": "use-cases/files/004/extracted.jsonl",
