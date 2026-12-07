@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out the Nutrition Facts for my banana oat cookies? It makes 10 big cookies, one cookie per serving. The dough is 2 bananas, 1 1/2 cups rolled oats, 1/4 cup peanut butter, 2 tbsp honey and 1/2 cup chocolate chips. Nutrient values for each ingredient are in ingredients.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/002/ingredients.csv"
+  }
+}

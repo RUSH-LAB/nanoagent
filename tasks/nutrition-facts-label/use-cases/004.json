@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you make the Nutrition Facts for our house lemon garlic dressing? The recipe is in dressing.txt and the nutrient values are in ingredients.csv.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/004/ingredients.csv",
+    "dressing.txt": "use-cases/files/004/dressing.txt"
+  }
+}

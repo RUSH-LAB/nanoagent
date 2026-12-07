@@ -1,0 +1,8 @@
+{
+  "prompt": "Our chocolate chip cookies need a Nutrition Facts label for the bake sale packaging. Recipe is cookies.txt, ingredient data is ingredients.csv.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/005/ingredients.csv",
+    "cookies.txt": "use-cases/files/005/cookies.txt"
+  }
+}
