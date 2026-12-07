@@ -1,19 +1,12 @@
-"""Typed policy data and complete permission certificates for NanoAgent v0001."""
+"""The student's contract.py, cut to the types the copied solver uses; slimconfig's Output is a plain base."""
 
 from dataclasses import dataclass
 from enum import Enum
 from typing import Annotated
 
 
-
-class Tool(Enum):
-    INSPECT_RESOURCE = "inspect_resource"
-    EVALUATE_POLICY = "evaluate_policy"
-
-
-class Task(Enum):
-    EVALUATE_ACCESS = "evaluate-access"
-    EVALUATE_POLICY = "evaluate-policy"
+class Output:
+    """slimconfig's Output base, which only adds JSON Schema and building: a plain base here."""
 
 
 class PrincipalType(Enum):
@@ -33,21 +26,21 @@ class Reason(Enum):
 
 
 @dataclass
-class Group:
+class Group(Output):
     group_id: str
     member_users: Annotated[list[str], "Direct user members; every ID must be declared in users"]
     member_groups: Annotated[list[str], "Contained groups; their members also belong to this group, transitively"]
 
 
 @dataclass
-class Resource:
+class Resource(Output):
     resource_id: str
     parent_id: Annotated[str | None, "Declared parent, or null for a root; the resource forest must be acyclic"]
     inherit: Annotated[bool, "Whether this resource receives propagating ancestor rules through its parent"]
 
 
 @dataclass
-class Rule:
+class Rule(Output):
     rule_id: str
     principal_type: PrincipalType
     principal_id: str
@@ -58,7 +51,7 @@ class Rule:
 
 
 @dataclass
-class PolicyInput:
+class PolicyInput(Output):
     users: list[str]
     actions: list[str]
     groups: list[Group]
@@ -67,13 +60,13 @@ class PolicyInput:
 
 
 @dataclass
-class InspectInput:
+class InspectInput(Output):
     policy: PolicyInput
     resource_id: str
 
 
 @dataclass
-class ResourceOutput:
+class ResourceOutput(Output):
     resource_id: str
     parent_id: str | None
     inherit: bool
@@ -82,13 +75,13 @@ class ResourceOutput:
 
 
 @dataclass
-class Membership:
+class Membership(Output):
     user_id: str
     group_ids: Annotated[list[str], "All direct and transitive groups, sorted and deduplicated"]
 
 
 @dataclass
-class Decision:
+class Decision(Output):
     user_id: str
     resource_id: str
     action: str
@@ -99,16 +92,6 @@ class Decision:
 
 
 @dataclass
-class EvaluationOutput:
+class EvaluationOutput(Output):
     memberships: Annotated[list[Membership], "Exactly one row per user, sorted by user_id"]
     decisions: Annotated[list[Decision], "Every user/resource/action triple, sorted by (user_id, resource_id, action)"]
-
-
-TOOLS = {
-    Tool.INSPECT_RESOURCE: (InspectInput, ResourceOutput),
-    Tool.EVALUATE_POLICY: (PolicyInput, EvaluationOutput),
-}
-TASKS = {
-    Task.EVALUATE_ACCESS: (PolicyInput, EvaluationOutput),
-    Task.EVALUATE_POLICY: (PolicyInput, EvaluationOutput),
-}
