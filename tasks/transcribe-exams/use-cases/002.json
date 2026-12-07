@@ -1,0 +1,7 @@
+{
+  "prompt": "pages 23 to 27 of the attached Regents, complete questions only, into questions.json please",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Algebra II Regents August 2026.pdf": "use-cases/files/002/Algebra II Regents August 2026.pdf"
+  }
+}

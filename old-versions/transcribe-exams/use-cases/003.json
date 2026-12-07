@@ -1,7 +1,0 @@
-{
-  "prompt": "For my review packet I'm splitting the Algebra II exam (text dump in algebra2_aug2026.txt) into five-page chunks. This chunk is pages 23 to 27. Please put whatever questions are fully in that chunk into questions.json, with prompt, subquestions and pages for each. Keep the garbled math as it is, I'll clean that up by hand later.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "algebra2_aug2026.txt": "use-cases/files/003/algebra2_aug2026.txt"
-  }
-}

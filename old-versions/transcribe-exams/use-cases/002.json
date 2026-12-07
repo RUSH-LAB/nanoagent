@@ -1,7 +1,0 @@
-{
-  "prompt": "pages 22-26 of algebra2_aug2026.txt, complete questions only -> questions.json",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "algebra2_aug2026.txt": "use-cases/files/002/algebra2_aug2026.txt"
-  }
-}

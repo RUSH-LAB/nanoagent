@@ -1,0 +1,7 @@
+{
+  "prompt": "Our department is splitting the August Algebra II Regents into five-page chunks for review packets, and mine is pages 12 to 16. Can you transcribe the questions that are fully in my chunk into questions.json? Leave the math as it comes out of the PDF, I'll clean it up by hand. The exam is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Algebra II Regents August 2026.pdf": "use-cases/files/004/Algebra II Regents August 2026.pdf"
+  }
+}

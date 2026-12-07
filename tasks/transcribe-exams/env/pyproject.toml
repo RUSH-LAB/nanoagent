@@ -1,0 +1,6 @@
+[project]
+name = "transcribe-exams"
+version = "0.1.0"
+description = "The Python environment of every run of the transcribe-exams task."
+requires-python = ">=3.13"
+dependencies = ["pypdf"]

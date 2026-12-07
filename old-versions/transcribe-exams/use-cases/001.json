@@ -1,7 +1,0 @@
-{
-  "prompt": "I've attached the text of the August 2026 Algebra II Regents (algebra2_aug2026.txt, page by page). Could you transcribe the complete questions on pages 20 through 24 into questions.json? I need each question's prompt, its separate parts, and which pages it's on.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "algebra2_aug2026.txt": "use-cases/files/001/algebra2_aug2026.txt"
-  }
-}

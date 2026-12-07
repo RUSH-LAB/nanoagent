@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you pull the complete questions from pages 18 to 22 of the attached exam into questions.json? It's for a quiz on the end of the test.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Algebra II Regents August 2026.pdf": "use-cases/files/005/Algebra II Regents August 2026.pdf"
+  }
+}
