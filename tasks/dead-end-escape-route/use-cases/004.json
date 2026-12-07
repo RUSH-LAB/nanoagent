@@ -1,0 +1,7 @@
+{
+  "prompt": "Need the export finished in the account portal (it's open). Watch out: One-Click Finish on the Home page and Fast Track on Message Inbox are broken, and Open Special Offers on Message Inbox is a dead end you can't get back from. Get to Export Complete please, and give me the quickest route so I can do it myself next month.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/004/.portal/session.bin"
+  }
+}

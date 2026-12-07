@@ -44,11 +44,6 @@
     "category": "needs an account",
     "reason": "its natural input is live data sources reached with credential refs (set, revoked or retired keys, connections and pages that fail once and serve on retry); the benchmark cannot hold live authenticated sources, and a transcript or JSON export of the attempts would be a stand-in"
   },
-  "dead-end-escape-route": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "the job is an agent finding its way through a live website (broken actions, actions already tried); the old task rebuilds a seeded simulated site from a hash procedure in the prompt, which no person sends, and the natural input, a live site, is not something the benchmark can hold"
-  },
   "dep-upgrade": {
     "valid": false,
     "category": "not verifiable by design",

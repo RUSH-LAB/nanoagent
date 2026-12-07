@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got our account portal open and I'm trying to get the plan upgrade confirmed. Last time Express Lane on the Workspace Settings page and Quick Checkout on Report Builder both just threw errors, and Open Special Offers on Report Builder took me somewhere I couldn't get back out of. Can you get it to the Upgrade Confirmed page, and tell me the quickest way there for next time?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/001/.portal/session.bin"
+  }
+}

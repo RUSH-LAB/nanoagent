@@ -1,0 +1,7 @@
+{
+  "prompt": "Our data export has to be done today. The portal is open on Home. When I tried yesterday, Quick Checkout on Shipping Details and One-Click Finish on Usage Summary both errored, and Open Community Forum, also on Shipping Details, led to pages I couldn't leave. Please get through to Export Complete and write down the shortest way for me.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/003/.portal/session.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I'm trying to submit a ticket in our customer portal and keep getting lost. The portal is open. From what I remember, Express Lane on Invoice Archive and Fast Track on Billing History don't work, and Open Partner Deals on the Home page sends you somewhere with no way back. Could you get it to Ticket Submitted and tell me the fastest way to get there?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/005/.portal/session.bin"
+  }
+}

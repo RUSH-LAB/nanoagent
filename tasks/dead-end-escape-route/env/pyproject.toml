@@ -1,0 +1,6 @@
+[project]
+name = "dead-end-escape-route"
+version = "0.1.0"
+description = "The Python environment of every run of the dead-end-escape-route task."
+requires-python = ">=3.13"
+dependencies = []

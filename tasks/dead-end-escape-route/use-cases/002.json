@@ -1,0 +1,7 @@
+{
+  "prompt": "can you submit the support ticket in the portal for me? it's open. last time Fast Track on Account Overview and Quick Checkout on Notification Rules gave me errors, and Open Community Forum on Saved Searches was a trap, I couldn't get out and had to start over. just get to Ticket Submitted and tell me how to get there quickest",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/002/.portal/session.bin"
+  }
+}
