@@ -1,0 +1,9 @@
+{
+  "prompt": "Before I dig through the log myself, can you check p01:a2, p08:a0, p16:a2 and p19:a3 against the explorer's Bloom filter? filter.bin is the snapshot from the end of the run, bloom.py is the code that writes it and actions.log is the whole run.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "actions.log": "use-cases/files/004/actions.log",
+    "bloom.py": "use-cases/files/004/bloom.py",
+    "filter.bin": "use-cases/files/004/filter.bin"
+  }
+}

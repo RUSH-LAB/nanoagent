@@ -1,0 +1,10 @@
+{
+  "prompt": "Forwarding this from Lena on the testing team:\n\n\"The nightly explorer run looks off to me, it never went back to a couple of actions I'd expect it to. I grabbed the filter snapshot and the log at the end of the run, and the frontier it was about to work through. Can someone check whether the filter is lying?\"\n\nHer files are attached (plus our bloom.py). Can you take a look?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "actions.log": "use-cases/files/005/actions.log",
+    "bloom.py": "use-cases/files/005/bloom.py",
+    "filter.bin": "use-cases/files/005/filter.bin",
+    "frontier.txt": "use-cases/files/005/frontier.txt"
+  }
+}
