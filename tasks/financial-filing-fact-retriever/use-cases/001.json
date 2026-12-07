@@ -1,5 +1,5 @@
 {
-  "prompt": "What were Blue Harbor's total assets at the end of fiscal 2025? I dropped the statement pages from their last few reports in here.",
+  "prompt": "What were Blue Harbor's total assets at the end of fiscal 2025? I copied the statement pages out of their last few reports as text, attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "blue-harbor-foods-fy2024-annual-report.txt": "use-cases/files/001/blue-harbor-foods-fy2024-annual-report.txt",

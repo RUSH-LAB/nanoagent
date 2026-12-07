@@ -1,5 +1,5 @@
 {
-  "prompt": "How big is Elmstead's films business now? I need Flexible Films revenue for fiscal 2025. The report pages are attached.",
+  "prompt": "How big is Elmstead's films business now? I need Flexible Films revenue for fiscal 2025. I copied the report pages out as text, attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "elmstead-packaging-fy2024-annual-report.txt": "use-cases/files/004/elmstead-packaging-fy2024-annual-report.txt",

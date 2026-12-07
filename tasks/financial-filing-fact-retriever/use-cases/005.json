@@ -1,5 +1,5 @@
 {
-  "prompt": "Fjordline Shipping: what was operating income in FY2025? I've saved the statement pages from their annual and quarterly reports.",
+  "prompt": "Fjordline Shipping: what was operating income in FY2025? I've copied the statement pages out of their annual and quarterly reports as text, attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "fjordline-shipping-fy2024-annual-report.txt": "use-cases/files/005/fjordline-shipping-fy2024-annual-report.txt",
