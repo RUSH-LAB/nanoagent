@@ -1,5 +1,5 @@
 {
-  "prompt": "Something's off with the overnight run. jobs.txt has what should have run, scheduler.log is the merged log from the workers. What's the status of each job?",
+  "prompt": "Something's off with the overnight run. Attached are the list of what should have run and the merged log from the workers. What's the status of each job?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "jobs.txt": "use-cases/files/002/jobs.txt",
