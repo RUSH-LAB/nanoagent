@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+BKNQ-2QRM,United Airlines,Economy,159.00,Sold out,No,Outbound,UA 1987,ATL,2026-12-22 06:15,EWR,2026-12-22 08:25,2h 10m
+Q54G-9JKE,Delta Air Lines,Economy,412.00,Available,No,Outbound,DL 2606,ATL,2026-12-22 07:00,LGA,2026-12-22 09:15,2h 15m
+4JU3-LWSZ,Delta Air Lines,Economy,689.00,Available,Yes,Outbound,DL 2606,ATL,2026-12-22 07:00,LGA,2026-12-22 09:15,2h 15m
+QRBZ-GFWW,Delta Air Lines,Business,1140.00,Available,No,Outbound,DL 2606,ATL,2026-12-22 07:00,LGA,2026-12-22 09:15,2h 15m
+7T7M-65RN,United Airlines,Economy,179.00,Available,No,Outbound,UA 2264,ATL,2026-12-22 08:40,EWR,2026-12-22 10:50,2h 10m
+YFCP-FQBT,American Airlines,Economy,428.00,Available,No,Outbound,AA 273,ATL,2026-12-22 10:05,LGA,2026-12-22 12:15,2h 10m
+KQWC-HMBX,Delta Air Lines,Economy,402.00,Available,No,Outbound,DL 1340,ATL,2026-12-22 11:30,EWR,2026-12-22 13:40,2h 10m
+N8GN-VGGV,Spirit Airlines,Economy,188.00,Available,No,Outbound,NK 312,ATL,2026-12-22 13:25,EWR,2026-12-22 15:30,2h 5m
