@@ -1,0 +1,38 @@
+{
+  "traveller_name": "Kai Nakamura",
+  "traveller_title": "Senior Network Planner",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "origin": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "destination": {
+    "code": "HNL",
+    "name": "Daniel K. Inouye International Airport",
+    "city": "Honolulu",
+    "country": "US"
+  },
+  "travel_date": "2027-02-17",
+  "booking_date": "2027-01-19",
+  "purpose": "Island network survey for a wireless carrier",
+  "purpose_kind": "CUSTOMER_SITE_WORK",
+  "trip_estimate_cents": 104000,
+  "sign_offs": [
+    {
+      "role": "VICE_PRESIDENT",
+      "name": "Angela Ruiz",
+      "subject": "TRIP"
+    },
+    {
+      "role": "VICE_PRESIDENT",
+      "name": "Angela Ruiz",
+      "subject": "BUSINESS_CLASS"
+    }
+  ],
+  "travelling_with": [],
+  "group_size": 1,
+  "notes": []
+}

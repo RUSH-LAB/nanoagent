@@ -1,0 +1,33 @@
+{
+  "traveller_name": "Siobhan Keane",
+  "traveller_title": "Principal RF Consultant",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "origin": {
+    "code": "BOS",
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DUB",
+    "name": "Dublin Airport",
+    "city": "Dublin",
+    "country": "IE"
+  },
+  "travel_date": "2027-02-16",
+  "booking_date": "2027-01-15",
+  "purpose": "Radio access network audit for an Irish operator",
+  "purpose_kind": "CUSTOMER_MEETING",
+  "trip_estimate_cents": 390000,
+  "sign_offs": [
+    {
+      "role": "EXECUTIVE_VP",
+      "name": "Leonard Haynes",
+      "subject": "TRIP"
+    }
+  ],
+  "travelling_with": [],
+  "group_size": 1,
+  "notes": []
+}

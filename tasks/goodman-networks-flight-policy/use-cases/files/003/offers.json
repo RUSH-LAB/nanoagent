@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "H6CH-A5K6",
+    "carrier": "Aer Lingus",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 68500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "EI 2049",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-02-16 18:40",
+        "arrive_local": "2027-02-17 05:40",
+        "depart_utc": "2027-02-16 23:40",
+        "arrive_utc": "2027-02-17 05:40",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DS9T-LY7W",
+    "carrier": "Aer Lingus",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 312000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "EI 2049",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-02-16 18:40",
+        "arrive_local": "2027-02-17 05:40",
+        "depart_utc": "2027-02-16 23:40",
+        "arrive_utc": "2027-02-17 05:40",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "DJ3A-47BM",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 71200,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 2913",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-02-16 20:15",
+        "arrive_local": "2027-02-17 07:15",
+        "depart_utc": "2027-02-17 01:15",
+        "arrive_utc": "2027-02-17 07:15",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7STC-G5WH",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 298000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 2913",
+        "origin": "BOS",
+        "destination": "DUB",
+        "depart_local": "2027-02-16 20:15",
+        "arrive_local": "2027-02-17 07:15",
+        "depart_utc": "2027-02-17 01:15",
+        "arrive_utc": "2027-02-17 07:15",
+        "scheduled_minutes": 360
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 360,
+    "elapsed_minutes": 360,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

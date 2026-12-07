@@ -1,0 +1,95 @@
+[
+  {
+    "offer_id": "5PB4-Y6N5",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 26300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 892",
+        "origin": "DFW",
+        "destination": "MSP",
+        "depart_local": "2027-02-11 07:50",
+        "arrive_local": "2027-02-11 10:00",
+        "depart_utc": "2027-02-11 13:50",
+        "arrive_utc": "2027-02-11 16:00",
+        "scheduled_minutes": 130
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 130,
+    "elapsed_minutes": 130,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "TS6P-N2D4",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 24100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2763",
+        "origin": "DFW",
+        "destination": "MSP",
+        "depart_local": "2027-02-11 10:15",
+        "arrive_local": "2027-02-11 12:25",
+        "depart_utc": "2027-02-11 16:15",
+        "arrive_utc": "2027-02-11 18:25",
+        "scheduled_minutes": 130
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 130,
+    "elapsed_minutes": 130,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "2VAV-L2UT",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1956",
+        "origin": "DFW",
+        "destination": "MSP",
+        "depart_local": "2027-02-11 16:20",
+        "arrive_local": "2027-02-11 18:30",
+        "depart_utc": "2027-02-11 22:20",
+        "arrive_utc": "2027-02-12 00:30",
+        "scheduled_minutes": 130
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 130,
+    "elapsed_minutes": 130,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

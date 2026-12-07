@@ -1,0 +1,8 @@
+{
+  "prompt": "\"Dallas to Chicago O'Hare on February 23rd for the quarterly deployment review. I'd like to leave around 9 in the morning. Economy.\" That's the request, and the trip record plus the flight search are in the folder. Which flight should I put Hector on?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

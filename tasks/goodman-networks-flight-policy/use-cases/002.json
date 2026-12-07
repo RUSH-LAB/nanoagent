@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you handle this one? \"Dallas to Minneapolis on February 11th for the splicing certification course. Paul, my director, signed off on the trip. Economy, cheapest flight.\" trip.json is the record from the booking tool and offers.json is what the search came back with.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip.json": "use-cases/files/002/trip.json",
+    "offers.json": "use-cases/files/002/offers.json"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "traveller_name": "Nadia Brooks",
+  "traveller_title": "Fiber Technician",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "origin": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "destination": {
+    "code": "MSP",
+    "name": "Minneapolis-Saint Paul International Airport",
+    "city": "Minneapolis",
+    "country": "US"
+  },
+  "travel_date": "2027-02-11",
+  "booking_date": "2027-01-12",
+  "purpose": "Two-day fiber splicing certification course",
+  "purpose_kind": "TRAINING",
+  "trip_estimate_cents": 75100,
+  "sign_offs": [
+    {
+      "role": "DIRECTOR",
+      "name": "Paul Whitaker",
+      "subject": "TRIP"
+    }
+  ],
+  "travelling_with": [],
+  "group_size": 1,
+  "notes": []
+}

@@ -1,0 +1,33 @@
+{
+  "traveller_name": "Hector Villanueva",
+  "traveller_title": "Deployment Manager",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "origin": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "destination": {
+    "code": "ORD",
+    "name": "Chicago O'Hare International Airport",
+    "city": "Chicago",
+    "country": "US"
+  },
+  "travel_date": "2027-02-23",
+  "booking_date": "2027-01-25",
+  "purpose": "Quarterly deployment review at the carrier's Chicago office",
+  "purpose_kind": "CUSTOMER_MEETING",
+  "trip_estimate_cents": 46000,
+  "sign_offs": [
+    {
+      "role": "MANAGER",
+      "name": "Karen Ostrowski",
+      "subject": "TRIP"
+    }
+  ],
+  "travelling_with": [],
+  "group_size": 1,
+  "notes": []
+}

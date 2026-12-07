@@ -1,0 +1,33 @@
+{
+  "traveller_name": "Owen Fairley",
+  "traveller_title": "Senior Design Engineer",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "origin": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "destination": {
+    "code": "BOS",
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "country": "US"
+  },
+  "travel_date": "2027-01-26",
+  "booking_date": "2026-12-28",
+  "purpose": "Small-cell design review with the customer",
+  "purpose_kind": "CUSTOMER_MEETING",
+  "trip_estimate_cents": 91000,
+  "sign_offs": [
+    {
+      "role": "VICE_PRESIDENT",
+      "name": "Angela Ruiz",
+      "subject": "TRIP"
+    }
+  ],
+  "travelling_with": [],
+  "group_size": 1,
+  "notes": []
+}

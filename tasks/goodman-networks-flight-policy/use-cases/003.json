@@ -1,0 +1,8 @@
+{
+  "prompt": "Got this from one of our engineers, record and search results attached: \"Boston to Dublin overnight on February 16th for the RAN audit. It's a long overnight flight and I present the afternoon I land. Business please, if that isn't allowed, economy is fine, I have to be there.\" Which fare do we buy?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

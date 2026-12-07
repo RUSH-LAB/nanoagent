@@ -1,0 +1,8 @@
+{
+  "prompt": "hey, booking for the small-cell design review. traveller says \"Dallas to Boston on January 26th. Connections are fine, just keep it cheap.\" trip record and the search export are attached, what's the right ticket?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

@@ -1,0 +1,6 @@
+[project]
+name = "goodman-networks-flight-policy"
+version = "0.1.0"
+description = "The Python environment of every run of the goodman-networks-flight-policy task."
+requires-python = ">=3.13"
+dependencies = []

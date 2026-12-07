@@ -1,0 +1,332 @@
+[
+  {
+    "offer_id": "XYSA-GAF5",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 24900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 2,
+    "segments": [
+      {
+        "flight_number": "UA 1571",
+        "origin": "DFW",
+        "destination": "IAH",
+        "depart_local": "2027-01-26 06:30",
+        "arrive_local": "2027-01-26 07:25",
+        "depart_utc": "2027-01-26 12:30",
+        "arrive_utc": "2027-01-26 13:25",
+        "scheduled_minutes": 55
+      },
+      {
+        "flight_number": "UA 1385",
+        "origin": "IAH",
+        "destination": "ORD",
+        "depart_local": "2027-01-26 08:25",
+        "arrive_local": "2027-01-26 10:40",
+        "depart_utc": "2027-01-26 14:25",
+        "arrive_utc": "2027-01-26 16:40",
+        "scheduled_minutes": 135
+      },
+      {
+        "flight_number": "UA 792",
+        "origin": "ORD",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 11:55",
+        "arrive_local": "2027-01-26 15:05",
+        "depart_utc": "2027-01-26 17:55",
+        "arrive_utc": "2027-01-26 20:05",
+        "scheduled_minutes": 130
+      }
+    ],
+    "layover_minutes": [
+      60,
+      75
+    ],
+    "stopover_nights": [
+      false,
+      false
+    ],
+    "flying_minutes": 320,
+    "elapsed_minutes": 455,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P5HV-GJ6M",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 29600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 1798",
+        "origin": "DFW",
+        "destination": "ATL",
+        "depart_local": "2027-01-26 07:05",
+        "arrive_local": "2027-01-26 10:00",
+        "depart_utc": "2027-01-26 13:05",
+        "arrive_utc": "2027-01-26 15:00",
+        "scheduled_minutes": 115
+      },
+      {
+        "flight_number": "DL 2364",
+        "origin": "ATL",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 11:10",
+        "arrive_local": "2027-01-26 13:30",
+        "depart_utc": "2027-01-26 16:10",
+        "arrive_utc": "2027-01-26 18:30",
+        "scheduled_minutes": 140
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 255,
+    "elapsed_minutes": 325,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "3P3X-QN3K",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 41800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2267",
+        "origin": "DFW",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 08:15",
+        "arrive_local": "2027-01-26 12:45",
+        "depart_utc": "2027-01-26 14:15",
+        "arrive_utc": "2027-01-26 17:45",
+        "scheduled_minutes": 210
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 210,
+    "elapsed_minutes": 210,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "8LYQ-KGAH",
+    "carrier": "JetBlue",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 96474,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "B6 1710",
+        "origin": "DFW",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 11:50",
+        "arrive_local": "2027-01-26 16:20",
+        "depart_utc": "2027-01-26 17:50",
+        "arrive_utc": "2027-01-26 21:20",
+        "scheduled_minutes": 210
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 210,
+    "elapsed_minutes": 210,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7Y6K-C7PW",
+    "carrier": "JetBlue",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 39500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "B6 811",
+        "origin": "DFW",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 12:40",
+        "arrive_local": "2027-01-26 17:10",
+        "depart_utc": "2027-01-26 18:40",
+        "arrive_utc": "2027-01-26 22:10",
+        "scheduled_minutes": 210
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 210,
+    "elapsed_minutes": 210,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7UUY-R38Z",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 91880,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "WN 377",
+        "origin": "DFW",
+        "destination": "AUS",
+        "depart_local": "2027-01-26 19:10",
+        "arrive_local": "2027-01-26 20:00",
+        "depart_utc": "2027-01-27 01:10",
+        "arrive_utc": "2027-01-27 02:00",
+        "scheduled_minutes": 50
+      },
+      {
+        "flight_number": "WN 2175",
+        "origin": "AUS",
+        "destination": "BOS",
+        "depart_local": "2027-01-26 21:50",
+        "arrive_local": "2027-01-27 02:35",
+        "depart_utc": "2027-01-27 03:50",
+        "arrive_utc": "2027-01-27 07:35",
+        "scheduled_minutes": 225
+      }
+    ],
+    "layover_minutes": [
+      110
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 275,
+    "elapsed_minutes": 385,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "VNFR-VSZD",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 91880,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 1614",
+        "origin": "DFW",
+        "destination": "LGA",
+        "depart_local": "2027-01-26 21:30",
+        "arrive_local": "2027-01-27 01:40",
+        "depart_utc": "2027-01-27 03:30",
+        "arrive_utc": "2027-01-27 06:40",
+        "scheduled_minutes": 190
+      },
+      {
+        "flight_number": "DL 68",
+        "origin": "LGA",
+        "destination": "BOS",
+        "depart_local": "2027-01-27 03:25",
+        "arrive_local": "2027-01-27 04:15",
+        "depart_utc": "2027-01-27 08:25",
+        "arrive_utc": "2027-01-27 09:15",
+        "scheduled_minutes": 50
+      }
+    ],
+    "layover_minutes": [
+      105
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 240,
+    "elapsed_minutes": 345,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "9T8C-J7DN",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 321580,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 1614",
+        "origin": "DFW",
+        "destination": "LGA",
+        "depart_local": "2027-01-26 21:30",
+        "arrive_local": "2027-01-27 01:40",
+        "depart_utc": "2027-01-27 03:30",
+        "arrive_utc": "2027-01-27 06:40",
+        "scheduled_minutes": 190
+      },
+      {
+        "flight_number": "DL 68",
+        "origin": "LGA",
+        "destination": "BOS",
+        "depart_local": "2027-01-27 03:25",
+        "arrive_local": "2027-01-27 04:15",
+        "depart_utc": "2027-01-27 08:25",
+        "arrive_utc": "2027-01-27 09:15",
+        "scheduled_minutes": 50
+      }
+    ],
+    "layover_minutes": [
+      105
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 240,
+    "elapsed_minutes": 345,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

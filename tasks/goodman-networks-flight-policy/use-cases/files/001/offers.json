@@ -1,0 +1,154 @@
+[
+  {
+    "offer_id": "PBE9-7PWN",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "UA 854",
+        "origin": "DFW",
+        "destination": "LAX",
+        "depart_local": "2027-02-17 07:15",
+        "arrive_local": "2027-02-17 08:40",
+        "depart_utc": "2027-02-17 13:15",
+        "arrive_utc": "2027-02-17 16:40",
+        "scheduled_minutes": 205
+      },
+      {
+        "flight_number": "UA 1125",
+        "origin": "LAX",
+        "destination": "HNL",
+        "depart_local": "2027-02-17 10:10",
+        "arrive_local": "2027-02-17 13:55",
+        "depart_utc": "2027-02-17 18:10",
+        "arrive_utc": "2027-02-17 23:55",
+        "scheduled_minutes": 345
+      }
+    ],
+    "layover_minutes": [
+      90
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 550,
+    "elapsed_minutes": 640,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "H87L-5S24",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 171000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "UA 854",
+        "origin": "DFW",
+        "destination": "LAX",
+        "depart_local": "2027-02-17 07:15",
+        "arrive_local": "2027-02-17 08:40",
+        "depart_utc": "2027-02-17 13:15",
+        "arrive_utc": "2027-02-17 16:40",
+        "scheduled_minutes": 205
+      },
+      {
+        "flight_number": "UA 1125",
+        "origin": "LAX",
+        "destination": "HNL",
+        "depart_local": "2027-02-17 10:10",
+        "arrive_local": "2027-02-17 13:55",
+        "depart_utc": "2027-02-17 18:10",
+        "arrive_utc": "2027-02-17 23:55",
+        "scheduled_minutes": 345
+      }
+    ],
+    "layover_minutes": [
+      90
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 550,
+    "elapsed_minutes": 640,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "HT77-P2Y8",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 61800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1206",
+        "origin": "DFW",
+        "destination": "HNL",
+        "depart_local": "2027-02-17 09:40",
+        "arrive_local": "2027-02-17 14:00",
+        "depart_utc": "2027-02-17 15:40",
+        "arrive_utc": "2027-02-18 00:00",
+        "scheduled_minutes": 500
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 500,
+    "elapsed_minutes": 500,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "M4S2-67TK",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 182000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1206",
+        "origin": "DFW",
+        "destination": "HNL",
+        "depart_local": "2027-02-17 09:40",
+        "arrive_local": "2027-02-17 14:00",
+        "depart_utc": "2027-02-17 15:40",
+        "arrive_utc": "2027-02-18 00:00",
+        "scheduled_minutes": 500
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 500,
+    "elapsed_minutes": 500,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
