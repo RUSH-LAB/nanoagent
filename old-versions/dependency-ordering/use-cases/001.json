@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the order-jobs skill to put the jobs of the plan named website in order and write the result to answer.json? The plan has eight jobs: design, database, backend, frontend, integration, security, deploy and docs. Design, database and docs have no prerequisites. Backend needs database first, frontend needs design, integration needs both backend and frontend, security needs backend, and deploy needs both integration and security. Any order that puts every prerequisite before the job that needs it is fine, as long as every job appears exactly once and nothing extra is added. If the dependencies loop back on themselves, report that as a cycle with an empty order instead.",
-  "verifier": "verifiers/verifier_001.py"
-}

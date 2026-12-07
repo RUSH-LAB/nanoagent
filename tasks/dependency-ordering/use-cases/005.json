@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving the monorepo CI to a runner that can only do one job at a time. Give me an order for the jobs in our monorepo workflow that respects all the needs.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".github/workflows/monorepo.yml": "use-cases/files/005/.github/workflows/monorepo.yml"
+  }
+}

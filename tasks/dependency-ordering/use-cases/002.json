@@ -1,0 +1,7 @@
+{
+  "prompt": "GitHub refuses to run my release workflow and the error isn't very helpful. Can you figure out what order the jobs in .github/workflows/release.yml run in?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".github/workflows/release.yml": "use-cases/files/002/.github/workflows/release.yml"
+  }
+}

@@ -1,0 +1,54 @@
+name: Data pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Partition date
+        required: true
+
+jobs:
+  report:
+    needs: [aggregate, quality]
+    uses: ./.github/workflows/publish-report.yml
+    with:
+      date: ${{ inputs.date }}
+
+  extract-orders:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python etl/extract.py orders --date ${{ inputs.date }}
+
+  extract-customers:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python etl/extract.py customers --date ${{ inputs.date }}
+
+  join:
+    runs-on: ubuntu-latest
+    needs: [extract-orders, extract-customers]
+    steps:
+      - run: python etl/join.py --date ${{ inputs.date }}
+
+  quality:
+    needs: join
+    uses: ./.github/workflows/great-expectations.yml
+
+  aggregate:
+    runs-on: ubuntu-latest
+    needs: join
+    steps:
+      - run: python etl/aggregate.py --date ${{ inputs.date }}
+
+  notify-slack:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -X POST "$SLACK_WEBHOOK" -d '{"text":"pipeline started"}'
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+
+  archive:
+    runs-on: ubuntu-latest
+    needs: report
+    steps:
+      - run: python etl/archive.py --date ${{ inputs.date }}

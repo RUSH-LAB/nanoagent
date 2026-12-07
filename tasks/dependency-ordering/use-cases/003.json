@@ -1,0 +1,8 @@
+{
+  "prompt": "what order do the jobs in the nightly workflow run in? I need to know when the gpu benchmark happens relative to the build",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/003/.github/workflows/ci.yml",
+    ".github/workflows/nightly.yml": "use-cases/files/003/.github/workflows/nightly.yml"
+  }
+}

@@ -1,0 +1,52 @@
+name: Monorepo
+
+on: [push, pull_request]
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pnpm install --frozen-lockfile
+
+  build-ui:
+    runs-on: ubuntu-latest
+    needs: [install, codegen]
+    steps:
+      - run: pnpm --filter ui build
+
+  codegen:
+    runs-on: ubuntu-latest
+    needs: build-api
+    steps:
+      - run: pnpm --filter api codegen
+
+  build-api:
+    runs-on: ubuntu-latest
+    needs: [install, schema]
+    steps:
+      - run: pnpm --filter api build
+
+  schema:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - run: pnpm --filter schema generate
+
+  test-ui:
+    runs-on: ubuntu-latest
+    needs: build-ui
+    steps:
+      - run: pnpm --filter ui test
+
+  test-api:
+    runs-on: ubuntu-latest
+    needs: build-api
+    steps:
+      - run: pnpm --filter api test
+
+  docs:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - run: pnpm --filter docs build
