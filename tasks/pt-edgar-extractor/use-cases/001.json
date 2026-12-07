@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you grab revenue, net income and total assets from northwind_10k_2025.txt? I need them in plain dollars for my model.",
+  "prompt": "Can you grab revenue, net income and total assets from the attached Northwind 10-K? I need them in plain dollars for my model.",
   "files": {
     "northwind_10k_2025.txt": "use-cases/files/001/northwind_10k_2025.txt"
   },

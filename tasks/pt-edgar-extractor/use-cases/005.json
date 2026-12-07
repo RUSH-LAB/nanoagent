@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! My analyst left me lakeside_10k.txt (Lakeside Turbine Holdings). Before I plug it in, can you read off this year's total revenues, net income and total assets? Please convert to whole dollars so I don't mess up the units again like last time.",
+  "prompt": "Hi! My analyst left me the Lakeside Turbine Holdings 10-K, attached. Before I plug it in, can you read off this year's total revenues, net income and total assets? Please convert to whole dollars so I don't mess up the units again like last time.",
   "files": {
     "lakeside_10k.txt": "use-cases/files/005/lakeside_10k.txt"
   },

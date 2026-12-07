@@ -1,5 +1,5 @@
 {
-  "prompt": "redwood_10k_excerpt.txt \u2014 revenue / net income / total assets for 2025 please, full dollars",
+  "prompt": "Redwood 10-K excerpt attached. Revenue, net income and total assets for 2025 please, full dollars",
   "files": {
     "redwood_10k_excerpt.txt": "use-cases/files/003/redwood_10k_excerpt.txt"
   },
