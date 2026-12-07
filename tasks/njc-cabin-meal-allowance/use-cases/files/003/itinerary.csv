@@ -1,0 +1,3 @@
+Segment,Flight,From,To,Depart (local),Arrive (local),Depart (UTC),Arrive (UTC),In air (min),Cabins sold,Connection after (min),Overnight stop
+S1,MA 884,YYZ,LHR,2027-03-01 21:40,2027-03-02 09:20,2027-03-02 02:40Z,2027-03-02 09:20Z,400,"economy, premium economy, business",300,No
+S2,SV 103,LHR,NBO,2027-03-02 14:20,2027-03-03 01:45,2027-03-02 14:20Z,2027-03-02 22:45Z,505,"economy, business",,

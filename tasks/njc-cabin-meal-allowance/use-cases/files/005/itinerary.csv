@@ -1,0 +1,3 @@
+Segment,Flight,From,To,Depart (local),Arrive (local),Depart (UTC),Arrive (UTC),In air (min),Cabins sold,Connection after (min),Overnight stop
+S1,BW 155,YOW,YVR,2027-06-14 08:00,2027-06-14 10:05,2027-06-14 12:00Z,2027-06-14 17:05Z,305,"economy, business",75,No
+S2,BW 1806,YVR,HNL,2027-06-14 11:20,2027-06-14 14:20,2027-06-14 18:20Z,2027-06-15 00:20Z,360,"economy, premium economy, business",,

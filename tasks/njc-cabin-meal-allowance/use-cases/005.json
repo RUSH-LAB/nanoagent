@@ -1,0 +1,7 @@
+{
+  "prompt": "Sam Whitfield is heading to the fisheries science meeting in Honolulu, hotel booked. The flights are in itinerary.csv. Travel status 06:30 on June 14 to 15:00 on June 18. Lunch provided on the 14th, breakfast on the 16th and on the 18th. Sam says \"it's just the United States, so I assume economy and the regular US allowances apply, even though it's over twelve hours from Ottawa with the Vancouver change.\" Can you confirm cabins and work out the allowances?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "itinerary.csv": "use-cases/files/005/itinerary.csv"
+  }
+}

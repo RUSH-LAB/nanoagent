@@ -1,0 +1,3 @@
+Segment,Flight,From,To,Depart (local),Arrive (local),Depart (UTC),Arrive (UTC),In air (min),Cabins sold,Connection after (min),Overnight stop
+S1,MA 404,YOW,YYZ,2027-04-12 10:00,2027-04-12 11:10,2027-04-12 14:00Z,2027-04-12 15:10Z,70,"economy, business",90,No
+S2,SP 12,YYZ,HND,2027-04-12 12:40,2027-04-13 14:50,2027-04-12 16:40Z,2027-04-13 05:50Z,790,"economy, premium economy",,

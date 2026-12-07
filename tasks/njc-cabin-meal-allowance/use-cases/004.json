@@ -1,0 +1,7 @@
+{
+  "prompt": "Entitlements for Marc Tremblay, Paris assembly, hotel. itinerary.csv has the flights. He's in travel status from 12:01 on December 6 to 17:59 on December 9. Provided meals: dinner on the 6th (served on the Paris flight), breakfast on the 7th, lunch on the 8th, lunch on the 9th. From his email:\n\n\"Toronto to Montreal plus the overnight to Paris is exactly nine hours, which is the business-class limit, so business both legs please. They serve dinner on the Paris flight but I'd rather eat at the airport, so please include dinner on the 6th. On the 9th I'm home at 17:59, close enough to claim dinner.\"\n\nWhat do I book and what does he get?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "itinerary.csv": "use-cases/files/004/itinerary.csv"
+  }
+}

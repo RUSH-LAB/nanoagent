@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out cabins and allowances for Daniel Okafor's Anchorage trip? Hotel stay, itinerary in itinerary.csv. Travel status from 06:00 on August 9 until midnight going into the 12th (status ends 00:00 on the 12th). Lunch is provided on the 9th and dinner on the 11th. He wrote:\n\n\"Port logistics study in Anchorage. Alaska isn't the lower 48, so this is international travel: business class on the ten-hour journey please, and the foreign allowance in US dollars. The Vancouver stop is over an hour and a half, I know, but the flying adds up.\"",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "itinerary.csv": "use-cases/files/002/itinerary.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Keiko Sato's Tokyo trip needs entitlements before I book. She's in a hotel. Itinerary is attached (itinerary.csv). Her travel status runs from 07:00 on April 12 to 18:30 on April 15. Meals provided: dinner on the 12th (on the flight), breakfast and lunch on the 13th, the reception dinner on the 14th, and dinner on the 15th. Her note:\n\n\"Trade talks in Tokyo. Sakura Pacific doesn't sell business on the Toronto-Tokyo flight, so I guess the rules put me in economy the whole way, or could you just book business on another carrier? The reception dinner on the 14th is lavish, but I'd like the dinner allowance anyway.\"\n\nWhat cabin does she get on each leg, and what are her meal and incidental allowances?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "itinerary.csv": "use-cases/files/001/itinerary.csv"
+  }
+}

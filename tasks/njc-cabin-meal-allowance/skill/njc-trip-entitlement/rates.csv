@@ -1,0 +1,29 @@
+Location,Appendix,Currency,Accommodation,Breakfast,Lunch,Dinner,Incidentals
+Canada,C,CAD,commercial,29.95,30.55,62.70,25.00
+Canada,C,CAD,private non commercial,29.95,30.55,62.70,25.00
+Yukon,C,CAD,commercial,27.35,34.70,81.30,25.00
+Yukon,C,CAD,private non commercial,27.35,34.70,81.30,25.00
+Northwest Territories,C,CAD,commercial,29.30,34.75,74.15,25.00
+Northwest Territories,C,CAD,private non commercial,29.30,34.75,74.15,25.00
+Nunavut,C,CAD,commercial,35.55,42.20,101.90,25.00
+Nunavut,C,CAD,private non commercial,35.55,42.20,101.90,25.00
+United States (continental),C,USD,commercial,29.95,30.55,62.70,25.00
+United States (continental),C,USD,private non commercial,29.95,30.55,62.70,25.00
+Alaska,C,USD,commercial,27.35,34.70,81.30,25.00
+Alaska,C,USD,private non commercial,27.35,34.70,81.30,25.00
+"Paris, France",D,EUR,commercial,24.90,45.20,52.60,39.26
+"Paris, France",D,EUR,private non commercial,24.90,45.20,52.60,24.54
+"Berlin, Germany",D,EUR,commercial,28.65,44.35,60.45,42.70
+"Berlin, Germany",D,EUR,private non commercial,28.65,44.35,60.45,26.69
+"London, United Kingdom",D,GBP,commercial,23.35,40.85,46.25,35.34
+"London, United Kingdom",D,GBP,private non commercial,23.35,40.85,46.25,22.09
+"Nairobi, Kenya",D,KES,commercial,2030.00,4125.00,5180.00,3627.20
+"Nairobi, Kenya",D,KES,private non commercial,2030.00,4125.00,5180.00,2267.00
+"Tokyo, Japan",D,JPY,commercial,6040.00,6600.00,9820.00,7187.20
+"Tokyo, Japan",D,JPY,private non commercial,6040.00,6600.00,9820.00,4492.00
+"Mexico City, Mexico",D,CAD,commercial,33.15,65.45,84.10,58.46
+"Mexico City, Mexico",D,CAD,private non commercial,33.15,65.45,84.10,36.54
+"Sydney, Australia",D,AUD,commercial,44.80,85.00,116.15,78.70
+"Sydney, Australia",D,AUD,private non commercial,44.80,85.00,116.15,49.19
+"Hawaii, United States",D,USD,commercial,29.95,30.55,62.70,25.00
+"Hawaii, United States",D,USD,private non commercial,29.95,30.55,62.70,25.00
