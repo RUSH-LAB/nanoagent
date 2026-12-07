@@ -1,7 +1,7 @@
 _ > make_numbers.ReportConfig:
 
-# Your five tasks, as named in tasks/.
-tasks: [<task>, <task>, <task>, <task>, <task>]
+# Your tasks, 5 per team member, as named in tasks/.
+tasks: [<task>, <task>, <task>, <task>, <task>, ...]
 # The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017]
 # The harnesses of your runs: the reference harnesses for Task 0, then your own.

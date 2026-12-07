@@ -7,8 +7,16 @@ Since our last announcement we have rebuilt the student benchmark, and this mess
 A few things to know up front:
 
 - Task contributions are now due December 15, 11:59 p.m. CT, the same day as the final report.
-- Codex baseline results, one run of every case at the current benchmark version, are ready to download (about 500 MB): https://www.dropbox.com/scl/fi/o7y9zivbzpni3cnvhpf9e/student-benchmark-codex-outputs-v0.6.2.zip?rlkey=zbcwc1c6muw952qjjtfasf5pn&dl=1. Unzip it at the top of your checkout to get the `outputs/` folder, and `./run.sh view` shows the runs. An updated paper will follow soon.
+- Codex baseline results, one run of every case at the current benchmark version, are ready to download (about 500 MB), as shown below. An updated paper will follow soon.
 - The `outputs.zip` we shared earlier no longer matches the benchmark, so please don't compare against it.
+
+To download the Codex baseline runs, run this at the top of your checkout (Step 1). It makes the `outputs/` folder, and `./run.sh view` shows the runs:
+
+```bash
+curl -L -o codex-outputs.zip 'https://www.dropbox.com/scl/fi/o7y9zivbzpni3cnvhpf9e/student-benchmark-codex-outputs-v0.6.2.zip?rlkey=zbcwc1c6muw952qjjtfasf5pn&dl=1'
+unzip -q codex-outputs.zip
+./run.sh view
+```
 
 The fastest way: let a coding agent do it end to end and you verify very carefully
 
@@ -124,11 +132,13 @@ Final Report Due: December 15, 11:59 p.m. CT
 
 IMPORTANT: The report MUST include the NetIDs of ALL team members.
 
+Each team member chooses 5 tasks from `tasks/`, so a team of three works with 15 tasks, and the report covers all of them.
+
 Final Report Format
 
 0. Explore and Evaluate the Benchmark (Task 0)
 
-Before developing your improvements, spend time exploring the benchmark. Run each of your five selected tasks with the reference harnesses through the benchmark's run commands, using different models through OpenRouter (Step 4 says how to add a model), to understand how they behave and where they succeed or fail.
+Before developing your improvements, spend time exploring the benchmark. Run each of your selected tasks (5 per team member) with the reference harnesses through the benchmark's run commands, using different models through OpenRouter (Step 4 says how to add a model), to understand how they behave and where they succeed or fail.
 
 Include these results in your report, organized by task and model. For each task–model combination, report:
 
@@ -144,7 +154,7 @@ Each run's `result.json` records all of these (its input tokens include the cach
 
 1. Task Selection — 1–2 paragraphs
 
-Describe the five tasks you selected and explain why they are representative of the problem you are studying. Be specific about what each task involves and why it is useful for evaluating your hypothesis.
+Describe the tasks you selected (5 per team member) and explain why they are representative of the problem you are studying. Be specific about what each task involves and why it is useful for evaluating your hypothesis.
 
 2. Task Validation
 
@@ -174,7 +184,7 @@ Your description should make clear what you changed, why it should help, and how
 
 Explain why your dataset is sufficient to test your hypothesis, despite its small size.
 
-What variations are represented across the five tasks? How do they differ in inputs, structure, or complexity? Explain why these differences provide some confidence that your results reflect a meaningful improvement rather than a narrow artifact of the selected tasks.
+What variations are represented across your tasks? How do they differ in inputs, structure, or complexity? Explain why these differences provide some confidence that your results reflect a meaningful improvement rather than a narrow artifact of the selected tasks.
 
 Describe how you ensured that the evaluation measures the effect of your proposed idea and is not driven by unrelated factors or misleading shortcuts.
 
