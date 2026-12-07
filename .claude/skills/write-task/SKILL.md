@@ -52,6 +52,12 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 - It never names the skill and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
 - One clear request for the result ("how much of each do I need?", "save the new recipe as recipe.txt").
 
+**The situation is real**, which matters as much as the wording. Write the case from the person first, then build the data they would have:
+
+- The starting files are what this person actually has, in the form they have it: a git repository rather than a JSON export of its history, the photos or scans a phone or scanner makes rather than a file invented to hold an image, a recipe book and a pantry list rather than a table of unit weights, a bank's CSV export as the bank writes it. If the natural form needs something the benchmark cannot give yet (a git repository in the workspace, say), stop and report it instead of inventing a stand-in.
+- The person says only what a person would say. No sentence exists to make the task work: no clock time stated for the agent's sake, no inventory of the files, no step-by-step script of operations dictated like a spec, no "a couple of steps are there to trip you up". A fact the job needs and the files cannot give is said the way a person would mention it ("for this Saturday's review"), or the case changes.
+- The test: could this exact message, with these attachments, appear in a real person's chat with an assistant? If any sentence or file would make a reader ask "who would write that?", rewrite the case.
+
 **The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
 **The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. Nothing depends on live data such as weather, prices or today's date: freeze it in a starting file or drop the case.
@@ -112,6 +118,7 @@ Use cases
 - [ ] (code) Exactly 5, and no prompt names the skill or `answer.json`.
 - [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
+- [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, and no sentence exists only to make the task work.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
 - [ ] No case depends on live data.
 
