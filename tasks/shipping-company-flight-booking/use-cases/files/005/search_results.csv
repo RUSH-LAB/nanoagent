@@ -1,58 +1,25 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+4d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,497.59,DL 2287,SEA,{{+4d}} 08:35,SLC,{{+4d}} 11:11,1h 36m,0.00
-{{+4d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,497.59,DL 1425,SLC,{{+4d}} 14:56,NRT,{{+5d}} 17:20,10h 24m,0.00
-{{+4d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1905.76,DL 2287,SEA,{{+4d}} 08:35,SLC,{{+4d}} 11:11,1h 36m,0.00
-{{+4d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1905.76,DL 1425,SLC,{{+4d}} 14:56,NRT,{{+5d}} 17:20,10h 24m,0.00
-{{+4d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,630.93,DL 2052,SEA,{{+4d}} 09:20,NRT,{{+5d}} 11:28,9h 08m,0.00
-{{+4d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,2504.79,DL 2052,SEA,{{+4d}} 09:20,NRT,{{+5d}} 11:28,9h 08m,0.00
-{{+4d|%Y%m%d}}-05,VistaJet,Charter,Economy,754.52,CHARTER,SEA,{{+4d}} 16:15,NRT,{{+5d}} 18:23,9h 08m,0.00
-{{+4d|%Y%m%d}}-06,ANA,Scheduled,Economy,578.90,NH 1421,SEA,{{+4d}} 16:50,NRT,{{+5d}} 18:58,9h 08m,0.00
-{{+4d|%Y%m%d}}-07,ANA,Scheduled,Business,2078.25,NH 1421,SEA,{{+4d}} 16:50,NRT,{{+5d}} 18:58,9h 08m,0.00
-{{+5d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,658.24,AS 526,SEA,{{+5d}} 07:05,NRT,{{+6d}} 09:13,9h 08m,0.00
-{{+5d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Economy,663.45,DL 2622,SEA,{{+5d}} 09:15,LAX,{{+5d}} 11:21,2h 06m,0.00
-{{+5d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Economy,663.45,DL 189,LAX,{{+5d}} 14:36,NRT,{{+6d}} 18:00,10h 24m,0.00
-{{+5d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Business,2793.12,DL 2622,SEA,{{+5d}} 09:15,LAX,{{+5d}} 11:21,2h 06m,0.00
-{{+5d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Business,2793.12,DL 189,LAX,{{+5d}} 14:36,NRT,{{+6d}} 18:00,10h 24m,0.00
-{{+5d|%Y%m%d}}-04,ANA,Scheduled,Economy,695.98,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,60.00
-{{+5d|%Y%m%d}}-05,ANA,Scheduled,Business,1009.17,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,0.00
-{{+5d|%Y%m%d}}-06,ANA,Scheduled,First,4844.02,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,0.00
-{{+6d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,715.49,AS 526,SEA,{{+6d}} 07:05,NRT,{{+7d}} 09:13,9h 08m,0.00
-{{+6d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2797.56,AS 526,SEA,{{+6d}} 07:05,NRT,{{+7d}} 09:13,9h 08m,0.00
-{{+6d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,650.45,DL 2052,SEA,{{+6d}} 09:20,NRT,{{+7d}} 11:28,9h 08m,0.00
-{{+6d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,3180.70,DL 2052,SEA,{{+6d}} 09:20,NRT,{{+7d}} 11:28,9h 08m,0.00
-{{+6d|%Y%m%d}}-05,Korean Air,Scheduled,Economy,697.01,KE 2804,SEA,{{+6d}} 12:05,ICN,{{+7d}} 15:02,9h 57m,0.00
-{{+6d|%Y%m%d}}-05,Korean Air,Scheduled,Economy,697.01,KE 1853,ICN,{{+7d}} 16:47,NRT,{{+7d}} 18:34,1h 47m,0.00
-{{+6d|%Y%m%d}}-06,Korean Air,Scheduled,First,4398.13,KE 2804,SEA,{{+6d}} 12:05,ICN,{{+7d}} 15:02,9h 57m,0.00
-{{+6d|%Y%m%d}}-06,Korean Air,Scheduled,First,4398.13,KE 1853,ICN,{{+7d}} 16:47,NRT,{{+7d}} 18:34,1h 47m,0.00
-{{+7d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,520.87,AS 526,SEA,{{+7d}} 07:05,NRT,{{+8d}} 09:13,9h 08m,0.00
-{{+7d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2453.29,AS 526,SEA,{{+7d}} 07:05,NRT,{{+8d}} 09:13,9h 08m,0.00
-{{+7d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,656.95,DL 2052,SEA,{{+7d}} 09:20,NRT,{{+8d}} 11:28,9h 08m,0.00
-{{+7d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,1175.94,DL 2052,SEA,{{+7d}} 09:20,NRT,{{+8d}} 11:28,9h 08m,0.00
-{{+7d|%Y%m%d}}-05,United Airlines,Scheduled,Economy,692.07,UA 1161,SEA,{{+7d}} 21:20,SFO,{{+7d}} 22:55,1h 35m,0.00
-{{+7d|%Y%m%d}}-05,United Airlines,Scheduled,Economy,692.07,UA 2582,SFO,{{+8d}} 01:35,NRT,{{+9d}} 04:22,9h 47m,0.00
-{{+7d|%Y%m%d}}-06,United Airlines,Scheduled,Business,2173.09,UA 1161,SEA,{{+7d}} 21:20,SFO,{{+7d}} 22:55,1h 35m,0.00
-{{+7d|%Y%m%d}}-06,United Airlines,Scheduled,Business,2173.09,UA 2582,SFO,{{+8d}} 01:35,NRT,{{+9d}} 04:22,9h 47m,0.00
-{{+8d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,595.35,DL 2622,SEA,{{+8d}} 09:15,LAX,{{+8d}} 11:21,2h 06m,0.00
-{{+8d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,595.35,DL 189,LAX,{{+8d}} 13:41,NRT,{{+9d}} 17:05,10h 24m,0.00
-{{+8d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1869.39,DL 2622,SEA,{{+8d}} 09:15,LAX,{{+8d}} 11:21,2h 06m,0.00
-{{+8d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1869.39,DL 189,LAX,{{+8d}} 13:41,NRT,{{+9d}} 17:05,10h 24m,0.00
-{{+8d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,858.59,DL 2052,SEA,{{+8d}} 09:20,NRT,{{+9d}} 11:28,9h 08m,75.00
-{{+8d|%Y%m%d}}-04,ANA,Scheduled,Economy,565.89,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,60.00
-{{+8d|%Y%m%d}}-05,ANA,Scheduled,Business,2569.14,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,0.00
-{{+8d|%Y%m%d}}-06,ANA,Scheduled,First,4255.49,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,0.00
-{{+9d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,463.63,AS 526,SEA,{{+9d}} 07:05,NRT,{{+10d}} 09:13,9h 08m,0.00
-{{+9d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2058.51,AS 526,SEA,{{+9d}} 07:05,NRT,{{+10d}} 09:13,9h 08m,0.00
-{{+9d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2631,SEA,{{+9d}} 16:15,SFO,{{+9d}} 17:50,1h 35m,75.00
-{{+9d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2054,SFO,{{+9d}} 19:50,NRT,{{+10d}} 22:37,9h 47m,0.00
-{{+9d|%Y%m%d}}-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2631,SEA,{{+9d}} 16:15,SFO,{{+9d}} 17:50,1h 35m,0.00
-{{+9d|%Y%m%d}}-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2054,SFO,{{+9d}} 19:50,NRT,{{+10d}} 22:37,9h 47m,0.00
-{{+9d|%Y%m%d}}-05,ANA,Scheduled,Economy,702.48,NH 1421,SEA,{{+9d}} 16:50,NRT,{{+10d}} 18:58,9h 08m,0.00
-{{+9d|%Y%m%d}}-06,ANA,Scheduled,First,4622.31,NH 1421,SEA,{{+9d}} 16:50,NRT,{{+10d}} 18:58,9h 08m,0.00
-{{+10d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,566.66,AS 526,SEA,{{+10d}} 07:05,NRT,{{+11d}} 09:13,9h 08m,0.00
-{{+10d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2631,SEA,{{+10d}} 16:15,SFO,{{+10d}} 17:50,1h 35m,0.00
-{{+10d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2054,SFO,{{+10d}} 20:00,NRT,{{+11d}} 22:47,9h 47m,0.00
-{{+10d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Business,592.89,AS 2631,SEA,{{+10d}} 16:15,SFO,{{+10d}} 17:50,1h 35m,0.00
-{{+10d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Business,592.89,AS 2054,SFO,{{+10d}} 20:00,NRT,{{+11d}} 22:47,9h 47m,0.00
-{{+10d|%Y%m%d}}-04,ANA,Scheduled,Economy,865.09,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00
-{{+10d|%Y%m%d}}-05,ANA,Scheduled,Business,3979.41,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00
-{{+10d|%Y%m%d}}-06,ANA,Scheduled,First,6886.11,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00
+{{+4d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,1020.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
+{{+4d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,1020.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
+{{+4d|%Y%m%d}}-02,Korean Air,Scheduled,Business,3880.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
+{{+4d|%Y%m%d}}-02,Korean Air,Scheduled,Business,3880.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
+{{+4d|%Y%m%d}}-03,Korean Air,Scheduled,First,9800.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
+{{+4d|%Y%m%d}}-03,Korean Air,Scheduled,First,9800.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
+{{+5d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,1150.00,AS 37,SEA,{{+5d}} 11:35,NRT,{{+6d}} 14:45,10h 10m,0.00
+{{+5d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,3980.00,AS 37,SEA,{{+5d}} 11:35,NRT,{{+6d}} 14:45,10h 10m,0.00
+{{+6d|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1210.00,JL 67,SEA,{{+6d}} 13:00,NRT,{{+7d}} 16:35,10h 35m,0.00
+{{+6d|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4640.00,JL 67,SEA,{{+6d}} 13:00,NRT,{{+7d}} 16:35,10h 35m,0.00
+{{+7d|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1180.00,JL 67,SEA,{{+7d}} 13:00,NRT,{{+8d}} 16:35,10h 35m,0.00
+{{+7d|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4480.00,JL 67,SEA,{{+7d}} 13:00,NRT,{{+8d}} 16:35,10h 35m,0.00
+{{+8d|%Y%m%d}}-01,ANA,Scheduled,Economy,1240.00,NH 177,SEA,{{+8d}} 12:15,NRT,{{+9d}} 15:20,10h 05m,0.00
+{{+8d|%Y%m%d}}-02,ANA,Scheduled,Business,4920.00,NH 177,SEA,{{+8d}} 12:15,NRT,{{+9d}} 15:20,10h 05m,0.00
+{{+9d|%Y%m%d}}-01,United Airlines,Scheduled,Economy,1090.00,UA 2413,SEA,{{+9d}} 08:05,SFO,{{+9d}} 10:15,2h 10m,0.00
+{{+9d|%Y%m%d}}-01,United Airlines,Scheduled,Economy,1090.00,UA 837,SFO,{{+9d}} 11:30,NRT,{{+10d}} 16:00,11h 30m,0.00
+{{+9d|%Y%m%d}}-02,United Airlines,Scheduled,Business,4410.00,UA 2413,SEA,{{+9d}} 08:05,SFO,{{+9d}} 10:15,2h 10m,0.00
+{{+9d|%Y%m%d}}-02,United Airlines,Scheduled,Business,4410.00,UA 837,SFO,{{+9d}} 11:30,NRT,{{+10d}} 16:00,11h 30m,0.00
+{{+10d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,990.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
+{{+10d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,990.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00
+{{+10d|%Y%m%d}}-02,Korean Air,Scheduled,Business,4050.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
+{{+10d|%Y%m%d}}-02,Korean Air,Scheduled,Business,4050.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00
+{{+10d|%Y%m%d}}-03,Korean Air,Scheduled,First,9450.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
+{{+10d|%Y%m%d}}-03,Korean Air,Scheduled,First,9450.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00

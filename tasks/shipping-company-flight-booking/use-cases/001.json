@@ -1,5 +1,5 @@
 {
-  "prompt": "Daniel Okafor from our chartering desk has to be in London for the vessel handover, flying out of JFK on {{+14d|%A, %B %-d}}. He's asked for business class and he'll check one bag. The search results are attached. Which option do I book, and does he pay anything for the bag?",
+  "prompt": "Daniel Okafor on the chartering desk is flying to Reykjavik for the handover of the reefer vessel we just bought, out of JFK on {{+14d|%A, %B %-d}}. He's asked for business and he'll have one checked bag. The search is attached. Which one do I book, and does he pay anything for the bag?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

@@ -1,5 +1,5 @@
 {
-  "prompt": "We're flying in Kenji Watanabe, an external marine surveyor (not on our staff), from Seattle to Tokyo Narita for the dry-dock inspection. He can leave any day from {{+4d|%A, %B %-d}} to {{+10d|%A, %B %-d}}, would like business class, and travels with carry-on only. Search results attached. What should I book?",
+  "prompt": "We're flying in Hiroshi Tanabe for the dry-dock inspection in Japan. He's an independent marine surveyor, not on our staff. He'd go Seattle to Tokyo Narita any day between {{+4d|%B %-d}} and {{+10d|%B %-d}}, and he'd like business. Carry-on only. I've attached what the search found. What do we book?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

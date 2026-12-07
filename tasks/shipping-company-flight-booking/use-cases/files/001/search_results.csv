@@ -1,10 +1,6 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+14d|%Y%m%d}}-01,VistaJet,Charter,Economy,718.73,CHARTER,JFK,{{+14d}} 09:35,LHR,{{+14d}} 21:17,6h 42m,0.00
-{{+14d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,546.64,AA 2853,JFK,{{+14d}} 15:45,LHR,{{+15d}} 03:27,6h 42m,75.00
-{{+14d|%Y%m%d}}-03,American Airlines,Scheduled,Business,2257.62,AA 2853,JFK,{{+14d}} 15:45,LHR,{{+15d}} 03:27,6h 42m,0.00
-{{+14d|%Y%m%d}}-04,Virgin Atlantic,Scheduled,Economy,647.87,VS 1761,JFK,{{+14d}} 16:45,LHR,{{+15d}} 04:27,6h 42m,60.00
-{{+14d|%Y%m%d}}-05,Virgin Atlantic,Scheduled,Business,2669.22,VS 1761,JFK,{{+14d}} 16:45,LHR,{{+15d}} 04:27,6h 42m,0.00
-{{+14d|%Y%m%d}}-06,American Airlines,Scheduled,Economy,502.09,AA 2199,JFK,{{+14d}} 21:05,DCA,{{+14d}} 21:49,0h 44m,0.00
-{{+14d|%Y%m%d}}-06,American Airlines,Scheduled,Economy,502.09,AA 913,DCA,{{+14d}} 23:04,LHR,{{+15d}} 11:10,7h 06m,0.00
-{{+14d|%Y%m%d}}-07,American Airlines,Scheduled,Business,1892.87,AA 2199,JFK,{{+14d}} 21:05,DCA,{{+14d}} 21:49,0h 44m,0.00
-{{+14d|%Y%m%d}}-07,American Airlines,Scheduled,Business,1892.87,AA 913,DCA,{{+14d}} 23:04,LHR,{{+15d}} 11:10,7h 06m,0.00
+{{+14d|%Y%m%d}}-01,Icelandair,Scheduled,Economy,489.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,60.00
+{{+14d|%Y%m%d}}-02,Icelandair,Scheduled,Economy,619.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,0.00
+{{+14d|%Y%m%d}}-03,Icelandair,Scheduled,Business,2140.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,0.00
+{{+14d|%Y%m%d}}-04,JetBlue,Scheduled,Economy,532.00,B6 1117,JFK,{{+14d}} 15:00,BOS,{{+14d}} 16:15,1h 15m,35.00
+{{+14d|%Y%m%d}}-04,Icelandair,Scheduled,Economy,532.00,FI 630,BOS,{{+14d}} 21:00,KEF,{{+15d}} 07:10,5h 10m,0.00

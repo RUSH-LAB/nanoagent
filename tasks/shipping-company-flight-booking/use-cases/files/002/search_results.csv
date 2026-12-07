@@ -1,26 +1,30 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+4d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,245.52,WN 468,MIA,{{+4d}} 06:00,MCO,{{+4d}} 06:41,0h 41m,75.00
-{{+4d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,245.52,WN 356,MCO,{{+4d}} 10:01,BOG,{{+4d}} 13:30,3h 29m,0.00
-{{+4d|%Y%m%d}}-02,VistaJet,Charter,Economy,304.48,CHARTER,MIA,{{+4d}} 08:35,BOG,{{+4d}} 11:43,3h 08m,0.00
-{{+4d|%Y%m%d}}-03,American Airlines,Scheduled,Economy,257.42,AA 1629,MIA,{{+4d}} 11:00,BOG,{{+4d}} 14:08,3h 08m,0.00
-{{+4d|%Y%m%d}}-04,Avianca,Scheduled,Economy,229.74,AV 1906,MIA,{{+4d}} 15:40,BOG,{{+4d}} 18:48,3h 08m,25.00
-{{+4d|%Y%m%d}}-05,Avianca,Scheduled,Business,562.86,AV 1906,MIA,{{+4d}} 15:40,BOG,{{+4d}} 18:48,3h 08m,0.00
-{{+5d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,293.40,AA 1629,MIA,{{+5d}} 11:00,BOG,{{+5d}} 14:08,3h 08m,0.00
-{{+5d|%Y%m%d}}-02,Avianca,Scheduled,Economy,229.74,AV 1906,MIA,{{+5d}} 15:40,BOG,{{+5d}} 18:48,3h 08m,25.00
-{{+5d|%Y%m%d}}-03,JetBlue,Scheduled,Economy,223.59,B6 2095,MIA,{{+5d}} 20:15,MCO,{{+5d}} 20:56,0h 41m,0.00
-{{+5d|%Y%m%d}}-03,JetBlue,Scheduled,Economy,223.59,B6 2268,MCO,{{+6d}} 00:06,BOG,{{+6d}} 03:35,3h 29m,0.00
-{{+6d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,199.26,WN 468,MIA,{{+6d}} 06:00,MCO,{{+6d}} 06:41,0h 41m,0.00
-{{+6d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,199.26,WN 356,MCO,{{+6d}} 08:26,BOG,{{+6d}} 11:55,3h 29m,0.00
-{{+6d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,224.20,AA 1629,MIA,{{+6d}} 11:00,BOG,{{+6d}} 14:08,3h 08m,0.00
-{{+6d|%Y%m%d}}-03,Avianca,Scheduled,Economy,243.58,AV 1906,MIA,{{+6d}} 15:40,BOG,{{+6d}} 18:48,3h 08m,25.00
-{{+6d|%Y%m%d}}-04,Avianca,Scheduled,Business,465.23,AV 1906,MIA,{{+6d}} 15:40,BOG,{{+6d}} 18:48,3h 08m,0.00
-{{+7d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,241.14,WN 1908,MIA,{{+7d}} 08:20,TPA,{{+7d}} 09:03,0h 43m,75.00
-{{+7d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,241.14,WN 2512,TPA,{{+7d}} 11:38,BOG,{{+7d}} 15:07,3h 29m,0.00
-{{+7d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,251.88,AA 1629,MIA,{{+7d}} 11:00,BOG,{{+7d}} 14:08,3h 08m,0.00
-{{+7d|%Y%m%d}}-03,Avianca,Scheduled,Economy,287.87,AV 1906,MIA,{{+7d}} 15:40,BOG,{{+7d}} 18:48,3h 08m,40.00
-{{+7d|%Y%m%d}}-04,Avianca,Scheduled,Business,860.73,AV 1906,MIA,{{+7d}} 15:40,BOG,{{+7d}} 18:48,3h 08m,0.00
-{{+8d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,244.37,WN 468,MIA,{{+8d}} 06:00,MCO,{{+8d}} 06:41,0h 41m,0.00
-{{+8d|%Y%m%d}}-01,Southwest Airlines,Scheduled,Economy,244.37,WN 356,MCO,{{+8d}} 08:41,BOG,{{+8d}} 12:10,3h 29m,0.00
-{{+8d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,357.07,AA 1629,MIA,{{+8d}} 11:00,BOG,{{+8d}} 14:08,3h 08m,0.00
-{{+8d|%Y%m%d}}-03,Avianca,Scheduled,Economy,282.33,AV 1906,MIA,{{+8d}} 15:40,BOG,{{+8d}} 18:48,3h 08m,0.00
-{{+8d|%Y%m%d}}-04,Avianca,Scheduled,Business,544.89,AV 1906,MIA,{{+8d}} 15:40,BOG,{{+8d}} 18:48,3h 08m,0.00
+{{+4d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,312.00,AA 921,MIA,{{+4d}} 09:15,BOG,{{+4d}} 12:45,3h 30m,0.00
+{{+4d|%Y%m%d}}-02,American Airlines,Scheduled,Business,980.00,AA 921,MIA,{{+4d}} 09:15,BOG,{{+4d}} 12:45,3h 30m,0.00
+{{+4d|%Y%m%d}}-03,Avianca,Scheduled,Economy,286.00,AV 47,MIA,{{+4d}} 16:20,BOG,{{+4d}} 19:45,3h 25m,45.00
+{{+4d|%Y%m%d}}-04,Avianca,Scheduled,Business,905.00,AV 47,MIA,{{+4d}} 16:20,BOG,{{+4d}} 19:45,3h 25m,0.00
+{{+5d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,149.00,AA 921,MIA,{{+5d}} 09:15,BOG,{{+5d}} 12:45,3h 30m,0.00
+{{+5d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1010.00,AA 921,MIA,{{+5d}} 09:15,BOG,{{+5d}} 12:45,3h 30m,0.00
+{{+5d|%Y%m%d}}-03,Avianca,Scheduled,Economy,241.00,AV 47,MIA,{{+5d}} 16:20,BOG,{{+5d}} 19:45,3h 25m,45.00
+{{+5d|%Y%m%d}}-04,Avianca,Scheduled,Business,870.00,AV 47,MIA,{{+5d}} 16:20,BOG,{{+5d}} 19:45,3h 25m,0.00
+{{+6d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,287.00,AA 921,MIA,{{+6d}} 09:15,BOG,{{+6d}} 12:45,3h 30m,0.00
+{{+6d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1060.00,AA 921,MIA,{{+6d}} 09:15,BOG,{{+6d}} 12:45,3h 30m,0.00
+{{+6d|%Y%m%d}}-03,Avianca,Scheduled,Economy,230.00,AV 591,MIA,{{+6d}} 10:00,SAL,{{+6d}} 11:55,2h 55m,45.00
+{{+6d|%Y%m%d}}-03,Avianca,Scheduled,Economy,230.00,AV 662,SAL,{{+6d}} 13:30,BOG,{{+6d}} 17:35,3h 05m,0.00
+{{+6d|%Y%m%d}}-04,Avianca,Scheduled,Business,715.00,AV 591,MIA,{{+6d}} 10:00,SAL,{{+6d}} 11:55,2h 55m,0.00
+{{+6d|%Y%m%d}}-04,Avianca,Scheduled,Business,715.00,AV 662,SAL,{{+6d}} 13:30,BOG,{{+6d}} 17:35,3h 05m,0.00
+{{+6d|%Y%m%d}}-05,Avianca,Scheduled,Economy,263.00,AV 47,MIA,{{+6d}} 16:20,BOG,{{+6d}} 19:45,3h 25m,45.00
+{{+6d|%Y%m%d}}-06,Avianca,Scheduled,Business,882.00,AV 47,MIA,{{+6d}} 16:20,BOG,{{+6d}} 19:45,3h 25m,0.00
+{{+7d|%Y%m%d}}-01,GlobalX,Charter,Economy,159.00,G6 7012,MIA,{{+7d}} 07:30,BOG,{{+7d}} 10:50,3h 20m,0.00
+{{+7d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,268.00,AA 921,MIA,{{+7d}} 09:15,BOG,{{+7d}} 12:45,3h 30m,0.00
+{{+7d|%Y%m%d}}-03,American Airlines,Scheduled,Business,845.00,AA 921,MIA,{{+7d}} 09:15,BOG,{{+7d}} 12:45,3h 30m,0.00
+{{+7d|%Y%m%d}}-04,Avianca,Scheduled,Economy,236.00,AV 591,MIA,{{+7d}} 10:00,SAL,{{+7d}} 11:55,2h 55m,45.00
+{{+7d|%Y%m%d}}-04,Avianca,Scheduled,Economy,236.00,AV 662,SAL,{{+7d}} 13:30,BOG,{{+7d}} 17:35,3h 05m,0.00
+{{+7d|%Y%m%d}}-05,Avianca,Scheduled,Business,702.00,AV 591,MIA,{{+7d}} 10:00,SAL,{{+7d}} 11:55,2h 55m,0.00
+{{+7d|%Y%m%d}}-05,Avianca,Scheduled,Business,702.00,AV 662,SAL,{{+7d}} 13:30,BOG,{{+7d}} 17:35,3h 05m,0.00
+{{+7d|%Y%m%d}}-06,Avianca,Scheduled,Economy,214.00,AV 47,MIA,{{+7d}} 16:20,BOG,{{+7d}} 19:45,3h 25m,45.00
+{{+7d|%Y%m%d}}-07,Avianca,Scheduled,Business,790.00,AV 47,MIA,{{+7d}} 16:20,BOG,{{+7d}} 19:45,3h 25m,0.00
+{{+8d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,352.00,AA 921,MIA,{{+8d}} 09:15,BOG,{{+8d}} 12:45,3h 30m,0.00
+{{+8d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1120.00,AA 921,MIA,{{+8d}} 09:15,BOG,{{+8d}} 12:45,3h 30m,0.00
+{{+8d|%Y%m%d}}-03,Avianca,Scheduled,Economy,229.00,AV 47,MIA,{{+8d}} 16:20,BOG,{{+8d}} 19:45,3h 25m,45.00
+{{+8d|%Y%m%d}}-04,Avianca,Scheduled,Business,815.00,AV 47,MIA,{{+8d}} 16:20,BOG,{{+8d}} 19:45,3h 25m,0.00
