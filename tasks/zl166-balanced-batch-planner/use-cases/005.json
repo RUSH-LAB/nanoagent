@@ -1,4 +1,4 @@
 {
-  "prompt": "We have four rooms booked for the afternoon and I'd like every room to host at least one of our sessions, with the busiest room's schedule as short as possible. The sessions are the keynote (60 minutes), the panel (45 minutes) and the workshop (90 minutes), and a session can't be split between rooms. How should I assign them?",
+  "prompt": "Four of us are presenting our group project on Friday and the professor said every one of us has to present at least one section. We'd like whoever talks longest to be done as soon as possible. Our sections run: intro 6 minutes, results 14 minutes, demo 11 minutes. A section can't be split between two people. Who should present what?",
   "verifier": "verifiers/verifier_005.py"
 }

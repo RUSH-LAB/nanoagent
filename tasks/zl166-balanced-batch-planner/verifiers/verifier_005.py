@@ -1,9 +1,9 @@
-"""Use case 005 of zl166-balanced-batch-planner: three sessions for four rooms, each room to get at least one: no split."""
+"""Use case 005 of zl166-balanced-batch-planner: three sections for four presenters, each to present at least one: no split."""
 
 from batches import check_answer, expected
 
 # The items (name, minutes) and the number of batches, as the message gives them.
-ITEMS, COUNT = [("keynote", 60), ("panel", 45), ("workshop", 90)], 4
+ITEMS, COUNT = [("intro", 6), ("results", 14), ("demo", 11)], 4
 EXPECTED = expected(ITEMS, COUNT)
 
 
