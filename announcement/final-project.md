@@ -16,9 +16,11 @@ The fastest way: let a coding agent do it end to end and you verify very careful
 
 Step 1. Get the current benchmark
 
-Fork the repository and clone your fork, or, if you already have one, pull the latest `student-benchmark` branch into it:
+Everything you submit goes through your fork of the benchmark repository, in your own GitHub account. Make it with GitHub's "Fork" button on the repository, clone your fork, and take the `student-benchmark` branch from the course repository (a fork usually copies only the default branch; `announcement/handoff.md`'s "Setting up on Windows" shows the commands, the same on every system). If you already have a fork, pull the latest `student-benchmark` branch into it:
 
 https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark
+
+Your work goes on a branch of your fork, and you submit it as a pull request from your fork (Step 5).
 
 Install it by running `bash install.sh` at the top of the repo. Then create a file named `.env` there with the line `OPENROUTER_API_KEY=<your key>`. Everything runs through OpenRouter. It works on Mac and Linux, and on Windows through WSL2; the README's "Windows (WSL2)" section explains the Windows setup.
 
@@ -85,7 +87,7 @@ The benchmark comes set up for one model, `deepseek/deepseek-v4.1-flash-1017`, a
 
 Step 5. Submit a pull request
 
-Open a pull request against the `student-benchmark` branch. Include:
+Push your branch to your fork of the benchmark repository (Step 1), and open a pull request from it against the `student-benchmark` branch of RUSH-LAB/nanoagent. Include:
 
 - Your name or your group members' names, and the affected task names.
 - A brief description of what you changed and why.
@@ -215,7 +217,7 @@ Run tasks and evaluate performance.
 Execute the tasks using your harness and compare its performance against existing harnesses, using the same underlying LLM for each comparison. Identify opportunities to improve efficiency, functionality, or task performance, then implement and test your improvements.
 
 Submit your contributions.
-Fork the relevant GitHub repository, develop your changes locally, and test your implementation. Submit a Pull Request (PR) against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code may live in its own repository, pinned from the benchmark.
+Develop your changes on a branch of your fork of the benchmark repository (Step 1), and test your implementation. Submit a Pull Request (PR) from that fork against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code may live in its own repository, pinned from the benchmark.
 
 Please contact the course staff if you need help.
 

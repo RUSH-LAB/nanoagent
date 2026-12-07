@@ -66,7 +66,7 @@ Follow these steps in order, and tell the student what you did after each one.
 5. **Build the idea** with `/write-harness <name>`, as Step 4 of `announcement/final-project.md` describes.
 6. **Compare it with its baseline** on the same model and cases, with the sweep's `repeats` set to 3 or more so the report can show how stable the results are (report section 7).
 7. **Write the report** as a PDF following the Final Report Format in `announcement/final-project.md`, report sections 0 to 9, with the report template that the announcement's Final project section describes, so that every number and the main plot come from the runs. In report section 2, describe each verifier as provided, and include prompts only for the verifiers you wrote or changed.
-8. **Prepare the pull requests** as Step 5 of `announcement/final-project.md` describes, without opening them: one with the task fixes of step 2, if there are any, and one with the harness, its comparison and `reports/<NetID>/`.
+8. **Prepare the pull requests** as Step 5 of `announcement/final-project.md` describes, each from a branch of the student's fork of the benchmark repository (in their own GitHub account, `origin` in the setup above) against `student-benchmark` of RUSH-LAB/nanoagent: one with the task fixes of step 2, if there are any, and one with the harness, its comparison and `reports/<NetID>/`.
 9. **Hand over the checklist** below, saying for each item where the student should look.
 
 Rules:
@@ -74,7 +74,7 @@ Rules:
 - After step 2, never modify a task's prompts, expected answers or verifiers. A change to improve results belongs in the harness alone.
 - Ask the student before spending more than the budget they gave you on model calls (ask for one before the first sweep, the pilot in step 2), and before choosing an idea if they didn't give one.
 - Never claim more than the data shows. Report failures and results that go against the idea. A run that ended in an error (a 429 from the provider, say) counts as a failure and is reported as one, with its error.
-- Stop before submitting: never upload to Canvas, and never open a pull request without the student's go.
+- Stop before submitting: never upload to Canvas, never push anywhere but the student's fork of the benchmark repository, and never push or open a pull request without the student's go.
 
 ## A human must verify everything before you submit
 
