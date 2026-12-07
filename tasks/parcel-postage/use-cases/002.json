@@ -1,5 +1,5 @@
 {
-  "prompt": "We're mailing three big boxes of booth gear from Atlanta (30307) to the convention center, 89109-1234, by Ground Advantage retail. Box A is 34 x 22 x 18 inches and 25 lb, box B is 40 x 30 x 15 and 31 lb, and box C is 42 x 30 x 15 and 33 lb. The retail price table and our zone chart are attached. How much is each one?",
+  "prompt": "We're mailing three big boxes of booth gear from Atlanta (30307) to the convention center, 89109-1234, by Ground Advantage retail. They're marked A, B and C: A is 34 x 22 x 18 inches and 25 lb, B is 40 x 30 x 15 and 31 lb, and C is 42 x 30 x 15 and 33 lb. The retail price table and our zone chart are attached. How much is each one?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "prices.csv": "use-cases/files/002/prices.csv",

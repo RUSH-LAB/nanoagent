@@ -51,7 +51,8 @@ The first check that applies decides:
 ## Output format
 
 Explain briefly, then end your reply with `<answer>` on a line of its own, one line per parcel in the order given,
-then `</answer>` on a line of its own. Each line is the parcel's order or name, a space, then its postage in dollars
+then `</answer>` on a line of its own. Each line is the parcel's order number or name, written as one word as the person
+gives it (a parcel they give no number or name is named by its ship-to ZIP code as they wrote it), a space, then its postage in dollars
 with two decimals and no `$`, or, when it cannot be priced, the check that stopped it: `invalid_parcel`,
 `invalid_zip`, `no_zone`, `too_heavy` or `too_large`. For example:
 
