@@ -1,5 +1,5 @@
 {
-  "prompt": "Question 3 of the quiz, the relay warning light: how did each student do? The key and the answers are attached.",
+  "prompt": "A few students are insisting their XOR answers to question 3, the relay warning light, should get credit. Could you grade that question for everyone against the key so I can see who actually has it right? The key and the answers are attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "quiz_key.txt": "use-cases/files/003/quiz_key.txt",

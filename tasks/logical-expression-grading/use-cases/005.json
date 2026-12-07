@@ -1,5 +1,5 @@
 {
-  "prompt": "Last one for this quiz: please grade question 5, the warehouse package release. Files are attached.",
+  "prompt": "last one for this quiz, q5 (warehouse package release). files attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "quiz_key.txt": "use-cases/files/005/quiz_key.txt",

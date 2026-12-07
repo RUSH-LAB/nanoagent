@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you mark question 4, the garden controller, for the whole section? Use the rubric as usual. Answer key and the export from the quiz site are here.",
+  "prompt": "Before I post grades: question 4, the garden controller. Several people wrote it with NOTs all over the place and I can't tell by eye which ones are equivalent to the key. Can you mark it for the section with the usual rubric? Answer key and the export from the quiz site are here.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "quiz_key.txt": "use-cases/files/004/quiz_key.txt",
