@@ -1,5 +1,5 @@
 {
-  "prompt": "interview_clip.srt is in sync, but the cues are crammed together and our player needs at least 200 ms between them. Can you space them out? The clip is 16 seconds.",
+  "prompt": "The timing on interview_clip.srt is fine, we checked it against the audio, but whoever transcribed it jammed the lines right up against each other and our player needs 200 ms of nothing between subtitles. It's the 16-second clip from the podcast interview. Can you open the gaps up?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "interview_clip.srt": "use-cases/files/004/interview_clip.srt"

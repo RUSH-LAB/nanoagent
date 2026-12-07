@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you clean up lecture-04-intro.srt? It's for the 27-second intro clip we post before each lecture, and it runs 0.4 s behind the video. The uploader rejects files with subtitles closer than 120 milliseconds apart.",
+  "prompt": "I post a short intro clip before each lecture of my online stats course. For lecture 4 the captions trail me by 400 ms, I measured it on the first line and it's the same all the way through. The clip is 27 seconds. Also, the course platform refuses caption files where a subtitle starts less than 120 ms after the previous one ends, which is how last week's got rejected. Could you get lecture-04-intro.srt into shape?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "lecture-04-intro.srt": "use-cases/files/003/lecture-04-intro.srt"

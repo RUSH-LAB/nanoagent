@@ -1,5 +1,5 @@
 {
-  "prompt": "pilot_cold_open.srt is 2.5 seconds late. The cold open runs exactly 10 seconds before the titles. Keep at least a tenth of a second between subtitles please.",
+  "prompt": "subs for the pilot's cold open are running 2.5 s late. the cold open is 10 seconds flat, then the title card. min 100 ms between lines please",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "pilot_cold_open.srt": "use-cases/files/005/pilot_cold_open.srt"
