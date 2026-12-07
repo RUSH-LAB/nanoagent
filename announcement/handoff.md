@@ -21,21 +21,21 @@ Read README.md, announcement/final-project.md and announcement/handoff.md, then 
 Follow these steps in order, and tell the student what you did after each one.
 
 1. **Find the student's tasks.** Use the task names they gave. If they gave none, find the submissions whose repository in `submissions/sources.json` is under their GitHub ID, and confirm the list with the student. Each one is either in `tasks/<name>/` or listed in `submissions/invalid.json` with its drop reason.
-2. **Check and fix the tasks.** For each kept task, check it against the `/write-task` checklist and fix what fails, until `./run.sh check task=<name>` passes and its pilot (Step 3 of the announcement) shows that not every harness solves all 5 cases. This is a task contribution of its own, separate from the harness work, and it comes before any run, so that every run uses the fixed tasks.
+2. **Check and fix the tasks.** For each kept task, check it against the `/write-task` checklist and fix what fails, until `./run.sh check task=<name>` passes. Then pilot only the tasks you changed or added, on the default model, as Step 3 of the announcement says. If every harness solves all 5 cases, revise the task once and pilot it again; if every harness still solves them, keep it as it is, move on, and say so in report section 1. This is a task contribution of its own, separate from the harness work, and it comes before any run, so that every run uses the fixed tasks.
 3. **Choose five tasks** for the final project and write down why they are representative (report section 1).
-4. **Task 0.** Run the reference harnesses on those five tasks on at least two models (Step 4 of `announcement/final-project.md` says how to add a model), with `./run.sh sweep 'tasks=[<five tasks>]' 'models=[<models>]'`. From each run's `result.json`, build one table per task, one row per model and harness, with the measurements report section 0 lists.
+4. **Task 0.** Run the reference harnesses on those five tasks on at least two models (Step 4 of `announcement/final-project.md` says how to add a model), with `./run.sh sweep 'tasks=[<five tasks>]' 'models=[<models>]'`. Build one table per task with the measurements report section 0 lists: one row per model and harness, giving the mean of each measurement over its runs and the runs right (such as 4/5), and below the table every failed run with the verifier's reason or the harness's error.
 5. **Build the idea** with `/write-harness <name>`, as Step 4 of `announcement/final-project.md` describes.
 6. **Compare it with its baseline** on the same model and cases, with the sweep's `repeats` set to 3 or more so the report can show how stable the results are (report section 7).
-7. **Write the report** as a PDF following the Final Report Format in `announcement/final-project.md`, report sections 0 to 9. Take every number from the runs, and include a script that makes the main plot from the run folders.
-8. **Prepare the pull request** as Step 5 of `announcement/final-project.md` describes, without opening it.
+7. **Write the report** as a PDF following the Final Report Format in `announcement/final-project.md`, report sections 0 to 9, with the report template that the announcement's Final project section describes, so that every number and the main plot come from the runs. In report section 2, describe each verifier as provided, and include prompts only for the verifiers you wrote or changed.
+8. **Prepare the pull requests** as Step 5 of `announcement/final-project.md` describes, without opening them: one with the task fixes of step 2, if there are any, and one with the harness, its comparison and `reports/<NetID>/`.
 9. **Hand over the checklist** below, saying for each item where the student should look.
 
 Rules:
 
 - After step 2, never modify a task's prompts, expected answers or verifiers. A change to improve results belongs in the harness alone.
-- Ask the student before spending more than the budget they gave you on model calls (ask for one before the first sweep), and before choosing an idea if they didn't give one.
-- Never claim more than the data shows. Report failures and results that go against the idea.
-- Stop before submitting: never upload to Canvas, and never open the pull request without the student's go.
+- Ask the student before spending more than the budget they gave you on model calls (ask for one before the first sweep, the pilot in step 2), and before choosing an idea if they didn't give one.
+- Never claim more than the data shows. Report failures and results that go against the idea. A run that ended in an error (a 429 from the provider, say) counts as a failure and is reported as one, with its error.
+- Stop before submitting: never upload to Canvas, and never open a pull request without the student's go.
 
 ## A human must verify everything before you submit
 

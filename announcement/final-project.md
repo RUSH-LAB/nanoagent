@@ -62,7 +62,7 @@ Before you open a pull request, your task must pass:
 ./run.sh check task=<name>
 ```
 
-Then pilot it: `./run.sh sweep 'tasks=[<name>]'` runs its 5 cases on every reference harness. With the default model, a pilot costs about 10 to 25 cents. If every harness solves all 5 cases, the task doesn't separate harnesses, so revise it to need more real work.
+Then pilot it: `./run.sh sweep 'tasks=[<name>]'` runs its 5 cases on every reference harness. With the default model, a pilot costs about 10 to 25 cents. If every harness solves all 5 cases in this one run each, the task doesn't separate harnesses, so revise it to need more real work.
 
 The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`.
 
@@ -75,7 +75,7 @@ To improve a harness or add your own, open the repo in Claude Code and type `/wr
 - Improve a provided harness by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
 - Add a new harness: your own agent, or a fork of an existing one when you change how it works inside (its loop, memory or context handling). It must be a command-line program (CLI). You pin its version and write a short runner so the benchmark can start it and record what it does. The skill walks you through it with a small, complete example.
 
-Then compare it with its baseline, the harness it builds on (for a harness all your own, the reference harnesses), on the same tasks and model, for example `./run.sh sweep 'tasks=[<task>,<task>]' 'harnesses=[<baseline>,<name>]' repeats=3`, and look at both in `./run.sh view`. `repeats` is how many runs each case gets on each harness and model; several show how stable the results are (report section 7).
+Then compare it with its baseline, the harness it builds on (for a harness all your own, the reference harnesses), on the same tasks and model, for example `./run.sh sweep 'tasks=[<task>,<task>]' 'harnesses=[<baseline>,<name>]' repeats=3`, and look at both in `./run.sh view`. `repeats` is how many runs each case gets on each harness and model; several show how stable the results are (report section 7). A sweep makes only the runs still missing, so the runs you already have count.
 
 The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in report section 6, Harness Modifications. It also needs an offline formalization step: turning each task's text skill into NanoAgent's formal task definition, done once before the runs. Count the tokens and cost of that formalization and report them as part of the harness's cost. After it, run the same use cases with the same user prompts, and the verifiers we provide judge the results. Not using the NanoAgent harness is 100% fine.
 
@@ -99,6 +99,8 @@ Open a pull request against the `student-benchmark` branch. Include:
 ## Final project (please read very carefully)
 
 Please submit your final report through Canvas as a PDF, following the format below. Only the report PDF should be submitted through Canvas.
+
+A LaTeX template for it is in `announcement/report-template/`. Copy that folder to `reports/<NetID>/`, with the NetID of one team member, and list your tasks, models and harnesses in its `report.yaml`. Then, from the top of the repo, run `uv run --with matplotlib reports/<NetID>/make_numbers.py`. It reads your runs in `outputs/` and writes the main figure, the Task 0 tables and `numbers.tex`, a macro for every number, so that every number in the report comes from the runs. matplotlib is used for this command only and is not added to the benchmark's environment. To make the PDF, install TeX (on macOS, MacTeX or `brew install --cask mactex-no-gui`; on Ubuntu or WSL2, `sudo apt install texlive-latex-extra latexmk`) and run `latexmk -pdf report.tex` in that folder, or upload the folder to Overleaf. The folder goes in your pull request with your harness.
 
 You must also check in your code through a pull request, as in Step 5 above. If that process does not work, you may send a separate ZIP file containing your code, Makefile, instructions for running the code, and a script that generates the main plot in your report.
 
@@ -188,11 +190,11 @@ Describe how you checked that the measurements are stable across multiple trials
 
 Be specific and brief.
 
-8. Experimental Results — 1–2 paragraphs per use case
+8. Experimental Results — 1–2 paragraphs per task
 
 Present the metric comparisons between your method and the baseline, holding the underlying LLM fixed for each harness comparison.
 
-For each use case, provide 1–2 paragraphs summarizing the experimental results and explaining what they show about your hypothesis.
+For each task, provide 1–2 paragraphs summarizing the experimental results and explaining what they show about your hypothesis.
 
 9. Conclusion — 1 paragraph
 
