@@ -1,8 +1,8 @@
-# QX-4418 lot 7 wafer 12 die 31, final test, site 2
-pattern,abcd,expected_y0y1,observed_y0y1,result
-1,0101,10,10,PASS
-2,0100,00,11,FAIL
-3,0110,10,10,PASS
-4,1101,10,10,PASS
-5,0001,01,11,FAIL
-6,1010,11,11,PASS
+# CMP2 2-bit magnitude comparator, lot 5108 wafer 11 die (7,30), final test, site 3
+pattern,a1,a0,b1,b0,exp_gt,exp_eq,obs_gt,obs_eq,result
+1,1,1,0,1,1,0,0,1,FAIL
+2,1,0,0,0,1,0,0,1,FAIL
+3,0,1,0,0,1,0,1,0,PASS
+4,1,0,1,1,0,0,0,0,PASS
+5,1,1,0,0,1,0,1,0,PASS
+6,0,1,1,0,0,0,0,0,PASS

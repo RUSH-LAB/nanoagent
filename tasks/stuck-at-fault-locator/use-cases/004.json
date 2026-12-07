@@ -1,5 +1,5 @@
 {
-  "prompt": "Before we send this part for failure analysis I'd like a fault hypothesis. Here's the netlist and the ATE datalog. Which single stuck-at fault fits every pattern?",
+  "prompt": "A customer sent a unit back and the bench retest of its adder block fails. Before it goes off to failure analysis I'd like a fault hypothesis. The netlist and the retest log are attached. Which single stuck-at fault fits?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "dut.v": "use-cases/files/004/dut.v",

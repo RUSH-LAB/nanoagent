@@ -1,5 +1,5 @@
 {
-  "prompt": "One of our parts failed final test. I've attached the gate-level netlist and the tester's datalog. Which single stuck-at fault explains the failures?",
+  "prompt": "Wafer sort flagged a die on our TC-12 test chip, in the full adder cell. I've attached the cell's netlist and the sort datalog. Assuming it's a single stuck-at fault, where is it?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "dut.v": "use-cases/files/001/dut.v",

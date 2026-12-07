@@ -1,5 +1,5 @@
 {
-  "prompt": "Which stuck-at fault would explain this datalog? The netlist of the block is attached too. Only one fault, please, the one that matches every pattern.",
+  "prompt": "quick one, the multiplier block is failing final test. netlist and datalog attached. if it's one stuck-at fault, which net and stuck at what?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "dut.v": "use-cases/files/005/dut.v",

@@ -1,8 +1,8 @@
-# MB-2090 lot 7 wafer 12 die 31, final test, site 2
-pattern,abcd,expected_y0y1,observed_y0y1,result
-1,0100,00,00,PASS
-2,0001,00,00,PASS
-3,1010,10,00,FAIL
-4,1100,11,00,FAIL
-5,1101,10,00,FAIL
-6,0111,00,00,PASS
+# ADD2 2-bit ripple-carry adder, RMA 24-117 returned unit, bench retest
+pattern,a1,a0,b1,b0,exp_s1,exp_s0,exp_c2,obs_s1,obs_s0,obs_c2,result
+1,0,1,0,0,0,1,0,0,1,0,PASS
+2,0,0,1,0,1,0,0,1,0,0,PASS
+3,0,0,0,0,0,0,0,0,0,0,PASS
+4,1,1,0,0,1,1,0,1,1,0,PASS
+5,0,1,1,1,0,0,1,0,0,0,FAIL
+6,1,1,1,1,1,0,1,1,0,1,PASS

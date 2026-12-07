@@ -1,14 +1,13 @@
-// MB-2090 gate-level netlist
-module dut (a, b, c, d, y0, y1);
-  input a, b, c, d;
-  output y0, y1;
-  wire n1, n2, n3, n4, n5, n6;
-  xor g1 (n1, b, d);
-  xor g2 (n2, n1, a);
-  not g3 (n3, n2);
-  nand g4 (n4, n3, c);
-  nand g5 (n5, n4, a);
-  not g6 (n6, n5);
-  and g7 (y0, n6, n4);
-  and g8 (y1, n3, n6);
+// add2: structural netlist
+module add2 (a1, a0, b1, b0, s1, s0, c2);
+  input a1, a0, b1, b0;
+  output s1, s0, c2;
+  wire c1, p1, g1, t1;
+  xor U1 (s0, a0, b0);
+  and U2 (c1, a0, b0);
+  xor U3 (p1, a1, b1);
+  xor U4 (s1, p1, c1);
+  and U5 (g1, a1, b1);
+  and U6 (t1, p1, c1);
+  or U7 (c2, g1, t1);
 endmodule

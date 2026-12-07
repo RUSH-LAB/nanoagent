@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you diagnose this failing die? Netlist and datalog from the tester are attached, and we're assuming a single stuck-at fault.",
+  "prompt": "We've got a comparator block failing at final test. The structural netlist and the tester's datalog are attached. Which single stuck-at fault explains what it's doing?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "dut.v": "use-cases/files/002/dut.v",

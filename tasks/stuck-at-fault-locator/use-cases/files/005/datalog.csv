@@ -1,8 +1,8 @@
-# LT-0533 lot 7 wafer 12 die 31, final test, site 2
-pattern,abcd,expected_y0y1,observed_y0y1,result
-1,1011,11,10,FAIL
-2,0001,11,10,FAIL
-3,0000,11,11,PASS
-4,1000,11,10,FAIL
-5,0011,11,10,FAIL
-6,0111,10,10,PASS
+# MUL22 2x2 array multiplier, lot 6233 wafer 19 die (3,17), final test, site 4
+pattern,a1,a0,b1,b0,exp_p3,exp_p2,exp_p1,exp_p0,obs_p3,obs_p2,obs_p1,obs_p0,result
+1,1,1,1,1,1,0,0,1,1,0,0,1,PASS
+2,0,0,0,0,0,0,0,0,0,0,0,0,PASS
+3,1,0,1,1,0,1,1,0,0,1,1,0,PASS
+4,1,1,1,0,0,1,1,0,1,0,0,1,FAIL
+5,0,1,1,1,0,0,1,1,0,0,1,1,PASS
+6,0,0,1,0,0,0,0,0,0,0,0,0,PASS

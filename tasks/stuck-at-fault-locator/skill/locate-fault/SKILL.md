@@ -13,7 +13,7 @@ A test engineer gives you a block's gate-level netlist (structural Verilog) and 
 
 ## The datalog
 
-One row per pattern: the bits applied to the primary inputs, in the order the column header names them (`abcd`), the outputs a good part gives (`expected_...`) and what this part gave (`observed_...`), in the header's output order, and PASS or FAIL.
+A CSV, after any `#` comment lines, with one row per pattern: a column per primary input holding the bit applied (headed by the input's name), then for each output what a good part gives (`exp_<output>`) and what this part gave (`obs_<output>`), and PASS or FAIL.
 
 ## The fault
 

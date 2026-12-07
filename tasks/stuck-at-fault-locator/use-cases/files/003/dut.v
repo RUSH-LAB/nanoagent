@@ -1,14 +1,16 @@
-// MB-2071 gate-level netlist
-module dut (a, b, c, d, y0, y1);
-  input a, b, c, d;
-  output y0, y1;
-  wire n1, n2, n3, n4, n5, n6;
-  not g1 (n1, d);
-  and g2 (n2, n1, b);
-  nand g3 (n3, n2, n1);
-  not g4 (n4, n3);
-  and g5 (n5, a, d);
-  or g6 (n6, n4, n5);
-  xor g7 (y0, n6, c);
-  not g8 (y1, a);
+// dec2to4: structural netlist
+module dec2to4 (en, a1, a0, y0, y1, y2, y3);
+  input en, a1, a0;
+  output y0, y1, y2, y3;
+  wire na1, na0, t0, t1, t2, t3;
+  not U1 (na1, a1);
+  not U2 (na0, a0);
+  and U3 (t0, na1, na0);
+  and U4 (y0, t0, en);
+  and U5 (t1, na1, a0);
+  and U6 (y1, t1, en);
+  and U7 (t2, a1, na0);
+  and U8 (y2, t2, en);
+  and U9 (t3, a1, a0);
+  and U10 (y3, t3, en);
 endmodule

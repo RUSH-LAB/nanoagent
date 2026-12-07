@@ -25,9 +25,8 @@ def circuit(case):
                                 for m in re.finditer(r"^\s*(and|or|nand|nor|xor|not)\s+\w+\s*\(([^)]*)\);", text, re.M))]
     with open(FILES / case / "datalog.csv", newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(line for line in handle if not line.startswith("#")))
-    pins = "".join(inputs)
-    log = [SimpleNamespace(inputs=r[pins], expected=r["expected_" + "".join(outputs)],
-                           observed=r["observed_" + "".join(outputs)]) for r in rows]
+    log = [SimpleNamespace(inputs="".join(r[pin] for pin in inputs), expected="".join(r[f"exp_{pin}"] for pin in outputs),
+                           observed="".join(r[f"obs_{pin}"] for pin in outputs)) for r in rows]
     return SimpleNamespace(inputs=inputs, outputs=outputs, gates=gates, log=log)
 
 
