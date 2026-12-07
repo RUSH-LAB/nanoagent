@@ -1,0 +1,6 @@
+include package.json
+include src/**
+include public/**
+exclude **/*.test.js
+exclude public/uploads/**
+include public/uploads/README.txt

@@ -1,0 +1,22 @@
+{
+  "prompt": "Priya just wrote: \"Before we upload the soil survey to the data repository we need the file manifest with checksums, same as last time.\" Can you do that for the soil-survey folder?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "soil-survey/README": "use-cases/files/003/soil-survey/README",
+    "soil-survey/Summary.csv": "use-cases/files/003/soil-survey/Summary.csv",
+    "soil-survey/archive-rules": "use-cases/files/003/soil-survey/archive-rules",
+    "soil-survey/data/codebook.txt": "use-cases/files/003/soil-survey/data/codebook.txt",
+    "soil-survey/data/site-A.csv": "use-cases/files/003/soil-survey/data/site-A.csv",
+    "soil-survey/data/site_b.csv": "use-cases/files/003/soil-survey/data/site_b.csv",
+    "soil-survey/data/tmp_merge.csv": "use-cases/files/003/soil-survey/data/tmp_merge.csv",
+    "soil-survey/data-raw/field_sheets.xlsx": "use-cases/files/003/soil-survey/data-raw/field_sheets.xlsx",
+    "soil-survey/data-raw/plots/plot-1.txt": "use-cases/files/003/soil-survey/data-raw/plots/plot-1.txt",
+    "soil-survey/data-raw/plots/tmp_scan.txt": "use-cases/files/003/soil-survey/data-raw/plots/tmp_scan.txt",
+    "soil-survey/readme-notes.txt": "use-cases/files/003/soil-survey/readme-notes.txt",
+    "soil-survey/scripts/Plot.R": "use-cases/files/003/soil-survey/scripts/Plot.R",
+    "soil-survey/scripts/clean.R": "use-cases/files/003/soil-survey/scripts/clean.R",
+    "soil-survey/scripts/old/clean_v1.R": "use-cases/files/003/soil-survey/scripts/old/clean_v1.R",
+    "soil-survey/scripts/tmp_scratch.R": "use-cases/files/003/soil-survey/scripts/tmp_scratch.R",
+    "soil-survey/summary_by_depth.csv": "use-cases/files/003/soil-survey/summary_by_depth.csv"
+  }
+}

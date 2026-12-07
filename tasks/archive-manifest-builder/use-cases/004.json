@@ -1,0 +1,22 @@
+{
+  "prompt": "manifest for the paper folder please, it's going to the journal tonight",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "paper/archive-rules": "use-cases/files/004/paper/archive-rules",
+    "paper/figures/fig1-draft.pdf": "use-cases/files/004/paper/figures/fig1-draft.pdf",
+    "paper/figures/fig1.pdf": "use-cases/files/004/paper/figures/fig1.pdf",
+    "paper/figures/fig10.pdf": "use-cases/files/004/paper/figures/fig10.pdf",
+    "paper/figures/fig2.pdf": "use-cases/files/004/paper/figures/fig2.pdf",
+    "paper/figures/fig3.png": "use-cases/files/004/paper/figures/fig3.png",
+    "paper/figures/figS.pdf": "use-cases/files/004/paper/figures/figS.pdf",
+    "paper/main.aux": "use-cases/files/004/paper/main.aux",
+    "paper/main.log": "use-cases/files/004/paper/main.log",
+    "paper/main.pdf": "use-cases/files/004/paper/main.pdf",
+    "paper/main.tex": "use-cases/files/004/paper/main.tex",
+    "paper/references.bib": "use-cases/files/004/paper/references.bib",
+    "paper/sections/appendix/proofs.tex": "use-cases/files/004/paper/sections/appendix/proofs.tex",
+    "paper/sections/intro.tex": "use-cases/files/004/paper/sections/intro.tex",
+    "paper/sections/method-old.tex": "use-cases/files/004/paper/sections/method-old.tex",
+    "paper/sections/method.tex": "use-cases/files/004/paper/sections/method.tex"
+  }
+}

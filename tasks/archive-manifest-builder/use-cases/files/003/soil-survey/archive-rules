@@ -1,0 +1,6 @@
+# Deposit for the data repository
+include README
+include **/*.csv
+include data-raw/**
+include scripts/*.R
+exclude **/tmp_*

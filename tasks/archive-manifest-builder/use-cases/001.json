@@ -1,0 +1,23 @@
+{
+  "prompt": "I'm sending the tidewatch source to a reviewer at NOAA tomorrow. Can you make the checksum manifest for it? The project is in the tidewatch folder.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "tidewatch/.gitignore": "use-cases/files/001/tidewatch/.gitignore",
+    "tidewatch/CHANGELOG.md": "use-cases/files/001/tidewatch/CHANGELOG.md",
+    "tidewatch/LICENSE": "use-cases/files/001/tidewatch/LICENSE",
+    "tidewatch/README.md": "use-cases/files/001/tidewatch/README.md",
+    "tidewatch/archive-rules": "use-cases/files/001/tidewatch/archive-rules",
+    "tidewatch/docs/api/gauge.md": "use-cases/files/001/tidewatch/docs/api/gauge.md",
+    "tidewatch/docs/img/logo.png": "use-cases/files/001/tidewatch/docs/img/logo.png",
+    "tidewatch/docs/index.md": "use-cases/files/001/tidewatch/docs/index.md",
+    "tidewatch/docs/usage.md": "use-cases/files/001/tidewatch/docs/usage.md",
+    "tidewatch/notes/todo.md": "use-cases/files/001/tidewatch/notes/todo.md",
+    "tidewatch/pyproject.toml": "use-cases/files/001/tidewatch/pyproject.toml",
+    "tidewatch/src/tidewatch/__init__.py": "use-cases/files/001/tidewatch/src/tidewatch/__init__.py",
+    "tidewatch/src/tidewatch/__pycache__/gauge.cpython-313.pyc": "use-cases/files/001/tidewatch/src/tidewatch/__pycache__/gauge.cpython-313.pyc",
+    "tidewatch/src/tidewatch/gauge.py": "use-cases/files/001/tidewatch/src/tidewatch/gauge.py",
+    "tidewatch/src/tidewatch/io/README.md": "use-cases/files/001/tidewatch/src/tidewatch/io/README.md",
+    "tidewatch/src/tidewatch/io/csvread.py": "use-cases/files/001/tidewatch/src/tidewatch/io/csvread.py",
+    "tidewatch/tests/test_gauge.py": "use-cases/files/001/tidewatch/tests/test_gauge.py"
+  }
+}

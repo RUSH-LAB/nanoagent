@@ -1,0 +1,20 @@
+{
+  "prompt": "Can you produce the archive manifest for shopfront? Ops compares it against what lands on the server after the deploy.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "shopfront/.env.example": "use-cases/files/005/shopfront/.env.example",
+    "shopfront/archive-rules": "use-cases/files/005/shopfront/archive-rules",
+    "shopfront/node_modules/left-pad/index.js": "use-cases/files/005/shopfront/node_modules/left-pad/index.js",
+    "shopfront/package-lock.json": "use-cases/files/005/shopfront/package-lock.json",
+    "shopfront/package.json": "use-cases/files/005/shopfront/package.json",
+    "shopfront/public/favicon.png": "use-cases/files/005/shopfront/public/favicon.png",
+    "shopfront/public/index.html": "use-cases/files/005/shopfront/public/index.html",
+    "shopfront/public/uploads/README.txt": "use-cases/files/005/shopfront/public/uploads/README.txt",
+    "shopfront/public/uploads/u-1042.jpg": "use-cases/files/005/shopfront/public/uploads/u-1042.jpg",
+    "shopfront/src/cart/__snapshots__/cart.test.js.snap": "use-cases/files/005/shopfront/src/cart/__snapshots__/cart.test.js.snap",
+    "shopfront/src/cart/cart.js": "use-cases/files/005/shopfront/src/cart/cart.js",
+    "shopfront/src/cart/cart.test.js": "use-cases/files/005/shopfront/src/cart/cart.test.js",
+    "shopfront/src/index.js": "use-cases/files/005/shopfront/src/index.js",
+    "shopfront/src/lib/money/format.js": "use-cases/files/005/shopfront/src/lib/money/format.js"
+  }
+}

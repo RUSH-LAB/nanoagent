@@ -1,0 +1,5 @@
+include main.tex
+include references.bib
+include sections/*.tex
+include figures/fig?.pdf
+exclude sections/*-old.tex

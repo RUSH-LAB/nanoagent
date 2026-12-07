@@ -1,0 +1,5 @@
+{
+  "name": "shopfront",
+  "version": "2.4.1",
+  "scripts": {"start": "node src/index.js"}
+}

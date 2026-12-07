@@ -1,0 +1,5 @@
+[project]
+name = "tidewatch"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2"]

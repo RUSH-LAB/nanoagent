@@ -1,0 +1,8 @@
+# What goes into the source archive we send out
+include *.md
+include pyproject.toml
+include src/**
+include docs/*.md
+
+exclude **/__pycache__/**
+exclude **/*.pyc

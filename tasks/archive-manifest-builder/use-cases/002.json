@@ -1,0 +1,21 @@
+{
+  "prompt": "I'm about to wipe my laptop and I'm backing up the book first. Could you make the manifest for my field-notes folder so I can check the copy on the external drive afterwards? Thanks!",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "field-notes/.DS_Store": "use-cases/files/002/field-notes/.DS_Store",
+    "field-notes/.editorconfig": "use-cases/files/002/field-notes/.editorconfig",
+    "field-notes/.github/workflows/build.yml": "use-cases/files/002/field-notes/.github/workflows/build.yml",
+    "field-notes/archive-rules": "use-cases/files/002/field-notes/archive-rules",
+    "field-notes/book.toml": "use-cases/files/002/field-notes/book.toml",
+    "field-notes/build.log": "use-cases/files/002/field-notes/build.log",
+    "field-notes/chapters/.DS_Store": "use-cases/files/002/field-notes/chapters/.DS_Store",
+    "field-notes/chapters/01-arrival.md": "use-cases/files/002/field-notes/chapters/01-arrival.md",
+    "field-notes/chapters/02-river.md": "use-cases/files/002/field-notes/chapters/02-river.md",
+    "field-notes/chapters/03-harmattan.md": "use-cases/files/002/field-notes/chapters/03-harmattan.md",
+    "field-notes/drafts/02-river-v1.md": "use-cases/files/002/field-notes/drafts/02-river-v1.md",
+    "field-notes/drafts/ideas.txt": "use-cases/files/002/field-notes/drafts/ideas.txt",
+    "field-notes/images/canoes.png": "use-cases/files/002/field-notes/images/canoes.png",
+    "field-notes/images/map.svg": "use-cases/files/002/field-notes/images/map.svg",
+    "field-notes/logs/build.log": "use-cases/files/002/field-notes/logs/build.log"
+  }
+}
