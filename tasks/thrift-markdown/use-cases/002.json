@@ -1,5 +1,5 @@
 {
-  "prompt": "We're doing a price check before opening. Green is the colour of the week. What's each item's price today, and which ones come off the floor? Export attached.",
+  "prompt": "Volunteering this morning and the manager left me a note: green tags are half off this week, and check the rail before we open. I've attached the till's list of tagged items. Can you tell me what each one sells for today and which ones have to come off the floor?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

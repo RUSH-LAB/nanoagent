@@ -1,5 +1,5 @@
 {
-  "prompt": "Sale day! Orange tags are this week's half price. What does each of these sell for today and what should go to the back? I've attached the till export.",
+  "prompt": "The window display is all orange-tag stuff because orange is our half-price colour this week. Before I write the window cards, can you work out what everything in the attached till export sells for today, and which items should go to the back instead?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
