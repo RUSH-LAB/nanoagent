@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you reconcile {{-1m|%B}}? I've attached the bank statement and the ledger export. For each reference I'd like both sides and the difference, and then the total that's out.",
+  "prompt": "Our new accountant takes over the books on Monday and I'd like {{-1m|%B}} clean before then. Can you reconcile the attached bank statement against the ledger export by reference? For each one I want both sides and the difference, then the total that's out.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
