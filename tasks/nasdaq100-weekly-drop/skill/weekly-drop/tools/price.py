@@ -1,10 +1,11 @@
-"""The price engine over a trade tape (trades.csv: time,symbol,price; New York time).
+"""The price engine over a tick file (trades.csv: time,symbol,type,price,orig_time,orig_price; New York time).
 
     python price.py SYMBOL "YYYY-MM-DD HH:MM[:SS]"            the last trade of SYMBOL at or before that moment
     python price.py SYMBOL "YYYY-MM-DD HH:MM[:SS]" "YYYY-MM-DD HH:MM[:SS]"   every trade of SYMBOL from the first moment to the second
 
 It reads trades.csv in the current folder, or the file named by the environment variable TRADES.
-Each trade prints as `SYMBOL YYYY-MM-DD HH:MM:SS PRICE`, whatever session it was in.
+Each trade prints as `SYMBOL YYYY-MM-DD HH:MM:SS PRICE`, whatever session it was in, as first reported: it skips the
+cancel and correction rows and does not apply them.
 """
 
 import csv
@@ -25,7 +26,7 @@ def main():
         sys.exit(__doc__)
     symbol, times = sys.argv[1], [moment(arg) for arg in sys.argv[2:]]
     with open(os.environ.get("TRADES", "trades.csv"), encoding="utf-8", newline="") as file:
-        trades = [row for row in csv.DictReader(file) if row["symbol"] == symbol]
+        trades = [row for row in csv.DictReader(file) if row["symbol"] == symbol and row["type"] == "trade"]
     trades.sort(key=lambda row: row["time"])
     if len(times) == 1:
         trades = [row for row in trades if moment(row["time"]) <= times[0]][-1:]

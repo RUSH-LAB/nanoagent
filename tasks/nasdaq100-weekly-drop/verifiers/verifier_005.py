@@ -1,4 +1,5 @@
-"""Use case 005 of nasdaq100-weekly-drop: the moment is 2026-07-06 07:00, New York time, as its prompt says."""
+"""Use case 005 of nasdaq100-weekly-drop: the moment is 2026-07-06 07:00, New York time, one of the moments its prompt
+could mean, each giving the same answer."""
 
 from weekly_drop import check as check_symbols
 from weekly_drop import weekly_drops

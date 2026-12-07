@@ -1,11 +1,10 @@
 {
-  "prompt": "Morning! It's Saturday, October 17, 2026, 9 am New York time, and I'm doing my weekly portfolio review. Which Nasdaq-100 stocks fell 5% or more over the past week, and by how much? Everything I pulled is in this folder: the member list I saved at the start of the month, the notices feed, the market calendar, the trade tape and its corrections.",
+  "prompt": "Morning! Sitting down for my Saturday portfolio review (it's the 17th). Which Nasdaq-100 stocks fell 5% or more over the past week, and by how much? Everything I pulled is in the folder, including the member list I saved at the start of the month.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "constituents.json": "use-cases/files/001/constituents.json",
-    "notices.txt": "use-cases/files/001/notices.txt",
     "calendar.csv": "use-cases/files/001/calendar.csv",
-    "trades.csv": "use-cases/files/001/trades.csv",
-    "trade_corrections.csv": "use-cases/files/001/trade_corrections.csv"
+    "nasdaq100_2026-10-02.csv": "use-cases/files/001/nasdaq100_2026-10-02.csv",
+    "notices.txt": "use-cases/files/001/notices.txt",
+    "trades.csv": "use-cases/files/001/trades.csv"
   }
 }

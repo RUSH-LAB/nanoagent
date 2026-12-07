@@ -1,11 +1,10 @@
 {
-  "prompt": "Forwarding this from our risk desk: \"Please send back the Nasdaq-100 constituents that dropped 5% or more over the past week, with each one's change, as of 10:00 am Eastern on Thursday, December 3, 2026. The data snapshot we took at that time is attached: members, the notices feed, the trading calendar, the full trade tape and the trade corrections.\" Can you work it out for me?",
+  "prompt": "Can you work this out for me?\n\n---------- Forwarded message ---------\nFrom: Risk Desk\nDate: Thu, Dec 3, 2026 at 10:14 AM\nSubject: NDX weekly movers\n\nHi, could you send back the Nasdaq-100 names that are down 5% or more on the week, with each one's move, as of this morning's 10:00 snapshot? Snapshot attached.\n\nThanks,\nRisk",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "constituents.json": "use-cases/files/003/constituents.json",
-    "notices.txt": "use-cases/files/003/notices.txt",
     "calendar.csv": "use-cases/files/003/calendar.csv",
-    "trades.csv": "use-cases/files/003/trades.csv",
-    "trade_corrections.csv": "use-cases/files/003/trade_corrections.csv"
+    "nasdaq100_2026-11-20.csv": "use-cases/files/003/nasdaq100_2026-11-20.csv",
+    "notices.txt": "use-cases/files/003/notices.txt",
+    "trades.csv": "use-cases/files/003/trades.csv"
   }
 }

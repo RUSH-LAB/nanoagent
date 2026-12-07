@@ -4,7 +4,8 @@ close before it joined) to the end session's close, rounded to two decimals half
 Also what every verifier checks: the final reply's last <answer> block holds exactly those, one "SYMBOL -x.xx%" line
 each, in ascending order of symbol.
 
-The structured files (calendar.csv, trades.csv, trade_corrections.csv, constituents.json) are read from the case's starting files. What the
+The structured files (calendar.csv, the tick file trades.csv with its cancels and corrections, and the member list
+nasdaq100_<date saved>.csv, holding every change in force by the end of that date) are read from the case's starting files. What the
 case's notices.txt says, in prose, is held by each verifier as NOTICES, one dict per notice in the order published:
     {"kind": "index", "index": name, "add": symbol, "remove": symbol, "effective": date, "when": "open" | "close"}
                                                      a change "prior to market open on" or "after the close of trading on" a date, or its revision
@@ -41,20 +42,23 @@ def load(case, notices):
     """The case's starting files, read from tasks/nasdaq100-weekly-drop/use-cases/files/<case>/, and its notices."""
     folder = FILES / case
     sessions = [(row["date"], stamp(f"{row['date']} {row['open']}"), stamp(f"{row['date']} {row['close']}")) for row in rows(folder / "calendar.csv")]
-    fixes = {(row["symbol"], row["trade_time"], row["trade_price"]): row for row in rows(folder / "trade_corrections.csv")}
+    tape = rows(folder / "trades.csv")
+    fixes = {(row["symbol"], row["orig_time"], row["orig_price"]): row for row in tape if row["type"] != "trade"}
     trades = {}
-    for row in rows(folder / "trades.csv"):
-        fix = fixes.get((row["symbol"], row["time"], row["price"]))
-        if fix and fix["action"] == "cancel":
+    for row in tape:
+        if row["type"] != "trade":
             continue
-        price = fix["corrected_price"] if fix else row["price"]
+        fix = fixes.get((row["symbol"], row["time"], row["price"]))
+        if fix and fix["type"] == "cancel":
+            continue
+        price = fix["price"] if fix else row["price"]
         trades.setdefault(row["symbol"], []).append((stamp(row["time"]), Decimal(price)))
-    snapshot = json.loads((folder / "constituents.json").read_text(encoding="utf-8"))
+    [saved] = folder.glob("nasdaq100_*.csv")
     return {
         "sessions": sorted(sessions),
         "trades": {symbol: sorted(prints) for symbol, prints in trades.items()},
-        "as_of": stamp(snapshot["as_of"]),
-        "members": [member["symbol"] for member in snapshot["members"]],
+        "as_of": stamp(saved.stem.removeprefix("nasdaq100_") + " 23:59:59"),
+        "members": [row["Symbol"] for row in rows(saved)],
         "notices": notices,
     }
 

@@ -1,28 +1,27 @@
 ---
 name: weekly-drop
-description: Find the Nasdaq-100 members that fell 5% or more over the past week, from a pinned member list, published notices, a market calendar and a trade tape with its corrections.
+description: Find the Nasdaq-100 members that fell 5% or more over the past week, from a saved member list, the news published since, a market calendar and tick data.
 ---
 
 # Nasdaq-100 members down 5% or more over the past week
 
-Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of a moment they give: a date and a time of day, always New York time. Call it **the moment**. Answer from the files in the workspace only, never from what you know about markets or live data, and follow every rule below: each one can change the answer.
+Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of when they ask, which they tell you in New York time. Call it **the moment**. People often give it loosely ("Saturday morning", "before Tuesday's open", "about 2"); every moment they could mean gives the same answer. Answer from the files in the workspace only, never from what you know about markets or live data, and follow every rule below: each one can change the answer.
 
 ## The files
 
-- `constituents.json`: the index members as of the time `as_of`: `{"as_of": "YYYY-MM-DD HH:MM", "members": [{"symbol", "company"}, ...]}`.
-- `notices.txt`: the notices published up to the moment, oldest first, each starting `Published: YYYY-MM-DD HH:MM ET`: index changes, stock splits, spin-offs, ticker changes, dividends and other company news, in their own words. Read every one; Step 2 and Step 3 say which ones matter and how.
+- `nasdaq100_YYYY-MM-DD.csv` (`Symbol,Company Name`): the index members as Nasdaq's website listed them, saved after trading on the date in the file's name. It holds every membership change in force by the end of that date.
+- `notices.txt`: the news published up to the moment, oldest first, each item starting `Published: YYYY-MM-DD HH:MM ET`: index changes, stock splits, spin-offs, ticker changes, dividends and other company news, in their own words. Read every one; Step 2 and Step 3 say which ones matter and how.
 - `calendar.csv` (`date,open,close`): every trading session, with its open and close time. A date not listed has no session (a weekend or a market holiday). Some sessions close early.
-- `trades.csv` (`time,symbol,price`): every trade, in time order, from pre-market (from 04:00) through after-hours (until 20:00), under the symbol the stock traded under at that time. All times are New York time (`YYYY-MM-DD HH:MM:SS`).
-- `trade_corrections.csv` (`reported,symbol,trade_time,trade_price,action,corrected_price`): trades on the tape later busted or fixed, each naming the trade by its symbol, time and price as the tape has them. `cancel`: the trade never happened; drop it. `correct`: the trade happened at `corrected_price` instead. Apply every row before you use the tape.
+- `trades.csv` (`time,symbol,type,price,orig_time,orig_price`): the tick data up to the moment, in time order, from pre-market (from 04:00) through after-hours (until 20:00). All times are New York time (`YYYY-MM-DD HH:MM:SS`). A `trade` row is a trade at `price`, under the symbol the stock traded under at that time. A `cancel` or `correction` row, at the time it was reported, fixes the earlier trade of its symbol at `orig_time` and `orig_price`: after a `cancel` that trade never happened, so drop it; after a `correction` it happened at this row's `price` instead. Apply every cancel and correction before you use the trades.
 
 ## The price engine
 
-`tools/price.py`, in the folder of this skill, looks up the tape. Run it from the workspace (or set `TRADES` to the tape's path):
+`tools/price.py`, in the folder of this skill, looks up the trades. Run it from the workspace (or set `TRADES` to the file's path):
 
-- `python <skill folder>/tools/price.py SYMBOL "YYYY-MM-DD HH:MM[:SS]"` prints the last trade of SYMBOL at or before that moment, as `SYMBOL time price`, whatever session it was in. It prints the tape as reported and does not apply `trade_corrections.csv`.
+- `python <skill folder>/tools/price.py SYMBOL "YYYY-MM-DD HH:MM[:SS]"` prints the last trade of SYMBOL at or before that moment, as `SYMBOL time price`, whatever session it was in. It prints trades as first reported: it skips the cancel and correction rows and does not apply them.
 - `python <skill folder>/tools/price.py SYMBOL FROM TO` prints every trade of SYMBOL from the moment FROM to the moment TO, both included.
 
-You may read `trades.csv` directly instead. Either way, the corrections and the rules below decide which trade is a stock's close.
+You may read `trades.csv` directly instead. Either way, the cancels, the corrections and the rules below decide which trade is a stock's close.
 
 ## Step 1: the week
 
@@ -34,12 +33,12 @@ The week is never counted in sessions (a week with a holiday has fewer) and neve
 
 ## Step 2: the members
 
-Start from the members in `constituents.json`. Only a notice that a stock will become a component of the **Nasdaq-100 Index** (NDX) itself, replacing another, changes membership. Nasdaq's other indexes (the Nasdaq Q-50, the Nasdaq Next Generation 100 and the like) never do, whatever stocks they name.
+Start from the members in the saved member list. Only a notice that a stock will become a component of the **Nasdaq-100 Index** (NDX) itself, replacing another, changes membership. Nasdaq's other indexes (the Nasdaq Q-50, the Nasdaq Next Generation 100 and the like) never do, whatever stocks they name.
 
 - A change "prior to market open on" a date is in force from 09:30 that day. A change "after the close of trading on" a date is in force from that session's close time in `calendar.csv`, which on an early-close day is earlier than 16:00.
-- A notice may name a stock by its company name alone; `constituents.json` gives each member's company name.
+- A notice may name a stock by its company name alone; the member list gives each member's company name.
 - When a later notice changes the date of a change announced earlier, the latest notice's date is the one that holds. When a later notice says a change announced earlier will not take place, it never happens.
-- Apply, in date order, every change in force after `as_of` and at or before the moment: the new stock joins and the stock it replaces leaves. A change in force only after the moment has not happened yet: ignore it.
+- Apply, in date order, every change in force after the end of the date the member list was saved and at or before the moment: the new stock joins and the stock it replaces leaves. A change in force only after the moment has not happened yet: ignore it.
 - A stock that joined during the week is a member, measured only from when it joined (Step 3); a stock removed by the moment is not in the answer.
 
 A ticker change does not change membership: from 09:30 on the date the notice says the new symbol starts trading, the member is known by its new symbol, and its trades before that date are under its old one. Use the symbol a stock has at the moment in the answer, and the symbol it traded under on each date when you look up its trades.
