@@ -1,0 +1,4 @@
+{
+  "prompt": "Our puzzle hunt team is stuck on the last clue of round three, everything else is solved. It's this:\n\nGdvf gaf mhszg cfggfs xm fufsp dqzbfs hq gaf zfrxqy sxnqy, sfdy gafj hq rcxrvbhzf xsyfs zgdsghqt msxj gaf xbc, dqy pxn bhcc mhqy gaf qdjf xm gaf efszxq bax zgxcf gaf gsxeap.\n\nAny idea how it's encoded and what it says?",
+  "verifier": "verifiers/verifier_003.py"
+}
