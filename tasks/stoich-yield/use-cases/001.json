@@ -1,0 +1,4 @@
+{
+  "prompt": "Chem homework question: 10.0 g of propane, C3H8, is burned with 10.0 g of O2, giving CO2 and H2O. Balance the equation, tell me which reactant is limiting, and what's the theoretical yield of CO2 in grams?",
+  "verifier": "verifiers/verifier_001.py"
+}

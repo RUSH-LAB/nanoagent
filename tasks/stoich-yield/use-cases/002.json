@@ -1,0 +1,4 @@
+{
+  "prompt": "In lab today I heated 12.5 g of blue copper(II) sulfate pentahydrate, CuSO4·5H2O, until it turned white and all the water was driven off as H2O, leaving anhydrous CuSO4. What mass of CuSO4 should I have got in theory? Please also give the balanced equation and the limiting reagent for my report.",
+  "verifier": "verifiers/verifier_002.py"
+}

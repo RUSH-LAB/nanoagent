@@ -1,0 +1,4 @@
+{
+  "prompt": "Phosphoric acid is made by treating phosphate rock, Ca3(PO4)2, with sulfuric acid, H2SO4, which gives CaSO4 and H3PO4. If we start with 100 g of each, what's the balanced equation, which one runs out first, and how many grams of H3PO4 can we make at most?",
+  "verifier": "verifiers/verifier_004.py"
+}

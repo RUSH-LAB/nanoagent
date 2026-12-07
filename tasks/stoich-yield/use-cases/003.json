@@ -1,0 +1,4 @@
+{
+  "prompt": "A blast furnace problem from my textbook: 250 g of iron(III) oxide, Fe2O3, is reduced by carbon monoxide, CO, which is in excess, to iron metal (Fe) and CO2. Balance it and find the theoretical yield of Fe and the limiting reagent.",
+  "verifier": "verifiers/verifier_003.py"
+}

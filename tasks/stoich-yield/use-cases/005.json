@@ -1,0 +1,4 @@
+{
+  "prompt": "We put 3.1773 g of copper wire (Cu) into a solution with 16.9874 g of silver nitrate, AgNO3, and it forms Cu(NO3)2 and silver metal, Ag. Masses are from the analytical balance. Balanced equation, limiting reagent and theoretical yield of Ag, please.",
+  "verifier": "verifiers/verifier_005.py"
+}
