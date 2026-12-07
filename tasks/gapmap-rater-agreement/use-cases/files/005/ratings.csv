@@ -1,11 +1,13 @@
-gap_id,concept_a,concept_b,R1,R2,R3,R4
-G01,retrieval augmented generation,low resource languages,novel,novel,novel,partly_novel
-G02,large language model,question answering,not_novel,not_novel,not_novel,not_novel
-G03,chain of thought,code generation,partly_novel,partly_novel,novel,partly_novel
-G04,instruction tuning,sign language,novel,novel,novel,novel
-G05,dense retrieval,open domain qa,not_novel,partly_novel,not_novel,not_novel
-G06,reinforcement learning from human feedback,summarization,novel,novel,partly_novel,
-G07,knowledge distillation,speech recognition,partly_novel,not_novel,partly_novel,partly_novel
-G08,multimodal pretraining,scientific figures,novel,novel,novel,novel
-G09,named entity recognition,biomedical text,not_novel,not_novel,,not_novel
-G10,in context learning,tabular data,partly_novel,novel,partly_novel,partly_novel
+gap_id,concept_a,concept_b,R1,R2,R3,R4,R5
+G01,retrieval augmentation,clinical notes,novel,novel,partly_novel,novel,novel
+G02,knowledge distillation,low-resource asr,partly_novel,partly_novel,partly_novel,novel,novel
+G03,contrastive learning,code search,not_novel,not_novel,not_novel,not_novel,not_novel
+G04,diffusion model,molecule design,novel,partly_novel,novel,novel,partly_novel
+G05,prompt tuning,tabular data,partly_novel,novel,partly_novel,partly_novel,
+G06,sparse attention,genomics,novel,novel,novel,novel,novel
+G07,active learning,content moderation,not_novel,partly_novel,not_novel,not_novel,not_novel
+G08,federated learning,keyboard prediction,not_novel,not_novel,not_novel,not_novel,not_novel
+G09,mixture of experts,machine translation,partly_novel,not_novel,partly_novel,partly_novel,
+G10,causal inference,recommender systems,novel,partly_novel,novel,novel,not_novel
+G11,state space model,music generation,novel,novel,novel,partly_novel,novel
+G12,self-training,named entity recognition,not_novel,novel,not_novel,not_novel,not_novel
