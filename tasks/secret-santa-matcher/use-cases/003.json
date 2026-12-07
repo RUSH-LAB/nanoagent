@@ -1,4 +1,4 @@
 {
-  "prompt": "Two couples, Ava and Ben, Cleo and Dev. We want a gift chain where each of us gives to one person and it goes all the way round the four of us in one loop. Obviously not your own partner, and Ava and Cleo had each other last year so not again. Can you work out the chain?",
+  "prompt": "Two couples doing presents together this year: me (Marisol) and my husband Pete, and our friends Aisha and Jun. We'd like a chain where each of us gives to one person and it goes all the way round the four of us in a single loop. Obviously nobody gets their own partner, and Aisha and I had each other last year, so not again. Can you work out the chain?",
   "verifier": "verifiers/verifier_003.py"
 }

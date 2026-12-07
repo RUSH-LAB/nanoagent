@@ -3,9 +3,9 @@ must be one loop (santa.py)."""
 
 from santa import answer, check_answer
 
-PEOPLE = ['Omar', 'Pia', 'Quinn', 'Sam', 'Tess', 'Uma']
+PEOPLE = ['Darnell', 'Wen', 'Sofia', 'Kofi', 'Hannah', 'Ruth']
 # (giver, receiver) pairs ruled out: couples and households both ways; last year's draw and requests one way.
-EXCLUDED = [('Omar', 'Pia'), ('Pia', 'Omar'), ('Quinn', 'Sam'), ('Quinn', 'Tess'), ('Sam', 'Tess'), ('Tess', 'Quinn'), ('Tess', 'Uma'), ('Uma', 'Quinn')]
+EXCLUDED = [('Darnell', 'Wen'), ('Wen', 'Darnell'), ('Sofia', 'Kofi'), ('Sofia', 'Hannah'), ('Kofi', 'Hannah'), ('Hannah', 'Sofia'), ('Hannah', 'Ruth'), ('Ruth', 'Sofia')]
 ONE_LOOP = True
 EXPECTED = answer(PEOPLE, EXCLUDED, ONE_LOOP)
 

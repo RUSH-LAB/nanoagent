@@ -1,4 +1,4 @@
 {
-  "prompt": "Office gift swap again! Same six as last year: Omar, Pia, Quinn, Sam, Tess and Uma. We do the reveal going round the table, so it needs to be a single loop. Last year Omar had Pia, Pia had Omar, Quinn had Sam, Sam had Tess, Tess had Uma and Uma had Quinn, and nobody wants the same person twice in a row. Also Quinn and Tess started dating, so keep them apart. Who gets whom?",
+  "prompt": "Office gift swap again! Same six as last year: Darnell, Wen, Sofia, Kofi, Hannah and Ruth. We do the reveal going round the table, so it has to be one single loop. Last year Darnell had Wen, Wen had Darnell, Sofia had Kofi, Kofi had Hannah, Hannah had Ruth and Ruth had Sofia, and nobody wants the same person two years running. Also Sofia and Hannah have started dating, so keep them apart. Who gets whom?",
   "verifier": "verifiers/verifier_002.py"
 }
