@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm writing about the 2007 Pisco earthquake. From the USGS catalog, list every quake of magnitude 6.0 or more within 400 km of Lima during 2007 in Lima's local time, and say which was largest and which was closest to the city.",
+  "prompt": "I'm working on a long read for the anniversary of the Pisco earthquake and want the full picture for Lima that year: every magnitude 6 or larger quake within 400 km of the city in 2007 according to USGS, plus which one was biggest and which was nearest to Lima.",
   "verifier": "verifiers/verifier_003.py",
   "hosts": [
     "earthquake.usgs.gov"

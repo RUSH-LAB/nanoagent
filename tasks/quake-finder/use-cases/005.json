@@ -1,5 +1,5 @@
 {
-  "prompt": "Pull the quakes from USGS for me: magnitude 5.0 and up, within 600 km of Manila, over calendar year 2013 as Manila counts it (Philippine time, not UTC). I need the list plus the largest and the closest.",
+  "prompt": "usgs quakes 5.0 and up within 600 km of manila during 2013, I need the list, the biggest and the closest. it's for the disaster prep module I'm teaching next term",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "earthquake.usgs.gov"
