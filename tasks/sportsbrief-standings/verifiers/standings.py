@@ -1,6 +1,7 @@
 """What every sportsbrief-standings verifier shares: the case's schedule.csv (every team's games, with scores once
 played), the student's rules (src/plugin/rules.py: through, records, win_pct, order_key, games_behind, standings,
-copied below with the teams taken from the schedule), and the reply's one line per team checked."""
+copied below with the teams taken from the schedule), and the reply's one line per team checked. A case whose dates
+move with the run (all but 002) passes the run's date, and its schedule is read as the run gives it (rundate.render)."""
 
 import csv
 import json
@@ -54,18 +55,22 @@ def games_behind(leader, record):
     return ((leader["wins"] - record["wins"]) + (record["losses"] - leader["losses"])) / 2
 
 
-def schedule(case):
+def schedule(case, today=None):
     """(every team A to Z, the played games) of the case's schedule.csv; unplayed games have no scores."""
-    with (FILES / case / "schedule.csv").open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    text = (FILES / case / "schedule.csv").read_text(encoding="utf-8")
+    if today:
+        from rundate import render  # only a relative case's verifier has the module rundate
+
+        text = render(text, today)
+    rows = list(csv.DictReader(text.splitlines()))
     teams = sorted({row["Home"] for row in rows} | {row["Away"] for row in rows})
     games = [{"date": row["Date"], "home": row["Home"], "away": row["Away"], "home_score": int(row["Home score"]),
               "away_score": int(row["Away score"])} for row in rows if row["Home score"]]
     return teams, games
 
 
-def answer(case, through_date):
-    teams, games = schedule(case)
+def answer(case, through_date, today=None):
+    teams, games = schedule(case, today)
     ranked = sorted(records(through(games, through_date), teams), key=order_key)
     leader = ranked[0]
     return [f"{rank}. {r['team']}: {r['wins']}-{r['losses']}, {win_pct(r)}, GB {games_behind(leader, r):.1f}, "

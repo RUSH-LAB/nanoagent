@@ -1,6 +1,7 @@
 {
-  "prompt": "Pro-am standings for the newsletter, as of July 17. The schedule I attached has some later results too, leave those out.",
+  "prompt": "Pro-am standings for the newsletter, as of {{-6d|%B %-d}}. The schedule I attached has some later results too, leave those out.",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "schedule.csv": "use-cases/files/005/schedule.csv"
   }

@@ -1,8 +1,10 @@
 """Use case 003 of sportsbrief-standings: a team with no games yet is 0-0 and ranks above winless teams with a negative differential."""
 
+from rundate import day, today
 from standings import answer, check_answer
 
-EXPECTED = answer("003", "2027-01-26")  # the case's schedule.csv through the date the prompt names
+# The case's schedule.csv as the run gives it, through the date the prompt names.
+EXPECTED = answer("003", day("-7d>tue", today).isoformat(), today)
 
 
 def check(run):

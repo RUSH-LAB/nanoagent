@@ -1,6 +1,7 @@
 {
-  "prompt": "I run a Tuesday night rec league. Attached is our schedule with the games so far and the upcoming ones. Can you put together the standings after this week (January 26)? Dunk Tank only joined this month.",
+  "prompt": "I run a Tuesday night rec league. Attached is our schedule with the games so far and the upcoming ones. Can you put together the standings after Tuesday's games ({{-7d>tue|%B %-d}})? Dunk Tank only just joined.",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "schedule.csv": "use-cases/files/003/schedule.csv"
   }

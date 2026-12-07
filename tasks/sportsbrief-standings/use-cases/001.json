@@ -1,6 +1,7 @@
 {
-  "prompt": "Writing the Gulf Coast league recap for Monday. Can you give me the standings through October 26? I've attached the season's schedule with results.",
+  "prompt": "Writing the Gulf Coast league recap. Can you give me the standings through {{-4d|%B %-d}}? I've attached the season's schedule with results.",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "schedule.csv": "use-cases/files/001/schedule.csv"
   }

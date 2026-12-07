@@ -1,11 +1,11 @@
 Date,Home,Away,Home score,Away score
-2027-01-12,Backdoor Cuts,Brick City,52,48
-2027-01-12,Free Throwers,Zone Busters,61,55
-2027-01-19,Pick and Roll,Brick City,58,41
-2027-01-19,Zone Busters,Backdoor Cuts,47,50
-2027-01-26,Brick City,Free Throwers,39,57
-2027-01-26,Pick and Roll,Zone Busters,49,53
-2027-02-02,Dunk Tank,Brick City,,
-2027-02-02,Backdoor Cuts,Free Throwers,,
-2027-02-09,Dunk Tank,Pick and Roll,,
-2027-02-09,Zone Busters,Brick City,,
+{{-7d>tue-14d}},Backdoor Cuts,Brick City,52,48
+{{-7d>tue-14d}},Free Throwers,Zone Busters,61,55
+{{-7d>tue-7d}},Pick and Roll,Brick City,58,41
+{{-7d>tue-7d}},Zone Busters,Backdoor Cuts,47,50
+{{-7d>tue}},Brick City,Free Throwers,39,57
+{{-7d>tue}},Pick and Roll,Zone Busters,49,53
+{{-7d>tue+7d}},Dunk Tank,Brick City,,
+{{-7d>tue+7d}},Backdoor Cuts,Free Throwers,,
+{{-7d>tue+14d}},Dunk Tank,Pick and Roll,,
+{{-7d>tue+14d}},Zone Busters,Brick City,,

@@ -1,8 +1,10 @@
 """Use case 004 of sportsbrief-standings: postponements leave a team with a negative games-behind figure."""
 
+from rundate import day, today
 from standings import answer, check_answer
 
-EXPECTED = answer("004", "2027-03-25")  # the case's schedule.csv through the date the prompt names
+# The case's schedule.csv as the run gives it, through the date the prompt names.
+EXPECTED = answer("004", day("-1d", today).isoformat(), today)
 
 
 def check(run):
