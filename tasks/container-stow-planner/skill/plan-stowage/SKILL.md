@@ -36,7 +36,7 @@ The planner tells you the port rotation (the order the ship calls at the dischar
 
 Try every pair of containers in the draft: swap their slots and check the resulting plan against every rule. A short Python script is the reliable way. Keep every swap whose plan breaks nothing.
 
-## The reply
+## Output format
 
 Say briefly what the draft breaks and how the swap fixes it, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding one line per swap that fixes the draft: `Swap: <container> and <container>`, the two container numbers exactly as in the files, the alphabetically earlier first, and the lines sorted alphabetically. If no single swap fixes the draft, the one line is `Swap: none`. For example:
 
