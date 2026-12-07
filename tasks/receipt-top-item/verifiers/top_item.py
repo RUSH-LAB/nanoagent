@@ -1,18 +1,19 @@
-"""The shared solver and check of receipt-top-item: the receipt the photo shows, remade from its seed by the
-submission's make_receipt, and its item with the highest line total."""
+"""The shared solver and check of receipt-top-item: the receipt the photo shows (receipts.py) and the item that cost the
+most, its printed amount less any discount printed under it."""
 
 import json
 import re
 from pathlib import Path
 
-from contract import ReceiptInput
-from receipt import make_receipt
+from receipts import RECEIPTS, net
 
 
-def expected(seed: int) -> list[str]:
-    made, _ = make_receipt(ReceiptInput(seed))
-    line = next(line for line in made.lines if line.name == made.item)
-    return [f"Item: {line.name}", f"Line total: {line.line_total:.2f}"]
+def expected(case: str) -> list[str]:
+    items = RECEIPTS[case]["items"]
+    top = max(items, key=net)
+    if [net(item) for item in items].count(net(top)) != 1:
+        raise ValueError(f"case {case}: two items cost the most")
+    return [f"Item: {top[0]}", f"Cost: {net(top):.2f}"]
 
 
 def answer_lines(run):
@@ -28,4 +29,4 @@ def check_item(run, expected: list[str]) -> dict:
         return {"correct": False, "reason": "no <answer> block in the final reply"}
     if got != expected:
         return {"correct": False, "reason": f"the answer is {got}, not {expected}"}
-    return {"correct": True, "reason": "the item with the highest line total, and that total"}
+    return {"correct": True, "reason": "the item that cost the most, and what it cost"}

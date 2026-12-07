@@ -1,5 +1,5 @@
 {
-  "prompt": "Trying to cut my grocery bill. Looking at this receipt, which item cost me the most in total?",
+  "prompt": "Did a big weekend shop for a barbecue and the total made me wince. What was the single most expensive thing in it? Receipt attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "receipt.jpg": "use-cases/files/002/receipt.jpg"

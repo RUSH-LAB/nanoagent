@@ -1,5 +1,5 @@
 {
-  "prompt": "My roommate and I split groceries and the rule is the biggest charge on the receipt gets paid by whoever wanted it. Which item was the biggest charge, and how much was it?",
+  "prompt": "What did I spend the most on in this grocery run? Photo of the receipt attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "receipt.jpg": "use-cases/files/004/receipt.jpg"

@@ -1,10 +1,8 @@
-"""Use case 005 of receipt-top-item: the photo of the submission's receipt for seed 618008."""
+"""Use case 005 of receipt-top-item: the item that cost the most on receipt 005 (receipts.py)."""
 
 from top_item import check_item, expected
 
-# The receipt in the photo: the submission's receipt for this seed.
-SEED = 618008
-EXPECTED = expected(SEED)
+EXPECTED = expected("005")
 
 
 def check(run):
