@@ -1,5 +1,5 @@
 {
-  "prompt": "I exported our infra access policy to policy.json. Before Thursday's audit I need the full effective access matrix, every user against every resource and action, plus everyone's group memberships.",
+  "prompt": "I've attached the export of our infra access policy. Before Thursday's audit I need the full effective access matrix, every user against every resource and action, plus everyone's group memberships.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "policy.json": "use-cases/files/002/policy.json"

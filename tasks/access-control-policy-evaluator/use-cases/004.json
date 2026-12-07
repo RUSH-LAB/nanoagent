@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm trying to figure out why Kim can't approve Q4 in the ledger even though we gave her a direct rule for it. The access policy is attached as policy.json. Can you evaluate the whole thing so I can see where it's coming from?",
+  "prompt": "I'm trying to figure out why Kim can't approve Q4 in the ledger even though we gave her a direct rule for it. The access policy export is attached. Can you evaluate the whole thing so I can see where it's coming from?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "policy.json": "use-cases/files/004/policy.json"

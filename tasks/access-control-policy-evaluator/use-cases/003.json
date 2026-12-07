@@ -1,5 +1,5 @@
 {
-  "prompt": "legal asked me to confirm who can actually get into their folders on the drive and who can't. the permissions export is policy.json, can you work it out",
+  "prompt": "legal asked me to confirm who can actually get into their folders on the drive and who can't. the permissions export is attached, can you work it out",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "policy.json": "use-cases/files/003/policy.json"

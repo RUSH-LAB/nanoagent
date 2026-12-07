@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you go through the permissions on the studio's shared drive? I exported them to policy.json. I want to see exactly who can view and edit what, and which groups everyone ends up in.",
+  "prompt": "Can you go through the permissions on the studio's shared drive? I exported them, the file's attached. I want to see exactly who can view and edit what, and which groups everyone ends up in.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "policy.json": "use-cases/files/001/policy.json"
