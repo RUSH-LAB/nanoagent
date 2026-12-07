@@ -1,33 +1,30 @@
-heading price privacy page-2
-checkbox confirm filter invoice orders node-2-0
-checkbox wishlist save product continue plan password node-2-1
-heading profile rating close upgrade remove track checkout node-2-2
-button details browse quantity summary node-2-3
-link notifications payment invoice close shipping summary gift node-2-4
-checkbox help gift checkout reports cart node-2-5
-checkbox continue summary download track node-2-6
-button continue reports more edit terms node-2-7
-textbox contact reviews reorder gift add node-2-8
-listitem apply submit track close item address node-2-9
-tab billing phone privacy item details message node-2-10
-tab reports edit checkout billing subscribe download confirm node-2-11
-listitem size upgrade rating change reports subscribe node-2-12
-image price summary checkout cart compare node-2-13
-tab view track sort home item contact node-2-14
-button checkout login size cart share upgrade summary node-2-15
-textbox terms history upload wishlist node-2-16
-button sort help reorder item close product cart node-2-17
-menuitem upgrade update update reorder change node-2-18
-image confirm status address sort billing phone node-2-19
-image cancel share details account node-2-20
-button contact submit view billing node-2-21
-badge 12 unread
-textbox cart quantity download settings previous wishlist delivery node-2-22
-listitem support reports wishlist upgrade help upload message node-2-23
-tab submit upgrade language details sort review cart node-2-24
-tab upgrade cancel plan account node-2-25
-badge 6 unread
-textbox save update save change price account node-2-26
-button home reorder upgrade phone coupon subscribe checkout node-2-27
-textbox privacy privacy summary plan help node-2-28
-heading wishlist details profile plan edit node-2-29
+banner
+  link "Ledgerline"
+  navigation "Main"
+    link "Dashboard"
+    link "Invoices"
+    link "Clients"
+    link "Settings"
+  button "Account menu"
+navigation "Settings"
+  StaticText "Offer ends in 04:31:06"
+  link "Profile"
+  link "Security"
+  link "Notifications"
+  link "Billing"
+main
+  heading "Security" [level=1]
+  heading "Password" [level=2]
+  StaticText "Last changed 3 months ago"
+  button "Change password"
+  heading "Two-step verification" [level=2]
+  switch "Two-step verification" [checked]
+  StaticText "Codes are sent by authenticator app"
+  button "Show recovery codes"
+  iframe "Advertisement" src=https://ads.adpoint.net/serve?slot=38831
+  heading "Signed-in devices" [level=2]
+  table "Devices"
+    row "MacBook Pro, Chrome, this device"
+    row "iPhone 15, Ledgerline app"
+    row "Windows PC, Edge"
+  button "Sign out of all other devices"

@@ -1,37 +1,28 @@
-heading quantity delivery page-1
-image email previous edit team billing product node-1-0
-tab password edit sort language message node-1-1
-tab more status next subscribe sort reorder privacy node-1-2
-heading contact shipping payment continue delete reviews node-1-3
-image apply support return save node-1-4
-checkbox summary more reorder payment coupon contact node-1-5
-heading cancel view quantity reports continue node-1-6
-checkbox address reports settings edit checkout billing node-1-7
-checkbox history view contact status node-1-8
-image details price download browse details item node-1-9
-image language change sort payment node-1-10
-textbox invoice upgrade show details node-1-11
-listitem previous invoice previous search shipping rating node-1-12
-heading address delete billing login total compare checkout node-1-13
-listitem history menu coupon submit product home message node-1-14
-listitem next home reorder search logout notifications download node-1-15
-listitem share terms order contact change node-1-16
-session token-672411bf
-image change back item continue node-1-17
-listitem change upgrade cart back confirm confirm share node-1-18
-checkbox details gift profile reviews track delete node-1-19
-heading checkout back review next reorder sort total node-1-20
-textbox shipping more download export node-1-21
-button payment filter history history compare manage search node-1-22
-image download phone product email node-1-23
-textbox review security save cancel node-1-24
-textbox wishlist return message payment invoice node-1-25
-link rating email language contact language node-1-26
-textbox upgrade orders show filter previous cart add node-1-27
-textbox filter more upload total subscribe delete node-1-28
-menuitem cart review coupon plan support details node-1-29
-listitem cancel update size orders delete shipping terms node-1-30
-button remove status quantity password summary support next node-1-31
-menuitem shipping size settings download plan back shipping node-1-32
-textbox next track help summary node-1-33
-heading confirm payment security login total add node-1-34
+banner
+  status "6 new"
+  link "Tidewater Goods admin"
+  searchbox "Search orders, products, customers"
+  button "Notifications"
+  button "Store menu"
+navigation "Sidebar"
+  link "Overview"
+  status "9 new"
+  link "Orders"
+  link "Products"
+  link "Customers"
+  link "Reports"
+  link "Settings"
+main
+  heading "Orders" [level=1]
+  button "Export"
+  button "Create order"
+  tablist
+    tab "All" [selected]
+    tab "Unfulfilled"
+    tab "Unpaid"
+    tab "Open"
+  table "Orders"
+    row "#4471 Priya Natarajan, paid, unfulfilled, $86.00"
+    row "#4470 Glen Abernathy, paid, fulfilled, $142.50"
+    row "#4469 Sofia Reyes, pending, unfulfilled, $39.00"
+    row "#4468 Theo Lindqvist, paid, fulfilled, $64.25"

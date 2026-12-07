@@ -1,36 +1,23 @@
-heading orders summary page-2
-heading coupon logout team support node-2-0
-tab reports manage privacy invoice more summary node-2-1
-checkbox wishlist cart show review notifications cart node-2-2
-listitem profile checkout more remove save submit price node-2-3
-menuitem filter privacy support security reviews share track node-2-4
-textbox help next show share login size node-2-5
-menuitem settings size wishlist team delete account privacy node-2-6
-link view logout price email add node-2-7
-heading previous plan payment remove phone status node-2-8
-checkbox menu product edit phone cancel download node-2-9
-heading phone address view support account sort node-2-10
-ad banner campaign-29886
-button account team email more summary phone node-2-11
-link sort reorder save save order node-2-12
-textbox save contact email plan node-2-13
-checkbox total add size item terms node-2-14
-listitem rating size summary notifications terms help manage node-2-15
-link upgrade edit quantity close support continue manage node-2-16
-session token-3aab5cee
-link track more privacy apply notifications home node-2-17
-heading add security profile previous node-2-18
-textbox help settings upload billing email node-2-19
-button plan home track privacy product delivery node-2-20
-image order delivery close reviews node-2-21
-heading email invoice change home manage node-2-22
-menuitem total upgrade order cancel node-2-23
-heading remove product add security change node-2-24
-button profile cancel review profile rating node-2-25
-tab invoice submit delivery product remove node-2-26
-checkbox cart export address change reports node-2-27
-textbox home manage item privacy reviews continue node-2-28
-checkbox history compare account shipping node-2-29
-textbox view add edit coupon node-2-30
-image wishlist summary return team rating menu node-2-31
-textbox item terms terms return node-2-32
+banner
+  link "Tidewater Goods admin"
+  searchbox "Search orders, products, customers"
+  button "Notifications"
+  button "Store menu"
+navigation "Sidebar"
+  link "Overview"
+  link "Orders"
+  link "Products"
+  link "Customers"
+  link "Reports"
+  link "Live chat" url=/chat?sid=c90b4ff404
+  status "Last updated 6:55 AM"
+  link "Settings"
+main
+  heading "Customers" [level=1]
+  button "Add customer"
+  textbox "Filter customers"
+  table "Customers"
+    row "Priya Natarajan, Portland OR, 6 orders, $512.00 spent"
+    row "Glen Abernathy, Bend OR, 2 orders, $203.50 spent"
+    row "Sofia Reyes, Tacoma WA, 1 order, $39.00 spent"
+  link "Customer segments"

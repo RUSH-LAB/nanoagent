@@ -1,33 +1,24 @@
-heading reports review page-0
-checkbox track privacy submit show node-0-0
-checkbox share cart details product team node-0-1
-textbox share show profile orders billing message node-0-2
-button back view logout export node-0-3
-tab rating next previous view team node-0-4
-textbox history continue phone billing back upload node-0-5
-image reports manage status help language apply node-0-6
-image password support wishlist add confirm node-0-7
-ad banner campaign-9533
-link details next cancel quantity node-0-8
-image payment quantity download help node-0-9
-checkbox login profile sort rating security node-0-10
-link update filter next product notifications node-0-11
-tab cancel filter wishlist payment view browse invoice node-0-12
-tab terms item apply search node-0-13
-link privacy reports item size compare node-0-14
-textbox next message track delivery review manage profile node-0-15
-button browse support update cancel help node-0-16
-heading cart size change change node-0-17
-tab support search terms product cart support add node-0-18
-image reports save total upgrade profile item node-0-19
-link upload support details wishlist save node-0-20
-textbox size home invoice account node-0-21
-textbox shipping help browse save node-0-22
-checkbox reviews history change rating search node-0-23
-textbox size home compare apply download item email node-0-24
-textbox change delete summary next node-0-25
-image home update gift subscribe upload node-0-26
-tab sort upload billing delete previous account size node-0-27
-listitem password subscribe privacy export update gift back node-0-28
-link email return summary track show node-0-29
-menuitem reports password help billing node-0-30
+banner
+  link "Brightpath Internet Help Center"
+  searchbox "Search help articles"
+  link "Sign in"
+main
+  iframe "Advertisement" src=https://ads.adpoint.net/serve?slot=40976
+  navigation "Breadcrumb"
+    link "Help Center"
+    link "Wi-Fi & equipment"
+  StaticText "Offer ends in 03:48:46"
+  heading "Restart your modem and router" [level=1]
+  StaticText "Updated for the BP-500 gateway"
+  list
+    listitem: Unplug the power cord from the back of the gateway.
+    listitem: Wait 30 seconds.
+    listitem: Plug it back in and wait for the light to turn solid white.
+    listitem: Reconnect your devices to your Wi-Fi network.
+  heading "Still not working?" [level=2]
+  link "Run a line check"
+  link "Contact support"
+  status "Last updated 6:09 AM"
+  group "Was this article helpful?"
+    button "Yes"
+    button "No"

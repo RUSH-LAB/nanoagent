@@ -1,5 +1,5 @@
 {
-  "prompt": "Two of these snapshots look like different pages to me (one has a changed menu entry), but run the dedup properly and tell me which page states we end up with.",
+  "prompt": "Two of these admin snapshots look like different pages to me (one has a renamed menu entry), but run the dedup properly and tell me which page states we end up with.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "snapshots/cap-001.txt": "use-cases/files/005/snapshots/cap-001.txt",

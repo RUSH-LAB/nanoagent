@@ -1,39 +1,29 @@
-heading change orders page-2
-button next orders support shipping node-2-0
-listitem password delivery contact close node-2-1
-checkbox show next reviews billing size node-2-2
-link settings cart manage save node-2-3
-textbox details reports team edit team continue node-2-4
-tab delivery gift remove price update more node-2-5
-checkbox cart return more compare settings compare node-2-6
-textbox delete quantity shipping apply track node-2-7
-menuitem phone previous total back team shipping node-2-8
-image delete notifications compare phone settings edit node-2-9
-heading billing terms coupon review security sort node-2-10
-image save checkout upload cancel logout search gift node-2-11
-tab show payment filter more product sort node-2-12
-menuitem reports message reviews delivery close node-2-13
-link download status size coupon order orders node-2-14
-menuitem status continue cancel notifications continue plan plan node-2-15
-textbox change show invoice reviews node-2-16
-button gift delivery coupon plan change manage node-2-17
-link next privacy menu shipping home coupon order node-2-18
-image logout remove upload total notifications node-2-19
-textbox plan filter coupon product item node-2-20
-image return help price cancel edit payment close node-2-21
-textbox continue help invoice item more node-2-22
-textbox back wishlist manage product node-2-23
-heading menu submit submit details size node-2-24
-link email invoice continue account search invoice node-2-25
-link summary help reviews item password upgrade node-2-26
-tab orders status share track home security password node-2-27
-heading phone confirm more update contact close share node-2-28
-menuitem password rating delivery more order menu delivery node-2-29
-tab total rating payment account node-2-30
-listitem billing order cancel billing review manage status node-2-31
-tab edit login next checkout change node-2-32
-heading coupon reorder continue manage download node-2-33
-link confirm security track back node-2-34
-button billing checkout notifications profile team email node-2-35
-image item export team payment node-2-36
-ad banner campaign-1587
+banner
+  StaticText "Offer ends in 03:44:09"
+  link "Kettle & Crumb"
+  navigation "Shop"
+    link "Coffee"
+    link "Tea"
+    link "Brewing gear"
+    link "Gifts"
+  searchbox "Search"
+  link "Wishlist"
+  link "Bag"
+main
+  heading "Your wishlist" [level=1]
+  StaticText "3 items"
+  StaticText "Offer ends in 20:14:23"
+  list
+    listitem
+      link "Single-origin Ethiopia Guji, 250 g"
+      StaticText "$19.00"
+      button "Move to bag"
+    listitem
+      link "Cast iron teapot, 0.8 l"
+      StaticText "$54.00"
+      button "Move to bag"
+    listitem
+      link "Bamboo tea tray"
+      StaticText "Out of stock"
+      button "Notify me"
+  button "Share wishlist"

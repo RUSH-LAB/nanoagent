@@ -1,5 +1,5 @@
 {
-  "prompt": "Our state graph has too many nodes again. Please group the attached captures into page states so I can merge them.",
+  "prompt": "Our state graph for the help center has too many nodes again. Please group the attached captures into page states so I can merge them.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "snapshots/cap-001.txt": "use-cases/files/004/snapshots/cap-001.txt",

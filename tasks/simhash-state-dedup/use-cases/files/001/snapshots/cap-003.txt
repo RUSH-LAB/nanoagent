@@ -1,37 +1,33 @@
-heading plan submit page-0
-button rating total return total node-0-0
-heading back settings menu privacy upgrade phone node-0-1
-button more shipping close billing node-0-2
-menuitem edit delete search message node-0-3
-menuitem confirm review coupon settings checkout orders export node-0-4
-checkbox orders confirm notifications terms logout node-0-5
-ad banner campaign-69527
-image edit browse terms billing next rating phone node-0-6
-button terms more email size node-0-7
-listitem terms address account reports help node-0-8
-heading subscribe upload invoice plan support return node-0-9
-menuitem address gift settings edit terms message notifications node-0-10
-heading track menu delete upload node-0-11
-button team manage history review export add reorder node-0-12
-checkbox sort email summary logout node-0-13
-button details reorder price share node-0-14
-button reports cancel cancel cancel continue node-0-15
-button item checkout change delete size node-0-16
-heading submit quantity email download invoice order logout node-0-17
-checkbox continue manage reorder export total reorder delivery node-0-18
-image address support confirm add node-0-19
-ad banner campaign-36415
-checkbox terms order share payment checkout history node-0-20
-checkbox change reports reorder close node-0-21
-textbox share status download status notifications change node-0-22
-checkbox view phone home payment password node-0-23
-checkbox review continue login track address node-0-24
-button product edit share return continue subscribe settings node-0-25
-tab message return wishlist total node-0-26
-button plan address cart account share node-0-27
-link summary size delete invoice node-0-28
-tab close export reorder status status settings close node-0-29
-listitem terms summary language cart privacy node-0-30
-tab product settings subscribe manage back download node-0-31
-link support support download rating team edit checkout node-0-32
-listitem download cancel add manage node-0-33
+banner
+  link "Fernhill Supply home"
+  search
+    searchbox "Search Fernhill Supply"
+    button "Search"
+  link "Account"
+  link "Cart"
+main
+  heading "Your cart" [level=1]
+  list "Cart items"
+    listitem
+      link "Waxed canvas tote, olive"
+      spinbutton "Quantity": "1"
+      StaticText "$68.00"
+      button "Remove Waxed canvas tote"
+    listitem
+      link "Merino crew socks, 3 pack"
+      spinbutton "Quantity": "2"
+      StaticText "$42.00"
+      button "Remove Merino crew socks"
+  textbox "Promo code"
+  button "Apply"
+  StaticText "Subtotal: $110.00"
+  StaticText "Offer ends in 01:33:58"
+  button "Check out"
+  link "Continue shopping"
+contentinfo
+  status "8 new"
+  link "Shipping & returns"
+  link "Contact us"
+  iframe "Advertisement" src=https://ads.adpoint.net/serve?slot=52711
+  link "Privacy policy"
+  StaticText "© Fernhill Supply Co."
