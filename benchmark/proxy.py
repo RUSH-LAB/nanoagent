@@ -19,9 +19,12 @@ connection, up to :data:`RESENDS` times, each one logged (``resent``). A break a
 is never re-sent.
 
 Every model request is logged to ``raw/model/calls.jsonl`` as sent (its body without the conversation, tools
-and instructions), with OpenRouter's status and generation id and its clock (started_at, first_event_at, ended_at), and kept whole: ``raw/model/NNN.request.json``,
+and instructions), with OpenRouter's status and generation id, the response's ``Content-Type`` and ``Content-Encoding`` (``content_type``,
+``content_encoding``, None when it sent none) and its clock (started_at, first_event_at, ended_at), and kept whole: ``raw/model/NNN.request.json``,
 the JSON body as sent before gzip, and ``NNN.response``, the response's bytes as they arrived, numbered in
-the order the requests came. The first model request's system prompt and tools, as sent, are
+the order the requests came. The harness's ``Accept-Encoding`` goes on to OpenRouter, which compresses a
+response that is not streamed when the harness accepts it (Hermes's context summaries come back gzipped), so a
+response's bytes are read back (:func:`answer`) through the encoding it declared. The first model request's system prompt and tools, as sent, are
 :meth:`Proxy.setup`, and the text the harness put in its requests (:meth:`Proxy.injected`) is read from
 them as sent. A model request OpenRouter does not answer with success,
 or that breaks on the way, fails the run (:attr:`Proxy.failure`); a POST to any other path but a token
@@ -263,16 +266,34 @@ def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_outp
     return body
 
 
-def events(data: bytes) -> list[dict[str, Any]]:
+def events(text: str) -> list[dict[str, Any]]:
     """A streamed response's events: the JSON of each ``data:`` line, but the closing ``[DONE]``."""
-    return [json.loads(line[5:]) for line in data.decode().splitlines() if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
+    return [json.loads(line[5:]) for line in text.splitlines() if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
 
 
-def reported(path: str, data: bytes) -> dict[str, Any] | None:
-    """The usage a streamed response to ``path``'s API reports, in that API's terms, None when it reports
-    none: the Messages API's message_start usage as its last message_delta updates it, the Responses API's
-    finished response's, the last chat completions chunk's. OpenRouter puts the call's cost in it (``cost``, USD)."""
-    found = events(data)
+def answer(call: dict[str, Any], data: bytes) -> tuple[bool, list[dict[str, Any]]]:
+    """A model call's response (``data``, its bytes as kept) read through the ``Content-Encoding`` and
+    ``Content-Type`` its record in calls.jsonl (``call``) holds: whether it was streamed, and its events, or
+    the one JSON body of a response that was not. A clear failure for any other encoding or type."""
+    encoding, kind = call["content_encoding"], (call["content_type"] or "").split(";")[0].strip()
+    if encoding == "gzip":
+        data = gzip.decompress(data)
+    elif encoding not in {None, "identity"}:
+        raise RuntimeError(f"model call {call['call']:03d}'s response came with Content-Encoding {encoding}, which the proxy does not read")
+    if kind == "text/event-stream":
+        return True, events(data.decode())
+    if kind == "application/json":
+        return False, [json.loads(data)]
+    raise RuntimeError(f"model call {call['call']:03d}'s response came with Content-Type {call['content_type']}, neither a stream (text/event-stream) nor JSON")
+
+
+def reported(path: str, streamed: bool, found: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The usage a response to ``path``'s API reports (``found``, from :func:`answer`), in that API's terms,
+    None when it reports none: a response not streamed, its body's; a streamed one, the Messages API's
+    message_start usage as its last message_delta updates it, the Responses API's finished response's, the
+    last chat completions chunk's. OpenRouter puts the call's cost in it (``cost``, USD)."""
+    if not streamed:
+        return found[0].get("usage")
     if path.endswith(MESSAGES):
         deltas = [event["usage"] for event in found if event.get("type") == "message_delta"]
         if not deltas:
@@ -296,10 +317,11 @@ def spent(raw: Path) -> tuple[dict[str, int], float]:
         call = json.loads(line)
         if "call" not in call or call["status"] >= 300:
             continue
-        path, data = call["path"].split("?")[0], (raw / f"{call['call']:03d}.response").read_bytes()
-        found = reported(path, data)
+        path = call["path"].split("?")[0]
+        streamed, answered = answer(call, (raw / f"{call['call']:03d}.response").read_bytes())
+        found = reported(path, streamed, answered)
         if found is None:
-            if not any(event.get("type") in {"error", "response.failed"} or event.get("error") for event in events(data)):
+            if not any(event.get("type") in {"error", "response.failed"} or event.get("error") for event in answered):
                 raise RuntimeError(f"model call {call['call']:03d} ({path}) was answered with success but its response reports no usage")
             continue
         if "cost" not in found:
@@ -544,6 +566,7 @@ class Proxy:
                     proxy.clocks.append(clock)
                 proxy.record({
                     "t": started, **clock, "path": self.path, "status": response.status, "generation_id": response.getheader("x-generation-id"),
+                    "content_type": response.getheader("Content-Type"), "content_encoding": response.getheader("Content-Encoding"),
                     "client_closed": client_closed, "resent": resent,
                     "body": {name: value for name, value in body.items() if name not in BULK},
                 })
