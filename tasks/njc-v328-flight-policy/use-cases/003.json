@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you sort out a flight for an analyst from our Ottawa office? She's going Toronto to Cairo on February 8 for the water ministers' meeting, with written authorization from her director. Her words: \"Book me to Cairo for the water ministers' meeting, please, in business class if I'm entitled to it.\" The search export is search_results.csv.",
+  "prompt": "Can you sort out a flight for an analyst from our Ottawa office? She's going Toronto to Cairo on February 8 for the water ministers' meeting, with written authorization from her director. Her words: \"Book me to Cairo for the water ministers' meeting, please, in business class if I'm entitled to it.\" The search export is attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

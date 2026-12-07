@@ -1,5 +1,5 @@
 {
-  "prompt": "The audit team lead in Ottawa wants three seats Ottawa to Calgary on Monday, December 14, for herself and her two auditors: \"Please book the three of us on the Monday morning flight to Calgary for the field audit. We're all covered by the team's standing authority.\" What's on file is a blanket travel authority from their director, issued to the three-person audit team for audit trips in Canada in fiscal 2026-27. Nothing else has been signed for this trip. The search is in search_results.csv. Can I book it?",
+  "prompt": "The audit team lead in Ottawa wants three seats Ottawa to Calgary on Monday, December 14, for herself and her two auditors: \"Please book the three of us on the Monday morning flight to Calgary for the field audit. We're all covered by the team's standing authority.\" What's on file is a blanket travel authority from their director, issued to the three-person audit team for audit trips in Canada in fiscal 2026-27. Nothing else has been signed for this trip. The search is attached. Can I book it?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
