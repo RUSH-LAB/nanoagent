@@ -1,9 +1,10 @@
-"""Use case 005 of triage-similar-incidents: the student's history for seed 5, new incident NEW-5."""
+"""Use case 005 of triage-similar-incidents: the checkout team's history; one past incident repeats the new one."""
 
 from similar import check as check_answer
-from similar import solve
+from similar import closest
 
-EXPECTED = solve("005", 5, 200, "NEW-5")
+NOTES = "Checkout error rate jumped to 18 percent at 10:32, right after cart-service 3.14.0 went out. Errors are 500s from POST /cart/checkout with 'promo code lookup failed: context deadline exceeded'. The promotions service looks healthy on its own dashboard."  # the new incident's notes, as the prompt quotes them
+EXPECTED = closest("005", NOTES)
 
 
 def check(run):

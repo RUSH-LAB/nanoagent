@@ -1,7 +1,7 @@
 {
-  "prompt": "Just got paged for inventory-db. The alert notes say: \"maybe today weekend 16:22 utc when the queue backed up on db-61 admins in eu-central-1 hit stale prices for 181 minutes dashboards showed heap usage near 3077 calls on postgres primary root cause looked like a retry storm touching the pager noted\" Our incident history export is attached. Has this happened before? Which past incident is it, so I can see how it was fixed?",
+  "prompt": "Just got paged for inventory-db. The alert notes say: \"inventory-db primary at 100% CPU since 16:20 UTC. Slow query log is full of the stock reconciliation query doing a sequential scan on stock_levels. Replication lag on both replicas is above 90 seconds and product pages are showing stale stock counts.\" Our incident history export is attached. Has this happened before? Which past incident is it, so I can see how it was fixed?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "incident-history.jsonl": "use-cases/files/001/incidents/incidents-1-200.jsonl"
+    "incident-history.jsonl": "use-cases/files/001/incident-history.jsonl"
   }
 }

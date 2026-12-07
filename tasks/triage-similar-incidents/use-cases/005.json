@@ -1,7 +1,7 @@
 {
-  "prompt": "Our status page lead pasted these notes for the billing-batch incident: \"pager today noted 09:04 utc when writes stalled on cache-27 root cause looked like clock skew touching the webhook dispatcher we traced it to a runaway cron job in load balancer a second wave where cache hit ratio collapsed followed weekend ongoing\" Before we escalate, which past incident in the attached history looks like the same thing?",
+  "prompt": "Our status page lead pasted these notes for the checkout-api incident: \"Checkout error rate jumped to 18 percent at 10:32, right after cart-service 3.14.0 went out. Errors are 500s from POST /cart/checkout with 'promo code lookup failed: context deadline exceeded'. The promotions service looks healthy on its own dashboard.\" Before we escalate, which past incident in the attached history looks like the same thing?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "incident-history.jsonl": "use-cases/files/005/incidents/incidents-5-200.jsonl"
+    "incident-history.jsonl": "use-cases/files/005/incident-history.jsonl"
   }
 }

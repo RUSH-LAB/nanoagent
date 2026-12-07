@@ -1,25 +1,27 @@
-"""The five cases' shared solver and check (copied into tasks/triage-similar-incidents/verifiers/similar.py): runs the
-student's link.verify_task, unchanged, on the case's incident history and the new incident, and reads from its details
-the past incident(s) whose summary has the highest Jaccard similarity over word 3-grams with the new one. The files sit
-where the student's verify_task expects them (incidents/incidents-<seed>-<count>.jsonl and new-<seed>-<count>.jsonl
-under the case's folder); the person attaches the history under another name and pastes the new incident's notes."""
+"""The five cases' shared solver and check (copied into tasks/triage-similar-incidents/verifiers/similar.py): the past
+incidents in the case's history whose summary has the highest Jaccard similarity over word 3-grams with the notes the
+prompt quotes."""
 
 import json
 import re
 from pathlib import Path
-from types import SimpleNamespace
-
-from link import verify_task
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 
 
-def solve(case, seed, count, new_id):
-    arguments = SimpleNamespace(seed=seed, count=count, new_id=SimpleNamespace(value=new_id))
-    output = SimpleNamespace(incidents_file=f"incidents/incidents-{seed}-{count}.jsonl",
-                             new_id=SimpleNamespace(value=new_id), match_id="", jaccard=-1.0, resolution="")
-    details = verify_task(arguments, output, None, FILES / case)["details"]
-    return [f"Match: {incident}" for incident in details["best_matches"]]
+def phrases(text):
+    """Every run of three words (lowercased runs of letters and digits); a shorter text is one phrase of all its words."""
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {" ".join(words[i:i + 3]) for i in range(len(words) - 2)} or {" ".join(words)}
+
+
+def closest(case, notes):
+    """One "Match: <id>" line per past incident with the highest similarity, ties all named."""
+    history = [json.loads(line) for line in (FILES / case / "incident-history.jsonl").read_text().splitlines()]
+    query = phrases(notes)
+    similarity = {r["id"]: len(query & phrases(r["summary"])) / len(query | phrases(r["summary"])) for r in history}
+    best = max(similarity.values())
+    return [f"Match: {i}" for i in sorted(similarity) if similarity[i] == best]
 
 
 def answer_lines(run):

@@ -1,9 +1,10 @@
-"""Use case 001 of triage-similar-incidents: the student's history for seed 1, new incident NEW-2."""
+"""Use case 001 of triage-similar-incidents: the inventory team's history; one past incident repeats the new one."""
 
 from similar import check as check_answer
-from similar import solve
+from similar import closest
 
-EXPECTED = solve("001", 1, 200, "NEW-2")
+NOTES = 'inventory-db primary at 100% CPU since 16:20 UTC. Slow query log is full of the stock reconciliation query doing a sequential scan on stock_levels. Replication lag on both replicas is above 90 seconds and product pages are showing stale stock counts.'  # the new incident's notes, as the prompt quotes them
+EXPECTED = closest("001", NOTES)
 
 
 def check(run):

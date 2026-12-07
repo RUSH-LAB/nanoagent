@@ -1,7 +1,7 @@
 {
-  "prompt": "New incident on shipping-tracker, notes from the responder: \"seeing ongoing reopened shift stopped draining in ap-south-1 for shipping-tracker data team joined while latency spiked near rabbitmq broker admins in ap-northeast-1 hit missing orders for 166 minutes investigation pointed to a bad config push after deploy 1561 root cause looked like clock skew touching the read replica retries made service mesh again noted overnight\" I've attached the export of our past incidents. Which one is this closest to?",
+  "prompt": "New incident on shipping-tracker, notes from the responder: \"shipping-tracker stopped updating parcel statuses at 09:15. The carrier webhook endpoint is returning 401 and the queue of unprocessed carrier events keeps growing. Looks like the carrier rotated the signing secret again.\" I've attached the export of our past incidents. Which one is this closest to?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "incident-history.jsonl": "use-cases/files/002/incidents/incidents-2-200.jsonl"
+    "incident-history.jsonl": "use-cases/files/002/incident-history.jsonl"
   }
 }
