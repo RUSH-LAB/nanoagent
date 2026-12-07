@@ -1,5 +1,5 @@
 {
-  "prompt": "batch3_export.csv is the third screening batch. Same as before please: synonyms from synonyms.csv, plurals merged, cleaned concepts into concepts.csv. Heads up that a couple of studies came through with weird keyword formatting.",
+  "prompt": "Attached is the third screening batch. Same as before please: our synonym list (also attached), plurals merged, cleaned concepts into concepts.csv. Heads up that a couple of studies came through with weird keyword formatting.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "batch3_export.csv": "use-cases/files/003/batch3_export.csv",

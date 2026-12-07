@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the screening export for our evidence gap map (screening_export.csv) and the team's synonyms.csv. Can you turn the author keywords into clean concepts the usual way, merging plurals, and save it as concepts.csv?",
+  "prompt": "Here's the screening export for our evidence gap map and the team's synonym list. Can you turn the author keywords into clean concepts the usual way, merging plurals, and save it as concepts.csv?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "screening_export.csv": "use-cases/files/001/screening_export.csv",

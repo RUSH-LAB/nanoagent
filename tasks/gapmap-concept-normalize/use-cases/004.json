@@ -1,5 +1,5 @@
 {
-  "prompt": "Forwarding from Maya: \"Week 14 export attached (export_week14.csv). Can someone run the concept cleaning on it with the team synonyms and plural merging and drop it in concepts_week14.csv?\" I've put synonyms.csv next to it.",
+  "prompt": "Forwarding from Maya: \"Week 14 export attached. Can someone run the concept cleaning on it with the team synonyms and plural merging and drop it in concepts_week14.csv?\" I've attached our synonym list too.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "export_week14.csv": "use-cases/files/004/export_week14.csv",
