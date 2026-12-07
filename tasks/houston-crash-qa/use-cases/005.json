@@ -1,5 +1,5 @@
 {
-  "prompt": "How many people in total were injured in crashes involving three or more vehicles? The data is in crashes_2024.csv.",
+  "prompt": "How many people in total were injured in crashes involving three or more vehicles? The 2024 crash data is attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "crashes_2024.csv": "use-cases/files/005/crashes_2024.csv"

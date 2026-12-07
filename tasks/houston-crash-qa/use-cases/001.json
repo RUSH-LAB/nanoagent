@@ -1,5 +1,5 @@
 {
-  "prompt": "I've attached our freeway crash export for the first half of 2025 (freeway_crashes_2025H1.csv). Which road had the most serious crashes?",
+  "prompt": "I've attached our freeway crash export for the first half of 2025. Which road had the most serious crashes?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "freeway_crashes_2025H1.csv": "use-cases/files/001/freeway_crashes_2025H1.csv"
