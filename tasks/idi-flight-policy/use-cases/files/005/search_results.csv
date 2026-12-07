@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-DYA5-97Z7,Emirates,Economy,6300.00,Available,No,EK 1952,JNB,2027-06-14 08:00,DXB,2027-06-14 18:10,8h 10m
-Y4ZM-J5ZJ,Emirates,Business,30200.00,Available,No,EK 1952,JNB,2027-06-14 08:00,DXB,2027-06-14 18:10,8h 10m
-VVL9-43W5,South African Airways,Economy,6700.00,Available,No,SA 809,JNB,2027-06-14 09:30,DXB,2027-06-14 19:45,8h 15m
-XV78-D5K2,South African Airways,Business,32500.00,Available,No,SA 809,JNB,2027-06-14 09:30,DXB,2027-06-14 19:45,8h 15m
+DYA5-97Z7,Emirates,Economy,6300.00,Available,No,EK 1952,JNB,{{+27d}} 08:00,DXB,{{+27d}} 18:10,8h 10m
+Y4ZM-J5ZJ,Emirates,Business,30200.00,Available,No,EK 1952,JNB,{{+27d}} 08:00,DXB,{{+27d}} 18:10,8h 10m
+VVL9-43W5,South African Airways,Economy,6700.00,Available,No,SA 809,JNB,{{+27d}} 09:30,DXB,{{+27d}} 19:45,8h 15m
+XV78-D5K2,South African Airways,Business,32500.00,Available,No,SA 809,JNB,{{+27d}} 09:30,DXB,{{+27d}} 19:45,8h 15m

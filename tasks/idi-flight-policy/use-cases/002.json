@@ -1,6 +1,7 @@
 {
-  "prompt": "Daniel Otieno sent this: \"My wife, Achieng Otieno, is in Johannesburg for an IDI workshop this week, and I'd like to join her there. Please book me economy Nairobi to Johannesburg tomorrow, March 9th.\" Achieng is our Manager for Audit Quality. The search for the 9th is attached. ok to book?",
+  "prompt": "Daniel Otieno sent this: \"My wife, Achieng Otieno, is in Johannesburg for an IDI workshop this week, and I'd like to join her there. Please book me economy Nairobi to Johannesburg tomorrow, {{+1d|%B %o}}.\" Achieng is our Manager for Audit Quality. The search for the {{+1d|%o}} is attached. ok to book?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

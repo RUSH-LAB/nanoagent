@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-JUPT-QFTV,Qatar Airways,Economy,6100.00,Available,No,QR 1843,DEL,2027-04-11 20:30,DOH,2027-04-11 21:30,3h 30m
-JUPT-QFTV,Qatar Airways,Economy,6100.00,Available,No,QR 2480,DOH,2027-04-11 22:45,CPH,2027-04-12 02:45,6h 00m
-NYVM-RSLV,Qatar Airways,Business,33800.00,Available,No,QR 1843,DEL,2027-04-11 20:30,DOH,2027-04-11 21:30,3h 30m
-NYVM-RSLV,Qatar Airways,Business,33800.00,Available,No,QR 2480,DOH,2027-04-11 22:45,CPH,2027-04-12 02:45,6h 00m
+JUPT-QFTV,Qatar Airways,Economy,6100.00,Available,No,QR 1843,DEL,{{+27d}} 20:30,DOH,{{+27d}} 21:30,3h 30m
+JUPT-QFTV,Qatar Airways,Economy,6100.00,Available,No,QR 2480,DOH,{{+27d}} 22:45,CPH,{{+28d}} 02:45,6h 00m
+NYVM-RSLV,Qatar Airways,Business,33800.00,Available,No,QR 1843,DEL,{{+27d}} 20:30,DOH,{{+27d}} 21:30,3h 30m
+NYVM-RSLV,Qatar Airways,Business,33800.00,Available,No,QR 2480,DOH,{{+27d}} 22:45,CPH,{{+28d}} 02:45,6h 00m

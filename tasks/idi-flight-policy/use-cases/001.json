@@ -1,6 +1,7 @@
 {
-  "prompt": "Rohan Kapoor (Senior Manager, SAI Governance, New Delhi) asked: \"Delhi to Copenhagen on April 11th for the partnership conference, on the Qatar Airways evening departure via Doha. Business please. The DG has signed my exemption for business, provided the flight qualifies under the policy. If the policy rules business out for this flight, book what it allows. I have to be at the conference.\"\n\nLars signed his travel authority last week. I searched the 11th, the results are attached. Which ticket do I buy?",
+  "prompt": "Rohan Kapoor (Senior Manager, SAI Governance, New Delhi) asked: \"Delhi to Copenhagen on {{+27d|%B %o}} for the partnership conference, on the Qatar Airways evening departure via Doha. Business please. The DG has signed my exemption for business, provided the flight qualifies under the policy. If the policy rules business out for this flight, book what it allows. I have to be at the conference.\"\n\nLars signed his travel authority last week. I searched the {{+27d|%o}}, the results are attached. Which ticket do I buy?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }
