@@ -1,0 +1,7 @@
+{
+  "prompt": "Just caught a 2,387 CP Mewtwo from a regular raid. What are its IVs?",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

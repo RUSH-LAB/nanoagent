@@ -1,0 +1,7 @@
+{
+  "prompt": "Caught a wild Dragonite today, 2530 CP and 145 HP. I'm trainer level 27 and the appraisal gave it two stars. What could its IVs be?",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My Larvitar finally hatched: CP 509, HP 84. I picked the egg up back when I was level 18, I'm 19 now. Which IV combinations fit?",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

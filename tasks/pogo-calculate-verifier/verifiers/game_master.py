@@ -1,0 +1,51 @@
+"""The PokeMiners Game Master at commit 8e227be,
+https://raw.githubusercontent.com/PokeMiners/game_masters/8e227be44f288d34463e23bf04e9b564d3c16f79/latest/latest.json
+the CP multiplier of each whole Pokémon level from 1 to 35 and the base Attack, Defense and Stamina of the
+species the cases ask about, saved once by save_facts.py."""
+
+MULTIPLIERS = (
+    0.094,
+    0.16639787,
+    0.21573247,
+    0.25572005,
+    0.29024988,
+    0.3210876,
+    0.34921268,
+    0.3752356,
+    0.39956728,
+    0.4225,
+    0.44310755,
+    0.4627984,
+    0.48168495,
+    0.49985844,
+    0.51739395,
+    0.5343543,
+    0.5507927,
+    0.5667545,
+    0.5822789,
+    0.5974,
+    0.6121573,
+    0.6265671,
+    0.64065295,
+    0.65443563,
+    0.667934,
+    0.6811649,
+    0.69414365,
+    0.7068842,
+    0.7193991,
+    0.7317,
+    0.7377695,
+    0.74378943,
+    0.74976104,
+    0.7556855,
+    0.76156384,
+)
+
+STATS = {
+    "DRAGONITE": (263, 198, 209),
+    "GIBLE": (124, 84, 151),
+    "LARVITAR": (115, 93, 137),
+    "MEWTWO": (300, 182, 214),
+    "RAICHU": (193, 151, 155),
+    "RAICHU_ALOLA": (201, 154, 155),
+}

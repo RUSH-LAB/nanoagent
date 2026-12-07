@@ -1,0 +1,7 @@
+{
+  "prompt": "Just got an Alolan Raichu in the wild while the weather boost was on, CP 1839 with 118 HP. I'm level 33. Which IV spreads are possible?",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

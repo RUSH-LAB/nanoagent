@@ -1,0 +1,7 @@
+{
+  "prompt": "Got a Gible from a field research task, CP 453 and 83 HP, and the appraisal shows three stars. What are its IVs?",
+  "verifier": "verifiers/verifier_005.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}
