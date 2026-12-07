@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick check on the Otters-Wolves game (Delta Otters 101 at home, Ridge Wolves 95), box score attached:\n1. Dmitri Achebe played exactly 33 minutes.\n2. The Ridge Wolves handed out at least 20 assists.\n3. Jalen Petrov scored at least 10 points.\n4. Kwame Asante scored fewer than 19 points.",
+  "prompt": "Quick check on the Otters-Wolves game (Delta Otters 101 at home, Ridge Wolves 95), box score attached:\n1. Dmitri Achebe played 33 minutes.\n2. The Ridge Wolves handed out 20 or more assists.\n3. Jalen Petrov scored at least 10 points.\n4. Kwame Asante scored under 19 points.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "otters_wolves.csv": "use-cases/files/005/otters_wolves.csv"

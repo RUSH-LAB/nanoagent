@@ -9,13 +9,15 @@ The box score gives one line per player: team, minutes, points, rebounds and ass
 
 ## Reading a claim
 
-Each claim names one subject (a player, spelled as in the box score, or a team, "The <team>"), one stat (points, rebounds, assists or minutes) and one comparison with a number N:
+Each claim names one subject (a player, spelled as in the box score, or a team, "The <team>"), one stat (points, rebounds, assists or minutes, named in the claim) and one comparison with a number N, in the words a writer uses:
 
-- "at least N": N or more
-- "more than N": greater than N
-- "exactly N": equal to N
-- "at most N": N or less
-- "fewer than N": less than N
+- at least N: "at least N", "N or more", "N-plus"
+- more than N: "more than N", "over N", "topped N"
+- exactly N: the number alone ("scored 31 points", "grabbed 11 rebounds", "logged 30 minutes") or "exactly N"
+- at most N: "at most N", "no more than N", "N or fewer", "held to N or fewer"
+- fewer than N: "fewer than N", "under N", "held under N"
+
+The verb (scored, poured in, put up, added; grabbed, pulled down; handed out, dished out, had; played, logged) never changes the comparison.
 
 So a stat equal to N satisfies at least, exactly and at most, and fails more than and fewer than.
 
