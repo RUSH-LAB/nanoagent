@@ -93,5 +93,10 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the job screens the Nasdaq-100's members as of the run (nasdaq.nasdaq100() reads today's list from api.nasdaq.com) over the week to yesterday, with closes as Nasdaq lists them now (split-adjusted later): even a past window's answer moves as the index's members and the adjusted closes change"
+  },
+  "open-ended-rubric-grading": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "the expected result is five teachers' rubric scores for free-text answers (src/plugin/dataset, Sheikh and Soni 2026); nothing in the submission computes a score from an answer, and the verifier only checks the agent's scores against the teachers' within a point, a judgement of how well prose meets each criterion"
   }
 }
