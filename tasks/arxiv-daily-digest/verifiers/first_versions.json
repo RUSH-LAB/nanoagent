@@ -1,0 +1,567 @@
+{
+ "2402.05583": {
+  "title": "On the Spectral Efficiency of Indoor Wireless Networks with a Rotary Uniform Linear Array",
+  "authors": [
+   "Eduardo Noboro Tominaga",
+   "Onel Luis Alcaraz López",
+   "Tommy Svensson",
+   "Richard Demo Souza",
+   "Hirley Alves"
+  ]
+ },
+ "2402.05650": {
+  "title": "Rocks Coding, Not Development--A Human-Centric, Experimental Evaluation of LLM-Supported SE Tasks",
+  "authors": [
+   "Wei Wang",
+   "Huilong Ning",
+   "Gaowei Zhang",
+   "Libo Liu",
+   "Yi Wang"
+  ]
+ },
+ "2402.05687": {
+  "title": "Assessment of the Sparsity-Diversity Trade-offs in Active Users Detection for mMTC",
+  "authors": [
+   "Gabriel Martins de Jesus",
+   "Onel Luis Alcaraz Lopez",
+   "Richard Demo Souza",
+   "Nurul Huda Mahmood",
+   "Markku Juntti",
+   "Matti Latva-Aho"
+  ]
+ },
+ "2402.05896": {
+  "title": "Probing the small scale structure of the Inter-Galactic Medium with ESPRESSO: spectroscopy of the lensed QSO UM673",
+  "authors": [
+   "Stefano Cristiani",
+   "Guido Cupani",
+   "Andrea Trost",
+   "Valentina D'Odorico",
+   "Francesco Guarneri",
+   "Gaspare Lo Curto",
+   "Massimo Meneghetti",
+   "Paolo Di Marcantonio",
+   "João P. Faria",
+   "Jonay I. González Hernández",
+   "Christophe Lovis",
+   "Carlos J.A.P. Martins",
+   "Dinko Milaković",
+   "Paolo Molaro",
+   "Michael T. Murphy",
+   "Nelson J. Nunes",
+   "Francesco Pepe",
+   "Rafael Rebolo",
+   "Nuno C. Santos",
+   "Tobias M. Schmidt",
+   "Sérgio G. Sousa",
+   "Alessandro Sozzetti",
+   "María Rosa Zapatero Osorio"
+  ]
+ },
+ "2403.07708": {
+  "title": "Improving Reinforcement Learning from Human Feedback Using Contrastive Rewards",
+  "authors": [
+   "Wei Shen",
+   "Xiaoying Zhang",
+   "Yuanshun Yao",
+   "Rui Zheng",
+   "Hongyi Guo",
+   "Yang Liu"
+  ]
+ },
+ "2403.07714": {
+  "title": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Large Language Models",
+  "authors": [
+   "Zhicheng Guo",
+   "Sijie Cheng",
+   "Hao Wang",
+   "Shihao Liang",
+   "Yujia Qin",
+   "Peng Li",
+   "Zhiyuan Liu",
+   "Maosong Sun",
+   "Yang Liu"
+  ]
+ },
+ "2403.08140": {
+  "title": "BAGEL: Bootstrapping Agents by Guiding Exploration with Language",
+  "authors": [
+   "Shikhar Murty",
+   "Christopher Manning",
+   "Peter Shaw",
+   "Mandar Joshi",
+   "Kenton Lee"
+  ]
+ },
+ "2403.12406": {
+  "title": "Offline Imitation of Badminton Player Behavior via Experiential Contexts and Brownian Motion",
+  "authors": [
+   "Kuang-Da Wang",
+   "Wei-Yao Wang",
+   "Ping-Chun Hsieh",
+   "Wen-Chih Peng"
+  ]
+ },
+ "2403.12413": {
+  "title": "Third-Party Language Model Performance Prediction from Instruction",
+  "authors": [
+   "Rahul Nadkarni",
+   "Yizhong Wang",
+   "Noah A. Smith"
+  ]
+ },
+ "2403.12422": {
+  "title": "Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization",
+  "authors": [
+   "Haocheng Xi",
+   "Yuxiang Chen",
+   "Kang Zhao",
+   "Kaijun Zheng",
+   "Jianfei Chen",
+   "Jun Zhu"
+  ]
+ },
+ "2403.12568": {
+  "title": "Memory-Efficient and Secure DNN Inference on TrustZone-enabled Consumer IoT Devices",
+  "authors": [
+   "Xueshuo Xie",
+   "Haoxu Wang",
+   "Zhaolong Jian",
+   "Tao Li",
+   "Wei Wang",
+   "Zhiwei Xu",
+   "Guiling Wang"
+  ]
+ },
+ "2403.12910": {
+  "title": "Yell At Your Robot: Improving On-the-Fly from Language Corrections",
+  "authors": [
+   "Lucy Xiaoyang Shi",
+   "Zheyuan Hu",
+   "Tony Z. Zhao",
+   "Archit Sharma",
+   "Karl Pertsch",
+   "Jianlan Luo",
+   "Sergey Levine",
+   "Chelsea Finn"
+  ]
+ },
+ "2403.12945": {
+  "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+  "authors": [
+   "Alexander Khazatsky",
+   "Karl Pertsch",
+   "Suraj Nair",
+   "Ashwin Balakrishna",
+   "Sudeep Dasari",
+   "Siddharth Karamcheti",
+   "Soroush Nasiriany",
+   "Mohan Kumar Srirama",
+   "Lawrence Yunliang Chen",
+   "Kirsty Ellis",
+   "Peter David Fagan",
+   "Joey Hejna",
+   "Masha Itkina",
+   "Marion Lepert",
+   "Yecheng Jason Ma",
+   "Patrick Tree Miller",
+   "Jimmy Wu",
+   "Suneel Belkhale",
+   "Shivin Dass",
+   "Huy Ha",
+   "Arhan Jain",
+   "Abraham Lee",
+   "Youngwoon Lee",
+   "Marius Memmel",
+   "Sungjae Park",
+   "Ilija Radosavovic",
+   "Kaiyuan Wang",
+   "Albert Zhan",
+   "Kevin Black",
+   "Cheng Chi",
+   "Kyle Beltran Hatch",
+   "Shan Lin",
+   "Jingpei Lu",
+   "Jean Mercat",
+   "Abdul Rehman",
+   "Pannag R Sanketi",
+   "Archit Sharma",
+   "Cody Simpson",
+   "Quan Vuong",
+   "Homer Rich Walke",
+   "Blake Wulfe",
+   "Ted Xiao",
+   "Jonathan Heewon Yang",
+   "Arefeh Yavary",
+   "Tony Z. Zhao",
+   "Christopher Agia",
+   "Rohan Baijal",
+   "Mateo Guaman Castro",
+   "Daphne Chen",
+   "Qiuyu Chen",
+   "Trinity Chung",
+   "Jaimyn Drake",
+   "Ethan Paul Foster",
+   "Jensen Gao",
+   "David Antonio Herrera",
+   "Minho Heo",
+   "Kyle Hsu",
+   "Jiaheng Hu",
+   "Donovon Jackson",
+   "Charlotte Le",
+   "Yunshuang Li",
+   "Kevin Lin",
+   "Roy Lin",
+   "Zehan Ma",
+   "Abhiram Maddukuri",
+   "Suvir Mirchandani",
+   "Daniel Morton",
+   "Tony Nguyen",
+   "Abigail O'Neill",
+   "Rosario Scalise",
+   "Derick Seale",
+   "Victor Son",
+   "Stephen Tian",
+   "Emi Tran",
+   "Andrew E. Wang",
+   "Yilin Wu",
+   "Annie Xie",
+   "Jingyun Yang",
+   "Patrick Yin",
+   "Yunchu Zhang",
+   "Osbert Bastani",
+   "Glen Berseth",
+   "Jeannette Bohg",
+   "Ken Goldberg",
+   "Abhinav Gupta",
+   "Abhishek Gupta",
+   "Dinesh Jayaraman",
+   "Joseph J Lim",
+   "Jitendra Malik",
+   "Roberto Martín-Martín",
+   "Subramanian Ramamoorthy",
+   "Dorsa Sadigh",
+   "Shuran Song",
+   "Jiajun Wu",
+   "Michael C. Yip",
+   "Yuke Zhu",
+   "Thomas Kollar",
+   "Sergey Levine",
+   "Chelsea Finn"
+  ]
+ },
+ "2403.13112": {
+  "title": "Encode Once and Decode in Parallel: Efficient Transformer Decoding",
+  "authors": [
+   "Bo-Ru Lu",
+   "Nikita Haduong",
+   "Chien-Yu Lin",
+   "Hao Cheng",
+   "Noah A. Smith",
+   "Mari Ostendorf"
+  ]
+ },
+ "2403.13135": {
+  "title": "A Parallel Workflow for Polar Sea-Ice Classification using Auto-labeling of Sentinel-2 Imagery",
+  "authors": [
+   "Jurdana Masuma Iqrah",
+   "Wei Wang",
+   "Hongjie Xie",
+   "Sushil Prasad"
+  ]
+ },
+ "2405.03692": {
+  "title": "Imitation Learning for Adaptive Video Streaming with Future Adversarial Information Bottleneck Principle",
+  "authors": [
+   "Shuoyao Wang",
+   "Jiawei Lin",
+   "Fangwei Ye"
+  ]
+ },
+ "2405.17732": {
+  "title": "C$^{3}$Bench: A Comprehensive Classical Chinese Understanding Benchmark for Large Language Models",
+  "authors": [
+   "Jiahuan Cao",
+   "Yongxin Shi",
+   "Dezhi Peng",
+   "Yang Liu",
+   "Lianwen Jin"
+  ]
+ },
+ "2405.17761": {
+  "title": "Double Variance Reduction: A Smoothing Trick for Composite Optimization Problems without First-Order Gradient",
+  "authors": [
+   "Hao Di",
+   "Haishan Ye",
+   "Yueling Zhang",
+   "Xiangyu Chang",
+   "Guang Dai",
+   "Ivor W. Tsang"
+  ]
+ },
+ "2405.17984": {
+  "title": "Cross-Context Backdoor Attacks against Graph Prompt Learning",
+  "authors": [
+   "Xiaoting Lyu",
+   "Yufei Han",
+   "Wei Wang",
+   "Hangwei Qian",
+   "Ivor Tsang",
+   "Xiangliang Zhang"
+  ]
+ },
+ "2405.18368": {
+  "title": "The 2024 Brain Tumor Segmentation (BraTS) Challenge: Glioma Segmentation on Post-treatment MRI",
+  "authors": [
+   "Maria Correia de Verdier",
+   "Rachit Saluja",
+   "Louis Gagnon",
+   "Dominic LaBella",
+   "Ujjwall Baid",
+   "Nourel Hoda Tahon",
+   "Martha Foltyn-Dumitru",
+   "Jikai Zhang",
+   "Maram Alafif",
+   "Saif Baig",
+   "Ken Chang",
+   "Gennaro D'Anna",
+   "Lisa Deptula",
+   "Diviya Gupta",
+   "Muhammad Ammar Haider",
+   "Ali Hussain",
+   "Michael Iv",
+   "Marinos Kontzialis",
+   "Paul Manning",
+   "Farzan Moodi",
+   "Teresa Nunes",
+   "Aaron Simon",
+   "Nico Sollmann",
+   "David Vu",
+   "Maruf Adewole",
+   "Jake Albrecht",
+   "Udunna Anazodo",
+   "Rongrong Chai",
+   "Verena Chung",
+   "Shahriar Faghani",
+   "Keyvan Farahani",
+   "Anahita Fathi Kazerooni",
+   "Eugenio Iglesias",
+   "Florian Kofler",
+   "Hongwei Li",
+   "Marius George Linguraru",
+   "Bjoern Menze",
+   "Ahmed W. Moawad",
+   "Yury Velichko",
+   "Benedikt Wiestler",
+   "Talissa Altes",
+   "Patil Basavasagar",
+   "Martin Bendszus",
+   "Gianluca Brugnara",
+   "Jaeyoung Cho",
+   "Yaseen Dhemesh",
+   "Brandon K.K. Fields",
+   "Filip Garrett",
+   "Jaime Gass",
+   "Lubomir Hadjiiski",
+   "Jona Hattangadi-Gluth",
+   "Christopher Hess",
+   "Jessica L. Houk",
+   "Edvin Isufi",
+   "Lester J. Layfield",
+   "George Mastorakos",
+   "John Mongan",
+   "Pierre Nedelec",
+   "Uyen Nguyen",
+   "Sebastian Oliva",
+   "Matthew W. Pease",
+   "Aditya Rastogi",
+   "Jason Sinclair",
+   "Robert X. Smith",
+   "Leo P. Sugrue",
+   "Jonathan Thacker",
+   "Igor Vidic",
+   "Javier Villanueva-Meyer",
+   "Nathan S. White",
+   "Mariam Aboian",
+   "Gian Marco Conte",
+   "Anders Dale",
+   "Mert R. Sabuncu",
+   "Tyler M. Seibert",
+   "Brent Weinberg",
+   "Aly Abayazeed",
+   "Raymond Huang",
+   "Sevcan Turk",
+   "Andreas M. Rauschecker",
+   "Nikdokht Farid",
+   "Philipp Vollmuth",
+   "Ayman Nada",
+   "Spyridon Bakas",
+   "Evan Calabrese",
+   "Jeffrey D. Rudie"
+  ]
+ },
+ "2405.18383": {
+  "title": "Brain Tumor Segmentation (BraTS) Challenge 2024: Meningioma Radiotherapy Planning Automated Segmentation",
+  "authors": [
+   "Dominic LaBella",
+   "Katherine Schumacher",
+   "Michael Mix",
+   "Kevin Leu",
+   "Shan McBurney-Lin",
+   "Pierre Nedelec",
+   "Javier Villanueva-Meyer",
+   "Jonathan Shapey",
+   "Tom Vercauteren",
+   "Kazumi Chia",
+   "Omar Al-Salihi",
+   "Justin Leu",
+   "Lia Halasz",
+   "Yury Velichko",
+   "Chunhao Wang",
+   "John Kirkpatrick",
+   "Scott Floyd",
+   "Zachary J. Reitman",
+   "Trey Mullikin",
+   "Ulas Bagci",
+   "Sean Sachdev",
+   "Jona A. Hattangadi-Gluth",
+   "Tyler Seibert",
+   "Nikdokht Farid",
+   "Connor Puett",
+   "Matthew W. Pease",
+   "Kevin Shiue",
+   "Syed Muhammad Anwar",
+   "Shahriar Faghani",
+   "Muhammad Ammar Haider",
+   "Pranav Warman",
+   "Jake Albrecht",
+   "András Jakab",
+   "Mana Moassefi",
+   "Verena Chung",
+   "Alejandro Aristizabal",
+   "Alexandros Karargyris",
+   "Hasan Kassem",
+   "Sarthak Pati",
+   "Micah Sheller",
+   "Christina Huang",
+   "Aaron Coley",
+   "Siddharth Ghanta",
+   "Alex Schneider",
+   "Conrad Sharp",
+   "Rachit Saluja",
+   "Florian Kofler",
+   "Philipp Lohmann",
+   "Phillipp Vollmuth",
+   "Louis Gagnon",
+   "Maruf Adewole",
+   "Hongwei Bran Li",
+   "Anahita Fathi Kazerooni",
+   "Nourel Hoda Tahon",
+   "Udunna Anazodo",
+   "Ahmed W. Moawad",
+   "Bjoern Menze",
+   "Marius George Linguraru",
+   "Mariam Aboian",
+   "Benedikt Wiestler",
+   "Ujjwal Baid",
+   "Gian-Marco Conte",
+   "Andreas M. T. Rauschecker",
+   "Ayman Nada",
+   "Aly H. Abayazeed",
+   "Raymond Huang",
+   "Maria Correia de Verdier",
+   "Jeffrey D. Rudie",
+   "Spyridon Bakas",
+   "Evan Calabrese"
+  ]
+ },
+ "2405.20778": {
+  "title": "Improved Generation of Adversarial Examples Against Safety-aligned LLMs",
+  "authors": [
+   "Qizhang Li",
+   "Yiwen Guo",
+   "Wangmeng Zuo",
+   "Hao Chen"
+  ]
+ },
+ "2407.01536": {
+  "title": "Beyond Profit: A Multi-Objective Framework for Electric Vehicle Charging Station Operations",
+  "authors": [
+   "Shuoyao Wang",
+   "Jiawei Lin"
+  ]
+ },
+ "2407.01863": {
+  "title": "VSP: Assessing the dual challenges of perception and reasoning in spatial planning tasks for VLMs",
+  "authors": [
+   "Qiucheng Wu",
+   "Handong Zhao",
+   "Michael Saxon",
+   "Trung Bui",
+   "William Yang Wang",
+   "Yang Zhang",
+   "Shiyu Chang"
+  ]
+ },
+ "2407.01927": {
+  "title": "TTSlow: Slow Down Text-to-Speech with Efficiency Robustness Evaluations",
+  "authors": [
+   "Xiaoxue Gao",
+   "Yiming Chen",
+   "Xianghu Yue",
+   "Yu Tsao",
+   "Nancy F. Chen"
+  ]
+ },
+ "2407.01942": {
+  "title": "Certainly Uncertain: A Benchmark and Metric for Multimodal Epistemic and Aleatoric Awareness",
+  "authors": [
+   "Khyathi Raghavi Chandu",
+   "Linjie Li",
+   "Anas Awadalla",
+   "Ximing Lu",
+   "Jae Sung Park",
+   "Jack Hessel",
+   "Lijuan Wang",
+   "Yejin Choi"
+  ]
+ },
+ "2407.02666": {
+  "title": "Commonsense Reasoning for Legged Robot Adaptation with Vision-Language Models",
+  "authors": [
+   "Annie S. Chen",
+   "Alec M. Lessing",
+   "Andy Tang",
+   "Govind Chada",
+   "Laura Smith",
+   "Sergey Levine",
+   "Chelsea Finn"
+  ]
+ },
+ "2407.12043": {
+  "title": "The Art of Saying No: Contextual Noncompliance in Language Models",
+  "authors": [
+   "Faeze Brahman",
+   "Sachin Kumar",
+   "Vidhisha Balachandran",
+   "Pradeep Dasigi",
+   "Valentina Pyatkin",
+   "Abhilasha Ravichander",
+   "Sarah Wiegreffe",
+   "Nouha Dziri",
+   "Khyathi Chandu",
+   "Jack Hessel",
+   "Yulia Tsvetkov",
+   "Noah A. Smith",
+   "Yejin Choi",
+   "Hannaneh Hajishirzi"
+  ]
+ },
+ "2407.17480": {
+  "title": "Universal Approximation Theory: The basic theory for deep learning-based computer vision models",
+  "authors": [
+   "Wei Wang",
+   "Qing Li"
+  ]
+ }
+}

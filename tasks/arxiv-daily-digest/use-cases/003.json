@@ -1,0 +1,11 @@
+{
+  "prompt": "arXiv digest for 2024-05-28 please, the names are in watchlist.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "watchlist.csv": "use-cases/files/003/watchlist.csv"
+  },
+  "hosts": [
+    "export.arxiv.org",
+    "arxiv.org"
+  ]
+}
