@@ -1,0 +1,18 @@
+# replay 1.4  vault  build 0.9.4
+1 D
+2 L
+3 R
+4 R
+5 D
+6 D
+7 R
+8 R
+9 R
+10 R
+11 R
+12 L
+13 R
+14 U
+15 U
+16 U
+17 W

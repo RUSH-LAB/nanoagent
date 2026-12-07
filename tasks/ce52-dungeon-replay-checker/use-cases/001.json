@@ -1,0 +1,8 @@
+{
+  "prompt": "Got a bug report from a tester: on level 2 they say the game let them out with the wrong number of coins. I've put the level file and their recorded replay in the folder. Can you replay it by hand and tell me what the end state should be?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "level02.txt": "use-cases/files/001/level02.txt",
+    "replay.txt": "use-cases/files/001/replay.txt"
+  }
+}

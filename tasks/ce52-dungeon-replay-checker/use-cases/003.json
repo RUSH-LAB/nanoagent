@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm testing the new edge handling in my game with a tiny map that has no walls round it. Here's the map and a replay where I deliberately walk off the sides. What should the final state be, and which moves should the game refuse?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "edge_test.txt": "use-cases/files/003/edge_test.txt",
+    "replay.txt": "use-cases/files/003/replay.txt"
+  }
+}

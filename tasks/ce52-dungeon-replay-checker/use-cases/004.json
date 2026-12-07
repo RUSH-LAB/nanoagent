@@ -1,0 +1,8 @@
+{
+  "prompt": "My teammate on the game jam sent me this: \"The vault level feels broken, I swear I had a key left at the end. Replay's in the folder with the map, can someone check what really happens?\" Could you work it out?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "vault.txt": "use-cases/files/004/vault.txt",
+    "replay.txt": "use-cases/files/004/replay.txt"
+  }
+}

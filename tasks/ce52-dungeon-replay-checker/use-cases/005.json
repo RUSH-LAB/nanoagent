@@ -1,0 +1,8 @@
+{
+  "prompt": "Our test bot played the catacomb level and I want to compare its log against a hand trace before I trust the new pathing. Map and bot replay attached. Where does it finish, with what, and which of its moves get refused?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "catacomb.txt": "use-cases/files/005/catacomb.txt",
+    "replay.txt": "use-cases/files/005/replay.txt"
+  }
+}

@@ -1,0 +1,22 @@
+# replay 1.4  level02  build 0.9.3
+1 R
+2 R
+3 D
+4 D
+5 L
+6 U
+7 U
+8 R
+9 R
+10 L
+11 D
+12 D
+13 R
+14 R
+15 U
+16 U
+17 R
+18 R
+19 W
+20 D
+21 R

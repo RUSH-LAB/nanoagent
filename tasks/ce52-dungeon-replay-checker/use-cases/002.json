@@ -1,0 +1,8 @@
+{
+  "prompt": "I moderate the speedrun board for our little dungeon game. Someone submitted a tutorial run and says they escaped with both coins. Their replay and the tutorial map are attached. Is that what the run actually does?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "tutorial.txt": "use-cases/files/002/tutorial.txt",
+    "replay.txt": "use-cases/files/002/replay.txt"
+  }
+}

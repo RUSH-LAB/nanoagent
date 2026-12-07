@@ -1,0 +1,10 @@
+# replay 1.4  tutorial  build 0.9.3
+1 D
+2 R
+3 U
+4 R
+5 R
+6 W
+7 R
+8 W
+9 D
