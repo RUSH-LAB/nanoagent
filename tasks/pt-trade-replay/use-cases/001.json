@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you replay my paper-trading log (trades.csv) and tell me where I ended up? I started with 20,000 in cash. Final prices: AAA 72, BBB 98, CCC 190, DDD 310.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trades.csv": "use-cases/files/001/trades.csv"
+  }
+}

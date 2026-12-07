@@ -1,0 +1,3 @@
+id,date,ticker,side,qty,price,fee
+t1,2025-01-02,AAA,sell,5,10.00,0.00
+t2,2025-01-03,AAA,buy,99,10.00,15.00

@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you replay trades.csv? 20,000 starting cash, final prices AAA 72, BBB 98, CCC 190 and DDD 310. The export came from a merged account, so I'm not sure it's clean.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trades.csv": "use-cases/files/005/trades.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Replay trades.csv for the small test account please. Starting cash 1,000, and AAA closed at 10. I suspect none of these orders went through.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trades.csv": "use-cases/files/002/trades.csv"
+  }
+}
