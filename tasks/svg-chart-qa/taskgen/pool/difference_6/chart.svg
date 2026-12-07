@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" font-family="sans-serif" font-size="12">
+<line x1="60" y1="350" x2="480" y2="350" stroke="#dddddd"/>
+<text x="52" y="354" text-anchor="end">0</text>
+<line x1="60" y1="284" x2="480" y2="284" stroke="#dddddd"/>
+<text x="52" y="288" text-anchor="end">16</text>
+<line x1="60" y1="218" x2="480" y2="218" stroke="#dddddd"/>
+<text x="52" y="222" text-anchor="end">32</text>
+<line x1="60" y1="152" x2="480" y2="152" stroke="#dddddd"/>
+<text x="52" y="156" text-anchor="end">48</text>
+<line x1="60" y1="86" x2="480" y2="86" stroke="#dddddd"/>
+<text x="52" y="90" text-anchor="end">64</text>
+<line x1="60" y1="20" x2="480" y2="20" stroke="#dddddd"/>
+<text x="52" y="24" text-anchor="end">80</text>
+<line x1="60" y1="20" x2="60" y2="350" stroke="#333333"/>
+<line x1="60" y1="350" x2="480" y2="350" stroke="#333333"/>
+<rect class="bar" x="72" y="259.25" width="36" height="90.75" fill="#4e79a7"/>
+<text x="90" y="368" text-anchor="middle">Oranges</text>
+<rect class="bar" x="132" y="110.75" width="36" height="239.25" fill="#4e79a7"/>
+<text x="150" y="368" text-anchor="middle">Melons</text>
+<rect class="bar" x="192" y="172.62" width="36" height="177.38" fill="#4e79a7"/>
+<text x="210" y="368" text-anchor="middle">Limes</text>
+<rect class="bar" x="252" y="102.5" width="36" height="247.5" fill="#4e79a7"/>
+<text x="270" y="368" text-anchor="middle">Kiwis</text>
+<rect class="bar" x="312" y="24.12" width="36" height="325.88" fill="#4e79a7"/>
+<text x="330" y="368" text-anchor="middle">Lemons</text>
+<rect class="bar" x="372" y="242.75" width="36" height="107.25" fill="#4e79a7"/>
+<text x="390" y="368" text-anchor="middle">Peaches</text>
+<rect class="bar" x="432" y="90.12" width="36" height="259.88" fill="#4e79a7"/>
+<text x="450" y="368" text-anchor="middle">Mangoes</text>
+</svg>

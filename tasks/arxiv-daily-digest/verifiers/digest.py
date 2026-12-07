@@ -1,7 +1,7 @@
 """The digest the skill asks for, computed by the skill's rules from the people and fields a case's prompt names and the
 facts the input cannot give: verifiers/records/NNN.xml, what the live arXiv API answers for those people's family names around
-the case's date (saved once when the task was built by nanoagent-taskgen/arxiv-daily-digest/fetch_records.py, outside this
-repo; the agent queries the API itself), and the check of a run.
+the case's date (saved once when the task was built by tasks/arxiv-daily-digest/taskgen/fetch_records.py; the
+agent queries the API itself), and the check of a run.
 """
 
 import json

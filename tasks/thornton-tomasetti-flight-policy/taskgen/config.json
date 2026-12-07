@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "001": {
+      "scenario": "dune-orchard",
+      "prompt": "Samuel Okoro, one of our senior engineers, is flying JFK to Los Angeles on {{+2d|%B %o}} for the seismic retrofit meeting with the building owner. He wrote: \"Can you put me in business for the Los Angeles trip on the {{+2d|%o}}? On the morning flight it's barely more than coach.\" The booking tool's search results are attached. What should I book?"
+    },
+    "002": {
+      "scenario": "marble-canopy",
+      "prompt": "Daniel Brooks, a field engineer, needs LaGuardia to Houston Intercontinental on {{+5d|%B %o}} for the concrete pour inspection at the hospital site. It's charged to the hospital project. His message: \"I need to be at the Houston hospital site on the {{+5d|%o}} for the concrete pour inspection. The 7 am flight gets me there to inspect the same afternoon. If I take the evening flight the pour slips a day, and we pay the crew overtime plus another hotel night. The project manager puts that at about $310. Coach is sold out on the morning flight but business still has seats.\" Search results attached."
+    },
+    "003": {
+      "scenario": "quartz-hollow",
+      "prompt": "Booking request for Mei Tanaka, computational engineer: JFK to Dubai on {{+5d|%B %o}} for a week of internal software training at our Dubai office. Rafael Ortiz, the managing principal, signed off on business class and wrote that the extra fare is reasonable. Her travel record shows a JFK to Boston flight on {{-3d|%B %o}}, 1 hour 15 minutes, and before that Hong Kong to New York on {{-40d|%B %o}}, 15 hours 50 minutes. She wrote: \"I'm off to our Dubai office on {{+5d|%B %-d}} for a week of internal software training. Can you book me in business?\" The flight options are attached."
+    },
+    "004": {
+      "scenario": "kestrel-loom",
+      "prompt": "Ben Achebe, one of our engineers, is flying Boston to Austin on {{+9d|%B %o}} for a client meeting about a laboratory building. He's in economy. He says: \"I'd rather take the nonstop to Austin on the {{+9d|%o}} if possible. If my meeting ends early I may switch to an earlier flight home on standby. I think that's covered up to a point.\" I've attached what the booking tool found. Which flight do I book?"
+    },
+    "005": {
+      "scenario": "linden-spire",
+      "prompt": "Priya Raman, senior project engineer, is coming back from London Heathrow to JFK on {{+10d|%B %o}} and going straight into the client's design review. Dana Whitfield, our office director, has signed off on business class for this flight and noted that the extra fare is reasonable. Priya's note: \"I'm flying back from London to New York on the {{+10d|%o}} and going straight from the airport into the client's design review, so I really need to sleep on the plane.\" Search results from the booking tool are attached."
+    }
+  }
+}

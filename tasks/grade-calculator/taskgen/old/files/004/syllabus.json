@@ -1,0 +1,28 @@
+{
+ "course": "MATH 150",
+ "categories": [
+  {
+   "name": "homework",
+   "weight": "25",
+   "drop_lowest": 2
+  },
+  {
+   "name": "quiz",
+   "weight": "25",
+   "drop_lowest": 0
+  },
+  {
+   "name": "exam",
+   "weight": "50",
+   "drop_lowest": 0
+  }
+ ],
+ "late_points_per_day": "10",
+ "late_points_max": "30",
+ "cutoffs": {
+  "A": "90",
+  "B": "80",
+  "C": "70",
+  "D": "60"
+ }
+}

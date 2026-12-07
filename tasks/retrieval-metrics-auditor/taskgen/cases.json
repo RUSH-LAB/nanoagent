@@ -1,0 +1,27 @@
+{
+  "001": {
+    "run": "run-01-lsh-ast-t03",
+    "file": "results.jsonl",
+    "prompt": "Can you audit last night's retrieval run? It's the LSH retriever on AST features at threshold 0.3, top 5, over our 15 MBPP probe queries. The harness's per-query output is attached."
+  },
+  "002": {
+    "run": "run-02-lsh-ast-t05",
+    "file": "results.csv",
+    "prompt": "I bumped the LSH threshold to 0.5 and now a lot of queries come back empty. Here's the eval export (top-5 retrieval). Give me the usual numbers so I can compare with the 0.3 run."
+  },
+  "003": {
+    "run": "run-03-lsh-token-t03",
+    "file": "results.jsonl",
+    "prompt": "metrics for the token-LSH run please (threshold 0.3, top 5), per-query output attached"
+  },
+  "004": {
+    "run": "run-04-full-scan",
+    "file": "results.csv",
+    "prompt": "This is the full-scan baseline, exhaustive nearest neighbours, top 5 per query. Attached is what the eval script wrote out. It should be the ceiling for recall, so I want its numbers next to the LSH runs. Can you compute them?"
+  },
+  "005": {
+    "run": "run-05-random",
+    "file": "results.jsonl",
+    "prompt": "Sanity check: I ran a random retriever (5 random examples per query) through the same eval to get a floor. Output attached. What are its metrics?"
+  }
+}

@@ -1,0 +1,15 @@
+{"anchor": {"001": "2026-12-29", "002": "2027-01-06", "003": "2027-01-04", "004": "2027-01-15", "005": "2026-12-06"},
+"prompts": {
+ "001": [["from September 1 to May 31", "from {{-119d|%B %-d}} to {{+153d|%B %-d}}"],
+         ["Morgan last flew home on December 24 for Christmas and", "Morgan last flew home on {{-5d|%B %-d}} and"],
+         ["Out January 12, back January 15. I ran the fare search this morning (today's Dec 29), it's attached.", "Out {{+14d|%B %-d}}, back {{+17d|%B %-d}}. I ran the fare search this morning, it's attached."]],
+ "002": [["quick one, it's Jan 6 - Priya", "quick one - Priya"], ["on Jan 19, back Jan 22", "on {{+13d|%b %-d}}, back {{+16d|%b %-d}}"],
+         ["runs Oct 15 to June 30, last went home Nov 30", "runs {{-83d|%b %-d}} to {{+175d|%B %-d}}, last went home {{-37d|%b %-d}}"]],
+ "003": [["started the Atlanta assignment on December 28 and it runs to June 30", "started the Atlanta assignment on {{-7d|%B %-d}} and it runs to {{+177d|%B %-d}}"],
+         ["out January 22, back January 25. Booking it today, January 4. Fare search", "out {{+18d|%B %-d}}, back {{+21d|%B %-d}}. Fare search"]],
+ "004": [["Home visit request for Sam Okafor, writing this on January 15. Sam's", "Home visit request for Sam Okafor. Sam's"],
+         ["from November 9 through February 7", "from {{-67d|%B %-d}} through {{+23d|%B %-d}}"],
+         ["Last trip home left January 9", "Last trip home left {{-6d|%B %-d}}"],
+         ["out of PHX February 5, back February 8", "out of PHX {{+21d|%B %-d}}, back {{+24d|%B %-d}}"]],
+ "005": [["November 2 to April 30", "{{-34d|%B %-d}} to {{+145d|%B %-d}}"], ["out January 19 and back January 21", "out {{+44d|%B %-d}} and back {{+46d|%B %-d}}"],
+         ["left December 1, and", "left {{-5d|%B %-d}}, and"], [" Today is December 6.", ""]]}}

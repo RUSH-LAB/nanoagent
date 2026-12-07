@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="390" viewBox="0 0 560 390" font-family="sans-serif" font-size="12">
+<line x1="60" y1="350" x2="540" y2="350" stroke="#dddddd"/>
+<text x="52" y="354" text-anchor="end">0</text>
+<line x1="60" y1="284" x2="540" y2="284" stroke="#dddddd"/>
+<text x="52" y="288" text-anchor="end">50</text>
+<line x1="60" y1="218" x2="540" y2="218" stroke="#dddddd"/>
+<text x="52" y="222" text-anchor="end">100</text>
+<line x1="60" y1="152" x2="540" y2="152" stroke="#dddddd"/>
+<text x="52" y="156" text-anchor="end">150</text>
+<line x1="60" y1="86" x2="540" y2="86" stroke="#dddddd"/>
+<text x="52" y="90" text-anchor="end">200</text>
+<line x1="60" y1="20" x2="540" y2="20" stroke="#dddddd"/>
+<text x="52" y="24" text-anchor="end">250</text>
+<line x1="60" y1="20" x2="60" y2="350" stroke="#333333"/>
+<line x1="60" y1="350" x2="540" y2="350" stroke="#333333"/>
+<rect class="bar" x="72" y="200.84" width="36" height="149.16" fill="#4e79a7"/>
+<text x="90" y="368" text-anchor="middle">Lemons</text>
+<rect class="bar" x="132" y="195.56" width="36" height="154.44" fill="#4e79a7"/>
+<text x="150" y="368" text-anchor="middle">Oranges</text>
+<rect class="bar" x="192" y="21.32" width="36" height="328.68" fill="#4e79a7"/>
+<text x="210" y="368" text-anchor="middle">Cherries</text>
+<rect class="bar" x="252" y="128.24" width="36" height="221.76" fill="#4e79a7"/>
+<text x="270" y="368" text-anchor="middle">Peaches</text>
+<rect class="bar" x="312" y="273.44" width="36" height="76.56" fill="#4e79a7"/>
+<text x="330" y="368" text-anchor="middle">Apples</text>
+<rect class="bar" x="372" y="165.2" width="36" height="184.8" fill="#4e79a7"/>
+<text x="390" y="368" text-anchor="middle">Melons</text>
+<rect class="bar" x="432" y="26.6" width="36" height="323.4" fill="#4e79a7"/>
+<text x="450" y="368" text-anchor="middle">Grapes</text>
+<rect class="bar" x="492" y="198.2" width="36" height="151.8" fill="#4e79a7"/>
+<text x="510" y="368" text-anchor="middle">Kiwis</text>
+</svg>

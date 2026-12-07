@@ -1,0 +1,58 @@
+{
+  "001": {
+    "origin": "77005",
+    "orders_file": true,
+    "prompt": "I'm shipping today's orders from our shop in Houston (77005) by USPS Ground Advantage at the post office counter. I've attached the orders, USPS's Ground Advantage retail price table, which I copied into a spreadsheet, and the zone chart for our ZIP. What will postage come to for each box?",
+    "parcels": [
+      ["1041", "10001", "12", "14", "10", "8"],
+      ["1042", "09012", "0.75", "8", "6", "2"],
+      ["1043", "94110", "3", "12", "12", "12"],
+      ["1044", "33101", "8", "24", "10", "6"],
+      ["1045", "98101", "20", "36", "20", "12"],
+      ["1046", "60601", "72", "18", "12", "12"],
+      ["1047", "85004", "6", "12.4", "12.4", "11.3"]
+    ]
+  },
+  "002": {
+    "origin": "30307",
+    "prompt": "We're mailing three big boxes of booth gear from Atlanta (30307) to the convention center, 89109-1234, by Ground Advantage retail. Box A is 34 x 22 x 18 inches and 25 lb, box B is 40 x 30 x 15 and 31 lb, and box C is 42 x 30 x 15 and 33 lb. The retail price table and our zone chart are attached. How much is each one?",
+    "parcels": [
+      ["A", "89109-1234", "25", "34", "22", "18"],
+      ["B", "89109-1234", "31", "40", "30", "15"],
+      ["C", "89109-1234", "33", "42", "30", "15"]
+    ]
+  },
+  "003": {
+    "origin": "98103",
+    "orders_file": true,
+    "prompt": "Can you price this week's outgoing parcels? We ship from Seattle, 98103, Ground Advantage at retail. The list, the USPS retail prices and the zone chart for our ZIP are attached.",
+    "parcels": [
+      ["S-301", "02139", "18", "22", "22", "21"],
+      ["S-302", "78701", "9", "14.4", "14.4", "17.4"],
+      ["S-303", "09012", "0.5", "9", "6", "1"],
+      ["S-304", "55401", "1", "10", "8", "4"],
+      ["S-305", "9810", "2", "10", "8", "4"],
+      ["S-306", "30303", "70", "20", "16", "14"]
+    ]
+  },
+  "004": {
+    "origin": "60614",
+    "prompt": "Two packages going out from Chicago, 60614, by USPS Ground Advantage at the counter. One is a care package to my nephew's APO address, ZIP 96201: 0.9 lb, 9 x 6 x 3 inches. The other goes to 97205 in Portland: 11 lb, 10 x 8 x 26 inches. The retail price table and the zone chart for my ZIP are attached. What do I pay for each?",
+    "parcels": [
+      ["APO", "96201", "0.9", "9", "6", "3"],
+      ["Portland", "97205", "11", "10", "8", "26"]
+    ]
+  },
+  "005": {
+    "origin": "80205",
+    "orders_file": true,
+    "prompt": "Pricing the Ground Advantage retail labels for the attached orders before I drive to the post office. We're in Denver, 80205. The retail table I copied from USPS and the zone chart for our ZIP are attached too. A couple of rows were typed in a hurry, so tell me if one can't be priced.",
+    "parcels": [
+      ["D-88", "21345", "3", "10", "8", "6"],
+      ["D-89", "73301", "0", "10", "8", "6"],
+      ["D-90", "46204", "12.1", "12", "10", "8"],
+      ["D-91", "20001", "5", "31", "10", "10"],
+      ["D-92", "84101", "10", "15.5", "15.5", "14.5"]
+    ]
+  }
+}

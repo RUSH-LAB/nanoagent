@@ -1,0 +1,6 @@
+{"prompts": {
+ "001": [["Toronto to London on January 24 for", "Toronto to London on {{+49d|%B %-d}} for"], ["opens January 26 at 9 a.m.", "opens {{+51d|%B %-d}} at 9 a.m."]],
+ "002": [["on the morning of February 16.", "on the morning of {{+72d|%B %-d}}."]],
+ "003": [["to Boston on January 20 for", "to Boston on {{+45d|%B %-d}} for"]],
+ "004": [["Toronto to Halifax on January 27 for the Atlantic licensing hearings at 9 a.m. on the 28th", "Toronto to Halifax on {{+52d|%B %-d}} for the Atlantic licensing hearings at 9 a.m. on the {{+53d|%o}}"]],
+ "005": [["going to London on March 7 for the international cultural agencies forum on the 9th", "going to London on {{+91d|%B %-d}} for the international cultural agencies forum on the {{+93d|%o}}"]]}}

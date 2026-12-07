@@ -1,0 +1,25 @@
+{
+  "task": "eu-rail-flight-policy",
+  "cases": {
+    "001": {
+      "scenario": "aspen-wicket",
+      "prompt": "Camille Bernard, project officer in the digital rail unit, is going on mission to the signalling users' group in Amsterdam, which starts at 9:00 on {{+34d|%-d %B}}. Her mission order is signed by her head of unit and by the authorising officer. She wrote: \"Could you book me a flight from Paris to Amsterdam on {{+33d|%-d %B}}? I simply prefer flying.\" For what it's worth, the train for that trip is 505 km, €109 in first class and about 3 hours 20. The flight search is attached. What do we do?"
+    },
+    "002": {
+      "scenario": "heron-cobble",
+      "prompt": "Marco Bellini, adviser in international cooperation, is on mission to the Gulf railway conference in Doha, opening at 9:00 on {{+37d|%-d %B}}. Head of unit and authorising officer have both signed his mission order. He says: \"I need to fly from Rome to Doha on {{+36d|%-d %B}}. Business class if I'm entitled to it on this flight, otherwise economy is fine.\" Fares are attached. Which ticket?"
+    },
+    "003": {
+      "scenario": "fennel-quarry",
+      "prompt": "roberto conti from the rome liaison office just pinged me about his mission to the french rail regulator in paris, meeting 9:30 on {{+22d|%-d %B}}: \"My head of unit has signed my mission order. Please book the cheapest ticket from Rome on the {{+21d|%o}} now, before prices go up.\" fwiw his head of unit isn't the authorising officer, and the AO hasn't signed anything yet. flight search attached. ok to go ahead?"
+    },
+    "004": {
+      "scenario": "kestrel-mallow",
+      "prompt": "Can you sort out Elodie Martin's flight home from her mission? Her mission order has both signatures, head of unit and authorising officer. She says: \"My last meeting at the Madrid workshop ends at 15:00 on {{+15d|%-d %B}}. Please book my flight back to Paris that day.\" The search results are attached."
+    },
+    "005": {
+      "scenario": "elm-sounding",
+      "prompt": "Sophie Lambert from the freight unit is on mission to the Nordic rail freight forum in Copenhagen, which starts at 9:00 on {{+44d|%-d %B}}, mission order signed by her head of unit and the authorising officer. She needs Paris to Copenhagen on {{+43d|%-d %B}} and says she doesn't mind which airline. I've attached the flight search. Which one should I book?"
+    }
+  }
+}

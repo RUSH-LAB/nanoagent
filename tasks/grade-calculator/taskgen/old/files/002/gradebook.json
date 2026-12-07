@@ -1,0 +1,61 @@
+{
+ "students": [
+  {
+   "student": "Ada",
+   "items": [
+    {
+     "category": "homework",
+     "name": "h1",
+     "earned": "93",
+     "possible": "100",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "185.99",
+     "possible": "200",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Ben",
+   "items": [
+    {
+     "category": "homework",
+     "name": "h1",
+     "earned": "90",
+     "possible": "100",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "150",
+     "possible": "200",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Cleo",
+   "items": [
+    {
+     "category": "homework",
+     "name": "h1",
+     "earned": "85",
+     "possible": "100",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "170",
+     "possible": "200",
+     "days_late": 0
+    }
+   ]
+  }
+ ]
+}

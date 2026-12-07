@@ -1,5 +1,5 @@
 """PubMed's answers to the E-utilities searches selection.select_papers makes for the five cases, saved on
-2026-12-06 from the live service by ~/Code/nanoagent-taskgen/pubmed-full-text-available/gen.py: each
+2026-12-06 from the live service by tasks/pubmed-full-text-available/taskgen/gen.py: each
 search term with its hit count and PMIDs. The agent queries PubMed itself; the verifier replays these."""
 
 ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"

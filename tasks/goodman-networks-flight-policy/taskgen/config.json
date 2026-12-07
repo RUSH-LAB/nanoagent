@@ -1,0 +1,25 @@
+{
+  "task": "goodman-networks-flight-policy",
+  "cases": {
+    "001": {
+      "scenario": "plover-dune",
+      "prompt": "Booking request from Kai Nakamura on the field team, for the island network survey for our wireless carrier customer. Angela, his VP, approved the trip at an estimated $1,040 all in, and also signed off on business class. Kai writes: \"Dallas to Honolulu on {{+29d|%B %o}}. It's an overseas flight over eight hours, so business please. If that isn't allowed, economy is fine, I have to be there.\" The fares are attached. What should I book?"
+    },
+    "002": {
+      "scenario": "yarrow-fern",
+      "prompt": "Can you handle this one? Nadia Brooks is going to a two-day fiber splicing certification course. The trip is estimated at $751 in total and her director, Paul, signed off on it. She says: \"Dallas to Minneapolis on {{+30d|%B %o}}. Economy, cheapest flight.\" The search results are attached."
+    },
+    "003": {
+      "scenario": "gorse-lantern",
+      "prompt": "Got this from Siobhan Keane, who's doing the RAN audit for an Irish operator. Trip's approved by our EVP at an estimate of $3,900. \"Boston to Dublin overnight on {{+32d|%B %o}}. It's a long overnight flight and I present the afternoon I land. Business please, if that isn't allowed, economy is fine, I have to be there.\" Search results attached. Which fare do we buy?"
+    },
+    "004": {
+      "scenario": "kiln-sorrel",
+      "prompt": "Hector Villanueva has the quarterly deployment review at the carrier's Chicago office. His manager approved the trip, estimated at $460. He wants: \"Dallas to Chicago O'Hare on {{+29d|%B %o}}. I'd like to leave around 9 in the morning. Economy.\" The flight search is attached. Which flight should I put Hector on?"
+    },
+    "005": {
+      "scenario": "cinder-moss",
+      "prompt": "hey, booking for Owen Fairley's small-cell design review with the customer. his VP signed off on the trip, $910 estimated. owen says \"Dallas to Boston on {{+29d|%B %o}}. Connections are fine, just keep it cheap.\" search export attached, what's the right ticket?"
+    }
+  }
+}

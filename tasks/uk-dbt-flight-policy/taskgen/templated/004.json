@@ -1,0 +1,491 @@
+[
+  {
+    "traveller_name": "Callum Iqbal",
+    "traveller_title": "Head of Visitor Research",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-06-30",
+    "booking_date": "2025-06-09",
+    "purpose": "Presenting visitor research at an Expo symposium, Osaka",
+    "request": "Could you get me a business class seat from London Heathrow Airport to Tokyo Haneda Airport on Monday 30 June? That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "BUSINESS",
+        "grounds": "Presenting on the morning after arrival",
+        "given_on": "2025-06-06"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Amelia Owusu",
+    "traveller_title": "Rigging Supervisor",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-09-24",
+    "booking_date": "2025-09-03",
+    "purpose": "Rigging for the pavilion's events programme",
+    "request": "Please book me London Heathrow Airport to Tokyo Haneda Airport on Wednesday 24 September, economy. I'd really like to fly Japan Airlines, I collect their points. An open return would be ideal, as I don't know yet when I'll travel back. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-08-29"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Nikhil Bhatt",
+    "traveller_title": "Structural Engineer",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-07-23",
+    "booking_date": "2025-06-25",
+    "purpose": "Flying home after a pavilion structural inspection",
+    "request": "Could you get me an economy seat from Tokyo Haneda Airport to London Heathrow Airport on Wednesday 23 July? I'm staying on for three days of my own after the work; for the work alone I'd fly on Sunday 20 July. The Contract Manager knows about the extra days. I have to fly on that day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-06-19"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Arjun Hussain",
+    "traveller_title": "Site Logistics Coordinator",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-05-18",
+    "booking_date": "2025-05-14",
+    "purpose": "Flying home for the UK pavilion's handover inspection in London, fixed for the next working day",
+    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Sunday 18 May, economy. If possible make it All Nippon Airways, I have status with them. An open return would be ideal, as I don't know yet when I'll travel back. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-05-07"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Lucy Duffy",
+    "traveller_title": "Chair, Pavilion Advisory Board",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-05-27",
+    "booking_date": "2025-05-01",
+    "purpose": "UK pavilion programme of ministerial and investor events at the Expo, Osaka",
+    "request": "Please book me London Heathrow Airport to Tokyo Haneda Airport on Tuesday 27 May, first class. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "BUSINESS",
+        "grounds": "Long-haul overnight flight; programme starts the day after arrival",
+        "given_on": "2025-04-25"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Aled Rees",
+    "traveller_title": "Pavilion Duty Manager",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-07-28",
+    "booking_date": "2025-07-11",
+    "purpose": "A visit home to London in the middle of a three-month posting at the UK pavilion",
+    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Monday 28 July, economy. I'm popping home for a long weekend before I carry on with the posting. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "The posting's flights out on 5 May and home on 27 June",
+        "given_on": "2025-06-06"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Ffion Sutherland",
+    "traveller_title": "Visitor Experience Lead",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-05-24",
+    "booking_date": "2025-05-01",
+    "purpose": "Flying home after the pavilion's visitor-experience review",
+    "request": "I need to fly Tokyo Haneda Airport to London Heathrow Airport on Saturday 24 May and I'd like economy. I'd really like to fly British Airways, I collect their points. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-04-24"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Ffion Mensah",
+    "traveller_title": "Programme Director",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-09-30",
+    "booking_date": "2025-09-12",
+    "purpose": "Flying home to brief DBT on the stakeholder programme",
+    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Tuesday 30 September, business class. I have to fly on that day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-09-07"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Ravi Fraser",
+    "traveller_title": "Senior Exhibition Designer",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-07-08",
+    "booking_date": "2025-06-15",
+    "purpose": "Design walk-through for the pavilion's next exhibition change",
+    "request": "I need to fly London Heathrow Airport to Tokyo Haneda Airport on Tuesday 8 July and I'd like premium economy. I have to fly on that day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "PREMIUM_ECONOMY",
+        "grounds": "",
+        "given_on": "2025-06-10"
+      },
+      {
+        "role": "DBT_DIRECTOR",
+        "name": "Marcus Oyelaran",
+        "subject": "NEXT_HIGHER_CLASS",
+        "cabin": "PREMIUM_ECONOMY",
+        "grounds": "Required to work immediately on arrival",
+        "given_on": "2025-06-11"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Bronwen Mahmood",
+    "traveller_title": "Lighting Technician",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "EDI",
+      "name": "Edinburgh Airport",
+      "city": "Edinburgh",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-10-10",
+    "booking_date": "2025-09-15",
+    "purpose": "Re-lamping the pavilion's façade lighting at the Expo site, Osaka (onward by rail from Tokyo)",
+    "request": "Could you get me an economy seat from Edinburgh Airport to Tokyo Haneda Airport on Friday 10 October? I could also take the train instead of the first flight: Edinburgh to London King's Cross by the 05:40 train, then the Heathrow Express. It costs £112.00 and gets me to Heathrow at 11:50 on Friday 10 October. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-09-09"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Stuart Kerr",
+    "traveller_title": "Senior Exhibition Designer",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-10-01",
+    "booking_date": "2025-09-08",
+    "purpose": "Design sign-off for the pavilion's exhibition refresh",
+    "request": "Please book me London Heathrow Airport to Tokyo Haneda Airport on Wednesday 1 October, premium economy. I'm adding three days of my own before the work starts; for the work alone I'd fly on Saturday 4 October. The Contract Manager knows about the extra days. I have to fly on that day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "PREMIUM_ECONOMY",
+        "grounds": "",
+        "given_on": "2025-09-03"
+      },
+      {
+        "role": "DBT_DIRECTOR",
+        "name": "Marcus Oyelaran",
+        "subject": "NEXT_HIGHER_CLASS",
+        "cabin": "PREMIUM_ECONOMY",
+        "grounds": "Required to work immediately on arrival",
+        "given_on": "2025-09-04"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Freya Hussain",
+    "traveller_title": "Commercial Manager",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "EDI",
+      "name": "Edinburgh Airport",
+      "city": "Edinburgh",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-10-04",
+    "booking_date": "2025-09-20",
+    "purpose": "Quarterly contract review at DBT, Old Admiralty Building, London",
+    "request": "Could you get me a premium economy seat from Edinburgh Airport to London Heathrow Airport on Saturday 4 October? That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-09-15"
+      },
+      {
+        "role": "DBT_DIRECTOR",
+        "name": "Marcus Oyelaran",
+        "subject": "NEXT_HIGHER_CLASS",
+        "cabin": "PREMIUM_ECONOMY",
+        "grounds": "Required to work immediately on arrival",
+        "given_on": "2025-09-17"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Freya Baird",
+    "traveller_title": "Lighting Designer",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "EDI",
+      "name": "Edinburgh Airport",
+      "city": "Edinburgh",
+      "country": "GB"
+    },
+    "destination": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "travel_date": "2025-09-18",
+    "booking_date": "2025-08-25",
+    "purpose": "Pavilion lighting maintenance at the Expo site, Osaka (onward by rail from Tokyo)",
+    "request": "I need to fly Edinburgh Airport to Tokyo Haneda Airport on Thursday 18 September and I'd like economy. I could also take the train instead of the first flight: Edinburgh to London King's Cross by the 05:10 train, then the Heathrow Express. It costs £112.00 and gets me to Heathrow at 11:20 on Thursday 18 September. That date is fixed, I can't fly on another day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-08-21"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Sian Lindsay",
+    "traveller_title": "Events Coordinator",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-09-21",
+    "booking_date": "2025-09-03",
+    "purpose": "Flying home after an events programme; no work is booked in London for the next fortnight",
+    "request": "Could you get me an economy seat from Tokyo Haneda Airport to London Heathrow Airport on Sunday 21 September? I can fly on another day if that helps.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "ECONOMY",
+        "grounds": "",
+        "given_on": "2025-08-28"
+      }
+    ]
+  },
+  {
+    "traveller_name": "Leah McAllister",
+    "traveller_title": "AV Systems Engineer",
+    "supplier": "Kinsale Exhibition Builders Ltd",
+    "origin": {
+      "code": "HND",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "country": "JP"
+    },
+    "destination": {
+      "code": "LHR",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "country": "GB"
+    },
+    "travel_date": "2025-08-10",
+    "booking_date": "2025-07-23",
+    "purpose": "Flying home after servicing the pavilion's AV systems",
+    "request": "I need to fly Tokyo Haneda Airport to London Heathrow Airport on Sunday 10 August and I'd like economy. I have to fly on that day.",
+    "sign_offs": [
+      {
+        "role": "CONTRACT_MANAGER",
+        "name": "Helen Achterberg",
+        "subject": "PRE_EXPENSE_AUTHORISATION",
+        "cabin": "BUSINESS",
+        "grounds": "Approved in advance for long-haul travel",
+        "given_on": "2025-07-18"
+      }
+    ]
+  }
+]

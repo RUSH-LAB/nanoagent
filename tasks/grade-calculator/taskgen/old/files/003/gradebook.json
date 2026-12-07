@@ -1,0 +1,103 @@
+{
+ "students": [
+  {
+   "student": "Rosa",
+   "items": [
+    {
+     "category": "essay",
+     "name": "e1",
+     "earned": "90",
+     "possible": "100",
+     "days_late": 1
+    },
+    {
+     "category": "essay",
+     "name": "e2",
+     "earned": "80",
+     "possible": "100",
+     "days_late": 4
+    },
+    {
+     "category": "participation",
+     "name": "p",
+     "earned": "10",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "82",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Theo",
+   "items": [
+    {
+     "category": "essay",
+     "name": "e1",
+     "earned": "30",
+     "possible": "100",
+     "days_late": 3
+    },
+    {
+     "category": "essay",
+     "name": "e2",
+     "earned": "70",
+     "possible": "100",
+     "days_late": 0
+    },
+    {
+     "category": "participation",
+     "name": "p",
+     "earned": "8",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "64",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Uma",
+   "items": [
+    {
+     "category": "essay",
+     "name": "e1",
+     "earned": "95",
+     "possible": "100",
+     "days_late": 0
+    },
+    {
+     "category": "essay",
+     "name": "e2",
+     "earned": "88",
+     "possible": "100",
+     "days_late": 2
+    },
+    {
+     "category": "participation",
+     "name": "p",
+     "earned": "9",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "91",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  }
+ ]
+}

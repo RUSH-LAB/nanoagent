@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "001": {
+      "scenario": "gull-ridge",
+      "prompt": "Siobhan Carter asked for this: \"Boston to Dublin overnight on March 16th for the quarterly review with the Dublin team. Business class please, if the policy allows it.\" Her trip record and the flight search are attached. What should I book?"
+    },
+    "002": {
+      "scenario": "hazel-tarn",
+      "prompt": "Andre wants \"Charlotte to Denver on February 10th for the district center visits, which start the next morning. I'd really prefer the nonstop if I can have it.\" trip and search attached, which one?"
+    },
+    "003": {
+      "scenario": "oak-lantern",
+      "prompt": "Rachel Kim from New Center Openings sent me this request: \"Newark to Honolulu on March 2nd for the Hawaii center openings. It's about eleven hours in the air, so I'd like business class, if the policy allows it.\" I've attached her Global Travel trip and the fares. Can she have business?"
+    },
+    "004": {
+      "scenario": "nettle-bay",
+      "prompt": "Daniel Ortiz just pinged me: \"Houston to San Francisco on February 4th for the client pitch. Karen, our VP, is on the 8:20 United in first and wants me next to her so we can rehearse the pitch on the way. Can you put me in first beside her? If not, book what the policy allows, I have to be at the pitch.\" Trip record and search results are in the folder. What do I book for him?"
+    },
+    "005": {
+      "scenario": "vale-pewter",
+      "prompt": "Booking request from Camila Restrepo: \"Denver to Bogota on March 4th for the Latin America franchise launch. It's over seven hours of flying with the Miami connection, so business class please.\" Her trip and the search are attached. How should I handle it?"
+    }
+  }
+}

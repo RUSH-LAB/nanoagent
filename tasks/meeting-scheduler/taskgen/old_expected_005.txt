@@ -1,0 +1,8 @@
+meeting,day,start,end,room
+Client kickoff,Tuesday,11:00,12:00,Oak
+Code review,Monday,11:00,12:00,Oak
+Architecture,Thursday,9:00,10:00,Pine
+QA triage,Thursday,9:00,11:00,Oak
+Release planning,Monday,15:00,17:00,Oak
+Customer demo,Friday,15:00,17:00,Oak
+Ops review,Monday,13:00,15:00,Elm

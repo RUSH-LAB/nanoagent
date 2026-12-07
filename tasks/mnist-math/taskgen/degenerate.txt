@@ -1,0 +1,13 @@
+every sheet holds exactly its SHEETS rows, laid out as SKILL.md says
+subtract reordered to stay positive: changes ['002']
+average rounded half to even: changes ['003']
+average truncated: changes ['003']
+divide quotient rounded to nearest: changes ['004']
+divide as a decimal: changes ['004']
+leading zeros kept: changes ['005']
+sheets in file-name order, not the order named: changes ['003']
+rows read bottom up: changes ['001', '002', '003', '004', '005']
+a blank line read as a 0: changes ['001', '002', '003', '004', '005']
+the last row missed: changes ['001', '002', '003', '005']
+only the first sheet read: changes ['003']
+subtract as first minus the rest's product: changes ['002']

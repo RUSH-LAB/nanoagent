@@ -1,0 +1,8 @@
+meeting,day,start,end,room
+Sprint planning,Tuesday,9:00,10:00,Oak
+Design review,Wednesday,15:00,17:00,Pine
+Budget check-in,Friday,9:00,10:00,Oak
+Hiring sync,Monday,14:00,15:00,Pine
+Roadmap,Monday,14:00,16:00,Oak
+Retro,Monday,15:00,16:00,Pine
+Onboarding,Monday,10:00,12:00,Oak

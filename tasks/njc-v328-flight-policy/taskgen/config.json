@@ -1,0 +1,25 @@
+{
+  "task": "njc-v328-flight-policy",
+  "cases": {
+    "001": {
+      "scenario": "rapids-aster",
+      "prompt": "One of our analysts in Ottawa is flying Toronto to Honolulu on January 25 for the Pacific ocean science meeting. Her director has authorized the trip in writing. She asks: \"Please book my flight to Honolulu for the ocean science meeting, business class if I'm entitled to it.\" The fares are attached. What should I book?"
+    },
+    "002": {
+      "scenario": "delta-moss",
+      "prompt": "Booking request from an analyst in Ottawa for the Arctic Council working group in Edinburgh. His director signed the written travel authorization. He's flying out of Ottawa on December 14, about 45 minutes from home to the airport, and it's half an hour from Edinburgh airport to the hotel. His note: \"I need to be in Edinburgh for meetings. Please book the trip through London, and put me in business class if I'm entitled to it.\" Search results attached. Which fare?"
+    },
+    "003": {
+      "scenario": "esker-finch",
+      "prompt": "Can you sort out a flight for an analyst from our Ottawa office? She's going Toronto to Cairo on February 8 for the water ministers' meeting, with written authorization from her director. Her words: \"Book me to Cairo for the water ministers' meeting, please, in business class if I'm entitled to it.\" The search export is attached."
+    },
+    "004": {
+      "scenario": "fern-gable",
+      "prompt": "Our legal counsel works out of Baie-Comeau, Quebec, and is going to the maritime law conference in Madrid. Her director has authorized the trip in writing. She'll drive to Montreal (two and a half hours to the airport) and fly out on December 7. She writes: \"Door to door from the North Shore this is a really long day before I even land in Madrid, so I'd like business class if I'm entitled to it.\" The flight options are attached. What do I book her on?"
+    },
+    "005": {
+      "scenario": "alder-fiddle",
+      "prompt": "The audit team lead in Ottawa wants three seats Ottawa to Calgary on Monday, December 14, for herself and her two auditors: \"Please book the three of us on the Monday morning flight to Calgary for the field audit. We're all covered by the team's standing authority.\" What's on file is a blanket travel authority from their director, issued to the three-person audit team for audit trips in Canada in fiscal 2026-27. Nothing else has been signed for this trip. The search is attached. Can I book it?"
+    }
+  }
+}

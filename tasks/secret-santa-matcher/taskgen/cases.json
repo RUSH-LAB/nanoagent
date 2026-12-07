@@ -1,0 +1,158 @@
+{
+  "001": {
+    "people": [
+      "Rosa",
+      "Leo",
+      "Jade",
+      "Finn",
+      "Gia",
+      "Hugo",
+      "Maya",
+      "Cyd"
+    ],
+    "couples": [
+      [
+        "Finn",
+        "Gia"
+      ],
+      [
+        "Hugo",
+        "Maya"
+      ]
+    ],
+    "households": [
+      [
+        "Rosa",
+        "Leo",
+        "Jade"
+      ]
+    ],
+    "last_year": {
+      "Cyd": "Rosa",
+      "Finn": "Leo",
+      "Maya": "Cyd",
+      "Leo": "Hugo"
+    },
+    "requests": [],
+    "one_loop": true,
+    "prompt": "Can you sort out our family Secret Santa? It's Grandma Rosa, Leo, Jade, Finn, Gia, Hugo, Maya and Cyd. We open presents in a circle, each person handing theirs to their recipient, who opens and then gives theirs, so it has to be one big chain through all eight. Finn and Gia are married, and so are Hugo and Maya, so no spouses drawing each other. Rosa, Leo and Jade all live together, so none of them should get each other either. And nobody should get the same person as last year: Cyd had Rosa, Finn had Leo, Maya had Cyd and Leo had Hugo.",
+    "aliases": {
+      "Grandma Rosa": "Rosa"
+    },
+    "aliases_note": "Rosa \"Grandma Rosa\" first"
+  },
+  "002": {
+    "people": [
+      "Omar",
+      "Pia",
+      "Quinn",
+      "Sam",
+      "Tess",
+      "Uma"
+    ],
+    "couples": [
+      [
+        "Quinn",
+        "Tess"
+      ]
+    ],
+    "households": [],
+    "last_year": {
+      "Omar": "Pia",
+      "Pia": "Omar",
+      "Quinn": "Sam",
+      "Sam": "Tess",
+      "Tess": "Uma",
+      "Uma": "Quinn"
+    },
+    "requests": [],
+    "one_loop": true,
+    "prompt": "Office gift swap again! Same six as last year: Omar, Pia, Quinn, Sam, Tess and Uma. We do the reveal going round the table, so it needs to be a single loop. Last year Omar had Pia, Pia had Omar, Quinn had Sam, Sam had Tess, Tess had Uma and Uma had Quinn, and nobody wants the same person twice in a row. Also Quinn and Tess started dating, so keep them apart. Who gets whom?"
+  },
+  "003": {
+    "people": [
+      "Ava",
+      "Ben",
+      "Cleo",
+      "Dev"
+    ],
+    "couples": [
+      [
+        "Ava",
+        "Ben"
+      ],
+      [
+        "Cleo",
+        "Dev"
+      ]
+    ],
+    "households": [],
+    "last_year": {
+      "Ava": "Cleo",
+      "Cleo": "Ava"
+    },
+    "requests": [],
+    "one_loop": true,
+    "prompt": "Two couples, Ava and Ben, Cleo and Dev. We want a gift chain where each of us gives to one person and it goes all the way round the four of us in one loop. Obviously not your own partner, and Ava and Cleo had each other last year so not again. Can you work out the chain?"
+  },
+  "004": {
+    "people": [
+      "Kai",
+      "Lena",
+      "Gus",
+      "Hana",
+      "Ivan"
+    ],
+    "couples": [
+      [
+        "Kai",
+        "Lena"
+      ]
+    ],
+    "households": [
+      [
+        "Gus",
+        "Hana",
+        "Ivan"
+      ]
+    ],
+    "last_year": {},
+    "requests": [],
+    "one_loop": false,
+    "prompt": "Small Secret Santa this year, just five of us: me (Kai), my wife Lena, my parents Gus and Hana, and my brother Ivan, who still lives with them. Lena and I shouldn't draw each other, and Mum, Dad and Ivan shouldn't draw each other since they live in the same house. Doesn't matter if it splits into little swaps. Who should buy for whom?"
+  },
+  "005": {
+    "people": [
+      "Eli",
+      "Kira",
+      "Nico",
+      "Zoe",
+      "Ari",
+      "Bea",
+      "Jon"
+    ],
+    "couples": [
+      [
+        "Eli",
+        "Kira"
+      ],
+      [
+        "Ari",
+        "Bea"
+      ]
+    ],
+    "households": [],
+    "last_year": {
+      "Nico": "Zoe",
+      "Jon": "Eli"
+    },
+    "requests": [
+      [
+        "Zoe",
+        "Jon"
+      ]
+    ],
+    "one_loop": false,
+    "prompt": "Friends' Secret Santa, seven of us: Eli, Kira, Nico, Zoe, Ari, Bea and Jon. We just swap at dinner, so any pairing works, two people can even have each other. Rules: Eli and Kira are a couple, same with Ari and Bea, so not your partner. Nico had Zoe last year and Jon had Eli, so not those again. And Zoe asked not to get Jon (long story). Can you do the draw?"
+  }
+}

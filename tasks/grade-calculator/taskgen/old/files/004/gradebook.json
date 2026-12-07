@@ -1,0 +1,117 @@
+{
+ "students": [
+  {
+   "student": "Priya",
+   "items": [
+    {
+     "category": "homework",
+     "name": "hw1",
+     "earned": "10",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw2",
+     "earned": null,
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw3",
+     "earned": "9",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw4",
+     "earned": "8",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "17",
+     "possible": "20",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "79",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Quinn",
+   "items": [
+    {
+     "category": "homework",
+     "name": "hw1",
+     "earned": "7",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw2",
+     "earned": "8",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "14",
+     "possible": "20",
+     "days_late": 0
+    }
+   ]
+  },
+  {
+   "student": "Ravi",
+   "items": [
+    {
+     "category": "homework",
+     "name": "hw1",
+     "earned": null,
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw2",
+     "earned": null,
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "homework",
+     "name": "hw3",
+     "earned": "6",
+     "possible": "10",
+     "days_late": 0
+    },
+    {
+     "category": "quiz",
+     "name": "q1",
+     "earned": "12",
+     "possible": "20",
+     "days_late": 0
+    },
+    {
+     "category": "exam",
+     "name": "final",
+     "earned": "66",
+     "possible": "100",
+     "days_late": 0
+    }
+   ]
+  }
+ ]
+}

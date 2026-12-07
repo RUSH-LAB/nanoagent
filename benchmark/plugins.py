@@ -158,31 +158,27 @@ def task_folder(plugin: str) -> Path:
 
 
 def task_code_hash(plugin: str) -> str:
-    """Which task a run was made with: the code hash (code_hash) of tasks/<plugin>/."""
-    return code_hash(task_folder(plugin))
+    """Which task a run was made with: the first 8 hex digits of a SHA-256 over the git-tracked files of
+    tasks/<plugin>/ (``git ls-files``) but its taskgen/, the generator that wrote it, which no run reads, each as
+    its path relative to that folder and its working-tree bytes, in sorted order. Untracked files cannot change it."""
+    paths = [name for name in tracked(task_folder(plugin)) if name.split("/")[2] != "taskgen"]
+    if not paths:
+        raise ValueError(f"tasks/{plugin}/ has no git-tracked files to hash")
+    return digest(paths, f"tasks/{plugin}/")
 
 
 def task_code_hashes() -> dict[str, str]:
     """Every made task's task_code_hash, from one listing of tasks/ (the dashboard checks every run against them)."""
     folders: dict[str, list[str]] = {}
     for name in tracked(TASKS):
-        folders.setdefault(name.split("/")[1], []).append(name)
+        if name.split("/")[2] != "taskgen":
+            folders.setdefault(name.split("/")[1], []).append(name)
     return {plugin: digest(paths, f"tasks/{plugin}/") for plugin, paths in folders.items() if (TASKS / plugin / "use-cases").is_dir()}
 
 
 def benchmark_version() -> str:
     """Which benchmark a run was made with: pyproject.toml's version, bumped when a change can alter a run's result."""
     return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-
-
-def code_hash(*places: Path) -> str:
-    """The first 8 hex digits of a SHA-256 over the git-tracked files of ``places`` (folders or files, ``git
-    ls-files``), each as its path (relative to the one folder hashed, or else to the repository root) and its
-    working-tree bytes, in sorted order. Untracked files cannot change it."""
-    paths = tracked(*places)
-    if not paths:
-        raise ValueError(f"{', '.join(str(place.relative_to(ROOT)) for place in places)} has no git-tracked files to hash")
-    return digest(paths, places[0].relative_to(ROOT).as_posix() + "/" if len(places) == 1 and places[0].is_dir() else "")
 
 
 def tracked(*places: Path) -> list[str]:
@@ -192,7 +188,7 @@ def tracked(*places: Path) -> list[str]:
 
 
 def digest(paths: list[str], base: str) -> str:
-    """code_hash's digest of ``paths``, each named without ``base``."""
+    """task_code_hash's digest of ``paths``, each named without ``base``."""
     hashed = hashlib.sha256()
     for name in paths:
         hashed.update(name.removeprefix(base).encode() + b"\0" + (ROOT / name).read_bytes() + b"\0")

@@ -1,0 +1,9 @@
+meeting,day,start,end,room
+Lab meeting,Monday,16:00,17:00,Oak
+Journal club,Tuesday,14:00,16:00,Oak
+Thesis committee,Tuesday,10:00,11:00,Elm
+Safety briefing,Thursday,12:00,13:00,Oak
+Data review,Thursday,13:00,14:00,Oak
+Seminar prep,Monday,13:00,15:00,Pine
+Equipment demo,Monday,12:00,13:00,Pine
+Paper planning,Monday,11:00,12:00,Pine

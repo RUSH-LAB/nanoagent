@@ -1,0 +1,10 @@
+{
+  "prompt": "Can you sort out breakfast for me tomorrow? I'm vegan. I want at least 35 grams of protein and 20 grams of fibre, and no more than 1200 calories. I can't be bothered making more than two different things, and two servings of any one thing is my limit. My pantry, the ingredient info, the unit weights and my recipes are in the folder.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/003/ingredients.csv",
+    "pantry.csv": "use-cases/files/003/pantry.csv",
+    "recipes.json": "use-cases/files/003/recipes.json",
+    "units.csv": "use-cases/files/003/units.csv"
+  }
+}

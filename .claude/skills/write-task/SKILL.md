@@ -23,11 +23,14 @@ tasks/<task>/
   use-cases/001.json ... 005.json
   use-cases/files/NNN/...      the files case NNN's workspace starts with (optional)
   verifiers/verifier_001.py ... verifier_005.py
+  taskgen/...                  the generator that wrote the task (optional)
 ```
 
 Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach (none by default), and `"dates": "relative"`, when the case's dates move with the run (section 4a).
 
 A run gives the agent the skill, installed whole, and one use case's prompt, in a fresh workspace holding that case's files, with `env/` preinstalled as its Python.
+
+The scripts that write the task (building its cases and verifiers, saving a live service's facts, checking that each plausible mistake changes an answer) are its generator, kept in `tasks/<task>/taskgen/` and run from the repo root; helpers several generators share are in `benchmark/taskgen/`. No run reads `taskgen/`, and its code hash leaves it out. Keep no raw download a script can fetch again, and no file over 1 MB.
 
 ## 2. The skill
 
@@ -58,7 +61,7 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 
 These are final for the job as submitted.
 
-**A live service is fine** when the case's answer from it is fixed: a past date, a published record (arXiv's API, PubMed, a weather archive). The case lists the service's hosts in `"hosts"`, and the agent queries the real service, as a person would. Rate limits are left as they are: an agent that hits one waits and retries, as a person would, and the skill may say what a colleague would ("arXiv asks for 3 seconds between requests"). The verifier holds the facts the service gave for the case, saved once by a script kept in `~/Code/nanoagent-taskgen/<task>/`, and computes EXPECTED from them. Never hand the agent a saved copy of the service's records instead of the service.
+**A live service is fine** when the case's answer from it is fixed: a past date, a published record (arXiv's API, PubMed, a weather archive). The case lists the service's hosts in `"hosts"`, and the agent queries the real service, as a person would. Rate limits are left as they are: an agent that hits one waits and retries, as a person would, and the skill may say what a colleague would ("arXiv asks for 3 seconds between requests"). The verifier holds the facts the service gave for the case, saved once by a script kept in `tasks/<task>/taskgen/`, and computes EXPECTED from them. Never hand the agent a saved copy of the service's records instead of the service.
 
 ## 3. The environment
 
