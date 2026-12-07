@@ -1,5 +1,5 @@
 {
-  "prompt": "Same release log as last week (attached again). This time I need the jobs and permits vintage as of midnight UTC at the start of September 25, 2026. What was current for each month?",
+  "prompt": "Our housing model ran overnight into September 25, 2024, so I need housing starts as they stood at midnight UTC at the start of that day. The release log is attached. It has payrolls in it too, but I only want starts. What was current for each month?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "release_log.csv": "use-cases/files/002/release_log.csv"

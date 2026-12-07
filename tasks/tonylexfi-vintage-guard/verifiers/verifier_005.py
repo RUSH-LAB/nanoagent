@@ -1,9 +1,9 @@
-"""Verifier for tonylexfi-vintage-guard case 005: the releases current at 2026-11-06T13:30:00Z for ['claims', 'payrolls'] (vintage.py)."""
+"""Verifier for tonylexfi-vintage-guard case 005: the releases current at 2024-12-06T13:30:00Z for ['payrolls'] (vintage.py)."""
 
 from vintage import answer, check_answer
 
-CUTOFF = "2026-11-06T13:30:00Z"
-SERIES = ['claims', 'payrolls']
+CUTOFF = "2024-12-06T13:30:00Z"
+SERIES = ['payrolls']
 EXPECTED = answer("005", CUTOFF, SERIES)
 
 

@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you pull the trade vintage as of the end of June 30, 2026, 23:59:59 UTC? I need exports, imports and the inventory change series. Our release log is attached.",
+  "prompt": "Can you pull the housing starts vintage as of the end of 2024, December 31 at 23:59:59 UTC? Our release log is attached. Heads up that the December 18 batch got loaded twice after a feed retry.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "release_log.csv": "use-cases/files/004/release_log.csv"

@@ -1,5 +1,5 @@
 {
-  "prompt": "We want to score our payrolls call against what was known the instant the jobs report came out, 8:30am New York time on Friday, November 6, 2026. I need payrolls and claims. The release log is attached. Which reading was current for each month?",
+  "prompt": "We want to score our payrolls call against what was known the instant the November jobs report came out, 8:30am New York time on Friday, December 6, 2024. The release log is attached. Which reading was current for each month?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "release_log.csv": "use-cases/files/005/release_log.csv"
