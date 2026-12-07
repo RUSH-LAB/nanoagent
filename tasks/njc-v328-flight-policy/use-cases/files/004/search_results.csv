@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WJS3-93H9,Air Canada,Economy,940.00,Available,No,Outbound,AC 2421,YUL,2026-12-07 08:15,MAD,2026-12-07 21:25,7h 10m
-B4AV-HGRP,Air Canada,Business,3870.00,Available,No,Outbound,AC 2421,YUL,2026-12-07 08:15,MAD,2026-12-07 21:25,7h 10m
-834N-5MSA,Iberia,Economy,995.00,Available,No,Outbound,IB 948,YUL,2026-12-07 11:05,MAD,2026-12-08 00:15,7h 10m
+WJS3-93H9,Air Canada,Economy,940.00,Available,No,Outbound,AC 836,YUL,2026-12-07 08:40,MAD,2026-12-07 21:50,7h 10m
+B4AV-HGRP,Air Canada,Business,3870.00,Available,No,Outbound,AC 836,YUL,2026-12-07 08:40,MAD,2026-12-07 21:50,7h 10m
+834N-5MSA,Iberia,Economy,995.00,Available,No,Outbound,IB 6110,YUL,2026-12-07 10:55,MAD,2026-12-08 00:05,7h 10m

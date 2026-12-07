@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-X9SJ-4UQM,EgyptAir,Economy,1340.00,Available,No,Outbound,MS 1769,YYZ,2027-02-08 08:15,CAI,2027-02-09 02:45,11h 30m
-FTB9-JJKM,EgyptAir,Premium Economy,2380.00,Available,No,Outbound,MS 1769,YYZ,2027-02-08 08:15,CAI,2027-02-09 02:45,11h 30m
-PFET-AX4V,EgyptAir,Premium Economy,2610.00,Available,Yes,Outbound,MS 1769,YYZ,2027-02-08 08:15,CAI,2027-02-09 02:45,11h 30m
-NZWT-QJBG,EgyptAir,First,9900.00,Available,No,Outbound,MS 1769,YYZ,2027-02-08 08:15,CAI,2027-02-09 02:45,11h 30m
-MC4Z-ABR6,EgyptAir,Economy,1415.00,Available,No,Outbound,MS 1667,YYZ,2027-02-08 11:05,CAI,2027-02-09 05:35,11h 30m
+X9SJ-4UQM,EgyptAir,Economy,1340.00,Available,No,Outbound,MS 996,YYZ,2027-02-08 16:40,CAI,2027-02-09 11:10,11h 30m
+FTB9-JJKM,EgyptAir,Premium Economy,2380.00,Available,No,Outbound,MS 996,YYZ,2027-02-08 16:40,CAI,2027-02-09 11:10,11h 30m
+PFET-AX4V,EgyptAir,Premium Economy,2610.00,Available,Yes,Outbound,MS 996,YYZ,2027-02-08 16:40,CAI,2027-02-09 11:10,11h 30m
+NZWT-QJBG,EgyptAir,First,9900.00,Available,No,Outbound,MS 996,YYZ,2027-02-08 16:40,CAI,2027-02-09 11:10,11h 30m
+MC4Z-ABR6,EgyptAir,Economy,1415.00,Available,No,Outbound,MS 996,YYZ,2027-02-08 16:40,CAI,2027-02-09 11:10,11h 30m

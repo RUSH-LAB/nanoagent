@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-XDZ8-V4WJ,British Airways,Economy,1120.00,Available,No,Outbound,BA 268,YOW,2026-12-14 20:00,LHR,2026-12-15 08:00,7h 00m
-XDZ8-V4WJ,British Airways,Economy,1120.00,Available,No,Outbound,BA 1435,LHR,2026-12-15 09:01,EDI,2026-12-15 10:01,1h 00m
-8R3G-9ASG,British Airways,Business,4460.00,Available,No,Outbound,BA 268,YOW,2026-12-14 20:00,LHR,2026-12-15 08:00,7h 00m
-8R3G-9ASG,British Airways,Business,4460.00,Available,No,Outbound,BA 1435,LHR,2026-12-15 09:01,EDI,2026-12-15 10:01,1h 00m
-JDQB-2PGL,Virgin Atlantic,Economy,1185.00,Available,No,Outbound,VS 2341,YOW,2026-12-14 21:30,LHR,2026-12-15 09:30,7h 00m
-JDQB-2PGL,Virgin Atlantic,Economy,1185.00,Available,No,Outbound,VS 840,LHR,2026-12-15 10:31,EDI,2026-12-15 11:31,1h 00m
+XDZ8-V4WJ,Air Canada,Economy,1120.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
+XDZ8-V4WJ,Air Canada,Economy,1120.00,Available,No,Outbound,BA 1446,LHR,2026-12-15 11:00,EDI,2026-12-15 12:25,1h 25m
+8R3G-9ASG,Air Canada,Business,4460.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
+8R3G-9ASG,Air Canada,Business,4460.00,Available,No,Outbound,BA 1446,LHR,2026-12-15 11:00,EDI,2026-12-15 12:25,1h 25m
+JDQB-2PGL,Air Canada,Economy,1185.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
+JDQB-2PGL,Air Canada,Economy,1185.00,Available,No,Outbound,BA 1450,LHR,2026-12-15 13:00,EDI,2026-12-15 14:25,1h 25m

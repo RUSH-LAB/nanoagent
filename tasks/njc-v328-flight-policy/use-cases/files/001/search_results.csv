@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-LZAJ-S7J7,Air Canada,Economy,1120.00,Available,No,Outbound,AC 2027,YYZ,2027-01-25 08:15,HNL,2027-01-25 14:15,11h 00m
-VEM3-7SCX,Air Canada,Business,4750.00,Available,No,Outbound,AC 2027,YYZ,2027-01-25 08:15,HNL,2027-01-25 14:15,11h 00m
-LL7M-4BVP,Air Canada,Business,5010.00,Available,Yes,Outbound,AC 2027,YYZ,2027-01-25 08:15,HNL,2027-01-25 14:15,11h 00m
+LZAJ-S7J7,Air Canada,Economy,1120.00,Available,No,Outbound,AC 1866,YYZ,2027-01-25 09:25,HNL,2027-01-25 15:25,11h 00m
+VEM3-7SCX,Air Canada,Business,4750.00,Available,No,Outbound,AC 1866,YYZ,2027-01-25 09:25,HNL,2027-01-25 15:25,11h 00m
+LL7M-4BVP,Air Canada,Business,5010.00,Available,Yes,Outbound,AC 1866,YYZ,2027-01-25 09:25,HNL,2027-01-25 15:25,11h 00m

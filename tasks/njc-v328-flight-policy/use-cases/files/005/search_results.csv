@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-G5W4-WDNK,Air Canada,Economy,455.00,Available,No,Outbound,AC 2720,YOW,2026-12-14 08:15,YYC,2026-12-14 10:30,4h 15m
-VFSP-VRQK,Air Canada,Business,1640.00,Available,No,Outbound,AC 2720,YOW,2026-12-14 08:15,YYC,2026-12-14 10:30,4h 15m
-T69D-4R6W,WestJet,Economy,498.00,Available,No,Outbound,WS 2530,YOW,2026-12-14 11:05,YYC,2026-12-14 13:20,4h 15m
+G5W4-WDNK,Air Canada,Economy,455.00,Available,No,Outbound,AC 125,YOW,2026-12-14 08:00,YYC,2026-12-14 11:15,4h 15m
+VFSP-VRQK,Air Canada,Business,1640.00,Available,No,Outbound,AC 125,YOW,2026-12-14 08:00,YYC,2026-12-14 11:15,4h 15m
+T69D-4R6W,WestJet,Economy,498.00,Available,No,Outbound,WS 663,YOW,2026-12-14 11:30,YYC,2026-12-14 14:45,4h 15m
