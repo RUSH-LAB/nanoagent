@@ -1,0 +1,4 @@
+{
+  "prompt": "Our theme settings take colours as CSS hex codes and I want the schema to reject typos. The value is a # followed by exactly 3 or exactly 6 hexadecimal digits, upper or lower case. What pattern should I put in?",
+  "verifier": "verifiers/verifier_005.py"
+}

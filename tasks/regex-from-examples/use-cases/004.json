@@ -1,0 +1,4 @@
+{
+  "prompt": "Could you write the validation pattern for the price column in our product import? A price is a dollar sign or a euro sign, then a whole number that doesn't start with 0 unless it is just 0, then optionally a dot and exactly two digits. For example $0, €12 and $1999.99 are fine, but $05, $5.5 and € 5 are not.",
+  "verifier": "verifiers/verifier_004.py"
+}

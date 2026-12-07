@@ -1,0 +1,4 @@
+{
+  "prompt": "Our store locator config has opening and closing time fields, and I need a validation pattern for them. Times are 24-hour HH:MM: exactly two digits for the hour from 00 to 23, a colon, then exactly two digits for the minutes from 00 to 59. So 09:05 and 23:59 are good, 7:45 and 24:00 are not.",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "I need the pattern for the version field in our plugin manifest schema. Versions are MAJOR.MINOR.PATCH, three whole numbers separated by dots, and each number is either 0 or a number that doesn't start with 0. So 1.0.0 and 10.20.30 pass, 01.2.3 and v1.2.3 don't.",
+  "verifier": "verifiers/verifier_003.py"
+}

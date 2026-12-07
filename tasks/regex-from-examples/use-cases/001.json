@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm validating an IPv4 address one octet at a time in our form schema. Can you give me the pattern for a single octet? It's a whole number from 0 to 255 written without leading zeros, so 0 is fine but 00 and 007 aren't.",
+  "verifier": "verifiers/verifier_001.py"
+}
