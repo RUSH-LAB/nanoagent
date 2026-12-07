@@ -1,6 +1,7 @@
 {
-  "prompt": "Book Hiro Tanaka from Los Angeles to Tokyo Narita on Monday, April 5. His profile splits his priorities almost evenly: window seat 34, daytime departure 33, nonstop 33. The search results are attached. Which flight and seat should he get?",
+  "prompt": "Book Hiro Tanaka from Los Angeles to Tokyo Narita on {{+119d|%A, %B %-d}}. His profile splits his priorities almost evenly: window seat 34, daytime departure 33, nonstop 33. The search results are attached. Which flight and seat should he get?",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

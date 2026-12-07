@@ -1,15 +1,15 @@
 Option,Airline,Fare (USD),Seats open,Flight,From,Departs,To,Arrives
-20270405-01,Delta Air Lines,736.84,Aisle,DL 279,LAX,2027-04-05 07:10,NRT,2027-04-06 13:40
-20270405-02,ANA,1326.24,"Window, Aisle",NH 409,LAX,2027-04-05 07:25,NRT,2027-04-06 13:55
-20270405-03,Alaska Airlines,932.97,Middle,AS 2854,LAX,2027-04-05 08:25,NRT,2027-04-06 12:23
-20270405-04,Delta Air Lines,963.92,"Window, Aisle, Middle",DL 1671,LAX,2027-04-05 10:55,NRT,2027-04-06 14:36
-20270405-05,United Airlines,1023.42,Middle,UA 2621,LAX,2027-04-05 13:25,NRT,2027-04-06 21:28
-20270405-06,American Airlines,1132.69,"Window, Aisle, Middle",AA 760,LAX,2027-04-05 16:15,NRT,2027-04-06 23:51
-20270405-07,Alaska Airlines,416.26,"Window, Aisle",AS 2241,LAX,2027-04-05 16:55,SFO,2027-04-05 18:27
-20270405-07,Alaska Airlines,416.26,"Window, Aisle",AS 1572,SFO,2027-04-05 20:32,NRT,2027-04-07 00:48
-20270405-08,Delta Air Lines,824.51,"Aisle, Middle",DL 765,LAX,2027-04-05 18:15,SEA,2027-04-05 20:54
-20270405-08,Delta Air Lines,824.51,"Aisle, Middle",DL 2456,SEA,2027-04-05 23:14,NRT,2027-04-07 02:35
-20270405-09,Korean Air,595.65,Middle,KE 891,LAX,2027-04-05 21:30,ICN,2027-04-07 02:34
-20270405-09,Korean Air,595.65,Middle,KE 303,ICN,2027-04-07 03:54,NRT,2027-04-07 06:01
-20270405-10,American Airlines,702.48,"Window, Aisle, Middle",AA 1703,LAX,2027-04-05 22:25,PHX,2027-04-06 00:32
-20270405-10,American Airlines,702.48,"Window, Aisle, Middle",AA 2207,PHX,2027-04-06 01:17,NRT,2027-04-07 04:16
+{{+119d|%Y%m%d}}-01,Delta Air Lines,736.84,Aisle,DL 279,LAX,{{+119d}} 07:10,NRT,{{+120d}} 13:40
+{{+119d|%Y%m%d}}-02,ANA,1326.24,"Window, Aisle",NH 409,LAX,{{+119d}} 07:25,NRT,{{+120d}} 13:55
+{{+119d|%Y%m%d}}-03,Alaska Airlines,932.97,Middle,AS 2854,LAX,{{+119d}} 08:25,NRT,{{+120d}} 12:23
+{{+119d|%Y%m%d}}-04,Delta Air Lines,963.92,"Window, Aisle, Middle",DL 1671,LAX,{{+119d}} 10:55,NRT,{{+120d}} 14:36
+{{+119d|%Y%m%d}}-05,United Airlines,1023.42,Middle,UA 2621,LAX,{{+119d}} 13:25,NRT,{{+120d}} 21:28
+{{+119d|%Y%m%d}}-06,American Airlines,1132.69,"Window, Aisle, Middle",AA 760,LAX,{{+119d}} 16:15,NRT,{{+120d}} 23:51
+{{+119d|%Y%m%d}}-07,Alaska Airlines,416.26,"Window, Aisle",AS 2241,LAX,{{+119d}} 16:55,SFO,{{+119d}} 18:27
+{{+119d|%Y%m%d}}-07,Alaska Airlines,416.26,"Window, Aisle",AS 1572,SFO,{{+119d}} 20:32,NRT,{{+121d}} 00:48
+{{+119d|%Y%m%d}}-08,Delta Air Lines,824.51,"Aisle, Middle",DL 765,LAX,{{+119d}} 18:15,SEA,{{+119d}} 20:54
+{{+119d|%Y%m%d}}-08,Delta Air Lines,824.51,"Aisle, Middle",DL 2456,SEA,{{+119d}} 23:14,NRT,{{+121d}} 02:35
+{{+119d|%Y%m%d}}-09,Korean Air,595.65,Middle,KE 891,LAX,{{+119d}} 21:30,ICN,{{+121d}} 02:34
+{{+119d|%Y%m%d}}-09,Korean Air,595.65,Middle,KE 303,ICN,{{+121d}} 03:54,NRT,{{+121d}} 06:01
+{{+119d|%Y%m%d}}-10,American Airlines,702.48,"Window, Aisle, Middle",AA 1703,LAX,{{+119d}} 22:25,PHX,{{+120d}} 00:32
+{{+119d|%Y%m%d}}-10,American Airlines,702.48,"Window, Aisle, Middle",AA 2207,PHX,{{+120d}} 01:17,NRT,{{+121d}} 04:16

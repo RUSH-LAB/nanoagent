@@ -1,6 +1,7 @@
 """The case input as the student's solver (rules.solve) takes it: the search export, search_results.csv (one row per
 flight, an option's rows together), read into offers, and the traveller's profile from the message; the solver's
-bookings written as the skill's answer lines."""
+bookings written as the skill's answer lines. Every case's dates move with the run: the export is rendered for the
+run's date (rundate.today)."""
 
 import csv
 import json
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from contract import SeatType, StopPreference, TimeOfDay
 from rules import solve
+from rundate import render, today
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 SEAT = {"Window": SeatType.WINDOW, "Aisle": SeatType.AISLE, "Middle": SeatType.MIDDLE}
@@ -50,9 +52,8 @@ class Choice:
 
 def read_offers(case):
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [Choice(option, rows[0]["Airline"], round(float(rows[0]["Fare (USD)"]) * 100),
                    [SEAT[seat] for seat in rows[0]["Seats open"].split(", ")], len(rows) - 1, rows[0]["Departs"])
             for option, rows in groups.items()]

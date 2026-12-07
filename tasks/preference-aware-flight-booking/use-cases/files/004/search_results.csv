@@ -1,15 +1,15 @@
 Option,Airline,Fare (USD),Seats open,Flight,From,Departs,To,Arrives
-20270122-01,Southwest Airlines,208.51,Window,WN 2788,DEN,2027-01-22 07:40,MCO,2027-01-22 13:10
-20270122-01,Southwest Airlines,208.51,Window,WN 2547,MCO,2027-01-22 15:35,MIA,2027-01-22 16:48
-20270122-02,Southwest Airlines,352.83,Middle,WN 2551,DEN,2027-01-22 08:35,MIA,2027-01-22 14:10
-20270122-03,Southwest Airlines,295.40,"Window, Aisle, Middle",WN 1531,DEN,2027-01-22 08:55,MIA,2027-01-22 15:04
-20270122-04,American Airlines,256.99,"Window, Aisle, Middle",AA 1302,DEN,2027-01-22 10:25,DFW,2027-01-22 13:20
-20270122-04,American Airlines,256.99,"Window, Aisle, Middle",AA 680,DFW,2027-01-22 14:35,MIA,2027-01-22 18:34
-20270122-05,United Airlines,371.11,"Window, Aisle, Middle",UA 2073,DEN,2027-01-22 11:10,MIA,2027-01-22 19:03
-20270122-06,American Airlines,347.24,Middle,AA 622,DEN,2027-01-22 12:40,MIA,2027-01-22 18:20
-20270122-07,American Airlines,253.20,"Window, Aisle",AA 2315,DEN,2027-01-22 14:40,MIA,2027-01-22 20:46
-20270122-08,Southwest Airlines,394.47,Window,WN 361,DEN,2027-01-22 17:50,MIA,2027-01-22 23:40
-20270122-09,United Airlines,182.66,Middle,UA 992,DEN,2027-01-22 22:40,IAH,2027-01-23 02:09
-20270122-09,United Airlines,182.66,Middle,UA 45,IAH,2027-01-23 03:39,MIA,2027-01-23 07:02
-20270122-10,United Airlines,249.11,Middle,UA 2450,DEN,2027-01-22 23:20,IAH,2027-01-23 02:54
-20270122-10,United Airlines,249.11,Middle,UA 2584,IAH,2027-01-23 04:29,MIA,2027-01-23 07:45
+{{+46d|%Y%m%d}}-01,Southwest Airlines,208.51,Window,WN 2788,DEN,{{+46d}} 07:40,MCO,{{+46d}} 13:10
+{{+46d|%Y%m%d}}-01,Southwest Airlines,208.51,Window,WN 2547,MCO,{{+46d}} 15:35,MIA,{{+46d}} 16:48
+{{+46d|%Y%m%d}}-02,Southwest Airlines,352.83,Middle,WN 2551,DEN,{{+46d}} 08:35,MIA,{{+46d}} 14:10
+{{+46d|%Y%m%d}}-03,Southwest Airlines,295.40,"Window, Aisle, Middle",WN 1531,DEN,{{+46d}} 08:55,MIA,{{+46d}} 15:04
+{{+46d|%Y%m%d}}-04,American Airlines,256.99,"Window, Aisle, Middle",AA 1302,DEN,{{+46d}} 10:25,DFW,{{+46d}} 13:20
+{{+46d|%Y%m%d}}-04,American Airlines,256.99,"Window, Aisle, Middle",AA 680,DFW,{{+46d}} 14:35,MIA,{{+46d}} 18:34
+{{+46d|%Y%m%d}}-05,United Airlines,371.11,"Window, Aisle, Middle",UA 2073,DEN,{{+46d}} 11:10,MIA,{{+46d}} 19:03
+{{+46d|%Y%m%d}}-06,American Airlines,347.24,Middle,AA 622,DEN,{{+46d}} 12:40,MIA,{{+46d}} 18:20
+{{+46d|%Y%m%d}}-07,American Airlines,253.20,"Window, Aisle",AA 2315,DEN,{{+46d}} 14:40,MIA,{{+46d}} 20:46
+{{+46d|%Y%m%d}}-08,Southwest Airlines,394.47,Window,WN 361,DEN,{{+46d}} 17:50,MIA,{{+46d}} 23:40
+{{+46d|%Y%m%d}}-09,United Airlines,182.66,Middle,UA 992,DEN,{{+46d}} 22:40,IAH,{{+47d}} 02:09
+{{+46d|%Y%m%d}}-09,United Airlines,182.66,Middle,UA 45,IAH,{{+47d}} 03:39,MIA,{{+47d}} 07:02
+{{+46d|%Y%m%d}}-10,United Airlines,249.11,Middle,UA 2450,DEN,{{+46d}} 23:20,IAH,{{+47d}} 02:54
+{{+46d|%Y%m%d}}-10,United Airlines,249.11,Middle,UA 2584,IAH,{{+47d}} 04:29,MIA,{{+47d}} 07:45

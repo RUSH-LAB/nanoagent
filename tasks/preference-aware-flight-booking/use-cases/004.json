@@ -1,6 +1,7 @@
 {
-  "prompt": "Our client Jordan Blake needs Denver to Miami on Friday, January 22. Their profile: aisle seat 30, red-eye 35, nonstop 35 (out of 100). The search export is attached. Please pick the flight and seat.",
+  "prompt": "Our client Jordan Blake needs Denver to Miami on {{+46d|%A, %B %-d}}. Their profile: aisle seat 30, red-eye 35, nonstop 35 (out of 100). The search export is attached. Please pick the flight and seat.",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }
