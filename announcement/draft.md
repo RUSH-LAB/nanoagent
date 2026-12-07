@@ -76,6 +76,8 @@ The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`, and `/w
 
 4. Evaluate your agent or harness
 
+**When you benchmark a harness, the user prompts, the expected answers and the verifiers are fixed as provided, and you may not modify them. Your change must be in the harness alone.** Fixing or adding a task is a separate contribution, made through `/write-task` (step 3) in its own pull request, and every harness is compared on the same, current version of the tasks.
+
 To improve a harness or add your own, open the repo in Claude Code and type `/write-harness <name>`. There are two ways:
 
 - Improve a provided harness (`claude`, `codex`, `hermes`, `pi` or `dsh`) by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
@@ -83,7 +85,7 @@ To improve a harness or add your own, open the repo in Claude Code and type `/wr
 
 Then compare it against its original with `./run.sh sweep` on the same tasks and model, and look at both in `./run.sh view`.
 
-The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in section 6, Harness Modifications. Not using the NanoAgent harness is 100% fine.
+The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in section 6, Harness Modifications. It also needs an offline formalization step: turning each task's text skill into NanoAgent's formal task definition, done once before the runs. Count the tokens and cost of that formalization and report them as part of the harness's cost. After it, run the same use cases with the same user prompts, and the verifiers we provide judge the results. Not using the NanoAgent harness is 100% fine.
 
 **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
@@ -172,7 +174,7 @@ Clearly identify your baseline and provide links to any baseline codebase you us
 
 You must report numerical baseline results. Compare your method against a baseline that does not include your proposed modification. Reporting only your method's results, without a baseline comparison, is not sufficient.
 
-An apples-to-apples comparison of harnesses must use the same underlying LLM. Compare your modified harness with the baseline using the same model and version, the same task inputs, and consistent model settings and evaluation conditions.
+An apples-to-apples comparison of harnesses must use the same underlying LLM. Compare your modified harness with the baseline using the same model and version, the same task inputs (the provided prompts, expected answers and verifiers, unmodified), and consistent model settings and evaluation conditions.
 
 You may evaluate multiple LLMs, but compare the harnesses separately within each model. This allows you to assess the effect of the harness change without confounding it with a change in the LLM.
 
