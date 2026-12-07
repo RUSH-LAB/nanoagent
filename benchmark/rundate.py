@@ -6,12 +6,18 @@ A placeholder is ``{{STEPS}}`` or ``{{STEPS|FORMAT}}``. STEPS start from the run
 
   * ``+Nd`` / ``-Nd``: N days later / earlier;
   * ``+Nm`` / ``-Nm``: the 1st of the month N months later / earlier (``+0m``: the 1st of this month);
-  * ``>mon`` ... ``>sun``: forward to that weekday, the day itself counting.
+  * ``>mon`` ... ``>sun``: forward to that weekday, the day itself counting;
+  * ``>work``: forward to the next working day, the day itself counting: a weekday that is no US federal holiday
+    (New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor
+    Day, Columbus Day, Veterans Day, Thanksgiving, Christmas Day), each where it is observed: on the Friday before
+    when it falls on a Saturday, the Monday after when on a Sunday. A work event (a meeting, a travel day, a
+    deadline, a hearing) takes it, so that no run puts one on a weekend or a holiday.
 
 FORMAT is text with these directives (default ``%Y-%m-%d``): %Y 2027, %y 27, %m 03, %-m 3, %d 05, %-d 5,
 %o 5th (the day with its ordinal suffix), %B March, %b Mar, %A Saturday, %a Sat, %% a percent sign. Names are
 English, whatever the machine's locale. ``{{+14d|%A, %B %o}}`` renders "Saturday, March 20th"; ``{{+2m>sat}}``,
-the first Saturday of the month after next, as 2027-02-06.
+the first Saturday of the month after next, as 2027-02-06; ``{{+21d>thu>work-1d}}``, the evening before a
+hearing on the Thursday three weeks on, or on the Friday when that Thursday is Thanksgiving.
 
 Anything else between ``{{`` and ``}}``, or a ``{{`` or ``}}`` left over, is an error: a relative case's text
 holds no other braces. Only standard-library Python, as verifiers import it in their task's Python (plugins.JUDGE
@@ -27,9 +33,38 @@ today: date | None = None
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-STEP = re.compile(r"([+-]\d+)([dm])|>(" + "|".join(WEEKDAYS) + ")")
+STEP = re.compile(r"([+-]\d+)([dm])|>(" + "|".join(WEEKDAYS) + "|work)")
 PLACEHOLDER = re.compile(r"\{\{([^{}|]*)(?:\|([^{}]*))?\}\}")
 DIRECTIVE = re.compile(r"%(-?.)")
+
+
+def nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
+    """The ``n``th ``weekday`` (0 Monday) of the month, counted from its end when ``n`` is negative."""
+    if n > 0:
+        first = date(year, month, 1)
+        return first + timedelta(days=(weekday - first.weekday()) % 7 + 7 * (n - 1))
+    last = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+    return last - timedelta(days=(last.weekday() - weekday) % 7 - 7 * (n + 1))
+
+
+def observed(holiday: date) -> date:
+    """The day a fixed-date federal holiday is observed: the Friday before a Saturday, the Monday after a Sunday."""
+    return holiday + timedelta(days={5: -1, 6: 1}.get(holiday.weekday(), 0))
+
+
+def federal_holidays(year: int) -> set[date]:
+    """The days the US federal holidays of ``year`` are observed (New Year's Day of ``year`` may be in the year before)."""
+    fixed = [date(year, 1, 1), date(year, 6, 19), date(year, 7, 4), date(year, 11, 11), date(year, 12, 25)]
+    by_rule = [
+        nth_weekday(year, 1, 0, 3), nth_weekday(year, 2, 0, 3), nth_weekday(year, 5, 0, -1), nth_weekday(year, 9, 0, 1),
+        nth_weekday(year, 10, 0, 2), nth_weekday(year, 11, 3, 4),
+    ]
+    return {observed(holiday) for holiday in fixed} | set(by_rule)
+
+
+def working(at: date) -> bool:
+    """Whether ``at`` is a weekday on which no US federal holiday is observed."""
+    return at.weekday() < 5 and at not in federal_holidays(at.year) | federal_holidays(at.year + 1)
 
 
 def day(steps: str, start: date) -> date:
@@ -38,9 +73,12 @@ def day(steps: str, start: date) -> date:
     while position < len(steps):
         step = STEP.match(steps, position)
         if step is None:
-            raise ValueError(f"{steps!r} is not a placeholder's steps: +Nd, -Nd, +Nm, -Nm or >mon ... >sun, at {steps[position:]!r}")
+            raise ValueError(f"{steps!r} is not a placeholder's steps: +Nd, -Nd, +Nm, -Nm, >mon ... >sun or >work, at {steps[position:]!r}")
         count, unit, weekday = step.groups()
-        if weekday:
+        if weekday == "work":
+            while not working(at):
+                at += timedelta(days=1)
+        elif weekday:
             at += timedelta(days=(WEEKDAYS.index(weekday) - at.weekday()) % 7)
         elif unit == "d":
             at += timedelta(days=int(count))
