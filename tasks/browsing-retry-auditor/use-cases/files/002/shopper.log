@@ -1,240 +1,67 @@
-2025-11-28 08:00:00,000 INFO starting shopper-v3 against https://staging.harborlinen.com/
-2025-11-28 08:00:06,211 DEBUG [step 1] planner chose click:subscribe
-2025-11-28 08:00:06,211 INFO [step 1] click:subscribe on https://staging.harborlinen.com/deals?sid=d570bd93&ts=1764316808&utm_source=feed -> OK
-2025-11-28 08:00:13,422 DEBUG [step 2] planner chose click:filter-brand
-2025-11-28 08:00:13,422 INFO [step 2] click:filter-brand on https://STAGING.harborlinen.com/search?q=headphones&sid=82241f6c&ts=1764316816#top -> OK
-2025-11-28 08:00:21,633 DEBUG [step 3] planner chose click:helpful
-2025-11-28 08:00:21,633 INFO [step 3] click:helpful on https://staging.harborlinen.com/product/4471?sid=398b049f&tab=reviews&ts=1764316824&ad_id=163&ref=email -> OK
-2025-11-28 08:00:26,844 DEBUG [step 4] planner chose click:first-result
-2025-11-28 08:00:26,844 INFO [step 4] click:first-result on https://staging.harborlinen.com/search?q=headphones&ts=1764316832&sid=55466881 -> OK
-2025-11-28 08:00:32,055 DEBUG [step 5] planner chose click:add-to-cart
-2025-11-28 08:00:32,055 INFO [step 5] click:add-to-cart on https://staging.harborlinen.com/product/4471?ts=1764316840&sid=9c9e481d#reviews -> OK
-2025-11-28 08:00:39,266 DEBUG [step 6] planner chose click:add-to-cart
-2025-11-28 08:00:39,266 WARNING [step 6] TimeoutError while running click:add-to-cart
-2025-11-28 08:00:39,266 INFO [step 6] click:add-to-cart on https://staging.harborlinen.com/product/9020?sid=f588b22b&ad_id=2058&ts=1764316848&utm_source=banner -> FAILED (TimeoutError)
-2025-11-28 08:00:47,477 DEBUG [step 7] planner chose click:add-to-cart
-2025-11-28 08:00:47,477 WARNING [step 7] ElementNotFound while running click:add-to-cart
-2025-11-28 08:00:47,477 INFO [step 7] click:add-to-cart on https://STAGING.harborlinen.com/product/9020?sid=016d211b&ts=1764316856&utm_campaign=restock -> FAILED (ElementNotFound)
-2025-11-28 08:00:52,688 DEBUG [step 8] planner chose click:add-to-cart
-2025-11-28 08:00:52,688 WARNING [step 8] StaleElementReference while running click:add-to-cart
-2025-11-28 08:00:52,688 INFO [step 8] click:add-to-cart on https://staging.harborlinen.com/product/9020/?sid=80739f23&ts=1764316864 -> FAILED (StaleElementReference)
-2025-11-28 08:00:58,899 DEBUG [step 9] planner chose click:add-to-cart
-2025-11-28 08:00:58,899 WARNING [step 9] TimeoutError while running click:add-to-cart
-2025-11-28 08:00:58,899 INFO [step 9] click:add-to-cart on https://Staging.HarborLinen.com/product/9020?sid=c08e0ac1&ad_id=2334&ts=1764316872 -> FAILED (TimeoutError)
-2025-11-28 08:01:05,110 DEBUG [step 10] planner chose click:add-to-cart
-2025-11-28 08:01:05,110 WARNING [step 10] ElementNotFound while running click:add-to-cart
-2025-11-28 08:01:05,110 INFO [step 10] click:add-to-cart on https://staging.harborlinen.com/product/9020/?ts=1764316880&utm_source=feed&ad_id=5719&sid=bac30350&utm_campaign=winter-sale -> FAILED (ElementNotFound)
-2025-11-28 08:01:13,321 DEBUG [step 11] planner chose click:add-to-cart
-2025-11-28 08:01:13,321 WARNING [step 11] StaleElementReference while running click:add-to-cart
-2025-11-28 08:01:13,321 INFO [step 11] click:add-to-cart on https://STAGING.harborlinen.com/product/9020?sid=36cef6ae&utm_source=mail&ad_id=3605&ts=1764316888 -> FAILED (StaleElementReference)
-2025-11-28 08:01:18,532 DEBUG [step 12] planner chose click:add-to-cart
-2025-11-28 08:01:18,532 WARNING [step 12] TimeoutError while running click:add-to-cart
-2025-11-28 08:01:18,532 INFO [step 12] click:add-to-cart on https://STAGING.harborlinen.com/product/9020/?ts=1764316896&sid=4653049d&utm_source=mail&ad_id=2700&utm_campaign=restock -> FAILED (TimeoutError)
-2025-11-28 08:01:24,743 DEBUG [step 13] planner chose click:add-to-cart
-2025-11-28 08:01:24,743 WARNING [step 13] ElementNotFound while running click:add-to-cart
-2025-11-28 08:01:24,743 INFO [step 13] click:add-to-cart on https://staging.harborlinen.com/product/9020/?ts=1764316904&sid=440480ca&ad_id=5261 -> FAILED (ElementNotFound)
-2025-11-28 08:01:31,954 DEBUG [step 14] planner chose click:filter-brand
-2025-11-28 08:01:31,954 INFO [step 14] click:filter-brand on https://Staging.HarborLinen.com/search/?ad_id=3521&utm_source=mail&sid=1f570704&q=headphones&ts=1764316912#top -> OK
-2025-11-28 08:01:39,165 DEBUG [step 15] planner chose click:write-review
-2025-11-28 08:01:39,165 INFO [step 15] click:write-review on https://Staging.HarborLinen.com/product/4471?utm_source=feed&ad_id=6110&sid=a3aae782&tab=reviews&ts=1764316920&utm_campaign=restock -> OK
-2025-11-28 08:01:44,376 DEBUG [step 16] planner chose click:add-to-cart
-2025-11-28 08:01:44,376 INFO [step 16] click:add-to-cart on https://STAGING.harborlinen.com/product/4471?ts=1764316928&sid=d2d96da0&ref=home -> OK
-2025-11-28 08:01:50,587 DEBUG [step 17] planner chose click:claim
-2025-11-28 08:01:50,587 INFO [step 17] click:claim on https://Staging.HarborLinen.com/deals?sid=052cf198&ad_id=2600&ts=1764316936#reviews -> OK
-2025-11-28 08:01:57,798 DEBUG [step 18] planner chose click:back-to-cart
-2025-11-28 08:01:57,798 INFO [step 18] click:back-to-cart on https://staging.harborlinen.com/checkout/shipping?utm_source=mail&sid=e642f82c&ts=1764316944&ref=email -> OK
-2025-11-28 08:02:05,009 DEBUG [step 19] planner chose click:express
-2025-11-28 08:02:05,009 INFO [step 19] click:express on https://staging.harborlinen.com/checkout/shipping?ts=1764316952&sid=0a4f177f&ref=email -> OK
-2025-11-28 08:02:10,220 DEBUG [step 20] planner chose click:wishlist
-2025-11-28 08:02:10,220 WARNING [step 20] StaleElementReference while running click:wishlist
-2025-11-28 08:02:10,220 INFO [step 20] click:wishlist on https://Staging.HarborLinen.com/product/9020?ts=1764316960&utm_source=banner&ad_id=4935&sid=659035ac -> FAILED (StaleElementReference)
-2025-11-28 08:02:16,431 DEBUG [step 21] planner chose click:write-review
-2025-11-28 08:02:16,431 INFO [step 21] click:write-review on https://STAGING.harborlinen.com/product/4471?tab=reviews&ts=1764316968&ad_id=6087&sid=4ef94ccd -> OK
-2025-11-28 08:02:23,642 DEBUG [step 22] planner chose click:helpful
-2025-11-28 08:02:23,642 INFO [step 22] click:helpful on https://staging.harborlinen.com/product/4471?sid=c0eb8ada&tab=reviews&ts=1764316976#top -> OK
-2025-11-28 08:02:31,853 DEBUG [step 23] planner chose click:share
-2025-11-28 08:02:31,853 INFO [step 23] click:share on https://Staging.HarborLinen.com/product/9020?sid=499c34dc&ad_id=576&utm_source=feed&ts=1764316984 -> OK
-2025-11-28 08:02:36,064 DEBUG [step 24] planner chose click:add-to-cart
-2025-11-28 08:02:36,064 INFO [step 24] click:add-to-cart on https://STAGING.harborlinen.com/product/4471?ts=1764316992&sid=3400252b -> OK
-2025-11-28 08:02:42,275 DEBUG [step 25] planner chose click:share
-2025-11-28 08:02:42,275 INFO [step 25] click:share on https://staging.harborlinen.com/product/9020/?ts=1764317000&ad_id=9371&sid=6c83bdd7 -> OK
-2025-11-28 08:02:49,486 DEBUG [step 26] planner chose click:write-review
-2025-11-28 08:02:49,486 INFO [step 26] click:write-review on https://Staging.HarborLinen.com/product/4471/?tab=reviews&sid=97b2deb7&ts=1764317008&utm_campaign=restock -> OK
-2025-11-28 08:02:57,697 DEBUG [step 27] planner chose click:add-to-cart
-2025-11-28 08:02:57,697 INFO [step 27] click:add-to-cart on https://staging.harborlinen.com/product/4471?tab=reviews&ad_id=8565&ts=1764317016&sid=12662a06 -> OK
-2025-11-28 08:03:02,908 DEBUG [step 28] planner chose click:size-guide
-2025-11-28 08:03:02,908 INFO [step 28] click:size-guide on https://staging.harborlinen.com/product/4471/?sid=d97fda12&ad_id=6773&ts=1764317024&utm_campaign=winter-sale -> OK
-2025-11-28 08:03:08,119 DEBUG [step 29] planner chose click:share
-2025-11-28 08:03:08,119 INFO [step 29] click:share on https://staging.harborlinen.com/product/9020?sid=8541724a&utm_source=feed&ts=1764317032 -> OK
-2025-11-28 08:03:15,330 DEBUG [step 30] planner chose click:contact
-2025-11-28 08:03:15,330 INFO [step 30] click:contact on https://staging.harborlinen.com/help?topic=returns&ts=1764317040&sid=58d0b1eb&utm_source=mail&utm_campaign=restock -> OK
-2025-11-28 08:03:23,541 DEBUG [step 31] planner chose click:write-review
-2025-11-28 08:03:23,541 INFO [step 31] click:write-review on https://Staging.HarborLinen.com/product/4471/?utm_source=banner&sid=bd5d7ed5&ts=1764317048&tab=reviews -> OK
-2025-11-28 08:03:28,752 DEBUG [step 32] planner chose click:next-deal
-2025-11-28 08:03:28,752 WARNING [step 32] StaleElementReference while running click:next-deal
-2025-11-28 08:03:28,752 INFO [step 32] click:next-deal on https://Staging.HarborLinen.com/deals?ts=1764317056&sid=78f18871&ad_id=3209#top -> FAILED (StaleElementReference)
-2025-11-28 08:03:34,963 DEBUG [step 33] planner chose click:write-review
-2025-11-28 08:03:34,963 INFO [step 33] click:write-review on https://Staging.HarborLinen.com/product/4471?ts=1764317064&tab=reviews&sid=e8871083 -> OK
-2025-11-28 08:03:41,174 DEBUG [step 34] planner chose click:contact
-2025-11-28 08:03:41,174 INFO [step 34] click:contact on https://STAGING.harborlinen.com/help?ts=1764317072&sid=f598f412&topic=returns#reviews -> OK
-2025-11-28 08:03:49,385 DEBUG [step 35] planner chose click:wishlist
-2025-11-28 08:03:49,385 WARNING [step 35] StaleElementReference while running click:wishlist
-2025-11-28 08:03:49,385 INFO [step 35] click:wishlist on https://STAGING.harborlinen.com/product/9020?ts=1764317080&sid=ea9e68d9#reviews -> FAILED (StaleElementReference)
-2025-11-28 08:03:54,596 DEBUG [step 36] planner chose click:wishlist
-2025-11-28 08:03:54,596 WARNING [step 36] TimeoutError while running click:wishlist
-2025-11-28 08:03:54,596 INFO [step 36] click:wishlist on https://STAGING.harborlinen.com/product/9020?utm_source=mail&sid=e3210856&ad_id=2998&ts=1764317088 -> FAILED (TimeoutError)
-2025-11-28 08:04:00,807 DEBUG [step 37] planner chose click:wishlist
-2025-11-28 08:04:00,807 WARNING [step 37] ElementNotFound while running click:wishlist
-2025-11-28 08:04:00,807 INFO [step 37] click:wishlist on https://STAGING.harborlinen.com/product/9020/?sid=e0d23fdd&ts=1764317096 -> FAILED (ElementNotFound)
-2025-11-28 08:04:07,018 DEBUG [step 38] planner chose click:wishlist
-2025-11-28 08:04:07,018 WARNING [step 38] StaleElementReference while running click:wishlist
-2025-11-28 08:04:07,018 INFO [step 38] click:wishlist on https://staging.harborlinen.com/product/9020?sid=9fca586b&ts=1764317104 -> FAILED (StaleElementReference)
-2025-11-28 08:04:15,229 DEBUG [step 39] planner chose click:wishlist
-2025-11-28 08:04:15,229 WARNING [step 39] TimeoutError while running click:wishlist
-2025-11-28 08:04:15,229 INFO [step 39] click:wishlist on https://staging.harborlinen.com/product/9020/?ad_id=7742&sid=0f80b8dd&ts=1764317112#reviews -> FAILED (TimeoutError)
-2025-11-28 08:04:20,440 DEBUG [step 40] planner chose click:wishlist
-2025-11-28 08:04:20,440 WARNING [step 40] ElementNotFound while running click:wishlist
-2025-11-28 08:04:20,440 INFO [step 40] click:wishlist on https://Staging.HarborLinen.com/product/9020/?sid=ec0b4aa2&ts=1764317120 -> FAILED (ElementNotFound)
-2025-11-28 08:04:26,651 DEBUG [step 41] planner chose click:wishlist
-2025-11-28 08:04:26,651 WARNING [step 41] StaleElementReference while running click:wishlist
-2025-11-28 08:04:26,651 INFO [step 41] click:wishlist on https://staging.harborlinen.com/product/9020?sid=745f03e1&ts=1764317128&utm_source=banner#top -> FAILED (StaleElementReference)
-2025-11-28 08:04:33,862 DEBUG [step 42] planner chose click:faq
-2025-11-28 08:04:33,862 INFO [step 42] click:faq on https://STAGING.harborlinen.com/help?sid=1d4e56e8&ts=1764317136&utm_source=banner&topic=returns&utm_campaign=winter-sale -> OK
-2025-11-28 08:04:41,073 DEBUG [step 43] planner chose click:contact
-2025-11-28 08:04:41,073 INFO [step 43] click:contact on https://STAGING.harborlinen.com/help?utm_source=mail&ad_id=1656&ts=1764317144&topic=returns&sid=e105bd10 -> OK
-2025-11-28 08:04:46,284 DEBUG [step 44] planner chose click:helpful
-2025-11-28 08:04:46,284 INFO [step 44] click:helpful on https://staging.harborlinen.com/product/4471/?sid=63df823a&ts=1764317152&utm_source=mail&tab=reviews -> OK
-2025-11-28 08:04:52,495 DEBUG [step 45] planner chose click:subscribe
-2025-11-28 08:04:52,495 INFO [step 45] click:subscribe on https://STAGING.harborlinen.com/deals?ts=1764317160&ad_id=3334&sid=4b3c1d26&utm_campaign=restock -> OK
-2025-11-28 08:04:59,706 DEBUG [step 46] planner chose click:helpful
-2025-11-28 08:04:59,706 INFO [step 46] click:helpful on https://STAGING.harborlinen.com/product/4471?sid=f3845e06&tab=reviews&ts=1764317168&utm_source=mail#main -> OK
-2025-11-28 08:05:07,917 DEBUG [step 47] planner chose click:write-review
-2025-11-28 08:05:07,917 INFO [step 47] click:write-review on https://staging.harborlinen.com/product/4471?tab=reviews&ad_id=2619&utm_source=mail&ts=1764317176&sid=9f4599c0&utm_campaign=winter-sale -> OK
-2025-11-28 08:05:12,128 DEBUG [step 48] planner chose click:express
-2025-11-28 08:05:12,128 WARNING [step 48] TimeoutError while running click:express
-2025-11-28 08:05:12,128 INFO [step 48] click:express on https://Staging.HarborLinen.com/checkout/shipping/?sid=c1f76365&ts=1764317184&utm_source=banner&ref=nav -> FAILED (TimeoutError)
-2025-11-28 08:05:18,339 DEBUG [step 49] planner chose click:helpful
-2025-11-28 08:05:18,339 INFO [step 49] click:helpful on https://staging.harborlinen.com/product/4471?ts=1764317192&tab=reviews&sid=bd3b5c16&ref=email -> OK
-2025-11-28 08:05:25,550 DEBUG [step 50] planner chose click:subscribe
-2025-11-28 08:05:25,550 INFO [step 50] click:subscribe on https://STAGING.harborlinen.com/deals/?ts=1764317200&utm_source=mail&sid=e6dfd7fc&utm_campaign=winter-sale -> OK
-2025-11-28 08:05:33,761 DEBUG [step 51] planner chose click:share
-2025-11-28 08:05:33,761 INFO [step 51] click:share on https://Staging.HarborLinen.com/product/9020/?sid=415faeab&ad_id=6179&utm_source=mail&ts=1764317208 -> OK
-2025-11-28 08:05:38,972 DEBUG [step 52] planner chose click:contact
-2025-11-28 08:05:38,972 INFO [step 52] click:contact on https://staging.harborlinen.com/help/?sid=a510f63e&topic=returns&ts=1764317216&utm_source=feed&ad_id=8800#main -> OK
-2025-11-28 08:05:44,183 DEBUG [step 53] planner chose click:change-password
-2025-11-28 08:05:44,183 INFO [step 53] click:change-password on https://Staging.HarborLinen.com/account/settings?sid=8fcade6b&ad_id=7457&utm_source=banner&ts=1764317224&utm_campaign=winter-sale -> OK
-2025-11-28 08:05:51,394 DEBUG [step 54] planner chose click:helpful
-2025-11-28 08:05:51,394 INFO [step 54] click:helpful on https://staging.harborlinen.com/product/4471?tab=reviews&ts=1764317232&sid=3d2f6556 -> OK
-2025-11-28 08:05:59,605 DEBUG [step 55] planner chose submit:chat
-2025-11-28 08:05:59,605 WARNING [step 55] ElementNotFound while running submit:chat
-2025-11-28 08:05:59,605 INFO [step 55] submit:chat on https://Staging.HarborLinen.com/help?ts=1764317240&topic=returns&utm_source=banner&sid=90a4bb45&ad_id=255&utm_campaign=restock -> FAILED (ElementNotFound)
-2025-11-28 08:06:04,816 DEBUG [step 56] planner chose submit:chat
-2025-11-28 08:06:04,816 WARNING [step 56] StaleElementReference while running submit:chat
-2025-11-28 08:06:04,816 INFO [step 56] submit:chat on https://staging.harborlinen.com/help/?ts=1764317248&topic=returns&sid=d64088e8 -> FAILED (StaleElementReference)
-2025-11-28 08:06:10,027 DEBUG [step 57] planner chose click:write-review
-2025-11-28 08:06:10,027 INFO [step 57] click:write-review on https://staging.harborlinen.com/product/4471/?tab=reviews&ts=1764317256&utm_source=banner&sid=dce634b5 -> OK
-2025-11-28 08:06:17,238 DEBUG [step 58] planner chose click:change-password
-2025-11-28 08:06:17,238 INFO [step 58] click:change-password on https://Staging.HarborLinen.com/account/settings/?ts=1764317264&ad_id=8278&sid=bb2949a6 -> OK
-2025-11-28 08:06:25,449 DEBUG [step 59] planner chose click:back-to-cart
-2025-11-28 08:06:25,449 INFO [step 59] click:back-to-cart on https://staging.harborlinen.com/checkout/shipping/?sid=32800e5f&ts=1764317272&utm_source=banner&ad_id=9653 -> OK
-2025-11-28 08:06:30,660 DEBUG [step 60] planner chose click:add-to-cart
-2025-11-28 08:06:30,660 WARNING [step 60] TimeoutError while running click:add-to-cart
-2025-11-28 08:06:30,660 INFO [step 60] click:add-to-cart on https://staging.harborlinen.com/product/9020/?sid=3f43a0a9&utm_source=banner&ts=1764317280&ref=nav -> FAILED (TimeoutError)
-2025-11-28 08:06:36,871 DEBUG [step 61] planner chose click:add-to-cart
-2025-11-28 08:06:36,871 WARNING [step 61] ElementNotFound while running click:add-to-cart
-2025-11-28 08:06:36,871 INFO [step 61] click:add-to-cart on https://Staging.HarborLinen.com/product/9020/?ts=1764317288&sid=abd0e882#top -> FAILED (ElementNotFound)
-2025-11-28 08:06:43,082 DEBUG [step 62] planner chose click:add-to-cart
-2025-11-28 08:06:43,082 WARNING [step 62] StaleElementReference while running click:add-to-cart
-2025-11-28 08:06:43,082 INFO [step 62] click:add-to-cart on https://staging.harborlinen.com/product/9020/?utm_source=banner&ad_id=7715&sid=e0bc226e&ts=1764317296&utm_campaign=restock -> FAILED (StaleElementReference)
-2025-11-28 08:06:51,293 DEBUG [step 63] planner chose click:add-to-cart
-2025-11-28 08:06:51,293 WARNING [step 63] TimeoutError while running click:add-to-cart
-2025-11-28 08:06:51,293 INFO [step 63] click:add-to-cart on https://staging.harborlinen.com/product/9020?sid=f25d23ea&ts=1764317304&utm_source=banner#main -> FAILED (TimeoutError)
-2025-11-28 08:06:56,504 DEBUG [step 64] planner chose click:next-page
-2025-11-28 08:06:56,504 INFO [step 64] click:next-page on https://Staging.HarborLinen.com/search?ad_id=1713&ts=1764317312&q=headphones&sid=f804580d -> OK
-2025-11-28 08:07:02,715 DEBUG [step 65] planner chose click:change-password
-2025-11-28 08:07:02,715 INFO [step 65] click:change-password on https://Staging.HarborLinen.com/account/settings?ts=1764317320&sid=490dfaef&ad_id=7022&ref=nav -> OK
-2025-11-28 08:07:09,926 DEBUG [step 66] planner chose click:wishlist
-2025-11-28 08:07:09,926 WARNING [step 66] TimeoutError while running click:wishlist
-2025-11-28 08:07:09,926 INFO [step 66] click:wishlist on https://staging.harborlinen.com/product/9020?ts=1764317328&sid=a70f652f&utm_source=feed -> FAILED (TimeoutError)
-2025-11-28 08:07:17,137 DEBUG [step 67] planner chose click:wishlist
-2025-11-28 08:07:17,137 WARNING [step 67] ElementNotFound while running click:wishlist
-2025-11-28 08:07:17,137 INFO [step 67] click:wishlist on https://Staging.HarborLinen.com/product/9020/?ad_id=3825&sid=19791ab8&ts=1764317336&utm_source=banner -> FAILED (ElementNotFound)
-2025-11-28 08:07:22,348 DEBUG [step 68] planner chose click:wishlist
-2025-11-28 08:07:22,348 WARNING [step 68] StaleElementReference while running click:wishlist
-2025-11-28 08:07:22,348 INFO [step 68] click:wishlist on https://Staging.HarborLinen.com/product/9020?sid=268942dc&ts=1764317344&ad_id=7925#top -> FAILED (StaleElementReference)
-2025-11-28 08:07:28,559 DEBUG [step 69] planner chose click:wishlist
-2025-11-28 08:07:28,559 WARNING [step 69] TimeoutError while running click:wishlist
-2025-11-28 08:07:28,559 INFO [step 69] click:wishlist on https://Staging.HarborLinen.com/product/9020/?sid=a3eed414&ts=1764317352&utm_source=banner&ref=nav -> FAILED (TimeoutError)
-2025-11-28 08:07:35,770 DEBUG [step 70] planner chose click:wishlist
-2025-11-28 08:07:35,770 WARNING [step 70] ElementNotFound while running click:wishlist
-2025-11-28 08:07:35,770 INFO [step 70] click:wishlist on https://STAGING.harborlinen.com/product/9020?sid=d4bc8b10&ts=1764317360 -> FAILED (ElementNotFound)
-2025-11-28 08:07:43,981 DEBUG [step 71] planner chose click:wishlist
-2025-11-28 08:07:43,981 WARNING [step 71] StaleElementReference while running click:wishlist
-2025-11-28 08:07:43,981 INFO [step 71] click:wishlist on https://staging.harborlinen.com/product/9020/?sid=ff3dff1a&ts=1764317368 -> FAILED (StaleElementReference)
-2025-11-28 08:07:48,192 DEBUG [step 72] planner chose click:wishlist
-2025-11-28 08:07:48,192 WARNING [step 72] TimeoutError while running click:wishlist
-2025-11-28 08:07:48,192 INFO [step 72] click:wishlist on https://STAGING.harborlinen.com/product/9020?ts=1764317376&ad_id=5798&sid=43a5dc85 -> FAILED (TimeoutError)
-2025-11-28 08:07:54,403 DEBUG [step 73] planner chose click:wishlist
-2025-11-28 08:07:54,403 WARNING [step 73] ElementNotFound while running click:wishlist
-2025-11-28 08:07:54,403 INFO [step 73] click:wishlist on https://staging.harborlinen.com/product/9020?sid=a5339666&ts=1764317384 -> FAILED (ElementNotFound)
-2025-11-28 08:08:01,614 DEBUG [step 74] planner chose click:wishlist
-2025-11-28 08:08:01,614 WARNING [step 74] StaleElementReference while running click:wishlist
-2025-11-28 08:08:01,614 INFO [step 74] click:wishlist on https://staging.harborlinen.com/product/9020?sid=45f2b20c&ad_id=1433&utm_source=feed&ts=1764317392#top -> FAILED (StaleElementReference)
-2025-11-28 08:08:09,825 DEBUG [step 75] planner chose click:wishlist
-2025-11-28 08:08:09,825 WARNING [step 75] TimeoutError while running click:wishlist
-2025-11-28 08:08:09,825 INFO [step 75] click:wishlist on https://Staging.HarborLinen.com/product/9020/?sid=3d65e46e&ts=1764317400 -> FAILED (TimeoutError)
-2025-11-28 08:08:14,036 DEBUG [step 76] planner chose click:wishlist
-2025-11-28 08:08:14,036 WARNING [step 76] ElementNotFound while running click:wishlist
-2025-11-28 08:08:14,036 INFO [step 76] click:wishlist on https://staging.harborlinen.com/product/9020?ad_id=7133&ts=1764317408&sid=c1d5d1f5&utm_source=mail#top -> FAILED (ElementNotFound)
-2025-11-28 08:08:20,247 DEBUG [step 77] planner chose click:wishlist
-2025-11-28 08:08:20,247 WARNING [step 77] StaleElementReference while running click:wishlist
-2025-11-28 08:08:20,247 INFO [step 77] click:wishlist on https://staging.harborlinen.com/product/9020?ts=1764317416&utm_source=banner&sid=438b2082&ad_id=4409&utm_campaign=winter-sale -> FAILED (StaleElementReference)
-2025-11-28 08:08:27,458 DEBUG [step 78] planner chose click:add-to-cart
-2025-11-28 08:08:27,458 INFO [step 78] click:add-to-cart on https://Staging.HarborLinen.com/product/4471?ts=1764317424&sid=dfdf7739&utm_source=mail -> OK
-2025-11-28 08:08:35,669 DEBUG [step 79] planner chose click:wishlist
-2025-11-28 08:08:35,669 WARNING [step 79] ElementNotFound while running click:wishlist
-2025-11-28 08:08:35,669 INFO [step 79] click:wishlist on https://Staging.HarborLinen.com/product/9020?sid=ea31ad8c&ts=1764317432&ref=home -> FAILED (ElementNotFound)
-2025-11-28 08:08:40,880 DEBUG [step 80] planner chose click:wishlist
-2025-11-28 08:08:40,880 WARNING [step 80] StaleElementReference while running click:wishlist
-2025-11-28 08:08:40,880 INFO [step 80] click:wishlist on https://STAGING.harborlinen.com/product/9020?sid=dfe8360d&ad_id=5779&ts=1764317440 -> FAILED (StaleElementReference)
-2025-11-28 08:08:46,091 DEBUG [step 81] planner chose click:first-result
-2025-11-28 08:08:46,091 INFO [step 81] click:first-result on https://staging.harborlinen.com/search?q=headphones&ts=1764317448&utm_source=mail&sid=fe078963&ad_id=1548 -> OK
-2025-11-28 08:08:53,302 DEBUG [step 82] planner chose click:contact
-2025-11-28 08:08:53,302 INFO [step 82] click:contact on https://STAGING.harborlinen.com/help/?topic=returns&ts=1764317456&sid=4597bada&ad_id=9508 -> OK
-2025-11-28 08:09:01,513 DEBUG [step 83] planner chose click:add-to-cart
-2025-11-28 08:09:01,513 INFO [step 83] click:add-to-cart on https://staging.harborlinen.com/product/4471?sid=c0255236&ts=1764317464&ref=home -> OK
-2025-11-28 08:09:06,724 DEBUG [step 84] planner chose click:express
-2025-11-28 08:09:06,724 INFO [step 84] click:express on https://staging.harborlinen.com/checkout/shipping?utm_source=mail&sid=8cafa088&ts=1764317472&utm_campaign=restock -> OK
-2025-11-28 08:09:12,935 DEBUG [step 85] planner chose click:faq
-2025-11-28 08:09:12,935 INFO [step 85] click:faq on https://staging.harborlinen.com/help?sid=95053627&topic=returns&ad_id=7871&ts=1764317480&utm_source=feed -> OK
-2025-11-28 08:09:19,146 DEBUG [step 86] planner chose click:add-to-cart
-2025-11-28 08:09:19,146 INFO [step 86] click:add-to-cart on https://Staging.HarborLinen.com/product/4471?ts=1764317488&utm_source=banner&sid=30540fd2&tab=reviews -> OK
-2025-11-28 08:09:27,357 DEBUG [step 87] planner chose click:write-review
-2025-11-28 08:09:27,357 INFO [step 87] click:write-review on https://STAGING.harborlinen.com/product/4471/?ad_id=3707&sid=44cae645&ts=1764317496&tab=reviews&utm_source=mail#top -> OK
-2025-11-28 08:09:32,568 DEBUG [step 88] planner chose click:change-password
-2025-11-28 08:09:32,568 INFO [step 88] click:change-password on https://STAGING.harborlinen.com/account/settings/?sid=c1deca07&ad_id=9509&ts=1764317504&utm_source=banner -> OK
-2025-11-28 08:09:38,779 DEBUG [step 89] planner chose click:first-result
-2025-11-28 08:09:38,779 WARNING [step 89] StaleElementReference while running click:first-result
-2025-11-28 08:09:38,779 INFO [step 89] click:first-result on https://STAGING.harborlinen.com/search/?sid=ad0aeb9b&ts=1764317512&q=headphones&ad_id=7347 -> FAILED (StaleElementReference)
-2025-11-28 08:09:45,990 DEBUG [step 90] planner chose click:first-result
-2025-11-28 08:09:45,990 INFO [step 90] click:first-result on https://staging.harborlinen.com/search?sid=e269f0b3&ts=1764317520&q=headphones&ad_id=9780 -> OK
-2025-11-28 08:09:53,201 DEBUG [step 91] planner chose submit:chat
-2025-11-28 08:09:53,201 WARNING [step 91] ElementNotFound while running submit:chat
-2025-11-28 08:09:53,201 INFO [step 91] submit:chat on https://staging.harborlinen.com/help?sid=14dfca89&utm_source=mail&ts=1764317528&topic=returns&ref=nav -> FAILED (ElementNotFound)
-2025-11-28 08:09:58,412 DEBUG [step 92] planner chose click:back-to-cart
-2025-11-28 08:09:58,412 INFO [step 92] click:back-to-cart on https://staging.harborlinen.com/checkout/shipping?ts=1764317536&ad_id=8494&sid=526088c5 -> OK
-2025-11-28 08:10:04,623 DEBUG [step 93] planner chose click:next-page
-2025-11-28 08:10:04,623 INFO [step 93] click:next-page on https://Staging.HarborLinen.com/search?sid=2dd02be1&ts=1764317544&utm_source=banner&q=headphones&utm_campaign=winter-sale -> OK
-2025-11-28 08:10:11,834 DEBUG [step 94] planner chose submit:profile
-2025-11-28 08:10:11,834 INFO [step 94] submit:profile on https://staging.harborlinen.com/account/settings?sid=30c8e106&ts=1764317552&ref=home -> OK
-2025-11-28 08:10:19,045 DEBUG [step 95] planner chose click:size-guide
-2025-11-28 08:10:19,045 INFO [step 95] click:size-guide on https://staging.harborlinen.com/product/4471/?ad_id=4567&ts=1764317560&sid=794f1504&utm_campaign=winter-sale -> OK
-2025-11-28 08:10:24,256 DEBUG [step 96] planner chose click:add-to-cart
-2025-11-28 08:10:24,256 INFO [step 96] click:add-to-cart on https://staging.harborlinen.com/product/4471/?ts=1764317568&ad_id=2064&sid=7e41a6bf#main -> OK
-2025-11-28 08:10:30,467 DEBUG [step 97] planner chose click:add-to-cart
-2025-11-28 08:10:30,467 WARNING [step 97] ElementNotFound while running click:add-to-cart
-2025-11-28 08:10:30,467 INFO [step 97] click:add-to-cart on https://staging.harborlinen.com/product/9020/?ts=1764317576&sid=4ba785eb&utm_source=banner&utm_campaign=winter-sale -> FAILED (ElementNotFound)
-2025-11-28 08:10:37,678 DEBUG [step 98] planner chose click:wishlist
-2025-11-28 08:10:37,678 WARNING [step 98] StaleElementReference while running click:wishlist
-2025-11-28 08:10:37,678 INFO [step 98] click:wishlist on https://Staging.HarborLinen.com/product/9020/?ts=1764317584&ad_id=1394&sid=5f79e7d0&utm_source=feed&utm_campaign=winter-sale -> FAILED (StaleElementReference)
-2025-11-28 08:10:41,000 INFO finished after 98 steps
+2025-11-27 16:40:31,000 INFO starting shopper-v3 against https://staging.harborlinen.com/
+2025-11-27 16:40:38,868 DEBUG [step 1] planner chose click:account
+2025-11-27 16:40:40,725 INFO [step 1] click:account on https://staging.harborlinen.com/?sid=a1dd6837&ts=1764261639&ref=email -> OK
+2025-11-27 16:40:45,010 DEBUG [step 2] planner chose click:order-HL-18802
+2025-11-27 16:40:47,438 INFO [step 2] click:order-HL-18802 on https://staging.harborlinen.com/account/orders?sid=a1dd6837&ts=1764261645 -> OK
+2025-11-27 16:40:52,693 DEBUG [step 3] planner chose click:start-return
+2025-11-27 16:40:53,404 WARNING [step 3] Error: element is not attached to the DOM
+2025-11-27 16:40:53,404 INFO [step 3] click:start-return on https://staging.harborlinen.com/account/orders/HL-18802?sid=a1dd6837&ts=1764261653 -> FAILED (Error)
+2025-11-27 16:40:55,858 DEBUG [step 4] planner chose click:start-return
+2025-11-27 16:40:58,629 INFO [step 4] click:start-return on https://staging.harborlinen.com/account/orders/HL-18802?sid=a1dd6837&ts=1764261656 -> OK
+2025-11-27 16:41:02,425 DEBUG [step 5] planner chose click:reason-too-firm
+2025-11-27 16:41:03,769 INFO [step 5] click:reason-too-firm on https://staging.harborlinen.com/account/returns/new?sid=a1dd6837&ts=1764261662&order=HL-18802 -> OK
+2025-11-27 16:41:11,335 DEBUG [step 6] planner chose submit:return
+2025-11-27 16:41:13,412 WARNING [step 6] HTTP 500 from POST /api/returns
+2025-11-27 16:41:13,412 INFO [step 6] submit:return on https://staging.harborlinen.com/account/returns/new?sid=a1dd6837&ts=1764261671&order=HL-18802 -> FAILED (HTTP 500 from POST /api/returns)
+2025-11-27 16:41:18,613 DEBUG [step 7] planner chose click:chat
+2025-11-27 16:41:29,075 WARNING [step 7] TimeoutError: locator.click: Timeout 10000ms exceeded
+2025-11-27 16:41:29,075 INFO [step 7] click:chat on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261679&topic=returns&ref=nav -> FAILED (TimeoutError)
+2025-11-27 16:41:35,293 DEBUG [step 8] planner chose click:chat
+2025-11-27 16:41:45,812 WARNING [step 8] TimeoutError: locator.click: Timeout 10000ms exceeded
+2025-11-27 16:41:45,812 INFO [step 8] click:chat on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261695&topic=returns -> FAILED (TimeoutError)
+2025-11-27 16:41:48,646 DEBUG [step 9] planner chose click:chat
+2025-11-27 16:41:49,397 INFO [step 9] click:chat on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261709&topic=returns#chat -> OK
+2025-11-27 16:41:55,501 DEBUG [step 10] planner chose type:message
+2025-11-27 16:41:57,180 INFO [step 10] type:message on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261715&topic=returns#chat -> OK
+2025-11-27 16:42:02,801 DEBUG [step 11] planner chose submit:message
+2025-11-27 16:42:03,499 INFO [step 11] submit:message on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261723&topic=returns#chat -> OK
+2025-11-27 16:42:11,384 DEBUG [step 12] planner chose submit:return
+2025-11-27 16:42:13,352 INFO [step 12] submit:return on https://staging.harborlinen.com/account/returns/new?sid=a1dd6837&ts=1764261731&order=HL-18802&ref=chat -> OK
+2025-11-27 16:42:19,904 DEBUG [step 13] planner chose click:print-label
+2025-11-27 16:42:21,950 INFO [step 13] click:print-label on https://staging.harborlinen.com/account/returns/RT-5531?sid=a1dd6837&ts=1764261740 -> OK
+2025-11-27 16:42:29,972 DEBUG [step 14] planner chose type:search
+2025-11-27 16:42:30,696 INFO [step 14] type:search on https://staging.harborlinen.com/?sid=a1dd6837&ts=1764261750&ref=logo -> OK
+2025-11-27 16:42:37,756 DEBUG [step 15] planner chose click:filter-size-king
+2025-11-27 16:42:38,794 INFO [step 15] click:filter-size-king on https://staging.harborlinen.com/search?sid=a1dd6837&ts=1764261758&q=percale+sheet+set -> OK
+2025-11-27 16:42:46,104 DEBUG [step 16] planner chose click:result-1
+2025-11-27 16:42:47,202 INFO [step 16] click:result-1 on https://staging.harborlinen.com/search?sid=a1dd6837&ts=1764261766&q=percale+sheet+set&size=king -> OK
+2025-11-27 16:42:53,067 DEBUG [step 17] planner chose click:color-white
+2025-11-27 16:42:53,813 INFO [step 17] click:color-white on https://staging.harborlinen.com/product/3318?sid=a1dd6837&ts=1764261773&size=king -> OK
+2025-11-27 16:42:58,235 DEBUG [step 18] planner chose click:add-to-cart
+2025-11-27 16:43:00,830 INFO [step 18] click:add-to-cart on https://staging.harborlinen.com/product/3318?sid=a1dd6837&ts=1764261778&size=king&color=white -> OK
+2025-11-27 16:43:03,877 DEBUG [step 19] planner chose click:reviews-next
+2025-11-27 16:43:05,867 WARNING [step 19] Error: locator resolved to 0 elements
+2025-11-27 16:43:05,867 INFO [step 19] click:reviews-next on https://staging.harborlinen.com/product/3318?sid=a1dd6837&ts=1764261784&size=king&color=white#reviews -> FAILED (Error)
+2025-11-27 16:43:11,581 DEBUG [step 20] planner chose click:reviews-next
+2025-11-27 16:43:13,251 INFO [step 20] click:reviews-next on https://staging.harborlinen.com/product/3318?sid=a1dd6837&ts=1764261791&size=king&color=white -> OK
+2025-11-27 16:43:17,043 DEBUG [step 21] planner chose click:reviews-next
+2025-11-27 16:43:19,779 INFO [step 21] click:reviews-next on https://staging.harborlinen.com/product/3318?sid=a1dd6837&ts=1764261797&size=king&color=white#reviews -> OK
+2025-11-27 16:43:22,772 DEBUG [step 22] planner chose click:chat
+2025-11-27 16:43:33,430 WARNING [step 22] TimeoutError: locator.click: Timeout 10000ms exceeded
+2025-11-27 16:43:33,430 INFO [step 22] click:chat on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261803&topic=shipping&ref=nav -> FAILED (TimeoutError)
+2025-11-27 16:43:36,091 DEBUG [step 23] planner chose click:faq-delivery-times
+2025-11-27 16:43:37,922 INFO [step 23] click:faq-delivery-times on https://staging.harborlinen.com/help?sid=a1dd6837&ts=1764261816&topic=shipping -> OK
+2025-11-27 16:43:43,958 DEBUG [step 24] planner chose click:checkout
+2025-11-27 16:43:46,743 INFO [step 24] click:checkout on https://staging.harborlinen.com/cart?sid=a1dd6837&ts=1764261824&ref=header -> OK
+2025-11-27 16:43:49,819 DEBUG [step 25] planner chose submit:address
+2025-11-27 16:43:51,910 INFO [step 25] submit:address on https://staging.harborlinen.com/checkout/shipping?sid=a1dd6837&ts=1764261830 -> OK
+2025-11-27 16:43:54,143 DEBUG [step 26] planner chose click:use-saved-card
+2025-11-27 16:43:56,438 INFO [step 26] click:use-saved-card on https://staging.harborlinen.com/checkout/payment?sid=a1dd6837&ts=1764261834 -> OK
+2025-11-27 16:43:59,304 DEBUG [step 27] planner chose submit:card
+2025-11-27 16:44:01,312 INFO [step 27] submit:card on https://staging.harborlinen.com/checkout/payment?sid=a1dd6837&ts=1764261839 -> OK
+2025-11-27 16:44:08,477 DEBUG [step 28] planner chose click:place-order
+2025-11-27 16:44:10,960 WARNING [step 28] HTTP 409: cart changed, please review your order
+2025-11-27 16:44:10,960 INFO [step 28] click:place-order on https://staging.harborlinen.com/checkout/review?sid=a1dd6837&ts=1764261848 -> FAILED (HTTP 409)
+2025-11-27 16:44:13,941 DEBUG [step 29] planner chose click:place-order
+2025-11-27 16:44:15,899 INFO [step 29] click:place-order on https://staging.harborlinen.com/checkout/review?sid=a1dd6837&ts=1764261854 -> OK
+2025-11-27 16:44:16,499 INFO finished after 29 steps
