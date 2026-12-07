@@ -1,7 +1,8 @@
 {
-  "prompt": "For a piece on the January heat I need to know which of our cities reached at least 32°C on 15 January 2025. Can you check the weather archive?",
+  "prompt": "For a piece on the January heat I need to know which of these cities reached at least 32°C on 15 January 2025: Bangkok, Buenos Aires, Santiago, Jakarta, Lagos, Mumbai, Singapore, Sydney and Dubai. Can you check the weather archive?",
   "verifier": "verifiers/verifier_001.py",
   "hosts": [
+    "geocoding-api.open-meteo.com",
     "archive-api.open-meteo.com"
   ]
 }

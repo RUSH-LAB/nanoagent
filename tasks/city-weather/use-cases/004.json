@@ -1,10 +1,8 @@
 {
-  "prompt": "Facilities wants to know which of our offices had a frost on 18 November 2025, so a low of 0°C or below. The office list with coordinates is attached.",
+  "prompt": "Facilities wants to know which of our offices had a frost on 18 November 2025, so a low of 0°C or below. We have offices in Dubai, London, Madrid, New York, Paris, Seoul, Singapore, Stockholm, Sydney, Tokyo and Toronto.",
   "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "offices.csv": "use-cases/files/004/offices.csv"
-  },
   "hosts": [
+    "geocoding-api.open-meteo.com",
     "archive-api.open-meteo.com"
   ]
 }
