@@ -6,8 +6,14 @@ rows the report should, as SKILL.md states. The databases and the expected rows 
 import json
 import re
 import sqlite3
+import tempfile
 from collections import Counter
 from pathlib import Path
+
+# What the agent's SQL may do: select, read columns, call functions and recurse in a CTE; nothing else.
+ALLOWED = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
+STEP_BUDGET = 10_000  # progress-handler calls, each 1000 SQLite VM steps
+MAX_ROWS = 10_000
 
 SCHEMA = """CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, region TEXT NOT NULL);
 CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, status TEXT NOT NULL, due_date TEXT NOT NULL);
@@ -68,16 +74,39 @@ def expected_rows(report, fixture):
     return Counter(totals.items())
 
 
+def allow_reads(action, *_):
+    """The authorizer: only reading statements; ATTACH, PRAGMA, every write and everything else is denied."""
+    return sqlite3.SQLITE_OK if action in ALLOWED else sqlite3.SQLITE_DENY
+
+
 def run_query(sql, fixture):
-    """(columns, Counter of rows) the query returns on the fixture, or the error SQLite gives."""
-    connection = database(fixture)
-    try:
-        cursor = connection.execute(sql.strip().removesuffix(";"))
-        return [d[0] for d in cursor.description], Counter(tuple(row) for row in cursor.fetchall())
-    except sqlite3.Error as error:
-        return f"SQLite says: {error}"
-    finally:
-        connection.close()
+    """(columns, Counter of rows) the query returns on the fixture, or why it gives none. The agent's SQL runs on a
+    fresh temporary copy opened read-only, under an authorizer that allows only reads and a budget of VM steps;
+    extensions are never enabled."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "test.db"
+        database(fixture, str(path)).close()
+        connection = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+        connection.set_authorizer(allow_reads)
+        steps = [0]
+
+        def budget():
+            steps[0] += 1
+            return steps[0] > STEP_BUDGET
+
+        connection.set_progress_handler(budget, 1000)
+        try:
+            cursor = connection.execute(sql.strip().removesuffix(";"))
+            rows = cursor.fetchmany(MAX_ROWS + 1)
+            if len(rows) > MAX_ROWS:
+                return f"the query returns more than {MAX_ROWS} rows"
+            return [d[0] for d in cursor.description], Counter(tuple(row) for row in rows)
+        except sqlite3.Error as error:
+            if steps[0] > STEP_BUDGET:
+                return f"the query ran past {STEP_BUDGET * 1000} SQLite steps and was stopped"
+            return f"SQLite says: {error}"
+        finally:
+            connection.close()
 
 
 def problem(sql, report, seed):
