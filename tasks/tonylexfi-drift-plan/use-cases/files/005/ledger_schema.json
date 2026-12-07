@@ -1,0 +1,27 @@
+[
+  {
+    "name": "txn_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "account",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "amount",
+    "type": "FLOAT64",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "memo",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "posted",
+    "type": "BOOLEAN",
+    "mode": "REQUIRED"
+  }
+]

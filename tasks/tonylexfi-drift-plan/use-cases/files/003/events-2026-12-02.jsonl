@@ -1,0 +1,4 @@
+{"user_id": 301, "event_name": "page_view", "session_length": 340, "score": 3, "country": null}
+{"user_id": 302, "event_name": "signup", "session_length": 12.0, "score": 4, "country": null}
+{"user_id": 303, "event_name": "page_view", "session_length": 95, "score": 5, "country": null}
+{"user_id": 301, "event_name": "purchase", "session_length": 410, "score": 2, "country": null}

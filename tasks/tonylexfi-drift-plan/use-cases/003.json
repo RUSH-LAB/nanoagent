@@ -1,0 +1,8 @@
+{
+  "prompt": "the events feed changed again. schema for the events table and today's file are attached, what do we do with each column?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "events-2026-12-02.jsonl": "use-cases/files/003/events-2026-12-02.jsonl",
+    "events_schema.json": "use-cases/files/003/events_schema.json"
+  }
+}

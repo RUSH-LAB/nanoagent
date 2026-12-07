@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I'm helping our gym switch membership software and the new system's first export is attached. Our members table has is_member (true or false), visits (a whole number), plan (text, always filled in) and joined_year (a whole number). Only plan is required, the rest can be empty. What should we do with each field when we bring the export in?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "members_export.jsonl": "use-cases/files/004/members_export.jsonl"
+  }
+}

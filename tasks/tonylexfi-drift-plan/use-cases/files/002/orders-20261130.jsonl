@@ -1,0 +1,3 @@
+{"order_id": 880211, "customer_id": 5512, "amount": 49.99, "gift": false, "discount": 5, "channel_ref": null}
+{"order_id": 880212, "customer_id": 6120, "amount": 25, "gift": true, "discount": 2.5, "channel_ref": null}
+{"order_id": 880213, "customer_id": 5512, "amount": 112.4, "gift": false, "discount": 0, "channel_ref": null}

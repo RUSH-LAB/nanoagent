@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you look at this before the 6am load? Forwarding from Priya.\n\n---------- Forwarded message ----------\nFrom: Priya Nair\nSubject: bank feed\n\nThe bank's transaction feed for Dec 1 is attached, plus the ledger table's schema. Something looks off with the account numbers. What should happen to each field?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "bank-feed-1201.jsonl": "use-cases/files/005/bank-feed-1201.jsonl",
+    "ledger_schema.json": "use-cases/files/005/ledger_schema.json"
+  }
+}

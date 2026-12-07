@@ -1,0 +1,7 @@
+{
+  "prompt": "Our meter_readings table has id as a required integer, load as a nullable integer, region as a nullable string, active as a required boolean, notes as a nullable string and site_code as a required string. The vendor sent a new batch, it's attached. Before I load it, what should happen to each field?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "meter-batch-0412.jsonl": "use-cases/files/001/meter-batch-0412.jsonl"
+  }
+}

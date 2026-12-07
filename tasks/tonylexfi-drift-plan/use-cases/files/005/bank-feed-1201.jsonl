@@ -1,0 +1,4 @@
+{"txn_id": "T-90311", "account": 40211, "amount": -82.15, "posted": true, "branch": "Elm St"}
+{"txn_id": "T-90312", "account": "00412", "amount": 1500.0, "posted": true, "branch": "Elm St"}
+{"txn_id": "T-90313", "account": null, "amount": -12.5, "posted": false, "branch": "Harbor"}
+{"txn_id": "T-90314", "account": 40211, "posted": true, "branch": "Harbor"}

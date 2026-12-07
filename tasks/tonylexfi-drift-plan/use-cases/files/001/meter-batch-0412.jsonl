@@ -1,0 +1,4 @@
+{"id": 4101, "load": 17, "region": "north", "active": true, "new_metric": 0.82}
+{"id": 4102, "load": 22.5, "region": "north", "active": false, "new_metric": 1.07}
+{"id": 4103, "load": null, "region": 7, "new_metric": 0.91}
+{"id": 4104, "load": 19, "region": "south", "active": true, "new_metric": 1.2}

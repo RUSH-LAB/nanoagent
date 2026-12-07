@@ -1,0 +1,26 @@
+[
+  {
+    "name": "order_id",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "amount",
+    "type": "NUMERIC",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "coupon_code",
+    "type": "STRING"
+  },
+  {
+    "name": "gift",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE"
+  }
+]

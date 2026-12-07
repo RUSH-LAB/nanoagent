@@ -1,0 +1,3 @@
+{"member": "A-1001", "is_member": 1, "visits": 14, "plan": "monthly", "promo": "SPRING", "rating": 4}
+{"member": "A-1002", "is_member": 0, "visits": true, "plan": "annual", "promo": 10, "rating": 4.5}
+{"member": "A-1003", "is_member": 1, "visits": 3, "plan": "monthly", "promo": null, "rating": 5}
