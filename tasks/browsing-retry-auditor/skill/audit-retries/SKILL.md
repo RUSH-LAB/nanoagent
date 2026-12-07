@@ -24,7 +24,7 @@ Take the action steps in step order and group them by (page state, action), the 
 
 For example, outcomes ok, fail, fail, ok give 2 retries; fail, ok gives 1; ok, ok, fail gives none.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then one line per retried (page state, action), in any order, then `</answer>` on a line of its own. Each line is:
 

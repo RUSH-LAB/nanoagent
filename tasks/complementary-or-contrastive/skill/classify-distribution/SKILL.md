@@ -36,7 +36,7 @@ The environment must hold for every occurrence of one target in the shown words 
 
 Put the target that has the environment in every blank that is in that environment, and the other target in every other blank.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then the lines below, then `</answer>` on a line of its own.
 

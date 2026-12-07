@@ -47,7 +47,7 @@ The cabins, lowest first, are economy, business, first. The upgrade levels are t
 
 When the traveler's own unit differs from the unit planning the trip, the planning unit's Budget Holder must also approve, a Vice President's trip included. When it is the same unit, no one does, even if the traveler is that Budget Holder.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then one line per traveler, in any order, then `</answer>` on a line of its own. Each line is six fields separated by ` | `:
 

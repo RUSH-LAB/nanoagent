@@ -25,11 +25,9 @@ For every byte position from 0 to `content_length - 1`, look at every part that 
 - otherwise `incomplete` if any byte is missing;
 - otherwise `complete`.
 
-## The rebuilt file
+## Output format
 
 Only when the status is `complete`, write the rebuilt file, every byte in order, to `<name>` in the working folder. Otherwise do not create it. Leave the state file and the parts as they are.
-
-## The answer
 
 End your reply with these lines:
 

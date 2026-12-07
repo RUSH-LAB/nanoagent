@@ -24,7 +24,7 @@ Check all four on every line, prohibited lines included. A line may have several
   - The assessed value is the line's minimum value when the line is undervalued, otherwise its declared value.
 - The total duty is the sum of the lines' duties. But when the declared values of the lines that are not refused add up to the de minimis threshold or less, the total duty is 0.00.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then one line for each flagged line, in manifest order, then the total, then `</answer>` on a line of its own:
 
