@@ -24,7 +24,7 @@ Five marks, left to right, in two passes:
 1. **HIT** wherever the guess's letter equals the hidden word's letter at that position. Each HIT uses up that letter of the hidden word.
 2. Then, left to right over the other positions: **NEAR** if the hidden word still has an unused copy of that letter (outside the HIT positions), using it up; otherwise **MISS**.
 
-So no letter is marked HIT or NEAR more times than the hidden word holds it, and HITs claim their copies first: `alarm` against `plant` is MISS HIT HIT MISS MISS.
+So no letter is marked HIT or NEAR more times than the hidden word holds it, and HITs claim their copies first: `error` against `rover` is NEAR NEAR MISS NEAR HIT.
 
 ## Output format
 
@@ -32,7 +32,7 @@ End your reply with `<answer>` on a line of its own, then one line per guess in 
 
 ```
 <answer>
-Guess 1: MISS HIT HIT MISS MISS
+Guess 1: NEAR NEAR MISS NEAR HIT
 Guess 2: invalid
 Guess 3: HIT HIT HIT HIT HIT
 Guess 4: unplayed
