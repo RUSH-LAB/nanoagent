@@ -1,0 +1,7 @@
+{
+  "prompt": "Tomas Varga, research associate in mechanical and aerospace engineering, has a site visit at the automotive battery test lab in Detroit, 8:30 to 4 on December 10, home on the 11th. Department funds, Spend Authorization approved by his cost center manager. He has a $60 American Airlines credit in his Concur profile from a cancelled October trip, Orlando to Chicago. He writes: \"Please book me to Detroit on December 9 for the site visit the next morning. Use the American credit if it saves the university money.\" The search from Orlando is attached. Which ticket?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}
