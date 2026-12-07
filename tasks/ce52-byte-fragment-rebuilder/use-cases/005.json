@@ -3,10 +3,10 @@
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "access_2025-11-30.log.download.json": "use-cases/files/005/access_2025-11-30.log.download.json",
-    "access_2025-11-30.log.parts/00000000-00005877.part": "use-cases/files/005/access_2025-11-30.log.parts/00000000-00005877.part",
-    "access_2025-11-30.log.parts/00005878-00011756.part": "use-cases/files/005/access_2025-11-30.log.parts/00005878-00011756.part",
-    "access_2025-11-30.log.parts/00011757-00017635.part": "use-cases/files/005/access_2025-11-30.log.parts/00011757-00017635.part",
-    "access_2025-11-30.log.parts/00011757-00017635.retry1.part": "use-cases/files/005/access_2025-11-30.log.parts/00011757-00017635.retry1.part",
-    "access_2025-11-30.log.parts/00017636-00023514.part": "use-cases/files/005/access_2025-11-30.log.parts/00017636-00023514.part"
+    "access_2025-11-30.log.parts/00000000-00006146.part": "use-cases/files/005/access_2025-11-30.log.parts/00000000-00006146.part",
+    "access_2025-11-30.log.parts/00006147-00012294.part": "use-cases/files/005/access_2025-11-30.log.parts/00006147-00012294.part",
+    "access_2025-11-30.log.parts/00012295-00018442.part": "use-cases/files/005/access_2025-11-30.log.parts/00012295-00018442.part",
+    "access_2025-11-30.log.parts/00012295-00018442.retry1.part": "use-cases/files/005/access_2025-11-30.log.parts/00012295-00018442.retry1.part",
+    "access_2025-11-30.log.parts/00018443-00024590.part": "use-cases/files/005/access_2025-11-30.log.parts/00018443-00024590.part"
   }
 }

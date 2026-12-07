@@ -3,10 +3,10 @@
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "inventory_export.csv.download.json": "use-cases/files/003/inventory_export.csv.download.json",
-    "inventory_export.csv.parts/00000000-00006488.part": "use-cases/files/003/inventory_export.csv.parts/00000000-00006488.part",
-    "inventory_export.csv.parts/00006489-00012978.part": "use-cases/files/003/inventory_export.csv.parts/00006489-00012978.part",
-    "inventory_export.csv.parts/00010240-00012978.part": "use-cases/files/003/inventory_export.csv.parts/00010240-00012978.part",
-    "inventory_export.csv.parts/00012979-00019467.part": "use-cases/files/003/inventory_export.csv.parts/00012979-00019467.part",
-    "inventory_export.csv.parts/00019468-00025957.part": "use-cases/files/003/inventory_export.csv.parts/00019468-00025957.part"
+    "inventory_export.csv.parts/00000000-00006067.part": "use-cases/files/003/inventory_export.csv.parts/00000000-00006067.part",
+    "inventory_export.csv.parts/00006068-00012135.part": "use-cases/files/003/inventory_export.csv.parts/00006068-00012135.part",
+    "inventory_export.csv.parts/00009216-00012135.part": "use-cases/files/003/inventory_export.csv.parts/00009216-00012135.part",
+    "inventory_export.csv.parts/00012136-00018203.part": "use-cases/files/003/inventory_export.csv.parts/00012136-00018203.part",
+    "inventory_export.csv.parts/00018204-00024272.part": "use-cases/files/003/inventory_export.csv.parts/00018204-00024272.part"
   }
 }

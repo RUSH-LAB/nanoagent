@@ -1,6 +1,6 @@
 {
-  "url": "https://logs.example-hosting.io/archive/access_2025-11-30.log",
-  "content_length": 23515,
+  "url": "https://files.crumbandrye.blog/logs/access_2025-11-30.log",
+  "content_length": 24591,
   "etag": "\"0dc9f0c32737\"",
   "connections": 4,
   "parts_dir": "access_2025-11-30.log.parts",
