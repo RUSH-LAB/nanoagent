@@ -1,5 +1,5 @@
 {
-  "prompt": "We're moving our users table to the new v2 schema. The old export is legacy_users.csv. Can you convert it and write users_v2.json?",
+  "prompt": "We're moving our users table to the new v2 schema. The old export is attached. Can you convert it and write users_v2.json?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "legacy_users.csv": "use-cases/files/001/legacy_users.csv"

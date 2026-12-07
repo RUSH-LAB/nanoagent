@@ -1,5 +1,5 @@
 {
-  "prompt": "hi! attaching export.json, it's the old-format user records from our EU/LatAm signup form. the data is pretty messy (random spaces, weird caps). need it migrated to the v2 user format and saved as users_v2.json. thanks!!",
+  "prompt": "hi! attaching the export, it's the old-format user records from our EU/LatAm signup form. the data is pretty messy (random spaces, weird caps). need it migrated to the v2 user format and saved as users_v2.json. thanks!!",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "export.json": "use-cases/files/002/export.json"

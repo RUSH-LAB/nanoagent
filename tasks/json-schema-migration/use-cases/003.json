@@ -1,5 +1,5 @@
 {
-  "prompt": "Here is users_export.json from our European and China sign-up sites, still in the old user format. Please migrate it to the v2 user records and save the result as users_v2.json, we load it into the new users table tonight.",
+  "prompt": "Here is the user export from our European and China sign-up sites, still in the old user format. Please migrate it to the v2 user records and save the result as users_v2.json, we load it into the new users table tonight.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "users_export.json": "use-cases/files/003/users_export.json"
