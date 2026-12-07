@@ -1,0 +1,13 @@
+MATH 150: Calculus I
+
+Grading
+
+Your final grade is weighted as follows:
+
+Homework: 25% (your lowest 2 scores are dropped)
+Quizzes: 25%
+Exams: 50%
+
+Late work loses 10 percentage points for each day it is late, up to a maximum of 30 points.
+
+Letter grades: A for 90 and above, B for 80 and above, C for 70 and above, D for 60 and above, and F below 60.

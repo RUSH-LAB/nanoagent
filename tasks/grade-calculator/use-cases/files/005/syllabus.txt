@@ -1,0 +1,12 @@
+CHEM 330: Physical Chemistry
+
+Grading
+
+Your final grade is weighted as follows:
+
+Labs: 35% (your lowest 3 scores are dropped)
+Exams: 65% (your lowest score is dropped)
+
+Late work loses 5 percentage points for each day it is late, up to a maximum of 15 points.
+
+Letter grades: A for 88 and above, B for 76 and above, C for 64 and above, D for 52 and above, and F below 52.

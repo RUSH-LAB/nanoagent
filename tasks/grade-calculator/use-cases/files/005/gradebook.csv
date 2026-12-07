@@ -1,0 +1,12 @@
+Student,Category,Assignment,Score,Out of,Days late
+Ines,Labs,l1,7,10,0
+Ines,Labs,l2,7,10,0
+Ines,Exams,midterm,70,100,0
+Ines,Exams,final,82,100,0
+Kofi,Labs,l1,9,10,0
+Kofi,Exams,final,61,100,0
+Lena,Labs,l1,6,10,0
+Lena,Labs,l2,10,10,0
+Lena,Labs,l3,8,10,0
+Lena,Exams,midterm,90,100,0
+Lena,Exams,final,84,100,0

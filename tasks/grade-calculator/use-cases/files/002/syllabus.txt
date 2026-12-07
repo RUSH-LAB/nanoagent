@@ -1,0 +1,12 @@
+COMP 480: Machine Learning
+
+Grading
+
+Your final grade is weighted as follows:
+
+Homework: 40%
+Exams: 60%
+
+Late work loses 10 percentage points for each day it is late, up to a maximum of 30 points.
+
+Letter grades: A for 93 and above, B for 85 and above, C for 77 and above, D for 70 and above, and F below 70.

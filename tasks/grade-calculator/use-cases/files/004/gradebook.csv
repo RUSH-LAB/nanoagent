@@ -1,0 +1,15 @@
+Student,Category,Assignment,Score,Out of,Days late
+Priya,Homework,hw1,10,10,0
+Priya,Homework,hw2,,10,0
+Priya,Homework,hw3,9,10,0
+Priya,Homework,hw4,8,10,0
+Priya,Quizzes,q1,17,20,0
+Priya,Exams,final,79,100,0
+Quinn,Homework,hw1,7,10,0
+Quinn,Homework,hw2,8,10,0
+Quinn,Quizzes,q1,14,20,0
+Ravi,Homework,hw1,,10,0
+Ravi,Homework,hw2,,10,0
+Ravi,Homework,hw3,6,10,0
+Ravi,Quizzes,q1,12,20,0
+Ravi,Exams,final,66,100,0

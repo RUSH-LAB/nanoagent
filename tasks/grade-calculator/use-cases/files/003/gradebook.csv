@@ -1,0 +1,13 @@
+Student,Category,Assignment,Score,Out of,Days late
+Rosa,Essays,e1,90,100,1
+Rosa,Essays,e2,80,100,4
+Rosa,Participation,p,10,10,0
+Rosa,Exams,final,82,100,0
+Theo,Essays,e1,30,100,3
+Theo,Essays,e2,70,100,0
+Theo,Participation,p,8,10,0
+Theo,Exams,final,64,100,0
+Uma,Essays,e1,95,100,0
+Uma,Essays,e2,88,100,2
+Uma,Participation,p,9,10,0
+Uma,Exams,final,91,100,0
