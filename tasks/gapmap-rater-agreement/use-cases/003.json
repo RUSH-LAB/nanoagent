@@ -1,5 +1,5 @@
 {
-  "prompt": "Fleiss' kappa across all four raters please (ratings.csv). Some people skipped gaps, a blank means they didn't rate it. Codebook: novel, partly_novel, not_novel.",
+  "prompt": "Fleiss' kappa across all four raters please, sheet attached. Some people skipped gaps, a blank means they didn't rate it. Codebook: novel, partly_novel, not_novel.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "ratings.csv": "use-cases/files/003/ratings.csv"

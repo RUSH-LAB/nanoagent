@@ -1,5 +1,5 @@
 {
-  "prompt": "Sanity check batch: we seeded these gaps with combinations that are obviously already studied, plus a couple of real candidates. Three raters, novel or not_novel, ratings in ratings.csv. What's Fleiss' kappa, and which gaps have a clear majority?",
+  "prompt": "Sanity check batch: we seeded these gaps with combinations that are obviously already studied, plus a couple of real candidates. Three raters, novel or not_novel, rating sheet attached. What's Fleiss' kappa, and which gaps have a clear majority?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "ratings.csv": "use-cases/files/004/ratings.csv"
