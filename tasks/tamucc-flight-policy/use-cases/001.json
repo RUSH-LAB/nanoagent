@@ -1,0 +1,7 @@
+{
+  "prompt": "Dr. Felix Romero (Professor of Geospatial Computing) needs Houston to Denver on December 2nd. He defends the lab's grant renewal before a review panel at 9 the next morning, so he has to land by 8. It's on state funds. His words: \"Economy please, but if no economy seat is left, book whatever the policy allows. I can't miss it.\" I exported the Concur search, it's attached. What do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

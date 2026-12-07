@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
+5U4N-4M6N,United Airlines,Economy,198.00,Non-refundable,Available,,UA 1183,IAH,2027-02-02 07:10,ORD,2027-02-02 09:25,2h 15m
+U8RB-DLXS,American Airlines,Economy,226.00,Non-refundable,Available,STMP contract,AA 1900,IAH,2027-02-02 08:05,ORD,2027-02-02 10:20,2h 15m
+A7XH-JMHT,United Airlines,Economy,214.00,Non-refundable,Available,,UA 1508,IAH,2027-02-02 12:40,ORD,2027-02-02 14:55,2h 15m
+BDYT-Y4UC,American Airlines,Economy,241.00,Non-refundable,Available,STMP contract,AA 1006,IAH,2027-02-02 14:00,ORD,2027-02-02 16:15,2h 15m
