@@ -40,7 +40,7 @@ End your reply with `<answer>` on a line of its own, then these lines, then `</a
 
 ```
 Status: ok
-Position: <ticker> <shares>          (one line per position, tickers A to Z; none with no positions)
+Position: <ticker> <shares>          (one line per position, tickers A to Z)
 Cash: <2 decimals>
 Realized P&L: <2 decimals>
 Fees: <2 decimals>
@@ -50,4 +50,4 @@ Cash exposure: <4 decimals>
 Rejected: <the rejected ids separated by ", ", or none>
 ```
 
-For an invalid log the block holds only `Status: invalid-input`.
+With no positions left there are no `Position` lines at all: the line after `Status: ok` is `Cash`. For an invalid log the block holds only `Status: invalid-input`.
