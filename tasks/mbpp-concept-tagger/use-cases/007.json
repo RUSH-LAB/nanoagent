@@ -1,0 +1,16 @@
+{
+  "prompt": "Hey, I just pulled ten more MBPP solutions into our problem bank and the concept column is empty for all of them. Could you go through the folder and fill in the tags for each one? We use them to build the weekly practice sets, so I'd rather they be exact than fast.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Sort.py": "use-cases/files/007/Sort.py",
+    "check_occurences.py": "use-cases/files/007/check_occurences.py",
+    "find_first_duplicate.py": "use-cases/files/007/find_first_duplicate.py",
+    "func.py": "use-cases/files/007/func.py",
+    "is_samepatterns.py": "use-cases/files/007/is_samepatterns.py",
+    "is_valid_parenthese.py": "use-cases/files/007/is_valid_parenthese.py",
+    "max_Prime_Factors.py": "use-cases/files/007/max_Prime_Factors.py",
+    "string_literals.py": "use-cases/files/007/string_literals.py",
+    "text_lowercase_underscore.py": "use-cases/files/007/text_lowercase_underscore.py",
+    "text_match_string.py": "use-cases/files/007/text_match_string.py"
+  }
+}

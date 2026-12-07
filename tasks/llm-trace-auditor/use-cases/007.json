@@ -1,0 +1,7 @@
+{
+  "prompt": "We switched the explainer to tool-calling mode last week, so the model now decides when to look up similar examples. Here's one trace from the new version. Can you do the full audit on it? I especially want to know where the time goes. Pricing is the same as before, Qwen2.5-Coder-1.5B-Instruct at 50 cents per million input tokens and $1.50 per million output tokens.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "runs.json": "use-cases/files/007/runs.json"
+  }
+}

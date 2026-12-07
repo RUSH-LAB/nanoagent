@@ -1,0 +1,7 @@
+{
+  "prompt": "audit this trace please, it's a normal explainer request. model is Qwen2.5-Coder-1.5B-Instruct, $0.50 per million in, $1.50 per million out",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "runs.json": "use-cases/files/006/runs.json"
+  }
+}

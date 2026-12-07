@@ -1,0 +1,12 @@
+{
+  "prompt": "Final comparison for the trace auditor. Our variants and RUSH's nanoagent were run in separate batches, three trials each, and all six exports are here. Give me every harness against nanoagent.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "reference/trial1/runs.json": "use-cases/files/010/reference/trial1/runs.json",
+    "reference/trial2/runs.json": "use-cases/files/010/reference/trial2/runs.json",
+    "reference/trial3/runs.json": "use-cases/files/010/reference/trial3/runs.json",
+    "variants/trial1/runs.json": "use-cases/files/010/variants/trial1/runs.json",
+    "variants/trial2/runs.json": "use-cases/files/010/variants/trial2/runs.json",
+    "variants/trial3/runs.json": "use-cases/files/010/variants/trial3/runs.json"
+  }
+}

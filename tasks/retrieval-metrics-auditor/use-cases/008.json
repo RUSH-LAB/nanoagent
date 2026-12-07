@@ -1,0 +1,7 @@
+{
+  "prompt": "We tried retrieving on the problem statements instead of the code, TF-IDF with a cosine cutoff of 0.35, so it returns fewer than five when nothing is close enough. Results for 25 queries attached. How did it do?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "results.jsonl": "use-cases/files/008/results.jsonl"
+  }
+}

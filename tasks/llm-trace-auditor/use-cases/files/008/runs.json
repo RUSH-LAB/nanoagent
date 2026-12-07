@@ -1,0 +1,67 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-03",
+    "name": "ExplainA",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-24T11:30:00.008Z",
+    "end_time": "2026-11-24T11:30:02.008Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-01",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 500,
+    "completion_tokens": 200,
+    "start_time": "2026-11-24T11:30:00.009Z",
+    "end_time": "2026-11-24T11:30:02.008Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": null,
+    "name": "CompareModels",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-24T11:30:00.007Z",
+    "end_time": "2026-11-24T11:30:02.010Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": "run-05",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 500,
+    "completion_tokens": 200,
+    "start_time": "2026-11-24T11:30:00.009Z",
+    "end_time": "2026-11-24T11:30:02.008Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-03",
+    "name": "ExplainB",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-24T11:30:00.008Z",
+    "end_time": "2026-11-24T11:30:02.008Z"
+  }
+]

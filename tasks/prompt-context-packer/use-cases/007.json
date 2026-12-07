@@ -1,0 +1,7 @@
+{
+  "prompt": "For q01 (advanced student) I want to try a stricter similarity floor of 0.174 and see what we lose. Total budget 408 tokens for the prompt. The candidates the retriever found are in the attached file. Please write the prompt and tell me which examples it ends up with.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "retrieved.json": "use-cases/files/007/retrieved.json"
+  }
+}
