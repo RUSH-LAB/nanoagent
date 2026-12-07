@@ -8,7 +8,7 @@
 
 **Every task follows the rule in README.md.**
 
-**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. A task's generator lives in `tasks/<task>/taskgen/`, and the helpers several generators share in `benchmark/taskgen/`. No packages, `src/`, tests or example steps, and no Python at the root.
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root.
 
 ## Paper
 

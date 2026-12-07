@@ -26,7 +26,6 @@ tasks/<plugin>/
   use-cases/NNN.json         exactly 5, one per use case: {"prompt", "verifier"}, maybe "files", "hosts" and "dates"
   use-cases/files/NNN/...    the files case NNN's workspace starts with (optional)
   verifiers/verifier_NNN.py  one per case
-  taskgen/...                the generator that wrote the task (optional)
 ```
 
 Each student writes five tasks, each one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with the project skill `/write-task <task>` (`.claude/skills/write-task/`), which is how to write a task. `submissions/<plugin>/` holds each student's submission, and `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
@@ -60,8 +59,6 @@ def check(run):
     return {"correct": lines == EXPECTED, "reason": f"the answer is {lines!r}, not {EXPECTED!r}" if lines != EXPECTED else "the answer is right"}
 ```
 
-- **taskgen/** (optional): the generator that wrote the task, run from the repo root: the scripts that build its cases and verifiers, save once the facts a live service gave (raw downloads they can fetch again are not kept), and check that each plausible mistake changes an answer. The helpers several generators share are in `benchmark/taskgen/` (`relate.py`, which writes a case's dates as placeholders, and `handbook-template/`). Like `verifiers/`, it never reaches a run: the agent gets only the skill and the case's files.
-
 ## Submitting a task
 
 A student adds `tasks/<task>/` in a pull request. It must pass `./run.sh check task=<task>` (`benchmark/check.py`), which checks what write-task's checklist marks (code): the layout, SKILL.md's frontmatter, env/ and its lock, ruff, the prompts, and every verifier, run in the task's env/: it computes EXPECTED in under 30 seconds, says right for a made-up run that gives EXPECTED, literally and with free text around the answer, and says wrong for the same run with one value changed, naming it. Then a pilot runs its cases on every harness: `./run.sh sweep 'tasks=[<task>]'`. A task every harness solves in all 5 cases does not separate harnesses and goes back for revision.
@@ -75,7 +72,7 @@ Every harness runs in macOS's sandbox (`sandbox-exec`, `harnesses.coding_environ
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
 
-The task code hash covers `tasks/<t>/` but its `taskgen/`; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
+The task code hash covers `tasks/<t>/`; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
 
 ```
 result.json       run, given, result, workspace and efficiency (run.Result)

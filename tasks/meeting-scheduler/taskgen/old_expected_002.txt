@@ -1,9 +1,0 @@
-meeting,day,start,end,room
-Board prep,Monday,13:00,14:00,Oak
-Grant report,Wednesday,10:00,11:00,Oak
-Donor call,Friday,10:00,11:00,Oak
-Newsletter,Monday,9:00,11:00,Elm
-Events sync,Monday,15:00,16:00,Pine
-Finance review,Monday,16:00,17:00,Pine
-Partner meeting,Friday,9:00,10:00,Pine
-Staff 1:1s,Tuesday,16:00,17:00,Pine

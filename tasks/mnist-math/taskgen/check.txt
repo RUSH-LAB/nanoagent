@@ -1,7 +1,0 @@
-case 001: EXPECTED in 0.0 s; a value changed is rejected: the answer has 'Result: 250763' where 'Result: 250762' belongs
-case 002: EXPECTED in 0.0 s; a value changed is rejected: the answer has 'Result: -1905' where 'Result: -1904' belongs
-case 003: EXPECTED in 0.0 s; a value changed is rejected: the answer has 'Result: 71.14' where 'Result: 71.13' belongs
-case 004: EXPECTED in 0.0 s; a value changed is rejected: the answer has 'Result: 42307 remainder 567' where 'Result: 42307 remainder 566' belongs
-case 005: EXPECTED in 0.0 s; a value changed is rejected: the answer has 'Result: 16756' where 'Result: 16755' belongs
-
-mnist-math passes every check

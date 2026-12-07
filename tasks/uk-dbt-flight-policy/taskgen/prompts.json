@@ -1,7 +1,0 @@
-{
-  "001": "This week's flight requests are in: I've exported the request log to travel_requests.csv and put all the searches into search_results.csv. What should I do with each one?",
-  "002": "Hi, can you sort out the next batch of Expo flights for me? travel_requests.csv has the fifteen travellers from the request log and search_results.csv has everything I found when I searched. Tell me what to book, or not, for each.",
-  "003": "attached are the request log export and the search results, fifteen travellers this time. which tickets do i book?",
-  "004": "We have a big batch of people flying for the Expo over the coming months. Their requests are in travel_requests.csv, exported from the log, and the search results from the booking tool are in search_results.csv. Could you go through them and tell me what I can book for each?",
-  "005": "Last batch of requests before the audit: fifteen travellers in the request log export, and the fares I pulled in search_results.csv. What's the call on each?"
-}

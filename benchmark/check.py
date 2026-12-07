@@ -3,9 +3,8 @@ model call.
 
     ./run.sh check task=<task>
 
-It checks the layout (nothing but skill/, env/, use-cases/, verifiers/ and maybe taskgen/, the generator that
-wrote the task; one skill, exactly use-cases/001.json ... 005.json, each with its verifiers/verifier_NNN.py, and
-nothing else in use-cases/ but the cases' files/NNN/); SKILL.md's frontmatter (its
+It checks the layout (one skill, env/, exactly use-cases/001.json ... 005.json, each with its
+verifiers/verifier_NNN.py, and nothing else in use-cases/ but the cases' files/NNN/); SKILL.md's frontmatter (its
 folder's name and a description of 30-200 characters) and its one line `## Output format`, heading a section that
 isn't empty; env/ (an exact .python-version, pyproject.toml and a current
 uv.lock); that the task's Python passes ruff; that no prompt names the skill, says "skill" or holds machine syntax, and neither
@@ -44,8 +43,6 @@ HERE = Path(__file__).resolve().parent
 # Seconds a verifier may take to load, computing EXPECTED (README.md).
 LIMIT = 30
 CASES = ["001", "002", "003", "004", "005"]
-# What a task's folder holds: taskgen/, the generator that wrote it, is optional and never reaches a run.
-LAYOUT = {"skill", "env", "use-cases", "verifiers", "taskgen"}
 # The run dates a relative case is checked on: every day of a year, and February 29 of a leap year, so no calendar
 # effect (a weekend, a month's length) that changes its answer on some days only goes unseen.
 DATES = [date(2027, 1, 1) + timedelta(days=days) for days in range(365)] + [date(2028, 2, 29)]
@@ -183,8 +180,6 @@ def check(task: str) -> list[str]:
     """Every problem of the task, in the order of write-task's checklist; none when it may be submitted."""
     folder = plugins.task_folder(task)
     problems = []
-    if extra := sorted(path.name for path in folder.iterdir() if path.name not in LAYOUT | {".DS_Store"}):
-        problems.append(f"tasks/{task}/ holds more than {', '.join(sorted(LAYOUT))}: {extra}")
     skills = sorted((folder / "skill").glob("*/SKILL.md"))
     if len(skills) != 1:
         return [f"skill/ must hold exactly one <name>/SKILL.md, not {len(skills)}"]

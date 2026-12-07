@@ -1,9 +1,0 @@
-meeting,day,start,end,room
-Menu tasting,Monday,12:00,13:00,Oak
-Supplier call,Monday,13:00,14:00,Pine
-Shift planning,Monday,11:00,12:00,Pine
-Health inspection prep,Thursday,13:00,14:00,Oak
-Marketing sync,Wednesday,9:00,10:00,Pine
-Catering review,Wednesday,16:00,17:00,Pine
-Inventory,Thursday,9:00,10:00,Elm
-Owners meeting,Wednesday,13:00,15:00,Elm

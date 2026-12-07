@@ -1,8 +1,0 @@
-{
-  "prompt": "Need final letter grades for CHEM 330 in a grades.csv. The syllabus and gradebook files are here. Note some students have fewer labs or exams than the number of drops the syllabus allows.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "gradebook.json": "use-cases/files/005/gradebook.json",
-    "syllabus.json": "use-cases/files/005/syllabus.json"
-  }
-}

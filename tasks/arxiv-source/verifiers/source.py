@@ -1,4 +1,4 @@
-"""What arXiv gave for each case, saved once by tasks/arxiv-source/taskgen/save_facts.py with the student's
+"""What arXiv gave for each case, saved once by ~/Code/nanoagent-taskgen/arxiv-source/save_facts.py with the student's
 search_papers and download_source: the paper the request describes, the folder its source belongs in, and every file
 the source unpacks to with its sha256. The check of a run: the answer names the paper, and the folder holds exactly
 those files, byte for byte."""

@@ -244,9 +244,3 @@ tasks/*/skill/**/__pycache__/
 # A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
 !tasks/*/env/
 
-
-# Raw downloads a task generator fetches again (tasks/<task>/taskgen/), never committed.
-tasks/weather-alert/taskgen/cache/
-tasks/pogo-calculate-verifier/taskgen/latest.json
-tasks/quake-finder/taskgen/events.json
-tasks/oscar-film-finder/taskgen/oscars.csv.gz
