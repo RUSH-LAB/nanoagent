@@ -1,4 +1,0 @@
-{
-  "prompt": "Quick one about the x1 signal (green from t=100: 30 green, 5 yellow, 25 red). Pedestrians p1..p6 arrived at 130, 135, 160, 159, 129, 134. I want to see the ones right on the changeovers. crossings.csv please",
-  "verifier": "verifiers/verifier_004.py"
-}

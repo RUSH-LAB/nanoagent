@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm doing a transit delay study. The AM peak signal timings from the city are attached, and so is the GPS log of when our vehicles reached each light. For each vehicle, what color did it hit, when could it cross, and how long did it wait? Same order as the log please.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "AM_peak_timings.csv": "use-cases/files/002/AM_peak_timings.csv",
+    "gps_arrivals.csv": "use-cases/files/002/gps_arrivals.csv"
+  }
+}

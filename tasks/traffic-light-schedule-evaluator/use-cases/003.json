@@ -1,0 +1,4 @@
+{
+  "prompt": "North Gate light: green begins at 8:15:50, then 12 s green, 3 s yellow and 15 s red, repeating all morning. Cars came at v1 at 8:15:10, v2 at 8:15:35, v3 at 8:15:49, v4 at 8:15:50, v5 at 8:16:02. Some showed up before 8:15:50, which I'm not sure how to handle. What did each one get?",
+  "verifier": "verifiers/verifier_003.py"
+}

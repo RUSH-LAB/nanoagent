@@ -1,4 +1,0 @@
-{
-  "prompt": "mill-rd light cycles 1s green, 1s yellow, 1s red starting with green at 0. a car (id: only) gets there at 5. can it go? if not when? crossings.csv",
-  "verifier": "verifiers/verifier_005.py"
-}

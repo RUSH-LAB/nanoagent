@@ -1,0 +1,4 @@
+{
+  "prompt": "The Route 9 & Mill Rd signal runs one fixed plan all day: green comes on at 6:00:00, then 50 s green, 4 s yellow, 36 s red. Our buses got there at bus 14 at 14:37:12, bus 22 at 14:37:55, bus 31 at 17:02:03, bus 40 at 17:58:30. How long did each one sit at the light?",
+  "verifier": "verifiers/verifier_005.py"
+}
