@@ -38,7 +38,7 @@ The player starts on `S` with no keys and no coins, not escaped. Play every move
 A refused move changes nothing at all (position, keys, coins), and play goes on with the next move. Keep a list of
 the numbers of the refused moves, as the log numbers them.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then these five lines, then `</answer>` on a line of its own:
 
