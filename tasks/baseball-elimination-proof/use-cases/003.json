@@ -1,0 +1,8 @@
+{
+  "prompt": "One of the Glaciers players asked me after Sunday's game: \"Are we actually out of it, or can we still win the North?\" Could you check, and do the rest of the North while you're at it? The schedule export and team list are in the folder.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "schedule.csv": "use-cases/files/003/schedule.csv",
+    "teams.csv": "use-cases/files/003/teams.csv"
+  }
+}

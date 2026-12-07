@@ -1,0 +1,8 @@
+{
+  "prompt": "who's eliminated in the South at this point? teams.csv and schedule.csv are straight off the league site",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "schedule.csv": "use-cases/files/002/schedule.csv",
+    "teams.csv": "use-cases/files/002/teams.csv"
+  }
+}

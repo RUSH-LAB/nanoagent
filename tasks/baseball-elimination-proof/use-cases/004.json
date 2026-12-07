@@ -1,0 +1,8 @@
+{
+  "prompt": "Between the rainouts and the game we called off for good, I've lost track of where the North stands. Which teams can no longer finish first? Latest schedule and team list from the league site are attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "schedule.csv": "use-cases/files/004/schedule.csv",
+    "teams.csv": "use-cases/files/004/teams.csv"
+  }
+}

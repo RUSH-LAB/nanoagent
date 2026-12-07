@@ -1,0 +1,157 @@
+Date,Time,Field,Home,Away,Home Score,Away Score,Status
+2026-04-11,09:00,Hollis Diamond,Badgers,Ferrets,3,5,Final
+2026-04-11,09:00,Memorial Park 1,Herons,Ironclads,0,9,Final
+2026-04-11,09:00,Memorial Park 2,Narwhals,Sandpipers,7,8,Final
+2026-04-11,09:00,Riverside Field,Moose,Anglers,8,2,Final
+2026-04-11,12:00,Memorial Park 1,Kestrels,Comets,5,1,Final
+2026-04-11,12:00,Memorial Park 2,Otters,Jackals,12,7,Final
+2026-04-12,09:00,Hollis Diamond,Kestrels,Badgers,1,9,Final
+2026-04-12,09:00,Memorial Park 1,Ferrets,Moose,11,6,Final
+2026-04-12,09:00,Memorial Park 2,Sandpipers,Anglers,8,2,Final
+2026-04-12,09:00,Riverside Field,Herons,Narwhals,8,4,Final
+2026-04-12,12:00,Memorial Park 1,Jackals,Ironclads,9,6,Final
+2026-04-12,12:00,Memorial Park 2,Comets,Otters,6,10,Final
+2026-04-18,09:00,Hollis Diamond,Anglers,Jackals,6,1,Final
+2026-04-18,09:00,Memorial Park 1,Narwhals,Moose,5,6,Final
+2026-04-18,09:00,Memorial Park 2,Comets,Sandpipers,6,4,Final
+2026-04-18,09:00,Riverside Field,Badgers,Ferrets,13,11,Final
+2026-04-18,12:00,Memorial Park 1,Otters,Kestrels,1,8,Final
+2026-04-19,09:00,Hollis Diamond,Badgers,Anglers,5,9,Final
+2026-04-19,09:00,Memorial Park 1,Herons,Moose,9,7,Final
+2026-04-19,09:00,Memorial Park 2,Narwhals,Ironclads,2,8,Final
+2026-04-19,09:00,Riverside Field,Jackals,Ferrets,2,9,Final
+2026-04-19,12:00,Memorial Park 1,Otters,Sandpipers,10,3,Final
+2026-04-19,12:00,Memorial Park 2,Kestrels,Comets,7,2,Final
+2026-04-25,09:00,Hollis Diamond,Comets,Moose,1,7,Final
+2026-04-25,09:00,Memorial Park 1,Ferrets,Ironclads,8,4,Final
+2026-04-25,09:00,Memorial Park 2,Otters,Narwhals,13,9,Final
+2026-04-25,09:00,Riverside Field,Sandpipers,Herons,7,11,Final
+2026-04-25,12:00,Memorial Park 1,Jackals,Anglers,7,12,Final
+2026-04-26,09:00,Hollis Diamond,Otters,Moose,6,0,Final
+2026-04-26,09:00,Memorial Park 1,Narwhals,Kestrels,1,5,Final
+2026-04-26,09:00,Memorial Park 2,Anglers,Ferrets,5,4,Final
+2026-04-26,09:00,Riverside Field,Sandpipers,Herons,4,6,Final
+2026-04-26,12:00,Memorial Park 1,Ironclads,Badgers,13,1,Final
+2026-04-26,12:00,Memorial Park 2,Comets,Jackals,2,10,Final
+2026-05-02,09:00,Hollis Diamond,Anglers,Badgers,2,4,Final
+2026-05-02,09:00,Memorial Park 1,Kestrels,Narwhals,5,10,Final
+2026-05-02,09:00,Memorial Park 2,Jackals,Ferrets,10,7,Final
+2026-05-02,09:00,Riverside Field,Sandpipers,Comets,6,7,Final
+2026-05-02,12:00,Memorial Park 1,Ironclads,Moose,4,1,Final
+2026-05-02,12:00,Memorial Park 2,Otters,Herons,8,4,Final
+2026-05-03,09:00,Hollis Diamond,Herons,Ferrets,0,8,Final
+2026-05-03,09:00,Memorial Park 1,Sandpipers,Kestrels,5,13,Final
+2026-05-03,09:00,Memorial Park 2,Ironclads,Anglers,6,4,Final
+2026-05-03,09:00,Riverside Field,Jackals,Badgers,6,10,Final
+2026-05-03,12:00,Memorial Park 1,Otters,Comets,11,3,Final
+2026-05-09,09:00,Hollis Diamond,Comets,Ironclads,8,10,Final
+2026-05-09,09:00,Memorial Park 1,Kestrels,Otters,11,13,Final
+2026-05-09,09:00,Memorial Park 2,Sandpipers,Moose,8,7,Final
+2026-05-09,09:00,Riverside Field,Ferrets,Anglers,5,3,Final
+2026-05-09,12:00,Memorial Park 1,Narwhals,Badgers,7,10,Final
+2026-05-09,12:00,Memorial Park 2,Herons,Jackals,3,9,Final
+2026-05-10,09:00,Hollis Diamond,Kestrels,Otters,5,4,Final
+2026-05-10,09:00,Memorial Park 1,Moose,Jackals,6,2,Final
+2026-05-10,09:00,Memorial Park 2,Ironclads,Anglers,4,2,Final
+2026-05-10,09:00,Riverside Field,Ferrets,Badgers,13,6,Final
+2026-05-10,12:00,Memorial Park 1,Herons,Sandpipers,7,2,Final
+2026-05-10,12:00,Memorial Park 2,Comets,Narwhals,9,0,Final
+2026-05-16,09:00,Hollis Diamond,Sandpipers,Otters,2,10,Final
+2026-05-16,09:00,Memorial Park 1,Jackals,Moose,9,12,Final
+2026-05-16,09:00,Memorial Park 2,Ferrets,Anglers,12,6,Final
+2026-05-16,09:00,Riverside Field,Narwhals,Kestrels,4,7,Final
+2026-05-16,12:00,Memorial Park 1,Badgers,Ironclads,9,5,Final
+2026-05-16,12:00,Memorial Park 2,Herons,Comets,0,7,Final
+2026-05-17,09:00,Hollis Diamond,Moose,Badgers,10,12,Final
+2026-05-17,09:00,Memorial Park 1,Kestrels,Jackals,0,11,Final
+2026-05-17,09:00,Memorial Park 2,Ironclads,Ferrets,4,1,Final
+2026-05-17,09:00,Riverside Field,Otters,Sandpipers,4,9,Final
+2026-05-17,12:00,Memorial Park 1,Comets,Herons,10,13,Final
+2026-05-17,12:00,Memorial Park 2,Narwhals,Anglers,8,6,Final
+2026-05-23,09:00,Hollis Diamond,Otters,Ironclads,9,12,Final
+2026-05-23,09:00,Memorial Park 1,Jackals,Badgers,2,8,Final
+2026-05-23,09:00,Memorial Park 2,Sandpipers,Ferrets,0,10,Final
+2026-05-23,09:00,Riverside Field,Kestrels,Narwhals,0,5,Final
+2026-05-23,12:00,Memorial Park 1,Moose,Anglers,11,6,Final
+2026-05-23,12:00,Memorial Park 2,Comets,Herons,2,6,Final
+2026-05-24,09:00,Hollis Diamond,Comets,Badgers,13,2,Final
+2026-05-24,09:00,Memorial Park 1,Jackals,Ironclads,9,0,Final
+2026-05-24,09:00,Memorial Park 2,Otters,Ferrets,4,6,Final
+2026-05-24,09:00,Riverside Field,Sandpipers,Kestrels,13,1,Final
+2026-05-24,12:00,Memorial Park 1,Herons,Narwhals,9,5,Final
+2026-05-24,12:00,Memorial Park 2,Anglers,Moose,9,7,Final
+2026-05-30,09:00,Hollis Diamond,Comets,Sandpipers,0,11,Final
+2026-05-30,09:00,Memorial Park 1,Jackals,Anglers,6,5,Final
+2026-05-30,09:00,Memorial Park 2,Ferrets,Ironclads,9,0,Final
+2026-05-30,09:00,Riverside Field,Narwhals,Otters,6,8,Final
+2026-05-30,12:00,Memorial Park 1,Kestrels,Moose,13,3,Final
+2026-05-30,12:00,Memorial Park 2,Herons,Badgers,8,11,Final
+2026-05-31,09:00,Hollis Diamond,Narwhals,Herons,0,4,Final
+2026-05-31,09:00,Memorial Park 1,Moose,Ferrets,6,13,Final
+2026-05-31,09:00,Memorial Park 2,Ironclads,Jackals,3,13,Final
+2026-05-31,09:00,Riverside Field,Kestrels,Anglers,6,12,Final
+2026-05-31,12:00,Memorial Park 1,Sandpipers,Otters,0,7,Final
+2026-06-06,09:00,Hollis Diamond,Herons,Otters,10,9,Final
+2026-06-06,09:00,Memorial Park 1,Anglers,Jackals,7,9,Final
+2026-06-06,09:00,Memorial Park 2,Narwhals,Sandpipers,8,3,Final
+2026-06-06,09:00,Riverside Field,Kestrels,Ferrets,0,12,Final
+2026-06-06,12:00,Memorial Park 1,Badgers,Ironclads,7,0,Final
+2026-06-07,09:00,Hollis Diamond,Comets,Anglers,0,5,Final
+2026-06-07,09:00,Memorial Park 1,Narwhals,Jackals,12,10,Final
+2026-06-07,09:00,Memorial Park 2,Sandpipers,Ironclads,0,5,Final
+2026-06-07,09:00,Riverside Field,Herons,Kestrels,13,3,Final
+2026-06-07,12:00,Memorial Park 1,Ferrets,Badgers,6,3,Final
+2026-06-13,09:00,Hollis Diamond,Otters,Badgers,1,4,Final
+2026-06-13,09:00,Memorial Park 1,Moose,Jackals,11,5,Final
+2026-06-13,09:00,Memorial Park 2,Anglers,Ironclads,4,5,Final
+2026-06-13,09:00,Riverside Field,Narwhals,Herons,5,6,Final
+2026-06-13,12:00,Memorial Park 1,Comets,Kestrels,5,10,Final
+2026-06-14,09:00,Hollis Diamond,Herons,Kestrels,0,9,Final
+2026-06-14,09:00,Memorial Park 1,Jackals,Moose,2,4,Final
+2026-06-14,09:00,Memorial Park 2,Comets,Narwhals,9,11,Final
+2026-06-14,09:00,Riverside Field,Anglers,Ironclads,4,8,Final
+2026-06-14,12:00,Memorial Park 1,Sandpipers,Badgers,9,12,Final
+2026-06-20,09:00,Hollis Diamond,Herons,Anglers,13,0,Final
+2026-06-20,09:00,Memorial Park 1,Ironclads,Jackals,6,8,Final
+2026-06-20,09:00,Memorial Park 2,Narwhals,Otters,12,9,Final
+2026-06-20,09:00,Riverside Field,Badgers,Moose,0,8,Final
+2026-06-20,12:00,Memorial Park 1,Comets,Ferrets,1,6,Final
+2026-06-20,12:00,Memorial Park 2,Kestrels,Sandpipers,5,4,Final
+2026-06-21,09:00,Hollis Diamond,Sandpipers,Comets,,,
+2026-06-21,09:00,Memorial Park 1,Otters,Narwhals,6,12,Final
+2026-06-21,09:00,Memorial Park 2,Badgers,Jackals,10,7,Final
+2026-06-21,09:00,Riverside Field,Moose,Ironclads,4,3,Final
+2026-06-21,12:00,Memorial Park 1,Anglers,Ferrets,,,
+2026-06-21,12:00,Memorial Park 2,Kestrels,Herons,,,
+2026-06-27,09:00,Hollis Diamond,Sandpipers,Jackals,,,
+2026-06-27,09:00,Memorial Park 1,Narwhals,Comets,,,
+2026-06-27,09:00,Memorial Park 2,Otters,Anglers,,,
+2026-06-27,09:00,Riverside Field,Ferrets,Moose,,,
+2026-06-27,12:00,Memorial Park 1,Kestrels,Ironclads,,,
+2026-06-28,09:00,Hollis Diamond,Herons,Comets,,,
+2026-06-28,09:00,Memorial Park 1,Sandpipers,Narwhals,,,
+2026-06-28,09:00,Memorial Park 2,Ferrets,Jackals,,,
+2026-06-28,09:00,Riverside Field,Badgers,Moose,,,
+2026-06-28,12:00,Memorial Park 1,Otters,Kestrels,,,
+2026-07-04,09:00,Hollis Diamond,Herons,Otters,,,
+2026-07-04,09:00,Memorial Park 1,Ironclads,Ferrets,,,
+2026-07-04,09:00,Memorial Park 2,Anglers,Badgers,,,
+2026-07-04,09:00,Riverside Field,Sandpipers,Narwhals,,,
+2026-07-04,12:00,Memorial Park 1,Comets,Kestrels,,,
+2026-07-05,09:00,Hollis Diamond,Narwhals,Comets,,,
+2026-07-05,09:00,Memorial Park 1,Ferrets,Jackals,,,
+2026-07-05,09:00,Memorial Park 2,Moose,Ironclads,,,
+2026-07-05,09:00,Riverside Field,Badgers,Anglers,,,
+2026-07-05,12:00,Memorial Park 1,Otters,Herons,,,
+2026-07-05,12:00,Memorial Park 2,Kestrels,Sandpipers,,,
+2026-07-11,09:00,Hollis Diamond,Comets,Otters,,,
+2026-07-11,09:00,Memorial Park 1,Ironclads,Moose,,,
+2026-07-11,09:00,Memorial Park 2,Narwhals,Ferrets,,,
+2026-07-11,09:00,Riverside Field,Kestrels,Herons,,,
+2026-07-11,12:00,Memorial Park 1,Badgers,Jackals,,,
+2026-07-12,09:00,Memorial Park 1,Moose,Badgers,,,
+2026-07-12,09:00,Memorial Park 2,Herons,Sandpipers,,,
+2026-07-12,09:00,Riverside Field,Otters,Comets,,,
+2026-07-18,09:00,Memorial Park 1,Moose,Ferrets,,,
+2026-07-18,09:00,Memorial Park 2,Ironclads,Badgers,,,
+2026-07-19,09:00,Memorial Park 1,Anglers,Moose,,,

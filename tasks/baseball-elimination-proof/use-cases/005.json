@@ -1,0 +1,8 @@
+{
+  "prompt": "We're about halfway through the season. Is anyone in the South already mathematically out of the race? The latest schedule export and the team list are attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "schedule.csv": "use-cases/files/005/schedule.csv",
+    "teams.csv": "use-cases/files/005/teams.csv"
+  }
+}

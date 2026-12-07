@@ -1,0 +1,6 @@
+[project]
+name = "baseball-elimination-proof"
+version = "0.1.0"
+description = "The Python environment of every run of the baseball-elimination-proof task."
+requires-python = ">=3.13"
+dependencies = []
