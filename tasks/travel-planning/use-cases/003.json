@@ -1,4 +1,4 @@
 {
-  "prompt": "Trip Toronto to Montreal, budget 900 Canadian, wants flight AC 404, 2 hotel nights.\nFlights: AC 404 Toronto to Montreal 260, PD 210 Toronto to Montreal 180.\nHotels in this order: Laval Inn (Laval) 95 a night, Ottawa Suites (Ottawa) 110 a night, Vieux-Port Hotel (Montreal) 340 a night, Plateau B&B (Montreal) 295 a night.\nWhat should I book?",
+  "prompt": "Going Toronto to Montreal for two nights and I've got 900 Canadian for the whole thing. I'm taking Air Canada AC 404 at 260, even though the Porter one, PD 210, is 180. The hotel site gave me, top to bottom: Laval Inn in Laval at 95 a night, Longueuil Suites over in Longueuil at 110, Vieux-Port Hotel in Montreal at 340, and Plateau B&B in Montreal at 295. What should I book?",
   "verifier": "verifiers/verifier_003.py"
 }
