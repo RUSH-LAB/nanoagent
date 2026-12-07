@@ -1,5 +1,5 @@
 {
-  "prompt": "Find me the cheapest route on the attached map from the top-left cell to the top-right cell. Each digit is what it costs to go through that cell, # cells are blocked, and you can only move up, down, left or right.",
+  "prompt": "Little puzzle for my kid's coding club, grid attached: what's the cheapest way from the top-left square to the top-right one? Each number is the toll for stepping on that square, # squares are blocked, and no diagonal moves.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "grid.txt": "use-cases/files/002/grid.txt"

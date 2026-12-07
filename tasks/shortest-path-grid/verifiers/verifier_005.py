@@ -1,4 +1,4 @@
-"""Use case 005 of shortest-path-grid: a 10 by 10 maze."""
+"""Use case 005 of shortest-path-grid: a 10 by 10 maze of corridors with costly cells."""
 
 from grid import check_answer, expected
 

@@ -1,5 +1,5 @@
 {
-  "prompt": "In the attached grid (digits are cell costs, # is a wall), what's the cheapest path from the top-left corner to row 3, column 3? Rows and columns count from 0 at the top left, and moves are only up, down, left or right.",
+  "prompt": "Planning a unit's route on a game map (attached). Each digit is the movement cost of that tile, # is impassable, and units only move orthogonally. It starts on the top-left tile and has to reach the tile at row 3, column 3, counting from 0 at the top left. What's the cheapest path?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "grid.txt": "use-cases/files/003/grid.txt"
