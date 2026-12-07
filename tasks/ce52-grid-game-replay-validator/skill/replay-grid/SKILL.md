@@ -37,7 +37,7 @@ The player starts on `S` with 0 keys, 0 coins and not escaped. For each input in
 
 The level as it is at the end: `S` becomes `.` (never draw the player), picked-up keys and coins and opened doors are `.`, and everything else (walls, the exit, untouched keys, coins and doors) is as in the level file.
 
-## The reply
+## Output format
 
 Explain briefly what happens in the run, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly these lines in this order:
 
