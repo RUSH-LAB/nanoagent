@@ -1,6 +1,0 @@
-[project]
-name = "ce52-fragmented-file-reconstructor"
-version = "0.1.0"
-description = "The Python environment of every run of the ce52-fragmented-file-reconstructor task."
-requires-python = ">=3.13"
-dependencies = []

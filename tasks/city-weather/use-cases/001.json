@@ -1,8 +1,0 @@
-{
-  "prompt": "Doing a sidebar for Friday's paper on how the January heat played out around the world. Did any of these get to 30 degrees on 15 January 2025? Bangkok, Buenos Aires, Santiago, Jakarta, Lagos, Sao Paulo, Sydney, Dubai, Cairo and Delhi. I'd rather go by the archived record than what was forecast at the time, so give me the actual highs for whichever made it.",
-  "verifier": "verifiers/verifier_001.py",
-  "hosts": [
-    "geocoding-api.open-meteo.com",
-    "archive-api.open-meteo.com"
-  ]
-}

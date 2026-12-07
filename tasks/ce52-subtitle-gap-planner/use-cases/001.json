@@ -1,7 +1,0 @@
-{
-  "prompt": "Our editor exported the teaser subtitles from the old cut, and now every line lands a beat after the actor says it. I lined it up against the waveform and it's exactly a second and a half late. The teaser runs 21 seconds, and our player chokes if two subtitles are less than 100 ms apart. Can you fix long_field_teaser.srt?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "long_field_teaser.srt": "use-cases/files/001/long_field_teaser.srt"
-  }
-}

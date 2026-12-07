@@ -1,7 +1,0 @@
-{
-  "prompt": "Festival submission closes tonight and their QC just bounced our trailer: the subtitles come up 2.3 seconds before anyone speaks, all the way through. The trailer is 18 seconds long. Their spec also wants at least 80 milliseconds between one subtitle and the next. Could you sort out harbour_lights_trailer.srt so I can resubmit?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "harbour_lights_trailer.srt": "use-cases/files/002/harbour_lights_trailer.srt"
-  }
-}

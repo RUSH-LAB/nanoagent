@@ -1,4 +1,0 @@
-{
-  "prompt": "Puzzle from my club's newsletter that's been bugging me all week. White to move and mate in one. White has the king on d5, the queen on c5 and a bishop on d4. Black has the king on a6, a queen on e8 and a bishop on g6. What's the mating move?",
-  "verifier": "verifiers/verifier_001.py"
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Our claims lead just sent this round: \"Water damage claims are coming in from a lot of branch cities for Sunday 20 July 2025. Before we escalate, which branches actually had a real downpour that day? For our purposes anything at 20 mm or above counts as heavy.\" The branches are Hong Kong, Beijing, Seoul, Tokyo, Amsterdam, London, Mexico City, Mumbai, Singapore and Chicago. Can you find out?",
-  "verifier": "verifiers/verifier_002.py",
-  "hosts": [
-    "geocoding-api.open-meteo.com",
-    "archive-api.open-meteo.com"
-  ]
-}

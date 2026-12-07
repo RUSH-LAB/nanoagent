@@ -1,4 +1,0 @@
-{
-  "prompt": "Is this one as easy as it looks? White to move and mate in 2: 8/k1P5/1R6/1K6/8/8/8/8 w - - 0 1",
-  "verifier": "verifiers/verifier_001.py"
-}

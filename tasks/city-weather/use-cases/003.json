@@ -1,8 +1,0 @@
-{
-  "prompt": "The photo desk wants to pull weather pictures from wherever it was properly wet on Monday 10 February 2025, rain or snow, as long as it adds up to 10 mm or more. Could you check Sydney, Auckland, Jakarta, Paris, London, Amsterdam, Seoul, Seattle and Vancouver?",
-  "verifier": "verifiers/verifier_003.py",
-  "hosts": [
-    "geocoding-api.open-meteo.com",
-    "archive-api.open-meteo.com"
-  ]
-}

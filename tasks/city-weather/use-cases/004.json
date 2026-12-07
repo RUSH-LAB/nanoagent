@@ -1,8 +1,0 @@
-{
-  "prompt": "the heating contractor wants to know which of our sites got down to freezing or below on 18 November 2025, apparently the pipe warranty claim depends on it. sites are Amsterdam, Beijing, Chicago, Dubai, Madrid, Seoul, Singapore, Stockholm, Sydney, Tokyo and Vancouver",
-  "verifier": "verifiers/verifier_004.py",
-  "hosts": [
-    "geocoding-api.open-meteo.com",
-    "archive-api.open-meteo.com"
-  ]
-}

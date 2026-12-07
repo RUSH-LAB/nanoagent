@@ -1,4 +1,0 @@
-{
-  "prompt": "Checking a mate-in-2 for our club's puzzle sheet before I print it: 1rrN2b1/4p3/3p3R/R1q1k3/6PN/4P1P1/3P2B1/b3Q1K1 w - - 0 1\nWhite to move. Does it have a unique key, or does it cook?",
-  "verifier": "verifiers/verifier_004.py"
-}

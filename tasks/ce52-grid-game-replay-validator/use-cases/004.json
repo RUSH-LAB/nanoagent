@@ -1,8 +1,0 @@
-{
-  "prompt": "Can you check this run of the garden level for me? Level file is levels/garden_02.txt and the recording is replays/run_0789.log. I want to know the final state the game should report.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "levels/garden_02.txt": "use-cases/files/004/garden_02.txt",
-    "replays/run_0789.log": "use-cases/files/004/run_0789.log"
-  }
-}

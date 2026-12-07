@@ -1,6 +1,0 @@
-[project]
-name = "chess-best-move"
-version = "0.1.0"
-description = "The Python environment of every run of the chess-best-move task."
-requires-python = ">=3.13"
-dependencies = ["chess>=1.10,<2"]

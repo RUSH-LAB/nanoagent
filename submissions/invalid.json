@@ -14,6 +14,26 @@
     "category": "duplicate of another task",
     "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and fsd-africa-flight-policy (cabin by flight duration, extra approval by destination or purpose, a connection that saves enough, alternate airports, travellers per aircraft) with another organization's names and numbers."
   },
+  "ce52-fragmented-file-reconstructor": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as ce52-byte-fragment-rebuilder (a short or empty part covers only its bytes, a byte no part covers is missing, any disagreement is a conflict even against a majority, conflict before incomplete before complete), whose cases exercise every rule this task's cases do."
+  },
+  "ce52-grid-game-replay-validator": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same game and rules as ce52-dungeon-replay-checker (walls, edges, a door needing a key, an opened door staying open, pickups, the exit, every input after escaping refused, waits included), whose cases also exercise revisiting a picked square and holding two keys; this task adds only the drawn final map, which follows from the same rules."
+  },
+  "ce52-subtitle-gap-planner": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as ce52-subtitle-timeline-repairer (shift, clip below 0 and past the end, push to keep the gap, drop a cue whose start is at or after its end, a dropped cue does not count as the previous one, an out-of-order cue), whose cases exercise every rule this task's cases do, and a shift from a cut of a longer video, a zero shift and a zero gap besides."
+  },
+  "chess-best-move": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as chess-forced-mate (mate in one is its N = 1: a knight underpromotion key, Black to move, a position given in words) and chess-app-move (reading the position from a board picture)."
+  },
   "cite-every-entry": {
     "valid": false,
     "category": "needs an account",
@@ -23,6 +43,11 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "needs a live service: the job is current Citi Bike availability from the live GBFS feeds (gbfs.citibikenyc.com); a saved snapshot would be the stand-in write-task forbids, and nobody holds such a file"
+  },
+  "city-weather": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as weather-alert (which named cities met a weather threshold on a past day in Open-Meteo's archive: inclusive and strict comparisons, frost, rain counting rain and snow), whose cases also exercise the local day across a DST change, exact unit conversion and all or any conditions; this task adds only the output order."
   },
   "code-optimize": {
     "valid": false,
@@ -138,6 +163,11 @@
     "valid": false,
     "category": "duplicate of another task",
     "reason": "Same job and rules as uiowa-flight-policy, nebraska-flight-policy and uk-dbt-flight-policy (higher cabin only at no extra cost, extra approval by destination or purpose, spouse or personal travel refused, arrive before the business, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "mate-in-n": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as chess-forced-mate (every first move that forces mate within N against every defence: stalemate refutes a line, an underpromotion key, a quiet key, more than one key, Black to move), whose cases also exercise castling rights from words, en passant and reporting the fewest moves."
   },
   "mbpp-verified-solver": {
     "valid": false,

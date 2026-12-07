@@ -1,8 +1,0 @@
-{
-  "prompt": "Mira's second go at crypt 3 is replays/run_0413.log (the level is levels/crypt_03.txt). She quit before reaching the exit. What should her save say about where she was and what she was carrying?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "levels/crypt_03.txt": "use-cases/files/005/crypt_03.txt",
-    "replays/run_0413.log": "use-cases/files/005/run_0413.log"
-  }
-}
