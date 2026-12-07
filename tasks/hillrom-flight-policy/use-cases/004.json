@@ -1,5 +1,5 @@
 {
-  "prompt": "megan shaw (regional sales manager) needs ORD to boston on dec 16 for the mass general meeting. she wrote \"put me on American, I'm close to Platinum and it's the same price as United anyway. if American isn't possible, book what the policy allows. economy.\" search attached",
+  "prompt": "Megan Shaw, our regional sales manager, is meeting Mass General in Boston on December 16 and flying from O'Hare in economy. She'd like to be on American because she's close to Platinum, and she points out it's the same price as United anyway. Search is attached. Can I put her on American?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
