@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's results.csv from the quick benchmark I ran on the small paper set, LSH pipeline vs the naive all-pairs baseline. Can you summarize it per corpus size? Two good runs per method is enough for this one.",
+  "prompt": "Attached are the results from the quick benchmark I ran on the small paper set, LSH pipeline vs the naive all-pairs baseline. Can you summarize it per corpus size? Two good runs per method is enough for this one.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "results.csv": "use-cases/files/001/results.csv"
