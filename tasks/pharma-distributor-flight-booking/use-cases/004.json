@@ -1,6 +1,7 @@
 {
-  "prompt": "Rush one: Dev Patel flies LA to Denver to land between 8 and 9 am on Thursday April 15 (today's the 12th). The SVP already approved it. What came back is attached. Which fare?",
+  "prompt": "Rush one: Dev Patel flies LA to Denver to land between 8 and 9 am on {{+3d|%A %B %-d}}. The SVP already approved it. What came back is attached. Which fare?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

@@ -1,7 +1,8 @@
 """What every pharma-distributor-flight-booking verifier shares: the offers of the case's search_results.csv (the
 booking tool's export, local times at each airport), the student's rules (verifier/rules.py: approval_required,
 window, solve, copied below with times read as local at the destination), and the reply checked against every
-answer the rules accept."""
+answer the rules accept. Every case's dates move with the run: the booking date is the run's date (rundate.today) and
+the others are counted from it."""
 
 import csv
 import json
@@ -9,15 +10,22 @@ import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from rundate import day, render, today
+
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 APPROVAL_DAYS = 7  # a ticket for travel within 7 days needs Senior VP approval (exactly 7 days ahead does not)
 WINDOW_MINUTES = 90  # the agency checks flights 1.5 hours before and after the requested arrival
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking date, today)."""
+    return day(steps, today).isoformat()
+
+
 def offers(case):
-    """{option: (fare in cents, final local arrival)} from the case's search_results.csv, one row per flight."""
-    with (FILES / case / "search_results.csv").open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    """{option: (fare in cents, final local arrival)} from the case's search_results.csv as the run gives it (its dates
+    rendered), one row per flight."""
+    rows = list(csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()))
     found = {}
     for row in rows:
         cents = round(float(row["Fare (USD)"]) * 100)

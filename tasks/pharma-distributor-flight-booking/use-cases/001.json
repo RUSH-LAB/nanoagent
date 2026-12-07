@@ -1,6 +1,7 @@
 {
-  "prompt": "Booking for Maya Chen, Chicago to Boston for the distributor audit. She needs to land on Friday December 4 between 1 and 5 pm Boston time. Today's the 20th of November. No SVP approval on this one. The search results are attached. Which one do I book?",
+  "prompt": "Booking for Maya Chen, Chicago to Boston for the distributor audit. She needs to land on {{+14d|%A %B %-d}} between 1 and 5 pm Boston time. No SVP approval on this one. The search results are attached. Which one do I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

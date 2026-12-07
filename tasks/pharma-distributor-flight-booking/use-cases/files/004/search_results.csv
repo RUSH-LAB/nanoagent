@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Refundable,Change fee (USD),Flight,From,Departs,To,Arrives
-UA-1ZE8,United Airlines,First,149.00,No,0.00,UA 455,LAX,2027-04-15 06:15,DEN,2027-04-15 09:40
-WN-7GA3,Southwest Airlines,Economy,89.00,Yes,0.00,WN 1880,LAX,2027-04-14 21:40,DEN,2027-04-15 01:05
-UA-3JS5,United Airlines,Economy,132.00,No,99.00,UA 1170,LAX,2027-04-15 07:30,DEN,2027-04-15 10:55
-F9-6YB0,Frontier Airlines,Economy,171.00,No,79.00,F9 2011,LAX,2027-04-15 06:00,DEN,2027-04-15 09:20
+UA-1ZE8,United Airlines,First,149.00,No,0.00,UA 455,LAX,{{+3d}} 06:15,DEN,{{+3d}} 09:40
+WN-7GA3,Southwest Airlines,Economy,89.00,Yes,0.00,WN 1880,LAX,{{+2d}} 21:40,DEN,{{+3d}} 01:05
+UA-3JS5,United Airlines,Economy,132.00,No,99.00,UA 1170,LAX,{{+3d}} 07:30,DEN,{{+3d}} 10:55
+F9-6YB0,Frontier Airlines,Economy,171.00,No,79.00,F9 2011,LAX,{{+3d}} 06:00,DEN,{{+3d}} 09:20

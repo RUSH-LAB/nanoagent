@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Refundable,Change fee (USD),Flight,From,Departs,To,Arrives
-AS-3HV9,Alaska Airlines,Economy,98.40,No,99.00,AS 1302,SEA,2027-01-18 06:30,SFO,2027-01-18 08:40
-UA-6LD2,United Airlines,Economy,412.00,Yes,0.00,UA 588,SEA,2027-01-18 07:15,SFO,2027-01-18 09:30
-AS-8NB4,Alaska Airlines,Economy,72.00,No,99.00,AS 1310,SEA,2027-01-18 10:35,SFO,2027-01-18 12:45
-DL-2XQ7,Delta Air Lines,Premium Economy,236.00,No,0.00,DL 2210,SEA,2027-01-18 08:05,SFO,2027-01-18 10:16
+AS-3HV9,Alaska Airlines,Economy,98.40,No,99.00,AS 1302,SEA,{{+7d}} 06:30,SFO,{{+7d}} 08:40
+UA-6LD2,United Airlines,Economy,412.00,Yes,0.00,UA 588,SEA,{{+7d}} 07:15,SFO,{{+7d}} 09:30
+AS-8NB4,Alaska Airlines,Economy,72.00,No,99.00,AS 1310,SEA,{{+7d}} 10:35,SFO,{{+7d}} 12:45
+DL-2XQ7,Delta Air Lines,Premium Economy,236.00,No,0.00,DL 2210,SEA,{{+7d}} 08:05,SFO,{{+7d}} 10:16

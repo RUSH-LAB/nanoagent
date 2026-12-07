@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Refundable,Change fee (USD),Flight,From,Departs,To,Arrives
-DL-8CQ4,Delta Air Lines,Economy,142.00,No,0.00,DL 1530,ATL,2027-05-21 17:15,MIA,2027-05-21 19:05
-AA-2MF9,American Airlines,Economy,121.00,No,75.00,AA 2210,ATL,2027-05-21 17:35,MIA,2027-05-21 19:29
-DL-5VN2,Delta Air Lines,Economy,158.00,No,0.00,DL 2802,ATL,2027-05-21 21:50,MIA,2027-05-21 23:41
-AA-0HK7,American Airlines,Economy,203.00,Yes,0.00,AA 5120,ATL,2027-05-21 14:55,CLT,2027-05-21 16:02
-AA-0HK7,American Airlines,Economy,203.00,Yes,0.00,AA 1904,CLT,2027-05-21 16:40,MIA,2027-05-21 18:52
+DL-8CQ4,Delta Air Lines,Economy,142.00,No,0.00,DL 1530,ATL,{{+10d}} 17:15,MIA,{{+10d}} 19:05
+AA-2MF9,American Airlines,Economy,121.00,No,75.00,AA 2210,ATL,{{+10d}} 17:35,MIA,{{+10d}} 19:29
+DL-5VN2,Delta Air Lines,Economy,158.00,No,0.00,DL 2802,ATL,{{+10d}} 21:50,MIA,{{+10d}} 23:41
+AA-0HK7,American Airlines,Economy,203.00,Yes,0.00,AA 5120,ATL,{{+10d}} 14:55,CLT,{{+10d}} 16:02
+AA-0HK7,American Airlines,Economy,203.00,Yes,0.00,AA 1904,CLT,{{+10d}} 16:40,MIA,{{+10d}} 18:52
