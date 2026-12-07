@@ -1,5 +1,5 @@
 {
-  "prompt": "Testing a very strict setting, 8 bands x 16 rows on the 128-value signatures in this dump. Which documents collide with incoming-0219-03?",
+  "prompt": "Testing a very strict setting, 8 bands x 16 rows on the 128-value signatures in this dump. Which documents collide with incoming-0412-07?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "signatures.jsonl": "use-cases/files/003/signatures.jsonl"
