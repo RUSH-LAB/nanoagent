@@ -1,4 +1,4 @@
-"""Use case 004 of pc-payment-ledger: a June-claims reconciliation as of 31 July: a denied claim and a recoupment."""
+"""Use case 004 of pc-payment-ledger: a June-claims reconciliation as of 31 July 2026: a denied claim and a recoupment."""
 
 from ledger import check_ledger, expected
 

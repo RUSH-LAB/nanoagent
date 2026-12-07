@@ -1,10 +1,11 @@
-"""Use case 003 of pc-payment-ledger: the November close, with a takeback posted on 2 December."""
+"""Use case 003 of pc-payment-ledger: last month's close, with a takeback posted on the 1st of this month."""
 
 from ledger import check_ledger, expected
+from rundate import day, today
 
 # What the message says: the date the books close.
-CLOSE = "2026-11-30"
-EXPECTED = expected("003", CLOSE)
+CLOSE = day("+0m-1d", today).isoformat()
+EXPECTED = expected("003", CLOSE, today)
 
 
 def check(run):

@@ -1,6 +1,7 @@
 {
-  "prompt": "Need the insurance payment reconciliation for September month-end (through the 30th). Open claims and postings exports attached.",
+  "prompt": "Need the insurance payment reconciliation for {{-1m|%B}} month-end (through the {{+0m-1d|%o}}). Open claims and postings exports attached.",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "open_claims.csv": "use-cases/files/002/open_claims.csv",
     "payment_postings.csv": "use-cases/files/002/payment_postings.csv"

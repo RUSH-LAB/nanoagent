@@ -1,5 +1,6 @@
 """The shared solver and check of pc-payment-ledger: the open-claims report and the payment posting export read
-into the submission's LedgerInput (dollars to cents), reconciled at the close date by its reconcile_ledger."""
+into the submission's LedgerInput (dollars to cents), reconciled at the close date by its reconcile_ledger. A case whose dates move with the run (all but 004) passes the
+run's date, and its files are read as the run gives them (rundate.render)."""
 
 import csv
 import json
@@ -13,9 +14,13 @@ from core import reconcile_ledger
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def rows(case: str, name: str) -> list[dict]:
-    with (FILES / case / name).open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+def rows(case: str, name: str, today) -> list[dict]:
+    text = (FILES / case / name).read_text(encoding="utf-8")
+    if today:
+        from rundate import render  # only a relative case's verifier has the module rundate
+
+        text = render(text, today)
+    return list(csv.DictReader(text.splitlines()))
 
 
 def cents(text: str) -> int:
@@ -26,10 +31,10 @@ def dollars(value: int) -> str:
     return f"{'-' if value < 0 else ''}{abs(value) // 100}.{abs(value) % 100:02d}"
 
 
-def expected(case: str, close: str) -> list[str]:
-    claims = [Claim(row["Claim"], cents(row["Expected"])) for row in rows(case, "open_claims.csv")]
+def expected(case: str, close: str, today=None) -> list[str]:
+    claims = [Claim(row["Claim"], cents(row["Expected"])) for row in rows(case, "open_claims.csv", today)]
     events = [Event(row["Posting ID"], row["Claim"], row["Posted"], EventKind(row["Type"].lower()), cents(row["Amount"]),
-                    row["Reverses"]) for row in rows(case, "payment_postings.csv")]
+                    row["Reverses"]) for row in rows(case, "payment_postings.csv", today)]
     found = reconcile_ledger(LedgerInput(close, claims, events), None)
     return [f"{b.claim_id}: {b.status.value}, balance {dollars(b.balance_cents)}" for b in found.balances]
 

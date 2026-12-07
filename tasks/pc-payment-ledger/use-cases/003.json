@@ -1,6 +1,7 @@
 {
-  "prompt": "Hi, can you reconcile these claims as of November 30? I pulled the postings export today so it has a couple of December entries in it too. Expected amounts are in the open claims report.",
+  "prompt": "Hi, can you reconcile these claims as of {{+0m-1d|%B %-d}}? I pulled the postings export today so it has a {{+0m|%B}} entry in it too. Expected amounts are in the open claims report.",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "open_claims.csv": "use-cases/files/003/open_claims.csv",
     "payment_postings.csv": "use-cases/files/003/payment_postings.csv"

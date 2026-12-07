@@ -1,4 +1,4 @@
 Claim,Payer,Date of Service,Expected
-CLM-23310,Humana,2026-07-20,145.00
-CLM-23322,Blue Cross,2026-07-24,92.00
-CLM-23347,Aetna,2026-07-30,175.00
+CLM-23310,Humana,{{-2m+19d}},145.00
+CLM-23322,Blue Cross,{{-2m+23d}},92.00
+CLM-23347,Aetna,{{-1m-2d}},175.00
