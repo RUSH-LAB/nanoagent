@@ -6,15 +6,15 @@ from apps import check_answer, solve, apps_of
 OS_MB, TARGET_MB = 1500, 12000  # as the prompt says
 # The open apps as the prompt lists them: (name, MB, in use, unsaved work, seconds to reopen).
 APPS = [
-    ("Editor", 4000, True, False, 10),
+    ("Premiere Pro", 4000, True, False, 10),
     ("Music", 800, False, False, 5),
-    ("Chat", 1200, False, False, 8),
-    ("Browser", 2600, False, False, 15),
+    ("Slack", 1200, False, False, 8),
+    ("Safari", 2600, False, False, 15),
     ("Mail", 900, False, False, 6),
-    ("Sheets", 1500, False, True, 12),
-    ("Photos", 3000, False, False, 20),
+    ("Numbers", 1500, False, True, 12),
+    ("Lightroom", 3000, False, False, 20),
     ("Notes", 400, False, False, 2),
-    ("Docker", 2200, False, False, 25),
+    ("Docker Desktop", 2200, False, False, 25),
     ("Maps", 600, False, False, 4),
 ]
 EXPECTED = solve(apps_of(APPS), OS_MB, TARGET_MB)[2]
