@@ -1,0 +1,10 @@
+{
+  "prompt": "Quick check on references.txt for the meta-analysis: is there anything in there PubMed won't find?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "references.txt": "use-cases/files/003/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

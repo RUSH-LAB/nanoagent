@@ -1,0 +1,10 @@
+{
+  "prompt": "my co-authors merged their reference lists and it's a bit messy (references.txt). which entries can't be found on pubmed?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "references.txt": "use-cases/files/004/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

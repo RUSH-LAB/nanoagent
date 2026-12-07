@@ -1,0 +1,10 @@
+{
+  "prompt": "This is the reference list for our methods paper (references.txt). Which of these can't be matched to a PubMed record?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "references.txt": "use-cases/files/002/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

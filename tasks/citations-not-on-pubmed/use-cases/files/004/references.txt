@@ -1,0 +1,7 @@
+1. LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015;521(7553):436-44. doi:10.1038/nature14539
+2. Cox DR. Regression models and life-tables. J R Stat Soc Series B Stat Methodol. 1972;34(2):187-220. doi:10.1111/j.2517-6161.1972.tb00899.x
+3. Okafor CN, Bello T. Response rates in mobile phone health surveys. Journal of Applied Survey Methods. 2019;12(2):44-58.
+4. Jinek M, Chylinski K, Fonfara I, et al. A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science. 2012;337(6096):816-21. doi:10.1126/science.1225829
+5. Cox DR. Regression models and life-tables. J R Stat Soc Series B Stat Methodol. 1972;34(2):187-220. doi:10.1111/J.2517-6161.1972.TB00899.X
+6. Okafor CN, Bello T. Response rates in mobile phone health surveys. Journal of Applied Survey Methods. 2019;12(2):44-58.
+7. Landis JR, Koch GG. The measurement of observer agreement for categorical data. Biometrics. 1977;33(1):159-74.
