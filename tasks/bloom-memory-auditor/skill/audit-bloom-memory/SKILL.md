@@ -25,7 +25,7 @@ Check each action you are asked about (every key in the list given, each once):
 
 A sound Bloom filter can give false positives but never a false negative, so the filter is **corrupted** exactly when at least one checked key is a false negative. False positives alone never mean corruption.
 
-## Your reply
+## Output format
 
 Explain briefly what you found, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly these three lines and nothing else:
 
