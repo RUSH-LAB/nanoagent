@@ -1,5 +1,5 @@
 {
-  "prompt": "Last one for today: which piece completes the board in level_31.txt?",
+  "prompt": "Last one for today: which piece completes the board in level 31? File attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "level_31.txt": "use-cases/files/005/level_31.txt"

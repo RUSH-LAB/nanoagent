@@ -1,5 +1,5 @@
 {
-  "prompt": "Which of the pieces offered in level_07.txt fills the gap on the board exactly? I'm checking the level is solvable before I ship it.",
+  "prompt": "Which of the pieces offered in level 7 fills the gap on the board exactly? The level file is attached. I'm checking the level is solvable before I ship it.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "level_07.txt": "use-cases/files/001/level_07.txt"
