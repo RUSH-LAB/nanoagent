@@ -1,5 +1,5 @@
 {
-  "prompt": "Are there any research gaps in the attached tagger output among concepts that are at least somewhat established? Say each concept in at least 14 papers, cosine 0.8 or higher, and a paper overlap Jaccard of at most 0.02.",
+  "prompt": "Quick follow-up on the sample run (file attached again). If I tighten it, only concepts in at least 14 papers and a paper overlap of 0.02 Jaccard or less, still cosine 0.8, is anything left?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "concepts.jsonl": "use-cases/files/002/concepts.jsonl"
