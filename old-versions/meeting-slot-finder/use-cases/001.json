@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the earliest-common-slot skill to find the earliest time everyone can meet? The people are Alice, Bob, and Cara, and those busy times are their complete calendars for the week, with no other entries. Alice is busy on mon from 09:00 to 10:30, mon from 13:00 to 14:00, tue from 09:00 to 10:30, and wed from 09:00 to 11:00. Bob is busy on mon from 10:00 to 11:00, mon from 14:00 to 15:00, mon from 15:00 to 17:00, tue from 13:00 to 14:00, and wed from 11:00 to 12:00. Cara is busy on mon from 11:00 to 12:00, tue from 15:00 to 16:00, and wed from 10:00 to 10:30. The days to consider are wed, mon, and tue, with a working day from 08:00 to 18:00, and the meeting needs 150 minutes. Please use the earliest-common-slot skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

@@ -1,0 +1,8 @@
+{
+  "prompt": "is there any 90 minute window where Leo and Mia are both free on monday or tuesday (the 11th and 12th), 9 to 5? calendars attached",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Leo.ics": "use-cases/files/005/Leo.ics",
+    "Mia.ics": "use-cases/files/005/Mia.ics"
+  }
+}

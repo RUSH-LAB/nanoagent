@@ -1,0 +1,9 @@
+{
+  "prompt": "I need a two and a half hour block with Alice, Bob and Cara sometime Monday to Wednesday next week (January 11 to 13), between 8am and 6pm. Their calendars are exported in the folder. What's the earliest time that works?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "Alice.ics": "use-cases/files/001/Alice.ics",
+    "Bob.ics": "use-cases/files/001/Bob.ics",
+    "Cara.ics": "use-cases/files/001/Cara.ics"
+  }
+}

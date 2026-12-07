@@ -1,0 +1,9 @@
+{
+  "prompt": "Ivan, June and Kai need two hours together on Wednesday or Thursday (January 13 or 14), sometime between 8:30 and 5:30. Here are their calendar files. When's the earliest we can do it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Ivan.ics": "use-cases/files/004/Ivan.ics",
+    "June.ics": "use-cases/files/004/June.ics",
+    "Kai.ics": "use-cases/files/004/Kai.ics"
+  }
+}
