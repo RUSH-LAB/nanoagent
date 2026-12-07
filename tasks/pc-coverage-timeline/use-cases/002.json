@@ -1,0 +1,9 @@
+{
+  "prompt": "Can you work out the applicable terms for every claim in claims.csv? The policy versions and endorsements are in policy_versions.csv and endorsements.csv. Flag anything where the records don't give a clean answer.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "policy_versions.csv": "use-cases/files/002/policy_versions.csv",
+    "endorsements.csv": "use-cases/files/002/endorsements.csv",
+    "claims.csv": "use-cases/files/002/claims.csv"
+  }
+}

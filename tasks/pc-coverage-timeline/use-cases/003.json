@@ -1,0 +1,9 @@
+{
+  "prompt": "Our auditors want to know which coverage terms applied to each of these claims (claims.csv), using the versions in policy_versions.csv with the endorsements in endorsements.csv applied.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "policy_versions.csv": "use-cases/files/003/policy_versions.csv",
+    "endorsements.csv": "use-cases/files/003/endorsements.csv",
+    "claims.csv": "use-cases/files/003/claims.csv"
+  }
+}

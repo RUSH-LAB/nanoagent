@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm closing out Q3 claims. Attached are our policy admin exports: policy_versions.csv, endorsements.csv and claims.csv. For each claim, which policy version applies and what are the deductible, coinsurance and limit on the loss date?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "policy_versions.csv": "use-cases/files/001/policy_versions.csv",
+    "endorsements.csv": "use-cases/files/001/endorsements.csv",
+    "claims.csv": "use-cases/files/001/claims.csv"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Before we pay out on the claims in claims.csv I need the version and terms in force on each loss date. Exports from the admin system are policy_versions.csv and endorsements.csv.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "policy_versions.csv": "use-cases/files/005/policy_versions.csv",
+    "endorsements.csv": "use-cases/files/005/endorsements.csv",
+    "claims.csv": "use-cases/files/005/claims.csv"
+  }
+}

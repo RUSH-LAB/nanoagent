@@ -1,0 +1,11 @@
+endorsement,policy,line,effective_from,effective_to,field,new_value
+END-51243-1,AP-51243,auto,2025-07-18,2025-09-16,limit,250000
+END-51243-2,AP-51243,health,2025-05-22,2025-06-21,deductible,250
+END-51243-2,AP-51243,health,2025-05-22,2025-06-21,coinsurance_pct,10
+END-51243-3,AP-51243,auto,2025-07-29,,limit,50000
+END-63318-1,AP-63318,auto,2025-03-13,,limit,50000
+END-63318-1,AP-63318,auto,2025-03-13,,deductible,500
+END-63318-2,AP-63318,auto,2025-07-08,,deductible,500
+END-63318-2,AP-63318,auto,2025-07-08,,limit,10000
+END-63318-3,AP-63318,auto,2025-01-31,2025-04-01,deductible,750
+END-63318-3,AP-63318,auto,2025-01-31,2025-04-01,coinsurance_pct,0
