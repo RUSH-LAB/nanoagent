@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you check my answer for this cache problem? A fully associative cache with 3 lines, 4-byte blocks and LRU replacement, starting empty. The byte addresses accessed are 0, 4, 8, 0, 12, 16, 0, 8, 20. Which accesses hit, what gets evicted, and what's in the cache at the end?",
+  "prompt": "Can you work through this cache problem for me? A fully associative cache with 3 lines, 4-byte blocks and LRU replacement, starting empty. The byte addresses accessed are 0, 4, 8, 0, 12, 16, 0, 8, 20. Which accesses hit, what gets evicted, and what's in the cache at the end?",
   "verifier": "verifiers/verifier_001.py",
   "files": {}
 }
