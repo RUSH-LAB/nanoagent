@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you matchpoint board 9 from Tuesday's game? I've attached the results export from the club spreadsheet (riverside-2026-10-06.csv). I need each table's N-S score and the matchpoints for both sides.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "riverside-2026-10-06.csv": "use-cases/files/001/riverside-2026-10-06.csv"
+  }
+}

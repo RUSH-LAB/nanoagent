@@ -1,0 +1,7 @@
+{
+  "prompt": "Board 3 on Tuesday was a bloodbath, lots of doubles. Can you work out the scores and matchpoints for every table? Results are in the attached export.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "riverside-2026-10-06.csv": "use-cases/files/004/riverside-2026-10-06.csv"
+  }
+}

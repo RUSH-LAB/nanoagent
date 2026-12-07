@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one from our kitchen-table duplicate last night. Board 10, six tables. Table 1, North in 4 hearts doubled, made 9 tricks. Table 2, North 4 hearts, 10 tricks. Table 3, South 4 hearts redoubled, 8 tricks. Table 4, East 5 clubs doubled, 9 tricks. Table 5, South 4 hearts, 10 tricks. Table 6, North 4 hearts redoubled, 10 tricks. What are the N-S scores and the matchpoints at each table?",
+  "verifier": "verifiers/verifier_003.py"
+}

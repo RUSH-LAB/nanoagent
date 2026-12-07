@@ -1,0 +1,7 @@
+{
+  "prompt": "and board 6 from the same Tuesday export please, scores and matchpoints for each table",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "riverside-2026-10-06.csv": "use-cases/files/005/riverside-2026-10-06.csv"
+  }
+}
