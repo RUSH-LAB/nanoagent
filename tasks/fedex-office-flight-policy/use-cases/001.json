@@ -1,5 +1,5 @@
 {
-  "prompt": "Siobhan Carter (senior manager, print services, in our Boston office) asked for this: \"Boston to Dublin overnight on {{+42d|%B %o}} for the quarterly review with the Dublin team. Business class please, if the policy allows it.\" Dana Whitfield has approved the trip. The flight search is attached. What should I book?",
+  "prompt": "Siobhan Carter just sent this over: \"Can you book me Boston to Dublin on the overnight, {{+42d|%B %-d}}? It's for the quarterly review with the Dublin team. Business if I'm allowed it, please.\" She's a senior manager in Print Services here in Boston, and Dana Whitfield already approved the trip. What should I book? Search is attached.",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

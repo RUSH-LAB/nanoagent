@@ -1,5 +1,5 @@
 {
-  "prompt": "Rachel Kim, manager in New Center Openings (works out of our New Jersey office), sent me this request: \"Newark to Honolulu on {{+42d|%B %o}} for the Hawaii center openings. It's about eleven hours in the air, so I'd like business class, if the policy allows it.\" Dana approved the trip. I've attached the fares from the booking tool. Can she have business?",
+  "prompt": "Is business allowed on a Newark to Honolulu flight? It's for Rachel Kim, a manager in New Center Openings who works out of our New Jersey office. She's going out for the Hawaii center openings on {{+42d|%B %-d}}, says it's about eleven hours in the air and would like business. Dana approved the trip. The fares from the booking tool are attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

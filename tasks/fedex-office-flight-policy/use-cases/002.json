@@ -1,5 +1,5 @@
 {
-  "prompt": "Andre (district manager for the Mountain district, Charlotte based) wants \"Charlotte to Denver on {{+35d|%B %o}} for the district center visits, which start the next morning. I'd really prefer the nonstop if I can have it.\" trip's approved by Dana, search attached, which one?",
+  "prompt": "andre wallace (district manager for the mountain district, based in charlotte) is flying charlotte to denver on {{+35d|%B %-d}} to start his center visits the next morning. he asked for the nonstop if at all possible. dana's approved the trip. which option from the attached search?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {
