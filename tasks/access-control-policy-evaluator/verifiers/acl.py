@@ -1,4 +1,4 @@
-"""The two CSV files the skill asks for, computed with the student's evaluator from a case's policy export, and the check."""
+"""The two CSV files the skill asks for, computed with the student's evaluator from a case's policy export (or the policy its message gives), and the check."""
 
 import csv
 import io
@@ -11,9 +11,13 @@ from policy import evaluate_policy
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def policy(case: str) -> PolicyInput:
-    """Case ``case``'s policy.json as the evaluator's input, with the skill's defaults for every field the export leaves out."""
-    data = json.loads((CASES / case / "policy.json").read_text(encoding="utf-8"))
+def export(case: str) -> dict:
+    """Case ``case``'s policy.json."""
+    return json.loads((CASES / case / "policy.json").read_text(encoding="utf-8"))
+
+
+def policy(data: dict) -> PolicyInput:
+    """A policy (an export, or what the message says) as the evaluator's input, with the skill's defaults for every field left out."""
     return PolicyInput(
         users=data.get("users", []),
         actions=data.get("actions", []),
@@ -40,9 +44,9 @@ def table(rows: list[list[str]]) -> str:
     return out.getvalue()
 
 
-def expected(case: str) -> dict[str, str]:
-    """memberships.csv and decisions.csv for case ``case``."""
-    result = evaluate_policy(policy(case), CASES / case)
+def expected(case: str, data: dict | None = None) -> dict[str, str]:
+    """memberships.csv and decisions.csv for case ``case``: from ``data`` when the message gives the policy, else its export."""
+    result = evaluate_policy(policy(export(case) if data is None else data), CASES / case)
     memberships = [["user", "groups"]] + [[row.user_id, ";".join(row.group_ids)] for row in result.memberships]
     decisions = [["user", "resource", "action", "allowed", "reason", "allow_rules", "deny_rules"]] + [
         [row.user_id, row.resource_id, row.action, "true" if row.allowed else "false", row.reason.value, ";".join(row.allow_rule_ids), ";".join(row.deny_rule_ids)]

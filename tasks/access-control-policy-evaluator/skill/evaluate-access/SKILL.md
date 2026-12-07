@@ -14,7 +14,7 @@ A policy export is a JSON object with:
 - `resources`: each with `resource_id`, `parent_id` (`null` or missing for a top-level resource) and `inherit`. A resource without `inherit` inherits.
 - `rules`: each with `rule_id`, `principal_type` (`user` or `group`), `principal_id`, `resource_id`, `actions`, `effect` (`allow` or `deny`) and `propagate`. A rule without `propagate` does not propagate.
 
-A list that is missing is empty. IDs are case-sensitive and copied exactly.
+A list that is missing is empty. IDs are case-sensitive and copied exactly. When nothing has been exported yet, the request gives the users, actions and groups in words instead; read them the same way.
 
 ## Groups
 

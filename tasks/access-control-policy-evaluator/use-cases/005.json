@@ -1,7 +1,4 @@
 {
-  "prompt": "We're setting up the new project space. Nothing has been created yet, so there are no folders and no rules, only the people and groups I've put in the attached policy file. Can you still produce the baseline access files for the security review?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "policy.json": "use-cases/files/005/policy.json"
-  }
+  "prompt": "We're setting up the new project space. Nothing has been created yet, so there are no folders and no rules, just the people and the groups. The users are nia, oscar, pat and quinn, and the two actions will be read and write. The everyone group has pat in it plus the whole design-team group. design-team has oscar plus the Leads group (capital L, that's how it was created). Leads is just nia. And reviewers has quinn, and someone also added reviewers as a member of itself. Can you still produce the baseline access files for the security review?",
+  "verifier": "verifiers/verifier_005.py"
 }

@@ -1,8 +1,22 @@
-"""Use case 005 of access-control-policy-evaluator: memberships.csv and decisions.csv computed from its policy.json."""
+"""Use case 005 of access-control-policy-evaluator: memberships.csv and decisions.csv computed from the policy its
+message gives (nothing exists yet to export)."""
 
 from acl import check_files, expected
 
-EXPECTED = expected("005")
+# What the message says: the users, the actions and the groups, with no resources and no rules.
+POLICY = {
+    "users": ["nia", "oscar", "pat", "quinn"],
+    "actions": ["read", "write"],
+    "groups": [
+        {"group_id": "everyone", "member_users": ["pat"], "member_groups": ["design-team"]},
+        {"group_id": "design-team", "member_users": ["oscar"], "member_groups": ["Leads"]},
+        {"group_id": "Leads", "member_users": ["nia"]},
+        {"group_id": "reviewers", "member_users": ["quinn"], "member_groups": ["reviewers"]},
+    ],
+    "resources": [],
+    "rules": [],
+}
+EXPECTED = expected("005", POLICY)
 
 
 def check(run):
