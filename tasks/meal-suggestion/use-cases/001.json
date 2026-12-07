@@ -1,11 +1,10 @@
 {
-  "prompt": "I'm trying to plan tonight's dinner and I keep going round in circles. Everything is in this folder: what's in our pantry, the nutrition list, the unit weights, our family recipe book with everyone's ratings, and my goals file from the dietitian. What should I cook, and how many servings of each?",
+  "prompt": "I'm trying to plan tonight's dinner and I keep going round in circles. My dietitian's targets are in the folder with our family recipe book, which has everyone's ratings, and what's in the pantry. I don't want to cook more than three different dishes, or more than three servings of any one of them. What should I cook, and how many servings of each?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "goals.json": "use-cases/files/001/goals.json",
+    "dietitian.txt": "use-cases/files/001/dietitian.txt",
     "ingredients.csv": "use-cases/files/001/ingredients.csv",
     "pantry.csv": "use-cases/files/001/pantry.csv",
-    "recipes.json": "use-cases/files/001/recipes.json",
-    "units.csv": "use-cases/files/001/units.csv"
+    "recipes.md": "use-cases/files/001/recipes.md"
   }
 }

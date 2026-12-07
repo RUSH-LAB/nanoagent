@@ -1,11 +1,10 @@
 {
-  "prompt": "Lunch plan please. My targets are in goals.json, and the recipes, pantry and ingredient lists are next to it.",
+  "prompt": "Lunch plan please. My targets are in the note, recipes and pantry are next to it. Three dishes max, two servings of each max.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "goals.json": "use-cases/files/002/goals.json",
     "ingredients.csv": "use-cases/files/002/ingredients.csv",
     "pantry.csv": "use-cases/files/002/pantry.csv",
-    "recipes.json": "use-cases/files/002/recipes.json",
-    "units.csv": "use-cases/files/002/units.csv"
+    "recipes.md": "use-cases/files/002/recipes.md",
+    "targets.txt": "use-cases/files/002/targets.txt"
   }
 }

@@ -31,26 +31,71 @@ def rows(path):
         return list(csv.DictReader(handle))
 
 
+UNITS = {"g": "g", "ml": "ml", "tbsp": "tbsp", "piece": "piece", "pieces": "piece", "slice": "slice", "slices": "slice", "clove": "clove", "cloves": "clove", "serving": "serving", "servings": "serving"}
+LABELS = {"Calories": "kcal", "Protein": "protein_g", "Carbs": "carbs_g", "Fat": "fat_g", "Fibre": "fiber_g", "Sodium": "sodium_mg"}
+
+
+def number(text):
+    """An amount as the recipe book writes it: 50, 13.5 or ½."""
+    return Fraction(1, 2) if text == "½" else Fraction(text)
+
+
+def recipe_book(path):
+    """recipes.md as a list of recipes: name, kind, meals and rating (a dish) or makes (a component), and ingredients."""
+    recipes = []
+    for block in path.read_text(encoding="utf-8").split("\n## ")[1:]:
+        lines = [line.strip() for line in block.strip().splitlines() if line.strip()]
+        recipe = {"name": lines[0], "ingredients": []}
+        dish = re.fullmatch(r"(.+)\. Rating: (\d) out of 5", lines[1])
+        component = re.fullmatch(r"Makes (\d+) servings, used in other recipes\.", lines[1])
+        if dish:
+            recipe.update(kind="dish", meals=re.split(r", | or ", dish[1].lower()), rating=int(dish[2]))
+        elif component:
+            recipe.update(kind="component", makes=int(component[1]))
+        else:
+            raise ValueError(f"recipe {lines[0]!r} has neither meals and a rating nor a batch size: {lines[1]!r}")
+        for line in lines[3:]:
+            found = re.fullmatch(r"- (.+): ([\d.½]+) (\w+)( \(optional garnish\))?", line)
+            if not found:
+                raise ValueError(f"recipe {lines[0]!r} has an unreadable ingredient line {line!r}")
+            recipe["ingredients"].append({"item": found[1], "amount": number(found[2]), "unit": UNITS[found[3]], "optional": bool(found[4])})
+        recipes.append(recipe)
+    return recipes
+
+
+def targets(path):
+    """A note of targets as the goals it gives: the diet and the nutrient limits."""
+    goals = {"diet": [], "nutrients": {}}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("Diet: "):
+            goals["diet"] = re.split(r", | and ", line[len("Diet: "):].strip().rstrip("."))
+        found = re.fullmatch(r"(\w+): (at least|no more than) ([\d.]+) \w+", line.strip())
+        if found:
+            goals["nutrients"].setdefault(LABELS[found[1]], {})["min" if found[2] == "at least" else "max"] = Fraction(found[3])
+    return goals
+
+
 class Kitchen:
     """A case's files: what one serving of each dish holds and what a meal takes from the pantry."""
 
     def __init__(self, folder):
-        self.ingredients = {
-            row["name"]: {"tags": set(row["tags"].split()), "cost": Fraction(row["cost_cents"]), **{nutrient: Fraction(row[nutrient]) for nutrient in NUTRIENTS}}
-            for row in rows(folder / "ingredients.csv")
-        }
-        self.weights = {(row["ingredient"], row["unit"]): Fraction(row["grams"]) for row in rows(folder / "units.csv")}
+        self.ingredients, self.weights = {}, {}
+        for row in rows(folder / "ingredients.csv"):
+            self.ingredients[row["name"]] = {"tags": set(row["tags"].split()), "cost": Fraction(row["cost_cents"]), **{nutrient: Fraction(row[nutrient]) for nutrient in NUTRIENTS}}
+            if row["measure"]:
+                count, unit, grams = re.fullmatch(r"([\d.]+) (\w+) = ([\d.]+) g", row["measure"]).groups()
+                self.weights[(row["name"], unit)] = Fraction(grams) / Fraction(count)
         self.pantry = {row["ingredient"]: Fraction(row["on_hand_g"]) for row in rows(folder / "pantry.csv")}
-        self.recipes = {recipe["name"]: recipe for recipe in json.loads((folder / "recipes.json").read_text(encoding="utf-8"))}
+        self.recipes = {recipe["name"]: recipe for recipe in recipe_book(folder / "recipes.md")}
         # Per serving of a dish, or per batch of a component: the grams of each ingredient and the servings of each
         # component it uses, leaving out optional ingredients.
         self.grams, self.uses = {}, {}
         for name, recipe in self.recipes.items():
             self.grams[name], self.uses[name] = {}, {}
             for item in recipe["ingredients"]:
-                if item.get("optional"):
+                if item["optional"]:
                     continue
-                amount = Fraction(str(item["amount"]))
+                amount = item["amount"]
                 if item["unit"] == "serving":
                     if self.recipes[item["item"]]["kind"] != "component":
                         raise ValueError(f"{name} uses a serving of {item['item']}, which is no component")
@@ -119,7 +164,7 @@ def optimal_plans(kitchen, goals):
     menu = {name: kitchen.serving(name) for name, recipe in kitchen.recipes.items() if recipe["kind"] == "dish"}
     # A dish one serving of which the pantry cannot make is in no meal, since a meal takes at least that.
     allowed = [name for name, dish in menu.items() if goals["meal"] in kitchen.recipes[name]["meals"] and not dish["tags"] & excluded and kitchen.fits(kitchen.taken({name: 1}))]
-    bounds = [(key, side, Fraction(str(limit))) for key, sides in goals["nutrients"].items() for side, limit in sides.items()]
+    bounds = [(key, side, Fraction(limit)) for key, sides in goals["nutrients"].items() for side, limit in sides.items()]
     most = goals["max_servings_per_dish"]
     groups = {}
     for size in range(1, goals["max_dishes"] + 1):
