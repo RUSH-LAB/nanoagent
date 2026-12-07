@@ -1,0 +1,4 @@
+{
+  "prompt": "Kim and I just had lunch and I paid. We shared two orders of dumplings at $4.50 each, and Kim got two bubble teas at $5.25 each. Tax was 5% and we tipped 10%. I had a $15 off voucher, but it only worked on the dumplings. How much should each of us put in? I'm Jo, by the way.",
+  "verifier": "verifiers/verifier_003.py"
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Three of us got pizza last night and I want to pay everyone back fairly. Priya and Tom split a margherita pizza for $18, Wes had a caesar salad for $11.50, and all three of us shared garlic knots for $7. Everything's food, tax is 8.875%, and we tipped 20%. What does each person owe?",
-  "verifier": "verifiers/verifier_001.py"
-}

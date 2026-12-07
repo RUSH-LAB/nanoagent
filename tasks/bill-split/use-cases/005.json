@@ -1,0 +1,4 @@
+{
+  "prompt": "Xavi, Yan and Zoe here. We shared a tasting platter for $41.00, and Yan and Zoe split churros for $9.00. No tax where we were, 15% tip, and we had a $10 off coupon good on the platter and the churros. How much does each of us pay?",
+  "verifier": "verifiers/verifier_005.py"
+}
