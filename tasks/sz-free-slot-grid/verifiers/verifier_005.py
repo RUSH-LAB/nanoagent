@@ -1,8 +1,13 @@
 """Verifier for sz-free-slot-grid case 005: the open slots and their total (slots.py)."""
 
-from slots import check_answer
+from slots import answer, check_answer
 
-EXPECTED = ['12:40-13:30', '13:10-14:00', '13:40-14:30', '14:10-15:00', '17:10-18:00', 'Total: 5']
+# What the message says: the free window, the meeting's minutes, the start-time step and the calendar's entries.
+WINDOW = ('8:40', '18:00')
+LENGTH = 50
+STEP = 30
+BLOCKED = [('9:00', '10:30'), ('11:10', '12:00'), ('12:00', '12:20'), ('15:15', '17:00')]
+EXPECTED = answer(WINDOW, LENGTH, STEP, BLOCKED)
 
 
 def check(run):
