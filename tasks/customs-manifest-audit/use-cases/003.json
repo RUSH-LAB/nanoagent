@@ -1,0 +1,9 @@
+{
+  "prompt": "Hi, I'm covering for Dana this week and have to sign off on this shipment. The manifest, the tariff schedule and the trade measures notice are attached. Which lines have problems, and what duty is due?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "manifest.csv": "use-cases/files/003/manifest.csv",
+    "tariff_schedule.csv": "use-cases/files/003/tariff_schedule.csv",
+    "trade_measures.txt": "use-cases/files/003/trade_measures.txt"
+  }
+}

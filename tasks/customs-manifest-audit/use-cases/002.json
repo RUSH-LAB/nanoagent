@@ -1,0 +1,9 @@
+{
+  "prompt": "audit this manifest please, flag anything wrong and tell me the duty. schedule and the measures notice are in the folder",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "manifest.csv": "use-cases/files/002/manifest.csv",
+    "tariff_schedule.csv": "use-cases/files/002/tariff_schedule.csv",
+    "trade_measures.txt": "use-cases/files/002/trade_measures.txt"
+  }
+}

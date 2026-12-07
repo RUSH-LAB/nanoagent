@@ -1,0 +1,9 @@
+{
+  "prompt": "Before we clear this one, can you go through the manifest line by line against the tariff schedule and the trade measures notice? List the issues and the duty payable.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "manifest.csv": "use-cases/files/005/manifest.csv",
+    "tariff_schedule.csv": "use-cases/files/005/tariff_schedule.csv",
+    "trade_measures.txt": "use-cases/files/005/trade_measures.txt"
+  }
+}

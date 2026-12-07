@@ -1,0 +1,9 @@
+{
+  "prompt": "Small mixed shipment this time, so I'm hoping it falls under de minimis. Can you audit the manifest against the schedule and the notice and tell me what's wrong with it and what duty we owe?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "manifest.csv": "use-cases/files/004/manifest.csv",
+    "tariff_schedule.csv": "use-cases/files/004/tariff_schedule.csv",
+    "trade_measures.txt": "use-cases/files/004/trade_measures.txt"
+  }
+}
