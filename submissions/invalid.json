@@ -83,5 +83,10 @@
     "valid": false,
     "category": "no code computes the answer",
     "reason": "the submission grades nothing: pin_exam_grades returns Expected_MCQ_Grades.csv, the dataset's manual evaluations, typed in; the only grades that differ from comparing letters with the key are 22 written-out answers judged by hand under a rule of taste (a small typo allowed 'when its meaning is preserved')"
+  },
+  "nasdaq-drops": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "the job screens the Nasdaq-100's members as of the run (nasdaq.nasdaq100() reads today's list from api.nasdaq.com) over the week to yesterday, with closes as Nasdaq lists them now (split-adjusted later): even a past window's answer moves as the index's members and the adjusted closes change"
   }
 }
