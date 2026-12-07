@@ -1,0 +1,10 @@
+{
+  "prompt": "Get me the LaTeX source of the original GAN paper, Goodfellow et al., 2014, into a reading folder. I want to reuse their notation in my thesis.",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "api.datacite.org",
+    "api.openalex.org",
+    "arxiv.org",
+    "export.arxiv.org"
+  ]
+}

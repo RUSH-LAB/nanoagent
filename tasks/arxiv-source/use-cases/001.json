@@ -1,0 +1,10 @@
+{
+  "prompt": "Can you grab the LaTeX source for the ResNet paper, arXiv 1512.03385, and put it in papers? I want to look at how they made the residual block figure.",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "api.datacite.org",
+    "api.openalex.org",
+    "arxiv.org",
+    "export.arxiv.org"
+  ]
+}

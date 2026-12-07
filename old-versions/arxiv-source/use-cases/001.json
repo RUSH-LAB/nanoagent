@@ -1,9 +1,0 @@
-{
-  "prompt": "Can you find the paper with arXiv ID 1512.03385 and save its LaTeX source into papers? Please use the find-and-save-paper skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "hosts": [
-    "api.datacite.org",
-    "api.openalex.org",
-    "export.arxiv.org"
-  ]
-}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Please save the source of Maldacena's large N paper, hep-th/9711200, into refs. I need the exact equations for a talk.",
+  "verifier": "verifiers/verifier_005.py",
+  "hosts": [
+    "api.datacite.org",
+    "api.openalex.org",
+    "arxiv.org",
+    "export.arxiv.org"
+  ]
+}
