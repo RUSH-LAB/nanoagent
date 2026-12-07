@@ -1,18 +1,18 @@
 Option,Airline,Fare (USD),Seats open,Flight,From,Departs,To,Arrives
-{{+58d|%Y%m%d}}-01,American Airlines,745.42,"Window, Middle",AA 90,ORD,{{+58d}} 06:35,LHR,{{+58d}} 20:40
-{{+58d|%Y%m%d}}-02,American Airlines,536.32,Middle,AA 1325,ORD,{{+58d}} 06:40,PHL,{{+58d}} 09:40
-{{+58d|%Y%m%d}}-02,American Airlines,536.32,Middle,AA 728,PHL,{{+58d}} 18:05,LHR,{{+59d}} 06:10
-{{+58d|%Y%m%d}}-03,United Airlines,629.45,"Window, Aisle",UA 102,ORD,{{+58d}} 08:00,EWR,{{+58d}} 11:07
-{{+58d|%Y%m%d}}-03,United Airlines,629.45,"Window, Aisle",UA 940,EWR,{{+58d}} 18:15,LHR,{{+59d}} 06:20
-{{+58d|%Y%m%d}}-04,British Airways,612.39,"Window, Aisle, Middle",BA 296,ORD,{{+58d}} 17:50,LHR,{{+59d}} 07:55
-{{+58d|%Y%m%d}}-05,American Airlines,539.01,"Aisle, Middle",AA 2713,ORD,{{+58d}} 14:50,JFK,{{+58d}} 17:50
-{{+58d|%Y%m%d}}-05,American Airlines,539.01,"Aisle, Middle",AA 100,JFK,{{+58d}} 19:34,LHR,{{+59d}} 07:14
-{{+58d|%Y%m%d}}-06,Air France,665.33,"Window, Middle",AF 135,ORD,{{+58d}} 16:00,CDG,{{+59d}} 07:20
-{{+58d|%Y%m%d}}-06,Air France,665.33,"Window, Middle",AF 1080,CDG,{{+59d}} 09:30,LHR,{{+59d}} 09:50
-{{+58d|%Y%m%d}}-07,Aer Lingus,498.35,"Window, Aisle, Middle",EI 124,ORD,{{+58d}} 16:30,DUB,{{+59d}} 05:50
-{{+58d|%Y%m%d}}-07,Aer Lingus,498.35,"Window, Aisle, Middle",EI 152,DUB,{{+59d}} 07:20,LHR,{{+59d}} 08:40
-{{+58d|%Y%m%d}}-08,Lufthansa,590.02,Window,LH 435,ORD,{{+58d}} 20:45,MUC,{{+59d}} 12:25
-{{+58d|%Y%m%d}}-08,Lufthansa,590.02,Window,LH 2478,MUC,{{+59d}} 14:55,LHR,{{+59d}} 15:55
-{{+58d|%Y%m%d}}-09,Swiss,394.26,Middle,LX 9,ORD,{{+58d}} 22:40,ZRH,{{+59d}} 14:10
-{{+58d|%Y%m%d}}-09,Swiss,394.26,Middle,LX 332,ZRH,{{+59d}} 16:40,LHR,{{+59d}} 17:25
-{{+58d|%Y%m%d}}-10,British Airways,482.79,Aisle,BA 298,ORD,{{+58d}} 23:30,LHR,{{+59d}} 13:35
+{{+58d>work|%Y%m%d}}-01,American Airlines,745.42,"Window, Middle",AA 90,ORD,{{+58d>work}} 06:35,LHR,{{+58d>work}} 20:40
+{{+58d>work|%Y%m%d}}-02,American Airlines,536.32,Middle,AA 1325,ORD,{{+58d>work}} 06:40,PHL,{{+58d>work}} 09:40
+{{+58d>work|%Y%m%d}}-02,American Airlines,536.32,Middle,AA 728,PHL,{{+58d>work}} 18:05,LHR,{{+58d>work+1d}} 06:10
+{{+58d>work|%Y%m%d}}-03,United Airlines,629.45,"Window, Aisle",UA 102,ORD,{{+58d>work}} 08:00,EWR,{{+58d>work}} 11:07
+{{+58d>work|%Y%m%d}}-03,United Airlines,629.45,"Window, Aisle",UA 940,EWR,{{+58d>work}} 18:15,LHR,{{+58d>work+1d}} 06:20
+{{+58d>work|%Y%m%d}}-04,British Airways,612.39,"Window, Aisle, Middle",BA 296,ORD,{{+58d>work}} 17:50,LHR,{{+58d>work+1d}} 07:55
+{{+58d>work|%Y%m%d}}-05,American Airlines,539.01,"Aisle, Middle",AA 2713,ORD,{{+58d>work}} 14:50,JFK,{{+58d>work}} 17:50
+{{+58d>work|%Y%m%d}}-05,American Airlines,539.01,"Aisle, Middle",AA 100,JFK,{{+58d>work}} 19:34,LHR,{{+58d>work+1d}} 07:14
+{{+58d>work|%Y%m%d}}-06,Air France,665.33,"Window, Middle",AF 135,ORD,{{+58d>work}} 16:00,CDG,{{+58d>work+1d}} 07:20
+{{+58d>work|%Y%m%d}}-06,Air France,665.33,"Window, Middle",AF 1080,CDG,{{+58d>work+1d}} 09:30,LHR,{{+58d>work+1d}} 09:50
+{{+58d>work|%Y%m%d}}-07,Aer Lingus,498.35,"Window, Aisle, Middle",EI 124,ORD,{{+58d>work}} 16:30,DUB,{{+58d>work+1d}} 05:50
+{{+58d>work|%Y%m%d}}-07,Aer Lingus,498.35,"Window, Aisle, Middle",EI 152,DUB,{{+58d>work+1d}} 07:20,LHR,{{+58d>work+1d}} 08:40
+{{+58d>work|%Y%m%d}}-08,Lufthansa,590.02,Window,LH 435,ORD,{{+58d>work}} 20:45,MUC,{{+58d>work+1d}} 12:25
+{{+58d>work|%Y%m%d}}-08,Lufthansa,590.02,Window,LH 2478,MUC,{{+58d>work+1d}} 14:55,LHR,{{+58d>work+1d}} 15:55
+{{+58d>work|%Y%m%d}}-09,Swiss,394.26,Middle,LX 9,ORD,{{+58d>work}} 22:40,ZRH,{{+58d>work+1d}} 14:10
+{{+58d>work|%Y%m%d}}-09,Swiss,394.26,Middle,LX 332,ZRH,{{+58d>work+1d}} 16:40,LHR,{{+58d>work+1d}} 17:25
+{{+58d>work|%Y%m%d}}-10,British Airways,482.79,Aisle,BA 298,ORD,{{+58d>work}} 23:30,LHR,{{+58d>work+1d}} 13:35

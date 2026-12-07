@@ -1,5 +1,5 @@
 {
-  "prompt": "Maya Chen needs O'Hare to Heathrow on {{+58d|%A, %B %-d}}. I pulled up her traveller profile: window seat 45, overnight departure 30, nonstop 25. The search export is attached, can you pick her flight and seat?",
+  "prompt": "Maya Chen needs O'Hare to Heathrow on {{+58d>work|%A, %B %-d}}. I pulled up her traveller profile: window seat 45, overnight departure 30, nonstop 25. The search export is attached, can you pick her flight and seat?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

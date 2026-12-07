@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Natarajan is flying JFK to Paris CDG on {{+92d|%A, %B %-d}}. She's the rare one who actually wants a stop on the way, to break up the trip, so her profile gives a connection 40 points, a window seat 50 and a daytime departure 10. Results attached. What should I book?",
+  "prompt": "Priya Natarajan is flying JFK to Paris CDG on {{+92d>work|%A, %B %-d}}. She's the rare one who actually wants a stop on the way, to break up the trip, so her profile gives a connection 40 points, a window seat 50 and a daytime departure 10. Results attached. What should I book?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

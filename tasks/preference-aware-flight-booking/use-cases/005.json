@@ -1,5 +1,5 @@
 {
-  "prompt": "Hiro Tanaka, Los Angeles to Tokyo Narita, {{+119d|%A, %B %-d}}. His profile is basically a three-way tie: window seat 34, daytime departure 33, nonstop 33. Which flight and seat should he get? Search results are attached.",
+  "prompt": "Hiro Tanaka, Los Angeles to Tokyo Narita, {{+119d>work|%A, %B %-d}}. His profile is basically a three-way tie: window seat 34, daytime departure 33, nonstop 33. Which flight and seat should he get? Search results are attached.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
