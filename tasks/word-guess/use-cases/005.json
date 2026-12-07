@@ -1,0 +1,7 @@
+{
+  "prompt": "Last test game, the one where the player runs out of tries. Hidden word is sheep. The guesses were steep, geese, shpee, Sleep, sweep, cheep, shelf, sheep and qq, in that order. The word list is attached. What should each guess show, and what's the final result?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "words.txt": "use-cases/files/005/words.txt"
+  }
+}

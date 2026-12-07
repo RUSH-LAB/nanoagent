@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing tests for the word game I'm building and need the expected tiles for one game. The hidden word is plant, and the guesses were typed in this order: alarm, xqzvy, plan, slant, giant, blank, plane, PLANT, plant. My allowed word list is attached. What should each guess show, was the game won, and in how many attempts?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "words.txt": "use-cases/files/001/words.txt"
+  }
+}

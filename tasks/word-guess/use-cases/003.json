@@ -1,0 +1,7 @@
+{
+  "prompt": "Repeated letters are where my scoring code keeps breaking, so I need a reference. Secret word: creep. Guesses in order: eight, geese, crepe, sweep, creed, cheep, creep. Word list attached. What does each guess get, and how did the game end?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "words.txt": "use-cases/files/003/words.txt"
+  }
+}

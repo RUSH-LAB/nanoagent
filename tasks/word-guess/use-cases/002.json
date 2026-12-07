@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you referee this test game for my word-guess app? Hidden word crane. Guesses, exactly as typed: Llama, TRACE, cRaNe, zzzzz, crane. The dictionary file the app uses is attached. I want each guess's marks, whether it was solved and the attempt count.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "words.txt": "use-cases/files/002/words.txt"
+  }
+}
