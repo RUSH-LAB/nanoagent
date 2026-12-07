@@ -1,0 +1,11 @@
+{
+  "prompt": "I'm putting together a Python practice set from MBPP and want each solution in this folder tagged with the concepts it uses, following our rubric. Can you go through them?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "binomial_Coeff.py": "use-cases/files/001/binomial_Coeff.py",
+    "count_common.py": "use-cases/files/001/count_common.py",
+    "remove_Occ.py": "use-cases/files/001/remove_Occ.py",
+    "sort_matrix.py": "use-cases/files/001/sort_matrix.py",
+    "sort_mixed_list.py": "use-cases/files/001/sort_mixed_list.py"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "Before I add these to the problem bank, which programming concepts does each of these solutions use? One set of tags per file.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Node.py": "use-cases/files/004/Node.py",
+    "assign_freq.py": "use-cases/files/004/assign_freq.py",
+    "divisor.py": "use-cases/files/004/divisor.py",
+    "multiple_split.py": "use-cases/files/004/multiple_split.py",
+    "multiples_of_num.py": "use-cases/files/004/multiples_of_num.py",
+    "same_order.py": "use-cases/files/004/same_order.py"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Tag these solution files by concept for my intro course, please. They're the .py files in the folder.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "dict_filter.py": "use-cases/files/002/dict_filter.py",
+    "drop_empty.py": "use-cases/files/002/drop_empty.py",
+    "find_Sum.py": "use-cases/files/002/find_Sum.py",
+    "split_lowerstring.py": "use-cases/files/002/split_lowerstring.py",
+    "test_duplicate.py": "use-cases/files/002/test_duplicate.py"
+  }
+}

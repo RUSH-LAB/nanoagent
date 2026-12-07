@@ -1,0 +1,13 @@
+{
+  "prompt": "Hi! I've got a batch of Python solutions here that need concept tags for the curriculum spreadsheet. Could you tag each file?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "check_triplet.py": "use-cases/files/005/check_triplet.py",
+    "count_Substrings.py": "use-cases/files/005/count_Substrings.py",
+    "div_even_odd.py": "use-cases/files/005/div_even_odd.py",
+    "group_tuples.py": "use-cases/files/005/group_tuples.py",
+    "max_occurrences.py": "use-cases/files/005/max_occurrences.py",
+    "square_perimeter.py": "use-cases/files/005/square_perimeter.py",
+    "text_match.py": "use-cases/files/005/text_match.py"
+  }
+}

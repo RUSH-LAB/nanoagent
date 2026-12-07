@@ -1,0 +1,12 @@
+{
+  "prompt": "Our TA labelled these MBPP solutions by hand and I don't trust the labels. Could you redo the concept tags for every file here so I can compare?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "filter_evennumbers.py": "use-cases/files/003/filter_evennumbers.py",
+    "find_tuples.py": "use-cases/files/003/find_tuples.py",
+    "freq_count.py": "use-cases/files/003/freq_count.py",
+    "remove.py": "use-cases/files/003/remove.py",
+    "remove_elements.py": "use-cases/files/003/remove_elements.py",
+    "sequence.py": "use-cases/files/003/sequence.py"
+  }
+}
