@@ -1,7 +1,7 @@
 {
   "prompt": "Same proposal as in proposal.csv, but this is for a different client: an aggressive one who allows CRPT on top of the usual NVTX, ORBL, QNTM, HLXA, MEDR, PWRG and SOLR. Their limits are 30% max per position, 45% max per sector and only 2% minimum cash. Which constraints, if any, does the allocation break for them?",
+  "verifier": "verifiers/verifier_005.py",
   "files": {
     "proposal.csv": "use-cases/files/005/proposal.csv"
-  },
-  "verifier": "verifiers/verifier_005.py"
+  }
 }

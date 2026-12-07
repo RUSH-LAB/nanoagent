@@ -24,14 +24,14 @@ You get the investor's limits (largest weight of one holding, largest total weig
 - An allocation with no holdings (all cash) is checked the same way.
 - The allocation is compliant only when nothing is broken.
 
-## The reply
+## Output format
 
-Explain what you found, then end the reply with `Compliant: yes` or `Compliant: no`, followed by one line per violation, the rule name as above then the subject:
+Explain what you found, then end the reply with the result inside `<answer>` and `</answer>`: first `Compliant: yes` or `Compliant: no`, then one line per violation, `Violation: ` then the rule name as above and the subject:
 
 ```
 Compliant: no
-Violation: max-position NVDA
+Violation: max-position ABCD
 Violation: min-cash CASH
 ```
 
-When the allocation is compliant, write no `Violation:` lines.
+The violation lines may come in any order, each rule and subject once. When the allocation is compliant, the block holds only `Compliant: yes`. Nothing else goes inside the block.

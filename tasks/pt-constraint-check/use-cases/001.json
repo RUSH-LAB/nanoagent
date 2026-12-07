@@ -1,7 +1,7 @@
 {
   "prompt": "Our moderate-risk client's proposed allocation is in proposal.csv (the CASH row is the cash weight). Their limits: max 25% in any one position, max 45% per sector, at least 5% cash, and they only allow NVTX, ORBL, QNTM, HLXA, MEDR, PWRG and SOLR. Does it comply? List anything it breaks.",
+  "verifier": "verifiers/verifier_001.py",
   "files": {
     "proposal.csv": "use-cases/files/001/proposal.csv"
-  },
-  "verifier": "verifiers/verifier_001.py"
+  }
 }
