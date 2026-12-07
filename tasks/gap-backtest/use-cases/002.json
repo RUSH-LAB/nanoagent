@@ -1,0 +1,8 @@
+{
+  "prompt": "Backtest for the workshop paper: research gaps as of the end of 2020 (each concept in at least 20 papers by then, embedding cosine at least 0.8, Jaccard at most 0.01), then which ones closed afterwards, meaning at least 6 papers since that mention both. Files are concepts.jsonl and papers.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/002/concepts.jsonl",
+    "papers.csv": "use-cases/files/002/papers.csv"
+  }
+}

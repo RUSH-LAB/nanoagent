@@ -1,9 +1,0 @@
-{
-  "prompt": "Hey, can you run the find-emerged-gaps skill on the edge-cases dataset? The cutoff year is 2019, so the before stage is 2018–2019 and the after stage is 2020–2021. We need min_papers 4, threshold 0.80, max_jaccard 0.25, and min_growth 2. The corpus has 88 papers total, with 35 in 2018, 32 in 2019, 15 in 2020, and 6 in 2021, and there are 16 concepts. The gap set file is gaps/edge-cases-2018-2019-m4-t0.800-j0.250.json and the counts file is counts/edge-cases-2018-2019-m4-t0.800-j0.250.2020-2021.json. Please read those, count the gaps that existed by the cutoff (the gap_count from the gap set file) and find which of those gaps were studied together at least 2 times in the after years (the pairs from the counts file with count at least 2, with a and b exactly as they appear, and no others). Put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "counts/edge-cases-2018-2019-m4-t0.800-j0.250.2020-2021.json": "use-cases/files/001/counts/edge-cases-2018-2019-m4-t0.800-j0.250.2020-2021.json",
-    "gaps/edge-cases-2018-2019-m4-t0.800-j0.250.json": "use-cases/files/001/gaps/edge-cases-2018-2019-m4-t0.800-j0.250.json",
-    "src/plugin/data/edge-cases.json": "use-cases/files/001/src/plugin/data/edge-cases.json"
-  }
-}

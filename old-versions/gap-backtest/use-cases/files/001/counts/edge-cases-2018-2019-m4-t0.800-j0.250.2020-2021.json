@@ -1,1 +1,0 @@
-{"gap_set_id": "edge-cases-2018-2019-m4-t0.800-j0.250", "dataset": "edge-cases", "first_year": 2020, "last_year": 2021, "counts": [{"a": "ceiling-a", "b": "ceiling-b", "count": 2}, {"a": "grow-a", "b": "grow-b", "count": 2}, {"a": "overlap-a", "b": "overlap-b", "count": 1}, {"a": "stall-a", "b": "stall-b", "count": 1}]}
