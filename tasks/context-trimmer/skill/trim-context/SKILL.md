@@ -22,7 +22,7 @@ Before each model call the bot trims the session's history to the token budget t
 
 **Status.** If everything unprotected has gone and the total is still over the budget, only the protected messages are left and the status is `overflow`. Otherwise, if anything was evicted, the status is `trimmed`.
 
-## The answer
+## Output format
 
 End your reply with `<answer>`, then three lines per session, then `</answer>`, each on a line of its own. With several sessions, take them in order of file name. A session's lines are:
 
