@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you allocate a shipment using the allocate-stock skill? We need 45 units, shipped on day 100. The lots are lot_old expiring on day 99 with 50 units, lot_a expiring on day 100 with 8 units, lot_b expiring on day 100 with 4 units, lot_c expiring on day 101 with 12 units, lot_d expiring on day 101 with 9 units, lot_f expiring on day 102 with 0 units, lot_g expiring on day 102 with 6 units, and lot_e expiring on day 103 with 3 units. Please save the allocation to results/jan_alloc.json and also write it to answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

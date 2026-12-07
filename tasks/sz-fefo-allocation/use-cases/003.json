@@ -1,0 +1,7 @@
+{
+  "prompt": "can we still ship 12 cases of the 250 ml hand sanitiser gel on april 1st? inventory export attached",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/003/lot_inventory.csv"
+  }
+}

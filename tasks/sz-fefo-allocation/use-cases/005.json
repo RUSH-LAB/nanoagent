@@ -1,0 +1,7 @@
+{
+  "prompt": "Order for 64 cases of fresh orange juice, the 1 litre cartons, going out this Friday the 15th. Which lots do I pull and will we have enough? Here's our lot export.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/005/lot_inventory.csv"
+  }
+}

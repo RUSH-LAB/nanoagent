@@ -1,0 +1,8 @@
+Item,Description,Lot,Received,Expiry Date,On Hand
+PEN-3,Insulin pen 3 ml,P5501,2026-12-04,2027-06-06,40
+PEN-3,Insulin pen 3 ml,P5520,2027-01-15,2027-07-31,0
+PEN-3,Insulin pen 3 ml,P5512,2027-01-10,2027-07-31,35
+PEN-3,Insulin pen 3 ml,P5540,2027-01-08,2027-09-30,60
+PEN-3,Insulin pen 3 ml,P5530,2027-02-20,2027-08-31,50
+PEN-3,Insulin pen 3 ml,P5528,2027-02-18,2027-08-31,25
+VIAL-10,Insulin vial 10 ml,V2210,2027-01-30,2027-07-15,70

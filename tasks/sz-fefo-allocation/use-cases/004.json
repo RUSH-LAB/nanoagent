@@ -1,0 +1,7 @@
+{
+  "prompt": "I need to allocate 120 boxes of the 3 ml insulin pens for a hospital order shipping Monday, June 7. Can you tell me which lots to take and how many from each? The cold room's lot inventory is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/004/lot_inventory.csv"
+  }
+}

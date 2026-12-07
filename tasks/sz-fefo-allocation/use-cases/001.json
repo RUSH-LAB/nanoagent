@@ -1,0 +1,7 @@
+{
+  "prompt": "We've got an order for 45 cases of the 500 ml saline going out on Friday the 12th. Which lots should the pickers pull, and how many from each? Our lot inventory export is attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/001/lot_inventory.csv"
+  }
+}
