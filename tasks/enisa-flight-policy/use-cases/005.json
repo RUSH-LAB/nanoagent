@@ -1,8 +1,7 @@
 {
-  "prompt": "Hi, could you handle Thomas Jansen's Dubai booking? He says: \"I'm speaking at the Gulf cyber resilience forum in Dubai on Tuesday 8 December. I'd like the nonstop on Monday the 7th if possible, economy is fine.\" The trip and the offers I pulled from the tool are in the two files. Can I just book the KLM nonstop?",
+  "prompt": "Hi, could you handle Thomas Jansen's Dubai booking? He's in our Amsterdam office. He says: \"I'm speaking at the Gulf cyber resilience forum in Dubai on Tuesday 8 December. I'd like the nonstop on Monday the 7th if possible, economy is fine.\" Sanne and Eleni signed the mission order, nobody has said anything about the nonstop either way. His return on the 9th is booked separately (flights of 4h05 and 3h05). The offers I pulled from the tool are attached. Can I just book the KLM nonstop?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "trip.json": "use-cases/files/005/trip.json",
-    "offers.json": "use-cases/files/005/offers.json"
+    "search_results.csv": "use-cases/files/005/search_results.csv"
   }
 }

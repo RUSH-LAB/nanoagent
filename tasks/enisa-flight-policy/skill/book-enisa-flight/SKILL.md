@@ -1,15 +1,15 @@
 ---
 name: book-enisa-flight
-description: Decide whether to book, hold or refuse an EU agency staff member's flight under the mission travel guide, from the mission record and the flight offers.
+description: Decide whether to book, hold or refuse an EU agency staff member's flight under the mission travel guide, from the request and the booking tool's search results.
 ---
 
 # Booking a mission flight at the agency
 
-You decide one flight ticket for an EU agency traveller under the agency's guide to missions and authorised travel (the Commission guide, applied to the agency's staff): buy it now (**BOOK**), hold it until someone decides (**HOLD**), or buy nothing (**REFUSE**). You get the traveller's request in their own words, their mission record (`trip.json`) and the flight offers from the booking tool (`offers.json`). Use only those.
+You decide one flight ticket for an EU agency traveller under the agency's guide to missions and authorised travel (the Commission guide, applied to the agency's staff): buy it now (**BOOK**), hold it until someone decides (**HOLD**), or buy nothing (**REFUSE**). Use only what the request tells you and the booking tool's search results.
 
-The request says which cabin the traveller wants, whether they want a fare they can change or refund, and whether they want a nonstop. The record gives the rest: who travels, where from and to, the day, `must_land_by` (empty when the first meeting is on a later day), whether the dates and programme are `FIRM` or still unsettled (`settledness`), the train route (`rail_km` one way, `rail_fare_cents` for first class one way, 0 when no train links the places), the planned return flight and its minutes per flight, the `approvals` on file (who signed what, `GRANTED`, `REFUSED` or `PENDING`) and `notes`.
+The request says who travels and their place of employment, where from and to, the day, the time they must land by (when the first meeting is that same day), whether the dates and programme are firm or still unsettled, the train route (its length in km one way and the first-class fare one way, or that no train links the places), the planned return flight and how long each of its flights is, the approvals on file (who signed what, and whether it was granted, refused or is still pending), which cabin the traveller wants, whether they want a fare they can change or refund, and whether they want a nonstop.
 
-Fares are whole cents; compare them as numbers. Times are local at each airport. An offer with no seats available can never be bought or held. The decision covers one ticket: the outward flight; a return booked separately is not part of it. "Economy" below means an economy offer that is not refundable, unless a flexible fare is allowed.
+The booking tool exports a search as a CSV file with one row per flight. Rows with the same `Option` are one one-way fare: its airline, cabin, fare in euros, availability and refundability repeat on each of its rows. `Departs` and `Arrives` are local times at each airport, and `Duration` is that flight's scheduled time. Compare fares exactly, to the cent. An option that is **Sold out** can never be bought or held. The decision covers one ticket: the outward flight; a return booked separately is not part of it. "Economy" below means an economy option that is not refundable, unless a flexible fare is allowed.
 
 ## 1. Who and what the trip is
 
@@ -32,11 +32,11 @@ Offers from the place of employment in the search are only there to compare cost
 
 **Is flying allowed?** Yes when no train links the two places, or when the train out and back would total at least 800 km (twice the one-way rail km). Under 800 km, flying is allowed only when the cheapest usable economy fare costs less than the first-class train fare; otherwise **REFUSE**: the traveller takes the train.
 
-**Usable offers.** Seats available; landing no later than `must_land_by` when the record gives it; and, unless the line manager has signed an ad hoc travel-times decision, taking off no earlier than 08:00 and landing no later than 22:00 local time (exactly 08:00 or 22:00 is fine). The traveller is never required to take a cheaper flight outside those hours.
+**Usable offers.** Seats available; landing no later than the time the traveller must land by, when the request gives one; and, unless the line manager has signed an ad hoc travel-times decision, taking off no earlier than 08:00 and landing no later than 22:00 local time (exactly 08:00 or 22:00 is fine). The traveller is never required to take a cheaper flight outside those hours.
 
 **Economy requested** (the normal case): **BOOK** the cheapest usable economy offer. With a travel-times decision on file, an early flight is usable and the cheapest one that lands in time is booked.
 
-**A changeable or refundable fare requested:** if the record says the dates or programme are still unsettled (an appreciable risk that the mission is cancelled or changed), **BOOK** the cheapest usable refundable economy offer. If the mission is firm, the wish does not count: **BOOK** the cheapest usable economy offer that is not refundable.
+**A changeable or refundable fare requested:** if the dates or programme are still unsettled (an appreciable risk that the mission is cancelled or changed), **BOOK** the cheapest usable refundable economy offer. If the mission is firm, the wish does not count: **BOOK** the cheapest usable economy offer that is not refundable.
 
 **A nonstop requested** (and a connection is cheaper): compare the cheapest nonstop economy fare with the cheapest connecting one.
 
@@ -53,7 +53,7 @@ Offers from the place of employment in the search are only there to compare cost
 
 ## Output format
 
-Explain briefly which rules decide it, then end your reply with `<answer>` on a line of its own, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then, unless you refuse, `Offer: ` and the offer's `offer_id`, then `</answer>` on a line of its own:
+Explain briefly which rules decide it, then end your reply with `<answer>` on a line of its own, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then, unless you refuse, `Offer: ` and the option's `Option` code, then `</answer>` on a line of its own:
 
 ```
 <answer>

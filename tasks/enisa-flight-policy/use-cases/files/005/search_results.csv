@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+KWE4-ARAC,Turkish Airlines,Economy,310.00,Available,No,Outbound,TK 1436,AMS,2026-12-07 09:05,IST,2026-12-07 14:10,3h 05m
+KWE4-ARAC,Turkish Airlines,Economy,310.00,Available,No,Outbound,TK 944,IST,2026-12-07 15:40,DXB,2026-12-07 20:45,4h 05m
+5XFA-J4F9,KLM,Economy,1140.00,Available,No,Outbound,KL 1498,AMS,2026-12-07 10:20,DXB,2026-12-07 19:45,6h 25m
+R7QY-4RXU,Emirates,Economy,1190.00,Available,No,Outbound,EK 284,AMS,2026-12-07 11:50,DXB,2026-12-07 21:15,6h 25m

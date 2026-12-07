@@ -1,8 +1,7 @@
 {
-  "prompt": "sabine krüger asked for a flight Frankfurt to Munich on wednesday 9 december for thursday morning's standards meeting. trip.json and offers.json attached, can you tell me what to book?",
+  "prompt": "sabine krüger (frankfurt) asked for a flight Frankfurt to Munich on wednesday 9 december for thursday morning's standards meeting. petra and eleni signed the mission order, means of transport as the guide allows. the train is 395 km, €129 first class one way (rail desk would book that separately). she's flying back on the 10th, 60 min nonstop. search results attached, can you tell me what to book?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
+    "search_results.csv": "use-cases/files/003/search_results.csv"
   }
 }
