@@ -1,0 +1,7 @@
+{
+  "prompt": "ok this one is driving me mad. what's the answer?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "screenshot.png": "use-cases/files/003/screenshot.png"
+  }
+}

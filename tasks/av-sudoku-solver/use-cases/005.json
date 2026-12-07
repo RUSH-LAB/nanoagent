@@ -1,0 +1,7 @@
+{
+  "prompt": "There's a sudoku in today's paper and I typed it into my app so I could play it on my phone, but I can't get anywhere with it. What's the solution?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "screenshot.png": "use-cases/files/005/screenshot.png"
+  }
+}

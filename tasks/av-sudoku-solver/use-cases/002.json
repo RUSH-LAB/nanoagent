@@ -1,0 +1,7 @@
+{
+  "prompt": "Halfway through this morning's sudoku and I've hit a wall. Screenshot attached, what's the full solution?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "screenshot.png": "use-cases/files/002/screenshot.png"
+  }
+}

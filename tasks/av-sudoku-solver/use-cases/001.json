@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been staring at this one for ages and I'm stuck. Can you finish it for me?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "screenshot.png": "use-cases/files/001/screenshot.png"
+  }
+}

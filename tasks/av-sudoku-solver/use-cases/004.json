@@ -1,0 +1,7 @@
+{
+  "prompt": "My app's expert level puzzle, I turned on auto notes for the top rows and still can't see a way in. Could you solve it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "screenshot.png": "use-cases/files/004/screenshot.png"
+  }
+}
