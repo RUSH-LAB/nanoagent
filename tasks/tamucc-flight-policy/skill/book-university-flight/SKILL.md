@@ -32,7 +32,7 @@ Concur exports a search as a CSV file with one row per flight. Rows with the sam
 ## 3. Local or gift funds
 
 - The STMP contract is not required: book the lowest economy fare.
-- **Business** class is allowed with the appropriate **Vice President's prior approval** when the traveller gives a benefit to the university, or for a medical necessity documented with Human Resources: book the cheapest business fare. With a benefit given but the Vice President's approval not yet on file, **HOLD** the cheapest business fare.
+- **Business** class is allowed with the appropriate **Vice President's prior approval** when it brings the university a benefit or a cost saving (a traveller who must go straight from an overnight flight into the business they travel for, such as a keynote or a hearing, is a benefit; wanting comfort alone is not), or for a medical necessity documented with Human Resources: book the cheapest business fare. With such a benefit but the Vice President's approval not yet on file, **HOLD** the cheapest business fare.
 - A traveller booking outside CTP who wants a refundable fare needs the department head's prior approval: with it, book the cheapest refundable economy fare.
 - A spouse's travel is paid only from local funds, with the President/CEO's prior written approval and a business purpose for their presence: book the lowest economy fare.
 
