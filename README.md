@@ -1,7 +1,7 @@
 # Student benchmark
 
 ```bash
-bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
+bash install.sh     # the exact setup from lock files: harnesses and packages (needs Node 26.12.1 and uv 0.13.10)
 ./run.sh sweep      # every case of every task × harness × model in benchmark/sweep.yaml, 8 runs at once
 ./run.sh view       # the dashboard of the finished runs
 ./run.sh check task=<task>   # whether a task may be submitted, with no model call
@@ -101,18 +101,28 @@ Its pull request holds `harnesses/<name>/` (or the pin and the runner) and its c
 
 ## Windows (WSL2)
 
-On Windows the benchmark runs in WSL2's Ubuntu, with the same steps as on macOS; `announcement/handoff.md`'s "Setting up on Windows" goes through them one by one. In PowerShell, `wsl --install -d Ubuntu` (or `wsl --set-version Ubuntu 2` for a WSL1 one), then open Ubuntu once to make your Linux user, and as that user, not root:
+The benchmark runs every harness in a Linux sandbox (bubblewrap), so on Windows it runs in Ubuntu under WSL2, never in PowerShell or Git Bash. Once:
 
-```bash
-sudo apt install bubblewrap git curl build-essential
-# Node 26.12.1 (nvm install 26.12.1) and uv 0.13.10 (curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh)
-git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark   # your fork, in Linux's home, not /mnt/c
-cd ~/student-benchmark && git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
-git fetch upstream student-benchmark && git switch -c student-benchmark upstream/student-benchmark
-bash install.sh
-```
+1. **Install WSL2 and Ubuntu.** In PowerShell as administrator: `wsl --install -d Ubuntu`. Restart Windows when it asks. After the restart, check with `wsl -l -v`: Ubuntu must be listed with VERSION 2. If no distribution is listed, run `wsl --install -d Ubuntu` again; if it says VERSION 1, run `wsl --set-version Ubuntu 2`.
+2. **Create your Linux user.** Open Ubuntu from the Start menu once, and pick a username and password when it asks. Everything after this runs as that user, never as root: a setup done as root puts the tools and the checkout in `/root`, where your user can't find them.
+3. **Install the system packages.** In Ubuntu:
 
-`install.sh` stops if bubblewrap cannot make its namespaces, naming the fix: on Ubuntu 23.10 and later AppArmor refuses them until `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`. `./run.sh view` prints its URL, which the Windows browser opens (WSL2 forwards localhost).
+   ```bash
+   sudo apt update && sudo apt install -y bubblewrap git curl build-essential
+   ```
+
+4. **Install Node and uv at the versions the repo pins** (Node 26.12.1, uv 0.13.10), then open a new Ubuntu window so they are on your PATH:
+
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+   source ~/.nvm/nvm.sh && nvm install 26.12.1
+   curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
+   ```
+
+5. **Get the benchmark, install it and add your key** in Ubuntu, with the commands of Step 1 of `announcement/final-project.md`. They clone your fork into Linux's home (`~/student-benchmark`); keep it there, not in `/mnt/c`, which is slow and breaks the sandbox's paths. If `install.sh` says AppArmor refuses the sandbox its namespaces (Ubuntu 23.10 and later), run the `sysctl` command it prints and run it again.
+6. **Check it works:** `./run.sh check task=<any task in tasks/>` must end with "passes every check".
+
+From then on, run every `./run.sh` command in Ubuntu, from `~/student-benchmark`. `./run.sh view` prints a URL your Windows browser opens directly (WSL2 forwards localhost). You can open the folder from Windows as `\\wsl$\Ubuntu\home\<user>\student-benchmark`, or with VS Code's WSL extension, but run the benchmark and any coding agent inside Ubuntu.
 
 ## Reproducible setup
 

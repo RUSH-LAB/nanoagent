@@ -16,13 +16,25 @@ The fastest way: let a coding agent do it end to end and you verify very careful
 
 Step 1. Get the current benchmark
 
-Everything you submit goes through your fork of the benchmark repository, in your own GitHub account. Make it with GitHub's "Fork" button on the repository, clone your fork, and take the `student-benchmark` branch from the course repository (a fork usually copies only the default branch; `announcement/handoff.md`'s "Setting up on Windows" shows the commands, the same on every system). If you already have a fork, pull the latest `student-benchmark` branch into it:
+Everything you submit goes through your fork of the benchmark repository, in your own GitHub account. Make it with GitHub's "Fork" button on the course repository, https://github.com/RUSH-LAB/nanoagent.
 
-https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark
+The benchmark works on Mac and Linux, and on Windows through WSL2: on Windows, first set up Ubuntu as the README's "Windows (WSL2)" section says, and run everything below in Ubuntu. It needs git, Node 26.12.1 and uv 0.13.10 (uv brings the pinned Python); that section's `nvm` and `uv` commands install them on a Mac too.
 
-Your work goes on a branch of your fork, and you submit it as a pull request from your fork (Step 5). We keep updating the benchmark, so pull the latest `student-benchmark` from the course repository into your fork regularly, at least before each sweep and before you open your pull request: `git fetch upstream student-benchmark`, then `git merge upstream/student-benchmark` on your branch (`upstream` is the course repository, as the Windows setup in `announcement/handoff.md` adds it). Then run `bash install.sh` again, since an update can change the harnesses or the packages. If it changes the benchmark's version (`pyproject.toml`), your earlier runs no longer count and the next sweep makes them again.
+A fork usually copies only the default branch, so clone your fork and take the `student-benchmark` branch from the course repository, which you add as the remote `upstream` (your fork is `origin`):
 
-Install it by running `bash install.sh` at the top of the repo. Then create a file named `.env` there with the line `OPENROUTER_API_KEY=<your key>`. Everything runs through OpenRouter. It works on Mac and Linux, and on Windows through WSL2; the README's "Windows (WSL2)" section explains the Windows setup.
+```bash
+git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark
+cd ~/student-benchmark
+git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
+git fetch upstream student-benchmark
+git switch -c student-benchmark upstream/student-benchmark
+```
+
+If you cloned the course repository earlier, point that checkout at your fork instead: `git remote rename origin upstream`, then `git remote add origin https://github.com/<your GitHub ID>/nanoagent.git`, then `git fetch upstream student-benchmark` and `git merge upstream/student-benchmark` on your branch.
+
+Install the benchmark by running `bash install.sh` at the top of the repo. Then create a file named `.env` there with the line `OPENROUTER_API_KEY=<your key>`. Everything runs through OpenRouter.
+
+Your work goes on branches of your fork, one for each pull request (Step 5), each made from `student-benchmark` with `git switch -c <branch>`. We keep updating the benchmark, so pull the latest `student-benchmark` from the course repository into your branch regularly, at least before each sweep and before you open your pull request: `git fetch upstream student-benchmark`, then `git merge upstream/student-benchmark`. Then run `bash install.sh` again, since an update can change the harnesses or the packages. If it changes the benchmark's version (`pyproject.toml`), your earlier runs no longer count and the next sweep makes them again.
 
 Step 2. Find your task
 
@@ -89,7 +101,7 @@ The benchmark comes set up for one model, `deepseek/deepseek-v4.1-flash-1017`, a
 
 Step 5. Submit a pull request
 
-Push your branch to your fork of the benchmark repository (Step 1), and open a pull request from it against the `student-benchmark` branch of RUSH-LAB/nanoagent. Include:
+Push your branch to your fork (`git push -u origin <branch>`), and open a pull request from it against the `student-benchmark` branch of RUSH-LAB/nanoagent. Task fixes and new tasks (Step 3) go in one pull request, and your harness (Step 4) with its comparison and your report folder (Final project, below) in another, each from its own branch. Include:
 
 - Your name or your group members' names, and the affected task names.
 - A brief description of what you changed and why.
@@ -104,7 +116,7 @@ Push your branch to your fork of the benchmark repository (Step 1), and open a p
 
 Please submit your final report through Canvas as a PDF, following the format below. Only the report PDF should be submitted through Canvas.
 
-A LaTeX template for it is in `announcement/report-template/`. Copy that folder to `reports/<NetID>/`, with the NetID of one team member, and list your tasks, models and harnesses in its `report.yaml`. Then, from the top of the repo, run `uv run --with matplotlib reports/<NetID>/make_numbers.py`. It reads your runs in `outputs/` and writes the main figure, the Task 0 tables and `numbers.tex`, a macro for every number, so that every number in the report comes from the runs. matplotlib is used for this command only and is not added to the benchmark's environment. To make the PDF, install TeX (on macOS, MacTeX or `brew install --cask mactex-no-gui`; on Ubuntu or WSL2, `sudo apt install texlive-latex-extra latexmk`) and run `latexmk -pdf report.tex` in that folder, or upload the folder to Overleaf. The folder goes in your pull request with your harness.
+A LaTeX template for it is in `announcement/report-template/`. Copy that folder to `reports/<NetID>/`, with the NetID of one team member, and list your tasks, models and harnesses in its `report.yaml`. Then, from the top of the repo, run `uv run --with matplotlib reports/<NetID>/make_numbers.py`. It reads your runs in `outputs/` and writes the main figure, the Task 0 tables and `numbers.tex`, a macro for every number, so that every number in the report comes from the runs. matplotlib is used for this command only and is not added to the benchmark's environment. To make the PDF, install TeX (on macOS, MacTeX or `brew install --cask mactex-no-gui`; on Ubuntu or WSL2, `sudo apt install texlive-latex-extra latexmk`) and run `latexmk -pdf report.tex` in that folder, or upload the folder to Overleaf. The folder goes in your harness's pull request (Step 5).
 
 You must also check in your code through a pull request, as in Step 5 above. If that process does not work, you may send a separate ZIP file containing your code, Makefile, instructions for running the code, and a script that generates the main plot in your report.
 
@@ -219,7 +231,7 @@ Run tasks and evaluate performance.
 Execute the tasks using your harness and compare its performance against existing harnesses, using the same underlying LLM for each comparison. Identify opportunities to improve efficiency, functionality, or task performance, then implement and test your improvements.
 
 Submit your contributions.
-Develop your changes on a branch of your fork of the benchmark repository (Step 1), and test your implementation. Submit a Pull Request (PR) from that fork against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code lives in your fork of that harness's repository, pinned from your benchmark pull request at an exact commit; a pull request to the harness's own project is optional and separate.
+Develop your changes on branches of your fork of the benchmark repository (Step 1), and test your implementation. Submit your pull requests from that fork against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results.
 
 Please contact the course staff if you need help.
 

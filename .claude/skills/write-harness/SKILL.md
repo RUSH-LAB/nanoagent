@@ -85,7 +85,7 @@ Its run folder is named `harness-<name>--harness-version-<release>+<hash>`. Its 
 
 **Steps:**
 
-1. **Pin it.** An npm CLI goes in `benchmark/harnesses-npm/package.json` at an exact version (`npm install` there updates the lock), with its package named in `harnesses.NPM_PACKAGES`. A Python CLI goes in `pyproject.toml`'s `dependencies`, at an exact version or as a git source pinned to a commit (`"<cli> @ git+https://github.com/<you>/<cli>@<commit>"`); `uv lock`. Then `bash install.sh`. A fork is your fork's repository at a commit.
+1. **Pin it.** An npm CLI goes in `benchmark/harnesses-npm/package.json` at an exact version (`npm install` there updates the lock), with its package named in `harnesses.NPM_PACKAGES`. A Python CLI goes in `pyproject.toml`'s `dependencies`, at an exact version or as a git source pinned to a commit (`"<cli> @ git+https://github.com/<you>/<cli>@<commit>"`); `uv lock`. Then `bash install.sh`. A fork is your own fork of the harness's repository, public in your GitHub account, pinned at an exact commit; a pull request to the harness's own project is separate and not required.
 2. **Write its runner**, `run_<name>(workspace, prompt, options)` in `benchmark/harnesses.py`, and add it to `RUNNERS`. It:
    - emits `{"type": "prompt", "text": prompt}` with the prompt verbatim, then starts the CLI with `stream_child` in `workspace` (the run's sandbox is already around it);
    - gives the CLI `options`' `model`, `base_url`, `api_key_env` and `system_prompt`, plus `context_window` and `input_modalities` wherever the CLI has a setting for them, and turns its subagents off;
@@ -109,7 +109,7 @@ The benchmark's version stays as it is: your harness has its own name and versio
 
 ## 5. The pull request
 
-It holds:
+Push a branch of your fork of the benchmark repository and open the pull request from it against `student-benchmark` (`announcement/final-project.md`, Step 5), separate from any task fixes. It holds:
 
 - **Path B**: the folder `harnesses/<name>/`, and nothing in `benchmark/`.
 - **Path A**: the pin (`package.json` and its lock, or `pyproject.toml` and `uv.lock`), the runner and its registration, and README.md's mention of it.

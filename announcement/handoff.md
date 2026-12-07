@@ -6,54 +6,15 @@ A coding agent such as Claude Code can do most of the final project for you: fin
 
 ## For you
 
-1. Get the benchmark, install it and add your OpenRouter key, as Step 1 of `announcement/final-project.md` says. On Windows, first set up WSL2 and Ubuntu as the next section says.
-2. Open the folder in Claude Code, or another coding agent. On Windows, open the checkout in Ubuntu (`~/student-benchmark`), not a copy in `C:\`.
+1. Get the benchmark, install it and add your OpenRouter key, as Step 1 of `announcement/final-project.md` says. On Windows, first set up WSL2 and Ubuntu as the README's "Windows (WSL2)" section says.
+2. Open the folder in Claude Code, or another coding agent. On Windows, run it inside Ubuntu, in the checkout there (`~/student-benchmark`), not a copy in `C:\`.
 3. Paste the prompt below, with the blanks filled in.
 4. Verify everything, using the checklist at the end of this page.
-5. Submit: the report PDF on Canvas, and the pull request.
+5. Submit: the report PDF on Canvas, and the pull requests.
 
 ```text
 Read README.md, announcement/final-project.md and announcement/handoff.md, then follow the "Instructions for the coding agent" in handoff.md. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names, or leave blank>. My idea is <your idea in a sentence, or leave blank>.
 ```
-
-## Setting up on Windows
-
-The benchmark runs every harness in a Linux sandbox (bubblewrap), so on Windows it runs in Ubuntu under WSL2, never in PowerShell or Git Bash. Once:
-
-1. **Install WSL2 and Ubuntu.** In PowerShell as administrator: `wsl --install -d Ubuntu`. Restart Windows when it asks. After the restart, check with `wsl -l -v`: Ubuntu must be listed with VERSION 2. If no distribution is listed, run `wsl --install -d Ubuntu` again; if it says VERSION 1, run `wsl --set-version Ubuntu 2`.
-2. **Create your Linux user.** Open Ubuntu from the Start menu once, and pick a username and password when it asks. Everything after this runs as that user, never as root: a setup done as root puts the tools and the checkout in `/root`, where your user can't find them.
-3. **Install the system packages.** In Ubuntu:
-
-   ```bash
-   sudo apt update && sudo apt install -y bubblewrap git curl build-essential
-   ```
-
-4. **Install Node and uv at the versions the repo pins** (Node 26.12.1, uv 0.13.10), then open a new Ubuntu window so they are on your PATH:
-
-   ```bash
-   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-   source ~/.nvm/nvm.sh && nvm install 26.12.1
-   curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
-   ```
-
-5. **Clone your fork into Linux's home**, not `/mnt/c`, which is slow and breaks the sandbox's paths. Your fork is the one Step 1 of `announcement/final-project.md` has you make, and your tasks, harness and runs go on a branch of it, for your pull request against `student-benchmark`. A fork usually copies only the default branch, so take `student-benchmark` from the course repository, `upstream`, which is also how you pull its later updates:
-
-   ```bash
-   git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark
-   cd ~/student-benchmark
-   git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
-   git fetch upstream student-benchmark
-   git switch -c student-benchmark upstream/student-benchmark
-   echo 'OPENROUTER_API_KEY=<your key>' > .env
-   bash install.sh
-   ```
-
-   If `install.sh` says AppArmor refuses the sandbox its namespaces, run the `sysctl` command it prints and run it again.
-6. **Check it works:** `./run.sh check task=<any task in tasks/>` must end with "passes every check".
-
-From then on, run every `./run.sh` command in Ubuntu, from `~/student-benchmark`. `./run.sh view` prints a URL your Windows browser opens directly. You can open the folder from Windows as `\\wsl$\Ubuntu\home\<user>\student-benchmark`, or with VS Code's WSL extension, but run the benchmark and the coding agent inside Ubuntu.
-
-A coding agent running on Windows rather than inside Ubuntu sends each command through `wsl -d Ubuntu -- bash <script>`. PowerShell rewrites `$`, quotes and parentheses in an inline `bash -c '...'`, so the agent writes each command to a script file and runs that file. It works in the Linux checkout, and copies back to Windows any file the student wants there.
 
 ## Instructions for the coding agent
 
@@ -66,12 +27,13 @@ Follow these steps in order, and tell the student what you did after each one.
 5. **Build the idea** with `/write-harness <name>`, as Step 4 of `announcement/final-project.md` describes.
 6. **Compare it with its baseline** on the same model and cases, with the sweep's `repeats` set to 3 or more so the report can show how stable the results are (report section 7).
 7. **Write the report** as a PDF following the Final Report Format in `announcement/final-project.md`, report sections 0 to 9, with the report template that the announcement's Final project section describes, so that every number and the main plot come from the runs. In report section 2, describe each verifier as provided, and include prompts only for the verifiers you wrote or changed.
-8. **Prepare the pull requests** as Step 5 of `announcement/final-project.md` describes, each from a branch of the student's fork of the benchmark repository (in their own GitHub account, `origin` in the setup above) against `student-benchmark` of RUSH-LAB/nanoagent: one with the task fixes of step 2, if there are any, and one with the harness, its comparison and `reports/<NetID>/`.
+8. **Prepare the pull requests** as Step 5 of `announcement/final-project.md` describes, each from a branch of the student's fork of the benchmark repository (in their own GitHub account, `origin` in Step 1's setup) against `student-benchmark` of RUSH-LAB/nanoagent: one with the task fixes of step 2, if there are any, and one with the harness, its comparison and `reports/<NetID>/`.
 9. **Hand over the checklist** below, saying for each item where the student should look.
 
 Rules:
 
 - Pull the latest `student-benchmark` from the course repository (`upstream`) into the student's branch before each step that runs or submits anything (each sweep, the report, the pull requests), rerun `bash install.sh` after it, and say what the update changed, including whether it changed the benchmark's version, which retires the runs made before it.
+- On Windows, run every command in the Ubuntu checkout. If you run on Windows rather than inside Ubuntu, send each command through `wsl -d Ubuntu -- bash <script>`: PowerShell rewrites `$`, quotes and parentheses in an inline `bash -c '...'`, so write each command to a script file and run that file. Copy back to Windows any file the student wants there.
 - After step 2, never modify a task's prompts, expected answers or verifiers. A change to improve results belongs in the harness alone.
 - Ask the student before spending more than the budget they gave you on model calls (ask for one before the first sweep, the pilot in step 2), and before choosing an idea if they didn't give one.
 - Never claim more than the data shows. Report failures and results that go against the idea. A run that ended in an error (a 429 from the provider, say) counts as a failure and is reported as one, with its error.
