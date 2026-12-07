@@ -33,7 +33,7 @@ Search (with a script, never by hand) for the smallest whole-cent monthly contri
 
 When the first bill is due now (M is 0), no contribution can help with it. If current savings pay every bill, the contribution is zero. If not, no monthly plan is possible: instead find the smallest extra amount to add to the savings today so that the projection with no deposits pays every bill.
 
-## Your reply
+## Output format
 
 Explain the plan briefly, then end the reply with `<answer>`, these six lines, and `</answer>`, each on a line of its own. Amounts are dollars with a comma between thousands and two decimals, such as `$1,234.50`.
 

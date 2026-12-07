@@ -17,7 +17,7 @@ Go through the cues in the order they appear in the file. Never sort them, even 
 
 The text of each cue is kept exactly as it was.
 
-## The result
+## Output format
 
 Save the kept cues as `fixed.srt` in the working folder, in order, renumbered 1, 2, 3, ...; each cue is its number, the line `HH:MM:SS,mmm --> HH:MM:SS,mmm`, its text, and a blank line. If no cue is kept, `fixed.srt` is an empty file.
 

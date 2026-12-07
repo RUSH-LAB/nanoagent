@@ -65,7 +65,7 @@ How to decide a business request:
 
 An airline asked for to earn miles or status, when it is dearer: no higher airfare for frequent-flyer miles: **BOOK** the lowest fare. Any other economy request: **BOOK** the lowest fare.
 
-## Your reply
+## Output format
 
 Explain briefly which rule decides it, then end the reply with `<answer>`, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then one `Offer: <Option>` line for each option booked or held (none for a refusal, two when you hold both a business option and the lowest fare, in either order), then `</answer>`, each on a line of its own. For example:
 

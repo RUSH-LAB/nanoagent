@@ -27,7 +27,7 @@ Work everything out in exact fractions (a shell or Python with `fractions` is fi
 
 The shares then add up to the total exactly.
 
-## The reply
+## Output format
 
 End the reply with the answer between `<answer>` and `</answer>`, on lines of their own: one line per person at the table, in A to Z order, then the total, each as the name, a colon and dollars with two decimals, and nothing else inside:
 

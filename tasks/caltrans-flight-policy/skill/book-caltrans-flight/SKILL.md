@@ -41,7 +41,7 @@ What the traveller asks for does not change this: a business-class request gets 
 - **Out of state**: the trip also needs the out-of-state approval that the Division of Resource and Innovation administers. If that request is still pending, **HOLD** the fare step 3 picks instead of booking it.
 - **An extra seat** (a traveller who cannot lower the armrests needs the next seat too): the supervisor approves both reservations. With both approved, **BOOK** the fare step 3 picks; with one still pending, **HOLD** it.
 
-## Your reply
+## Output format
 
 Explain briefly which rule decides it, then end the reply with `<answer>`, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then one `Offer: <Option>` line for each option booked or held (none for a refusal, two when you hold two options, in either order), then `</answer>`, each on a line of its own. For example:
 
