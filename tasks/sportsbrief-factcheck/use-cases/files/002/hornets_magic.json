@@ -1,0 +1,192 @@
+{
+  "home_team": "Orlando Magic",
+  "away_team": "Charlotte Hornets",
+  "home_score": 102,
+  "away_score": 86,
+  "players": [
+    {
+      "player": "Miles Bridges",
+      "team": "Charlotte Hornets",
+      "minutes": 36,
+      "points": 19,
+      "rebounds": 8,
+      "assists": 4
+    },
+    {
+      "player": "Jusuf Nurkic",
+      "team": "Charlotte Hornets",
+      "minutes": 16,
+      "points": 9,
+      "rebounds": 8,
+      "assists": 1
+    },
+    {
+      "player": "Elfrid Payton",
+      "team": "Charlotte Hornets",
+      "minutes": 32,
+      "points": 4,
+      "rebounds": 4,
+      "assists": 7
+    },
+    {
+      "player": "Josh Green",
+      "team": "Charlotte Hornets",
+      "minutes": 29,
+      "points": 16,
+      "rebounds": 0,
+      "assists": 1
+    },
+    {
+      "player": "Nick Smith Jr.",
+      "team": "Charlotte Hornets",
+      "minutes": 16,
+      "points": 2,
+      "rebounds": 1,
+      "assists": 3
+    },
+    {
+      "player": "Taj Gibson",
+      "team": "Charlotte Hornets",
+      "minutes": 22,
+      "points": 10,
+      "rebounds": 12,
+      "assists": 0
+    },
+    {
+      "player": "Tidjane Salaun",
+      "team": "Charlotte Hornets",
+      "minutes": 20,
+      "points": 3,
+      "rebounds": 3,
+      "assists": 1
+    },
+    {
+      "player": "DaQuan Jeffries",
+      "team": "Charlotte Hornets",
+      "minutes": 26,
+      "points": 0,
+      "rebounds": 2,
+      "assists": 0
+    },
+    {
+      "player": "Isaiah Wong",
+      "team": "Charlotte Hornets",
+      "minutes": 16,
+      "points": 7,
+      "rebounds": 0,
+      "assists": 1
+    },
+    {
+      "player": "Damion Baugh",
+      "team": "Charlotte Hornets",
+      "minutes": 27,
+      "points": 16,
+      "rebounds": 5,
+      "assists": 3
+    },
+    {
+      "player": "Paolo Banchero",
+      "team": "Orlando Magic",
+      "minutes": 30,
+      "points": 24,
+      "rebounds": 8,
+      "assists": 6
+    },
+    {
+      "player": "Franz Wagner",
+      "team": "Orlando Magic",
+      "minutes": 32,
+      "points": 16,
+      "rebounds": 7,
+      "assists": 2
+    },
+    {
+      "player": "Goga Bitadze",
+      "team": "Orlando Magic",
+      "minutes": 18,
+      "points": 1,
+      "rebounds": 7,
+      "assists": 2
+    },
+    {
+      "player": "Kentavious Caldwell-Pope",
+      "team": "Orlando Magic",
+      "minutes": 16,
+      "points": 2,
+      "rebounds": 3,
+      "assists": 0
+    },
+    {
+      "player": "Cole Anthony",
+      "team": "Orlando Magic",
+      "minutes": 22,
+      "points": 13,
+      "rebounds": 6,
+      "assists": 1
+    },
+    {
+      "player": "Caleb Houstan",
+      "team": "Orlando Magic",
+      "minutes": 12,
+      "points": 6,
+      "rebounds": 1,
+      "assists": 0
+    },
+    {
+      "player": "Tristan da Silva",
+      "team": "Orlando Magic",
+      "minutes": 8,
+      "points": 0,
+      "rebounds": 1,
+      "assists": 2
+    },
+    {
+      "player": "Wendell Carter Jr.",
+      "team": "Orlando Magic",
+      "minutes": 28,
+      "points": 11,
+      "rebounds": 11,
+      "assists": 0
+    },
+    {
+      "player": "Cory Joseph",
+      "team": "Orlando Magic",
+      "minutes": 3,
+      "points": 3,
+      "rebounds": 0,
+      "assists": 0
+    },
+    {
+      "player": "Trevelin Queen",
+      "team": "Orlando Magic",
+      "minutes": 10,
+      "points": 2,
+      "rebounds": 2,
+      "assists": 1
+    },
+    {
+      "player": "Gary Harris",
+      "team": "Orlando Magic",
+      "minutes": 12,
+      "points": 0,
+      "rebounds": 0,
+      "assists": 0
+    },
+    {
+      "player": "Anthony Black",
+      "team": "Orlando Magic",
+      "minutes": 24,
+      "points": 18,
+      "rebounds": 4,
+      "assists": 3
+    },
+    {
+      "player": "Jett Howard",
+      "team": "Orlando Magic",
+      "minutes": 26,
+      "points": 6,
+      "rebounds": 2,
+      "assists": 5
+    }
+  ]
+}

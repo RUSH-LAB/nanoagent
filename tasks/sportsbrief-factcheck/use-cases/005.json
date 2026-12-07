@@ -1,7 +1,7 @@
 {
-  "prompt": "Quick check on the Otters-Wolves game (Delta Otters 101 at home, Ridge Wolves 95), box score attached:\n1. Dmitri Achebe played 33 minutes.\n2. The Ridge Wolves handed out 20 or more assists.\n3. Jalen Petrov scored at least 10 points.\n4. Kwame Asante scored under 19 points.",
+  "prompt": "Quick check on the Mavs-Pelicans game (New Orleans 119 at home, Dallas 116), box score attached:\n1. Javonte Green played 27 minutes.\n2. The Dallas Mavericks handed out 20 or more assists.\n3. Jayson Tatum scored at least 10 points.\n4. Klay Thompson scored under 12 points.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "otters_wolves.csv": "use-cases/files/005/otters_wolves.csv"
+    "pelicans_mavs.csv": "use-cases/files/005/pelicans_mavs.csv"
   }
 }

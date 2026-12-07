@@ -1,7 +1,7 @@
 {
-  "prompt": "Fact-checking a recap of Delta Otters 101, Ridge Wolves 95 (Otters at home). The box score is attached. The writer's claims:\n\n1. Hugo Bastien scored at least 24 points.\n2. Dmitri Achebe pulled down more than 12 rebounds.\n3. Rosa Quintero dished out no more than 6 assists.\n4. Amara Ekwueme grabbed 12 rebounds.\n5. The Ridge Wolves were held under 95 points.\n6. Tomas Ilunga logged over 34 minutes.\n7. Teo Lindqvist poured in over 20 points.\n8. Priya Castellanos scored 18 points.\n9. The Delta Otters were held to 100 points or fewer.\n10. Lior Haddad handed out 4 or more assists.\n\nWhich hold up?",
+  "prompt": "Fact-checking a recap of Pelicans 119, Mavericks 116 (Pelicans at home). The box score is attached. The writer's claims:\n\n1. Trey Murphy III scored at least 24 points.\n2. P.J. Washington pulled down more than 12 rebounds.\n3. Naji Marshall dished out no more than 9 assists.\n4. Daniel Gafford grabbed 12 rebounds.\n5. The Dallas Mavericks were held under 116 points.\n6. Spencer Dinwiddie logged over 34 minutes.\n7. Paolo Banchero poured in over 20 points.\n8. Jaden Hardy scored 21 points.\n9. The New Orleans Pelicans were held to 118 points or fewer.\n10. Jose Alvarado handed out 6 or more assists.\n\nWhich hold up?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "otters_wolves_box.csv": "use-cases/files/003/otters_wolves_box.csv"
+    "mavs_pelicans_box.csv": "use-cases/files/003/mavs_pelicans_box.csv"
   }
 }

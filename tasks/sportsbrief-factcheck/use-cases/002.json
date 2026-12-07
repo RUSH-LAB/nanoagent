@@ -1,7 +1,7 @@
 {
-  "prompt": "box score attached\n\nclaims to verify:\n1. Teo Lindqvist poured in over 20 points.\n2. Teo Lindqvist handed out 7 or more assists.\n3. Marcus Delgado grabbed 10 rebounds.\n4. The Prairie Bison scored 80 points.\n5. The Prairie Bison topped 80 points.\n6. Luca Marsh played under 30 minutes.\n7. Mara Okafor scored 20-plus points.\n8. Nico Fontaine scored no more than 18 points.\n9. Hana Sato logged 30 minutes.\n10. The Summit Foxes grabbed 30 or more rebounds.",
+  "prompt": "box score attached\n\nclaims to verify:\n1. Paolo Banchero poured in over 20 points.\n2. Paolo Banchero handed out 7 or more assists.\n3. Taj Gibson grabbed 12 rebounds.\n4. The Charlotte Hornets scored 86 points.\n5. The Charlotte Hornets topped 86 points.\n6. Elfrid Payton played under 32 minutes.\n7. RJ Barrett scored 20-plus points.\n8. Anthony Black scored no more than 18 points.\n9. Franz Wagner logged 32 minutes.\n10. The Orlando Magic grabbed 30 or more rebounds.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "foxes_bison.json": "use-cases/files/002/foxes_bison.json"
+    "hornets_magic.json": "use-cases/files/002/hornets_magic.json"
   }
 }

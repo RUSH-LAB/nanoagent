@@ -3,8 +3,8 @@
 from factcheck import check_claims, expected_lines
 
 BOX = "box_score.csv"
-GAME = {'home_team': 'Harbor Lynx', 'away_team': 'Bayou Herons', 'home_score': 104, 'away_score': 97}
-CLAIMS = [{'subject_kind': 'team', 'subject': 'Bayou Herons', 'stat': 'rebounds', 'comparator': 'at_least', 'value': 30}, {'subject_kind': 'team', 'subject': 'Canyon Hawks', 'stat': 'points', 'comparator': 'fewer_than', 'value': 100}, {'subject_kind': 'player', 'subject': 'Celeste Varga', 'stat': 'assists', 'comparator': 'more_than', 'value': 7}, {'subject_kind': 'player', 'subject': 'Imani Laurent', 'stat': 'minutes', 'comparator': 'fewer_than', 'value': 27}, {'subject_kind': 'team', 'subject': 'Harbor Lynx', 'stat': 'points', 'comparator': 'at_most', 'value': 104}]
+GAME = {'home_team': 'Toronto Raptors', 'away_team': 'Boston Celtics', 'home_score': 110, 'away_score': 97}
+CLAIMS = [{'subject_kind': 'team', 'subject': 'Boston Celtics', 'stat': 'rebounds', 'comparator': 'at_least', 'value': 40}, {'subject_kind': 'team', 'subject': 'Atlanta Hawks', 'stat': 'points', 'comparator': 'fewer_than', 'value': 100}, {'subject_kind': 'player', 'subject': 'Scottie Barnes', 'stat': 'assists', 'comparator': 'more_than', 'value': 8}, {'subject_kind': 'player', 'subject': 'Davion Mitchell', 'stat': 'minutes', 'comparator': 'fewer_than', 'value': 26}, {'subject_kind': 'team', 'subject': 'Toronto Raptors', 'stat': 'points', 'comparator': 'at_most', 'value': 110}]
 EXPECTED = expected_lines("004", BOX, GAME, CLAIMS)
 
 
