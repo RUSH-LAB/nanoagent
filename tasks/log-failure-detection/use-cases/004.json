@@ -1,5 +1,5 @@
 {
-  "prompt": "finance batch from last night: import-bank-feeds, reconcile-payments, generate-invoices, archive-reports and notify-overdue. which jobs failed or didn't run? scheduler log attached. the log is merged from two workers so lines aren't in order",
+  "prompt": "finance batch from last night: import-bank-feeds, reconcile-payments, generate-invoices, archive-reports and notify-overdue. which jobs failed or didn't run? scheduler log attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "scheduler.log": "use-cases/files/004/scheduler.log"
