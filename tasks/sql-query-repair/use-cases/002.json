@@ -1,0 +1,8 @@
+{
+  "prompt": "Our overdue report says every region has overdue orders, which can't be right. It's supposed to count the open orders that were due before October 1, 2026, per customer region, and only list regions that actually have some. Columns region and overdue_orders. Query attached, plus a copy of the database. Please fix it.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "shop.db": "use-cases/files/002/shop.db",
+    "overdue_orders.sql": "use-cases/files/002/overdue_orders.sql"
+  }
+}

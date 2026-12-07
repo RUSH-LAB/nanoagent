@@ -1,0 +1,8 @@
+{
+  "prompt": "The revenue-by-region report has been showing nonsense since someone touched it last week. I've attached the query and a copy of the database. It should give paid revenue per customer region, in cents, counting each payment once, and leave out regions with no payments at all. Columns region and total_cents. Can you fix the query?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "shop.db": "use-cases/files/001/shop.db",
+    "revenue_by_region.sql": "use-cases/files/001/revenue_by_region.sql"
+  }
+}

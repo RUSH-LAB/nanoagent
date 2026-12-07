@@ -1,0 +1,8 @@
+{
+  "prompt": "Small thing: finance says the regional revenue report should only show regions that actually took payments, but ours lists one with a zero. The report is paid revenue per region in cents (columns region and total_cents), each payment counted once. Here's the query and the database. What should the query be?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "shop.db": "use-cases/files/003/shop.db",
+    "revenue_by_region.sql": "use-cases/files/003/revenue_by_region.sql"
+  }
+}

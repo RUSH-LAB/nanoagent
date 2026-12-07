@@ -1,0 +1,8 @@
+{
+  "prompt": "I rewrote the overdue orders query and now it comes back empty. It should count open orders due before October 1, 2026 for each customer region, only regions that have any, as columns region and overdue_orders. My query and a copy of the database are attached, can you see what's wrong and give me a working version?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "shop.db": "use-cases/files/004/shop.db",
+    "overdue_orders.sql": "use-cases/files/004/overdue_orders.sql"
+  }
+}
