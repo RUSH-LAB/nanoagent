@@ -1,4 +1,0 @@
-{
-  "prompt": "Quick Minesweeper replay for me. The board is 5x5, rows and columns 0-4 from the top left, cell index = row*5 + col. Mines at (0,3), (1,4), (3,2) and (4,4), and it opens on (0,0). Then the player clicked these cells in this order: 13, 8, 18, 14, 4, 23, 19, 22, 24, 3, 9, 17. Did they win?",
-  "verifier": "verifiers/verifier_001.py"
-}

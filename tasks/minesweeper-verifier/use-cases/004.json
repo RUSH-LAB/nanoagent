@@ -1,0 +1,7 @@
+{
+  "prompt": "My solver wrote its click plan to clicks.csv. The board is 5x5 with mines on row 2 at columns 0, 1, 3 and 4 (rows and columns from 0, top left), and the first click was the top left corner. Did the plan clear the board, and how many clicks did it actually need?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "clicks.csv": "use-cases/files/004/clicks.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My minesweeper bot logged its run in bot_run_017.json, the board, its first click and the order it planned to click everything else. Can you replay it and tell me how the run actually went?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "bot_run_017.json": "use-cases/files/001/bot_run_017.json"
+  }
+}

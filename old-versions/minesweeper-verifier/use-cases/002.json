@@ -1,4 +1,0 @@
-{
-  "prompt": "my kid swears the board was rigged lol. mines were at (0,3) (1,4) (3,2) (4,4) on a 5x5 grid (rows/cols 0-4, index is row*5+col), first click (0,0) auto. then they went 3, 4, 8, 9, 13, 14, 17, 18, 19, 22, 23, 24. what actually happened?",
-  "verifier": "verifiers/verifier_002.py"
-}
