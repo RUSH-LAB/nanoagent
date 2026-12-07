@@ -1,4 +1,12 @@
-2026-10-01T00:03:00Z seq=4 job=cert-renewal-check SUCCESS
-2026-10-01T00:01:00Z seq=2 job=db-vacuum SUCCESS
-2026-10-01T00:02:00Z seq=3 job=cert-renewal-check START
-2026-10-01T00:00:00Z seq=1 job=db-vacuum START
+2025-08-03T03:00:00Z seq=1 job=db-vacuum QUEUED
+2025-08-03T03:00:00Z seq=2 job=cert-renewal-check QUEUED
+2025-08-03T03:00:00Z seq=3 job=reindex-audit-log QUEUED
+2025-08-03T03:00:02Z seq=4 job=db-vacuum START
+2025-08-03T03:22:40Z worker-1 db-vacuum: 37 tables vacuumed, 12.3 GB reclaimed
+2025-08-03T03:41:18Z seq=9 job=db-vacuum SUCCESS
+2025-08-03T03:00:03Z seq=5 job=cert-renewal-check START
+2025-08-03T03:00:09Z worker-2 cert-renewal-check: 3 certificates checked, none expire within 30 days
+2025-08-03T03:00:09Z seq=6 job=cert-renewal-check SUCCESS
+2025-08-03T03:00:12Z seq=7 job=reindex-audit-log START
+2025-08-03T03:06:55Z worker-2 reindex-audit-log: could not create unique index, duplicate key (event_id)=(9918274)
+2025-08-03T03:06:55Z seq=8 job=reindex-audit-log ERROR

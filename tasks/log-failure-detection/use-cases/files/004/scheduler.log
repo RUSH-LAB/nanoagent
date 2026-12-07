@@ -1,10 +1,15 @@
-2026-11-03T01:00:00Z seq=1 job=import-bank-feeds QUEUED
-2026-11-03T01:00:05Z seq=2 job=import-bank-feeds START
-2026-11-03T01:20:00Z seq=6 job=import-bank-feeds SUCCESS
-2026-11-03T01:04:10Z seq=3 job=import-bank-feeds ERROR
-2026-11-03T01:05:00Z worker-1 lost connection to queue, reconnecting
-2026-11-03T01:05:00Z seq=4 job=reconcile-payments QUEUED
-2026-11-03T01:05:00Z seq=5 job=import-bank-feeds START
-2026-11-03T01:30:00Z seq=9 job=generate-invoices SUCCESS
-2026-11-03T01:21:00Z seq=7 job=archive-reports QUEUED
-2026-11-03T01:22:00Z seq=8 job=generate-invoices START
+2025-11-03T01:05:00Z worker-1 lost connection to queue, reconnecting
+2025-11-03T01:05:02Z seq=6 job=import-bank-feeds START
+2025-11-03T01:20:00Z seq=7 job=import-bank-feeds SUCCESS
+2025-11-03T01:22:00Z seq=10 job=generate-invoices START
+2025-11-03T01:29:57Z worker-1 generate-invoices: 1,284 invoices rendered
+2025-11-03T01:30:00Z seq=11 job=generate-invoices SUCCESS
+2025-11-03T01:00:00Z seq=1 job=import-bank-feeds QUEUED
+2025-11-03T01:04:50Z seq=4 job=import-bank-feeds QUEUED
+2025-11-03T01:05:00Z seq=5 job=reconcile-payments QUEUED
+2025-11-03T01:20:01Z scheduler: reconcile-payments blocked, waiting on lock ledger_2025_11
+2025-11-03T01:21:00Z seq=8 job=archive-reports QUEUED
+2025-11-03T01:21:30Z seq=9 job=generate-invoices QUEUED
+2025-11-03T01:00:05Z seq=2 job=import-bank-feeds START
+2025-11-03T01:04:10Z worker-2 import-bank-feeds: SFTP session closed by bank host
+2025-11-03T01:04:10Z seq=3 job=import-bank-feeds ERROR

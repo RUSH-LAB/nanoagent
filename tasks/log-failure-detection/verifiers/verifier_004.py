@@ -2,7 +2,7 @@
 
 from jobs import answer, check_answer
 
-JOBS = ["import-bank-feeds", "reconcile-payments", "generate-invoices", "archive-reports", "notify-overdue"]  # as the prompt names them
+JOBS = ['import-bank-feeds', 'reconcile-payments', 'generate-invoices', 'archive-reports', 'notify-overdue']  # as the prompt names them
 EXPECTED = answer("004", JOBS)
 
 

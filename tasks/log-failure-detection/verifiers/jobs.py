@@ -48,8 +48,9 @@ def read(case):
 
 
 def answer(case, jobs):
-    """The answer lines for the jobs the prompt names, in its order."""
-    events = read(case)
+    """The answer lines for the jobs the prompt names, in its order. The log also holds other jobs' events, which
+    the student's replay is not given."""
+    events = [e for e in read(case) if e.job_id in jobs]
     statuses = replay(jobs, events)
     if statuses is None:
         raise ValueError(f"case {case}: the student's replay rejects the log")

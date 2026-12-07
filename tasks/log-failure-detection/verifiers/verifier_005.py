@@ -2,7 +2,7 @@
 
 from jobs import answer, check_answer
 
-JOBS = ["train-recommender", "score-churn", "refresh-features", "publish-model"]  # as the prompt names them
+JOBS = ['train-recommender', 'score-churn', 'refresh-features', 'publish-model']  # as the prompt names them
 EXPECTED = answer("005", JOBS)
 
 

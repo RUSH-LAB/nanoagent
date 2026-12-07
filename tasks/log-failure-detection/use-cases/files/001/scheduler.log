@@ -1,16 +1,35 @@
-2026-10-01T00:05:00Z seq=8 job=etl-customers ERROR
-2026-10-01T00:01:00Z seq=2 job=etl-orders START
-2026-10-01T00:10:00Z seq=15 job=nightly-backup START
-2026-10-01T00:06:00Z seq=11 job=export-finance QUEUED
-2026-10-01T00:02:00Z seq=3 job=etl-orders ERROR
-2026-10-01T00:04:00Z seq=7 job=etl-customers START
-2026-10-01T00:08:00Z seq=10 job=rebuild-search-index START
-2026-10-01T00:00:00Z worker-2 heartbeat
-2026-10-01T00:00:00Z seq=1 job=etl-orders QUEUED
-2026-10-01T00:03:00Z seq=4 job=etl-orders START
-2026-10-01T00:04:00Z seq=5 job=etl-orders SUCCESS
-2026-10-01T00:03:00Z seq=6 job=etl-customers QUEUED
-2026-10-01T00:06:00Z seq=12 job=nightly-backup QUEUED
-2026-10-01T00:07:00Z seq=13 job=nightly-backup START
-2026-10-01T00:09:00Z seq=14 job=nightly-backup SUCCESS
-2026-10-01T00:07:00Z seq=9 job=rebuild-search-index QUEUED
+2025-10-14T00:00:00Z seq=1 job=etl-orders QUEUED
+2025-10-14T00:00:00Z seq=2 job=etl-customers QUEUED
+2025-10-14T00:00:01Z scheduler: nightly batch started, 8 jobs, 2 workers
+2025-10-14T00:04:02Z scheduler: etl-orders failed (attempt 1/3), retrying in 60s
+2025-10-14T00:05:02Z seq=6 job=etl-orders QUEUED
+2025-10-14T00:11:31Z scheduler: etl-customers failed (attempt 1/1), no retries configured
+2025-10-14T00:31:40Z seq=10 job=rebuild-search-index QUEUED
+2025-10-14T00:31:40Z seq=11 job=nightly-backup QUEUED
+2025-10-14T00:31:41Z seq=12 job=export-finance QUEUED
+2025-10-14T00:31:41Z seq=13 job=warm-cache QUEUED
+2025-10-14T01:22:09Z scheduler: export-finance waiting for a free worker (2/2 busy)
+2025-10-14T02:00:00Z scheduler: worker-1 missed 3 heartbeats
+2025-10-14T00:00:04Z seq=3 job=etl-orders START
+2025-10-14T00:04:01Z worker-1 etl-orders: OperationalError: could not connect to server: Connection timed out (orders-replica:5432)
+2025-10-14T00:04:01Z seq=5 job=etl-orders ERROR
+2025-10-14T00:05:05Z seq=7 job=etl-orders START
+2025-10-14T00:19:47Z worker-1 etl-orders: loaded 48,210 rows
+2025-10-14T00:19:47Z seq=9 job=etl-orders SUCCESS
+2025-10-14T00:31:44Z seq=14 job=rebuild-search-index START
+2025-10-14T00:45:00Z worker-1 heartbeat
+2025-10-14T01:00:00Z worker-1 heartbeat
+2025-10-14T01:12:38Z worker-1 rebuild-search-index: indexed 1,850,000 of 4,210,332 documents
+2025-10-14T01:15:00Z worker-1 heartbeat
+2025-10-14T00:00:05Z seq=4 job=etl-customers START
+2025-10-14T00:11:30Z worker-2 etl-customers: KeyError: 'loyalty_tier' in transform step (row 88213)
+2025-10-14T00:11:30Z seq=8 job=etl-customers ERROR
+2025-10-14T00:31:45Z seq=15 job=nightly-backup START
+2025-10-14T00:45:00Z worker-2 heartbeat
+2025-10-14T01:00:00Z worker-2 heartbeat
+2025-10-14T01:15:00Z worker-2 heartbeat
+2025-10-14T01:18:51Z worker-2 nightly-backup: 212.4 GiB uploaded, checksum ok
+2025-10-14T01:18:52Z seq=16 job=nightly-backup SUCCESS
+2025-10-14T01:19:03Z seq=17 job=warm-cache START
+2025-10-14T01:21:40Z seq=18 job=warm-cache SUCCESS
+2025-10-14T01:30:00Z worker-2 heartbeat

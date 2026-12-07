@@ -2,7 +2,7 @@
 
 from jobs import answer, check_answer
 
-JOBS = ["etl-orders", "etl-customers", "rebuild-search-index", "export-finance", "nightly-backup", "purge-temp-files"]  # as the prompt names them
+JOBS = ['etl-orders', 'etl-customers', 'rebuild-search-index', 'export-finance', 'nightly-backup', 'purge-temp-files']  # as the prompt names them
 EXPECTED = answer("001", JOBS)
 
 

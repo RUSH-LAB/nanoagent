@@ -1,8 +1,14 @@
-2026-11-04T03:00:00Z seq=1 job=refresh-features START
-2026-11-04T03:10:00Z seq=2 job=refresh-features SUCCESS
-2026-11-04T03:10:00Z seq=3 job=train-recommender START
-2026-11-04T03:42:17Z worker-3 heartbeat
-2026-11-04T03:42:17Z seq=4 job=train-recommender ERROR
-2026-11-04T03:42:17Z seq=7 job=train-recommender ERROR
-2026-11-04T03:15:00Z seq=6 job=score-churn START
-2026-11-04T03:42:17Z seq=5 job=train-recommender SUCCESS
+2025-11-04T02:59:58Z seq=1 job=refresh-features QUEUED
+2025-11-04T03:10:01Z seq=4 job=train-recommender QUEUED
+2025-11-04T03:10:01Z seq=5 job=score-churn QUEUED
+2025-11-04T03:42:17Z seq=9 job=train-recommender ERROR
+2025-11-04T03:42:17Z scheduler: train-recommender artifact rejected, model.pt is 0 bytes
+2025-11-04T03:00:00Z seq=2 job=refresh-features START
+2025-11-04T03:10:00Z seq=3 job=refresh-features SUCCESS
+2025-11-04T03:10:03Z seq=6 job=train-recommender START
+2025-11-04T03:41:59Z worker-3 train-recommender: epoch 12/12 done, val NDCG 0.412
+2025-11-04T03:42:17Z seq=8 job=train-recommender SUCCESS
+2025-11-04T03:42:17Z worker-3 heartbeat
+2025-11-04T03:15:00Z seq=7 job=score-churn START
+2025-11-04T03:30:00Z worker-4 score-churn: scored 2,100,000 of 6,850,000 customers
+2025-11-04T03:45:00Z worker-4 heartbeat

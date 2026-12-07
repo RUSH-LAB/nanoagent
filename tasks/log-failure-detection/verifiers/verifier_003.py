@@ -2,7 +2,7 @@
 
 from jobs import answer, check_answer
 
-JOBS = ["db-vacuum", "cert-renewal-check"]  # as the prompt names them
+JOBS = ['db-vacuum', 'cert-renewal-check']  # as the prompt names them
 EXPECTED = answer("003", JOBS)
 
 
