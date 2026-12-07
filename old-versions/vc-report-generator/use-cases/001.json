@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you write an investment memo for GitLab (directory slug gitlab) as of 2017, using the write-memo skill and the 40-company YC Startup Directory snapshot it comes with? GitLab's tagline is \"A complete DevOps platform delivered as a single application.\" It's from the Winter 2015 batch, batch year 2015, located in San Francisco, CA, USA, in the B2B industry with sub-industry Engineering, Product and Design. Work out its competitors from the snapshot, then the years since its batch, the risk score and the recommendation. Save the memo at memos/gitlab.md and put the summary in answer.json. Thanks!",
-  "verifier": "verifiers/verifier_001.py"
-}

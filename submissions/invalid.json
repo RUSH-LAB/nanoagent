@@ -138,10 +138,5 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "each company's location and industry tags come from the live YC Startup Directory, which changes them over time; the bundled 40-company snapshot (src/plugin/data/companies.json) is a stand-in nobody has, and the competitor links depend on those tags"
-  },
-  "vc-report-generator": {
-    "valid": false,
-    "category": "the answer changes over time",
-    "reason": "the memo's competitors (which set the risk score and recommendation) and the company's location and tags come from the live YC Startup Directory, which keeps adding companies and changing tags; the bundled 40-company snapshot (src/plugin/data/companies.json) is a stand-in nobody has"
   }
 }

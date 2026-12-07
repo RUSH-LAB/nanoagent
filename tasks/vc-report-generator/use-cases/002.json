@@ -1,0 +1,7 @@
+{
+  "prompt": "For a retro on deals we looked at in 2014: what would our screening rubric have said about Instacart back then? Use the YC company export I attached. I need the competitors, the risk score and the recommendation as of 2014.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

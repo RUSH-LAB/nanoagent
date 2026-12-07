@@ -1,0 +1,7 @@
+{
+  "prompt": "Looking back at Bird, the Amsterdam messaging company, as of 2017. Using the attached YC directory export, list its competitors and give me the rubric's risk score and recommendation for that year.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

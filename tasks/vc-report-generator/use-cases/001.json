@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm drafting a screening memo on Amplitude. From the attached YC export, who are its competitors, and what risk score and recommendation does our rubric give it as of 2026?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

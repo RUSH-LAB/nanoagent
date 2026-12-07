@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you run Benchling through our screening rubric as of 2026? The YC export is attached. Who does it compete with in there, and what's the score and recommendation?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}
