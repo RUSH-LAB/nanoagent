@@ -1,0 +1,8 @@
+{
+  "url": "https://erp.example-logistics.com/export/inventory_export.csv",
+  "content_length": 25958,
+  "etag": "\"d742d89be508\"",
+  "connections": 4,
+  "parts_dir": "inventory_export.csv.parts",
+  "state": "interrupted"
+}

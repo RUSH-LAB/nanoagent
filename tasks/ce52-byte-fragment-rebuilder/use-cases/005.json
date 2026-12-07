@@ -1,0 +1,12 @@
+{
+  "prompt": "can you rebuild yesterday's access log from these download parts? the downloader said it finished but never assembled the file",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "access_2025-11-30.log.download.json": "use-cases/files/005/access_2025-11-30.log.download.json",
+    "access_2025-11-30.log.parts/00000000-00005877.part": "use-cases/files/005/access_2025-11-30.log.parts/00000000-00005877.part",
+    "access_2025-11-30.log.parts/00005878-00011756.part": "use-cases/files/005/access_2025-11-30.log.parts/00005878-00011756.part",
+    "access_2025-11-30.log.parts/00011757-00017635.part": "use-cases/files/005/access_2025-11-30.log.parts/00011757-00017635.part",
+    "access_2025-11-30.log.parts/00011757-00017635.retry1.part": "use-cases/files/005/access_2025-11-30.log.parts/00011757-00017635.retry1.part",
+    "access_2025-11-30.log.parts/00017636-00023514.part": "use-cases/files/005/access_2025-11-30.log.parts/00017636-00023514.part"
+  }
+}

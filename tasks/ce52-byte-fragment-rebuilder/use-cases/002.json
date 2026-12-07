@@ -1,0 +1,10 @@
+{
+  "prompt": "The March sensor export got interrupted, everything the downloader saved is in this folder. Is the file all there? If not, which bytes do I still need to fetch?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "sensor_log_march.csv.download.json": "use-cases/files/002/sensor_log_march.csv.download.json",
+    "sensor_log_march.csv.parts/00000000-00009987.part": "use-cases/files/002/sensor_log_march.csv.parts/00000000-00009987.part",
+    "sensor_log_march.csv.parts/00009988-00019975.part": "use-cases/files/002/sensor_log_march.csv.parts/00009988-00019975.part",
+    "sensor_log_march.csv.parts/00019976-00029963.part": "use-cases/files/002/sensor_log_march.csv.parts/00019976-00029963.part"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://data.example-meteo.org/stations/export/sensor_log_march.csv",
+  "content_length": 39952,
+  "etag": "\"e107b4f55d85\"",
+  "connections": 4,
+  "parts_dir": "sensor_log_march.csv.parts",
+  "state": "interrupted"
+}

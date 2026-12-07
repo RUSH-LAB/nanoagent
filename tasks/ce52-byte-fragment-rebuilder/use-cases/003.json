@@ -1,0 +1,12 @@
+{
+  "prompt": "Halfway through downloading inventory_export.csv from the ERP the connection dropped, and I resumed it a while later. Can you put it together from the parts and tell me whether it's usable?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "inventory_export.csv.download.json": "use-cases/files/003/inventory_export.csv.download.json",
+    "inventory_export.csv.parts/00000000-00006488.part": "use-cases/files/003/inventory_export.csv.parts/00000000-00006488.part",
+    "inventory_export.csv.parts/00006489-00012978.part": "use-cases/files/003/inventory_export.csv.parts/00006489-00012978.part",
+    "inventory_export.csv.parts/00010240-00012978.part": "use-cases/files/003/inventory_export.csv.parts/00010240-00012978.part",
+    "inventory_export.csv.parts/00012979-00019467.part": "use-cases/files/003/inventory_export.csv.parts/00012979-00019467.part",
+    "inventory_export.csv.parts/00019468-00025957.part": "use-cases/files/003/inventory_export.csv.parts/00019468-00025957.part"
+  }
+}

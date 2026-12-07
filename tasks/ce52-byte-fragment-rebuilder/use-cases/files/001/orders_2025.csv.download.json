@@ -1,0 +1,8 @@
+{
+  "url": "https://exports.example-shop.eu/reports/orders_2025.csv",
+  "content_length": 29562,
+  "etag": "\"70b3fb130536\"",
+  "connections": 4,
+  "parts_dir": "orders_2025.csv.parts",
+  "state": "interrupted"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://forms.example-research.net/download/survey_responses.csv",
+  "content_length": 39756,
+  "etag": "\"055a82ba732c\"",
+  "connections": 4,
+  "parts_dir": "survey_responses.csv.parts",
+  "state": "interrupted"
+}

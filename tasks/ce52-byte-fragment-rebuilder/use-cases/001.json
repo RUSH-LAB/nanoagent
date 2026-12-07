@@ -1,0 +1,12 @@
+{
+  "prompt": "My download of orders_2025.csv from the shop's export page kept dropping, and the downloader left its parts folder and state file behind. Can you stitch the parts back into orders_2025.csv and tell me if anything is missing?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "orders_2025.csv.download.json": "use-cases/files/001/orders_2025.csv.download.json",
+    "orders_2025.csv.parts/00000000-00007389.part": "use-cases/files/001/orders_2025.csv.parts/00000000-00007389.part",
+    "orders_2025.csv.parts/00007390-00014780.part": "use-cases/files/001/orders_2025.csv.parts/00007390-00014780.part",
+    "orders_2025.csv.parts/00010240-00014780.part": "use-cases/files/001/orders_2025.csv.parts/00010240-00014780.part",
+    "orders_2025.csv.parts/00014781-00022170.part": "use-cases/files/001/orders_2025.csv.parts/00014781-00022170.part",
+    "orders_2025.csv.parts/00022171-00029561.part": "use-cases/files/001/orders_2025.csv.parts/00022171-00029561.part"
+  }
+}

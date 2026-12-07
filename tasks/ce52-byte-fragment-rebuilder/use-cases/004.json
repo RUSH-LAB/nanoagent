@@ -1,0 +1,13 @@
+{
+  "prompt": "I downloaded survey_responses.csv and the middle part looked off, so I fetched that range again, twice. All the parts are in survey_responses.csv.parts. Can you rebuild the file from what I have?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "survey_responses.csv.download.json": "use-cases/files/004/survey_responses.csv.download.json",
+    "survey_responses.csv.parts/00000000-00009938.part": "use-cases/files/004/survey_responses.csv.parts/00000000-00009938.part",
+    "survey_responses.csv.parts/00009939-00019877.part": "use-cases/files/004/survey_responses.csv.parts/00009939-00019877.part",
+    "survey_responses.csv.parts/00009939-00019877.retry1.part": "use-cases/files/004/survey_responses.csv.parts/00009939-00019877.retry1.part",
+    "survey_responses.csv.parts/00009939-00019877.retry2.part": "use-cases/files/004/survey_responses.csv.parts/00009939-00019877.retry2.part",
+    "survey_responses.csv.parts/00019878-00029816.part": "use-cases/files/004/survey_responses.csv.parts/00019878-00029816.part",
+    "survey_responses.csv.parts/00029817-00039755.part": "use-cases/files/004/survey_responses.csv.parts/00029817-00039755.part"
+  }
+}
