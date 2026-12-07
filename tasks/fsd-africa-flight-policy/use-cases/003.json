@@ -1,0 +1,7 @@
+{
+  "prompt": "Joseph (our CFO, JG9) is joining the London donor meeting on 10 February and needs a business class seat on the 8th. Heads up that the CEO, the DCS and the Director of Strategy are already booked on the Kenya Airways overnight that evening. Which option from the attached search should I go with?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

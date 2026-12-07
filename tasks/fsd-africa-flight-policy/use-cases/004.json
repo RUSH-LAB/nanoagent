@@ -1,0 +1,7 @@
+{
+  "prompt": "Brian (investment analyst, JG4) is going to the capital markets workshop in Cairo, starting 9am on 21 January, flying on the 20th. The hosts have warned the dates could still shift, so he wants a refundable economy ticket. Grace (DCS) has approved the flexible fare, but I've emailed the CFO and haven't heard back yet. Flights attached. What do I do?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

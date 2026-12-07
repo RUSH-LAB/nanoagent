@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, can you book Wanjiru's flight to London? She's meeting the FCDO team on Tuesday 19 January at 2pm and wants to fly out of Nairobi the night before. It's a long flight so she's asked for business class, but if she isn't entitled to it then economy is fine. She's a programme manager, JG5. The search results from the booking tool are attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

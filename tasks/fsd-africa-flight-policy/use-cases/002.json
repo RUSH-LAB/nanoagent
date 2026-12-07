@@ -1,0 +1,7 @@
+{
+  "prompt": "Dr Mokoena (one of our non-executive directors) needs to get to Johannesburg for the board meeting, which starts at 9am on Wednesday 27 January. She'd like to fly business on the Tuesday. This is her first trip for us this year. I've pulled the flights for the 26th, see attached. What should I book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+G44D-44EM,Kenya Airways,Economy,430.00,Available,No,Outbound,KQ 762,NBO,2027-01-26 07:10,JNB,2027-01-26 10:25,4h 15m
+BSE9-ST7D,Kenya Airways,Business,1240.00,Available,No,Outbound,KQ 762,NBO,2027-01-26 07:10,JNB,2027-01-26 10:25,4h 15m
+DSDX-MRNM,South African Airways,Economy,455.00,Available,No,Outbound,SA 183,NBO,2027-01-26 13:00,JNB,2027-01-26 16:10,4h 10m
+YJJN-WMBP,South African Airways,Business,1180.00,Available,No,Outbound,SA 183,NBO,2027-01-26 13:00,JNB,2027-01-26 16:10,4h 10m
+XYXC-S585,Kenya Airways,Business,1095.00,Sold out,No,Outbound,KQ 766,NBO,2027-01-26 18:45,JNB,2027-01-26 22:00,4h 15m
+PMNF-F92D,Kenya Airways,Economy,398.00,Sold out,No,Outbound,KQ 766,NBO,2027-01-26 18:45,JNB,2027-01-26 22:00,4h 15m

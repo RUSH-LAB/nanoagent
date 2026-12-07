@@ -1,8 +1,0 @@
-{
-  "prompt": "Amina Yusuf asked: \"Could you book me business class to Amsterdam on 9 February for the impact investors' forum, if the policy allows it? Otherwise economy. The forum opens the next morning.\" Her trip record is trip.json and the search is offers.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}

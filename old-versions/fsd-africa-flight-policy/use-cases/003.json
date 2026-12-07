@@ -1,8 +1,0 @@
-{
-  "prompt": "Patrick Mwangi: \"I need a ticket from Nairobi to London on 22 February that I can change or refund without a fee: the investor meeting may still move. Our DCS has approved that; I'm still waiting to hear from the CFO.\" trip.json and offers.json are attached. What do I do with this one?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
-  }
-}

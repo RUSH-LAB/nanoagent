@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you book Achieng (senior analyst, JG7) to Amsterdam on 14 February? She's doing the week-long risk management course that starts at 9 on Monday the 15th. Because it's an overnight flight of more than 8 hours she's hoping for business. Search results attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

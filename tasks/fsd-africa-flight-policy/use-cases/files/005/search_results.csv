@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+WDDG-BSFA,Turkish Airlines,Economy,540.00,Available,No,Outbound,TK 608,NBO,2027-02-14 05:20,IST,2027-02-14 12:05,6h 45m
+WDDG-BSFA,Turkish Airlines,Economy,540.00,Available,No,Outbound,TK 1951,IST,2027-02-14 13:05,AMS,2027-02-14 14:55,3h 50m
+HHHR-Y6HN,KLM,Economy,760.00,Available,No,Outbound,KL 566,NBO,2027-02-14 23:30,AMS,2027-02-15 06:10,8h 40m
+9255-RL5A,KLM,Business,3475.00,Available,No,Outbound,KL 566,NBO,2027-02-14 23:30,AMS,2027-02-15 06:10,8h 40m
+CAGF-39MG,Kenya Airways,Economy,690.00,Sold out,No,Outbound,KQ 116,NBO,2027-02-14 23:55,AMS,2027-02-15 06:30,8h 35m
+H475-L6JK,Kenya Airways,Business,3310.00,Available,No,Outbound,KQ 116,NBO,2027-02-14 23:55,AMS,2027-02-15 06:30,8h 35m

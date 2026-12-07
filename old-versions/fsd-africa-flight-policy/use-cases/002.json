@@ -1,8 +1,0 @@
-{
-  "prompt": "Kevin Barasa wants the same Amsterdam forum trip on 9 Feb, business if allowed, otherwise economy. Record and offers attached (trip.json, offers.json). Which ticket?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
-  }
-}

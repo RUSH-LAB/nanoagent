@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+DBLB-Z65K,EgyptAir,Economy,455.00,Available,No,Outbound,MS 850,NBO,2027-01-20 03:15,CAI,2027-01-20 07:20,5h 05m
+J787-FQJK,EgyptAir,Economy,655.00,Available,Yes,Outbound,MS 850,NBO,2027-01-20 03:15,CAI,2027-01-20 07:20,5h 05m
+S38J-WR7H,Kenya Airways,Economy,420.00,Available,No,Outbound,KQ 310,NBO,2027-01-20 08:00,CAI,2027-01-20 12:00,5h 00m
+L2SA-3BUQ,Kenya Airways,Economy,690.00,Available,Yes,Outbound,KQ 310,NBO,2027-01-20 08:00,CAI,2027-01-20 12:00,5h 00m
+DV48-ZDPJ,Emirates,Economy,590.00,Available,Yes,Outbound,EK 722,NBO,2027-01-20 10:00,DXB,2027-01-20 16:15,5h 15m
+DV48-ZDPJ,Emirates,Economy,590.00,Available,Yes,Outbound,EK 927,DXB,2027-01-20 19:30,CAI,2027-01-20 21:45,4h 15m
+KHKG-JS8T,Emirates,Economy,365.00,Available,No,Outbound,EK 722,NBO,2027-01-20 10:00,DXB,2027-01-20 16:15,5h 15m
+KHKG-JS8T,Emirates,Economy,365.00,Available,No,Outbound,EK 927,DXB,2027-01-20 19:30,CAI,2027-01-20 21:45,4h 15m

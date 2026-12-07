@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+7VKR-Y7XX,Emirates,Economy,640.00,Available,No,Outbound,EK 720,NBO,2027-02-08 16:40,DXB,2027-02-08 22:55,5h 15m
+7VKR-Y7XX,Emirates,Economy,640.00,Available,No,Outbound,EK 3,DXB,2027-02-09 02:40,LHR,2027-02-09 06:40,8h 00m
+R8P8-9DRV,British Airways,Business,4280.00,Available,No,Outbound,BA 64,NBO,2027-02-08 21:15,LHR,2027-02-09 03:05,8h 50m
+DX3V-PTQK,British Airways,Economy,905.00,Available,No,Outbound,BA 64,NBO,2027-02-08 21:15,LHR,2027-02-09 03:05,8h 50m
+DU6V-KZLQ,Kenya Airways,Business,3950.00,Available,No,Outbound,KQ 100,NBO,2027-02-08 23:40,LHR,2027-02-09 05:25,8h 45m
+8AVK-4RW6,Kenya Airways,Economy,860.00,Available,No,Outbound,KQ 100,NBO,2027-02-08 23:40,LHR,2027-02-09 05:25,8h 45m
+XPHQ-D7XU,Kenya Airways,Business,5400.00,Available,Yes,Outbound,KQ 100,NBO,2027-02-08 23:40,LHR,2027-02-09 05:25,8h 45m

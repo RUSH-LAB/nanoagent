@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+DVUE-X2FB,Emirates,Economy,598.00,Available,No,Outbound,EK 720,NBO,2027-01-18 16:40,DXB,2027-01-18 22:55,5h 15m
+DVUE-X2FB,Emirates,Economy,598.00,Available,No,Outbound,EK 3,DXB,2027-01-19 02:40,LHR,2027-01-19 06:40,8h 00m
+42HS-DRPX,British Airways,Economy,845.00,Available,No,Outbound,BA 64,NBO,2027-01-18 21:15,LHR,2027-01-19 03:05,8h 50m
+JFYU-MRED,British Airways,Business,3890.00,Available,No,Outbound,BA 64,NBO,2027-01-18 21:15,LHR,2027-01-19 03:05,8h 50m
+5C2Z-AA3J,Kenya Airways,Economy,812.00,Available,No,Outbound,KQ 100,NBO,2027-01-18 23:40,LHR,2027-01-19 05:25,8h 45m
+H586-KHT8,Kenya Airways,Business,3640.00,Available,No,Outbound,KQ 100,NBO,2027-01-18 23:40,LHR,2027-01-19 05:25,8h 45m
+RZ33-LZD9,Kenya Airways,Economy,1290.00,Available,Yes,Outbound,KQ 100,NBO,2027-01-18 23:40,LHR,2027-01-19 05:25,8h 45m
