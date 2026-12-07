@@ -1,5 +1,5 @@
 {
-  "prompt": "Smart home voice agent, last night's logs. tools.json is what the agent had, calls.jsonl what it called. Which calls would our strict validator reject and why?",
+  "prompt": "Smart home voice agent, last night's logs. Attached are the tool definitions the agent had and the calls it made. Which calls would our strict validator reject and why?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "tools.json": "use-cases/files/005/tools.json",

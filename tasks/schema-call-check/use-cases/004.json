@@ -1,5 +1,5 @@
 {
-  "prompt": "Before we replay these refund calls against prod I want them validated. Definitions are in tools.json, the model's calls in calls.jsonl. What's invalid?",
+  "prompt": "Before we replay these refund calls against prod I want them validated. The tool definitions and the model's calls are attached. What's invalid?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "tools.json": "use-cases/files/004/tools.json",

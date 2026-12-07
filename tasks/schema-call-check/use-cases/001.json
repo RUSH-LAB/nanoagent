@@ -1,5 +1,5 @@
 {
-  "prompt": "Our room-booking agent has been throwing errors. I exported the tool definitions to tools.json and the calls it made to calls.jsonl. Which calls don't match their schemas, and what's wrong with each?",
+  "prompt": "Our room-booking agent has been throwing errors. I exported its tool definitions and the calls it made, both attached. Which calls don't match their schemas, and what's wrong with each?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "tools.json": "use-cases/files/001/tools.json",
