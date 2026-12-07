@@ -1,9 +1,13 @@
 {
-  "prompt": "Our lab needs a schedule for the coming week. The meetings we want are in meetings.csv, the rooms in rooms.csv, and busy.csv has everyone's calendar blocks. Can you fit the most meetings you can and write schedule.csv?",
+  "prompt": "Our lab needs a schedule for the coming week. Calendars for everyone are attached. Rooms: Oak seats 3, Pine 5, Elm 8. What we want to meet about, all 1 hour unless I say otherwise: lab meeting with Ana and Dev (3 seats), journal club with Eve and Gia for 2 hours (2 seats), thesis committee with Cleo, Eve and Gia (6 seats, the external members come in), safety briefing with Ben and Finn (3 seats), data review with Ana, Dev and Finn (3 seats), grant writing with Dev and Finn (3 seats), seminar prep with Ana, Ben, Cleo and Dev for 2 hours (5 seats), equipment demo with Ana, Dev, Finn and Gia (5 seats), and paper planning with Cleo, Dev, Eve and Finn (4 seats). Can you fit the most meetings you can and write schedule.csv?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "meetings.csv": "use-cases/files/003/meetings.csv",
-    "rooms.csv": "use-cases/files/003/rooms.csv",
-    "busy.csv": "use-cases/files/003/busy.csv"
+    "ana.ics": "use-cases/files/003/ana.ics",
+    "ben.ics": "use-cases/files/003/ben.ics",
+    "cleo.ics": "use-cases/files/003/cleo.ics",
+    "dev.ics": "use-cases/files/003/dev.ics",
+    "eve.ics": "use-cases/files/003/eve.ics",
+    "finn.ics": "use-cases/files/003/finn.ics",
+    "gia.ics": "use-cases/files/003/gia.ics"
   }
 }

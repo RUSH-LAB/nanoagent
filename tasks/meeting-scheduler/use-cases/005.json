@@ -1,9 +1,13 @@
 {
-  "prompt": "Could you schedule this week's meetings for the agency team into our rooms? Everything is in meetings.csv, rooms.csv and busy.csv. Hold as many as possible, and save the plan as schedule.csv.",
+  "prompt": "Could you schedule this week's meetings for the agency team into our rooms? Oak has 4 seats, Pine 5, Elm 8. Calendars attached. Client kickoff: Cleo, Eve, Gia, 1 hour, 3 seats. Code review: Ana, Ben, Gia, 1 hour, 3 seats. Architecture: Ben and Eve, 1 hour, 3 seats, Thursday. Standup deep dive: Ben, Cleo, Dev, 1 hour, 3 seats. QA triage: Ana and Dev, 2 hours, 3 seats. Release planning: Eve and Finn, 2 hours, 3 seats. Customer demo: Cleo and Dev, 2 hours, 2 seats, Friday. Ops review: Ana, Ben, Dev and Gia, 2 hours, 7 seats. Hold as many as possible, and save the plan as schedule.csv.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "meetings.csv": "use-cases/files/005/meetings.csv",
-    "rooms.csv": "use-cases/files/005/rooms.csv",
-    "busy.csv": "use-cases/files/005/busy.csv"
+    "ana.ics": "use-cases/files/005/ana.ics",
+    "ben.ics": "use-cases/files/005/ben.ics",
+    "cleo.ics": "use-cases/files/005/cleo.ics",
+    "dev.ics": "use-cases/files/005/dev.ics",
+    "eve.ics": "use-cases/files/005/eve.ics",
+    "finn.ics": "use-cases/files/005/finn.ics",
+    "gia.ics": "use-cases/files/005/gia.ics"
   }
 }

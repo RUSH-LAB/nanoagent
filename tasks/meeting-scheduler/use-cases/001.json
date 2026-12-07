@@ -1,9 +1,13 @@
 {
-  "prompt": "Can you work out next week's meeting schedule for the product team? The meetings are in meetings.csv, our three rooms in rooms.csv, and everyone's calendars in busy.csv. Fit in as many as you can and save it as schedule.csv.",
+  "prompt": "Can you work out next week's meeting schedule for the product team? Everyone's calendar export is attached. Our rooms are Oak (4 seats), Pine (6) and Elm (10). The meetings: sprint planning with Ana, Cleo, Dev and Eve, 1 hour, room for 4. Design review with Cleo, Eve and Gia, 2 hours, it needs 6 seats because we put it on the big screen. Budget check-in with Cleo and Eve, 1 hour, 3 seats, has to be Friday. Hiring sync with Finn and Gia, 1 hour, 3 seats. Vendor call with Eve and Finn, 1 hour, 3 seats. Roadmap with Ana and Eve, 2 hours, 3 seats, on Monday. Retro with Ben, Cleo, Dev and Finn, 1 hour, 5 seats. Onboarding with Dev, Eve and Finn, 2 hours, 3 seats, Monday too. Fit in as many as you can and save it as schedule.csv.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "meetings.csv": "use-cases/files/001/meetings.csv",
-    "rooms.csv": "use-cases/files/001/rooms.csv",
-    "busy.csv": "use-cases/files/001/busy.csv"
+    "ana.ics": "use-cases/files/001/ana.ics",
+    "ben.ics": "use-cases/files/001/ben.ics",
+    "cleo.ics": "use-cases/files/001/cleo.ics",
+    "dev.ics": "use-cases/files/001/dev.ics",
+    "eve.ics": "use-cases/files/001/eve.ics",
+    "finn.ics": "use-cases/files/001/finn.ics",
+    "gia.ics": "use-cases/files/001/gia.ics"
   }
 }

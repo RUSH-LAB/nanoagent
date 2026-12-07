@@ -1,9 +1,13 @@
 {
-  "prompt": "Help me plan the week at the restaurant group office. meetings.csv lists the meetings, rooms.csv our rooms, busy.csv when people are out. Schedule as many meetings as will fit and save schedule.csv please.",
+  "prompt": "Help me plan the week at the restaurant group office. I attached everyone's calendar. Rooms are Oak (3 seats), Pine (5) and Elm (8). Meetings, 1 hour each except where noted: menu tasting, Cleo and Finn, 2 seats. Supplier call, Ana, Ben and Cleo, 4 seats. Shift planning, Cleo, Dev, Eve and Finn, 5 seats. Health inspection prep, Cleo, Eve and Gia, 3 seats. Marketing sync, Ana, Dev, Eve and Finn, 5 seats, Wednesday. Catering review, Ben, Cleo, Dev and Eve, 4 seats, also Wednesday. Inventory, Cleo, Dev and Gia, 7 seats because the kitchen leads sit in. Training, Ben and Gia, 2 hours, 2 seats. Owners meeting, Dev and Gia, 2 hours, 6 seats. Schedule as many meetings as will fit and save schedule.csv please.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "meetings.csv": "use-cases/files/004/meetings.csv",
-    "rooms.csv": "use-cases/files/004/rooms.csv",
-    "busy.csv": "use-cases/files/004/busy.csv"
+    "ana.ics": "use-cases/files/004/ana.ics",
+    "ben.ics": "use-cases/files/004/ben.ics",
+    "cleo.ics": "use-cases/files/004/cleo.ics",
+    "dev.ics": "use-cases/files/004/dev.ics",
+    "eve.ics": "use-cases/files/004/eve.ics",
+    "finn.ics": "use-cases/files/004/finn.ics",
+    "gia.ics": "use-cases/files/004/gia.ics"
   }
 }

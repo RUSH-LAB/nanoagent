@@ -1,4 +1,4 @@
-"""A case's week read from its files (meetings.csv, rooms.csv, busy.csv) into the student's week form, the most
+"""A case's week (the rooms and meetings the message gives, each attendee's calendar export) in the student's week form, the most
 meetings it can hold by the student's exact search (solve.py), and the check of the schedule.csv the agent leaves:
 any schedule that keeps every rule (rules.violations) and holds that many meetings is right."""
 
@@ -13,39 +13,43 @@ from solve import solve
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 DAY = dict(zip(("Monday", "Tuesday", "Wednesday", "Thursday", "Friday"), DAYS))
 NAME = {code: name for name, code in DAY.items()}
+DATES = dict(zip(("20261207", "20261208", "20261209", "20261210", "20261211"), DAYS))
 TIME = re.compile(r"(\d{1,2}):00")
 
 
-def rows(case, name):
-    with open(CASES / case / name, newline="", encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
+def read_busy(case, person):
+    """{day code: [busy hours]} from the person's calendar export, <name>.ics, for the week of Monday 7 December
+    2026: each event blocks the whole hours from its start to its end."""
+    text = (CASES / case / f"{person.lower()}.ics").read_text(encoding="utf-8")
+    busy = {}
+    for start, end in re.findall(r"DTSTART:(\d{8}T\d{6})\s+DTEND:(\d{8}T\d{6})", text):
+        day = DATES[start[:8]]
+        busy.setdefault(day, []).extend(range(int(start[9:11]), int(end[9:11])))
+    return busy
 
 
-def read_week(case):
-    """The week as the student's solver takes it, its meetings named m1, m2, ... in the file's order, and their
-    titles by name."""
-    capacities = {row["room"]: int(row["seats"]) for row in rows(case, "rooms.csv")}
-    people = {person for row in rows(case, "meetings.csv") for person in row["attendees"].split("; ")}
-    busy = {person: {} for person in sorted(people)}
-    for row in rows(case, "busy.csv"):
-        hours = busy.setdefault(row["person"], {}).setdefault(DAY[row["day"]], [])
-        hours.extend(range(int(row["from"].split(":")[0]), int(row["to"].split(":")[0])))
+def read_week(case, rooms, meetings_given):
+    """The week as the student's solver takes it, from the rooms and meetings as the message gives them and each
+    attendee's calendar; its meetings named m1, m2, ... in the message's order, and their titles by name."""
+    capacities = dict(rooms)
+    people = {person for _, attendees, *_ in meetings_given for person in attendees}
+    busy = {person: read_busy(case, person) for person in sorted(people)}
     meetings, titles = [], {}
-    for number, row in enumerate(rows(case, "meetings.csv"), start=1):
-        meeting = {"meeting": f"m{number}", "attendees": row["attendees"].split("; "), "hours": int(row["hours"]),
-                   "min_capacity": int(row["min_seats"]), "day": DAY[row["day"]] if row["day"] else None}
+    for number, (title, attendees, hours, seats, day) in enumerate(meetings_given, start=1):
+        meeting = {"meeting": f"m{number}", "attendees": list(attendees), "hours": hours, "min_capacity": seats,
+                   "day": DAY[day] if day else None}
         meeting["open"] = starts(meeting, busy)
         meeting["rooms"] = fitting(meeting, capacities)
         meetings.append(meeting)
-        titles[meeting["meeting"]] = row["meeting"]
+        titles[meeting["meeting"]] = title
     week = {"rooms": [{"room": room, "capacity": seats} for room, seats in capacities.items()], "meetings": meetings,
             "busy": busy}
     return week, titles
 
 
-def expected(case):
+def expected(case, rooms, meetings):
     """{"schedule.csv": one schedule holding the most meetings}, the student's, in the meetings' order."""
-    week, titles = read_week(case)
+    week, titles = read_week(case, rooms, meetings)
     _, schedule, _ = solve(week)
     hours = {meeting["meeting"]: meeting["hours"] for meeting in week["meetings"]}
     out = io.StringIO()
@@ -63,12 +67,12 @@ def hour(text):
     return int(found[1]) if found and FIRST_HOUR <= int(found[1]) <= END_HOUR else None
 
 
-def check_file(case, run, expected_files):
+def check_file(case, rooms_given, meetings_given, run, expected_files):
     """schedule.csv must place meetings of the week by the skill's rules and hold as many as can be held."""
     path = Path(run) / "workspace/schedule.csv"
     if not path.is_file():
         return {"correct": False, "reason": "schedule.csv is missing from the working folder"}
-    week, titles = read_week(case)
+    week, titles = read_week(case, rooms_given, meetings_given)
     ids = {title: meeting for meeting, title in titles.items()}
     hours = {meeting["meeting"]: meeting["hours"] for meeting in week["meetings"]}
     rooms = {room["room"] for room in week["rooms"]}

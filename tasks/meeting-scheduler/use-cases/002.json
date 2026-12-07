@@ -1,9 +1,13 @@
 {
-  "prompt": "I have to book rooms for all of next week's meetings at the foundation and I don't think they all fit. Meetings, rooms and calendars attached. Please get as many in as possible and give me schedule.csv.",
+  "prompt": "I have to book rooms for all of next week's meetings at the foundation and I don't think they all fit. The rooms are Oak with 3 seats, Pine with 5 and Elm with 10, and I've attached everyone's calendars. Meetings: Board prep (Ben, Dev, Gia), 1 hour, 3 seats. Grant report (Dev, Gia), 1 hour, 3 seats, Wednesday. Volunteer training (Cleo, Dev), 1 hour, 3 seats. Donor call (Ben, Dev), 1 hour, 2 seats, Friday. Newsletter (Ana, Eve, Finn), 2 hours, 7 seats since the volunteers join. Events sync (Ana, Cleo, Eve, Finn), 1 hour, 5 seats. Finance review (Ben, Cleo, Dev, Finn), 1 hour, 4 seats. Partner meeting (Cleo, Dev, Eve, Finn), 1 hour, 5 seats. Staff 1:1s (Ben, Eve), 1 hour, 5 seats, Tuesday. Please get as many in as possible and give me schedule.csv.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "meetings.csv": "use-cases/files/002/meetings.csv",
-    "rooms.csv": "use-cases/files/002/rooms.csv",
-    "busy.csv": "use-cases/files/002/busy.csv"
+    "ana.ics": "use-cases/files/002/ana.ics",
+    "ben.ics": "use-cases/files/002/ben.ics",
+    "cleo.ics": "use-cases/files/002/cleo.ics",
+    "dev.ics": "use-cases/files/002/dev.ics",
+    "eve.ics": "use-cases/files/002/eve.ics",
+    "finn.ics": "use-cases/files/002/finn.ics",
+    "gia.ics": "use-cases/files/002/gia.ics"
   }
 }
