@@ -1,0 +1,7 @@
+{
+  "prompt": "Here are the daily prices of the money market fund I park cash in, for the first week of January. For a spreadsheet I'm filling in for every holding, what are its cumulative return, annualized volatility, Sharpe ratio and max drawdown? Take the risk-free rate as zero.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "VMFXX_prices.csv": "use-cases/files/002/VMFXX_prices.csv"
+  }
+}

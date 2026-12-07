@@ -1,0 +1,7 @@
+{
+  "prompt": "My advisor sends a statement at the end of every month, and I typed the month-end values of my fund into the attached file, two years of them. How has it performed? I'd like the cumulative return, annualized volatility, Sharpe ratio and max drawdown, with the risk-free rate at 4%.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "fund_statement_values.csv": "use-cases/files/005/fund_statement_values.csv"
+  }
+}

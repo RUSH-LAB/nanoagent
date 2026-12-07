@@ -1,0 +1,7 @@
+{
+  "prompt": "I downloaded my account history from my broker, it's attached. Can you work out how my portfolio has done over this stretch? Cumulative return, annualized volatility, Sharpe ratio and max drawdown. Use 2% for the risk-free rate.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "account_history.csv": "use-cases/files/001/account_history.csv"
+  }
+}

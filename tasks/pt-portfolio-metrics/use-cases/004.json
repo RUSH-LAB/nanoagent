@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one: attached is my account value export for the first days of January. What are the cumulative return, annualized volatility, Sharpe ratio and max drawdown? 2% risk-free.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "account_history.csv": "use-cases/files/004/account_history.csv"
+  }
+}

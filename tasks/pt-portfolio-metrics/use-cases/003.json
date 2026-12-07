@@ -1,0 +1,4 @@
+{
+  "prompt": "I only opened my trading account this week. It was worth $10,000 at the close on January 2nd and $10,500 at the close on the 3rd. What are my cumulative return, annualized volatility, Sharpe ratio and max drawdown so far, with a 2% risk-free rate?",
+  "verifier": "verifiers/verifier_003.py"
+}
