@@ -1,0 +1,7 @@
+{
+  "prompt": "For the attached 2023 prices I want purged walk-forward splits: 100 sessions training, 50 validation, 50 test. The labels look 20 sessions ahead and we embargo another 5. List the folds with their dates please.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "prices.csv": "use-cases/files/004/prices.csv"
+  }
+}

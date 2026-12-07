@@ -1,0 +1,7 @@
+{
+  "prompt": "Working on an ES strategy, daily data attached (July 23 to June 24). Our research standard is purged walk-forward CV: 150-day train, 25-day validation, 10-day test stepping forward 10 days at a time, with purging for the label horizon (10 days) and a 5 day embargo. What folds does that give, start and end dates of each piece?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "es_daily.csv": "use-cases/files/005/es_daily.csv"
+  }
+}

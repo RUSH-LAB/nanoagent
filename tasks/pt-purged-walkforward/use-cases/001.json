@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm setting up walk-forward validation on the attached daily bars. 120 trading days to train, 40 for validation, 20 for test, rolling forward by the test window. Labels are 5-day forward returns and I want a 2-day embargo on top of that. What are the date ranges for each fold?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "prices.csv": "use-cases/files/001/prices.csv"
+  }
+}

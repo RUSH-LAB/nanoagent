@@ -1,4 +1,0 @@
-{
-  "prompt": "Please use the build-folds skill to build the chronological train, validation and test folds with label-maturity purging and embargo sessions, and put the result in answer.json. The sessions are these date strings in this order: 2026-10-01, 2026-10-02, 2026-10-05, 2026-10-06, 2026-10-07, 2026-10-08, 2026-10-09, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-15, 2026-10-16, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30. Use 4 sessions for the train fold, 3 for validation, and 2 for test. The label horizon is 2 and the embargo is 1, so the gap is 3. Keep the exact date strings in that order.",
-  "verifier": "verifiers/verifier_001.py"
-}
