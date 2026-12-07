@@ -1,0 +1,7 @@
+{
+  "prompt": "I need remove_dirty_chars(string, second_string): it should drop from the first string every character that appears anywhere in the second one, keeping the rest in order. Tests are in test_cleaning.py.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "test_cleaning.py": "use-cases/files/005/test_cleaning.py"
+  }
+}

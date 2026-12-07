@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you write remove_Occ for me? It takes a string and a character and removes the first and the last occurrence of that character. My tests are in test_text_tools.py.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "test_text_tools.py": "use-cases/files/001/test_text_tools.py"
+  }
+}

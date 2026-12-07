@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you implement the Newman-Conway sequence as sequence(n), giving its nth number? It starts with 1, 1. The tests are in test_sequences.py.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "test_sequences.py": "use-cases/files/004/test_sequences.py"
+  }
+}

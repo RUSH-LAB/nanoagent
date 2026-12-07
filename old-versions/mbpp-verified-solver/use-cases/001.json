@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you solve MBPP task 11 using the solve-problem skill and put the result in answer.json? The problem: Write a python function to remove first and last occurrence of a given character from the string. The function should be named remove_Occ, and the test setup code is empty. The official tests are: assert remove_Occ(\"hello\",\"l\") == \"heo\", assert remove_Occ(\"abcda\",\"a\") == \"bcd\", and assert remove_Occ(\"PHP\",\"P\") == \"H\".",
-  "verifier": "verifiers/verifier_001.py"
-}
