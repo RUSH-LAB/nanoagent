@@ -1,4 +1,4 @@
 {
-  "prompt": "Someone on the team built this allocation and I think something's off with it. Profile: max position 40%, max sector 70%, no minimum cash, allowed tickers NVTX, ORBL, QNTM, HLXA, MEDR, PWRG, SOLR. Holdings: NVTX -10% (Tech), ORBL 35% (Tech), HLXA 30% (Health), SOLR 25% (Energy), and 15% in cash. What rules does it violate, if any?",
+  "prompt": "Someone on the team built this allocation and I think something's off with it. Profile: max position 40%, max sector 70%, no minimum cash, allowed tickers NVDA, AAPL, MSFT, UNH, JNJ, XOM, CVX. Holdings: NVDA -10% (Tech), AAPL 35% (Tech), UNH 30% (Health), CVX 25% (Energy), and 15% in cash. What rules does it violate, if any?",
   "verifier": "verifiers/verifier_003.py"
 }

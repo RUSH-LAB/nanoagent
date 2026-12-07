@@ -3,7 +3,7 @@
 from constraints import UNIVERSE, answer, check_answer
 
 # The limits and allocation the prompt states.
-HOLDINGS = [('NVTX', 'Tech', 0.1), ('ORBL', 'Tech', 0.2), ('QNTM', 'Tech', 0.15), ('HLXA', 'Health', 0.3), ('PWRG', 'Energy', 0.15)]
+HOLDINGS = [('NVDA', 'Tech', 0.1), ('AAPL', 'Tech', 0.2), ('MSFT', 'Tech', 0.15), ('UNH', 'Health', 0.3), ('XOM', 'Energy', 0.15)]
 EXPECTED = answer(0.3, 0.45, 0.1, UNIVERSE, HOLDINGS, 0.1)
 
 

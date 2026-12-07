@@ -1,4 +1,4 @@
 {
-  "prompt": "Quick check before I send this to the client. Limits: no single position above 30%, no sector above 45%, at least 10% cash, allowed tickers NVTX ORBL QNTM HLXA MEDR PWRG SOLR.\n\nProposal:\nNVTX (Tech) 0.10\nORBL (Tech) 0.20\nQNTM (Tech) 0.15\nHLXA (Health) 0.30\nPWRG (Energy) 0.15\ncash 0.10\n\nA few of these are sitting right on the limits, I want to be sure we're OK.",
+  "prompt": "Quick check before I send this to the client. Limits: no single position above 30%, no sector above 45%, at least 10% cash, allowed tickers NVDA AAPL MSFT UNH JNJ XOM CVX.\n\nProposal:\nNVTX (Tech) 0.10\nORBL (Tech) 0.20\nQNTM (Tech) 0.15\nHLXA (Health) 0.30\nPWRG (Energy) 0.15\ncash 0.10\n\nA few of these are sitting right on the limits, I want to be sure we're OK.",
   "verifier": "verifiers/verifier_002.py"
 }

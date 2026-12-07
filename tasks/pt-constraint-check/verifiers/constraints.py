@@ -9,7 +9,7 @@ from pathlib import Path
 from rules import violations
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
-UNIVERSE = ["NVTX", "ORBL", "QNTM", "HLXA", "MEDR", "PWRG", "SOLR"]
+UNIVERSE = ["NVDA", "AAPL", "MSFT", "UNH", "JNJ", "XOM", "CVX"]
 
 
 def proposal(case, name="proposal.csv"):
