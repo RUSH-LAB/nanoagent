@@ -1,0 +1,10 @@
+{
+  "prompt": "I resumed a download of readings.csv over a couple of days and I'm no longer sure the pieces in downloads all come from the same version of the file. It's supposed to be 2,518 bytes. Can you put it together as readings.csv and tell me if anything's off?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "downloads/bytes_0-999.part": "use-cases/files/003/downloads/bytes_0-999.part",
+    "downloads/bytes_1000-1999.part": "use-cases/files/003/downloads/bytes_1000-1999.part",
+    "downloads/bytes_1800-2299.part": "use-cases/files/003/downloads/bytes_1800-2299.part",
+    "downloads/bytes_2400-2517.part": "use-cases/files/003/downloads/bytes_2400-2517.part"
+  }
+}
