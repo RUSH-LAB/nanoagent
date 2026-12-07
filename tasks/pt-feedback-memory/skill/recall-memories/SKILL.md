@@ -7,7 +7,7 @@ description: Pick which past trade-feedback memories a trading agent should reca
 
 A trading agent keeps a store of memories of past decisions, `memories.csv`: each with an `id`, the investor `profile`, the ticker `symbol`, the market `regime`, when the decision was observed (`observed_at`), when its outcome was resolved (`resolved_at`, empty while unresolved) and an audited `utility` from -100 to 100. For a new decision the person gives a query: a profile, a symbol, a regime, a cutoff time, a lifetime in days (the TTL) and how many memories to return at most.
 
-Timestamps are UTC, written like `2026-10-05T21:00:00Z`; compare them to the second.
+The store's timestamps are UTC, written like `2026-10-05T21:00:00Z`; compare them to the second. The person may give the cutoff in local time: New York time is UTC−4 from the second Sunday of March to the first Sunday of November and UTC−5 otherwise, so 5pm New York time on October 5 is `21:00:00Z`.
 
 ## Which memories are eligible
 
