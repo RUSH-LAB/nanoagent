@@ -1,6 +1,7 @@
 """The case input as the student's solver (rules.solve) takes it: Concur's search export read into Offers (and the
 route's State Travel Management Program contract airline it marks), the request's facts into a Trip, and the
-solver's key written as the skill's answer lines."""
+solver's key written as the skill's answer lines. Every case's dates move with the run: the booking day is the run's
+date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -22,6 +23,7 @@ from contract import (
     Trip,
     TripType,
 )
+from rundate import day, render, today
 from rules import solve
 from world import airport, clock_minutes, days_between
 
@@ -55,13 +57,17 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_export(case):
-    """The case's search_results.csv: every option (one row per flight, an option's rows together), and the
+    """The case's search_results.csv as the run gives it (its dates rendered): every option (one row per flight, an option's rows together), and the
     airline whose fares it marks as the STMP contract's (empty when it marks none)."""
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     contract = {rows[0]["Airline"] for rows in groups.values() if rows[0]["Contract"] == "STMP contract"}
     return [offer(rows) for rows in groups.values()], "".join(contract)
 

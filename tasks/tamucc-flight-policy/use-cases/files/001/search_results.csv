@@ -1,10 +1,10 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
-AMEM-Z9UZ,United Airlines,Economy,242.00,Non-refundable,Sold out,STMP contract,UA 900,IAH,2026-12-02 07:00,DEN,2026-12-02 08:10,2h 10m
-YDT4-8PN3,United Airlines,Business,1180.00,Non-refundable,Available,STMP contract,UA 900,IAH,2026-12-02 07:00,DEN,2026-12-02 08:10,2h 10m
-MPLM-6VM3,American Airlines,Economy,251.00,Non-refundable,Sold out,,AA 2176,IAH,2026-12-02 09:15,DFW,2026-12-02 10:10,0h 55m
-MPLM-6VM3,American Airlines,Economy,251.00,Non-refundable,Sold out,,AA 2989,DFW,2026-12-02 11:15,DEN,2026-12-02 12:00,1h 45m
-764U-P5E9,American Airlines,Business,1240.00,Non-refundable,Available,,AA 2176,IAH,2026-12-02 09:15,DFW,2026-12-02 10:10,0h 55m
-764U-P5E9,American Airlines,Business,1240.00,Non-refundable,Available,,AA 2989,DFW,2026-12-02 11:15,DEN,2026-12-02 12:00,1h 45m
-4Q7J-4GV5,Southwest Airlines,Economy,219.00,Non-refundable,Sold out,,WN 1329,IAH,2026-12-02 11:20,DEN,2026-12-02 12:30,2h 10m
-NKQA-W6YC,United Airlines,Economy,264.00,Non-refundable,Sold out,STMP contract,UA 1306,IAH,2026-12-02 17:30,DEN,2026-12-02 18:40,2h 10m
-ZS83-T6CH,United Airlines,Business,1060.00,Non-refundable,Available,STMP contract,UA 1306,IAH,2026-12-02 17:30,DEN,2026-12-02 18:40,2h 10m
+AMEM-Z9UZ,United Airlines,Economy,242.00,Non-refundable,Sold out,STMP contract,UA 900,IAH,{{+1d}} 07:00,DEN,{{+1d}} 08:10,2h 10m
+YDT4-8PN3,United Airlines,Business,1180.00,Non-refundable,Available,STMP contract,UA 900,IAH,{{+1d}} 07:00,DEN,{{+1d}} 08:10,2h 10m
+MPLM-6VM3,American Airlines,Economy,251.00,Non-refundable,Sold out,,AA 2176,IAH,{{+1d}} 09:15,DFW,{{+1d}} 10:10,0h 55m
+MPLM-6VM3,American Airlines,Economy,251.00,Non-refundable,Sold out,,AA 2989,DFW,{{+1d}} 11:15,DEN,{{+1d}} 12:00,1h 45m
+764U-P5E9,American Airlines,Business,1240.00,Non-refundable,Available,,AA 2176,IAH,{{+1d}} 09:15,DFW,{{+1d}} 10:10,0h 55m
+764U-P5E9,American Airlines,Business,1240.00,Non-refundable,Available,,AA 2989,DFW,{{+1d}} 11:15,DEN,{{+1d}} 12:00,1h 45m
+4Q7J-4GV5,Southwest Airlines,Economy,219.00,Non-refundable,Sold out,,WN 1329,IAH,{{+1d}} 11:20,DEN,{{+1d}} 12:30,2h 10m
+NKQA-W6YC,United Airlines,Economy,264.00,Non-refundable,Sold out,STMP contract,UA 1306,IAH,{{+1d}} 17:30,DEN,{{+1d}} 18:40,2h 10m
+ZS83-T6CH,United Airlines,Business,1060.00,Non-refundable,Available,STMP contract,UA 1306,IAH,{{+1d}} 17:30,DEN,{{+1d}} 18:40,2h 10m

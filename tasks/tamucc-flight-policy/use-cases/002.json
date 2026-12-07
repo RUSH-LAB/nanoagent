@@ -1,6 +1,7 @@
 {
-  "prompt": "Our Provost, Dr. Luis Garza, is in Dallas and needs to fly to Austin on the morning of March 2nd to testify before the House Higher Education Committee at 1 pm on our request for state funding of the new science building. He needs to be in Austin by 11:30 to make it. State funds, economy. The Chief of Staff approved his travel request, nobody else has signed anything yet. Concur search attached.",
+  "prompt": "Our Provost, Dr. Luis Garza, is in Dallas and needs to fly to Austin on the morning of {{+22d|%B %o}} to testify before the House Higher Education Committee at 1 pm on our request for state funding of the new science building. He needs to be in Austin by 11:30 to make it. State funds, economy. The Chief of Staff approved his travel request, nobody else has signed anything yet. Concur search attached.",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

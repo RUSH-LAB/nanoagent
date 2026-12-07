@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
-3SV3-VHYD,American Airlines,Economy,455.00,Non-refundable,Available,,AA 1103,IAH,2027-02-22 07:00,DFW,2027-02-22 07:55,0h 55m
-3SV3-VHYD,American Airlines,Economy,455.00,Non-refundable,Available,,AA 515,DFW,2027-02-22 09:05,MEX,2027-02-22 11:25,2h 20m
-ANTM-PA89,Aeromexico,Economy,298.00,Non-refundable,Available,,AM 1587,IAH,2027-02-22 08:30,MEX,2027-02-22 10:30,2h 00m
-Q4CH-VFXU,United Airlines,Economy,412.00,Non-refundable,Available,,UA 1552,IAH,2027-02-22 09:45,MEX,2027-02-22 11:45,2h 00m
-JNYQ-6MPA,Aeromexico,Economy,335.00,Non-refundable,Available,,AM 2266,IAH,2027-02-22 13:15,MEX,2027-02-22 15:15,2h 00m
+3SV3-VHYD,American Airlines,Economy,455.00,Non-refundable,Available,,AA 1103,IAH,{{+35d}} 07:00,DFW,{{+35d}} 07:55,0h 55m
+3SV3-VHYD,American Airlines,Economy,455.00,Non-refundable,Available,,AA 515,DFW,{{+35d}} 09:05,MEX,{{+35d}} 11:25,2h 20m
+ANTM-PA89,Aeromexico,Economy,298.00,Non-refundable,Available,,AM 1587,IAH,{{+35d}} 08:30,MEX,{{+35d}} 10:30,2h 00m
+Q4CH-VFXU,United Airlines,Economy,412.00,Non-refundable,Available,,UA 1552,IAH,{{+35d}} 09:45,MEX,{{+35d}} 11:45,2h 00m
+JNYQ-6MPA,Aeromexico,Economy,335.00,Non-refundable,Available,,AM 2266,IAH,{{+35d}} 13:15,MEX,{{+35d}} 15:15,2h 00m
