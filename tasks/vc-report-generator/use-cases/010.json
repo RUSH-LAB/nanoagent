@@ -1,0 +1,7 @@
+{
+  "prompt": "Heap, the analytics company out of Seattle, came through our inbox in 2015. Using the YC export I attached, what were its competitors, its risk score and our recommendation for that year?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

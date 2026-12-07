@@ -1,0 +1,7 @@
+{
+  "prompt": "Someone in our biotech software meeting asked who in our YC export sits in the same industry as Benchling. Could you go through the whole attached list and give me every company that shares an industry with Benchling, and what they share?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "companies.csv": "use-cases/files/010/companies.csv"
+  }
+}

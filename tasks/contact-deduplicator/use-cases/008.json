@@ -1,0 +1,7 @@
+{
+  "prompt": "Our office manager thinks the Outlook address book is full of doubles, Sarah Mitchell and Tom Hargreaves both show up twice for a start. Export attached. Which entries are actually duplicates?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Outlook Contacts.csv": "use-cases/files/008/Outlook Contacts.csv"
+  }
+}

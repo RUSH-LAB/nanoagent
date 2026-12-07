@@ -1,0 +1,7 @@
+{
+  "prompt": "my partner wants consumer companies from the winter 2016 and winter 2017 batches. can you go through the yc directory page i saved and tell me which ones fit",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

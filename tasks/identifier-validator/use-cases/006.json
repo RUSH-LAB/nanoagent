@@ -1,0 +1,4 @@
+{
+  "prompt": "My new landlord in Lyon texted me the IBAN for the deposit: fr76 3000 6000 0112 3456 7890 189. Before I wire 1,800 euros, can you check that it's a valid IBAN?",
+  "verifier": "verifiers/verifier_006.py"
+}
