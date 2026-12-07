@@ -1,5 +1,5 @@
 {
-  "prompt": "We had a rough afternoon on the 31st and I'm writing the incident summary. Here's the load balancer's access log from noon on the 31st to noon on the 1st. Which endpoint's server errors hit the most users, how many users was that, and how many users got a server error from anything at all?",
+  "prompt": "Rough afternoon on Halloween, and I've been asked to write the incident summary. Attached is the load balancer's access log from noon on the 31st to noon the next day. For the summary I need to know which endpoint's server errors reached the most users and how many that was, and how many users got a server error from anything at all.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "lb-access-oct31.csv": "use-cases/files/001/traffic/traffic-7-12000.csv"

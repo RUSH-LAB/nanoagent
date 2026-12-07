@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you size this incident from the attached access log? I need the endpoint whose 5xx responses reached the most users, that user count, and the overall number of users who got any 5xx.",
+  "prompt": "Can you size the incident from the evening of the 25th? The access log export is attached. I'm after the endpoint whose 5xx responses reached the most users, that number of users, and how many users got any 5xx at all.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "requests-export.csv": "use-cases/files/005/traffic/traffic-58-10000.csv"
