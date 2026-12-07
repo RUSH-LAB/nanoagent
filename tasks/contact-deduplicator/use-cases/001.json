@@ -1,5 +1,5 @@
 {
-  "prompt": "I exported my phone's contacts to contacts.vcf. I'm pretty sure some people are in there two or three times. Which ones are duplicates?",
+  "prompt": "I exported my phone's contacts, the file's attached. I'm pretty sure some people are in there two or three times. Which ones are duplicates?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "contacts.vcf": "use-cases/files/001/contacts.vcf"

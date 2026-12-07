@@ -1,5 +1,5 @@
 {
-  "prompt": "My mum keeps saying her address book has doubles in it. I've got her Contacts.vcf here, can you check whether any of the entries are actually duplicates?",
+  "prompt": "My mum keeps saying her address book has doubles in it. I've exported her contacts and attached them, can you check whether any of the entries are actually duplicates?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "Contacts.vcf": "use-cases/files/004/Contacts.vcf"
