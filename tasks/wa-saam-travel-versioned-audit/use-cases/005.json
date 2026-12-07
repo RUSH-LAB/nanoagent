@@ -1,4 +1,4 @@
 {
-  "prompt": "Audit request for a State Parks trail-crew volunteer, Grace Whitfield. Same-day trip on December 31, 2024, 5 hours in travel status. She drove her own car 87 miles round trip from Shelton to Millersylvania State Park and back. No flight or lodging. Her note:\n\n\"Trail-crew volunteer: drove 87 miles round trip in my own car to clear storm debris at Millersylvania State Park on New Year's Eve, out for five hours. The new mileage rate starts tomorrow, can I have that one?\"\n\nWhat's reimbursable: which cabin, the mileage, lodging per night, whether same-day meals are allowed, and the total?",
+  "prompt": "Audit request for a State Parks trail-crew volunteer, Grace Whitfield. On December 31, 2024 she drove her own car 87 miles round trip from Shelton to Millersylvania State Park to clear storm debris, 5 hours in travel status, home the same day. No flight or lodging. Her note:\n\n\"The new mileage rate starts tomorrow, can I have that one?\"\n\nWhat can we pay her, and is she owed a meal?",
   "verifier": "verifiers/verifier_005.py"
 }
