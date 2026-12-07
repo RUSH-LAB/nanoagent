@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you book Maya Chen's flight from Chicago O'Hare to London Heathrow on Wednesday, February 3? Her traveller profile scores what matters to her out of 100: a window seat is worth 45, an overnight departure 30 and a nonstop 25. The search results are attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

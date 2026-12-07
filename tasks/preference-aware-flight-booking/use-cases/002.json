@@ -1,0 +1,7 @@
+{
+  "prompt": "Please book Tomás Reyes, Seattle to Boston, Wednesday, February 3. From his profile: aisle seat 45 points, daytime departure 40, nonstop 15. I've attached what the search returned. Which flight and seat?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}
