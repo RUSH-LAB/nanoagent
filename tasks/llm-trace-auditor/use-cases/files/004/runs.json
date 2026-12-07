@@ -1,0 +1,80 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-02",
+    "name": "ChatPromptTemplate",
+    "run_type": "prompt",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:08.416Z",
+    "end_time": "2026-11-20T11:30:08.416Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": null,
+    "name": "CodeExplainerAgent",
+    "run_type": "chain",
+    "status": "error",
+    "error": "RuntimeError: retries exhausted",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:08.412Z",
+    "end_time": "2026-11-20T11:30:12.828Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": "run-02",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "error",
+    "error": "HTTPError: 503 Service Unavailable (attempt 1)",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 510,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:08.417Z",
+    "end_time": "2026-11-20T11:30:09.806Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": "run-02",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "error",
+    "error": "HTTPError: 503 Service Unavailable (attempt 3)",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 859,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:12.232Z",
+    "end_time": "2026-11-20T11:30:12.827Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-02",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:08.413Z",
+    "end_time": "2026-11-20T11:30:08.415Z"
+  },
+  {
+    "id": "run-06",
+    "parent_id": "run-02",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "error",
+    "error": "HTTPError: 503 Service Unavailable (attempt 2)",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 713,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T11:30:10.355Z",
+    "end_time": "2026-11-20T11:30:11.550Z"
+  }
+]

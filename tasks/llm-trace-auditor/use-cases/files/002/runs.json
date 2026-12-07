@@ -1,0 +1,93 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-03",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 672,
+    "completion_tokens": 255,
+    "start_time": "2026-11-18T09:15:02.896Z",
+    "end_time": "2026-11-18T09:15:04.132Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-05",
+    "name": "full_scan_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:02.873Z",
+    "end_time": "2026-11-18T09:15:02.891Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": null,
+    "name": "CompareRetrievers",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:02.871Z",
+    "end_time": "2026-11-18T09:15:04.133Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": "run-05",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:02.873Z",
+    "end_time": "2026-11-18T09:15:02.876Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-03",
+    "name": "RunnableParallel<lsh,full_scan>",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:02.872Z",
+    "end_time": "2026-11-18T09:15:02.892Z"
+  },
+  {
+    "id": "run-06",
+    "parent_id": "run-03",
+    "name": "StrOutputParser",
+    "run_type": "parser",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:04.133Z",
+    "end_time": "2026-11-18T09:15:04.133Z"
+  },
+  {
+    "id": "run-07",
+    "parent_id": "run-03",
+    "name": "ChatPromptTemplate",
+    "run_type": "prompt",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-18T09:15:02.893Z",
+    "end_time": "2026-11-18T09:15:02.895Z"
+  }
+]

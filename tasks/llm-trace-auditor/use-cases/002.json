@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is runs.json, one trace from the RAG explainer where two retrievers run side by side. Please give me the full audit of it. Prices: Qwen/Qwen2.5-Coder-1.5B-Instruct is $0.5 per million input tokens and $1.5 per million output tokens.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "runs.json": "use-cases/files/002/runs.json"
+  }
+}

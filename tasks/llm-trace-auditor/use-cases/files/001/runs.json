@@ -1,0 +1,80 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-04",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "error",
+    "error": "TimeoutError: inference endpoint did not answer",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 834,
+    "completion_tokens": 0,
+    "start_time": "2026-11-17T14:02:31.215Z",
+    "end_time": "2026-11-17T14:02:32.485Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-04",
+    "name": "ChatPromptTemplate",
+    "run_type": "prompt",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-17T14:02:31.212Z",
+    "end_time": "2026-11-17T14:02:31.214Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": "run-04",
+    "name": "StrOutputParser",
+    "run_type": "parser",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-17T14:02:36.550Z",
+    "end_time": "2026-11-17T14:02:36.551Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": null,
+    "name": "CodeExplainerAgent",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-17T14:02:31.204Z",
+    "end_time": "2026-11-17T14:02:36.552Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-04",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-17T14:02:31.205Z",
+    "end_time": "2026-11-17T14:02:31.211Z"
+  },
+  {
+    "id": "run-06",
+    "parent_id": "run-04",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 492,
+    "completion_tokens": 356,
+    "start_time": "2026-11-17T14:02:33.022Z",
+    "end_time": "2026-11-17T14:02:36.549Z"
+  }
+]
