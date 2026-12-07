@@ -1,0 +1,57 @@
+{
+  "traveller_name": "Alberto Sanz",
+  "traveller_title": "Maritime Cybersecurity Expert",
+  "passenger": "STAFF_MEMBER",
+  "accompanies": "",
+  "place_of_employment": "Madrid, Spain",
+  "origin": {
+    "code": "MAD",
+    "name": "Adolfo Suarez Madrid-Barajas Airport",
+    "city": "Madrid",
+    "country": "ES"
+  },
+  "destination": {
+    "code": "DOH",
+    "name": "Hamad International Airport",
+    "city": "Doha",
+    "country": "QA"
+  },
+  "travel_date": "2026-12-02",
+  "booking_date": "2026-11-24",
+  "travel_kind": "MISSION",
+  "purpose": "Port cybersecurity workshop, Doha, 3 December from 09:00",
+  "must_land_by": "",
+  "settledness": "FIRM",
+  "costs_met_by": "AGENCY",
+  "rail_km": 0,
+  "rail_fare_cents": 0,
+  "rail_minutes": 0,
+  "planned_return": "Doha to Madrid via Istanbul on 4 December, booked separately, scheduled at 235 and 230 minutes",
+  "planned_return_minutes": [
+    235,
+    230
+  ],
+  "approvals": [
+    {
+      "signer_name": "Javier Ortega",
+      "signer_title": "Head of Unit",
+      "role": "LINE_MANAGER",
+      "subject": "MISSION_ORDER",
+      "outcome": "GRANTED",
+      "wording": "Mission order signed: Madrid to Doha, 2-4 December, by air.",
+      "given_on": "2026-11-20"
+    },
+    {
+      "signer_name": "Eleni Papadaki",
+      "signer_title": "Head of Resources, authorising officer for commitments",
+      "role": "AUTHORISING_OFFICER",
+      "subject": "MISSION_ORDER",
+      "outcome": "GRANTED",
+      "wording": "Mission order signed: Madrid to Doha, 2-4 December, by air.",
+      "given_on": "2026-11-20"
+    }
+  ],
+  "notes": [
+    "No train route links Madrid and Doha."
+  ]
+}

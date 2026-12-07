@@ -1,8 +1,0 @@
-{
-  "prompt": "Sabine Krüger sent this: \"Please book me a flight to Munich on Wednesday 9 December for Thursday morning's standards meeting.\" Her trip record is in trip.json and the flight search for that day is in offers.json. What do we do?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}

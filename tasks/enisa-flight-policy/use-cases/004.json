@@ -1,0 +1,8 @@
+{
+  "prompt": "Request from Lucía Romero: \"Please book me to Amsterdam on Tuesday 15 December for the threat-landscape meeting the next morning, on a ticket I can change, just in case. If the guide doesn't allow a changeable one, book what it allows. I have to be at the meeting.\" I've put her mission record and the Madrid to Amsterdam fares in the folder. Which fare do we buy?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

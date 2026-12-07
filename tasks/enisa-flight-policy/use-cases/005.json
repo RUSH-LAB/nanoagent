@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, could you handle Thomas Jansen's Dubai booking? He says: \"I'm speaking at the Gulf cyber resilience forum in Dubai on Tuesday 8 December. I'd like the nonstop on Monday the 7th if possible, economy is fine.\" The trip and the offers I pulled from the tool are in the two files. Can I just book the KLM nonstop?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

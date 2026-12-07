@@ -1,0 +1,8 @@
+{
+  "prompt": "Anja Becker needs a flight for Thursday. Her message: \"The incident-response workshop in Copenhagen starts at 12:00 on Thursday 3 December and I have to land by 11:00 to get there. A same-day flight from Frankfurt, please, the cheapest one that works.\" Her mission record is in trip.json and the fares from the booking tool are in offers.json. Which one do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

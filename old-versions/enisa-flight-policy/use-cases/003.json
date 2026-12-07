@@ -1,8 +1,0 @@
-{
-  "prompt": "Julien Moreau wrote: \"I have to be at the Rome meeting at 11:00 on Wednesday 2 December and land by 10:00. I'm not a fan of the 6:45 flight, but my head of unit has signed off on an early start for this one. Book whatever the guide says.\"\n\nI've exported his trip record (trip.json) and the Paris-Rome search (offers.json). Which ticket should I buy?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
-  }
-}

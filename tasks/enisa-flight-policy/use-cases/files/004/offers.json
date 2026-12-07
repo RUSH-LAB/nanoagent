@@ -1,0 +1,126 @@
+[
+  {
+    "offer_id": "23W4-BT3M",
+    "carrier": "Iberia",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 16800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "IB 1052",
+        "origin": "MAD",
+        "destination": "AMS",
+        "depart_local": "2026-12-15 09:15",
+        "arrive_local": "2026-12-15 11:30",
+        "depart_utc": "2026-12-15 08:15",
+        "arrive_utc": "2026-12-15 10:30",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 135,
+    "elapsed_minutes": 135,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "UJXR-A8SN",
+    "carrier": "Iberia",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 30500,
+    "seats_available": true,
+    "refundable": true,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "IB 1052",
+        "origin": "MAD",
+        "destination": "AMS",
+        "depart_local": "2026-12-15 09:15",
+        "arrive_local": "2026-12-15 11:30",
+        "depart_utc": "2026-12-15 08:15",
+        "arrive_utc": "2026-12-15 10:30",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 135,
+    "elapsed_minutes": 135,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "MJFW-YSKH",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 15900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "KL 1832",
+        "origin": "MAD",
+        "destination": "AMS",
+        "depart_local": "2026-12-15 14:20",
+        "arrive_local": "2026-12-15 16:35",
+        "depart_utc": "2026-12-15 13:20",
+        "arrive_utc": "2026-12-15 15:35",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 135,
+    "elapsed_minutes": 135,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "XZWS-NLFP",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 33800,
+    "seats_available": true,
+    "refundable": true,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "KL 1832",
+        "origin": "MAD",
+        "destination": "AMS",
+        "depart_local": "2026-12-15 14:20",
+        "arrive_local": "2026-12-15 16:35",
+        "depart_utc": "2026-12-15 13:20",
+        "arrive_utc": "2026-12-15 15:35",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 135,
+    "elapsed_minutes": 135,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "prompt": "sabine krüger asked for a flight Frankfurt to Munich on wednesday 9 december for thursday morning's standards meeting. trip.json and offers.json attached, can you tell me what to book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

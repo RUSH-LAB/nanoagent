@@ -1,0 +1,8 @@
+{
+  "prompt": "Alberto Sanz wrote in about Doha: \"Business class to Doha on Wednesday 2 December, please, it's a long day of flying. If the guide doesn't allow it, economy. The workshop starts Thursday morning.\" Trip record and search results attached. What should I book for him?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip.json": "use-cases/files/002/trip.json",
+    "offers.json": "use-cases/files/002/offers.json"
+  }
+}

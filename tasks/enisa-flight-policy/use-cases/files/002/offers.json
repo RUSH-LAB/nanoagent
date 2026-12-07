@@ -1,0 +1,182 @@
+[
+  {
+    "offer_id": "WHBS-FQ2S",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 43000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 1567",
+        "origin": "MAD",
+        "destination": "IST",
+        "depart_local": "2026-12-02 08:30",
+        "arrive_local": "2026-12-02 14:15",
+        "depart_utc": "2026-12-02 07:30",
+        "arrive_utc": "2026-12-02 11:15",
+        "scheduled_minutes": 225
+      },
+      {
+        "flight_number": "TK 2780",
+        "origin": "IST",
+        "destination": "DOH",
+        "depart_local": "2026-12-02 15:25",
+        "arrive_local": "2026-12-02 19:15",
+        "depart_utc": "2026-12-02 12:25",
+        "arrive_utc": "2026-12-02 16:15",
+        "scheduled_minutes": 230
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 455,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "RE3P-HDQ8",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 149000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 1567",
+        "origin": "MAD",
+        "destination": "IST",
+        "depart_local": "2026-12-02 08:30",
+        "arrive_local": "2026-12-02 14:15",
+        "depart_utc": "2026-12-02 07:30",
+        "arrive_utc": "2026-12-02 11:15",
+        "scheduled_minutes": 225
+      },
+      {
+        "flight_number": "TK 2780",
+        "origin": "IST",
+        "destination": "DOH",
+        "depart_local": "2026-12-02 15:25",
+        "arrive_local": "2026-12-02 19:15",
+        "depart_utc": "2026-12-02 12:25",
+        "arrive_utc": "2026-12-02 16:15",
+        "scheduled_minutes": 230
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 455,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "PR4Q-7LHG",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 45500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 32",
+        "origin": "MAD",
+        "destination": "IST",
+        "depart_local": "2026-12-02 10:05",
+        "arrive_local": "2026-12-02 15:50",
+        "depart_utc": "2026-12-02 09:05",
+        "arrive_utc": "2026-12-02 12:50",
+        "scheduled_minutes": 225
+      },
+      {
+        "flight_number": "TK 2136",
+        "origin": "IST",
+        "destination": "DOH",
+        "depart_local": "2026-12-02 17:00",
+        "arrive_local": "2026-12-02 20:50",
+        "depart_utc": "2026-12-02 14:00",
+        "arrive_utc": "2026-12-02 17:50",
+        "scheduled_minutes": 230
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 455,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "GG27-GN6Y",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 158000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 32",
+        "origin": "MAD",
+        "destination": "IST",
+        "depart_local": "2026-12-02 10:05",
+        "arrive_local": "2026-12-02 15:50",
+        "depart_utc": "2026-12-02 09:05",
+        "arrive_utc": "2026-12-02 12:50",
+        "scheduled_minutes": 225
+      },
+      {
+        "flight_number": "TK 2136",
+        "origin": "IST",
+        "destination": "DOH",
+        "depart_local": "2026-12-02 17:00",
+        "arrive_local": "2026-12-02 20:50",
+        "depart_utc": "2026-12-02 14:00",
+        "arrive_utc": "2026-12-02 17:50",
+        "scheduled_minutes": 230
+      }
+    ],
+    "layover_minutes": [
+      70
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 455,
+    "elapsed_minutes": 525,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

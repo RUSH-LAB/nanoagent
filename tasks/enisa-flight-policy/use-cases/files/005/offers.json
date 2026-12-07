@@ -1,0 +1,109 @@
+[
+  {
+    "offer_id": "KWE4-ARAC",
+    "carrier": "Turkish Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 31000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "TK 1436",
+        "origin": "AMS",
+        "destination": "IST",
+        "depart_local": "2026-12-07 09:05",
+        "arrive_local": "2026-12-07 14:10",
+        "depart_utc": "2026-12-07 08:05",
+        "arrive_utc": "2026-12-07 11:10",
+        "scheduled_minutes": 185
+      },
+      {
+        "flight_number": "TK 944",
+        "origin": "IST",
+        "destination": "DXB",
+        "depart_local": "2026-12-07 15:40",
+        "arrive_local": "2026-12-07 20:45",
+        "depart_utc": "2026-12-07 12:40",
+        "arrive_utc": "2026-12-07 16:45",
+        "scheduled_minutes": 245
+      }
+    ],
+    "layover_minutes": [
+      90
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 430,
+    "elapsed_minutes": 520,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "5XFA-J4F9",
+    "carrier": "KLM",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 114000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "KL 1498",
+        "origin": "AMS",
+        "destination": "DXB",
+        "depart_local": "2026-12-07 10:20",
+        "arrive_local": "2026-12-07 19:45",
+        "depart_utc": "2026-12-07 09:20",
+        "arrive_utc": "2026-12-07 15:45",
+        "scheduled_minutes": 385
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 385,
+    "elapsed_minutes": 385,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "R7QY-4RXU",
+    "carrier": "Emirates",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 119000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "EK 284",
+        "origin": "AMS",
+        "destination": "DXB",
+        "depart_local": "2026-12-07 11:50",
+        "arrive_local": "2026-12-07 21:15",
+        "depart_utc": "2026-12-07 10:50",
+        "arrive_utc": "2026-12-07 17:15",
+        "scheduled_minutes": 385
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 385,
+    "elapsed_minutes": 385,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
