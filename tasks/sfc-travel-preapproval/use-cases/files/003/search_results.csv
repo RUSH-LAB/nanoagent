@@ -1,21 +1,21 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3100,ORD,{{+98d}} 05:45,ATL,{{+98d}} 08:40,1h 55m
-3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3622,ATL,{{+98d}} 10:15,MIA,{{+98d}} 12:10,1h 55m
-3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3899,MIA,{{+98d}} 13:45,SJU,{{+98d}} 17:30,2h 45m
-JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3100,ORD,{{+98d}} 05:45,ATL,{{+98d}} 08:40,1h 55m
-JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3622,ATL,{{+98d}} 10:15,MIA,{{+98d}} 12:10,1h 55m
-JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3899,MIA,{{+98d}} 13:45,SJU,{{+98d}} 17:30,2h 45m
-L73T-PTLG,American Airlines,Economy,835.00,Available,No,Outbound,AA 1402,ORD,{{+98d}} 08:00,JFK,{{+98d}} 11:20,2h 20m
-L73T-PTLG,American Airlines,Economy,835.00,Available,No,Outbound,AA 2501,JFK,{{+98d}} 13:10,SJU,{{+98d}} 18:05,3h 55m
-MB6Y-2URW,American Airlines,Business,2180.00,Available,No,Outbound,AA 1402,ORD,{{+98d}} 08:00,JFK,{{+98d}} 11:20,2h 20m
-MB6Y-2URW,American Airlines,Business,2180.00,Available,No,Outbound,AA 2501,JFK,{{+98d}} 13:10,SJU,{{+98d}} 18:05,3h 55m
-DLSN-QN86,Delta Air Lines,Economy,799.00,Available,No,Outbound,DL 1300,ORD,{{+98d}} 07:10,ATL,{{+98d}} 10:05,1h 55m
-DLSN-QN86,Delta Air Lines,Economy,799.00,Available,No,Outbound,DL 2290,ATL,{{+98d}} 11:50,SJU,{{+98d}} 16:10,3h 20m
-EVPQ-BAKF,Delta Air Lines,Business,2080.00,Available,No,Outbound,DL 1300,ORD,{{+98d}} 07:10,ATL,{{+98d}} 10:05,1h 55m
-EVPQ-BAKF,Delta Air Lines,Business,2080.00,Available,No,Outbound,DL 2290,ATL,{{+98d}} 11:50,SJU,{{+98d}} 16:10,3h 20m
-W9SM-4CHE,United Airlines,Economy,775.00,Available,No,Outbound,UA 1406,ORD,{{+98d}} 08:45,SJU,{{+98d}} 15:35,4h 50m
-ML7Z-FW2Z,United Airlines,Business,2050.00,Available,No,Outbound,UA 1406,ORD,{{+98d}} 08:45,SJU,{{+98d}} 15:35,4h 50m
-X3VH-DUWR,American Airlines,Economy,810.00,Available,No,Outbound,AA 1912,ORD,{{+98d}} 06:30,MIA,{{+98d}} 10:35,3h 05m
-X3VH-DUWR,American Airlines,Economy,810.00,Available,No,Outbound,AA 2471,MIA,{{+98d}} 12:10,SJU,{{+98d}} 15:50,2h 40m
-P7XB-5AJM,American Airlines,Business,2140.00,Available,No,Outbound,AA 1912,ORD,{{+98d}} 06:30,MIA,{{+98d}} 10:35,3h 05m
-P7XB-5AJM,American Airlines,Business,2140.00,Available,No,Outbound,AA 2471,MIA,{{+98d}} 12:10,SJU,{{+98d}} 15:50,2h 40m
+3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3100,ORD,{{+98d>work}} 05:45,ATL,{{+98d>work}} 08:40,1h 55m
+3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3622,ATL,{{+98d>work}} 10:15,MIA,{{+98d>work}} 12:10,1h 55m
+3K92-ERN2,Delta Air Lines,Economy,690.00,Available,No,Outbound,DL 3899,MIA,{{+98d>work}} 13:45,SJU,{{+98d>work}} 17:30,2h 45m
+JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3100,ORD,{{+98d>work}} 05:45,ATL,{{+98d>work}} 08:40,1h 55m
+JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3622,ATL,{{+98d>work}} 10:15,MIA,{{+98d>work}} 12:10,1h 55m
+JK8Z-DETT,Delta Air Lines,Business,1850.00,Available,No,Outbound,DL 3899,MIA,{{+98d>work}} 13:45,SJU,{{+98d>work}} 17:30,2h 45m
+L73T-PTLG,American Airlines,Economy,835.00,Available,No,Outbound,AA 1402,ORD,{{+98d>work}} 08:00,JFK,{{+98d>work}} 11:20,2h 20m
+L73T-PTLG,American Airlines,Economy,835.00,Available,No,Outbound,AA 2501,JFK,{{+98d>work}} 13:10,SJU,{{+98d>work}} 18:05,3h 55m
+MB6Y-2URW,American Airlines,Business,2180.00,Available,No,Outbound,AA 1402,ORD,{{+98d>work}} 08:00,JFK,{{+98d>work}} 11:20,2h 20m
+MB6Y-2URW,American Airlines,Business,2180.00,Available,No,Outbound,AA 2501,JFK,{{+98d>work}} 13:10,SJU,{{+98d>work}} 18:05,3h 55m
+DLSN-QN86,Delta Air Lines,Economy,799.00,Available,No,Outbound,DL 1300,ORD,{{+98d>work}} 07:10,ATL,{{+98d>work}} 10:05,1h 55m
+DLSN-QN86,Delta Air Lines,Economy,799.00,Available,No,Outbound,DL 2290,ATL,{{+98d>work}} 11:50,SJU,{{+98d>work}} 16:10,3h 20m
+EVPQ-BAKF,Delta Air Lines,Business,2080.00,Available,No,Outbound,DL 1300,ORD,{{+98d>work}} 07:10,ATL,{{+98d>work}} 10:05,1h 55m
+EVPQ-BAKF,Delta Air Lines,Business,2080.00,Available,No,Outbound,DL 2290,ATL,{{+98d>work}} 11:50,SJU,{{+98d>work}} 16:10,3h 20m
+W9SM-4CHE,United Airlines,Economy,775.00,Available,No,Outbound,UA 1406,ORD,{{+98d>work}} 08:45,SJU,{{+98d>work}} 15:35,4h 50m
+ML7Z-FW2Z,United Airlines,Business,2050.00,Available,No,Outbound,UA 1406,ORD,{{+98d>work}} 08:45,SJU,{{+98d>work}} 15:35,4h 50m
+X3VH-DUWR,American Airlines,Economy,810.00,Available,No,Outbound,AA 1912,ORD,{{+98d>work}} 06:30,MIA,{{+98d>work}} 10:35,3h 05m
+X3VH-DUWR,American Airlines,Economy,810.00,Available,No,Outbound,AA 2471,MIA,{{+98d>work}} 12:10,SJU,{{+98d>work}} 15:50,2h 40m
+P7XB-5AJM,American Airlines,Business,2140.00,Available,No,Outbound,AA 1912,ORD,{{+98d>work}} 06:30,MIA,{{+98d>work}} 10:35,3h 05m
+P7XB-5AJM,American Airlines,Business,2140.00,Available,No,Outbound,AA 2471,MIA,{{+98d>work}} 12:10,SJU,{{+98d>work}} 15:50,2h 40m

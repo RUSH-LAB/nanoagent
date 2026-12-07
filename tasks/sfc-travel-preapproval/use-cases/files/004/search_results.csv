@@ -1,28 +1,28 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-TW26-XWBT,Lufthansa,Economy,1195.00,Available,No,Outbound,LH 419,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
-TW26-XWBT,Lufthansa,Economy,1195.00,Available,No,Outbound,LH 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
-9BFX-ZDQ7,Lufthansa,Premium Economy,2210.00,Available,No,Outbound,LH 419,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
-9BFX-ZDQ7,Lufthansa,Premium Economy,2210.00,Available,No,Outbound,LH 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
-4CFM-SJAL,Lufthansa,Business,3980.00,Available,No,Outbound,LH 419,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
-4CFM-SJAL,Lufthansa,Business,3980.00,Available,No,Outbound,LH 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
-HAKL-VDSD,British Airways,Economy,990.00,Available,No,Outbound,BA 216,IAD,{{+10d}} 18:20,LHR,{{+11d}} 06:15,6h 55m
-HAKL-VDSD,British Airways,Economy,990.00,Available,No,Outbound,BA 430,LHR,{{+11d}} 08:30,AMS,{{+11d}} 10:45,1h 15m
-HAKL-VDSD,KLM,Economy,990.00,Available,No,Outbound,KL 1931,AMS,{{+11d}} 11:30,GVA,{{+11d}} 13:05,1h 35m
-9V8A-ENE9,British Airways,Business,3650.00,Available,No,Outbound,BA 216,IAD,{{+10d}} 18:20,LHR,{{+11d}} 06:15,6h 55m
-9V8A-ENE9,British Airways,Business,3650.00,Available,No,Outbound,BA 430,LHR,{{+11d}} 08:30,AMS,{{+11d}} 10:45,1h 15m
-9V8A-ENE9,KLM,Business,3650.00,Available,No,Outbound,KL 1931,AMS,{{+11d}} 11:30,GVA,{{+11d}} 13:05,1h 35m
-ABF4-UCXZ,Swiss,Economy,1280.00,Available,No,Outbound,LX 73,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
-ABF4-UCXZ,Swiss,Economy,1280.00,Available,No,Outbound,LX 2806,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
-2M5G-KWDD,Swiss,Premium Economy,2360.00,Available,No,Outbound,LX 73,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
-2M5G-KWDD,Swiss,Premium Economy,2360.00,Available,No,Outbound,LX 2806,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
-N9YV-3FQU,Swiss,Business,4200.00,Available,No,Outbound,LX 73,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
-N9YV-3FQU,Swiss,Business,4200.00,Available,No,Outbound,LX 2806,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
-3F9M-QJ94,KLM,Economy,1240.00,Available,No,Outbound,KL 652,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
-3F9M-QJ94,KLM,Economy,1240.00,Available,No,Outbound,KL 1925,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
-A47S-TH4A,KLM,Premium Economy,2300.00,Available,No,Outbound,KL 652,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
-A47S-TH4A,KLM,Premium Economy,2300.00,Available,No,Outbound,KL 1925,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
-DTU4-5MAP,KLM,Business,4050.00,Available,No,Outbound,KL 652,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
-DTU4-5MAP,KLM,Business,4050.00,Available,No,Outbound,KL 1925,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
-TN3P-CJUX,United Airlines,Economy,1310.00,Available,No,Outbound,UA 974,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m
-H83Q-JTBW,United Airlines,Premium Economy,2400.00,Available,No,Outbound,UA 974,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m
-GP66-5AX7,United Airlines,Business,4300.00,Available,No,Outbound,UA 974,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m
+TW26-XWBT,Lufthansa,Economy,1195.00,Available,No,Outbound,LH 419,IAD,{{+11d>work-1d}} 18:00,FRA,{{+11d>work}} 07:50,7h 50m
+TW26-XWBT,Lufthansa,Economy,1195.00,Available,No,Outbound,LH 1208,FRA,{{+11d>work}} 09:50,GVA,{{+11d>work}} 11:05,1h 15m
+9BFX-ZDQ7,Lufthansa,Premium Economy,2210.00,Available,No,Outbound,LH 419,IAD,{{+11d>work-1d}} 18:00,FRA,{{+11d>work}} 07:50,7h 50m
+9BFX-ZDQ7,Lufthansa,Premium Economy,2210.00,Available,No,Outbound,LH 1208,FRA,{{+11d>work}} 09:50,GVA,{{+11d>work}} 11:05,1h 15m
+4CFM-SJAL,Lufthansa,Business,3980.00,Available,No,Outbound,LH 419,IAD,{{+11d>work-1d}} 18:00,FRA,{{+11d>work}} 07:50,7h 50m
+4CFM-SJAL,Lufthansa,Business,3980.00,Available,No,Outbound,LH 1208,FRA,{{+11d>work}} 09:50,GVA,{{+11d>work}} 11:05,1h 15m
+HAKL-VDSD,British Airways,Economy,990.00,Available,No,Outbound,BA 216,IAD,{{+11d>work-1d}} 18:20,LHR,{{+11d>work}} 06:15,6h 55m
+HAKL-VDSD,British Airways,Economy,990.00,Available,No,Outbound,BA 430,LHR,{{+11d>work}} 08:30,AMS,{{+11d>work}} 10:45,1h 15m
+HAKL-VDSD,KLM,Economy,990.00,Available,No,Outbound,KL 1931,AMS,{{+11d>work}} 11:30,GVA,{{+11d>work}} 13:05,1h 35m
+9V8A-ENE9,British Airways,Business,3650.00,Available,No,Outbound,BA 216,IAD,{{+11d>work-1d}} 18:20,LHR,{{+11d>work}} 06:15,6h 55m
+9V8A-ENE9,British Airways,Business,3650.00,Available,No,Outbound,BA 430,LHR,{{+11d>work}} 08:30,AMS,{{+11d>work}} 10:45,1h 15m
+9V8A-ENE9,KLM,Business,3650.00,Available,No,Outbound,KL 1931,AMS,{{+11d>work}} 11:30,GVA,{{+11d>work}} 13:05,1h 35m
+ABF4-UCXZ,Swiss,Economy,1280.00,Available,No,Outbound,LX 73,IAD,{{+11d>work-1d}} 17:35,ZRH,{{+11d>work}} 07:40,8h 05m
+ABF4-UCXZ,Swiss,Economy,1280.00,Available,No,Outbound,LX 2806,ZRH,{{+11d>work}} 09:15,GVA,{{+11d>work}} 10:10,0h 55m
+2M5G-KWDD,Swiss,Premium Economy,2360.00,Available,No,Outbound,LX 73,IAD,{{+11d>work-1d}} 17:35,ZRH,{{+11d>work}} 07:40,8h 05m
+2M5G-KWDD,Swiss,Premium Economy,2360.00,Available,No,Outbound,LX 2806,ZRH,{{+11d>work}} 09:15,GVA,{{+11d>work}} 10:10,0h 55m
+N9YV-3FQU,Swiss,Business,4200.00,Available,No,Outbound,LX 73,IAD,{{+11d>work-1d}} 17:35,ZRH,{{+11d>work}} 07:40,8h 05m
+N9YV-3FQU,Swiss,Business,4200.00,Available,No,Outbound,LX 2806,ZRH,{{+11d>work}} 09:15,GVA,{{+11d>work}} 10:10,0h 55m
+3F9M-QJ94,KLM,Economy,1240.00,Available,No,Outbound,KL 652,IAD,{{+11d>work-1d}} 17:10,AMS,{{+11d>work}} 06:55,7h 45m
+3F9M-QJ94,KLM,Economy,1240.00,Available,No,Outbound,KL 1925,AMS,{{+11d>work}} 08:40,GVA,{{+11d>work}} 10:15,1h 35m
+A47S-TH4A,KLM,Premium Economy,2300.00,Available,No,Outbound,KL 652,IAD,{{+11d>work-1d}} 17:10,AMS,{{+11d>work}} 06:55,7h 45m
+A47S-TH4A,KLM,Premium Economy,2300.00,Available,No,Outbound,KL 1925,AMS,{{+11d>work}} 08:40,GVA,{{+11d>work}} 10:15,1h 35m
+DTU4-5MAP,KLM,Business,4050.00,Available,No,Outbound,KL 652,IAD,{{+11d>work-1d}} 17:10,AMS,{{+11d>work}} 06:55,7h 45m
+DTU4-5MAP,KLM,Business,4050.00,Available,No,Outbound,KL 1925,AMS,{{+11d>work}} 08:40,GVA,{{+11d>work}} 10:15,1h 35m
+TN3P-CJUX,United Airlines,Economy,1310.00,Available,No,Outbound,UA 974,IAD,{{+11d>work-1d}} 18:45,GVA,{{+11d>work}} 08:55,8h 10m
+H83Q-JTBW,United Airlines,Premium Economy,2400.00,Available,No,Outbound,UA 974,IAD,{{+11d>work-1d}} 18:45,GVA,{{+11d>work}} 08:55,8h 10m
+GP66-5AX7,United Airlines,Business,4300.00,Available,No,Outbound,UA 974,IAD,{{+11d>work-1d}} 18:45,GVA,{{+11d>work}} 08:55,8h 10m

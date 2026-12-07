@@ -1,22 +1,22 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-FKUS-U66G,United Airlines,Economy,805.00,Available,No,Outbound,UA 2271,SFO,{{+77d}} 07:00,LAX,{{+77d}} 08:25,1h 25m
-FKUS-U66G,United Airlines,Economy,805.00,Available,No,Outbound,UA 1206,LAX,{{+77d}} 10:10,HNL,{{+77d}} 14:00,5h 50m
-VHLM-XVFA,United Airlines,Premium Economy,1260.00,Available,No,Outbound,UA 2271,SFO,{{+77d}} 07:00,LAX,{{+77d}} 08:25,1h 25m
-VHLM-XVFA,United Airlines,Premium Economy,1260.00,Available,No,Outbound,UA 1206,LAX,{{+77d}} 10:10,HNL,{{+77d}} 14:00,5h 50m
-EMNZ-J54A,United Airlines,Business,1900.00,Available,No,Outbound,UA 2271,SFO,{{+77d}} 07:00,LAX,{{+77d}} 08:25,1h 25m
-EMNZ-J54A,United Airlines,Business,1900.00,Available,No,Outbound,UA 1206,LAX,{{+77d}} 10:10,HNL,{{+77d}} 14:00,5h 50m
-SHGY-4HSX,Alaska Airlines,Economy,840.00,Available,No,Outbound,AS 1009,SFO,{{+77d}} 06:15,SEA,{{+77d}} 08:20,2h 05m
-SHGY-4HSX,Alaska Airlines,Economy,840.00,Available,No,Outbound,AS 841,SEA,{{+77d}} 10:00,HNL,{{+77d}} 14:10,6h 10m
-Z5KB-AFSV,Alaska Airlines,Premium Economy,1310.00,Available,No,Outbound,AS 1009,SFO,{{+77d}} 06:15,SEA,{{+77d}} 08:20,2h 05m
-Z5KB-AFSV,Alaska Airlines,Premium Economy,1310.00,Available,No,Outbound,AS 841,SEA,{{+77d}} 10:00,HNL,{{+77d}} 14:10,6h 10m
-7GYL-SXM8,Alaska Airlines,Business,1980.00,Available,No,Outbound,AS 1009,SFO,{{+77d}} 06:15,SEA,{{+77d}} 08:20,2h 05m
-7GYL-SXM8,Alaska Airlines,Business,1980.00,Available,No,Outbound,AS 841,SEA,{{+77d}} 10:00,HNL,{{+77d}} 14:10,6h 10m
-9T8H-Y6PB,United Airlines,Economy,825.00,Available,No,Outbound,UA 1158,SFO,{{+77d}} 09:40,HNL,{{+77d}} 13:10,5h 30m
-U3NS-GWAW,United Airlines,Premium Economy,1290.00,Available,No,Outbound,UA 1158,SFO,{{+77d}} 09:40,HNL,{{+77d}} 13:10,5h 30m
-RBZ9-69TB,United Airlines,Business,1960.00,Available,No,Outbound,UA 1158,SFO,{{+77d}} 09:40,HNL,{{+77d}} 13:10,5h 30m
-Z7WE-C7PT,Hawaiian Airlines,Economy,910.00,Available,No,Outbound,HA 13,SFO,{{+77d}} 16:30,HNL,{{+77d}} 20:05,5h 35m
-RS2F-3329,Hawaiian Airlines,Premium Economy,1380.00,Available,No,Outbound,HA 13,SFO,{{+77d}} 16:30,HNL,{{+77d}} 20:05,5h 35m
-YW3W-PGX4,Hawaiian Airlines,Business,2050.00,Available,No,Outbound,HA 13,SFO,{{+77d}} 16:30,HNL,{{+77d}} 20:05,5h 35m
-LGTD-BY69,Hawaiian Airlines,Economy,790.00,Available,No,Outbound,HA 11,SFO,{{+77d}} 13:15,HNL,{{+77d}} 16:50,5h 35m
-7QPF-D6HR,Hawaiian Airlines,Premium Economy,1240.00,Available,No,Outbound,HA 11,SFO,{{+77d}} 13:15,HNL,{{+77d}} 16:50,5h 35m
-DNN4-K2ZG,Hawaiian Airlines,Business,1880.00,Available,No,Outbound,HA 11,SFO,{{+77d}} 13:15,HNL,{{+77d}} 16:50,5h 35m
+FKUS-U66G,United Airlines,Economy,805.00,Available,No,Outbound,UA 2271,SFO,{{+77d>work}} 07:00,LAX,{{+77d>work}} 08:25,1h 25m
+FKUS-U66G,United Airlines,Economy,805.00,Available,No,Outbound,UA 1206,LAX,{{+77d>work}} 10:10,HNL,{{+77d>work}} 14:00,5h 50m
+VHLM-XVFA,United Airlines,Premium Economy,1260.00,Available,No,Outbound,UA 2271,SFO,{{+77d>work}} 07:00,LAX,{{+77d>work}} 08:25,1h 25m
+VHLM-XVFA,United Airlines,Premium Economy,1260.00,Available,No,Outbound,UA 1206,LAX,{{+77d>work}} 10:10,HNL,{{+77d>work}} 14:00,5h 50m
+EMNZ-J54A,United Airlines,Business,1900.00,Available,No,Outbound,UA 2271,SFO,{{+77d>work}} 07:00,LAX,{{+77d>work}} 08:25,1h 25m
+EMNZ-J54A,United Airlines,Business,1900.00,Available,No,Outbound,UA 1206,LAX,{{+77d>work}} 10:10,HNL,{{+77d>work}} 14:00,5h 50m
+SHGY-4HSX,Alaska Airlines,Economy,840.00,Available,No,Outbound,AS 1009,SFO,{{+77d>work}} 06:15,SEA,{{+77d>work}} 08:20,2h 05m
+SHGY-4HSX,Alaska Airlines,Economy,840.00,Available,No,Outbound,AS 841,SEA,{{+77d>work}} 10:00,HNL,{{+77d>work}} 14:10,6h 10m
+Z5KB-AFSV,Alaska Airlines,Premium Economy,1310.00,Available,No,Outbound,AS 1009,SFO,{{+77d>work}} 06:15,SEA,{{+77d>work}} 08:20,2h 05m
+Z5KB-AFSV,Alaska Airlines,Premium Economy,1310.00,Available,No,Outbound,AS 841,SEA,{{+77d>work}} 10:00,HNL,{{+77d>work}} 14:10,6h 10m
+7GYL-SXM8,Alaska Airlines,Business,1980.00,Available,No,Outbound,AS 1009,SFO,{{+77d>work}} 06:15,SEA,{{+77d>work}} 08:20,2h 05m
+7GYL-SXM8,Alaska Airlines,Business,1980.00,Available,No,Outbound,AS 841,SEA,{{+77d>work}} 10:00,HNL,{{+77d>work}} 14:10,6h 10m
+9T8H-Y6PB,United Airlines,Economy,825.00,Available,No,Outbound,UA 1158,SFO,{{+77d>work}} 09:40,HNL,{{+77d>work}} 13:10,5h 30m
+U3NS-GWAW,United Airlines,Premium Economy,1290.00,Available,No,Outbound,UA 1158,SFO,{{+77d>work}} 09:40,HNL,{{+77d>work}} 13:10,5h 30m
+RBZ9-69TB,United Airlines,Business,1960.00,Available,No,Outbound,UA 1158,SFO,{{+77d>work}} 09:40,HNL,{{+77d>work}} 13:10,5h 30m
+Z7WE-C7PT,Hawaiian Airlines,Economy,910.00,Available,No,Outbound,HA 13,SFO,{{+77d>work}} 16:30,HNL,{{+77d>work}} 20:05,5h 35m
+RS2F-3329,Hawaiian Airlines,Premium Economy,1380.00,Available,No,Outbound,HA 13,SFO,{{+77d>work}} 16:30,HNL,{{+77d>work}} 20:05,5h 35m
+YW3W-PGX4,Hawaiian Airlines,Business,2050.00,Available,No,Outbound,HA 13,SFO,{{+77d>work}} 16:30,HNL,{{+77d>work}} 20:05,5h 35m
+LGTD-BY69,Hawaiian Airlines,Economy,790.00,Available,No,Outbound,HA 11,SFO,{{+77d>work}} 13:15,HNL,{{+77d>work}} 16:50,5h 35m
+7QPF-D6HR,Hawaiian Airlines,Premium Economy,1240.00,Available,No,Outbound,HA 11,SFO,{{+77d>work}} 13:15,HNL,{{+77d>work}} 16:50,5h 35m
+DNN4-K2ZG,Hawaiian Airlines,Business,1880.00,Available,No,Outbound,HA 11,SFO,{{+77d>work}} 13:15,HNL,{{+77d>work}} 16:50,5h 35m
