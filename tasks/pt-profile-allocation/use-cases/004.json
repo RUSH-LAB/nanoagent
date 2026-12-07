@@ -1,5 +1,5 @@
 {
-  "prompt": "Rough week for the model, see the attached screen. Same moderate limits as always: 20 percent max per stock, 40 percent max per sector, at least 10 percent cash. What should I hold to get the best total score?",
+  "prompt": "Rough week for the model, a lot of the scores went negative (screen attached). The limits haven't changed though, still my moderate ones: at most 20% in a name, 40% in a sector, and never less than 10% cash. What should I be holding to get the best total score?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "screen.csv": "use-cases/files/004/screen.csv"

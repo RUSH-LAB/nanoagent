@@ -1,5 +1,5 @@
 {
-  "prompt": "Attached is the latest model screen. I'm keeping the conservative limits this quarter: at most 10 percent in any one name, at most 30 percent in any sector, and a 20 percent cash floor. What weights give the best total score?",
+  "prompt": "I'm seeing the Hendersons on Thursday. They're retired, so their investment policy statement keeps them on the conservative mandate: nothing above 10% in a single position, 30% at most in any sector, and a minimum of 20% in cash. The latest screen is attached. Which weights give the best total score within those limits?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "screen.csv": "use-cases/files/002/screen.csv"

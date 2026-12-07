@@ -1,5 +1,5 @@
 {
-  "prompt": "New screen attached. I'm running the aggressive profile on this account, so up to 35 percent in a single stock, up to 60 percent in one sector, and no cash floor at all. Please work out the allocation with the highest total score.",
+  "prompt": "screen's attached. this is my play money account so go aggressive, a single name can be up to 35% and a sector up to 60%, and don't bother keeping any cash. what weights score best?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "screen.csv": "use-cases/files/003/screen.csv"

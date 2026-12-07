@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the screen for the international sleeve. Limits for this one are 15 percent per stock, 25 percent per sector and at least 5 percent cash. Can you give me the weights with the highest total score?",
+  "prompt": "On to the international sleeve. Its IPS is tighter on concentration than the domestic one because of currency risk, so no position above 15% and no sector above 25%, and we keep 5% in cash for FX settlement. The screen for it is attached. Which weights give the highest total score?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "screen.csv": "use-cases/files/005/screen.csv"
