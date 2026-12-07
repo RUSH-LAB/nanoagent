@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, Tom Alvarez (Seattle) needs to be in San Francisco for the cold-chain vendor review, landing between 9 and 11 am on Monday January 18. Today is the 11th, and he hasn't asked anyone senior to sign off. He'd really like a refundable ticket in case the review moves. Options are in search_results.csv, what should I book?",
+  "prompt": "Hi, Tom Alvarez (Seattle) needs to be in San Francisco for the cold-chain vendor review, landing between 9 and 11 am on Monday January 18. Today is the 11th, and he hasn't asked anyone senior to sign off. He'd really like a refundable ticket in case the review moves. The options are attached, what should I book?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
