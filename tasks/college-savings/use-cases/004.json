@@ -1,0 +1,4 @@
+{
+  "prompt": "My parents set aside $90,000 for my daughter's college, which starts in three years. Four years at around $20,000 a year in today's dollars. Do we need to add anything each month? We could spare $100 a month if needed.",
+  "verifier": "verifiers/verifier_004.py"
+}

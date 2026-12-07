@@ -1,0 +1,4 @@
+{
+  "prompt": "We're trying to figure out college for our daughter. She starts in five and a half years. We have $15,500 in her 529, and the schools she likes run about $32,000 a year all-in at today's prices, for four years. I'm assuming 6% returns and 5% tuition inflation. Realistically we can put in $600 a month. Is that enough, and if not, how much do we need?",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "My son starts college in exactly ten years. We have $8,000 saved so far, and four years will cost roughly $25,000 a year in today's money. How much do we need to put away every month?",
+  "verifier": "verifiers/verifier_001.py"
+}
