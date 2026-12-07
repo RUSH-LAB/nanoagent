@@ -1,0 +1,3 @@
+property=14 Elm St, Unit 3
+appraisal=455000
+appraisal=455000

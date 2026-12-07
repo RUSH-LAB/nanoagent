@@ -1,0 +1,3 @@
+cartons=48
+gross_kg=1290.5
+marks=KL/208/1-48

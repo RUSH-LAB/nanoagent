@@ -1,0 +1,10 @@
+{
+  "prompt": "Before underwriting looks at Maria Gonzalez's mortgage file, can you check what the extractor pulled? extracted.jsonl has the facts with their evidence lines, pages/ has the application and pay stub. Write audit.csv with an outcome for each fact.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "extracted.jsonl": "use-cases/files/002/extracted.jsonl",
+    "pages/application-77/page-1.txt": "use-cases/files/002/pages/application-77/page-1.txt",
+    "pages/application-77/page-2.txt": "use-cases/files/002/pages/application-77/page-2.txt",
+    "pages/paystub-03/page-1.txt": "use-cases/files/002/pages/paystub-03/page-1.txt"
+  }
+}

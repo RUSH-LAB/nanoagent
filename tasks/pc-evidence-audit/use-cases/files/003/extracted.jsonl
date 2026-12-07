@@ -1,0 +1,8 @@
+{"id": "r1", "document": "lab-report-5521", "page": 1, "field": "patient", "value": "J. Okafor", "evidence": "patient=J. Okafor"}
+{"id": "r2", "document": "lab-report-5521", "page": 1, "field": "hba1c", "value": "5.9", "evidence": "hba1c=5.9"}
+{"id": "r3", "document": "lab-report-5521", "page": 1, "field": "glucose", "value": "104", "evidence": "glucose=104"}
+{"id": "r4", "document": "lab-report-5521", "page": 2, "field": "comment", "value": "Within range = no action", "evidence": "comment=Within range = no action"}
+{"id": "r5", "document": "lab-report-5521", "page": 2, "field": "comment", "value": "Within range", "evidence": "comment=Within range = no action"}
+{"id": "r6", "document": "lab-report-5521", "page": 1, "field": "ldl", "value": "131", "evidence": "flag=none"}
+{"id": "r7", "document": "lab-report-5521", "page": 2, "field": "reviewed_by", "value": "Dr. Chen", "evidence": "reviewed_by=Dr. Chen"}
+{"id": "r8", "document": "lab-report-5521", "page": 1, "field": "sample_id", "value": "S-5521", "evidence": "Result corrected after re-run:"}

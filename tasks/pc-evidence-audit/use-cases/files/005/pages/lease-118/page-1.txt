@@ -1,0 +1,7 @@
+tenant=Sam O'Neil
+landlord=Harbour Lets Ltd
+rent=1450
+deposit=2900
+start_date=2027-02-01
+pets=no
+pets=cat

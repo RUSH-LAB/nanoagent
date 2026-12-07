@@ -1,0 +1,9 @@
+POLICY DECLARATIONS
+insured=Ada Lovelace
+policy_no=P-8842
+deductible=1500
+deductible=1500
+note=
+code=a=b=c
+This is a prose line
+  indent=bad

@@ -1,0 +1,10 @@
+{
+  "prompt": "Our extraction model pulled fields out of the policy-2026-0441 policy pack. The pages are under pages/ and its output is extracted.jsonl. Can you audit every fact against the exact source line it quotes and save the results as audit.csv?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "extracted.jsonl": "use-cases/files/001/extracted.jsonl",
+    "pages/endorsement-9/page-1.txt": "use-cases/files/001/pages/endorsement-9/page-1.txt",
+    "pages/policy-2026-0441/page-1.txt": "use-cases/files/001/pages/policy-2026-0441/page-1.txt",
+    "pages/policy-2026-0441/page-2.txt": "use-cases/files/001/pages/policy-2026-0441/page-2.txt"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Please audit the fields our pipeline extracted from lab report 5521 (extracted.jsonl) against the report pages in pages/. Save audit.csv. There was a corrected result on page 1, so watch for that.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "extracted.jsonl": "use-cases/files/003/extracted.jsonl",
+    "pages/lab-report-5521/page-1.txt": "use-cases/files/003/pages/lab-report-5521/page-1.txt",
+    "pages/lab-report-5521/page-2.txt": "use-cases/files/003/pages/lab-report-5521/page-2.txt"
+  }
+}

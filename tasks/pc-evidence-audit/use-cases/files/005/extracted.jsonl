@@ -1,0 +1,9 @@
+{"id": "l1", "document": "lease-118", "page": 1, "field": "tenant", "value": "Sam O'Neil", "evidence": "tenant=Sam O'Neil"}
+{"id": "l2", "document": "lease-118", "page": 1, "field": "rent", "value": "1450", "evidence": "rent=1450"}
+{"id": "l3", "document": "lease-118", "page": 1, "field": "pets", "value": "no", "evidence": "pets=no"}
+{"id": "l4", "document": "lease-118", "page": 3, "field": "bathroom", "value": "fair", "evidence": "bathroom=fair"}
+{"id": "l5", "document": "lease-118", "page": 3, "field": "bathroom", "value": "fair ", "evidence": "bathroom=fair "}
+{"id": "l6", "document": "lease-118", "page": 2, "field": "deposit", "value": "2900", "evidence": "deposit=2900"}
+{"id": "l7", "document": "lease-118", "page": 1, "field": "deposit", "value": "2900", "evidence": "rent=1450"}
+{"id": "l8", "document": "lease-118", "page": 3, "field": "keys", "value": "3", "evidence": "keys=3"}
+{"id": "l9", "document": "lease-118", "page": 1, "field": "start_date", "value": "2027-02-01", "evidence": "SCHEDULE OF CONDITION"}

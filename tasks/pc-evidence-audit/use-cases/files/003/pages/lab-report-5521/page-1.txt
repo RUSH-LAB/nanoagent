@@ -1,0 +1,7 @@
+patient=J. Okafor
+sample_id=S-5521
+hba1c=6.1
+glucose=104
+Result corrected after re-run:
+hba1c=5.9
+ldl=131

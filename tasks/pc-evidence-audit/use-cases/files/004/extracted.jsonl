@@ -1,0 +1,9 @@
+{"id": "i1", "document": "invoice-ZH-208", "page": 1, "field": "seller", "value": "上海明华贸易有限公司", "evidence": "seller=上海明华贸易有限公司"}
+{"id": "i2", "document": "invoice-ZH-208", "page": 1, "field": "buyer", "value": "Kuhne Logistik GmbH", "evidence": "buyer=Kühne Logistik GmbH"}
+{"id": "i3", "document": "invoice-ZH-208", "page": 1, "field": "total", "value": "12 480,00", "evidence": "total=12 480,00"}
+{"id": "i4", "document": "invoice-ZH-208", "page": 1, "field": "incoterm", "value": "FOB", "evidence": "incoterm=FOB"}
+{"id": "i5", "document": "packing-list-208", "page": 1, "field": "cartons", "value": "48", "evidence": "cartons=48"}
+{"id": "i6", "document": "packing-list-208", "page": 1, "field": "marks", "value": "KL/208/1-48", "evidence": "marks=KL/208/1-48"}
+{"id": "i7", "document": "packing-list-208", "page": 1, "field": "gross_kg", "value": "1290.5", "evidence": "gross_kg=1290.50"}
+{"id": "i8", "document": "invoice-ZH-208", "page": 1, "field": "currency", "value": "EUR", "evidence": "currency=EUR"}
+{"id": "i9", "document": "invoice-ZH-208", "page": 2, "field": "currency", "value": "EUR", "evidence": "currency=EUR"}

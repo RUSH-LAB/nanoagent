@@ -1,0 +1,9 @@
+{
+  "prompt": "The lease abstraction for lease-118 is in extracted.jsonl, and the lease pages are in pages/. Check each fact's quoted line against the page and give me audit.csv, I want to know which ones we can trust.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "extracted.jsonl": "use-cases/files/005/extracted.jsonl",
+    "pages/lease-118/page-1.txt": "use-cases/files/005/pages/lease-118/page-1.txt",
+    "pages/lease-118/page-3.txt": "use-cases/files/005/pages/lease-118/page-3.txt"
+  }
+}

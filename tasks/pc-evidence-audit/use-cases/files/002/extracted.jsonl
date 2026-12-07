@@ -1,0 +1,10 @@
+{"id": "a1", "document": "application-77", "page": 1, "field": "applicant", "value": "Maria Gonzalez", "evidence": "applicant=Maria Gonzalez"}
+{"id": "a2", "document": "application-77", "page": 1, "field": "co_applicant", "value": "", "evidence": "co_applicant="}
+{"id": "a3", "document": "application-77", "page": 1, "field": "loan_amount", "value": "420,000", "evidence": "loan_amount=420000"}
+{"id": "a4", "document": "application-77", "page": 1, "field": "term_years", "value": "30", "evidence": "term_years=30 "}
+{"id": "a5", "document": "application-77", "page": 2, "field": "appraisal", "value": "455000", "evidence": "appraisal=455000"}
+{"id": "a6", "document": "application-77", "page": 2, "field": "property", "value": "14 Elm St, Unit 3", "evidence": "property=14 Elm St"}
+{"id": "a7", "document": "paystub-03", "page": 1, "field": "employer", "value": "Northwind Traders", "evidence": "Employer=Northwind Traders"}
+{"id": "a8", "document": "paystub-03", "page": 1, "field": "gross_monthly", "value": "7850.00", "evidence": "gross_monthly=7850.00"}
+{"id": "a9", "document": "application-77", "page": 1, "field": "employer", "value": "Northwind Traders", "evidence": "employer=Northwind Traders"}
+{"id": "a10", "document": "paystub-03", "page": 1, "field": "net_monthly", "value": "5612.40", "evidence": ""}

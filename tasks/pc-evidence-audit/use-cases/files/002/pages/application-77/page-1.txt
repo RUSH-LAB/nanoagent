@@ -1,0 +1,6 @@
+applicant=Maria Gonzalez
+co_applicant=
+loan_amount=420000
+term_years=30
+Applicant signed on the last page.
+employer=Northwind Traders

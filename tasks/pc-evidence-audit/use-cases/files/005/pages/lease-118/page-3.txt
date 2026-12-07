@@ -1,0 +1,4 @@
+SCHEDULE OF CONDITION
+kitchen=good
+bathroom=fair 
+keys=3

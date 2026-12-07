@@ -1,0 +1,4 @@
+employer=Northwind Traders Inc.
+gross_monthly=7850.00
+net_monthly=5612.40
+Employer=Northwind Traders

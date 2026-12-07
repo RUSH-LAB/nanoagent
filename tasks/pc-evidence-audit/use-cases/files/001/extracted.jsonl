@@ -1,0 +1,10 @@
+{"id": "f-insured", "document": "policy-2026-0441", "page": 1, "field": "insured", "value": "Ada Lovelace", "evidence": "insured=Ada Lovelace"}
+{"id": "f-note", "document": "policy-2026-0441", "page": 1, "field": "note", "value": "", "evidence": "note="}
+{"id": "f-code", "document": "policy-2026-0441", "page": 1, "field": "code", "value": "a=b=c", "evidence": "code=a=b=c"}
+{"id": "f-deductible", "document": "policy-2026-0441", "page": 1, "field": "deductible", "value": "1500", "evidence": "deductible=1500"}
+{"id": "f-indent", "document": "policy-2026-0441", "page": 1, "field": "indent", "value": "bad", "evidence": "  indent=bad"}
+{"id": "f-status", "document": "policy-2026-0441", "page": 2, "field": "status", "value": "active", "evidence": "status=active"}
+{"id": "f-limit", "document": "policy-2026-0441", "page": 2, "field": "limit", "value": "100000", "evidence": "limit=100000"}
+{"id": "f-premium", "document": "endorsement-9", "page": 1, "field": "premium", "value": "750", "evidence": "premium=750"}
+{"id": "f-endorsement-page", "document": "endorsement-9", "page": 2, "field": "premium", "value": "750", "evidence": "premium=750"}
+{"id": "f-renewal", "document": "renewal-2027", "page": 1, "field": "premium", "value": "790", "evidence": "premium=790"}

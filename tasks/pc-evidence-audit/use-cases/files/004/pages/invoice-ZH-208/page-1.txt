@@ -1,0 +1,6 @@
+seller=上海明华贸易有限公司
+buyer=Kühne Logistik GmbH
+total=12 480,00
+currency=EUR
+incoterm=FOB
+incoterm=FOB Shanghai
