@@ -1,0 +1,7 @@
+{
+  "prompt": "Samuel Okoro, one of our senior engineers, is flying JFK to Los Angeles on December 10th for the seismic retrofit meeting with the building owner. Today is the 8th. It isn't charged to a project and the client isn't paying us back for the travel, and nobody has signed anything off for it. He wrote: \"Can you put me in business for the Los Angeles trip on the 10th? On the morning flight it's barely more than coach.\" The booking tool's search results are attached. What should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Booking request for Mei Tanaka, computational engineer: JFK to Dubai on December 8th for a week of internal software training at our Dubai office. It's not a project cost. Rafael Ortiz, the managing principal, signed off on business class and wrote that the extra fare is reasonable. Her travel record shows a JFK to Boston flight on November 30th, 1 hour 15 minutes, and before that Hong Kong to New York on October 24th, 15 hours 50 minutes. Today is December 3rd. She wrote: \"I'm off to our Dubai office on December 8 for a week of internal software training. Our managing principal signed off on business class for the flight. Can you book it?\" The flight options are attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

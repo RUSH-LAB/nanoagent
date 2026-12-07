@@ -1,0 +1,7 @@
+{
+  "prompt": "Ben Achebe, one of our engineers, is flying Boston to Austin on December 11th for a client meeting about a laboratory building. Economy, not a project cost, the client isn't reimbursing, and today is December 2nd. He says: \"I'd rather take the nonstop to Austin on the 11th if possible. If my meeting ends early I may switch to an earlier flight home on standby. I think that's covered up to a point.\" I've attached what the booking tool found. Which flight do I book?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}
