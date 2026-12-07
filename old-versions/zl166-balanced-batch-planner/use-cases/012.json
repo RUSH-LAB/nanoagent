@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you split these items into batches for me? We've got ten items, a, b, c, d, e, f, g, h, i, and j, and each one has a weight of 15. We need to put them into 4 non-empty batches while minimizing the greatest load. Please use the balance-batches skill for this and save the answer to answer.json.",
-  "verifier": "verifiers/verifier_012.py"
-}

@@ -1,0 +1,4 @@
+{
+  "prompt": "We have four rooms booked for the afternoon and I'd like every room to host at least one of our sessions, with the busiest room's schedule as short as possible. The sessions are the keynote (60 minutes), the panel (45 minutes) and the workshop (90 minutes), and a session can't be split between rooms. How should I assign them?",
+  "verifier": "verifiers/verifier_005.py"
+}

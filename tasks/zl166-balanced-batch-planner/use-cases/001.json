@@ -1,0 +1,4 @@
+{
+  "prompt": "Our CI has 3 parallel runners and I want to shard the integration suites so the pipeline finishes as early as possible. Last week's run times in minutes: test_auth 14, test_billing 22, test_search 9, test_api 17, test_ui 11, test_export 6, test_sync 19, test_admin 8, test_reports 13. A suite can't be split across runners. How should I group them?",
+  "verifier": "verifiers/verifier_001.py"
+}

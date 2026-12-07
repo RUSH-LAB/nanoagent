@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you split these items into two batches and make sure the heaviest batch is as light as you can get it? Use the balance-batches skill for this. The items are a weight 5, b weight 3, c weight 8, and d weight 2. Please put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

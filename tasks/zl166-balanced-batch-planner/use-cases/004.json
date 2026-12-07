@@ -1,0 +1,4 @@
+{
+  "prompt": "Four of us are grading the final exam and each question goes to exactly one grader. From the practice round, grading a whole stack takes: Q1 35 minutes, Q2 20, Q3 50, Q4 25, Q5 40, Q6 15, Q7 30. Everyone should get at least one question, and I'd like whoever has the most work to be done as soon as possible. How should we split the questions?",
+  "verifier": "verifiers/verifier_004.py"
+}

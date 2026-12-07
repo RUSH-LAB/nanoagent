@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you balance these into batches? There are ten items: a weighs 120, b weighs 85, c weighs 77, d weighs 64, e weighs 58, f weighs 49, g weighs 33, h weighs 27, i weighs 16, and j weighs 5. Split them into four non-empty batches and make the biggest batch load as small as you can. Use the balance-batches skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_011.py"
-}

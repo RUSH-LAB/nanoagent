@@ -1,0 +1,4 @@
+{
+  "prompt": "Two narrators are recording our audiobook and we'd like the recording to wrap as soon as possible, so I want to give each of them a set of chapters with the longer of the two workloads as short as it can be. Chapter lengths in minutes: Chapter 1 is 38, Chapter 2 is 31, Chapter 3 is 27, Chapter 4 is 24, Chapter 5 is 19, Chapter 6 is 16, Chapter 7 is 13. They don't need to read in order. Who reads what?",
+  "verifier": "verifiers/verifier_002.py"
+}

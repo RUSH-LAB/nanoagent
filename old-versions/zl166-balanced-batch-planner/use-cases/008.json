@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you split these seven items into two non-empty batches, keeping the heaviest batch’s total weight as small as possible? The items are a at 90, b at 15, c at 14, d at 13, e at 12, f at 11, and g at 10. Please use the balance-batches skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_008.py"
-}

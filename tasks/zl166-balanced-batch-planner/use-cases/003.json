@@ -1,0 +1,4 @@
+{
+  "prompt": "I have 4 render machines and 10 clips to render tonight, and I want the last machine to finish as early as possible. Estimated render minutes: intro 12, flyover 47, interview 33, timelapse 29, credits 5, demo 41, teaser 18, broll 24, outro 9, map 15. Each clip renders on one machine. How should I distribute them?",
+  "verifier": "verifiers/verifier_003.py"
+}
