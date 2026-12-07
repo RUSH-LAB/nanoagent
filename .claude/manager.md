@@ -12,7 +12,7 @@ Workers branch from `origin/student-benchmark`, symlink the main checkout's
 | Piece | Where | Done when |
 |---|---|---|
 | Benchmark | `benchmark/*.py`, `benchmark/*.yaml`, `benchmark/pi-runner/`, `benchmark/viewer/` | `uv run ruff check .`; `./run.sh check task=<t>` passes on every task; a small sweep of one task writes correct `result.json` files; `pyproject.toml`'s version bumped if a run's result can change |
-| Task | `tasks/<task>/` only, written by the `write-task` skill (or `rewrite-old-task` from `old-versions/` and `submissions/`) | `./run.sh check task=<t>`; a pilot `./run.sh sweep 'tasks=[<t>]' max_parallel=4` with every wrong or error run read and each one the agent's own mistake |
+| Task | `tasks/<task>/` only, written by the `write-task` skill | `./run.sh check task=<t>`; a pilot `./run.sh sweep 'tasks=[<t>]' max_parallel=4` with every wrong or error run read and each one the agent's own mistake |
 | Setup | `install.sh`, `run.sh`, `pyproject.toml`, `uv.lock` | `rm -rf .venv && bash install.sh` succeeds |
 | Paper | `research/paper/`, only when the user asks for that edit | `latexmk -pdf paper.tex` in `research/paper/` with no errors or undefined references, then `latexmk -c`; `paper.pdf` committed with the change; numbers only from `uv run research/paper/make_tables.py` |
 

@@ -240,8 +240,6 @@ research/paper/paper.bbl
 !tasks/*/skill/**
 # ...except the bytecode Python writes when a skill's tool runs.
 tasks/*/skill/**/__pycache__/
-!old-versions/*/use-cases/files/**
-!old-versions/*/skill/**
 
 # A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
 !tasks/*/env/

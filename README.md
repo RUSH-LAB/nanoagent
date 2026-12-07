@@ -23,10 +23,7 @@ tasks/<plugin>/
   verifiers/verifier_NNN.py  one per case
 ```
 
-Each student writes five tasks, each one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with two project skills:
-
-- `/write-task <task>` (`.claude/skills/write-task/`) is how to write a task.
-- `/rewrite-old-task <task>` (`.claude/skills/rewrite-old-task/`) migrates a task from `old-versions/<plugin>/`, which the runner ignores, using the student's submission in `submissions/<plugin>/`. `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
+Each student writes five tasks, each one skill and its five use cases. The benchmark only runs tasks; Claude Code writes them with the project skill `/write-task <task>` (`.claude/skills/write-task/`), which is how to write a task. `submissions/<plugin>/` holds each student's submission, and `submissions/invalid.json` lists the submissions that are not valid tasks, and why.
 
 - **SKILL.md**: frontmatter `name` and a one-line `description` (30–200 characters), then the rules in plain English, as natural as instructions a person writes for a colleague. It is general (no case data or answers, never `answer.json`), and its section `## Output format`, which the verifiers check and nothing else, states exactly what the final reply's `<answer> ... </answer>` block at its end must hold and which workspace files must exist (name, columns, order, number format) or must not change, and may give the agent tools: general programs of any kind in `skill/<name>/tools/`, holding no case data, each described in SKILL.md in plain English.
 - **env/** (required, self-contained): `.python-version` (the exact Python, e.g. `3.13.17`), `pyproject.toml` and `uv.lock` (the exact packages), the Python environment every run of the task gets. The runner builds it offline before the harness starts, off its clock, outside the workspace, and makes it the agent's active `python`, so no agent spends tokens setting up Python. The task's verifiers run in it too. `dependencies` lists exactly what the skill's tools, the job or the verifiers need (often nothing); lock it with `uv lock` in env/.
