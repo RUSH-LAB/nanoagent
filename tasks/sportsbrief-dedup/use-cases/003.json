@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you run the duplicate check on this week's export with word pairs (2-word shingles) and a 50% cutoff? Tell me which stories to drop and what they copy.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "stories.csv": "use-cases/files/003/stories.csv"
+  }
+}

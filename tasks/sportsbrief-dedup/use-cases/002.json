@@ -1,0 +1,7 @@
+{
+  "prompt": "Before the digest goes out, which of these stories are near-duplicates of something published earlier? Our usual settings: 3-word shingles, 60% similarity.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "stories.csv": "use-cases/files/002/stories.csv"
+  }
+}

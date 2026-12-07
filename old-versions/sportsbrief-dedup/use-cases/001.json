@@ -1,7 +1,0 @@
-{
-  "prompt": "reports.json has this week's league stories from all the outlets we syndicate. Can you find the ones that are just copies of an earlier story? Use 3-word shingles and a 70% threshold.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "reports.json": "use-cases/files/001/reports.json"
-  }
-}

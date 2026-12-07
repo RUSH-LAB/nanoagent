@@ -1,0 +1,7 @@
+{
+  "prompt": "Our editor thinks we let too many rewrites through. With 3-word shingles and the threshold dropped to 50%, which stories in this export would count as duplicates, and of which earlier story?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "stories.csv": "use-cases/files/005/stories.csv"
+  }
+}

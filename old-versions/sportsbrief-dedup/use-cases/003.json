@@ -1,7 +1,0 @@
-{
-  "prompt": "Our editors complain the week 3 digest repeats itself. The stories are in week3.json. Run a near-duplicate pass with k=3 and a fairly loose 40% threshold so we catch rewrites too, and tell me what to cut.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "week3.json": "use-cases/files/003/week3.json"
-  }
-}
