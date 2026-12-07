@@ -1,5 +1,5 @@
 {
-  "prompt": "For Saturday's workshop I only need the setup and safety part of the manual, pages 5 to 16 of manual.pdf, as a small stapled booklet. How should I lay the pages out on the sheets?",
+  "prompt": "For Saturday's workshop I only need the setup and safety part of the manual, pages 5 to 16 of the attached manual, as a small stapled booklet. How should I lay the pages out on the sheets?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "manual.pdf": "use-cases/files/003/manual.pdf"
