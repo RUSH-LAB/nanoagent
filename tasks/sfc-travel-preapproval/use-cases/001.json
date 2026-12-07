@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you check this booking before I file it? Wren Takahashi, our documentation lead in Boston, booked option H2FW-AHKM on November 2nd for the docs sprint in Portland, checking one bag. Their note: \"Booked for the Larkspur docs sprint in Portland. I took the 7:05 Harborline via O'Hare so I land before the kickoff dinner. Before anyone asks: yes, there is a $410 Northstar fare, but it stops in Denver AND Salt Lake, and I am not spending my whole day in airports. One checked bag.\" The booking tool's results for that day are attached. Does it need any written pre-approval?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

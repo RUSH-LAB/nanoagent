@@ -1,0 +1,7 @@
+{
+  "prompt": "Expense audit question. Our security lead booked option 9T8H-Y6PB on November 2nd for the crypto workshop in Honolulu, with one checked bag, and wrote this: \"Ironbark crypto security workshop in Honolulu. Hawaii is five hours over the ocean, so the international $1,500 limit applies and my $825 Cascadia nonstop is well under it. One checked bag.\" The same-day options from the booking tool are in search_results.csv. Which pre-approvals, if any, does this booking need?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

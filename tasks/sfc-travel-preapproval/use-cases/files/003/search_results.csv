@@ -1,0 +1,21 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+3K92-ERN2,Lakeshore Express,Economy,690.00,Available,No,Outbound,LK 3100,ORD,2027-02-08 05:45,ATL,2027-02-08 08:40,1h 55m
+3K92-ERN2,Lakeshore Express,Economy,690.00,Available,No,Outbound,LK 3622,ATL,2027-02-08 10:15,MIA,2027-02-08 12:10,1h 55m
+3K92-ERN2,Lakeshore Express,Economy,690.00,Available,No,Outbound,LK 3899,MIA,2027-02-08 13:45,SJU,2027-02-08 17:30,2h 45m
+JK8Z-DETT,Lakeshore Express,Business,1850.00,Available,No,Outbound,LK 3100,ORD,2027-02-08 05:45,ATL,2027-02-08 08:40,1h 55m
+JK8Z-DETT,Lakeshore Express,Business,1850.00,Available,No,Outbound,LK 3622,ATL,2027-02-08 10:15,MIA,2027-02-08 12:10,1h 55m
+JK8Z-DETT,Lakeshore Express,Business,1850.00,Available,No,Outbound,LK 3899,MIA,2027-02-08 13:45,SJU,2027-02-08 17:30,2h 45m
+L73T-PTLG,Harborline,Economy,835.00,Available,No,Outbound,HB 1402,ORD,2027-02-08 08:00,JFK,2027-02-08 11:20,2h 20m
+L73T-PTLG,Harborline,Economy,835.00,Available,No,Outbound,HB 2501,JFK,2027-02-08 13:10,SJU,2027-02-08 18:05,3h 55m
+MB6Y-2URW,Harborline,Business,2180.00,Available,No,Outbound,HB 1402,ORD,2027-02-08 08:00,JFK,2027-02-08 11:20,2h 20m
+MB6Y-2URW,Harborline,Business,2180.00,Available,No,Outbound,HB 2501,JFK,2027-02-08 13:10,SJU,2027-02-08 18:05,3h 55m
+DLSN-QN86,Northstar Airways,Economy,799.00,Available,No,Outbound,NS 1300,ORD,2027-02-08 07:10,ATL,2027-02-08 10:05,1h 55m
+DLSN-QN86,Northstar Airways,Economy,799.00,Available,No,Outbound,NS 2290,ATL,2027-02-08 11:50,SJU,2027-02-08 16:10,3h 20m
+EVPQ-BAKF,Northstar Airways,Business,2080.00,Available,No,Outbound,NS 1300,ORD,2027-02-08 07:10,ATL,2027-02-08 10:05,1h 55m
+EVPQ-BAKF,Northstar Airways,Business,2080.00,Available,No,Outbound,NS 2290,ATL,2027-02-08 11:50,SJU,2027-02-08 16:10,3h 20m
+W9SM-4CHE,Northstar Airways,Economy,775.00,Available,No,Outbound,NS 1406,ORD,2027-02-08 08:45,SJU,2027-02-08 15:35,4h 50m
+ML7Z-FW2Z,Northstar Airways,Business,2050.00,Available,No,Outbound,NS 1406,ORD,2027-02-08 08:45,SJU,2027-02-08 15:35,4h 50m
+X3VH-DUWR,Harborline,Economy,810.00,Available,No,Outbound,HB 1912,ORD,2027-02-08 06:30,MIA,2027-02-08 10:35,3h 05m
+X3VH-DUWR,Harborline,Economy,810.00,Available,No,Outbound,HB 2471,MIA,2027-02-08 12:10,SJU,2027-02-08 15:50,2h 40m
+P7XB-5AJM,Harborline,Business,2140.00,Available,No,Outbound,HB 1912,ORD,2027-02-08 06:30,MIA,2027-02-08 10:35,3h 05m
+P7XB-5AJM,Harborline,Business,2140.00,Available,No,Outbound,HB 2471,MIA,2027-02-08 12:10,SJU,2027-02-08 15:50,2h 40m
