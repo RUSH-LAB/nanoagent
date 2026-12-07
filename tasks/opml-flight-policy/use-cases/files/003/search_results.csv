@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 1798,LHR,2027-01-26 09:10,AMS,2027-01-26 11:05,0h 55m
+6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 2912,AMS,2027-01-26 12:55,JNB,2027-01-27 01:10,11h 15m
+YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 463,LHR,2027-01-26 13:40,DXB,2027-01-27 00:45,7h 05m
+YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 897,DXB,2027-01-27 03:20,JNB,2027-01-27 09:30,8h 10m
+QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 463,LHR,2027-01-26 13:40,DXB,2027-01-27 00:45,7h 05m
+QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 897,DXB,2027-01-27 03:20,JNB,2027-01-27 09:30,8h 10m
+BNUH-CUR8,British Airways,Economy,610.00,Available,No,Outbound,BA 1971,LHR,2027-01-26 19:05,JNB,2027-01-27 08:25,11h 20m
+Y98C-GZ39,British Airways,Economy,915.00,Available,Yes,Outbound,BA 1971,LHR,2027-01-26 19:05,JNB,2027-01-27 08:25,11h 20m
+RKCM-XR38,South African Airways,Economy,640.00,Available,No,Outbound,SA 2179,LHR,2027-01-26 21:15,JNB,2027-01-27 10:35,11h 20m
+AH5G-KADV,South African Airways,Economy,930.00,Available,Yes,Outbound,SA 2179,LHR,2027-01-26 21:15,JNB,2027-01-27 10:35,11h 20m

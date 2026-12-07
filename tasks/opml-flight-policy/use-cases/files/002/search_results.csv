@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+VJTM-H9EN,Singapore Airlines,Economy,490.00,Available,No,Outbound,SQ 164,LHR,2027-02-23 11:30,SIN,2027-02-24 08:55,13h 25m
+BXF9-85RK,Singapore Airlines,Economy,660.00,Available,Yes,Outbound,SQ 164,LHR,2027-02-23 11:30,SIN,2027-02-24 08:55,13h 25m
+DTSC-D39S,Singapore Airlines,Premium Economy,1280.00,Available,Yes,Outbound,SQ 164,LHR,2027-02-23 11:30,SIN,2027-02-24 08:55,13h 25m
+78GG-F42X,British Airways,Economy,515.00,Available,No,Outbound,BA 619,LHR,2027-02-23 21:20,SIN,2027-02-24 18:45,13h 25m
+B2UF-8WTE,British Airways,Economy,690.00,Available,Yes,Outbound,BA 619,LHR,2027-02-23 21:20,SIN,2027-02-24 18:45,13h 25m
+7K8R-AFY7,British Airways,Premium Economy,1340.00,Available,No,Outbound,BA 619,LHR,2027-02-23 21:20,SIN,2027-02-24 18:45,13h 25m
+4K5F-KN6H,British Airways,Business,3100.00,Available,Yes,Outbound,BA 619,LHR,2027-02-23 21:20,SIN,2027-02-24 18:45,13h 25m

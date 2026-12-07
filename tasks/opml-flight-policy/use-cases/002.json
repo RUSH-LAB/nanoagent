@@ -1,0 +1,7 @@
+{
+  "prompt": "Wei Ling Tan, Senior Consultant in Climate Finance at our London office, asked for this: \"Premium economy to Singapore on 23 February, if the contract allows it. If not, book what the policy allows. I have to be at the regional inception workshop on the 25th.\" It's for the Asian Development Bank climate finance project, and our contract with ADB provides for economy class. Helen Achterberg has approved the trip as project manager. She flies from Heathrow and comes back on 5 March. The request came in on 20 January, I'm booking it today (21 January). Search results attached, what should I book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

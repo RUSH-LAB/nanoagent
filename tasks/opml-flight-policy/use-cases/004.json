@@ -1,0 +1,7 @@
+{
+  "prompt": "Iain Ross, an independent evaluation consultant subcontracted on our FCDO-funded water programme, sent this: \"I fly out to Nairobi from Edinburgh on 28 December for the endline evaluation fieldwork, and I'm out there until 8 January. Economy, please.\" His subcontract runs until 31 December 2026, and no extension or renewal is pending or planned. The contract provides for economy. Helen Achterberg approved the trip as project manager. He sent the request on 30 November, and I'm booking on 2 December. The search is attached. Can I book it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

@@ -1,0 +1,13 @@
+Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+3ZZ7-VWK2,British Airways,Economy,520.00,Available,No,Outbound,BA 1175,EDI,2026-12-28 06:40,LHR,2026-12-28 07:50,1h 10m
+3ZZ7-VWK2,British Airways,Economy,520.00,Available,No,Outbound,BA 100,LHR,2026-12-28 09:55,NBO,2026-12-28 21:35,8h 40m
+XPC4-XR7T,British Airways,Economy,698.00,Available,Yes,Outbound,BA 1175,EDI,2026-12-28 06:40,LHR,2026-12-28 07:50,1h 10m
+XPC4-XR7T,British Airways,Economy,698.00,Available,Yes,Outbound,BA 100,LHR,2026-12-28 09:55,NBO,2026-12-28 21:35,8h 40m
+NFMS-QE4P,KLM,Economy,495.00,Available,No,Outbound,KL 2037,EDI,2026-12-28 07:10,AMS,2026-12-28 09:30,1h 20m
+NFMS-QE4P,KLM,Economy,495.00,Available,No,Outbound,KL 1396,AMS,2026-12-28 12:00,NBO,2026-12-28 22:25,8h 25m
+2W8J-MT7Q,KLM,Economy,663.00,Available,Yes,Outbound,KL 2037,EDI,2026-12-28 07:10,AMS,2026-12-28 09:30,1h 20m
+2W8J-MT7Q,KLM,Economy,663.00,Available,Yes,Outbound,KL 1396,AMS,2026-12-28 12:00,NBO,2026-12-28 22:25,8h 25m
+JLPK-ALDF,Emirates,Economy,479.00,Available,No,Outbound,EK 832,EDI,2026-12-28 08:30,DXB,2026-12-28 19:55,7h 25m
+JLPK-ALDF,Emirates,Economy,479.00,Available,No,Outbound,EK 2575,DXB,2026-12-28 22:50,NBO,2026-12-29 02:35,4h 45m
+DZWJ-T3FU,Emirates,Economy,715.00,Available,Yes,Outbound,EK 832,EDI,2026-12-28 08:30,DXB,2026-12-28 19:55,7h 25m
+DZWJ-T3FU,Emirates,Economy,715.00,Available,Yes,Outbound,EK 2575,DXB,2026-12-28 22:50,NBO,2026-12-29 02:35,4h 45m

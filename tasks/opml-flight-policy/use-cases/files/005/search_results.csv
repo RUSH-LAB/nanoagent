@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+DCWX-7K2Q,EgyptAir,Economy,189.00,Available,No,Outbound,MS 159,LHR,2026-12-02 09:40,CAI,2026-12-02 16:20,4h 40m
+PBLU-M95B,EgyptAir,Economy,296.00,Available,Yes,Outbound,MS 159,LHR,2026-12-02 09:40,CAI,2026-12-02 16:20,4h 40m
+3F52-NYYP,British Airways,Economy,213.00,Available,No,Outbound,BA 2858,LHR,2026-12-02 12:25,CAI,2026-12-02 19:05,4h 40m
+QMRV-CEQJ,British Airways,Economy,318.00,Available,Yes,Outbound,BA 2858,LHR,2026-12-02 12:25,CAI,2026-12-02 19:05,4h 40m

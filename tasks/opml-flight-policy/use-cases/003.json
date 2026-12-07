@@ -1,0 +1,7 @@
+{
+  "prompt": "Grace Mensah (Senior Consultant, Public Financial Management, London office) wrote: \"Could you book the direct overnight flight to Johannesburg on 26 January if possible? The workshop with the Treasury starts on the 28th.\" This is project travel on the FCDO budget reform programme, economy under the contract, and the project has set a budget of 900 pounds for this fare. Helen Achterberg approved it as project manager. Grace flies out of Heathrow and returns on 5 February. She asked on 21 December and I'm booking on the 22nd. The search is attached. Which flight do I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

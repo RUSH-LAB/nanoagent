@@ -1,0 +1,7 @@
+{
+  "prompt": "Youssef Haddad (Consultant, Social Policy, London) emailed me on 27 November: \"Short notice, I know: the ministry brought the review mission in Cairo forward to 3 December. Please book economy out on 2 December.\" It's for the FCDO social protection programme, economy under the contract. Helen Achterberg approved the trip and its costs as project manager on 29 November. He flies from Heathrow and is back on 9 December. I'm booking it today, 30 November. The fares are attached. What do I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}
