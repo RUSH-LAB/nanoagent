@@ -1,5 +1,5 @@
 {
-  "prompt": "Please pull every health and climate dataset updated in 2019 or later out of the registry export and save the list as catalog.csv, ids and access methods.",
+  "prompt": "it's for the grant appendix: every health and climate dataset in the registry export that was updated in 2019 or later, ids and access methods, in catalog.csv. export attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "registry_export.json": "use-cases/files/005/registry_export.json"
