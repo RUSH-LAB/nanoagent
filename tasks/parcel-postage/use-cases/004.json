@@ -1,0 +1,8 @@
+{
+  "prompt": "Two packages going out from Chicago, 60614, by USPS Ground Advantage at the counter. One is a care package to my nephew's APO address, ZIP 96201: 0.9 lb, 9 x 6 x 3 inches. The other goes to 97205 in Portland: 11 lb, 10 x 8 x 26 inches. The retail price table is prices.csv and the zone chart for my ZIP is zone_chart.csv. What do I pay for each?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "prices.csv": "use-cases/files/004/prices.csv",
+    "zone_chart.csv": "use-cases/files/004/zone_chart.csv"
+  }
+}

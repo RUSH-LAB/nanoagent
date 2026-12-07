@@ -1,0 +1,9 @@
+{
+  "prompt": "Can you price this week's outgoing parcels? We ship from Seattle, 98103, Ground Advantage at retail. The list is orders.csv, the USPS retail prices are in prices.csv, and zone_chart.csv is the zone chart for our ZIP.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "prices.csv": "use-cases/files/003/prices.csv",
+    "zone_chart.csv": "use-cases/files/003/zone_chart.csv",
+    "orders.csv": "use-cases/files/003/orders.csv"
+  }
+}

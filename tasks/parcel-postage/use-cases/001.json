@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm shipping today's orders from our shop in Houston (77005) by USPS Ground Advantage at the post office counter. The orders are in orders.csv. I copied USPS's Ground Advantage retail price table into prices.csv and downloaded the zone chart for our ZIP as zone_chart.csv. What will postage come to for each box?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "prices.csv": "use-cases/files/001/prices.csv",
+    "zone_chart.csv": "use-cases/files/001/zone_chart.csv",
+    "orders.csv": "use-cases/files/001/orders.csv"
+  }
+}
