@@ -1,5 +1,5 @@
 {
-  "prompt": "Need the reference MinHash signature for the shingles in shingles.json (French doc with a couple of stray shingles from another page). We run 6 hash functions with seed 2024.",
+  "prompt": "Need the reference MinHash signature for the attached shingles (a French doc with a couple of stray shingles from another page). We run 6 hash functions with seed 2024.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "shingles.json": "use-cases/files/002/shingles.json"

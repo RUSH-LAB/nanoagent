@@ -1,5 +1,5 @@
 {
-  "prompt": "Weird edge case: a doc that's the same phrase repeated (shingles.json). What signature should it get with 5 hashes and seed 0?",
+  "prompt": "Weird edge case: a doc that's the same phrase repeated, shingles attached. What signature should it get with 5 hashes and seed 0?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "shingles.json": "use-cases/files/004/shingles.json"

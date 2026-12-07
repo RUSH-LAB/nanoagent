@@ -1,5 +1,5 @@
 {
-  "prompt": "Why do these two docs not collide? Start with this one: shingles.json, 3 hash functions, seed 7. What's the signature and how many distinct shingles does it have?",
+  "prompt": "Why do these two docs not collide? Start with this one, shingles attached, 3 hash functions, seed 7. What's the signature and how many distinct shingles does it have?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "shingles.json": "use-cases/files/003/shingles.json"
