@@ -4527,7 +4527,7 @@
     "carrier": "KLM",
     "trip_type": "ONE_WAY",
     "cabin": "ECONOMY",
-    "fare_cents": 76900,
+    "fare_cents": 74500,
     "seats_available": true,
     "refundable": false,
     "stops": 1,

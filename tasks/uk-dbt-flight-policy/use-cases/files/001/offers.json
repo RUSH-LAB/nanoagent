@@ -36,7 +36,7 @@
     "trip_type": "ONE_WAY",
     "cabin": "PREMIUM_ECONOMY",
     "fare_cents": 102800,
-    "seats_available": true,
+    "seats_available": false,
     "refundable": false,
     "stops": 1,
     "segments": [
@@ -2661,7 +2661,7 @@
     "trip_type": "ONE_WAY",
     "cabin": "PREMIUM_ECONOMY",
     "fare_cents": 114300,
-    "seats_available": true,
+    "seats_available": false,
     "refundable": false,
     "stops": 0,
     "segments": [
