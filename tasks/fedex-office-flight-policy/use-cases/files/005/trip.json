@@ -1,0 +1,37 @@
+{
+  "traveller_name": "Camila Restrepo",
+  "traveller_title": "Senior Manager, Franchise Development",
+  "job_level": "SENIOR_MANAGER",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "origin": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "destination": {
+    "code": "BOG",
+    "name": "El Dorado International Airport",
+    "city": "Bogota",
+    "country": "CO"
+  },
+  "travel_date": "2027-03-04",
+  "return_date": "",
+  "booking_date": "2027-01-28",
+  "purpose": "Franchise launch in Bogota",
+  "purpose_kind": "CONFERENCE",
+  "physical_need_on_file": false,
+  "told_company_beforehand": false,
+  "sign_offs": [
+    {
+      "role": "APPROVING_MANAGER",
+      "name": "Dana Whitfield",
+      "subject": "TRIP",
+      "covers": "The business trip, approved in advance",
+      "on_file_with_agency": true
+    }
+  ],
+  "travelling_with": []
+}

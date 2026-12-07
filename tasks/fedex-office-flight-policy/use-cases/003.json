@@ -1,0 +1,8 @@
+{
+  "prompt": "Rachel Kim from New Center Openings sent me this request: \"Newark to Honolulu on March 2nd for the Hawaii center openings. It's about eleven hours in the air, so I'd like business class, if the policy allows it.\" I've attached her Global Travel trip and the fares. Can she have business?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

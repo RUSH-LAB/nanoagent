@@ -1,0 +1,46 @@
+{
+  "traveller_name": "Daniel Ortiz",
+  "traveller_title": "Director, Enterprise Sales",
+  "job_level": "DIRECTOR",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "origin": {
+    "code": "IAH",
+    "name": "George Bush Intercontinental Airport",
+    "city": "Houston",
+    "country": "US"
+  },
+  "destination": {
+    "code": "SFO",
+    "name": "San Francisco International Airport",
+    "city": "San Francisco",
+    "country": "US"
+  },
+  "travel_date": "2027-02-04",
+  "return_date": "",
+  "booking_date": "2027-01-05",
+  "purpose": "Enterprise client pitch in San Francisco",
+  "purpose_kind": "CUSTOMER_VISIT",
+  "physical_need_on_file": false,
+  "told_company_beforehand": false,
+  "sign_offs": [
+    {
+      "role": "APPROVING_MANAGER",
+      "name": "Dana Whitfield",
+      "subject": "TRIP",
+      "covers": "The business trip, approved in advance",
+      "on_file_with_agency": true
+    }
+  ],
+  "travelling_with": [
+    {
+      "name": "Karen Liu",
+      "title": "Vice President, Enterprise Sales",
+      "job_level": "VICE_PRESIDENT",
+      "flight_number": "UA 833",
+      "date": "2027-02-04",
+      "cabin": "FIRST"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Booking request from Camila Restrepo: \"Denver to Bogota on March 4th for the Latin America franchise launch. It's over seven hours of flying with the Miami connection, so business class please.\" Her trip and the search are attached. How should I handle it?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip.json": "use-cases/files/005/trip.json",
+    "offers.json": "use-cases/files/005/offers.json"
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Jill wants us to book Marco Bellini from our press supplier, CLT to ORD on Jan 20, so he can join the install review - she says we'd like to cover his ticket. trip.json / offers.json in the folder. ok to book?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "trip.json": "use-cases/files/004/trip.json",
-    "offers.json": "use-cases/files/004/offers.json"
-  }
-}

@@ -1,0 +1,278 @@
+[
+  {
+    "offer_id": "AFCG-KTYM",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 833",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 08:20",
+        "arrive_local": "2027-02-04 10:00",
+        "depart_utc": "2027-02-04 14:20",
+        "arrive_utc": "2027-02-04 18:00",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "K9TE-8C4U",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 96000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 833",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 08:20",
+        "arrive_local": "2027-02-04 10:00",
+        "depart_utc": "2027-02-04 14:20",
+        "arrive_utc": "2027-02-04 18:00",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FKQ9-QRCY",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 82309,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 777",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 08:50",
+        "arrive_local": "2027-02-04 10:30",
+        "depart_utc": "2027-02-04 14:50",
+        "arrive_utc": "2027-02-04 18:30",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "4WPS-TEHN",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 224703,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 777",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 08:50",
+        "arrive_local": "2027-02-04 10:30",
+        "depart_utc": "2027-02-04 14:50",
+        "arrive_utc": "2027-02-04 18:30",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EKVN-KPP3",
+    "carrier": "Alaska Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 29900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AS 527",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 11:15",
+        "arrive_local": "2027-02-04 12:55",
+        "depart_utc": "2027-02-04 17:15",
+        "arrive_utc": "2027-02-04 20:55",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KF3U-PP2E",
+    "carrier": "Alaska Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "FIRST",
+    "fare_cents": 101000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AS 527",
+        "origin": "IAH",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 11:15",
+        "arrive_local": "2027-02-04 12:55",
+        "depart_utc": "2027-02-04 17:15",
+        "arrive_utc": "2027-02-04 20:55",
+        "scheduled_minutes": 220
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 220,
+    "elapsed_minutes": 220,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FLTD-V925",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 72840,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2440",
+        "origin": "IAH",
+        "destination": "PHX",
+        "depart_local": "2027-02-04 12:45",
+        "arrive_local": "2027-02-04 14:10",
+        "depart_utc": "2027-02-04 18:45",
+        "arrive_utc": "2027-02-04 21:10",
+        "scheduled_minutes": 145
+      },
+      {
+        "flight_number": "AA 1050",
+        "origin": "PHX",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 15:50",
+        "arrive_local": "2027-02-04 16:35",
+        "depart_utc": "2027-02-04 22:50",
+        "arrive_utc": "2027-02-05 00:35",
+        "scheduled_minutes": 105
+      }
+    ],
+    "layover_minutes": [
+      100
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 250,
+    "elapsed_minutes": 350,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "T5AE-HDU4",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 255668,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2440",
+        "origin": "IAH",
+        "destination": "PHX",
+        "depart_local": "2027-02-04 12:45",
+        "arrive_local": "2027-02-04 14:10",
+        "depart_utc": "2027-02-04 18:45",
+        "arrive_utc": "2027-02-04 21:10",
+        "scheduled_minutes": 145
+      },
+      {
+        "flight_number": "AA 1050",
+        "origin": "PHX",
+        "destination": "SFO",
+        "depart_local": "2027-02-04 15:50",
+        "arrive_local": "2027-02-04 16:35",
+        "depart_utc": "2027-02-04 22:50",
+        "arrive_utc": "2027-02-05 00:35",
+        "scheduled_minutes": 105
+      }
+    ],
+    "layover_minutes": [
+      100
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 250,
+    "elapsed_minutes": 350,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

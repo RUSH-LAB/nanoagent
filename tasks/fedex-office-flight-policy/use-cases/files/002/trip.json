@@ -1,0 +1,37 @@
+{
+  "traveller_name": "Andre Wallace",
+  "traveller_title": "District Manager, Mountain District",
+  "job_level": "MANAGER",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "origin": {
+    "code": "CLT",
+    "name": "Charlotte Douglas International Airport",
+    "city": "Charlotte",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "travel_date": "2027-02-10",
+  "return_date": "",
+  "booking_date": "2027-01-06",
+  "purpose": "Mountain district center visits",
+  "purpose_kind": "CENTER_VISIT",
+  "physical_need_on_file": false,
+  "told_company_beforehand": false,
+  "sign_offs": [
+    {
+      "role": "APPROVING_MANAGER",
+      "name": "Dana Whitfield",
+      "subject": "TRIP",
+      "covers": "The business trip, approved in advance",
+      "on_file_with_agency": true
+    }
+  ],
+  "travelling_with": []
+}

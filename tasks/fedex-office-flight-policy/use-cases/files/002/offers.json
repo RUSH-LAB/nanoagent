@@ -1,0 +1,78 @@
+[
+  {
+    "offer_id": "4C5P-F2CC",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 23500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "UA 1008",
+        "origin": "CLT",
+        "destination": "ORD",
+        "depart_local": "2027-02-10 09:00",
+        "arrive_local": "2027-02-10 09:50",
+        "depart_utc": "2027-02-10 14:00",
+        "arrive_utc": "2027-02-10 15:50",
+        "scheduled_minutes": 110
+      },
+      {
+        "flight_number": "UA 1145",
+        "origin": "ORD",
+        "destination": "DEN",
+        "depart_local": "2027-02-10 10:35",
+        "arrive_local": "2027-02-10 12:00",
+        "depart_utc": "2027-02-10 16:35",
+        "arrive_utc": "2027-02-10 19:00",
+        "scheduled_minutes": 145
+      }
+    ],
+    "layover_minutes": [
+      45
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 255,
+    "elapsed_minutes": 300,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "8RZL-RURK",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 38600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2078",
+        "origin": "CLT",
+        "destination": "DEN",
+        "depart_local": "2027-02-10 09:00",
+        "arrive_local": "2027-02-10 10:20",
+        "depart_utc": "2027-02-10 14:00",
+        "arrive_utc": "2027-02-10 17:20",
+        "scheduled_minutes": 200
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 200,
+    "elapsed_minutes": 200,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

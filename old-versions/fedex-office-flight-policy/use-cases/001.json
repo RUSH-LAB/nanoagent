@@ -1,8 +1,0 @@
-{
-  "prompt": "Grace Nakamura needs Seattle to Orlando on March 3rd for the print-production training (starts the next morning). She'd love a nonstop. Trip record in trip.json, flight search in offers.json. What should I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}
