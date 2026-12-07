@@ -1,6 +1,6 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+14d|%Y%m%d}}-01,Icelandair,Scheduled,Economy,489.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,60.00
-{{+14d|%Y%m%d}}-02,Icelandair,Scheduled,Economy,619.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,0.00
-{{+14d|%Y%m%d}}-03,Icelandair,Scheduled,Business,2140.00,FI 614,JFK,{{+14d}} 20:45,KEF,{{+15d}} 07:20,5h 35m,0.00
-{{+14d|%Y%m%d}}-04,JetBlue,Scheduled,Economy,532.00,B6 1117,JFK,{{+14d}} 15:00,BOS,{{+14d}} 16:15,1h 15m,35.00
-{{+14d|%Y%m%d}}-04,Icelandair,Scheduled,Economy,532.00,FI 630,BOS,{{+14d}} 21:00,KEF,{{+15d}} 07:10,5h 10m,0.00
+{{+14d>work|%Y%m%d}}-01,Icelandair,Scheduled,Economy,489.00,FI 614,JFK,{{+14d>work}} 20:45,KEF,{{+14d>work+1d}} 07:20,5h 35m,60.00
+{{+14d>work|%Y%m%d}}-02,Icelandair,Scheduled,Economy,619.00,FI 614,JFK,{{+14d>work}} 20:45,KEF,{{+14d>work+1d}} 07:20,5h 35m,0.00
+{{+14d>work|%Y%m%d}}-03,Icelandair,Scheduled,Business,2140.00,FI 614,JFK,{{+14d>work}} 20:45,KEF,{{+14d>work+1d}} 07:20,5h 35m,0.00
+{{+14d>work|%Y%m%d}}-04,JetBlue,Scheduled,Economy,532.00,B6 1117,JFK,{{+14d>work}} 15:00,BOS,{{+14d>work}} 16:15,1h 15m,35.00
+{{+14d>work|%Y%m%d}}-04,Icelandair,Scheduled,Economy,532.00,FI 630,BOS,{{+14d>work}} 21:00,KEF,{{+14d>work+1d}} 07:10,5h 10m,0.00

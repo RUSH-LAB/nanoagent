@@ -1,8 +1,8 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+7d|%Y%m%d}}-01,Spirit Airlines,Scheduled,Economy,139.00,NK 1265,ORD,{{+7d}} 06:15,LAX,{{+7d}} 08:35,4h 20m,52.00
-{{+7d|%Y%m%d}}-02,United Airlines,Scheduled,Economy,249.00,UA 1543,ORD,{{+7d}} 07:00,LAX,{{+7d}} 09:22,4h 22m,40.00
-{{+7d|%Y%m%d}}-03,United Airlines,Scheduled,First,689.00,UA 1543,ORD,{{+7d}} 07:00,LAX,{{+7d}} 09:22,4h 22m,0.00
-{{+7d|%Y%m%d}}-04,American Airlines,Scheduled,Economy,268.00,AA 2351,ORD,{{+7d}} 09:30,LAX,{{+7d}} 11:52,4h 22m,40.00
-{{+7d|%Y%m%d}}-05,American Airlines,Scheduled,First,712.00,AA 2351,ORD,{{+7d}} 09:30,LAX,{{+7d}} 11:52,4h 22m,0.00
-{{+7d|%Y%m%d}}-06,Delta Air Lines,Scheduled,Economy,298.00,DL 2694,ORD,{{+7d}} 10:05,MSP,{{+7d}} 11:35,1h 30m,40.00
-{{+7d|%Y%m%d}}-06,Delta Air Lines,Scheduled,Economy,298.00,DL 1468,MSP,{{+7d}} 12:40,LAX,{{+7d}} 14:35,3h 55m,0.00
+{{+7d>work|%Y%m%d}}-01,Spirit Airlines,Scheduled,Economy,139.00,NK 1265,ORD,{{+7d>work}} 06:15,LAX,{{+7d>work}} 08:35,4h 20m,52.00
+{{+7d>work|%Y%m%d}}-02,United Airlines,Scheduled,Economy,249.00,UA 1543,ORD,{{+7d>work}} 07:00,LAX,{{+7d>work}} 09:22,4h 22m,40.00
+{{+7d>work|%Y%m%d}}-03,United Airlines,Scheduled,First,689.00,UA 1543,ORD,{{+7d>work}} 07:00,LAX,{{+7d>work}} 09:22,4h 22m,0.00
+{{+7d>work|%Y%m%d}}-04,American Airlines,Scheduled,Economy,268.00,AA 2351,ORD,{{+7d>work}} 09:30,LAX,{{+7d>work}} 11:52,4h 22m,40.00
+{{+7d>work|%Y%m%d}}-05,American Airlines,Scheduled,First,712.00,AA 2351,ORD,{{+7d>work}} 09:30,LAX,{{+7d>work}} 11:52,4h 22m,0.00
+{{+7d>work|%Y%m%d}}-06,Delta Air Lines,Scheduled,Economy,298.00,DL 2694,ORD,{{+7d>work}} 10:05,MSP,{{+7d>work}} 11:35,1h 30m,40.00
+{{+7d>work|%Y%m%d}}-06,Delta Air Lines,Scheduled,Economy,298.00,DL 1468,MSP,{{+7d>work}} 12:40,LAX,{{+7d>work}} 14:35,3h 55m,0.00

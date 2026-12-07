@@ -2,7 +2,7 @@
 
 from booking import check_answer, dated, expected
 
-RECORD = {'traveller_name': 'Daniel Okafor', 'traveller_type': 'EMPLOYEE', 'origin': {'code': 'JFK', 'country': 'US', 'continent': 'NA'}, 'destination': {'code': 'KEF', 'country': 'IS', 'continent': 'EU'}, 'booking_date': dated('+0d'), 'date_mode': 'FIXED', 'date_from': dated('+14d'), 'date_to': dated('+14d'), 'wants_business': True, 'wants_checked_bag': True}
+RECORD = {'traveller_name': 'Daniel Okafor', 'traveller_type': 'EMPLOYEE', 'origin': {'code': 'JFK', 'country': 'US', 'continent': 'NA'}, 'destination': {'code': 'KEF', 'country': 'IS', 'continent': 'EU'}, 'booking_date': dated('+0d'), 'date_mode': 'FIXED', 'date_from': dated('+14d>work'), 'date_to': dated('+14d>work'), 'wants_business': True, 'wants_checked_bag': True}
 EXPECTED = expected("001", RECORD)
 
 
