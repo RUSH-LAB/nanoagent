@@ -1,5 +1,5 @@
 {
-  "prompt": "Post-match review: here's the full shot log against one player and their tracked positions (units are cm). Servers ran with 100 ms interpolation delay, 250 ms max rewind and a 30 cm hit radius. Work out which shots hit after lag compensation and which hit landed first in game time.",
+  "prompt": "For the post-match review I exported every shot fired at one player plus their tracked positions (units are cm). That server ran a 100 ms interpolation delay, capped rewinds at 250 ms and used a 30 cm hit radius. Which shots hit after lag compensation, and which hit came first in game time?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "shots.csv": "use-cases/files/005/shots.csv",

@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you redo the lag compensation for these six shots by hand? Server settings: 50 ms interp delay, max rewind 200 ms, hitbox radius 6. I want to know which ones register as hits and which hit is the earliest in game time, the log and the target track are attached.",
+  "prompt": "I'm checking our new lag compensation by hand before I trust it. The test server runs interp 50 ms, a 200 ms rewind cap and a hitbox radius of 6. The shot log and target track are attached. Which shots register, and which is the earliest hit in game time?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "shots.csv": "use-cases/files/002/shots.csv",

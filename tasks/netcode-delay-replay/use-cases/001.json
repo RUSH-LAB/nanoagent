@@ -1,5 +1,5 @@
 {
-  "prompt": "A player swears they landed shots that the server didn't count. I pulled the shot log and the target's position history for that round. Our servers run a 100 ms interpolation delay, rewind at most 300 ms, and the hit radius is 10 units. Which shots should have hit, and which one hit first in game time?",
+  "prompt": "A player's support ticket says the server ate their shots last round, so I pulled the shot log and the target's position history. That server is on our standard config: 100 ms interpolation delay, rewinds capped at 300 ms, 10 unit hit radius. Which shots should have counted, and which one actually landed first in game time?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "shots.csv": "use-cases/files/001/shots.csv",
