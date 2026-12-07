@@ -25,7 +25,7 @@ as few pieces as possible.
 - Work in one unit for the sizes and the total. If the sizes are in cents and the total is in dollars, turn the
   total into cents first.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then the lines below, then `</answer>` on a line of its own.
 
