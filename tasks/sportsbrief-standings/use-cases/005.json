@@ -1,0 +1,7 @@
+{
+  "prompt": "Pro-am standings for the newsletter, as of July 17. The schedule I attached has some later results too, leave those out.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "schedule.csv": "use-cases/files/005/schedule.csv"
+  }
+}

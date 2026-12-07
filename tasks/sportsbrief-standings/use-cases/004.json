@@ -1,0 +1,7 @@
+{
+  "prompt": "Our corporate league had a bunch of postponements, so teams have played different numbers of games. Standings through March 25 please, from the attached schedule export.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "schedule.csv": "use-cases/files/004/schedule.csv"
+  }
+}
