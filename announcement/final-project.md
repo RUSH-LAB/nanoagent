@@ -46,7 +46,7 @@ Your work goes on branches of your fork, one for each pull request (Step 5), eac
 
 Step 2. Find your task
 
-We have already turned your original submissions in GitHub into tasks, each in `tasks/<name>/`. Each task is a skill, plain-English instructions for the job, and for each skill we have 5 diverse and natural use cases, each with a verifier: code that checks the answer.
+We have already turned your original submissions in GitHub into tasks, each in `tasks/<name>/`. Each task is a skill, plain-English instructions for the job, and 5 use cases (`001` to `005`) that course staff wrote as illustrations, each with a verifier: code that checks the answer.
 
 If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website, `outputs/review/index.html`, where you can browse every task's prompts and expected answers, with no model calls.
 
@@ -62,11 +62,17 @@ If your submission was dropped, it is listed below by reason. Drops are final. T
 - Not a real request: `semver-lock-solver`, `sportsbrief-changes`
 - Runs the agent's code: `mbpp-verified-solver`
 
-A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers; its reason names the task that covers it. If your task was dropped, you are welcome to contribute a new one in its place.
+A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers; its reason names the task that covers it. If your task was dropped, write a new one in its place (Step 3).
 
 If you can't find your submission in either place, contact the course staff with its original name and repository link.
 
 Step 3. Revise or add a task
+
+What you need to do:
+
+- **Add 5 more use cases to each of your tasks** (`006` to `010`), so each task has 10. Your 5 differ in substance from ours and from each other, and follow the checklist below.
+- **Have 5 tasks of your own, each at least medium.** Your submissions that we kept in `tasks/` count toward the 5. If fewer than 5 were kept, write new tasks, each with 10 use cases.
+- **At least medium** means what it means in the paper: Codex makes more than 2 tool calls per case on average over the task's cases, on the default model (easy is 2 or fewer, medium up to 4, hard more than 4).
 
 Open the repo in Claude Code and type `/write-task <name>`, with your task's name (a new name for a new task). It explains every rule a task must follow and checks your task as you go. In short:
 
@@ -74,17 +80,19 @@ Open the repo in Claude Code and type `/write-task <name>`, with your task's nam
 - The skill reads like instructions you would write for a colleague. It states every rule that decides the answer, and it has an `## Output format` section that says exactly what the result looks like.
 - Each prompt is a natural message a real person would send, written by hand and not from a template. It doesn't restate the skill's rules, and it has no file names or ids a person wouldn't type.
 - The starting files are what that person really has, with real or realistic data.
-- The 5 cases differ in substance, and at least one turns on a rule that is easy to overlook.
+- The cases differ in substance, and at least one of your 5 new ones turns on a rule that is easy to overlook.
 - No answer changes over time. If a case uses a live service, that service gives a fixed answer.
 - Each verifier computes the answer with code from the case's input, never with an LLM and never as a hand-typed answer. It reads the case's starting files itself, never a copy of their data pasted into the verifier, so editing a file changes the answer. It accepts every answer the skill allows, and it catches a run with one value changed.
 
-Before you open a pull request, your task must pass:
+Before you add your 5 use cases, run:
 
 ```bash
 ./run.sh check task=<name>
 ```
 
-Then pilot it: `./run.sh sweep 'tasks=[<name>]'` runs its 5 cases on every reference harness. With the default model, a pilot costs about 10 to 25 cents. If every harness solves all 5 cases in this one run each, the task doesn't separate harnesses, so revise it to need more real work.
+It checks the task's layout, skill, environment and first 5 use cases, and accepts exactly `001` to `005`, so it fails once `006` to `010` are in. Check your new cases by reading them against the checklist above, and with the pilot.
+
+Then pilot the task with Codex: `./run.sh sweep 'tasks=[<name>]' 'harnesses=[codex]'` runs all 10 cases once, for a few cents. In `./run.sh view`, each run shows its `tool_calls`. Average them over the 10 runs: if the average is 2 or fewer, the task is easy, so revise it to need more real work and pilot it again.
 
 The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`.
 
@@ -132,13 +140,13 @@ Final Report Due: December 15, 11:59 p.m. CT
 
 IMPORTANT: The report MUST include the NetIDs of ALL team members.
 
-Each team member chooses 5 tasks from `tasks/`, so a team of three works with 15 tasks, and the report covers all of them.
+Each team member's own 5 tasks from Step 3 are the tasks your team evaluates, so a team of three works with 15 tasks, and the report covers all of them.
 
 Final Report Format
 
 0. Explore and Evaluate the Benchmark (Task 0)
 
-Before developing your improvements, spend time exploring the benchmark. Run each of your selected tasks (5 per team member) with the reference harnesses through the benchmark's run commands, using different models through OpenRouter (Step 4 says how to add a model), to understand how they behave and where they succeed or fail.
+Before developing your improvements, spend time exploring the benchmark. Run each of your tasks (each member's 5 from Step 3) with the reference harnesses through the benchmark's run commands, using different models through OpenRouter (Step 4 says how to add a model), to understand how they behave and where they succeed or fail.
 
 Include these results in your report, organized by task and model. For each task–model combination, report:
 
@@ -154,7 +162,7 @@ Each run's `result.json` records all of these (its input tokens include the cach
 
 1. Task Selection — 1–2 paragraphs
 
-Describe the tasks you selected (5 per team member) and explain why they are representative of the problem you are studying. Be specific about what each task involves and why it is useful for evaluating your hypothesis.
+Describe your tasks (each member's 5 from Step 3) and explain why they are representative of the problem you are studying. Be specific about what each task involves and why it is useful for evaluating your hypothesis.
 
 2. Task Validation
 

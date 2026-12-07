@@ -1,6 +1,6 @@
 _ > make_numbers.ReportConfig:
 
-# Your tasks, 5 per team member, as named in tasks/.
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
 tasks: [<task>, <task>, <task>, <task>, <task>, ...]
 # The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017]
