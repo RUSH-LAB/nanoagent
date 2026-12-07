@@ -3,9 +3,5 @@ Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,De
 BXFA-9783,Delta Air Lines,Economy,389.00,Available,No,Outbound,DL 942,ATL,2026-12-11 09:30,LAX,2026-12-11 10:45,4h 15m
 2BCB-99PM,United Airlines,Economy,415.00,Available,No,Outbound,UA 49,ATL,2026-12-11 11:45,DEN,2026-12-11 12:35,2h 50m
 2BCB-99PM,United Airlines,Economy,415.00,Available,No,Outbound,UA 2629,DEN,2026-12-11 14:00,LAX,2026-12-11 15:10,2h 10m
-LF67-HF9S,United Airlines,Economy,1023.68,Available,No,Outbound,UA 1081,ATL,2026-12-11 12:20,LAX,2026-12-11 13:35,4h 15m
-Z8WJ-63CQ,United Airlines,Business,2876.54,Available,No,Outbound,UA 1081,ATL,2026-12-11 12:20,LAX,2026-12-11 13:35,4h 15m
-598K-7JXT,Alaska Airlines,Economy,1046.16,Available,No,Outbound,AS 756,ATL,2026-12-11 13:15,SFO,2026-12-11 14:50,4h 35m
-598K-7JXT,Alaska Airlines,Economy,1046.16,Available,No,Outbound,AS 2857,SFO,2026-12-11 17:15,LAX,2026-12-11 18:25,1h 10m
-RJT4-LEHS,Delta Air Lines,Economy,1051.10,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m
-CVDH-WY4Y,Delta Air Lines,Business,3931.11,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m
+RJT4-LEHS,Delta Air Lines,Economy,459.00,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m
+CVDH-WY4Y,Delta Air Lines,Business,1289.00,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m

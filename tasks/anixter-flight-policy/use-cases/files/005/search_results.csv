@@ -1,10 +1,10 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-KWJ2-MLD3,Southwest Airlines,Economy,752.40,Available,No,Outbound,WN 2035,ORD,2027-02-22 06:35,DEN,2027-02-22 07:45,2h 10m
-KWJ2-MLD3,Southwest Airlines,Economy,752.40,Available,No,Outbound,WN 484,DEN,2027-02-22 08:45,LAS,2027-02-22 09:25,1h 40m
+KWJ2-MLD3,Southwest Airlines,Economy,348.00,Available,No,Outbound,WN 2035,ORD,2027-02-22 06:35,DEN,2027-02-22 07:45,2h 10m
+KWJ2-MLD3,Southwest Airlines,Economy,348.00,Available,No,Outbound,WN 484,DEN,2027-02-22 08:45,LAS,2027-02-22 09:25,1h 40m
 F4BX-Y52C,American Airlines,Economy,239.00,Sold out,No,Outbound,AA 1954,ORD,2027-02-22 06:50,LAS,2027-02-22 08:15,3h 25m
 EKB5-Q5WR,United Airlines,Economy,297.00,Available,No,Outbound,UA 1157,ORD,2027-02-22 08:00,LAS,2027-02-22 09:25,3h 25m
-RF8U-ZAUY,Delta Air Lines,Economy,752.40,Available,No,Outbound,DL 1431,ORD,2027-02-22 09:30,SLC,2027-02-22 11:25,2h 55m
-RF8U-ZAUY,Delta Air Lines,Economy,752.40,Available,No,Outbound,DL 2595,SLC,2027-02-22 12:40,LAS,2027-02-22 12:50,1h 10m
+RF8U-ZAUY,Delta Air Lines,Economy,389.00,Available,No,Outbound,DL 1431,ORD,2027-02-22 09:30,SLC,2027-02-22 11:25,2h 55m
+RF8U-ZAUY,Delta Air Lines,Economy,389.00,Available,No,Outbound,DL 2595,SLC,2027-02-22 12:40,LAS,2027-02-22 12:50,1h 10m
 REJ2-G5CE,Southwest Airlines,Economy,276.00,Available,No,Outbound,WN 1437,ORD,2027-02-22 10:20,LAS,2027-02-22 11:45,3h 25m
 HFU5-AEHL,American Airlines,Economy,314.00,Available,No,Outbound,AA 1766,ORD,2027-02-22 14:35,LAS,2027-02-22 16:00,3h 25m
-XSVX-VRLG,United Airlines,Economy,797.54,Available,No,Outbound,UA 1672,ORD,2027-02-22 16:35,LAS,2027-02-22 18:00,3h 25m
+XSVX-VRLG,United Airlines,Economy,362.00,Available,No,Outbound,UA 1672,ORD,2027-02-22 16:35,LAS,2027-02-22 18:00,3h 25m

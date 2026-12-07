@@ -1,45 +1,29 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
 7NEU-JK2Q,United Airlines,Economy,740.00,Available,No,Outbound,UA 2435,BOS,2027-02-08 08:25,DEN,2027-02-08 10:15,3h 50m
 7NEU-JK2Q,United Airlines,Economy,740.00,Available,No,Return,UA 108,DEN,2027-02-11 17:10,BOS,2027-02-11 23:00,3h 50m
-LNAP-Q4BM,American Airlines,Economy,1434.00,Available,No,Outbound,AA 1842,BOS,2027-02-08 14:00,ORD,2027-02-08 15:10,2h 10m
-LNAP-Q4BM,American Airlines,Economy,1434.00,Available,No,Outbound,AA 1783,ORD,2027-02-08 17:05,DEN,2027-02-08 18:15,2h 10m
-LNAP-Q4BM,American Airlines,Economy,1434.00,Available,No,Return,AA 779,DEN,2027-02-11 14:10,ORD,2027-02-11 17:20,2h 10m
-LNAP-Q4BM,American Airlines,Economy,1434.00,Available,No,Return,AA 769,ORD,2027-02-11 18:20,BOS,2027-02-11 21:30,2h 10m
-DACQ-FEKY,American Airlines,Business,4875.60,Available,No,Outbound,AA 1842,BOS,2027-02-08 14:00,ORD,2027-02-08 15:10,2h 10m
-DACQ-FEKY,American Airlines,Business,4875.60,Available,No,Outbound,AA 1783,ORD,2027-02-08 17:05,DEN,2027-02-08 18:15,2h 10m
-DACQ-FEKY,American Airlines,Business,4875.60,Available,No,Return,AA 779,DEN,2027-02-11 14:10,ORD,2027-02-11 17:20,2h 10m
-DACQ-FEKY,American Airlines,Business,4875.60,Available,No,Return,AA 769,ORD,2027-02-11 18:20,BOS,2027-02-11 21:30,2h 10m
-K92H-4Z8S,United Airlines,Economy,1520.04,Available,No,Outbound,UA 442,BOS,2027-02-08 18:30,DEN,2027-02-08 20:20,3h 50m
-K92H-4Z8S,United Airlines,Economy,1520.04,Available,No,Return,UA 1146,DEN,2027-02-11 20:05,BOS,2027-02-12 01:55,3h 50m
-297V-K2QC,United Airlines,Business,4742.52,Available,No,Outbound,UA 442,BOS,2027-02-08 18:30,DEN,2027-02-08 20:20,3h 50m
-297V-K2QC,United Airlines,Business,4742.52,Available,No,Return,UA 1146,DEN,2027-02-11 20:05,BOS,2027-02-12 01:55,3h 50m
-7WRY-ACTF,WestJet,Economy,1434.00,Available,No,Outbound,WS 1885,BOS,2027-02-08 19:35,YYZ,2027-02-08 20:55,1h 20m
-7WRY-ACTF,WestJet,Economy,1434.00,Available,No,Outbound,WS 882,YYZ,2027-02-08 23:00,DEN,2027-02-09 00:00,3h 00m
-7WRY-ACTF,WestJet,Economy,1434.00,Available,No,Return,WS 1533,DEN,2027-02-11 14:00,YYZ,2027-02-11 19:00,3h 00m
-7WRY-ACTF,WestJet,Economy,1434.00,Available,No,Return,WS 1984,YYZ,2027-02-11 21:05,BOS,2027-02-11 22:25,1h 20m
-RYFC-MFXH,WestJet,Business,4015.20,Available,No,Outbound,WS 1885,BOS,2027-02-08 19:35,YYZ,2027-02-08 20:55,1h 20m
-RYFC-MFXH,WestJet,Business,4015.20,Available,No,Outbound,WS 882,YYZ,2027-02-08 23:00,DEN,2027-02-09 00:00,3h 00m
-RYFC-MFXH,WestJet,Business,4015.20,Available,No,Return,WS 1533,DEN,2027-02-11 14:00,YYZ,2027-02-11 19:00,3h 00m
-RYFC-MFXH,WestJet,Business,4015.20,Available,No,Return,WS 1984,YYZ,2027-02-11 21:05,BOS,2027-02-11 22:25,1h 20m
+LNAP-Q4BM,American Airlines,Economy,812.00,Available,No,Outbound,AA 1842,BOS,2027-02-08 14:00,ORD,2027-02-08 15:10,2h 10m
+LNAP-Q4BM,American Airlines,Economy,812.00,Available,No,Outbound,AA 1783,ORD,2027-02-08 17:05,DEN,2027-02-08 18:15,2h 10m
+LNAP-Q4BM,American Airlines,Economy,812.00,Available,No,Return,AA 779,DEN,2027-02-11 14:10,ORD,2027-02-11 17:20,2h 10m
+LNAP-Q4BM,American Airlines,Economy,812.00,Available,No,Return,AA 769,ORD,2027-02-11 18:20,BOS,2027-02-11 21:30,2h 10m
+DACQ-FEKY,American Airlines,Business,2140.00,Available,No,Outbound,AA 1842,BOS,2027-02-08 14:00,ORD,2027-02-08 15:10,2h 10m
+DACQ-FEKY,American Airlines,Business,2140.00,Available,No,Outbound,AA 1783,ORD,2027-02-08 17:05,DEN,2027-02-08 18:15,2h 10m
+DACQ-FEKY,American Airlines,Business,2140.00,Available,No,Return,AA 779,DEN,2027-02-11 14:10,ORD,2027-02-11 17:20,2h 10m
+DACQ-FEKY,American Airlines,Business,2140.00,Available,No,Return,AA 769,ORD,2027-02-11 18:20,BOS,2027-02-11 21:30,2h 10m
+K92H-4Z8S,United Airlines,Economy,868.00,Available,No,Outbound,UA 442,BOS,2027-02-08 18:30,DEN,2027-02-08 20:20,3h 50m
+K92H-4Z8S,United Airlines,Economy,868.00,Available,No,Return,UA 1146,DEN,2027-02-11 20:05,BOS,2027-02-12 01:55,3h 50m
+297V-K2QC,United Airlines,Business,2310.00,Available,No,Outbound,UA 442,BOS,2027-02-08 18:30,DEN,2027-02-08 20:20,3h 50m
+297V-K2QC,United Airlines,Business,2310.00,Available,No,Return,UA 1146,DEN,2027-02-11 20:05,BOS,2027-02-12 01:55,3h 50m
 M2FQ-P8QV,United Airlines,Economy,420.00,Available,No,Outbound,UA 2435,BOS,2027-02-08 08:25,DEN,2027-02-08 10:15,3h 50m
 M2FQ-P8QV,United Airlines,Economy,420.00,Available,No,Return,UA 477,DEN,2027-02-13 12:40,BOS,2027-02-13 18:30,3h 50m
-THAW-LZU4,United Airlines,Economy,933.06,Available,No,Outbound,UA 1000,BOS,2027-02-08 11:20,ORD,2027-02-08 12:30,2h 10m
-THAW-LZU4,United Airlines,Economy,933.06,Available,No,Outbound,UA 430,ORD,2027-02-08 14:50,DEN,2027-02-08 16:00,2h 10m
-THAW-LZU4,United Airlines,Economy,933.06,Available,No,Return,UA 1297,DEN,2027-02-13 15:25,ORD,2027-02-13 18:35,2h 10m
-THAW-LZU4,United Airlines,Economy,933.06,Available,No,Return,UA 651,ORD,2027-02-13 19:45,BOS,2027-02-13 22:55,2h 10m
-6BCK-Y4QR,United Airlines,Business,2425.95,Available,No,Outbound,UA 1000,BOS,2027-02-08 11:20,ORD,2027-02-08 12:30,2h 10m
-6BCK-Y4QR,United Airlines,Business,2425.95,Available,No,Outbound,UA 430,ORD,2027-02-08 14:50,DEN,2027-02-08 16:00,2h 10m
-6BCK-Y4QR,United Airlines,Business,2425.95,Available,No,Return,UA 1297,DEN,2027-02-13 15:25,ORD,2027-02-13 18:35,2h 10m
-6BCK-Y4QR,United Airlines,Business,2425.95,Available,No,Return,UA 651,ORD,2027-02-13 19:45,BOS,2027-02-13 22:55,2h 10m
-W9U8-GBJH,United Airlines,Economy,931.22,Available,No,Outbound,UA 1075,BOS,2027-02-08 14:20,DEN,2027-02-08 16:10,3h 50m
-W9U8-GBJH,United Airlines,Economy,931.22,Available,No,Return,UA 1126,DEN,2027-02-13 13:40,BOS,2027-02-13 19:30,3h 50m
-DUG9-F933,United Airlines,Business,3249.95,Available,No,Outbound,UA 1075,BOS,2027-02-08 14:20,DEN,2027-02-08 16:10,3h 50m
-DUG9-F933,United Airlines,Business,3249.95,Available,No,Return,UA 1126,DEN,2027-02-13 13:40,BOS,2027-02-13 19:30,3h 50m
-L8UW-9HTE,Air Canada,Economy,922.00,Available,No,Outbound,AC 1647,BOS,2027-02-08 20:25,YYZ,2027-02-08 21:45,1h 20m
-L8UW-9HTE,Air Canada,Economy,922.00,Available,No,Outbound,AC 521,YYZ,2027-02-08 23:05,DEN,2027-02-09 00:05,3h 00m
-L8UW-9HTE,Air Canada,Economy,922.00,Available,No,Return,AC 2561,DEN,2027-02-13 21:35,YYZ,2027-02-14 02:35,3h 00m
-L8UW-9HTE,Air Canada,Economy,922.00,Available,No,Return,AC 2283,YYZ,2027-02-14 04:50,BOS,2027-02-14 06:10,1h 20m
-4YGQ-SV6E,Air Canada,Business,2470.96,Available,No,Outbound,AC 1647,BOS,2027-02-08 20:25,YYZ,2027-02-08 21:45,1h 20m
-4YGQ-SV6E,Air Canada,Business,2470.96,Available,No,Outbound,AC 521,YYZ,2027-02-08 23:05,DEN,2027-02-09 00:05,3h 00m
-4YGQ-SV6E,Air Canada,Business,2470.96,Available,No,Return,AC 2561,DEN,2027-02-13 21:35,YYZ,2027-02-14 02:35,3h 00m
-4YGQ-SV6E,Air Canada,Business,2470.96,Available,No,Return,AC 2283,YYZ,2027-02-14 04:50,BOS,2027-02-14 06:10,1h 20m
+THAW-LZU4,United Airlines,Economy,489.00,Available,No,Outbound,UA 1000,BOS,2027-02-08 11:20,ORD,2027-02-08 12:30,2h 10m
+THAW-LZU4,United Airlines,Economy,489.00,Available,No,Outbound,UA 430,ORD,2027-02-08 14:50,DEN,2027-02-08 16:00,2h 10m
+THAW-LZU4,United Airlines,Economy,489.00,Available,No,Return,UA 1297,DEN,2027-02-13 15:25,ORD,2027-02-13 18:35,2h 10m
+THAW-LZU4,United Airlines,Economy,489.00,Available,No,Return,UA 651,ORD,2027-02-13 19:45,BOS,2027-02-13 22:55,2h 10m
+6BCK-Y4QR,United Airlines,Business,1420.00,Available,No,Outbound,UA 1000,BOS,2027-02-08 11:20,ORD,2027-02-08 12:30,2h 10m
+6BCK-Y4QR,United Airlines,Business,1420.00,Available,No,Outbound,UA 430,ORD,2027-02-08 14:50,DEN,2027-02-08 16:00,2h 10m
+6BCK-Y4QR,United Airlines,Business,1420.00,Available,No,Return,UA 1297,DEN,2027-02-13 15:25,ORD,2027-02-13 18:35,2h 10m
+6BCK-Y4QR,United Airlines,Business,1420.00,Available,No,Return,UA 651,ORD,2027-02-13 19:45,BOS,2027-02-13 22:55,2h 10m
+W9U8-GBJH,United Airlines,Economy,512.00,Available,No,Outbound,UA 1075,BOS,2027-02-08 14:20,DEN,2027-02-08 16:10,3h 50m
+W9U8-GBJH,United Airlines,Economy,512.00,Available,No,Return,UA 1126,DEN,2027-02-13 13:40,BOS,2027-02-13 19:30,3h 50m
+DUG9-F933,United Airlines,Business,1690.00,Available,No,Outbound,UA 1075,BOS,2027-02-08 14:20,DEN,2027-02-08 16:10,3h 50m
+DUG9-F933,United Airlines,Business,1690.00,Available,No,Return,UA 1126,DEN,2027-02-13 13:40,BOS,2027-02-13 19:30,3h 50m
