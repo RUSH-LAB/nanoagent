@@ -1,8 +1,53 @@
 {
+  "arxiv-source": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "needs live data: the job is finding a paper through live OpenAlex/arXiv searches and downloading its source from export.arxiv.org; no offline code computes the answer, and the verifier could only hold typed-in ids and hashes"
+  },
+  "catalog-every-source": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "its job is querying a rate-limited live catalog API; write-task now drops such jobs rather than hand over a saved copy of the service's records (my export-file rewrite was reverted)"
+  },
+  "citations-not-on-pubmed": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "needs a live service: the answer is which references PubMed's E-utilities (eutils.ncbi.nlm.nih.gov) cannot resolve, so it queries a live, rate-limited API and no offline code computes it"
+  },
+  "cite-every-entry": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "the job is citing calls to a live, rate-limited catalog API (list_sources/check_fresh/get_source with call ids and a call ledger); its natural input is that service, which the benchmark cannot hold, and a transcript of the calls in the prompt is an invented stand-in"
+  },
+  "citibike-nearby": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "needs a live service: the job is current Citi Bike availability from the live GBFS feeds (gbfs.citibikenyc.com); a saved snapshot would be the stand-in write-task forbids, and nobody holds such a file"
+  },
+  "city-weather": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "needs a live service: the answer comes from the Open-Meteo archive API (archive-api.open-meteo.com) for many cities on a past day; a saved copy of its records would be the stand-in write-task forbids"
+  },
   "code-optimize": {
     "valid": false,
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier compiles the agent's C++ and benchmarks it against a naive baseline by wall-clock timing (submissions/code-optimize/verifier/statistics.py, checks.py); the verdict depends on the machine and its load, so it is not reproducible across agents"
+  },
+  "commit-semver-bump": {
+    "valid": false,
+    "category": "not natural without a repository",
+    "reason": "natural input the benchmark cannot hold: the commits since the last release live in a repository (tags and full messages with footers); a pasted or exported log would be a stand-in"
+  },
+  "connect-and-report": {
+    "valid": false,
+    "category": "needs an account",
+    "reason": "its natural input is live data sources reached with credential refs (set, revoked or retired keys, connections and pages that fail once and serve on retry); the benchmark cannot hold live authenticated sources, and a transcript or JSON export of the attempts would be a stand-in"
+  },
+  "dead-end-escape-route": {
+    "valid": false,
+    "category": "live service, pending",
+    "reason": "the job is an agent finding its way through a live website (broken actions, actions already tried); the old task rebuilds a seeded simulated site from a hash procedure in the prompt, which no person sends, and the natural input, a live site, is not something the benchmark can hold"
   },
   "dep-upgrade": {
     "valid": false,
@@ -11,7 +56,7 @@
   },
   "file-organizer": {
     "valid": false,
-    "category": "not made fair by the cutoff",
+    "category": "not made fair",
     "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
   },
   "git-bisect-forensics": {
@@ -26,12 +71,12 @@
   },
   "ledger-reconcile": {
     "valid": false,
-    "category": "not made fair by the cutoff",
+    "category": "not made fair",
     "reason": "the answer includes a receipt only the plugin's save_reconciliation tool writes; after the generator learned to judge such tool records, 3 remakes (up to 10 proposals each) still produced no valid case: proposals gave malformed answers, hand-written receipts, or left the receipt's format, generator and case_sha256 rules unstated"
   },
   "telecommunications-flight-booking": {
     "valid": false,
-    "category": "not made fair by the cutoff",
+    "category": "not made fair",
     "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   }
 }

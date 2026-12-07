@@ -41,6 +41,22 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
   The verifier checks exactly what `## Output format` states and nothing else, so that section must state everything the verifier needs, and the rest of the skill stays free prose.
 - **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it.
 
+## 2a. When a job is not a task
+
+Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of bending it, and record it in `submissions/invalid.json` as `{"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
+
+| Category | What it means | Examples |
+|---|---|---|
+| not verifiable by design | No deterministic program can decide right or wrong: the verdict depends on the machine or its load (timing a program), on a judgement of taste (make a page look good), or on building, installing and running a whole project. | code-optimize, dep-upgrade, issue-repro |
+| no code computes the answer | Nothing in the submission computes the expected result from a case's input, so the answer would be typed in or guessed. | |
+| not natural without a repository | The person would hand over a git repository (its history, tags, branches), which a case cannot hold; a JSON export or pasted log of it is a stand-in. | git-bisect-forensics, commit-semver-bump |
+| needs an account | The job runs against the person's own account or credentials (a mailbox, a cloud console, an authenticated data source). | connect-and-report |
+| the answer changes over time | The right answer depends on when the run happens: current availability, today's prices or weather, the newest papers. A saved snapshot is a stand-in nobody has. | citibike-nearby |
+| live service, pending | The job queries a public live service whose answer for the case is fixed (a past date, a published record), such as arXiv's API, PubMed or a weather archive. Not dropped: parked until the benchmark decides how runs reach such services. | arxiv-daily-digest, arxiv-source, citations-not-on-pubmed, city-weather, catalog-every-source, cite-every-entry |
+| not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
+
+Only "live service, pending" may come back; the others are final for the job as submitted.
+
 ## 3. The environment
 
 `env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools or the job need, often none. Run `uv lock` in `env/` to write `uv.lock`.
@@ -56,7 +72,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 **The situation is real**, which matters as much as the wording. Write the case from the person first, then build the data they would have:
 
-- The starting files are what this person actually has, in the form they have it: the mail a mail app saves rather than a JSON export of its messages, the photos or scans a phone or scanner makes rather than a file invented to hold an image, a recipe book and a pantry list rather than a table of unit weights, a bank's CSV export as the bank writes it. A job whose natural input the benchmark cannot hold (a git repository, say), or which would have to query a live service (a rate-limited API, say), is not a task: drop it, rather than invent a stand-in such as a saved copy of the service's records.
+- The starting files are what this person actually has, in the form they have it: the mail a mail app saves rather than a JSON export of its messages, the photos or scans a phone or scanner makes rather than a file invented to hold an image, a recipe book and a pantry list rather than a table of unit weights, a bank's CSV export as the bank writes it. A job whose natural form the benchmark cannot give is not a task: drop it for a reason in section 2a, never invent a stand-in.
 - The person says only what a person would say. No sentence exists to make the task work: no clock time stated for the agent's sake, no inventory of the files, no step-by-step script of operations dictated like a spec, no "a couple of steps are there to trip you up". A fact the job needs and the files cannot give is said the way a person would mention it ("for this Saturday's review"), or the case changes.
 - The test: could this exact message, with these attachments, appear in a real person's chat with an assistant? If any sentence or file would make a reader ask "who would write that?", rewrite the case.
 

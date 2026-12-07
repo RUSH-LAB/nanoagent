@@ -12,7 +12,7 @@ The argument is the task name `<task>`. Follow `/write-task` (`.claude/skills/wr
 - `submissions/<task>/`, the student's submission (same name): `nanoagent.yaml` (each task's `description`, `instructions`, `tools` and `reference`: the tool that gives the answer key, or `null` when a tool itself computes it), `contract.py` (input and output types), `src/plugin/` (the code that computes answers), `verifier/` (the student's own checks), `README.md`, any bundled data.
 - `old-versions/<task>/`, the old task: its `skill/<name>/SKILL.md`, `use-cases/*.json`, `use-cases/files/`, `verifiers/*.py`. Keep the old skill `<name>`. Write the new task to `tasks/<task>/`; a task already in `tasks/` is rewritten in place.
 
-Stop and report why if `submissions/invalid.json` lists the task, or if no code in the submission computes the answer.
+Stop if `submissions/invalid.json` lists the task. If the job is not a task for a reason in write-task's section 2a, add it to `submissions/invalid.json` with that category and stop.
 
 ## 2. Compute EXPECTED with the student's code
 
