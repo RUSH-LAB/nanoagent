@@ -1,0 +1,11 @@
+Long Way Home
+Key: F    Tempo: 92
+
+Intro
+| Fadd9 | Bbadd9/F Ebadd9 | Fmaj7 |
+
+Verse
+| D7b9 | F6/Eb | Fmaj7#11 |
+
+Chorus
+| Faug | % |

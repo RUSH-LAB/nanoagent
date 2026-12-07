@@ -1,0 +1,11 @@
+Cold Water Blues
+Key: Gm    Tempo: 64
+
+Verse
+| Gm/D | Bb7#11 Gm/D | Am7b5 | Dm6/A C |
+
+Chorus
+| Bb7b9 Gm7 | F7b9 | Eb D7sus4 | Bbmaj7 |
+
+Outro
+| Cmaj7#11 Csus2 | Am7b5 Bb7sus4 | Am7b5 |

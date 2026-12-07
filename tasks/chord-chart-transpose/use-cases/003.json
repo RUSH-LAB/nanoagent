@@ -1,0 +1,7 @@
+{
+  "prompt": "need cold water blues in B minor instead of G minor, chart attached. thanks!",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "cold_water_blues.txt": "use-cases/files/003/cold_water_blues.txt"
+  }
+}

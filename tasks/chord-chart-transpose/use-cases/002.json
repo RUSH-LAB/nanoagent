@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm playing Harbour Lights with a sax player tomorrow and he wants it in F sharp. Could you redo my chart in that key?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "harbour_lights.txt": "use-cases/files/002/harbour_lights.txt"
+  }
+}

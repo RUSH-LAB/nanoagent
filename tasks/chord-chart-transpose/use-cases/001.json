@@ -1,0 +1,7 @@
+{
+  "prompt": "Our singer finds Long Way Home a bit high, can you put the chart in Eb for Sunday?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "long_way_home.txt": "use-cases/files/001/long_way_home.txt"
+  }
+}

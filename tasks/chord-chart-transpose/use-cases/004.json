@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Our choir director asked for Paper Moon Waltz in B major so it suits the altos. The current chart is in the file. Could you transpose it for me?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "paper_moon_waltz.txt": "use-cases/files/004/paper_moon_waltz.txt"
+  }
+}

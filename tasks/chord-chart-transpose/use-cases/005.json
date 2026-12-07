@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you move Saltwater from E up to A flat? My guitarist will just capo it but the keys player needs the chords written out properly.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "saltwater.txt": "use-cases/files/005/saltwater.txt"
+  }
+}

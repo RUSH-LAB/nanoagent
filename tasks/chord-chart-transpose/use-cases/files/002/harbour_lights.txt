@@ -1,0 +1,11 @@
+Harbour Lights
+Key: Bb    Tempo: 76
+
+Verse
+| Bb6 | Fadd9/C | Gm |
+
+Chorus
+| Adim Cm7 | Dm | Bbaug |
+
+Bridge
+| % | Bb6 | Dm/A |
