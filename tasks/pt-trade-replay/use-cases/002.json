@@ -1,5 +1,5 @@
 {
-  "prompt": "This is the log from a tiny test account I opened with $1,000 just to see how the simulator handles fees. I have a feeling neither order actually went through. F closed at 10.08 if you need a price.",
+  "prompt": "This is the log from a tiny test account I opened with $1,000 in January 2025, just to see how the simulator handles fees. I have a feeling neither order actually went through. F closed that month at 10.08 if you need a price.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "trades.csv": "use-cases/files/002/trades.csv"

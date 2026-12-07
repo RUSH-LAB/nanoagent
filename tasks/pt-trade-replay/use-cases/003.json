@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you replay my three SoFi trades? The account started with $1,000 and SOFI last closed at 14.70. Two of them went in on the same morning.",
+  "prompt": "Could you replay my three SoFi trades from the first days of January 2025? The account started with $1,000 and SOFI closed at 14.70 when I stopped. Two of them went in on the same morning.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "trades.csv": "use-cases/files/003/trades.csv"

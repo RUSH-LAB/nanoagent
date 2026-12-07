@@ -1,5 +1,5 @@
 {
-  "prompt": "My brother and I merged our practice accounts into one log and I'm not convinced the export came out clean. Can you replay it anyway? The combined account started at 20,000 and the latest closes are KO 72.55, DIS 90.95, AMZN 184.42, CRM 268.75.",
+  "prompt": "My brother and I merged our practice accounts from spring 2025 into one log and I'm not convinced the export came out clean. Can you replay it anyway? The combined account started at 20,000 and the closes on April 30, 2025 were KO 72.55, DIS 90.95, AMZN 184.42, CRM 268.75.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "trades.csv": "use-cases/files/005/trades.csv"
