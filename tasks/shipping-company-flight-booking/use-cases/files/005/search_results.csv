@@ -1,58 +1,58 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-20261210-01,Delta Air Lines,Scheduled,Economy,497.59,DL 2287,SEA,2026-12-10 08:35,SLC,2026-12-10 11:11,1h 36m,0.00
-20261210-01,Delta Air Lines,Scheduled,Economy,497.59,DL 1425,SLC,2026-12-10 14:56,NRT,2026-12-11 17:20,10h 24m,0.00
-20261210-02,Delta Air Lines,Scheduled,Business,1905.76,DL 2287,SEA,2026-12-10 08:35,SLC,2026-12-10 11:11,1h 36m,0.00
-20261210-02,Delta Air Lines,Scheduled,Business,1905.76,DL 1425,SLC,2026-12-10 14:56,NRT,2026-12-11 17:20,10h 24m,0.00
-20261210-03,Delta Air Lines,Scheduled,Economy,630.93,DL 2052,SEA,2026-12-10 09:20,NRT,2026-12-11 11:28,9h 08m,0.00
-20261210-04,Delta Air Lines,Scheduled,Business,2504.79,DL 2052,SEA,2026-12-10 09:20,NRT,2026-12-11 11:28,9h 08m,0.00
-20261210-05,VistaJet,Charter,Economy,754.52,CHARTER,SEA,2026-12-10 16:15,NRT,2026-12-11 18:23,9h 08m,0.00
-20261210-06,ANA,Scheduled,Economy,578.90,NH 1421,SEA,2026-12-10 16:50,NRT,2026-12-11 18:58,9h 08m,0.00
-20261210-07,ANA,Scheduled,Business,2078.25,NH 1421,SEA,2026-12-10 16:50,NRT,2026-12-11 18:58,9h 08m,0.00
-20261211-01,Alaska Airlines,Scheduled,Economy,658.24,AS 526,SEA,2026-12-11 07:05,NRT,2026-12-12 09:13,9h 08m,0.00
-20261211-02,Delta Air Lines,Scheduled,Economy,663.45,DL 2622,SEA,2026-12-11 09:15,LAX,2026-12-11 11:21,2h 06m,0.00
-20261211-02,Delta Air Lines,Scheduled,Economy,663.45,DL 189,LAX,2026-12-11 14:36,NRT,2026-12-12 18:00,10h 24m,0.00
-20261211-03,Delta Air Lines,Scheduled,Business,2793.12,DL 2622,SEA,2026-12-11 09:15,LAX,2026-12-11 11:21,2h 06m,0.00
-20261211-03,Delta Air Lines,Scheduled,Business,2793.12,DL 189,LAX,2026-12-11 14:36,NRT,2026-12-12 18:00,10h 24m,0.00
-20261211-04,ANA,Scheduled,Economy,695.98,NH 1421,SEA,2026-12-11 16:50,NRT,2026-12-12 18:58,9h 08m,60.00
-20261211-05,ANA,Scheduled,Business,1009.17,NH 1421,SEA,2026-12-11 16:50,NRT,2026-12-12 18:58,9h 08m,0.00
-20261211-06,ANA,Scheduled,First,4844.02,NH 1421,SEA,2026-12-11 16:50,NRT,2026-12-12 18:58,9h 08m,0.00
-20261212-01,Alaska Airlines,Scheduled,Economy,715.49,AS 526,SEA,2026-12-12 07:05,NRT,2026-12-13 09:13,9h 08m,0.00
-20261212-02,Alaska Airlines,Scheduled,Business,2797.56,AS 526,SEA,2026-12-12 07:05,NRT,2026-12-13 09:13,9h 08m,0.00
-20261212-03,Delta Air Lines,Scheduled,Economy,650.45,DL 2052,SEA,2026-12-12 09:20,NRT,2026-12-13 11:28,9h 08m,0.00
-20261212-04,Delta Air Lines,Scheduled,Business,3180.70,DL 2052,SEA,2026-12-12 09:20,NRT,2026-12-13 11:28,9h 08m,0.00
-20261212-05,Korean Air,Scheduled,Economy,697.01,KE 2804,SEA,2026-12-12 12:05,ICN,2026-12-13 15:02,9h 57m,0.00
-20261212-05,Korean Air,Scheduled,Economy,697.01,KE 1853,ICN,2026-12-13 16:47,NRT,2026-12-13 18:34,1h 47m,0.00
-20261212-06,Korean Air,Scheduled,First,4398.13,KE 2804,SEA,2026-12-12 12:05,ICN,2026-12-13 15:02,9h 57m,0.00
-20261212-06,Korean Air,Scheduled,First,4398.13,KE 1853,ICN,2026-12-13 16:47,NRT,2026-12-13 18:34,1h 47m,0.00
-20261213-01,Alaska Airlines,Scheduled,Economy,520.87,AS 526,SEA,2026-12-13 07:05,NRT,2026-12-14 09:13,9h 08m,0.00
-20261213-02,Alaska Airlines,Scheduled,Business,2453.29,AS 526,SEA,2026-12-13 07:05,NRT,2026-12-14 09:13,9h 08m,0.00
-20261213-03,Delta Air Lines,Scheduled,Economy,656.95,DL 2052,SEA,2026-12-13 09:20,NRT,2026-12-14 11:28,9h 08m,0.00
-20261213-04,Delta Air Lines,Scheduled,Business,1175.94,DL 2052,SEA,2026-12-13 09:20,NRT,2026-12-14 11:28,9h 08m,0.00
-20261213-05,United Airlines,Scheduled,Economy,692.07,UA 1161,SEA,2026-12-13 21:20,SFO,2026-12-13 22:55,1h 35m,0.00
-20261213-05,United Airlines,Scheduled,Economy,692.07,UA 2582,SFO,2026-12-14 01:35,NRT,2026-12-15 04:22,9h 47m,0.00
-20261213-06,United Airlines,Scheduled,Business,2173.09,UA 1161,SEA,2026-12-13 21:20,SFO,2026-12-13 22:55,1h 35m,0.00
-20261213-06,United Airlines,Scheduled,Business,2173.09,UA 2582,SFO,2026-12-14 01:35,NRT,2026-12-15 04:22,9h 47m,0.00
-20261214-01,Delta Air Lines,Scheduled,Economy,595.35,DL 2622,SEA,2026-12-14 09:15,LAX,2026-12-14 11:21,2h 06m,0.00
-20261214-01,Delta Air Lines,Scheduled,Economy,595.35,DL 189,LAX,2026-12-14 13:41,NRT,2026-12-15 17:05,10h 24m,0.00
-20261214-02,Delta Air Lines,Scheduled,Business,1869.39,DL 2622,SEA,2026-12-14 09:15,LAX,2026-12-14 11:21,2h 06m,0.00
-20261214-02,Delta Air Lines,Scheduled,Business,1869.39,DL 189,LAX,2026-12-14 13:41,NRT,2026-12-15 17:05,10h 24m,0.00
-20261214-03,Delta Air Lines,Scheduled,Economy,858.59,DL 2052,SEA,2026-12-14 09:20,NRT,2026-12-15 11:28,9h 08m,75.00
-20261214-04,ANA,Scheduled,Economy,565.89,NH 1421,SEA,2026-12-14 16:50,NRT,2026-12-15 18:58,9h 08m,60.00
-20261214-05,ANA,Scheduled,Business,2569.14,NH 1421,SEA,2026-12-14 16:50,NRT,2026-12-15 18:58,9h 08m,0.00
-20261214-06,ANA,Scheduled,First,4255.49,NH 1421,SEA,2026-12-14 16:50,NRT,2026-12-15 18:58,9h 08m,0.00
-20261215-01,Alaska Airlines,Scheduled,Economy,463.63,AS 526,SEA,2026-12-15 07:05,NRT,2026-12-16 09:13,9h 08m,0.00
-20261215-02,Alaska Airlines,Scheduled,Business,2058.51,AS 526,SEA,2026-12-15 07:05,NRT,2026-12-16 09:13,9h 08m,0.00
-20261215-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2631,SEA,2026-12-15 16:15,SFO,2026-12-15 17:50,1h 35m,75.00
-20261215-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2054,SFO,2026-12-15 19:50,NRT,2026-12-16 22:37,9h 47m,0.00
-20261215-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2631,SEA,2026-12-15 16:15,SFO,2026-12-15 17:50,1h 35m,0.00
-20261215-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2054,SFO,2026-12-15 19:50,NRT,2026-12-16 22:37,9h 47m,0.00
-20261215-05,ANA,Scheduled,Economy,702.48,NH 1421,SEA,2026-12-15 16:50,NRT,2026-12-16 18:58,9h 08m,0.00
-20261215-06,ANA,Scheduled,First,4622.31,NH 1421,SEA,2026-12-15 16:50,NRT,2026-12-16 18:58,9h 08m,0.00
-20261216-01,Alaska Airlines,Scheduled,Economy,566.66,AS 526,SEA,2026-12-16 07:05,NRT,2026-12-17 09:13,9h 08m,0.00
-20261216-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2631,SEA,2026-12-16 16:15,SFO,2026-12-16 17:50,1h 35m,0.00
-20261216-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2054,SFO,2026-12-16 20:00,NRT,2026-12-17 22:47,9h 47m,0.00
-20261216-03,Alaska Airlines,Scheduled,Business,592.89,AS 2631,SEA,2026-12-16 16:15,SFO,2026-12-16 17:50,1h 35m,0.00
-20261216-03,Alaska Airlines,Scheduled,Business,592.89,AS 2054,SFO,2026-12-16 20:00,NRT,2026-12-17 22:47,9h 47m,0.00
-20261216-04,ANA,Scheduled,Economy,865.09,NH 1421,SEA,2026-12-16 16:50,NRT,2026-12-17 18:58,9h 08m,0.00
-20261216-05,ANA,Scheduled,Business,3979.41,NH 1421,SEA,2026-12-16 16:50,NRT,2026-12-17 18:58,9h 08m,0.00
-20261216-06,ANA,Scheduled,First,6886.11,NH 1421,SEA,2026-12-16 16:50,NRT,2026-12-17 18:58,9h 08m,0.00
+{{+4d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,497.59,DL 2287,SEA,{{+4d}} 08:35,SLC,{{+4d}} 11:11,1h 36m,0.00
+{{+4d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,497.59,DL 1425,SLC,{{+4d}} 14:56,NRT,{{+5d}} 17:20,10h 24m,0.00
+{{+4d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1905.76,DL 2287,SEA,{{+4d}} 08:35,SLC,{{+4d}} 11:11,1h 36m,0.00
+{{+4d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1905.76,DL 1425,SLC,{{+4d}} 14:56,NRT,{{+5d}} 17:20,10h 24m,0.00
+{{+4d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,630.93,DL 2052,SEA,{{+4d}} 09:20,NRT,{{+5d}} 11:28,9h 08m,0.00
+{{+4d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,2504.79,DL 2052,SEA,{{+4d}} 09:20,NRT,{{+5d}} 11:28,9h 08m,0.00
+{{+4d|%Y%m%d}}-05,VistaJet,Charter,Economy,754.52,CHARTER,SEA,{{+4d}} 16:15,NRT,{{+5d}} 18:23,9h 08m,0.00
+{{+4d|%Y%m%d}}-06,ANA,Scheduled,Economy,578.90,NH 1421,SEA,{{+4d}} 16:50,NRT,{{+5d}} 18:58,9h 08m,0.00
+{{+4d|%Y%m%d}}-07,ANA,Scheduled,Business,2078.25,NH 1421,SEA,{{+4d}} 16:50,NRT,{{+5d}} 18:58,9h 08m,0.00
+{{+5d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,658.24,AS 526,SEA,{{+5d}} 07:05,NRT,{{+6d}} 09:13,9h 08m,0.00
+{{+5d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Economy,663.45,DL 2622,SEA,{{+5d}} 09:15,LAX,{{+5d}} 11:21,2h 06m,0.00
+{{+5d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Economy,663.45,DL 189,LAX,{{+5d}} 14:36,NRT,{{+6d}} 18:00,10h 24m,0.00
+{{+5d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Business,2793.12,DL 2622,SEA,{{+5d}} 09:15,LAX,{{+5d}} 11:21,2h 06m,0.00
+{{+5d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Business,2793.12,DL 189,LAX,{{+5d}} 14:36,NRT,{{+6d}} 18:00,10h 24m,0.00
+{{+5d|%Y%m%d}}-04,ANA,Scheduled,Economy,695.98,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,60.00
+{{+5d|%Y%m%d}}-05,ANA,Scheduled,Business,1009.17,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,0.00
+{{+5d|%Y%m%d}}-06,ANA,Scheduled,First,4844.02,NH 1421,SEA,{{+5d}} 16:50,NRT,{{+6d}} 18:58,9h 08m,0.00
+{{+6d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,715.49,AS 526,SEA,{{+6d}} 07:05,NRT,{{+7d}} 09:13,9h 08m,0.00
+{{+6d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2797.56,AS 526,SEA,{{+6d}} 07:05,NRT,{{+7d}} 09:13,9h 08m,0.00
+{{+6d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,650.45,DL 2052,SEA,{{+6d}} 09:20,NRT,{{+7d}} 11:28,9h 08m,0.00
+{{+6d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,3180.70,DL 2052,SEA,{{+6d}} 09:20,NRT,{{+7d}} 11:28,9h 08m,0.00
+{{+6d|%Y%m%d}}-05,Korean Air,Scheduled,Economy,697.01,KE 2804,SEA,{{+6d}} 12:05,ICN,{{+7d}} 15:02,9h 57m,0.00
+{{+6d|%Y%m%d}}-05,Korean Air,Scheduled,Economy,697.01,KE 1853,ICN,{{+7d}} 16:47,NRT,{{+7d}} 18:34,1h 47m,0.00
+{{+6d|%Y%m%d}}-06,Korean Air,Scheduled,First,4398.13,KE 2804,SEA,{{+6d}} 12:05,ICN,{{+7d}} 15:02,9h 57m,0.00
+{{+6d|%Y%m%d}}-06,Korean Air,Scheduled,First,4398.13,KE 1853,ICN,{{+7d}} 16:47,NRT,{{+7d}} 18:34,1h 47m,0.00
+{{+7d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,520.87,AS 526,SEA,{{+7d}} 07:05,NRT,{{+8d}} 09:13,9h 08m,0.00
+{{+7d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2453.29,AS 526,SEA,{{+7d}} 07:05,NRT,{{+8d}} 09:13,9h 08m,0.00
+{{+7d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,656.95,DL 2052,SEA,{{+7d}} 09:20,NRT,{{+8d}} 11:28,9h 08m,0.00
+{{+7d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Business,1175.94,DL 2052,SEA,{{+7d}} 09:20,NRT,{{+8d}} 11:28,9h 08m,0.00
+{{+7d|%Y%m%d}}-05,United Airlines,Scheduled,Economy,692.07,UA 1161,SEA,{{+7d}} 21:20,SFO,{{+7d}} 22:55,1h 35m,0.00
+{{+7d|%Y%m%d}}-05,United Airlines,Scheduled,Economy,692.07,UA 2582,SFO,{{+8d}} 01:35,NRT,{{+9d}} 04:22,9h 47m,0.00
+{{+7d|%Y%m%d}}-06,United Airlines,Scheduled,Business,2173.09,UA 1161,SEA,{{+7d}} 21:20,SFO,{{+7d}} 22:55,1h 35m,0.00
+{{+7d|%Y%m%d}}-06,United Airlines,Scheduled,Business,2173.09,UA 2582,SFO,{{+8d}} 01:35,NRT,{{+9d}} 04:22,9h 47m,0.00
+{{+8d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,595.35,DL 2622,SEA,{{+8d}} 09:15,LAX,{{+8d}} 11:21,2h 06m,0.00
+{{+8d|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,595.35,DL 189,LAX,{{+8d}} 13:41,NRT,{{+9d}} 17:05,10h 24m,0.00
+{{+8d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1869.39,DL 2622,SEA,{{+8d}} 09:15,LAX,{{+8d}} 11:21,2h 06m,0.00
+{{+8d|%Y%m%d}}-02,Delta Air Lines,Scheduled,Business,1869.39,DL 189,LAX,{{+8d}} 13:41,NRT,{{+9d}} 17:05,10h 24m,0.00
+{{+8d|%Y%m%d}}-03,Delta Air Lines,Scheduled,Economy,858.59,DL 2052,SEA,{{+8d}} 09:20,NRT,{{+9d}} 11:28,9h 08m,75.00
+{{+8d|%Y%m%d}}-04,ANA,Scheduled,Economy,565.89,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,60.00
+{{+8d|%Y%m%d}}-05,ANA,Scheduled,Business,2569.14,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,0.00
+{{+8d|%Y%m%d}}-06,ANA,Scheduled,First,4255.49,NH 1421,SEA,{{+8d}} 16:50,NRT,{{+9d}} 18:58,9h 08m,0.00
+{{+9d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,463.63,AS 526,SEA,{{+9d}} 07:05,NRT,{{+10d}} 09:13,9h 08m,0.00
+{{+9d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,2058.51,AS 526,SEA,{{+9d}} 07:05,NRT,{{+10d}} 09:13,9h 08m,0.00
+{{+9d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2631,SEA,{{+9d}} 16:15,SFO,{{+9d}} 17:50,1h 35m,75.00
+{{+9d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Economy,642.39,AS 2054,SFO,{{+9d}} 19:50,NRT,{{+10d}} 22:37,9h 47m,0.00
+{{+9d|%Y%m%d}}-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2631,SEA,{{+9d}} 16:15,SFO,{{+9d}} 17:50,1h 35m,0.00
+{{+9d|%Y%m%d}}-04,Alaska Airlines,Scheduled,Business,2042.80,AS 2054,SFO,{{+9d}} 19:50,NRT,{{+10d}} 22:37,9h 47m,0.00
+{{+9d|%Y%m%d}}-05,ANA,Scheduled,Economy,702.48,NH 1421,SEA,{{+9d}} 16:50,NRT,{{+10d}} 18:58,9h 08m,0.00
+{{+9d|%Y%m%d}}-06,ANA,Scheduled,First,4622.31,NH 1421,SEA,{{+9d}} 16:50,NRT,{{+10d}} 18:58,9h 08m,0.00
+{{+10d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,566.66,AS 526,SEA,{{+10d}} 07:05,NRT,{{+11d}} 09:13,9h 08m,0.00
+{{+10d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2631,SEA,{{+10d}} 16:15,SFO,{{+10d}} 17:50,1h 35m,0.00
+{{+10d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Economy,380.06,AS 2054,SFO,{{+10d}} 20:00,NRT,{{+11d}} 22:47,9h 47m,0.00
+{{+10d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Business,592.89,AS 2631,SEA,{{+10d}} 16:15,SFO,{{+10d}} 17:50,1h 35m,0.00
+{{+10d|%Y%m%d}}-03,Alaska Airlines,Scheduled,Business,592.89,AS 2054,SFO,{{+10d}} 20:00,NRT,{{+11d}} 22:47,9h 47m,0.00
+{{+10d|%Y%m%d}}-04,ANA,Scheduled,Economy,865.09,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00
+{{+10d|%Y%m%d}}-05,ANA,Scheduled,Business,3979.41,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00
+{{+10d|%Y%m%d}}-06,ANA,Scheduled,First,6886.11,NH 1421,SEA,{{+10d}} 16:50,NRT,{{+11d}} 18:58,9h 08m,0.00

@@ -1,8 +1,8 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-20270111-01,NetJets,Charter,Economy,342.21,CHARTER,ORD,2027-01-11 08:35,LAX,2027-01-11 10:08,3h 33m,0.00
-20270111-02,United Airlines,Scheduled,Economy,250.55,UA 568,ORD,2027-01-11 09:10,LAX,2027-01-11 10:43,3h 33m,35.00
-20270111-03,United Airlines,Scheduled,First,581.27,UA 568,ORD,2027-01-11 09:10,LAX,2027-01-11 10:43,3h 33m,0.00
-20270111-04,Delta Air Lines,Scheduled,Economy,380.25,DL 2686,ORD,2027-01-11 13:30,SLC,2027-01-11 15:08,2h 38m,45.00
-20270111-04,Delta Air Lines,Scheduled,Economy,380.25,DL 2096,SLC,2027-01-11 17:48,LAX,2027-01-11 18:13,1h 25m,0.00
-20270111-05,American Airlines,Scheduled,Economy,281.10,AA 389,ORD,2027-01-11 21:20,LAX,2027-01-11 22:53,3h 33m,45.00
-20270111-06,American Airlines,Scheduled,First,716.80,AA 389,ORD,2027-01-11 21:20,LAX,2027-01-11 22:53,3h 33m,0.00
+{{+7d|%Y%m%d}}-01,NetJets,Charter,Economy,342.21,CHARTER,ORD,{{+7d}} 08:35,LAX,{{+7d}} 10:08,3h 33m,0.00
+{{+7d|%Y%m%d}}-02,United Airlines,Scheduled,Economy,250.55,UA 568,ORD,{{+7d}} 09:10,LAX,{{+7d}} 10:43,3h 33m,35.00
+{{+7d|%Y%m%d}}-03,United Airlines,Scheduled,First,581.27,UA 568,ORD,{{+7d}} 09:10,LAX,{{+7d}} 10:43,3h 33m,0.00
+{{+7d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Economy,380.25,DL 2686,ORD,{{+7d}} 13:30,SLC,{{+7d}} 15:08,2h 38m,45.00
+{{+7d|%Y%m%d}}-04,Delta Air Lines,Scheduled,Economy,380.25,DL 2096,SLC,{{+7d}} 17:48,LAX,{{+7d}} 18:13,1h 25m,0.00
+{{+7d|%Y%m%d}}-05,American Airlines,Scheduled,Economy,281.10,AA 389,ORD,{{+7d}} 21:20,LAX,{{+7d}} 22:53,3h 33m,45.00
+{{+7d|%Y%m%d}}-06,American Airlines,Scheduled,First,716.80,AA 389,ORD,{{+7d}} 21:20,LAX,{{+7d}} 22:53,3h 33m,0.00
