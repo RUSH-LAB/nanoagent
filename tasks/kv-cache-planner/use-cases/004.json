@@ -1,5 +1,5 @@
 {
-  "prompt": "Planning a deployment on a 16384 MiB card, and the runtime reserves 1536 MiB. We need the full 32768-token context per sequence and the KV cache in the model's dtype. Config is in config.json. Work out the parameter count, weight size, KV cache per token and per sequence, what's left over, and how many sequences fit.",
+  "prompt": "Planning a deployment on a 16384 MiB card, and the runtime reserves 1536 MiB. We need the full 32768-token context per sequence and the KV cache in the model's dtype. The model's config is attached. Work out the parameter count, weight size, KV cache per token and per sequence, what's left over, and how many sequences fit.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "config.json": "use-cases/files/004/config.json"

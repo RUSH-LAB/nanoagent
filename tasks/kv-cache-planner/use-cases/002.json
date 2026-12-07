@@ -1,5 +1,5 @@
 {
-  "prompt": "small model on a 24 GB card, keep 1500 MB back for overhead, 4k context (4096 tokens), fp8 KV cache. config.json attached. how many sequences fit?",
+  "prompt": "small model on a 24 GB card, keep 1500 MB back for overhead, 4k context (4096 tokens), fp8 KV cache. model config attached. how many sequences fit?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "config.json": "use-cases/files/002/config.json"
