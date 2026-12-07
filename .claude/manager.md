@@ -32,7 +32,7 @@ account cannot cover one call per run going at once. Keep pilots at
 Reject a piece that:
 
 - adds a fallback, a silent retry, `argparse`, a model as verifier, a dependency
-  outside `uv`, Python outside `benchmark/`, or code reading `.env`;
+  outside `uv`, Python outside `benchmark/` and the tasks' own `verifiers/` and `taskgen/`, or code reading `.env`;
 - weakens the sandbox: a run sees nothing outside its own folders, with no
   `/tmp` and no system temp;
 - in a task, holds a typed-in expected answer (verifiers compute `EXPECTED`
