@@ -1,4 +1,2 @@
-/Dec/2026:03:00:21 +0000] "GET / HTTP/1.1" 404 2122
-10.0.0.189 - - [02/Dec/2026:03:00:28 +0000] "GET /login HTTP/1.1" 304 2369
-10.0.1.236 - - [02/Dec/2026:03:00:35 +0000] "GET /api/items/42 HTTP/1.1" 200 669
-10.0.1.160 - - [02/Dec/2026:03:01:42 +0000] "GET
+rants HTTP/1.1" 200 39692 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A5376e Safari/8536.25 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+98.85.3.179 - - [17/May/201

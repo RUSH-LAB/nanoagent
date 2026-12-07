@@ -4,7 +4,7 @@ from reassemble import answer, check_answer
 
 # The file's size the prompt gives, and the name it asks the file to be saved as.
 NAME = "access.log"
-EXPECTED = answer("005", "parts", 2300, NAME)
+EXPECTED = answer("005", "parts", 2248, NAME)
 
 
 def check(run):

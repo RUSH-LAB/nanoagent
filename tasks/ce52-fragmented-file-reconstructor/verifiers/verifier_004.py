@@ -4,7 +4,7 @@ from reassemble import answer, check_answer
 
 # The file's size the prompt gives, and the name it asks the file to be saved as.
 NAME = "results.csv"
-EXPECTED = answer("004", "chunks", 1531, NAME)
+EXPECTED = answer("004", "chunks", 1545, NAME)
 
 
 def check(run):

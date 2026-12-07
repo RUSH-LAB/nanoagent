@@ -1,11 +1,11 @@
 {
-  "prompt": "My download of the weather station's sensor export kept dropping, so my script saved every range it got back as a separate file in the parts folder, named after the byte range it asked for. The server says the whole file is 2,186 bytes. Can you stitch it back together as sensor_export.csv?",
+  "prompt": "The weather station's web page only lets me pull its sensor export a range at a time, and my script kept losing the connection, so every range it got back is saved in the parts folder under the byte range it asked for. The station says the export is 2,156 bytes. Can you put sensor_export.csv back together?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "parts/bytes_0-511.part": "use-cases/files/001/parts/bytes_0-511.part",
     "parts/bytes_1300-1811.part": "use-cases/files/001/parts/bytes_1300-1811.part",
     "parts/bytes_1312-1823.part": "use-cases/files/001/parts/bytes_1312-1823.part",
-    "parts/bytes_1812-2185.part": "use-cases/files/001/parts/bytes_1812-2185.part",
+    "parts/bytes_1812-2155.part": "use-cases/files/001/parts/bytes_1812-2155.part",
     "parts/bytes_512-1023.part": "use-cases/files/001/parts/bytes_512-1023.part",
     "parts/bytes_800-1311.part": "use-cases/files/001/parts/bytes_800-1311.part"
   }

@@ -1,5 +1,5 @@
 {
-  "prompt": "From our ops channel: \"the log pull from the edge box only works in small ranges, so here are all the pieces, the full access.log is 2,300 bytes\". Could you rebuild access.log from the parts folder?",
+  "prompt": "From our ops channel: \"the edge box only lets me pull the web server's log in small ranges, so here are all the pieces, the full access.log is 2,248 bytes\". Could you rebuild access.log from the parts folder?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "parts/bytes_0-255.part": "use-cases/files/005/parts/bytes_0-255.part",
@@ -8,7 +8,7 @@
     "parts/bytes_1280-1535.part": "use-cases/files/005/parts/bytes_1280-1535.part",
     "parts/bytes_1536-1791.part": "use-cases/files/005/parts/bytes_1536-1791.part",
     "parts/bytes_1792-2047.part": "use-cases/files/005/parts/bytes_1792-2047.part",
-    "parts/bytes_2048-2299.part": "use-cases/files/005/parts/bytes_2048-2299.part",
+    "parts/bytes_2048-2247.part": "use-cases/files/005/parts/bytes_2048-2247.part",
     "parts/bytes_256-511.part": "use-cases/files/005/parts/bytes_256-511.part",
     "parts/bytes_500-755.part": "use-cases/files/005/parts/bytes_500-755.part",
     "parts/bytes_512-767.part": "use-cases/files/005/parts/bytes_512-767.part",

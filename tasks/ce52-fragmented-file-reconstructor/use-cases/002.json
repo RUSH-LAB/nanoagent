@@ -1,5 +1,5 @@
 {
-  "prompt": "Same flaky connection as last week. notes_export.md came down in pieces, they're all in the pieces folder, and the full file should be 657 bytes. Can you rebuild it, or tell me what's still missing?",
+  "prompt": "Same flaky hotel wifi as last week. notes_export.md came down in pieces, they're all in the pieces folder, and it should be 657 bytes. Can you rebuild it, or tell me what's still missing?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "pieces/bytes_0-149.part": "use-cases/files/002/pieces/bytes_0-149.part",
