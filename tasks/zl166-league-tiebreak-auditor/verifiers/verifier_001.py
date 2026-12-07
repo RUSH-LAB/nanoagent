@@ -2,9 +2,9 @@
 
 from league import check_table, expected_lines
 
-TEAMS = ['Athletic', 'Borough', 'Celtic', 'Dynamo', 'Eagles', 'Falcons']
+TEAMS = ['Athletico Lager', 'Borussia Teeth', 'Clean Sheets', 'Dynamo Kev', 'Inter Ya Nan', 'Real Sociable']
 POINTS = (3, 1, 0)
-MATCHES = [['Dynamo', 'Celtic', 2, 1], ['Eagles', 'Celtic', 1, 1], ['Athletic', 'Eagles', 1, 1], ['Borough', 'Celtic', 4, 1], ['Dynamo', 'Eagles', 1, 1], ['Dynamo', 'Falcons', 1, 0], ['Athletic', 'Falcons', 1, 2], ['Borough', 'Eagles', 0, 1], ['Falcons', 'Eagles', 2, 2], ['Borough', 'Athletic', 1, 2]]
+MATCHES = [['Dynamo Kev', 'Clean Sheets', 2, 1], ['Inter Ya Nan', 'Clean Sheets', 1, 1], ['Athletico Lager', 'Inter Ya Nan', 1, 1], ['Borussia Teeth', 'Clean Sheets', 4, 1], ['Dynamo Kev', 'Inter Ya Nan', 1, 1], ['Dynamo Kev', 'Real Sociable', 1, 0], ['Athletico Lager', 'Real Sociable', 1, 2], ['Borussia Teeth', 'Inter Ya Nan', 0, 1], ['Real Sociable', 'Inter Ya Nan', 2, 2], ['Borussia Teeth', 'Athletico Lager', 1, 2]]
 EXPECTED = expected_lines("001", TEAMS, MATCHES, POINTS)
 
 

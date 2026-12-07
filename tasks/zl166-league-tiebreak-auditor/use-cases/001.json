@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you work out the table for our five-a-side league? Teams are Athletic, Borough, Celtic, Dynamo, Eagles and Falcons. Results so far: Dynamo beat Celtic 2-1, Eagles and Celtic drew 1-1, Athletic and Eagles drew 1-1, Borough beat Celtic 4-1, Dynamo and Eagles drew 1-1, Dynamo beat Falcons 1-0, Falcons beat Athletic 2-1, Eagles beat Borough 1-0, Falcons and Eagles drew 2-2 and Athletic beat Borough 2-1. Usual 3 points for a win, 1 for a draw.",
+  "prompt": "Can you do the table for our Thursday five-a-side? There are six of us in the league: Athletico Lager, Borussia Teeth, Clean Sheets, Dynamo Kev, Inter Ya Nan and Real Sociable. So far Dynamo Kev beat Clean Sheets 2-1, Inter Ya Nan and Clean Sheets drew 1-1, Athletico Lager and Inter Ya Nan drew 1-1, Borussia Teeth beat Clean Sheets 4-1, Dynamo Kev and Inter Ya Nan drew 1-1, Dynamo Kev beat Real Sociable 1-0, Real Sociable beat Athletico Lager 2-1, Inter Ya Nan beat Borussia Teeth 1-0, Real Sociable and Inter Ya Nan drew 2-2, and Athletico Lager beat Borussia Teeth 2-1. Normal 3 for a win, 1 for a draw.",
   "verifier": "verifiers/verifier_001.py"
 }
