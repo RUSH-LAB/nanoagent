@@ -43,10 +43,10 @@ Explain briefly what happens in the run, then end the reply with the answer betw
 
 ```
 <answer>
-Position: 8 4
-Keys: 0
-Coins: 1
-Escaped: yes
+Position: 5 2
+Keys: 1
+Coins: 3
+Escaped: no
 Rejected: 1890, 2213
 Map:
 ##########
