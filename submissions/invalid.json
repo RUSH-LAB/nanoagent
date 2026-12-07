@@ -79,11 +79,6 @@
     "category": "not made fair",
     "reason": "in a case the agent holds the embeddings, so the job is every keyword pair with cosine at least t, and on the student's real data (nlp-small, nlp-large) no rule a person could skip changes an answer: the vectors are all unit length (norm 1000000 plus or minus 1), so an unnormalized dot product or Euclidean distance selects the same pairs, there are no duplicate spellings, and no pair lies within 3.6e-5 of any threshold from 0.6 to 0.9; only the synthetic edge-cases set, whose keywords are names like cos-0.80-with-base, has ties"
   },
-  "telecommunications-flight-booking": {
-    "valid": false,
-    "category": "not made fair",
-    "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
-  },
   "mcq-grading": {
     "valid": false,
     "category": "no code computes the answer",
@@ -98,5 +93,15 @@
     "valid": false,
     "category": "no code computes the answer",
     "reason": "the expected result is five teachers' rubric scores for free-text answers (src/plugin/dataset, Sheikh and Soni 2026); nothing in the submission computes a score from an answer, and the verifier only checks the agent's scores against the teachers' within a point, a judgement of how well prose meets each criterion"
+  },
+  "paraphrase-check": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "each case asks whether two sentences from PAWS mean the same thing, and the answer is the human annotators' label: no code decides whether two sentences are paraphrases, so the verifier could only compare against stored labels, not compute the answer"
+  },
+  "telecommunications-flight-booking": {
+    "valid": false,
+    "category": "not made fair",
+    "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   }
 }
