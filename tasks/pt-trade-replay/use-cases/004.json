@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the trade log again, now with two extra rows the order form let through. Start was 20,000 cash, final prices KO 72, DIS 98, AMZN 190, CRM 310. What are the end positions and stats?",
+  "prompt": "Same paper account as last time, but the new export has two rows at the bottom from April 8 that I never meant to enter. The practice app's order form just let them through. Can you redo the replay with this file? Still $20k starting cash, and mark it at KO 72.55, DIS 90.95, AMZN 184.42 and CRM 268.75.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "trades.csv": "use-cases/files/004/trades.csv"

@@ -3,7 +3,7 @@
 from replay import check_answer, expected
 
 # The starting cash and the final prices, as the message gives them.
-EXPECTED = expected("005", 20000.0, {"KO": 72.0, "DIS": 98.0, "AMZN": 190.0, "CRM": 310.0})
+EXPECTED = expected("005", 20000.0, {"KO": 72.55, "DIS": 90.95, "AMZN": 184.42, "CRM": 268.75})
 
 
 def check(run):
