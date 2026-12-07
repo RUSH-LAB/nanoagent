@@ -1,5 +1,5 @@
 {
-  "prompt": "I want to run our CI jobs by hand on my machine before I push, one at a time. In what order do I have to run them so each job's prerequisites are done first? The workflow is in .github/workflows/ci.yml.",
+  "prompt": "I want to run our CI jobs by hand on my machine before I push, one at a time. In what order do I have to run them so each job's prerequisites are done first?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     ".github/workflows/ci.yml": "use-cases/files/001/.github/workflows/ci.yml"
