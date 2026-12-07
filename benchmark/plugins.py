@@ -63,16 +63,19 @@ def _public_address(host: str) -> tuple[str, int] | None:
 
 
 def _relay(one: socket.socket, other: socket.socket) -> None:
-    """Copy bytes both ways until either side closes or both stay idle for five minutes."""
+    """Copy bytes both ways until either side closes or resets, or both stay idle for five minutes."""
     while True:
         ready, _, _ = select.select([one, other], [], [], 300.0)
         if not ready:
             return
         for source in ready:
-            data = source.recv(65536)
-            if not data:
+            try:
+                data = source.recv(65536)
+                if not data:
+                    return
+                (other if source is one else one).sendall(data)
+            except (ConnectionResetError, BrokenPipeError):
                 return
-            (other if source is one else one).sendall(data)
 
 
 class _Proxy(socketserver.ThreadingMixIn, socketserver.TCPServer):
