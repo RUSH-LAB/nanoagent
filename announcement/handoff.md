@@ -71,6 +71,7 @@ Follow these steps in order, and tell the student what you did after each one.
 
 Rules:
 
+- Pull the latest `student-benchmark` from the course repository (`upstream`) into the student's branch before each step that runs or submits anything (each sweep, the report, the pull requests), rerun `bash install.sh` after it, and say what the update changed, including whether it changed the benchmark's version, which retires the runs made before it.
 - After step 2, never modify a task's prompts, expected answers or verifiers. A change to improve results belongs in the harness alone.
 - Ask the student before spending more than the budget they gave you on model calls (ask for one before the first sweep, the pilot in step 2), and before choosing an idea if they didn't give one.
 - Never claim more than the data shows. Report failures and results that go against the idea. A run that ended in an error (a 429 from the provider, say) counts as a failure and is reported as one, with its error.

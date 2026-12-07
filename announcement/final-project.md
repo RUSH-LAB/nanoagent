@@ -20,7 +20,7 @@ Everything you submit goes through your fork of the benchmark repository, in you
 
 https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark
 
-Your work goes on a branch of your fork, and you submit it as a pull request from your fork (Step 5).
+Your work goes on a branch of your fork, and you submit it as a pull request from your fork (Step 5). We keep updating the benchmark, so pull the latest `student-benchmark` from the course repository into your fork regularly, at least before each sweep and before you open your pull request: `git fetch upstream student-benchmark`, then `git merge upstream/student-benchmark` on your branch (`upstream` is the course repository, as the Windows setup in `announcement/handoff.md` adds it). Then run `bash install.sh` again, since an update can change the harnesses or the packages. If it changes the benchmark's version (`pyproject.toml`), your earlier runs no longer count and the next sweep makes them again.
 
 Install it by running `bash install.sh` at the top of the repo. Then create a file named `.env` there with the line `OPENROUTER_API_KEY=<your key>`. Everything runs through OpenRouter. It works on Mac and Linux, and on Windows through WSL2; the README's "Windows (WSL2)" section explains the Windows setup.
 
