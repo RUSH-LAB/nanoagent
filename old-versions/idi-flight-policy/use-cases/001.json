@@ -1,8 +1,0 @@
-{
-  "prompt": "Rohan Kapoor asked: \"Delhi to Copenhagen on April 11th for the partnership conference, on the Qatar Airways evening departure via Doha. Business please. The DG has signed my exemption for business, provided the flight qualifies under the policy. If the policy rules business out for this flight, book what it allows. I have to be at the conference.\"\n\nHis trip record is trip.json and the Delhi-Copenhagen search is offers.json. Which ticket do I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "offers.json": "use-cases/files/001/offers.json",
-    "trip.json": "use-cases/files/001/trip.json"
-  }
-}

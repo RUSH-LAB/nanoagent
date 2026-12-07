@@ -1,8 +1,0 @@
-{
-  "prompt": "Daniel Otieno sent this: \"My wife, Achieng Otieno, is in Johannesburg for an IDI workshop this week, and I'd like to join her there. Please book me economy Nairobi to Johannesburg tomorrow, March 9th.\" trip.json and offers.json attached. ok to book?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "offers.json": "use-cases/files/004/offers.json",
-    "trip.json": "use-cases/files/004/trip.json"
-  }
-}

@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
+TYBY-VB78,Kenya Airways,Economy,3400.00,Available,No,KQ 787,NBO,2027-03-09 08:00,JNB,2027-03-09 11:00,4h 00m
+UF4Z-F7WC,Kenya Airways,Business,14800.00,Available,No,KQ 787,NBO,2027-03-09 08:00,JNB,2027-03-09 11:00,4h 00m
+K2UR-KGCK,South African Airways,Economy,3600.00,Available,No,SA 781,NBO,2027-03-09 10:30,JNB,2027-03-09 13:35,4h 05m

@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
+P6Y7-XY5Y,South African Airways,Economy,8600.00,Available,No,SA 1708,JNB,2027-02-26 20:00,AMS,2027-02-27 06:20,11h 20m
+ZA6C-CXG8,South African Airways,Business,44000.00,Available,No,SA 1708,JNB,2027-02-26 20:00,AMS,2027-02-27 06:20,11h 20m
+2ZNP-6N92,KLM,Economy,8200.00,Available,No,KL 2905,JNB,2027-02-26 21:00,AMS,2027-02-27 07:15,11h 15m
+TXBU-XLWR,KLM,Business,41500.00,Available,No,KL 2905,JNB,2027-02-26 21:00,AMS,2027-02-27 07:15,11h 15m
+ER5R-TL3J,South African Airways,Economy,9100.00,Available,No,SA 1708,JNB,2027-03-04 20:00,AMS,2027-03-05 06:20,11h 20m
+CWCY-9TRX,South African Airways,Business,45500.00,Available,No,SA 1708,JNB,2027-03-04 20:00,AMS,2027-03-05 06:20,11h 20m
+YQSY-JNWH,KLM,Economy,8900.00,Available,No,KL 2905,JNB,2027-03-04 21:00,AMS,2027-03-05 07:15,11h 15m
+XZ3A-NG87,KLM,Business,43000.00,Available,No,KL 2905,JNB,2027-03-04 21:00,AMS,2027-03-05 07:15,11h 15m

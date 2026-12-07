@@ -1,0 +1,7 @@
+{
+  "prompt": "naledi khumalo wants business from Joburg to Dubai on 14 june for the INTOSAI regional coordination meeting, the emirates morning flight, says it's a long flight. she's sent her exemption form to the DG but nothing back yet. travel authority is signed. she has to be there so book whatever's allowed if business isn't. search results attached. what should i do",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}
