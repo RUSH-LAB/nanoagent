@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you sort out Elodie Martin's flight home from her mission? Her mission order has both signatures, head of unit and authorising officer. She says: \"My last meeting at the Madrid workshop ends at 15:00 on 11 December. Please book my flight back to Paris that day.\" The search results are in search_results.csv.",
+  "prompt": "Can you sort out Elodie Martin's flight home from her mission? Her mission order has both signatures, head of unit and authorising officer. She says: \"My last meeting at the Madrid workshop ends at 15:00 on 11 December. Please book my flight back to Paris that day.\" The search results are attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"

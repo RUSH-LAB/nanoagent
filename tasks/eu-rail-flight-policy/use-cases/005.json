@@ -1,5 +1,5 @@
 {
-  "prompt": "Sophie Lambert from the freight unit is on mission to the Nordic rail freight forum in Copenhagen, which starts at 9:00 on 15 January, mission order signed by her head of unit and the authorising officer. She needs Paris to Copenhagen on 14 January and says she doesn't mind which airline. I've put the flight search in search_results.csv. Which one should I book?",
+  "prompt": "Sophie Lambert from the freight unit is on mission to the Nordic rail freight forum in Copenhagen, which starts at 9:00 on 15 January, mission order signed by her head of unit and the authorising officer. She needs Paris to Copenhagen on 14 January and says she doesn't mind which airline. I've attached the flight search. Which one should I book?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
