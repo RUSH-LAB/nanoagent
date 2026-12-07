@@ -1,6 +1,7 @@
 {
-  "prompt": "can you sort out Rachel Kim's flight? she's a pricing manager at the support center, Monica Hale (her senior manager) approved the trip. she wrote \"Denver to Boston on March 3rd for the Northeast pricing workshop. I'd much prefer the nonstop, economy is fine.\" search results attached",
+  "prompt": "can you sort out Rachel Kim's flight? she's a pricing manager at the support center, Monica Hale (her senior manager) approved the trip. she wrote \"Denver to Boston on {{+35d|%B %o}} for the Northeast pricing workshop. I'd much prefer the nonstop, economy is fine.\" search results attached",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

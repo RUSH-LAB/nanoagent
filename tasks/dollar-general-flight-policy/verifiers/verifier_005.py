@@ -1,6 +1,6 @@
 """Use case 005 of dollar-general-flight-policy: a personal day to leave earlier, which costs more than the business day."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -13,8 +13,8 @@ RECORD = {
     'is_officer': False,
     'origin': 'ATL',
     'destination': 'DEN',
-    'travel_date': '2027-03-15',
-    'booking_date': '2027-02-08',
+    'travel_date': dated('+33d>sat+2d'),
+    'booking_date': dated('+0d'),
     'purpose': 'Inventory planning summit in Denver, Monday morning',
     'purpose_kind': 'CONFERENCE',
     'hardship_on_file': False,
@@ -25,7 +25,7 @@ RECORD = {
     'requested_time': '',
     'requested_time_is_arrival': False,
     'preferred_airline': '',
-    'personal_travel_date': '2027-03-13',
+    'personal_travel_date': dated('+33d>sat'),
     'late_booking_reason': '',
 }
 EXPECTED, ACCEPTED = decide("005", RECORD)

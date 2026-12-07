@@ -1,6 +1,6 @@
 """Use case 004 of dollar-general-flight-policy: a trip booked six days ahead with a business reason but no officer approval."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -13,8 +13,8 @@ RECORD = {
     'is_officer': False,
     'origin': 'SEA',
     'destination': 'DEN',
-    'travel_date': '2027-01-03',
-    'booking_date': '2026-12-28',
+    'travel_date': dated('+6d'),
+    'booking_date': dated('+0d'),
     'purpose': 'Lead the year-end inventory recount at the Denver distribution center',
     'purpose_kind': 'STORE_VISIT',
     'hardship_on_file': False,

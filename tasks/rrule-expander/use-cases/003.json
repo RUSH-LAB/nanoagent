@@ -1,6 +1,7 @@
 {
-  "prompt": "I set up a repeating watering reminder for my ferns, file attached. When will it remind me in March?",
+  "prompt": "I set up a repeating watering reminder for my ferns, file attached. When will it remind me in {{+2m|%B}}?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "watering.ics": "use-cases/files/003/watering.ics"
   }

@@ -1,6 +1,6 @@
 """Use case 002 of dollar-general-flight-policy: a nonstop asked for, but a connection saves exactly $100."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -13,8 +13,8 @@ RECORD = {
     'is_officer': False,
     'origin': 'DEN',
     'destination': 'BOS',
-    'travel_date': '2027-03-03',
-    'booking_date': '2027-01-27',
+    'travel_date': dated('+35d'),
+    'booking_date': dated('+0d'),
     'purpose': 'Pricing workshop with the Northeast region',
     'purpose_kind': 'INTERNAL_MEETING',
     'hardship_on_file': False,

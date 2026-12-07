@@ -1,11 +1,11 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WCBB-YPDK,American Airlines,Economy,304.00,Available,No,Outbound,AA 714,PHL,2027-02-02 07:10,DFW,2027-02-02 09:10,3h 00m
-7ZPS-HVF4,American Airlines,Economy,249.00,Available,No,Outbound,AA 1375,PHL,2027-02-02 10:05,DFW,2027-02-02 12:05,3h 00m
-Z2YR-24ZN,WestJet,Economy,779.11,Available,No,Outbound,WS 2243,PHL,2027-02-02 13:00,YYZ,2027-02-02 14:10,1h 10m
-Z2YR-24ZN,WestJet,Economy,779.11,Available,No,Outbound,WS 2707,YYZ,2027-02-02 15:30,DFW,2027-02-02 17:20,2h 50m
-WW3R-AVLD,American Airlines,Economy,275.00,Available,No,Outbound,AA 2129,PHL,2027-02-02 15:30,DFW,2027-02-02 17:30,3h 00m
-P7K9-G65L,American Airlines,Economy,736.40,Available,No,Outbound,AA 2702,PHL,2027-02-02 15:45,CLT,2027-02-02 17:05,1h 20m
-P7K9-G65L,American Airlines,Economy,736.40,Available,No,Outbound,AA 2057,CLT,2027-02-02 19:10,DFW,2027-02-02 20:25,2h 15m
-FCMB-8KAJ,Southwest Airlines,Economy,758.77,Available,No,Outbound,WN 541,PHL,2027-02-02 18:20,AUS,2027-02-02 20:35,3h 15m
-FCMB-8KAJ,Southwest Airlines,Economy,758.77,Available,No,Outbound,WN 518,AUS,2027-02-02 22:15,DFW,2027-02-02 23:05,0h 50m
-YB4W-2P2Z,American Airlines,Economy,229.00,Available,No,Outbound,AA 2389,PHL,2027-02-02 19:45,DFW,2027-02-02 21:45,3h 00m
+WCBB-YPDK,American Airlines,Economy,304.00,Available,No,Outbound,AA 714,PHL,{{+35d}} 07:10,DFW,{{+35d}} 09:10,3h 00m
+7ZPS-HVF4,American Airlines,Economy,249.00,Available,No,Outbound,AA 1375,PHL,{{+35d}} 10:05,DFW,{{+35d}} 12:05,3h 00m
+Z2YR-24ZN,WestJet,Economy,779.11,Available,No,Outbound,WS 2243,PHL,{{+35d}} 13:00,YYZ,{{+35d}} 14:10,1h 10m
+Z2YR-24ZN,WestJet,Economy,779.11,Available,No,Outbound,WS 2707,YYZ,{{+35d}} 15:30,DFW,{{+35d}} 17:20,2h 50m
+WW3R-AVLD,American Airlines,Economy,275.00,Available,No,Outbound,AA 2129,PHL,{{+35d}} 15:30,DFW,{{+35d}} 17:30,3h 00m
+P7K9-G65L,American Airlines,Economy,736.40,Available,No,Outbound,AA 2702,PHL,{{+35d}} 15:45,CLT,{{+35d}} 17:05,1h 20m
+P7K9-G65L,American Airlines,Economy,736.40,Available,No,Outbound,AA 2057,CLT,{{+35d}} 19:10,DFW,{{+35d}} 20:25,2h 15m
+FCMB-8KAJ,Southwest Airlines,Economy,758.77,Available,No,Outbound,WN 541,PHL,{{+35d}} 18:20,AUS,{{+35d}} 20:35,3h 15m
+FCMB-8KAJ,Southwest Airlines,Economy,758.77,Available,No,Outbound,WN 518,AUS,{{+35d}} 22:15,DFW,{{+35d}} 23:05,0h 50m
+YB4W-2P2Z,American Airlines,Economy,229.00,Available,No,Outbound,AA 2389,PHL,{{+35d}} 19:45,DFW,{{+35d}} 21:45,3h 00m

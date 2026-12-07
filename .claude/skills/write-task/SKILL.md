@@ -25,7 +25,7 @@ tasks/<task>/
   verifiers/verifier_001.py ... verifier_005.py
 ```
 
-Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, and `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach (none by default).
+Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach (none by default), and `"dates": "relative"`, when the case's dates move with the run (section 4a).
 
 A run gives the agent the skill, installed whole, and one use case's prompt, in a fresh workspace holding that case's files, with `env/` preinstalled as its Python.
 
@@ -82,7 +82,30 @@ These are final for the job as submitted.
 
 **The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
-**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. No answer changes over time (current prices, today's weather, the newest posts); a live service whose answer for the case is fixed is fine (section 2a).
+**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. No answer changes over time (current prices, today's weather, the newest posts); a live service whose answer for the case is fixed is fine (section 2a), and so is an answer counted from today, in a case whose dates move with the run (section 4a).
+
+## 4a. Dates that move with the run
+
+When a case's answer depends on today's date (a rule counted from today, such as "book at least 14 days ahead"; a month or day named without a year, such as "in March"; a weekday, such as "It's Saturday"), its dates move with the run: they are written relative to the day the run happens, and the agent learns today's date the way it does in real use, from its harness and its machine. The person never says what today is: no "today is ...", "It's Monday the 28th today" or "I'm booking this on December 6". Claude Code, Codex and Hermes put today's date in their own prompt; dsh and pi put none, and learn it only from the environment (`date`, Python's `datetime`), which is real. A case whose dates don't matter to its answer keeps them fixed.
+
+Such a case adds `"dates": "relative"` to its `use-cases/NNN.json` and writes every date in its prompt and its text files as a placeholder. The run renders them from its date, the host's local date when it starts, before the agent starts, so the agent only ever sees natural dates. A placeholder is `{{STEPS}}` or `{{STEPS|FORMAT}}`:
+
+- STEPS start from the run's date and apply in order: `+Nd` or `-Nd` (N days later or earlier); `+Nm` or `-Nm` (the 1st of the month N months later or earlier; `+0m` is the 1st of this month); `>mon` ... `>sun` (forward to that weekday, the day itself counting).
+- FORMAT (default `%Y-%m-%d`): `%Y` 2027, `%y` 27, `%m` 03, `%-m` 3, `%d` 05, `%-d` 5, `%o` 5th, `%B` March, `%b` Mar, `%A` Saturday, `%a` Sat, `%%` a percent sign; anything else is literal text.
+
+For example `on {{+35d|%B %o}}` renders "on February 2nd", `{{+33d>sat+2d|%A %B %o}}` "Monday March 15th", `{{+2m|%B}}` the month after next, `DTSTART:{{+2m+3d-76d|%Y%m%d}}T194500` an invite's start, and a CSV cell `{{+6d}} 07:20` "2027-01-03 07:20". A weekday the wording depends on ("on Saturday", "the recount on Monday") is rendered from its date (`{{+7d|%A}}`) or made certain by a `>sat` step, never stated. A relative case's text holds no other `{{` or `}}`.
+
+Binary files (a spreadsheet, a PDF, an image, an archive) can't hold relative dates: only UTF-8 text files are rendered, and a binary file in a relative case fails the run. Keep the dates such a case needs in its text files and prompt.
+
+**The answer's substance must not change with the date.** A date-free answer (a decision, an offer id) is identical on every run date, and a date in the answer moves with the run, keeping its distance from the dates the case names. `./run.sh check` renders and checks a relative case on every day of a year and on February 29 of a leap year, because calendar effects change a case on some days only: a weekend, a month's length, a holiday it depends on. Design the dates so none can: count every date from the same anchor (the flight 35 days from today and the search results on that same day), align them to a weekday when the wording or a rule needs one (`>sat`), to a month's start when the question names a month (`+2m`), and keep counts clear of every threshold a rule draws.
+
+The verifier gets the run's date from the module `rundate`, which the benchmark gives a relative case's verifier: `rundate.today` is the run's date, `rundate.day(steps, today)` the date a placeholder's STEPS name, and `rundate.render(text, today)` a stored file's text as the run gives it. It computes EXPECTED from those rendered inputs:
+
+```python
+from rundate import day, render, today
+
+EXPECTED = scale(render((FILES / "001/lasagna.txt").read_text(encoding="utf-8"), today), cook_on=day("+3d", today))
+```
 
 ## 5. The verifiers
 
@@ -145,6 +168,8 @@ Use cases
 - [ ] What the person would just say (names, dates, choices) is in the message in plain words, with no file made for the task and no file names, ids, query syntax or machine formats the person wouldn't type.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
 - [ ] No answer changes over time; a live service it queries gives a fixed answer and is listed in `hosts`.
+- [ ] No prompt says what today is. A case whose answer depends on today's date is `"dates": "relative"`, with every date in its prompt and text files a placeholder (section 4a), and none in a binary file.
+- [ ] (code) A relative case renders on every day of a year and on February 29, and its verifier says right for the right run and wrong for one value changed on each, with the same answer, but for the dates it holds moving with the run.
 
 Verifiers
 - [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.

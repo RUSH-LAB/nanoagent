@@ -7,7 +7,7 @@ The run has a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--
 (what the harness wrote, its working directory) and raw/, the ground truth: every model request and its
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
 The harness gets the config's system prompt, the use case's prompt
-verbatim and the task's skill folder, installed in the folder of its private home it reads skills from; the
+verbatim (a relative case's, and its files, rendered for the run's date: rundate.py) and the task's skill folder, installed in the folder of its private home it reads skills from; the
 use case's verifier file, run by the task's Python environment the agent got (plugins.judge), judges what the run left
 (its folder: workspace/, transcript.json and raw/) against its EXPECTED, once transcript.json is written and before
 result.json is. A run reads only tasks/<plugin>/
@@ -46,7 +46,7 @@ import json
 import os
 import resource
 import shutil
-from datetime import datetime
+from datetime import date, datetime
 import sys
 import tempfile
 import time
@@ -168,8 +168,10 @@ class Result(Output):
     """A run's result, every value stated once, in five groups.
 
     run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_version
-    (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name.
-    given: what the benchmark gives the agent: the use case's prompt (user_prompt) and the skill (name and
+    (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name;
+    and date, the host's local date when it started (YYYY-MM-DD): the date its harness and sandbox give the agent,
+    and the one a relative case is rendered for (rundate.py).
+    given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered) and the skill (name and
     text). What the harness sent the model is in the transcript.
     result: what the verifier's check(run) returned on the run's folder, verbatim (null when the harness
     failed, so check did not run), and what failed (error); the case's EXPECTED, the harness's last reply
@@ -379,18 +381,18 @@ def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, m
     return home, open_layout(str(home), RunFolder), started
 
 
-def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], venv: Path, case: plugins.UseCase, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
+def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], venv: Path, case: plugins.UseCase, today: date, prompt: str, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
     """The run's result (Result): its transcript written first, then the verifier, run in ``venv``, the task's
     Python environment the agent got: its EXPECTED and, when the harness ended without an error, its check(run)
-    on the run's folder; then result.json."""
+    on the run's folder; then result.json. ``today`` is the run's date and ``prompt`` the prompt the agent got."""
     usage, cost_usd = spent(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
     if done["version"] is not None and done["version"] != harness_version(config.harness.value):
         raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
-    trace = entries(config.system_prompt, case.prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
+    trace = entries(config.system_prompt, prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
     write_output(str(home / "transcript.json"), Transcript(trace, calls))
-    judged = plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, None if done["error"] is not None else home)
+    judged = plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None, None if done["error"] is not None else home)
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
     spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
@@ -408,9 +410,9 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     result = Result(
         run={
             "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
-            "model": config.model.value, "started_at": started,
+            "model": config.model.value, "started_at": started, "date": today.isoformat(),
         },
-        given={"user_prompt": case.prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
+        given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
             "check": judged["check"], "error": done["error"], "expected": judged["expected"], "final_message": done["answer"],
             "verifier": str(case.verifier),
@@ -521,12 +523,12 @@ def outcome(result: dict[str, Any]) -> str:
     return "error" if result["check"] is None else "right" if result["check"]["correct"] else "wrong"
 
 
-def workspace_record(case: plugins.UseCase, workspace: Path) -> dict[str, Any]:
-    """The workspace's files at the end, each in one group: given or other (Result.workspace)."""
+def workspace_record(files: dict[str, bytes], workspace: Path) -> dict[str, Any]:
+    """The workspace's files at the end, each in one group: given (``files``, as the agent got them) or other (Result.workspace)."""
     given = {}
-    for name, stored in case.files:
+    for name, data in files.items():
         path = workspace / name
-        given[name] = "removed" if not path.is_file() else "unchanged" if path.read_bytes() == (plugins.TASKS / case.plugin / stored).read_bytes() else "changed"
+        given[name] = "removed" if not path.is_file() else "unchanged" if path.read_bytes() == data else "changed"
     left = sorted(str(path.relative_to(workspace)) for path in workspace.rglob("*") if path.is_file())
     other = [name for name in left if name not in given]
     return {"given": given, "other": other}
@@ -546,12 +548,16 @@ def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str,
 
 def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase, home: Path, folder: RunFolder, started: str) -> Result:
     workspace = folder.workspace.resolve()
+    # The run's date, fixed once: the host's local date, which the harness and its sandbox give the agent, and the
+    # one a relative case's prompt, files and verifier are rendered for.
+    today = date.today()
+    prompt, files = case.inputs(today)
     # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
     times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
     times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.is_file() else {}
-    for name, stored in case.files:
+    for name, data in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(plugins.TASKS / case.plugin / stored, workspace / name)
+        (workspace / name).write_bytes(data)
         if name in times:
             os.utime(workspace / name, (times[name], times[name]))
     # The run's sandbox folder (SANDBOXES), short so a Unix socket's path in its temp folder fits macOS's 104 bytes
@@ -566,11 +572,15 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
     try:
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
-        plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv)
+        plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
-        done = asyncio.run(work(config, config.harness.value, config.model.value, folder, case.prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
-        return record(config, home, folder, done, venv, case, task_code_hash, benchmark_version, started, skill, workspace_record(case, workspace))
+        done = asyncio.run(work(config, config.harness.value, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
+        # A relative case's dates hold only for the day it was rendered for: a run that crossed midnight gave the
+        # agent two dates, and has no result.
+        if case.relative and (ended := date.today()) != today:
+            raise RuntimeError(f"the run crossed midnight: its case was rendered for {today}, but the local date was {ended} when its harness ended")
+        return record(config, home, folder, done, venv, case, today, prompt, task_code_hash, benchmark_version, started, skill, workspace_record(files, workspace))
     finally:
         shutil.rmtree(sandbox)
 

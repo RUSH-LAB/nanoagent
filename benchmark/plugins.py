@@ -21,10 +21,13 @@ import tomllib
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+import rundate
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
@@ -125,7 +128,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 # ---------------------------------------------------------------------------------------------------
 # A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-# "verifiers/verifier_NNN.py"}; and that verifier, Python defining EXPECTED and check(run).
+# "verifiers/verifier_NNN.py"}, maybe with "dates": "relative" (rundate.py); and that verifier, Python defining EXPECTED and check(run).
 
 
 def skill_frontmatter(text: str) -> dict[str, str]:
@@ -222,6 +225,24 @@ class UseCase:
     files: tuple[tuple[str, Path], ...] = ()
     # The internet hosts its run may reach (plugins.egress); none by default.
     hosts: tuple[str, ...] = ()
+    # Whether its dates move with the run ("dates": "relative"): its prompt and files hold placeholders (rundate.py).
+    relative: bool = False
+
+    def inputs(self, today: date | None) -> tuple[str, dict[str, bytes]]:
+        """What the agent is given on a run on ``today``: the prompt and each workspace file's bytes, a relative
+        case's rendered (rundate.render; ``today`` is unused for any other). A relative case's files are text: a
+        file that is not UTF-8 fails."""
+        stored = {name: (TASKS / self.plugin / path).read_bytes() for name, path in self.files}
+        if not self.relative:
+            return self.prompt, stored
+        rendered = {}
+        for name, data in stored.items():
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError(f"{self.plugin} case {self.id}: {name} is not UTF-8 text, so it cannot hold relative dates") from None
+            rendered[name] = rundate.render(text, today).encode("utf-8")
+        return rundate.render(self.prompt, today), rendered
 
 
 # A hostname: dot-separated labels of lowercase letters, digits and inner hyphens, its last one not all digits (no IPv4 address).
@@ -230,14 +251,17 @@ HOSTNAME = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+
 
 def use_cases(plugin: str) -> list[UseCase]:
     """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
-    stored file under use-cases/files/}, both relative and inside the workspace and the task, and hosts:
-    the hostnames its run may reach, each a name (no wildcard, no IP address)."""
+    stored file under use-cases/files/}, both relative and inside the workspace and the task, hosts:
+    the hostnames its run may reach, each a name (no wildcard, no IP address), and dates: "relative", when its
+    dates move with the run (rundate.py)."""
     folder = task_folder(plugin)
     cases = []
     for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) - {"files", "hosts"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\" and \"hosts\"")
+        if not isinstance(value, dict) or set(value) - {"files", "hosts", "dates"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\", \"hosts\" and \"dates\"")
+        if value.get("dates", "relative") != "relative":
+            raise ValueError(f"{path}: dates, when given, is \"relative\", not {value['dates']!r}")
         files = value.get("files", {})
         if not isinstance(files, dict) or not all(isinstance(name, str) and isinstance(stored, str) for name, stored in files.items()):
             raise ValueError(f"{path}: files must map workspace paths to stored files")
@@ -249,46 +273,75 @@ def use_cases(plugin: str) -> list[UseCase]:
         hosts = value.get("hosts", [])
         if not isinstance(hosts, list) or not hosts and "hosts" in value or len(set(hosts)) != len(hosts) or not all(isinstance(host, str) and HOSTNAME.fullmatch(host) for host in hosts):
             raise ValueError(f"{path}: hosts must be a non-empty list of distinct lowercase hostnames, with no wildcard and no IP address: {hosts!r}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts)))
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value))
     return cases
 
 
-# What judge runs in the task's Python: the verifier file imported with its own folder first on sys.path, then
-# its EXPECTED and, given a run's folder, check(run), written as JSON to the stdout it started with. What the
-# verifier, or a process it starts, prints goes to stderr.
+# What judge_all runs in the task's Python, for each job it reads from stdin: for a relative case, rundate.py as
+# the module rundate with its today the job's date; the verifier file imported afresh with its own folder first on
+# sys.path, then its EXPECTED and, given a run's folder, check(run), all written as one JSON list to the stdout it
+# started with. What the verifier, or a process it starts, prints goes to stderr.
 JUDGE = """
-import importlib.util, inspect, json, os, sys
+import datetime, importlib.util, inspect, json, os, sys, time
 from pathlib import Path
 out = os.fdopen(os.dup(1), "w")
 os.dup2(2, 1)
 path = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("rundate", sys.argv[2])
+rundate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rundate)
 sys.path.insert(0, str(path.parent))
-spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-if not hasattr(module, "EXPECTED"):
-    raise SystemExit(f"{path} must define EXPECTED: a verifier holds the case's expected answer")
-if not callable(getattr(module, "check", None)) or list(inspect.signature(module.check).parameters) != ["run"]:
-    raise SystemExit(f"{path} must define `def check(run):` with exactly one argument, run")
-json.dump({"expected": module.EXPECTED, "check": module.check(Path(sys.argv[2])) if len(sys.argv) > 2 else None}, out)
+results = []
+for job in json.load(sys.stdin):
+    # Each job imports the verifier and its folder's modules afresh, rundate's today its own date.
+    for name, loaded in list(sys.modules.items()):
+        if name == "rundate" or path.parent in Path(getattr(loaded, "__file__", None) or "/").parents:
+            del sys.modules[name]
+    if job["today"]:
+        rundate.today = datetime.date.fromisoformat(job["today"])
+        sys.modules["rundate"] = rundate
+    started = time.monotonic()
+    spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    seconds = time.monotonic() - started
+    if not hasattr(module, "EXPECTED"):
+        raise SystemExit(f"{path} must define EXPECTED: a verifier holds the case's expected answer")
+    if not callable(getattr(module, "check", None)) or list(inspect.signature(module.check).parameters) != ["run"]:
+        raise SystemExit(f"{path} must define `def check(run):` with exactly one argument, run")
+    if job["make"] and hasattr(module, "right_workspace"):
+        module.right_workspace(Path(job["run"]) / "workspace", module.EXPECTED)
+    results.append({"expected": module.EXPECTED, "seconds": seconds, "check": module.check(Path(job["run"])) if job["run"] else None})
+json.dump(results, out)
 out.close()
 """
 
 
-def judge(path: Path, environment: Path, run: Path | None = None) -> dict[str, Any]:
+def judge_all(path: Path, environment: Path, jobs: list[tuple[date | None, Path | None, bool]]) -> list[dict[str, Any]]:
     """A case's verifier file run in ``environment``, its task's env/ synced by :func:`env_sync` (the Python the
-    agent got), by its python, isolated (``-I``), with only the verifier's own folder importable:
-    ``{"expected": EXPECTED, "check": check(run)}``, check on the run's folder (what the agent left in
-    run/workspace, its entries in run/transcript.json and its model calls in run/raw), null without ``run``.
-    The verifier must define EXPECTED, which JSON holds, and check(run), which returns exactly {"correct": bool,
-    "reason": str}; a verifier that fails or returns anything else is a clear failure."""
-    command = [str(environment / "bin" / "python"), "-I", "-c", JUDGE, str(path), *([] if run is None else [str(run)])]
+    agent got), by its python, isolated (``-I``), with only the verifier's own folder importable, once for each
+    job (today, run, make), in one process: given ``today`` (a relative case's run date), with the module rundate,
+    its today that date; ``{"expected": EXPECTED, "seconds": the time to load it, computing EXPECTED, "check":
+    check(run)}``, check on the run's folder (what the agent left in run/workspace, its entries in
+    run/transcript.json and its model calls in run/raw), null without ``run``. ``make`` (check.py's made-up runs)
+    first has the verifier's right_workspace(workspace, EXPECTED), if it defines one, make the result in the
+    run's workspace with the task's tools. The verifier must define EXPECTED, which JSON holds, and check(run),
+    which returns exactly {"correct": bool, "reason": str}; a verifier that fails or returns anything else is a
+    clear failure."""
+    command = [str(environment / "bin" / "python"), "-I", "-c", JUDGE, str(path), rundate.__file__]
     env = {key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}
-    completed = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
+    given = json.dumps([{"today": today and today.isoformat(), "run": run and str(run), "make": make} for today, run, make in jobs])
+    completed = subprocess.run(command, cwd=ROOT, env=env, input=given, capture_output=True, text=True)
     if completed.returncode:
         raise RuntimeError(f"the verifier {path} failed: {completed.stderr.strip()[-2000:]}")
     judged = json.loads(completed.stdout)
-    verdict = judged["check"]
-    if run is not None and (not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str)):
-        raise TypeError(f'{path}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
+    for (_, run, _), result in zip(jobs, judged):
+        verdict = result["check"]
+        if run is not None and (not isinstance(verdict, dict) or set(verdict) != {"correct", "reason"} or not isinstance(verdict["correct"], bool) or not isinstance(verdict["reason"], str)):
+            raise TypeError(f'{path}: check(run) must return {{"correct": bool, "reason": str}}, not {verdict!r}')
     return judged
+
+
+def judge(path: Path, environment: Path, today: date | None, run: Path | None = None) -> dict[str, Any]:
+    """:func:`judge_all` of one job: the verifier, given ``today`` (a relative case's run date), on ``run``."""
+    return judge_all(path, environment, [(today, run, False)])[0]

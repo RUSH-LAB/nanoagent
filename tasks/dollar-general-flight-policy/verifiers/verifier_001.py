@@ -1,6 +1,6 @@
 """Use case 001 of dollar-general-flight-policy: a requested 8am departure; the cheaper flights leave outside the two-hour window."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -13,8 +13,8 @@ RECORD = {
     'is_officer': False,
     'origin': 'PHL',
     'destination': 'DFW',
-    'travel_date': '2027-02-02',
-    'booking_date': '2026-12-29',
+    'travel_date': dated('+35d'),
+    'booking_date': dated('+0d'),
     'purpose': 'Site visits for new store locations around Dallas',
     'purpose_kind': 'SITE_SELECTION',
     'hardship_on_file': False,

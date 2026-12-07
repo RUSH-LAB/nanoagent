@@ -1,15 +1,15 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 2758,DEN,2027-03-03 07:05,ORD,2027-03-03 10:15,2h 10m
-TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 674,ORD,2027-03-03 11:25,BOS,2027-03-03 14:35,2h 10m
-DLMP-6TCV,United Airlines,Economy,418.00,Available,No,Outbound,UA 2505,DEN,2027-03-03 08:20,BOS,2027-03-03 14:10,3h 50m
-AFDR-ZV8N,Air Canada,Economy,973.54,Available,No,Outbound,AC 1663,DEN,2027-03-03 11:55,YYZ,2027-03-03 16:55,3h 00m
-AFDR-ZV8N,Air Canada,Economy,973.54,Available,No,Outbound,AC 401,YYZ,2027-03-03 18:40,BOS,2027-03-03 20:00,1h 20m
-GBZU-YUCW,Air Canada,Business,2716.17,Available,No,Outbound,AC 1663,DEN,2027-03-03 11:55,YYZ,2027-03-03 16:55,3h 00m
-GBZU-YUCW,Air Canada,Business,2716.17,Available,No,Outbound,AC 401,YYZ,2027-03-03 18:40,BOS,2027-03-03 20:00,1h 20m
-UFCS-42R2,Delta Air Lines,Economy,445.00,Available,No,Outbound,DL 765,DEN,2027-03-03 12:40,BOS,2027-03-03 18:30,3h 50m
-7WR9-FN35,United Airlines,Economy,1125.54,Available,No,Outbound,UA 108,DEN,2027-03-03 17:10,BOS,2027-03-03 23:00,3h 50m
-D5SJ-9BSE,United Airlines,Business,3680.51,Available,No,Outbound,UA 108,DEN,2027-03-03 17:10,BOS,2027-03-03 23:00,3h 50m
-ZC4H-DGMQ,United Airlines,Economy,969.69,Available,No,Outbound,UA 1891,DEN,2027-03-03 21:10,ORD,2027-03-04 00:20,2h 10m
-ZC4H-DGMQ,United Airlines,Economy,969.69,Available,No,Outbound,UA 1685,ORD,2027-03-04 01:40,BOS,2027-03-04 04:50,2h 10m
-5WS9-XTG5,United Airlines,Business,3616.94,Available,No,Outbound,UA 1891,DEN,2027-03-03 21:10,ORD,2027-03-04 00:20,2h 10m
-5WS9-XTG5,United Airlines,Business,3616.94,Available,No,Outbound,UA 1685,ORD,2027-03-04 01:40,BOS,2027-03-04 04:50,2h 10m
+TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 2758,DEN,{{+35d}} 07:05,ORD,{{+35d}} 10:15,2h 10m
+TQCD-M4HE,United Airlines,Economy,318.00,Available,No,Outbound,UA 674,ORD,{{+35d}} 11:25,BOS,{{+35d}} 14:35,2h 10m
+DLMP-6TCV,United Airlines,Economy,418.00,Available,No,Outbound,UA 2505,DEN,{{+35d}} 08:20,BOS,{{+35d}} 14:10,3h 50m
+AFDR-ZV8N,Air Canada,Economy,973.54,Available,No,Outbound,AC 1663,DEN,{{+35d}} 11:55,YYZ,{{+35d}} 16:55,3h 00m
+AFDR-ZV8N,Air Canada,Economy,973.54,Available,No,Outbound,AC 401,YYZ,{{+35d}} 18:40,BOS,{{+35d}} 20:00,1h 20m
+GBZU-YUCW,Air Canada,Business,2716.17,Available,No,Outbound,AC 1663,DEN,{{+35d}} 11:55,YYZ,{{+35d}} 16:55,3h 00m
+GBZU-YUCW,Air Canada,Business,2716.17,Available,No,Outbound,AC 401,YYZ,{{+35d}} 18:40,BOS,{{+35d}} 20:00,1h 20m
+UFCS-42R2,Delta Air Lines,Economy,445.00,Available,No,Outbound,DL 765,DEN,{{+35d}} 12:40,BOS,{{+35d}} 18:30,3h 50m
+7WR9-FN35,United Airlines,Economy,1125.54,Available,No,Outbound,UA 108,DEN,{{+35d}} 17:10,BOS,{{+35d}} 23:00,3h 50m
+D5SJ-9BSE,United Airlines,Business,3680.51,Available,No,Outbound,UA 108,DEN,{{+35d}} 17:10,BOS,{{+35d}} 23:00,3h 50m
+ZC4H-DGMQ,United Airlines,Economy,969.69,Available,No,Outbound,UA 1891,DEN,{{+35d}} 21:10,ORD,{{+36d}} 00:20,2h 10m
+ZC4H-DGMQ,United Airlines,Economy,969.69,Available,No,Outbound,UA 1685,ORD,{{+36d}} 01:40,BOS,{{+36d}} 04:50,2h 10m
+5WS9-XTG5,United Airlines,Business,3616.94,Available,No,Outbound,UA 1891,DEN,{{+35d}} 21:10,ORD,{{+36d}} 00:20,2h 10m
+5WS9-XTG5,United Airlines,Business,3616.94,Available,No,Outbound,UA 1685,ORD,{{+36d}} 01:40,BOS,{{+36d}} 04:50,2h 10m

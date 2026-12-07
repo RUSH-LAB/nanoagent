@@ -10,7 +10,9 @@ isn't empty; env/ (an exact .python-version, pyproject.toml and a current
 uv.lock); that the task's Python passes ruff; that no prompt names the skill, says "skill" or holds machine syntax, and neither
 the skill nor a prompt mentions answer.json; and every verifier, run in the task's env/ as in a run (plugins.judge):
 it computes EXPECTED in under LIMIT seconds, says right for a made-up run that leaves EXPECTED, literally and with free text around the answer, and says wrong
-for the same run with one value changed, naming it.
+for the same run with one value changed, naming it. A relative case (rundate.py) is rendered and checked so on each of
+DATES, and its EXPECTED must hold the same answer on each: the same text, but for the dates it holds, which must keep
+their distance from the dates the case's placeholders name (canonical).
 
 EXPECTED is the result in the skill's form, so the right run is built from it alone: a list of the lines inside the
 final reply's <answer> ... </answer>, {workspace path: text} for the files the agent must leave, or both as
@@ -28,17 +30,24 @@ import sys
 import tempfile
 import time
 from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 
 from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
+import rundate
 
 HERE = Path(__file__).resolve().parent
 # Seconds a verifier may take to load, computing EXPECTED (README.md).
 LIMIT = 30
 CASES = ["001", "002", "003", "004", "005"]
+# The run dates a relative case is checked on: every day of a year, and February 29 of a leap year, so no calendar
+# effect (a weekend, a month's length) that changes its answer on some days only goes unseen.
+DATES = [date(2027, 1, 1) + timedelta(days=days) for days in range(365)] + [date(2028, 2, 29)]
+# How far, in days, a date in EXPECTED may lie from a date the case's placeholders name, for canonical to find it.
+REACH = 62
 # Code or machine syntax no prompt holds: code blocks, braces, brackets, operators, headings, tables and bullets.
 MACHINE = re.compile(r"```|`|[{}\[\]<>=;|\\^~+]|->|^\s*#|^\s*\|.*\|\s*$|^\s*[-*]\s", re.M)
 # Each character a changed value takes the next of.
@@ -89,60 +98,82 @@ def replies(answer: str | None) -> list[str]:
     return [literal, f"Here is what I found.\n\n{literal}\n\nTell me if you need anything else."]
 
 
-def made_up(case: plugins.UseCase, reply: str, files: dict[str, str], folder: Path) -> Path:
-    """A run folder at ``folder``: its workspace the case's files and then ``files``, its final reply ``reply``."""
+def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[str, str], folder: Path) -> Path:
+    """A run folder at ``folder`` of a run on ``today``: its workspace the case's files, as the agent gets them, and
+    then ``files``, its final reply ``reply``."""
     workspace = folder / "workspace"
     workspace.mkdir(parents=True)
-    for name, stored in case.files:
+    prompt, given = case.inputs(today)
+    for name, data in given.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        (workspace / name).write_bytes((plugins.TASKS / case.plugin / stored).read_bytes())
+        (workspace / name).write_bytes(data)
     for name, text in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_text(text, encoding="utf-8")
-    entries = [{"t": 0, "type": "user_prompt", "content": case.prompt}, {"t": 1, "type": "assistant_message", "content": reply}]
+    entries = [{"t": 0, "type": "user_prompt", "content": prompt}, {"t": 1, "type": "assistant_message", "content": reply}]
     (folder / "transcript.json").write_text(json.dumps({"entries": entries, "model_calls": []}), encoding="utf-8")
     return folder
 
 
-# Runs a verifier's right_workspace(workspace, EXPECTED), if it defines one, in its task's env/ as plugins.JUDGE runs it.
-RIGHT_WORKSPACE = """
-import importlib.util, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-sys.path.insert(0, str(path.parent))
-spec = importlib.util.spec_from_file_location(f"verifier_{path.parent.parent.name}_{path.stem}", path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-if hasattr(module, "right_workspace"):
-    module.right_workspace(Path(sys.argv[2]), module.EXPECTED)
-"""
-
-
-def right_workspace(verifier: Path, environment: Path, run: Path) -> Path:
-    """``run``, its workspace given the result the verifier's right_workspace makes with the task's tools, if it defines one."""
-    command = [str(environment / "bin" / "python"), "-I", "-c", RIGHT_WORKSPACE, str(verifier), str(run / "workspace")]
-    env = {key: value for key, value in os.environ.items() if key in ("PATH", "HOME")}
-    completed = subprocess.run(command, cwd=plugins.ROOT, env=env, capture_output=True, text=True)
-    if completed.returncode:
-        raise RuntimeError(f"its right_workspace failed: {completed.stderr.strip()[-2000:]}")
-    return run
-
-
-def check_verifier(case: plugins.UseCase, verifier: Path, environment: Path, expected) -> str:
-    """What the case's verifier says of the wrong run, after it said right for the right ones; a failure otherwise."""
-    (answer, files), (wrong_answer, wrong_files), word = runs(expected)
-    with tempfile.TemporaryDirectory() as folder:
-        for index, reply in enumerate(replies(answer)):
-            verdict = plugins.judge(verifier, environment, right_workspace(verifier, environment, made_up(case, reply, files, Path(folder) / f"right-{index}")))["check"]
+def check_verifier(case: plugins.UseCase, dates: list[date | None], verifier: Path, environment: Path) -> str:
+    """The case's verifier on each of ``dates`` (a relative case's run dates, or [None]), in two processes: it
+    computes EXPECTED in under LIMIT seconds, says right for the right runs EXPECTED makes and wrong for the run with
+    one value changed, naming it; and a relative case's answer is the same on every date (canonical). What it says
+    of the first wrong run; a failure (ValueError) otherwise."""
+    judged = plugins.judge_all(verifier, environment, [(today, None, False) for today in dates])
+    jobs, made, answers = [], [], {}
+    with tempfile.TemporaryDirectory() as scratch:
+        for today, result in zip(dates, judged):
+            if result["seconds"] > LIMIT:
+                raise ValueError(f"takes {result['seconds']:.1f} seconds to compute EXPECTED{on(today)}, over {LIMIT}")
+            (answer, files), (wrong_answer, wrong_files), word = runs(result["expected"])
+            folder = Path(scratch) / str(today)
+            jobs += [(today, made_up(case, today, reply, files, folder / f"right-{index}"), True) for index, reply in enumerate(replies(answer))]
+            jobs.append((today, made_up(case, today, replies(wrong_answer)[1], wrong_files, folder / "wrong"), True))
+            made.append((today, word, "the answer's lines" if files == {} else "the files the agent leaves"))
+            if today is not None:
+                answers.setdefault(canonical(case, today, result["expected"]), today)
+        verdicts = [result["check"] for result in plugins.judge_all(verifier, environment, jobs)]
+    for (today, word, given), (right, free, wrong) in zip(made, zip(*[iter(verdicts)] * 3)):
+        for index, verdict in enumerate((right, free)):
             if not verdict["correct"]:
-                given = "the answer's lines" if files == {} else "the files the agent leaves"
-                raise ValueError(f"says wrong for a right run{' with free text around the answer' if index else ''}, taking EXPECTED as {given}: {verdict['reason']}")
-        verdict = plugins.judge(verifier, environment, right_workspace(verifier, environment, made_up(case, replies(wrong_answer)[1], wrong_files, Path(folder) / "wrong")))["check"]
-    if verdict["correct"]:
-        raise ValueError(f"says right for a run with {word!r} changed: {verdict['reason']}")
-    if word not in verdict["reason"]:
-        raise ValueError(f"does not name {word!r}, the value changed: {verdict['reason']}")
-    return verdict["reason"]
+                raise ValueError(f"says wrong{on(today)} for a right run{' with free text around the answer' if index else ''}, taking EXPECTED as {given}: {verdict['reason']}")
+        if wrong["correct"]:
+            raise ValueError(f"says right{on(today)} for a run with {word!r} changed: {wrong['reason']}")
+        if word not in wrong["reason"]:
+            raise ValueError(f"does not name {word!r}{on(today)}, the value changed: {wrong['reason']}")
+    if len(answers) > 1:
+        shown = "; ".join(f"on {today}: {answer[:300]}" for answer, today in list(answers.items())[:2])
+        raise ValueError(f"gives an answer that changes with the run's date, beyond the dates it holds moving with the run: {shown}")
+    seconds = max(result["seconds"] for result in judged)
+    within = "" if dates == [None] else f" on each of {len(dates)} run dates ({dates[0]} to {dates[-2]}, and {dates[-1]})"
+    return f"EXPECTED in {seconds:.1f} s; right runs pass and a value changed is rejected{within}: {verdicts[2]['reason']}"
+
+
+def canonical(case: plugins.UseCase, today: date, expected) -> str:
+    """A relative case's EXPECTED on ``today``, as JSON with each date it holds (written in ISO or a format of the
+    case's placeholders that names a month, year or weekday) replaced by its distance from the nearest date a
+    placeholder names, so the same answer reads the same on every run date."""
+    texts = [case.prompt, *((plugins.TASKS / case.plugin / stored).read_text(encoding="utf-8") for _, stored in case.files)]
+    found = [placeholder for text in texts for placeholder in rundate.placeholders(text)]
+    forms = {form for _, form in found if re.search(r"%(?:[YyBbAa]|-?m)", form)} | {"%Y-%m-%d"}
+    names: dict[str, tuple[tuple[int, int], str]] = {}
+    for index, steps in enumerate(dict.fromkeys(steps for steps, _ in found)):
+        anchor = rundate.day(steps, today)
+        for shift in range(-REACH, REACH + 1):
+            for form in forms:
+                written, rank = rundate.formatted(anchor + timedelta(days=shift), form), (abs(shift), index)
+                if written not in names or rank < names[written][0]:
+                    names[written] = (rank, f"<{steps}{shift:+d}d|{form}>")
+    text = json.dumps(expected, sort_keys=True)
+    if not names:
+        return text  # no placeholder, a problem check() reports
+    pattern = re.compile("|".join(map(re.escape, sorted(names, key=len, reverse=True))))
+    return pattern.sub(lambda written: names[written.group()][1], text)
+
+
+def on(today: date | None) -> str:
+    return "" if today is None else f" on {today} ({rundate.formatted(today, '%a')})"
 
 
 def check(task: str) -> list[str]:
@@ -203,13 +234,23 @@ def check(task: str) -> list[str]:
         problems.append(f"use-cases/files/ holds more than a folder per case: {extra}")
     verified = []
     for case in cases:
-        if name.lower() in case.prompt.lower():
+        # A relative case's prompt as the agent gets it, rendered on each of DATES.
+        try:
+            prompts = [case.inputs(today)[0] for today in DATES] if case.relative else [case.prompt]
+        except ValueError as error:
+            problems.append(f"case {case.id}: {error}")
+            continue
+        texts = [case.prompt, *((folder / stored).read_text(encoding="utf-8") for _, stored in case.files)] if case.relative else []
+        if case.relative and not any(rundate.placeholders(text) for text in texts):
+            problems.append(f"case {case.id}: its dates are relative, but neither its prompt nor its files hold a placeholder")
+        prompt = prompts[0]
+        if name.lower() in prompt.lower():
             problems.append(f"case {case.id}: the prompt names the skill, {name}")
-        if said := SKILL_WORD.findall(case.prompt):
+        if said := SKILL_WORD.findall(prompt):
             problems.append(f"case {case.id}: the prompt says {said[0]!r}")
-        if "answer.json" in case.prompt:
+        if "answer.json" in prompt:
             problems.append(f"case {case.id}: the prompt mentions answer.json")
-        if machine := MACHINE.findall(case.prompt):
+        if machine := MACHINE.findall(prompt):
             problems.append(f"case {case.id}: the prompt holds machine syntax: {machine}")
         if case.verifier != Path(f"verifiers/verifier_{case.id}.py") or not (folder / case.verifier).is_file():
             problems.append(f"case {case.id}: its verifier must be verifiers/verifier_{case.id}.py, not {case.verifier}")
@@ -226,19 +267,13 @@ def check(task: str) -> list[str]:
         except RuntimeError as error:
             return [*problems, str(error)]
         for case in verified:
-            verifier = folder / case.verifier
             started = time.monotonic()
             try:
-                expected = plugins.judge(verifier, environment)["expected"]
-            except (RuntimeError, TypeError) as error:
-                problems.append(f"case {case.id}: {error}")
-                continue
-            if (seconds := time.monotonic() - started) > LIMIT:
-                problems.append(f"case {case.id}: {case.verifier} takes {seconds:.1f} seconds to compute EXPECTED, over {LIMIT}")
-            try:
-                print(f"case {case.id}: EXPECTED in {seconds:.1f} s; a value changed is rejected: {check_verifier(case, verifier, environment, expected)}", flush=True)
+                said = check_verifier(case, DATES if case.relative else [None], folder / case.verifier, environment)
             except (RuntimeError, TypeError, ValueError) as error:
                 problems.append(f"case {case.id}: {case.verifier} {error}")
+                continue
+            print(f"case {case.id} ({time.monotonic() - started:.0f} s): {said}", flush=True)
     return problems
 
 

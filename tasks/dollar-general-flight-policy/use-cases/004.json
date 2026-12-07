@@ -1,6 +1,7 @@
 {
-  "prompt": "Urgent one from Nathan Cho (inventory control manager at the support center): \"I need Seattle to Denver on Sunday January 3rd: the Denver distribution center's year-end inventory count came up short and I have to lead the recount Monday. Economy, cheapest.\" Olivia Grant, his senior manager, already approved the trip. It's Monday the 28th today, so it's tight. The fares are attached, can I book it now?",
+  "prompt": "Urgent one from Nathan Cho (inventory control manager at the support center): \"I need Seattle to Denver on {{+6d|%A %B %o}}: the Denver distribution center's inventory count came up short and I have to lead the recount on {{+7d|%A}}. Economy, cheapest.\" Olivia Grant, his senior manager, already approved the trip. It's tight, I know. The fares are attached, can I book it now?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

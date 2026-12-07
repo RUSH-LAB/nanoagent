@@ -1,8 +1,8 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-4GQP-JPSN,Delta Air Lines,Economy,209.00,Available,No,Outbound,DL 1857,ORD,2027-02-17 06:20,ATL,2027-02-17 09:00,1h 40m
-RXHS-AAF4,Delta Air Lines,Economy,224.00,Available,No,Outbound,DL 580,ORD,2027-02-17 08:05,ATL,2027-02-17 10:45,1h 40m
-CCUJ-38UA,American Airlines,Economy,241.00,Available,No,Outbound,AA 312,ORD,2027-02-17 09:30,ATL,2027-02-17 12:10,1h 40m
-XWQZ-JLFL,Delta Air Lines,Economy,253.00,Available,No,Outbound,DL 1489,ORD,2027-02-17 14:10,ATL,2027-02-17 16:50,1h 40m
-R9NH-J53V,United Airlines,Economy,694.08,Available,No,Outbound,UA 627,ORD,2027-02-17 17:20,ATL,2027-02-17 20:00,1h 40m
-3B7J-QGGF,Delta Air Lines,Economy,700.63,Available,No,Outbound,DL 2498,ORD,2027-02-17 20:35,ATL,2027-02-17 23:15,1h 40m
-BN6P-973K,American Airlines,Economy,746.47,Available,No,Outbound,AA 1517,ORD,2027-02-17 21:25,ATL,2027-02-18 00:05,1h 40m
+4GQP-JPSN,Delta Air Lines,Economy,209.00,Available,No,Outbound,DL 1857,ORD,{{+28d}} 06:20,ATL,{{+28d}} 09:00,1h 40m
+RXHS-AAF4,Delta Air Lines,Economy,224.00,Available,No,Outbound,DL 580,ORD,{{+28d}} 08:05,ATL,{{+28d}} 10:45,1h 40m
+CCUJ-38UA,American Airlines,Economy,241.00,Available,No,Outbound,AA 312,ORD,{{+28d}} 09:30,ATL,{{+28d}} 12:10,1h 40m
+XWQZ-JLFL,Delta Air Lines,Economy,253.00,Available,No,Outbound,DL 1489,ORD,{{+28d}} 14:10,ATL,{{+28d}} 16:50,1h 40m
+R9NH-J53V,United Airlines,Economy,694.08,Available,No,Outbound,UA 627,ORD,{{+28d}} 17:20,ATL,{{+28d}} 20:00,1h 40m
+3B7J-QGGF,Delta Air Lines,Economy,700.63,Available,No,Outbound,DL 2498,ORD,{{+28d}} 20:35,ATL,{{+28d}} 23:15,1h 40m
+BN6P-973K,American Airlines,Economy,746.47,Available,No,Outbound,AA 1517,ORD,{{+28d}} 21:25,ATL,{{+29d}} 00:05,1h 40m
