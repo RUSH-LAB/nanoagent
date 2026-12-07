@@ -1,0 +1,8 @@
+{
+  "prompt": "Our drone survey crews stand down when the wind reaches 25 mph. On 15 April 2025 did any of these sites hit that: Tokyo, Seoul, Sydney, Auckland, Singapore or Perth? Please go by the historical weather archive.",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "archive-api.open-meteo.com",
+    "geocoding-api.open-meteo.com"
+  ]
+}

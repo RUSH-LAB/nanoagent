@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm checking a claim from our warehouse network. On 6 September 2025, which of Bangkok, Jakarta, Singapore, Mumbai, Seoul and Tokyo got an inch of rain or more, or averaged 90% humidity or higher over the day?",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "archive-api.open-meteo.com",
+    "geocoding-api.open-meteo.com"
+  ]
+}

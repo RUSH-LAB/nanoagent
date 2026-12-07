@@ -1,0 +1,8 @@
+{
+  "prompt": "Which of our European sites had wind of at least 25 km/h, or an average humidity of 90% or more, on Sunday 26 October 2025? The sites are London, Madrid, Athens, Oslo and Reykjavik.",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "archive-api.open-meteo.com",
+    "geocoding-api.open-meteo.com"
+  ]
+}

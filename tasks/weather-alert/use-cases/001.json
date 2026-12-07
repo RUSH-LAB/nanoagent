@@ -1,0 +1,8 @@
+{
+  "prompt": "For our heat safety log I need to know which of our offices had a hot, humid day on September 4, 2025: a high of at least 95\u00b0F together with an average humidity of 50% or more. The offices are Phoenix, Houston, Denver, Mexico City, Toronto, Vancouver and Cairo. Can you check the weather archive?",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "archive-api.open-meteo.com",
+    "geocoding-api.open-meteo.com"
+  ]
+}
