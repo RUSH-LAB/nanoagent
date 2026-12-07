@@ -1,4 +1,4 @@
 {
-  "prompt": "I'm 50, I have $2.2M invested, I take home $200k a year and spend about $100k. When can I retire under the 4% rule?",
+  "prompt": "Just turned 50 and my wife keeps asking when I can stop working. We've got $2.2M invested, I take home about $200k a year after tax, and we spend around $100k. Going by the 4% rule, what age are we looking at?",
   "verifier": "verifiers/verifier_001.py"
 }

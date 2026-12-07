@@ -1,4 +1,4 @@
 {
-  "prompt": "I'm 61 and have about $1.52M saved. I still take home $78k but my spending is $59,500 a year. If returns are 5%, no more raises, and 2.5% inflation, how much longer do I need to work?",
+  "prompt": "My manager asked when I'm planning to retire and I honestly didn't know what to say. I'm 61 with about $1.52M saved, still taking home $78k, and we spend $59,500 a year. There won't be any more raises at this point. Call it 5% returns and 2.5% inflation. How much longer do I have to work?",
   "verifier": "verifiers/verifier_003.py"
 }

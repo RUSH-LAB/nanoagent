@@ -1,4 +1,4 @@
 {
-  "prompt": "My wife and I are both 34. We have $185,000 invested, bring home $132,000 a year after tax and spend around $84,000. Assume 6% returns, 3% raises and 3% inflation. At what age could we retire with the 4% rule?",
+  "prompt": "My husband and I are both 34 and trying to work out if early retirement is realistic or a fantasy. Between us we have $185,000 invested, bring home $132,000 after tax and spend about $84,000 a year. If I assume 6% returns, 3% raises and 3% inflation, at what age does the 4% rule say we can stop?",
   "verifier": "verifiers/verifier_002.py"
 }

@@ -1,4 +1,4 @@
 {
-  "prompt": "I'm 30, $40k invested, take home $60k and spend $57k. I keep my money in a stable value fund that earns about 2%. Expect 3% raises and 3% inflation. When could I retire on the 4% rule?",
+  "prompt": "Everything I've saved, $40k, sits in the stable value fund in my 401k because the stock market scares me, and it earns about 2%. I'm 30, I take home $60k and spend about $57k. Figure on 3% raises and 3% inflation. When could I retire on the 4% rule?",
   "verifier": "verifiers/verifier_005.py"
 }
