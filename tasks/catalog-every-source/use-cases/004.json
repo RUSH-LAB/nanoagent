@@ -1,7 +1,0 @@
-{
-  "prompt": "Legal has asked for a list of every dataset we publish under CC0, whatever the subject or year, and how each one is accessed. Could you go through the catalog export and put that together?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "catalog_export.json": "use-cases/files/004/catalog_export.json"
-  }
-}

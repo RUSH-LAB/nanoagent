@@ -1,7 +1,0 @@
-{
-  "prompt": "From catalog_export.csv, can you pull out the energy and climate sources updated 2020 or later that we can reach over REST or as a file download? Leave out anything proprietary.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "catalog_export.csv": "use-cases/files/002/catalog_export.csv"
-  }
-}

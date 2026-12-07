@@ -1,7 +1,0 @@
-{
-  "prompt": "any education datasets under CC0 updated 2023 or later in datasets.csv?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "datasets.csv": "use-cases/files/003/datasets.csv"
-  }
-}

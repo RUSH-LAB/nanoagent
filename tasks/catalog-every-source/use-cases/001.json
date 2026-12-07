@@ -1,7 +1,0 @@
-{
-  "prompt": "I'm writing the data section of a grant proposal and need every health dataset in our portal that comes as CSV or JSON and was updated in 2019 or later, along with how we access each one. The portal export is attached. Which ones are there, and how many?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "catalog_export.json": "use-cases/files/001/catalog_export.json"
-  }
-}

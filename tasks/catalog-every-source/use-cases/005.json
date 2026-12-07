@@ -1,7 +1,0 @@
-{
-  "prompt": "My team needs XML data on transport and finance, nothing older than 2015. Which sources in catalog.csv qualify? We downloaded it from the portal this morning.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "catalog.csv": "use-cases/files/005/catalog.csv"
-  }
-}
