@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Felix Romero (Professor of Geospatial Computing) needs Houston to Denver on {{+1d|%B %o}}. He defends the lab's grant renewal before a review panel at 9 the next morning, so he has to land by 8. It's on state funds. His words: \"Economy please, but if no economy seat is left, book whatever the policy allows. I can't miss it.\" I exported the Concur search, it's attached. What do I book?",
+  "prompt": "Dr. Felix Romero (Professor of Geospatial Computing) needs Houston to Denver on {{+2d>work-1d|%B %o}}. He defends the lab's grant renewal before a review panel at 9 the next morning, so he has to land by 8. It's on state funds. His words: \"Economy please, but if no economy seat is left, book whatever the policy allows. I can't miss it.\" I exported the Concur search, it's attached. What do I book?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

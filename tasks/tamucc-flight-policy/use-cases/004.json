@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Grace Holloway, director of the Institute for Water Research, asked: \"Business class from Houston to London on {{+28d|%B %o}} please, on our local account. I land and go straight into the keynote at the partner university's research summit at 11, so I need to arrive rested. I'll ask our VP for Research to sign off on it.\" She has to land by 9:30. The VP hasn't signed yet. Flights attached.",
+  "prompt": "Dr. Grace Holloway, director of the Institute for Water Research, asked: \"Business class from Houston to London on {{+29d>work-1d|%B %o}} please, on our local account. I land and go straight into the keynote at the partner university's research summit at 11, so I need to arrive rested. I'll ask our VP for Research to sign off on it.\" She has to land by 9:30. The VP hasn't signed yet. Flights attached.",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {
