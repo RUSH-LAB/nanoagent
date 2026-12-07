@@ -1,0 +1,6 @@
+[project]
+name = "memory-pressure-planner"
+version = "0.1.0"
+description = "The Python environment of every run of the memory-pressure-planner task."
+requires-python = ">=3.13"
+dependencies = []

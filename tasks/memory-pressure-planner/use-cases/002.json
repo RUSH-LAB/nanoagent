@@ -1,0 +1,7 @@
+{
+  "prompt": "Xcode keeps getting killed. I need used memory at 9000 MB or less, and macOS alone is about 2200 MB. Which apps should I close (apps.csv from the monitoring agent) to waste the least time reopening them?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "apps.csv": "use-cases/files/002/apps.csv"
+  }
+}

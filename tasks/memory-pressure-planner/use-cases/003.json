@@ -1,0 +1,7 @@
+{
+  "prompt": "Do I need to close anything to get under 8000 MB? System overhead is about 1800 MB. Current apps are in apps.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "apps.csv": "use-cases/files/003/apps.csv"
+  }
+}

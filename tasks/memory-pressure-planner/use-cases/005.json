@@ -1,0 +1,7 @@
+{
+  "prompt": "Can I get my workstation down to 7000 MB used without losing anything? The OS uses 3000 MB. apps.csv has what's running.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "apps.csv": "use-cases/files/005/apps.csv"
+  }
+}

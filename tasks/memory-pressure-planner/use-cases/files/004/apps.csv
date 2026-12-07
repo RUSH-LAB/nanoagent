@@ -1,0 +1,8 @@
+App,State,Memory (MB),Unsaved work,Cold start (s)
+Word,Visible,2600,Yes,3
+Excel,Background,1900,No,11
+Teams,Service,1500,No,14
+Outlook,Background,1200,No,8
+Edge,Foreground,2300,No,5
+OneNote,Cached,600,No,3
+Photoshop,Background,2100,No,22

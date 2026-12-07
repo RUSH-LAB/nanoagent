@@ -1,0 +1,6 @@
+App,State,Memory (MB),Unsaved work,Cold start (s)
+Blender,Foreground,5200,No,35
+Krita,Visible,1800,Yes,9
+Discord,Background,700,No,8
+Steam,Service,900,No,20
+Chrome,Cached,1100,No,5
