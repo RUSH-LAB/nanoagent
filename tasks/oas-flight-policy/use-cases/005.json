@@ -1,6 +1,7 @@
 {
-  "prompt": "Oscar Mejia-Ruiz, Legal Officer in the Department of Legal Cooperation, flies Dulles to Sao Paulo overnight on Monday, September 13, for the anti-corruption follow-up meetings at 2 pm the next day. His director, Ines Albornoz, approved the travel request on July 19. Because of his back, his Premium Fare Authorization Form for business class on this trip (medical certificate on file) was signed on July 22 by the Chief of Staff, Mariano Ocampo. He's asked for business. Search results attached. What do I do?",
+  "prompt": "Oscar Mejia-Ruiz, Legal Officer in the Department of Legal Cooperation, flies Dulles to Sao Paulo overnight on {{+49d|%A, %B %-d}}, for the anti-corruption follow-up meetings at 2 pm the next day. His director, Ines Albornoz, approved the travel request on {{-7d|%B %-d}}. Because of his back, his Premium Fare Authorization Form for business class on this trip (medical certificate on file) was signed on {{-4d|%B %-d}} by the Chief of Staff, Mariano Ocampo. He's asked for business. Search results attached. What do I do?",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

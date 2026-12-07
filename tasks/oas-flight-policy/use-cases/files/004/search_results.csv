@@ -1,3 +1,3 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-MYLJ-JEJS,LATAM Airlines,Economy,990.00,Available,No,Outbound,LA 217,IAD,2027-03-01 21:10,SCL,2027-03-02 08:15,10h 05m
-545J-KXX4,United Airlines,Economy,1050.00,Available,No,Outbound,UA 762,IAD,2027-03-01 22:05,SCL,2027-03-02 09:10,10h 05m
+MYLJ-JEJS,LATAM Airlines,Economy,990.00,Available,No,Outbound,LA 217,IAD,{{+49d}} 21:10,SCL,{{+50d}} 08:15,10h 05m
+545J-KXX4,United Airlines,Economy,1050.00,Available,No,Outbound,UA 762,IAD,{{+49d}} 22:05,SCL,{{+50d}} 09:10,10h 05m

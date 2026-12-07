@@ -1,6 +1,7 @@
 {
-  "prompt": "Daniel Achterberg, Program Officer at CICTE, is going to the Inter-American cybersecurity forum in Los Angeles, flying from Dulles on Monday, March 15. The forum opens at 9 the next morning. Secretary Farah Mendoza-Lyle approved his travel request on January 20. He said he'd rather fly nonstop, if the policy lets him have it without any extra justification, and otherwise book what the policy calls for. Search results attached. What do I buy?",
+  "prompt": "Daniel Achterberg, Program Officer at CICTE, is going to the Inter-American cybersecurity forum in Los Angeles, flying from Dulles on {{+49d|%A, %B %-d}}. The forum opens at 9 the next morning. Secretary Farah Mendoza-Lyle approved his travel request on {{-5d|%B %-d}}. He said he'd rather fly nonstop, if the policy lets him have it without any extra justification, and otherwise book what the policy calls for. Search results attached. What do I buy?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }
