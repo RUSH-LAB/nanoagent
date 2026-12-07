@@ -1,0 +1,7 @@
+{
+  "prompt": "Homework help: the question under this picture is \"How many circles are above the purple circle?\" What's the answer?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "IMG_2041.png": "use-cases/files/004/IMG_2041.png"
+  }
+}

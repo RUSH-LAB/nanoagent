@@ -1,0 +1,7 @@
+{
+  "prompt": "is there anything yellow to the right of the purple circle?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "picture.png": "use-cases/files/003/picture.png"
+  }
+}

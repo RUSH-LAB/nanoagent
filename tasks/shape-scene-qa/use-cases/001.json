@@ -1,0 +1,7 @@
+{
+  "prompt": "My daughter's worksheet asks \"How many circles are to the left of the green square?\" and she says 3. Can you check? Picture attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "worksheet.png": "use-cases/files/001/worksheet.png"
+  }
+}

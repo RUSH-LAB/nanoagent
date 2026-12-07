@@ -1,0 +1,7 @@
+{
+  "prompt": "What color is the shape closest to the big yellow triangle in this picture?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "shapes.png": "use-cases/files/002/shapes.png"
+  }
+}

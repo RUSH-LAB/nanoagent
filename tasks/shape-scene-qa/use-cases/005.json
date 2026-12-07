@@ -1,0 +1,7 @@
+{
+  "prompt": "On page 7 of my son's activity book: \"Which gray shape is nearest to the red circle? Is it a square, a circle or a triangle?\" Picture of the page attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "page7.png": "use-cases/files/005/page7.png"
+  }
+}
