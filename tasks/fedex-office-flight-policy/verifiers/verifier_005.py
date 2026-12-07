@@ -1,6 +1,6 @@
 """Use case 005 of fedex-office-flight-policy: business to Bogota where only the connection's flights added together pass 6 hours."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'home_country': 'US',
     'origin': 'DEN',
     'destination': 'BOG',
-    'travel_date': '2027-03-04',
+    'travel_date': dated('+35d'),
     'return_date': '',
-    'booking_date': '2027-01-28',
+    'booking_date': dated('+0d'),
     'purpose': 'Franchise launch in Bogota',
     'purpose_kind': 'CONFERENCE',
     'physical_need_on_file': False,
@@ -25,7 +25,7 @@ RECORD = {
     'requested_routing': 'ANY',
     'requested_airline': '',
     'traveller_pays_difference': False,
-    'business_travel_date': '2027-03-04',
+    'business_travel_date': dated('+35d'),
 }
 EXPECTED, ACCEPTED = decide("005", RECORD)
 

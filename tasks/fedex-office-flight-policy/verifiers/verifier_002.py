@@ -1,6 +1,6 @@
 """Use case 002 of fedex-office-flight-policy: a nonstop preferred, but a connection saves more than $150 and lands within two hours."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'home_country': 'US',
     'origin': 'CLT',
     'destination': 'DEN',
-    'travel_date': '2027-02-10',
+    'travel_date': dated('+35d'),
     'return_date': '',
-    'booking_date': '2027-01-06',
+    'booking_date': dated('+0d'),
     'purpose': 'Mountain district center visits',
     'purpose_kind': 'CENTER_VISIT',
     'physical_need_on_file': False,
@@ -25,7 +25,7 @@ RECORD = {
     'requested_routing': 'NONSTOP',
     'requested_airline': '',
     'traveller_pays_difference': False,
-    'business_travel_date': '2027-02-10',
+    'business_travel_date': dated('+35d'),
 }
 EXPECTED, ACCEPTED = decide("002", RECORD)
 

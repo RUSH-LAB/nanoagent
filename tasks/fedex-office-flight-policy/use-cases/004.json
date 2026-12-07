@@ -1,6 +1,7 @@
 {
-  "prompt": "Daniel Ortiz (Director, Enterprise Sales, Houston) just pinged me: \"Houston to San Francisco on February 4th for the client pitch. Karen, our VP, is on the 8:20 United in first and wants me next to her so we can rehearse the pitch on the way. Can you put me in first beside her? If not, book what the policy allows, I have to be at the pitch.\" Karen Liu is VP of Enterprise Sales and she's ticketed in first on UA 833. Dana has approved Daniel's trip. Search results are in the folder. What do I book for him?",
+  "prompt": "Daniel Ortiz (Director, Enterprise Sales, Houston) just pinged me: \"Houston to San Francisco on {{+30d|%B %o}} for the client pitch. Karen, our VP, is on the 8:20 United in first and wants me next to her so we can rehearse the pitch on the way. Can you put me in first beside her? If not, book what the policy allows, I have to be at the pitch.\" Karen Liu is VP of Enterprise Sales and she's ticketed in first on UA 833. Dana has approved Daniel's trip. Search results are in the folder. What do I book for him?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

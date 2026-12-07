@@ -1,6 +1,7 @@
 {
-  "prompt": "Rachel Kim, manager in New Center Openings (works out of our New Jersey office), sent me this request: \"Newark to Honolulu on March 2nd for the Hawaii center openings. It's about eleven hours in the air, so I'd like business class, if the policy allows it.\" Dana approved the trip. I've attached the fares from the booking tool. Can she have business?",
+  "prompt": "Rachel Kim, manager in New Center Openings (works out of our New Jersey office), sent me this request: \"Newark to Honolulu on {{+42d|%B %o}} for the Hawaii center openings. It's about eleven hours in the air, so I'd like business class, if the policy allows it.\" Dana approved the trip. I've attached the fares from the booking tool. Can she have business?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

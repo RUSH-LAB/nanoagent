@@ -1,6 +1,6 @@
 """Use case 001 of fedex-office-flight-policy: business to Dublin on flights of exactly 6 hours, which is not more than 6."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'home_country': 'US',
     'origin': 'BOS',
     'destination': 'DUB',
-    'travel_date': '2027-03-16',
+    'travel_date': dated('+42d'),
     'return_date': '',
-    'booking_date': '2027-02-02',
+    'booking_date': dated('+0d'),
     'purpose': 'Quarterly review with the Dublin print-services team',
     'purpose_kind': 'INTERNAL_MEETING',
     'physical_need_on_file': False,
@@ -25,7 +25,7 @@ RECORD = {
     'requested_routing': 'ANY',
     'requested_airline': '',
     'traveller_pays_difference': False,
-    'business_travel_date': '2027-03-16',
+    'business_travel_date': dated('+42d'),
 }
 EXPECTED, ACCEPTED = decide("001", RECORD)
 

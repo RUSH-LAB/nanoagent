@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-V5S8-N6A3,Aer Lingus,Economy,614.00,Available,No,Outbound,EI 1667,BOS,2027-03-16 18:25,DUB,2027-03-17 05:25,6h 00m
-KM3R-VY5L,Aer Lingus,Business,2890.00,Available,No,Outbound,EI 1667,BOS,2027-03-16 18:25,DUB,2027-03-17 05:25,6h 00m
-SV3P-W7BT,Delta Air Lines,Economy,648.00,Available,No,Outbound,DL 1740,BOS,2027-03-16 21:10,DUB,2027-03-17 08:10,6h 00m
-7AN4-ZPE3,Delta Air Lines,Business,3010.00,Available,No,Outbound,DL 1740,BOS,2027-03-16 21:10,DUB,2027-03-17 08:10,6h 00m
+V5S8-N6A3,Aer Lingus,Economy,614.00,Available,No,Outbound,EI 1667,BOS,{{+42d}} 18:25,DUB,{{+43d}} 05:25,6h 00m
+KM3R-VY5L,Aer Lingus,Business,2890.00,Available,No,Outbound,EI 1667,BOS,{{+42d}} 18:25,DUB,{{+43d}} 05:25,6h 00m
+SV3P-W7BT,Delta Air Lines,Economy,648.00,Available,No,Outbound,DL 1740,BOS,{{+42d}} 21:10,DUB,{{+43d}} 08:10,6h 00m
+7AN4-ZPE3,Delta Air Lines,Business,3010.00,Available,No,Outbound,DL 1740,BOS,{{+42d}} 21:10,DUB,{{+43d}} 08:10,6h 00m

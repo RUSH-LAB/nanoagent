@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-4C5P-F2CC,United Airlines,Economy,235.00,Available,No,Outbound,UA 1008,CLT,2027-02-10 09:00,ORD,2027-02-10 09:50,1h 50m
-4C5P-F2CC,United Airlines,Economy,235.00,Available,No,Outbound,UA 1145,ORD,2027-02-10 10:35,DEN,2027-02-10 12:00,2h 25m
-8RZL-RURK,American Airlines,Economy,386.00,Available,No,Outbound,AA 2078,CLT,2027-02-10 09:00,DEN,2027-02-10 10:20,3h 20m
+4C5P-F2CC,United Airlines,Economy,235.00,Available,No,Outbound,UA 1008,CLT,{{+35d}} 09:00,ORD,{{+35d}} 09:50,1h 50m
+4C5P-F2CC,United Airlines,Economy,235.00,Available,No,Outbound,UA 1145,ORD,{{+35d}} 10:35,DEN,{{+35d}} 12:00,2h 25m
+8RZL-RURK,American Airlines,Economy,386.00,Available,No,Outbound,AA 2078,CLT,{{+35d}} 09:00,DEN,{{+35d}} 10:20,3h 20m

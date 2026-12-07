@@ -1,6 +1,7 @@
 {
-  "prompt": "Booking request from Camila Restrepo, senior manager in Franchise Development, based in Denver: \"Denver to Bogota on March 4th for the Latin America franchise launch. It's over seven hours of flying with the Miami connection, so business class please.\" The trip itself is approved (Dana Whitfield). The search is attached. How should I handle it?",
+  "prompt": "Booking request from Camila Restrepo, senior manager in Franchise Development, based in Denver: \"Denver to Bogota on {{+35d|%B %o}} for the Latin America franchise launch. It's over seven hours of flying with the Miami connection, so business class please.\" The trip itself is approved (Dana Whitfield). The search is attached. How should I handle it?",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

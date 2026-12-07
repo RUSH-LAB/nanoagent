@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-3TA6-D9QJ,United Airlines,Economy,684.00,Available,No,Outbound,UA 416,EWR,2027-03-02 08:00,HNL,2027-03-02 13:55,10h 55m
-7E8F-8W5F,United Airlines,Business,2890.00,Available,No,Outbound,UA 416,EWR,2027-03-02 08:00,HNL,2027-03-02 13:55,10h 55m
-HFC8-5WHB,United Airlines,Economy,719.00,Available,No,Outbound,UA 2650,EWR,2027-03-02 10:30,HNL,2027-03-02 16:30,11h 00m
-4KXD-USUQ,United Airlines,Business,3010.00,Available,No,Outbound,UA 2650,EWR,2027-03-02 10:30,HNL,2027-03-02 16:30,11h 00m
+3TA6-D9QJ,United Airlines,Economy,684.00,Available,No,Outbound,UA 416,EWR,{{+42d}} 08:00,HNL,{{+42d}} 13:55,10h 55m
+7E8F-8W5F,United Airlines,Business,2890.00,Available,No,Outbound,UA 416,EWR,{{+42d}} 08:00,HNL,{{+42d}} 13:55,10h 55m
+HFC8-5WHB,United Airlines,Economy,719.00,Available,No,Outbound,UA 2650,EWR,{{+42d}} 10:30,HNL,{{+42d}} 16:30,11h 00m
+4KXD-USUQ,United Airlines,Business,3010.00,Available,No,Outbound,UA 2650,EWR,{{+42d}} 10:30,HNL,{{+42d}} 16:30,11h 00m
