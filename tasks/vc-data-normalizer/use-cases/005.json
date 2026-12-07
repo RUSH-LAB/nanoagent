@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's our seed watchlist export. Lots of blanks and undisclosed rounds in there. Normalize it the usual way and tell me the total disclosed and how many companies don't disclose.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "seed_watchlist.csv": "use-cases/files/005/seed_watchlist.csv"
+  }
+}

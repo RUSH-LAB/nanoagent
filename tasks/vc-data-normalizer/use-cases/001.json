@@ -1,0 +1,7 @@
+{
+  "prompt": "Our deal tracker is a mess: people pasted the last round however the source wrote it, in whatever currency, and the YC batch in every format going. The export is attached. Can you normalize each company's last round to US dollars with its round and batch, and give me the total disclosed and how many don't disclose?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "deal_tracker.csv": "use-cases/files/001/deal_tracker.csv"
+  }
+}

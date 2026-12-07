@@ -1,0 +1,4 @@
+{
+  "prompt": "Four companies from today's demo day notes, can you normalize them for the tracker?\n\nBrightloom: $1.2M seed, X25\nCopperline: €850k pre-seed, W25\nMosaic Legal: not disclosed, S24\nQuartz Systems: £6m Series A, F24\n\nI need dollars, round and batch for each, plus the total and how many are undisclosed.",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the China pipeline sheet from our Shanghai associate. The rounds are in RMB with 万 and 亿. Please convert everything to dollars at our fund rates, give each company's round and batch, and the totals.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "china_pipeline.csv": "use-cases/files/003/china_pipeline.csv"
+  }
+}
