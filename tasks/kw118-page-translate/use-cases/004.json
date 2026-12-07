@@ -1,5 +1,5 @@
 {
-  "prompt": "Running a trace through my paging model: page_table.csv is the table and accesses.trace has the accesses (decimal addresses). 256 byte pages, 64 virtual pages, 16 frames. I want the result for each access to compare with my implementation.",
+  "prompt": "Running a trace through my paging model: the page table and the access trace (decimal addresses) are attached. 256 byte pages, 64 virtual pages, 16 frames. I want the result for each access to compare with my implementation.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "page_table.csv": "use-cases/files/004/page_table.csv",

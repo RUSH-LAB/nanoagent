@@ -1,5 +1,5 @@
 {
-  "prompt": "Our VM simulator dumped its page table to page_table.csv and the access trace to trace.txt. Pages are 4 KiB, 16 virtual pages, 8 frames. What does each access in the trace translate to?",
+  "prompt": "Our VM simulator dumped its page table and the access trace, both attached. Pages are 4 KiB, 16 virtual pages, 8 frames. What does each access in the trace translate to?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "page_table.csv": "use-cases/files/002/page_table.csv",
