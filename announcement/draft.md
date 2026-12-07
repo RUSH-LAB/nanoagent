@@ -63,7 +63,7 @@ The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`, and `/w
 
 4. Evaluate your agent or harness
 
-If you want to evaluate another harness or your own modified agent, add it in your fork so it runs through the same benchmark commands; the README shows how. You don't need the Rush Lab app for this or for Task 0 of the final project. Running from your own terminal is fine.
+If you want to evaluate another harness or your own modified agent, add it in your fork so it runs through the same benchmark commands; the README shows how. **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
 You are welcome to try other models. Within each comparison, keep the model, the cases and the settings the same.
 
