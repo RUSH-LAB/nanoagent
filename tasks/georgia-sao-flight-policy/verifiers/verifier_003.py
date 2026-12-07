@@ -1,13 +1,13 @@
 """Use case 003 of georgia-sao-flight-policy: a federally funded trip to London, where the cheapest fares are British airlines'."""
 
-from booking import approval, check_answer, expected, trip
+from booking import approval, check_answer, dated, expected, trip
 
 # What the message says: Angela Brooks, Georgia Public Health, to a WHO surveillance workshop in London, flying
-# 27 December in economy, paid from a CDC grant; the commissioner, Dr Raymond Ellis (the agency head),
-# approved the international trip in writing on 30 November.
-RECORD = trip("Angela Brooks", "Epidemiologist", "Georgia Department of Public Health", "ATL", "LHR", "2026-12-27",
+# 21 days after booking in economy, paid from a CDC grant; the commissioner, Dr Raymond Ellis (the agency head),
+# approved the international trip in writing 6 days before booking.
+RECORD = trip("Angela Brooks", "Epidemiologist", "Georgia Department of Public Health", "ATL", "LHR", dated("+21d"),
               "WHO surveillance workshop in London", "TRAINING", funding="FEDERAL_GRANT",
-              approvals=[approval("Raymond Ellis", "Commissioner", "AGENCY_HEAD", "INTERNATIONAL_TRIP", "2026-11-30",
+              approvals=[approval("Raymond Ellis", "Commissioner", "AGENCY_HEAD", "INTERNATIONAL_TRIP", dated("-6d"),
                                   "Approved for international travel to London.")])
 EXPECTED = expected("003", RECORD)
 

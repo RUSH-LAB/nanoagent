@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-C5GM-93ET,Southwest Airlines,Economy,239.00,Sold out,No,Outbound,WN 2207,ATL,2026-12-22 06:30,ORD,2026-12-22 07:35,2h 05m
-7YBF-2J55,Delta Air Lines,Economy,329.00,Available,No,Outbound,DL 1180,ATL,2026-12-22 07:15,ORD,2026-12-22 08:20,2h 05m
-LYRD-LU52,Delta Air Lines,Economy,488.00,Available,Yes,Outbound,DL 1180,ATL,2026-12-22 07:15,ORD,2026-12-22 08:20,2h 05m
-6SCS-TFGT,United Airlines,Economy,259.00,Available,No,Outbound,UA 1288,ATL,2026-12-22 08:10,ORD,2026-12-22 09:15,2h 05m
-3N2E-KHS9,American Airlines,Economy,274.00,Available,No,Outbound,AA 1550,ATL,2026-12-22 10:25,ORD,2026-12-22 11:35,2h 10m
+C5GM-93ET,Southwest Airlines,Economy,239.00,Sold out,No,Outbound,WN 2207,ATL,{{+16d}} 06:30,ORD,{{+16d}} 07:35,2h 05m
+7YBF-2J55,Delta Air Lines,Economy,329.00,Available,No,Outbound,DL 1180,ATL,{{+16d}} 07:15,ORD,{{+16d}} 08:20,2h 05m
+LYRD-LU52,Delta Air Lines,Economy,488.00,Available,Yes,Outbound,DL 1180,ATL,{{+16d}} 07:15,ORD,{{+16d}} 08:20,2h 05m
+6SCS-TFGT,United Airlines,Economy,259.00,Available,No,Outbound,UA 1288,ATL,{{+16d}} 08:10,ORD,{{+16d}} 09:15,2h 05m
+3N2E-KHS9,American Airlines,Economy,274.00,Available,No,Outbound,AA 1550,ATL,{{+16d}} 10:25,ORD,{{+16d}} 11:35,2h 10m

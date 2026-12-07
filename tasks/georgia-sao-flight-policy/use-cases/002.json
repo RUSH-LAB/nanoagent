@@ -1,6 +1,7 @@
 {
-  "prompt": "Dr. Park is presenting at the coral reef management conference in Honolulu and flies out Monday the 28th. It's a long way so he'd like business class. Linda signed off on the trip on December 1st, that's all we have so far. Here's what the booking site shows, what should I do?",
+  "prompt": "Dr. Park is presenting at the coral reef management conference in Honolulu and flies out {{+22d|%A}} the {{+22d|%o}}. It's a long way so he'd like business class. Linda signed off on the trip on {{-5d|%B %o}}, that's all we have so far. Here's what the booking site shows, what should I do?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

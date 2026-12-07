@@ -1,6 +1,7 @@
 {
-  "prompt": "Terrence needs a one-way to Chicago on Tuesday the 22nd for the multistate tax commission meeting. Dana approved it on the 2nd. FYI he still has a $180 Delta credit from the Nashville trip we cancelled in October, it's good through March 31. Search results attached, which one do I book?",
+  "prompt": "Terrence needs a one-way to Chicago on {{+16d|%A}} the {{+16d|%o}} for the multistate tax commission meeting. Dana approved it on the {{-4d|%o}}. FYI he still has a $180 Delta credit from the Nashville trip we cancelled in {{-2m|%B}}, it's good through {{+4m-1d|%B %-d}}. Search results attached, which one do I book?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

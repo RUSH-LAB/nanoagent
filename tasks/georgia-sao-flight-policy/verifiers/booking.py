@@ -8,6 +8,7 @@ from pathlib import Path
 
 from contract import (AirlineCredit, Approval, ApprovalSubject, Cabin, Decision, Funding, Offer, Passenger, Purpose,
                       RefundableReason, Relation, Segment, Trip, TripType)
+from rundate import day, render, today
 from rules import solve
 from world import airport, minute_text, utc_minute, utc_offset
 
@@ -44,12 +45,16 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_offers(case):
-    """Every option of the case's search_results.csv, one row per flight, an option's rows together."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered), one row per flight, an option's rows together."""
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
@@ -59,12 +64,13 @@ def approval(name, title, relation, subject, given_on, wording, in_writing=True)
 
 def trip(name, title, agency, origin, destination, travel_date, purpose, purpose_kind, approvals, cabin="ECONOMY",
          funding="STATE_FUNDS", prefers_nonstop=False, refundable_reason="NONE", airline_credits=()):
-    """A Trip from what the request says: a state employee based in Atlanta, one way, booked on 2026-12-06."""
+    """A Trip from what the request says: a state employee based in Atlanta, one way, booked on the run's date
+    (rundate.today), every other date counted from it."""
     return Trip(
         traveller_name=name, traveller_title=title, passenger=Passenger.STATE_EMPLOYEE, is_agency_head=False,
         accompanies="", agency=agency, residence="Atlanta, GA", primary_workstation=f"{agency}, Atlanta, GA",
         origin=airport(origin), destination=airport(destination), travel_date=travel_date, return_date="",
-        business_return_date="", booking_date="2026-12-06", late_booking_explanation="", purpose=purpose,
+        business_return_date="", booking_date=dated("+0d"), late_booking_explanation="", purpose=purpose,
         must_arrive_by="", purpose_kind=Purpose(purpose_kind), funding=Funding(funding), requested_cabin=Cabin(cabin),
         prefers_nonstop=prefers_nonstop, preferred_departure="", preference_reason="",
         refundable_reason=RefundableReason(refundable_reason), loyalty_airline="",

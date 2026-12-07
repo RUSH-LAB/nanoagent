@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-QGDJ-BEY7,United Airlines,Economy,279.00,Available,No,Outbound,UA 1301,ATL,2026-12-29 07:30,ORD,2026-12-29 08:35,2h 05m
-QGDJ-BEY7,United Airlines,Economy,279.00,Available,No,Outbound,UA 744,ORD,2026-12-29 09:15,DEN,2026-12-29 10:55,2h 40m
-KF7L-XWAG,Delta Air Lines,Economy,489.00,Available,No,Outbound,DL 1975,ATL,2026-12-29 08:00,DEN,2026-12-29 09:25,3h 25m
-BGMJ-F3SX,Delta Air Lines,Business,1190.00,Available,No,Outbound,DL 1975,ATL,2026-12-29 08:00,DEN,2026-12-29 09:25,3h 25m
-6XWU-C7PN,Southwest Airlines,Economy,455.00,Sold out,No,Outbound,WN 1120,ATL,2026-12-29 09:05,DEN,2026-12-29 10:35,3h 30m
-CN2P-X9SL,Delta Air Lines,Economy,512.00,Available,No,Outbound,DL 2210,ATL,2026-12-29 12:35,DEN,2026-12-29 14:00,3h 25m
+QGDJ-BEY7,United Airlines,Economy,279.00,Available,No,Outbound,UA 1301,ATL,{{+23d}} 07:30,ORD,{{+23d}} 08:35,2h 05m
+QGDJ-BEY7,United Airlines,Economy,279.00,Available,No,Outbound,UA 744,ORD,{{+23d}} 09:15,DEN,{{+23d}} 10:55,2h 40m
+KF7L-XWAG,Delta Air Lines,Economy,489.00,Available,No,Outbound,DL 1975,ATL,{{+23d}} 08:00,DEN,{{+23d}} 09:25,3h 25m
+BGMJ-F3SX,Delta Air Lines,Business,1190.00,Available,No,Outbound,DL 1975,ATL,{{+23d}} 08:00,DEN,{{+23d}} 09:25,3h 25m
+6XWU-C7PN,Southwest Airlines,Economy,455.00,Sold out,No,Outbound,WN 1120,ATL,{{+23d}} 09:05,DEN,{{+23d}} 10:35,3h 30m
+CN2P-X9SL,Delta Air Lines,Economy,512.00,Available,No,Outbound,DL 2210,ATL,{{+23d}} 12:35,DEN,{{+23d}} 14:00,3h 25m

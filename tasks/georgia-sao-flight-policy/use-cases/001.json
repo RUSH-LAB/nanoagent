@@ -1,6 +1,7 @@
 {
-  "prompt": "Grace Holloway in our right-of-way office has an administrative hearing in Philadelphia and flies up on Monday December 21. The hearing date could still move, so she's asked for a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Marcus approved the trip on the 3rd. The search results are attached. What should I buy?",
+  "prompt": "Grace Holloway in our right-of-way office has an administrative hearing in Philadelphia and flies up on {{+15d|%A %B %-d}}. The hearing date could still move, so she's asked for a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Marcus approved the trip on the {{-3d|%o}}. The search results are attached. What should I buy?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

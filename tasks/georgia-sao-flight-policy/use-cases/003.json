@@ -1,6 +1,7 @@
 {
-  "prompt": "Angela Brooks is going to the WHO disease surveillance workshop in London, leaving Atlanta on December 27. Economy is fine. The trip is paid out of our CDC grant and Commissioner Ellis approved the international travel in writing on November 30. Can you tell me which flight to book from the attached results?",
+  "prompt": "Angela Brooks is going to the WHO disease surveillance workshop in London, leaving Atlanta on {{+21d|%B %-d}}. Economy is fine. The trip is paid out of our CDC grant and Commissioner Ellis approved the international travel in writing on {{-6d|%B %-d}}. Can you tell me which flight to book from the attached results?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }
