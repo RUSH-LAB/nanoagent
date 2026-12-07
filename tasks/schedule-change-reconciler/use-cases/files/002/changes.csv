@@ -1,13 +1,7 @@
 Message,Change
-M06,Move S04 to room Atlas.
-M29,Move S01 to room Delta.
-M65,Correction: Reschedule S04 to 2027-05-14T17:30:00+01:00 through 2027-05-14T18:15:00+01:00.
-M51,Reschedule S07 to 2027-05-14T16:45:00Z through 2027-05-14T17:30:00Z.
-M31,Move S03 to room Birch.
-M93,Move S06 to room Elm.
-M08,Cancel S01.
-M56,Cancel S07.
-M37,Reschedule S01 to 2027-05-14T15:00:00Z through 2027-05-14T15:45:00Z.
-M67,Swap rooms of S01 and S02.
-M71,Reinstate S01.
-M05,Move S05 to room Cedar.
+post-212,Cancel S05.
+post-215,Move S05 to room Spree.
+post-219,Reschedule S04 to 2027-05-14T08:45:00Z through 2027-05-14T09:30:00Z.
+post-224,Reinstate S05.
+post-230,Cancel S02.
+post-233,Move S07 to room Spree.

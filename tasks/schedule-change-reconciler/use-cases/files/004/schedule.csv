@@ -1,10 +1,8 @@
 Session,Title,Room,Speakers,Start,End
-S01,Opening keynote,Delta,,2027-06-04T12:00:00-07:00,2027-06-04T12:45:00-07:00
-S02,Data pipelines that scale,Atlas,,2027-06-04T14:00:00+01:00,2027-06-04T14:45:00+01:00
-S03,Panel: open source sustainability,Delta,aruiz,2027-06-04T18:30:00+01:00,2027-06-04T20:00:00+01:00
-S04,Hands-on with WebAssembly,Cedar,gsato,2027-06-04T18:30:00Z,2027-06-04T19:30:00Z
-S05,Lightning talks,Delta,,2027-06-04T16:00:00Z,2027-06-04T16:45:00Z
-S06,Securing the supply chain,Atlas,,2027-06-04T12:00:00-07:00,2027-06-04T13:00:00-07:00
-S07,Accessibility in practice,Atlas,dmeyer,2027-06-04T20:30:00Z,2027-06-04T21:30:00Z
-S08,Observability workshop,Birch,,2027-06-04T13:00:00Z,2027-06-04T14:30:00Z
-S09,Closing remarks,Delta,fhaddad,2027-06-04T10:30:00-07:00,2027-06-04T11:15:00-07:00
+S01,Morning keynote,Simcoe,ewright,2027-06-04T09:00:00-04:00,2027-06-04T09:45:00-04:00
+S02,Design systems at scale,Simcoe,jlee,2027-06-04T10:00:00-04:00,2027-06-04T10:45:00-04:00
+S03,Product analytics without cookies,Bay,omartin,2027-06-04T10:00:00-04:00,2027-06-04T10:30:00-04:00
+S04,Workshop: Figma to code,Yonge,jlee tcampbell,2027-06-04T11:00:00-04:00,2027-06-04T12:30:00-04:00
+S05,Pricing experiments,Bay,rsingh,2027-06-04T10:30:00-04:00,2027-06-04T11:15:00-04:00
+S06,Fireside with founders,Simcoe,ewright rsingh,2027-06-04T11:00:00-04:00,2027-06-04T11:45:00-04:00
+S07,Closing panel,Simcoe,omartin tcampbell,2027-06-04T16:00:00-04:00,2027-06-04T16:45:00-04:00

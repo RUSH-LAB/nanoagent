@@ -1,8 +1,8 @@
 Session,Title,Room,Speakers,Start,End
-S01,Opening keynote,Cedar,aruiz ekowalski,2027-05-14T10:30:00-05:00,2027-05-14T12:00:00-05:00
-S02,Data pipelines that scale,Delta,gsato ekowalski,2027-05-14T07:30:00-07:00,2027-05-14T09:00:00-07:00
-S03,Panel: open source sustainability,Cedar,fhaddad,2027-05-14T15:00:00Z,2027-05-14T16:30:00Z
-S04,Hands-on with WebAssembly,Atlas,ekowalski,2027-05-14T14:30:00Z,2027-05-14T15:30:00Z
-S05,Lightning talks,Cedar,fhaddad gsato,2027-05-14T08:00:00-05:00,2027-05-14T09:00:00-05:00
-S06,Securing the supply chain,Cedar,aruiz,2027-05-14T13:30:00-07:00,2027-05-14T14:30:00-07:00
-S07,Accessibility in practice,Delta,aruiz,2027-05-14T07:00:00-07:00,2027-05-14T08:30:00-07:00
+S01,Keynote: The web platform in 2027,Spree,kweber,2027-05-14T09:30:00+02:00,2027-05-14T10:15:00+02:00
+S02,Signals everywhere,Spree,tnguyen,2027-05-14T10:30:00+02:00,2027-05-14T11:00:00+02:00
+S03,Workshop: Building with Web Components,Havel,mrossi ahmed,2027-05-14T10:30:00+02:00,2027-05-14T12:00:00+02:00
+S04,CSS layout deep dive,Tiergarten,ljansen,2027-05-14T10:30:00+02:00,2027-05-14T11:15:00+02:00
+S05,Accessibility audits that stick,Tiergarten,sobi,2027-05-14T11:30:00+02:00,2027-05-14T12:00:00+02:00
+S06,Edge rendering in practice,Spree,ahmed,2027-05-14T11:15:00+02:00,2027-05-14T12:00:00+02:00
+S07,Lunch talk: Maintaining a framework,Havel,tnguyen kweber,2027-05-14T13:00:00+02:00,2027-05-14T13:30:00+02:00

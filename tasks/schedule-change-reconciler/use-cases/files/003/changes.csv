@@ -1,10 +1,7 @@
 Message,Change
-M62,Move S01 to room Fjord.
-M50,Move S01 to room Birch.
-M26,Cancel S01.
-M48,Move S03 to room Delta.
-M14,Swap rooms of S04 and S03.
-M23,Move S07 to room Elm.
-M79,Correction: Reschedule S07 to 2027-06-03T15:00:00Z through 2027-06-03T16:00:00Z.
-M34,Swap rooms of S07 and S06.
-M96,Move S05 to room Birch.
+V-01,Move S04 to room Lalbagh.
+V-02,Reschedule S06 to 2027-06-03T11:00:00+05:30 through 2027-06-03T11:30:00+05:30.
+V-03,Cancel S07.
+V-04,Correction: Move S04 to room Ulsoor.
+V-05,Correction: Reschedule S06 to 2027-06-03T11:15:00+05:30 through 2027-06-03T11:45:00+05:30.
+V-06,Swap rooms of S05 and S06.

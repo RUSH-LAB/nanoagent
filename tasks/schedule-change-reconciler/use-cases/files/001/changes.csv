@@ -1,12 +1,7 @@
 Message,Change
-M42,Move S02 to room Fjord.
-M09,Move S06 to room Delta.
-M53,Cancel S09.
-M36,Move S04 to room Birch.
-M56,Swap rooms of S02 and S01.
-M13,Correction: Move S02 to room Delta.
-M67,Reschedule S08 to 2027-05-13T13:00:00-05:00 through 2027-05-13T13:45:00-05:00.
-M93,Reschedule S07 to 2027-05-13T15:30:00-05:00 through 2027-05-13T16:30:00-05:00.
-M54,Correction: Reschedule S02 to 2027-05-13T23:15:00+05:30 through 2027-05-14T00:00:00+05:30.
-M52,Correction: Move S07 to room Delta.
-M21,Reschedule S02 to 2027-05-13T19:15:00Z through 2027-05-13T20:00:00Z.
+prog-7,Move S05 to room Grant.
+ops-12,Cancel S04.
+prog-8,Reschedule S07 to 2027-05-13T19:00:00Z through 2027-05-13T19:45:00Z.
+ops-13,Swap rooms of S02 and S06.
+prog-10,Correction: Move S05 to room Harbor.
+ops-14,Reschedule S01 to 2027-05-13T14:15:00Z through 2027-05-13T15:00:00Z.
