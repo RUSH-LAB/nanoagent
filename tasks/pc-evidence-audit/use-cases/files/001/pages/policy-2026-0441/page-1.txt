@@ -1,8 +1,8 @@
 NORTHFIELD MUTUAL INSURANCE COMPANY
 Personal Auto Policy - Declarations
 policy_no=PA-2026-0441
-named_insured=Ada Lovelace
-mailing_address=12 Wren Close, Leeds LS6 2QT
+named_insured=Rachel Whitfield
+mailing_address=2218 Maple Grove Rd, Ames, IA 50010
 policy_period=2026-03-01 to 2027-03-01
 This declarations page forms part of your policy and should be read with it.
 vehicle=2021 Toyota Corolla Hybrid
@@ -11,4 +11,4 @@ collision_deductible=500
 comprehensive_deductible=250
 additional_driver=
 discount_codes=MULTI=5%,SAFE=10%
-  windscreen_cover=included
+  windshield_cover=included
