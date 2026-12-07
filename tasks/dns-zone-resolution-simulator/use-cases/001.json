@@ -1,0 +1,7 @@
+{
+  "prompt": "Sanity check before I reload bind with the new db.example.org. What will an A lookup for cdn.example.org return, and AAAA for www.example.org, A for shop.example.org and A for www.example.org?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "db.example.org": "use-cases/files/001/db.example.org"
+  }
+}

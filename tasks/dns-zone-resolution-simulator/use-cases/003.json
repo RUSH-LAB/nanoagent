@@ -1,0 +1,7 @@
+{
+  "prompt": "Our monitoring lists the addresses for www.v6.example in some odd order and I want the real answer the server gives. The zone is v6.example.zone. Resolve www.v6.example for AAAA, then for A, then AAAA for api.v6.example.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "v6.example.zone": "use-cases/files/003/v6.example.zone"
+  }
+}

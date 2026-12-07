@@ -1,0 +1,22 @@
+$ORIGIN example.org.
+$TTL 3600
+@   IN  SOA ns1.example.org. hostmaster.example.org. (
+            2026120101 ; serial
+            3600       ; refresh
+            900        ; retry
+            1209600    ; expire
+            300 )      ; minimum
+    IN  NS  ns1.example.org.
+    IN  NS  ns2.example.org.
+    IN  MX  10 mail
+@       IN  A     192.0.2.1
+ns1     IN  A     192.0.2.53
+ns2     IN  A     198.51.100.53
+mail    IN  A     192.0.2.25
+www 300 IN  A     192.0.2.10
+    300 IN  A     192.0.2.2
+    300 IN  A     192.0.2.100
+api  60 IN  CNAME www
+cdn 120 IN  CNAME api.example.org.
+shop    IN  CNAME store
+store   IN  AAAA  2001:db8::50

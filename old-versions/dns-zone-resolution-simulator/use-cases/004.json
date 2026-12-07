@@ -1,4 +1,0 @@
-{
-  "prompt": "Users say store.shop.test. won't resolve but pay.shop.test. works fine. Here's the zone (origin shop.test.):\n\nstore.shop.test.  60   IN CNAME front.shop.test.\nfront.shop.test.  60   IN CNAME edge.shop.test.\nedge.shop.test.   60   IN CNAME front.shop.test.\npay.shop.test.    120  IN A     192.0.2.50\n\nCan you walk A lookups for store.shop.test. and then pay.shop.test. through it and give me resolutions.csv?",
-  "verifier": "verifiers/verifier_004.py"
-}

@@ -1,0 +1,23 @@
+$ORIGIN lab.example.
+$TTL 300
+@   IN  SOA ns1.lab.example. hostmaster.lab.example. (
+            2026120600 ; serial
+            3600       ; refresh
+            900        ; retry
+            1209600    ; expire
+            300 )      ; minimum
+    IN  NS  ns1.lab.example.
+    IN  NS  ns2.lab.example.
+ns1       IN A     10.0.0.2
+ns2       IN A     10.0.0.3
+gw        IN A     10.0.0.1
+db        IN CNAME db1.eu
+printer   IN AAAA  fd00::5
+nas       IN A     10.0.0.40
+          IN AAAA  fd00::40
+
+$ORIGIN eu.lab.example.
+db1       IN A     10.0.4.11
+          IN AAAA  fd00:4::11
+db2       IN A     10.0.4.12
+gw        IN A     10.0.4.1

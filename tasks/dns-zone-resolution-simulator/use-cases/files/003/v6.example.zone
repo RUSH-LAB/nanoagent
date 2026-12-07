@@ -1,0 +1,22 @@
+$ORIGIN v6.example.
+$TTL 600
+@   IN  SOA ns1.v6.example. hostmaster.v6.example. (
+            7 ; serial
+            3600       ; refresh
+            900        ; retry
+            1209600    ; expire
+            300 )      ; minimum
+    IN  NS  ns1.v6.example.
+    IN  NS  ns2.v6.example.
+ns1   IN A     203.0.113.53
+ns2   IN A     203.0.113.54
+www   IN AAAA  2001:db8::10
+      IN AAAA  2001:db8::1:0
+      IN AAAA  2001:db8::9
+      IN AAAA  2001:db8:0:1::1
+      IN AAAA  2001:db8::a
+      IN A     203.0.113.80
+      IN A     203.0.113.9
+api   IN CNAME edge
+edge  IN AAAA  2001:db8:ff::2
+      IN AAAA  2001:db8:f::2

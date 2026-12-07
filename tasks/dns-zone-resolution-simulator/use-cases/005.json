@@ -1,0 +1,7 @@
+{
+  "prompt": "lab.example.zone is our lab zone. What do A db.lab.example, AAAA db1.eu.lab.example, A printer.lab.example, AAAA nas.lab.example and A gw.eu.lab.example return?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "lab.example.zone": "use-cases/files/005/lab.example.zone"
+  }
+}

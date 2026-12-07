@@ -1,0 +1,6 @@
+[project]
+name = "dns-zone-resolution-simulator"
+version = "0.1.0"
+description = "The Python environment of every run of the dns-zone-resolution-simulator task."
+requires-python = ">=3.13"
+dependencies = []

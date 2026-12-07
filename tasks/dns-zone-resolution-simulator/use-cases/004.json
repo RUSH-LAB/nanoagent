@@ -1,0 +1,7 @@
+{
+  "prompt": "Users say store.shop.example.com won't resolve but pay.shop.example.com works fine. Here's the zone file. Can you walk A lookups for store.shop.example.com and then pay.shop.example.com through it, and an AAAA lookup for edge.shop.example.com?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "shop.example.com.db": "use-cases/files/004/shop.example.com.db"
+  }
+}

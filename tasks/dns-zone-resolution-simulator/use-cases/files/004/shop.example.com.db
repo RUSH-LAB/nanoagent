@@ -1,0 +1,16 @@
+$ORIGIN shop.example.com.
+$TTL 300
+@   IN  SOA ns1.shop.example.com. hostmaster.shop.example.com. (
+            2026120502 ; serial
+            3600       ; refresh
+            900        ; retry
+            1209600    ; expire
+            300 )      ; minimum
+    IN  NS  ns1.shop.example.com.
+    IN  NS  ns2.shop.example.com.
+ns1     IN A      192.0.2.53
+ns2     IN A      192.0.2.54
+store   60 IN CNAME front
+front   60 IN CNAME edge
+edge    60 IN CNAME front.shop.example.com.
+pay    120 IN A     192.0.2.50

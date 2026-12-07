@@ -1,7 +1,0 @@
-{
-  "prompt": "Attached is the corp.test. zone file (zone.txt). Going only by that file, what do these lookups return, in this order: A webmail.corp.test., A intranet.corp.test., AAAA webmail.corp.test., AAAA vpn.corp.test., A old.corp.test., AAAA corp.test.? Save the results as resolutions.csv.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "zone.txt": "use-cases/files/002/zone.txt"
-  }
-}

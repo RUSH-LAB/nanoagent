@@ -1,0 +1,21 @@
+; corp.example.net, internal view
+$ORIGIN corp.example.net.
+$TTL 86400
+@   IN  SOA ns1.corp.example.net. hostmaster.corp.example.net. (
+            2026112703 ; serial
+            3600       ; refresh
+            900        ; retry
+            1209600    ; expire
+            300 )      ; minimum
+    IN  NS  ns1.corp.example.net.
+    IN  NS  ns2.corp.example.net.
+ns1         IN A      10.20.0.2
+ns2         IN A      10.20.0.3
+portal      IN A      10.20.1.10
+            IN AAAA   fd12:3456::10
+webmail     IN CNAME  portal
+intranet    IN CNAME  portal.corp.example.net
+vpn         IN A      10.20.9.1
+            IN TXT    "vpn concentrator, rack 4"
+legacy      IN A      10.20.7.77
+old         IN CNAME  legacy.corp.example.net.

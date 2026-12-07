@@ -1,0 +1,7 @@
+{
+  "prompt": "Going only by corp.example.net.zone, what do these return, in this order: A webmail.corp.example.net, A intranet.corp.example.net, AAAA webmail.corp.example.net, AAAA vpn.corp.example.net and A old.corp.example.net? Someone says intranet is broken.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "corp.example.net.zone": "use-cases/files/002/corp.example.net.zone"
+  }
+}
