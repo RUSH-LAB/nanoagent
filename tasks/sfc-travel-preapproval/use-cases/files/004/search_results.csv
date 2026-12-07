@@ -1,28 +1,28 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-TW26-XWBT,Meridian Atlantic,Economy,1195.00,Available,No,Outbound,MX 418,IAD,2026-11-12 18:00,FRA,2026-11-13 07:50,7h 50m
-TW26-XWBT,Meridian Atlantic,Economy,1195.00,Available,No,Outbound,MX 1208,FRA,2026-11-13 09:50,GVA,2026-11-13 11:05,1h 15m
-9BFX-ZDQ7,Meridian Atlantic,Premium Economy,2210.00,Available,No,Outbound,MX 418,IAD,2026-11-12 18:00,FRA,2026-11-13 07:50,7h 50m
-9BFX-ZDQ7,Meridian Atlantic,Premium Economy,2210.00,Available,No,Outbound,MX 1208,FRA,2026-11-13 09:50,GVA,2026-11-13 11:05,1h 15m
-4CFM-SJAL,Meridian Atlantic,Business,3980.00,Available,No,Outbound,MX 418,IAD,2026-11-12 18:00,FRA,2026-11-13 07:50,7h 50m
-4CFM-SJAL,Meridian Atlantic,Business,3980.00,Available,No,Outbound,MX 1208,FRA,2026-11-13 09:50,GVA,2026-11-13 11:05,1h 15m
-HAKL-VDSD,Meridian Atlantic,Economy,990.00,Available,No,Outbound,MX 216,IAD,2026-11-12 18:20,LHR,2026-11-13 06:15,6h 55m
-HAKL-VDSD,Aurora Nordic,Economy,990.00,Available,No,Outbound,AU 330,LHR,2026-11-13 08:30,AMS,2026-11-13 10:45,1h 15m
-HAKL-VDSD,Aurora Nordic,Economy,990.00,Available,No,Outbound,AU 1934,AMS,2026-11-13 11:30,GVA,2026-11-13 13:05,1h 35m
-9V8A-ENE9,Meridian Atlantic,Business,3650.00,Available,No,Outbound,MX 216,IAD,2026-11-12 18:20,LHR,2026-11-13 06:15,6h 55m
-9V8A-ENE9,Aurora Nordic,Business,3650.00,Available,No,Outbound,AU 330,LHR,2026-11-13 08:30,AMS,2026-11-13 10:45,1h 15m
-9V8A-ENE9,Aurora Nordic,Business,3650.00,Available,No,Outbound,AU 1934,AMS,2026-11-13 11:30,GVA,2026-11-13 13:05,1h 35m
-ABF4-UCXZ,Harborline,Economy,1280.00,Available,No,Outbound,HB 52,IAD,2026-11-12 17:35,ZRH,2026-11-13 07:40,8h 05m
-ABF4-UCXZ,Aurora Nordic,Economy,1280.00,Available,No,Outbound,AU 1660,ZRH,2026-11-13 09:15,GVA,2026-11-13 10:10,0h 55m
-2M5G-KWDD,Harborline,Premium Economy,2360.00,Available,No,Outbound,HB 52,IAD,2026-11-12 17:35,ZRH,2026-11-13 07:40,8h 05m
-2M5G-KWDD,Aurora Nordic,Premium Economy,2360.00,Available,No,Outbound,AU 1660,ZRH,2026-11-13 09:15,GVA,2026-11-13 10:10,0h 55m
-N9YV-3FQU,Harborline,Business,4200.00,Available,No,Outbound,HB 52,IAD,2026-11-12 17:35,ZRH,2026-11-13 07:40,8h 05m
-N9YV-3FQU,Aurora Nordic,Business,4200.00,Available,No,Outbound,AU 1660,ZRH,2026-11-13 09:15,GVA,2026-11-13 10:10,0h 55m
-3F9M-QJ94,Aurora Nordic,Economy,1240.00,Available,No,Outbound,AU 2,IAD,2026-11-12 17:10,AMS,2026-11-13 06:55,7h 45m
-3F9M-QJ94,Aurora Nordic,Economy,1240.00,Available,No,Outbound,AU 1930,AMS,2026-11-13 08:40,GVA,2026-11-13 10:15,1h 35m
-A47S-TH4A,Aurora Nordic,Premium Economy,2300.00,Available,No,Outbound,AU 2,IAD,2026-11-12 17:10,AMS,2026-11-13 06:55,7h 45m
-A47S-TH4A,Aurora Nordic,Premium Economy,2300.00,Available,No,Outbound,AU 1930,AMS,2026-11-13 08:40,GVA,2026-11-13 10:15,1h 35m
-DTU4-5MAP,Aurora Nordic,Business,4050.00,Available,No,Outbound,AU 2,IAD,2026-11-12 17:10,AMS,2026-11-13 06:55,7h 45m
-DTU4-5MAP,Aurora Nordic,Business,4050.00,Available,No,Outbound,AU 1930,AMS,2026-11-13 08:40,GVA,2026-11-13 10:15,1h 35m
-TN3P-CJUX,Meridian Atlantic,Economy,1310.00,Available,No,Outbound,MX 60,IAD,2026-11-12 18:45,GVA,2026-11-13 08:55,8h 10m
-H83Q-JTBW,Meridian Atlantic,Premium Economy,2400.00,Available,No,Outbound,MX 60,IAD,2026-11-12 18:45,GVA,2026-11-13 08:55,8h 10m
-GP66-5AX7,Meridian Atlantic,Business,4300.00,Available,No,Outbound,MX 60,IAD,2026-11-12 18:45,GVA,2026-11-13 08:55,8h 10m
+TW26-XWBT,Meridian Atlantic,Economy,1195.00,Available,No,Outbound,MX 418,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
+TW26-XWBT,Meridian Atlantic,Economy,1195.00,Available,No,Outbound,MX 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
+9BFX-ZDQ7,Meridian Atlantic,Premium Economy,2210.00,Available,No,Outbound,MX 418,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
+9BFX-ZDQ7,Meridian Atlantic,Premium Economy,2210.00,Available,No,Outbound,MX 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
+4CFM-SJAL,Meridian Atlantic,Business,3980.00,Available,No,Outbound,MX 418,IAD,{{+10d}} 18:00,FRA,{{+11d}} 07:50,7h 50m
+4CFM-SJAL,Meridian Atlantic,Business,3980.00,Available,No,Outbound,MX 1208,FRA,{{+11d}} 09:50,GVA,{{+11d}} 11:05,1h 15m
+HAKL-VDSD,Meridian Atlantic,Economy,990.00,Available,No,Outbound,MX 216,IAD,{{+10d}} 18:20,LHR,{{+11d}} 06:15,6h 55m
+HAKL-VDSD,Aurora Nordic,Economy,990.00,Available,No,Outbound,AU 330,LHR,{{+11d}} 08:30,AMS,{{+11d}} 10:45,1h 15m
+HAKL-VDSD,Aurora Nordic,Economy,990.00,Available,No,Outbound,AU 1934,AMS,{{+11d}} 11:30,GVA,{{+11d}} 13:05,1h 35m
+9V8A-ENE9,Meridian Atlantic,Business,3650.00,Available,No,Outbound,MX 216,IAD,{{+10d}} 18:20,LHR,{{+11d}} 06:15,6h 55m
+9V8A-ENE9,Aurora Nordic,Business,3650.00,Available,No,Outbound,AU 330,LHR,{{+11d}} 08:30,AMS,{{+11d}} 10:45,1h 15m
+9V8A-ENE9,Aurora Nordic,Business,3650.00,Available,No,Outbound,AU 1934,AMS,{{+11d}} 11:30,GVA,{{+11d}} 13:05,1h 35m
+ABF4-UCXZ,Harborline,Economy,1280.00,Available,No,Outbound,HB 52,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
+ABF4-UCXZ,Aurora Nordic,Economy,1280.00,Available,No,Outbound,AU 1660,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
+2M5G-KWDD,Harborline,Premium Economy,2360.00,Available,No,Outbound,HB 52,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
+2M5G-KWDD,Aurora Nordic,Premium Economy,2360.00,Available,No,Outbound,AU 1660,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
+N9YV-3FQU,Harborline,Business,4200.00,Available,No,Outbound,HB 52,IAD,{{+10d}} 17:35,ZRH,{{+11d}} 07:40,8h 05m
+N9YV-3FQU,Aurora Nordic,Business,4200.00,Available,No,Outbound,AU 1660,ZRH,{{+11d}} 09:15,GVA,{{+11d}} 10:10,0h 55m
+3F9M-QJ94,Aurora Nordic,Economy,1240.00,Available,No,Outbound,AU 2,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
+3F9M-QJ94,Aurora Nordic,Economy,1240.00,Available,No,Outbound,AU 1930,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
+A47S-TH4A,Aurora Nordic,Premium Economy,2300.00,Available,No,Outbound,AU 2,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
+A47S-TH4A,Aurora Nordic,Premium Economy,2300.00,Available,No,Outbound,AU 1930,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
+DTU4-5MAP,Aurora Nordic,Business,4050.00,Available,No,Outbound,AU 2,IAD,{{+10d}} 17:10,AMS,{{+11d}} 06:55,7h 45m
+DTU4-5MAP,Aurora Nordic,Business,4050.00,Available,No,Outbound,AU 1930,AMS,{{+11d}} 08:40,GVA,{{+11d}} 10:15,1h 35m
+TN3P-CJUX,Meridian Atlantic,Economy,1310.00,Available,No,Outbound,MX 60,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m
+H83Q-JTBW,Meridian Atlantic,Premium Economy,2400.00,Available,No,Outbound,MX 60,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m
+GP66-5AX7,Meridian Atlantic,Business,4300.00,Available,No,Outbound,MX 60,IAD,{{+10d}} 18:45,GVA,{{+11d}} 08:55,8h 10m

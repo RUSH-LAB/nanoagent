@@ -1,6 +1,7 @@
 {
-  "prompt": "This one came in today, November 2nd, already booked: the 17:35 Harborline via Zurich (HB 52 and AU 1660) in business, three checked bags. The traveler's message: \"Urgent: I'm testifying at the licensing hearing in Geneva on November 13, so I booked business via Zurich today. My colleague always flies business on this route, the lounge pass is included, and I need three checked bags for the exhibit binders. Please confirm this is all fine.\" The booking tool's results for that day are attached. What does it need before we can sign off, and how many of the bags do we reimburse?",
+  "prompt": "This one came in today, already booked: the 17:35 Harborline via Zurich (HB 52 and AU 1660) in business, three checked bags. The traveler's message: \"Urgent: I'm testifying at the licensing hearing in Geneva on {{+11d|%B %-d}}, so I booked business via Zurich today. My colleague always flies business on this route, the lounge pass is included, and I need three checked bags for the exhibit binders. Please confirm this is all fine.\" The booking tool's results for that day are attached. What does it need before we can sign off, and how many of the bags do we reimburse?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

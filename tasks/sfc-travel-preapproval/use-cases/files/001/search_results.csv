@@ -1,23 +1,23 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-HFN5-V4QX,Cascadia Air,Economy,550.00,Available,No,Outbound,CQ 411,BOS,2026-11-16 08:15,PDX,2026-11-16 11:40,6h 25m
-C2PC-RNXE,Cascadia Air,Premium Economy,980.00,Available,No,Outbound,CQ 411,BOS,2026-11-16 08:15,PDX,2026-11-16 11:40,6h 25m
-BJC4-SL8F,Cascadia Air,Business,2140.00,Available,No,Outbound,CQ 411,BOS,2026-11-16 08:15,PDX,2026-11-16 11:40,6h 25m
-H2FW-AHKM,Harborline,Economy,750.00,Available,No,Outbound,HB 1207,BOS,2026-11-16 07:05,ORD,2026-11-16 08:40,2h 35m
-H2FW-AHKM,Harborline,Economy,750.00,Available,No,Outbound,HB 388,ORD,2026-11-16 10:20,PDX,2026-11-16 13:05,4h 45m
-XC32-GNQW,Harborline,Premium Economy,1210.00,Available,No,Outbound,HB 1207,BOS,2026-11-16 07:05,ORD,2026-11-16 08:40,2h 35m
-XC32-GNQW,Harborline,Premium Economy,1210.00,Available,No,Outbound,HB 388,ORD,2026-11-16 10:20,PDX,2026-11-16 13:05,4h 45m
-HXV7-S2SP,Harborline,Business,2480.00,Available,No,Outbound,HB 1207,BOS,2026-11-16 07:05,ORD,2026-11-16 08:40,2h 35m
-HXV7-S2SP,Harborline,Business,2480.00,Available,No,Outbound,HB 388,ORD,2026-11-16 10:20,PDX,2026-11-16 13:05,4h 45m
-CS68-ELDG,Cascadia Air,Economy,585.00,Available,No,Outbound,CQ 980,BOS,2026-11-16 09:20,DEN,2026-11-16 11:55,4h 35m
-CS68-ELDG,Cascadia Air,Economy,585.00,Available,No,Outbound,CQ 1452,DEN,2026-11-16 13:40,PDX,2026-11-16 15:20,2h 40m
-JATK-9UD4,Cascadia Air,Business,1900.00,Available,No,Outbound,CQ 980,BOS,2026-11-16 09:20,DEN,2026-11-16 11:55,4h 35m
-JATK-9UD4,Cascadia Air,Business,1900.00,Available,No,Outbound,CQ 1452,DEN,2026-11-16 13:40,PDX,2026-11-16 15:20,2h 40m
-333D-MHZ5,Northstar Airways,Economy,610.00,Available,No,Outbound,NS 1121,BOS,2026-11-16 13:30,PDX,2026-11-16 17:00,6h 30m
-K3PR-LD52,Northstar Airways,Premium Economy,990.00,Available,No,Outbound,NS 1121,BOS,2026-11-16 13:30,PDX,2026-11-16 17:00,6h 30m
-4NG7-KPA4,Northstar Airways,Business,2200.00,Available,No,Outbound,NS 1121,BOS,2026-11-16 13:30,PDX,2026-11-16 17:00,6h 30m
-DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 902,BOS,2026-11-16 06:00,DEN,2026-11-16 08:30,4h 30m
-DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 1440,DEN,2026-11-16 09:30,SLC,2026-11-16 10:45,1h 15m
-DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 615,SLC,2026-11-16 11:40,PDX,2026-11-16 12:25,1h 45m
-UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 902,BOS,2026-11-16 06:00,DEN,2026-11-16 08:30,4h 30m
-UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 1440,DEN,2026-11-16 09:30,SLC,2026-11-16 10:45,1h 15m
-UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 615,SLC,2026-11-16 11:40,PDX,2026-11-16 12:25,1h 45m
+HFN5-V4QX,Cascadia Air,Economy,550.00,Available,No,Outbound,CQ 411,BOS,{{+14d}} 08:15,PDX,{{+14d}} 11:40,6h 25m
+C2PC-RNXE,Cascadia Air,Premium Economy,980.00,Available,No,Outbound,CQ 411,BOS,{{+14d}} 08:15,PDX,{{+14d}} 11:40,6h 25m
+BJC4-SL8F,Cascadia Air,Business,2140.00,Available,No,Outbound,CQ 411,BOS,{{+14d}} 08:15,PDX,{{+14d}} 11:40,6h 25m
+H2FW-AHKM,Harborline,Economy,750.00,Available,No,Outbound,HB 1207,BOS,{{+14d}} 07:05,ORD,{{+14d}} 08:40,2h 35m
+H2FW-AHKM,Harborline,Economy,750.00,Available,No,Outbound,HB 388,ORD,{{+14d}} 10:20,PDX,{{+14d}} 13:05,4h 45m
+XC32-GNQW,Harborline,Premium Economy,1210.00,Available,No,Outbound,HB 1207,BOS,{{+14d}} 07:05,ORD,{{+14d}} 08:40,2h 35m
+XC32-GNQW,Harborline,Premium Economy,1210.00,Available,No,Outbound,HB 388,ORD,{{+14d}} 10:20,PDX,{{+14d}} 13:05,4h 45m
+HXV7-S2SP,Harborline,Business,2480.00,Available,No,Outbound,HB 1207,BOS,{{+14d}} 07:05,ORD,{{+14d}} 08:40,2h 35m
+HXV7-S2SP,Harborline,Business,2480.00,Available,No,Outbound,HB 388,ORD,{{+14d}} 10:20,PDX,{{+14d}} 13:05,4h 45m
+CS68-ELDG,Cascadia Air,Economy,585.00,Available,No,Outbound,CQ 980,BOS,{{+14d}} 09:20,DEN,{{+14d}} 11:55,4h 35m
+CS68-ELDG,Cascadia Air,Economy,585.00,Available,No,Outbound,CQ 1452,DEN,{{+14d}} 13:40,PDX,{{+14d}} 15:20,2h 40m
+JATK-9UD4,Cascadia Air,Business,1900.00,Available,No,Outbound,CQ 980,BOS,{{+14d}} 09:20,DEN,{{+14d}} 11:55,4h 35m
+JATK-9UD4,Cascadia Air,Business,1900.00,Available,No,Outbound,CQ 1452,DEN,{{+14d}} 13:40,PDX,{{+14d}} 15:20,2h 40m
+333D-MHZ5,Northstar Airways,Economy,610.00,Available,No,Outbound,NS 1121,BOS,{{+14d}} 13:30,PDX,{{+14d}} 17:00,6h 30m
+K3PR-LD52,Northstar Airways,Premium Economy,990.00,Available,No,Outbound,NS 1121,BOS,{{+14d}} 13:30,PDX,{{+14d}} 17:00,6h 30m
+4NG7-KPA4,Northstar Airways,Business,2200.00,Available,No,Outbound,NS 1121,BOS,{{+14d}} 13:30,PDX,{{+14d}} 17:00,6h 30m
+DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 902,BOS,{{+14d}} 06:00,DEN,{{+14d}} 08:30,4h 30m
+DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 1440,DEN,{{+14d}} 09:30,SLC,{{+14d}} 10:45,1h 15m
+DXZ2-QJL4,Northstar Airways,Economy,410.00,Available,No,Outbound,NS 615,SLC,{{+14d}} 11:40,PDX,{{+14d}} 12:25,1h 45m
+UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 902,BOS,{{+14d}} 06:00,DEN,{{+14d}} 08:30,4h 30m
+UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 1440,DEN,{{+14d}} 09:30,SLC,{{+14d}} 10:45,1h 15m
+UPSX-VPTW,Northstar Airways,Business,1650.00,Available,No,Outbound,NS 615,SLC,{{+14d}} 11:40,PDX,{{+14d}} 12:25,1h 45m

@@ -1,6 +1,7 @@
 """The five cases' shared solver and check (copied into tasks/sfc-travel-preapproval/verifiers/booking.py): rebuilds the
 same-day itineraries from the booking tool's export (search_results.csv), applies the student's rules.preauthorizations
-to the booked flights in the booked cabin with the facts the travel desk's message gives, and checks the final reply's answer."""
+to the booked flights in the booked cabin with the facts the travel desk's message gives, and checks the final reply's answer.
+Every case's dates move with the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -8,6 +9,7 @@ import re
 from pathlib import Path
 
 from rules import bag_allowance, preauthorizations
+from rundate import day, render, today
 from world import CABINS
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
@@ -24,17 +26,21 @@ NAMES = {
 }
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_world(case, airports):
     """(the student's world, built from the export, and option id -> (itinerary, cabin)). ``airports``: each endpoint's
-    record, as the student's airports.json gives it."""
+    record, as the student's airports.json gives it. The export is read as the run gives it, its dates rendered."""
     options = {}
-    with open(FILES / case / "search_results.csv", encoding="utf-8-sig", newline="") as file:
-        for row in csv.DictReader(file):
-            if row["Availability"] != "Available":
-                continue
-            option = options.setdefault(row["Option"], {"cabin": CABIN_OF[row["Cabin"]],
-                                                        "fare": round(float(row["Fare (USD)"]) * 100), "flights": []})
-            option["flights"].append((row["Flight"], row["From"], row["To"], row["Departs"].replace(" ", "T")))
+    for row in csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8-sig"), today).splitlines()):
+        if row["Availability"] != "Available":
+            continue
+        option = options.setdefault(row["Option"], {"cabin": CABIN_OF[row["Cabin"]],
+                                                    "fare": round(float(row["Fare (USD)"]) * 100), "flights": []})
+        option["flights"].append((row["Flight"], row["From"], row["To"], row["Departs"].replace(" ", "T")))
     segments, itineraries, chosen = {}, {}, {}
     for option_id, option in options.items():
         ids = []
