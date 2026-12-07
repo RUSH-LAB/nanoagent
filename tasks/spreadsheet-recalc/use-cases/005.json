@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's a sheet with some rounding and counting formulas in column B (attached). Can you give me B1 to B8?",
+  "prompt": "We're moving our expense reports off the old spreadsheet app, and the new reporting tool gives different numbers on a few rounding and counting formulas. I copied the ones that disagree into column B of the attached sheet, with the values they use in column A. What should B1 to B8 come out to?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "rounding.csv": "use-cases/files/005/rounding.csv"
