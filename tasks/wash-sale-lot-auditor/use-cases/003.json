@@ -1,0 +1,7 @@
+{
+  "prompt": "My accountant asked me for a wash sale breakdown of this year's trades. The export from my brokerage account is attached. Please give me each sale's realized result and disallowed loss, plus the year's total realized.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trade_history.csv": "use-cases/files/003/trade_history.csv"
+  }
+}

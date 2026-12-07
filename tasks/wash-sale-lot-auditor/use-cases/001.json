@@ -1,0 +1,7 @@
+{
+  "prompt": "Doing my 2026 taxes and my broker's 1099 doesn't look right to me. Attached is my trade history export for the year. Can you work out each sale's realized gain or loss after wash sales, how much loss was disallowed, and my total?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trade_history.csv": "use-cases/files/001/trade_history.csv"
+  }
+}

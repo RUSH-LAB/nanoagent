@@ -1,0 +1,7 @@
+{
+  "prompt": "Trying to figure out how much of my losses I can actually claim for 2026. My trade history is attached. Work through the wash sales and give me each sale's realized and disallowed amounts and the total realized.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trade_history.csv": "use-cases/files/005/trade_history.csv"
+  }
+}

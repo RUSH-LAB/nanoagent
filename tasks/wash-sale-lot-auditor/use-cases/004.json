@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you check my trades for wash sales? Attached is everything I did in my taxable account in 2026. For each sale I need the realized gain or loss after adjustments and the disallowed amount, then the total.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trade_history.csv": "use-cases/files/004/trade_history.csv"
+  }
+}

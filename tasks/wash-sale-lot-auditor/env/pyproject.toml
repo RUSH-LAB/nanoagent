@@ -1,0 +1,6 @@
+[project]
+name = "wash-sale-lot-auditor"
+version = "0.1.0"
+description = "The Python environment of every run of the wash-sale-lot-auditor task."
+requires-python = ">=3.13"
+dependencies = []

@@ -1,0 +1,7 @@
+{
+  "prompt": "I sold a couple of positions at a loss this year and then bought back in, so I think some of it got caught by the wash sale rule. Here's my brokerage history, attached. What's the realized gain and disallowed loss on each sale, and the total?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trade_history.csv": "use-cases/files/002/trade_history.csv"
+  }
+}
