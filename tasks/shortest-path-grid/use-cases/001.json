@@ -1,5 +1,5 @@
 {
-  "prompt": "grid.txt is a little cost map, digits are the cost of each cell and # is a wall. What's the cheapest way from the top-left corner to the bottom-left corner? Moves are up, down, left or right only.",
+  "prompt": "The attached grid is a little cost map, digits are the cost of each cell and # is a wall. What's the cheapest way from the top-left corner to the bottom-left corner? Moves are up, down, left or right only.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "grid.txt": "use-cases/files/001/grid.txt"
