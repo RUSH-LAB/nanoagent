@@ -1,5 +1,5 @@
 {
-  "prompt": "New batch of claims to adjudicate in claims.csv. Please resolve each one against policy_versions.csv and endorsements.csv, same as last month.",
+  "prompt": "New batch of claims to adjudicate, attached. Please resolve each one against the policy versions and endorsements exports, same as last month.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "policy_versions.csv": "use-cases/files/004/policy_versions.csv",
