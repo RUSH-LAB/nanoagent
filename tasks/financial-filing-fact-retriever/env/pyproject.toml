@@ -1,0 +1,6 @@
+[project]
+name = "financial-filing-fact-retriever"
+version = "0.1.0"
+description = "The Python environment of every run of the financial-filing-fact-retriever task."
+requires-python = ">=3.13"
+dependencies = []

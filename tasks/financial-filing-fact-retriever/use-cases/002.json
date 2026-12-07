@@ -1,0 +1,10 @@
+{
+  "prompt": "quick one: how much revenue did Aster Vale do in Q2 of FY2025? their report pages are in the folder",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "aster-vale-robotics-fy2024-annual-report.txt": "use-cases/files/002/aster-vale-robotics-fy2024-annual-report.txt",
+    "aster-vale-robotics-fy2024-q4-quarterly-report.txt": "use-cases/files/002/aster-vale-robotics-fy2024-q4-quarterly-report.txt",
+    "aster-vale-robotics-fy2025-annual-report.txt": "use-cases/files/002/aster-vale-robotics-fy2025-annual-report.txt",
+    "aster-vale-robotics-fy2025-q2-quarterly-report.txt": "use-cases/files/002/aster-vale-robotics-fy2025-q2-quarterly-report.txt"
+  }
+}

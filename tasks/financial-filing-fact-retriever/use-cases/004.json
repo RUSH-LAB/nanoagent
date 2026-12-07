@@ -1,0 +1,10 @@
+{
+  "prompt": "How big was Blue Harbor's Frozen Foods business in FY2024, in revenue? Their filings excerpts are here.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "blue-harbor-foods-fy2024-annual-report.txt": "use-cases/files/004/blue-harbor-foods-fy2024-annual-report.txt",
+    "blue-harbor-foods-fy2024-q4-quarterly-report.txt": "use-cases/files/004/blue-harbor-foods-fy2024-q4-quarterly-report.txt",
+    "blue-harbor-foods-fy2025-annual-report.txt": "use-cases/files/004/blue-harbor-foods-fy2025-annual-report.txt",
+    "blue-harbor-foods-fy2025-q2-quarterly-report.txt": "use-cases/files/004/blue-harbor-foods-fy2025-q2-quarterly-report.txt"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "I'm putting together a comp table and need Cinder Peak Energy's operating income for fiscal 2025, whole company. The pages I pulled from their annual and quarterly reports are attached. Can you find it for me?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "cinder-peak-energy-fy2024-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2024-annual-report.txt",
+    "cinder-peak-energy-fy2024-q4-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2024-q4-quarterly-report.txt",
+    "cinder-peak-energy-fy2025-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-annual-report.txt",
+    "cinder-peak-energy-fy2025-q2-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-q2-quarterly-report.txt"
+  }
+}

@@ -1,0 +1,20 @@
+Aster Vale Robotics, Inc.
+Annual Report, Fiscal Year 2024
+
+Excerpt: financial statements
+
+Consolidated Statement of Operations
+(in millions of US dollars)
+                                                      FY2024
+Revenue                                             1,250.40
+Operating income                                     (12.50)
+
+Consolidated Balance Sheet
+(in millions of US dollars)
+                                               End of FY2024
+Total assets                                          980.00
+
+Note 14. Segment information: revenue by reportable segment
+(in millions of US dollars)
+                                                      FY2024
+Automation segment revenue                            455.60
