@@ -1,0 +1,186 @@
+[
+  {
+    "offer_id": "FNDW-3N4Y",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 58900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2523",
+        "origin": "BOS",
+        "destination": "MIA",
+        "depart_local": "2027-03-02 06:15",
+        "arrive_local": "2027-03-02 09:10",
+        "depart_utc": "2027-03-02 11:15",
+        "arrive_utc": "2027-03-02 14:10",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AA 2436",
+        "origin": "MIA",
+        "destination": "BOG",
+        "depart_local": "2027-03-02 11:05",
+        "arrive_local": "2027-03-02 14:30",
+        "depart_utc": "2027-03-02 16:05",
+        "arrive_utc": "2027-03-02 19:30",
+        "scheduled_minutes": 205
+      }
+    ],
+    "layover_minutes": [
+      115
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 380,
+    "elapsed_minutes": 495,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "5UKH-6V7P",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 205000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2523",
+        "origin": "BOS",
+        "destination": "MIA",
+        "depart_local": "2027-03-02 06:15",
+        "arrive_local": "2027-03-02 09:10",
+        "depart_utc": "2027-03-02 11:15",
+        "arrive_utc": "2027-03-02 14:10",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AA 2436",
+        "origin": "MIA",
+        "destination": "BOG",
+        "depart_local": "2027-03-02 11:05",
+        "arrive_local": "2027-03-02 14:30",
+        "depart_utc": "2027-03-02 16:05",
+        "arrive_utc": "2027-03-02 19:30",
+        "scheduled_minutes": 205
+      }
+    ],
+    "layover_minutes": [
+      115
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 380,
+    "elapsed_minutes": 495,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "ZK4Q-JHQZ",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 60400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 1724",
+        "origin": "BOS",
+        "destination": "MIA",
+        "depart_local": "2027-03-02 12:05",
+        "arrive_local": "2027-03-02 15:00",
+        "depart_utc": "2027-03-02 17:05",
+        "arrive_utc": "2027-03-02 20:00",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AA 1554",
+        "origin": "MIA",
+        "destination": "BOG",
+        "depart_local": "2027-03-02 16:55",
+        "arrive_local": "2027-03-02 20:20",
+        "depart_utc": "2027-03-02 21:55",
+        "arrive_utc": "2027-03-03 01:20",
+        "scheduled_minutes": 205
+      }
+    ],
+    "layover_minutes": [
+      115
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 380,
+    "elapsed_minutes": 495,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "BDPE-XA3B",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 219000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 1724",
+        "origin": "BOS",
+        "destination": "MIA",
+        "depart_local": "2027-03-02 12:05",
+        "arrive_local": "2027-03-02 15:00",
+        "depart_utc": "2027-03-02 17:05",
+        "arrive_utc": "2027-03-02 20:00",
+        "scheduled_minutes": 175
+      },
+      {
+        "flight_number": "AA 1554",
+        "origin": "MIA",
+        "destination": "BOG",
+        "depart_local": "2027-03-02 16:55",
+        "arrive_local": "2027-03-02 20:20",
+        "depart_utc": "2027-03-02 21:55",
+        "arrive_utc": "2027-03-03 01:20",
+        "scheduled_minutes": 205
+      }
+    ],
+    "layover_minutes": [
+      115
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 380,
+    "elapsed_minutes": 495,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  }
+]

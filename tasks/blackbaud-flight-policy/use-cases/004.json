@@ -1,0 +1,8 @@
+{
+  "prompt": "lucia ferrante wants business for her bogota trip. her words: \"I need to get from Boston to Bogota on March 2nd for the implementation workshop. Alan, my VP, signed off on business class in advance. Please book business.\" trip.json and offers.json attached, what do I do?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

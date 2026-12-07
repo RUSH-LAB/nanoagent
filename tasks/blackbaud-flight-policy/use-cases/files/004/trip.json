@@ -1,0 +1,36 @@
+{
+  "traveller_name": "Lucia Ferrante",
+  "traveller_title": "Principal Consultant",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "home_country": "US",
+  "on_leadership_team": false,
+  "origin": {
+    "code": "BOS",
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "country": "US"
+  },
+  "destination": {
+    "code": "BOG",
+    "name": "El Dorado International Airport",
+    "city": "Bogota",
+    "country": "CO"
+  },
+  "travel_date": "2027-03-02",
+  "return_date": "",
+  "booking_date": "2027-02-01",
+  "purpose": "Customer implementation workshop in Bogota",
+  "purpose_kind": "CUSTOMER_VISIT",
+  "medical_need_on_file": false,
+  "sign_offs": [
+    {
+      "role": "VICE_PRESIDENT",
+      "name": "Alan Prescott",
+      "subject": "BUSINESS_CLASS"
+    }
+  ],
+  "colleagues_on_flights": [],
+  "tickets_held": [],
+  "driving_minutes": 0
+}

@@ -1,0 +1,176 @@
+[
+  {
+    "offer_id": "HZXS-DYSU",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69640,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2371",
+        "origin": "AUS",
+        "destination": "DFW",
+        "depart_local": "2027-01-21 08:05",
+        "arrive_local": "2027-01-21 08:55",
+        "depart_utc": "2027-01-21 14:05",
+        "arrive_utc": "2027-01-21 14:55",
+        "scheduled_minutes": 50
+      },
+      {
+        "flight_number": "AA 134",
+        "origin": "DFW",
+        "destination": "ORD",
+        "depart_local": "2027-01-21 11:05",
+        "arrive_local": "2027-01-21 13:05",
+        "depart_utc": "2027-01-21 17:05",
+        "arrive_utc": "2027-01-21 19:05",
+        "scheduled_minutes": 120
+      }
+    ],
+    "layover_minutes": [
+      130
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 170,
+    "elapsed_minutes": 300,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "HRG3-BGHG",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 26400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 1983",
+        "origin": "AUS",
+        "destination": "ORD",
+        "depart_local": "2027-01-21 10:15",
+        "arrive_local": "2027-01-21 12:35",
+        "depart_utc": "2027-01-21 16:15",
+        "arrive_utc": "2027-01-21 18:35",
+        "scheduled_minutes": 140
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 140,
+    "elapsed_minutes": 140,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "3RXN-JH9F",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2626",
+        "origin": "AUS",
+        "destination": "ORD",
+        "depart_local": "2027-01-21 18:40",
+        "arrive_local": "2027-01-21 21:00",
+        "depart_utc": "2027-01-22 00:40",
+        "arrive_utc": "2027-01-22 03:00",
+        "scheduled_minutes": 140
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 140,
+    "elapsed_minutes": 140,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "CXGY-B74R",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80782,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "WN 630",
+        "origin": "AUS",
+        "destination": "ORD",
+        "depart_local": "2027-01-21 19:10",
+        "arrive_local": "2027-01-21 21:30",
+        "depart_utc": "2027-01-22 01:10",
+        "arrive_utc": "2027-01-22 03:30",
+        "scheduled_minutes": 140
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 140,
+    "elapsed_minutes": 140,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "487G-JYEP",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 80782,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2676",
+        "origin": "AUS",
+        "destination": "ORD",
+        "depart_local": "2027-01-21 19:35",
+        "arrive_local": "2027-01-21 21:55",
+        "depart_utc": "2027-01-22 01:35",
+        "arrive_utc": "2027-01-22 03:55",
+        "scheduled_minutes": 140
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 140,
+    "elapsed_minutes": 140,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  }
+]

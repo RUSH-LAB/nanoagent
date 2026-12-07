@@ -1,0 +1,8 @@
+{
+  "prompt": "Kevin Duarte needs a flight for the nonprofit customer conference. His message: \"Chicago O'Hare to Los Angeles on January 14th for the nonprofit customer conference. Just grab the cheapest seat you can.\" I've attached his trip from Concur and the search results. Which one do we book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

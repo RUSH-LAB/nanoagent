@@ -1,0 +1,406 @@
+[
+  {
+    "offer_id": "SQDN-C4HQ",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 59900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "UA 21",
+        "origin": "BOS",
+        "destination": "SFO",
+        "depart_local": "2027-02-10 07:00",
+        "arrive_local": "2027-02-10 10:35",
+        "depart_utc": "2027-02-10 12:00",
+        "arrive_utc": "2027-02-10 18:35",
+        "scheduled_minutes": 395
+      },
+      {
+        "flight_number": "UA 2356",
+        "origin": "SFO",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 11:55",
+        "arrive_local": "2027-02-10 15:25",
+        "depart_utc": "2027-02-10 19:55",
+        "arrive_utc": "2027-02-11 01:25",
+        "scheduled_minutes": 330
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 725,
+    "elapsed_minutes": 805,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "N7NU-FB6L",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 231000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "UA 21",
+        "origin": "BOS",
+        "destination": "SFO",
+        "depart_local": "2027-02-10 07:00",
+        "arrive_local": "2027-02-10 10:35",
+        "depart_utc": "2027-02-10 12:00",
+        "arrive_utc": "2027-02-10 18:35",
+        "scheduled_minutes": 395
+      },
+      {
+        "flight_number": "UA 2356",
+        "origin": "SFO",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 11:55",
+        "arrive_local": "2027-02-10 15:25",
+        "depart_utc": "2027-02-10 19:55",
+        "arrive_utc": "2027-02-11 01:25",
+        "scheduled_minutes": 330
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 725,
+    "elapsed_minutes": 805,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "39LA-7AYP",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 62800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1642",
+        "origin": "BOS",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 08:45",
+        "arrive_local": "2027-02-10 15:15",
+        "depart_utc": "2027-02-10 13:45",
+        "arrive_utc": "2027-02-11 01:15",
+        "scheduled_minutes": 690
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 690,
+    "elapsed_minutes": 690,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "WACQ-5EAM",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 248000,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1642",
+        "origin": "BOS",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 08:45",
+        "arrive_local": "2027-02-10 15:15",
+        "depart_utc": "2027-02-10 13:45",
+        "arrive_utc": "2027-02-11 01:15",
+        "scheduled_minutes": 690
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 690,
+    "elapsed_minutes": 690,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "8B7L-HLGJ",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 133008,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1828",
+        "origin": "BOS",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 13:40",
+        "arrive_local": "2027-02-10 18:55",
+        "depart_utc": "2027-02-10 18:40",
+        "arrive_utc": "2027-02-11 04:55",
+        "scheduled_minutes": 615
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 615,
+    "elapsed_minutes": 615,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "BQHQ-V6C8",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 387053,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1828",
+        "origin": "BOS",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 13:40",
+        "arrive_local": "2027-02-10 18:55",
+        "depart_utc": "2027-02-10 18:40",
+        "arrive_utc": "2027-02-11 04:55",
+        "scheduled_minutes": 615
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 615,
+    "elapsed_minutes": 615,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "93US-SZ56",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 132317,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 2841",
+        "origin": "BOS",
+        "destination": "MSP",
+        "depart_local": "2027-02-10 14:05",
+        "arrive_local": "2027-02-10 15:45",
+        "depart_utc": "2027-02-10 19:05",
+        "arrive_utc": "2027-02-10 21:45",
+        "scheduled_minutes": 160
+      },
+      {
+        "flight_number": "DL 1688",
+        "origin": "MSP",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 18:05",
+        "arrive_local": "2027-02-10 22:10",
+        "depart_utc": "2027-02-11 00:05",
+        "arrive_utc": "2027-02-11 08:10",
+        "scheduled_minutes": 485
+      }
+    ],
+    "layover_minutes": [
+      140
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 645,
+    "elapsed_minutes": 785,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "DYP7-V522",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 481633,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "DL 2841",
+        "origin": "BOS",
+        "destination": "MSP",
+        "depart_local": "2027-02-10 14:05",
+        "arrive_local": "2027-02-10 15:45",
+        "depart_utc": "2027-02-10 19:05",
+        "arrive_utc": "2027-02-10 21:45",
+        "scheduled_minutes": 160
+      },
+      {
+        "flight_number": "DL 1688",
+        "origin": "MSP",
+        "destination": "HNL",
+        "depart_local": "2027-02-10 18:05",
+        "arrive_local": "2027-02-10 22:10",
+        "depart_utc": "2027-02-11 00:05",
+        "arrive_utc": "2027-02-11 08:10",
+        "scheduled_minutes": 485
+      }
+    ],
+    "layover_minutes": [
+      140
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 645,
+    "elapsed_minutes": 785,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "JNX2-FJY5",
+    "carrier": "Aeromexico",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 125480,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AM 2440",
+        "origin": "BOS",
+        "destination": "MEX",
+        "depart_local": "2027-02-10 21:45",
+        "arrive_local": "2027-02-11 01:35",
+        "depart_utc": "2027-02-11 02:45",
+        "arrive_utc": "2027-02-11 07:35",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "AM 1150",
+        "origin": "MEX",
+        "destination": "HNL",
+        "depart_local": "2027-02-11 03:40",
+        "arrive_local": "2027-02-11 07:25",
+        "depart_utc": "2027-02-11 09:40",
+        "arrive_utc": "2027-02-11 17:25",
+        "scheduled_minutes": 465
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 755,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  },
+  {
+    "offer_id": "JNBN-MGEQ",
+    "carrier": "Aeromexico",
+    "trip_type": "ONE_WAY",
+    "cabin": "BUSINESS",
+    "fare_cents": 431651,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AM 2440",
+        "origin": "BOS",
+        "destination": "MEX",
+        "depart_local": "2027-02-10 21:45",
+        "arrive_local": "2027-02-11 01:35",
+        "depart_utc": "2027-02-11 02:45",
+        "arrive_utc": "2027-02-11 07:35",
+        "scheduled_minutes": 290
+      },
+      {
+        "flight_number": "AM 1150",
+        "origin": "MEX",
+        "destination": "HNL",
+        "depart_local": "2027-02-11 03:40",
+        "arrive_local": "2027-02-11 07:25",
+        "depart_utc": "2027-02-11 09:40",
+        "arrive_utc": "2027-02-11 17:25",
+        "scheduled_minutes": 465
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 755,
+    "elapsed_minutes": 880,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0,
+    "upgradeable": false
+  }
+]

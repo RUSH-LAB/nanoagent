@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, can you handle Simone Achebe's booking? She says it's Boston to Honolulu on February 10th for the customer conference, \"well over eleven hours, and my VP approved business class, so please book business.\" Her trip record and the fares I found are in the two files.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}
