@@ -49,9 +49,13 @@ class SweepConfig(Config):
 
 def check_credit(run: RunConfig, models: list[Model], parallel: int) -> None:
     """Fails unless the OpenRouter key can pay now for `parallel` model calls in flight at once, each the most one
-    call can cost: at most max_output_tokens of output, its input filling the rest of the context window."""
-    window, output = run.context_window, run.max_output_tokens
-    call = max(max(window * prices.input, (window - output) * prices.input + output * prices.output) / 1e6 for prices in (run.prices[model] for model in models))
+    call of the dearest model can cost: at most its max_output_tokens of output, its input filling the rest of its context window."""
+    def most(model: Model) -> tuple[float, int]:
+        settings = run.models[model]
+        window, output, prices = settings.context_window, settings.max_output_tokens, settings.prices
+        return max(window * prices.input, (window - output) * prices.input + output * prices.output) / 1e6, output
+
+    call, output = max(most(model) for model in models)
     headers = {"Authorization": f"Bearer {os.environ[run.openrouter.api_key_env]}"}
 
     def get(path: str) -> dict[str, Any]:
@@ -111,11 +115,14 @@ async def sweep(todo: list[Unit], max_parallel: int, repeats: int) -> list[Unit]
 def main(config: SweepConfig) -> int:
     if config.max_parallel < 1:
         raise ValueError(f"max_parallel must be at least 1, not {config.max_parallel}")
+    run = load_config(RunConfig, [str(HERE / "config.yaml")])
+    if unknown := [model.value for model in config.models if model not in run.models]:
+        raise ValueError(f"config.yaml's models has no {', '.join(unknown)}: add each there (README.md)")
     todo = units(config)
     for task in sorted({unit[0] for unit in todo}):
         print(f"fetching the environment of {task}", flush=True)
         plugins.env_fetch(plugins.use_cases(task)[0].env)
-    check_credit(load_config(RunConfig, [str(HERE / "config.yaml")]), config.models, min(config.max_parallel, len(todo)))
+    check_credit(run, config.models, min(config.max_parallel, len(todo)))
     print(f"{len(todo)} runs to make, at most {config.max_parallel} at once", flush=True)
     failed = asyncio.run(sweep(todo, config.max_parallel, config.repeats))
     print(f"\n{len(todo) - len(failed)} succeeded · {len(failed)} failed" + "".join(f"\n  failed: {' · '.join(map(str, unit))}" for unit in failed) + "\n")

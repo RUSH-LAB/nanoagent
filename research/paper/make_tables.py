@@ -142,19 +142,20 @@ def model() -> str:
     openrouter = config["openrouter > run.OpenRouter"]
     if urlparse(openrouter["base_url"]).hostname != "openrouter.ai":
         raise ValueError("benchmark/config.yaml does not reach the model through openrouter.ai")
-    # The provider's precision for the model, as config.yaml's comment on max_output_tokens records it: (Nebius, fp4: ...).
-    precision = re.search(rf"\({openrouter['provider']}, (\w+):", text, re.I)
+    settings = config["models > dict[run.Model, run.ModelSettings]"][model_name()]
+    # The provider's precision for the model, as config.yaml's comment on its entry records it: (Nebius, fp4: ...).
+    precision = re.search(rf"\({settings['provider']}, (\w+):", text, re.I)
     if precision is None:
         raise ValueError("benchmark/config.yaml does not record the provider's precision")
-    prices = config["prices > dict[run.Model, run.Prices]"][model_name()]
+    prices = settings["prices > run.Prices"]
     rows = [
         ["Model", model_name().replace("_", "\\_")],
         ["Harness", "Codex CLI \\CodexVersion{}"],
         ["API", "OpenRouter"],
-        ["Provider", openrouter["provider"].capitalize()],
+        ["Provider", settings["provider"].capitalize()],
         ["Precision", precision.group(1).upper()],
-        ["Context window (tokens)", thousands(config["context_window"])],
-        ["Output limit (tokens)", thousands(config["max_output_tokens"])],
+        ["Context window (tokens)", thousands(settings["context_window"])],
+        ["Output limit (tokens)", thousands(settings["max_output_tokens"])],
         ["Reasoning effort", config["reasoning_effort"].capitalize()],
         ["Time limit per run (seconds)", f"{config['timeout']:g}"],
         ["Price per million input tokens", f"\\${prices['input']:.2f}"],

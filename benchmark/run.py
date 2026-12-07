@@ -13,7 +13,7 @@ use case's verifier file, run by the task's Python environment the agent got (pl
 result.json is. A run reads only tasks/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run is made only when its case has fewer than `repeats` finished runs of this task code
 and benchmark version (plugins.task_code_hash, plugins.benchmark_version), harness and model, so running again resumes. Every harness reaches OpenRouter
-through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
+through proxy.py, which gives every model call its model's provider and output token ceiling and the config's reasoning effort.
 It reaches no other network but the hosts its use case lists, through plugins.egress.
 Every run is independent of the others, its own process with its own folders and ports: sweep.py
 schedules each (task, case, harness, model, repeat) as its own run, many at once.
@@ -153,7 +153,7 @@ def base(harness: str) -> str:
 
 
 class Model(Enum):
-    """The models a run may use, by OpenRouter id: each needs its prices in the config."""
+    """The models a run may use, by OpenRouter id: each needs its settings in the config's models (README.md)."""
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
 
@@ -174,12 +174,11 @@ class HarnessOptions(Config):
 
 @dataclass
 class OpenRouter(Config):
-    """Where every harness reaches its model: OpenRouter's API root, the variable holding its key (so the
-    key is never in a config), and the one provider serving every call (proxy.py pins it)."""
+    """Where every harness reaches its model: OpenRouter's API root and the variable holding its key (so the
+    key is never in a config)."""
 
     base_url: str = MISSING
     api_key_env: str = MISSING
-    provider: str = MISSING
     # The most request bodies uploading to OpenRouter at once, across every run on this machine (proxy.py).
     max_uploads: int = MISSING
 
@@ -193,6 +192,23 @@ class Prices(Config):
     cached_input: float = MISSING
     cache_write: float = MISSING
     output: float = MISSING
+
+
+@dataclass
+class ModelSettings(Config):
+    """A model's settings, from OpenRouter: the one provider serving every call (proxy.py pins it, with no
+    fallback), the model's output limit and context window there, what it takes as input, and its prices."""
+
+    provider: str = MISSING
+    # The most output tokens every model call may take, whatever the harness (proxy.py sets it).
+    max_output_tokens: int = MISSING
+    # The model's context window: every harness is told it, each the way it takes it, so none falls back to its
+    # own guess for a model it does not know.
+    context_window: int = MISSING
+    # What the model takes as input (text, image): every harness with a setting for it is told it, so none offers
+    # the model an input it cannot read, nor withholds one it can.
+    input_modalities: list[str] = MISSING
+    prices: Prices = field(default_factory=Prices)
 
 
 @dataclass
@@ -211,15 +227,8 @@ class RunConfig(Config):
     openrouter: OpenRouter = field(default_factory=OpenRouter)
     # The reasoning effort every model call requests, whatever the harness (proxy.py sets it).
     reasoning_effort: str = MISSING
-    # The most output tokens every model call may take, whatever the harness (proxy.py sets it).
-    max_output_tokens: int = MISSING
-    # The model's context window, from OpenRouter's model list: every harness is told it, each the way it
-    # takes it, so none falls back to its own guess for a model it does not know.
-    context_window: int = MISSING
-    # What the model takes as input (text, image), from OpenRouter's model list: every harness with a setting
-    # for it is told it, so none offers the model an input it cannot read, nor withholds one it can.
-    input_modalities: list[str] = MISSING
-    prices: dict[Model, Prices] = MISSING
+    # Each model's own settings.
+    models: dict[Model, ModelSettings] = MISSING
     # The system prompt every harness is given.
     system_prompt: str = MISSING
     # Each harness's runner options (every runner also gets the model and its route to OpenRouter).
@@ -370,9 +379,9 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
 async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
     only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
-    route = config.openrouter
+    route, settings = config.openrouter, config.models[Model(model)]
     with (
-        Proxy(route.base_url, os.environ[route.api_key_env], model, route.provider, config.reasoning_effort, config.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
+        Proxy(route.base_url, os.environ[route.api_key_env], model, settings.provider, config.reasoning_effort, settings.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
         done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons)
@@ -402,7 +411,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     # A variant runs on its base's runner and options, with its system prompt and MCP servers.
     runner_name = base(harness)
     given = config.harness_options[Harness(runner_name)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": system_prompt(config), "raw": str(raw / runner_name), "context_window": str(config.context_window), "input_modalities": ",".join(config.input_modalities), **given}
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": system_prompt(config), "raw": str(raw / runner_name), "context_window": str(config.models[Model(model)].context_window), "input_modalities": ",".join(config.models[Model(model)].input_modalities), **given}
     if servers := mcp_servers(harness):
         options["mcp_servers"] = json.dumps(servers)
     (raw / runner_name).mkdir()
@@ -670,10 +679,11 @@ def main(config: RunConfig) -> int:
             raise ValueError(f"{name}= is required: one run is one use case of one task, on one harness and one model")
     if Harness(base(config.harness)) not in config.harness_options:
         raise ValueError(f"harness_options has no {base(config.harness)}")
-    if config.model not in config.prices:
-        raise ValueError(f"prices has no {config.model.value}")
-    if "text" not in config.input_modalities or not set(config.input_modalities) <= {"text", "image"}:
-        raise ValueError(f"input_modalities must hold text and maybe image, not {config.input_modalities}")
+    if config.model not in config.models:
+        raise ValueError(f"models has no {config.model.value}: add its settings to benchmark/config.yaml (README.md)")
+    modalities = config.models[config.model].input_modalities
+    if "text" not in modalities or not set(modalities) <= {"text", "image"}:
+        raise ValueError(f"{config.model.value}'s input_modalities must hold text and maybe image, not {modalities}")
     if not os.environ.get(config.openrouter.api_key_env):
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
     socket = os.fsencode(SANDBOXES.resolve() / LONGEST_SOCKET)

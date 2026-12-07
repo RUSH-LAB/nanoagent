@@ -81,7 +81,7 @@ The NanoAgent harness in the Rush Lab app was built for the formal task definiti
 
 **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
-The benchmark comes set up for one model, `deepseek/deepseek-v4.1-flash-1017`, and you are welcome to try others. To add one, add its OpenRouter id to `Model` in `benchmark/run.py` and its prices under `prices` in `benchmark/config.yaml`, then pass it in the sweep's `models` list. The provider and limits in that file (`openrouter.provider`, `max_output_tokens`, `context_window`, `input_modalities`) apply to every model, so check that they fit the new one. Within each comparison, keep the model, the cases and the settings the same.
+The benchmark comes set up for one model, `deepseek/deepseek-v4.1-flash-1017`, and you are welcome to try others. To add one, add its OpenRouter id to `Model` in `benchmark/run.py` and give it an entry under `models` in `benchmark/config.yaml`, with its provider, limits and prices from its OpenRouter page (the README says where each one is), then pass it in the sweep's `models` list. Each model has its own settings, so adding one never changes another model's runs. Within each comparison, keep the model, the cases and the settings the same.
 
 Step 5. Submit a pull request
 
