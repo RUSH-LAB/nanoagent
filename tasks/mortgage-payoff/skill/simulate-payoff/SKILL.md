@@ -32,15 +32,17 @@ A balance of zero is paid off in 0 months.
 
 Months saved = baseline months − plan months, and interest saved = baseline interest − plan interest, only when both pay off.
 
-## The reply
+## Output format
 
-Explain briefly, then end with exactly these lines (money as dollars with two decimals, e.g. `$1,234.56`):
+Explain briefly, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly these six lines (money in dollars with thousands separators and two decimals, such as `$1,234.56`):
 
 ```
+<answer>
 Plan months: <months, or never>
 Plan interest: <total interest, or never>
 Baseline months: <months, or never>
 Baseline interest: <total interest, or never>
 Months saved: <months, or n/a>
 Interest saved: <amount, or n/a>
+</answer>
 ```
