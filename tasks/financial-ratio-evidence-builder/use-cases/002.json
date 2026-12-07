@@ -1,0 +1,7 @@
+{
+  "prompt": "What's Kestrel Outdoor's current ratio at the end of 2024? Our loan agreement with them has a covenant on it, so I'd like the exact figure. Their balance sheet is attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "kestrel-balance-sheet.csv": "use-cases/files/002/kestrel-balance-sheet.csv"
+  }
+}

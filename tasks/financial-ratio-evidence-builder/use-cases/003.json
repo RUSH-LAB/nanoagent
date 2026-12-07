@@ -1,0 +1,7 @@
+{
+  "prompt": "Norrland Timber's annual report numbers are in the attached file. For my peer comparison I need their return on assets and current ratio for 2024.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "norrland-timber-2024.csv": "use-cases/files/003/norrland-timber-2024.csv"
+  }
+}

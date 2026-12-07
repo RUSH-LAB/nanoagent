@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out Harbor Lane Foods' return on assets for 2024? I downloaded their statements from the investor relations page, they're in the attached CSV.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "harbor-lane-foods-financials.csv": "use-cases/files/001/harbor-lane-foods-financials.csv"
+  }
+}
