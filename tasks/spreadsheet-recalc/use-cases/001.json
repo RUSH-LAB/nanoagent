@@ -1,0 +1,7 @@
+{
+  "prompt": "quick sanity check on my monthly budget sheet, attached as a CSV export with the formulas in it. What do B5 through B9 come out to?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "budget.csv": "use-cases/files/001/budget.csv"
+  }
+}

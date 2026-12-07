@@ -1,7 +1,0 @@
-{
-  "prompt": "I exported our Q3 supplies sheet to q3_costs.csv with the formulas still in it (row 1 of the file is row 1 of the sheet, first column is A). Before I send it on, what do D3, E2, E5, E6, B7 and E7 actually evaluate to? Something looks off with the toner row.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "q3_costs.csv": "use-cases/files/002/q3_costs.csv"
-  }
-}

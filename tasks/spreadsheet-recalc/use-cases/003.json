@@ -1,0 +1,7 @@
+{
+  "prompt": "My colleague swears this sheet works because the IF in A2 never takes its false branch. I've attached it. What are A2, A3, A4, A5, B6 and A7?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "loop.csv": "use-cases/files/003/loop.csv"
+  }
+}

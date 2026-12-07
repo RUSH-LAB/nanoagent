@@ -1,0 +1,7 @@
+{
+  "prompt": "Settling an argument at work about how formulas get evaluated. I typed the contested ones into column A of the attached sheet, A1 to A8. What does each give?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "precedence.csv": "use-cases/files/004/precedence.csv"
+  }
+}

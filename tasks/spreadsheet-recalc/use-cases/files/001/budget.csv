@@ -1,0 +1,9 @@
+Rent,1450
+Groceries,612.38
+Utilities,187.9
+Fun,240
+Total,=SUM(B1:B4)
+Average,=AVERAGE(B1:B4)
+Rounded,"=ROUND(B6,1)"
+Per person,=B5/3
+Status,"=IF(B5>2500,""over"",""ok"")"
