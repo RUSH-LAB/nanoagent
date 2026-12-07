@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm the treasurer for our volleyball club and the season's shared costs are in expenses.csv. Please figure out the smallest set of payments that settles everybody so I can send them out.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "expenses.csv": "use-cases/files/004/expenses.csv"
+  }
+}

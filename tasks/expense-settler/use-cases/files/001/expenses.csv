@@ -1,0 +1,13 @@
+Expense,Paid by,Amount,Split between
+Hotel room for two,Ana,100.00,"Ana, Ben"
+Boat tour,Eli,90.00,"Ana, Eli, Cara"
+Group dinner,Cara,80.00,"Cara, Dan, Eli, Fay"
+Concert tickets (Dan brought a friend),Ben,90.00,"Ben, Dan x2"
+Car rental,Ana,60.00,"Ana, Eli"
+Museum tickets for Eli and Fay,Dan,40.00,"Eli, Fay"
+Breakfast,Fay,24.00,"Fay, Ana, Dan"
+Late-night groceries (Ben ate double),Dan,90.00,"Dan, Ben x2"
+Fuel,Cara,60.00,"Cara, Eli"
+Parking,Ana,16.00,"Ana, Fay"
+Snacks for Eli,Fay,5.00,Eli
+Beach chairs,Dan,16.00,"Dan, Fay"

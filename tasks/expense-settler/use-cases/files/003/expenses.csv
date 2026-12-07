@@ -1,0 +1,8 @@
+Expense,Paid by,Amount,Split between
+Concert tickets,Rae,160.00,"Rae, Sol, Taj, Uma"
+Refund: one show was cancelled,Rae,-80.00,"Rae, Sol, Taj, Uma"
+Taxi,Sol,30.00,"Sol, Taj"
+Dinner,Uma,60.00,"Rae, Sol, Taj, Uma"
+Partial refund on dinner,Uma,-20.00,"Rae, Sol, Taj, Uma"
+Parking,Taj,10.00,"Taj, Sol"
+Coffee,Uma,20.00,"Rae, Uma"

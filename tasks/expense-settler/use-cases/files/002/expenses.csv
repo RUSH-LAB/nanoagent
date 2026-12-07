@@ -1,0 +1,9 @@
+Expense,Paid by,Amount,Split between
+Groceries,Ana,87.43,"Ana, Ben, Cara, Dan"
+Internet bill,Ben,60.00,"Ana, Ben, Cara, Dan"
+Cleaning supplies,Cara,10.00,"Ana, Ben, Cara"
+Pizza night,Dan,45.99,"Ana, Ben, Cara, Dan"
+Electricity,Ana,112.37,"Ana, Ben, Cara, Dan"
+Toilet paper,Ben,19.99,"Ben, Cara, Dan"
+Movie rental,Cara,5.99,"Ana, Cara, Dan"
+Coffee beans (Ana drinks most of it),Dan,23.50,"Ana x2, Dan"
