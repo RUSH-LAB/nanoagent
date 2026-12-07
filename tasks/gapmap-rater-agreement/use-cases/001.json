@@ -1,0 +1,7 @@
+{
+  "prompt": "We had three people rate the first batch of research gaps GapMap proposed, just novel or not_novel this round. Ratings are in ratings.csv. How well do they agree? I need Fleiss' kappa for the write-up.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "ratings.csv": "use-cases/files/001/ratings.csv"
+  }
+}

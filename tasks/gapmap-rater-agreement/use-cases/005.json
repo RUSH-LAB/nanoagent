@@ -1,0 +1,7 @@
+{
+  "prompt": "My co-author wants to know how much R2 and R4 agree with each other on these gap ratings (ratings.csv, labels novel, partly_novel, not_novel). Could you work out kappa for just the two of them?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "ratings.csv": "use-cases/files/005/ratings.csv"
+  }
+}

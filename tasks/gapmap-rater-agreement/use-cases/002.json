@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you compute inter-rater agreement on ratings.csv? Only count R1, R2 and R3. R4 joined late and isn't part of the reliability check. Labels were novel, partly_novel and not_novel.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "ratings.csv": "use-cases/files/002/ratings.csv"
+  }
+}

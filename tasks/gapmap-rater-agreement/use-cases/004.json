@@ -1,0 +1,7 @@
+{
+  "prompt": "R3 turned out to have misread the codebook (novel / partly_novel / not_novel), so we're dropping them. What's the agreement among R1, R2 and R4 on the gaps in ratings.csv? Also which gaps have a clear majority.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "ratings.csv": "use-cases/files/004/ratings.csv"
+  }
+}

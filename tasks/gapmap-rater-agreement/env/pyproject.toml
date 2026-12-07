@@ -1,0 +1,6 @@
+[project]
+name = "gapmap-rater-agreement"
+version = "0.1.0"
+description = "The Python environment of every run of the gapmap-rater-agreement task."
+requires-python = ">=3.13"
+dependencies = []

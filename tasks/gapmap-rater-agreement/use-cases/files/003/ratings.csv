@@ -1,0 +1,11 @@
+gap_id,concept_a,concept_b,R1,R2,R3,R4
+G01,prompt tuning,legal contracts,novel,novel,novel,novel
+G02,graph transformer,citation recommendation,novel,novel,novel,not_novel
+G03,contrastive learning,historical newspapers,novel,novel,novel,novel
+G04,mixture of experts,dialogue state tracking,novel,novel,novel,not_novel
+G05,word embeddings,sentiment analysis,not_novel,not_novel,,not_novel
+G06,active learning,machine translation,novel,,partly_novel,not_novel
+G07,topic modeling,social media,,,novel,not_novel
+G08,neural retrieval,patent search,novel,,novel,
+G09,seq2seq,text summarization,not_novel,not_novel,,novel
+G10,bert,named entity recognition,not_novel,not_novel,,not_novel

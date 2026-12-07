@@ -1,0 +1,7 @@
+gap_id,concept_a,concept_b,R1,R2,R3
+G01,contrastive learning,legal nlp,novel,novel,novel
+G02,graph neural network,drug discovery,novel,novel,not_novel
+G03,bert,sentiment analysis,not_novel,not_novel,not_novel
+G04,diffusion model,music generation,novel,not_novel,novel
+G05,transformer,machine translation,not_novel,not_novel,novel
+G06,federated learning,clinical notes,novel,novel,novel
