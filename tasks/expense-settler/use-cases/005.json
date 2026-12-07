@@ -1,4 +1,4 @@
 {
-  "prompt": "Quick one. Last night Eva paid 64.00 for dinner for Finn and Gus, who split it between them, since she had already eaten. Finn got the drinks for all three of us, 27.00. Gus paid 15.00 for dessert, which only he and Eva had. Then Finn paid 18.50 for the taxi home that he and Gus shared. How do we settle up?",
+  "prompt": "Quick one. Last night Rosa paid 64.00 for dinner for Malik and Pete, who split it between them, since she had already eaten. Malik got the drinks for all three of us, 27.00. Pete paid 15.00 for dessert, which only he and Rosa had. Then Malik paid 18.50 for the taxi home that he and Pete shared. How do we settle up?",
   "verifier": "verifiers/verifier_005.py"
 }
