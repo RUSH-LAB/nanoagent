@@ -1,5 +1,5 @@
 {
-  "prompt": "Drew Lindqvist in Engineering Education, based in Roanoke, sent this today: \"Booking San Diego for the ASEE meeting, {{+32d|%B %-d}} to {{+34d|%B %-d}}, flying out {{+31d|%B %-d}}, and I'm staying three extra vacation days afterwards. Business class please, add travel insurance, and pay the $45 for seat 3A. I'm bringing 2 checked bags, luggage plus a poster tube. The business-only ticket quoted today was $412.30. Southwest from Baltimore is the cheapest I found.\" It's department money, not federal. Here's what the booking tool shows for {{+31d|%B %o}}.",
+  "prompt": "Drew Lindqvist in Engineering Education (Roanoke) sent this today, and it's department money, not federal:\n\n\"Booking San Diego for the ASEE meeting, {{+32d|%B %-d}} to {{+34d|%B %-d}}. I'd fly out {{+31d|%B %-d}} and stay three extra vacation days afterwards. Business class please, add travel insurance, and pay the $45 for seat 3A. I'm bringing 2 checked bags, luggage plus a poster tube. The business-only ticket quoted today was $412.30. Southwest from Baltimore is the cheapest I found.\"\n\nHere's what the booking tool shows for {{+31d|%B %o}}.",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

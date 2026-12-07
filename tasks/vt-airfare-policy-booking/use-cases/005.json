@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you book Maren Olsen from Statistics, based in Blacksburg? Manuscript study at Trinity College Dublin, flying {{+91d|%B %o}}, economy, one bag, department funds. Maren wrote: \"Aer Lingus economy is fine. Please lock the fare in now before it climbs.\" The fares are attached.",
+  "prompt": "Maren Olsen from Statistics (Blacksburg) is going to Dublin for manuscript study at Trinity College, flying {{+91d|%B %o}}. Economy, one bag, department funds. She says Aer Lingus economy is fine and asked me to \"lock the fare in now before it climbs.\" The fares are attached, can you tell me what to book?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
