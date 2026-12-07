@@ -1,5 +1,5 @@
 {
-  "prompt": "From the reading group's papers.csv, I need the Venn diagram regions for llm, transformer and quantum computing. I suspect nobody has touched quantum computing yet.",
+  "prompt": "From the reading group's attached paper list, I need the Venn diagram regions for llm, transformer and quantum computing. I suspect nobody has touched quantum computing yet.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "papers.csv": "use-cases/files/005/papers.csv"

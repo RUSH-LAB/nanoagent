@@ -1,5 +1,5 @@
 {
-  "prompt": "I keep my course reading list in papers.csv with a few tags on each paper. For my lit review figure I want a three-circle Venn diagram of nlp, speech and deep learning, in that order. Which papers go in which part?",
+  "prompt": "I keep my course reading list in a spreadsheet with a few tags on each paper, attached. For my lit review figure I want a three-circle Venn diagram of nlp, speech and deep learning, in that order. Which papers go in which part?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "papers.csv": "use-cases/files/001/papers.csv"
