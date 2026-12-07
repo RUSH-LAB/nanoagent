@@ -1,5 +1,5 @@
 {
-  "prompt": "Someone's disputing the score on board 21 from last week's pairs, the results are in riverside-2026-10-13.csv. Could you score every table on that board and give me the matchpoints?",
+  "prompt": "Someone's disputing the score on board 21 from last week's pairs, the results export is attached. Could you score every table on that board and give me the matchpoints?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "riverside-2026-10-13.csv": "use-cases/files/002/riverside-2026-10-13.csv"
