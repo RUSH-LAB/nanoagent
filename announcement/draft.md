@@ -42,7 +42,9 @@ If you can't find your submission in either place, contact the course staff with
 
 Open the repo in Claude Code and type `/write-task <name>`, with your task's name. It explains every rule a task must follow and checks your task as you go. In short, a task should be a natural request from a real person, with real files, whose answer code can check. Before you open a pull request, your task must pass:
 
-    ./run.sh check task=<name>
+```bash
+./run.sh check task=<name>
+```
 
 4. Evaluate your agent or harness
 
