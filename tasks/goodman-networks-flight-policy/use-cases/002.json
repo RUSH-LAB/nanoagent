@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you handle this one? Nadia Brooks is going to a two-day fiber splicing certification course. The trip is estimated at $751 in total and her director, Paul, signed off on it. She says: \"Dallas to Minneapolis on February 11th. Economy, cheapest flight.\" The search came back in search_results.csv.",
+  "prompt": "Can you handle this one? Nadia Brooks is going to a two-day fiber splicing certification course. The trip is estimated at $751 in total and her director, Paul, signed off on it. She says: \"Dallas to Minneapolis on February 11th. Economy, cheapest flight.\" The search results are attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

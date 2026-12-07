@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking request from Kai Nakamura on the field team, for the island network survey for our wireless carrier customer. Angela, his VP, approved the trip at an estimated $1,040 all in, and also signed off on business class. Kai writes: \"Dallas to Honolulu on February 17th. It's an overseas flight over eight hours, so business please. If that isn't allowed, economy is fine, I have to be there.\" The fares are in search_results.csv. What should I book?",
+  "prompt": "Booking request from Kai Nakamura on the field team, for the island network survey for our wireless carrier customer. Angela, his VP, approved the trip at an estimated $1,040 all in, and also signed off on business class. Kai writes: \"Dallas to Honolulu on February 17th. It's an overseas flight over eight hours, so business please. If that isn't allowed, economy is fine, I have to be there.\" The fares are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
