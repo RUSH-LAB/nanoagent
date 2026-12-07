@@ -36,7 +36,7 @@ where W is the total wins of R's teams, G the number of games still to play in w
 - A team can be out without any single rival having more wins than its best finish: check groups, not only single rivals. With a division of a handful of teams, testing every group is quick.
 - If no group proves it, the team is alive.
 
-## The answer
+## Output format
 
 End your reply with `<answer>`, then one line per team of the asked division, sorted by team name in plain character order, then `</answer>`, each on a line of its own. A team's line is `<team>: alive` or `<team>: eliminated by <teams of R>`, the teams of R written with `, ` between them, in any order. Any group that proves the elimination is right. Write team names exactly as `teams.csv` does.
 
