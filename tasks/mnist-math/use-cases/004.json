@@ -1,8 +1,7 @@
 {
-  "prompt": "Our appeal raised the amount in total.png, in pence, and it gets split evenly between the number of member clubs written in people.png. How much does each club get, and how much is left over?",
+  "prompt": "Forwarded from our treasurer: \"Final figure for the appeal is on the note, in pence, with the number of member clubs underneath. It gets split evenly between the clubs.\" The note is note.png. How much does each club get, and how much is left over?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "total.png": "use-cases/files/004/total.png",
-    "people.png": "use-cases/files/004/people.png"
+    "note.png": "use-cases/files/004/note.png"
   }
 }

@@ -1,6 +1,6 @@
 """What every mnist-math verifier checks: the final reply's last <answer> block holds exactly the lines
 "Number 1: N", "Number 2: N", ... and "Result: ...", in that order, as SKILL.md states; and those lines, worked out from
-the digits each image was drawn from, which no file states."""
+the digits each sheet was drawn from, which no file states."""
 
 import json
 import math
@@ -9,10 +9,10 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 
-def solve(operation, digits):
-    """The answer's lines, "Number 1: N", ... and "Result: ...", for operation on the images whose cells hold digits, one string per image in
-    the order the prompt names them, by SKILL.md's arithmetic."""
-    numbers = [int(cells) for cells in digits]
+def solve(operation, sheets):
+    """The answer's lines, "Number 1: N", ... and "Result: ...", for operation on the numbers written on sheets, {sheet: the
+    digits of each of its numbers, top row first}, in the order the prompt names the sheets, by SKILL.md's arithmetic."""
+    numbers = [int(digits) for written in sheets.values() for digits in written]
     if operation == "add":
         result = str(sum(numbers))
     elif operation == "subtract":

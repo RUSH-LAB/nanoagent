@@ -1,25 +1,27 @@
 ---
 name: digit-math
-description: Read handwritten numbers from images of MNIST digits and add, subtract, multiply, divide or average them, giving each number and the result.
+description: Read handwritten numbers from scanned sheets of MNIST digits and add, subtract, multiply, divide or average them, giving each number and the result.
 ---
 
 # Digit math
 
-## The images
+## The sheets
 
-Each image is one handwritten number, written as a row of handwritten digits from the MNIST dataset. Every digit fills its own 28x28 cell, and the cells sit side by side with no gap, so the image is 28 pixels tall and 28 pixels wide per digit: a 112-pixel-wide image holds a 4-digit number. Cell 1, the leftmost digit, is columns 0 to 27, cell 2 is columns 28 to 55, and so on. Each cell holds exactly one digit, 0 to 9, light ink on a black background (pixel 0 is no ink, 255 the brightest ink).
+Each image is a scanned sheet of squared paper with handwritten numbers on it, digits from the MNIST dataset. The boxes are 28 pixels square and line up with the image's edges: the box in row r and column c (both counted from 0, top left) covers pixel rows 28r to 28r+27 and pixel columns 28c to 28c+27. The paper is white and the ink dark (pixel 255 is blank paper, 0 the darkest ink).
+
+Every number sits on a row of boxes of its own: its first digit is in the leftmost box (column 0), and it has one digit, 0 to 9, in each box up to its last digit, with no blank box inside it. The boxes after its last digit are blank. A row with no ink at all is a blank line and holds no number; there can be blank lines anywhere on the sheet.
 
 ## Reading a number
 
-1. Work out how many digits the number has from the image's width (width ÷ 28).
-2. Read each cell on its own: crop it and enlarge it (Python with Pillow is available, e.g. crop the cell and resize it 10 times with nearest-neighbour), then decide the digit from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Do not describe the pixels row by row in your reply.
-3. The number is its digits read left to right. A number may start with one or more 0 cells (forms with fixed boxes are filled that way): those zeros do not change its value, so the cells 0 0 4 7 are the number 47.
+1. Find the rows of boxes that hold ink, and on each one how many boxes, from column 0, hold a digit.
+2. Read each box on its own: crop it and enlarge it (Python with Pillow is available, e.g. crop the box and resize it 10 times with nearest-neighbour), then decide the digit from the overall shape of the ink: its loops, strokes and openings, and where the strokes start and end. Do not describe the pixels row by row in your reply.
+3. The number is its digits read left to right. A number may start with one or more 0 boxes (forms with a fixed number of boxes are filled that way): those zeros do not change its value, so the boxes 0 0 4 7 are the number 47.
 
-Check that you have read exactly one digit for every cell of every image before doing any arithmetic.
+Check that you have read exactly one digit for every box that holds ink, and found every row with ink, before doing any arithmetic.
 
 ## The arithmetic
 
-The numbers are taken in the order the person names the images, whatever the files are called: number 1 is the image named first.
+The numbers are taken sheet by sheet, in the order the person names the sheets, whatever the files are called, and on each sheet from the top row down: number 1 is the top number of the sheet named first.
 
 - **Add** (a total or sum): number 1 + number 2 + … + the last.
 - **Subtract**: number 1 minus every later number, in order (number 1 − number 2 − number 3 …). Never reorder them to keep the result positive: it may be negative.
@@ -29,7 +31,7 @@ The numbers are taken in the order the person names the images, whatever the fil
 
 ## The reply
 
-Say briefly what you read in each image, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly one line per number, in order, and then the result line, and nothing else. Each number is written as its value in plain digits, without leading zeros. Here for 6130 minus 2875:
+Say briefly what you read on each sheet, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly one line per number, in order, and then the result line, and nothing else. Each number is written as its value in plain digits, without leading zeros. Here for 6130 minus 2875:
 
 ```
 <answer>
