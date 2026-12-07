@@ -1,7 +1,7 @@
 {
   "prompt": "Our trading agent is about to make a call on NVDA for a growth profile, market's in a bull regime. Can you pull the top 5 memories it should recall from memories.csv? Cutoff is 2026-10-05T21:00:00Z and memories live for 30 days.",
+  "verifier": "verifiers/verifier_001.py",
   "files": {
     "memories.csv": "use-cases/files/001/memories.csv"
-  },
-  "verifier": "verifiers/verifier_001.py"
+  }
 }

@@ -1,0 +1,7 @@
+id,profile,symbol,regime,observed_at,resolved_at,utility
+a1,balanced,SPY,bear,2026-11-01T14:30:00Z,2026-11-04T21:00:00Z,12
+a2,balanced,SPY,bear,2026-11-01T14:30:00Z,2026-11-04T20:59:59Z,90
+a3,balanced,QQQ,bear,2026-11-20T14:30:00Z,2026-12-04T21:00:00Z,5
+a4,balanced,SPY,bull,2026-11-25T14:30:00Z,2026-12-04T21:00:01Z,50
+a5,balanced,SPY,bear,2026-11-28T14:30:00Z,,70
+a6,income,SPY,bear,2026-11-18T14:30:00Z,2026-11-25T21:00:00Z,85

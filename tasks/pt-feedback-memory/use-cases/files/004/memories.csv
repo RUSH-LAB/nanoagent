@@ -1,0 +1,7 @@
+id,profile,symbol,regime,observed_at,resolved_at,utility
+x1,conservative,TLT,bear,2026-09-05T15:00:00Z,2026-10-12T15:00:00Z,40
+x2,conservative,TLT,bear,2026-10-02T15:00:00Z,,55
+x3,conservative,IEF,bull,2026-10-10T15:00:00Z,2026-11-30T15:00:00Z,20
+x4,aggressive,ARKK,bull,2026-03-01T15:00:00Z,2026-03-08T15:00:00Z,15
+x5,conservative,TLT,sideways,2026-08-01T15:00:00Z,2026-08-20T15:00:00Z,65
+x6,aggressive,TLT,bear,2026-11-02T15:00:00Z,2026-11-09T15:00:00Z,-30

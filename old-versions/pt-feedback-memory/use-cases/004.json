@@ -1,7 +1,0 @@
-{
-  "prompt": "Same memory store as before (memories.csv), different query this time: income profile, KO, bear regime, cutoff 2026-10-05T21:00:00Z, 30-day TTL. Top 4 please.",
-  "files": {
-    "memories.csv": "use-cases/files/004/memories.csv"
-  },
-  "verifier": "verifiers/verifier_004.py"
-}

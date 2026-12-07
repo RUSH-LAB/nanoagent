@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got a conservative investor asking about TLT, bear regime, decision cutoff 2026-12-01T21:00:00Z. Memories expire after 60 days. The store is in memories.csv. Give me the top 3 to feed into the prompt.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "memories.csv": "use-cases/files/004/memories.csv"
+  }
+}

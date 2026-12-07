@@ -1,0 +1,7 @@
+{
+  "prompt": "Memory lookup for a balanced profile, SPY, bear regime. Cutoff 2026-12-04T21:00:00Z, TTL 30 days, return up to 10. The store is memories.csv. Some of these are right on the edge timing-wise, so be careful.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "memories.csv": "use-cases/files/003/memories.csv"
+  }
+}

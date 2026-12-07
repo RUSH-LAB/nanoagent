@@ -1,4 +1,0 @@
-{
-  "prompt": "which memories should come back for growth / AAPL / bull? cutoff 2026-06-15T20:00:00Z, ttl 14d, k=4\n\nr-09 growth AAPL bull obs 2026-06-01T13:30:00Z res 2026-06-08T13:30:00Z util 25\nr-03 growth AAPL bull obs 2026-06-01T13:30:00Z res 2026-06-08T13:30:00Z util 25\nr-12 growth AAPL bull obs 2026-06-02T13:30:00Z res 2026-06-09T13:30:00Z util 25\nr-01 growth AAPL bear obs 2026-06-02T13:30:00Z res 2026-06-09T13:30:00Z util 99\nr-07 growth AAPL bull obs 2026-06-03T13:30:00Z res 2026-06-07T13:30:00Z util 30\nr-05 value AAPL bull obs 2026-06-03T13:30:00Z res 2026-06-10T13:30:00Z util 100",
-  "verifier": "verifiers/verifier_005.py"
-}

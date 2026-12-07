@@ -1,0 +1,7 @@
+{
+  "prompt": "which memories should come back for growth / AAPL / bull? cutoff 2026-06-15T20:00:00Z, ttl 14d, top 4. store is memories.csv",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "memories.csv": "use-cases/files/005/memories.csv"
+  }
+}
