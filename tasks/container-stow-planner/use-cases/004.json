@@ -1,0 +1,8 @@
+{
+  "prompt": "Before I send this deck plan to the terminal, can you check whether one swap sorts it out? Files are draft_plan.csv and loading_list.csv. Port order Suva, Lautoka, Levuka, then Savusavu. Plugs at stack 1 tier 2, stack 3 tier 1 and stack 3 tier 3, 63 t per stack, and no more than 27 t between the two sides.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "loading_list.csv": "use-cases/files/004/loading_list.csv",
+    "draft_plan.csv": "use-cases/files/004/draft_plan.csv"
+  }
+}

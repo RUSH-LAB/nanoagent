@@ -1,0 +1,8 @@
+{
+  "prompt": "Our planning tool flagged the draft deck plan for Thursday's sailing. The loading list and the draft are attached as loading_list.csv and draft_plan.csv. We call Kodiak, Dutch Harbor, Akutan, then Adak. Reefer plugs are at stack 1 tier 1, stack 3 tier 1 and stack 4 tier 3, each stack is rated for 58 t, and the chief mate wants port and starboard within 54 t of each other. Which single swap of two boxes would fix the plan?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "loading_list.csv": "use-cases/files/001/loading_list.csv",
+    "draft_plan.csv": "use-cases/files/001/draft_plan.csv"
+  }
+}

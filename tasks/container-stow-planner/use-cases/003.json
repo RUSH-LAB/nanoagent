@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, I'm covering for our planner this week and the deck plan she left (draft_plan.csv, with the loading list in loading_list.csv) is breaking the rules somewhere. The voyage goes Apra, Saipan, Tinian, then Rota. The ship has reefer sockets at stack 2 tier 1, stack 2 tier 2 and stack 3 tier 3, a stack weight limit of 59 tonnes and a port/starboard limit of 35 tonnes. Can it be fixed just by swapping two containers?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "loading_list.csv": "use-cases/files/003/loading_list.csv",
+    "draft_plan.csv": "use-cases/files/003/draft_plan.csv"
+  }
+}
