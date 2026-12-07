@@ -157,7 +157,7 @@ def test_simhash_is_stable_and_near_for_near_texts():
     assert bin(simhash(base) ^ simhash(base + " thirteen")).count("1") < bin(simhash(base) ^ simhash("x y z")).count("1")
 
 
-@pytest.mark.parametrize("name", ["already_tried_bloom.yaml", "already_tried_bloom_small.yaml", "already_tried_exact.yaml", "already_tried_raw.yaml"])
+@pytest.mark.parametrize("name", ["already_tried_bloom.yaml", "already_tried_bloom_small.yaml", "already_tried_exact.yaml", "already_tried_raw.yaml", "already_tried_bloom_block.yaml"])
 def test_packaged_yamls_load(name):
     hooks = get_hooks([f"hooks/{name}"])
     assert hooks is not None

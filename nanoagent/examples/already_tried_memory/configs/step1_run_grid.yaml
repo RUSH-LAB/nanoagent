@@ -11,6 +11,7 @@ tasks:
 
 # none: no memory. exact: a set of every state and action (the upper bound on what memory can do).
 # bloom: 1024 bits, 4 hashes. bloom_small: 64 bits, 3 hashes, so false positives show.
+# bloom_block: bloom that refuses repeats but adds no notes (no tokens where nothing repeats).
 # bloom_persist: bloom, carried across the trials of a seed (memory between retries).
 conditions > dict[step1_run_grid.Memory, step1_run_grid.Condition]:
   none:
@@ -25,12 +26,15 @@ conditions > dict[step1_run_grid.Memory, step1_run_grid.Condition]:
   bloom_small:
     hooks: [hooks/already_tried_bloom_small.yaml]
     persist: false
+  bloom_block:
+    hooks: [hooks/already_tried_bloom_block.yaml]
+    persist: false
   bloom_persist:
     hooks: [hooks/already_tried_bloom.yaml]
     persist: true
 
 run_plugins: [webmem-dead-end-loop, webmem-broken-checkout, webmem-noisy-catalog, webmem-search-dead-links, webmem-linear-signup]
-run_conditions: [none, exact, bloom, bloom_small, bloom_persist]
+run_conditions: [none, exact, bloom, bloom_small, bloom_block, bloom_persist]
 seeds: [1, 2, 3, 4, 5]
 trials: [1, 2, 3]
 # One cell at a time: RUSH Lab's terminal has one CPU, and four cells at once (eight plugin

@@ -43,4 +43,5 @@ bash nanoagent/examples/already_tried_memory/runs/step2_analyze.sh
 | exact | a Python set: never errs, the upper bound |
 | bloom | Bloom filter, 1,024 bits, 4 hashes |
 | bloom_small | Bloom filter, 64 bits, 3 hashes, so false positives show |
+| bloom_block | bloom that refuses repeats and adds no notes, so it costs nothing where nothing repeats |
 | bloom_persist | bloom, saved and carried from trial to trial of a seed: a retry skips what failed before |

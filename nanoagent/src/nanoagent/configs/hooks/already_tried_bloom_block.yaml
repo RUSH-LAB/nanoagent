@@ -1,0 +1,9 @@
+# The already-tried memory as a Bloom filter that only refuses repeats and adds no notes, so it
+# costs no tokens in a run that repeats nothing (see nanoagent/hooks/already_tried.py).
+code: nanoagent.hooks.already_tried
+memory: bloom
+bits: 1024
+hashes: 4
+key: simhash
+threshold: 15
+annotate: false

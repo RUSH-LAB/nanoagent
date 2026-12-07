@@ -49,6 +49,7 @@ class Memory(StrEnum):
     EXACT = "exact"
     BLOOM = "bloom"
     BLOOM_SMALL = "bloom_small"
+    BLOOM_BLOCK = "bloom_block"
     BLOOM_PERSIST = "bloom_persist"
 
 
