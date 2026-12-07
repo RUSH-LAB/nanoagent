@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one. Only four calibration results so far, export attached, all resolved before the cutoff, which is midnight UTC on May 10. Candidate thresholds 40, 50, 70, 90 and 101. Current one is 90. I suspect a couple of candidates come out even, so which do we go with?",
+  "prompt": "Only four calibration signals have resolved since we restarted the model, the export is attached. Cutoff is midnight UTC on May 10. Candidates are 40, 50, 70, 90 and 101, and we're on 90 at the moment. My gut says a couple of them come out even, so which one do we go with?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "feedback.csv": "use-cases/files/003/feedback.csv"

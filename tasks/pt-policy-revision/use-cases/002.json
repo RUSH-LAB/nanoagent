@@ -1,5 +1,5 @@
 {
-  "prompt": "July's forecast feedback export is attached. Revise the threshold as of midnight UTC on July 31. Candidates are 50, 60, 65, 70, 75, 80 and 101, and we currently run at 65. Show me the cost of each candidate too.",
+  "prompt": "Monthly threshold review for July. The journal export is attached. Count what had resolved by midnight UTC at the start of the 31st. We're on 65, and the candidates this time are 50, 60, 65, 70, 75, 80 and 101. Please list each one's cost too, the risk committee wants to see them all.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "feedback.csv": "use-cases/files/002/feedback.csv"

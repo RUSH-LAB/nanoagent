@@ -1,5 +1,5 @@
 {
-  "prompt": "Need to revisit our signal confidence threshold. The feedback export so far is attached. Revising as of midnight UTC on October 1. Candidates are 0, 40, 70, 100 and 101, and we're at 70 now. What should it be?",
+  "prompt": "Time for the quarterly look at our signal's confidence threshold. I've attached everything the journal has so far. Go by what had resolved as of midnight UTC on October 1. We're running at 70 right now, and the options on the table are 0, 40, 70, 100 and 101. Where should it sit?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "feedback.csv": "use-cases/files/001/feedback.csv"
