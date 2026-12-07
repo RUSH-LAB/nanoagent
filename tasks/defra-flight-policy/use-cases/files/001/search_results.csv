@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WNQT-78MB,British Airways,Economy,615.00,Available,No,Outbound,BA 1257,LHR,{{+6d}} 11:05,SIN,{{+7d}} 08:15,13h 10m
-BFQY-5MWD,British Airways,Business,3910.00,Available,No,Outbound,BA 1257,LHR,{{+6d}} 11:05,SIN,{{+7d}} 08:15,13h 10m
-87E4-NHLD,Emirates,Economy,528.00,Available,No,Outbound,EK 2937,LHR,{{+6d}} 14:30,DXB,{{+7d}} 01:35,7h 05m
-87E4-NHLD,Emirates,Economy,528.00,Available,No,Outbound,EK 1575,DXB,{{+7d}} 03:55,SIN,{{+7d}} 15:25,7h 30m
-ZM6G-FMRA,Singapore Airlines,Economy,589.00,Available,No,Outbound,SQ 403,LHR,{{+6d}} 20:40,SIN,{{+7d}} 17:40,13h 00m
-S5LB-FVJD,Singapore Airlines,Business,4050.00,Available,No,Outbound,SQ 403,LHR,{{+6d}} 20:40,SIN,{{+7d}} 17:40,13h 00m
+WNQT-78MB,British Airways,Economy,615.00,Available,No,Outbound,BA 11,LHR,{{+6d}} 11:05,SIN,{{+7d}} 08:15,13h 10m
+BFQY-5MWD,British Airways,Business,3910.00,Available,No,Outbound,BA 11,LHR,{{+6d}} 11:05,SIN,{{+7d}} 08:15,13h 10m
+87E4-NHLD,Emirates,Economy,528.00,Available,No,Outbound,EK 4,LHR,{{+6d}} 14:30,DXB,{{+7d}} 01:35,7h 05m
+87E4-NHLD,Emirates,Economy,528.00,Available,No,Outbound,EK 354,DXB,{{+7d}} 03:55,SIN,{{+7d}} 15:25,7h 30m
+ZM6G-FMRA,Singapore Airlines,Economy,589.00,Available,No,Outbound,SQ 319,LHR,{{+6d}} 20:40,SIN,{{+7d}} 17:40,13h 00m
+S5LB-FVJD,Singapore Airlines,Business,4050.00,Available,No,Outbound,SQ 319,LHR,{{+6d}} 20:40,SIN,{{+7d}} 17:40,13h 00m

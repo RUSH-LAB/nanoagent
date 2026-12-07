@@ -1,5 +1,5 @@
 {
-  "prompt": "ruth adebayo, our biodiversity partnerships manager, sent her request for the SADC biodiversity forum in johannesburg. helen ashworth, her line manager, already approved her flying. ruth wrote: \"Heathrow to Johannesburg on {{+27d|%-d %B}}. The forum opens at 9am on the {{+29d|%o}}. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" The booking tool's results are attached, what should I do with it?",
+  "prompt": "Ruth Adebayo wants business class for the SADC biodiversity forum in Johannesburg. It opens at 9am on {{+29d|%-d %B}} and she flies from Heathrow on the {{+27d|%o}}. Her line manager, Helen Ashworth, has approved the trip itself, but Ruth's request for business is still sitting in Helen's inbox with no answer yet. Ruth is our biodiversity partnerships manager. Search attached, what should I do?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {
