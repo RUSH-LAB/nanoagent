@@ -1,0 +1,4 @@
+{
+  "prompt": "My grandfather used to send my dad letters with lines in a shift cipher, and I just found one in a box. The line is AQHMF SVN DWSQZ QNODR ZMC SGD NKC LZO. Could you figure out the key he used and what it says?",
+  "verifier": "verifiers/verifier_005.py"
+}
