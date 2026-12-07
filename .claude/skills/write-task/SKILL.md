@@ -52,10 +52,11 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 | not natural without a repository | The person would hand over a git repository (its history, tags, branches), which a case cannot hold; a JSON export or pasted log of it is a stand-in. | git-bisect-forensics, commit-semver-bump |
 | needs an account | The job runs against the person's own account or credentials (a mailbox, a cloud console, an authenticated data source). | connect-and-report |
 | the answer changes over time | The right answer depends on when the run happens: current availability, today's prices or weather, the newest papers. A saved snapshot is a stand-in nobody has. | citibike-nearby |
-| live service, pending | The job queries a public live service whose answer for the case is fixed (a past date, a published record), such as arXiv's API, PubMed or a weather archive. Not dropped: parked until the benchmark decides how runs reach such services. | arxiv-daily-digest, arxiv-source, citations-not-on-pubmed, city-weather, catalog-every-source, cite-every-entry |
 | not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
 
-Only "live service, pending" may come back; the others are final for the job as submitted.
+These are final for the job as submitted.
+
+**A live service is fine** when the case's answer from it is fixed: a past date, a published record (arXiv's API, PubMed, a weather archive). The case lists the service's hosts in `"hosts"`, and the agent queries the real service, as a person would. Rate limits are left as they are: an agent that hits one waits and retries, as a person would, and the skill may say what a colleague would ("arXiv asks for 3 seconds between requests"). The verifier holds the facts the service gave for the case, saved once by a script kept in `~/Code/nanoagent-taskgen/<task>/`, and computes EXPECTED from them. Never hand the agent a saved copy of the service's records instead of the service.
 
 ## 3. The environment
 
@@ -78,7 +79,7 @@ Only "live service, pending" may come back; the others are final for the job as 
 
 **The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
-**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. Nothing depends on live data such as weather, prices or today's date: freeze it in a starting file or drop the case.
+**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. No answer changes over time (current prices, today's weather, the newest posts); a live service whose answer for the case is fixed is fine (section 2a).
 
 ## 5. The verifiers
 
@@ -139,7 +140,7 @@ Use cases
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
 - [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, and no sentence exists only to make the task work.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
-- [ ] No case depends on live data.
+- [ ] No answer changes over time; a live service it queries gives a fixed answer and is listed in `hosts`.
 
 Verifiers
 - [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.

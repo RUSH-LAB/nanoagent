@@ -1,33 +1,8 @@
 {
-  "arxiv-source": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "needs live data: the job is finding a paper through live OpenAlex/arXiv searches and downloading its source from export.arxiv.org; no offline code computes the answer, and the verifier could only hold typed-in ids and hashes"
-  },
-  "catalog-every-source": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "its job is querying a rate-limited live catalog API; write-task now drops such jobs rather than hand over a saved copy of the service's records (my export-file rewrite was reverted)"
-  },
-  "citations-not-on-pubmed": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "needs a live service: the answer is which references PubMed's E-utilities (eutils.ncbi.nlm.nih.gov) cannot resolve, so it queries a live, rate-limited API and no offline code computes it"
-  },
-  "cite-every-entry": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "the job is citing calls to a live, rate-limited catalog API (list_sources/check_fresh/get_source with call ids and a call ledger); its natural input is that service, which the benchmark cannot hold, and a transcript of the calls in the prompt is an invented stand-in"
-  },
   "citibike-nearby": {
     "valid": false,
     "category": "the answer changes over time",
     "reason": "needs a live service: the job is current Citi Bike availability from the live GBFS feeds (gbfs.citibikenyc.com); a saved snapshot would be the stand-in write-task forbids, and nobody holds such a file"
-  },
-  "city-weather": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "needs a live service: the answer comes from the Open-Meteo archive API (archive-api.open-meteo.com) for many cities on a past day; a saved copy of its records would be the stand-in write-task forbids"
   },
   "code-optimize": {
     "valid": false,
@@ -74,13 +49,9 @@
     "category": "not made fair",
     "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   },
-  "currency-exchange": {
-    "valid": false,
-    "category": "live service, pending",
-    "reason": "the answer is a conversion at the ECB euro reference rates of a past date, from a public live service whose answer for a case is fixed; the submission reads a saved snapshot of the ECB's history (verifier/data.py, built from eurofxref-hist.csv), a saved copy of the service's records"
-  },
   "gitignore-decision-explainer": {
     "valid": false,
     "category": "no code computes the answer",
-    "reason": "the person's question is what git ignores, but the submission's rules (verifier/rules.py) are an invented subset that git contradicts: a pattern without a slash matches only at the root, * crosses /, a negation re-includes a file inside an excluded directory, and a directory pattern matches a file; nothing in it computes git's real decision"  }
+    "reason": "the person's question is what git ignores, but the submission's rules (verifier/rules.py) are an invented subset that git contradicts: a pattern without a slash matches only at the root, * crosses /, a negation re-includes a file inside an excluded directory, and a directory pattern matches a file; nothing in it computes git's real decision"
+  }
 }
