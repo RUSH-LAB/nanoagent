@@ -1,6 +1,7 @@
 {
-  "prompt": "Dr. Patel from Kearney is presenting at a conference in London and wants to fly out of Denver on January 18. His trip request is approved by his chair and the business office. Here are the agency's options, can you go ahead and book the cheapest one?",
+  "prompt": "Dr. Patel from Kearney is presenting at a conference in London and wants to fly out of Denver on {{+43d|%B %-d}}. His trip request is approved by his chair and the business office. Here are the agency's options, can you go ahead and book the cheapest one?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

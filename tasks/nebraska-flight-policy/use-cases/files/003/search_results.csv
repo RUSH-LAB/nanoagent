@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-MXWA-DBEG,Southwest Airlines,Economy,311.00,Available,Yes,Outbound,WN 1845,DEN,2027-01-11 06:35,BOS,2027-01-11 12:35,4h 00m
-KEZ3-8X9N,United Airlines,Economy,286.00,Available,No,Outbound,UA 1388,DEN,2027-01-11 08:00,BOS,2027-01-11 13:55,3h 55m
-LPGN-J8RN,Delta Air Lines,Economy,241.00,Available,No,Outbound,DL 1156,DEN,2027-01-11 11:10,MSP,2027-01-11 14:10,2h 00m
-LPGN-J8RN,Delta Air Lines,Economy,241.00,Available,No,Outbound,DL 2302,MSP,2027-01-11 15:05,BOS,2027-01-11 18:50,2h 45m
-5HPG-DRQZ,United Airlines,Economy,259.00,Available,No,Outbound,UA 702,DEN,2027-01-11 13:30,BOS,2027-01-11 19:25,3h 55m
+MXWA-DBEG,Southwest Airlines,Economy,311.00,Available,Yes,Outbound,WN 1845,DEN,{{+36d}} 06:35,BOS,{{+36d}} 12:35,4h 00m
+KEZ3-8X9N,United Airlines,Economy,286.00,Available,No,Outbound,UA 1388,DEN,{{+36d}} 08:00,BOS,{{+36d}} 13:55,3h 55m
+LPGN-J8RN,Delta Air Lines,Economy,241.00,Available,No,Outbound,DL 1156,DEN,{{+36d}} 11:10,MSP,{{+36d}} 14:10,2h 00m
+LPGN-J8RN,Delta Air Lines,Economy,241.00,Available,No,Outbound,DL 2302,MSP,{{+36d}} 15:05,BOS,{{+36d}} 18:50,2h 45m
+5HPG-DRQZ,United Airlines,Economy,259.00,Available,No,Outbound,UA 702,DEN,{{+36d}} 13:30,BOS,{{+36d}} 19:25,3h 55m

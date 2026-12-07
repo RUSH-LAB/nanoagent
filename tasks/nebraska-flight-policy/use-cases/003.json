@@ -1,6 +1,7 @@
 {
-  "prompt": "Tom needs to be in Boston for the extension advisory board meeting, which starts at 6:30pm on Monday January 11. He'll fly out of Denver that day. His request is approved. Which flight should I book?",
+  "prompt": "Tom needs to be in Boston for the extension advisory board meeting, which starts at 6:30pm on {{+36d|%A %B %-d}}. He'll fly out of Denver that day. His request is approved. Which flight should I book?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

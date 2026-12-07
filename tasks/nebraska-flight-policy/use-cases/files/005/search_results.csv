@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-YU3N-X2C3,Delta Air Lines,Economy,248.00,Available,No,Outbound,DL 1214,DEN,2027-01-07 07:55,ATL,2027-01-07 13:05,3h 10m
-727H-HCEF,United Airlines,Economy,263.00,Available,No,Outbound,UA 1730,DEN,2027-01-07 10:20,ATL,2027-01-07 15:35,3h 15m
-TFUV-BUTJ,Frontier Airlines,Economy,171.00,Available,No,Outbound,F9 1452,DEN,2027-01-07 13:45,ATL,2027-01-07 18:55,3h 10m
+YU3N-X2C3,Delta Air Lines,Economy,248.00,Available,No,Outbound,DL 1214,DEN,{{+32d}} 07:55,ATL,{{+32d}} 13:05,3h 10m
+727H-HCEF,United Airlines,Economy,263.00,Available,No,Outbound,UA 1730,DEN,{{+32d}} 10:20,ATL,{{+32d}} 15:35,3h 15m
+TFUV-BUTJ,Frontier Airlines,Economy,171.00,Available,No,Outbound,F9 1452,DEN,{{+32d}} 13:45,ATL,{{+32d}} 18:55,3h 10m

@@ -1,6 +1,7 @@
 {
-  "prompt": "Professor Shaw is going to the conference in Atlanta on January 7 (her trip's approved) and her husband David is coming along. Can you book him on the same Delta flight as her? Search results attached.",
+  "prompt": "Professor Shaw is going to the conference in Atlanta on {{+32d|%B %-d}} (her trip's approved) and her husband David is coming along. Can you book him on the same Delta flight as her? Search results attached.",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }
