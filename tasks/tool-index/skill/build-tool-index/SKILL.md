@@ -5,7 +5,7 @@ description: Build a compact one-line-per-tool index from a tool list (names and
 
 # Building a compact tool index
 
-The tool list is a JSON array of tools, each with a `name` and usually a `description` (missing, `null`, empty or only whitespace counts as no description); other fields such as `parameters` don't matter. The order of the list doesn't matter either.
+The tool list is a JSON array of tools, each with a `name` and usually a `description` (missing, `null`, empty or only whitespace counts as no description); other fields such as `inputSchema` don't matter. The order of the list doesn't matter either.
 
 ## Repeated names
 

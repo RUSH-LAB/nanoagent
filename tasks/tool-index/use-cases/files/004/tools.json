@@ -1,8 +1,8 @@
 [
   {
     "name": "search",
-    "description": "Searches the knowledge base.",
-    "parameters": {
+    "description": "Search the product documentation. Returns matching pages with their ids and titles.",
+    "inputSchema": {
       "type": "object",
       "properties": {
         "query": {
@@ -15,69 +15,33 @@
     }
   },
   {
-    "name": "fetch_url",
-    "description": "Fetches a web page as text.",
-    "parameters": {
+    "name": "fetch",
+    "description": "Fetch a documentation page by id and return its full text.",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "url": {
+        "id": {
           "type": "string"
         }
       },
       "required": [
-        "url"
+        "id"
       ]
     }
   },
   {
-    "name": "summarize",
-    "description": "Summarizes a document in three sentences.",
-    "parameters": {
+    "name": "list_versions",
+    "description": "List the documentation versions that can be searched.",
+    "inputSchema": {
       "type": "object",
-      "properties": {
-        "text": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "text"
-      ]
-    }
-  },
-  {
-    "name": "Search",
-    "description": "Searches the ticket tracker. Returns ticket ids.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "query": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "query"
-      ]
-    }
-  },
-  {
-    "name": "fetch_url",
-    "description": "Fetches a URL and returns its HTML.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "url": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "url"
-      ]
+      "properties": {},
+      "required": []
     }
   },
   {
     "name": "search",
-    "description": "Full-text search over uploaded files.",
-    "parameters": {
+    "description": "Search the web and return the top results with titles, URLs and snippets.",
+    "inputSchema": {
       "type": "object",
       "properties": {
         "query": {
@@ -90,20 +54,32 @@
     }
   },
   {
-    "name": "translate",
-    "description": "Translates text between languages.",
-    "parameters": {
+    "name": "fetch",
+    "description": "Fetch a URL and return the page as Markdown. Scripts and styles are removed.",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "text": {
-          "type": "string"
-        },
-        "target": {
+        "url": {
           "type": "string"
         }
       },
       "required": [
-        "text"
+        "url"
+      ]
+    }
+  },
+  {
+    "name": "summarize_url",
+    "description": "Fetch a URL and summarize the page in a few sentences.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
       ]
     }
   }

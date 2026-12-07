@@ -1,16 +1,172 @@
 [
-  {"name": "find_slots", "description": "Finds open meeting slots across every invited calendar, skipping holidays and any blocked focus time. Results are sorted by start time.", "parameters": {"type": "object", "properties": {"duration": {"type": "integer"}, "attendees": {"type": "array", "items": {"type": "string"}}}, "required": ["duration"]}},
-  {"name": "merge_contacts", "description": "Merges duplicate contacts that share one email address or phone number, then keeps the newest entry. Older entries are archived, not deleted.", "parameters": {"type": "object", "properties": {"dry_run": {"type": "boolean"}}, "required": []}},
-  {"name": "add_days", "description": "Adds days to a date, e.g. weekends.", "parameters": {"type": "object", "properties": {"date": {"type": "string"}, "days": {"type": "integer"}}, "required": ["date", "days"]}},
-  {"name": "pick_source", "description": "Uses e.g. The calendar feed. Falls back to local time.", "parameters": {"type": "object", "properties": {"source": {"type": "string"}}, "required": []}},
-  {"name": "ping_service", "description": "Checks that the service is up and answering", "parameters": {"type": "object", "properties": {}, "required": []}},
-  {"name": "ask_user", "description": "Asks the user a question? Waits for the reply! Then returns it. Times out after a minute.", "parameters": {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}},
-  {"name": "export_notes", "description": "Exports notes as Markdown.\n\n  Each note becomes one file.", "parameters": {"type": "object", "properties": {"folder": {"type": "string"}}, "required": []}},
-  {"name": "Export_notes", "description": "  Exports   notes as plain\ttext,\none file per folder.", "parameters": {"type": "object", "properties": {"folder": {"type": "string"}}, "required": []}},
-  {"name": "log_event", "description": "", "parameters": {"type": "object", "properties": {"event": {"type": "string"}}, "required": ["event"]}},
-  {"name": "clear_cache", "parameters": {"type": "object", "properties": {}, "required": []}},
-  {"name": "noop", "description": " \n\t ", "parameters": {"type": "object", "properties": {}, "required": []}},
-  {"name": "hash_blob", "description": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 is the test vector for this hash. Others are optional.", "parameters": {"type": "object", "properties": {"blob": {"type": "string"}}, "required": ["blob"]}},
-  {"name": "Zeta_sync", "description": "Syncs the zeta store. Runs nightly.", "parameters": {"type": "object", "properties": {}, "required": []}},
-  {"name": "alpha_sync", "description": "Syncs the alpha store.", "parameters": {"type": "object", "properties": {}, "required": []}}
+  {
+    "name": "read_text_file",
+    "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Only works within allowed directories.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "read_multiple_files",
+    "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths"
+      ]
+    }
+  },
+  {
+    "name": "write_file",
+    "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "edit_file",
+    "description": "Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "edits": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "list_directory",
+    "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "search_files",
+    "description": "Recursively search for files and directories matching a glob pattern, e.g. *.py or **/test_*.py, starting from the given path. Returns full paths to all matching items.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "get_file_info",
+    "description": "Retrieve detailed metadata about a file or directory. Returns size, creation time, last modified time, permissions, and type.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "grep_files",
+    "description": "Search file contents for a regular expression across the allowed\n        directories and return each matching line with its path and line number.\n\n        Binary files are skipped.\n        ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ]
+    }
+  },
+  {
+    "name": "tail_log",
+    "description": "Return the last lines of a log file under the allowed directories, following rotated files such as app.log.1 when the current file is shorter than requested. Defaults to 100 lines.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "archive_directory",
+    "description": "Compress a directory to a zip file next to it, keeping the folder structure and file timestamps, and skipping any files listed in the .gitignore at its root. The original directory is not changed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "get_server_version",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
 ]

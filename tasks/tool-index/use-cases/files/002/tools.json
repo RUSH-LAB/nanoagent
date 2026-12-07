@@ -1,6 +1,134 @@
 [
-  {"name": "send_note", "description": "Sends a note to a contact.", "parameters": {"type": "object", "properties": {"to": {"type": "string"}}, "required": ["to"]}},
-  {"name": "list_notes", "description": "Lists notes in a folder.", "parameters": {"type": "object", "properties": {"folder": {"type": "string"}}, "required": []}},
-  {"name": "send_note", "description": "Sends a note by email. Needs an address.", "parameters": {"type": "object", "properties": {"address": {"type": "string"}}, "required": ["address"]}},
-  {"name": "Send_note", "description": "Sends a note now.", "parameters": {"type": "object", "properties": {}, "required": []}}
+  {
+    "name": "create_note",
+    "description": "Creates a note in the given notebook. The title is taken from the first line when none is given.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "notebook": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebook"
+      ]
+    }
+  },
+  {
+    "name": "get_note",
+    "description": "Returns a note's title, body, tags and last edited time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "note_id"
+      ]
+    }
+  },
+  {
+    "name": "append_to_note",
+    "description": "Adds text to the end of an existing note, on a new line.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "note_id"
+      ]
+    }
+  },
+  {
+    "name": "search_notes",
+    "description": "Can't remember which notebook a note is in? Searches every notebook by title and body text. Returns up to 20 matches, newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "list_notebooks",
+    "description": "Lists your notebooks with the number of notes in each.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "daily_note",
+    "description": "Opens today's daily note, creating it from the daily note template if it doesn't exist yet.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "tag_note",
+    "description": "",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "note_id"
+      ]
+    }
+  },
+  {
+    "name": "export_notebook",
+    "description": "Exports a whole notebook as a zip of Markdown files with front matter for tags and dates, and puts each note's attachments in a folder beside it. Large notebooks can take a minute.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "notebook": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "notebook"
+      ]
+    }
+  },
+  {
+    "name": "delete_note",
+    "description": "Moves a note to the trash. Notes stay in the trash for 30 days before they are deleted for good.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "note_id"
+      ]
+    }
+  }
 ]

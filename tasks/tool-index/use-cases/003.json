@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the tool listing from our code-hosting server (attached). Please build the compact index for it so I can paste it into the docs.",
+  "prompt": "Our support agent gets both the wiki server's tools and the issue tracker's, so I dumped both listings into one file (attached). Please build the compact index for it so I can paste it into the docs.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "tools.json": "use-cases/files/003/tools.json"

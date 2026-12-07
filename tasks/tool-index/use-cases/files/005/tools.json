@@ -1,122 +1,122 @@
 [
   {
-    "name": "set_scene",
-    "description": "https://hooks.example-automation.internal/v3/organizations/acme-home/automations/trigger-by-scene-name-and-room is called for every scene change. Scenes are per room.",
-    "parameters": {
+    "name": "HassTurnOn",
+    "description": "Turns on/opens/presses a device or entity. For locks, this performs a 'lock' action. Use for requests such as 'turn on', 'activate', 'enable', or 'lock'.",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "scene": {
+        "name": {
+          "type": "string"
+        },
+        "area": {
           "type": "string"
         }
       },
       "required": [
-        "scene"
+        "name"
       ]
     }
   },
   {
-    "name": "lights_on",
-    "description": "Turns on the lights in a room, at the last brightness used unless a level from one to a hundred is",
-    "parameters": {
+    "name": "HassTurnOff",
+    "description": "Turns off/closes a device or entity. For locks, this performs an 'unlock' action. Use for requests such as 'turn off', 'deactivate', 'disable', or 'unlock'.",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "room": {
+        "name": {
+          "type": "string"
+        },
+        "area": {
           "type": "string"
         }
       },
       "required": [
-        "room"
+        "name"
       ]
     }
   },
   {
-    "name": "lights_off",
-    "description": "Turns off the lights in a room, or in every room of the house when no room is given, then confirms it.",
-    "parameters": {
+    "name": "HassLightSet",
+    "description": "Sets the brightness percentage or color of a light",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "room": {
+        "name": {
           "type": "string"
+        },
+        "brightness": {
+          "type": "integer"
         }
       },
       "required": [
-        "room"
+        "name"
       ]
     }
   },
   {
-    "name": "thermostat",
-    "description": "Sets the target temperature in degrees Celsius.\nRange: 5 to 30. Out of range is rejected.",
-    "parameters": {
+    "name": "HassClimateSetTemperature",
+    "description": "Sets the target temperature of a climate device or entity",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "celsius": {
+        "temperature": {
           "type": "number"
         }
       },
       "required": [
-        "celsius"
+        "temperature"
       ]
     }
   },
   {
-    "name": "lock_door",
-    "description": "Locks a door. e.g. Front or back.",
-    "parameters": {
+    "name": "HassMediaPause",
+    "description": "Pauses a media player",
+    "inputSchema": {
       "type": "object",
       "properties": {
-        "door": {
+        "name": {
           "type": "string"
         }
       },
       "required": [
-        "door"
+        "name"
       ]
     }
   },
   {
-    "name": "Lock_door",
-    "description": "Locks a door and arms the alarm.",
-    "parameters": {
+    "name": "GetLiveContext",
+    "description": "Provides real-time information about the CURRENT state, value, or mode of devices, sensors, entities, or areas. Use this tool for questions like 'is the front door locked?' or 'what is the temperature in the kitchen?'.",
+    "inputSchema": {
       "type": "object",
-      "properties": {
-        "door": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "door"
-      ]
+      "properties": {},
+      "required": []
     }
   },
   {
-    "name": "camera_snapshot",
+    "name": "good_night",
+    "description": "Turns off every light except the hallway night light, locks the front and back doors and sets the thermostat to 18 degrees.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "leaving_home",
+    "description": "Run when everyone has left: lights off, doors locked, robot vacuum started.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "movie_time",
     "description": "",
-    "parameters": {
+    "inputSchema": {
       "type": "object",
-      "properties": {
-        "camera": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "camera"
-      ]
-    }
-  },
-  {
-    "name": "away_mode",
-    "description": "Puts the house in away mode... Lights follow a schedule.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "on": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "on"
-      ]
+      "properties": {},
+      "required": []
     }
   }
 ]
