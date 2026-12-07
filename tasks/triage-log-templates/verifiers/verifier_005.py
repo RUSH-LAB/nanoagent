@@ -1,4 +1,4 @@
-"""Verifier for triage-log-templates case 005: the student's log for seed 19, 600 lines (triage.py)."""
+"""Verifier for triage-log-templates case 005: the prod.log the person attached (triage.py)."""
 
 from triage import answer, check_answer
 

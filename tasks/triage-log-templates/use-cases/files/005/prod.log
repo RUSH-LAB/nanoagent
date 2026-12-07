@@ -1,600 +1,600 @@
-2026-10-31T12:00:00Z INFO auth Token refreshed for user 191922 expires in 244605 seconds
-2026-10-31T12:00:01Z ERROR gateway Upstream 10.27.129.214:37513 refused connection on retry 108835 of 5
-2026-10-31T12:00:02Z INFO auth Token refreshed for user 153884 expires in 738572 seconds
-2026-10-31T12:00:03Z INFO payments Charge 0a76c7c9-848d-bf48-cc9c-f4d67c6a8634 captured amount 710.39 currency "USD"
-2026-10-31T12:00:04Z WARN search Cache miss ratio 88.87 above threshold 246.48
-2026-10-31T12:00:05Z INFO auth User 562318 logged in from 10.185.84.233 session 821b3df6-ab5e-fe81-1207-35f893d31e5b
-2026-10-31T12:00:06Z INFO gateway GET /api/orders/700241 returned 200 in 4165ms
-2026-10-31T12:00:07Z INFO search Query "promo refund" returned 335776 hits in 3252ms
-2026-10-31T12:00:08Z INFO search Query "invoice invoice" returned 728053 hits in 6207ms
-2026-10-31T12:00:09Z INFO gateway Accepted connection from 10.102.107.138:22561
-2026-10-31T12:00:10Z INFO inventory Reserved 422038 units of sku 9bf2953642 in warehouse 771143
-2026-10-31T12:00:11Z INFO notifier Sent email to user 269361 with template "zulu echo"
-2026-10-31T12:00:12Z INFO search Query "refund kilo" returned 221594 hits in 3314ms
-2026-10-31T12:00:13Z INFO orders Order 64a9319b-fa4b-104f-c10e-f32920d975a5 created with 366389 items total 24.44
-2026-10-31T12:00:14Z INFO gateway GET /api/orders/820094 returned 200 in 5039ms
-2026-10-31T12:00:15Z ERROR orders Database timeout after 863ms on shard 778271 query 0xb754
-2026-10-31T12:00:16Z INFO search Query "promo refund" returned 926525 hits in 7397ms
-2026-10-31T12:00:17Z INFO gateway GET /api/orders/795836 returned 200 in 854ms
-2026-10-31T12:00:18Z INFO billing Invoice 528355 generated for account 0xf98f
-2026-10-31T12:00:19Z INFO auth User 443914 logged in from 10.193.212.104 session a633a5cf-6f51-724b-34d7-cb56989381da
-2026-10-31T12:00:20Z INFO billing Invoice 700762 generated for account 0xc519
-2026-10-31T12:00:21Z ERROR auth Token signature invalid for session 21f4ee7f-3d29-9c1a-fcdd-1aa233ca930a from 10.180.86.187
-2026-10-31T12:00:22Z WARN search Cache miss ratio 160.27 above threshold 383.90
-2026-10-31T12:00:23Z INFO gateway GET /api/orders/906269 returned 200 in 4407ms
-2026-10-31T12:00:24Z WARN auth Failed login for user "zulu invoice" from 10.178.218.203
-2026-10-31T12:00:25Z INFO orders Order d1b33db8-f7a0-2917-d147-a891030bf408 created with 337113 items total 500.37
-2026-10-31T12:00:26Z INFO gateway GET /api/orders/360144 returned 200 in 6948ms
-2026-10-31T12:00:27Z WARN auth Failed login for user "alpha alpha" from 10.51.99.111
-2026-10-31T12:00:28Z INFO search Query "quota promo" returned 850713 hits in 8973ms
-2026-10-31T12:00:29Z INFO gateway GET /api/orders/437262 returned 200 in 1540ms
-2026-10-31T12:00:30Z INFO gateway GET /api/orders/313924 returned 200 in 3180ms
-2026-10-31T12:00:31Z INFO notifier Sent email to user 71081 with template "bravo invoice"
-2026-10-31T12:00:32Z ERROR gateway Upstream 10.19.56.35:25176 refused connection on retry 778508 of 5
-2026-10-31T12:00:33Z INFO payments Charge 23f315f0-ec60-d6f7-f42e-76a593ffbf0e captured amount 485.67 currency "USD"
-2026-10-31T12:00:34Z WARN auth Failed login for user "echo alpha" from 10.102.20.67
-2026-10-31T12:00:35Z INFO gateway Accepted connection from 10.224.239.172:6853
-2026-10-31T12:00:36Z INFO auth User 46051 logged in from 10.141.165.191 session c8e7f1ea-fd3a-1107-38b5-788f53460b56
-2026-10-31T12:00:37Z INFO auth Token refreshed for user 810882 expires in 818861 seconds
-2026-10-31T12:00:38Z INFO search Query "quota delta" returned 227681 hits in 8633ms
-2026-10-31T12:00:39Z INFO gateway GET /api/orders/132019 returned 200 in 5173ms
-2026-10-31T12:00:40Z INFO gateway Accepted connection from 10.132.68.83:5072
-2026-10-31T12:00:41Z INFO orders Order 3fad0c6e-8b30-cade-139d-b0fa75573213 created with 904581 items total 531.64
-2026-10-31T12:00:42Z INFO payments Charge 926847ca-0890-dd36-0d20-93e21b20e03a captured amount 415.39 currency "USD"
-2026-10-31T12:00:43Z INFO gateway GET /api/orders/14886 returned 200 in 3006ms
-2026-10-31T12:00:44Z INFO search Query "quota invoice" returned 296375 hits in 2815ms
-2026-10-31T12:00:45Z INFO notifier Sent email to user 30427 with template "cart alpha"
-2026-10-31T12:00:46Z INFO gateway GET /api/orders/175492 returned 200 in 587ms
-2026-10-31T12:00:47Z INFO auth User 827964 logged in from 10.108.49.190 session 89a2b896-64a3-4e65-62ee-e3686d8d9d0f
-2026-10-31T12:00:48Z INFO auth User 889689 logged in from 10.53.13.33 session ac935d90-38f8-2cdc-9115-a402d66dd58c
-2026-10-31T12:00:49Z INFO billing Invoice 177408 generated for account 0x4a18
-2026-10-31T12:00:50Z WARN inventory Stock for sku 7807a3fcbe below 701231 units
-2026-10-31T12:00:51Z WARN gateway Slow upstream 10.232.216.33:36359 took 8697ms
-2026-10-31T12:00:52Z INFO gateway Accepted connection from 10.193.64.252:55787
-2026-10-31T12:00:53Z WARN gateway Slow upstream 10.249.25.26:45436 took 638ms
-2026-10-31T12:00:54Z ERROR billing Failed to write /var/lib/billing/batch-851/part-43.parquet with disk usage 670.62 percent
-2026-10-31T12:00:55Z INFO auth Token refreshed for user 77286 expires in 901001 seconds
-2026-10-31T12:00:56Z ERROR payments Payment provider returned 502 for charge 6631622c-133b-b48d-af13-c7d4ee003c5a
-2026-10-31T12:00:57Z WARN gateway Slow upstream 10.235.218.244:3201 took 4104ms
-2026-10-31T12:00:58Z INFO auth User 420970 logged in from 10.173.37.116 session 5731a370-7ea9-e16c-c50c-b3a923a8fb1f
-2026-10-31T12:00:59Z INFO gateway Accepted connection from 10.58.141.83:45914
-2026-10-31T12:01:00Z INFO auth User 522035 logged in from 10.37.231.71 session 81080e2f-5659-8582-9160-b9cf79fb8ff5
-2026-10-31T12:01:01Z WARN auth Failed login for user "delta cart" from 10.36.133.131
-2026-10-31T12:01:02Z INFO orders Order 98fa17ee-0c60-cce1-4da0-439a404c245f created with 727193 items total 186.43
-2026-10-31T12:01:03Z WARN search Cache miss ratio 687.93 above threshold 0.59
-2026-10-31T12:01:04Z INFO gateway GET /api/orders/143313 returned 200 in 4435ms
-2026-10-31T12:01:05Z INFO auth Token refreshed for user 947240 expires in 880076 seconds
-2026-10-31T12:01:06Z INFO gateway GET /api/orders/122807 returned 200 in 2758ms
-2026-10-31T12:01:07Z INFO billing Invoice 547128 generated for account 0xead0
-2026-10-31T12:01:08Z INFO gateway Accepted connection from 10.238.151.245:59003
-2026-10-31T12:01:09Z INFO search Query "alpha quota" returned 994736 hits in 6376ms
-2026-10-31T12:01:10Z INFO gateway GET /api/orders/41177 returned 200 in 726ms
-2026-10-31T12:01:11Z INFO gateway GET /api/orders/211100 returned 200 in 8464ms
-2026-10-31T12:01:12Z ERROR billing Failed to write /var/lib/billing/batch-868/part-42.parquet with disk usage 48.62 percent
-2026-10-31T12:01:13Z INFO gateway GET /api/orders/799731 returned 200 in 1840ms
-2026-10-31T12:01:14Z INFO gateway GET /api/orders/606458 returned 200 in 8197ms
-2026-10-31T12:01:15Z INFO gateway GET /api/orders/635517 returned 200 in 3724ms
-2026-10-31T12:01:16Z INFO inventory Reserved 792604 units of sku 57e72840b0 in warehouse 516334
-2026-10-31T12:01:17Z INFO gateway GET /api/orders/495232 returned 200 in 3737ms
-2026-10-31T12:01:18Z WARN gateway Slow upstream 10.41.52.211:64865 took 1474ms
-2026-10-31T12:01:19Z INFO notifier Sent email to user 454751 with template "invoice alpha"
-2026-10-31T12:01:20Z INFO gateway Accepted connection from 10.68.196.42:12446
-2026-10-31T12:01:21Z WARN auth Failed login for user "bravo quota" from 10.90.239.160
-2026-10-31T12:01:22Z INFO billing Invoice 644593 generated for account 0x7bd2
-2026-10-31T12:01:23Z INFO auth User 647467 logged in from 10.134.181.183 session 92025b42-3c04-fb1b-7a03-6ae75a0e56ef
-2026-10-31T12:01:24Z INFO search Query "refund kilo" returned 827142 hits in 354ms
-2026-10-31T12:01:25Z INFO auth Token refreshed for user 909603 expires in 676669 seconds
-2026-10-31T12:01:26Z WARN gateway Slow upstream 10.39.150.54:39815 took 8967ms
-2026-10-31T12:01:27Z INFO orders Order ec102d44-0541-2b87-812b-83cc4eeb30ee created with 569650 items total 591.50
-2026-10-31T12:01:28Z WARN inventory Stock for sku 9563729483 below 428153 units
-2026-10-31T12:01:29Z INFO gateway GET /api/orders/487120 returned 200 in 7888ms
-2026-10-31T12:01:30Z INFO gateway GET /api/orders/173096 returned 200 in 6103ms
-2026-10-31T12:01:31Z INFO notifier Sent email to user 272613 with template "quota echo"
-2026-10-31T12:01:32Z INFO orders Order 6e8419e8-5e7c-76df-2730-d7732e32f068 created with 751853 items total 575.75
-2026-10-31T12:01:33Z INFO auth User 216871 logged in from 10.69.161.195 session cb349b1a-7075-88a5-aaca-44584560fe65
-2026-10-31T12:01:34Z WARN inventory Stock for sku 99eb62e5af below 922814 units
-2026-10-31T12:01:35Z INFO gateway Accepted connection from 10.33.45.221:53745
-2026-10-31T12:01:36Z ERROR gateway Upstream 10.67.183.129:32344 refused connection on retry 217385 of 5
-2026-10-31T12:01:37Z INFO gateway GET /api/orders/307543 returned 200 in 2189ms
-2026-10-31T12:01:38Z INFO auth User 585555 logged in from 10.71.170.89 session 3273f41c-e5e5-e8ff-4d16-beeca4fdf336
-2026-10-31T12:01:39Z INFO gateway Accepted connection from 10.200.127.196:42195
-2026-10-31T12:01:40Z INFO gateway Accepted connection from 10.130.36.33:36545
-2026-10-31T12:01:41Z INFO search Query "kilo kilo" returned 411601 hits in 5180ms
-2026-10-31T12:01:42Z INFO orders Order d64c9783-12f8-7f48-6be2-11f8d32b3ee0 created with 846508 items total 756.76
-2026-10-31T12:01:43Z INFO orders Order d2dd1ba9-9161-f85f-f30b-4cfaad0516d9 created with 606844 items total 414.98
-2026-10-31T12:01:44Z INFO orders Order bfdfa885-c4fb-e9e8-2de1-174f609ef672 created with 864911 items total 287.51
-2026-10-31T12:01:45Z ERROR auth Token signature invalid for session 39e8fde5-020a-21a1-446c-eae1fb958042 from 10.195.118.132
-2026-10-31T12:01:46Z INFO inventory Reserved 564291 units of sku 262813b9c9 in warehouse 859401
-2026-10-31T12:01:47Z INFO gateway GET /api/orders/527394 returned 200 in 5185ms
-2026-10-31T12:01:48Z INFO gateway GET /api/orders/479921 returned 200 in 1130ms
-2026-10-31T12:01:49Z INFO gateway GET /api/orders/939282 returned 200 in 7208ms
-2026-10-31T12:01:50Z INFO notifier Sent email to user 950321 with template "refund echo"
-2026-10-31T12:01:51Z WARN auth Failed login for user "kilo promo" from 10.185.60.17
-2026-10-31T12:01:52Z INFO auth User 67279 logged in from 10.24.90.193 session 816cae73-9cb9-c48b-a2ad-77e560dc47f7
-2026-10-31T12:01:53Z INFO gateway GET /api/orders/143317 returned 200 in 6322ms
-2026-10-31T12:01:54Z INFO search Query "lima kilo" returned 712580 hits in 1942ms
-2026-10-31T12:01:55Z INFO inventory Reserved 865471 units of sku 2f606edc42 in warehouse 548358
-2026-10-31T12:01:56Z INFO orders Order 758c933d-9c37-49ef-c325-1f9261146bec created with 744088 items total 881.55
-2026-10-31T12:01:57Z INFO search Query "quota promo" returned 38472 hits in 7052ms
-2026-10-31T12:01:58Z INFO gateway Accepted connection from 10.188.154.219:5122
-2026-10-31T12:01:59Z INFO auth Token refreshed for user 972834 expires in 318557 seconds
-2026-10-31T12:02:00Z INFO search Query "bravo lima" returned 274007 hits in 300ms
-2026-10-31T12:02:01Z INFO inventory Reserved 665408 units of sku 320b44de65 in warehouse 516402
-2026-10-31T12:02:02Z WARN auth Failed login for user "delta lima" from 10.122.71.193
-2026-10-31T12:02:03Z WARN gateway Slow upstream 10.185.153.88:38020 took 3532ms
-2026-10-31T12:02:04Z INFO gateway GET /api/orders/785478 returned 200 in 7722ms
-2026-10-31T12:02:05Z INFO orders Order 671507ed-3cac-4f11-b419-71095b34f4b1 created with 405729 items total 980.29
-2026-10-31T12:02:06Z INFO gateway GET /api/orders/702127 returned 200 in 1723ms
-2026-10-31T12:02:07Z INFO notifier Sent email to user 968105 with template "cart bravo"
-2026-10-31T12:02:08Z INFO search Query "delta zulu" returned 560125 hits in 815ms
-2026-10-31T12:02:09Z INFO gateway Accepted connection from 10.224.250.137:12645
-2026-10-31T12:02:10Z INFO orders Order c18f5ad0-3ddd-afcc-9380-1cbca1b65063 created with 553853 items total 535.52
-2026-10-31T12:02:11Z INFO auth User 484592 logged in from 10.85.35.10 session 7f9fbe53-7d98-5f6c-5666-255c681e7097
-2026-10-31T12:02:12Z INFO gateway GET /api/orders/290076 returned 200 in 7983ms
-2026-10-31T12:02:13Z WARN inventory Stock for sku 84c8e602bb below 926047 units
-2026-10-31T12:02:14Z INFO search Query "kilo cart" returned 78651 hits in 1741ms
-2026-10-31T12:02:15Z WARN auth Failed login for user "bravo delta" from 10.219.235.220
-2026-10-31T12:02:16Z INFO gateway GET /api/orders/669475 returned 200 in 7702ms
-2026-10-31T12:02:17Z WARN auth Failed login for user "zulu echo" from 10.139.124.170
-2026-10-31T12:02:18Z INFO auth Token refreshed for user 125455 expires in 119475 seconds
-2026-10-31T12:02:19Z INFO gateway GET /api/orders/93723 returned 200 in 2106ms
-2026-10-31T12:02:20Z WARN auth Failed login for user "invoice quota" from 10.19.255.5
-2026-10-31T12:02:21Z INFO auth User 925674 logged in from 10.103.173.142 session 1bb4bc8c-a349-b31b-8ad3-3740add3adf5
-2026-10-31T12:02:22Z INFO search Query "invoice kilo" returned 956207 hits in 1627ms
-2026-10-31T12:02:23Z INFO search Query "cart invoice" returned 340335 hits in 5285ms
-2026-10-31T12:02:24Z INFO billing Invoice 523133 generated for account 0xd92e
-2026-10-31T12:02:25Z INFO payments Charge 16259276-53fa-bbde-c8d8-a85028918fda captured amount 893.28 currency "USD"
-2026-10-31T12:02:26Z WARN inventory Stock for sku 2f85916159 below 36505 units
-2026-10-31T12:02:27Z INFO inventory Reserved 160846 units of sku 9bd8bcabec in warehouse 986096
-2026-10-31T12:02:28Z WARN gateway Slow upstream 10.189.230.161:41167 took 2088ms
-2026-10-31T12:02:29Z ERROR billing Failed to write /var/lib/billing/batch-596/part-42.parquet with disk usage 388.59 percent
-2026-10-31T12:02:30Z INFO orders Order 1f13a8f8-d669-134c-b66a-1ae4ddd427bc created with 383045 items total 766.94
-2026-10-31T12:02:31Z INFO gateway GET /api/orders/840773 returned 200 in 6850ms
-2026-10-31T12:02:32Z INFO search Query "zulu invoice" returned 410829 hits in 1998ms
-2026-10-31T12:02:33Z INFO gateway GET /api/orders/378406 returned 200 in 6130ms
-2026-10-31T12:02:34Z ERROR payments Payment provider returned 502 for charge f95958c4-7dd4-0d5f-c859-5c8030bcd1df
-2026-10-31T12:02:35Z INFO auth Token refreshed for user 993148 expires in 583510 seconds
-2026-10-31T12:02:36Z INFO billing Invoice 308342 generated for account 0x87db
-2026-10-31T12:02:37Z INFO auth User 489488 logged in from 10.5.164.210 session 26675f10-e3d5-35d0-270d-3854dfc26c16
-2026-10-31T12:02:38Z WARN inventory Stock for sku 40a727aa80 below 317171 units
-2026-10-31T12:02:39Z INFO auth Token refreshed for user 361727 expires in 2276 seconds
-2026-10-31T12:02:40Z WARN inventory Stock for sku 915871d058 below 344970 units
-2026-10-31T12:02:41Z INFO notifier Sent email to user 191741 with template "promo kilo"
-2026-10-31T12:02:42Z WARN auth Failed login for user "promo refund" from 10.152.80.115
-2026-10-31T12:02:43Z ERROR payments Payment provider returned 502 for charge 8cbb8e2e-4bef-180e-50e4-5bdd8a7824dc
-2026-10-31T12:02:44Z INFO gateway GET /api/orders/312331 returned 200 in 6851ms
-2026-10-31T12:02:45Z INFO orders Order af5b2da8-578a-3343-6846-ea5219c2d349 created with 54418 items total 844.23
-2026-10-31T12:02:46Z INFO notifier Sent email to user 535487 with template "lima kilo"
-2026-10-31T12:02:47Z INFO search Query "alpha zulu" returned 544140 hits in 4269ms
-2026-10-31T12:02:48Z WARN inventory Stock for sku 4ad9a9d9bf below 983333 units
-2026-10-31T12:02:49Z WARN auth Failed login for user "alpha delta" from 10.105.187.68
-2026-10-31T12:02:50Z INFO search Query "zulu bravo" returned 842623 hits in 8588ms
-2026-10-31T12:02:51Z INFO payments Charge fb9d5943-a5ae-e97f-6aa9-05e2b8af5da2 captured amount 618.20 currency "USD"
-2026-10-31T12:02:52Z INFO search Query "kilo promo" returned 783106 hits in 1842ms
-2026-10-31T12:02:53Z INFO search Query "kilo lima" returned 726203 hits in 3196ms
-2026-10-31T12:02:54Z INFO orders Order 54bba16b-5c8d-e922-3741-660ec5e7aedc created with 230308 items total 349.08
-2026-10-31T12:02:55Z WARN gateway Slow upstream 10.21.88.247:25435 took 2904ms
-2026-10-31T12:02:56Z INFO gateway GET /api/orders/800645 returned 200 in 6590ms
-2026-10-31T12:02:57Z INFO orders Order a064d0c6-0121-1b4c-afe1-d2ed7ff762fa created with 307481 items total 307.55
-2026-10-31T12:02:58Z INFO auth User 629961 logged in from 10.121.217.169 session 60974d36-9ecc-f3d3-a649-95144def4bd6
-2026-10-31T12:02:59Z INFO inventory Reserved 932367 units of sku 713d94da05 in warehouse 116064
-2026-10-31T12:03:00Z INFO orders Order 6be1ec2d-514b-3f5b-df66-ab775ff4b62c created with 265383 items total 495.26
-2026-10-31T12:03:01Z INFO gateway Accepted connection from 10.118.210.237:24579
-2026-10-31T12:03:02Z INFO gateway Accepted connection from 10.157.13.2:24936
-2026-10-31T12:03:03Z INFO notifier Sent email to user 24165 with template "zulu alpha"
-2026-10-31T12:03:04Z INFO payments Charge ff1399dc-a280-d971-6468-28c2d343bb0d captured amount 371.60 currency "USD"
-2026-10-31T12:03:05Z INFO notifier Sent email to user 538511 with template "echo quota"
-2026-10-31T12:03:06Z INFO orders Order b2912d72-da36-ec75-7ffd-3fbd61e5c223 created with 590993 items total 134.87
-2026-10-31T12:03:07Z INFO gateway GET /api/orders/508672 returned 200 in 1413ms
-2026-10-31T12:03:08Z INFO gateway GET /api/orders/842943 returned 200 in 3823ms
-2026-10-31T12:03:09Z WARN inventory Stock for sku 6f9abe5c36 below 990566 units
-2026-10-31T12:03:10Z INFO auth Token refreshed for user 998199 expires in 685046 seconds
-2026-10-31T12:03:11Z INFO gateway GET /api/orders/402557 returned 200 in 515ms
-2026-10-31T12:03:12Z INFO notifier Sent email to user 116154 with template "quota refund"
-2026-10-31T12:03:13Z ERROR billing Failed to write /var/lib/billing/batch-175/part-30.parquet with disk usage 438.01 percent
-2026-10-31T12:03:14Z INFO orders Order 7a5881bc-0374-421d-6fab-50fc41377181 created with 705082 items total 107.16
-2026-10-31T12:03:15Z INFO gateway Accepted connection from 10.101.157.211:32467
-2026-10-31T12:03:16Z ERROR inventory Lock wait exceeded on row 175698 trace 5d6e62da5b
-2026-10-31T12:03:17Z INFO search Query "echo refund" returned 541331 hits in 409ms
-2026-10-31T12:03:18Z INFO gateway Accepted connection from 10.250.118.59:59204
-2026-10-31T12:03:19Z INFO payments Charge 4e2c2246-279d-7e12-9afd-3f6e5e40690f captured amount 229.76 currency "USD"
-2026-10-31T12:03:20Z INFO gateway GET /api/orders/138613 returned 200 in 2318ms
-2026-10-31T12:03:21Z INFO search Query "bravo delta" returned 208753 hits in 5236ms
-2026-10-31T12:03:22Z INFO orders Order de9e93aa-fc87-317c-716c-ca70d4a40bd4 created with 567220 items total 73.20
-2026-10-31T12:03:23Z INFO gateway GET /api/orders/291783 returned 200 in 6628ms
-2026-10-31T12:03:24Z INFO inventory Reserved 140682 units of sku 6e52edb843 in warehouse 216976
-2026-10-31T12:03:25Z ERROR billing Failed to write /var/lib/billing/batch-775/part-74.parquet with disk usage 339.81 percent
-2026-10-31T12:03:26Z INFO auth Token refreshed for user 837815 expires in 141125 seconds
-2026-10-31T12:03:27Z INFO auth Token refreshed for user 149851 expires in 892826 seconds
-2026-10-31T12:03:28Z INFO notifier Sent email to user 875162 with template "lima bravo"
-2026-10-31T12:03:29Z INFO orders Order 03e2561a-98fa-72ee-ac17-9a65e5425007 created with 900734 items total 259.44
-2026-10-31T12:03:30Z INFO search Query "bravo invoice" returned 533374 hits in 5864ms
-2026-10-31T12:03:31Z ERROR orders Database timeout after 3441ms on shard 725481 query 0xe226
-2026-10-31T12:03:32Z ERROR auth Token signature invalid for session 5f968055-085d-21b9-5ad0-48f3ebc384ce from 10.233.150.204
-2026-10-31T12:03:33Z INFO gateway GET /api/orders/69033 returned 200 in 7358ms
-2026-10-31T12:03:34Z INFO auth Token refreshed for user 52230 expires in 994790 seconds
-2026-10-31T12:03:35Z INFO auth User 79300 logged in from 10.131.78.200 session 31abc0c0-e6fb-b059-d538-71ca8f14876a
-2026-10-31T12:03:36Z INFO gateway Accepted connection from 10.17.175.150:61835
-2026-10-31T12:03:37Z INFO search Query "bravo refund" returned 641185 hits in 4914ms
-2026-10-31T12:03:38Z INFO orders Order aef01412-56c1-f97a-d520-d254aab73e14 created with 448623 items total 556.59
-2026-10-31T12:03:39Z ERROR billing Failed to write /var/lib/billing/batch-147/part-18.parquet with disk usage 975.76 percent
-2026-10-31T12:03:40Z INFO gateway Accepted connection from 10.43.154.142:2786
-2026-10-31T12:03:41Z ERROR inventory Lock wait exceeded on row 34279 trace 1148b81446
-2026-10-31T12:03:42Z ERROR billing Failed to write /var/lib/billing/batch-412/part-22.parquet with disk usage 118.01 percent
-2026-10-31T12:03:43Z ERROR auth Token signature invalid for session f9df59fc-eca7-f7c2-9634-a121b5a5ceac from 10.36.47.229
-2026-10-31T12:03:44Z INFO orders Order e4803885-dca1-e429-501a-b2e48edfe8fd created with 759067 items total 38.82
-2026-10-31T12:03:45Z INFO gateway Accepted connection from 10.81.206.173:9055
-2026-10-31T12:03:46Z INFO auth Token refreshed for user 409223 expires in 397872 seconds
-2026-10-31T12:03:47Z INFO gateway GET /api/orders/305326 returned 200 in 7900ms
-2026-10-31T12:03:48Z INFO auth Token refreshed for user 75963 expires in 305172 seconds
-2026-10-31T12:03:49Z INFO gateway GET /api/orders/613471 returned 200 in 203ms
-2026-10-31T12:03:50Z INFO billing Invoice 811964 generated for account 0xd552
-2026-10-31T12:03:51Z INFO inventory Reserved 571061 units of sku 62c3773de8 in warehouse 766000
-2026-10-31T12:03:52Z INFO search Query "zulu promo" returned 805114 hits in 7815ms
-2026-10-31T12:03:53Z INFO gateway Accepted connection from 10.139.120.213:33947
-2026-10-31T12:03:54Z INFO auth User 279512 logged in from 10.209.18.122 session b00d19ac-f26b-d9ec-f008-31b0babd16f2
-2026-10-31T12:03:55Z INFO orders Order c3357c13-4f0a-db6c-eb1e-0b8607551198 created with 315853 items total 37.46
-2026-10-31T12:03:56Z INFO inventory Reserved 962725 units of sku 97fd87845c in warehouse 538784
-2026-10-31T12:03:57Z WARN gateway Slow upstream 10.208.143.27:51381 took 1200ms
-2026-10-31T12:03:58Z INFO search Query "promo kilo" returned 224994 hits in 5990ms
-2026-10-31T12:03:59Z INFO gateway Accepted connection from 10.231.72.68:21651
-2026-10-31T12:04:00Z INFO search Query "promo echo" returned 941247 hits in 4979ms
-2026-10-31T12:04:01Z INFO gateway Accepted connection from 10.155.220.127:46022
-2026-10-31T12:04:02Z INFO gateway GET /api/orders/121758 returned 200 in 6696ms
-2026-10-31T12:04:03Z INFO gateway Accepted connection from 10.185.249.246:33622
-2026-10-31T12:04:04Z INFO notifier Sent email to user 617226 with template "quota lima"
-2026-10-31T12:04:05Z INFO auth User 447831 logged in from 10.31.243.153 session 4419e929-4c3d-fa3f-6f43-5655e28dbcf3
-2026-10-31T12:04:06Z INFO notifier Sent email to user 87530 with template "promo refund"
-2026-10-31T12:04:07Z INFO gateway Accepted connection from 10.221.140.156:56180
-2026-10-31T12:04:08Z WARN auth Failed login for user "lima invoice" from 10.136.173.225
-2026-10-31T12:04:09Z INFO orders Order fd05a582-06d8-afc4-960a-2b8855809207 created with 665351 items total 369.25
-2026-10-31T12:04:10Z INFO inventory Reserved 804951 units of sku 424ad36b2d in warehouse 682463
-2026-10-31T12:04:11Z INFO gateway GET /api/orders/20854 returned 200 in 7895ms
-2026-10-31T12:04:12Z INFO inventory Reserved 477237 units of sku 885c1039ac in warehouse 297561
-2026-10-31T12:04:13Z INFO auth User 213257 logged in from 10.251.181.222 session 7136d71c-d8b1-3e35-5cf6-10e57dc998fc
-2026-10-31T12:04:14Z INFO notifier Sent email to user 265501 with template "kilo delta"
-2026-10-31T12:04:15Z INFO auth User 134455 logged in from 10.28.108.2 session 4b5afb9b-608a-0bfd-0d31-2f4b927c2a03
-2026-10-31T12:04:16Z INFO orders Order 33165508-504b-e215-8bc3-cb01b940c8df created with 664062 items total 42.30
-2026-10-31T12:04:17Z INFO search Query "echo invoice" returned 788150 hits in 7106ms
-2026-10-31T12:04:18Z INFO search Query "bravo bravo" returned 635144 hits in 987ms
-2026-10-31T12:04:19Z INFO billing Invoice 853459 generated for account 0x733f
-2026-10-31T12:04:20Z INFO search Query "invoice cart" returned 557398 hits in 1961ms
-2026-10-31T12:04:21Z WARN auth Failed login for user "cart quota" from 10.169.185.126
-2026-10-31T12:04:22Z INFO billing Invoice 644248 generated for account 0xe672
-2026-10-31T12:04:23Z INFO orders Order fc45345c-e3c8-da83-5f4a-c1fd8541b1e9 created with 732685 items total 802.74
-2026-10-31T12:04:24Z INFO inventory Reserved 301771 units of sku 27836ad675 in warehouse 852031
-2026-10-31T12:04:25Z INFO auth Token refreshed for user 946140 expires in 518244 seconds
-2026-10-31T12:04:26Z WARN inventory Stock for sku 912f2eb181 below 106811 units
-2026-10-31T12:04:27Z INFO inventory Reserved 591522 units of sku 47b8d8168f in warehouse 679515
-2026-10-31T12:04:28Z INFO billing Invoice 20703 generated for account 0xbf0f
-2026-10-31T12:04:29Z WARN search Cache miss ratio 290.47 above threshold 216.00
-2026-10-31T12:04:30Z INFO billing Invoice 330239 generated for account 0x38e4
-2026-10-31T12:04:31Z INFO payments Charge c43b2cc8-3b63-1bc1-cd78-9e36d88da3ed captured amount 831.91 currency "USD"
-2026-10-31T12:04:32Z INFO gateway Accepted connection from 10.112.176.115:39521
-2026-10-31T12:04:33Z ERROR billing Failed to write /var/lib/billing/batch-586/part-67.parquet with disk usage 359.74 percent
-2026-10-31T12:04:34Z WARN gateway Slow upstream 10.101.80.162:52735 took 1947ms
-2026-10-31T12:04:35Z INFO gateway Accepted connection from 10.205.213.39:7147
-2026-10-31T12:04:36Z INFO orders Order d9103b71-ff13-bf20-b64d-1fc0f26776ba created with 469179 items total 622.02
-2026-10-31T12:04:37Z INFO auth User 219941 logged in from 10.47.195.236 session 2541159a-e2d6-1d12-9682-36a10571997c
-2026-10-31T12:04:38Z INFO payments Charge 239918a6-a720-ecde-cef5-50cb93213c68 captured amount 717.22 currency "USD"
-2026-10-31T12:04:39Z INFO notifier Sent email to user 178436 with template "quota quota"
-2026-10-31T12:04:40Z INFO gateway Accepted connection from 10.9.167.227:11390
-2026-10-31T12:04:41Z WARN inventory Stock for sku 3023a85c0e below 854725 units
-2026-10-31T12:04:42Z WARN auth Failed login for user "promo kilo" from 10.207.97.248
-2026-10-31T12:04:43Z INFO auth Token refreshed for user 116158 expires in 434984 seconds
-2026-10-31T12:04:44Z INFO auth Token refreshed for user 215920 expires in 489206 seconds
-2026-10-31T12:04:45Z INFO search Query "invoice delta" returned 992389 hits in 5002ms
-2026-10-31T12:04:46Z INFO gateway Accepted connection from 10.154.236.62:24491
-2026-10-31T12:04:47Z INFO gateway GET /api/orders/861824 returned 200 in 6443ms
-2026-10-31T12:04:48Z INFO orders Order 16f6cbc9-9ba5-f091-0039-99e1678ea4b1 created with 881326 items total 410.57
-2026-10-31T12:04:49Z INFO gateway GET /api/orders/920800 returned 200 in 5291ms
-2026-10-31T12:04:50Z WARN gateway Slow upstream 10.92.131.248:33579 took 8891ms
-2026-10-31T12:04:51Z INFO auth User 888043 logged in from 10.174.173.70 session 8209d93c-bf97-f279-8075-b9d7aaccc316
-2026-10-31T12:04:52Z INFO inventory Reserved 416835 units of sku 0e62cc9e05 in warehouse 940260
-2026-10-31T12:04:53Z INFO gateway GET /api/orders/582394 returned 200 in 7701ms
-2026-10-31T12:04:54Z ERROR gateway Upstream 10.56.207.222:46869 refused connection on retry 806915 of 5
-2026-10-31T12:04:55Z INFO orders Order bb285860-03af-4973-9aa7-4445127c59ab created with 143521 items total 141.37
-2026-10-31T12:04:56Z WARN gateway Slow upstream 10.122.79.236:61507 took 830ms
-2026-10-31T12:04:57Z INFO auth Token refreshed for user 170185 expires in 67408 seconds
-2026-10-31T12:04:58Z INFO orders Order 285cdc6f-c3ab-fc33-1abc-8bc886c607f7 created with 65074 items total 565.15
-2026-10-31T12:04:59Z ERROR inventory Lock wait exceeded on row 421915 trace 6b5f9b8be4
-2026-10-31T12:05:00Z INFO billing Invoice 320008 generated for account 0x62bc
-2026-10-31T12:05:01Z INFO search Query "echo invoice" returned 822980 hits in 8804ms
-2026-10-31T12:05:02Z INFO billing Invoice 719718 generated for account 0x7e43
-2026-10-31T12:05:03Z ERROR notifier SMTP send failed for recipient "invoice delta" with code 137442
-2026-10-31T12:05:04Z INFO search Query "refund echo" returned 14174 hits in 3107ms
-2026-10-31T12:05:05Z INFO auth Token refreshed for user 50332 expires in 265992 seconds
-2026-10-31T12:05:06Z WARN search Cache miss ratio 177.53 above threshold 779.33
-2026-10-31T12:05:07Z WARN gateway Slow upstream 10.2.161.133:63787 took 169ms
-2026-10-31T12:05:08Z INFO orders Order 90865252-3ae5-e87d-12d2-a06e7e2fdbbc created with 603604 items total 843.10
-2026-10-31T12:05:09Z INFO auth Token refreshed for user 338176 expires in 652467 seconds
-2026-10-31T12:05:10Z WARN inventory Stock for sku 43132f5646 below 320858 units
-2026-10-31T12:05:11Z INFO gateway Accepted connection from 10.252.236.226:23317
-2026-10-31T12:05:12Z INFO gateway Accepted connection from 10.195.106.46:58704
-2026-10-31T12:05:13Z INFO auth Token refreshed for user 919322 expires in 837481 seconds
-2026-10-31T12:05:14Z INFO gateway Accepted connection from 10.70.73.109:45719
-2026-10-31T12:05:15Z ERROR orders Database timeout after 7395ms on shard 717938 query 0x1552
-2026-10-31T12:05:16Z INFO gateway GET /api/orders/583675 returned 200 in 3972ms
-2026-10-31T12:05:17Z INFO search Query "promo kilo" returned 723653 hits in 4776ms
-2026-10-31T12:05:18Z INFO orders Order 5b4594a2-101f-7364-334d-ae4bf94d1389 created with 749796 items total 573.49
-2026-10-31T12:05:19Z WARN search Cache miss ratio 17.99 above threshold 465.06
-2026-10-31T12:05:20Z INFO payments Charge de87fb81-fd37-1aa1-5cbe-7b78ab6ce96d captured amount 786.57 currency "USD"
-2026-10-31T12:05:21Z WARN gateway Slow upstream 10.217.197.10:50979 took 3268ms
-2026-10-31T12:05:22Z INFO orders Order b0aeded8-3635-6ea8-9b94-aab5bf114926 created with 61476 items total 583.20
-2026-10-31T12:05:23Z INFO search Query "zulu kilo" returned 442435 hits in 4716ms
-2026-10-31T12:05:24Z INFO auth Token refreshed for user 331202 expires in 865689 seconds
-2026-10-31T12:05:25Z INFO auth Token refreshed for user 277867 expires in 551471 seconds
-2026-10-31T12:05:26Z INFO search Query "quota lima" returned 675322 hits in 4815ms
-2026-10-31T12:05:27Z INFO orders Order 4a338c9b-2a83-79cc-ade4-b2d74fd6aae5 created with 481882 items total 506.53
-2026-10-31T12:05:28Z ERROR billing Failed to write /var/lib/billing/batch-804/part-55.parquet with disk usage 931.63 percent
-2026-10-31T12:05:29Z WARN gateway Slow upstream 10.7.231.254:16349 took 8862ms
-2026-10-31T12:05:30Z INFO auth Token refreshed for user 118788 expires in 858541 seconds
-2026-10-31T12:05:31Z INFO billing Invoice 418718 generated for account 0x737b
-2026-10-31T12:05:32Z WARN auth Failed login for user "kilo quota" from 10.141.44.24
-2026-10-31T12:05:33Z INFO auth User 618705 logged in from 10.136.199.94 session cfda0146-f8a2-0fcd-a64a-fbad74e5b18e
-2026-10-31T12:05:34Z ERROR notifier SMTP send failed for recipient "invoice refund" with code 800628
-2026-10-31T12:05:35Z INFO notifier Sent email to user 209145 with template "bravo quota"
-2026-10-31T12:05:36Z INFO gateway GET /api/orders/964945 returned 200 in 3135ms
-2026-10-31T12:05:37Z WARN auth Failed login for user "zulu lima" from 10.192.224.65
-2026-10-31T12:05:38Z INFO auth User 903840 logged in from 10.189.27.24 session 52be07d0-4f21-4e1e-7d79-7bac08f4a71a
-2026-10-31T12:05:39Z INFO billing Invoice 541572 generated for account 0xb38d
-2026-10-31T12:05:40Z INFO billing Invoice 237884 generated for account 0x7e84
-2026-10-31T12:05:41Z INFO auth Token refreshed for user 28012 expires in 174991 seconds
-2026-10-31T12:05:42Z INFO gateway Accepted connection from 10.28.235.223:43791
-2026-10-31T12:05:43Z WARN inventory Stock for sku 3950724d10 below 385727 units
-2026-10-31T12:05:44Z ERROR billing Failed to write /var/lib/billing/batch-64/part-77.parquet with disk usage 870.54 percent
-2026-10-31T12:05:45Z INFO auth User 670459 logged in from 10.225.129.239 session ba233209-6d6d-38aa-1ac2-7bfa1cb5bc63
-2026-10-31T12:05:46Z WARN inventory Stock for sku 051b84761e below 844091 units
-2026-10-31T12:05:47Z INFO auth User 945654 logged in from 10.135.149.208 session 3e754261-cf7d-5994-2acd-41c43eedf9f9
-2026-10-31T12:05:48Z INFO auth User 801453 logged in from 10.199.44.227 session 0d1ad970-3c57-ee6d-6a35-cf24e4003379
-2026-10-31T12:05:49Z INFO gateway GET /api/orders/377523 returned 200 in 1007ms
-2026-10-31T12:05:50Z WARN gateway Slow upstream 10.242.30.224:23220 took 8897ms
-2026-10-31T12:05:51Z INFO search Query "invoice bravo" returned 200483 hits in 5054ms
-2026-10-31T12:05:52Z INFO notifier Sent email to user 447466 with template "refund kilo"
-2026-10-31T12:05:53Z INFO gateway GET /api/orders/814220 returned 200 in 7855ms
-2026-10-31T12:05:54Z INFO gateway Accepted connection from 10.123.93.198:37800
-2026-10-31T12:05:55Z ERROR notifier SMTP send failed for recipient "bravo cart" with code 47704
-2026-10-31T12:05:56Z INFO gateway Accepted connection from 10.156.93.56:37208
-2026-10-31T12:05:57Z INFO inventory Reserved 360646 units of sku 040f962eaf in warehouse 935543
-2026-10-31T12:05:58Z INFO gateway GET /api/orders/503266 returned 200 in 6255ms
-2026-10-31T12:05:59Z INFO gateway GET /api/orders/431795 returned 200 in 6556ms
-2026-10-31T12:06:00Z INFO gateway GET /api/orders/969732 returned 200 in 2752ms
-2026-10-31T12:06:01Z INFO billing Invoice 418331 generated for account 0x6b0a
-2026-10-31T12:06:02Z INFO inventory Reserved 406885 units of sku 9d631510b4 in warehouse 988972
-2026-10-31T12:06:03Z INFO auth Token refreshed for user 705112 expires in 479382 seconds
-2026-10-31T12:06:04Z WARN search Cache miss ratio 687.52 above threshold 14.16
-2026-10-31T12:06:05Z INFO gateway Accepted connection from 10.138.156.238:57856
-2026-10-31T12:06:06Z INFO gateway Accepted connection from 10.184.30.245:27770
-2026-10-31T12:06:07Z INFO orders Order d6374820-9bbb-bf20-fd0b-aca86335439d created with 651345 items total 918.28
-2026-10-31T12:06:08Z ERROR notifier SMTP send failed for recipient "quota lima" with code 516352
-2026-10-31T12:06:09Z INFO gateway GET /api/orders/779823 returned 200 in 604ms
-2026-10-31T12:06:10Z INFO search Query "invoice refund" returned 342567 hits in 3414ms
-2026-10-31T12:06:11Z INFO inventory Reserved 197885 units of sku 106266dfc8 in warehouse 281330
-2026-10-31T12:06:12Z INFO auth User 525436 logged in from 10.217.122.200 session 4860f359-65ea-5885-eba1-7db44c17da32
-2026-10-31T12:06:13Z INFO orders Order f909a2b2-e485-d4c9-2280-10aa0215fdf0 created with 398215 items total 510.31
-2026-10-31T12:06:14Z INFO orders Order 62279ddf-12e5-dbbf-ec70-ff06144cfa53 created with 452253 items total 682.93
-2026-10-31T12:06:15Z INFO notifier Sent email to user 849339 with template "bravo lima"
-2026-10-31T12:06:16Z INFO gateway Accepted connection from 10.50.254.81:31914
-2026-10-31T12:06:17Z WARN search Cache miss ratio 285.71 above threshold 793.00
-2026-10-31T12:06:18Z INFO search Query "echo cart" returned 994179 hits in 2946ms
-2026-10-31T12:06:19Z INFO auth Token refreshed for user 493418 expires in 940076 seconds
-2026-10-31T12:06:20Z INFO inventory Reserved 950366 units of sku 203a6d15a5 in warehouse 257608
-2026-10-31T12:06:21Z ERROR orders Database timeout after 5147ms on shard 94647 query 0xc004
-2026-10-31T12:06:22Z INFO search Query "quota kilo" returned 622086 hits in 74ms
-2026-10-31T12:06:23Z INFO billing Invoice 569420 generated for account 0xd708
-2026-10-31T12:06:24Z INFO auth Token refreshed for user 306022 expires in 674376 seconds
-2026-10-31T12:06:25Z WARN gateway Slow upstream 10.116.87.50:43640 took 2776ms
-2026-10-31T12:06:26Z INFO orders Order e20060fc-a7d8-1446-41f4-572cdc3edff2 created with 485690 items total 875.46
-2026-10-31T12:06:27Z INFO search Query "delta invoice" returned 407229 hits in 5024ms
-2026-10-31T12:06:28Z INFO auth Token refreshed for user 136348 expires in 86567 seconds
-2026-10-31T12:06:29Z INFO auth Token refreshed for user 858040 expires in 862839 seconds
-2026-10-31T12:06:30Z INFO gateway Accepted connection from 10.32.163.131:35798
-2026-10-31T12:06:31Z WARN search Cache miss ratio 178.68 above threshold 211.56
-2026-10-31T12:06:32Z WARN search Cache miss ratio 667.86 above threshold 593.13
-2026-10-31T12:06:33Z INFO gateway Accepted connection from 10.167.41.70:29447
-2026-10-31T12:06:34Z INFO payments Charge be42c614-d99f-48b1-915e-907ed5665252 captured amount 201.56 currency "USD"
-2026-10-31T12:06:35Z ERROR notifier SMTP send failed for recipient "bravo cart" with code 133142
-2026-10-31T12:06:36Z INFO orders Order 5dfc2f7b-272c-64df-3c56-6a6a0cf4adce created with 319406 items total 503.92
-2026-10-31T12:06:37Z INFO orders Order 15895c59-7f9b-9111-5029-dd2c8e6f6af6 created with 469813 items total 328.36
-2026-10-31T12:06:38Z INFO search Query "quota promo" returned 471686 hits in 1806ms
-2026-10-31T12:06:39Z INFO search Query "zulu refund" returned 291190 hits in 8727ms
-2026-10-31T12:06:40Z INFO gateway Accepted connection from 10.59.120.228:38984
-2026-10-31T12:06:41Z INFO gateway GET /api/orders/945988 returned 200 in 1636ms
-2026-10-31T12:06:42Z INFO search Query "echo kilo" returned 795981 hits in 6615ms
-2026-10-31T12:06:43Z INFO auth Token refreshed for user 921069 expires in 802349 seconds
-2026-10-31T12:06:44Z ERROR auth Token signature invalid for session d56dbc66-816b-9712-d1f8-c347d7dae002 from 10.103.133.72
-2026-10-31T12:06:45Z INFO auth User 39256 logged in from 10.17.62.178 session 5cd4fb6c-228d-50b7-9975-de9a783ed7dc
-2026-10-31T12:06:46Z ERROR billing Failed to write /var/lib/billing/batch-927/part-57.parquet with disk usage 951.62 percent
-2026-10-31T12:06:47Z INFO gateway Accepted connection from 10.22.18.139:14763
-2026-10-31T12:06:48Z ERROR orders Database timeout after 7444ms on shard 754895 query 0xe740
-2026-10-31T12:06:49Z INFO inventory Reserved 94228 units of sku 99a1a5bea6 in warehouse 544599
-2026-10-31T12:06:50Z INFO gateway Accepted connection from 10.23.189.244:15294
-2026-10-31T12:06:51Z INFO notifier Sent email to user 103412 with template "echo zulu"
-2026-10-31T12:06:52Z INFO orders Order b0a2297b-baf0-650c-ac1f-8fc2d73db13a created with 769096 items total 655.00
-2026-10-31T12:06:53Z ERROR inventory Lock wait exceeded on row 741371 trace 8d78fed259
-2026-10-31T12:06:54Z INFO auth Token refreshed for user 550386 expires in 974333 seconds
-2026-10-31T12:06:55Z ERROR inventory Lock wait exceeded on row 224430 trace 549ed17722
-2026-10-31T12:06:56Z WARN auth Failed login for user "alpha zulu" from 10.203.30.81
-2026-10-31T12:06:57Z INFO gateway GET /api/orders/760826 returned 200 in 3480ms
-2026-10-31T12:06:58Z ERROR auth Token signature invalid for session 3419c1d6-530d-92df-8fda-b5b0b07710c2 from 10.139.143.166
-2026-10-31T12:06:59Z INFO auth User 725155 logged in from 10.34.10.142 session 11a20cad-2fc3-7e83-8626-c96b42139e84
-2026-10-31T12:07:00Z ERROR gateway Upstream 10.205.201.50:63388 refused connection on retry 173251 of 5
-2026-10-31T12:07:01Z INFO gateway Accepted connection from 10.241.80.75:13318
-2026-10-31T12:07:02Z INFO notifier Sent email to user 289811 with template "promo cart"
-2026-10-31T12:07:03Z INFO orders Order c55a07ee-92c7-314a-5d6b-f17ff90ba988 created with 837842 items total 124.27
-2026-10-31T12:07:04Z INFO inventory Reserved 141079 units of sku 1eee57970a in warehouse 974586
-2026-10-31T12:07:05Z WARN gateway Slow upstream 10.197.141.69:28468 took 1097ms
-2026-10-31T12:07:06Z INFO notifier Sent email to user 418736 with template "refund kilo"
-2026-10-31T12:07:07Z ERROR orders Database timeout after 8867ms on shard 784430 query 0x1ce0
-2026-10-31T12:07:08Z INFO inventory Reserved 29298 units of sku 4e31f4ff0a in warehouse 143260
-2026-10-31T12:07:09Z WARN search Cache miss ratio 273.51 above threshold 110.42
-2026-10-31T12:07:10Z INFO payments Charge 34b8e27e-cb11-3601-4fd9-a66d82f16b36 captured amount 775.99 currency "USD"
-2026-10-31T12:07:11Z INFO payments Charge 2d59e07a-8e33-b422-1180-3b2b0b5c29dd captured amount 550.70 currency "USD"
-2026-10-31T12:07:12Z INFO search Query "lima invoice" returned 839284 hits in 2136ms
-2026-10-31T12:07:13Z INFO auth User 247888 logged in from 10.105.224.201 session 5ce82863-19f8-3821-c341-a2f47a25bfe8
-2026-10-31T12:07:14Z INFO auth User 777971 logged in from 10.249.18.42 session 778fe763-a763-e863-7d1c-901467e2c9fb
-2026-10-31T12:07:15Z INFO gateway Accepted connection from 10.224.16.91:35885
-2026-10-31T12:07:16Z INFO auth Token refreshed for user 360328 expires in 58291 seconds
-2026-10-31T12:07:17Z ERROR inventory Lock wait exceeded on row 648277 trace 95088b62d2
-2026-10-31T12:07:18Z WARN gateway Slow upstream 10.149.172.203:61879 took 2492ms
-2026-10-31T12:07:19Z INFO notifier Sent email to user 704300 with template "delta kilo"
-2026-10-31T12:07:20Z ERROR orders Database timeout after 347ms on shard 336426 query 0x1fe9
-2026-10-31T12:07:21Z INFO auth Token refreshed for user 436489 expires in 622833 seconds
-2026-10-31T12:07:22Z INFO auth Token refreshed for user 973250 expires in 752972 seconds
-2026-10-31T12:07:23Z INFO notifier Sent email to user 95236 with template "promo lima"
-2026-10-31T12:07:24Z INFO auth User 58924 logged in from 10.229.27.212 session 346c5c48-9510-1fa2-09ab-c5cd77689417
-2026-10-31T12:07:25Z WARN search Cache miss ratio 15.87 above threshold 787.01
-2026-10-31T12:07:26Z INFO gateway Accepted connection from 10.65.54.23:11736
-2026-10-31T12:07:27Z INFO gateway Accepted connection from 10.17.139.27:60760
-2026-10-31T12:07:28Z INFO gateway Accepted connection from 10.43.246.163:4777
-2026-10-31T12:07:29Z ERROR notifier SMTP send failed for recipient "bravo echo" with code 835453
-2026-10-31T12:07:30Z INFO gateway Accepted connection from 10.169.6.146:28295
-2026-10-31T12:07:31Z INFO orders Order d6733f40-4692-fd97-4ee0-128d579a0692 created with 51316 items total 191.59
-2026-10-31T12:07:32Z INFO gateway GET /api/orders/757760 returned 200 in 7099ms
-2026-10-31T12:07:33Z INFO auth User 229319 logged in from 10.147.104.212 session f5b513e9-7535-2aa6-b162-8400f05430b7
-2026-10-31T12:07:34Z INFO gateway GET /api/orders/947389 returned 200 in 8776ms
-2026-10-31T12:07:35Z INFO payments Charge ec8dc55d-d691-7e6c-9d99-f2a5785b212a captured amount 881.21 currency "USD"
-2026-10-31T12:07:36Z WARN inventory Stock for sku 78b575ee2b below 556564 units
-2026-10-31T12:07:37Z INFO search Query "refund invoice" returned 788425 hits in 1158ms
-2026-10-31T12:07:38Z INFO gateway GET /api/orders/450864 returned 200 in 2398ms
-2026-10-31T12:07:39Z ERROR notifier SMTP send failed for recipient "refund cart" with code 13424
-2026-10-31T12:07:40Z INFO payments Charge c4df67ef-261e-898e-e184-3fa5f3ffe541 captured amount 163.94 currency "USD"
-2026-10-31T12:07:41Z INFO gateway GET /api/orders/986987 returned 200 in 1079ms
-2026-10-31T12:07:42Z INFO auth User 373081 logged in from 10.169.231.221 session 3c2d37a5-556e-5b01-c2c7-00244ce8d17a
-2026-10-31T12:07:43Z INFO inventory Reserved 427138 units of sku 3e5383df3c in warehouse 633547
-2026-10-31T12:07:44Z INFO gateway Accepted connection from 10.214.12.202:60561
-2026-10-31T12:07:45Z INFO auth Token refreshed for user 348803 expires in 891386 seconds
-2026-10-31T12:07:46Z INFO gateway GET /api/orders/524531 returned 200 in 5158ms
-2026-10-31T12:07:47Z ERROR billing Failed to write /var/lib/billing/batch-227/part-66.parquet with disk usage 488.87 percent
-2026-10-31T12:07:48Z ERROR notifier SMTP send failed for recipient "alpha cart" with code 264974
-2026-10-31T12:07:49Z INFO auth Token refreshed for user 372566 expires in 447951 seconds
-2026-10-31T12:07:50Z WARN inventory Stock for sku 489ff60d16 below 521119 units
-2026-10-31T12:07:51Z WARN gateway Slow upstream 10.77.1.61:3524 took 4763ms
-2026-10-31T12:07:52Z INFO payments Charge 7ec7d694-cc40-f7ac-01cb-fd1c2f7b1d34 captured amount 336.67 currency "USD"
-2026-10-31T12:07:53Z INFO gateway Accepted connection from 10.71.159.107:57143
-2026-10-31T12:07:54Z INFO auth Token refreshed for user 512839 expires in 326704 seconds
-2026-10-31T12:07:55Z INFO orders Order c1abd850-22ff-6958-7c39-8e4675a42186 created with 752561 items total 193.08
-2026-10-31T12:07:56Z INFO auth User 417316 logged in from 10.215.127.7 session 40bb6101-d832-9273-e61f-69dcee643ca3
-2026-10-31T12:07:57Z ERROR auth Token signature invalid for session 8acb44f1-904a-2695-9beb-dcaf350cfe27 from 10.5.210.242
-2026-10-31T12:07:58Z ERROR auth Token signature invalid for session abf2bb10-e1a8-e27a-b7ff-2e9860c11440 from 10.47.232.236
-2026-10-31T12:07:59Z INFO notifier Sent email to user 355067 with template "quota cart"
-2026-10-31T12:08:00Z INFO search Query "kilo delta" returned 855382 hits in 7118ms
-2026-10-31T12:08:01Z INFO search Query "invoice lima" returned 483538 hits in 6506ms
-2026-10-31T12:08:02Z INFO inventory Reserved 965914 units of sku 8ad4ab428d in warehouse 45427
-2026-10-31T12:08:03Z ERROR payments Payment provider returned 502 for charge 318ecca7-c3e8-cf7b-8d07-9133bc3888d5
-2026-10-31T12:08:04Z INFO search Query "quota lima" returned 274033 hits in 5981ms
-2026-10-31T12:08:05Z ERROR auth Token signature invalid for session fa963721-a3a2-8cf0-8938-3a2fb7a0e094 from 10.46.43.19
-2026-10-31T12:08:06Z ERROR inventory Lock wait exceeded on row 394484 trace 29abbc1c2d
-2026-10-31T12:08:07Z WARN gateway Slow upstream 10.158.194.111:37113 took 8945ms
-2026-10-31T12:08:08Z INFO auth User 936637 logged in from 10.139.146.153 session ecb511a3-c582-6766-899d-279cb5e85533
-2026-10-31T12:08:09Z ERROR inventory Lock wait exceeded on row 670470 trace 42900c4957
-2026-10-31T12:08:10Z WARN auth Failed login for user "zulu lima" from 10.254.94.50
-2026-10-31T12:08:11Z INFO gateway Accepted connection from 10.3.205.229:17193
-2026-10-31T12:08:12Z INFO gateway Accepted connection from 10.49.143.18:27778
-2026-10-31T12:08:13Z ERROR notifier SMTP send failed for recipient "cart zulu" with code 136463
-2026-10-31T12:08:14Z WARN auth Failed login for user "lima delta" from 10.148.77.225
-2026-10-31T12:08:15Z INFO gateway Accepted connection from 10.23.168.128:36718
-2026-10-31T12:08:16Z INFO billing Invoice 262680 generated for account 0xcc13
-2026-10-31T12:08:17Z INFO gateway Accepted connection from 10.135.178.8:56729
-2026-10-31T12:08:18Z WARN gateway Slow upstream 10.174.163.170:8485 took 4107ms
-2026-10-31T12:08:19Z ERROR notifier SMTP send failed for recipient "promo promo" with code 847976
-2026-10-31T12:08:20Z INFO inventory Reserved 318313 units of sku 985df3fc9a in warehouse 298500
-2026-10-31T12:08:21Z ERROR notifier SMTP send failed for recipient "quota lima" with code 648988
-2026-10-31T12:08:22Z INFO notifier Sent email to user 738367 with template "promo quota"
-2026-10-31T12:08:23Z ERROR payments Payment provider returned 502 for charge 23086ee5-c082-ae01-0107-d9dbb4cdd2a1
-2026-10-31T12:08:24Z INFO gateway GET /api/orders/835680 returned 200 in 3136ms
-2026-10-31T12:08:25Z ERROR notifier SMTP send failed for recipient "delta delta" with code 534944
-2026-10-31T12:08:26Z INFO billing Invoice 666297 generated for account 0x2f74
-2026-10-31T12:08:27Z ERROR notifier SMTP send failed for recipient "lima lima" with code 45057
-2026-10-31T12:08:28Z INFO search Query "zulu zulu" returned 451324 hits in 2445ms
-2026-10-31T12:08:29Z INFO notifier Sent email to user 631704 with template "delta bravo"
-2026-10-31T12:08:30Z INFO auth Token refreshed for user 97763 expires in 193963 seconds
-2026-10-31T12:08:31Z WARN gateway Slow upstream 10.86.105.45:1796 took 7146ms
-2026-10-31T12:08:32Z INFO inventory Reserved 72713 units of sku 5f87af4aaa in warehouse 100880
-2026-10-31T12:08:33Z INFO auth Token refreshed for user 39615 expires in 283117 seconds
-2026-10-31T12:08:34Z INFO gateway Accepted connection from 10.63.130.11:4687
-2026-10-31T12:08:35Z INFO auth Token refreshed for user 76885 expires in 211342 seconds
-2026-10-31T12:08:36Z INFO payments Charge 664e4248-b121-9e2a-cd7b-665af7d4f04c captured amount 606.12 currency "USD"
-2026-10-31T12:08:37Z INFO auth User 344086 logged in from 10.157.105.196 session b5b15145-26b5-7b17-b7c7-d6ad5a8c9adf
-2026-10-31T12:08:38Z ERROR inventory Lock wait exceeded on row 777395 trace 2c1f6f8c80
-2026-10-31T12:08:39Z INFO auth Token refreshed for user 341286 expires in 972334 seconds
-2026-10-31T12:08:40Z ERROR notifier SMTP send failed for recipient "invoice alpha" with code 719634
-2026-10-31T12:08:41Z INFO gateway GET /api/orders/966648 returned 200 in 895ms
-2026-10-31T12:08:42Z INFO auth User 693770 logged in from 10.42.46.45 session 1934fd90-c350-f744-d307-c8b51a717e9f
-2026-10-31T12:08:43Z INFO gateway GET /api/orders/277978 returned 200 in 4110ms
-2026-10-31T12:08:44Z ERROR auth Token signature invalid for session bdebd7e1-6115-aeaf-6b21-7b16f103866b from 10.7.132.44
-2026-10-31T12:08:45Z INFO gateway GET /api/orders/131067 returned 200 in 7591ms
-2026-10-31T12:08:46Z INFO inventory Reserved 816925 units of sku 04ede036cd in warehouse 255740
-2026-10-31T12:08:47Z INFO auth Token refreshed for user 198611 expires in 382844 seconds
-2026-10-31T12:08:48Z WARN auth Failed login for user "refund promo" from 10.183.183.33
-2026-10-31T12:08:49Z INFO gateway Accepted connection from 10.229.69.59:54877
-2026-10-31T12:08:50Z INFO billing Invoice 971998 generated for account 0x8ef2
-2026-10-31T12:08:51Z INFO payments Charge 2ec69b12-5c75-478c-5be0-cd2c6ee938b8 captured amount 233.11 currency "USD"
-2026-10-31T12:08:52Z INFO auth User 198230 logged in from 10.97.144.79 session 904357f2-232d-5147-2a1a-856d773d07b8
-2026-10-31T12:08:53Z ERROR notifier SMTP send failed for recipient "cart delta" with code 73978
-2026-10-31T12:08:54Z INFO inventory Reserved 186594 units of sku 0de0957a92 in warehouse 302080
-2026-10-31T12:08:55Z INFO auth User 896275 logged in from 10.110.232.71 session bb72163b-41d9-9d1f-d417-a208b191f047
-2026-10-31T12:08:56Z WARN auth Failed login for user "bravo invoice" from 10.77.57.149
-2026-10-31T12:08:57Z INFO notifier Sent email to user 495168 with template "promo refund"
-2026-10-31T12:08:58Z INFO gateway Accepted connection from 10.68.194.178:35812
-2026-10-31T12:08:59Z INFO payments Charge 5ad6aea1-f6fc-a217-94b4-de1c5df8136c captured amount 536.31 currency "USD"
-2026-10-31T12:09:00Z INFO gateway GET /api/orders/779382 returned 200 in 4309ms
-2026-10-31T12:09:01Z ERROR billing Failed to write /var/lib/billing/batch-317/part-1.parquet with disk usage 348.06 percent
-2026-10-31T12:09:02Z WARN gateway Slow upstream 10.114.239.213:26677 took 8717ms
-2026-10-31T12:09:03Z INFO gateway Accepted connection from 10.218.10.164:64199
-2026-10-31T12:09:04Z INFO inventory Reserved 376849 units of sku 768e5383a5 in warehouse 234315
-2026-10-31T12:09:05Z ERROR notifier SMTP send failed for recipient "echo cart" with code 470541
-2026-10-31T12:09:06Z INFO gateway GET /api/orders/608609 returned 200 in 2828ms
-2026-10-31T12:09:07Z INFO gateway GET /api/orders/923588 returned 200 in 7387ms
-2026-10-31T12:09:08Z INFO orders Order 24b0a317-29ae-c3bf-5df3-10e7e9c2d471 created with 590893 items total 900.98
-2026-10-31T12:09:09Z ERROR inventory Lock wait exceeded on row 565478 trace 5b7cba7443
-2026-10-31T12:09:10Z INFO gateway GET /api/orders/260738 returned 200 in 2351ms
-2026-10-31T12:09:11Z INFO search Query "echo lima" returned 242061 hits in 3321ms
-2026-10-31T12:09:12Z INFO search Query "kilo kilo" returned 320336 hits in 2133ms
-2026-10-31T12:09:13Z INFO search Query "bravo echo" returned 391265 hits in 4591ms
-2026-10-31T12:09:14Z ERROR notifier SMTP send failed for recipient "zulu promo" with code 506282
-2026-10-31T12:09:15Z INFO gateway Accepted connection from 10.107.214.146:26125
-2026-10-31T12:09:16Z INFO notifier Sent email to user 631666 with template "delta delta"
-2026-10-31T12:09:17Z INFO gateway Accepted connection from 10.158.181.70:21655
-2026-10-31T12:09:18Z INFO inventory Reserved 139672 units of sku 46974e68fa in warehouse 171166
-2026-10-31T12:09:19Z INFO gateway Accepted connection from 10.117.59.23:28359
-2026-10-31T12:09:20Z INFO inventory Reserved 494066 units of sku 986d8effbe in warehouse 266400
-2026-10-31T12:09:21Z WARN gateway Slow upstream 10.91.79.59:63641 took 6908ms
-2026-10-31T12:09:22Z INFO auth User 9877 logged in from 10.141.30.234 session de3bc517-a6c7-8f27-b319-94a7b44f32d7
-2026-10-31T12:09:23Z INFO auth User 490475 logged in from 10.215.146.102 session 2ff7cd7a-a7ed-ffea-b04b-3d0f65e5fb20
-2026-10-31T12:09:24Z ERROR orders Database timeout after 2654ms on shard 797390 query 0xdb11
-2026-10-31T12:09:25Z INFO inventory Reserved 839170 units of sku 4c12bbde2b in warehouse 723126
-2026-10-31T12:09:26Z INFO auth User 656906 logged in from 10.24.22.254 session ce295c8e-501c-9020-7e01-6f034a033c75
-2026-10-31T12:09:27Z ERROR notifier SMTP send failed for recipient "refund kilo" with code 227332
-2026-10-31T12:09:28Z INFO gateway GET /api/orders/730218 returned 200 in 8149ms
-2026-10-31T12:09:29Z WARN auth Failed login for user "refund quota" from 10.211.101.55
-2026-10-31T12:09:30Z INFO gateway GET /api/orders/542181 returned 200 in 417ms
-2026-10-31T12:09:31Z INFO orders Order 20f15c0a-d7f9-60ac-99ea-db9cb87456c1 created with 375697 items total 829.12
-2026-10-31T12:09:32Z INFO gateway GET /api/orders/683819 returned 200 in 4899ms
-2026-10-31T12:09:33Z INFO search Query "invoice invoice" returned 735392 hits in 2004ms
-2026-10-31T12:09:34Z INFO gateway GET /api/orders/899358 returned 200 in 4837ms
-2026-10-31T12:09:35Z INFO gateway GET /api/orders/638924 returned 200 in 3190ms
-2026-10-31T12:09:36Z INFO auth Token refreshed for user 630865 expires in 90894 seconds
-2026-10-31T12:09:37Z INFO gateway GET /api/orders/169732 returned 200 in 8860ms
-2026-10-31T12:09:38Z INFO auth Token refreshed for user 824067 expires in 247031 seconds
-2026-10-31T12:09:39Z INFO gateway GET /api/orders/785002 returned 200 in 6311ms
-2026-10-31T12:09:40Z INFO auth User 380036 logged in from 10.56.89.134 session 40e2e5e0-dedc-1d63-013b-29ee05b050ff
-2026-10-31T12:09:41Z INFO gateway GET /api/orders/913573 returned 200 in 243ms
-2026-10-31T12:09:42Z INFO orders Order 4b7be866-6663-0bde-5d4e-84f65f46f5d5 created with 638048 items total 514.83
-2026-10-31T12:09:43Z INFO gateway GET /api/orders/273217 returned 200 in 3884ms
-2026-10-31T12:09:44Z INFO gateway GET /api/orders/813429 returned 200 in 250ms
-2026-10-31T12:09:45Z INFO notifier Sent email to user 80905 with template "promo zulu"
-2026-10-31T12:09:46Z INFO auth User 611547 logged in from 10.12.93.97 session 99978840-0e60-f783-81d7-b40a43d793bd
-2026-10-31T12:09:47Z INFO notifier Sent email to user 397740 with template "cart quota"
-2026-10-31T12:09:48Z INFO gateway GET /api/orders/263060 returned 200 in 7163ms
-2026-10-31T12:09:49Z WARN auth Failed login for user "invoice quota" from 10.19.13.239
-2026-10-31T12:09:50Z INFO gateway GET /api/orders/63124 returned 200 in 1105ms
-2026-10-31T12:09:51Z INFO gateway Accepted connection from 10.63.77.31:52111
-2026-10-31T12:09:52Z INFO billing Invoice 99251 generated for account 0x77f0
-2026-10-31T12:09:53Z INFO auth Token refreshed for user 829956 expires in 416792 seconds
-2026-10-31T12:09:54Z WARN auth Failed login for user "refund echo" from 10.150.83.76
-2026-10-31T12:09:55Z INFO gateway Accepted connection from 10.166.174.217:18883
-2026-10-31T12:09:56Z INFO inventory Reserved 315787 units of sku 2ebfe59e19 in warehouse 901187
-2026-10-31T12:09:57Z ERROR notifier SMTP send failed for recipient "zulu quota" with code 843214
-2026-10-31T12:09:58Z INFO billing Invoice 53791 generated for account 0x5fdf
-2026-10-31T12:09:59Z WARN inventory Stock for sku 6ba0882e03 below 725465 units
+2026-07-02T09:41:56.762Z INFO mailer Delivered message 82e2e662-f728-44fa-8248-5e3a0a5d2f34 in 587ms
+2026-07-02T09:41:58.044Z INFO gateway GET /api/checkout/session 200 51ms
+2026-07-02T09:41:58.978Z INFO gateway GET /api/account 200 23ms
+2026-07-02T09:41:59.406Z INFO notifications Queued order confirmation for user 748406
+2026-07-02T09:42:01.627Z INFO mailer Delivered message 9a164106-cf6a-459e-b486-2b21fb97d435 in 240ms
+2026-07-02T09:42:01.969Z INFO gateway GET /healthz 200 48ms
+2026-07-02T09:42:02.421Z INFO gateway GET /api/orders 200 61ms
+2026-07-02T09:42:03.298Z INFO gateway GET /api/account 200 67ms
+2026-07-02T09:42:05.473Z INFO gateway GET /api/orders 200 13ms
+2026-07-02T09:42:07.760Z INFO mailer Delivered message b83e90ec-17e0-4a3c-8398-3ca8ea7e9d49 in 498ms
+2026-07-02T09:42:07.804Z INFO mailer Delivered message de1b372a-d3fb-447a-be5b-1e7f9ca5499d in 431ms
+2026-07-02T09:42:09.176Z INFO notifications Queued order confirmation for user 837822
+2026-07-02T09:42:09.998Z INFO mailer Delivered message 3d15eef7-38c1-462e-9148-624feac1c14f in 235ms
+2026-07-02T09:42:11.872Z INFO mailer Delivered message 51ef1922-fe43-449e-9498-18d11759edc3 in 610ms
+2026-07-02T09:42:13.916Z ERROR gateway Upstream 10.20.3.79:8080 reset connection on retry 5 of 5
+2026-07-02T09:42:14.467Z INFO notifications Queued order confirmation for user 674033
+2026-07-02T09:42:16.720Z INFO gateway GET /api/products 200 108ms
+2026-07-02T09:42:19.166Z INFO gateway GET /api/orders 200 62ms
+2026-07-02T09:42:20.782Z INFO notifications Queued order confirmation for user 432447
+2026-07-02T09:42:22.011Z INFO gateway GET /api/products 200 30ms
+2026-07-02T09:42:22.186Z INFO mailer Delivered message 42930b33-a81a-4477-bb36-75b89cdeb3e6 in 577ms
+2026-07-02T09:42:22.759Z INFO notifications Queued order confirmation for user 256814
+2026-07-02T09:42:23.127Z ERROR mailer SMTP send to "Wen Silva <wen.silva@icloud.com>" failed: 421 rate limited
+2026-07-02T09:42:25.315Z INFO mailer Delivered message 3c49d76f-cfc6-4625-8594-0927468ff53d in 310ms
+2026-07-02T09:42:27.770Z WARN mailer Relay 10.20.13.150:587 slow to respond (6s)
+2026-07-02T09:42:29.273Z INFO gateway GET /api/cart 200 47ms
+2026-07-02T09:42:31.305Z INFO gateway GET /api/account 200 86ms
+2026-07-02T09:42:32.124Z INFO gateway GET /api/products 200 8ms
+2026-07-02T09:42:32.643Z INFO mailer Delivered message cb69ca38-5f3f-4638-b870-1a14b490b608 in 264ms
+2026-07-02T09:42:32.937Z INFO gateway GET /api/cart 200 106ms
+2026-07-02T09:42:33.873Z INFO notifications Queued order confirmation for user 147431
+2026-07-02T09:42:36.101Z INFO mailer Delivered message 06d599e8-12f1-45ff-ae3b-16ec9a27d858 in 217ms
+2026-07-02T09:42:38.624Z INFO gateway GET /api/account 200 21ms
+2026-07-02T09:42:40.180Z INFO gateway GET /api/cart 200 10ms
+2026-07-02T09:42:41.017Z INFO gateway GET /api/products 200 97ms
+2026-07-02T09:42:41.919Z INFO notifications Queued order confirmation for user 862477
+2026-07-02T09:42:42.052Z INFO mailer Delivered message 19fbeb1d-9edf-43da-acf5-5b158b53031d in 356ms
+2026-07-02T09:42:42.386Z INFO notifications Queued order confirmation for user 778350
+2026-07-02T09:42:44.212Z INFO gateway GET /api/products 200 13ms
+2026-07-02T09:42:44.413Z INFO gateway GET /api/account 200 18ms
+2026-07-02T09:42:46.055Z INFO mailer Delivered message e786ab37-5bca-47be-8298-17c53308fb2e in 839ms
+2026-07-02T09:42:48.428Z INFO gateway GET /api/products 200 95ms
+2026-07-02T09:42:48.705Z INFO mailer Delivered message d86dbf11-2880-4c5d-ad1b-8f60c9e4dab2 in 255ms
+2026-07-02T09:42:49.771Z INFO gateway GET /api/cart 200 82ms
+2026-07-02T09:42:50.527Z ERROR mailer SMTP send to "Ana Patel <ana.patel@icloud.com>" failed: 421 rate limited
+2026-07-02T09:42:52.650Z WARN mailer Relay 10.20.9.168:587 slow to respond (7s)
+2026-07-02T09:42:53.717Z INFO gateway GET /api/products 200 77ms
+2026-07-02T09:42:55.632Z INFO mailer Delivered message bd30291a-55fe-408e-943e-2e04bdd7d19b in 136ms
+2026-07-02T09:42:56.224Z INFO gateway GET /api/products 200 103ms
+2026-07-02T09:42:57.706Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:43:00.163Z INFO mailer Delivered message da90f534-a23d-4c9d-a456-697cf2686baa in 725ms
+2026-07-02T09:43:01.473Z INFO notifications Queued order confirmation for user 506865
+2026-07-02T09:43:01.843Z INFO mailer Delivered message b2d650af-313b-42b7-9836-31890063e42f in 432ms
+2026-07-02T09:43:02.796Z INFO notifications Queued order confirmation for user 768361
+2026-07-02T09:43:05.163Z INFO gateway GET /api/checkout/session 200 10ms
+2026-07-02T09:43:07.527Z INFO gateway GET /api/checkout/session 200 104ms
+2026-07-02T09:43:07.758Z INFO gateway GET /api/products 200 63ms
+2026-07-02T09:43:08.443Z INFO notifications Queued order confirmation for user 568047
+2026-07-02T09:43:10.478Z INFO gateway GET /api/account 200 83ms
+2026-07-02T09:43:10.677Z INFO mailer Delivered message d675ebf7-4fe3-4c9a-9371-0f577e9cf84f in 568ms
+2026-07-02T09:43:12.417Z INFO notifications Queued order confirmation for user 297133
+2026-07-02T09:43:12.798Z INFO gateway GET /healthz 200 22ms
+2026-07-02T09:43:14.483Z ERROR gateway Upstream 10.20.13.82:8080 reset connection on retry 1 of 5
+2026-07-02T09:43:14.532Z INFO notifications Queued order confirmation for user 962696
+2026-07-02T09:43:17.079Z INFO mailer Delivered message 9bbd750d-1e70-4c52-b0c1-fb6a19086515 in 754ms
+2026-07-02T09:43:18.357Z INFO notifications Queued order confirmation for user 393583
+2026-07-02T09:43:19.143Z INFO mailer Delivered message ec3aa314-da9b-4017-b9c1-47c719a5711b in 496ms
+2026-07-02T09:43:19.272Z INFO gateway GET /api/orders 200 63ms
+2026-07-02T09:43:19.786Z INFO mailer Delivered message a7502a81-2227-496d-81a9-3f90dc821527 in 623ms
+2026-07-02T09:43:21.247Z INFO mailer Delivered message 4745dd9e-2789-4389-9f32-77fd1d77ce40 in 109ms
+2026-07-02T09:43:22.129Z INFO notifications Queued order confirmation for user 814076
+2026-07-02T09:43:23.458Z INFO notifications Queued order confirmation for user 484716
+2026-07-02T09:43:23.670Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:43:25.588Z INFO mailer Delivered message df14c612-5f58-45b5-af79-0959a3e04b3b in 640ms
+2026-07-02T09:43:27.166Z INFO notifications Queued order confirmation for user 715645
+2026-07-02T09:43:27.773Z INFO notifications Queued order confirmation for user 258359
+2026-07-02T09:43:29.195Z INFO notifications Queued order confirmation for user 927979
+2026-07-02T09:43:29.618Z INFO gateway GET /api/orders 200 105ms
+2026-07-02T09:43:29.826Z INFO gateway GET /api/orders 200 26ms
+2026-07-02T09:43:32.255Z INFO notifications Queued order confirmation for user 403595
+2026-07-02T09:43:34.541Z INFO gateway GET /api/products 200 43ms
+2026-07-02T09:43:35.562Z INFO notifications Queued order confirmation for user 150600
+2026-07-02T09:43:37.744Z INFO gateway GET /healthz 200 15ms
+2026-07-02T09:43:39.129Z INFO gateway GET /api/orders 200 59ms
+2026-07-02T09:43:41.466Z INFO notifications Queued order confirmation for user 604545
+2026-07-02T09:43:42.913Z INFO gateway GET /api/cart 200 67ms
+2026-07-02T09:43:44.991Z INFO notifications Queued order confirmation for user 547254
+2026-07-02T09:43:46.403Z INFO notifications Queued order confirmation for user 870442
+2026-07-02T09:43:47.080Z INFO mailer Delivered message 90823eda-a072-4aa0-aaa3-6cf7eb70ba65 in 474ms
+2026-07-02T09:43:47.476Z INFO mailer Delivered message 32b2c492-15ac-47a1-8eca-2ee310da8a95 in 857ms
+2026-07-02T09:43:49.092Z INFO notifications Queued order confirmation for user 108232
+2026-07-02T09:43:51.411Z INFO notifications Queued order confirmation for user 644214
+2026-07-02T09:43:53.452Z INFO notifications Queued order confirmation for user 926580
+2026-07-02T09:43:54.381Z INFO gateway GET /api/checkout/session 200 16ms
+2026-07-02T09:43:55.489Z INFO gateway GET /api/account 200 105ms
+2026-07-02T09:43:56.315Z INFO notifications Queued order confirmation for user 475935
+2026-07-02T09:43:56.468Z INFO notifications Queued order confirmation for user 651357
+2026-07-02T09:43:57.334Z INFO gateway GET /api/cart 200 69ms
+2026-07-02T09:43:58.222Z INFO gateway GET /healthz 200 11ms
+2026-07-02T09:43:59.146Z ERROR gateway Upstream 10.20.4.28:8080 reset connection on retry 2 of 5
+2026-07-02T09:44:00.667Z INFO gateway GET /api/account 200 111ms
+2026-07-02T09:44:03.149Z INFO notifications Queued order confirmation for user 611601
+2026-07-02T09:44:04.851Z INFO notifications Queued order confirmation for user 769372
+2026-07-02T09:44:07.025Z INFO mailer Delivered message e345ac72-eac3-4204-ade7-cef37ed2ec2f in 420ms
+2026-07-02T09:44:09.107Z INFO mailer Delivered message 33b5b3ce-dfec-4623-ab89-9605a2939b3b in 645ms
+2026-07-02T09:44:10.043Z INFO gateway GET /api/cart 200 49ms
+2026-07-02T09:44:11.386Z INFO mailer Delivered message 866d7002-0914-42ad-9263-1db9d17034ce in 241ms
+2026-07-02T09:44:13.894Z INFO mailer Delivered message 61067a8c-d7a3-483c-a7e9-69e2c8bf23fb in 686ms
+2026-07-02T09:44:15.860Z INFO notifications Queued order confirmation for user 169582
+2026-07-02T09:44:18.015Z INFO mailer Delivered message 10fc9eee-0a17-47f7-aa5f-24b6de6fec4b in 320ms
+2026-07-02T09:44:19.285Z INFO notifications Queued order confirmation for user 116027
+2026-07-02T09:44:21.162Z INFO mailer Delivered message ccf719ab-2922-4bd8-9ca5-b35354a1d505 in 242ms
+2026-07-02T09:44:23.089Z INFO mailer Delivered message 61d9fe39-8147-48f4-9f0e-f320f7f60e7f in 632ms
+2026-07-02T09:44:25.479Z INFO gateway GET /api/cart 200 92ms
+2026-07-02T09:44:27.640Z INFO mailer Delivered message 138c3460-fd93-4adc-99a2-ecb1c202387b in 854ms
+2026-07-02T09:44:28.524Z INFO gateway GET /api/orders 200 74ms
+2026-07-02T09:44:30.275Z WARN mailer Relay 10.20.15.218:587 slow to respond (8s)
+2026-07-02T09:44:31.271Z INFO gateway GET /api/cart 200 90ms
+2026-07-02T09:44:32.056Z WARN mailer Relay 10.20.9.131:587 slow to respond (6s)
+2026-07-02T09:44:34.117Z INFO gateway GET /api/orders 200 111ms
+2026-07-02T09:44:35.828Z INFO gateway GET /api/checkout/session 200 109ms
+2026-07-02T09:44:36.538Z INFO gateway GET /healthz 200 22ms
+2026-07-02T09:44:37.946Z INFO notifications Queued order confirmation for user 158224
+2026-07-02T09:44:39.957Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:44:42.462Z INFO notifications Queued order confirmation for user 852026
+2026-07-02T09:44:43.122Z INFO notifications Queued order confirmation for user 949649
+2026-07-02T09:44:44.846Z ERROR gateway Upstream 10.20.1.158:8080 reset connection on retry 4 of 5
+2026-07-02T09:44:45.078Z INFO gateway GET /api/cart 200 66ms
+2026-07-02T09:44:45.200Z INFO mailer Delivered message 21f8c156-9e0d-445b-992a-34a1084fa819 in 735ms
+2026-07-02T09:44:47.489Z INFO gateway GET /healthz 200 50ms
+2026-07-02T09:44:49.537Z INFO notifications Queued order confirmation for user 216388
+2026-07-02T09:44:52.076Z WARN mailer Relay 10.20.14.159:587 slow to respond (7s)
+2026-07-02T09:44:54.663Z INFO gateway GET /api/orders 200 106ms
+2026-07-02T09:44:56.290Z INFO mailer Delivered message beebb4ea-eab9-421b-8b36-b545cca1a034 in 787ms
+2026-07-02T09:44:56.827Z ERROR gateway Upstream 10.20.6.11:8080 reset connection on retry 4 of 5
+2026-07-02T09:44:57.647Z INFO gateway GET /api/checkout/session 200 51ms
+2026-07-02T09:44:57.995Z INFO mailer Delivered message ef2d9a38-e6e4-48df-8b6d-9611f4dd05d5 in 130ms
+2026-07-02T09:44:58.144Z INFO gateway GET /api/account 200 91ms
+2026-07-02T09:44:59.068Z INFO gateway GET /api/products 200 17ms
+2026-07-02T09:45:01.165Z INFO mailer Delivered message 81d1bf06-6b8c-46f2-8611-f583b2d10e3d in 402ms
+2026-07-02T09:45:01.801Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:45:03.569Z WARN mailer Relay 10.20.2.241:587 slow to respond (3s)
+2026-07-02T09:45:04.015Z INFO gateway GET /api/checkout/session 200 105ms
+2026-07-02T09:45:04.180Z INFO notifications Queued order confirmation for user 929783
+2026-07-02T09:45:05.928Z INFO gateway GET /api/cart 200 69ms
+2026-07-02T09:45:07.297Z ERROR mailer SMTP send to "Yusuf Ito <yusuf.ito@gmail.com>" failed: 421 rate limited
+2026-07-02T09:45:07.834Z INFO gateway GET /api/orders 200 94ms
+2026-07-02T09:45:09.298Z INFO notifications Queued order confirmation for user 286549
+2026-07-02T09:45:10.282Z INFO notifications Queued order confirmation for user 958790
+2026-07-02T09:45:12.765Z INFO gateway GET /api/products 200 32ms
+2026-07-02T09:45:13.309Z INFO notifications Queued order confirmation for user 884310
+2026-07-02T09:45:14.860Z INFO notifications Queued order confirmation for user 822958
+2026-07-02T09:45:17.377Z INFO notifications Queued order confirmation for user 344174
+2026-07-02T09:45:18.182Z INFO mailer Delivered message 582dd972-7a08-4ca8-9cc5-a8a0743c7e9d in 814ms
+2026-07-02T09:45:18.755Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:45:20.278Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:45:21.516Z INFO gateway GET /api/orders 200 118ms
+2026-07-02T09:45:22.895Z ERROR notifications Template "order_shipped" missing locale fr
+2026-07-02T09:45:23.265Z INFO gateway GET /api/cart 200 74ms
+2026-07-02T09:45:23.945Z INFO gateway GET /api/checkout/session 200 120ms
+2026-07-02T09:45:24.497Z INFO notifications Queued order confirmation for user 943464
+2026-07-02T09:45:26.619Z INFO notifications Queued order confirmation for user 354634
+2026-07-02T09:45:27.412Z INFO notifications Queued order confirmation for user 405198
+2026-07-02T09:45:27.641Z INFO gateway GET /api/products 200 82ms
+2026-07-02T09:45:28.000Z INFO notifications Queued order confirmation for user 836278
+2026-07-02T09:45:29.761Z INFO notifications Queued order confirmation for user 413929
+2026-07-02T09:45:30.383Z INFO gateway GET /api/account 200 60ms
+2026-07-02T09:45:31.875Z INFO notifications Queued order confirmation for user 188663
+2026-07-02T09:45:33.427Z INFO notifications Queued order confirmation for user 767989
+2026-07-02T09:45:33.703Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:45:35.451Z INFO gateway GET /healthz 200 47ms
+2026-07-02T09:45:37.013Z INFO gateway GET /api/orders 200 66ms
+2026-07-02T09:45:37.812Z INFO notifications Queued order confirmation for user 935208
+2026-07-02T09:45:38.311Z INFO notifications Queued order confirmation for user 685295
+2026-07-02T09:45:38.981Z INFO gateway GET /healthz 200 63ms
+2026-07-02T09:45:39.780Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:45:40.835Z INFO gateway GET /api/checkout/session 200 49ms
+2026-07-02T09:45:41.458Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:45:41.852Z INFO gateway GET /api/checkout/session 200 102ms
+2026-07-02T09:45:41.899Z INFO notifications Queued order confirmation for user 970500
+2026-07-02T09:45:44.473Z INFO mailer Delivered message 4c6e6fbb-37fe-46b5-81fd-a698764657ca in 207ms
+2026-07-02T09:45:45.746Z INFO mailer Delivered message 6c98f73d-27fe-4b4b-9bf1-f1d18b92c247 in 813ms
+2026-07-02T09:45:46.165Z INFO mailer Delivered message f5feba5e-c295-4f51-bf67-ee1aad9d1f42 in 327ms
+2026-07-02T09:45:47.865Z INFO gateway GET /api/orders 200 86ms
+2026-07-02T09:45:48.399Z ERROR gateway Upstream 10.20.8.228:8080 reset connection on retry 1 of 5
+2026-07-02T09:45:50.070Z INFO notifications Queued order confirmation for user 651657
+2026-07-02T09:45:51.732Z WARN mailer Relay 10.20.14.28:587 slow to respond (6s)
+2026-07-02T09:45:52.574Z INFO gateway GET /api/account 200 16ms
+2026-07-02T09:45:53.689Z INFO notifications Queued order confirmation for user 420448
+2026-07-02T09:45:54.213Z INFO gateway GET /api/account 200 116ms
+2026-07-02T09:45:54.922Z INFO notifications Queued order confirmation for user 171400
+2026-07-02T09:45:56.148Z INFO gateway GET /api/orders 200 72ms
+2026-07-02T09:45:58.330Z INFO notifications Queued order confirmation for user 757603
+2026-07-02T09:45:58.801Z INFO notifications Queued order confirmation for user 530759
+2026-07-02T09:46:01.067Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:46:02.248Z INFO mailer Delivered message 9177b6d4-5f2e-4167-b13e-ceb14ad12b4c in 733ms
+2026-07-02T09:46:02.793Z INFO notifications Queued order confirmation for user 830890
+2026-07-02T09:46:04.476Z INFO notifications Queued order confirmation for user 719773
+2026-07-02T09:46:06.808Z INFO gateway GET /healthz 200 44ms
+2026-07-02T09:46:08.784Z INFO gateway GET /healthz 200 59ms
+2026-07-02T09:46:10.826Z INFO notifications Queued order confirmation for user 828441
+2026-07-02T09:46:12.884Z INFO gateway GET /healthz 200 13ms
+2026-07-02T09:46:13.508Z INFO gateway GET /healthz 200 69ms
+2026-07-02T09:46:16.092Z INFO notifications Queued order confirmation for user 326192
+2026-07-02T09:46:18.063Z INFO notifications Queued order confirmation for user 509957
+2026-07-02T09:46:18.144Z WARN mailer Relay 10.20.2.177:587 slow to respond (3s)
+2026-07-02T09:46:19.802Z INFO mailer Delivered message 1dbc24fd-0a8a-41e4-9c7c-bc6201a4f7a1 in 725ms
+2026-07-02T09:46:20.949Z INFO notifications Queued order confirmation for user 771480
+2026-07-02T09:46:21.917Z INFO mailer Delivered message 49b564fb-92a6-41d7-8069-c54224039721 in 285ms
+2026-07-02T09:46:23.844Z INFO notifications Queued order confirmation for user 851142
+2026-07-02T09:46:24.573Z INFO gateway GET /api/orders 200 59ms
+2026-07-02T09:46:26.395Z INFO gateway GET /api/products 200 63ms
+2026-07-02T09:46:27.039Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:46:27.844Z INFO notifications Queued order confirmation for user 565698
+2026-07-02T09:46:29.476Z INFO gateway GET /api/checkout/session 200 109ms
+2026-07-02T09:46:30.417Z INFO gateway GET /api/products 200 62ms
+2026-07-02T09:46:32.859Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:46:33.035Z WARN mailer Relay 10.20.7.164:587 slow to respond (3s)
+2026-07-02T09:46:34.564Z INFO mailer Delivered message ad7027cf-a358-4b1d-be3f-eafd0e96ed9b in 267ms
+2026-07-02T09:46:35.822Z INFO notifications Queued order confirmation for user 742259
+2026-07-02T09:46:37.959Z INFO notifications Queued order confirmation for user 887996
+2026-07-02T09:46:39.445Z INFO notifications Queued order confirmation for user 531418
+2026-07-02T09:46:41.599Z INFO gateway GET /healthz 200 89ms
+2026-07-02T09:46:43.402Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:46:45.390Z INFO gateway GET /api/products 200 49ms
+2026-07-02T09:46:45.609Z INFO notifications Queued order confirmation for user 155106
+2026-07-02T09:46:45.664Z INFO notifications Queued order confirmation for user 403887
+2026-07-02T09:46:46.279Z INFO gateway GET /api/cart 200 106ms
+2026-07-02T09:46:47.228Z INFO gateway GET /api/account 200 56ms
+2026-07-02T09:46:48.173Z INFO gateway GET /api/checkout/session 200 30ms
+2026-07-02T09:46:48.632Z INFO gateway GET /api/account 200 119ms
+2026-07-02T09:46:49.978Z INFO notifications Queued order confirmation for user 438615
+2026-07-02T09:46:51.349Z INFO gateway GET /api/orders 200 9ms
+2026-07-02T09:46:52.167Z INFO gateway GET /api/orders 200 16ms
+2026-07-02T09:46:54.355Z INFO notifications Queued order confirmation for user 462542
+2026-07-02T09:46:55.220Z INFO notifications Queued order confirmation for user 363483
+2026-07-02T09:46:56.494Z INFO mailer Delivered message 6279d944-dc28-47c6-8453-98134fee7144 in 350ms
+2026-07-02T09:46:57.516Z INFO gateway GET /api/cart 200 45ms
+2026-07-02T09:46:57.852Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:46:59.686Z INFO gateway GET /api/cart 200 109ms
+2026-07-02T09:47:01.747Z INFO gateway GET /api/checkout/session 200 62ms
+2026-07-02T09:47:02.120Z INFO notifications Queued order confirmation for user 352858
+2026-07-02T09:47:02.789Z INFO notifications Queued order confirmation for user 534123
+2026-07-02T09:47:03.703Z WARN mailer Relay 10.20.14.158:587 slow to respond (3s)
+2026-07-02T09:47:06.032Z INFO mailer Delivered message 64fc0dba-d44f-45e7-a2f8-8051c13c6688 in 130ms
+2026-07-02T09:47:07.094Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:47:08.276Z INFO notifications Queued order confirmation for user 469207
+2026-07-02T09:47:10.097Z INFO gateway GET /api/cart 200 77ms
+2026-07-02T09:47:12.635Z WARN mailer Relay 10.20.6.184:587 slow to respond (6s)
+2026-07-02T09:47:14.780Z INFO mailer Delivered message a2652c9e-8942-4c6d-b64a-b5109acba588 in 357ms
+2026-07-02T09:47:14.887Z INFO notifications Queued order confirmation for user 224497
+2026-07-02T09:47:15.332Z INFO gateway GET /api/products 200 99ms
+2026-07-02T09:47:16.265Z INFO gateway GET /api/orders 200 118ms
+2026-07-02T09:47:16.331Z INFO mailer Delivered message 6da313e7-83e9-473b-8918-1ba3bdee9231 in 140ms
+2026-07-02T09:47:17.487Z INFO notifications Queued order confirmation for user 223988
+2026-07-02T09:47:19.839Z ERROR gateway Upstream 10.20.11.60:8080 reset connection on retry 5 of 5
+2026-07-02T09:47:20.786Z INFO gateway GET /healthz 200 112ms
+2026-07-02T09:47:21.091Z WARN mailer Relay 10.20.9.174:587 slow to respond (7s)
+2026-07-02T09:47:23.098Z INFO notifications Queued order confirmation for user 400764
+2026-07-02T09:47:23.700Z INFO gateway GET /api/cart 200 76ms
+2026-07-02T09:47:25.243Z INFO gateway GET /api/account 200 87ms
+2026-07-02T09:47:25.814Z INFO notifications Queued order confirmation for user 514796
+2026-07-02T09:47:26.578Z INFO notifications Queued order confirmation for user 635271
+2026-07-02T09:47:27.173Z ERROR gateway Upstream 10.20.6.202:8080 reset connection on retry 4 of 5
+2026-07-02T09:47:28.087Z INFO gateway GET /api/products 200 99ms
+2026-07-02T09:47:29.084Z INFO notifications Queued order confirmation for user 896882
+2026-07-02T09:47:31.616Z INFO gateway GET /api/account 200 22ms
+2026-07-02T09:47:32.098Z INFO gateway GET /api/account 200 112ms
+2026-07-02T09:47:34.579Z INFO notifications Queued order confirmation for user 476034
+2026-07-02T09:47:35.883Z INFO gateway GET /api/cart 200 34ms
+2026-07-02T09:47:36.590Z INFO gateway GET /healthz 200 118ms
+2026-07-02T09:47:38.599Z INFO gateway GET /api/account 200 46ms
+2026-07-02T09:47:38.961Z INFO mailer Delivered message 66dfeb1e-9ab3-4c27-a32f-8c5b425832c0 in 810ms
+2026-07-02T09:47:40.297Z INFO notifications Queued order confirmation for user 923518
+2026-07-02T09:47:40.579Z INFO notifications Queued order confirmation for user 318799
+2026-07-02T09:47:41.641Z INFO notifications Queued order confirmation for user 459834
+2026-07-02T09:47:42.606Z INFO mailer Delivered message 298e9a79-abec-4c0b-981b-a30742965873 in 402ms
+2026-07-02T09:47:44.995Z INFO notifications Queued order confirmation for user 665720
+2026-07-02T09:47:45.654Z INFO notifications Queued order confirmation for user 470587
+2026-07-02T09:47:45.945Z INFO notifications Queued order confirmation for user 125757
+2026-07-02T09:47:46.035Z INFO notifications Queued order confirmation for user 336742
+2026-07-02T09:47:47.413Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:47:48.865Z INFO mailer Delivered message 22c71d04-6c32-4aff-a9fa-4ea6f8db1a4d in 311ms
+2026-07-02T09:47:49.486Z INFO gateway GET /api/orders 200 45ms
+2026-07-02T09:47:50.872Z INFO notifications Queued order confirmation for user 863430
+2026-07-02T09:47:52.585Z ERROR gateway Upstream 10.20.12.4:8080 reset connection on retry 4 of 5
+2026-07-02T09:47:54.811Z WARN mailer Relay 10.20.14.196:587 slow to respond (2s)
+2026-07-02T09:47:55.353Z INFO gateway GET /api/checkout/session 200 55ms
+2026-07-02T09:47:57.443Z INFO notifications Queued order confirmation for user 244941
+2026-07-02T09:47:59.588Z INFO gateway GET /healthz 200 95ms
+2026-07-02T09:48:00.979Z INFO notifications Queued order confirmation for user 348911
+2026-07-02T09:48:01.741Z INFO mailer Delivered message f4e1680b-05a0-4c72-b22a-4fc63f2de8a8 in 262ms
+2026-07-02T09:48:04.080Z INFO mailer Delivered message 6d5b7d50-1417-44f9-b7c1-44fb2b16ad04 in 702ms
+2026-07-02T09:48:05.993Z INFO notifications Queued order confirmation for user 844601
+2026-07-02T09:48:08.498Z INFO notifications Queued order confirmation for user 141994
+2026-07-02T09:48:10.080Z INFO notifications Queued order confirmation for user 128591
+2026-07-02T09:48:10.268Z INFO gateway GET /api/checkout/session 200 17ms
+2026-07-02T09:48:10.925Z INFO gateway GET /api/checkout/session 200 36ms
+2026-07-02T09:48:11.629Z INFO gateway GET /healthz 200 102ms
+2026-07-02T09:48:12.774Z INFO gateway GET /api/checkout/session 200 56ms
+2026-07-02T09:48:14.986Z INFO notifications Queued order confirmation for user 402228
+2026-07-02T09:48:15.169Z INFO gateway GET /api/account 200 79ms
+2026-07-02T09:48:15.365Z INFO gateway GET /api/checkout/session 200 56ms
+2026-07-02T09:48:17.058Z WARN mailer Relay 10.20.11.128:587 slow to respond (2s)
+2026-07-02T09:48:17.238Z INFO notifications Queued order confirmation for user 366254
+2026-07-02T09:48:19.661Z WARN mailer Relay 10.20.9.177:587 slow to respond (5s)
+2026-07-02T09:48:21.815Z ERROR mailer SMTP send to "Kemi Moreau <kemi.moreau@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:48:24.173Z INFO notifications Queued order confirmation for user 445445
+2026-07-02T09:48:25.206Z ERROR mailer SMTP send to "Sven Silva <sven.silva@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:48:25.872Z INFO notifications Queued order confirmation for user 446720
+2026-07-02T09:48:25.949Z ERROR mailer SMTP send to "Sven Brooks <sven.brooks@proton.me>" failed: 421 rate limited
+2026-07-02T09:48:27.400Z INFO notifications Queued order confirmation for user 480835
+2026-07-02T09:48:28.641Z INFO gateway GET /api/orders 200 69ms
+2026-07-02T09:48:31.141Z ERROR mailer SMTP send to "Noah Fischer <noah.fischer@gmail.com>" failed: 421 rate limited
+2026-07-02T09:48:33.509Z ERROR mailer SMTP send to "Ben Okafor <ben.okafor@outlook.com>" failed: 421 rate limited
+2026-07-02T09:48:33.587Z INFO gateway GET /healthz 200 67ms
+2026-07-02T09:48:34.682Z ERROR mailer SMTP send to "Yusuf Weber <yusuf.weber@outlook.com>" failed: 421 rate limited
+2026-07-02T09:48:36.458Z INFO notifications Queued order confirmation for user 392245
+2026-07-02T09:48:37.210Z ERROR notifications Template "order_shipped" missing locale fr
+2026-07-02T09:48:37.894Z INFO notifications Queued order confirmation for user 707845
+2026-07-02T09:48:39.998Z INFO notifications Queued order confirmation for user 762835
+2026-07-02T09:48:42.516Z ERROR mailer SMTP send to "Maya Novak <maya.novak@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:48:42.611Z INFO gateway GET /api/checkout/session 200 105ms
+2026-07-02T09:48:43.799Z ERROR gateway Upstream 10.20.8.139:8080 reset connection on retry 5 of 5
+2026-07-02T09:48:45.240Z INFO gateway GET /api/products 200 96ms
+2026-07-02T09:48:45.860Z ERROR mailer SMTP send to "Ana Rossi <ana.rossi@outlook.com>" failed: 421 rate limited
+2026-07-02T09:48:48.207Z ERROR mailer SMTP send to "Maya Larsen <maya.larsen@icloud.com>" failed: 421 rate limited
+2026-07-02T09:48:50.547Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:48:51.522Z INFO mailer Delivered message 8772c347-5cba-4be3-8404-64c0e65a3ae4 in 252ms
+2026-07-02T09:48:53.013Z WARN mailer Relay 10.20.15.6:587 slow to respond (5s)
+2026-07-02T09:48:54.044Z INFO gateway GET /api/orders 200 29ms
+2026-07-02T09:48:55.804Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:48:56.813Z INFO gateway GET /healthz 200 97ms
+2026-07-02T09:48:58.937Z INFO gateway GET /healthz 200 18ms
+2026-07-02T09:48:59.650Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:49:01.437Z ERROR mailer SMTP send to "Umar Moreau <umar.moreau@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:49:02.935Z INFO gateway GET /api/account 200 47ms
+2026-07-02T09:49:03.098Z INFO notifications Queued order confirmation for user 616442
+2026-07-02T09:49:04.164Z INFO notifications Queued order confirmation for user 312638
+2026-07-02T09:49:05.787Z ERROR mailer SMTP send to "Noah Moreau <noah.moreau@gmail.com>" failed: 421 rate limited
+2026-07-02T09:49:07.279Z INFO gateway GET /api/account 200 22ms
+2026-07-02T09:49:08.459Z INFO gateway GET /api/orders 200 111ms
+2026-07-02T09:49:10.439Z INFO notifications Queued order confirmation for user 647034
+2026-07-02T09:49:10.812Z INFO notifications Queued order confirmation for user 693409
+2026-07-02T09:49:12.330Z ERROR mailer SMTP send to "Ana Chen <ana.chen@outlook.com>" failed: 421 rate limited
+2026-07-02T09:49:14.584Z WARN mailer Relay 10.20.15.13:587 slow to respond (7s)
+2026-07-02T09:49:14.727Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:49:15.280Z INFO gateway GET /healthz 200 41ms
+2026-07-02T09:49:15.902Z INFO gateway GET /api/account 200 24ms
+2026-07-02T09:49:17.195Z INFO gateway GET /api/account 200 13ms
+2026-07-02T09:49:17.783Z INFO notifications Queued order confirmation for user 604252
+2026-07-02T09:49:18.014Z WARN mailer Relay 10.20.1.212:587 slow to respond (8s)
+2026-07-02T09:49:19.465Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:49:20.219Z INFO notifications Queued order confirmation for user 952805
+2026-07-02T09:49:21.327Z INFO gateway GET /api/orders 200 95ms
+2026-07-02T09:49:22.428Z WARN mailer Relay 10.20.14.234:587 slow to respond (4s)
+2026-07-02T09:49:24.306Z ERROR mailer SMTP send to "Rosa Eriksen <rosa.eriksen@gmail.com>" failed: 421 rate limited
+2026-07-02T09:49:25.070Z INFO mailer Delivered message e55e44b8-08a6-45b4-8321-0210a43c991d in 865ms
+2026-07-02T09:49:25.403Z INFO gateway GET /api/products 200 88ms
+2026-07-02T09:49:27.945Z ERROR mailer SMTP send to "Hiro Okafor <hiro.okafor@proton.me>" failed: 421 rate limited
+2026-07-02T09:49:29.351Z INFO notifications Queued order confirmation for user 787034
+2026-07-02T09:49:31.668Z INFO notifications Queued order confirmation for user 159941
+2026-07-02T09:49:33.828Z INFO gateway GET /api/orders 200 6ms
+2026-07-02T09:49:34.195Z ERROR mailer SMTP send to "Dmitri Novak <dmitri.novak@proton.me>" failed: 421 rate limited
+2026-07-02T09:49:36.084Z INFO gateway GET /api/orders 200 112ms
+2026-07-02T09:49:37.606Z INFO gateway GET /healthz 200 21ms
+2026-07-02T09:49:37.739Z INFO notifications Queued order confirmation for user 291469
+2026-07-02T09:49:37.857Z WARN mailer Relay 10.20.10.228:587 slow to respond (5s)
+2026-07-02T09:49:38.151Z INFO notifications Queued order confirmation for user 832788
+2026-07-02T09:49:39.786Z INFO gateway GET /api/cart 200 82ms
+2026-07-02T09:49:40.514Z ERROR mailer SMTP send to "Liam Chen <liam.chen@icloud.com>" failed: 421 rate limited
+2026-07-02T09:49:42.007Z INFO notifications Queued order confirmation for user 733488
+2026-07-02T09:49:43.094Z ERROR mailer SMTP send to "Vera Jensen <vera.jensen@proton.me>" failed: 421 rate limited
+2026-07-02T09:49:44.992Z ERROR mailer SMTP send to "Noah Fischer <noah.fischer@gmail.com>" failed: 421 rate limited
+2026-07-02T09:49:46.113Z INFO gateway GET /api/products 200 55ms
+2026-07-02T09:49:46.547Z INFO notifications Queued order confirmation for user 229358
+2026-07-02T09:49:46.674Z INFO notifications Queued order confirmation for user 285689
+2026-07-02T09:49:46.769Z INFO gateway GET /api/orders 200 64ms
+2026-07-02T09:49:48.840Z ERROR mailer SMTP send to "Priya Chen <priya.chen@gmail.com>" failed: 421 rate limited
+2026-07-02T09:49:50.526Z INFO gateway GET /api/orders 200 9ms
+2026-07-02T09:49:50.958Z INFO mailer Delivered message 5567a84c-1480-4037-939a-4bb0d62b68d4 in 457ms
+2026-07-02T09:49:52.928Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:49:55.083Z INFO notifications Queued order confirmation for user 755917
+2026-07-02T09:49:55.273Z ERROR mailer SMTP send to "Ana Moreau <ana.moreau@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:49:57.558Z INFO notifications Queued order confirmation for user 829784
+2026-07-02T09:49:58.313Z INFO notifications Queued order confirmation for user 917182
+2026-07-02T09:49:59.346Z ERROR mailer SMTP send to "Tara Khan <tara.khan@gmail.com>" failed: 421 rate limited
+2026-07-02T09:50:01.016Z INFO gateway GET /api/cart 200 34ms
+2026-07-02T09:50:02.209Z INFO gateway GET /api/orders 200 27ms
+2026-07-02T09:50:03.691Z ERROR notifications Template "order_shipped" missing locale fr
+2026-07-02T09:50:05.454Z INFO notifications Queued order confirmation for user 585384
+2026-07-02T09:50:07.809Z INFO gateway GET /api/products 200 55ms
+2026-07-02T09:50:07.904Z INFO gateway GET /api/products 200 80ms
+2026-07-02T09:50:09.541Z INFO notifications Queued order confirmation for user 853367
+2026-07-02T09:50:10.190Z ERROR mailer SMTP send to "Ana Alvarez <ana.alvarez@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:50:10.386Z INFO gateway GET /api/cart 200 105ms
+2026-07-02T09:50:12.773Z ERROR mailer SMTP send to "Tara Eriksen <tara.eriksen@outlook.com>" failed: 421 rate limited
+2026-07-02T09:50:14.368Z WARN mailer Relay 10.20.0.109:587 slow to respond (8s)
+2026-07-02T09:50:15.771Z INFO gateway GET /healthz 200 37ms
+2026-07-02T09:50:17.302Z ERROR mailer SMTP send to "Quinn Garcia <quinn.garcia@proton.me>" failed: 421 rate limited
+2026-07-02T09:50:17.873Z INFO gateway GET /api/checkout/session 200 78ms
+2026-07-02T09:50:18.308Z WARN mailer Relay 10.20.13.231:587 slow to respond (8s)
+2026-07-02T09:50:19.911Z INFO gateway GET /api/products 200 56ms
+2026-07-02T09:50:21.921Z INFO gateway GET /api/checkout/session 200 80ms
+2026-07-02T09:50:22.994Z INFO notifications Queued order confirmation for user 389276
+2026-07-02T09:50:24.556Z ERROR mailer SMTP send to "Rosa Alvarez <rosa.alvarez@proton.me>" failed: 421 rate limited
+2026-07-02T09:50:26.539Z INFO mailer Delivered message 0a515e87-46ba-4855-bcad-275ae072caae in 715ms
+2026-07-02T09:50:28.179Z INFO gateway GET /healthz 200 19ms
+2026-07-02T09:50:28.418Z INFO gateway GET /api/products 200 97ms
+2026-07-02T09:50:30.182Z INFO gateway GET /healthz 200 117ms
+2026-07-02T09:50:31.995Z ERROR gateway Upstream 10.20.3.184:8080 reset connection on retry 4 of 5
+2026-07-02T09:50:32.696Z INFO mailer Delivered message 693d993c-796f-4881-972a-bb532b6b7b42 in 252ms
+2026-07-02T09:50:33.898Z INFO gateway GET /api/account 200 20ms
+2026-07-02T09:50:35.352Z ERROR notifications Template "order_shipped" missing locale fr
+2026-07-02T09:50:37.328Z INFO mailer Delivered message 0dccbbed-c0e0-455b-84ca-a7c8a1595b4f in 290ms
+2026-07-02T09:50:38.423Z ERROR mailer SMTP send to "Farid Tanaka <farid.tanaka@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:50:38.632Z INFO gateway GET /api/orders 200 76ms
+2026-07-02T09:50:40.353Z INFO gateway GET /api/orders 200 54ms
+2026-07-02T09:50:41.813Z WARN mailer Relay 10.20.4.35:587 slow to respond (3s)
+2026-07-02T09:50:42.531Z INFO mailer Delivered message 65fd5f69-93a2-4c9b-ae3a-52d707fe6a4e in 564ms
+2026-07-02T09:50:42.889Z INFO notifications Queued order confirmation for user 915577
+2026-07-02T09:50:45.197Z INFO gateway GET /api/products 200 27ms
+2026-07-02T09:50:45.910Z INFO notifications Queued order confirmation for user 339336
+2026-07-02T09:50:46.505Z INFO notifications Queued order confirmation for user 958765
+2026-07-02T09:50:49.098Z INFO gateway GET /healthz 200 42ms
+2026-07-02T09:50:50.510Z WARN mailer Relay 10.20.3.207:587 slow to respond (8s)
+2026-07-02T09:50:51.622Z ERROR mailer SMTP send to "Farid Khan <farid.khan@proton.me>" failed: 421 rate limited
+2026-07-02T09:50:53.845Z ERROR notifications Template "order_shipped" missing locale fr
+2026-07-02T09:50:56.160Z ERROR mailer SMTP send to "Jonas Haddad <jonas.haddad@icloud.com>" failed: 421 rate limited
+2026-07-02T09:50:58.130Z INFO gateway GET /api/account 200 45ms
+2026-07-02T09:50:59.834Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:51:00.504Z WARN mailer Relay 10.20.4.3:587 slow to respond (3s)
+2026-07-02T09:51:01.383Z WARN mailer Relay 10.20.3.70:587 slow to respond (4s)
+2026-07-02T09:51:01.570Z INFO gateway GET /api/cart 200 20ms
+2026-07-02T09:51:03.578Z ERROR mailer SMTP send to "Kemi Dubois <kemi.dubois@icloud.com>" failed: 421 rate limited
+2026-07-02T09:51:04.657Z INFO gateway GET /healthz 200 68ms
+2026-07-02T09:51:05.633Z ERROR mailer SMTP send to "Farid Silva <farid.silva@proton.me>" failed: 421 rate limited
+2026-07-02T09:51:05.992Z ERROR mailer SMTP send to "Zoe Rossi <zoe.rossi@outlook.com>" failed: 421 rate limited
+2026-07-02T09:51:06.715Z INFO notifications Queued order confirmation for user 642260
+2026-07-02T09:51:07.607Z INFO gateway GET /api/checkout/session 200 96ms
+2026-07-02T09:51:08.728Z WARN mailer Relay 10.20.0.152:587 slow to respond (4s)
+2026-07-02T09:51:09.469Z ERROR mailer SMTP send to "Olga Tanaka <olga.tanaka@gmail.com>" failed: 421 rate limited
+2026-07-02T09:51:09.864Z ERROR mailer SMTP send to "Umar Tanaka <umar.tanaka@icloud.com>" failed: 421 rate limited
+2026-07-02T09:51:11.979Z INFO gateway GET /api/checkout/session 200 11ms
+2026-07-02T09:51:12.435Z INFO gateway GET /api/orders 200 112ms
+2026-07-02T09:51:14.731Z INFO gateway GET /healthz 200 56ms
+2026-07-02T09:51:15.512Z INFO gateway GET /api/products 200 75ms
+2026-07-02T09:51:16.790Z INFO gateway GET /api/account 200 112ms
+2026-07-02T09:51:18.701Z ERROR mailer SMTP send to "Chloe Chen <chloe.chen@icloud.com>" failed: 421 rate limited
+2026-07-02T09:51:20.420Z INFO gateway GET /api/account 200 17ms
+2026-07-02T09:51:21.400Z INFO gateway GET /api/cart 200 43ms
+2026-07-02T09:51:21.825Z INFO notifications Queued order confirmation for user 245367
+2026-07-02T09:51:22.097Z WARN mailer Relay 10.20.4.152:587 slow to respond (5s)
+2026-07-02T09:51:23.793Z INFO notifications Queued order confirmation for user 685395
+2026-07-02T09:51:26.297Z WARN mailer Relay 10.20.15.184:587 slow to respond (3s)
+2026-07-02T09:51:28.628Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:51:30.073Z ERROR mailer SMTP send to "Dmitri Alvarez <dmitri.alvarez@outlook.com>" failed: 421 rate limited
+2026-07-02T09:51:31.388Z INFO notifications Queued order confirmation for user 387788
+2026-07-02T09:51:33.458Z INFO notifications Queued order confirmation for user 472103
+2026-07-02T09:51:35.582Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:51:36.870Z INFO notifications Queued order confirmation for user 701533
+2026-07-02T09:51:38.415Z INFO gateway GET /api/checkout/session 200 116ms
+2026-07-02T09:51:39.403Z ERROR mailer SMTP send to "Jonas Garcia <jonas.garcia@icloud.com>" failed: 421 rate limited
+2026-07-02T09:51:40.914Z WARN mailer Relay 10.20.9.100:587 slow to respond (4s)
+2026-07-02T09:51:41.443Z ERROR mailer SMTP send to "Maya Larsen <maya.larsen@proton.me>" failed: 421 rate limited
+2026-07-02T09:51:42.419Z ERROR mailer SMTP send to "Umar Larsen <umar.larsen@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:51:43.930Z INFO gateway GET /api/checkout/session 200 104ms
+2026-07-02T09:51:45.129Z ERROR mailer SMTP send to "Dmitri Patel <dmitri.patel@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:51:45.800Z INFO notifications Queued order confirmation for user 460726
+2026-07-02T09:51:46.605Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:51:47.095Z INFO gateway GET /healthz 200 55ms
+2026-07-02T09:51:49.038Z ERROR gateway Upstream 10.20.14.241:8080 reset connection on retry 5 of 5
+2026-07-02T09:51:49.981Z ERROR mailer SMTP send to "Vera Moreau <vera.moreau@proton.me>" failed: 421 rate limited
+2026-07-02T09:51:50.973Z INFO gateway GET /api/orders 200 72ms
+2026-07-02T09:51:51.389Z WARN mailer Relay 10.20.15.83:587 slow to respond (8s)
+2026-07-02T09:51:52.360Z ERROR mailer SMTP send to "Noah Brooks <noah.brooks@proton.me>" failed: 421 rate limited
+2026-07-02T09:51:54.065Z ERROR mailer SMTP send to "Chloe Ito <chloe.ito@outlook.com>" failed: 421 rate limited
+2026-07-02T09:51:54.836Z WARN mailer Relay 10.20.3.48:587 slow to respond (7s)
+2026-07-02T09:51:55.054Z INFO notifications Queued order confirmation for user 108485
+2026-07-02T09:51:55.112Z INFO gateway GET /api/products 200 20ms
+2026-07-02T09:51:57.633Z ERROR mailer SMTP send to "Grace Chen <grace.chen@icloud.com>" failed: 421 rate limited
+2026-07-02T09:51:57.679Z INFO notifications Queued order confirmation for user 645490
+2026-07-02T09:51:59.419Z ERROR mailer SMTP send to "Chloe Silva <chloe.silva@outlook.com>" failed: 421 rate limited
+2026-07-02T09:52:00.388Z ERROR mailer SMTP send to "Noah Moreau <noah.moreau@icloud.com>" failed: 421 rate limited
+2026-07-02T09:52:02.213Z ERROR mailer SMTP send to "Grace Moreau <grace.moreau@gmail.com>" failed: 421 rate limited
+2026-07-02T09:52:03.356Z INFO mailer Delivered message b42fb357-58d9-4f4a-9533-1356074f3be0 in 466ms
+2026-07-02T09:52:05.255Z ERROR mailer SMTP send to "Umar Eriksen <umar.eriksen@proton.me>" failed: 421 rate limited
+2026-07-02T09:52:06.326Z INFO gateway GET /api/cart 200 97ms
+2026-07-02T09:52:06.464Z INFO notifications Queued order confirmation for user 825982
+2026-07-02T09:52:07.060Z INFO notifications Queued order confirmation for user 497314
+2026-07-02T09:52:08.408Z INFO notifications Queued order confirmation for user 311451
+2026-07-02T09:52:10.497Z INFO gateway GET /api/cart 200 77ms
+2026-07-02T09:52:12.481Z INFO notifications Queued order confirmation for user 230597
+2026-07-02T09:52:14.354Z INFO gateway GET /api/checkout/session 200 28ms
+2026-07-02T09:52:15.785Z INFO gateway GET /api/products 200 59ms
+2026-07-02T09:52:16.146Z INFO gateway GET /api/account 200 70ms
+2026-07-02T09:52:17.142Z INFO gateway GET /api/checkout/session 200 37ms
+2026-07-02T09:52:18.862Z INFO gateway GET /api/cart 200 63ms
+2026-07-02T09:52:18.926Z WARN mailer Relay 10.20.12.247:587 slow to respond (9s)
+2026-07-02T09:52:19.953Z INFO notifications Queued order confirmation for user 365517
+2026-07-02T09:52:20.570Z INFO gateway GET /api/products 200 62ms
+2026-07-02T09:52:22.601Z INFO gateway GET /api/account 200 25ms
+2026-07-02T09:52:24.780Z ERROR notifications Template "order_shipped" missing locale de
+2026-07-02T09:52:26.940Z INFO notifications Queued order confirmation for user 761550
+2026-07-02T09:52:27.221Z WARN mailer Relay 10.20.4.89:587 slow to respond (2s)
+2026-07-02T09:52:29.807Z INFO gateway GET /api/products 200 104ms
+2026-07-02T09:52:31.445Z ERROR mailer SMTP send to "Vera Garcia <vera.garcia@icloud.com>" failed: 421 rate limited
+2026-07-02T09:52:32.171Z INFO gateway GET /api/checkout/session 200 12ms
+2026-07-02T09:52:33.599Z ERROR mailer SMTP send to "Zoe Rossi <zoe.rossi@outlook.com>" failed: 421 rate limited
+2026-07-02T09:52:34.389Z WARN mailer Relay 10.20.13.40:587 slow to respond (9s)
+2026-07-02T09:52:36.766Z ERROR mailer SMTP send to "Grace Weber <grace.weber@icloud.com>" failed: 421 rate limited
+2026-07-02T09:52:38.803Z INFO notifications Queued order confirmation for user 733306
+2026-07-02T09:52:41.119Z ERROR mailer SMTP send to "Yusuf Garcia <yusuf.garcia@gmail.com>" failed: 421 rate limited
+2026-07-02T09:52:41.708Z INFO notifications Queued order confirmation for user 354646
+2026-07-02T09:52:44.246Z INFO gateway GET /api/products 200 90ms
+2026-07-02T09:52:46.398Z WARN mailer Relay 10.20.13.238:587 slow to respond (6s)
+2026-07-02T09:52:47.823Z ERROR mailer SMTP send to "Priya Garcia <priya.garcia@outlook.com>" failed: 421 rate limited
+2026-07-02T09:52:49.323Z INFO gateway GET /healthz 200 62ms
+2026-07-02T09:52:50.663Z INFO gateway GET /api/checkout/session 200 14ms
+2026-07-02T09:52:51.167Z INFO notifications Queued order confirmation for user 888154
+2026-07-02T09:52:52.821Z INFO notifications Queued order confirmation for user 586412
+2026-07-02T09:52:53.721Z WARN mailer Relay 10.20.11.182:587 slow to respond (2s)
+2026-07-02T09:52:54.610Z INFO notifications Queued order confirmation for user 191821
+2026-07-02T09:52:57.048Z ERROR mailer SMTP send to "Sven Novak <sven.novak@proton.me>" failed: 421 rate limited
+2026-07-02T09:52:57.104Z INFO notifications Queued order confirmation for user 801249
+2026-07-02T09:52:59.149Z INFO notifications Queued order confirmation for user 423623
+2026-07-02T09:53:01.389Z INFO gateway GET /api/cart 200 16ms
+2026-07-02T09:53:03.447Z INFO mailer Delivered message 6b5a174d-3436-4eaa-83ea-038fc095e099 in 721ms
+2026-07-02T09:53:04.765Z ERROR mailer SMTP send to "Chloe Alvarez <chloe.alvarez@outlook.com>" failed: 421 rate limited
+2026-07-02T09:53:04.919Z INFO mailer Delivered message 833cf90f-f555-4628-9d15-3fb4968051b7 in 466ms
+2026-07-02T09:53:06.017Z INFO notifications Queued order confirmation for user 215537
+2026-07-02T09:53:07.197Z INFO gateway GET /api/products 200 54ms
+2026-07-02T09:53:09.312Z INFO gateway GET /api/orders 200 35ms
+2026-07-02T09:53:10.432Z ERROR mailer SMTP send to "Chloe Brooks <chloe.brooks@outlook.com>" failed: 421 rate limited
+2026-07-02T09:53:12.864Z INFO gateway GET /api/account 200 68ms
+2026-07-02T09:53:15.063Z INFO notifications Queued order confirmation for user 602729
+2026-07-02T09:53:16.682Z INFO gateway GET /healthz 200 117ms
+2026-07-02T09:53:18.500Z INFO notifications Queued order confirmation for user 736648
+2026-07-02T09:53:19.087Z WARN mailer Relay 10.20.4.228:587 slow to respond (2s)
+2026-07-02T09:53:20.887Z INFO notifications Queued order confirmation for user 359921
+2026-07-02T09:53:22.041Z INFO notifications Queued order confirmation for user 376998
+2026-07-02T09:53:23.489Z INFO gateway GET /api/orders 200 53ms
+2026-07-02T09:53:24.305Z INFO mailer Delivered message 8abb572c-8aae-4c3a-9312-24e0bebbe60d in 151ms
+2026-07-02T09:53:26.606Z INFO gateway GET /api/cart 200 26ms
+2026-07-02T09:53:26.735Z ERROR mailer SMTP send to "Umar Ito <umar.ito@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:53:27.181Z INFO notifications Queued order confirmation for user 743254
+2026-07-02T09:53:27.498Z INFO gateway GET /api/orders 200 79ms
+2026-07-02T09:53:27.845Z INFO notifications Queued order confirmation for user 714675
+2026-07-02T09:53:28.026Z INFO notifications Queued order confirmation for user 645496
+2026-07-02T09:53:28.981Z ERROR mailer SMTP send to "Liam Dubois <liam.dubois@proton.me>" failed: 421 rate limited
+2026-07-02T09:53:29.909Z ERROR mailer SMTP send to "Farid Haddad <farid.haddad@icloud.com>" failed: 421 rate limited
+2026-07-02T09:53:31.747Z INFO notifications Queued order confirmation for user 465340
+2026-07-02T09:53:33.214Z INFO notifications Queued order confirmation for user 673862
+2026-07-02T09:53:34.139Z ERROR mailer SMTP send to "Olga Khan <olga.khan@outlook.com>" failed: 421 rate limited
+2026-07-02T09:53:34.180Z INFO gateway GET /api/cart 200 90ms
+2026-07-02T09:53:35.483Z ERROR mailer SMTP send to "Wen Khan <wen.khan@gmail.com>" failed: 421 rate limited
+2026-07-02T09:53:35.580Z INFO notifications Queued order confirmation for user 406608
+2026-07-02T09:53:36.301Z ERROR mailer SMTP send to "Wen Ito <wen.ito@outlook.com>" failed: 421 rate limited
+2026-07-02T09:53:37.759Z INFO gateway GET /api/checkout/session 200 17ms
+2026-07-02T09:53:39.977Z INFO gateway GET /api/checkout/session 200 21ms
+2026-07-02T09:53:41.913Z INFO notifications Queued order confirmation for user 439875
+2026-07-02T09:53:42.940Z INFO notifications Queued order confirmation for user 758845
+2026-07-02T09:53:44.154Z INFO gateway GET /api/cart 200 8ms
+2026-07-02T09:53:45.297Z ERROR mailer SMTP send to "Chloe Khan <chloe.khan@yahoo.com>" failed: 421 rate limited
+2026-07-02T09:53:46.514Z ERROR gateway Upstream 10.20.1.202:8080 reset connection on retry 2 of 5
+2026-07-02T09:53:48.670Z ERROR mailer SMTP send to "Elena Ito <elena.ito@proton.me>" failed: 421 rate limited
+2026-07-02T09:53:50.301Z INFO notifications Queued order confirmation for user 538929
+2026-07-02T09:53:51.264Z INFO gateway GET /api/orders 200 46ms
+2026-07-02T09:53:53.486Z ERROR mailer SMTP send to "Priya Okafor <priya.okafor@gmail.com>" failed: 421 rate limited
+2026-07-02T09:53:54.220Z INFO gateway GET /api/account 200 12ms
+2026-07-02T09:53:56.215Z INFO notifications Queued order confirmation for user 502339
+2026-07-02T09:53:56.587Z INFO notifications Queued order confirmation for user 423273
+2026-07-02T09:53:57.375Z INFO notifications Queued order confirmation for user 234930
+2026-07-02T09:53:57.477Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:53:58.027Z INFO gateway GET /api/account 200 37ms
+2026-07-02T09:53:59.166Z INFO gateway GET /api/checkout/session 200 61ms
+2026-07-02T09:53:59.445Z INFO gateway GET /api/products 200 96ms
+2026-07-02T09:54:01.632Z ERROR mailer SMTP send to "Liam Garcia <liam.garcia@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:02.904Z INFO notifications Queued order confirmation for user 927189
+2026-07-02T09:54:05.203Z INFO notifications Queued order confirmation for user 362562
+2026-07-02T09:54:05.985Z INFO gateway GET /api/products 200 116ms
+2026-07-02T09:54:07.734Z ERROR mailer SMTP send to "Wen Fischer <wen.fischer@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:08.301Z ERROR mailer SMTP send to "Sven Fischer <sven.fischer@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:09.567Z INFO gateway GET /healthz 200 100ms
+2026-07-02T09:54:11.494Z INFO notifications Queued order confirmation for user 928356
+2026-07-02T09:54:12.352Z ERROR mailer SMTP send to "Ben Novak <ben.novak@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:13.980Z INFO gateway GET /api/products 200 55ms
+2026-07-02T09:54:16.040Z INFO gateway GET /api/cart 200 22ms
+2026-07-02T09:54:18.262Z ERROR mailer SMTP send to "Ana Chen <ana.chen@gmail.com>" failed: 421 rate limited
+2026-07-02T09:54:19.297Z ERROR notifications Template "order_shipped" missing locale ja
+2026-07-02T09:54:20.466Z INFO gateway GET /api/checkout/session 200 50ms
+2026-07-02T09:54:21.563Z WARN mailer Relay 10.20.2.230:587 slow to respond (4s)
+2026-07-02T09:54:22.462Z INFO gateway GET /api/cart 200 103ms
+2026-07-02T09:54:24.596Z ERROR mailer SMTP send to "Chloe Okafor <chloe.okafor@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:25.186Z INFO gateway GET /api/account 200 86ms
+2026-07-02T09:54:26.410Z ERROR mailer SMTP send to "Ana Weber <ana.weber@outlook.com>" failed: 421 rate limited
+2026-07-02T09:54:27.916Z INFO gateway GET /api/orders 200 112ms
+2026-07-02T09:54:30.011Z ERROR notifications Template "order_shipped" missing locale pt
+2026-07-02T09:54:32.014Z INFO notifications Queued order confirmation for user 946110
+2026-07-02T09:54:32.871Z WARN mailer Relay 10.20.12.88:587 slow to respond (9s)

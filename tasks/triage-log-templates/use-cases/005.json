@@ -1,5 +1,5 @@
 {
-  "prompt": "Customers say they stopped getting emails during the incident. The production log is attached. Which error grew the most from the first half of the log to the second half, and how many times does it appear in each?",
+  "prompt": "Customers are telling us their order confirmation emails stopped arriving this morning. The production log is attached. Which error ramped up, and how often does it appear in the first half of the log compared with the second?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "prod.log": "use-cases/files/005/prod.log"

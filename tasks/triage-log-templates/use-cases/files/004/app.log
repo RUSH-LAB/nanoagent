@@ -1,999 +1,999 @@
-2026-10-31T12:00:00Z INFO gateway GET /api/orders/13338 returned 200 in 8601ms
-2026-10-31T12:00:01Z INFO auth User 905434 logged in from 10.43.111.165 session 42e1efb7-7c5f-5197-6132-76609437a11b
-2026-10-31T12:00:02Z INFO notifier Sent email to user 537711 with template "kilo promo"
-2026-10-31T12:00:03Z INFO gateway GET /api/orders/558420 returned 200 in 2260ms
-2026-10-31T12:00:04Z INFO payments Charge ee4a555b-1387-e3fb-dab3-f425e628fb03 captured amount 39.14 currency "USD"
-2026-10-31T12:00:05Z INFO gateway GET /api/orders/64398 returned 200 in 7083ms
-2026-10-31T12:00:06Z INFO orders Order 569a0aac-7221-7047-33a5-57756c8e7b83 created with 646797 items total 182.34
-2026-10-31T12:00:07Z INFO notifier Sent email to user 206709 with template "delta quota"
-2026-10-31T12:00:08Z INFO gateway GET /api/orders/321120 returned 200 in 694ms
-2026-10-31T12:00:09Z WARN gateway Slow upstream 10.17.71.206:54505 took 8254ms
-2026-10-31T12:00:10Z INFO search Query "kilo zulu" returned 750570 hits in 3016ms
-2026-10-31T12:00:11Z WARN inventory Stock for sku 5ab794ad7f below 196376 units
-2026-10-31T12:00:12Z WARN gateway Slow upstream 10.149.193.182:13984 took 6724ms
-2026-10-31T12:00:13Z INFO billing Invoice 465126 generated for account 0x66e7
-2026-10-31T12:00:14Z INFO auth User 899972 logged in from 10.197.75.193 session 02d8813c-527c-f968-408f-07929b6bff41
-2026-10-31T12:00:15Z INFO payments Charge c0041bec-d7fb-842f-993d-b7b0f10ba334 captured amount 568.71 currency "USD"
-2026-10-31T12:00:16Z INFO payments Charge 6409df09-c837-1fe1-30d8-62cafbd6935f captured amount 365.39 currency "USD"
-2026-10-31T12:00:17Z ERROR orders Database timeout after 2692ms on shard 826546 query 0x771d
-2026-10-31T12:00:18Z INFO payments Charge d8b98e84-5138-5148-9c82-922a2b034616 captured amount 628.37 currency "USD"
-2026-10-31T12:00:19Z INFO notifier Sent email to user 921920 with template "refund zulu"
-2026-10-31T12:00:20Z INFO payments Charge 183dd673-f33a-9e4e-f8f4-a571dccd718a captured amount 911.28 currency "USD"
-2026-10-31T12:00:21Z INFO gateway GET /api/orders/319848 returned 200 in 3758ms
-2026-10-31T12:00:22Z ERROR billing Failed to write /var/lib/billing/batch-927/part-24.parquet with disk usage 37.06 percent
-2026-10-31T12:00:23Z INFO gateway GET /api/orders/789497 returned 200 in 6669ms
-2026-10-31T12:00:24Z INFO search Query "alpha delta" returned 706720 hits in 1140ms
-2026-10-31T12:00:25Z ERROR auth Token signature invalid for session be00a9c5-c1c4-e9f4-51bd-8f656e9ec676 from 10.196.23.141
-2026-10-31T12:00:26Z INFO search Query "alpha bravo" returned 287181 hits in 6396ms
-2026-10-31T12:00:27Z INFO search Query "delta bravo" returned 426925 hits in 2505ms
-2026-10-31T12:00:28Z WARN auth Failed login for user "invoice alpha" from 10.191.133.205
-2026-10-31T12:00:29Z INFO gateway GET /api/orders/336234 returned 200 in 5191ms
-2026-10-31T12:00:30Z INFO search Query "promo cart" returned 986984 hits in 6110ms
-2026-10-31T12:00:31Z INFO payments Charge 92d7bdce-522e-0d63-9f5a-5ec2db1e28d1 captured amount 386.50 currency "USD"
-2026-10-31T12:00:32Z INFO auth Token refreshed for user 872275 expires in 34105 seconds
-2026-10-31T12:00:33Z INFO gateway GET /api/orders/300270 returned 200 in 8600ms
-2026-10-31T12:00:34Z INFO search Query "bravo invoice" returned 767680 hits in 5307ms
-2026-10-31T12:00:35Z WARN inventory Stock for sku 718d3ba28e below 219095 units
-2026-10-31T12:00:36Z WARN search Cache miss ratio 486.36 above threshold 368.04
-2026-10-31T12:00:37Z WARN inventory Stock for sku 528a130a63 below 747732 units
-2026-10-31T12:00:38Z INFO gateway GET /api/orders/919980 returned 200 in 6351ms
-2026-10-31T12:00:39Z WARN gateway Slow upstream 10.147.108.77:57988 took 1524ms
-2026-10-31T12:00:40Z INFO auth User 901319 logged in from 10.138.183.2 session c966ef15-ac71-c96d-053d-f64a7cf7d3e8
-2026-10-31T12:00:41Z INFO auth Token refreshed for user 559820 expires in 967648 seconds
-2026-10-31T12:00:42Z INFO search Query "delta refund" returned 660341 hits in 3927ms
-2026-10-31T12:00:43Z INFO gateway Accepted connection from 10.130.110.24:31960
-2026-10-31T12:00:44Z INFO orders Order 65802534-7420-6075-9180-2d9e33cc412e created with 201024 items total 344.25
-2026-10-31T12:00:45Z WARN auth Failed login for user "kilo refund" from 10.119.44.82
-2026-10-31T12:00:46Z WARN auth Failed login for user "bravo lima" from 10.121.141.106
-2026-10-31T12:00:47Z INFO gateway GET /api/orders/786041 returned 200 in 8493ms
-2026-10-31T12:00:48Z INFO gateway Accepted connection from 10.20.60.193:28234
-2026-10-31T12:00:49Z INFO auth Token refreshed for user 620511 expires in 81882 seconds
-2026-10-31T12:00:50Z INFO gateway Accepted connection from 10.164.178.33:36476
-2026-10-31T12:00:51Z INFO gateway Accepted connection from 10.88.60.130:61794
-2026-10-31T12:00:52Z INFO gateway GET /api/orders/731493 returned 200 in 5248ms
-2026-10-31T12:00:53Z INFO inventory Reserved 265151 units of sku 50d07c8bb1 in warehouse 286104
-2026-10-31T12:00:54Z INFO gateway Accepted connection from 10.159.236.161:53655
-2026-10-31T12:00:55Z INFO gateway GET /api/orders/638370 returned 200 in 6975ms
-2026-10-31T12:00:56Z INFO gateway GET /api/orders/497053 returned 200 in 2055ms
-2026-10-31T12:00:57Z INFO gateway GET /api/orders/702578 returned 200 in 1237ms
-2026-10-31T12:00:58Z INFO gateway Accepted connection from 10.93.169.54:41002
-2026-10-31T12:00:59Z INFO search Query "alpha zulu" returned 786974 hits in 2693ms
-2026-10-31T12:01:00Z INFO gateway Accepted connection from 10.3.199.62:20922
-2026-10-31T12:01:01Z INFO gateway GET /api/orders/86739 returned 200 in 654ms
-2026-10-31T12:01:02Z INFO auth User 305501 logged in from 10.38.4.73 session 3d2fbf95-6c66-64cd-4ff4-3e8c878c1da4
-2026-10-31T12:01:03Z INFO gateway GET /api/orders/869330 returned 200 in 2702ms
-2026-10-31T12:01:04Z INFO billing Invoice 59843 generated for account 0x4793
-2026-10-31T12:01:05Z INFO gateway GET /api/orders/806769 returned 200 in 5650ms
-2026-10-31T12:01:06Z WARN search Cache miss ratio 264.57 above threshold 202.90
-2026-10-31T12:01:07Z INFO auth User 763935 logged in from 10.80.154.208 session c8c5c256-abf5-7e8e-35da-f21c0c01ec0d
-2026-10-31T12:01:08Z INFO gateway GET /api/orders/709280 returned 200 in 7211ms
-2026-10-31T12:01:09Z INFO auth Token refreshed for user 163850 expires in 860586 seconds
-2026-10-31T12:01:10Z INFO gateway Accepted connection from 10.235.247.78:45940
-2026-10-31T12:01:11Z INFO gateway GET /api/orders/327003 returned 200 in 2029ms
-2026-10-31T12:01:12Z INFO gateway GET /api/orders/308417 returned 200 in 5321ms
-2026-10-31T12:01:13Z INFO gateway GET /api/orders/838854 returned 200 in 5956ms
-2026-10-31T12:01:14Z INFO auth Token refreshed for user 238313 expires in 143867 seconds
-2026-10-31T12:01:15Z ERROR payments Payment provider returned 502 for charge a3583b01-b3fa-d917-503a-513f3d30aa0c
-2026-10-31T12:01:16Z INFO gateway Accepted connection from 10.176.172.159:22794
-2026-10-31T12:01:17Z ERROR billing Failed to write /var/lib/billing/batch-624/part-63.parquet with disk usage 897.95 percent
-2026-10-31T12:01:18Z WARN auth Failed login for user "lima zulu" from 10.197.128.40
-2026-10-31T12:01:19Z INFO gateway GET /api/orders/496292 returned 200 in 7654ms
-2026-10-31T12:01:20Z INFO search Query "delta alpha" returned 595348 hits in 8135ms
-2026-10-31T12:01:21Z INFO gateway GET /api/orders/149807 returned 200 in 1584ms
-2026-10-31T12:01:22Z INFO gateway Accepted connection from 10.252.169.154:52812
-2026-10-31T12:01:23Z INFO gateway Accepted connection from 10.3.48.68:39940
-2026-10-31T12:01:24Z INFO orders Order 967451da-b429-e67c-ae8a-c00388dc0a6d created with 343175 items total 25.93
-2026-10-31T12:01:25Z INFO auth User 775907 logged in from 10.38.115.13 session cc6b1388-f88d-cc7c-50ea-074bf7bb4d4b
-2026-10-31T12:01:26Z INFO orders Order b6b90d4b-f795-19d1-64b5-b22a6add2d4f created with 570595 items total 612.08
-2026-10-31T12:01:27Z INFO payments Charge a289d06b-d743-7de2-74a1-27e4ec44e879 captured amount 151.22 currency "USD"
-2026-10-31T12:01:28Z INFO billing Invoice 692137 generated for account 0x8b92
-2026-10-31T12:01:29Z WARN gateway Slow upstream 10.220.57.248:47625 took 6527ms
-2026-10-31T12:01:30Z INFO gateway Accepted connection from 10.79.132.34:8864
-2026-10-31T12:01:31Z INFO notifier Sent email to user 805505 with template "zulu promo"
-2026-10-31T12:01:32Z WARN gateway Slow upstream 10.178.222.63:15176 took 4567ms
-2026-10-31T12:01:33Z INFO search Query "cart quota" returned 673513 hits in 2160ms
-2026-10-31T12:01:34Z INFO gateway Accepted connection from 10.145.101.223:29076
-2026-10-31T12:01:35Z INFO gateway Accepted connection from 10.7.179.161:8869
-2026-10-31T12:01:36Z INFO gateway Accepted connection from 10.75.52.228:49196
-2026-10-31T12:01:37Z WARN auth Failed login for user "kilo delta" from 10.249.150.74
-2026-10-31T12:01:38Z WARN gateway Slow upstream 10.124.1.221:32423 took 2738ms
-2026-10-31T12:01:39Z INFO gateway GET /api/orders/274115 returned 200 in 7378ms
-2026-10-31T12:01:40Z ERROR payments Payment provider returned 502 for charge 127c3b1d-31b2-3e29-0c60-fbaa27003b1b
-2026-10-31T12:01:41Z INFO gateway Accepted connection from 10.226.100.147:22874
-2026-10-31T12:01:42Z INFO gateway GET /api/orders/73942 returned 200 in 1553ms
-2026-10-31T12:01:43Z INFO search Query "echo cart" returned 598529 hits in 4689ms
-2026-10-31T12:01:44Z INFO gateway GET /api/orders/410127 returned 200 in 934ms
-2026-10-31T12:01:45Z INFO gateway GET /api/orders/128713 returned 200 in 2789ms
-2026-10-31T12:01:46Z INFO search Query "bravo echo" returned 524292 hits in 6443ms
-2026-10-31T12:01:47Z INFO search Query "delta cart" returned 414003 hits in 7546ms
-2026-10-31T12:01:48Z WARN auth Failed login for user "zulu invoice" from 10.60.132.170
-2026-10-31T12:01:49Z INFO auth User 904745 logged in from 10.185.240.31 session d6b621c3-42d9-8e71-522f-061f2764da9a
-2026-10-31T12:01:50Z INFO inventory Reserved 143775 units of sku 650611e5f1 in warehouse 275668
-2026-10-31T12:01:51Z INFO auth User 168063 logged in from 10.101.31.26 session a15bf8c2-cc5d-faad-ad0a-73ca29ba6b13
-2026-10-31T12:01:52Z INFO gateway GET /api/orders/229285 returned 200 in 5599ms
-2026-10-31T12:01:53Z INFO orders Order c3b15599-246f-3a27-aa07-6a1931174315 created with 854515 items total 865.89
-2026-10-31T12:01:54Z INFO search Query "alpha echo" returned 578282 hits in 4202ms
-2026-10-31T12:01:55Z INFO inventory Reserved 140377 units of sku 9f353e3cf9 in warehouse 255995
-2026-10-31T12:01:56Z INFO gateway Accepted connection from 10.211.238.186:19734
-2026-10-31T12:01:57Z INFO gateway GET /api/orders/237580 returned 200 in 245ms
-2026-10-31T12:01:58Z INFO auth Token refreshed for user 297997 expires in 627706 seconds
-2026-10-31T12:01:59Z INFO gateway GET /api/orders/838119 returned 200 in 5035ms
-2026-10-31T12:02:00Z INFO search Query "kilo zulu" returned 777503 hits in 1033ms
-2026-10-31T12:02:01Z INFO auth User 598836 logged in from 10.18.102.253 session 4c0dd979-9212-e7bf-8084-f190e99f54bb
-2026-10-31T12:02:02Z INFO search Query "echo lima" returned 438096 hits in 5050ms
-2026-10-31T12:02:03Z INFO gateway Accepted connection from 10.207.18.54:17455
-2026-10-31T12:02:04Z INFO auth User 194098 logged in from 10.88.147.194 session a945cf6a-e9cc-7885-4506-9055f979aa41
-2026-10-31T12:02:05Z INFO gateway Accepted connection from 10.234.238.198:28346
-2026-10-31T12:02:06Z INFO payments Charge 74110bc0-d99e-fae4-620f-1f1301bf9f87 captured amount 342.43 currency "USD"
-2026-10-31T12:02:07Z WARN auth Failed login for user "alpha alpha" from 10.77.210.43
-2026-10-31T12:02:08Z INFO search Query "echo refund" returned 438775 hits in 8525ms
-2026-10-31T12:02:09Z ERROR orders Database timeout after 4403ms on shard 418049 query 0x659d
-2026-10-31T12:02:10Z WARN auth Failed login for user "alpha cart" from 10.76.122.78
-2026-10-31T12:02:11Z ERROR auth Token signature invalid for session 46fcb900-5b5f-379b-4d0b-82b42452ee50 from 10.107.138.219
-2026-10-31T12:02:12Z INFO orders Order 6141d627-33ce-9c26-81c8-4bf8f1c70843 created with 47629 items total 120.53
-2026-10-31T12:02:13Z WARN search Cache miss ratio 794.49 above threshold 473.92
-2026-10-31T12:02:14Z WARN auth Failed login for user "refund promo" from 10.133.83.169
-2026-10-31T12:02:15Z INFO gateway GET /api/orders/859840 returned 200 in 1864ms
-2026-10-31T12:02:16Z INFO billing Invoice 801793 generated for account 0xff71
-2026-10-31T12:02:17Z INFO payments Charge 9fbb13e5-8c0d-b66d-2552-cf32b08369a0 captured amount 836.15 currency "USD"
-2026-10-31T12:02:18Z INFO gateway Accepted connection from 10.166.253.168:51797
-2026-10-31T12:02:19Z WARN auth Failed login for user "alpha delta" from 10.49.133.174
-2026-10-31T12:02:20Z INFO inventory Reserved 849242 units of sku 440a8a9204 in warehouse 886448
-2026-10-31T12:02:21Z INFO auth Token refreshed for user 528174 expires in 511790 seconds
-2026-10-31T12:02:22Z WARN auth Failed login for user "bravo lima" from 10.57.59.93
-2026-10-31T12:02:23Z INFO gateway Accepted connection from 10.41.21.222:64415
-2026-10-31T12:02:24Z INFO gateway GET /api/orders/806235 returned 200 in 203ms
-2026-10-31T12:02:25Z ERROR auth Token signature invalid for session 60fb0fd7-47c0-00e2-0a30-d0756bd582d4 from 10.129.14.167
-2026-10-31T12:02:26Z INFO auth User 541972 logged in from 10.211.174.54 session 13d4f8a9-842a-ca41-0d8e-59dfee81fced
-2026-10-31T12:02:27Z INFO search Query "delta refund" returned 128559 hits in 5136ms
-2026-10-31T12:02:28Z INFO payments Charge 297b2ed4-ecf1-3f2c-f4ca-066a268700d6 captured amount 396.90 currency "USD"
-2026-10-31T12:02:29Z INFO gateway GET /api/orders/676226 returned 200 in 7598ms
-2026-10-31T12:02:30Z WARN search Cache miss ratio 856.96 above threshold 304.75
-2026-10-31T12:02:31Z INFO inventory Reserved 734479 units of sku 46dde36d75 in warehouse 192379
-2026-10-31T12:02:32Z INFO auth Token refreshed for user 265289 expires in 206320 seconds
-2026-10-31T12:02:33Z INFO auth Token refreshed for user 699199 expires in 368344 seconds
-2026-10-31T12:02:34Z INFO gateway GET /api/orders/442041 returned 200 in 7226ms
-2026-10-31T12:02:35Z INFO orders Order f7a78166-8aa1-36cc-1b01-ba2c3fd2fa92 created with 885739 items total 331.36
-2026-10-31T12:02:36Z INFO gateway GET /api/orders/939887 returned 200 in 2791ms
-2026-10-31T12:02:37Z INFO gateway Accepted connection from 10.154.105.111:37057
-2026-10-31T12:02:38Z INFO gateway Accepted connection from 10.246.62.77:3279
-2026-10-31T12:02:39Z WARN search Cache miss ratio 574.95 above threshold 611.98
-2026-10-31T12:02:40Z INFO inventory Reserved 873916 units of sku 6eef48f88f in warehouse 496775
-2026-10-31T12:02:41Z INFO gateway GET /api/orders/190969 returned 200 in 3257ms
-2026-10-31T12:02:42Z INFO notifier Sent email to user 827020 with template "quota echo"
-2026-10-31T12:02:43Z INFO gateway Accepted connection from 10.236.20.149:31204
-2026-10-31T12:02:44Z INFO search Query "quota alpha" returned 158445 hits in 1398ms
-2026-10-31T12:02:45Z INFO gateway GET /api/orders/660780 returned 200 in 6767ms
-2026-10-31T12:02:46Z INFO payments Charge a879a91c-b44b-113a-31e4-5e4e436bad70 captured amount 88.22 currency "USD"
-2026-10-31T12:02:47Z INFO gateway GET /api/orders/187771 returned 200 in 2265ms
-2026-10-31T12:02:48Z INFO auth Token refreshed for user 816899 expires in 268580 seconds
-2026-10-31T12:02:49Z INFO auth Token refreshed for user 516709 expires in 964417 seconds
-2026-10-31T12:02:50Z INFO auth User 332557 logged in from 10.122.95.31 session 38cb4235-459b-0071-34dd-76f41adf539c
-2026-10-31T12:02:51Z INFO auth User 214630 logged in from 10.116.9.127 session 0cbc25e0-c1ee-7f91-9604-17f08e54391e
-2026-10-31T12:02:52Z INFO gateway Accepted connection from 10.206.204.252:55052
-2026-10-31T12:02:53Z INFO auth User 133214 logged in from 10.228.90.182 session bdd12935-59e7-9f05-d768-ad13a63e7b2f
-2026-10-31T12:02:54Z WARN inventory Stock for sku 3a6eaa1a18 below 993239 units
-2026-10-31T12:02:55Z WARN inventory Stock for sku 65285083e9 below 489040 units
-2026-10-31T12:02:56Z INFO gateway GET /api/orders/801626 returned 200 in 5870ms
-2026-10-31T12:02:57Z INFO gateway GET /api/orders/19316 returned 200 in 8327ms
-2026-10-31T12:02:58Z INFO gateway GET /api/orders/345176 returned 200 in 2575ms
-2026-10-31T12:02:59Z INFO inventory Reserved 147318 units of sku 94b053dcc0 in warehouse 591004
-2026-10-31T12:03:00Z INFO gateway Accepted connection from 10.72.199.28:20600
-2026-10-31T12:03:01Z WARN inventory Stock for sku 9ee777635f below 976268 units
-2026-10-31T12:03:02Z WARN gateway Slow upstream 10.151.205.60:5747 took 4488ms
-2026-10-31T12:03:03Z INFO inventory Reserved 629389 units of sku 5e51c156d9 in warehouse 412268
-2026-10-31T12:03:04Z INFO gateway GET /api/orders/244562 returned 200 in 3070ms
-2026-10-31T12:03:05Z INFO gateway GET /api/orders/18779 returned 200 in 8159ms
-2026-10-31T12:03:06Z INFO gateway GET /api/orders/375862 returned 200 in 8051ms
-2026-10-31T12:03:07Z INFO gateway Accepted connection from 10.84.177.81:7397
-2026-10-31T12:03:08Z INFO gateway GET /api/orders/426789 returned 200 in 7562ms
-2026-10-31T12:03:09Z INFO gateway GET /api/orders/957996 returned 200 in 3226ms
-2026-10-31T12:03:10Z INFO orders Order 3c8d0828-bb19-e4eb-fb08-268a75cc05fc created with 959210 items total 305.83
-2026-10-31T12:03:11Z INFO search Query "bravo kilo" returned 33463 hits in 4168ms
-2026-10-31T12:03:12Z INFO gateway GET /api/orders/851503 returned 200 in 178ms
-2026-10-31T12:03:13Z INFO auth Token refreshed for user 179746 expires in 276327 seconds
-2026-10-31T12:03:14Z INFO auth Token refreshed for user 685714 expires in 935763 seconds
-2026-10-31T12:03:15Z INFO gateway Accepted connection from 10.59.221.193:6515
-2026-10-31T12:03:16Z INFO notifier Sent email to user 682202 with template "delta zulu"
-2026-10-31T12:03:17Z INFO gateway GET /api/orders/344817 returned 200 in 5074ms
-2026-10-31T12:03:18Z INFO payments Charge 5edf30ec-b2df-d993-fcae-0b82f37a4217 captured amount 351.95 currency "USD"
-2026-10-31T12:03:19Z WARN gateway Slow upstream 10.27.215.116:10196 took 7065ms
-2026-10-31T12:03:20Z WARN auth Failed login for user "quota invoice" from 10.102.112.88
-2026-10-31T12:03:21Z WARN gateway Slow upstream 10.234.77.242:37265 took 5144ms
-2026-10-31T12:03:22Z INFO auth User 157323 logged in from 10.31.165.254 session 93767d9f-1303-48d3-8949-73f9de8124f4
-2026-10-31T12:03:23Z INFO gateway GET /api/orders/26778 returned 200 in 8603ms
-2026-10-31T12:03:24Z INFO gateway Accepted connection from 10.245.1.102:43187
-2026-10-31T12:03:25Z ERROR notifier SMTP send failed for recipient "zulu zulu" with code 664878
-2026-10-31T12:03:26Z WARN auth Failed login for user "delta refund" from 10.28.198.144
-2026-10-31T12:03:27Z WARN auth Failed login for user "invoice alpha" from 10.12.5.237
-2026-10-31T12:03:28Z INFO billing Invoice 735065 generated for account 0xaab0
-2026-10-31T12:03:29Z INFO gateway Accepted connection from 10.162.146.41:42979
-2026-10-31T12:03:30Z INFO gateway GET /api/orders/990702 returned 200 in 8805ms
-2026-10-31T12:03:31Z WARN auth Failed login for user "alpha refund" from 10.7.31.16
-2026-10-31T12:03:32Z INFO notifier Sent email to user 906325 with template "cart bravo"
-2026-10-31T12:03:33Z INFO gateway GET /api/orders/677483 returned 200 in 2789ms
-2026-10-31T12:03:34Z ERROR payments Payment provider returned 502 for charge c8f40cb7-4fff-fbac-fbd3-fe82d0140d15
-2026-10-31T12:03:35Z INFO orders Order 01f0d43b-1b96-f342-e216-d2ef2723aa66 created with 282304 items total 827.73
-2026-10-31T12:03:36Z INFO billing Invoice 725249 generated for account 0x7357
-2026-10-31T12:03:37Z ERROR billing Failed to write /var/lib/billing/batch-98/part-15.parquet with disk usage 36.98 percent
-2026-10-31T12:03:38Z INFO search Query "invoice echo" returned 185198 hits in 3924ms
-2026-10-31T12:03:39Z INFO gateway GET /api/orders/777050 returned 200 in 1580ms
-2026-10-31T12:03:40Z INFO gateway GET /api/orders/35110 returned 200 in 45ms
-2026-10-31T12:03:41Z INFO inventory Reserved 467900 units of sku 1e6eda697e in warehouse 276871
-2026-10-31T12:03:42Z INFO gateway Accepted connection from 10.232.241.254:44314
-2026-10-31T12:03:43Z ERROR notifier SMTP send failed for recipient "cart lima" with code 592616
-2026-10-31T12:03:44Z WARN gateway Slow upstream 10.185.160.138:61707 took 7718ms
-2026-10-31T12:03:45Z INFO gateway GET /api/orders/209279 returned 200 in 5475ms
-2026-10-31T12:03:46Z INFO search Query "cart refund" returned 805661 hits in 4768ms
-2026-10-31T12:03:47Z INFO orders Order 8adf5336-7fc6-6e48-0b42-46e1dee6477c created with 600439 items total 577.07
-2026-10-31T12:03:48Z INFO inventory Reserved 43897 units of sku 2b352a54aa in warehouse 568839
-2026-10-31T12:03:49Z INFO inventory Reserved 557715 units of sku 831638978a in warehouse 551966
-2026-10-31T12:03:50Z INFO gateway GET /api/orders/32627 returned 200 in 5887ms
-2026-10-31T12:03:51Z INFO orders Order e584d450-c9a1-1890-47cb-7b22eeade621 created with 959153 items total 333.46
-2026-10-31T12:03:52Z INFO orders Order 58bece81-5c3c-9c08-89f5-b3d045827d9b created with 270542 items total 74.00
-2026-10-31T12:03:53Z WARN auth Failed login for user "lima kilo" from 10.155.193.42
-2026-10-31T12:03:54Z INFO notifier Sent email to user 14678 with template "refund zulu"
-2026-10-31T12:03:55Z INFO payments Charge 6076d2d4-e6b6-e493-95b4-59778277259d captured amount 70.02 currency "USD"
-2026-10-31T12:03:56Z WARN inventory Stock for sku 83fa97af64 below 971858 units
-2026-10-31T12:03:57Z INFO gateway GET /api/orders/989144 returned 200 in 57ms
-2026-10-31T12:03:58Z INFO gateway GET /api/orders/603852 returned 200 in 2144ms
-2026-10-31T12:03:59Z INFO gateway GET /api/orders/613475 returned 200 in 5420ms
-2026-10-31T12:04:00Z WARN search Cache miss ratio 386.58 above threshold 413.77
-2026-10-31T12:04:01Z INFO search Query "alpha bravo" returned 252757 hits in 2606ms
-2026-10-31T12:04:02Z INFO notifier Sent email to user 309075 with template "alpha alpha"
-2026-10-31T12:04:03Z INFO payments Charge 72db780e-db8f-2a48-b499-80e326788fae captured amount 321.41 currency "USD"
-2026-10-31T12:04:04Z INFO notifier Sent email to user 993731 with template "quota delta"
-2026-10-31T12:04:05Z INFO gateway GET /api/orders/742074 returned 200 in 6188ms
-2026-10-31T12:04:06Z INFO gateway GET /api/orders/148060 returned 200 in 5869ms
-2026-10-31T12:04:07Z INFO gateway GET /api/orders/752616 returned 200 in 8509ms
-2026-10-31T12:04:08Z INFO gateway Accepted connection from 10.192.194.199:28989
-2026-10-31T12:04:09Z INFO orders Order 4ad7d723-c793-8a16-e360-7ecc9785259a created with 700646 items total 637.58
-2026-10-31T12:04:10Z INFO gateway Accepted connection from 10.252.230.8:29034
-2026-10-31T12:04:11Z ERROR notifier SMTP send failed for recipient "zulu refund" with code 538256
-2026-10-31T12:04:12Z INFO gateway GET /api/orders/162488 returned 200 in 4982ms
-2026-10-31T12:04:13Z WARN inventory Stock for sku 158186d9c3 below 992287 units
-2026-10-31T12:04:14Z ERROR notifier SMTP send failed for recipient "alpha invoice" with code 812987
-2026-10-31T12:04:15Z INFO billing Invoice 194503 generated for account 0xf242
-2026-10-31T12:04:16Z ERROR auth Token signature invalid for session 99b5dbf7-1ce5-2373-3902-a43d1bcd73a8 from 10.107.18.67
-2026-10-31T12:04:17Z INFO notifier Sent email to user 588237 with template "bravo kilo"
-2026-10-31T12:04:18Z INFO gateway Accepted connection from 10.238.91.48:32717
-2026-10-31T12:04:19Z WARN inventory Stock for sku 68fd5b5843 below 781252 units
-2026-10-31T12:04:20Z INFO payments Charge 933cfe4f-36ca-d71a-900e-ffe6b6ec3cfd captured amount 524.32 currency "USD"
-2026-10-31T12:04:21Z INFO search Query "lima bravo" returned 850425 hits in 2116ms
-2026-10-31T12:04:22Z INFO inventory Reserved 39646 units of sku 5f2547817c in warehouse 655468
-2026-10-31T12:04:23Z INFO payments Charge 91fddd39-d1da-19f9-6df0-5d13569ad4f5 captured amount 199.23 currency "USD"
-2026-10-31T12:04:24Z INFO search Query "delta quota" returned 863331 hits in 3390ms
-2026-10-31T12:04:25Z INFO gateway GET /api/orders/707022 returned 200 in 3455ms
-2026-10-31T12:04:26Z INFO payments Charge 2e1ecc7b-f3ae-4dc7-1f88-3ad574bcc7d6 captured amount 311.77 currency "USD"
-2026-10-31T12:04:27Z INFO inventory Reserved 649272 units of sku 851cc7aeb5 in warehouse 141721
-2026-10-31T12:04:28Z INFO search Query "zulu echo" returned 133129 hits in 4457ms
-2026-10-31T12:04:29Z WARN search Cache miss ratio 938.22 above threshold 691.88
-2026-10-31T12:04:30Z INFO inventory Reserved 924287 units of sku 217e42c15d in warehouse 170724
-2026-10-31T12:04:31Z INFO gateway GET /api/orders/838079 returned 200 in 659ms
-2026-10-31T12:04:32Z WARN inventory Stock for sku 96271df2e7 below 629595 units
-2026-10-31T12:04:33Z ERROR auth Token signature invalid for session c10e764e-0f1a-1086-8fbe-d65db83665c9 from 10.152.164.15
-2026-10-31T12:04:34Z INFO notifier Sent email to user 488597 with template "lima zulu"
-2026-10-31T12:04:35Z INFO billing Invoice 849016 generated for account 0x7121
-2026-10-31T12:04:36Z INFO payments Charge 94972e25-94e7-30a1-229f-0d57189b0942 captured amount 999.65 currency "USD"
-2026-10-31T12:04:37Z INFO auth User 260537 logged in from 10.151.15.85 session 86d190a4-e5e8-b935-6a10-925280f52a4a
-2026-10-31T12:04:38Z INFO orders Order 7e6c13ea-317e-250f-559a-880a37aa9dc5 created with 160795 items total 161.17
-2026-10-31T12:04:39Z WARN gateway Slow upstream 10.191.145.19:12308 took 4064ms
-2026-10-31T12:04:40Z INFO inventory Reserved 719935 units of sku 56f794b777 in warehouse 689947
-2026-10-31T12:04:41Z INFO inventory Reserved 418512 units of sku 57da11a605 in warehouse 619122
-2026-10-31T12:04:42Z INFO gateway GET /api/orders/757989 returned 200 in 7469ms
-2026-10-31T12:04:43Z INFO gateway Accepted connection from 10.18.44.208:41497
-2026-10-31T12:04:44Z INFO gateway GET /api/orders/245368 returned 200 in 41ms
-2026-10-31T12:04:45Z WARN gateway Slow upstream 10.38.24.209:27808 took 2688ms
-2026-10-31T12:04:46Z INFO search Query "quota bravo" returned 310055 hits in 3117ms
-2026-10-31T12:04:47Z ERROR notifier SMTP send failed for recipient "delta delta" with code 2546
-2026-10-31T12:04:48Z INFO gateway Accepted connection from 10.192.207.177:43611
-2026-10-31T12:04:49Z INFO auth Token refreshed for user 478824 expires in 55075 seconds
-2026-10-31T12:04:50Z INFO notifier Sent email to user 421802 with template "delta alpha"
-2026-10-31T12:04:51Z INFO gateway Accepted connection from 10.175.163.99:31838
-2026-10-31T12:04:52Z INFO gateway GET /api/orders/667907 returned 200 in 6303ms
-2026-10-31T12:04:53Z INFO gateway Accepted connection from 10.174.188.4:46616
-2026-10-31T12:04:54Z INFO payments Charge 15d05fc8-4b22-666c-5751-524413b79e37 captured amount 59.06 currency "USD"
-2026-10-31T12:04:55Z INFO auth User 306079 logged in from 10.174.62.91 session f62d9c41-3b20-a487-33a1-5c69b09bd6a2
-2026-10-31T12:04:56Z INFO billing Invoice 309977 generated for account 0xdc91
-2026-10-31T12:04:57Z INFO gateway GET /api/orders/743289 returned 200 in 8548ms
-2026-10-31T12:04:58Z WARN auth Failed login for user "cart bravo" from 10.212.30.193
-2026-10-31T12:04:59Z INFO search Query "alpha lima" returned 226587 hits in 317ms
-2026-10-31T12:05:00Z INFO search Query "refund lima" returned 602458 hits in 4546ms
-2026-10-31T12:05:01Z INFO payments Charge 2abf7c2c-a74c-9819-5fa5-3ac2547bc57a captured amount 416.13 currency "USD"
-2026-10-31T12:05:02Z INFO billing Invoice 60654 generated for account 0x200d
-2026-10-31T12:05:03Z INFO gateway GET /api/orders/179323 returned 200 in 4323ms
-2026-10-31T12:05:04Z INFO inventory Reserved 802957 units of sku 6068def9f3 in warehouse 643925
-2026-10-31T12:05:05Z INFO auth User 248023 logged in from 10.186.61.203 session 65a39419-29d2-18e8-f4e9-c5b16e522f92
-2026-10-31T12:05:06Z INFO orders Order ea815d51-fea2-0942-1c64-2ef84a1aa5cb created with 410521 items total 979.99
-2026-10-31T12:05:07Z WARN auth Failed login for user "refund delta" from 10.249.114.7
-2026-10-31T12:05:08Z ERROR gateway Upstream 10.120.218.126:57569 refused connection on retry 353351 of 5
-2026-10-31T12:05:09Z INFO gateway GET /api/orders/663107 returned 200 in 1006ms
-2026-10-31T12:05:10Z ERROR billing Failed to write /var/lib/billing/batch-115/part-72.parquet with disk usage 773.88 percent
-2026-10-31T12:05:11Z WARN inventory Stock for sku 48eb679bda below 491259 units
-2026-10-31T12:05:12Z WARN inventory Stock for sku 0dcffb27fc below 652535 units
-2026-10-31T12:05:13Z WARN gateway Slow upstream 10.91.135.63:4068 took 8753ms
-2026-10-31T12:05:14Z WARN search Cache miss ratio 109.10 above threshold 309.33
-2026-10-31T12:05:15Z INFO gateway Accepted connection from 10.94.25.84:1666
-2026-10-31T12:05:16Z WARN search Cache miss ratio 935.18 above threshold 264.01
-2026-10-31T12:05:17Z INFO gateway GET /api/orders/104879 returned 200 in 5681ms
-2026-10-31T12:05:18Z INFO gateway GET /api/orders/180929 returned 200 in 6106ms
-2026-10-31T12:05:19Z WARN auth Failed login for user "promo zulu" from 10.137.198.35
-2026-10-31T12:05:20Z INFO gateway Accepted connection from 10.84.145.171:37498
-2026-10-31T12:05:21Z INFO billing Invoice 318859 generated for account 0x56be
-2026-10-31T12:05:22Z INFO auth Token refreshed for user 703684 expires in 53068 seconds
-2026-10-31T12:05:23Z INFO gateway GET /api/orders/995476 returned 200 in 6656ms
-2026-10-31T12:05:24Z INFO auth Token refreshed for user 803167 expires in 946801 seconds
-2026-10-31T12:05:25Z INFO auth User 470119 logged in from 10.13.80.70 session e664452c-46a6-42c3-8e88-ca52e0c450ec
-2026-10-31T12:05:26Z INFO inventory Reserved 276768 units of sku 861e111065 in warehouse 949997
-2026-10-31T12:05:27Z ERROR payments Payment provider returned 502 for charge 23646730-7874-84ca-c181-f283e0535556
-2026-10-31T12:05:28Z INFO gateway Accepted connection from 10.31.110.81:19010
-2026-10-31T12:05:29Z WARN gateway Slow upstream 10.179.205.28:14661 took 5340ms
-2026-10-31T12:05:30Z WARN gateway Slow upstream 10.228.165.226:31398 took 3022ms
-2026-10-31T12:05:31Z ERROR notifier SMTP send failed for recipient "refund lima" with code 926512
-2026-10-31T12:05:32Z INFO auth User 721644 logged in from 10.136.174.227 session 23520aba-db5f-f833-4f85-429bc1b3bb04
-2026-10-31T12:05:33Z INFO gateway GET /api/orders/501356 returned 200 in 5388ms
-2026-10-31T12:05:34Z INFO auth User 116504 logged in from 10.141.180.96 session 0393a9b3-50dc-deea-69db-2d2724e87c5a
-2026-10-31T12:05:35Z INFO search Query "cart lima" returned 6209 hits in 5407ms
-2026-10-31T12:05:36Z INFO auth User 338254 logged in from 10.196.208.100 session 2eaca54b-79c0-372d-d1a2-f8a7b523822e
-2026-10-31T12:05:37Z INFO gateway Accepted connection from 10.7.228.21:36681
-2026-10-31T12:05:38Z INFO payments Charge 513dac07-2c74-929b-0935-b714c2e3d66f captured amount 242.24 currency "USD"
-2026-10-31T12:05:39Z ERROR billing Failed to write /var/lib/billing/batch-539/part-87.parquet with disk usage 75.25 percent
-2026-10-31T12:05:40Z INFO gateway GET /api/orders/743336 returned 200 in 2105ms
-2026-10-31T12:05:41Z INFO auth User 460829 logged in from 10.47.189.122 session 73be0440-7f81-d451-6cba-8f494a4c8eba
-2026-10-31T12:05:42Z INFO auth Token refreshed for user 906475 expires in 889534 seconds
-2026-10-31T12:05:43Z INFO inventory Reserved 447761 units of sku 35c5c24ebd in warehouse 195116
-2026-10-31T12:05:44Z INFO orders Order bffe7073-6b26-1ce5-7923-7f4f395d92a9 created with 34006 items total 253.90
-2026-10-31T12:05:45Z ERROR notifier SMTP send failed for recipient "lima lima" with code 338214
-2026-10-31T12:05:46Z INFO inventory Reserved 217732 units of sku 36959ec819 in warehouse 567344
-2026-10-31T12:05:47Z INFO orders Order 101afcb8-9d5f-cdc4-aa9b-a2c2ec3e97ec created with 307109 items total 733.09
-2026-10-31T12:05:48Z INFO notifier Sent email to user 516085 with template "promo zulu"
-2026-10-31T12:05:49Z INFO orders Order 321374bc-1db1-342f-668a-ea5ecba8da75 created with 482201 items total 878.67
-2026-10-31T12:05:50Z WARN gateway Slow upstream 10.134.82.212:2859 took 8165ms
-2026-10-31T12:05:51Z ERROR billing Failed to write /var/lib/billing/batch-720/part-69.parquet with disk usage 905.78 percent
-2026-10-31T12:05:52Z INFO gateway GET /api/orders/859564 returned 200 in 224ms
-2026-10-31T12:05:53Z INFO gateway Accepted connection from 10.229.231.85:21503
-2026-10-31T12:05:54Z INFO notifier Sent email to user 255147 with template "zulu lima"
-2026-10-31T12:05:55Z INFO gateway GET /api/orders/264091 returned 200 in 3868ms
-2026-10-31T12:05:56Z INFO auth Token refreshed for user 275074 expires in 583442 seconds
-2026-10-31T12:05:57Z INFO orders Order e4eadb27-715a-4832-9a1e-646721182e3f created with 156806 items total 454.06
-2026-10-31T12:05:58Z ERROR billing Failed to write /var/lib/billing/batch-735/part-22.parquet with disk usage 265.16 percent
-2026-10-31T12:05:59Z WARN search Cache miss ratio 8.01 above threshold 950.20
-2026-10-31T12:06:00Z INFO auth User 298017 logged in from 10.85.244.198 session ae260c39-22e4-3293-b619-70d2557bce04
-2026-10-31T12:06:01Z INFO auth Token refreshed for user 280585 expires in 239173 seconds
-2026-10-31T12:06:02Z WARN gateway Slow upstream 10.123.170.242:13421 took 8100ms
-2026-10-31T12:06:03Z INFO search Query "cart refund" returned 321609 hits in 2010ms
-2026-10-31T12:06:04Z INFO gateway GET /api/orders/420378 returned 200 in 8022ms
-2026-10-31T12:06:05Z INFO gateway GET /api/orders/4048 returned 200 in 121ms
-2026-10-31T12:06:06Z INFO gateway GET /api/orders/679191 returned 200 in 6214ms
-2026-10-31T12:06:07Z INFO notifier Sent email to user 952649 with template "invoice echo"
-2026-10-31T12:06:08Z INFO gateway GET /api/orders/292795 returned 200 in 4963ms
-2026-10-31T12:06:09Z INFO gateway GET /api/orders/365406 returned 200 in 4846ms
-2026-10-31T12:06:10Z INFO gateway GET /api/orders/147910 returned 200 in 7930ms
-2026-10-31T12:06:11Z INFO inventory Reserved 886628 units of sku 4c8b68e841 in warehouse 445580
-2026-10-31T12:06:12Z INFO search Query "cart echo" returned 553716 hits in 8518ms
-2026-10-31T12:06:13Z ERROR auth Token signature invalid for session 3e5433d6-2c59-7389-bf82-0149475b3266 from 10.136.35.106
-2026-10-31T12:06:14Z INFO inventory Reserved 6017 units of sku 3f84704b2e in warehouse 932097
-2026-10-31T12:06:15Z WARN inventory Stock for sku 0e8ac9e320 below 768133 units
-2026-10-31T12:06:16Z INFO search Query "cart alpha" returned 926482 hits in 1556ms
-2026-10-31T12:06:17Z WARN search Cache miss ratio 2.61 above threshold 925.94
-2026-10-31T12:06:18Z INFO gateway GET /api/orders/958467 returned 200 in 8929ms
-2026-10-31T12:06:19Z INFO gateway GET /api/orders/660579 returned 200 in 3873ms
-2026-10-31T12:06:20Z INFO search Query "invoice delta" returned 26627 hits in 416ms
-2026-10-31T12:06:21Z INFO auth Token refreshed for user 32344 expires in 635084 seconds
-2026-10-31T12:06:22Z WARN search Cache miss ratio 869.48 above threshold 484.88
-2026-10-31T12:06:23Z INFO search Query "cart invoice" returned 390276 hits in 2737ms
-2026-10-31T12:06:24Z INFO auth User 597218 logged in from 10.6.95.240 session 416a7c72-a724-9a25-4728-fbda110cd717
-2026-10-31T12:06:25Z INFO auth User 339307 logged in from 10.233.200.62 session f13204f7-522e-afa5-e069-0ef26abdb807
-2026-10-31T12:06:26Z WARN inventory Stock for sku 9d1517ffbc below 47900 units
-2026-10-31T12:06:27Z INFO gateway GET /api/orders/657806 returned 200 in 5427ms
-2026-10-31T12:06:28Z INFO orders Order 0ecf1603-8ef2-3975-50f3-64be1adfefe2 created with 379011 items total 597.80
-2026-10-31T12:06:29Z INFO auth Token refreshed for user 414109 expires in 913266 seconds
-2026-10-31T12:06:30Z WARN gateway Slow upstream 10.57.133.230:12087 took 7895ms
-2026-10-31T12:06:31Z INFO auth User 734550 logged in from 10.86.60.235 session e52dc38a-0604-6477-3322-4f7afb84d3fa
-2026-10-31T12:06:32Z INFO orders Order 76795767-c394-f8b3-7852-31f4909aef48 created with 442825 items total 171.00
-2026-10-31T12:06:33Z INFO auth Token refreshed for user 866671 expires in 234911 seconds
-2026-10-31T12:06:34Z INFO gateway GET /api/orders/130803 returned 200 in 8187ms
-2026-10-31T12:06:35Z INFO gateway GET /api/orders/680911 returned 200 in 7029ms
-2026-10-31T12:06:36Z INFO search Query "lima promo" returned 427517 hits in 4100ms
-2026-10-31T12:06:37Z INFO gateway Accepted connection from 10.174.223.56:54544
-2026-10-31T12:06:38Z INFO gateway GET /api/orders/650345 returned 200 in 2641ms
-2026-10-31T12:06:39Z INFO auth User 749049 logged in from 10.184.50.56 session 2cc8c763-8e5f-65b4-18c2-2192d6d21307
-2026-10-31T12:06:40Z INFO gateway GET /api/orders/108151 returned 200 in 4549ms
-2026-10-31T12:06:41Z INFO gateway GET /api/orders/139255 returned 200 in 8862ms
-2026-10-31T12:06:42Z WARN inventory Stock for sku 496d5c37bb below 335332 units
-2026-10-31T12:06:43Z WARN inventory Stock for sku 2d16c17ece below 217768 units
-2026-10-31T12:06:44Z INFO auth User 802818 logged in from 10.76.76.184 session 27953fd1-25d7-b787-37fa-3c855e20cfbe
-2026-10-31T12:06:45Z INFO auth Token refreshed for user 669131 expires in 523477 seconds
-2026-10-31T12:06:46Z INFO gateway Accepted connection from 10.59.134.239:28664
-2026-10-31T12:06:47Z ERROR auth Token signature invalid for session 9a8e1c6f-77a0-320c-51cd-ef97f1f7bffa from 10.204.156.122
-2026-10-31T12:06:48Z INFO search Query "delta bravo" returned 511585 hits in 7908ms
-2026-10-31T12:06:49Z INFO inventory Reserved 746813 units of sku 651ff7853d in warehouse 976564
-2026-10-31T12:06:50Z INFO gateway Accepted connection from 10.253.212.165:34469
-2026-10-31T12:06:51Z INFO gateway GET /api/orders/263946 returned 200 in 3747ms
-2026-10-31T12:06:52Z INFO gateway Accepted connection from 10.228.216.250:61100
-2026-10-31T12:06:53Z WARN auth Failed login for user "lima lima" from 10.118.169.144
-2026-10-31T12:06:54Z ERROR auth Token signature invalid for session 13d5932e-794f-04dd-99ba-1b239eca8101 from 10.112.173.6
-2026-10-31T12:06:55Z INFO auth User 451151 logged in from 10.22.62.14 session 26514293-63ba-a0b6-0c7b-b698845fc46a
-2026-10-31T12:06:56Z INFO gateway GET /api/orders/223628 returned 200 in 2463ms
-2026-10-31T12:06:57Z WARN auth Failed login for user "lima promo" from 10.240.242.167
-2026-10-31T12:06:58Z INFO gateway Accepted connection from 10.218.89.140:7867
-2026-10-31T12:06:59Z INFO gateway GET /api/orders/926603 returned 200 in 1633ms
-2026-10-31T12:07:00Z INFO gateway Accepted connection from 10.232.212.92:5617
-2026-10-31T12:07:01Z INFO orders Order de45d64b-693c-615d-1418-27d8cc5e42b0 created with 190785 items total 999.50
-2026-10-31T12:07:02Z INFO orders Order 72ac76ae-f22e-ddb6-3ec7-389cebde77cf created with 492786 items total 348.83
-2026-10-31T12:07:03Z ERROR inventory Lock wait exceeded on row 476144 trace 57c235146c
-2026-10-31T12:07:04Z WARN search Cache miss ratio 998.49 above threshold 218.94
-2026-10-31T12:07:05Z INFO gateway Accepted connection from 10.17.83.253:40014
-2026-10-31T12:07:06Z INFO billing Invoice 718252 generated for account 0x749
-2026-10-31T12:07:07Z INFO gateway GET /api/orders/969777 returned 200 in 1642ms
-2026-10-31T12:07:08Z INFO auth Token refreshed for user 368312 expires in 294994 seconds
-2026-10-31T12:07:09Z INFO gateway Accepted connection from 10.37.78.23:8344
-2026-10-31T12:07:10Z WARN auth Failed login for user "delta promo" from 10.96.114.234
-2026-10-31T12:07:11Z INFO gateway GET /api/orders/4791 returned 200 in 3148ms
-2026-10-31T12:07:12Z INFO gateway Accepted connection from 10.231.158.199:13561
-2026-10-31T12:07:13Z INFO gateway Accepted connection from 10.158.31.146:26286
-2026-10-31T12:07:14Z INFO inventory Reserved 12635 units of sku 99d00ae4b9 in warehouse 247348
-2026-10-31T12:07:15Z INFO payments Charge 14fcfcf5-5a17-f74a-47c2-04cc49723034 captured amount 382.64 currency "USD"
-2026-10-31T12:07:16Z INFO auth Token refreshed for user 305709 expires in 255901 seconds
-2026-10-31T12:07:17Z INFO inventory Reserved 126162 units of sku 94fbbdf74a in warehouse 667621
-2026-10-31T12:07:18Z INFO gateway GET /api/orders/258977 returned 200 in 5428ms
-2026-10-31T12:07:19Z INFO search Query "echo quota" returned 90046 hits in 788ms
-2026-10-31T12:07:20Z INFO gateway GET /api/orders/780582 returned 200 in 4878ms
-2026-10-31T12:07:21Z INFO auth User 309703 logged in from 10.72.97.83 session 4c309cf1-840f-9e81-17da-b1db34c2a7d8
-2026-10-31T12:07:22Z WARN auth Failed login for user "echo echo" from 10.135.192.189
-2026-10-31T12:07:23Z INFO gateway GET /api/orders/545311 returned 200 in 1978ms
-2026-10-31T12:07:24Z INFO auth Token refreshed for user 601713 expires in 962888 seconds
-2026-10-31T12:07:25Z INFO gateway GET /api/orders/581226 returned 200 in 7789ms
-2026-10-31T12:07:26Z INFO orders Order 96c34777-12f8-dfda-f732-41f1314a474b created with 259462 items total 751.40
-2026-10-31T12:07:27Z INFO search Query "alpha echo" returned 996502 hits in 1662ms
-2026-10-31T12:07:28Z INFO orders Order 6980244d-80c6-1ca4-461a-8af52cb8b9bc created with 990770 items total 698.66
-2026-10-31T12:07:29Z INFO gateway Accepted connection from 10.220.26.140:35210
-2026-10-31T12:07:30Z INFO gateway Accepted connection from 10.231.199.216:22740
-2026-10-31T12:07:31Z INFO billing Invoice 693344 generated for account 0x61b0
-2026-10-31T12:07:32Z INFO auth User 250631 logged in from 10.53.71.42 session 4db1e9d0-cd09-cd04-7ba9-c90e7bbcc031
-2026-10-31T12:07:33Z INFO gateway GET /api/orders/627408 returned 200 in 8698ms
-2026-10-31T12:07:34Z INFO payments Charge e6d4d7a9-ea7f-49ac-7619-c5fa1c9a93d6 captured amount 656.36 currency "USD"
-2026-10-31T12:07:35Z INFO gateway GET /api/orders/893282 returned 200 in 4403ms
-2026-10-31T12:07:36Z INFO auth Token refreshed for user 773593 expires in 60644 seconds
-2026-10-31T12:07:37Z INFO gateway GET /api/orders/98013 returned 200 in 7740ms
-2026-10-31T12:07:38Z INFO payments Charge 6dca8e13-efdc-ca22-5f38-cb6515d795a3 captured amount 789.05 currency "USD"
-2026-10-31T12:07:39Z INFO orders Order 0caad916-768c-2d96-f46f-06b80fc709b6 created with 182422 items total 530.35
-2026-10-31T12:07:40Z INFO auth User 186046 logged in from 10.114.51.2 session 286a3d24-9d2b-0a76-17bf-bc625398ea85
-2026-10-31T12:07:41Z INFO gateway GET /api/orders/398473 returned 200 in 5458ms
-2026-10-31T12:07:42Z INFO gateway GET /api/orders/48379 returned 200 in 3419ms
-2026-10-31T12:07:43Z ERROR payments Payment provider returned 502 for charge 28c1dcd8-9b8b-7f27-db3c-128bbab8100a
-2026-10-31T12:07:44Z INFO orders Order 22624b52-06f5-0082-0907-5f7cb17c0f2d created with 652710 items total 842.83
-2026-10-31T12:07:45Z INFO payments Charge 879cd564-5c08-a2ec-febd-4c19d2ea1421 captured amount 742.64 currency "USD"
-2026-10-31T12:07:46Z INFO gateway GET /api/orders/163124 returned 200 in 8523ms
-2026-10-31T12:07:47Z WARN gateway Slow upstream 10.129.193.134:43490 took 4054ms
-2026-10-31T12:07:48Z ERROR auth Token signature invalid for session f1da91ba-cac3-1737-5f0b-788f336b91b9 from 10.96.122.165
-2026-10-31T12:07:49Z INFO gateway GET /api/orders/433267 returned 200 in 779ms
-2026-10-31T12:07:50Z WARN search Cache miss ratio 500.10 above threshold 335.51
-2026-10-31T12:07:51Z INFO gateway Accepted connection from 10.179.192.179:28562
-2026-10-31T12:07:52Z INFO orders Order c0b43570-0784-1cda-0f2f-5fe433202c6a created with 210564 items total 39.82
-2026-10-31T12:07:53Z INFO search Query "delta invoice" returned 634144 hits in 1984ms
-2026-10-31T12:07:54Z WARN inventory Stock for sku 6a274d442d below 197260 units
-2026-10-31T12:07:55Z INFO gateway Accepted connection from 10.84.120.43:23607
-2026-10-31T12:07:56Z INFO notifier Sent email to user 859984 with template "echo delta"
-2026-10-31T12:07:57Z INFO billing Invoice 462519 generated for account 0x4da1
-2026-10-31T12:07:58Z ERROR notifier SMTP send failed for recipient "refund zulu" with code 56849
-2026-10-31T12:07:59Z INFO payments Charge 1ee4669d-5a97-6199-0c99-469900ae01c4 captured amount 899.43 currency "USD"
-2026-10-31T12:08:00Z INFO gateway Accepted connection from 10.163.195.219:54377
-2026-10-31T12:08:01Z INFO search Query "promo cart" returned 405010 hits in 5216ms
-2026-10-31T12:08:02Z INFO gateway GET /api/orders/117778 returned 200 in 3677ms
-2026-10-31T12:08:03Z WARN gateway Slow upstream 10.128.12.162:64827 took 6781ms
-2026-10-31T12:08:04Z WARN auth Failed login for user "invoice bravo" from 10.182.11.17
-2026-10-31T12:08:05Z INFO gateway GET /api/orders/323673 returned 200 in 6141ms
-2026-10-31T12:08:06Z INFO gateway GET /api/orders/79801 returned 200 in 5745ms
-2026-10-31T12:08:07Z INFO inventory Reserved 694325 units of sku 0f3196be31 in warehouse 91552
-2026-10-31T12:08:08Z INFO auth Token refreshed for user 56602 expires in 751730 seconds
-2026-10-31T12:08:09Z INFO gateway GET /api/orders/468654 returned 200 in 537ms
-2026-10-31T12:08:10Z INFO search Query "cart refund" returned 227741 hits in 2115ms
-2026-10-31T12:08:11Z INFO gateway Accepted connection from 10.122.74.214:9392
-2026-10-31T12:08:12Z INFO gateway Accepted connection from 10.128.157.200:44392
-2026-10-31T12:08:13Z INFO gateway Accepted connection from 10.148.219.19:57927
-2026-10-31T12:08:14Z INFO search Query "zulu kilo" returned 456224 hits in 796ms
-2026-10-31T12:08:15Z INFO auth User 96471 logged in from 10.69.145.69 session 05505115-3bf1-6a62-320a-9ace542ac350
-2026-10-31T12:08:16Z INFO gateway GET /api/orders/482970 returned 200 in 2224ms
-2026-10-31T12:08:17Z ERROR notifier SMTP send failed for recipient "lima refund" with code 47610
-2026-10-31T12:08:18Z WARN inventory Stock for sku 3e3fda8a46 below 737600 units
-2026-10-31T12:08:19Z ERROR inventory Lock wait exceeded on row 69565 trace 7e80d544da
-2026-10-31T12:08:20Z INFO notifier Sent email to user 991648 with template "lima cart"
-2026-10-31T12:08:21Z ERROR orders Database timeout after 5834ms on shard 652495 query 0xf312
-2026-10-31T12:08:22Z INFO gateway GET /api/orders/254198 returned 200 in 8019ms
-2026-10-31T12:08:23Z WARN gateway Slow upstream 10.1.245.185:38037 took 224ms
-2026-10-31T12:08:24Z INFO search Query "promo alpha" returned 496940 hits in 5658ms
-2026-10-31T12:08:25Z WARN inventory Stock for sku 98a9fd7021 below 705293 units
-2026-10-31T12:08:26Z INFO gateway GET /api/orders/596420 returned 200 in 8043ms
-2026-10-31T12:08:27Z INFO auth Token refreshed for user 745090 expires in 337666 seconds
-2026-10-31T12:08:28Z ERROR auth Token signature invalid for session 9d324c8c-5d8a-cd06-9ef0-5172220267af from 10.144.194.243
-2026-10-31T12:08:29Z WARN auth Failed login for user "alpha refund" from 10.214.227.207
-2026-10-31T12:08:30Z INFO orders Order 788e7958-9bc0-a722-3084-d82e571994f7 created with 361958 items total 398.01
-2026-10-31T12:08:31Z INFO gateway GET /api/orders/681918 returned 200 in 490ms
-2026-10-31T12:08:32Z INFO gateway Accepted connection from 10.204.135.55:20774
-2026-10-31T12:08:33Z ERROR gateway Upstream 10.149.179.222:54276 refused connection on retry 746682 of 5
-2026-10-31T12:08:34Z INFO gateway Accepted connection from 10.138.249.170:21937
-2026-10-31T12:08:35Z INFO search Query "alpha lima" returned 549298 hits in 1544ms
-2026-10-31T12:08:36Z INFO gateway Accepted connection from 10.196.34.159:30283
-2026-10-31T12:08:37Z INFO gateway GET /api/orders/742029 returned 200 in 2374ms
-2026-10-31T12:08:38Z WARN inventory Stock for sku 953e53d201 below 434679 units
-2026-10-31T12:08:39Z INFO auth Token refreshed for user 29957 expires in 218720 seconds
-2026-10-31T12:08:40Z INFO gateway Accepted connection from 10.242.86.25:65101
-2026-10-31T12:08:41Z INFO gateway GET /api/orders/569259 returned 200 in 2525ms
-2026-10-31T12:08:42Z INFO billing Invoice 546143 generated for account 0x3cb4
-2026-10-31T12:08:43Z WARN inventory Stock for sku 7796327239 below 937706 units
-2026-10-31T12:08:44Z INFO search Query "zulu zulu" returned 482536 hits in 1433ms
-2026-10-31T12:08:45Z INFO gateway GET /api/orders/531287 returned 200 in 7370ms
-2026-10-31T12:08:46Z WARN inventory Stock for sku 8dcb915ee3 below 82881 units
-2026-10-31T12:08:47Z INFO auth Token refreshed for user 778268 expires in 657291 seconds
-2026-10-31T12:08:48Z INFO payments Charge 5ea76486-5f3c-9be0-6f7f-91fed4a2e22f captured amount 675.86 currency "USD"
-2026-10-31T12:08:49Z INFO auth Token refreshed for user 64346 expires in 779156 seconds
-2026-10-31T12:08:50Z INFO orders Order 09ccd48d-b00c-b878-aa48-62e870c86f98 created with 629477 items total 448.94
-2026-10-31T12:08:51Z INFO search Query "cart delta" returned 815468 hits in 214ms
-2026-10-31T12:08:52Z INFO gateway GET /api/orders/682684 returned 200 in 133ms
-2026-10-31T12:08:53Z INFO auth User 336111 logged in from 10.170.148.88 session fc819d9f-7021-b433-571b-7d08034f1e10
-2026-10-31T12:08:54Z INFO notifier Sent email to user 883749 with template "zulu bravo"
-2026-10-31T12:08:55Z INFO search Query "quota invoice" returned 147180 hits in 8705ms
-2026-10-31T12:08:56Z INFO auth Token refreshed for user 997659 expires in 655257 seconds
-2026-10-31T12:08:57Z WARN auth Failed login for user "alpha kilo" from 10.10.19.104
-2026-10-31T12:08:58Z INFO gateway GET /api/orders/274835 returned 200 in 5907ms
-2026-10-31T12:08:59Z INFO orders Order 5909fb83-8718-e12f-bdfa-a1328fecf457 created with 147758 items total 684.57
-2026-10-31T12:09:00Z INFO gateway GET /api/orders/825671 returned 200 in 2314ms
-2026-10-31T12:09:01Z INFO gateway GET /api/orders/822739 returned 200 in 2512ms
-2026-10-31T12:09:02Z INFO gateway GET /api/orders/941928 returned 200 in 5184ms
-2026-10-31T12:09:03Z INFO gateway Accepted connection from 10.164.15.203:18218
-2026-10-31T12:09:04Z INFO gateway GET /api/orders/205563 returned 200 in 7283ms
-2026-10-31T12:09:05Z INFO orders Order 377266a1-a959-cc91-5efd-ed6085a31bba created with 879897 items total 939.75
-2026-10-31T12:09:06Z WARN inventory Stock for sku 6eb129cb58 below 480043 units
-2026-10-31T12:09:07Z WARN auth Failed login for user "kilo kilo" from 10.241.245.103
-2026-10-31T12:09:08Z ERROR payments Payment provider returned 502 for charge 95374459-da1e-901e-a3ef-f55118ccdce4
-2026-10-31T12:09:09Z INFO orders Order fbc939f9-d302-4515-d744-d23076990c86 created with 257841 items total 820.12
-2026-10-31T12:09:10Z INFO gateway GET /api/orders/156579 returned 200 in 4929ms
-2026-10-31T12:09:11Z INFO auth Token refreshed for user 594540 expires in 602863 seconds
-2026-10-31T12:09:12Z INFO gateway Accepted connection from 10.120.217.2:17462
-2026-10-31T12:09:13Z INFO notifier Sent email to user 513544 with template "kilo echo"
-2026-10-31T12:09:14Z WARN gateway Slow upstream 10.132.218.25:55342 took 6972ms
-2026-10-31T12:09:15Z INFO gateway Accepted connection from 10.174.210.106:30615
-2026-10-31T12:09:16Z INFO notifier Sent email to user 772081 with template "lima bravo"
-2026-10-31T12:09:17Z INFO auth User 28429 logged in from 10.166.59.180 session d9651502-4974-3add-89cb-13e7e15ebc84
-2026-10-31T12:09:18Z INFO auth Token refreshed for user 817472 expires in 850992 seconds
-2026-10-31T12:09:19Z INFO billing Invoice 974350 generated for account 0xad3d
-2026-10-31T12:09:20Z INFO billing Invoice 97970 generated for account 0x8c73
-2026-10-31T12:09:21Z INFO gateway GET /api/orders/690782 returned 200 in 2677ms
-2026-10-31T12:09:22Z INFO search Query "lima zulu" returned 338745 hits in 4862ms
-2026-10-31T12:09:23Z INFO gateway GET /api/orders/58300 returned 200 in 5067ms
-2026-10-31T12:09:24Z INFO payments Charge fe36a920-0143-35d1-65e0-6f81bfd20b1b captured amount 711.85 currency "USD"
-2026-10-31T12:09:25Z INFO search Query "delta promo" returned 38914 hits in 8512ms
-2026-10-31T12:09:26Z INFO auth User 728932 logged in from 10.97.55.198 session c3e21c69-37ea-cff7-5ca7-7b9f6770cfc9
-2026-10-31T12:09:27Z WARN search Cache miss ratio 811.50 above threshold 293.04
-2026-10-31T12:09:28Z WARN inventory Stock for sku 3a9458ae72 below 708507 units
-2026-10-31T12:09:29Z INFO orders Order eebf80e1-76b5-4cd8-c749-504f6a9c3191 created with 742628 items total 996.11
-2026-10-31T12:09:30Z ERROR inventory Lock wait exceeded on row 579007 trace 176f5e3195
-2026-10-31T12:09:31Z INFO auth User 768748 logged in from 10.112.239.118 session ca155125-fdc5-cee4-d2c7-84a552b7ef5c
-2026-10-31T12:09:32Z INFO notifier Sent email to user 245000 with template "refund cart"
-2026-10-31T12:09:33Z INFO inventory Reserved 453462 units of sku 73e4555d9c in warehouse 314114
-2026-10-31T12:09:34Z INFO payments Charge d7731873-9350-cc3f-dfbb-7fad425d55e7 captured amount 197.58 currency "USD"
-2026-10-31T12:09:35Z INFO inventory Reserved 439287 units of sku 23678daf07 in warehouse 875519
-2026-10-31T12:09:36Z INFO notifier Sent email to user 578488 with template "refund delta"
-2026-10-31T12:09:37Z INFO search Query "kilo zulu" returned 674218 hits in 8109ms
-2026-10-31T12:09:38Z INFO gateway GET /api/orders/640266 returned 200 in 6483ms
-2026-10-31T12:09:39Z INFO search Query "bravo kilo" returned 247674 hits in 1704ms
-2026-10-31T12:09:40Z ERROR inventory Lock wait exceeded on row 127437 trace 3d40cf8bab
-2026-10-31T12:09:41Z WARN auth Failed login for user "quota quota" from 10.108.104.185
-2026-10-31T12:09:42Z INFO orders Order 634c87c0-0ccc-100f-fa60-d326698a2bf6 created with 484166 items total 77.67
-2026-10-31T12:09:43Z ERROR payments Payment provider returned 502 for charge 0a2804c4-8b05-551d-1383-fafb10697eaa
-2026-10-31T12:09:44Z INFO inventory Reserved 458409 units of sku 8c6bb37580 in warehouse 441511
-2026-10-31T12:09:45Z WARN auth Failed login for user "invoice promo" from 10.130.105.221
-2026-10-31T12:09:46Z ERROR inventory Lock wait exceeded on row 894896 trace 348242749e
-2026-10-31T12:09:47Z ERROR inventory Lock wait exceeded on row 897929 trace 24ea7eb45a
-2026-10-31T12:09:48Z INFO orders Order 8f3d7133-ab50-d55f-b494-2f30911860e8 created with 113190 items total 608.68
-2026-10-31T12:09:49Z WARN gateway Slow upstream 10.13.106.195:42070 took 299ms
-2026-10-31T12:09:50Z INFO search Query "bravo refund" returned 707073 hits in 2635ms
-2026-10-31T12:09:51Z INFO auth User 590278 logged in from 10.60.204.79 session 742e79d5-f53e-df76-0ae1-c91468649708
-2026-10-31T12:09:52Z INFO search Query "lima echo" returned 999498 hits in 4832ms
-2026-10-31T12:09:53Z ERROR inventory Lock wait exceeded on row 311054 trace 915d39db66
-2026-10-31T12:09:54Z INFO gateway GET /api/orders/578463 returned 200 in 7409ms
-2026-10-31T12:09:55Z INFO orders Order ad363a4e-2974-24b9-166e-9a5cbcecd65f created with 102609 items total 985.38
-2026-10-31T12:09:56Z INFO notifier Sent email to user 785814 with template "bravo refund"
-2026-10-31T12:09:57Z INFO orders Order 7dc48587-4457-e47d-9f6c-9c1df1049539 created with 104052 items total 207.52
-2026-10-31T12:09:58Z INFO gateway GET /api/orders/947164 returned 200 in 4757ms
-2026-10-31T12:09:59Z INFO inventory Reserved 440020 units of sku 16e7de9d2e in warehouse 976095
-2026-10-31T12:10:00Z INFO search Query "zulu bravo" returned 429333 hits in 1919ms
-2026-10-31T12:10:01Z INFO auth User 277779 logged in from 10.254.187.141 session a51268cc-6718-1f09-f07a-f64bc75effb9
-2026-10-31T12:10:02Z INFO orders Order 271da4c5-5baa-f60f-39e4-b3583772ea70 created with 744263 items total 696.62
-2026-10-31T12:10:03Z INFO orders Order fa95f1b9-0f73-dcfa-6590-f8bc71cae439 created with 360327 items total 22.57
-2026-10-31T12:10:04Z ERROR inventory Lock wait exceeded on row 402917 trace 073178436b
-2026-10-31T12:10:05Z INFO gateway Accepted connection from 10.5.1.182:46083
-2026-10-31T12:10:06Z INFO gateway Accepted connection from 10.34.91.83:34314
-2026-10-31T12:10:07Z INFO orders Order 902201db-bd2a-59a2-3365-531f9d9fd9ec created with 152897 items total 534.63
-2026-10-31T12:10:08Z INFO orders Order 3c044c83-3c03-298f-784d-d63162150542 created with 537837 items total 956.41
-2026-10-31T12:10:09Z WARN auth Failed login for user "bravo promo" from 10.121.21.92
-2026-10-31T12:10:10Z INFO search Query "promo lima" returned 287027 hits in 6304ms
-2026-10-31T12:10:11Z INFO inventory Reserved 251057 units of sku 297b2cf2a1 in warehouse 497712
-2026-10-31T12:10:12Z INFO auth User 606399 logged in from 10.29.210.71 session 464b1dbd-0ac5-f985-2a4d-41d0d75f3ab6
-2026-10-31T12:10:13Z INFO auth User 825575 logged in from 10.71.98.131 session 995551c6-e03a-181f-7ef5-c21c155b4729
-2026-10-31T12:10:14Z ERROR notifier SMTP send failed for recipient "quota refund" with code 536880
-2026-10-31T12:10:15Z INFO auth User 336506 logged in from 10.140.117.164 session fb6bae00-7c9e-f8d9-0ce6-84161f90a9a4
-2026-10-31T12:10:16Z INFO search Query "bravo echo" returned 855915 hits in 6260ms
-2026-10-31T12:10:17Z INFO search Query "lima quota" returned 405839 hits in 6720ms
-2026-10-31T12:10:18Z INFO search Query "zulu cart" returned 744743 hits in 7266ms
-2026-10-31T12:10:19Z INFO auth User 145318 logged in from 10.46.186.60 session ce046e51-2475-aff8-41f4-6d61f2adc924
-2026-10-31T12:10:20Z INFO auth User 534243 logged in from 10.54.188.124 session 29daca5a-b2e1-8da1-57c1-8047e15f4fb4
-2026-10-31T12:10:21Z INFO gateway GET /api/orders/751594 returned 200 in 2039ms
-2026-10-31T12:10:22Z INFO auth User 695006 logged in from 10.31.28.217 session 5f2264a1-a578-b099-469b-56b53a2c984e
-2026-10-31T12:10:23Z INFO gateway Accepted connection from 10.42.2.172:34841
-2026-10-31T12:10:24Z INFO auth Token refreshed for user 864890 expires in 29538 seconds
-2026-10-31T12:10:25Z INFO notifier Sent email to user 957520 with template "bravo cart"
-2026-10-31T12:10:26Z INFO search Query "refund bravo" returned 71488 hits in 315ms
-2026-10-31T12:10:27Z INFO auth User 482005 logged in from 10.214.134.151 session 81f76897-7fc9-9510-08c2-3efc84b299b0
-2026-10-31T12:10:28Z INFO notifier Sent email to user 176705 with template "delta kilo"
-2026-10-31T12:10:29Z WARN auth Failed login for user "kilo delta" from 10.39.109.5
-2026-10-31T12:10:30Z WARN search Cache miss ratio 853.57 above threshold 29.43
-2026-10-31T12:10:31Z INFO billing Invoice 879713 generated for account 0x850f
-2026-10-31T12:10:32Z ERROR notifier SMTP send failed for recipient "refund kilo" with code 541331
-2026-10-31T12:10:33Z INFO billing Invoice 369391 generated for account 0x4291
-2026-10-31T12:10:34Z INFO auth User 643636 logged in from 10.197.149.167 session b2867744-a0a0-63f2-873b-a12aa1d51e8d
-2026-10-31T12:10:35Z INFO payments Charge ba0d2f85-7efb-d368-feb2-4d7d593a9e50 captured amount 346.10 currency "USD"
-2026-10-31T12:10:36Z ERROR auth Token signature invalid for session 79dffb44-ba05-ce80-8371-ea9f6b9f51a8 from 10.117.199.248
-2026-10-31T12:10:37Z INFO orders Order 04423f3d-8103-f007-35f3-91d1425c2f97 created with 744771 items total 156.95
-2026-10-31T12:10:38Z INFO gateway Accepted connection from 10.90.76.211:29487
-2026-10-31T12:10:39Z INFO orders Order 0a54014b-0521-2fbc-9726-826bca25bcf3 created with 130403 items total 250.57
-2026-10-31T12:10:40Z ERROR inventory Lock wait exceeded on row 563839 trace 70c352efc5
-2026-10-31T12:10:41Z WARN search Cache miss ratio 90.92 above threshold 733.96
-2026-10-31T12:10:42Z INFO auth User 858044 logged in from 10.65.17.50 session ce482632-5718-3bf2-fe38-a59d647088a3
-2026-10-31T12:10:43Z INFO gateway GET /api/orders/682892 returned 200 in 1431ms
-2026-10-31T12:10:44Z WARN auth Failed login for user "lima zulu" from 10.159.233.116
-2026-10-31T12:10:45Z ERROR inventory Lock wait exceeded on row 682569 trace 86099f0a78
-2026-10-31T12:10:46Z INFO auth Token refreshed for user 548134 expires in 654550 seconds
-2026-10-31T12:10:47Z INFO auth User 455539 logged in from 10.221.193.152 session ba497ab8-58a3-b729-80e4-441697c8d5dc
-2026-10-31T12:10:48Z INFO payments Charge 1467f622-ae27-c3e8-dba8-86677a5a91f8 captured amount 259.46 currency "USD"
-2026-10-31T12:10:49Z INFO orders Order 52162aa1-1a33-d68b-1247-f478e253f35b created with 811488 items total 32.92
-2026-10-31T12:10:50Z INFO auth User 628789 logged in from 10.164.54.129 session f170b431-0b66-bccb-4f08-b7539006910f
-2026-10-31T12:10:51Z WARN inventory Stock for sku 9eee13e438 below 932170 units
-2026-10-31T12:10:52Z ERROR inventory Lock wait exceeded on row 729466 trace 00bea65f6b
-2026-10-31T12:10:53Z INFO gateway GET /api/orders/236517 returned 200 in 6435ms
-2026-10-31T12:10:54Z INFO inventory Reserved 260715 units of sku 5066f4507b in warehouse 464858
-2026-10-31T12:10:55Z INFO gateway GET /api/orders/485525 returned 200 in 4357ms
-2026-10-31T12:10:56Z INFO inventory Reserved 378535 units of sku 4807b04d5d in warehouse 842423
-2026-10-31T12:10:57Z ERROR payments Payment provider returned 502 for charge 88b91bdf-fedc-f1e6-f19a-dce1f0e4441b
-2026-10-31T12:10:58Z ERROR inventory Lock wait exceeded on row 737522 trace 05266e6f96
-2026-10-31T12:10:59Z INFO orders Order 474675fd-7aaa-0e6b-56ea-f0ab60c71c2e created with 943611 items total 609.11
-2026-10-31T12:11:00Z ERROR payments Payment provider returned 502 for charge cdd42798-5510-477b-0bac-a424749cac3f
-2026-10-31T12:11:01Z INFO inventory Reserved 56167 units of sku 623cd24a41 in warehouse 198909
-2026-10-31T12:11:02Z INFO gateway Accepted connection from 10.177.102.80:51524
-2026-10-31T12:11:03Z WARN search Cache miss ratio 793.25 above threshold 73.41
-2026-10-31T12:11:04Z INFO orders Order 6e1f476c-c0da-e598-0ddc-9d1ae1dc2dc9 created with 379678 items total 110.80
-2026-10-31T12:11:05Z INFO auth User 239549 logged in from 10.228.152.237 session 339deb24-c9a4-bcac-17bf-8b5a4f29b2fc
-2026-10-31T12:11:06Z INFO gateway Accepted connection from 10.61.54.96:65470
-2026-10-31T12:11:07Z INFO auth Token refreshed for user 849906 expires in 11240 seconds
-2026-10-31T12:11:08Z INFO inventory Reserved 324206 units of sku 1e73dd1af3 in warehouse 506588
-2026-10-31T12:11:09Z INFO auth User 859206 logged in from 10.104.63.176 session 5bbbe186-14f8-8ef5-8ccd-5458efb56bce
-2026-10-31T12:11:10Z INFO gateway Accepted connection from 10.246.34.218:64381
-2026-10-31T12:11:11Z INFO search Query "kilo promo" returned 74020 hits in 7047ms
-2026-10-31T12:11:12Z INFO search Query "echo lima" returned 545399 hits in 5802ms
-2026-10-31T12:11:13Z WARN inventory Stock for sku 392f704890 below 457412 units
-2026-10-31T12:11:14Z ERROR payments Payment provider returned 502 for charge 26c9836d-2b52-a7ed-5412-dfcd7fa3a7a6
-2026-10-31T12:11:15Z INFO auth Token refreshed for user 378577 expires in 28103 seconds
-2026-10-31T12:11:16Z INFO gateway Accepted connection from 10.228.11.80:14743
-2026-10-31T12:11:17Z INFO gateway Accepted connection from 10.193.107.166:19596
-2026-10-31T12:11:18Z INFO search Query "quota kilo" returned 271942 hits in 3492ms
-2026-10-31T12:11:19Z INFO auth Token refreshed for user 629187 expires in 106335 seconds
-2026-10-31T12:11:20Z INFO gateway GET /api/orders/147648 returned 200 in 4173ms
-2026-10-31T12:11:21Z ERROR inventory Lock wait exceeded on row 880067 trace 7fa399550a
-2026-10-31T12:11:22Z WARN auth Failed login for user "delta invoice" from 10.66.247.199
-2026-10-31T12:11:23Z INFO notifier Sent email to user 708949 with template "refund refund"
-2026-10-31T12:11:24Z ERROR inventory Lock wait exceeded on row 429647 trace 3b8a4a0313
-2026-10-31T12:11:25Z ERROR notifier SMTP send failed for recipient "invoice zulu" with code 410825
-2026-10-31T12:11:26Z INFO billing Invoice 996733 generated for account 0x722b
-2026-10-31T12:11:27Z INFO orders Order 3fdc3e80-8145-0213-3c95-b14bc643b6f8 created with 326644 items total 145.97
-2026-10-31T12:11:28Z INFO payments Charge 4e9233ff-c44e-e5a0-1f75-d168e5892fd2 captured amount 417.96 currency "USD"
-2026-10-31T12:11:29Z ERROR billing Failed to write /var/lib/billing/batch-520/part-90.parquet with disk usage 781.42 percent
-2026-10-31T12:11:30Z INFO search Query "echo invoice" returned 621707 hits in 8360ms
-2026-10-31T12:11:31Z ERROR inventory Lock wait exceeded on row 37725 trace 3869f85682
-2026-10-31T12:11:32Z INFO gateway GET /api/orders/579590 returned 200 in 2572ms
-2026-10-31T12:11:33Z INFO search Query "alpha lima" returned 877915 hits in 265ms
-2026-10-31T12:11:34Z INFO payments Charge 52c1ee87-38ad-6e5b-4694-520370eafa9f captured amount 776.94 currency "USD"
-2026-10-31T12:11:35Z INFO billing Invoice 280377 generated for account 0x4822
-2026-10-31T12:11:36Z INFO orders Order e166c8b1-a6d9-05d9-91ce-b65d59ee1b54 created with 947714 items total 739.17
-2026-10-31T12:11:37Z INFO auth User 972486 logged in from 10.167.199.84 session 3085b0a4-ac73-1b9e-1d80-a1b57f331771
-2026-10-31T12:11:38Z INFO gateway Accepted connection from 10.146.104.94:27145
-2026-10-31T12:11:39Z INFO orders Order 8717ec51-39d1-12d8-f2a0-d9b15f0d88cd created with 15937 items total 958.06
-2026-10-31T12:11:40Z INFO payments Charge e1459054-6b8d-7384-77f3-a6303533ea08 captured amount 814.65 currency "USD"
-2026-10-31T12:11:41Z INFO notifier Sent email to user 613873 with template "cart refund"
-2026-10-31T12:11:42Z INFO orders Order 88986e49-ac5d-80b0-5fe6-1dfa6c54bcd3 created with 436825 items total 236.23
-2026-10-31T12:11:43Z ERROR inventory Lock wait exceeded on row 326947 trace 89bea55012
-2026-10-31T12:11:44Z INFO inventory Reserved 503284 units of sku 0f31608c96 in warehouse 432401
-2026-10-31T12:11:45Z INFO auth User 925872 logged in from 10.229.15.113 session 32803b39-0386-6905-0c4b-bdbea5b326b6
-2026-10-31T12:11:46Z INFO auth User 192185 logged in from 10.197.210.199 session 4cb7343a-d6d0-0d21-95cc-bab836a311a4
-2026-10-31T12:11:47Z INFO auth Token refreshed for user 368676 expires in 452150 seconds
-2026-10-31T12:11:48Z INFO gateway Accepted connection from 10.138.48.157:7372
-2026-10-31T12:11:49Z INFO auth Token refreshed for user 192309 expires in 585397 seconds
-2026-10-31T12:11:50Z INFO gateway GET /api/orders/888594 returned 200 in 5552ms
-2026-10-31T12:11:51Z INFO notifier Sent email to user 65865 with template "echo lima"
-2026-10-31T12:11:52Z INFO auth User 667171 logged in from 10.50.243.130 session ced9c693-479c-0d5d-de9b-08434f0f328a
-2026-10-31T12:11:53Z ERROR inventory Lock wait exceeded on row 403420 trace 60b9e57af5
-2026-10-31T12:11:54Z INFO payments Charge 14223ffd-fbaf-a56d-18d7-1232963e6ff3 captured amount 380.85 currency "USD"
-2026-10-31T12:11:55Z ERROR payments Payment provider returned 502 for charge ef8d59b1-e0d8-5cfb-a772-fb2dde432301
-2026-10-31T12:11:56Z INFO auth Token refreshed for user 575440 expires in 646762 seconds
-2026-10-31T12:11:57Z INFO notifier Sent email to user 273470 with template "bravo refund"
-2026-10-31T12:11:58Z INFO search Query "kilo delta" returned 427505 hits in 5006ms
-2026-10-31T12:11:59Z INFO gateway GET /api/orders/222278 returned 200 in 8441ms
-2026-10-31T12:12:00Z INFO gateway GET /api/orders/339460 returned 200 in 1650ms
-2026-10-31T12:12:01Z INFO inventory Reserved 32767 units of sku 730864d592 in warehouse 630893
-2026-10-31T12:12:02Z ERROR inventory Lock wait exceeded on row 87412 trace 96d664c7f0
-2026-10-31T12:12:03Z WARN search Cache miss ratio 83.86 above threshold 567.67
-2026-10-31T12:12:04Z INFO auth Token refreshed for user 757695 expires in 80418 seconds
-2026-10-31T12:12:05Z INFO auth Token refreshed for user 420452 expires in 801762 seconds
-2026-10-31T12:12:06Z INFO gateway GET /api/orders/371245 returned 200 in 8278ms
-2026-10-31T12:12:07Z INFO payments Charge be91c9e5-0e41-a4c5-7a79-9e03cbced00a captured amount 553.76 currency "USD"
-2026-10-31T12:12:08Z INFO gateway GET /api/orders/979931 returned 200 in 8114ms
-2026-10-31T12:12:09Z INFO auth User 329990 logged in from 10.186.221.237 session 1d508631-964b-0795-5ab6-06bc0e9775cd
-2026-10-31T12:12:10Z WARN search Cache miss ratio 917.29 above threshold 423.52
-2026-10-31T12:12:11Z INFO auth Token refreshed for user 44073 expires in 425181 seconds
-2026-10-31T12:12:12Z WARN search Cache miss ratio 229.97 above threshold 635.08
-2026-10-31T12:12:13Z INFO gateway GET /api/orders/628136 returned 200 in 5006ms
-2026-10-31T12:12:14Z INFO auth Token refreshed for user 35748 expires in 421435 seconds
-2026-10-31T12:12:15Z ERROR inventory Lock wait exceeded on row 887370 trace 3a211feb39
-2026-10-31T12:12:16Z INFO gateway Accepted connection from 10.97.22.20:53979
-2026-10-31T12:12:17Z ERROR inventory Lock wait exceeded on row 259791 trace 58cfb99903
-2026-10-31T12:12:18Z INFO gateway Accepted connection from 10.254.225.49:21759
-2026-10-31T12:12:19Z INFO gateway Accepted connection from 10.62.47.248:60922
-2026-10-31T12:12:20Z WARN search Cache miss ratio 251.33 above threshold 669.68
-2026-10-31T12:12:21Z INFO gateway Accepted connection from 10.174.78.94:8549
-2026-10-31T12:12:22Z WARN gateway Slow upstream 10.228.93.228:9120 took 7564ms
-2026-10-31T12:12:23Z WARN search Cache miss ratio 589.57 above threshold 888.37
-2026-10-31T12:12:24Z INFO auth User 751894 logged in from 10.209.53.181 session 4b54ffe0-5679-c834-ec39-d458d1f327b7
-2026-10-31T12:12:25Z ERROR billing Failed to write /var/lib/billing/batch-201/part-87.parquet with disk usage 900.58 percent
-2026-10-31T12:12:26Z INFO inventory Reserved 660322 units of sku 5a48cde445 in warehouse 884358
-2026-10-31T12:12:27Z INFO auth User 582716 logged in from 10.130.137.20 session f8b79505-d25b-7185-8466-bbfeae6a82e9
-2026-10-31T12:12:28Z ERROR inventory Lock wait exceeded on row 516439 trace 68f3cb6eae
-2026-10-31T12:12:29Z INFO gateway Accepted connection from 10.255.194.233:20948
-2026-10-31T12:12:30Z INFO notifier Sent email to user 273738 with template "promo delta"
-2026-10-31T12:12:31Z INFO gateway Accepted connection from 10.82.199.157:13795
-2026-10-31T12:12:32Z INFO gateway Accepted connection from 10.11.2.195:46953
-2026-10-31T12:12:33Z ERROR notifier SMTP send failed for recipient "refund zulu" with code 197066
-2026-10-31T12:12:34Z WARN auth Failed login for user "zulu echo" from 10.33.67.83
-2026-10-31T12:12:35Z ERROR inventory Lock wait exceeded on row 275820 trace 41dd3cfab9
-2026-10-31T12:12:36Z INFO payments Charge efd73e95-d71f-9a25-5197-5613fd2b5250 captured amount 187.16 currency "USD"
-2026-10-31T12:12:37Z WARN search Cache miss ratio 616.73 above threshold 594.57
-2026-10-31T12:12:38Z INFO gateway GET /api/orders/281515 returned 200 in 2570ms
-2026-10-31T12:12:39Z ERROR payments Payment provider returned 502 for charge 4212e3b0-1366-5b06-f90b-a27158c09bab
-2026-10-31T12:12:40Z INFO orders Order b593d1b2-e695-77cd-13ae-e857deafc4cf created with 913645 items total 129.37
-2026-10-31T12:12:41Z WARN auth Failed login for user "lima echo" from 10.160.62.189
-2026-10-31T12:12:42Z INFO auth User 102104 logged in from 10.154.105.165 session 93e909b7-f15f-3b88-9957-72a0da9add00
-2026-10-31T12:12:43Z INFO billing Invoice 918162 generated for account 0xca1
-2026-10-31T12:12:44Z INFO search Query "kilo lima" returned 395837 hits in 2497ms
-2026-10-31T12:12:45Z INFO billing Invoice 30368 generated for account 0xeb09
-2026-10-31T12:12:46Z ERROR inventory Lock wait exceeded on row 95018 trace 418181cf98
-2026-10-31T12:12:47Z INFO search Query "bravo bravo" returned 640486 hits in 8637ms
-2026-10-31T12:12:48Z INFO gateway GET /api/orders/205979 returned 200 in 2702ms
-2026-10-31T12:12:49Z WARN inventory Stock for sku 9af9fad7e2 below 928551 units
-2026-10-31T12:12:50Z INFO inventory Reserved 93999 units of sku 72bcfa94e6 in warehouse 112050
-2026-10-31T12:12:51Z INFO billing Invoice 475518 generated for account 0xf1e6
-2026-10-31T12:12:52Z INFO gateway GET /api/orders/793008 returned 200 in 7269ms
-2026-10-31T12:12:53Z WARN search Cache miss ratio 925.53 above threshold 830.39
-2026-10-31T12:12:54Z INFO auth User 608516 logged in from 10.25.55.186 session 9bcaf5e3-f17b-8ebd-1649-0ee3ab0e4b54
-2026-10-31T12:12:55Z ERROR inventory Lock wait exceeded on row 792485 trace 51d32f83d8
-2026-10-31T12:12:56Z WARN inventory Stock for sku 8eb614f155 below 11991 units
-2026-10-31T12:12:57Z INFO payments Charge 7eafb7cd-9182-a4e4-5f96-33bb3233127e captured amount 798.44 currency "USD"
-2026-10-31T12:12:58Z INFO orders Order 61ef2b31-e8eb-a7d2-2ac7-ba7fd41c52e2 created with 801417 items total 804.05
-2026-10-31T12:12:59Z INFO orders Order 9d415424-90ad-385b-8810-0b11f1fe340a created with 906592 items total 303.99
-2026-10-31T12:13:00Z ERROR inventory Lock wait exceeded on row 649993 trace 38212f5470
-2026-10-31T12:13:01Z INFO gateway GET /api/orders/438632 returned 200 in 7752ms
-2026-10-31T12:13:02Z ERROR billing Failed to write /var/lib/billing/batch-79/part-14.parquet with disk usage 233.49 percent
-2026-10-31T12:13:03Z ERROR billing Failed to write /var/lib/billing/batch-153/part-9.parquet with disk usage 992.50 percent
-2026-10-31T12:13:04Z INFO gateway GET /api/orders/91394 returned 200 in 8936ms
-2026-10-31T12:13:05Z INFO search Query "quota promo" returned 774672 hits in 135ms
-2026-10-31T12:13:06Z INFO auth User 245443 logged in from 10.33.214.195 session 3fec6325-e854-76c2-d2fc-0e47a956082c
-2026-10-31T12:13:07Z INFO auth User 831233 logged in from 10.121.50.119 session fa04233d-25df-0704-75e7-0ca79ed6e5e1
-2026-10-31T12:13:08Z WARN gateway Slow upstream 10.28.248.200:49879 took 2588ms
-2026-10-31T12:13:09Z INFO search Query "kilo lima" returned 96276 hits in 8862ms
-2026-10-31T12:13:10Z INFO notifier Sent email to user 530124 with template "quota echo"
-2026-10-31T12:13:11Z INFO gateway GET /api/orders/123478 returned 200 in 8284ms
-2026-10-31T12:13:12Z INFO inventory Reserved 749739 units of sku 4c1b183136 in warehouse 263409
-2026-10-31T12:13:13Z ERROR payments Payment provider returned 502 for charge c1cabedc-0857-4816-c546-2a4941d5b860
-2026-10-31T12:13:14Z INFO gateway Accepted connection from 10.255.119.68:34513
-2026-10-31T12:13:15Z ERROR gateway Upstream 10.243.233.147:50653 refused connection on retry 811880 of 5
-2026-10-31T12:13:16Z INFO auth Token refreshed for user 445652 expires in 627256 seconds
-2026-10-31T12:13:17Z INFO gateway Accepted connection from 10.63.165.13:3673
-2026-10-31T12:13:18Z WARN search Cache miss ratio 828.09 above threshold 316.32
-2026-10-31T12:13:19Z INFO inventory Reserved 750009 units of sku 6e108eed81 in warehouse 862821
-2026-10-31T12:13:20Z INFO auth Token refreshed for user 432133 expires in 806063 seconds
-2026-10-31T12:13:21Z INFO gateway Accepted connection from 10.74.213.197:23927
-2026-10-31T12:13:22Z INFO auth User 399658 logged in from 10.89.94.184 session de544315-fd2a-3316-ddcf-39701bf4fe1a
-2026-10-31T12:13:23Z ERROR inventory Lock wait exceeded on row 755576 trace 19096115d7
-2026-10-31T12:13:24Z INFO search Query "bravo zulu" returned 886271 hits in 8350ms
-2026-10-31T12:13:25Z INFO gateway GET /api/orders/583564 returned 200 in 4778ms
-2026-10-31T12:13:26Z INFO gateway GET /api/orders/986426 returned 200 in 481ms
-2026-10-31T12:13:27Z WARN gateway Slow upstream 10.56.215.201:49330 took 8018ms
-2026-10-31T12:13:28Z INFO gateway GET /api/orders/174161 returned 200 in 242ms
-2026-10-31T12:13:29Z INFO auth User 683932 logged in from 10.220.177.72 session f506d7db-1628-cdf8-0907-0a2f841ce46c
-2026-10-31T12:13:30Z INFO inventory Reserved 556072 units of sku 619b683221 in warehouse 939168
-2026-10-31T12:13:31Z INFO gateway GET /api/orders/480659 returned 200 in 8250ms
-2026-10-31T12:13:32Z ERROR billing Failed to write /var/lib/billing/batch-168/part-50.parquet with disk usage 123.59 percent
-2026-10-31T12:13:33Z INFO billing Invoice 599031 generated for account 0x6155
-2026-10-31T12:13:34Z WARN search Cache miss ratio 150.80 above threshold 173.36
-2026-10-31T12:13:35Z INFO auth User 791448 logged in from 10.54.2.8 session daed62ea-9828-eab1-b951-e57d8d19ac68
-2026-10-31T12:13:36Z INFO notifier Sent email to user 947289 with template "lima refund"
-2026-10-31T12:13:37Z INFO payments Charge e55c28ae-6c21-b132-c122-de9e72666d1b captured amount 718.93 currency "USD"
-2026-10-31T12:13:38Z ERROR payments Payment provider returned 502 for charge 412f8987-e2f6-ab7e-e7e8-7fdc8bd3159e
-2026-10-31T12:13:39Z INFO search Query "quota lima" returned 428140 hits in 1846ms
-2026-10-31T12:13:40Z WARN auth Failed login for user "delta echo" from 10.43.30.16
-2026-10-31T12:13:41Z INFO search Query "invoice echo" returned 428191 hits in 1078ms
-2026-10-31T12:13:42Z INFO auth User 618302 logged in from 10.226.95.79 session 99bd50fb-49f1-076d-4469-30e5d7b61e9e
-2026-10-31T12:13:43Z INFO orders Order da8734c8-7b62-9c30-c630-fd383d7076bc created with 857627 items total 791.96
-2026-10-31T12:13:44Z INFO gateway GET /api/orders/169063 returned 200 in 301ms
-2026-10-31T12:13:45Z INFO inventory Reserved 868043 units of sku 1d940dcdb1 in warehouse 75621
-2026-10-31T12:13:46Z INFO payments Charge e11685ea-6f71-cb27-c2dd-d332f7c2629b captured amount 902.09 currency "USD"
-2026-10-31T12:13:47Z INFO orders Order 8152f3c4-4c4e-86e0-6ffa-659c1362af5a created with 304996 items total 735.82
-2026-10-31T12:13:48Z INFO billing Invoice 30107 generated for account 0xa3a5
-2026-10-31T12:13:49Z ERROR orders Database timeout after 5022ms on shard 268155 query 0x3b14
-2026-10-31T12:13:50Z INFO auth User 603306 logged in from 10.34.198.64 session fe229703-c3c8-b5d9-f426-774b90338308
-2026-10-31T12:13:51Z INFO gateway GET /api/orders/920236 returned 200 in 1517ms
-2026-10-31T12:13:52Z ERROR inventory Lock wait exceeded on row 673972 trace 9ce62595e0
-2026-10-31T12:13:53Z INFO payments Charge c2fcfff7-7069-182e-a2f4-3b1863dc5c3b captured amount 341.67 currency "USD"
-2026-10-31T12:13:54Z ERROR inventory Lock wait exceeded on row 974102 trace 8d892d45ed
-2026-10-31T12:13:55Z INFO billing Invoice 241023 generated for account 0x7c35
-2026-10-31T12:13:56Z INFO gateway GET /api/orders/999738 returned 200 in 2637ms
-2026-10-31T12:13:57Z INFO auth Token refreshed for user 374232 expires in 730820 seconds
-2026-10-31T12:13:58Z ERROR billing Failed to write /var/lib/billing/batch-416/part-98.parquet with disk usage 552.87 percent
-2026-10-31T12:13:59Z ERROR inventory Lock wait exceeded on row 60733 trace 9f6c353fd1
-2026-10-31T12:14:00Z INFO gateway GET /api/orders/985329 returned 200 in 4692ms
-2026-10-31T12:14:01Z INFO gateway Accepted connection from 10.60.253.6:65290
-2026-10-31T12:14:02Z ERROR orders Database timeout after 3225ms on shard 248717 query 0x6b3c
-2026-10-31T12:14:03Z INFO inventory Reserved 268619 units of sku 61ba53d2a4 in warehouse 786382
-2026-10-31T12:14:04Z INFO auth User 954984 logged in from 10.234.103.95 session 90e6f3a1-2ab0-b6a2-eb2f-7e71364b63a7
-2026-10-31T12:14:05Z INFO billing Invoice 204162 generated for account 0x3873
-2026-10-31T12:14:06Z ERROR orders Database timeout after 3156ms on shard 198905 query 0xaf75
-2026-10-31T12:14:07Z INFO gateway Accepted connection from 10.118.110.226:61097
-2026-10-31T12:14:08Z INFO gateway GET /api/orders/538592 returned 200 in 4314ms
-2026-10-31T12:14:09Z INFO auth User 62330 logged in from 10.156.52.221 session 936c9c55-b11e-bed9-aebc-c02834c3b661
-2026-10-31T12:14:10Z INFO billing Invoice 700941 generated for account 0x71bf
-2026-10-31T12:14:11Z ERROR inventory Lock wait exceeded on row 295908 trace 3eaa8f0e74
-2026-10-31T12:14:12Z WARN gateway Slow upstream 10.82.225.206:56407 took 261ms
-2026-10-31T12:14:13Z WARN gateway Slow upstream 10.75.26.21:9805 took 8791ms
-2026-10-31T12:14:14Z INFO gateway Accepted connection from 10.77.144.69:29100
-2026-10-31T12:14:15Z INFO billing Invoice 408194 generated for account 0x392e
-2026-10-31T12:14:16Z INFO search Query "zulu bravo" returned 719177 hits in 7099ms
-2026-10-31T12:14:17Z INFO orders Order b71eb0e7-018f-c433-e3f0-2829f25f10b3 created with 388036 items total 295.50
-2026-10-31T12:14:18Z INFO payments Charge c147c1a7-09ef-2386-217c-556415ef83bd captured amount 301.74 currency "USD"
-2026-10-31T12:14:19Z INFO notifier Sent email to user 767460 with template "lima cart"
-2026-10-31T12:14:20Z INFO gateway GET /api/orders/885300 returned 200 in 113ms
-2026-10-31T12:14:21Z WARN search Cache miss ratio 358.03 above threshold 45.81
-2026-10-31T12:14:22Z INFO auth User 868499 logged in from 10.244.104.179 session 8658b274-0b5a-d22e-fb3c-d1e4799cfd44
-2026-10-31T12:14:23Z ERROR inventory Lock wait exceeded on row 806433 trace 16e4daa827
-2026-10-31T12:14:24Z INFO search Query "promo delta" returned 946281 hits in 6637ms
-2026-10-31T12:14:25Z INFO payments Charge 2dd7a7dd-268c-a556-e7d3-d427edc34267 captured amount 587.50 currency "USD"
-2026-10-31T12:14:26Z INFO orders Order 03c3a638-414c-416d-ab08-d1b140040469 created with 271140 items total 160.00
-2026-10-31T12:14:27Z WARN search Cache miss ratio 202.37 above threshold 188.21
-2026-10-31T12:14:28Z INFO orders Order 43966c01-41c7-cb5e-f9a4-ec002c73b7c1 created with 270143 items total 381.99
-2026-10-31T12:14:29Z INFO gateway Accepted connection from 10.7.178.41:50427
-2026-10-31T12:14:30Z INFO orders Order 64bd9891-c458-257d-18e7-6c88bc0f51c1 created with 8284 items total 38.72
-2026-10-31T12:14:31Z INFO gateway Accepted connection from 10.172.18.8:35243
-2026-10-31T12:14:32Z INFO auth User 401235 logged in from 10.137.95.162 session 99e50e39-2dfc-b329-37ec-8085dfa7c1e8
-2026-10-31T12:14:33Z INFO search Query "bravo kilo" returned 759931 hits in 7688ms
-2026-10-31T12:14:34Z INFO search Query "cart lima" returned 944924 hits in 5526ms
-2026-10-31T12:14:35Z INFO gateway Accepted connection from 10.244.31.224:39024
-2026-10-31T12:14:36Z ERROR inventory Lock wait exceeded on row 870823 trace 1b8f14d869
-2026-10-31T12:14:37Z INFO gateway GET /api/orders/36067 returned 200 in 1023ms
-2026-10-31T12:14:38Z INFO orders Order 89cd2163-8f68-e1cc-7991-bc6f34899270 created with 23835 items total 333.61
-2026-10-31T12:14:39Z INFO inventory Reserved 369755 units of sku 24b46fb4cf in warehouse 384691
-2026-10-31T12:14:40Z INFO gateway Accepted connection from 10.61.63.114:54404
-2026-10-31T12:14:41Z INFO gateway Accepted connection from 10.229.102.209:9252
-2026-10-31T12:14:42Z ERROR billing Failed to write /var/lib/billing/batch-805/part-39.parquet with disk usage 91.07 percent
-2026-10-31T12:14:43Z WARN search Cache miss ratio 892.98 above threshold 795.38
-2026-10-31T12:14:44Z INFO inventory Reserved 769946 units of sku 4efdd90f62 in warehouse 703193
-2026-10-31T12:14:45Z ERROR gateway Upstream 10.196.240.230:59100 refused connection on retry 199308 of 5
-2026-10-31T12:14:46Z INFO search Query "bravo delta" returned 155226 hits in 8102ms
-2026-10-31T12:14:47Z ERROR inventory Lock wait exceeded on row 2800 trace 217c7ee6ba
-2026-10-31T12:14:48Z INFO inventory Reserved 72528 units of sku 84c88bae06 in warehouse 254313
-2026-10-31T12:14:49Z INFO gateway Accepted connection from 10.128.88.40:33207
-2026-10-31T12:14:50Z INFO auth User 93397 logged in from 10.138.172.30 session cfa0535a-c075-098b-8f3b-27a70476d4a8
-2026-10-31T12:14:51Z INFO gateway Accepted connection from 10.82.182.38:53687
-2026-10-31T12:14:52Z INFO gateway GET /api/orders/785121 returned 200 in 4360ms
-2026-10-31T12:14:53Z ERROR inventory Lock wait exceeded on row 149670 trace 193149ac76
-2026-10-31T12:14:54Z INFO gateway Accepted connection from 10.91.237.37:55077
-2026-10-31T12:14:55Z INFO search Query "refund bravo" returned 573777 hits in 6639ms
-2026-10-31T12:14:56Z INFO search Query "alpha quota" returned 545171 hits in 4227ms
-2026-10-31T12:14:57Z INFO orders Order 75e91abe-31cf-85b9-ef6e-8c51b46b97b7 created with 357795 items total 916.25
-2026-10-31T12:14:58Z INFO gateway Accepted connection from 10.31.45.239:1936
-2026-10-31T12:14:59Z INFO gateway GET /api/orders/146873 returned 200 in 5861ms
-2026-10-31T12:15:00Z INFO gateway GET /api/orders/646818 returned 200 in 1719ms
-2026-10-31T12:15:01Z INFO gateway GET /api/orders/12337 returned 200 in 3032ms
-2026-10-31T12:15:02Z INFO auth User 499589 logged in from 10.98.75.209 session 7416681b-cf36-1bd5-93b5-7bac3a31cd26
-2026-10-31T12:15:03Z ERROR notifier SMTP send failed for recipient "lima refund" with code 677063
-2026-10-31T12:15:04Z INFO auth User 959862 logged in from 10.148.236.224 session 6057c496-51e9-6e63-78cf-253cb6bbb2a8
-2026-10-31T12:15:05Z ERROR inventory Lock wait exceeded on row 575073 trace 7423bf3b0f
-2026-10-31T12:15:06Z INFO inventory Reserved 105353 units of sku 2881ef259e in warehouse 443988
-2026-10-31T12:15:07Z ERROR inventory Lock wait exceeded on row 47949 trace 3d44d30e83
-2026-10-31T12:15:08Z INFO auth User 711876 logged in from 10.114.232.90 session ae1ccea2-e730-a64b-91d9-6bf6e1a2f296
-2026-10-31T12:15:09Z WARN gateway Slow upstream 10.148.156.186:63464 took 522ms
-2026-10-31T12:15:10Z INFO payments Charge 720a04b0-ef05-faaa-f2d9-9ba6a09ca1a0 captured amount 546.08 currency "USD"
-2026-10-31T12:15:11Z WARN gateway Slow upstream 10.202.198.173:22594 took 7310ms
-2026-10-31T12:15:12Z INFO gateway GET /api/orders/256410 returned 200 in 2211ms
-2026-10-31T12:15:13Z INFO gateway Accepted connection from 10.226.111.75:63715
-2026-10-31T12:15:14Z INFO auth Token refreshed for user 923092 expires in 636082 seconds
-2026-10-31T12:15:15Z WARN search Cache miss ratio 821.36 above threshold 877.08
-2026-10-31T12:15:16Z INFO inventory Reserved 108314 units of sku 945cfd95a8 in warehouse 137081
-2026-10-31T12:15:17Z INFO gateway GET /api/orders/118222 returned 200 in 6666ms
-2026-10-31T12:15:18Z WARN gateway Slow upstream 10.70.234.11:45795 took 8648ms
-2026-10-31T12:15:19Z INFO payments Charge 4108a2d0-ff8f-5a73-e802-fa5d6c79f0b9 captured amount 701.62 currency "USD"
-2026-10-31T12:15:20Z INFO payments Charge 3bec84f0-17c6-0f9d-bf93-89ab844f2b0b captured amount 839.88 currency "USD"
-2026-10-31T12:15:21Z INFO auth User 369777 logged in from 10.88.255.33 session fbafc97e-b689-704c-29ca-811c98d29aa4
-2026-10-31T12:15:22Z INFO gateway GET /api/orders/161769 returned 200 in 5016ms
-2026-10-31T12:15:23Z ERROR billing Failed to write /var/lib/billing/batch-268/part-45.parquet with disk usage 623.60 percent
-2026-10-31T12:15:24Z INFO auth User 89010 logged in from 10.23.79.111 session 1672eefb-6dc6-e2e0-03fb-684c9efd0ee2
-2026-10-31T12:15:25Z INFO payments Charge ed219a45-61c0-bc07-34c1-02001e1b640c captured amount 119.60 currency "USD"
-2026-10-31T12:15:26Z INFO orders Order b786ec9e-3205-c968-9860-a23c5e2dbc13 created with 868310 items total 31.67
-2026-10-31T12:15:27Z INFO orders Order 2d786baf-aaa7-c737-d940-837c8dfff6b1 created with 462641 items total 841.08
-2026-10-31T12:15:28Z INFO auth User 218909 logged in from 10.150.12.19 session ff4da04f-e8d6-e6aa-28d0-c36a7fd3af83
-2026-10-31T12:15:29Z ERROR auth Token signature invalid for session 23ec462a-5d39-bdf0-1371-f80c542a17da from 10.56.91.45
-2026-10-31T12:15:30Z ERROR billing Failed to write /var/lib/billing/batch-665/part-11.parquet with disk usage 226.55 percent
-2026-10-31T12:15:31Z INFO auth Token refreshed for user 608612 expires in 112190 seconds
-2026-10-31T12:15:32Z INFO gateway GET /api/orders/570530 returned 200 in 4996ms
-2026-10-31T12:15:33Z INFO inventory Reserved 252409 units of sku 1b395880c0 in warehouse 866648
-2026-10-31T12:15:34Z WARN search Cache miss ratio 457.17 above threshold 554.15
-2026-10-31T12:15:35Z INFO gateway Accepted connection from 10.114.118.207:6247
-2026-10-31T12:15:36Z INFO orders Order b1941a9b-5221-c448-388a-a064513b0e7e created with 636345 items total 609.84
-2026-10-31T12:15:37Z WARN inventory Stock for sku 91a537aea2 below 481649 units
-2026-10-31T12:15:38Z ERROR inventory Lock wait exceeded on row 448528 trace 099ce623e4
-2026-10-31T12:15:39Z WARN gateway Slow upstream 10.126.120.1:29011 took 6543ms
-2026-10-31T12:15:40Z INFO auth User 515069 logged in from 10.96.18.209 session edb77a80-f427-61e2-ea2c-558f0de121bb
-2026-10-31T12:15:41Z WARN gateway Slow upstream 10.29.16.116:31620 took 3197ms
-2026-10-31T12:15:42Z WARN gateway Slow upstream 10.106.77.215:53899 took 8124ms
-2026-10-31T12:15:43Z ERROR payments Payment provider returned 502 for charge 5028cca7-c011-1386-2bb7-31529070f1fb
-2026-10-31T12:15:44Z INFO gateway GET /api/orders/565225 returned 200 in 4450ms
-2026-10-31T12:15:45Z WARN auth Failed login for user "invoice echo" from 10.81.112.32
-2026-10-31T12:15:46Z INFO notifier Sent email to user 651409 with template "lima cart"
-2026-10-31T12:15:47Z INFO payments Charge c6b14f19-6ac9-8966-f095-5981a2451895 captured amount 114.51 currency "USD"
-2026-10-31T12:15:48Z ERROR auth Token signature invalid for session cd4297f1-4f36-9d81-3b02-e12464d60812 from 10.151.199.122
-2026-10-31T12:15:49Z ERROR inventory Lock wait exceeded on row 181114 trace 13365ef048
-2026-10-31T12:15:50Z WARN search Cache miss ratio 121.74 above threshold 404.65
-2026-10-31T12:15:51Z INFO orders Order 6e513945-beef-cf4e-5f75-ee9d74a4384d created with 218732 items total 798.20
-2026-10-31T12:15:52Z INFO payments Charge a17acf36-b6b0-31ee-6d72-67387efbed61 captured amount 407.37 currency "USD"
-2026-10-31T12:15:53Z INFO auth User 977385 logged in from 10.255.34.27 session 852e0024-03f1-5e28-369f-14cbe70de73a
-2026-10-31T12:15:54Z INFO payments Charge 9586ec8d-a86d-a993-0061-3a57f3571100 captured amount 861.53 currency "USD"
-2026-10-31T12:15:55Z INFO inventory Reserved 609828 units of sku 16fbfc2dff in warehouse 449785
-2026-10-31T12:15:56Z ERROR gateway Upstream 10.4.145.196:50134 refused connection on retry 335694 of 5
-2026-10-31T12:15:57Z INFO auth User 431628 logged in from 10.158.25.252 session 686d8579-7e15-ee67-a068-36294f89c16b
-2026-10-31T12:15:58Z INFO payments Charge afcdb1c6-4f16-8f97-ddf9-d081412054da captured amount 679.87 currency "USD"
-2026-10-31T12:15:59Z INFO notifier Sent email to user 12111 with template "kilo refund"
-2026-10-31T12:16:00Z INFO gateway GET /api/orders/662515 returned 200 in 1312ms
-2026-10-31T12:16:01Z ERROR inventory Lock wait exceeded on row 758210 trace 410f0b2afb
-2026-10-31T12:16:02Z ERROR inventory Lock wait exceeded on row 742123 trace 3b6dab2e83
-2026-10-31T12:16:03Z INFO billing Invoice 805784 generated for account 0xd83f
-2026-10-31T12:16:04Z INFO gateway Accepted connection from 10.179.3.218:17669
-2026-10-31T12:16:05Z INFO billing Invoice 70412 generated for account 0x72a3
-2026-10-31T12:16:06Z INFO billing Invoice 883549 generated for account 0xca7b
-2026-10-31T12:16:07Z INFO search Query "promo delta" returned 286667 hits in 3546ms
-2026-10-31T12:16:08Z ERROR inventory Lock wait exceeded on row 421558 trace 7d9872612f
-2026-10-31T12:16:09Z WARN gateway Slow upstream 10.46.119.241:26572 took 301ms
-2026-10-31T12:16:10Z ERROR orders Database timeout after 2654ms on shard 234685 query 0xc1a9
-2026-10-31T12:16:11Z WARN inventory Stock for sku 5bf3d6909e below 669161 units
-2026-10-31T12:16:12Z INFO auth Token refreshed for user 635181 expires in 201967 seconds
-2026-10-31T12:16:13Z ERROR inventory Lock wait exceeded on row 174361 trace 7cdadbb78e
-2026-10-31T12:16:14Z INFO gateway GET /api/orders/735718 returned 200 in 8727ms
-2026-10-31T12:16:15Z INFO orders Order 29fc2c4b-d9d3-f2ad-9311-3e64479ffe5c created with 623640 items total 392.31
-2026-10-31T12:16:16Z WARN auth Failed login for user "quota invoice" from 10.119.59.17
-2026-10-31T12:16:17Z INFO gateway GET /api/orders/590078 returned 200 in 4510ms
-2026-10-31T12:16:18Z INFO orders Order 6559457d-8428-fef3-fa42-4d7849d03333 created with 696032 items total 82.14
-2026-10-31T12:16:19Z INFO notifier Sent email to user 609661 with template "cart invoice"
-2026-10-31T12:16:20Z INFO orders Order 13479d68-648b-c3f8-f6da-1eedc78113ce created with 865541 items total 180.04
-2026-10-31T12:16:21Z INFO payments Charge 14a0f3eb-0d73-c86c-55cc-769c2323e8c7 captured amount 271.58 currency "USD"
-2026-10-31T12:16:22Z INFO gateway GET /api/orders/408169 returned 200 in 8289ms
-2026-10-31T12:16:23Z INFO gateway Accepted connection from 10.210.130.160:29119
-2026-10-31T12:16:24Z WARN auth Failed login for user "promo alpha" from 10.22.71.106
-2026-10-31T12:16:25Z INFO gateway GET /api/orders/366171 returned 200 in 5017ms
-2026-10-31T12:16:26Z ERROR payments Payment provider returned 502 for charge 4a638020-fe91-c2f8-d513-ec651266600b
-2026-10-31T12:16:27Z ERROR inventory Lock wait exceeded on row 716077 trace 8f9f850ff2
-2026-10-31T12:16:28Z INFO inventory Reserved 88431 units of sku 58ece3529d in warehouse 83222
-2026-10-31T12:16:29Z INFO gateway Accepted connection from 10.227.189.93:53769
-2026-10-31T12:16:30Z INFO search Query "alpha promo" returned 299977 hits in 1546ms
-2026-10-31T12:16:31Z ERROR inventory Lock wait exceeded on row 313914 trace 50ea04869d
-2026-10-31T12:16:32Z INFO payments Charge c56b06ef-346c-51e2-f018-717e414955de captured amount 956.21 currency "USD"
-2026-10-31T12:16:33Z INFO gateway Accepted connection from 10.103.202.127:59184
-2026-10-31T12:16:34Z INFO auth Token refreshed for user 173618 expires in 746422 seconds
-2026-10-31T12:16:35Z ERROR inventory Lock wait exceeded on row 51611 trace 7a50d2972a
-2026-10-31T12:16:36Z INFO gateway GET /api/orders/925505 returned 200 in 2575ms
-2026-10-31T12:16:37Z WARN inventory Stock for sku 5f77a474f0 below 737156 units
-2026-10-31T12:16:38Z INFO auth Token refreshed for user 287245 expires in 482626 seconds
+2026-08-06T14:30:03.762Z INFO gateway GET /api/stock/15306 200 20ms
+2026-08-06T14:30:05.792Z ERROR picking Scanner 26 offline in zone C8
+2026-08-06T14:30:06.726Z INFO picking Pick list 38268 assigned to zone B5
+2026-08-06T14:30:07.154Z INFO reservations Reserved 10 units of SKU 42834 for order 5953938
+2026-08-06T14:30:09.659Z INFO picking Pick list 32407 assigned to zone C2
+2026-08-06T14:30:11.051Z INFO gateway GET /api/stock/71884 200 39ms
+2026-08-06T14:30:12.869Z INFO reservations Reserved 6 units of SKU 90070 for order 5671532
+2026-08-06T14:30:15.172Z ERROR reservations Reservation failed: stock row locked by trace fe8102c0fa7a2677
+2026-08-06T14:30:15.795Z INFO gateway GET /api/stock/81170 200 32ms
+2026-08-06T14:30:17.145Z INFO reservations Reserved 9 units of SKU 74131 for order 5114355
+2026-08-06T14:30:18.377Z INFO picking Pick list 32044 assigned to zone E6
+2026-08-06T14:30:20.630Z INFO gateway GET /api/stock/36634 200 55ms
+2026-08-06T14:30:23.076Z INFO gateway GET /api/stock/47703 200 32ms
+2026-08-06T14:30:24.692Z INFO reservations Reserved 6 units of SKU 85451 for order 5253867
+2026-08-06T14:30:25.507Z INFO reservations Reserved 3 units of SKU 14321 for order 5642539
+2026-08-06T14:30:26.612Z ERROR gateway Upstream 10.20.15.19:8080 timed out on retry 1 of 5
+2026-08-06T14:30:27.185Z INFO gateway GET /api/stock/29601 200 6ms
+2026-08-06T14:30:29.439Z INFO gateway GET /api/stock/99587 200 29ms
+2026-08-06T14:30:31.627Z INFO gateway GET /api/stock/46127 200 37ms
+2026-08-06T14:30:32.548Z INFO gateway GET /api/stock/99060 200 41ms
+2026-08-06T14:30:34.305Z INFO gateway GET /api/stock/85981 200 21ms
+2026-08-06T14:30:35.808Z INFO picking Pick list 31349 assigned to zone C2
+2026-08-06T14:30:37.221Z INFO picking Pick list 33119 assigned to zone B1
+2026-08-06T14:30:37.740Z INFO gateway GET /api/stock/38896 200 27ms
+2026-08-06T14:30:39.142Z INFO gateway GET /api/stock/65853 200 56ms
+2026-08-06T14:30:39.781Z INFO reservations Reserved 12 units of SKU 38675 for order 5047431
+2026-08-06T14:30:42.009Z INFO gateway GET /api/stock/88927 200 47ms
+2026-08-06T14:30:42.558Z INFO reservations Reserved 11 units of SKU 34709 for order 5635791
+2026-08-06T14:30:43.088Z INFO gateway GET /api/stock/61276 200 9ms
+2026-08-06T14:30:43.603Z INFO picking Pick list 30596 assigned to zone E1
+2026-08-06T14:30:44.400Z INFO reservations Reserved 12 units of SKU 26239 for order 5502512
+2026-08-06T14:30:44.690Z INFO reservations Reserved 11 units of SKU 12986 for order 5570672
+2026-08-06T14:30:45.145Z INFO picking Pick list 34258 assigned to zone A4
+2026-08-06T14:30:46.418Z INFO reservations Reserved 6 units of SKU 67156 for order 5189077
+2026-08-06T14:30:48.371Z INFO reservations Reserved 1 units of SKU 88182 for order 5105823
+2026-08-06T14:30:50.013Z INFO gateway GET /api/stock/36129 200 20ms
+2026-08-06T14:30:51.979Z INFO picking Pick list 39335 assigned to zone B4
+2026-08-06T14:30:52.256Z ERROR picking Scanner 11 offline in zone B6
+2026-08-06T14:30:52.776Z INFO picking Pick list 39777 assigned to zone D3
+2026-08-06T14:30:54.494Z INFO reservations Reserved 10 units of SKU 76663 for order 5962080
+2026-08-06T14:30:55.996Z INFO picking Pick list 36367 assigned to zone F5
+2026-08-06T14:30:56.086Z INFO reservations Reserved 8 units of SKU 20364 for order 5352234
+2026-08-06T14:30:58.355Z INFO gateway GET /api/stock/46815 200 12ms
+2026-08-06T14:31:00.368Z INFO reservations Reserved 6 units of SKU 89971 for order 5301861
+2026-08-06T14:31:02.825Z INFO gateway GET /api/stock/93066 200 58ms
+2026-08-06T14:31:04.135Z INFO gateway GET /api/stock/60858 200 51ms
+2026-08-06T14:31:04.505Z INFO picking Pick list 30024 assigned to zone E4
+2026-08-06T14:31:05.200Z INFO gateway GET /api/stock/41380 200 18ms
+2026-08-06T14:31:06.790Z INFO gateway GET /api/stock/98313 200 40ms
+2026-08-06T14:31:06.959Z WARN reservations Retrying reservation for order 5421807, attempt 5 of 5
+2026-08-06T14:31:07.190Z INFO gateway GET /api/stock/31715 200 32ms
+2026-08-06T14:31:07.875Z INFO reservations Reserved 8 units of SKU 79150 for order 5927932
+2026-08-06T14:31:10.214Z INFO picking Pick list 39895 assigned to zone A1
+2026-08-06T14:31:11.532Z INFO picking Pick list 37649 assigned to zone A7
+2026-08-06T14:31:11.913Z INFO reservations Reserved 12 units of SKU 27107 for order 5015444
+2026-08-06T14:31:13.663Z INFO picking Pick list 35180 assigned to zone A4
+2026-08-06T14:31:13.712Z INFO reservations Reserved 11 units of SKU 79251 for order 5641793
+2026-08-06T14:31:14.239Z INFO reservations Reserved 10 units of SKU 95100 for order 5208159
+2026-08-06T14:31:15.425Z WARN reservations Retrying reservation for order 5721986, attempt 3 of 5
+2026-08-06T14:31:17.089Z INFO reservations Reserved 11 units of SKU 20662 for order 5022906
+2026-08-06T14:31:18.984Z INFO reservations Reserved 2 units of SKU 43618 for order 5139901
+2026-08-06T14:31:20.445Z INFO gateway GET /api/stock/25087 200 59ms
+2026-08-06T14:31:20.561Z INFO reservations Reserved 1 units of SKU 15329 for order 5215729
+2026-08-06T14:31:22.888Z INFO gateway GET /api/stock/51250 200 27ms
+2026-08-06T14:31:23.100Z ERROR picking Scanner 39 offline in zone F8
+2026-08-06T14:31:25.018Z INFO gateway GET /api/stock/93904 200 31ms
+2026-08-06T14:31:27.261Z INFO picking Pick list 32921 assigned to zone B7
+2026-08-06T14:31:27.337Z INFO gateway GET /api/stock/28147 200 13ms
+2026-08-06T14:31:28.759Z INFO reservations Reserved 6 units of SKU 22282 for order 5354687
+2026-08-06T14:31:28.945Z INFO gateway GET /api/stock/15400 200 21ms
+2026-08-06T14:31:31.374Z INFO reservations Reserved 5 units of SKU 57304 for order 5413969
+2026-08-06T14:31:31.945Z ERROR gateway Upstream 10.20.9.31:8080 timed out on retry 4 of 5
+2026-08-06T14:31:32.182Z INFO gateway GET /api/stock/50354 200 15ms
+2026-08-06T14:31:32.512Z WARN reservations Retrying reservation for order 5317373, attempt 5 of 5
+2026-08-06T14:31:33.777Z INFO gateway GET /api/stock/64358 200 10ms
+2026-08-06T14:31:35.787Z INFO reservations Reserved 8 units of SKU 54181 for order 5881693
+2026-08-06T14:31:37.234Z INFO gateway GET /api/stock/26295 200 34ms
+2026-08-06T14:31:39.312Z INFO reservations Reserved 7 units of SKU 14957 for order 5316568
+2026-08-06T14:31:39.989Z INFO picking Pick list 32728 assigned to zone F7
+2026-08-06T14:31:40.385Z INFO gateway GET /api/stock/18629 200 55ms
+2026-08-06T14:31:41.330Z INFO reservations Reserved 1 units of SKU 60438 for order 5008232
+2026-08-06T14:31:43.649Z INFO reservations Reserved 9 units of SKU 47987 for order 5470332
+2026-08-06T14:31:46.084Z ERROR reservations Reservation failed: stock row locked by trace 6d2b785d6b320e63
+2026-08-06T14:31:47.174Z INFO picking Pick list 33395 assigned to zone F1
+2026-08-06T14:31:48.098Z ERROR gateway Upstream 10.20.4.28:8080 timed out on retry 2 of 5
+2026-08-06T14:31:49.619Z INFO picking Pick list 38952 assigned to zone B2
+2026-08-06T14:31:51.657Z ERROR gateway Upstream 10.20.4.146:8080 timed out on retry 4 of 5
+2026-08-06T14:31:53.430Z INFO gateway GET /api/stock/78318 200 35ms
+2026-08-06T14:31:54.790Z INFO gateway GET /api/stock/75331 200 35ms
+2026-08-06T14:31:55.657Z INFO gateway GET /api/stock/81147 200 43ms
+2026-08-06T14:31:55.736Z ERROR picking Scanner 22 offline in zone F6
+2026-08-06T14:31:55.921Z INFO gateway GET /api/stock/78826 200 13ms
+2026-08-06T14:31:58.429Z WARN reservations Retrying reservation for order 5822258, attempt 3 of 5
+2026-08-06T14:32:00.856Z INFO gateway GET /api/stock/48585 200 49ms
+2026-08-06T14:32:02.822Z INFO gateway GET /api/stock/18697 200 55ms
+2026-08-06T14:32:03.023Z INFO reservations Reserved 2 units of SKU 39503 for order 5136833
+2026-08-06T14:32:03.125Z INFO reservations Reserved 8 units of SKU 53331 for order 5903771
+2026-08-06T14:32:03.774Z INFO reservations Reserved 11 units of SKU 70389 for order 5389359
+2026-08-06T14:32:05.984Z INFO picking Pick list 38231 assigned to zone A2
+2026-08-06T14:32:08.145Z INFO gateway GET /api/stock/88661 200 8ms
+2026-08-06T14:32:09.029Z INFO gateway GET /api/stock/47966 200 38ms
+2026-08-06T14:32:10.780Z ERROR reservations Reservation failed: stock row locked by trace fc700598a2f89dcc
+2026-08-06T14:32:11.341Z INFO reservations Reserved 4 units of SKU 47629 for order 5764884
+2026-08-06T14:32:11.608Z INFO gateway GET /api/stock/14709 200 34ms
+2026-08-06T14:32:13.662Z INFO picking Pick list 39862 assigned to zone F2
+2026-08-06T14:32:14.322Z INFO gateway GET /api/stock/56238 200 30ms
+2026-08-06T14:32:16.271Z INFO reservations Reserved 7 units of SKU 70146 for order 5049317
+2026-08-06T14:32:16.931Z INFO reservations Reserved 1 units of SKU 14255 for order 5627363
+2026-08-06T14:32:18.297Z INFO gateway GET /api/stock/23800 200 48ms
+2026-08-06T14:32:19.756Z INFO picking Pick list 33194 assigned to zone D8
+2026-08-06T14:32:20.042Z INFO reservations Reserved 10 units of SKU 71235 for order 5644172
+2026-08-06T14:32:21.465Z INFO gateway GET /api/stock/95258 200 11ms
+2026-08-06T14:32:24.052Z ERROR picking Scanner 19 offline in zone B7
+2026-08-06T14:32:24.589Z INFO gateway GET /api/stock/78027 200 59ms
+2026-08-06T14:32:25.403Z INFO gateway GET /api/stock/15004 200 54ms
+2026-08-06T14:32:26.964Z INFO picking Pick list 33120 assigned to zone D6
+2026-08-06T14:32:27.312Z INFO gateway GET /api/stock/15851 200 6ms
+2026-08-06T14:32:27.461Z INFO picking Pick list 38520 assigned to zone F4
+2026-08-06T14:32:29.558Z INFO reservations Reserved 12 units of SKU 78643 for order 5440518
+2026-08-06T14:32:30.062Z INFO picking Pick list 32386 assigned to zone D7
+2026-08-06T14:32:30.531Z ERROR reservations Reservation failed: stock row locked by trace d23d40edd0fa82b2
+2026-08-06T14:32:30.691Z INFO reservations Reserved 6 units of SKU 55597 for order 5186549
+2026-08-06T14:32:31.675Z INFO reservations Reserved 6 units of SKU 19242 for order 5625568
+2026-08-06T14:32:32.566Z WARN reservations Retrying reservation for order 5003389, attempt 3 of 5
+2026-08-06T14:32:33.110Z INFO gateway GET /api/stock/10941 200 22ms
+2026-08-06T14:32:33.250Z INFO picking Pick list 39909 assigned to zone B3
+2026-08-06T14:32:33.750Z INFO reservations Reserved 8 units of SKU 55147 for order 5741847
+2026-08-06T14:32:34.323Z ERROR picking Scanner 2 offline in zone B6
+2026-08-06T14:32:35.561Z INFO picking Pick list 34855 assigned to zone E6
+2026-08-06T14:32:35.931Z INFO reservations Reserved 2 units of SKU 79891 for order 5609064
+2026-08-06T14:32:37.513Z INFO picking Pick list 32407 assigned to zone B4
+2026-08-06T14:32:38.547Z INFO picking Pick list 33877 assigned to zone B5
+2026-08-06T14:32:38.776Z INFO picking Pick list 32166 assigned to zone E1
+2026-08-06T14:32:39.115Z INFO picking Pick list 32163 assigned to zone D5
+2026-08-06T14:32:39.737Z INFO picking Pick list 39684 assigned to zone D5
+2026-08-06T14:32:40.123Z INFO gateway GET /api/stock/42513 200 32ms
+2026-08-06T14:32:42.330Z INFO gateway GET /api/stock/17583 200 28ms
+2026-08-06T14:32:44.078Z INFO picking Pick list 35253 assigned to zone D4
+2026-08-06T14:32:46.046Z INFO picking Pick list 31491 assigned to zone B2
+2026-08-06T14:32:48.372Z INFO reservations Reserved 10 units of SKU 30169 for order 5834306
+2026-08-06T14:32:50.045Z INFO gateway GET /api/stock/34298 200 53ms
+2026-08-06T14:32:50.800Z INFO picking Pick list 34062 assigned to zone D6
+2026-08-06T14:32:51.423Z ERROR picking Scanner 23 offline in zone D2
+2026-08-06T14:32:52.297Z INFO picking Pick list 34828 assigned to zone A8
+2026-08-06T14:32:52.368Z INFO gateway GET /api/stock/38669 200 23ms
+2026-08-06T14:32:53.641Z INFO reservations Reserved 9 units of SKU 89843 for order 5163809
+2026-08-06T14:32:55.611Z INFO picking Pick list 31516 assigned to zone F8
+2026-08-06T14:32:56.602Z INFO gateway GET /api/stock/81269 200 52ms
+2026-08-06T14:32:56.730Z INFO picking Pick list 31979 assigned to zone C1
+2026-08-06T14:32:58.401Z INFO reservations Reserved 9 units of SKU 86233 for order 5744451
+2026-08-06T14:32:58.858Z INFO picking Pick list 34138 assigned to zone C5
+2026-08-06T14:32:59.700Z WARN reservations Retrying reservation for order 5624332, attempt 2 of 5
+2026-08-06T14:33:00.815Z INFO reservations Reserved 5 units of SKU 79945 for order 5356400
+2026-08-06T14:33:01.875Z INFO reservations Reserved 3 units of SKU 18925 for order 5434981
+2026-08-06T14:33:03.073Z WARN reservations Retrying reservation for order 5545085, attempt 3 of 5
+2026-08-06T14:33:03.974Z INFO gateway GET /api/stock/79648 200 10ms
+2026-08-06T14:33:06.240Z INFO picking Pick list 36609 assigned to zone F5
+2026-08-06T14:33:07.802Z INFO reservations Reserved 10 units of SKU 92419 for order 5144507
+2026-08-06T14:33:08.335Z INFO reservations Reserved 7 units of SKU 62588 for order 5619773
+2026-08-06T14:33:10.667Z INFO picking Pick list 34898 assigned to zone C8
+2026-08-06T14:33:11.599Z INFO gateway GET /api/stock/72484 200 35ms
+2026-08-06T14:33:12.942Z INFO gateway GET /api/stock/74581 200 45ms
+2026-08-06T14:33:14.800Z ERROR picking Scanner 20 offline in zone B8
+2026-08-06T14:33:17.384Z INFO reservations Reserved 4 units of SKU 13348 for order 5372665
+2026-08-06T14:33:17.465Z INFO picking Pick list 38631 assigned to zone A2
+2026-08-06T14:33:19.123Z INFO gateway GET /api/stock/10841 200 27ms
+2026-08-06T14:33:21.706Z INFO reservations Reserved 1 units of SKU 45432 for order 5915561
+2026-08-06T14:33:22.944Z INFO gateway GET /api/stock/39712 200 13ms
+2026-08-06T14:33:24.163Z INFO gateway GET /api/stock/35061 200 10ms
+2026-08-06T14:33:25.555Z INFO picking Pick list 36293 assigned to zone B6
+2026-08-06T14:33:27.377Z INFO picking Pick list 32425 assigned to zone D3
+2026-08-06T14:33:27.946Z INFO picking Pick list 33422 assigned to zone B8
+2026-08-06T14:33:29.578Z INFO picking Pick list 37000 assigned to zone D7
+2026-08-06T14:33:30.421Z INFO gateway GET /api/stock/67576 200 17ms
+2026-08-06T14:33:30.664Z INFO gateway GET /api/stock/60901 200 6ms
+2026-08-06T14:33:31.050Z INFO reservations Reserved 3 units of SKU 57659 for order 5059758
+2026-08-06T14:33:31.800Z INFO gateway GET /api/stock/40548 200 43ms
+2026-08-06T14:33:32.194Z INFO picking Pick list 38390 assigned to zone C6
+2026-08-06T14:33:32.454Z INFO picking Pick list 38456 assigned to zone F9
+2026-08-06T14:33:34.257Z ERROR picking Scanner 38 offline in zone D8
+2026-08-06T14:33:36.245Z INFO reservations Reserved 4 units of SKU 54196 for order 5278787
+2026-08-06T14:33:36.500Z INFO reservations Reserved 3 units of SKU 55849 for order 5004062
+2026-08-06T14:33:36.569Z INFO reservations Reserved 3 units of SKU 18347 for order 5824893
+2026-08-06T14:33:37.518Z INFO picking Pick list 39971 assigned to zone D9
+2026-08-06T14:33:39.416Z ERROR reservations Reservation failed: stock row locked by trace 6a32aaea8016b26b
+2026-08-06T14:33:40.281Z INFO reservations Reserved 5 units of SKU 98167 for order 5764439
+2026-08-06T14:33:41.599Z INFO gateway GET /api/stock/77751 200 59ms
+2026-08-06T14:33:43.613Z INFO picking Pick list 35635 assigned to zone F4
+2026-08-06T14:33:45.913Z INFO reservations Reserved 2 units of SKU 11206 for order 5483321
+2026-08-06T14:33:47.747Z INFO picking Pick list 30777 assigned to zone D8
+2026-08-06T14:33:48.270Z INFO picking Pick list 31402 assigned to zone A4
+2026-08-06T14:33:48.939Z INFO reservations Reserved 7 units of SKU 37979 for order 5462044
+2026-08-06T14:33:50.727Z INFO gateway GET /api/stock/83270 200 52ms
+2026-08-06T14:33:52.382Z WARN reservations Retrying reservation for order 5041263, attempt 3 of 5
+2026-08-06T14:33:53.323Z INFO reservations Reserved 3 units of SKU 46568 for order 5979853
+2026-08-06T14:33:55.144Z INFO picking Pick list 31757 assigned to zone E5
+2026-08-06T14:33:56.008Z INFO gateway GET /api/stock/48881 200 53ms
+2026-08-06T14:33:58.524Z INFO picking Pick list 37570 assigned to zone E5
+2026-08-06T14:33:58.631Z INFO reservations Reserved 2 units of SKU 90592 for order 5821552
+2026-08-06T14:33:59.377Z INFO gateway GET /api/stock/64350 200 19ms
+2026-08-06T14:33:59.443Z INFO reservations Reserved 12 units of SKU 80192 for order 5540313
+2026-08-06T14:33:59.686Z INFO picking Pick list 31995 assigned to zone D5
+2026-08-06T14:34:02.038Z INFO reservations Reserved 6 units of SKU 40089 for order 5707665
+2026-08-06T14:34:04.317Z INFO gateway GET /api/stock/96587 200 22ms
+2026-08-06T14:34:05.340Z INFO reservations Reserved 2 units of SKU 77915 for order 5322456
+2026-08-06T14:34:06.336Z INFO gateway GET /api/stock/58915 200 44ms
+2026-08-06T14:34:08.760Z INFO picking Pick list 32807 assigned to zone B1
+2026-08-06T14:34:10.143Z INFO picking Pick list 36012 assigned to zone E1
+2026-08-06T14:34:11.803Z INFO gateway GET /api/stock/30348 200 15ms
+2026-08-06T14:34:12.156Z INFO picking Pick list 32221 assigned to zone B8
+2026-08-06T14:34:13.070Z INFO gateway GET /api/stock/40843 200 50ms
+2026-08-06T14:34:14.067Z INFO reservations Reserved 7 units of SKU 56329 for order 5638057
+2026-08-06T14:34:16.148Z INFO gateway GET /api/stock/24157 200 43ms
+2026-08-06T14:34:18.344Z INFO gateway GET /api/stock/88135 200 26ms
+2026-08-06T14:34:19.648Z INFO picking Pick list 30207 assigned to zone B9
+2026-08-06T14:34:21.714Z INFO gateway GET /api/stock/73034 200 38ms
+2026-08-06T14:34:22.076Z INFO picking Pick list 34246 assigned to zone B7
+2026-08-06T14:34:23.412Z INFO gateway GET /api/stock/48237 200 28ms
+2026-08-06T14:34:24.306Z ERROR picking Scanner 3 offline in zone C4
+2026-08-06T14:34:26.153Z INFO picking Pick list 33701 assigned to zone C6
+2026-08-06T14:34:27.441Z INFO gateway GET /api/stock/12225 200 26ms
+2026-08-06T14:34:27.719Z INFO gateway GET /api/stock/92632 200 13ms
+2026-08-06T14:34:29.770Z INFO picking Pick list 31004 assigned to zone A4
+2026-08-06T14:34:30.734Z INFO reservations Reserved 11 units of SKU 52817 for order 5069777
+2026-08-06T14:34:32.186Z INFO gateway GET /api/stock/97028 200 31ms
+2026-08-06T14:34:33.112Z INFO reservations Reserved 8 units of SKU 67044 for order 5148955
+2026-08-06T14:34:33.876Z INFO picking Pick list 35387 assigned to zone F7
+2026-08-06T14:34:35.592Z INFO picking Pick list 34321 assigned to zone E9
+2026-08-06T14:34:37.527Z INFO gateway GET /api/stock/15497 200 40ms
+2026-08-06T14:34:39.241Z ERROR reservations Reservation failed: stock row locked by trace c50442a7570552d3
+2026-08-06T14:34:41.154Z INFO gateway GET /api/stock/29670 200 43ms
+2026-08-06T14:34:42.228Z INFO gateway GET /api/stock/54597 200 55ms
+2026-08-06T14:34:43.810Z INFO gateway GET /api/stock/13573 200 44ms
+2026-08-06T14:34:43.998Z ERROR picking Scanner 32 offline in zone A6
+2026-08-06T14:34:44.655Z INFO reservations Reserved 8 units of SKU 40952 for order 5532087
+2026-08-06T14:34:46.352Z INFO picking Pick list 35531 assigned to zone C8
+2026-08-06T14:34:46.452Z ERROR picking Scanner 20 offline in zone E5
+2026-08-06T14:34:46.635Z INFO picking Pick list 38712 assigned to zone E9
+2026-08-06T14:34:46.831Z INFO reservations Reserved 8 units of SKU 61781 for order 5756429
+2026-08-06T14:34:48.290Z INFO reservations Reserved 8 units of SKU 16704 for order 5021688
+2026-08-06T14:34:48.470Z INFO reservations Reserved 5 units of SKU 99224 for order 5713444
+2026-08-06T14:34:49.696Z INFO gateway GET /api/stock/99929 200 52ms
+2026-08-06T14:34:51.903Z INFO reservations Reserved 9 units of SKU 54601 for order 5404825
+2026-08-06T14:34:52.969Z ERROR gateway Upstream 10.20.6.31:8080 timed out on retry 5 of 5
+2026-08-06T14:34:54.002Z ERROR gateway Upstream 10.20.11.43:8080 timed out on retry 2 of 5
+2026-08-06T14:34:54.079Z INFO picking Pick list 39583 assigned to zone A3
+2026-08-06T14:34:55.606Z ERROR picking Scanner 19 offline in zone F5
+2026-08-06T14:34:57.299Z INFO picking Pick list 39841 assigned to zone D3
+2026-08-06T14:34:57.915Z INFO reservations Reserved 10 units of SKU 15714 for order 5463354
+2026-08-06T14:34:57.993Z INFO reservations Reserved 12 units of SKU 72968 for order 5954105
+2026-08-06T14:34:59.088Z ERROR picking Scanner 40 offline in zone B2
+2026-08-06T14:35:00.864Z INFO picking Pick list 34566 assigned to zone B9
+2026-08-06T14:35:01.548Z INFO reservations Reserved 10 units of SKU 24424 for order 5987395
+2026-08-06T14:35:03.813Z INFO picking Pick list 39913 assigned to zone D7
+2026-08-06T14:35:05.020Z INFO reservations Reserved 1 units of SKU 66191 for order 5816349
+2026-08-06T14:35:06.208Z ERROR gateway Upstream 10.20.8.139:8080 timed out on retry 5 of 5
+2026-08-06T14:35:07.649Z INFO picking Pick list 33112 assigned to zone F7
+2026-08-06T14:35:07.713Z INFO gateway GET /api/stock/77022 200 13ms
+2026-08-06T14:35:10.060Z INFO gateway GET /api/stock/60350 200 27ms
+2026-08-06T14:35:10.248Z INFO picking Pick list 39201 assigned to zone D4
+2026-08-06T14:35:11.771Z ERROR reservations Reservation failed: stock row locked by trace 56bf07785d2e7e36
+2026-08-06T14:35:12.078Z INFO reservations Reserved 7 units of SKU 93197 for order 5413917
+2026-08-06T14:35:13.153Z ERROR picking Scanner 28 offline in zone C6
+2026-08-06T14:35:13.316Z INFO reservations Reserved 8 units of SKU 11437 for order 5799567
+2026-08-06T14:35:14.985Z INFO reservations Reserved 7 units of SKU 67096 for order 5813114
+2026-08-06T14:35:16.619Z INFO gateway GET /api/stock/15035 200 41ms
+2026-08-06T14:35:18.988Z INFO picking Pick list 32077 assigned to zone E5
+2026-08-06T14:35:19.127Z INFO picking Pick list 36522 assigned to zone D9
+2026-08-06T14:35:19.500Z INFO reservations Reserved 10 units of SKU 55538 for order 5378558
+2026-08-06T14:35:20.321Z INFO reservations Reserved 12 units of SKU 24524 for order 5704010
+2026-08-06T14:35:20.537Z INFO picking Pick list 35153 assigned to zone A6
+2026-08-06T14:35:21.090Z INFO picking Pick list 34506 assigned to zone D3
+2026-08-06T14:35:22.785Z INFO gateway GET /api/stock/50120 200 36ms
+2026-08-06T14:35:23.338Z INFO reservations Reserved 3 units of SKU 73031 for order 5739574
+2026-08-06T14:35:23.569Z INFO gateway GET /api/stock/78106 200 6ms
+2026-08-06T14:35:25.195Z INFO gateway GET /api/stock/33621 200 26ms
+2026-08-06T14:35:25.574Z INFO gateway GET /api/stock/20581 200 39ms
+2026-08-06T14:35:26.701Z INFO reservations Reserved 4 units of SKU 44205 for order 5343868
+2026-08-06T14:35:27.780Z INFO gateway GET /api/stock/43979 200 37ms
+2026-08-06T14:35:28.455Z ERROR picking Scanner 29 offline in zone E3
+2026-08-06T14:35:30.893Z INFO reservations Reserved 3 units of SKU 94089 for order 5537104
+2026-08-06T14:35:32.227Z INFO reservations Reserved 2 units of SKU 35282 for order 5679896
+2026-08-06T14:35:34.769Z INFO gateway GET /api/stock/41289 200 55ms
+2026-08-06T14:35:35.461Z INFO picking Pick list 35466 assigned to zone F3
+2026-08-06T14:35:37.778Z INFO picking Pick list 30936 assigned to zone E2
+2026-08-06T14:35:39.224Z INFO gateway GET /api/stock/10322 200 56ms
+2026-08-06T14:35:39.689Z INFO gateway GET /api/stock/66063 200 42ms
+2026-08-06T14:35:41.578Z INFO picking Pick list 35501 assigned to zone D9
+2026-08-06T14:35:42.104Z INFO picking Pick list 32230 assigned to zone C1
+2026-08-06T14:35:42.656Z INFO reservations Reserved 1 units of SKU 54287 for order 5928973
+2026-08-06T14:35:42.876Z INFO gateway GET /api/stock/64242 200 45ms
+2026-08-06T14:35:44.190Z INFO reservations Reserved 7 units of SKU 16846 for order 5629616
+2026-08-06T14:35:44.918Z INFO gateway GET /api/stock/56908 200 57ms
+2026-08-06T14:35:46.630Z ERROR picking Scanner 4 offline in zone D6
+2026-08-06T14:35:49.210Z INFO gateway GET /api/stock/43531 200 47ms
+2026-08-06T14:35:51.108Z INFO picking Pick list 36753 assigned to zone B1
+2026-08-06T14:35:52.229Z INFO picking Pick list 33121 assigned to zone D2
+2026-08-06T14:35:52.774Z INFO picking Pick list 30429 assigned to zone C1
+2026-08-06T14:35:55.337Z INFO reservations Reserved 12 units of SKU 95646 for order 5940571
+2026-08-06T14:35:57.246Z INFO reservations Reserved 9 units of SKU 75015 for order 5499680
+2026-08-06T14:35:57.497Z INFO reservations Reserved 9 units of SKU 62682 for order 5829139
+2026-08-06T14:35:58.611Z INFO gateway GET /api/stock/13643 200 45ms
+2026-08-06T14:35:58.979Z INFO picking Pick list 35465 assigned to zone C2
+2026-08-06T14:35:59.154Z INFO picking Pick list 32527 assigned to zone E5
+2026-08-06T14:35:59.196Z ERROR picking Scanner 25 offline in zone C3
+2026-08-06T14:35:59.837Z ERROR picking Scanner 11 offline in zone B3
+2026-08-06T14:36:00.870Z INFO gateway GET /api/stock/91882 200 25ms
+2026-08-06T14:36:02.888Z ERROR picking Scanner 26 offline in zone A4
+2026-08-06T14:36:04.081Z INFO reservations Reserved 6 units of SKU 32284 for order 5249757
+2026-08-06T14:36:04.791Z INFO picking Pick list 36893 assigned to zone D6
+2026-08-06T14:36:05.396Z WARN reservations Retrying reservation for order 5405285, attempt 2 of 5
+2026-08-06T14:36:07.826Z INFO reservations Reserved 1 units of SKU 61105 for order 5753367
+2026-08-06T14:36:08.475Z INFO gateway GET /api/stock/12557 200 5ms
+2026-08-06T14:36:10.604Z INFO gateway GET /api/stock/10484 200 6ms
+2026-08-06T14:36:11.102Z INFO reservations Reserved 10 units of SKU 90147 for order 5154869
+2026-08-06T14:36:12.697Z INFO gateway GET /api/stock/13465 200 30ms
+2026-08-06T14:36:14.100Z INFO picking Pick list 34062 assigned to zone B6
+2026-08-06T14:36:16.324Z INFO picking Pick list 36559 assigned to zone A3
+2026-08-06T14:36:17.800Z INFO picking Pick list 31581 assigned to zone D7
+2026-08-06T14:36:19.403Z INFO reservations Reserved 4 units of SKU 61752 for order 5251715
+2026-08-06T14:36:21.069Z INFO gateway GET /api/stock/86202 200 8ms
+2026-08-06T14:36:22.238Z INFO gateway GET /api/stock/79020 200 27ms
+2026-08-06T14:36:24.752Z INFO picking Pick list 37775 assigned to zone B5
+2026-08-06T14:36:26.109Z INFO reservations Reserved 7 units of SKU 92064 for order 5111841
+2026-08-06T14:36:26.348Z INFO picking Pick list 32362 assigned to zone F7
+2026-08-06T14:36:28.112Z INFO reservations Reserved 12 units of SKU 61525 for order 5453987
+2026-08-06T14:36:30.038Z ERROR reservations Reservation failed: stock row locked by trace e55afd593bb4bf16
+2026-08-06T14:36:31.133Z WARN reservations Retrying reservation for order 5185490, attempt 4 of 5
+2026-08-06T14:36:31.342Z INFO picking Pick list 34769 assigned to zone E7
+2026-08-06T14:36:33.063Z INFO reservations Reserved 5 units of SKU 59173 for order 5763233
+2026-08-06T14:36:33.652Z INFO reservations Reserved 3 units of SKU 24457 for order 5642912
+2026-08-06T14:36:33.819Z INFO picking Pick list 37054 assigned to zone E7
+2026-08-06T14:36:34.177Z INFO picking Pick list 36970 assigned to zone E9
+2026-08-06T14:36:34.843Z INFO reservations Reserved 4 units of SKU 31557 for order 5239336
+2026-08-06T14:36:35.438Z INFO reservations Reserved 8 units of SKU 56789 for order 5943569
+2026-08-06T14:36:36.657Z WARN reservations Retrying reservation for order 5751249, attempt 4 of 5
+2026-08-06T14:36:38.371Z INFO gateway GET /api/stock/44310 200 14ms
+2026-08-06T14:36:40.465Z INFO picking Pick list 35436 assigned to zone E3
+2026-08-06T14:36:42.780Z ERROR reservations Reservation failed: stock row locked by trace 97cbcf9dd3440363
+2026-08-06T14:36:45.336Z INFO reservations Reserved 3 units of SKU 59264 for order 5089524
+2026-08-06T14:36:45.418Z INFO gateway GET /api/stock/25125 200 27ms
+2026-08-06T14:36:47.426Z INFO gateway GET /api/stock/51727 200 10ms
+2026-08-06T14:36:48.977Z INFO gateway GET /api/stock/86579 200 48ms
+2026-08-06T14:36:51.009Z INFO reservations Reserved 4 units of SKU 30846 for order 5588927
+2026-08-06T14:36:51.368Z INFO picking Pick list 38322 assigned to zone B1
+2026-08-06T14:36:52.091Z INFO gateway GET /api/stock/77782 200 30ms
+2026-08-06T14:36:52.983Z INFO gateway GET /api/stock/67433 200 49ms
+2026-08-06T14:36:54.104Z INFO gateway GET /api/stock/12774 200 41ms
+2026-08-06T14:36:55.734Z INFO reservations Reserved 3 units of SKU 67797 for order 5592384
+2026-08-06T14:36:57.310Z INFO reservations Reserved 2 units of SKU 94417 for order 5616788
+2026-08-06T14:36:58.304Z INFO picking Pick list 38303 assigned to zone D1
+2026-08-06T14:36:58.760Z INFO picking Pick list 34402 assigned to zone E8
+2026-08-06T14:37:00.414Z INFO picking Pick list 37744 assigned to zone C3
+2026-08-06T14:37:01.946Z INFO reservations Reserved 3 units of SKU 49643 for order 5893574
+2026-08-06T14:37:02.574Z INFO gateway GET /api/stock/69889 200 8ms
+2026-08-06T14:37:04.572Z ERROR picking Scanner 26 offline in zone E7
+2026-08-06T14:37:05.699Z INFO picking Pick list 37901 assigned to zone B2
+2026-08-06T14:37:07.211Z INFO picking Pick list 31542 assigned to zone B1
+2026-08-06T14:37:07.811Z INFO gateway GET /api/stock/86873 200 39ms
+2026-08-06T14:37:07.986Z INFO reservations Reserved 7 units of SKU 83174 for order 5733780
+2026-08-06T14:37:10.034Z INFO gateway GET /api/stock/24030 200 34ms
+2026-08-06T14:37:11.479Z INFO gateway GET /api/stock/22783 200 47ms
+2026-08-06T14:37:12.447Z INFO reservations Reserved 8 units of SKU 50828 for order 5287788
+2026-08-06T14:37:14.517Z INFO reservations Reserved 6 units of SKU 76712 for order 5971523
+2026-08-06T14:37:14.874Z INFO picking Pick list 34993 assigned to zone E7
+2026-08-06T14:37:16.419Z INFO reservations Reserved 7 units of SKU 29067 for order 5242880
+2026-08-06T14:37:17.275Z INFO reservations Reserved 12 units of SKU 73061 for order 5692065
+2026-08-06T14:37:18.786Z WARN reservations Retrying reservation for order 5296640, attempt 5 of 5
+2026-08-06T14:37:19.315Z INFO gateway GET /api/stock/62585 200 26ms
+2026-08-06T14:37:21.284Z INFO picking Pick list 33746 assigned to zone F6
+2026-08-06T14:37:22.793Z INFO gateway GET /api/stock/66612 200 21ms
+2026-08-06T14:37:24.474Z INFO picking Pick list 34638 assigned to zone A8
+2026-08-06T14:37:25.008Z ERROR reservations Reservation failed: stock row locked by trace e4b75af73ccee7c9
+2026-08-06T14:37:26.336Z INFO picking Pick list 38485 assigned to zone F1
+2026-08-06T14:37:27.675Z INFO reservations Reserved 7 units of SKU 39802 for order 5860635
+2026-08-06T14:37:27.914Z ERROR picking Scanner 37 offline in zone A7
+2026-08-06T14:37:28.774Z INFO reservations Reserved 12 units of SKU 52835 for order 5187245
+2026-08-06T14:37:30.305Z INFO reservations Reserved 1 units of SKU 40635 for order 5999173
+2026-08-06T14:37:31.912Z INFO reservations Reserved 9 units of SKU 10590 for order 5135954
+2026-08-06T14:37:34.428Z INFO reservations Reserved 10 units of SKU 36131 for order 5085526
+2026-08-06T14:37:35.277Z INFO gateway GET /api/stock/10195 200 37ms
+2026-08-06T14:37:37.017Z WARN reservations Retrying reservation for order 5070022, attempt 3 of 5
+2026-08-06T14:37:37.986Z ERROR reservations Reservation failed: stock row locked by trace dcf0d6c180bbae42
+2026-08-06T14:37:38.448Z INFO reservations Reserved 12 units of SKU 23564 for order 5286126
+2026-08-06T14:37:39.069Z INFO reservations Reserved 10 units of SKU 96356 for order 5142505
+2026-08-06T14:37:41.456Z INFO picking Pick list 35235 assigned to zone B7
+2026-08-06T14:37:41.988Z INFO picking Pick list 39168 assigned to zone A8
+2026-08-06T14:37:43.861Z INFO reservations Reserved 8 units of SKU 33419 for order 5476999
+2026-08-06T14:37:44.428Z INFO picking Pick list 36819 assigned to zone C7
+2026-08-06T14:37:46.538Z INFO reservations Reserved 6 units of SKU 40613 for order 5475845
+2026-08-06T14:37:48.546Z INFO reservations Reserved 7 units of SKU 13134 for order 5468712
+2026-08-06T14:37:48.610Z INFO gateway GET /api/stock/82412 200 29ms
+2026-08-06T14:37:50.477Z ERROR picking Scanner 15 offline in zone D4
+2026-08-06T14:37:52.462Z INFO reservations Reserved 3 units of SKU 39918 for order 5462326
+2026-08-06T14:37:54.493Z INFO reservations Reserved 10 units of SKU 29504 for order 5871974
+2026-08-06T14:37:54.891Z INFO picking Pick list 33073 assigned to zone C9
+2026-08-06T14:37:55.433Z INFO gateway GET /api/stock/17732 200 13ms
+2026-08-06T14:37:56.842Z INFO picking Pick list 32627 assigned to zone D7
+2026-08-06T14:37:58.567Z INFO gateway GET /api/stock/75024 200 16ms
+2026-08-06T14:37:58.800Z INFO reservations Reserved 6 units of SKU 99402 for order 5870115
+2026-08-06T14:38:00.183Z INFO picking Pick list 33001 assigned to zone E9
+2026-08-06T14:38:02.658Z INFO gateway GET /api/stock/86374 200 31ms
+2026-08-06T14:38:05.228Z INFO reservations Reserved 8 units of SKU 96927 for order 5598460
+2026-08-06T14:38:07.717Z ERROR picking Scanner 29 offline in zone A4
+2026-08-06T14:38:10.230Z INFO picking Pick list 35204 assigned to zone E4
+2026-08-06T14:38:10.525Z INFO reservations Reserved 3 units of SKU 41830 for order 5464749
+2026-08-06T14:38:13.063Z WARN reservations Retrying reservation for order 5234879, attempt 2 of 5
+2026-08-06T14:38:15.215Z WARN reservations Retrying reservation for order 5446197, attempt 4 of 5
+2026-08-06T14:38:16.640Z WARN reservations Retrying reservation for order 5517398, attempt 3 of 5
+2026-08-06T14:38:18.962Z INFO reservations Reserved 6 units of SKU 67428 for order 5409802
+2026-08-06T14:38:20.302Z INFO picking Pick list 37677 assigned to zone A3
+2026-08-06T14:38:20.806Z INFO reservations Reserved 3 units of SKU 61649 for order 5996892
+2026-08-06T14:38:23.060Z INFO picking Pick list 33440 assigned to zone C1
+2026-08-06T14:38:23.949Z INFO reservations Reserved 2 units of SKU 64045 for order 5613913
+2026-08-06T14:38:25.674Z INFO gateway GET /api/stock/80889 200 17ms
+2026-08-06T14:38:26.272Z INFO gateway GET /api/stock/79578 200 45ms
+2026-08-06T14:38:27.576Z ERROR reservations Reservation failed: stock row locked by trace c22f06db92070b4e
+2026-08-06T14:38:30.047Z INFO reservations Reserved 8 units of SKU 46497 for order 5920682
+2026-08-06T14:38:30.986Z INFO gateway GET /api/stock/60163 200 28ms
+2026-08-06T14:38:32.417Z INFO gateway GET /api/stock/39924 200 56ms
+2026-08-06T14:38:32.821Z INFO gateway GET /api/stock/15768 200 13ms
+2026-08-06T14:38:35.253Z INFO picking Pick list 39233 assigned to zone D2
+2026-08-06T14:38:37.452Z ERROR picking Scanner 31 offline in zone D6
+2026-08-06T14:38:37.591Z INFO picking Pick list 31910 assigned to zone D3
+2026-08-06T14:38:37.758Z INFO gateway GET /api/stock/25585 200 49ms
+2026-08-06T14:38:37.928Z INFO picking Pick list 34456 assigned to zone C7
+2026-08-06T14:38:39.162Z INFO reservations Reserved 6 units of SKU 90763 for order 5842090
+2026-08-06T14:38:41.420Z INFO gateway GET /api/stock/81030 200 7ms
+2026-08-06T14:38:43.721Z INFO picking Pick list 30228 assigned to zone B8
+2026-08-06T14:38:44.817Z INFO gateway GET /api/stock/53460 200 12ms
+2026-08-06T14:38:45.263Z INFO picking Pick list 39195 assigned to zone D2
+2026-08-06T14:38:45.729Z INFO reservations Reserved 9 units of SKU 19841 for order 5903063
+2026-08-06T14:38:46.294Z ERROR gateway Upstream 10.20.15.10:8080 timed out on retry 5 of 5
+2026-08-06T14:38:47.249Z INFO gateway GET /api/stock/55524 200 10ms
+2026-08-06T14:38:48.177Z INFO picking Pick list 32903 assigned to zone F4
+2026-08-06T14:38:50.710Z INFO picking Pick list 37192 assigned to zone C3
+2026-08-06T14:38:52.177Z INFO reservations Reserved 9 units of SKU 36318 for order 5226563
+2026-08-06T14:38:53.502Z INFO picking Pick list 32104 assigned to zone C9
+2026-08-06T14:38:53.543Z INFO gateway GET /api/stock/20915 200 46ms
+2026-08-06T14:38:54.846Z INFO gateway GET /api/stock/52371 200 6ms
+2026-08-06T14:38:54.943Z INFO reservations Reserved 5 units of SKU 25028 for order 5174569
+2026-08-06T14:38:55.807Z INFO gateway GET /api/stock/77201 200 39ms
+2026-08-06T14:38:57.686Z INFO picking Pick list 31456 assigned to zone D9
+2026-08-06T14:38:59.401Z INFO picking Pick list 32010 assigned to zone A8
+2026-08-06T14:39:00.154Z ERROR gateway Upstream 10.20.9.63:8080 timed out on retry 4 of 5
+2026-08-06T14:39:01.368Z INFO gateway GET /api/stock/14108 200 5ms
+2026-08-06T14:39:02.511Z INFO gateway GET /api/stock/19984 200 59ms
+2026-08-06T14:39:03.833Z ERROR gateway Upstream 10.20.10.142:8080 timed out on retry 3 of 5
+2026-08-06T14:39:04.892Z INFO reservations Reserved 12 units of SKU 77712 for order 5146819
+2026-08-06T14:39:05.161Z INFO reservations Reserved 7 units of SKU 64866 for order 5294519
+2026-08-06T14:39:06.239Z INFO gateway GET /api/stock/50992 200 55ms
+2026-08-06T14:39:08.117Z INFO picking Pick list 32013 assigned to zone D6
+2026-08-06T14:39:08.367Z INFO reservations Reserved 4 units of SKU 72563 for order 5402339
+2026-08-06T14:39:08.739Z INFO reservations Reserved 5 units of SKU 22900 for order 5864512
+2026-08-06T14:39:09.306Z INFO reservations Reserved 8 units of SKU 11991 for order 5936919
+2026-08-06T14:39:11.498Z INFO gateway GET /api/stock/64251 200 11ms
+2026-08-06T14:39:13.585Z INFO picking Pick list 34615 assigned to zone C7
+2026-08-06T14:39:13.864Z INFO picking Pick list 32690 assigned to zone F9
+2026-08-06T14:39:14.924Z INFO picking Pick list 32476 assigned to zone B5
+2026-08-06T14:39:15.727Z INFO gateway GET /api/stock/82309 200 20ms
+2026-08-06T14:39:16.509Z INFO picking Pick list 33811 assigned to zone F7
+2026-08-06T14:39:17.191Z ERROR reservations Reservation failed: stock row locked by trace 745790e61d5cc6cf
+2026-08-06T14:39:17.583Z INFO reservations Reserved 9 units of SKU 11527 for order 5942798
+2026-08-06T14:39:17.957Z INFO gateway GET /api/stock/11382 200 51ms
+2026-08-06T14:39:19.618Z ERROR gateway Upstream 10.20.14.174:8080 timed out on retry 3 of 5
+2026-08-06T14:39:21.072Z ERROR gateway Upstream 10.20.12.68:8080 timed out on retry 1 of 5
+2026-08-06T14:39:21.758Z WARN reservations Retrying reservation for order 5614498, attempt 3 of 5
+2026-08-06T14:39:21.983Z INFO gateway GET /api/stock/17033 200 36ms
+2026-08-06T14:39:23.850Z INFO gateway GET /api/stock/42635 200 32ms
+2026-08-06T14:39:24.440Z WARN reservations Retrying reservation for order 5628959, attempt 4 of 5
+2026-08-06T14:39:25.085Z INFO reservations Reserved 6 units of SKU 97405 for order 5375368
+2026-08-06T14:39:26.342Z INFO picking Pick list 38220 assigned to zone F5
+2026-08-06T14:39:28.345Z INFO reservations Reserved 12 units of SKU 36162 for order 5638126
+2026-08-06T14:39:30.324Z INFO picking Pick list 34938 assigned to zone D3
+2026-08-06T14:39:31.576Z INFO gateway GET /api/stock/53499 200 26ms
+2026-08-06T14:39:34.086Z ERROR reservations Reservation failed: stock row locked by trace ccc976d6854fa8d9
+2026-08-06T14:39:36.283Z INFO gateway GET /api/stock/16836 200 54ms
+2026-08-06T14:39:37.375Z WARN reservations Retrying reservation for order 5481105, attempt 2 of 5
+2026-08-06T14:39:39.861Z INFO reservations Reserved 2 units of SKU 43600 for order 5832471
+2026-08-06T14:39:40.788Z ERROR picking Scanner 12 offline in zone E3
+2026-08-06T14:39:42.304Z ERROR reservations Reservation failed: stock row locked by trace 8000597cfbb2d305
+2026-08-06T14:39:44.521Z INFO reservations Reserved 5 units of SKU 56240 for order 5774235
+2026-08-06T14:39:46.133Z INFO picking Pick list 33224 assigned to zone C3
+2026-08-06T14:39:48.205Z ERROR reservations Reservation failed: stock row locked by trace 4d701d142d9a61a4
+2026-08-06T14:39:49.368Z INFO picking Pick list 37963 assigned to zone D6
+2026-08-06T14:39:49.727Z INFO picking Pick list 37514 assigned to zone B2
+2026-08-06T14:39:52.056Z INFO gateway GET /api/stock/63026 200 42ms
+2026-08-06T14:39:52.747Z INFO gateway GET /api/stock/89623 200 30ms
+2026-08-06T14:39:53.247Z ERROR reservations Reservation failed: stock row locked by trace 35f93d883b201043
+2026-08-06T14:39:55.258Z INFO picking Pick list 30443 assigned to zone C3
+2026-08-06T14:39:56.903Z INFO reservations Reserved 11 units of SKU 85917 for order 5785912
+2026-08-06T14:39:57.142Z ERROR gateway Upstream 10.20.6.107:8080 timed out on retry 1 of 5
+2026-08-06T14:39:58.817Z INFO reservations Reserved 3 units of SKU 83435 for order 5766658
+2026-08-06T14:40:00.522Z WARN reservations Retrying reservation for order 5424380, attempt 2 of 5
+2026-08-06T14:40:02.387Z WARN reservations Retrying reservation for order 5921040, attempt 3 of 5
+2026-08-06T14:40:02.947Z INFO gateway GET /api/stock/94442 200 17ms
+2026-08-06T14:40:03.676Z INFO gateway GET /api/stock/21702 200 40ms
+2026-08-06T14:40:04.813Z INFO gateway GET /api/stock/43123 200 17ms
+2026-08-06T14:40:04.889Z INFO picking Pick list 30844 assigned to zone E2
+2026-08-06T14:40:06.094Z ERROR reservations Reservation failed: stock row locked by trace 4443a0a4a22b68ea
+2026-08-06T14:40:08.061Z INFO gateway GET /api/stock/80215 200 37ms
+2026-08-06T14:40:09.393Z INFO reservations Reserved 8 units of SKU 60291 for order 5814267
+2026-08-06T14:40:11.399Z INFO picking Pick list 39032 assigned to zone D9
+2026-08-06T14:40:12.337Z INFO reservations Reserved 3 units of SKU 94447 for order 5419022
+2026-08-06T14:40:14.471Z ERROR reservations Reservation failed: stock row locked by trace a42441c3289bfcae
+2026-08-06T14:40:15.462Z INFO gateway GET /api/stock/75821 200 6ms
+2026-08-06T14:40:17.001Z WARN reservations Retrying reservation for order 5358889, attempt 2 of 5
+2026-08-06T14:40:17.356Z INFO picking Pick list 37787 assigned to zone A6
+2026-08-06T14:40:19.931Z INFO picking Pick list 33995 assigned to zone E1
+2026-08-06T14:40:20.428Z INFO gateway GET /api/stock/15276 200 40ms
+2026-08-06T14:40:21.966Z INFO picking Pick list 32946 assigned to zone C5
+2026-08-06T14:40:23.722Z INFO gateway GET /api/stock/10170 200 55ms
+2026-08-06T14:40:24.729Z INFO gateway GET /api/stock/95767 200 45ms
+2026-08-06T14:40:26.179Z INFO gateway GET /api/stock/99576 200 55ms
+2026-08-06T14:40:26.877Z ERROR reservations Reservation failed: stock row locked by trace 1f5c9f60e5eaad4d
+2026-08-06T14:40:28.426Z INFO picking Pick list 36242 assigned to zone C4
+2026-08-06T14:40:29.456Z INFO picking Pick list 38789 assigned to zone E6
+2026-08-06T14:40:30.471Z ERROR picking Scanner 39 offline in zone C3
+2026-08-06T14:40:31.100Z INFO picking Pick list 34205 assigned to zone E3
+2026-08-06T14:40:33.583Z INFO gateway GET /api/stock/25039 200 32ms
+2026-08-06T14:40:34.366Z INFO gateway GET /api/stock/88685 200 26ms
+2026-08-06T14:40:34.769Z INFO gateway GET /api/stock/80886 200 35ms
+2026-08-06T14:40:36.012Z ERROR reservations Reservation failed: stock row locked by trace c86bda01665e289f
+2026-08-06T14:40:37.338Z INFO picking Pick list 36313 assigned to zone A2
+2026-08-06T14:40:38.748Z ERROR reservations Reservation failed: stock row locked by trace 58e9dfb72220a370
+2026-08-06T14:40:39.179Z INFO reservations Reserved 12 units of SKU 50906 for order 5095922
+2026-08-06T14:40:40.822Z ERROR reservations Reservation failed: stock row locked by trace 46895574478f9486
+2026-08-06T14:40:42.528Z INFO reservations Reserved 3 units of SKU 36066 for order 5912667
+2026-08-06T14:40:44.007Z INFO gateway GET /api/stock/80493 200 46ms
+2026-08-06T14:40:44.563Z INFO gateway GET /api/stock/45501 200 9ms
+2026-08-06T14:40:47.134Z ERROR reservations Reservation failed: stock row locked by trace 870460d44f1a75ea
+2026-08-06T14:40:48.986Z INFO gateway GET /api/stock/40335 200 45ms
+2026-08-06T14:40:50.153Z INFO gateway GET /api/stock/98510 200 49ms
+2026-08-06T14:40:51.625Z INFO reservations Reserved 8 units of SKU 45672 for order 5369754
+2026-08-06T14:40:52.823Z INFO gateway GET /api/stock/38556 200 22ms
+2026-08-06T14:40:53.131Z INFO gateway GET /api/stock/32963 200 28ms
+2026-08-06T14:40:55.587Z INFO reservations Reserved 11 units of SKU 22478 for order 5542017
+2026-08-06T14:40:57.514Z ERROR reservations Reservation failed: stock row locked by trace 4d86528eac1bcc44
+2026-08-06T14:40:58.804Z INFO gateway GET /api/stock/90832 200 32ms
+2026-08-06T14:41:01.201Z INFO gateway GET /api/stock/64507 200 17ms
+2026-08-06T14:41:02.844Z INFO gateway GET /api/stock/21498 200 10ms
+2026-08-06T14:41:03.382Z INFO gateway GET /api/stock/76416 200 47ms
+2026-08-06T14:41:04.109Z INFO gateway GET /api/stock/14231 200 16ms
+2026-08-06T14:41:04.538Z INFO picking Pick list 39805 assigned to zone D7
+2026-08-06T14:41:06.822Z INFO reservations Reserved 4 units of SKU 78896 for order 5208364
+2026-08-06T14:41:07.234Z INFO picking Pick list 33136 assigned to zone A9
+2026-08-06T14:41:08.073Z INFO reservations Reserved 9 units of SKU 85605 for order 5545044
+2026-08-06T14:41:09.880Z INFO gateway GET /api/stock/88742 200 29ms
+2026-08-06T14:41:10.993Z ERROR reservations Reservation failed: stock row locked by trace f0bb616e66047ef2
+2026-08-06T14:41:12.220Z INFO gateway GET /api/stock/61404 200 25ms
+2026-08-06T14:41:13.478Z WARN reservations Retrying reservation for order 5919899, attempt 2 of 5
+2026-08-06T14:41:15.551Z INFO gateway GET /api/stock/58571 200 43ms
+2026-08-06T14:41:15.952Z INFO gateway GET /api/stock/40159 200 59ms
+2026-08-06T14:41:16.975Z INFO reservations Reserved 1 units of SKU 73559 for order 5296655
+2026-08-06T14:41:18.531Z INFO reservations Reserved 12 units of SKU 98757 for order 5152660
+2026-08-06T14:41:19.887Z INFO reservations Reserved 6 units of SKU 99584 for order 5759885
+2026-08-06T14:41:20.711Z INFO reservations Reserved 4 units of SKU 48691 for order 5546769
+2026-08-06T14:41:22.302Z INFO gateway GET /api/stock/61742 200 6ms
+2026-08-06T14:41:22.657Z INFO reservations Reserved 5 units of SKU 92503 for order 5693330
+2026-08-06T14:41:23.467Z INFO reservations Reserved 10 units of SKU 74130 for order 5366921
+2026-08-06T14:41:24.115Z INFO reservations Reserved 10 units of SKU 66281 for order 5277740
+2026-08-06T14:41:24.633Z WARN reservations Retrying reservation for order 5987530, attempt 3 of 5
+2026-08-06T14:41:26.869Z INFO reservations Reserved 7 units of SKU 33523 for order 5879789
+2026-08-06T14:41:28.834Z INFO reservations Reserved 10 units of SKU 21178 for order 5715609
+2026-08-06T14:41:29.277Z INFO picking Pick list 31654 assigned to zone D4
+2026-08-06T14:41:29.440Z INFO gateway GET /api/stock/99599 200 55ms
+2026-08-06T14:41:31.387Z INFO gateway GET /api/stock/44084 200 51ms
+2026-08-06T14:41:33.730Z INFO gateway GET /api/stock/59331 200 14ms
+2026-08-06T14:41:34.269Z INFO picking Pick list 39521 assigned to zone F9
+2026-08-06T14:41:36.343Z INFO reservations Reserved 11 units of SKU 92319 for order 5255004
+2026-08-06T14:41:36.970Z INFO reservations Reserved 12 units of SKU 88783 for order 5707592
+2026-08-06T14:41:37.600Z ERROR reservations Reservation failed: stock row locked by trace 4523838e8d124e1b
+2026-08-06T14:41:39.310Z INFO picking Pick list 36397 assigned to zone A5
+2026-08-06T14:41:40.219Z INFO gateway GET /api/stock/21684 200 41ms
+2026-08-06T14:41:41.274Z WARN reservations Retrying reservation for order 5914993, attempt 3 of 5
+2026-08-06T14:41:41.357Z INFO gateway GET /api/stock/42831 200 30ms
+2026-08-06T14:41:43.640Z INFO gateway GET /api/stock/26930 200 49ms
+2026-08-06T14:41:46.012Z INFO picking Pick list 38737 assigned to zone D4
+2026-08-06T14:41:47.875Z INFO picking Pick list 34418 assigned to zone B5
+2026-08-06T14:41:49.169Z ERROR reservations Reservation failed: stock row locked by trace 2b4e0ce19de65083
+2026-08-06T14:41:50.262Z ERROR reservations Reservation failed: stock row locked by trace 6ff8c4f8506a830d
+2026-08-06T14:41:52.849Z INFO picking Pick list 33154 assigned to zone C7
+2026-08-06T14:41:53.411Z ERROR reservations Reservation failed: stock row locked by trace 37bfe5bdddb32e43
+2026-08-06T14:41:55.600Z INFO reservations Reserved 12 units of SKU 60627 for order 5686379
+2026-08-06T14:41:57.250Z INFO gateway GET /api/stock/93502 200 50ms
+2026-08-06T14:41:57.524Z INFO reservations Reserved 11 units of SKU 48840 for order 5629965
+2026-08-06T14:41:58.704Z INFO reservations Reserved 9 units of SKU 26308 for order 5585003
+2026-08-06T14:42:00.125Z INFO gateway GET /api/stock/10017 200 13ms
+2026-08-06T14:42:01.554Z INFO reservations Reserved 6 units of SKU 69288 for order 5888021
+2026-08-06T14:42:03.127Z INFO reservations Reserved 11 units of SKU 84907 for order 5483628
+2026-08-06T14:42:03.868Z INFO picking Pick list 37368 assigned to zone D1
+2026-08-06T14:42:04.346Z INFO reservations Reserved 6 units of SKU 37226 for order 5327648
+2026-08-06T14:42:06.438Z INFO gateway GET /api/stock/49483 200 60ms
+2026-08-06T14:42:08.709Z INFO reservations Reserved 10 units of SKU 47839 for order 5776458
+2026-08-06T14:42:09.204Z INFO reservations Reserved 11 units of SKU 31567 for order 5466165
+2026-08-06T14:42:11.149Z INFO reservations Reserved 5 units of SKU 31994 for order 5461223
+2026-08-06T14:42:13.527Z WARN reservations Retrying reservation for order 5028577, attempt 5 of 5
+2026-08-06T14:42:14.069Z INFO reservations Reserved 2 units of SKU 50606 for order 5086889
+2026-08-06T14:42:15.671Z INFO gateway GET /api/stock/37349 200 20ms
+2026-08-06T14:42:16.651Z WARN reservations Retrying reservation for order 5485612, attempt 4 of 5
+2026-08-06T14:42:16.725Z INFO reservations Reserved 10 units of SKU 65171 for order 5992959
+2026-08-06T14:42:17.925Z INFO gateway GET /api/stock/55457 200 36ms
+2026-08-06T14:42:19.880Z INFO picking Pick list 34149 assigned to zone C5
+2026-08-06T14:42:20.683Z ERROR reservations Reservation failed: stock row locked by trace 7ea0bf9703e56ca4
+2026-08-06T14:42:22.418Z INFO reservations Reserved 8 units of SKU 67784 for order 5385600
+2026-08-06T14:42:24.780Z INFO reservations Reserved 4 units of SKU 18928 for order 5514173
+2026-08-06T14:42:25.179Z ERROR gateway Upstream 10.20.12.159:8080 timed out on retry 3 of 5
+2026-08-06T14:42:26.972Z INFO picking Pick list 30373 assigned to zone E8
+2026-08-06T14:42:28.415Z WARN reservations Retrying reservation for order 5775150, attempt 2 of 5
+2026-08-06T14:42:29.663Z INFO reservations Reserved 7 units of SKU 68835 for order 5738153
+2026-08-06T14:42:30.864Z INFO gateway GET /api/stock/18415 200 6ms
+2026-08-06T14:42:32.456Z INFO reservations Reserved 11 units of SKU 64068 for order 5399472
+2026-08-06T14:42:33.447Z ERROR reservations Reservation failed: stock row locked by trace 9fc0d9f4cdc9fb9d
+2026-08-06T14:42:35.886Z ERROR reservations Reservation failed: stock row locked by trace 5b1dee927a7c0a45
+2026-08-06T14:42:37.962Z ERROR reservations Reservation failed: stock row locked by trace 2351750dd59ce915
+2026-08-06T14:42:38.438Z INFO gateway GET /api/stock/96633 200 11ms
+2026-08-06T14:42:39.636Z INFO gateway GET /api/stock/50011 200 23ms
+2026-08-06T14:42:42.076Z INFO picking Pick list 34377 assigned to zone C8
+2026-08-06T14:42:43.319Z INFO reservations Reserved 4 units of SKU 69609 for order 5664372
+2026-08-06T14:42:44.202Z INFO picking Pick list 36186 assigned to zone A7
+2026-08-06T14:42:44.616Z INFO reservations Reserved 6 units of SKU 10926 for order 5308899
+2026-08-06T14:42:44.660Z INFO picking Pick list 30542 assigned to zone E1
+2026-08-06T14:42:47.132Z INFO reservations Reserved 3 units of SKU 71568 for order 5680908
+2026-08-06T14:42:47.742Z INFO reservations Reserved 1 units of SKU 83493 for order 5141511
+2026-08-06T14:42:48.096Z ERROR reservations Reservation failed: stock row locked by trace 2363fd23fe534bd4
+2026-08-06T14:42:50.210Z INFO reservations Reserved 1 units of SKU 82488 for order 5260167
+2026-08-06T14:42:51.798Z INFO reservations Reserved 6 units of SKU 79288 for order 5959350
+2026-08-06T14:42:54.180Z INFO picking Pick list 38955 assigned to zone D5
+2026-08-06T14:42:54.594Z INFO picking Pick list 32498 assigned to zone E7
+2026-08-06T14:42:56.126Z ERROR reservations Reservation failed: stock row locked by trace 9bb000486453ff48
+2026-08-06T14:42:56.734Z ERROR picking Scanner 3 offline in zone B6
+2026-08-06T14:42:58.099Z ERROR reservations Reservation failed: stock row locked by trace 63f48a637bc38cb1
+2026-08-06T14:42:59.087Z INFO gateway GET /api/stock/61652 200 6ms
+2026-08-06T14:43:00.851Z ERROR picking Scanner 35 offline in zone C3
+2026-08-06T14:43:01.082Z ERROR reservations Reservation failed: stock row locked by trace 82ad08758b35f62d
+2026-08-06T14:43:01.296Z INFO picking Pick list 34227 assigned to zone A1
+2026-08-06T14:43:01.985Z ERROR reservations Reservation failed: stock row locked by trace a5c7616eeabb30db
+2026-08-06T14:43:02.959Z INFO reservations Reserved 12 units of SKU 99222 for order 5769449
+2026-08-06T14:43:04.576Z ERROR reservations Reservation failed: stock row locked by trace 06fdc54dce682509
+2026-08-06T14:43:05.372Z ERROR reservations Reservation failed: stock row locked by trace 3485c8dadfe38a88
+2026-08-06T14:43:06.949Z WARN reservations Retrying reservation for order 5637451, attempt 2 of 5
+2026-08-06T14:43:09.093Z INFO gateway GET /api/stock/75814 200 16ms
+2026-08-06T14:43:10.798Z INFO picking Pick list 30593 assigned to zone A7
+2026-08-06T14:43:11.977Z INFO gateway GET /api/stock/13335 200 5ms
+2026-08-06T14:43:13.614Z INFO gateway GET /api/stock/79930 200 26ms
+2026-08-06T14:43:15.799Z INFO gateway GET /api/stock/68314 200 39ms
+2026-08-06T14:43:17.784Z WARN reservations Retrying reservation for order 5606248, attempt 3 of 5
+2026-08-06T14:43:17.926Z ERROR reservations Reservation failed: stock row locked by trace b69d2735e4fae4f8
+2026-08-06T14:43:20.116Z INFO gateway GET /api/stock/39369 200 53ms
+2026-08-06T14:43:22.247Z INFO reservations Reserved 5 units of SKU 61621 for order 5852648
+2026-08-06T14:43:24.724Z INFO gateway GET /api/stock/22608 200 23ms
+2026-08-06T14:43:26.828Z ERROR reservations Reservation failed: stock row locked by trace 442a610ff214e482
+2026-08-06T14:43:27.402Z INFO picking Pick list 37666 assigned to zone C1
+2026-08-06T14:43:27.854Z INFO picking Pick list 31803 assigned to zone C5
+2026-08-06T14:43:29.390Z ERROR gateway Upstream 10.20.5.199:8080 timed out on retry 1 of 5
+2026-08-06T14:43:31.375Z INFO gateway GET /api/stock/63078 200 29ms
+2026-08-06T14:43:31.789Z INFO gateway GET /api/stock/64756 200 58ms
+2026-08-06T14:43:33.820Z INFO picking Pick list 37076 assigned to zone F8
+2026-08-06T14:43:34.455Z ERROR reservations Reservation failed: stock row locked by trace d6d6824eab9ea75e
+2026-08-06T14:43:35.887Z ERROR gateway Upstream 10.20.7.129:8080 timed out on retry 2 of 5
+2026-08-06T14:43:38.328Z INFO reservations Reserved 10 units of SKU 68293 for order 5764591
+2026-08-06T14:43:38.726Z INFO picking Pick list 35179 assigned to zone B5
+2026-08-06T14:43:39.243Z ERROR picking Scanner 8 offline in zone D6
+2026-08-06T14:43:40.551Z WARN reservations Retrying reservation for order 5349469, attempt 2 of 5
+2026-08-06T14:43:41.829Z INFO reservations Reserved 11 units of SKU 34451 for order 5178001
+2026-08-06T14:43:42.520Z ERROR reservations Reservation failed: stock row locked by trace f72831c2cef44134
+2026-08-06T14:43:44.215Z INFO gateway GET /api/stock/89627 200 10ms
+2026-08-06T14:43:46.617Z INFO picking Pick list 39512 assigned to zone A4
+2026-08-06T14:43:47.894Z ERROR reservations Reservation failed: stock row locked by trace c5e8a5c85526be2a
+2026-08-06T14:43:49.172Z INFO gateway GET /api/stock/70117 200 55ms
+2026-08-06T14:43:50.642Z INFO reservations Reserved 3 units of SKU 75470 for order 5237167
+2026-08-06T14:43:50.948Z ERROR reservations Reservation failed: stock row locked by trace 4ed3b73a467afaf8
+2026-08-06T14:43:51.062Z ERROR reservations Reservation failed: stock row locked by trace 58639e531ecdaa7a
+2026-08-06T14:43:51.695Z ERROR gateway Upstream 10.20.0.191:8080 timed out on retry 4 of 5
+2026-08-06T14:43:51.740Z ERROR reservations Reservation failed: stock row locked by trace 20431a962175bcbd
+2026-08-06T14:43:51.942Z INFO picking Pick list 39770 assigned to zone F4
+2026-08-06T14:43:53.808Z INFO gateway GET /api/stock/11411 200 30ms
+2026-08-06T14:43:54.671Z INFO reservations Reserved 2 units of SKU 85878 for order 5667026
+2026-08-06T14:43:56.007Z INFO reservations Reserved 5 units of SKU 48647 for order 5814770
+2026-08-06T14:43:57.448Z ERROR reservations Reservation failed: stock row locked by trace dfa89eacac806e9c
+2026-08-06T14:43:58.019Z INFO picking Pick list 32930 assigned to zone D4
+2026-08-06T14:43:58.758Z ERROR picking Scanner 40 offline in zone B2
+2026-08-06T14:43:59.906Z ERROR reservations Reservation failed: stock row locked by trace 55f3f7d531123446
+2026-08-06T14:44:01.445Z INFO gateway GET /api/stock/23090 200 10ms
+2026-08-06T14:44:01.999Z INFO picking Pick list 35499 assigned to zone E9
+2026-08-06T14:44:02.955Z INFO reservations Reserved 10 units of SKU 84723 for order 5465557
+2026-08-06T14:44:03.385Z INFO gateway GET /api/stock/28394 200 30ms
+2026-08-06T14:44:03.816Z ERROR reservations Reservation failed: stock row locked by trace 64588a5ea32c016a
+2026-08-06T14:44:04.872Z INFO picking Pick list 35421 assigned to zone D2
+2026-08-06T14:44:06.885Z INFO picking Pick list 39961 assigned to zone D5
+2026-08-06T14:44:07.166Z INFO picking Pick list 35650 assigned to zone C3
+2026-08-06T14:44:09.501Z ERROR gateway Upstream 10.20.8.243:8080 timed out on retry 4 of 5
+2026-08-06T14:44:12.082Z INFO reservations Reserved 11 units of SKU 30931 for order 5898006
+2026-08-06T14:44:14.406Z INFO reservations Reserved 10 units of SKU 54269 for order 5713155
+2026-08-06T14:44:14.722Z WARN reservations Retrying reservation for order 5829703, attempt 5 of 5
+2026-08-06T14:44:15.875Z ERROR reservations Reservation failed: stock row locked by trace e90c0e349a94fe0a
+2026-08-06T14:44:17.611Z ERROR reservations Reservation failed: stock row locked by trace 09552de4da4b5227
+2026-08-06T14:44:19.610Z INFO reservations Reserved 12 units of SKU 95760 for order 5988453
+2026-08-06T14:44:21.190Z INFO reservations Reserved 6 units of SKU 44643 for order 5372292
+2026-08-06T14:44:23.044Z INFO gateway GET /api/stock/78051 200 51ms
+2026-08-06T14:44:23.241Z ERROR picking Scanner 20 offline in zone D7
+2026-08-06T14:44:24.193Z ERROR reservations Reservation failed: stock row locked by trace f0ca6b955863bc49
+2026-08-06T14:44:26.784Z ERROR reservations Reservation failed: stock row locked by trace 5c025cd22726ae35
+2026-08-06T14:44:27.477Z ERROR reservations Reservation failed: stock row locked by trace 1e861f20165f6924
+2026-08-06T14:44:29.750Z INFO picking Pick list 30013 assigned to zone E6
+2026-08-06T14:44:32.028Z INFO gateway GET /api/stock/39646 200 41ms
+2026-08-06T14:44:34.418Z INFO picking Pick list 36760 assigned to zone C2
+2026-08-06T14:44:35.604Z INFO picking Pick list 35668 assigned to zone A5
+2026-08-06T14:44:37.086Z INFO gateway GET /api/stock/15027 200 50ms
+2026-08-06T14:44:39.571Z INFO reservations Reserved 7 units of SKU 11110 for order 5452954
+2026-08-06T14:44:41.374Z INFO picking Pick list 39343 assigned to zone D5
+2026-08-06T14:44:42.132Z ERROR reservations Reservation failed: stock row locked by trace e20124cc57301cc9
+2026-08-06T14:44:43.729Z INFO reservations Reserved 1 units of SKU 97875 for order 5334335
+2026-08-06T14:44:45.893Z INFO gateway GET /api/stock/36344 200 36ms
+2026-08-06T14:44:48.373Z ERROR reservations Reservation failed: stock row locked by trace 71df16ae5661639a
+2026-08-06T14:44:49.661Z INFO picking Pick list 32357 assigned to zone B7
+2026-08-06T14:44:51.268Z INFO picking Pick list 31810 assigned to zone E8
+2026-08-06T14:44:52.864Z INFO reservations Reserved 4 units of SKU 63742 for order 5798727
+2026-08-06T14:44:55.198Z INFO picking Pick list 37250 assigned to zone E6
+2026-08-06T14:44:57.764Z ERROR reservations Reservation failed: stock row locked by trace 76cf7234590a345d
+2026-08-06T14:44:59.304Z INFO picking Pick list 32256 assigned to zone A9
+2026-08-06T14:45:01.165Z INFO picking Pick list 34424 assigned to zone D1
+2026-08-06T14:45:03.618Z WARN reservations Retrying reservation for order 5279190, attempt 3 of 5
+2026-08-06T14:45:04.088Z INFO picking Pick list 34392 assigned to zone D6
+2026-08-06T14:45:04.366Z ERROR reservations Reservation failed: stock row locked by trace 83b96a7766c385bc
+2026-08-06T14:45:06.591Z INFO reservations Reserved 11 units of SKU 15732 for order 5560624
+2026-08-06T14:45:07.079Z INFO picking Pick list 34160 assigned to zone F4
+2026-08-06T14:45:07.470Z INFO gateway GET /api/stock/23707 200 36ms
+2026-08-06T14:45:09.774Z ERROR gateway Upstream 10.20.11.47:8080 timed out on retry 2 of 5
+2026-08-06T14:45:10.990Z ERROR reservations Reservation failed: stock row locked by trace 95f9772f6bd8a34e
+2026-08-06T14:45:12.468Z ERROR reservations Reservation failed: stock row locked by trace 42ecfa9f491d2e52
+2026-08-06T14:45:14.121Z WARN reservations Retrying reservation for order 5242498, attempt 4 of 5
+2026-08-06T14:45:15.903Z INFO gateway GET /api/stock/92175 200 41ms
+2026-08-06T14:45:18.159Z ERROR picking Scanner 2 offline in zone E1
+2026-08-06T14:45:19.888Z INFO picking Pick list 38581 assigned to zone C4
+2026-08-06T14:45:20.933Z ERROR reservations Reservation failed: stock row locked by trace 53349bf7d45a50a4
+2026-08-06T14:45:22.261Z INFO reservations Reserved 10 units of SKU 42489 for order 5107155
+2026-08-06T14:45:24.602Z WARN reservations Retrying reservation for order 5968370, attempt 2 of 5
+2026-08-06T14:45:26.597Z WARN reservations Retrying reservation for order 5548395, attempt 5 of 5
+2026-08-06T14:45:29.161Z INFO picking Pick list 31484 assigned to zone B1
+2026-08-06T14:45:30.855Z INFO gateway GET /api/stock/43938 200 36ms
+2026-08-06T14:45:31.795Z WARN reservations Retrying reservation for order 5616866, attempt 4 of 5
+2026-08-06T14:45:32.106Z INFO picking Pick list 37375 assigned to zone B1
+2026-08-06T14:45:33.945Z INFO gateway GET /api/stock/46832 200 52ms
+2026-08-06T14:45:35.802Z INFO picking Pick list 30293 assigned to zone C6
+2026-08-06T14:45:37.287Z INFO gateway GET /api/stock/57452 200 26ms
+2026-08-06T14:45:38.863Z ERROR reservations Reservation failed: stock row locked by trace 60c9c03a0d424196
+2026-08-06T14:45:40.383Z WARN reservations Retrying reservation for order 5254199, attempt 2 of 5
+2026-08-06T14:45:42.196Z WARN reservations Retrying reservation for order 5332800, attempt 4 of 5
+2026-08-06T14:45:44.123Z INFO reservations Reserved 5 units of SKU 92932 for order 5987240
+2026-08-06T14:45:44.820Z INFO picking Pick list 37420 assigned to zone A3
+2026-08-06T14:45:45.542Z ERROR reservations Reservation failed: stock row locked by trace 12b177f89baf1746
+2026-08-06T14:45:45.984Z ERROR picking Scanner 9 offline in zone A1
+2026-08-06T14:45:46.398Z INFO gateway GET /api/stock/87328 200 57ms
+2026-08-06T14:45:48.956Z WARN reservations Retrying reservation for order 5454758, attempt 5 of 5
+2026-08-06T14:45:50.615Z INFO gateway GET /api/stock/11843 200 51ms
+2026-08-06T14:45:52.801Z INFO gateway GET /api/stock/92016 200 60ms
+2026-08-06T14:45:54.979Z ERROR picking Scanner 14 offline in zone B5
+2026-08-06T14:45:56.665Z INFO gateway GET /api/stock/87965 200 37ms
+2026-08-06T14:45:58.581Z WARN reservations Retrying reservation for order 5598370, attempt 3 of 5
+2026-08-06T14:45:59.701Z ERROR reservations Reservation failed: stock row locked by trace 93a88ee39a2da03a
+2026-08-06T14:46:00.172Z ERROR reservations Reservation failed: stock row locked by trace 60009e30f78986ce
+2026-08-06T14:46:01.468Z ERROR reservations Reservation failed: stock row locked by trace a093a24ce8b875ee
+2026-08-06T14:46:01.892Z INFO picking Pick list 31360 assigned to zone F3
+2026-08-06T14:46:02.960Z INFO gateway GET /api/stock/57208 200 59ms
+2026-08-06T14:46:03.233Z INFO picking Pick list 36289 assigned to zone F6
+2026-08-06T14:46:04.439Z INFO reservations Reserved 8 units of SKU 15808 for order 5566854
+2026-08-06T14:46:05.786Z INFO gateway GET /api/stock/45406 200 52ms
+2026-08-06T14:46:07.136Z INFO gateway GET /api/stock/19844 200 56ms
+2026-08-06T14:46:07.257Z INFO picking Pick list 37353 assigned to zone E3
+2026-08-06T14:46:09.818Z INFO picking Pick list 34826 assigned to zone F5
+2026-08-06T14:46:11.682Z INFO gateway GET /api/stock/30678 200 19ms
+2026-08-06T14:46:12.677Z INFO picking Pick list 31859 assigned to zone F1
+2026-08-06T14:46:14.268Z INFO picking Pick list 39808 assigned to zone A6
+2026-08-06T14:46:14.359Z INFO reservations Reserved 8 units of SKU 42773 for order 5222510
+2026-08-06T14:46:16.304Z INFO gateway GET /api/stock/23460 200 48ms
+2026-08-06T14:46:17.983Z ERROR reservations Reservation failed: stock row locked by trace 1834108d92afa8a7
+2026-08-06T14:46:20.152Z INFO reservations Reserved 4 units of SKU 67960 for order 5548743
+2026-08-06T14:46:21.759Z WARN reservations Retrying reservation for order 5334173, attempt 2 of 5
+2026-08-06T14:46:22.630Z INFO gateway GET /api/stock/24966 200 39ms
+2026-08-06T14:46:24.877Z INFO picking Pick list 35127 assigned to zone B4
+2026-08-06T14:46:27.131Z INFO gateway GET /api/stock/74735 200 31ms
+2026-08-06T14:46:28.246Z INFO reservations Reserved 3 units of SKU 15028 for order 5378215
+2026-08-06T14:46:29.496Z ERROR picking Scanner 22 offline in zone F5
+2026-08-06T14:46:29.558Z INFO picking Pick list 30971 assigned to zone F2
+2026-08-06T14:46:32.049Z INFO reservations Reserved 6 units of SKU 83897 for order 5173038
+2026-08-06T14:46:34.275Z INFO reservations Reserved 3 units of SKU 85937 for order 5162449
+2026-08-06T14:46:34.933Z INFO reservations Reserved 9 units of SKU 34468 for order 5427240
+2026-08-06T14:46:36.485Z INFO picking Pick list 34722 assigned to zone C1
+2026-08-06T14:46:36.565Z INFO picking Pick list 36022 assigned to zone C6
+2026-08-06T14:46:38.958Z INFO reservations Reserved 11 units of SKU 99827 for order 5388976
+2026-08-06T14:46:40.675Z INFO picking Pick list 33075 assigned to zone C5
+2026-08-06T14:46:41.586Z ERROR reservations Reservation failed: stock row locked by trace 543a35b8e8e5cdb3
+2026-08-06T14:46:42.688Z INFO picking Pick list 32938 assigned to zone C8
+2026-08-06T14:46:44.260Z ERROR reservations Reservation failed: stock row locked by trace b8b4d665ed70b40e
+2026-08-06T14:46:46.624Z INFO picking Pick list 31551 assigned to zone A7
+2026-08-06T14:46:47.480Z INFO picking Pick list 37059 assigned to zone A4
+2026-08-06T14:46:49.506Z INFO picking Pick list 38088 assigned to zone E7
+2026-08-06T14:46:51.205Z ERROR gateway Upstream 10.20.1.81:8080 timed out on retry 2 of 5
+2026-08-06T14:46:52.557Z INFO reservations Reserved 2 units of SKU 76057 for order 5653156
+2026-08-06T14:46:54.953Z INFO gateway GET /api/stock/61112 200 18ms
+2026-08-06T14:46:56.039Z WARN reservations Retrying reservation for order 5018641, attempt 5 of 5
+2026-08-06T14:46:57.363Z ERROR reservations Reservation failed: stock row locked by trace fb790f486b09d707
+2026-08-06T14:46:59.897Z ERROR reservations Reservation failed: stock row locked by trace c4864cfbf40cdb94
+2026-08-06T14:47:01.979Z INFO picking Pick list 34264 assigned to zone D4
+2026-08-06T14:47:03.911Z ERROR reservations Reservation failed: stock row locked by trace 65fe1d69d3985469
+2026-08-06T14:47:05.372Z INFO reservations Reserved 4 units of SKU 85620 for order 5621778
+2026-08-06T14:47:05.657Z ERROR reservations Reservation failed: stock row locked by trace 34899518b3d8a831
+2026-08-06T14:47:07.434Z INFO reservations Reserved 10 units of SKU 73426 for order 5833305
+2026-08-06T14:47:09.879Z INFO picking Pick list 33750 assigned to zone A7
+2026-08-06T14:47:10.261Z INFO picking Pick list 39709 assigned to zone C9
+2026-08-06T14:47:10.916Z INFO picking Pick list 30660 assigned to zone A3
+2026-08-06T14:47:12.451Z INFO picking Pick list 30461 assigned to zone C6
+2026-08-06T14:47:14.917Z INFO gateway GET /api/stock/62300 200 38ms
+2026-08-06T14:47:15.412Z ERROR picking Scanner 7 offline in zone E9
+2026-08-06T14:47:16.774Z INFO reservations Reserved 11 units of SKU 82736 for order 5421988
+2026-08-06T14:47:17.154Z INFO reservations Reserved 1 units of SKU 93456 for order 5371671
+2026-08-06T14:47:18.880Z INFO picking Pick list 39340 assigned to zone F2
+2026-08-06T14:47:20.306Z INFO picking Pick list 31483 assigned to zone A3
+2026-08-06T14:47:21.047Z INFO picking Pick list 33528 assigned to zone D7
+2026-08-06T14:47:21.919Z INFO reservations Reserved 1 units of SKU 78458 for order 5294153
+2026-08-06T14:47:22.840Z INFO picking Pick list 38349 assigned to zone A6
+2026-08-06T14:47:24.243Z ERROR reservations Reservation failed: stock row locked by trace 87f6138d313aa393
+2026-08-06T14:47:25.524Z INFO picking Pick list 39347 assigned to zone A2
+2026-08-06T14:47:26.175Z INFO picking Pick list 35319 assigned to zone B3
+2026-08-06T14:47:26.377Z INFO picking Pick list 39343 assigned to zone A8
+2026-08-06T14:47:28.677Z INFO gateway GET /api/stock/40818 200 31ms
+2026-08-06T14:47:29.607Z ERROR reservations Reservation failed: stock row locked by trace 3a593ee6f8f6e56c
+2026-08-06T14:47:30.720Z INFO picking Pick list 36399 assigned to zone B3
+2026-08-06T14:47:32.978Z WARN reservations Retrying reservation for order 5513995, attempt 2 of 5
+2026-08-06T14:47:35.510Z ERROR reservations Reservation failed: stock row locked by trace b809e6c79a0b1d00
+2026-08-06T14:47:35.768Z WARN reservations Retrying reservation for order 5426781, attempt 4 of 5
+2026-08-06T14:47:35.915Z INFO gateway GET /api/stock/82850 200 28ms
+2026-08-06T14:47:37.075Z INFO reservations Reserved 12 units of SKU 15722 for order 5839009
+2026-08-06T14:47:37.370Z INFO picking Pick list 35718 assigned to zone F2
+2026-08-06T14:47:37.467Z INFO gateway GET /api/stock/92602 200 37ms
+2026-08-06T14:47:39.853Z INFO gateway GET /api/stock/80865 200 6ms
+2026-08-06T14:47:42.272Z INFO picking Pick list 36748 assigned to zone C2
+2026-08-06T14:47:42.810Z INFO reservations Reserved 3 units of SKU 82698 for order 5250721
+2026-08-06T14:47:45.327Z INFO picking Pick list 34258 assigned to zone D4
+2026-08-06T14:47:47.537Z INFO reservations Reserved 8 units of SKU 19851 for order 5914074
+2026-08-06T14:47:49.190Z INFO picking Pick list 37507 assigned to zone A4
+2026-08-06T14:47:49.715Z INFO picking Pick list 32546 assigned to zone D8
+2026-08-06T14:47:52.247Z INFO picking Pick list 33145 assigned to zone E1
+2026-08-06T14:47:53.886Z INFO gateway GET /api/stock/30338 200 48ms
+2026-08-06T14:47:56.272Z INFO gateway GET /api/stock/28198 200 7ms
+2026-08-06T14:47:57.894Z ERROR reservations Reservation failed: stock row locked by trace feda7297a97d89ca
+2026-08-06T14:47:58.784Z WARN reservations Retrying reservation for order 5884124, attempt 2 of 5
+2026-08-06T14:47:59.623Z INFO picking Pick list 31664 assigned to zone B7
+2026-08-06T14:48:00.334Z ERROR picking Scanner 21 offline in zone B7
+2026-08-06T14:48:01.376Z ERROR reservations Reservation failed: stock row locked by trace 8bc2fe353880cc60
+2026-08-06T14:48:01.663Z INFO gateway GET /api/stock/64518 200 31ms
+2026-08-06T14:48:03.451Z INFO picking Pick list 36222 assigned to zone A5
+2026-08-06T14:48:05.836Z ERROR reservations Reservation failed: stock row locked by trace 021475ad49f72846
+2026-08-06T14:48:05.930Z INFO picking Pick list 30454 assigned to zone D5
+2026-08-06T14:48:08.124Z INFO picking Pick list 30333 assigned to zone D8
+2026-08-06T14:48:08.851Z ERROR reservations Reservation failed: stock row locked by trace 150cb2a0e78c1def
+2026-08-06T14:48:09.776Z INFO reservations Reserved 11 units of SKU 24417 for order 5902086
+2026-08-06T14:48:10.203Z INFO gateway GET /api/stock/78627 200 17ms
+2026-08-06T14:48:12.533Z INFO gateway GET /api/stock/62408 200 24ms
+2026-08-06T14:48:15.019Z INFO picking Pick list 30972 assigned to zone C5
+2026-08-06T14:48:17.520Z ERROR reservations Reservation failed: stock row locked by trace 53e0fb8d5155d691
+2026-08-06T14:48:17.657Z INFO reservations Reserved 10 units of SKU 97636 for order 5791682
+2026-08-06T14:48:18.752Z INFO picking Pick list 37451 assigned to zone F5
+2026-08-06T14:48:20.147Z INFO picking Pick list 36134 assigned to zone B2
+2026-08-06T14:48:22.385Z INFO gateway GET /api/stock/24894 200 56ms
+2026-08-06T14:48:23.053Z WARN reservations Retrying reservation for order 5172434, attempt 4 of 5
+2026-08-06T14:48:25.300Z INFO picking Pick list 34114 assigned to zone F6
+2026-08-06T14:48:26.380Z INFO gateway GET /api/stock/76537 200 59ms
+2026-08-06T14:48:28.548Z WARN reservations Retrying reservation for order 5843365, attempt 2 of 5
+2026-08-06T14:48:30.310Z ERROR picking Scanner 8 offline in zone E7
+2026-08-06T14:48:30.653Z INFO gateway GET /api/stock/23065 200 50ms
+2026-08-06T14:48:31.293Z INFO gateway GET /api/stock/60053 200 51ms
+2026-08-06T14:48:33.632Z INFO reservations Reserved 1 units of SKU 55116 for order 5446416
+2026-08-06T14:48:34.249Z INFO picking Pick list 31371 assigned to zone F8
+2026-08-06T14:48:35.573Z INFO gateway GET /api/stock/88046 200 16ms
+2026-08-06T14:48:35.793Z INFO gateway GET /api/stock/38837 200 32ms
+2026-08-06T14:48:37.909Z WARN reservations Retrying reservation for order 5428193, attempt 3 of 5
+2026-08-06T14:48:38.088Z INFO gateway GET /api/stock/35792 200 22ms
+2026-08-06T14:48:39.214Z INFO gateway GET /api/stock/17229 200 36ms
+2026-08-06T14:48:40.419Z INFO picking Pick list 36292 assigned to zone B1
+2026-08-06T14:48:41.689Z INFO reservations Reserved 4 units of SKU 68743 for order 5308675
+2026-08-06T14:48:43.482Z INFO reservations Reserved 7 units of SKU 82152 for order 5724938
+2026-08-06T14:48:44.204Z ERROR picking Scanner 7 offline in zone C7
+2026-08-06T14:48:45.344Z INFO picking Pick list 36579 assigned to zone E6
+2026-08-06T14:48:45.757Z INFO gateway GET /api/stock/52935 200 17ms
+2026-08-06T14:48:47.408Z INFO gateway GET /api/stock/59243 200 21ms
+2026-08-06T14:48:48.247Z INFO picking Pick list 38259 assigned to zone F4
+2026-08-06T14:48:50.612Z INFO gateway GET /api/stock/14783 200 54ms
+2026-08-06T14:48:51.663Z INFO gateway GET /api/stock/36914 200 21ms
+2026-08-06T14:48:52.457Z INFO reservations Reserved 8 units of SKU 40347 for order 5045795
+2026-08-06T14:48:53.446Z INFO reservations Reserved 7 units of SKU 62081 for order 5443284
+2026-08-06T14:48:53.599Z INFO gateway GET /api/stock/29077 200 43ms
+2026-08-06T14:48:54.902Z INFO picking Pick list 30729 assigned to zone E4
+2026-08-06T14:48:56.507Z INFO picking Pick list 31849 assigned to zone E6
+2026-08-06T14:48:58.422Z INFO reservations Reserved 6 units of SKU 39343 for order 5649089
+2026-08-06T14:48:58.876Z INFO gateway GET /api/stock/56945 200 46ms
+2026-08-06T14:48:59.697Z INFO gateway GET /api/stock/50666 200 22ms
+2026-08-06T14:48:59.749Z WARN reservations Retrying reservation for order 5071373, attempt 5 of 5
+2026-08-06T14:49:01.817Z ERROR reservations Reservation failed: stock row locked by trace 6fcf540e2da52ae6
+2026-08-06T14:49:03.576Z WARN reservations Retrying reservation for order 5053499, attempt 3 of 5
+2026-08-06T14:49:04.811Z INFO picking Pick list 38818 assigned to zone C7
+2026-08-06T14:49:07.267Z ERROR reservations Reservation failed: stock row locked by trace 0f2f9ebf296debe4
+2026-08-06T14:49:09.280Z ERROR reservations Reservation failed: stock row locked by trace b28649250ef850db
+2026-08-06T14:49:09.515Z INFO picking Pick list 30536 assigned to zone A4
+2026-08-06T14:49:09.930Z INFO picking Pick list 30764 assigned to zone D8
+2026-08-06T14:49:10.449Z INFO gateway GET /api/stock/45048 200 5ms
+2026-08-06T14:49:12.970Z INFO reservations Reserved 1 units of SKU 18783 for order 5019874
+2026-08-06T14:49:13.606Z INFO picking Pick list 37171 assigned to zone B4
+2026-08-06T14:49:14.542Z INFO picking Pick list 38839 assigned to zone F1
+2026-08-06T14:49:16.421Z INFO reservations Reserved 8 units of SKU 53503 for order 5158945
+2026-08-06T14:49:16.713Z INFO gateway GET /api/stock/96376 200 42ms
+2026-08-06T14:49:16.983Z INFO reservations Reserved 11 units of SKU 39932 for order 5905311
+2026-08-06T14:49:18.104Z INFO picking Pick list 30158 assigned to zone D5
+2026-08-06T14:49:18.555Z ERROR reservations Reservation failed: stock row locked by trace 42ba669755b239dd
+2026-08-06T14:49:20.765Z INFO gateway GET /api/stock/30056 200 11ms
+2026-08-06T14:49:22.436Z INFO picking Pick list 31974 assigned to zone B1
+2026-08-06T14:49:24.765Z INFO picking Pick list 30508 assigned to zone E5
+2026-08-06T14:49:27.150Z ERROR reservations Reservation failed: stock row locked by trace a701107a3298e13d
+2026-08-06T14:49:28.300Z INFO picking Pick list 39682 assigned to zone E2
+2026-08-06T14:49:30.569Z ERROR reservations Reservation failed: stock row locked by trace 3bb8b12d9b804fa7
+2026-08-06T14:49:32.346Z INFO reservations Reserved 6 units of SKU 79980 for order 5693248
+2026-08-06T14:49:33.106Z INFO reservations Reserved 11 units of SKU 91065 for order 5244689
+2026-08-06T14:49:33.509Z ERROR reservations Reservation failed: stock row locked by trace 9c1b6e6e3e6baa0d
+2026-08-06T14:49:33.986Z WARN reservations Retrying reservation for order 5330935, attempt 5 of 5
+2026-08-06T14:49:35.005Z INFO picking Pick list 32174 assigned to zone C7
+2026-08-06T14:49:37.335Z ERROR picking Scanner 19 offline in zone F4
+2026-08-06T14:49:37.655Z ERROR reservations Reservation failed: stock row locked by trace c6561ac231b45bed
+2026-08-06T14:49:38.879Z INFO picking Pick list 35279 assigned to zone D3
+2026-08-06T14:49:39.484Z ERROR gateway Upstream 10.20.14.37:8080 timed out on retry 4 of 5
+2026-08-06T14:49:40.967Z INFO gateway GET /api/stock/51573 200 11ms
+2026-08-06T14:49:41.600Z INFO reservations Reserved 12 units of SKU 56841 for order 5341276
+2026-08-06T14:49:42.140Z INFO gateway GET /api/stock/47948 200 27ms
+2026-08-06T14:49:42.564Z INFO gateway GET /api/stock/67398 200 59ms
+2026-08-06T14:49:44.859Z INFO gateway GET /api/stock/93719 200 43ms
+2026-08-06T14:49:46.762Z INFO picking Pick list 37798 assigned to zone A4
+2026-08-06T14:49:47.650Z INFO reservations Reserved 11 units of SKU 88424 for order 5207496
+2026-08-06T14:49:47.719Z INFO picking Pick list 34866 assigned to zone F5
+2026-08-06T14:49:47.798Z ERROR reservations Reservation failed: stock row locked by trace a1b5d2d4efa0b02e
+2026-08-06T14:49:47.866Z INFO gateway GET /api/stock/42439 200 37ms
+2026-08-06T14:49:48.351Z INFO reservations Reserved 7 units of SKU 23041 for order 5429682
+2026-08-06T14:49:50.343Z INFO reservations Reserved 10 units of SKU 84344 for order 5958967
+2026-08-06T14:49:51.965Z INFO picking Pick list 30091 assigned to zone E1
+2026-08-06T14:49:52.685Z INFO gateway GET /api/stock/88002 200 15ms
+2026-08-06T14:49:53.455Z INFO gateway GET /api/stock/69326 200 16ms
+2026-08-06T14:49:53.680Z INFO reservations Reserved 9 units of SKU 71690 for order 5923586
+2026-08-06T14:49:54.817Z INFO gateway GET /api/stock/95736 200 52ms
+2026-08-06T14:49:56.716Z ERROR reservations Reservation failed: stock row locked by trace a351eff8d711acf7
+2026-08-06T14:49:56.850Z INFO gateway GET /api/stock/80115 200 44ms
+2026-08-06T14:49:59.211Z ERROR picking Scanner 22 offline in zone B3
+2026-08-06T14:50:01.436Z ERROR reservations Reservation failed: stock row locked by trace 5d38c62bc4df38db
+2026-08-06T14:50:02.979Z ERROR reservations Reservation failed: stock row locked by trace cbd806eb62a0cd6d
+2026-08-06T14:50:04.736Z ERROR gateway Upstream 10.20.10.31:8080 timed out on retry 1 of 5
+2026-08-06T14:50:05.996Z INFO reservations Reserved 2 units of SKU 38057 for order 5316436
+2026-08-06T14:50:06.875Z ERROR reservations Reservation failed: stock row locked by trace 57da957f04f209e8
+2026-08-06T14:50:09.139Z INFO reservations Reserved 3 units of SKU 92358 for order 5889049
+2026-08-06T14:50:10.574Z ERROR reservations Reservation failed: stock row locked by trace 945ac9befd5e68dd
+2026-08-06T14:50:12.017Z INFO gateway GET /api/stock/74408 200 25ms
+2026-08-06T14:50:13.381Z INFO gateway GET /api/stock/74804 200 27ms
+2026-08-06T14:50:15.218Z INFO gateway GET /api/stock/18828 200 9ms
+2026-08-06T14:50:17.448Z ERROR reservations Reservation failed: stock row locked by trace 99dae3bed1cb0b0f
+2026-08-06T14:50:19.997Z ERROR picking Scanner 28 offline in zone B1
+2026-08-06T14:50:22.145Z ERROR picking Scanner 35 offline in zone B9
+2026-08-06T14:50:22.655Z ERROR reservations Reservation failed: stock row locked by trace c318aa1e40d8f879
+2026-08-06T14:50:23.518Z INFO reservations Reserved 8 units of SKU 41815 for order 5255663
+2026-08-06T14:50:24.667Z ERROR gateway Upstream 10.20.11.50:8080 timed out on retry 5 of 5
+2026-08-06T14:50:25.317Z WARN reservations Retrying reservation for order 5065888, attempt 5 of 5
+2026-08-06T14:50:26.198Z INFO reservations Reserved 10 units of SKU 89112 for order 5218734
+2026-08-06T14:50:26.906Z ERROR reservations Reservation failed: stock row locked by trace f9239601b2e99fc8
+2026-08-06T14:50:29.237Z INFO picking Pick list 36088 assigned to zone E2
+2026-08-06T14:50:30.606Z ERROR reservations Reservation failed: stock row locked by trace cb34fcb844242817
+2026-08-06T14:50:32.103Z INFO gateway GET /api/stock/61071 200 39ms
+2026-08-06T14:50:32.575Z INFO picking Pick list 38243 assigned to zone F8
+2026-08-06T14:50:33.444Z INFO reservations Reserved 9 units of SKU 63828 for order 5021683
+2026-08-06T14:50:35.225Z INFO picking Pick list 39652 assigned to zone E9
+2026-08-06T14:50:35.593Z INFO picking Pick list 35521 assigned to zone D9
+2026-08-06T14:50:36.511Z INFO picking Pick list 38082 assigned to zone D3
+2026-08-06T14:50:38.941Z INFO gateway GET /api/stock/86934 200 22ms
+2026-08-06T14:50:40.901Z INFO gateway GET /api/stock/57739 200 10ms
+2026-08-06T14:50:40.948Z ERROR reservations Reservation failed: stock row locked by trace abe4812e5f945275
+2026-08-06T14:50:41.483Z INFO gateway GET /api/stock/77768 200 26ms
+2026-08-06T14:50:43.274Z WARN reservations Retrying reservation for order 5366675, attempt 3 of 5
+2026-08-06T14:50:44.997Z ERROR reservations Reservation failed: stock row locked by trace f2e90af393b1595a
+2026-08-06T14:50:45.954Z ERROR reservations Reservation failed: stock row locked by trace ca0bae6edaddf65f
+2026-08-06T14:50:46.780Z INFO reservations Reserved 1 units of SKU 74940 for order 5888730
+2026-08-06T14:50:47.247Z INFO reservations Reserved 3 units of SKU 78071 for order 5222126
+2026-08-06T14:50:47.746Z INFO gateway GET /api/stock/99978 200 11ms
+2026-08-06T14:50:48.560Z ERROR reservations Reservation failed: stock row locked by trace 05c53da7e1336332
+2026-08-06T14:50:48.638Z INFO gateway GET /api/stock/33585 200 20ms
+2026-08-06T14:50:51.056Z ERROR picking Scanner 34 offline in zone B5
+2026-08-06T14:50:52.298Z ERROR gateway Upstream 10.20.7.84:8080 timed out on retry 3 of 5
+2026-08-06T14:50:54.366Z WARN reservations Retrying reservation for order 5174242, attempt 4 of 5
+2026-08-06T14:50:55.224Z ERROR reservations Reservation failed: stock row locked by trace 74cfc150931d1469
+2026-08-06T14:50:56.055Z INFO reservations Reserved 1 units of SKU 85588 for order 5471775
+2026-08-06T14:50:58.033Z INFO picking Pick list 33392 assigned to zone C2
+2026-08-06T14:51:00.086Z WARN reservations Retrying reservation for order 5448042, attempt 4 of 5
+2026-08-06T14:51:00.197Z INFO gateway GET /api/stock/96177 200 6ms
+2026-08-06T14:51:02.664Z ERROR reservations Reservation failed: stock row locked by trace fe6e08717a81cb67
+2026-08-06T14:51:03.477Z ERROR picking Scanner 21 offline in zone A2

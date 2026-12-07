@@ -1,500 +1,500 @@
-2026-10-31T12:00:00Z WARN search Cache miss ratio 149.58 above threshold 301.92
-2026-10-31T12:00:01Z INFO inventory Reserved 583263 units of sku 113d55d456 in warehouse 54229
-2026-10-31T12:00:02Z ERROR payments Payment provider returned 502 for charge 288dfabd-7acb-5fc7-a8be-328971cae447
-2026-10-31T12:00:03Z ERROR notifier SMTP send failed for recipient "bravo kilo" with code 814453
-2026-10-31T12:00:04Z INFO gateway Accepted connection from 10.43.79.123:3824
-2026-10-31T12:00:05Z WARN search Cache miss ratio 717.93 above threshold 915.40
-2026-10-31T12:00:06Z INFO orders Order bc23779d-669e-4456-659c-6d3594935e85 created with 715499 items total 926.84
-2026-10-31T12:00:07Z INFO gateway GET /api/orders/841299 returned 200 in 3174ms
-2026-10-31T12:00:08Z INFO gateway Accepted connection from 10.161.113.178:2339
-2026-10-31T12:00:09Z INFO billing Invoice 553651 generated for account 0x5e44
-2026-10-31T12:00:10Z INFO gateway Accepted connection from 10.45.211.251:30927
-2026-10-31T12:00:11Z INFO gateway Accepted connection from 10.40.146.92:46872
-2026-10-31T12:00:12Z INFO auth User 97719 logged in from 10.180.75.3 session 80aa5718-c5a5-a2b3-3f73-7f751726033b
-2026-10-31T12:00:13Z INFO orders Order bf14e42a-0f1e-1334-63f3-acdca93bd55f created with 908146 items total 722.39
-2026-10-31T12:00:14Z INFO payments Charge f3980322-2657-da89-0c56-3450a8fb00a5 captured amount 338.06 currency "USD"
-2026-10-31T12:00:15Z ERROR notifier SMTP send failed for recipient "lima promo" with code 860892
-2026-10-31T12:00:16Z INFO inventory Reserved 780144 units of sku 68e405a0e6 in warehouse 660666
-2026-10-31T12:00:17Z ERROR auth Token signature invalid for session e3fc86e5-9ffe-da77-20be-4c05f0ad6c4b from 10.190.110.1
-2026-10-31T12:00:18Z INFO notifier Sent email to user 143734 with template "alpha kilo"
-2026-10-31T12:00:19Z INFO gateway Accepted connection from 10.188.87.33:23423
-2026-10-31T12:00:20Z INFO gateway GET /api/orders/310848 returned 200 in 8438ms
-2026-10-31T12:00:21Z INFO gateway GET /api/orders/467451 returned 200 in 8686ms
-2026-10-31T12:00:22Z INFO orders Order 8afc558e-834a-26f0-4f4c-9fc68b0aa667 created with 234381 items total 238.06
-2026-10-31T12:00:23Z INFO search Query "echo quota" returned 478606 hits in 5696ms
-2026-10-31T12:00:24Z INFO gateway GET /api/orders/68141 returned 200 in 3581ms
-2026-10-31T12:00:25Z WARN gateway Slow upstream 10.24.131.242:30373 took 5090ms
-2026-10-31T12:00:26Z WARN gateway Slow upstream 10.111.109.197:23985 took 1739ms
-2026-10-31T12:00:27Z INFO search Query "refund zulu" returned 799737 hits in 3258ms
-2026-10-31T12:00:28Z INFO auth User 294683 logged in from 10.33.182.208 session 38ee0a12-2bae-bd23-d773-8e3502586688
-2026-10-31T12:00:29Z INFO gateway Accepted connection from 10.63.170.36:45028
-2026-10-31T12:00:30Z INFO gateway Accepted connection from 10.180.58.15:42378
-2026-10-31T12:00:31Z INFO search Query "bravo quota" returned 724356 hits in 8107ms
-2026-10-31T12:00:32Z INFO gateway Accepted connection from 10.127.197.21:9871
-2026-10-31T12:00:33Z INFO gateway GET /api/orders/889135 returned 200 in 5930ms
-2026-10-31T12:00:34Z INFO gateway GET /api/orders/732579 returned 200 in 2458ms
-2026-10-31T12:00:35Z INFO payments Charge 0bade488-7f93-b79f-6c12-9804d01ffe35 captured amount 301.57 currency "USD"
-2026-10-31T12:00:36Z INFO notifier Sent email to user 393180 with template "delta quota"
-2026-10-31T12:00:37Z ERROR payments Payment provider returned 502 for charge c8ec9d72-c7fd-e5ba-a810-b6a5cac8ba7d
-2026-10-31T12:00:38Z INFO gateway Accepted connection from 10.63.91.119:63094
-2026-10-31T12:00:39Z INFO notifier Sent email to user 419397 with template "bravo cart"
-2026-10-31T12:00:40Z INFO search Query "quota alpha" returned 495918 hits in 1194ms
-2026-10-31T12:00:41Z INFO notifier Sent email to user 414027 with template "echo bravo"
-2026-10-31T12:00:42Z INFO orders Order 6a4d2f48-ceb7-9ceb-99e4-6f4a9d2ab6d4 created with 865848 items total 957.73
-2026-10-31T12:00:43Z INFO gateway GET /api/orders/857480 returned 200 in 4078ms
-2026-10-31T12:00:44Z WARN inventory Stock for sku 744713d6d9 below 925804 units
-2026-10-31T12:00:45Z INFO inventory Reserved 561405 units of sku 995bf07530 in warehouse 241948
-2026-10-31T12:00:46Z INFO auth Token refreshed for user 760469 expires in 724291 seconds
-2026-10-31T12:00:47Z INFO gateway GET /api/orders/761873 returned 200 in 5369ms
-2026-10-31T12:00:48Z INFO search Query "lima echo" returned 420840 hits in 4685ms
-2026-10-31T12:00:49Z INFO auth User 764664 logged in from 10.236.73.231 session 395b0601-4915-1353-4444-0d81cec8ed49
-2026-10-31T12:00:50Z INFO gateway Accepted connection from 10.171.82.101:6405
-2026-10-31T12:00:51Z INFO gateway GET /api/orders/642618 returned 200 in 1010ms
-2026-10-31T12:00:52Z INFO search Query "bravo cart" returned 196301 hits in 6673ms
-2026-10-31T12:00:53Z INFO gateway Accepted connection from 10.191.202.250:38359
-2026-10-31T12:00:54Z INFO auth Token refreshed for user 685923 expires in 949362 seconds
-2026-10-31T12:00:55Z INFO inventory Reserved 658182 units of sku 2b882a2980 in warehouse 606027
-2026-10-31T12:00:56Z INFO gateway Accepted connection from 10.114.158.78:55139
-2026-10-31T12:00:57Z INFO notifier Sent email to user 346705 with template "promo delta"
-2026-10-31T12:00:58Z ERROR auth Token signature invalid for session de28364f-71ba-1a8b-3efd-6a7cafc8d25b from 10.194.71.157
-2026-10-31T12:00:59Z ERROR auth Token signature invalid for session 689bcdc2-b043-a6b4-b172-7b80231794cb from 10.12.137.151
-2026-10-31T12:01:00Z INFO gateway GET /api/orders/147202 returned 200 in 6188ms
-2026-10-31T12:01:01Z INFO auth Token refreshed for user 449879 expires in 631297 seconds
-2026-10-31T12:01:02Z INFO gateway GET /api/orders/701190 returned 200 in 6450ms
-2026-10-31T12:01:03Z INFO search Query "bravo echo" returned 299585 hits in 8119ms
-2026-10-31T12:01:04Z INFO auth User 985691 logged in from 10.42.229.209 session 4f0844c5-ddbe-962f-222c-1ed629af0bf4
-2026-10-31T12:01:05Z INFO notifier Sent email to user 435915 with template "echo kilo"
-2026-10-31T12:01:06Z WARN gateway Slow upstream 10.93.205.20:38796 took 1335ms
-2026-10-31T12:01:07Z ERROR auth Token signature invalid for session 4197fdc7-ec08-6d88-05e8-725d789bc3af from 10.142.49.113
-2026-10-31T12:01:08Z INFO notifier Sent email to user 923721 with template "zulu quota"
-2026-10-31T12:01:09Z INFO inventory Reserved 301619 units of sku 04067eb2bf in warehouse 691928
-2026-10-31T12:01:10Z INFO gateway Accepted connection from 10.24.160.183:34231
-2026-10-31T12:01:11Z INFO orders Order 7139c5e3-3c2b-b37f-b6f0-2cfd0723f5c5 created with 546229 items total 218.97
-2026-10-31T12:01:12Z INFO auth User 517333 logged in from 10.227.210.69 session e1897c9e-5313-3af4-4e04-b16929a9b4d7
-2026-10-31T12:01:13Z INFO auth Token refreshed for user 82093 expires in 487792 seconds
-2026-10-31T12:01:14Z INFO gateway Accepted connection from 10.154.58.37:42321
-2026-10-31T12:01:15Z INFO gateway GET /api/orders/469300 returned 200 in 7321ms
-2026-10-31T12:01:16Z ERROR payments Payment provider returned 502 for charge 3ffd4216-807d-9dff-b83e-6afea4bf4526
-2026-10-31T12:01:17Z INFO gateway GET /api/orders/471217 returned 200 in 8422ms
-2026-10-31T12:01:18Z INFO gateway Accepted connection from 10.200.81.5:13850
-2026-10-31T12:01:19Z INFO gateway GET /api/orders/47265 returned 200 in 2900ms
-2026-10-31T12:01:20Z INFO gateway GET /api/orders/968699 returned 200 in 1263ms
-2026-10-31T12:01:21Z INFO search Query "bravo delta" returned 475373 hits in 6066ms
-2026-10-31T12:01:22Z INFO search Query "alpha promo" returned 541913 hits in 1660ms
-2026-10-31T12:01:23Z INFO gateway Accepted connection from 10.238.14.89:35082
-2026-10-31T12:01:24Z INFO auth Token refreshed for user 755827 expires in 205477 seconds
-2026-10-31T12:01:25Z ERROR orders Database timeout after 7619ms on shard 224678 query 0x62b5
-2026-10-31T12:01:26Z WARN gateway Slow upstream 10.19.80.76:42211 took 2319ms
-2026-10-31T12:01:27Z ERROR billing Failed to write /var/lib/billing/batch-619/part-76.parquet with disk usage 76.21 percent
-2026-10-31T12:01:28Z INFO gateway GET /api/orders/257050 returned 200 in 5528ms
-2026-10-31T12:01:29Z INFO search Query "bravo kilo" returned 849985 hits in 7782ms
-2026-10-31T12:01:30Z INFO auth User 388817 logged in from 10.142.66.168 session 3f999ca2-1333-71c3-23cb-7670aa708907
-2026-10-31T12:01:31Z ERROR billing Failed to write /var/lib/billing/batch-629/part-50.parquet with disk usage 824.85 percent
-2026-10-31T12:01:32Z INFO inventory Reserved 508622 units of sku 4d6d9c3f07 in warehouse 292695
-2026-10-31T12:01:33Z ERROR orders Database timeout after 939ms on shard 532475 query 0xf3b7
-2026-10-31T12:01:34Z INFO auth Token refreshed for user 341704 expires in 405028 seconds
-2026-10-31T12:01:35Z INFO auth Token refreshed for user 420264 expires in 314510 seconds
-2026-10-31T12:01:36Z INFO orders Order a17967e7-feea-5333-6a57-2c10ea177333 created with 360661 items total 816.04
-2026-10-31T12:01:37Z INFO search Query "delta alpha" returned 864323 hits in 4178ms
-2026-10-31T12:01:38Z INFO gateway GET /api/orders/224050 returned 200 in 181ms
-2026-10-31T12:01:39Z INFO gateway GET /api/orders/39762 returned 200 in 8836ms
-2026-10-31T12:01:40Z INFO gateway Accepted connection from 10.183.126.215:35082
-2026-10-31T12:01:41Z INFO gateway Accepted connection from 10.232.171.115:45649
-2026-10-31T12:01:42Z INFO gateway Accepted connection from 10.28.225.126:26961
-2026-10-31T12:01:43Z INFO gateway GET /api/orders/477166 returned 200 in 1472ms
-2026-10-31T12:01:44Z INFO inventory Reserved 845982 units of sku 3ad1f42d8f in warehouse 912523
-2026-10-31T12:01:45Z INFO search Query "echo cart" returned 462959 hits in 2604ms
-2026-10-31T12:01:46Z ERROR inventory Lock wait exceeded on row 844318 trace 322367fdbe
-2026-10-31T12:01:47Z INFO gateway Accepted connection from 10.94.218.87:61318
-2026-10-31T12:01:48Z INFO inventory Reserved 887819 units of sku 127e5b431e in warehouse 153689
-2026-10-31T12:01:49Z INFO search Query "cart alpha" returned 763869 hits in 6059ms
-2026-10-31T12:01:50Z INFO billing Invoice 706199 generated for account 0xa56
-2026-10-31T12:01:51Z ERROR payments Payment provider returned 502 for charge a8ba3a01-5419-4632-251e-00f580fc600d
-2026-10-31T12:01:52Z INFO gateway GET /api/orders/182262 returned 200 in 2488ms
-2026-10-31T12:01:53Z INFO auth User 78033 logged in from 10.15.147.13 session 0c2a3b8c-db9d-dca9-7a87-3d8f45cfa903
-2026-10-31T12:01:54Z ERROR auth Token signature invalid for session ec450d3a-425b-9281-c315-3d2c70650e77 from 10.160.173.42
-2026-10-31T12:01:55Z INFO orders Order 51fe886e-556a-da81-3a9c-bb8b94d26600 created with 410909 items total 22.59
-2026-10-31T12:01:56Z INFO auth Token refreshed for user 125252 expires in 28472 seconds
-2026-10-31T12:01:57Z INFO gateway GET /api/orders/94860 returned 200 in 1024ms
-2026-10-31T12:01:58Z INFO notifier Sent email to user 664551 with template "alpha promo"
-2026-10-31T12:01:59Z INFO gateway Accepted connection from 10.246.25.169:43424
-2026-10-31T12:02:00Z INFO search Query "alpha delta" returned 400681 hits in 975ms
-2026-10-31T12:02:01Z INFO payments Charge aa41230b-dde9-2547-bb4a-6e8ac822de90 captured amount 928.06 currency "USD"
-2026-10-31T12:02:02Z INFO gateway GET /api/orders/472982 returned 200 in 7946ms
-2026-10-31T12:02:03Z INFO auth Token refreshed for user 656681 expires in 857496 seconds
-2026-10-31T12:02:04Z INFO inventory Reserved 39383 units of sku 46d7b9df13 in warehouse 894777
-2026-10-31T12:02:05Z ERROR auth Token signature invalid for session 92ebe8e6-d347-bfbf-0ddf-217099540db9 from 10.123.244.211
-2026-10-31T12:02:06Z WARN gateway Slow upstream 10.100.192.212:52001 took 1616ms
-2026-10-31T12:02:07Z INFO search Query "invoice kilo" returned 167678 hits in 861ms
-2026-10-31T12:02:08Z WARN gateway Slow upstream 10.96.148.185:26448 took 4028ms
-2026-10-31T12:02:09Z INFO auth User 80143 logged in from 10.96.111.215 session 389bb781-f69e-dc12-1438-50effa3be671
-2026-10-31T12:02:10Z WARN gateway Slow upstream 10.181.184.133:37276 took 151ms
-2026-10-31T12:02:11Z INFO auth User 413378 logged in from 10.23.7.217 session b0827da1-aff6-f40f-1949-fd88e03b962a
-2026-10-31T12:02:12Z INFO search Query "cart zulu" returned 364024 hits in 2004ms
-2026-10-31T12:02:13Z WARN search Cache miss ratio 552.47 above threshold 590.99
-2026-10-31T12:02:14Z INFO gateway Accepted connection from 10.227.166.195:64022
-2026-10-31T12:02:15Z WARN gateway Slow upstream 10.167.117.151:42379 took 91ms
-2026-10-31T12:02:16Z INFO orders Order f89fe879-e583-1af8-1ae3-399ab9032387 created with 286062 items total 324.03
-2026-10-31T12:02:17Z ERROR notifier SMTP send failed for recipient "kilo invoice" with code 942208
-2026-10-31T12:02:18Z INFO gateway GET /api/orders/410191 returned 200 in 6756ms
-2026-10-31T12:02:19Z INFO auth User 570765 logged in from 10.25.12.185 session 934744d2-3cf3-3514-f83a-0589b125d52f
-2026-10-31T12:02:20Z INFO payments Charge b5b8dafa-a7ba-d409-ec4e-83f31681efea captured amount 88.13 currency "USD"
-2026-10-31T12:02:21Z INFO gateway Accepted connection from 10.218.103.161:57670
-2026-10-31T12:02:22Z INFO gateway GET /api/orders/351621 returned 200 in 5386ms
-2026-10-31T12:02:23Z INFO orders Order eba58c6a-c0e9-6d5a-08bc-f6d4e00c7ce6 created with 503234 items total 325.01
-2026-10-31T12:02:24Z WARN gateway Slow upstream 10.179.210.176:45227 took 4086ms
-2026-10-31T12:02:25Z INFO auth User 980435 logged in from 10.118.189.109 session 26f7dbf8-1365-5cc3-fada-4847374feaae
-2026-10-31T12:02:26Z INFO search Query "refund zulu" returned 839728 hits in 1764ms
-2026-10-31T12:02:27Z ERROR notifier SMTP send failed for recipient "promo alpha" with code 812580
-2026-10-31T12:02:28Z INFO gateway GET /api/orders/438437 returned 200 in 8658ms
-2026-10-31T12:02:29Z INFO search Query "promo cart" returned 195798 hits in 6940ms
-2026-10-31T12:02:30Z INFO orders Order 6c34016a-23db-7250-e79f-9876a3fd07c2 created with 923432 items total 576.76
-2026-10-31T12:02:31Z INFO orders Order 0dce8579-5027-2572-d55d-c026907a01d4 created with 707212 items total 786.33
-2026-10-31T12:02:32Z INFO gateway GET /api/orders/237111 returned 200 in 8727ms
-2026-10-31T12:02:33Z INFO payments Charge a1e63e34-dce6-79c3-cd57-c97991c93343 captured amount 774.22 currency "USD"
-2026-10-31T12:02:34Z INFO orders Order d5554574-3db8-1f3e-e97b-77f71bd48309 created with 890226 items total 572.97
-2026-10-31T12:02:35Z INFO orders Order 2a4bb14c-084a-22d3-7b56-7e2749df9c16 created with 366703 items total 458.08
-2026-10-31T12:02:36Z INFO gateway GET /api/orders/663598 returned 200 in 7980ms
-2026-10-31T12:02:37Z ERROR auth Token signature invalid for session 7b4d8c1b-8866-848b-7c07-b95f6fcade3c from 10.200.123.194
-2026-10-31T12:02:38Z INFO gateway GET /api/orders/295106 returned 200 in 2862ms
-2026-10-31T12:02:39Z WARN search Cache miss ratio 152.42 above threshold 645.13
-2026-10-31T12:02:40Z INFO billing Invoice 786431 generated for account 0x2527
-2026-10-31T12:02:41Z INFO inventory Reserved 608501 units of sku 914e0aa037 in warehouse 790717
-2026-10-31T12:02:42Z INFO search Query "cart refund" returned 457584 hits in 4435ms
-2026-10-31T12:02:43Z INFO auth Token refreshed for user 878275 expires in 736242 seconds
-2026-10-31T12:02:44Z INFO search Query "quota kilo" returned 318237 hits in 4148ms
-2026-10-31T12:02:45Z INFO gateway Accepted connection from 10.18.151.205:9594
-2026-10-31T12:02:46Z INFO payments Charge d4856a25-cc10-b936-78ad-0eb922394ab6 captured amount 714.81 currency "USD"
-2026-10-31T12:02:47Z INFO notifier Sent email to user 890726 with template "kilo delta"
-2026-10-31T12:02:48Z INFO gateway Accepted connection from 10.79.144.250:48224
-2026-10-31T12:02:49Z INFO payments Charge 093d8e72-6797-6cc8-338e-d49a2ac7f2cc captured amount 381.22 currency "USD"
-2026-10-31T12:02:50Z INFO payments Charge c43203c2-eb27-e737-c6c5-21c35b09ac23 captured amount 648.94 currency "USD"
-2026-10-31T12:02:51Z INFO payments Charge 5a49638d-37f2-3d37-ace6-8129e3a89907 captured amount 432.09 currency "USD"
-2026-10-31T12:02:52Z INFO orders Order d1a4043f-52cb-0657-ef35-332f6c6c10e7 created with 833952 items total 302.77
-2026-10-31T12:02:53Z INFO search Query "zulu zulu" returned 132235 hits in 7749ms
-2026-10-31T12:02:54Z INFO payments Charge f121bba4-58ea-f92d-5882-dc150ce70eaa captured amount 143.49 currency "USD"
-2026-10-31T12:02:55Z ERROR auth Token signature invalid for session c1e71d34-e70c-666e-7f94-de79ca96c1d3 from 10.33.27.83
-2026-10-31T12:02:56Z INFO inventory Reserved 96493 units of sku 83c01d677c in warehouse 119397
-2026-10-31T12:02:57Z ERROR auth Token signature invalid for session 01a0b0d8-3ef9-6bc0-7b45-a8fead2a9019 from 10.9.25.234
-2026-10-31T12:02:58Z INFO gateway GET /api/orders/552949 returned 200 in 514ms
-2026-10-31T12:02:59Z INFO gateway Accepted connection from 10.236.136.104:57719
-2026-10-31T12:03:00Z ERROR inventory Lock wait exceeded on row 2721 trace 11ad1ef81a
-2026-10-31T12:03:01Z INFO gateway Accepted connection from 10.90.1.5:3027
-2026-10-31T12:03:02Z INFO payments Charge eee5fb2b-71de-74ad-b372-0dc2ea35d2b9 captured amount 822.37 currency "USD"
-2026-10-31T12:03:03Z INFO gateway GET /api/orders/534702 returned 200 in 632ms
-2026-10-31T12:03:04Z INFO gateway GET /api/orders/836093 returned 200 in 8064ms
-2026-10-31T12:03:05Z INFO gateway GET /api/orders/849261 returned 200 in 8203ms
-2026-10-31T12:03:06Z INFO payments Charge 61d1ebf2-dc34-86fb-215b-9080b81802e9 captured amount 113.46 currency "USD"
-2026-10-31T12:03:07Z ERROR inventory Lock wait exceeded on row 329760 trace 94471147c1
-2026-10-31T12:03:08Z INFO inventory Reserved 357440 units of sku 692c6c948c in warehouse 581560
-2026-10-31T12:03:09Z INFO search Query "alpha lima" returned 606648 hits in 6690ms
-2026-10-31T12:03:10Z INFO gateway GET /api/orders/507579 returned 200 in 4314ms
-2026-10-31T12:03:11Z INFO gateway GET /api/orders/15707 returned 200 in 6740ms
-2026-10-31T12:03:12Z ERROR orders Database timeout after 8583ms on shard 609167 query 0x4c26
-2026-10-31T12:03:13Z INFO auth User 968111 logged in from 10.218.252.211 session f75a58fe-97c3-0864-9e27-774da3c34082
-2026-10-31T12:03:14Z INFO gateway GET /api/orders/387685 returned 200 in 1727ms
-2026-10-31T12:03:15Z WARN gateway Slow upstream 10.116.234.138:23954 took 6352ms
-2026-10-31T12:03:16Z INFO gateway GET /api/orders/913957 returned 200 in 171ms
-2026-10-31T12:03:17Z WARN auth Failed login for user "cart cart" from 10.44.172.146
-2026-10-31T12:03:18Z INFO inventory Reserved 552088 units of sku 0546cab1f6 in warehouse 293565
-2026-10-31T12:03:19Z INFO auth User 459107 logged in from 10.130.6.122 session 2ecfcd4b-a6ef-33e9-4a6d-55dc4a5b8ef7
-2026-10-31T12:03:20Z INFO gateway Accepted connection from 10.137.11.128:6510
-2026-10-31T12:03:21Z INFO inventory Reserved 609625 units of sku 5cec95e4f9 in warehouse 469172
-2026-10-31T12:03:22Z INFO orders Order 4f82f235-ac9b-2dca-52b7-93120c35490e created with 689239 items total 409.13
-2026-10-31T12:03:23Z INFO search Query "quota cart" returned 99726 hits in 7774ms
-2026-10-31T12:03:24Z INFO orders Order 6026d9b3-74d0-09ae-5c7c-cc3ae18b5dc7 created with 349228 items total 692.22
-2026-10-31T12:03:25Z INFO gateway Accepted connection from 10.177.154.93:47862
-2026-10-31T12:03:26Z INFO notifier Sent email to user 387942 with template "promo delta"
-2026-10-31T12:03:27Z INFO orders Order 779cff9f-ed1c-6304-4ed3-f09fe5cc7418 created with 452173 items total 12.82
-2026-10-31T12:03:28Z INFO payments Charge 246ca439-730b-bceb-8380-94d17a317eef captured amount 364.81 currency "USD"
-2026-10-31T12:03:29Z INFO auth Token refreshed for user 775851 expires in 656847 seconds
-2026-10-31T12:03:30Z INFO auth User 340122 logged in from 10.103.215.199 session cca8182d-7a16-044e-c3f0-2028fd50496e
-2026-10-31T12:03:31Z INFO gateway GET /api/orders/188787 returned 200 in 384ms
-2026-10-31T12:03:32Z ERROR inventory Lock wait exceeded on row 448058 trace 0bffa2dd94
-2026-10-31T12:03:33Z INFO payments Charge 0cb72b85-4dc1-0fc3-be11-e98e800907cf captured amount 185.61 currency "USD"
-2026-10-31T12:03:34Z WARN gateway Slow upstream 10.26.0.82:46764 took 421ms
-2026-10-31T12:03:35Z INFO gateway GET /api/orders/743072 returned 200 in 4255ms
-2026-10-31T12:03:36Z ERROR inventory Lock wait exceeded on row 236719 trace 305eb26981
-2026-10-31T12:03:37Z INFO billing Invoice 100692 generated for account 0xcba1
-2026-10-31T12:03:38Z INFO notifier Sent email to user 60234 with template "refund echo"
-2026-10-31T12:03:39Z INFO gateway Accepted connection from 10.10.247.14:13252
-2026-10-31T12:03:40Z INFO auth Token refreshed for user 732616 expires in 621571 seconds
-2026-10-31T12:03:41Z INFO gateway GET /api/orders/104839 returned 200 in 4738ms
-2026-10-31T12:03:42Z INFO gateway Accepted connection from 10.188.237.100:25344
-2026-10-31T12:03:43Z ERROR auth Token signature invalid for session c2e1d4c4-a214-b399-f2b2-56def5be5aac from 10.194.35.213
-2026-10-31T12:03:44Z INFO auth Token refreshed for user 60710 expires in 458810 seconds
-2026-10-31T12:03:45Z INFO gateway GET /api/orders/791739 returned 200 in 7466ms
-2026-10-31T12:03:46Z INFO gateway Accepted connection from 10.162.75.170:54688
-2026-10-31T12:03:47Z INFO gateway GET /api/orders/285578 returned 200 in 4731ms
-2026-10-31T12:03:48Z ERROR payments Payment provider returned 502 for charge b0e78f7e-eac1-8c41-b3da-e00b3e346ba9
-2026-10-31T12:03:49Z WARN gateway Slow upstream 10.86.153.218:10511 took 3522ms
-2026-10-31T12:03:50Z ERROR orders Database timeout after 2923ms on shard 217978 query 0x9fd6
-2026-10-31T12:03:51Z INFO notifier Sent email to user 615794 with template "alpha invoice"
-2026-10-31T12:03:52Z INFO gateway Accepted connection from 10.118.172.67:64454
-2026-10-31T12:03:53Z WARN search Cache miss ratio 653.93 above threshold 531.45
-2026-10-31T12:03:54Z WARN search Cache miss ratio 64.01 above threshold 28.81
-2026-10-31T12:03:55Z WARN auth Failed login for user "alpha cart" from 10.87.184.93
-2026-10-31T12:03:56Z INFO search Query "echo alpha" returned 698473 hits in 6915ms
-2026-10-31T12:03:57Z INFO gateway GET /api/orders/867220 returned 200 in 7789ms
-2026-10-31T12:03:58Z INFO inventory Reserved 697442 units of sku 85c5749637 in warehouse 532004
-2026-10-31T12:03:59Z INFO inventory Reserved 383864 units of sku 339fc6e4a7 in warehouse 125851
-2026-10-31T12:04:00Z WARN gateway Slow upstream 10.105.28.100:27284 took 3775ms
-2026-10-31T12:04:01Z INFO auth User 570362 logged in from 10.38.247.154 session 55486869-fe9e-53cf-41bf-22ad39f09cd0
-2026-10-31T12:04:02Z INFO payments Charge f4dcb730-e85c-efaf-adda-38da5389da95 captured amount 876.12 currency "USD"
-2026-10-31T12:04:03Z ERROR billing Failed to write /var/lib/billing/batch-818/part-40.parquet with disk usage 554.36 percent
-2026-10-31T12:04:04Z INFO auth Token refreshed for user 808428 expires in 197680 seconds
-2026-10-31T12:04:05Z INFO inventory Reserved 417445 units of sku 5b0a796473 in warehouse 68387
-2026-10-31T12:04:06Z INFO gateway GET /api/orders/253233 returned 200 in 438ms
-2026-10-31T12:04:07Z INFO gateway GET /api/orders/33665 returned 200 in 8765ms
-2026-10-31T12:04:08Z INFO gateway GET /api/orders/585126 returned 200 in 5776ms
-2026-10-31T12:04:09Z INFO gateway Accepted connection from 10.24.102.72:6322
-2026-10-31T12:04:10Z INFO auth Token refreshed for user 818731 expires in 302007 seconds
-2026-10-31T12:04:11Z INFO gateway Accepted connection from 10.79.191.195:27530
-2026-10-31T12:04:12Z INFO notifier Sent email to user 224806 with template "kilo kilo"
-2026-10-31T12:04:13Z ERROR auth Token signature invalid for session f7853a92-86df-17f5-4ee0-d44326f26eb3 from 10.237.90.226
-2026-10-31T12:04:14Z INFO gateway GET /api/orders/565343 returned 200 in 7860ms
-2026-10-31T12:04:15Z INFO gateway GET /api/orders/458233 returned 200 in 6165ms
-2026-10-31T12:04:16Z INFO gateway Accepted connection from 10.40.15.254:47404
-2026-10-31T12:04:17Z INFO gateway GET /api/orders/353813 returned 200 in 3545ms
-2026-10-31T12:04:18Z INFO gateway GET /api/orders/419205 returned 200 in 4797ms
-2026-10-31T12:04:19Z INFO gateway Accepted connection from 10.223.224.136:29671
-2026-10-31T12:04:20Z INFO orders Order a4092d88-adfa-8b1b-4a48-c69d5427cf75 created with 736076 items total 257.90
-2026-10-31T12:04:21Z INFO payments Charge 590b8720-0ca1-23b7-1224-061b0f4ee2b5 captured amount 691.15 currency "USD"
-2026-10-31T12:04:22Z INFO gateway GET /api/orders/658327 returned 200 in 3630ms
-2026-10-31T12:04:23Z INFO gateway Accepted connection from 10.159.9.47:9563
-2026-10-31T12:04:24Z WARN gateway Slow upstream 10.23.71.224:49788 took 5868ms
-2026-10-31T12:04:25Z INFO auth User 908534 logged in from 10.131.227.217 session f4b9f8e8-9ca9-1f2c-b234-f75f79247378
-2026-10-31T12:04:26Z INFO gateway GET /api/orders/97879 returned 200 in 6188ms
-2026-10-31T12:04:27Z INFO gateway GET /api/orders/540686 returned 200 in 4735ms
-2026-10-31T12:04:28Z INFO payments Charge 1774a6de-62e8-4bdc-28ee-1bff5a8f703f captured amount 370.82 currency "USD"
-2026-10-31T12:04:29Z INFO gateway GET /api/orders/670709 returned 200 in 8618ms
-2026-10-31T12:04:30Z WARN search Cache miss ratio 913.68 above threshold 492.49
-2026-10-31T12:04:31Z INFO gateway GET /api/orders/649632 returned 200 in 2685ms
-2026-10-31T12:04:32Z INFO gateway GET /api/orders/676445 returned 200 in 4884ms
-2026-10-31T12:04:33Z WARN gateway Slow upstream 10.95.100.228:62634 took 890ms
-2026-10-31T12:04:34Z INFO orders Order 4399f293-a052-ed83-f16d-8218b3aea733 created with 859643 items total 666.93
-2026-10-31T12:04:35Z INFO auth User 223750 logged in from 10.63.213.183 session eb4684aa-2990-d11b-3974-32b72db1b20d
-2026-10-31T12:04:36Z INFO gateway GET /api/orders/596325 returned 200 in 2205ms
-2026-10-31T12:04:37Z INFO auth User 269683 logged in from 10.2.108.64 session c60fc5bc-8105-7a1c-c595-cb7c79c8e6c5
-2026-10-31T12:04:38Z INFO auth Token refreshed for user 839277 expires in 81912 seconds
-2026-10-31T12:04:39Z ERROR inventory Lock wait exceeded on row 813308 trace 7248a060c0
-2026-10-31T12:04:40Z INFO auth Token refreshed for user 187393 expires in 568299 seconds
-2026-10-31T12:04:41Z INFO auth User 777825 logged in from 10.28.86.120 session 06907716-2e0a-d467-ffb6-157f292e08f9
-2026-10-31T12:04:42Z INFO gateway GET /api/orders/3287 returned 200 in 2171ms
-2026-10-31T12:04:43Z INFO search Query "alpha delta" returned 416160 hits in 5695ms
-2026-10-31T12:04:44Z INFO auth User 245344 logged in from 10.225.213.145 session bdc93c89-8b2d-0dcc-7a83-13b810ee7f19
-2026-10-31T12:04:45Z WARN auth Failed login for user "lima kilo" from 10.230.28.81
-2026-10-31T12:04:46Z INFO search Query "quota refund" returned 728242 hits in 1626ms
-2026-10-31T12:04:47Z INFO gateway GET /api/orders/404118 returned 200 in 1896ms
-2026-10-31T12:04:48Z INFO search Query "alpha echo" returned 426599 hits in 8747ms
-2026-10-31T12:04:49Z INFO search Query "zulu promo" returned 266357 hits in 3304ms
-2026-10-31T12:04:50Z ERROR gateway Upstream 10.68.4.24:41113 refused connection on retry 398676 of 5
-2026-10-31T12:04:51Z INFO gateway Accepted connection from 10.246.69.147:32913
-2026-10-31T12:04:52Z INFO auth Token refreshed for user 917022 expires in 425576 seconds
-2026-10-31T12:04:53Z WARN auth Failed login for user "kilo zulu" from 10.149.38.2
-2026-10-31T12:04:54Z ERROR gateway Upstream 10.222.46.54:31027 refused connection on retry 515746 of 5
-2026-10-31T12:04:55Z INFO search Query "invoice refund" returned 171178 hits in 7815ms
-2026-10-31T12:04:56Z ERROR gateway Upstream 10.97.132.143:26933 refused connection on retry 186750 of 5
-2026-10-31T12:04:57Z ERROR gateway Upstream 10.112.6.207:25383 refused connection on retry 98677 of 5
-2026-10-31T12:04:58Z INFO auth User 579788 logged in from 10.238.110.49 session 38f6805b-8e8b-9250-458c-d2dc33eb0c14
-2026-10-31T12:04:59Z ERROR gateway Upstream 10.62.49.66:1195 refused connection on retry 262633 of 5
-2026-10-31T12:05:00Z ERROR gateway Upstream 10.114.92.2:25002 refused connection on retry 803952 of 5
-2026-10-31T12:05:01Z INFO gateway Accepted connection from 10.213.63.152:14191
-2026-10-31T12:05:02Z INFO inventory Reserved 962989 units of sku 1483c4542a in warehouse 403815
-2026-10-31T12:05:03Z WARN inventory Stock for sku 81aa971eba below 44092 units
-2026-10-31T12:05:04Z INFO inventory Reserved 421781 units of sku 0527c6b91d in warehouse 964881
-2026-10-31T12:05:05Z INFO orders Order 0e73d87d-ddf8-1ff0-2eda-770e53b093ee created with 429329 items total 3.52
-2026-10-31T12:05:06Z WARN search Cache miss ratio 580.35 above threshold 623.77
-2026-10-31T12:05:07Z INFO gateway GET /api/orders/883506 returned 200 in 7932ms
-2026-10-31T12:05:08Z WARN auth Failed login for user "lima bravo" from 10.92.126.167
-2026-10-31T12:05:09Z ERROR gateway Upstream 10.38.106.36:48367 refused connection on retry 495457 of 5
-2026-10-31T12:05:10Z INFO gateway Accepted connection from 10.167.187.141:43406
-2026-10-31T12:05:11Z ERROR gateway Upstream 10.206.226.243:1080 refused connection on retry 171586 of 5
-2026-10-31T12:05:12Z INFO gateway Accepted connection from 10.5.169.127:20659
-2026-10-31T12:05:13Z ERROR inventory Lock wait exceeded on row 815324 trace 604601ad35
-2026-10-31T12:05:14Z INFO payments Charge 9092c695-a927-b4f2-67d8-c3bc5cdc33ef captured amount 248.09 currency "USD"
-2026-10-31T12:05:15Z INFO inventory Reserved 899209 units of sku 0d27cdffd0 in warehouse 175626
-2026-10-31T12:05:16Z INFO gateway GET /api/orders/682219 returned 200 in 5356ms
-2026-10-31T12:05:17Z INFO gateway Accepted connection from 10.156.75.63:4405
-2026-10-31T12:05:18Z ERROR payments Payment provider returned 502 for charge a61b53e5-4269-bd81-8f37-8bcff5a1d5f4
-2026-10-31T12:05:19Z ERROR orders Database timeout after 2836ms on shard 425381 query 0xf3b
-2026-10-31T12:05:20Z ERROR billing Failed to write /var/lib/billing/batch-65/part-57.parquet with disk usage 365.81 percent
-2026-10-31T12:05:21Z INFO inventory Reserved 910546 units of sku 575bb21ba4 in warehouse 885972
-2026-10-31T12:05:22Z INFO gateway Accepted connection from 10.34.155.227:23886
-2026-10-31T12:05:23Z ERROR gateway Upstream 10.54.212.17:40609 refused connection on retry 505636 of 5
-2026-10-31T12:05:24Z INFO search Query "echo refund" returned 860812 hits in 5453ms
-2026-10-31T12:05:25Z INFO inventory Reserved 171389 units of sku 39be0440a1 in warehouse 408845
-2026-10-31T12:05:26Z INFO orders Order c6b311c8-3b1d-6e74-a51f-fb4fbb7ee4d3 created with 737399 items total 737.09
-2026-10-31T12:05:27Z INFO auth User 325092 logged in from 10.144.224.231 session f9521c5e-8281-f343-6031-f58ca7e8e617
-2026-10-31T12:05:28Z WARN gateway Slow upstream 10.106.86.62:53781 took 7803ms
-2026-10-31T12:05:29Z ERROR payments Payment provider returned 502 for charge 9326c851-cb9c-24e3-3a0f-ee3fbca11e03
-2026-10-31T12:05:30Z WARN auth Failed login for user "bravo lima" from 10.238.180.254
-2026-10-31T12:05:31Z ERROR auth Token signature invalid for session cfa1bec6-db7d-0554-7c0f-ce80ab043594 from 10.14.200.63
-2026-10-31T12:05:32Z INFO orders Order cc47aa37-be71-2f5e-80a9-cdcabf25d67d created with 975647 items total 662.25
-2026-10-31T12:05:33Z INFO gateway Accepted connection from 10.158.217.144:10064
-2026-10-31T12:05:34Z INFO gateway Accepted connection from 10.207.154.80:3486
-2026-10-31T12:05:35Z INFO billing Invoice 466102 generated for account 0x3b56
-2026-10-31T12:05:36Z INFO auth Token refreshed for user 150646 expires in 651666 seconds
-2026-10-31T12:05:37Z ERROR gateway Upstream 10.128.187.89:63922 refused connection on retry 434041 of 5
-2026-10-31T12:05:38Z INFO gateway Accepted connection from 10.114.159.188:31103
-2026-10-31T12:05:39Z INFO auth Token refreshed for user 471937 expires in 57640 seconds
-2026-10-31T12:05:40Z ERROR auth Token signature invalid for session 1451a0d6-0d5d-b36f-b002-2300f26beae2 from 10.161.93.125
-2026-10-31T12:05:41Z INFO gateway Accepted connection from 10.235.203.38:58474
-2026-10-31T12:05:42Z INFO notifier Sent email to user 174484 with template "cart zulu"
-2026-10-31T12:05:43Z INFO notifier Sent email to user 631740 with template "zulu refund"
-2026-10-31T12:05:44Z INFO gateway GET /api/orders/861485 returned 200 in 2478ms
-2026-10-31T12:05:45Z ERROR gateway Upstream 10.218.152.111:55886 refused connection on retry 468471 of 5
-2026-10-31T12:05:46Z INFO payments Charge 41965bb7-4fa9-710b-2587-a89799be511a captured amount 393.61 currency "USD"
-2026-10-31T12:05:47Z INFO inventory Reserved 683033 units of sku 5def3b4498 in warehouse 766214
-2026-10-31T12:05:48Z INFO gateway Accepted connection from 10.16.237.110:11766
-2026-10-31T12:05:49Z INFO search Query "refund alpha" returned 527861 hits in 6976ms
-2026-10-31T12:05:50Z ERROR gateway Upstream 10.177.238.162:45979 refused connection on retry 24013 of 5
-2026-10-31T12:05:51Z ERROR inventory Lock wait exceeded on row 312654 trace 03e7ae0876
-2026-10-31T12:05:52Z INFO notifier Sent email to user 938076 with template "invoice echo"
-2026-10-31T12:05:53Z ERROR gateway Upstream 10.35.201.245:27235 refused connection on retry 722230 of 5
-2026-10-31T12:05:54Z INFO search Query "bravo promo" returned 174449 hits in 4375ms
-2026-10-31T12:05:55Z INFO inventory Reserved 114455 units of sku 4723dfdef0 in warehouse 842737
-2026-10-31T12:05:56Z ERROR gateway Upstream 10.2.200.104:34486 refused connection on retry 436916 of 5
-2026-10-31T12:05:57Z WARN gateway Slow upstream 10.60.188.98:50657 took 7909ms
-2026-10-31T12:05:58Z INFO gateway GET /api/orders/679426 returned 200 in 5705ms
-2026-10-31T12:05:59Z INFO gateway Accepted connection from 10.78.154.230:40197
-2026-10-31T12:06:00Z ERROR gateway Upstream 10.210.245.226:42782 refused connection on retry 359323 of 5
-2026-10-31T12:06:01Z INFO inventory Reserved 636385 units of sku 232cceff2b in warehouse 135875
-2026-10-31T12:06:02Z INFO inventory Reserved 361884 units of sku 3d09f88d35 in warehouse 861630
-2026-10-31T12:06:03Z INFO gateway Accepted connection from 10.244.95.82:49950
-2026-10-31T12:06:04Z INFO orders Order 954d86df-9113-c32d-6667-2eafe038a78f created with 783591 items total 462.96
-2026-10-31T12:06:05Z INFO inventory Reserved 291470 units of sku 6831315f21 in warehouse 202341
-2026-10-31T12:06:06Z INFO gateway Accepted connection from 10.175.4.201:36045
-2026-10-31T12:06:07Z INFO orders Order 1750db3f-f51c-9d0e-2a58-a0ec1d200a00 created with 374932 items total 46.65
-2026-10-31T12:06:08Z INFO auth User 109729 logged in from 10.55.60.95 session 678deaff-73d4-402d-5a35-82d26e33e8d9
-2026-10-31T12:06:09Z INFO billing Invoice 210636 generated for account 0x6f7
-2026-10-31T12:06:10Z INFO orders Order dc239620-22cf-8c70-6681-360db3351612 created with 131138 items total 838.20
-2026-10-31T12:06:11Z INFO search Query "lima promo" returned 281033 hits in 1406ms
-2026-10-31T12:06:12Z ERROR billing Failed to write /var/lib/billing/batch-669/part-35.parquet with disk usage 810.25 percent
-2026-10-31T12:06:13Z INFO gateway Accepted connection from 10.148.130.173:31726
-2026-10-31T12:06:14Z INFO orders Order 5f6905c3-082f-d36a-6886-1b50fe2dfd0a created with 702064 items total 476.41
-2026-10-31T12:06:15Z WARN auth Failed login for user "kilo echo" from 10.167.31.49
-2026-10-31T12:06:16Z INFO gateway GET /api/orders/516261 returned 200 in 2142ms
-2026-10-31T12:06:17Z INFO orders Order a51ae9a5-5d8d-7e5e-edf7-b1c3d01f9529 created with 236607 items total 893.64
-2026-10-31T12:06:18Z WARN auth Failed login for user "cart zulu" from 10.243.208.39
-2026-10-31T12:06:19Z ERROR gateway Upstream 10.32.164.211:30591 refused connection on retry 771077 of 5
-2026-10-31T12:06:20Z INFO gateway GET /api/orders/952811 returned 200 in 2870ms
-2026-10-31T12:06:21Z INFO payments Charge cefb1125-abf4-6854-3875-95c80ccf095c captured amount 972.09 currency "USD"
-2026-10-31T12:06:22Z INFO auth Token refreshed for user 984799 expires in 270078 seconds
-2026-10-31T12:06:23Z INFO gateway Accepted connection from 10.146.95.128:17874
-2026-10-31T12:06:24Z INFO search Query "bravo delta" returned 133092 hits in 4256ms
-2026-10-31T12:06:25Z ERROR orders Database timeout after 2616ms on shard 246946 query 0xac6f
-2026-10-31T12:06:26Z INFO search Query "echo lima" returned 383377 hits in 8205ms
-2026-10-31T12:06:27Z ERROR notifier SMTP send failed for recipient "bravo bravo" with code 644023
-2026-10-31T12:06:28Z INFO payments Charge e6142318-e8bd-cb06-14c2-f47b4720f823 captured amount 723.34 currency "USD"
-2026-10-31T12:06:29Z INFO auth Token refreshed for user 906895 expires in 207210 seconds
-2026-10-31T12:06:30Z ERROR gateway Upstream 10.227.34.196:28049 refused connection on retry 964742 of 5
-2026-10-31T12:06:31Z ERROR payments Payment provider returned 502 for charge 5cb152bc-145e-e143-29d1-34a1e2e1e40b
-2026-10-31T12:06:32Z ERROR gateway Upstream 10.46.33.166:36497 refused connection on retry 687839 of 5
-2026-10-31T12:06:33Z ERROR gateway Upstream 10.250.140.125:60748 refused connection on retry 411929 of 5
-2026-10-31T12:06:34Z INFO auth Token refreshed for user 545607 expires in 840754 seconds
-2026-10-31T12:06:35Z ERROR inventory Lock wait exceeded on row 256205 trace 614c860c17
-2026-10-31T12:06:36Z WARN inventory Stock for sku 5da227146c below 295493 units
-2026-10-31T12:06:37Z INFO inventory Reserved 200568 units of sku 865626af66 in warehouse 736937
-2026-10-31T12:06:38Z WARN inventory Stock for sku 604940baa6 below 656734 units
-2026-10-31T12:06:39Z INFO gateway GET /api/orders/454599 returned 200 in 5259ms
-2026-10-31T12:06:40Z INFO search Query "promo refund" returned 566060 hits in 3217ms
-2026-10-31T12:06:41Z INFO notifier Sent email to user 890611 with template "promo bravo"
-2026-10-31T12:06:42Z INFO gateway GET /api/orders/63232 returned 200 in 5789ms
-2026-10-31T12:06:43Z INFO payments Charge a4b7c79e-2ca6-71c1-af66-93dc417d633e captured amount 467.25 currency "USD"
-2026-10-31T12:06:44Z INFO notifier Sent email to user 308271 with template "quota invoice"
-2026-10-31T12:06:45Z WARN auth Failed login for user "lima delta" from 10.75.234.209
-2026-10-31T12:06:46Z ERROR gateway Upstream 10.157.67.83:19485 refused connection on retry 814758 of 5
-2026-10-31T12:06:47Z INFO gateway GET /api/orders/37140 returned 200 in 2137ms
-2026-10-31T12:06:48Z INFO auth User 934113 logged in from 10.221.50.199 session a135d12b-178f-f282-ef63-bbf19853058b
-2026-10-31T12:06:49Z INFO gateway Accepted connection from 10.232.250.239:56473
-2026-10-31T12:06:50Z INFO orders Order b351cfbe-7022-fb96-f1dc-e780fc9d9b31 created with 483017 items total 122.28
-2026-10-31T12:06:51Z INFO search Query "echo quota" returned 115585 hits in 1568ms
-2026-10-31T12:06:52Z INFO inventory Reserved 247754 units of sku 08a945ba7e in warehouse 516347
-2026-10-31T12:06:53Z INFO auth User 189019 logged in from 10.211.68.171 session 92c3118a-d310-6b56-c352-e8e5ebc63644
-2026-10-31T12:06:54Z INFO billing Invoice 46524 generated for account 0xfba8
-2026-10-31T12:06:55Z ERROR notifier SMTP send failed for recipient "promo refund" with code 586057
-2026-10-31T12:06:56Z INFO gateway Accepted connection from 10.153.208.25:41094
-2026-10-31T12:06:57Z INFO orders Order 736ede07-6c8d-3942-3aae-6188f96f5514 created with 534823 items total 816.58
-2026-10-31T12:06:58Z INFO gateway Accepted connection from 10.226.190.219:15846
-2026-10-31T12:06:59Z ERROR auth Token signature invalid for session 97e42552-0392-fd62-7655-9b61bfd829d8 from 10.124.127.167
-2026-10-31T12:07:00Z INFO payments Charge bd8fae3a-12d4-3a8e-5786-f2631e3b7da1 captured amount 7.86 currency "USD"
-2026-10-31T12:07:01Z INFO inventory Reserved 940748 units of sku 718ffcb998 in warehouse 654048
-2026-10-31T12:07:02Z INFO gateway GET /api/orders/277624 returned 200 in 6158ms
-2026-10-31T12:07:03Z INFO billing Invoice 905760 generated for account 0x5606
-2026-10-31T12:07:04Z INFO payments Charge 0417c30a-bae0-2126-4533-7256a965a2ca captured amount 651.97 currency "USD"
-2026-10-31T12:07:05Z INFO gateway GET /api/orders/196542 returned 200 in 5972ms
-2026-10-31T12:07:06Z ERROR billing Failed to write /var/lib/billing/batch-950/part-57.parquet with disk usage 100.10 percent
-2026-10-31T12:07:07Z WARN search Cache miss ratio 320.38 above threshold 365.22
-2026-10-31T12:07:08Z INFO gateway Accepted connection from 10.142.154.167:14826
-2026-10-31T12:07:09Z INFO orders Order 5dd5f95f-68a6-8fd9-2c03-4374ed76371e created with 977739 items total 455.99
-2026-10-31T12:07:10Z INFO billing Invoice 418353 generated for account 0x7496
-2026-10-31T12:07:11Z INFO gateway GET /api/orders/157572 returned 200 in 5481ms
-2026-10-31T12:07:12Z WARN auth Failed login for user "kilo echo" from 10.227.59.23
-2026-10-31T12:07:13Z INFO inventory Reserved 963324 units of sku 23ed168acc in warehouse 675695
-2026-10-31T12:07:14Z INFO orders Order faf46a77-4440-535e-c840-5d0a0fbdb37f created with 130175 items total 781.97
-2026-10-31T12:07:15Z INFO gateway GET /api/orders/675512 returned 200 in 8482ms
-2026-10-31T12:07:16Z WARN inventory Stock for sku 8d6f5b634a below 499483 units
-2026-10-31T12:07:17Z INFO search Query "kilo delta" returned 630614 hits in 1308ms
-2026-10-31T12:07:18Z INFO gateway Accepted connection from 10.177.136.95:1118
-2026-10-31T12:07:19Z ERROR auth Token signature invalid for session b720e083-f97a-ed24-5b16-220e60a1db40 from 10.91.28.132
-2026-10-31T12:07:20Z INFO orders Order d41dcf02-79da-19d9-02e5-0a4efe554cd8 created with 933445 items total 451.58
-2026-10-31T12:07:21Z ERROR gateway Upstream 10.216.136.204:60549 refused connection on retry 667157 of 5
-2026-10-31T12:07:22Z WARN auth Failed login for user "bravo invoice" from 10.226.171.103
-2026-10-31T12:07:23Z INFO gateway GET /api/orders/384458 returned 200 in 4114ms
-2026-10-31T12:07:24Z INFO gateway GET /api/orders/749444 returned 200 in 6824ms
-2026-10-31T12:07:25Z INFO search Query "alpha bravo" returned 946203 hits in 5871ms
-2026-10-31T12:07:26Z INFO orders Order e0fc7cc5-bff2-5e00-0e14-93dd0329eb0d created with 889896 items total 296.99
-2026-10-31T12:07:27Z INFO billing Invoice 278419 generated for account 0x9100
-2026-10-31T12:07:28Z INFO auth Token refreshed for user 288898 expires in 419725 seconds
-2026-10-31T12:07:29Z INFO notifier Sent email to user 44992 with template "alpha cart"
-2026-10-31T12:07:30Z ERROR gateway Upstream 10.7.121.177:45361 refused connection on retry 571243 of 5
-2026-10-31T12:07:31Z INFO inventory Reserved 218245 units of sku 7c44659990 in warehouse 343571
-2026-10-31T12:07:32Z ERROR gateway Upstream 10.107.241.235:48374 refused connection on retry 458693 of 5
-2026-10-31T12:07:33Z ERROR gateway Upstream 10.201.105.218:43402 refused connection on retry 791571 of 5
-2026-10-31T12:07:34Z INFO payments Charge 83c199de-75e3-8f12-bb56-3da68a40b05c captured amount 229.80 currency "USD"
-2026-10-31T12:07:35Z INFO payments Charge 1d1f2aba-772b-646e-e5ea-c255df92e2c0 captured amount 689.42 currency "USD"
-2026-10-31T12:07:36Z ERROR orders Database timeout after 1268ms on shard 643043 query 0xf275
-2026-10-31T12:07:37Z ERROR payments Payment provider returned 502 for charge 30320880-09d1-85c1-b0d6-7c7ad355a2b0
-2026-10-31T12:07:38Z INFO search Query "kilo lima" returned 38979 hits in 3630ms
-2026-10-31T12:07:39Z INFO auth User 780311 logged in from 10.229.93.35 session 1fb01fa9-60b9-2087-b54a-3619b587c47f
-2026-10-31T12:07:40Z INFO payments Charge 161c35e4-1cfd-acac-4fe6-2fb890058d75 captured amount 193.37 currency "USD"
-2026-10-31T12:07:41Z INFO auth User 631893 logged in from 10.56.52.200 session 9d4becf0-50cb-0fba-8dd8-95beee3adaa6
-2026-10-31T12:07:42Z INFO auth User 338802 logged in from 10.154.224.201 session e9150124-d1b5-e3d4-8b29-9719c83c6c83
-2026-10-31T12:07:43Z INFO auth User 58867 logged in from 10.104.249.90 session f13cd1f9-3082-dc88-dfd8-b24736e46f2e
-2026-10-31T12:07:44Z INFO gateway GET /api/orders/400534 returned 200 in 4535ms
-2026-10-31T12:07:45Z INFO search Query "kilo promo" returned 296805 hits in 7289ms
-2026-10-31T12:07:46Z INFO auth User 154164 logged in from 10.120.232.4 session 3327b7bf-220a-1eb2-d35c-32fb926dc2b1
-2026-10-31T12:07:47Z INFO orders Order c004abce-94ac-b909-acab-2e035a7c7862 created with 658746 items total 285.90
-2026-10-31T12:07:48Z WARN gateway Slow upstream 10.55.175.218:7300 took 6761ms
-2026-10-31T12:07:49Z INFO auth User 790963 logged in from 10.192.233.165 session ff9e5148-7e42-0b52-ffa2-80438d0d86a6
-2026-10-31T12:07:50Z INFO billing Invoice 643112 generated for account 0x346b
-2026-10-31T12:07:51Z INFO orders Order 13936589-1e3a-99fb-9dc1-6f8a2237e0ca created with 486967 items total 96.93
-2026-10-31T12:07:52Z INFO notifier Sent email to user 128921 with template "alpha zulu"
-2026-10-31T12:07:53Z INFO orders Order 33fbea41-3e9d-058c-d61f-62fccaf7f122 created with 124187 items total 237.83
-2026-10-31T12:07:54Z INFO gateway Accepted connection from 10.26.226.156:31810
-2026-10-31T12:07:55Z INFO search Query "delta quota" returned 210111 hits in 3432ms
-2026-10-31T12:07:56Z INFO orders Order 4e7c4fcf-c9e3-3ff9-5408-ce403c2bc2ae created with 587491 items total 572.87
-2026-10-31T12:07:57Z WARN gateway Slow upstream 10.145.24.215:31569 took 4561ms
-2026-10-31T12:07:58Z WARN auth Failed login for user "delta invoice" from 10.41.59.134
-2026-10-31T12:07:59Z INFO inventory Reserved 968527 units of sku 8a34bdb7c8 in warehouse 880997
-2026-10-31T12:08:00Z INFO search Query "delta promo" returned 586501 hits in 361ms
-2026-10-31T12:08:01Z WARN gateway Slow upstream 10.122.139.106:22894 took 5116ms
-2026-10-31T12:08:02Z ERROR gateway Upstream 10.26.27.249:27394 refused connection on retry 104273 of 5
-2026-10-31T12:08:03Z WARN inventory Stock for sku 892ce41ff8 below 996719 units
-2026-10-31T12:08:04Z INFO auth Token refreshed for user 498664 expires in 625258 seconds
-2026-10-31T12:08:05Z INFO payments Charge 5cca7761-ee37-9dd2-539b-464be8022021 captured amount 78.56 currency "USD"
-2026-10-31T12:08:06Z WARN auth Failed login for user "quota bravo" from 10.218.112.35
-2026-10-31T12:08:07Z WARN inventory Stock for sku 2df93e5540 below 990532 units
-2026-10-31T12:08:08Z INFO payments Charge b8c85758-30f5-ab8d-8e36-5dd733e87d77 captured amount 448.08 currency "USD"
-2026-10-31T12:08:09Z WARN inventory Stock for sku 419336461f below 119895 units
-2026-10-31T12:08:10Z INFO auth Token refreshed for user 564509 expires in 834618 seconds
-2026-10-31T12:08:11Z INFO auth User 436381 logged in from 10.197.224.237 session f6556f39-6e47-23a6-7d31-e015051d46bc
-2026-10-31T12:08:12Z WARN gateway Slow upstream 10.189.81.21:13878 took 7706ms
-2026-10-31T12:08:13Z ERROR gateway Upstream 10.10.9.3:2735 refused connection on retry 703919 of 5
-2026-10-31T12:08:14Z INFO inventory Reserved 905963 units of sku 569a420050 in warehouse 875602
-2026-10-31T12:08:15Z INFO payments Charge 4b650c5c-a884-0533-efa1-3072793932b7 captured amount 852.90 currency "USD"
-2026-10-31T12:08:16Z ERROR auth Token signature invalid for session e26ecda8-082d-a3b9-a20f-45daff192ea8 from 10.183.64.79
-2026-10-31T12:08:17Z INFO gateway GET /api/orders/42858 returned 200 in 4531ms
-2026-10-31T12:08:18Z INFO search Query "cart delta" returned 758168 hits in 3874ms
-2026-10-31T12:08:19Z INFO gateway GET /api/orders/15141 returned 200 in 4894ms
+2026-09-14T03:17:41.762Z WARN db Pool usage 81% (44 of 50 connections)
+2026-09-14T03:17:43.792Z ERROR api Request d4713d60-c8a7-4639-ab11-67b367a9c378 failed validation: missing field "sku"
+2026-09-14T03:17:45.298Z ERROR api Request 37ebdcd9-e87a-4613-a443-df789558867f failed validation: missing field "qty"
+2026-09-14T03:17:45.910Z INFO api GET /api/cart 200 84ms
+2026-09-14T03:17:48.131Z INFO auth User 88892 logged in from 172.16.4.81
+2026-09-14T03:17:48.473Z INFO api GET /healthz 200 47ms
+2026-09-14T03:17:48.925Z INFO api GET /api/orders 200 60ms
+2026-09-14T03:17:49.802Z INFO api GET /api/account 200 66ms
+2026-09-14T03:17:51.977Z INFO api GET /api/orders 200 12ms
+2026-09-14T03:17:54.264Z INFO auth User 11840 logged in from 172.16.2.186
+2026-09-14T03:17:54.308Z WARN db Pool usage 99% (47 of 50 connections)
+2026-09-14T03:17:55.712Z WARN db Pool usage 87% (45 of 50 connections)
+2026-09-14T03:17:56.009Z INFO auth User 35043 logged in from 172.16.7.63
+2026-09-14T03:17:56.632Z INFO auth User 81170 logged in from 172.16.14.25
+2026-09-14T03:17:57.982Z INFO api GET /api/account 200 67ms
+2026-09-14T03:18:00.279Z INFO api GET /api/orders 200 20ms
+2026-09-14T03:18:02.532Z INFO api GET /api/products 200 82ms
+2026-09-14T03:18:03.750Z INFO api GET /api/checkout/session 200 16ms
+2026-09-14T03:18:05.366Z INFO api GET /api/orders 200 78ms
+2026-09-14T03:18:06.159Z INFO api GET /api/products 200 28ms
+2026-09-14T03:18:07.264Z INFO api GET /api/checkout/session 200 13ms
+2026-09-14T03:18:07.837Z INFO api GET /api/products 200 9ms
+2026-09-14T03:18:10.091Z WARN db Pool usage 92% (48 of 50 connections)
+2026-09-14T03:18:11.095Z INFO api GET /api/products 200 80ms
+2026-09-14T03:18:12.852Z WARN db Pool usage 98% (44 of 50 connections)
+2026-09-14T03:18:14.355Z INFO api GET /api/cart 200 46ms
+2026-09-14T03:18:16.387Z INFO auth User 86949 logged in from 172.16.10.218
+2026-09-14T03:18:16.493Z INFO api GET /healthz 200 39ms
+2026-09-14T03:18:17.436Z INFO api GET /api/orders 200 26ms
+2026-09-14T03:18:17.730Z INFO api GET /api/cart 200 23ms
+2026-09-14T03:18:18.666Z WARN db Pool usage 81% (49 of 50 connections)
+2026-09-14T03:18:20.894Z INFO auth User 88927 logged in from 172.16.2.8
+2026-09-14T03:18:21.706Z INFO api GET /api/account 200 78ms
+2026-09-14T03:18:22.120Z INFO api GET /api/orders 200 19ms
+2026-09-14T03:18:22.248Z INFO api GET /api/products 200 28ms
+2026-09-14T03:18:24.250Z INFO auth User 37600 logged in from 172.16.1.241
+2026-09-14T03:18:26.519Z INFO auth User 65786 logged in from 172.16.3.215
+2026-09-14T03:18:27.463Z INFO api GET /api/cart 200 87ms
+2026-09-14T03:18:29.289Z INFO api GET /api/products 200 12ms
+2026-09-14T03:18:29.490Z INFO api GET /api/account 200 17ms
+2026-09-14T03:18:31.132Z INFO auth User 36129 logged in from 172.16.8.93
+2026-09-14T03:18:33.098Z ERROR auth Token signature invalid for session 91dc59ef-eb21-43f6-a6fd-68e8d69c91c2 from 172.16.5.180
+2026-09-14T03:18:33.375Z INFO auth User 98631 logged in from 172.16.5.218
+2026-09-14T03:18:35.583Z INFO api GET /api/orders 200 20ms
+2026-09-14T03:18:37.434Z INFO api GET /healthz 200 27ms
+2026-09-14T03:18:39.152Z INFO api GET /api/account 200 70ms
+2026-09-14T03:18:40.654Z ERROR auth Token signature invalid for session 403d1f83-a859-490c-9670-f668637e0edc from 172.16.4.145
+2026-09-14T03:18:42.569Z INFO auth User 20364 logged in from 172.16.10.191
+2026-09-14T03:18:43.759Z INFO api GET /api/products 200 35ms
+2026-09-14T03:18:45.772Z INFO auth User 56166 logged in from 172.16.9.174
+2026-09-14T03:18:48.355Z INFO api GET /api/products 200 44ms
+2026-09-14T03:18:50.092Z INFO api GET /healthz 200 15ms
+2026-09-14T03:18:50.919Z INFO api GET /healthz 200 47ms
+2026-09-14T03:18:51.872Z INFO api GET /healthz 200 62ms
+2026-09-14T03:18:54.239Z INFO api GET /api/checkout/session 200 9ms
+2026-09-14T03:18:56.603Z INFO api GET /api/checkout/session 200 89ms
+2026-09-14T03:18:57.321Z INFO auth User 68373 logged in from 172.16.2.68
+2026-09-14T03:18:59.189Z INFO auth User 79150 logged in from 172.16.15.234
+2026-09-14T03:18:59.229Z INFO api GET /api/cart 200 68ms
+2026-09-14T03:19:01.181Z INFO api GET /api/cart 200 58ms
+2026-09-14T03:19:01.562Z INFO api GET /healthz 200 21ms
+2026-09-14T03:19:03.247Z ERROR api Request 50f0fc2b-6ae0-4d52-adb3-28cbf3158c0c failed validation: missing field "email"
+2026-09-14T03:19:03.296Z INFO api GET /healthz 200 72ms
+2026-09-14T03:19:04.116Z INFO api GET /api/cart 200 82ms
+2026-09-14T03:19:05.394Z INFO auth User 46697 logged in from 172.16.5.27
+2026-09-14T03:19:07.058Z INFO api GET /healthz 200 15ms
+2026-09-14T03:19:08.953Z INFO api GET /api/cart 200 37ms
+2026-09-14T03:19:11.126Z INFO api GET /healthz 200 87ms
+2026-09-14T03:19:11.798Z INFO api GET /api/orders 200 7ms
+2026-09-14T03:19:12.680Z INFO api GET /healthz 200 38ms
+2026-09-14T03:19:14.222Z INFO api GET /api/account 200 10ms
+2026-09-14T03:19:16.750Z WARN db Pool usage 100% (47 of 50 connections)
+2026-09-14T03:19:18.668Z INFO auth User 93904 logged in from 172.16.13.97
+2026-09-14T03:19:19.438Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.6.98:5432)
+2026-09-14T03:19:19.514Z INFO api GET /api/products 200 24ms
+2026-09-14T03:19:20.936Z INFO api GET /api/orders 200 16ms
+2026-09-14T03:19:23.517Z INFO api GET /api/cart 200 10ms
+2026-09-14T03:19:24.169Z INFO api GET /api/account 200 42ms
+2026-09-14T03:19:26.455Z INFO api GET /api/products 200 42ms
+2026-09-14T03:19:27.476Z INFO api GET /api/cart 200 44ms
+2026-09-14T03:19:29.658Z INFO api GET /healthz 200 14ms
+2026-09-14T03:19:31.043Z INFO api GET /api/orders 200 58ms
+2026-09-14T03:19:33.380Z INFO api GET /api/checkout/session 200 65ms
+2026-09-14T03:19:34.827Z INFO api GET /api/cart 200 66ms
+2026-09-14T03:19:36.905Z INFO api GET /api/checkout/session 200 9ms
+2026-09-14T03:19:37.582Z INFO api GET /api/products 200 85ms
+2026-09-14T03:19:37.978Z INFO api GET /api/cart 200 15ms
+2026-09-14T03:19:38.923Z INFO api GET /api/cart 200 54ms
+2026-09-14T03:19:40.576Z INFO api GET /api/account 200 71ms
+2026-09-14T03:19:42.617Z INFO api GET /api/account 200 32ms
+2026-09-14T03:19:44.165Z INFO api GET /api/products 200 38ms
+2026-09-14T03:19:44.887Z INFO api GET /api/checkout/session 200 29ms
+2026-09-14T03:19:45.188Z INFO api GET /healthz 200 8ms
+2026-09-14T03:19:47.077Z ERROR auth Token signature invalid for session 1e70e799-33a1-41c2-ad4a-b155c09fcd8f from 172.16.15.103
+2026-09-14T03:19:47.289Z INFO api GET /api/products 200 84ms
+2026-09-14T03:19:48.139Z INFO api GET /api/checkout/session 200 53ms
+2026-09-14T03:19:48.798Z INFO api GET /api/cart 200 81ms
+2026-09-14T03:19:49.445Z ERROR api Request ae0fdbc8-a36b-4b01-a7e9-8363905c053b failed validation: missing field "sku"
+2026-09-14T03:19:51.514Z ERROR auth Token signature invalid for session 528cc241-e345-4c72-aac3-9204ade7cef3 from 172.16.15.129
+2026-09-14T03:19:52.381Z INFO auth User 81147 logged in from 172.16.7.4
+2026-09-14T03:19:53.724Z INFO api GET /api/orders 200 9ms
+2026-09-14T03:19:54.816Z INFO api GET /api/account 200 24ms
+2026-09-14T03:19:57.243Z WARN db Pool usage 89% (47 of 50 connections)
+2026-09-14T03:19:57.629Z INFO api GET /api/account 200 10ms
+2026-09-14T03:19:58.203Z INFO api GET /api/cart 200 43ms
+2026-09-14T03:20:00.080Z INFO api GET /api/orders 200 25ms
+2026-09-14T03:20:02.007Z INFO auth User 58669 logged in from 172.16.12.232
+2026-09-14T03:20:02.184Z INFO api GET /api/account 200 16ms
+2026-09-14T03:20:04.345Z INFO auth User 88661 logged in from 172.16.2.193
+2026-09-14T03:20:05.229Z INFO api GET /api/orders 200 73ms
+2026-09-14T03:20:06.980Z ERROR auth Token signature invalid for session d872298c-7b72-490b-b8f8-f071d360da69 from 172.16.12.157
+2026-09-14T03:20:07.103Z INFO api GET /healthz 200 5ms
+2026-09-14T03:20:08.381Z INFO auth User 76434 logged in from 172.16.8.87
+2026-09-14T03:20:09.494Z INFO api GET /api/orders 200 57ms
+2026-09-14T03:20:11.105Z INFO api GET /api/cart 200 25ms
+2026-09-14T03:20:11.666Z INFO auth User 41319 logged in from 172.16.9.188
+2026-09-14T03:20:11.933Z WARN db Pool usage 81% (47 of 50 connections)
+2026-09-14T03:20:13.987Z INFO api GET /api/account 200 15ms
+2026-09-14T03:20:14.647Z INFO auth User 56238 logged in from 172.16.13.11
+2026-09-14T03:20:16.270Z INFO api GET /api/checkout/session 200 11ms
+2026-09-14T03:20:16.930Z INFO api GET /api/cart 200 9ms
+2026-09-14T03:20:17.513Z INFO api GET /healthz 200 46ms
+2026-09-14T03:20:19.802Z INFO api GET /healthz 200 49ms
+2026-09-14T03:20:21.850Z INFO api GET /api/cart 200 12ms
+2026-09-14T03:20:23.803Z INFO api GET /api/account 200 85ms
+2026-09-14T03:20:24.352Z ERROR auth Token signature invalid for session 9f3dd894-b6af-48b2-aeba-42d0f8303249 from 172.16.9.203
+2026-09-14T03:20:25.979Z WARN db Pool usage 89% (50 of 50 connections)
+2026-09-14T03:20:26.516Z ERROR api Request feef71cb-c915-4113-9c45-488d84dda9b9 failed validation: missing field "email"
+2026-09-14T03:20:28.161Z INFO api GET /api/checkout/session 200 52ms
+2026-09-14T03:20:30.066Z INFO auth User 56734 logged in from 172.16.2.246
+2026-09-14T03:20:30.269Z INFO api GET /api/checkout/session 200 37ms
+2026-09-14T03:20:32.439Z ERROR auth Token signature invalid for session e0397e67-9261-46de-91ba-cf80aaa07996 from 172.16.6.60
+2026-09-14T03:20:34.536Z INFO api GET /healthz 200 72ms
+2026-09-14T03:20:35.826Z INFO api GET /api/cart 200 23ms
+2026-09-14T03:20:38.184Z INFO api GET /api/checkout/session 200 15ms
+2026-09-14T03:20:39.926Z ERROR auth Token signature invalid for session c618fc1e-6a48-4542-9965-e435101bb5fa from 172.16.4.189
+2026-09-14T03:20:41.795Z ERROR api Request 07b6e08e-6ac1-4a75-afb9-18c86e5bac20 failed validation: missing field "sku"
+2026-09-14T03:20:43.164Z ERROR auth Token signature invalid for session 5a3da367-141b-4a1b-80a9-78bfb8f8903b from 172.16.2.33
+2026-09-14T03:20:43.324Z INFO api GET /api/orders 200 49ms
+2026-09-14T03:20:44.308Z INFO api GET /api/orders 200 14ms
+2026-09-14T03:20:44.934Z INFO api GET /api/products 200 5ms
+2026-09-14T03:20:45.478Z INFO api GET /healthz 200 5ms
+2026-09-14T03:20:45.618Z INFO api GET /api/account 200 34ms
+2026-09-14T03:20:46.423Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.14.30:5432)
+2026-09-14T03:20:47.520Z INFO api GET /api/products 200 8ms
+2026-09-14T03:20:49.043Z ERROR api Request 4ae9ee11-f5fe-4213-b92e-cd7555c36c3d failed validation: missing field "sku"
+2026-09-14T03:20:51.348Z ERROR auth Token signature invalid for session 97d01e70-2f1d-4bef-93b5-3b92a2cb5f38 from 172.16.2.28
+2026-09-14T03:20:52.648Z INFO api GET /api/products 200 53ms
+2026-09-14T03:20:53.200Z ERROR auth Token signature invalid for session 82221345-50de-4292-b90a-9016cdec85da from 172.16.7.62
+2026-09-14T03:20:54.432Z INFO auth User 58819 logged in from 172.16.13.171
+2026-09-14T03:20:55.013Z INFO api GET /api/account 200 7ms
+2026-09-14T03:20:55.352Z INFO api GET /api/products 200 58ms
+2026-09-14T03:20:57.099Z INFO api GET /healthz 200 23ms
+2026-09-14T03:20:58.359Z INFO api GET /healthz 200 50ms
+2026-09-14T03:21:00.220Z INFO api GET /healthz 200 52ms
+2026-09-14T03:21:02.427Z INFO auth User 17583 logged in from 172.16.12.106
+2026-09-14T03:21:03.780Z INFO api GET /api/checkout/session 200 31ms
+2026-09-14T03:21:05.748Z INFO api GET /api/cart 200 28ms
+2026-09-14T03:21:06.922Z INFO auth User 24700 logged in from 172.16.4.205
+2026-09-14T03:21:08.595Z INFO auth User 34298 logged in from 172.16.13.112
+2026-09-14T03:21:10.492Z INFO api GET /api/orders 200 71ms
+2026-09-14T03:21:12.426Z INFO api GET /healthz 200 86ms
+2026-09-14T03:21:13.300Z INFO api GET /api/orders 200 5ms
+2026-09-14T03:21:15.179Z WARN db Pool usage 99% (47 of 50 connections)
+2026-09-14T03:21:16.441Z INFO api GET /api/cart 200 85ms
+2026-09-14T03:21:18.976Z INFO api GET /api/products 200 59ms
+2026-09-14T03:21:20.946Z INFO auth User 22131 logged in from 172.16.15.196
+2026-09-14T03:21:23.213Z ERROR api Request a1cf0d1d-47b3-4f41-a7c2-1355c3121af6 failed validation: missing field "email"
+2026-09-14T03:21:23.419Z INFO api GET /api/cart 200 37ms
+2026-09-14T03:21:25.841Z INFO api GET /healthz 200 55ms
+2026-09-14T03:21:26.915Z INFO api GET /api/orders 200 41ms
+2026-09-14T03:21:27.757Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.2.11:5432)
+2026-09-14T03:21:28.872Z INFO api GET /api/orders 200 73ms
+2026-09-14T03:21:31.083Z INFO api GET /api/products 200 25ms
+2026-09-14T03:21:32.309Z INFO api GET /api/orders 200 71ms
+2026-09-14T03:21:34.491Z INFO api GET /healthz 200 31ms
+2026-09-14T03:21:36.213Z INFO api GET /healthz 200 74ms
+2026-09-14T03:21:37.394Z INFO api GET /api/orders 200 61ms
+2026-09-14T03:21:37.998Z INFO api GET /api/products 200 20ms
+2026-09-14T03:21:39.600Z INFO auth User 62588 logged in from 172.16.14.37
+2026-09-14T03:21:40.864Z INFO api GET /api/orders 200 85ms
+2026-09-14T03:21:42.604Z INFO api GET /api/products 200 66ms
+2026-09-14T03:21:44.698Z INFO api GET /api/orders 200 68ms
+2026-09-14T03:21:44.984Z INFO auth User 68193 logged in from 172.16.9.38
+2026-09-14T03:21:45.238Z INFO auth User 91414 logged in from 172.16.6.8
+2026-09-14T03:21:46.879Z INFO api GET /api/cart 200 72ms
+2026-09-14T03:21:47.252Z ERROR api Request ecb3d561-bdf0-4015-b305-ee95afb120f4 failed validation: missing field "qty"
+2026-09-14T03:21:48.771Z INFO api GET /api/cart 200 19ms
+2026-09-14T03:21:49.918Z INFO auth User 93935 logged in from 172.16.9.188
+2026-09-14T03:21:50.534Z ERROR auth Token signature invalid for session 30f2c485-49b5-44fb-92a6-51d7c069c542 from 172.16.3.113
+2026-09-14T03:21:51.926Z INFO api GET /api/checkout/session 200 26ms
+2026-09-14T03:21:53.748Z INFO api GET /api/products 200 62ms
+2026-09-14T03:21:54.392Z ERROR auth Token signature invalid for session 35783f66-2114-42d6-90ea-1324862f78e1 from 172.16.5.115
+2026-09-14T03:21:56.024Z INFO api GET /api/checkout/session 200 67ms
+2026-09-14T03:21:56.965Z INFO api GET /api/products 200 61ms
+2026-09-14T03:21:59.407Z ERROR api Request 636abf8c-e7e3-452c-8cbf-404db5c25d42 failed validation: missing field "email"
+2026-09-14T03:21:59.793Z INFO api GET /api/products 200 51ms
+2026-09-14T03:22:00.543Z INFO api GET /api/products 200 83ms
+2026-09-14T03:22:00.937Z INFO api GET /healthz 200 70ms
+2026-09-14T03:22:02.423Z INFO auth User 63927 logged in from 172.16.14.15
+2026-09-14T03:22:04.577Z INFO auth User 97245 logged in from 172.16.13.150
+2026-09-14T03:22:05.660Z INFO api GET /healthz 200 65ms
+2026-09-14T03:22:06.789Z INFO api GET /api/cart 200 10ms
+2026-09-14T03:22:08.261Z INFO api GET /api/cart 200 42ms
+2026-09-14T03:22:08.876Z INFO auth User 18347 logged in from 172.16.13.176
+2026-09-14T03:22:11.408Z INFO api GET /api/checkout/session 200 76ms
+2026-09-14T03:22:13.306Z ERROR auth Token signature invalid for session 1a32e148-9bba-4838-96e9-b78d315e8080 from 172.16.2.205
+2026-09-14T03:22:15.541Z INFO api GET /api/checkout/session 200 46ms
+2026-09-14T03:22:17.719Z INFO api GET /api/cart 200 29ms
+2026-09-14T03:22:18.617Z INFO api GET /api/account 200 49ms
+2026-09-14T03:22:19.482Z INFO api GET /api/orders 200 43ms
+2026-09-14T03:22:21.097Z INFO api GET /api/orders 200 66ms
+2026-09-14T03:22:22.119Z INFO api GET /api/cart 200 44ms
+2026-09-14T03:22:22.455Z ERROR auth Token signature invalid for session b97fb3bb-7ecc-440c-b5ff-93f0025b7c5f from 172.16.14.14
+2026-09-14T03:22:24.183Z ERROR auth Token signature invalid for session 70aaf525-75e4-47dd-be5b-637dfa98c115 from 172.16.3.23
+2026-09-14T03:22:24.627Z INFO api GET /api/products 200 57ms
+2026-09-14T03:22:25.541Z ERROR auth Token signature invalid for session d16903f2-13bf-49fe-9cdd-9f6c70cdc4a8 from 172.16.13.145
+2026-09-14T03:22:27.196Z INFO auth User 15157 logged in from 172.16.5.65
+2026-09-14T03:22:27.760Z INFO api GET /api/orders 200 50ms
+2026-09-14T03:22:29.581Z INFO api GET /api/cart 200 76ms
+2026-09-14T03:22:32.119Z ERROR auth Token signature invalid for session b6088c97-3380-4cfc-89fe-60368a83efc8 from 172.16.9.201
+2026-09-14T03:22:34.635Z INFO api GET /api/checkout/session 200 73ms
+2026-09-14T03:22:35.791Z INFO auth User 40380 logged in from 172.16.0.32
+2026-09-14T03:22:36.236Z INFO auth User 32619 logged in from 172.16.13.65
+2026-09-14T03:22:36.302Z INFO api GET /healthz 200 73ms
+2026-09-14T03:22:36.545Z INFO api GET /api/cart 200 54ms
+2026-09-14T03:22:37.069Z INFO auth User 84012 logged in from 172.16.11.60
+2026-09-14T03:22:39.348Z INFO auth User 96587 logged in from 172.16.9.58
+2026-09-14T03:22:40.371Z INFO auth User 18491 logged in from 172.16.9.174
+2026-09-14T03:22:41.939Z INFO api GET /healthz 200 66ms
+2026-09-14T03:22:42.680Z INFO api GET /api/products 200 6ms
+2026-09-14T03:22:44.063Z INFO api GET /api/orders 200 79ms
+2026-09-14T03:22:44.634Z INFO auth User 61849 logged in from 172.16.4.47
+2026-09-14T03:22:44.987Z INFO api GET /api/products 200 31ms
+2026-09-14T03:22:47.061Z INFO auth User 84645 logged in from 172.16.6.62
+2026-09-14T03:22:48.058Z INFO auth User 60411 logged in from 172.16.11.157
+2026-09-14T03:22:50.139Z INFO api GET /api/cart 200 83ms
+2026-09-14T03:22:52.335Z WARN db Pool usage 99% (45 of 50 connections)
+2026-09-14T03:22:53.639Z INFO api GET /api/cart 200 33ms
+2026-09-14T03:22:54.346Z INFO api GET /healthz 200 68ms
+2026-09-14T03:22:56.355Z INFO auth User 81569 logged in from 172.16.10.182
+2026-09-14T03:22:57.456Z WARN db Pool usage 84% (49 of 50 connections)
+2026-09-14T03:22:58.278Z INFO api GET /api/orders 200 42ms
+2026-09-14T03:22:58.560Z INFO api GET /api/products 200 9ms
+2026-09-14T03:22:59.622Z INFO api GET /api/orders 200 61ms
+2026-09-14T03:23:00.587Z INFO auth User 44092 logged in from 172.16.11.173
+2026-09-14T03:23:00.696Z INFO api GET /api/orders 200 78ms
+2026-09-14T03:23:01.355Z INFO api GET /api/orders 200 7ms
+2026-09-14T03:23:01.646Z INFO api GET /api/cart 200 35ms
+2026-09-14T03:23:02.610Z INFO api GET /healthz 200 46ms
+2026-09-14T03:23:02.905Z INFO api GET /api/orders 200 89ms
+2026-09-14T03:23:03.831Z INFO api GET /api/checkout/session 200 60ms
+2026-09-14T03:23:05.148Z INFO api GET /api/products 200 88ms
+2026-09-14T03:23:06.861Z INFO api GET /api/checkout/session 200 6ms
+2026-09-14T03:23:07.981Z INFO api GET /api/account 200 73ms
+2026-09-14T03:23:09.916Z INFO auth User 15497 logged in from 172.16.3.106
+2026-09-14T03:23:10.657Z ERROR api Request 9f312acb-2362-4bc1-8024-532000cbd313 failed validation: missing field "qty"
+2026-09-14T03:23:11.303Z INFO api GET /api/cart 200 47ms
+2026-09-14T03:23:12.065Z INFO api GET /api/products 200 7ms
+2026-09-14T03:23:12.796Z ERROR api Request af044a8d-d69d-4137-89a5-7cd1be28e8c5 failed validation: missing field "qty"
+2026-09-14T03:23:13.157Z INFO api GET /api/checkout/session 200 81ms
+2026-09-14T03:23:15.070Z INFO api GET /healthz 200 24ms
+2026-09-14T03:23:15.274Z WARN db Pool usage 88% (45 of 50 connections)
+2026-09-14T03:23:16.856Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.0.162:5432)
+2026-09-14T03:23:17.044Z ERROR auth Token signature invalid for session 4af0a6fe-5bbd-41f4-96f1-4aad7f107645 from 172.16.4.119
+2026-09-14T03:23:18.541Z INFO api GET /api/products 200 56ms
+2026-09-14T03:23:20.597Z INFO api GET /api/checkout/session 200 6ms
+2026-09-14T03:23:21.817Z INFO api GET /api/account 200 65ms
+2026-09-14T03:23:24.035Z ERROR api Request ef208346-432f-4308-8d56-206d920c3de9 failed validation: missing field "qty"
+2026-09-14T03:23:25.693Z INFO api GET /healthz 200 20ms
+2026-09-14T03:23:27.764Z INFO api GET /api/cart 200 7ms
+2026-09-14T03:23:27.944Z INFO api GET /api/orders 200 79ms
+2026-09-14T03:23:29.170Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.6.197:5432)
+2026-09-14T03:23:30.603Z INFO auth User 60603 logged in from 172.16.8.55
+2026-09-14T03:23:31.992Z INFO api GET /api/products 200 80ms
+2026-09-14T03:23:34.214Z WARN db Pool usage 91% (42 of 50 connections)
+2026-09-14T03:23:34.880Z ERROR auth Token signature invalid for session d1f0c570-bf55-45ce-98a1-a54654a6087c from 172.16.0.151
+2026-09-14T03:23:37.233Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.4.245:5432)
+2026-09-14T03:23:38.465Z INFO api GET /healthz 200 42ms
+2026-09-14T03:23:40.158Z INFO api GET /api/account 200 60ms
+2026-09-14T03:23:40.202Z ERROR api Request 0b2975c6-918f-4358-a408-c3c2c9d0a7f4 failed validation: missing field "sku"
+2026-09-14T03:23:40.280Z INFO api GET /healthz 200 66ms
+2026-09-14T03:23:41.375Z ERROR auth Token signature invalid for session 11fba56e-300a-4187-9cb9-f9aabf4ddeaa from 172.16.13.73
+2026-09-14T03:23:42.127Z ERROR auth Token signature invalid for session a8ab29f1-1033-4310-ab7b-de99878f40ed from 172.16.5.150
+2026-09-14T03:23:44.231Z INFO api GET /healthz 200 74ms
+2026-09-14T03:23:46.051Z WARN db Pool usage 88% (44 of 50 connections)
+2026-09-14T03:23:47.846Z INFO api GET /healthz 200 40ms
+2026-09-14T03:23:50.089Z ERROR auth Token signature invalid for session fd768f63-5163-4e1d-8df7-a26786fadb0e from 172.16.10.50
+2026-09-14T03:23:51.897Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.4.218:5432)
+2026-09-14T03:23:54.031Z INFO api GET /api/products 200 89ms
+2026-09-14T03:23:56.378Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.12.94:5432)
+2026-09-14T03:23:56.566Z INFO auth User 83609 logged in from 172.16.13.164
+2026-09-14T03:23:57.541Z WARN db Pool usage 80% (45 of 50 connections)
+2026-09-14T03:23:58.230Z INFO auth User 99162 logged in from 172.16.6.163
+2026-09-14T03:24:00.305Z INFO api GET /api/cart 200 36ms
+2026-09-14T03:24:01.336Z WARN db Pool usage 88% (42 of 50 connections)
+2026-09-14T03:24:03.096Z ERROR auth Token signature invalid for session 3c9a9236-72bb-47b3-92b9-573113f2dc86 from 172.16.14.223
+2026-09-14T03:24:03.547Z INFO auth User 34678 logged in from 172.16.5.114
+2026-09-14T03:24:05.334Z ERROR auth Token signature invalid for session 4598244b-f0bd-4405-a50d-d400a27ee80d from 172.16.8.113
+2026-09-14T03:24:06.832Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.10.25:5432)
+2026-09-14T03:24:08.889Z INFO api GET /api/cart 200 37ms
+2026-09-14T03:24:10.558Z INFO api GET /api/checkout/session 200 60ms
+2026-09-14T03:24:12.192Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.1.151:5432)
+2026-09-14T03:24:14.561Z INFO auth User 26621 logged in from 172.16.8.85
+2026-09-14T03:24:16.231Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.15.237:5432)
+2026-09-14T03:24:16.441Z INFO auth User 20680 logged in from 172.16.11.94
+2026-09-14T03:24:17.262Z INFO api GET /healthz 200 19ms
+2026-09-14T03:24:19.231Z WARN db Pool usage 81% (45 of 50 connections)
+2026-09-14T03:24:19.374Z ERROR auth Token signature invalid for session 2011bc8a-e7bf-4a96-a484-9eb55096ccf2 from 172.16.8.106
+2026-09-14T03:24:21.853Z WARN db Pool usage 84% (46 of 50 connections)
+2026-09-14T03:24:23.988Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.1.43:5432)
+2026-09-14T03:24:24.576Z INFO api GET /api/checkout/session 200 87ms
+2026-09-14T03:24:24.807Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.1.212:5432)
+2026-09-14T03:24:26.433Z INFO auth User 33621 logged in from 172.16.11.206
+2026-09-14T03:24:26.812Z WARN db Pool usage 82% (48 of 50 connections)
+2026-09-14T03:24:27.939Z INFO api GET /api/products 200 38ms
+2026-09-14T03:24:29.018Z INFO api GET /api/orders 200 71ms
+2026-09-14T03:24:29.693Z ERROR auth Token signature invalid for session 8d7f7ba5-72e6-416e-a671-0ad2c1b5468a from 172.16.4.11
+2026-09-14T03:24:30.457Z WARN db Pool usage 100% (48 of 50 connections)
+2026-09-14T03:24:31.791Z INFO api GET /api/cart 200 29ms
+2026-09-14T03:24:33.701Z WARN db Pool usage 99% (43 of 50 connections)
+2026-09-14T03:24:35.880Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.5.183:5432)
+2026-09-14T03:24:36.472Z INFO api GET /api/checkout/session 200 76ms
+2026-09-14T03:24:36.849Z INFO api GET /api/account 200 48ms
+2026-09-14T03:24:37.216Z INFO api GET /api/cart 200 59ms
+2026-09-14T03:24:39.591Z WARN db Pool usage 94% (45 of 50 connections)
+2026-09-14T03:24:41.729Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.11.217:5432)
+2026-09-14T03:24:42.255Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.4.83:5432)
+2026-09-14T03:24:43.042Z ERROR auth Token signature invalid for session 567fec5e-04ea-481d-a006-8c1cbbd743b3 from 172.16.6.13
+2026-09-14T03:24:43.336Z INFO api GET /healthz 200 44ms
+2026-09-14T03:24:43.589Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.5.93:5432)
+2026-09-14T03:24:43.946Z ERROR auth Token signature invalid for session 5adffd04-70d2-4718-8dd3-5d11688181a8 from 172.16.8.174
+2026-09-14T03:24:45.844Z INFO api GET /api/checkout/session 200 28ms
+2026-09-14T03:24:46.965Z INFO api GET /api/products 200 54ms
+2026-09-14T03:24:47.399Z INFO api GET /api/cart 200 8ms
+2026-09-14T03:24:48.164Z INFO api GET /api/checkout/session 200 83ms
+2026-09-14T03:24:48.259Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.10.118:5432)
+2026-09-14T03:24:50.330Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.15.22:5432)
+2026-09-14T03:24:52.563Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.12.204:5432)
+2026-09-14T03:24:53.677Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.0.167:5432)
+2026-09-14T03:24:54.045Z INFO auth User 53727 logged in from 172.16.11.246
+2026-09-14T03:24:54.220Z INFO api GET /api/products 200 71ms
+2026-09-14T03:24:55.435Z WARN db Pool usage 81% (40 of 50 connections)
+2026-09-14T03:24:56.117Z INFO api GET /api/account 200 23ms
+2026-09-14T03:24:56.808Z INFO api GET /healthz 200 36ms
+2026-09-14T03:24:59.406Z ERROR auth Token signature invalid for session 7ba06f58-061a-48d1-b212-cc6f540988e7 from 172.16.12.13
+2026-09-14T03:25:00.599Z INFO api GET /api/orders 200 26ms
+2026-09-14T03:25:02.081Z ERROR api Request 6bb6204e-e0db-42d3-a9e3-16ad39ddc477 failed validation: missing field "sku"
+2026-09-14T03:25:04.436Z INFO api GET /api/products 200 54ms
+2026-09-14T03:25:04.531Z INFO auth User 31252 logged in from 172.16.0.177
+2026-09-14T03:25:05.275Z INFO api GET /api/products 200 7ms
+2026-09-14T03:25:06.639Z INFO api GET /api/account 200 5ms
+2026-09-14T03:25:07.137Z INFO api GET /api/account 200 83ms
+2026-09-14T03:25:07.804Z INFO api GET /healthz 200 53ms
+2026-09-14T03:25:09.559Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.13.147:5432)
+2026-09-14T03:25:10.962Z ERROR auth Token signature invalid for session 2348e1b7-ec2b-4e21-bf7a-38e0b6118bd6 from 172.16.11.132
+2026-09-14T03:25:12.641Z INFO api GET /api/cart 200 21ms
+2026-09-14T03:25:14.117Z INFO api GET /api/cart 200 60ms
+2026-09-14T03:25:15.163Z ERROR auth Token signature invalid for session ea951570-399b-4b79-a1ba-fa39789c3c72 from 172.16.12.63
+2026-09-14T03:25:16.829Z WARN db Pool usage 98% (41 of 50 connections)
+2026-09-14T03:25:17.998Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.11.140:5432)
+2026-09-14T03:25:20.543Z INFO api GET /api/checkout/session 200 35ms
+2026-09-14T03:25:23.085Z INFO api GET /api/orders 200 55ms
+2026-09-14T03:25:23.561Z ERROR api Request 0c78c2f9-da41-4b24-a0ac-f9ff88d3281a failed validation: missing field "email"
+2026-09-14T03:25:23.710Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.13.189:5432)
+2026-09-14T03:25:25.360Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.13.238:5432)
+2026-09-14T03:25:27.286Z INFO api GET /api/account 200 64ms
+2026-09-14T03:25:28.720Z INFO api GET /api/checkout/session 200 57ms
+2026-09-14T03:25:29.922Z INFO api GET /api/account 200 19ms
+2026-09-14T03:25:31.376Z ERROR auth Token signature invalid for session c421325a-5b8d-41ba-a0ec-3e5a24878d19 from 172.16.15.163
+2026-09-14T03:25:31.636Z INFO auth User 35649 logged in from 172.16.8.47
+2026-09-14T03:25:33.005Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.9.99:5432)
+2026-09-14T03:25:34.237Z WARN db Pool usage 97% (46 of 50 connections)
+2026-09-14T03:25:35.958Z INFO api GET /api/orders 200 53ms
+2026-09-14T03:25:37.418Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.4.35:5432)
+2026-09-14T03:25:38.920Z INFO api GET /api/products 200 8ms
+2026-09-14T03:25:40.591Z INFO api GET /api/checkout/session 200 14ms
+2026-09-14T03:25:40.949Z WARN db Pool usage 93% (48 of 50 connections)
+2026-09-14T03:25:41.555Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.5.41:5432)
+2026-09-14T03:25:42.529Z INFO api GET /api/cart 200 72ms
+2026-09-14T03:25:44.588Z INFO api GET /api/orders 200 84ms
+2026-09-14T03:25:46.000Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.3.207:5432)
+2026-09-14T03:25:47.714Z ERROR api Request e63317c3-4303-42c7-9cfb-de0ac5fee487 failed validation: missing field "email"
+2026-09-14T03:25:49.808Z INFO api GET /api/orders 200 73ms
+2026-09-14T03:25:51.388Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.9.62:5432)
+2026-09-14T03:25:52.978Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.11.101:5432)
+2026-09-14T03:25:55.113Z ERROR auth Token signature invalid for session fef06b04-68fc-442a-b6f2-59264e60678b from 172.16.13.210
+2026-09-14T03:25:55.783Z INFO api GET /api/products 200 5ms
+2026-09-14T03:25:57.941Z WARN db Pool usage 83% (50 of 50 connections)
+2026-09-14T03:26:00.421Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.3.70:5432)
+2026-09-14T03:26:02.977Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.5.98:5432)
+2026-09-14T03:26:03.164Z INFO api GET /api/cart 200 19ms
+2026-09-14T03:26:05.172Z ERROR auth Token signature invalid for session 73df770a-ad0c-4bfc-9baf-01f1517fa07e from 172.16.11.151
+2026-09-14T03:26:07.204Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.7.238:5432)
+2026-09-14T03:26:09.503Z INFO api GET /api/cart 200 70ms
+2026-09-14T03:26:10.231Z ERROR auth Token signature invalid for session d97d2b38-a4a9-4266-93d6-362b06999e1e from 172.16.5.226
+2026-09-14T03:26:11.945Z ERROR api Request 702cebbe-3544-4189-a920-46339bb68cd2 failed validation: missing field "qty"
+2026-09-14T03:26:13.066Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.0.152:5432)
+2026-09-14T03:26:14.696Z INFO api GET /api/products 200 61ms
+2026-09-14T03:26:16.272Z INFO auth User 21376 logged in from 172.16.12.87
+2026-09-14T03:26:18.177Z INFO api GET /api/cart 200 66ms
+2026-09-14T03:26:19.317Z WARN db Pool usage 96% (47 of 50 connections)
+2026-09-14T03:26:20.971Z INFO auth User 71954 logged in from 172.16.8.48
+2026-09-14T03:26:22.503Z INFO api GET /api/products 200 43ms
+2026-09-14T03:26:23.131Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.14.19:5432)
+2026-09-14T03:26:25.129Z ERROR api Request 68f49b51-f3fa-4613-90ed-41f464aba3f6 failed validation: missing field "qty"
+2026-09-14T03:26:27.144Z INFO api GET /api/products 200 19ms
+2026-09-14T03:26:28.656Z INFO api GET /api/cart 200 22ms
+2026-09-14T03:26:28.928Z WARN db Pool usage 84% (49 of 50 connections)
+2026-09-14T03:26:28.996Z INFO auth User 14333 logged in from 172.16.12.144
+2026-09-14T03:26:31.500Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.15.184:5432)
+2026-09-14T03:26:33.477Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.11.225:5432)
+2026-09-14T03:26:33.916Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.0.63:5432)
+2026-09-14T03:26:35.231Z INFO api GET /api/orders 200 33ms
+2026-09-14T03:26:36.724Z INFO api GET /api/account 200 48ms
+2026-09-14T03:26:38.012Z INFO api GET /api/account 200 59ms
+2026-09-14T03:26:39.557Z INFO api GET /api/checkout/session 200 23ms
+2026-09-14T03:26:40.413Z INFO api GET /healthz 200 66ms
+2026-09-14T03:26:41.924Z WARN db Pool usage 89% (46 of 50 connections)
+2026-09-14T03:26:42.453Z WARN db Pool usage 92% (45 of 50 connections)
+2026-09-14T03:26:44.422Z INFO auth User 39969 logged in from 172.16.11.163
+2026-09-14T03:26:46.231Z ERROR auth Token signature invalid for session 669ff1b9-f902-46c0-9bf5-72794704768e from 172.16.9.223
+2026-09-14T03:26:47.464Z INFO api GET /api/cart 200 62ms
+2026-09-14T03:26:48.501Z INFO api GET /healthz 200 28ms
+2026-09-14T03:26:49.925Z ERROR auth Token signature invalid for session ae5ceb3d-1c27-4035-ba8b-e1617fd2770a from 172.16.12.101
+2026-09-14T03:26:51.856Z INFO auth User 84172 logged in from 172.16.7.174
+2026-09-14T03:26:53.170Z INFO api GET /api/checkout/session 200 34ms
+2026-09-14T03:26:53.216Z INFO api GET /api/cart 200 65ms
+2026-09-14T03:26:54.187Z INFO api GET /api/checkout/session 200 11ms
+2026-09-14T03:26:54.392Z WARN db Pool usage 93% (41 of 50 connections)
+2026-09-14T03:26:55.770Z INFO api GET /api/products 200 19ms
+2026-09-14T03:26:57.301Z INFO api GET /api/cart 200 34ms
+2026-09-14T03:26:57.374Z ERROR api Request 213124bd-0127-4a63-88da-091b61f6c877 failed validation: missing field "email"
+2026-09-14T03:26:59.895Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.6.22:5432)
+2026-09-14T03:27:00.744Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.0.135:5432)
+2026-09-14T03:27:02.484Z ERROR auth Token signature invalid for session ed0d0418-2d58-4ce9-8974-5cd7111868f8 from 172.16.7.60
+2026-09-14T03:27:04.088Z ERROR auth Token signature invalid for session 6f9179cf-0018-4cfe-8eb0-92207984f33f from 172.16.6.99
+2026-09-14T03:27:04.296Z ERROR api Request 074f3be0-44f2-4133-b45c-88409da28338 failed validation: missing field "qty"
+2026-09-14T03:27:05.841Z INFO api GET /api/orders 200 63ms
+2026-09-14T03:27:08.321Z WARN db Pool usage 96% (41 of 50 connections)
+2026-09-14T03:27:08.783Z INFO api GET /healthz 200 18ms
+2026-09-14T03:27:09.404Z INFO api GET /api/account 200 89ms
+2026-09-14T03:27:10.292Z INFO api GET /api/account 200 89ms
+2026-09-14T03:27:12.057Z INFO api GET /api/account 200 69ms
+2026-09-14T03:27:12.529Z INFO api GET /healthz 200 65ms
+2026-09-14T03:27:14.402Z INFO api GET /api/checkout/session 200 27ms
+2026-09-14T03:27:15.833Z INFO auth User 26892 logged in from 172.16.13.67
+2026-09-14T03:27:18.187Z INFO api GET /api/account 200 47ms
+2026-09-14T03:27:19.183Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.14.65:5432)
+2026-09-14T03:27:20.903Z INFO api GET /api/cart 200 62ms
+2026-09-14T03:27:20.967Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.12.247:5432)
+2026-09-14T03:27:22.834Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.7.111:5432)
+2026-09-14T03:27:24.828Z INFO api GET /api/checkout/session 200 23ms
+2026-09-14T03:27:26.029Z INFO api GET /api/orders 200 88ms
+2026-09-14T03:27:26.678Z INFO auth User 78469 logged in from 172.16.2.50
+2026-09-14T03:27:28.838Z INFO api GET /healthz 200 20ms
+2026-09-14T03:27:29.513Z ERROR auth Token signature invalid for session debaa89f-559d-4204-8964-2b3157c2747f from 172.16.5.198
+2026-09-14T03:27:31.151Z ERROR auth Token signature invalid for session 7f006257-6956-4c06-b008-a519ad830951 from 172.16.6.44
+2026-09-14T03:27:32.579Z INFO api GET /healthz 200 71ms
+2026-09-14T03:27:33.962Z INFO api GET /api/products 200 71ms
+2026-09-14T03:27:36.437Z ERROR auth Token signature invalid for session a22fc818-26f3-4244-af1d-5baf952b750d from 172.16.15.232
+2026-09-14T03:27:37.350Z WARN db Pool usage 99% (47 of 50 connections)
+2026-09-14T03:27:39.387Z INFO api GET /api/account 200 45ms
+2026-09-14T03:27:40.231Z INFO auth User 10067 logged in from 172.16.1.17
+2026-09-14T03:27:42.086Z INFO api GET /healthz 200 83ms
+2026-09-14T03:27:42.572Z INFO api GET /api/account 200 59ms
+2026-09-14T03:27:43.785Z ERROR auth Token signature invalid for session 7e5168dc-5690-474d-aeda-b7b5e2aa55a7 from 172.16.6.43
+2026-09-14T03:27:45.285Z INFO api GET /healthz 200 61ms
+2026-09-14T03:27:46.625Z INFO api GET /api/checkout/session 200 13ms
+2026-09-14T03:27:47.129Z INFO api GET /api/products 200 55ms
+2026-09-14T03:27:49.383Z ERROR api Request b44788bd-5e2d-4454-a462-32e735c3de95 failed validation: missing field "email"
+2026-09-14T03:27:50.272Z INFO api GET /api/cart 200 57ms
+2026-09-14T03:27:51.997Z WARN db Pool usage 97% (43 of 50 connections)
+2026-09-14T03:27:52.595Z WARN db Pool usage 96% (50 of 50 connections)
+2026-09-14T03:27:53.899Z ERROR auth Token signature invalid for session 10e857f8-8986-448f-8b3e-00e76151787e from 172.16.2.156
+2026-09-14T03:27:55.957Z ERROR api Request 6b5a174d-3436-4eaa-83ea-038fc095e099 failed validation: missing field "qty"
+2026-09-14T03:27:57.275Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.2.192:5432)
+2026-09-14T03:27:58.294Z INFO api GET /api/account 200 8ms
+2026-09-14T03:28:00.433Z WARN db Pool usage 91% (42 of 50 connections)
+2026-09-14T03:28:00.924Z INFO auth User 87793 logged in from 172.16.14.73
+2026-09-14T03:28:01.863Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.12.100:5432)
+2026-09-14T03:28:03.294Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.7.212:5432)
+2026-09-14T03:28:03.698Z WARN db Pool usage 81% (42 of 50 connections)
+2026-09-14T03:28:06.130Z INFO api GET /api/account 200 67ms
+2026-09-14T03:28:08.329Z INFO api GET /api/checkout/session 200 60ms
+2026-09-14T03:28:08.468Z INFO api GET /api/cart 200 60ms
+2026-09-14T03:28:09.055Z WARN db Pool usage 84% (40 of 50 connections)
+2026-09-14T03:28:10.855Z INFO api GET /api/products 200 9ms
+2026-09-14T03:28:11.977Z WARN db Pool usage 92% (41 of 50 connections)
+2026-09-14T03:28:13.547Z INFO api GET /api/account 200 86ms
+2026-09-14T03:28:15.805Z INFO api GET /api/account 200 12ms
+2026-09-14T03:28:18.106Z INFO api GET /api/cart 200 25ms
+2026-09-14T03:28:18.235Z ERROR auth Token signature invalid for session 54e27ea6-4202-4af9-9ceb-ef56a31ca36b from 172.16.4.90
+2026-09-14T03:28:18.681Z ERROR api Request f48ef9a8-6aeb-4a32-8fad-725d9d0b6f5e failed validation: missing field "email"
+2026-09-14T03:28:19.147Z INFO api GET /api/account 200 14ms
+2026-09-14T03:28:21.588Z ERROR api Could not get a connection from the pool within 5000ms (db-primary 10.20.4.126:5432)
+2026-09-14T03:28:22.543Z INFO api GET /api/orders 200 17ms
+2026-09-14T03:28:23.471Z INFO auth User 33224 logged in from 172.16.7.104
+2026-09-14T03:28:25.309Z INFO api GET /api/orders 200 25ms
+2026-09-14T03:28:26.776Z INFO api GET /api/account 200 30ms

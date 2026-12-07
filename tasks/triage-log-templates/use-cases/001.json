@@ -1,5 +1,5 @@
 {
-  "prompt": "We had an incident on the checkout service around noon UTC on October 31 and I pulled the app log for it, attached. Things were fine at the start and went bad partway through. Comparing the first half of the log with the second half, which error grew the most?",
+  "prompt": "Checkout fell over around noon UTC on Halloween and I pulled the app log for that stretch, it's attached. Everything looks normal at the top and goes bad partway down. Which error took off?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "app.log": "use-cases/files/001/app.log"

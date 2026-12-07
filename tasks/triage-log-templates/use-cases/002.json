@@ -1,5 +1,5 @@
 {
-  "prompt": "Pager went off and I grabbed the application log covering it (attached). Can you work out which error message jumped the most between the first half and the second half of the log, and give me its counts in each half?",
+  "prompt": "Got paged at 3am and grabbed the application log covering it (attached). Which error message jumped the most between the two halves of the log, and how many times does it show up in each?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "app.log": "use-cases/files/002/app.log"
