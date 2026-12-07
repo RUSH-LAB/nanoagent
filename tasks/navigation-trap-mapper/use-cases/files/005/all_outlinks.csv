@@ -1,0 +1,46 @@
+Source,Destination,Anchor Text
+https://www.shelfscout.com/,https://www.shelfscout.com/audit-trail,Audit Trail
+https://www.shelfscout.com/,https://www.shelfscout.com/team-members,Team Members
+https://www.shelfscout.com/,https://www.shelfscout.com/saved-searches,Saved Searches
+https://www.shelfscout.com/,https://www.shelfscout.com/event-feed,Event Feed
+https://www.shelfscout.com/audit-trail,https://www.shelfscout.com/payment-methods,Payment Methods
+https://www.shelfscout.com/audit-trail,https://www.shelfscout.com/guest-access,Guest Access
+https://www.shelfscout.com/audit-trail,https://www.shelfscout.com/invoice-archive,Invoice Archive
+https://www.shelfscout.com/team-members,https://www.shelfscout.com/message-inbox,Message Inbox
+https://www.shelfscout.com/team-members,https://www.shelfscout.com/api-tokens,API Tokens
+https://www.shelfscout.com/saved-searches,https://www.shelfscout.com/,Home
+https://www.shelfscout.com/event-feed,https://www.shelfscout.com/saved-searches,Saved Searches
+https://www.shelfscout.com/payment-methods,https://www.shelfscout.com/shipping-details,Shipping Details
+https://www.shelfscout.com/payment-methods,https://www.shelfscout.com/guest-access,Guest Access
+https://www.shelfscout.com/payment-methods,https://www.shelfscout.com/,Home
+https://www.shelfscout.com/payment-methods,https://www.shelfscout.com/notification-rules,Notification Rules
+https://www.shelfscout.com/guest-access,https://www.shelfscout.com/workspace-settings,Workspace Settings
+https://www.shelfscout.com/invoice-archive,https://www.shelfscout.com/device-list,Device List
+https://www.shelfscout.com/message-inbox,https://www.shelfscout.com/api-tokens,API Tokens
+https://www.shelfscout.com/api-tokens,https://www.shelfscout.com/message-inbox,Message Inbox
+https://www.shelfscout.com/shipping-details,https://www.shelfscout.com/guest-access,Guest Access
+https://www.shelfscout.com/shipping-details,https://www.shelfscout.com/download-hub,Download Hub
+https://www.shelfscout.com/notification-rules,https://www.shelfscout.com/plan-upgrade,Plan Upgrade
+https://www.shelfscout.com/workspace-settings,https://www.shelfscout.com/report-builder,Report Builder
+https://www.shelfscout.com/workspace-settings,https://www.shelfscout.com/download-hub,Download Hub
+https://www.shelfscout.com/device-list,https://www.shelfscout.com/help-center,Help Center
+https://www.shelfscout.com/download-hub,https://www.shelfscout.com/support-ticket,Support Ticket
+https://www.shelfscout.com/download-hub,https://www.shelfscout.com/data-export,Data Export
+https://www.shelfscout.com/download-hub,https://www.shelfscout.com/guest-access,Guest Access
+https://www.shelfscout.com/plan-upgrade,https://www.shelfscout.com/notification-rules,Notification Rules
+https://www.shelfscout.com/report-builder,https://www.shelfscout.com/billing-history,Billing History
+https://www.shelfscout.com/help-center,https://www.shelfscout.com/invoice-archive,Invoice Archive
+https://www.shelfscout.com/support-ticket,https://www.shelfscout.com/security-keys,Security Keys
+https://www.shelfscout.com/support-ticket,https://www.shelfscout.com/audit-trail,Audit Trail
+https://www.shelfscout.com/support-ticket,https://www.shelfscout.com/billing-history,Billing History
+https://www.shelfscout.com/data-export,https://www.shelfscout.com/download-hub,Download Hub
+https://www.shelfscout.com/data-export,https://www.shelfscout.com/workspace-settings,Workspace Settings
+https://www.shelfscout.com/billing-history,https://www.shelfscout.com/data-export,Data Export
+https://www.shelfscout.com/billing-history,https://www.shelfscout.com/payment-methods,Payment Methods
+https://www.shelfscout.com/billing-history,https://www.shelfscout.com/shipping-details,Shipping Details
+https://www.shelfscout.com/security-keys,https://www.shelfscout.com/event-feed,Event Feed
+https://www.shelfscout.com/security-keys,https://www.shelfscout.com/payment-methods,Payment Methods
+https://www.shelfscout.com/privacy-center,https://www.shelfscout.com/,Home
+https://www.shelfscout.com/coupon-center,https://www.shelfscout.com/guest-access,Guest Access
+https://www.shelfscout.com/account-overview,https://www.shelfscout.com/activity-log,Activity Log
+https://www.shelfscout.com/activity-log,https://www.shelfscout.com/account-overview,Account Overview

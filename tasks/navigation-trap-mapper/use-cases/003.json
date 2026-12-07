@@ -1,0 +1,7 @@
+{
+  "prompt": "Developers keep telling us they get stuck and can't find API Tokens in the dashboard. Attached is the full link export from a crawl. Which pages reachable from the home page have no path onward to API Tokens?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/003/all_outlinks.csv"
+  }
+}

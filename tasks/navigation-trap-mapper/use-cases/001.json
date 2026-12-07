@@ -1,0 +1,7 @@
+{
+  "prompt": "I ran a crawl of our web app and exported every internal link, it's attached. Which pages can a user get to from the home page but then have no way at all to reach the Support Ticket page? Those are the dead ends I need to fix before the support relaunch.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/001/all_outlinks.csv"
+  }
+}

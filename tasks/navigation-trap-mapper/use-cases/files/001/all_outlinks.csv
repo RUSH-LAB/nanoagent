@@ -1,0 +1,33 @@
+Source,Destination,Anchor Text
+https://app.ledgerloft.io/,https://app.ledgerloft.io/billing-history,Billing History
+https://app.ledgerloft.io/,https://app.ledgerloft.io/project-board,Project Board
+https://app.ledgerloft.io/,https://app.ledgerloft.io/support-ticket,Support Ticket
+https://app.ledgerloft.io/billing-history,https://app.ledgerloft.io/coupon-center,Coupon Center
+https://app.ledgerloft.io/project-board,https://app.ledgerloft.io/calendar-sync,Calendar Sync
+https://app.ledgerloft.io/project-board,https://app.ledgerloft.io/payment-methods,Payment Methods
+https://app.ledgerloft.io/coupon-center,https://app.ledgerloft.io/guest-access,Guest Access
+https://app.ledgerloft.io/coupon-center,https://app.ledgerloft.io/calendar-sync,Calendar Sync
+https://app.ledgerloft.io/calendar-sync,https://app.ledgerloft.io/privacy-center,Privacy Center
+https://app.ledgerloft.io/calendar-sync,https://app.ledgerloft.io/activity-log,Activity Log
+https://app.ledgerloft.io/payment-methods,https://app.ledgerloft.io/project-board,Project Board
+https://app.ledgerloft.io/payment-methods,https://app.ledgerloft.io/activity-log,Activity Log
+https://app.ledgerloft.io/guest-access,https://app.ledgerloft.io/activity-log,Activity Log
+https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/file-browser,File Browser
+https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/activity-log,Activity Log
+https://app.ledgerloft.io/activity-log,https://app.ledgerloft.io/api-tokens,API Tokens
+https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/support-ticket,Support Ticket
+https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/account-overview,Account Overview
+https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/team-members,Team Members
+https://app.ledgerloft.io/api-tokens,https://app.ledgerloft.io/security-keys,Security Keys
+https://app.ledgerloft.io/api-tokens,https://app.ledgerloft.io/payment-methods,Payment Methods
+https://app.ledgerloft.io/account-overview,https://app.ledgerloft.io/usage-summary,Usage Summary
+https://app.ledgerloft.io/account-overview,https://app.ledgerloft.io/workspace-settings,Workspace Settings
+https://app.ledgerloft.io/security-keys,https://app.ledgerloft.io/payment-methods,Payment Methods
+https://app.ledgerloft.io/security-keys,https://app.ledgerloft.io/file-browser,File Browser
+https://app.ledgerloft.io/usage-summary,https://app.ledgerloft.io/workspace-settings,Workspace Settings
+https://app.ledgerloft.io/workspace-settings,https://app.ledgerloft.io/usage-summary,Usage Summary
+https://app.ledgerloft.io/report-builder,https://app.ledgerloft.io/payment-methods,Payment Methods
+https://app.ledgerloft.io/event-feed,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/data-export,https://app.ledgerloft.io/device-list,Device List
+https://app.ledgerloft.io/device-list,https://app.ledgerloft.io/data-export,Data Export

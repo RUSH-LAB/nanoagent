@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we redesign navigation I want a list of the pages that strand people: you can reach them from Home, but from there you can never get to Team Members. The crawler's outlinks export is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/004/all_outlinks.csv"
+  }
+}

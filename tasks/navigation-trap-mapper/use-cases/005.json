@@ -1,0 +1,7 @@
+{
+  "prompt": "Our crawl export is attached. Which pages can a visitor reach from the home page but never get from there to Saved Searches? I'm checking whether the new saved-search feature is reachable from everywhere it should be.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/005/all_outlinks.csv"
+  }
+}

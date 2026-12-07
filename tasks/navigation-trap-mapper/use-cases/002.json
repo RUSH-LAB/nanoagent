@@ -1,0 +1,7 @@
+{
+  "prompt": "Security review asked us to make sure people can always find the Security Keys page. Here's the outlinks export from our crawler. List every page you can land on from Home that never leads to Security Keys, however many clicks you take.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/002/all_outlinks.csv"
+  }
+}
