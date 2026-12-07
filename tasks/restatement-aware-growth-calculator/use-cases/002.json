@@ -1,0 +1,7 @@
+{
+  "prompt": "For our backtest I need Northstar Analytics' FY2023 to FY2024 revenue growth as it would have looked on 2025-03-01, using only what had been published by that date. The filings are in filings.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "filings.csv": "use-cases/files/002/filings.csv"
+  }
+}

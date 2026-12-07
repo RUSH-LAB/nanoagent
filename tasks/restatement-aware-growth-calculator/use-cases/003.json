@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out Harbor Textiles' revenue growth FY2023 to FY2024 as of 2025-07-01? I think the two years are reported in different units. Filings attached as filings.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "filings.csv": "use-cases/files/003/filings.csv"
+  }
+}
