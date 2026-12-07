@@ -1,0 +1,8 @@
+{
+  "prompt": "Bit of a silly one. My cousin lives in Paris, Texas and keeps joking that I should just fly to Paris. Using the OpenFlights files I've put here, how would I get from Birmingham, United Kingdom to Paris, United States with the fewest flights?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

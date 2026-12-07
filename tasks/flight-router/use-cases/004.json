@@ -1,0 +1,8 @@
+{
+  "prompt": "For a blog post about remote islands I'm using the OpenFlights route data (airports.dat and routes.dat attached). How many flights does it take to get from Lifou to Paris, and through where?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

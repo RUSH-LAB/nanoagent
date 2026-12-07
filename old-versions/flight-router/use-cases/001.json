@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you find a connecting flight route from AKN to TIA? Use the plan-flight-route skill. The route should be a list of IATA codes beginning with AKN and ending with TIA, each consecutive pair being a direct flight, with no repeated codes and at least two codes total. The status is found when such a route exists, and any valid route is fine. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

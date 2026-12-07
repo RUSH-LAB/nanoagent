@@ -1,0 +1,8 @@
+{
+  "prompt": "graph homework with the openflights data in this folder. fewest flights from IRP to BUX, and the route?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

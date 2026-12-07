@@ -1,0 +1,8 @@
+{
+  "prompt": "I've got this daydream of flying from the top of the world to the bottom, Tromso to Ushuaia. I downloaded the OpenFlights airport and route files to play with it. Going by those, what's the fewest flights it would take, and which way?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

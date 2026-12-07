@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding a question from my uncle: \"what's the least number of flights from Melbourne, Australia to Atlanta?\" He wants the route too. I've got the OpenFlights airports and routes files here if that helps.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}
