@@ -1,5 +1,5 @@
 {
-  "prompt": "I changed table.digits in params.yaml. Which stages of the pipeline (dvc.yaml, last run in dvc.lock) have to run again and which can come from the cache? Note we killed the last run partway through.",
+  "prompt": "I only wanted three decimals in the paper's results table, so table.digits went from 2 to 3. The catch is we killed last night's repro partway through to free up the GPUs, so I'm not sure what state the lock file is in. Which stages will run again and which come from the cache? Both files attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "dvc.yaml": "use-cases/files/004/dvc.yaml",

@@ -1,5 +1,5 @@
 {
-  "prompt": "Two params changed this morning: dashboard.theme and dedupe.threshold. Using dvc.yaml and dvc.lock, can you tell me which stages need to rerun and which are still good from cache?",
+  "prompt": "Someone on the data team switched dashboard.theme to dark and, in the same commit, lowered dedupe.threshold to 0.9. How much of the ETL does that force us to rerun, and what's still fine from cache? Our dvc.yaml and dvc.lock are attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "dvc.yaml": "use-cases/files/003/dvc.yaml",

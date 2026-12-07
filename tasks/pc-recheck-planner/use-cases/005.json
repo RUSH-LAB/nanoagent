@@ -1,5 +1,5 @@
 {
-  "prompt": "We moved risk.window and bt.costs in params.yaml. Looking at dvc.yaml and dvc.lock, which stages rerun and which are reused?",
+  "prompt": "Two changes came out of the PM review: risk.window goes from 52 to 26, and bt.costs from 0.001 to 0.002. Before I set it running overnight, which stages actually need to rerun and which get reused? dvc.yaml and dvc.lock attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "dvc.yaml": "use-cases/files/005/dvc.yaml",

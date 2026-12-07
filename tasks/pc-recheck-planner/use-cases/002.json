@@ -1,5 +1,5 @@
 {
-  "prompt": "I've only changed gb.depth. The pipeline is in dvc.yaml and the last run's dvc.lock is attached too. What reruns on the next dvc repro, and what gets reused?",
+  "prompt": "small experiment, I only touched gb.depth (6 to 8), nothing else. going by the attached dvc.yaml and the lock from the last run, what will repro redo and what does it skip?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "dvc.yaml": "use-cases/files/002/dvc.yaml",

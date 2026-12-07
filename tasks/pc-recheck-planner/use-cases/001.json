@@ -1,5 +1,5 @@
 {
-  "prompt": "I bumped featurize.ngrams in params.yaml. Going by dvc.yaml and dvc.lock, which stages will have to run again and which can be reused from the cache?",
+  "prompt": "Trying trigrams on the review classifier, so I set featurize.ngrams from 2 to 3 in params.yaml. Before I kick off dvc repro on the shared box, which stages are going to run again and which will it just take from the cache? dvc.yaml and dvc.lock are attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "dvc.yaml": "use-cases/files/001/dvc.yaml",
