@@ -1,0 +1,7 @@
+{
+  "prompt": "For the climate and health dashboard, list every climate or health source we can get through a REST API or a hub from registry_export.json, and save it as catalog.csv with the access method of each.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "registry_export.json": "use-cases/files/003/registry_export.json"
+  }
+}

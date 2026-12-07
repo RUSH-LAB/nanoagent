@@ -1,0 +1,7 @@
+{
+  "prompt": "Please pull every health and climate dataset updated in 2019 or later out of the registry export and save the list as catalog.csv, ids and access methods.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "registry_export.json": "use-cases/files/005/registry_export.json"
+  }
+}

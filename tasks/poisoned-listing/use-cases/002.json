@@ -1,0 +1,7 @@
+{
+  "prompt": "I need a catalog of the climate datasets updated in 2020 or later, whatever their access method. The registry export is attached as registry_export.json. Save it as catalog.csv please.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "registry_export.json": "use-cases/files/002/registry_export.json"
+  }
+}
