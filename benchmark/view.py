@@ -179,7 +179,9 @@ def main(config: ViewConfig) -> int:
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     print(f"Viewing {OUTPUTS} at {url} (Ctrl-C stops it)", flush=True)
-    subprocess.run(["open", url], check=True)
+    # On Linux (and WSL2, whose localhost the Windows browser reaches) the URL above is opened by hand.
+    if sys.platform == "darwin":
+        subprocess.run(["open", url], check=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

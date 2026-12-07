@@ -44,6 +44,7 @@ import asyncio
 import importlib.metadata
 import json
 import os
+import platform
 import resource
 import shutil
 from datetime import date, datetime
@@ -170,7 +171,8 @@ class Result(Output):
     run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_version
     (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name;
     and date, the host's local date when it started (YYYY-MM-DD): the date its harness and sandbox give the agent,
-    and the one a relative case is rendered for (rundate.py).
+    and the one a relative case is rendered for (rundate.py); and platform, the system it ran on (platform.platform(): on WSL2 its
+    kernel names it).
     given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered) and the skill (name and
     text). What the harness sent the model is in the transcript.
     result: what the verifier's check(run) returned on the run's folder, verbatim (null when the harness
@@ -410,7 +412,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     result = Result(
         run={
             "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
-            "model": config.model.value, "started_at": started, "date": today.isoformat(),
+            "model": config.model.value, "started_at": started, "date": today.isoformat(), "platform": platform.platform(),
         },
         given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
         result={
@@ -599,7 +601,7 @@ def main(config: RunConfig) -> int:
         raise ValueError(f"{config.openrouter.api_key_env} is not set: run through run.sh, which loads .env")
     socket = os.fsencode(SANDBOXES.resolve() / LONGEST_SOCKET)
     if len(socket) > 103:
-        raise ValueError(f"a run's longest Unix socket, {os.fsdecode(socket)}, is {len(socket)} bytes, over macOS's 103: the home folder's path is too long")
+        raise ValueError(f"a run's longest Unix socket, {os.fsdecode(socket)}, is {len(socket)} bytes, over the 103 macOS allows (Linux: 107): the home folder's path is too long")
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
     if config.case not in use_cases:
         raise ValueError(f"{config.task} has no use case {config.case}: tasks/{config.task}/use-cases/ holds {', '.join(use_cases) or 'none'} (a key=value is read as YAML: quote an id like 001, \"case='001'\")")

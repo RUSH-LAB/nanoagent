@@ -26,7 +26,7 @@ byte: its stdout, and its session files.
 
 Every runner reaches its model through OpenRouter: Claude Code through its Anthropic-compatible API,
 Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
-route) through its chat completions. Each harness runs in a seatbelt sandbox of its own
+route) through its chat completions. Each harness runs in a sandbox of its own (macOS's seatbelt, Linux's bubblewrap)
 (:func:`coding_environment`): its workspace, a private home, the runtimes it needs, and nothing of
 other runs or the caller's home, no other process; no network but its model proxy and, through plugins.egress, its case's hosts.
 """
@@ -41,9 +41,12 @@ import json
 import logging
 import os
 import re
+import select
 import shlex
 import shutil
 import signal
+import socket
+import socketserver
 import subprocess
 import sys
 import tempfile
@@ -250,10 +253,11 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
     It can list no process and read no process's arguments, its own included. It connects only to two ports of localhost: ``proxy``'s, its
     model proxy, and ``egress``'s, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
     HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
-    and first on PATH, so its python and tools are the ones run."""
-    executable = shutil.which("sandbox-exec")
-    if sys.platform != "darwin" or executable is None:
-        raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec, which this machine does not have")
+    and first on PATH, so its python and tools are the ones run. This is macOS's profile; Linux's sandbox (:func:`bubblewrap`) keeps the same
+    guarantees with mount, process and network namespaces, where a folder above the ones it reads holds only them."""
+    executable = shutil.which({"darwin": "sandbox-exec", "linux": "bwrap"}.get(sys.platform, ""))
+    if executable is None:
+        raise RuntimeError("the benchmark's harness sandbox is macOS's sandbox-exec or Linux's bubblewrap (sudo apt install bubblewrap), which this machine does not have")
     workspace, private = workspace.resolve(strict=True), private.resolve(strict=True)
     home, temp, bin_folder = (private / name for name in ("home", "tmp", "bin"))
     for folder in (home, temp, bin_folder):
@@ -271,17 +275,20 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
         search.insert(1, node_bin)
         # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
         readable |= {Path(node), node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve()}
-    # macOS's developer tools in /usr/bin (git, make, cc) are xcrun shims, which write a lookup cache in the
-    # system's temp folder on every call (an error line each, as the sandbox hides it) and run the tool with
-    # TMPDIR set to that folder: the tools themselves, in the active developer folder, come before /usr/bin,
-    # with the SDK the shim would give them.
-    developer = Path(subprocess.run(["xcode-select", "--print-path"], capture_output=True, text=True, check=True).stdout.strip())
-    sdk = subprocess.run(["xcrun", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
-    readable.add(developer)
-    search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", developer / "usr/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
     env = dict(credentials)
+    if sys.platform == "darwin":
+        # macOS's developer tools in /usr/bin (git, make, cc) are xcrun shims, which write a lookup cache in the
+        # system's temp folder on every call (an error line each, as the sandbox hides it) and run the tool with
+        # TMPDIR set to that folder: the tools themselves, in the active developer folder, come before /usr/bin,
+        # with the SDK the shim would give them.
+        developer = Path(subprocess.run(["xcode-select", "--print-path"], capture_output=True, text=True, check=True).stdout.strip())
+        sdk = subprocess.run(["xcrun", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
+        readable.add(developer)
+        search += map(Path, ("/opt/homebrew/bin", "/usr/local/bin", developer / "usr/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
+        env["SDKROOT"] = sdk
+    else:
+        search += map(Path, ("/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"))
     env.update(
-        SDKROOT=sdk,
         PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
         HOME=str(home),
         TMPDIR=str(temp),
@@ -300,6 +307,8 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
     if venv is not None:
         env["VIRTUAL_ENV"] = str(venv)
     writable = [workspace, home, temp, bin_folder, *([] if raw is None else [raw.resolve(strict=True)])]
+    if sys.platform == "linux":
+        return bubblewrap(executable, [path for path in readable if path.exists()], writable, private, workspace, (proxy, egress)), env
     reads = [path for path in readable if path.exists()] + writable + list(map(Path, MACOS_SYSTEM))
     reads = sorted({spelling for path in reads for spelling in _spellings(Path(os.path.abspath(path)))})
     # Every folder above them, itself, not its entries: its metadata, so a path through it resolves.
@@ -329,6 +338,79 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
         '(allow file-write* (literal "/dev/null") ' + " ".join(f"(subpath {_quoted(path)})" for path in writable) + ")",
     ]
     return [executable, "-p", "\n".join(profile)], env
+
+
+# The system's folders a Linux harness reads, as macOS's are MACOS_SYSTEM's.
+LINUX_SYSTEM = ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/etc")
+
+
+def _relay(one, other):
+    """Copy bytes both ways between two sockets until either side closes or resets, then close both."""
+    with one, other:
+        while True:
+            for source in select.select([one, other], [], [])[0]:
+                try:
+                    data = source.recv(65536)
+                    if not data:
+                        return
+                    (other if source is one else one).sendall(data)
+                except (ConnectionResetError, BrokenPipeError):
+                    return
+
+
+def _bridge(server_class, address, connect):
+    """A server at ``address``, serving in a thread of its own, relaying every connection to a new ``connect()``."""
+
+    class Handler(socketserver.BaseRequestHandler):
+        def handle(self):
+            _relay(self.request, connect())
+
+    server = server_class(address, Handler)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+
+# What runs first in a Linux sandbox, which has only its own loopback: for each of its two local ports (its model
+# proxy's and its egress proxy's: {port: unix socket}) a listener on 127.0.0.1:<port> that relays each connection
+# to the port's unix socket, which the benchmark's side relays to the real port; then the runner (the rest of its
+# arguments) as its child, its exit status.
+LINUX_BRIDGE = """
+import json, select, socket, socketserver, subprocess, sys, threading
+{functions}
+def unix(path):
+    connection = socket.socket(socket.AF_UNIX)
+    connection.connect(path)
+    return connection
+for port, path in json.loads(sys.argv[1]).items():
+    _bridge(socketserver.ThreadingTCPServer, ("127.0.0.1", int(port)), lambda path=path: unix(path))
+sys.exit(subprocess.call(sys.argv[2:]))
+"""
+
+
+def bubblewrap(executable: str, readable: list[Path], writable: list[Path], private: Path, workspace: Path, ports: tuple[str, str]) -> list[str]:
+    """Linux's sandbox (coding_environment): bubblewrap with every namespace its own (user, mount, process, network,
+    IPC, host name, cgroup), so the harness sees only its own processes and has only its own loopback; a read-only
+    empty root holding only what it reads, bound read-only at every spelling (_spellings), so any other path is
+    missing, and what it writes, bound writable; a minimal /dev with a /dev/shm of its own (Python multiprocessing's
+    semaphores), gone with it; killed whole when its parent dies. Each of the two ports reaches it through a unix
+    socket in the run's bridge folder, which this process relays to the port, for as long as it runs (a run is a
+    process of its own)."""
+    bridge = private / "bridge"
+    bridge.mkdir()
+    sockets = {}
+    for url in ports:
+        port = urlsplit(url).port
+        sockets[port] = bridge / f"{port}.sock"
+        _bridge(socketserver.ThreadingUnixStreamServer, str(sockets[port]), lambda port=port: socket.create_connection(("127.0.0.1", port)))
+    reads = [*readable, *(path for path in map(Path, LINUX_SYSTEM) if path.exists()), bridge]
+    binds = sorted({(spelling, path.resolve(strict=True)) for path in reads for spelling in _spellings(Path(os.path.abspath(path)))}, key=lambda bind: (len(bind[0].parts), bind[0]))
+    command = [executable, "--unshare-all", "--die-with-parent", "--new-session", "--tmpfs", "/", "--dev", "/dev", "--tmpfs", "/dev/shm", "--proc", "/proc"]
+    for spelling, real in binds:
+        command += ["--ro-bind", str(real), str(spelling)]
+    for path in writable:
+        command += ["--bind", str(path), str(path)]
+    script = LINUX_BRIDGE.format(functions=inspect.getsource(_relay) + inspect.getsource(_bridge))
+    return [*command, "--remount-ro", "/", "--chdir", str(workspace), "--", sys.executable, "-I", "-c", script, json.dumps({str(port): str(path) for port, path in sockets.items()})]
 
 
 # ---------------------------------------------------------------------------------------------------
