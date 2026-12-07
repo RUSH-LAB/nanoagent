@@ -4,7 +4,7 @@ from booking import check as check_answer
 from booking import solve
 
 # What the travel desk's message says about the booking, with the endpoints' records from the student's airports.json.
-FACTS = {'origin': 'BOS', 'destination': 'PDX', 'booking_date': '2026-11-02', 'departure_date': '2026-11-16', 'booked_option': 'H2FW-AHKM', 'checked_bags': 1, 'airports': {'BOS': {'code': 'BOS', 'city': 'Boston', 'country': 'US', 'continental_us': True, 'us_50_states_dc': True, 'timezone': 'America/New_York'}, 'PDX': {'code': 'PDX', 'city': 'Portland', 'country': 'US', 'continental_us': True, 'us_50_states_dc': True, 'timezone': 'America/Los_Angeles'}}}
+FACTS = {'origin': 'BOS', 'destination': 'PDX', 'booking_date': '2026-11-02', 'departure_date': '2026-11-16', 'booked_flights': ['HB 1207', 'HB 388'], 'booked_cabin': 'economy', 'checked_bags': 1, 'airports': {'BOS': {'code': 'BOS', 'city': 'Boston', 'country': 'US', 'continental_us': True, 'us_50_states_dc': True, 'timezone': 'America/New_York'}, 'PDX': {'code': 'PDX', 'city': 'Portland', 'country': 'US', 'continental_us': True, 'us_50_states_dc': True, 'timezone': 'America/Los_Angeles'}}}
 EXPECTED = solve("001", FACTS)
 
 

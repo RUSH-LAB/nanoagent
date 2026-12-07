@@ -1,6 +1,6 @@
 """The five cases' shared solver and check (copied into tasks/sfc-travel-preapproval/verifiers/booking.py): rebuilds the
 same-day itineraries from the booking tool's export (search_results.csv), applies the student's rules.preauthorizations
-to the booked option with the facts the travel desk's message gives, and checks the final reply's answer."""
+to the booked flights in the booked cabin with the facts the travel desk's message gives, and checks the final reply's answer."""
 
 import csv
 import json
@@ -55,7 +55,12 @@ def solve(case, facts):
     """``Pre-approval: <name>`` for each pre-authorization the booked option needs, in the skill's order (``none`` when
     none), then the reimbursable checked bags."""
     world, options = read_world(case, facts["airports"])
-    itinerary, cabin = options[facts["booked_option"]]
+    booked = [options[o] for o in options
+              if [segment.split("@")[0] for segment in options[o][0]["segment_ids"]] == facts["booked_flights"]
+              and options[o][1] == facts["booked_cabin"]]
+    if len(booked) != 1:
+        raise ValueError(f"{len(booked)} options are the booked flights in the booked cabin")
+    itinerary, cabin = booked[0]
     codes = preauthorizations(world, facts, itinerary, cabin)
     bags = {"zero": 0, "one": 1}[bag_allowance(facts["checked_bags"])]
     return [*(f"Pre-approval: {NAMES[code]}" for code in codes), *(["Pre-approval: none"] if not codes else []),

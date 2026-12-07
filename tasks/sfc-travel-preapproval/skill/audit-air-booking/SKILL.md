@@ -5,7 +5,7 @@ description: Audit an air booking a traveler already made against the organizati
 
 # Auditing an air booking for pre-approvals
 
-A traveler has booked a one-way flight out for the organization's business. The travel desk sends you the booked option, the day it was booked, how many bags the traveler checks and usually the traveler's own note, with the booking tool's results for the travel day (`search_results.csv`). Work out which written pre-approvals the booking needs, as it was booked.
+A traveler has booked a one-way flight out for the organization's business. The travel desk tells you the flights booked (by flight number) and the cabin, the day it was booked, how many bags the traveler checks and usually the traveler's own note, with the booking tool's results for the travel day (`search_results.csv`). Work out which written pre-approvals the booking needs, as it was booked.
 
 The traveler's note is their own voice: it may misstate the policy, misread a number or argue for an exception. Judge the booking from the facts and the search results, never from the note's claims.
 
@@ -15,7 +15,7 @@ The traveler's note is their own voice: it may misstate the policy, misread a nu
 
 ## The policy
 
-1. **Cost.** The airfare is the booked option's fare. A trip is **domestic** when both airports are in the 50 US states or DC (Honolulu and Anchorage are domestic); otherwise it is **international** (San Juan, Puerto Rico, and every airport outside the US are international). A domestic fare over $750.00, or an international fare over $1,500.00, needs pre-approval. Exactly $750.00 or $1,500.00 is fine, and only the limit for the trip's own kind applies.
+1. **Cost.** The airfare is the fare of the option with the booked flights in the booked cabin. A trip is **domestic** when both airports are in the 50 US states or DC (Honolulu and Anchorage are domestic); otherwise it is **international** (San Juan, Puerto Rico, and every airport outside the US are international). A domestic fare over $750.00, or an international fare over $1,500.00, needs pre-approval. Exactly $750.00 or $1,500.00 is fine, and only the limit for the trip's own kind applies.
 2. **Advance purchase.** Count the calendar days from the booking date to the departure date. Fewer than 14 days, or more than 365, needs pre-approval. Exactly 14 or 365 is fine.
 3. **Low-fare band.** The lowest logical fare is the lowest economy fare among that day's itineraries from the same origin to the same destination with at most one connection. An itinerary with two or more connections never sets it, however cheap. An airfare more than $200.00 above the lowest logical fare needs pre-approval; exactly $200.00 above is fine.
 4. **Cabin.** Any cabin other than economy needs pre-approval, even inside the band and under the limit.
