@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's this week's logic worksheet. I've done it but I'd like to check my answers before section. Which of the arguments are valid, and do any of them have premises that can't all be true?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "worksheet6.pdf": "use-cases/files/004/worksheet6.pdf"
+  }
+}

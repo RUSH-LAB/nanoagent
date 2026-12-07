@@ -1,0 +1,4 @@
+{
+  "prompt": "My son and I are arguing about this and I need a referee. His school handbook says recess is held outdoors unless it's raining. On Tuesday it was raining, and he says that proves recess wasn't outdoors that day. Going strictly by that handbook sentence and the fact that it rained, does his conclusion follow logically?",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "is this valid? you can vote only if you're registered, and you're registered only if you sent in the form. Dana didn't send in the form, so Dana can't vote.",
+  "verifier": "verifiers/verifier_001.py"
+}

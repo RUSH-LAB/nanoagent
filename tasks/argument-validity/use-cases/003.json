@@ -1,0 +1,4 @@
+{
+  "prompt": "My manager sent this to the team and I'm not convinced. Does the conclusion actually follow from what's written?\n\n\"Quick update. If the data migration is done by Friday, we ship the release on Monday. The migration will be done by Friday, Priya confirmed it this morning. But we can't ship on Monday unless security signs off, and security has told me they won't sign off this week. So we need to bring in a second QA contractor.\"",
+  "verifier": "verifiers/verifier_003.py"
+}

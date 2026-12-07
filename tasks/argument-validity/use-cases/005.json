@@ -1,0 +1,4 @@
+{
+  "prompt": "Settle a family argument please. My sister posted this in the group chat and swears it's airtight:\n\n\"Either Tom or Ana is taking the car on Saturday. Ana is going to the wedding, and having the car is necessary for going to the wedding. Tom takes the car if he has a football match, and he does have one on Saturday. So both of them are using the car on Saturday.\"\n\nIs her reasoning actually valid?",
+  "verifier": "verifiers/verifier_005.py"
+}
