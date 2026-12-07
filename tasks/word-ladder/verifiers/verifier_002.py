@@ -1,8 +1,8 @@
-"""Verifier for word-ladder case 002: a shortest ladder from head to tail (ladder.py)."""
+"""Verifier for word-ladder case 002: a shortest ladder from lion to bear (ladder.py)."""
 
 from ladder import answer, check_answer
 
-EXPECTED = answer("head", "tail")
+EXPECTED = answer("lion", "bear", ['lion', 'loon', 'loan', 'lean', 'bean', 'bear'])
 
 
 def check(run):

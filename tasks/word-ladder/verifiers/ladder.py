@@ -34,9 +34,15 @@ def shortest(start, end):
     return path[::-1]
 
 
-def answer(start, end):
-    """EXPECTED: one shortest ladder, a word per line, or ["No ladder"]."""
-    return shortest(start, end) or ["No ladder"]
+def answer(start, end, ladder=None):
+    """EXPECTED: one shortest ladder, a word per line, or ["No ladder"]; ``ladder``, when given, is that shortest
+    ladder in everyday words, checked to be as short as the search's."""
+    found = shortest(start, end)
+    if ladder is None:
+        return found or ["No ladder"]
+    steps = all(w in WORDS for w in ladder) and all(sum(a != b for a, b in zip(x, y)) == 1 for x, y in zip(ladder, ladder[1:]))
+    assert found and steps and len(ladder) == len(found) and ladder[0] == start and ladder[-1] == end, (ladder, found)
+    return ladder
 
 
 def answer_lines(run):
