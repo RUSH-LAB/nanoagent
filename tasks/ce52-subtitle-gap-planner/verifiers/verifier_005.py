@@ -4,7 +4,7 @@ from srt import check_repair, expected
 
 NAME = 'pilot_cold_open.srt'
 # What the prompt says: the shift in milliseconds, the video's length and the minimum gap between cues.
-EXPECTED = expected("005", NAME, offset_ms=-2500, duration_ms=2850000, gap_ms=100)
+EXPECTED = expected("005", NAME, offset_ms=-2500, duration_ms=10000, gap_ms=100)
 
 
 def check(run):

@@ -1,10 +1,10 @@
-"""Use case 001 of ce52-subtitle-gap-planner: The.Long.Field.S01E03.srt shifted, clipped and spaced as its prompt asks."""
+"""Use case 001 of ce52-subtitle-gap-planner: long_field_teaser.srt shifted, clipped and spaced as its prompt asks."""
 
 from srt import check_repair, expected
 
-NAME = 'The.Long.Field.S01E03.srt'
+NAME = 'long_field_teaser.srt'
 # What the prompt says: the shift in milliseconds, the video's length and the minimum gap between cues.
-EXPECTED = expected("001", NAME, offset_ms=-1500, duration_ms=2537000, gap_ms=100)
+EXPECTED = expected("001", NAME, offset_ms=-1500, duration_ms=21000, gap_ms=100)
 
 
 def check(run):

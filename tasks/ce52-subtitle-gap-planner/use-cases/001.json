@@ -1,7 +1,7 @@
 {
-  "prompt": "The subtitles in The.Long.Field.S01E03.srt come up a second and a half late (1.5 s exactly, I checked against the audio). Can you fix the timing? The episode is 42:17 long, and our player wants at least 100 ms between one subtitle and the next.",
+  "prompt": "The subtitles in long_field_teaser.srt come up a second and a half late (1.5 s exactly, I checked against the audio). Can you fix the timing? The teaser is 21 seconds long, and our player wants at least 100 ms between one subtitle and the next.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "The.Long.Field.S01E03.srt": "use-cases/files/001/The.Long.Field.S01E03.srt"
+    "long_field_teaser.srt": "use-cases/files/001/long_field_teaser.srt"
   }
 }
