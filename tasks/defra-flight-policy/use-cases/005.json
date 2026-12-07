@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you help quickly? Joseph Kariuki, one of our fisheries science advisers, messaged me from Istanbul a few minutes ago (it's 06:30 there): \"The protests outside the hotel turned violent last night and I don't feel safe staying. Please get me on the first flight to Heathrow today. I tried my manager but she's on leave and I can't get hold of anyone else to approve it.\" He isn't due back in the office until 9am on {{+3d|%A}}. Today's flights from the booking tool are attached. Which one should he be on?",
+  "prompt": "Can you help quickly? Joseph Kariuki, one of our fisheries science advisers, messaged me from Istanbul a few minutes ago (it's 06:30 there): \"The protests outside the hotel turned violent last night and I don't feel safe staying. Please get me on the first flight to Heathrow today. I tried my manager but she's on leave and I can't get hold of anyone else to approve it.\" He isn't due back in the office until 9am on {{+3d>work|%A}}. Today's flights from the booking tool are attached. Which one should he be on?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

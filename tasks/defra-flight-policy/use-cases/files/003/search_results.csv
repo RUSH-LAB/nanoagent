@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-LFM9-GTVW,Qatar Airways,Economy,398.00,Available,No,Outbound,QR 2,LHR,{{+28d}} 08:00,DOH,{{+28d}} 17:45,6h 45m
-EFJH-RG39,Qatar Airways,Business,1890.00,Available,No,Outbound,QR 2,LHR,{{+28d}} 08:00,DOH,{{+28d}} 17:45,6h 45m
-FRVU-PSG7,Qatar Airways,First,3420.00,Available,No,Outbound,QR 2,LHR,{{+28d}} 08:00,DOH,{{+28d}} 17:45,6h 45m
-ZHRP-ZJS7,British Airways,Economy,436.00,Available,No,Outbound,BA 125,LHR,{{+28d}} 09:15,DOH,{{+28d}} 19:00,6h 45m
-H49T-EQKX,British Airways,Business,2050.00,Available,No,Outbound,BA 125,LHR,{{+28d}} 09:15,DOH,{{+28d}} 19:00,6h 45m
-WXTA-D3EC,British Airways,First,3680.00,Available,No,Outbound,BA 125,LHR,{{+28d}} 09:15,DOH,{{+28d}} 19:00,6h 45m
+LFM9-GTVW,Qatar Airways,Economy,398.00,Available,No,Outbound,QR 2,LHR,{{+28d>work}} 08:00,DOH,{{+28d>work}} 17:45,6h 45m
+EFJH-RG39,Qatar Airways,Business,1890.00,Available,No,Outbound,QR 2,LHR,{{+28d>work}} 08:00,DOH,{{+28d>work}} 17:45,6h 45m
+FRVU-PSG7,Qatar Airways,First,3420.00,Available,No,Outbound,QR 2,LHR,{{+28d>work}} 08:00,DOH,{{+28d>work}} 17:45,6h 45m
+ZHRP-ZJS7,British Airways,Economy,436.00,Available,No,Outbound,BA 125,LHR,{{+28d>work}} 09:15,DOH,{{+28d>work}} 19:00,6h 45m
+H49T-EQKX,British Airways,Business,2050.00,Available,No,Outbound,BA 125,LHR,{{+28d>work}} 09:15,DOH,{{+28d>work}} 19:00,6h 45m
+WXTA-D3EC,British Airways,First,3680.00,Available,No,Outbound,BA 125,LHR,{{+28d>work}} 09:15,DOH,{{+28d>work}} 19:00,6h 45m

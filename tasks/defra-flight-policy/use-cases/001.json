@@ -1,5 +1,5 @@
 {
-  "prompt": "Grace Adeyemi, our wildlife crime enforcement lead, is off to the wildlife trade enforcement conference in Singapore. She has to be in the room for the opening session at 2pm on {{+7d|%A %-d %B}}, so she's flying out of Heathrow the day before, the {{+6d|%o}}. Economy, and she's asked for the cheapest one that gets her there in time. Gareth Pryce, her line manager, has okayed her flying. Results from the booking tool attached. Which one?",
+  "prompt": "Grace Adeyemi, our wildlife crime enforcement lead, is off to the wildlife trade enforcement conference in Singapore. She has to be in the room for the opening session at 2pm on {{+7d>work|%A %-d %B}}, so she's flying out of Heathrow the day before, the {{+7d>work-1d|%o}}. Economy, and she's asked for the cheapest one that gets her there in time. Gareth Pryce, her line manager, has okayed her flying. Results from the booking tool attached. Which one?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

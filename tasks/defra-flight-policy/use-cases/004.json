@@ -1,5 +1,5 @@
 {
-  "prompt": "Ruth Adebayo wants business class for the SADC biodiversity forum in Johannesburg. It opens at 9am on {{+29d|%-d %B}} and she flies from Heathrow on the {{+27d|%o}}. Her line manager, Helen Ashworth, has approved the trip itself, but Ruth's request for business is still sitting in Helen's inbox with no answer yet. Ruth is our biodiversity partnerships manager. Search attached, what should I do?",
+  "prompt": "Ruth Adebayo wants business class for the SADC biodiversity forum in Johannesburg. It opens at 9am on {{+29d>work|%-d %B}} and she flies from Heathrow on the {{+29d>work-2d|%o}}. Her line manager, Helen Ashworth, has approved the trip itself, but Ruth's request for business is still sitting in Helen's inbox with no answer yet. Ruth is our biodiversity partnerships manager. Search attached, what should I do?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

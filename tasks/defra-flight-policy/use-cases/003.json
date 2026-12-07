@@ -1,5 +1,5 @@
 {
-  "prompt": "Eleanor Rhys has the ministerial working dinner in Doha at 8pm on {{+28d|%-d %B}}, where the food security agreement gets negotiated, and she's flying out of Heathrow that same day and going from the airport straight to the table. She's our lead negotiator on food security. She's asked whether she can go first class. If she can't, she'll take whatever she's allowed, the dinner is what matters. Gareth Pryce has signed off on her flying. The fares are in the folder.",
+  "prompt": "Eleanor Rhys has the ministerial working dinner in Doha at 8pm on {{+28d>work|%-d %B}}, where the food security agreement gets negotiated, and she's flying out of Heathrow that same day and going from the airport straight to the table. She's our lead negotiator on food security. She's asked whether she can go first class. If she can't, she'll take whatever she's allowed, the dinner is what matters. Gareth Pryce has signed off on her flying. The fares are in the folder.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

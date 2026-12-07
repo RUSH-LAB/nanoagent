@@ -1,5 +1,5 @@
 {
-  "prompt": "Alison Whitfield (our chief soil scientist) is going to the UK-China soil science dialogue in Beijing, which opens at 9am on {{+31d|%-d %B}}. She'd like to fly from Heathrow on the {{+29d|%o}}. Gareth Pryce, her line manager, has approved the flight and has also said yes to business class, as long as the policy allows it. If it doesn't, she's happy in economy. I've saved what the booking tool found. What do I book?",
+  "prompt": "Alison Whitfield (our chief soil scientist) is going to the UK-China soil science dialogue in Beijing, which opens at 9am on {{+31d>work|%-d %B}}. She'd like to fly from Heathrow on the {{+31d>work-2d|%o}}. Gareth Pryce, her line manager, has approved the flight and has also said yes to business class, as long as the policy allows it. If it doesn't, she's happy in economy. I've saved what the booking tool found. What do I book?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

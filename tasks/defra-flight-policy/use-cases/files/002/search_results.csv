@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-42J9-TLQD,Air China,Economy,546.00,Available,No,Outbound,CA 938,LHR,{{+29d}} 12:00,PEK,{{+30d}} 06:00,10h 00m
-9W4V-JKZ2,Air China,Business,2980.00,Available,No,Outbound,CA 938,LHR,{{+29d}} 12:00,PEK,{{+30d}} 06:00,10h 00m
-AQ38-SAH9,British Airways,Economy,599.00,Available,No,Outbound,BA 39,LHR,{{+29d}} 13:30,PEK,{{+30d}} 07:30,10h 00m
-UHP7-9BPM,British Airways,Business,3150.00,Available,No,Outbound,BA 39,LHR,{{+29d}} 13:30,PEK,{{+30d}} 07:30,10h 00m
+42J9-TLQD,Air China,Economy,546.00,Available,No,Outbound,CA 938,LHR,{{+31d>work-2d}} 12:00,PEK,{{+31d>work-1d}} 06:00,10h 00m
+9W4V-JKZ2,Air China,Business,2980.00,Available,No,Outbound,CA 938,LHR,{{+31d>work-2d}} 12:00,PEK,{{+31d>work-1d}} 06:00,10h 00m
+AQ38-SAH9,British Airways,Economy,599.00,Available,No,Outbound,BA 39,LHR,{{+31d>work-2d}} 13:30,PEK,{{+31d>work-1d}} 07:30,10h 00m
+UHP7-9BPM,British Airways,Business,3150.00,Available,No,Outbound,BA 39,LHR,{{+31d>work-2d}} 13:30,PEK,{{+31d>work-1d}} 07:30,10h 00m
