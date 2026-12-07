@@ -1,0 +1,7 @@
+{
+  "prompt": "Teresa Morales (Senior Transportation Planner, D7) is going to the ferry systems workshop in Seattle on December 10, so she'd fly out of LAX on the 9th. Her out-of-state request is approved. Flights are in search_results.csv. Book, hold or refuse?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

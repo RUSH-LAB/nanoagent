@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got an eminent domain hearing in Oakland at 9:30 a.m. on December 8 and I'm flying up from LAX that morning. Getting from SFO to the hearing room takes about 45 minutes. I pulled the flights into search_results.csv, can you tell me which one to book? Tomas Reyes, District 7 Right of Way.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

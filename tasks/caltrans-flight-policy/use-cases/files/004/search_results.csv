@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
+MZQ7-KJ3G,Alaska Airlines,Economy,129.00,Non-refundable,Available,AS 1243,LAX,2026-12-09 08:00,SFO,2026-12-09 09:15,1h 15m
+MZQ7-KJ3G,Alaska Airlines,Economy,129.00,Non-refundable,Available,AS 831,SFO,2026-12-09 11:40,SEA,2026-12-09 13:30,1h 50m
+6YRC-PK6V,Alaska Airlines,Economy,169.00,State contract (capacity-controlled),Available,AS 2110,LAX,2026-12-09 09:00,SEA,2026-12-09 11:50,2h 50m
+F377-PEK6,Alaska Airlines,Economy,338.00,State contract (YCAL),Available,AS 2110,LAX,2026-12-09 09:00,SEA,2026-12-09 11:50,2h 50m

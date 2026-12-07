@@ -1,0 +1,6 @@
+[project]
+name = "caltrans-flight-policy"
+version = "0.1.0"
+description = "The Python environment of every run of the caltrans-flight-policy task."
+requires-python = ">=3.13"
+dependencies = []

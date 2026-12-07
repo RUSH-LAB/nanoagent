@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
+65TQ-QKHL,United Airlines,Economy,119.00,Non-refundable,Available,UA 1388,LAX,2026-12-10 07:30,SFO,2026-12-10 08:40,1h 10m
+TSBN-JDSW,Alaska Airlines,Economy,139.00,State contract (capacity-controlled),Available,AS 1243,LAX,2026-12-10 08:00,SFO,2026-12-10 09:10,1h 10m
+GD96-T2MN,Alaska Airlines,Economy,268.00,State contract (YCAL),Available,AS 1243,LAX,2026-12-10 08:00,SFO,2026-12-10 09:10,1h 10m
