@@ -1,0 +1,13 @@
+Vendor,Annual cost (USD),Team score,Covers,Legal approved,Contact
+Beacon Labor Stats,"4,500",11,demand; freight,Pending,beacon@example.com
+Dockside Metrics,"6,500",11,weather,Yes,dockside@example.com
+Ember Analytics,"2,500",7,weather,Yes,ember@example.com
+Granary Signals,"7,000",2,weather,Yes,granary@example.com
+Harbor & Rail Data,"6,500",11,freight; weather,Yes,harbor@example.com
+Juniper Panels,"1,500",9,demand; freight,Yes,juniper@example.com
+Keel Logistics Data,"7,500",5,demand; freight; weather,Yes,keel@example.com
+Lumen Retail,"8,000",11,weather; demand; freight,Pending,lumen@example.com
+Nimbus Weather Feed,"3,000",5,weather; demand,Yes,nimbus@example.com
+Pallet Analytics,"9,000",11,freight; weather,Yes,pallet@example.com
+Quarry Indices,"1,500",9,freight; demand; weather,Yes,quarry@example.com
+Ridgeway Demand,"4,500",8,weather; freight,Yes,ridgeway@example.com

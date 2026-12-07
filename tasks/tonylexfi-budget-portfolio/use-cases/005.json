@@ -1,0 +1,4 @@
+{
+  "prompt": "For the ecommerce analytics project we need payments, web traffic and returns data. We have $7,500 for the year and want no more than 3 suppliers. The candidates and our scores:\n\nLedgerline: $2,500 a year, score 6, covers payments\nCrumb Data: $1,500 a year, score 3, covers web traffic\nTally Point: $3,000 a year, score 7, covers payments and returns\nReturnLoop: $2,000 a year, score 4, covers returns\nClickstream Co: $2,500 a year, score 5, covers web traffic\nBundle Metrics: $4,000 a year, score 6, covers web traffic and returns\n\nWhich combination gives us the most?",
+  "verifier": "verifiers/verifier_005.py"
+}

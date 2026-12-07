@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the vendor shortlist from our procurement tool, with each vendor's annual cost, the score our analysts gave it and what it covers. We need demand, labor, freight and prices data, have $15,000 a year and can onboard at most 3 vendors. What's the best set to buy?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "vendor_shortlist.csv": "use-cases/files/002/vendor_shortlist.csv"
+  }
+}

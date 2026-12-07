@@ -1,0 +1,15 @@
+Vendor,Annual cost (USD),Team score,Covers,Legal approved,Contact
+Atlas Freight Data,"8,500",6,demand; freight,Yes,atlas@example.com
+Beacon Labor Stats,"6,500",2,demand,Pending,beacon@example.com
+Cargo Lens,"8,000",2,demand; labor; prices,Yes,cargo@example.com
+Dockside Metrics,"5,000",7,prices; freight,Yes,dockside@example.com
+Ember Analytics,"6,000",2,prices,Yes,ember@example.com
+Granary Signals,"3,000",7,demand; prices; labor,Yes,granary@example.com
+Harbor & Rail Data,"6,000",6,prices; freight; demand,Yes,harbor@example.com
+Ironclad Trade,"2,000",9,prices; freight,Yes,ironclad@example.com
+Juniper Panels,"4,000",7,prices; freight,Yes,juniper@example.com
+Lumen Retail,"3,000",4,demand; labor,Yes,lumen@example.com
+Meridian Prices,"1,500",9,freight; labor,Pending,meridian@example.com
+Nimbus Weather Feed,"4,000",10,prices; freight; demand,Yes,nimbus@example.com
+Orchard Insights,"5,000",8,labor,Yes,orchard@example.com
+Pallet Analytics,"1,500",8,freight; labor; prices,Yes,pallet@example.com
