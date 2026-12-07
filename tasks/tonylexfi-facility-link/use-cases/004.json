@@ -1,5 +1,5 @@
 {
-  "prompt": "We're merging the home health agency roster from the licensing board into our system. Before we load it, can you link each roster record to a facility in our master? Exports for both are attached.",
+  "prompt": "We're merging the home health agency roster from the licensing board into our system. Before we load it, can you link each roster record to a facility in our master? Exports for both are attached, and the roster went through the key prep this morning.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "facility_master.csv": "use-cases/files/004/facility_master.csv",

@@ -9,7 +9,7 @@ An analyst attaches the facility master export and an incoming feed of facilitie
 
 ## The exports
 
-Both have the same columns after their own id (`Facility ID` in the master, `Record ID` in the feed): `CCN` (the facility's CMS Certification Number, blank when not known), `Facility Name`, `Street Address`, `City`, `ZIP`, and two prepared match keys, `Name Key` and `Address Key`. The keys are already normalised (lower case, punctuation removed, street words shortened, known aliases resolved). Compare the keys exactly as written; never compare the raw names and addresses, which are spelled differently from one source to the next, and never fuzzy-match.
+Both have the same columns after their own id (`Facility ID` in the master, `Record ID` in the feed): `CCN` (the facility's CMS Certification Number, blank when not known), `Facility Name`, `Street Address`, `City`, `ZIP`, and two match keys, `Name Key` and `Address Key`, which the team's key-prep step adds to the master and to every feed before it is linked. The keys are already normalised (lower case, punctuation removed, street words shortened, known aliases resolved). Compare the keys exactly as written; never compare the raw names and addresses, which are spelled differently from one source to the next, and never fuzzy-match.
 
 ## The rule, per feed record
 
