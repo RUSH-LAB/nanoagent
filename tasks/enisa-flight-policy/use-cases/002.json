@@ -1,5 +1,5 @@
 {
-  "prompt": "Alberto Sanz from the Madrid office wrote in about Doha: \"Business class to Doha on Wednesday 2 December, please, it's a long day of flying. If the guide doesn't allow it, economy. The workshop starts Thursday morning.\" His mission order is signed by Javier and Eleni. He's coming back on the 4th via Istanbul, booked separately, on flights of 3h55 and 3h50. There's no train, obviously. Search results attached. What should I book for him?",
+  "prompt": "Alberto Sanz in Madrid has asked for business class to Doha on Wednesday 2 December, since it's a long day of flying. The workshop is Thursday morning, and if business isn't on, he's fine in economy. Javier and Eleni have signed the mission order. His way back on the 4th is already booked separately, Doha to Istanbul (3h55) and on to Madrid (3h50). What can I give him? Search attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
