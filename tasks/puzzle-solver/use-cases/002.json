@@ -1,0 +1,7 @@
+{
+  "prompt": "Playtesting level 12 of my block puzzle and I can't tell which piece goes in the hole. File attached. Which one is it?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "level_12.txt": "use-cases/files/002/level_12.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "For level 18 I want to know every piece in the tray that would complete the board, since I'm deciding whether to make it easier. The level file is attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "level_18.txt": "use-cases/files/003/level_18.txt"
+  }
+}

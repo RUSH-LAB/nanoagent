@@ -1,0 +1,7 @@
+{
+  "prompt": "A tester says level 23 can't be finished. Does any of the pieces actually fill the gap? Here's the level.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "level_23.txt": "use-cases/files/004/level_23.txt"
+  }
+}
