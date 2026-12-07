@@ -1,0 +1,15 @@
+seq,at,kind,game,home,away,home_score,away_score,new_date,player,team,status
+1,2026-11-10T02:00:00Z,final,g41,Ridge Wolves,Summit Foxes,90,88,,,,
+2,2026-11-10T02:30:00Z,final,g42,Canyon Hawks,Lakeside Cranes,101,99,,,,
+3,2026-11-10T13:00:00Z,availability,,,,,,,Teo Lindqvist,Summit Foxes,out
+4,2026-11-11T02:10:00Z,final,g43,Prairie Bison,Delta Otters,97,93,,,,
+5,2026-11-11T02:35:00Z,final,g44,Bayou Herons,Ridge Wolves,110,100,,,,
+6,2026-11-11T03:00:00Z,final,g44,Bayou Herons,Ridge Wolves,110,102,,,,
+7,2026-11-12T10:00:00Z,postponed,g45,Summit Foxes,Harbor Lynx,,,,,,
+8,2026-11-12T18:00:00Z,availability,,,,,,,Teo Lindqvist,Summit Foxes,questionable
+9,2026-11-13T02:00:00Z,final,g46,Lakeside Cranes,Prairie Bison,95,92,,,,
+10,2026-11-13T02:30:00Z,final,g47,Delta Otters,Canyon Hawks,104,98,,,,
+11,2026-11-13T15:00:00Z,rescheduled,g45,Summit Foxes,Harbor Lynx,,,2026-11-20,,,
+12,2026-11-14T02:00:00Z,final,g48,Harbor Lynx,Ridge Wolves,99,97,,,,
+13,2026-11-14T12:00:00Z,availability,,,,,,,Teo Lindqvist,Summit Foxes,out
+14,2026-11-14T13:00:00Z,availability,,,,,,,Jalen Petrov,Prairie Bison,probable

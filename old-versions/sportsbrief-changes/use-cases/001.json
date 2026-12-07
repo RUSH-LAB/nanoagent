@@ -1,7 +1,0 @@
-{
-  "prompt": "I've been away for a few days. I follow the Harbor Lynx and the Delta Otters, and my last visit was 2026-11-03T00:00:00Z. The league's event log is in league_feed.csv. What did I miss?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "league_feed.csv": "use-cases/files/001/league_feed.csv"
-  }
-}

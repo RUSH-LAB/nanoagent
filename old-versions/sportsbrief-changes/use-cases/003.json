@@ -1,4 +1,0 @@
-{
-  "prompt": "Following just the Bayou Herons. Last time I checked was 2026-11-07T02:15:00Z. Here's what came out of the league log since around then:\n\n2026-11-07T02:15:00Z  final g33  Bayou Herons 102 - Harbor Lynx 98\n2026-11-07T02:40:00Z  final g34  Delta Otters 94 - Prairie Bison 90\n2026-11-07T14:00:00Z  availability  Mara Okafor (Harbor Lynx) available\n2026-11-07T20:00:00Z  postponed g35  Summit Foxes vs Delta Otters\n2026-11-08T12:00:00Z  postponed g36  Canyon Hawks vs Ridge Wolves\n2026-11-08T13:00:00Z  availability  Noor Halvorsen (Lakeside Cranes) out\n\n(home team listed first) anything I need to know?",
-  "verifier": "verifiers/verifier_003.py"
-}

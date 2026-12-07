@@ -1,0 +1,7 @@
+{
+  "prompt": "I only care about the Summit Foxes, and I last looked at 10:00 UTC on November 12th. What's new? The league log is in league_feed.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "league_feed.csv": "use-cases/files/002/league_feed.csv"
+  }
+}

@@ -1,7 +1,0 @@
-{
-  "prompt": "feed.json is the league event export. I only care about the Summit Foxes and I last checked at exactly 2026-11-12T10:00:00Z. What's new?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "feed.json": "use-cases/files/002/feed.json"
-  }
-}
