@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one for a safety briefing: looking at crashes_jul_sep_2025.csv, in which weather is a crash most likely to injure someone?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "crashes_jul_sep_2025.csv": "use-cases/files/002/crashes_jul_sep_2025.csv"
+  }
+}

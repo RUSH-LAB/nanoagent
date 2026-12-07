@@ -1,0 +1,7 @@
+{
+  "prompt": "From crash_records.csv, what hour of the day sees the most crashes on weekends? We're deciding when to put the extra patrol units out on Saturdays and Sundays.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "crash_records.csv": "use-cases/files/003/crash_records.csv"
+  }
+}

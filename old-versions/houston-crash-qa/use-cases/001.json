@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you answer this from the crash data? It’s a fixed synthetic dataset of 400 crashes on Houston freeways from 2025-01-01 through 2025-06-30. Each crash is recorded with its date, weekday, hour (an integer 0-23), road (I-45, I-10, US-59, I-610 or BW-8), severity (none, minor, serious or fatal), vehicles, injuries, weather (clear, rain or fog), and lighting (day or night). In this data, 266 crashes have lighting day and 134 have lighting night. The question is: What percentage of all crashes happened at night? Please use the answer-question skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
