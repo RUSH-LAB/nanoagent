@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you look at this before I book? From Sofia Lindqvist:\n\n'I'm in Denver for the security-products training Monday Feb 8 through Thursday Feb 11, flying from Boston. If I fly home Saturday the 13th instead the fare drops a lot. Greg (my manager) already said yes by email to the Saturday return. The extra two nights of hotel plus meals would come to 330 dollars. Could you book the Saturday return if the company will cover it, and otherwise the Thursday one?'\n\nBoth sets of round trips are in search_results.csv. Which ticket do we buy?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

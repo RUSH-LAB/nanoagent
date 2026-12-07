@@ -1,8 +1,0 @@
-{
-  "prompt": "Owen Price is doing the year-end inventory count in Seattle, 12/27 to Jan 2. He says flying back Monday Jan 4 is a lot cheaper and wants us to cover the two extra hotel nights and book the Monday return if that's allowed; otherwise keep him on the Jan 2 return. His manager okayed the later return. Details are in trip.json and offers.json — which ticket do we buy?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "trip.json": "use-cases/files/005/trip.json",
-    "offers.json": "use-cases/files/005/offers.json"
-  }
-}

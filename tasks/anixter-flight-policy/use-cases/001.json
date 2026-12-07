@@ -1,0 +1,7 @@
+{
+  "prompt": "Derek Hughes needs to get to LA for the West region sales meeting on December 11, flying out of Atlanta, economy. We have our corporate agreement with Delta. I exported what the booking tool found to search_results.csv. Which one should I book for him?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

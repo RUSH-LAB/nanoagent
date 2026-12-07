@@ -1,8 +1,0 @@
-{
-  "prompt": "Hi! Nora Feld (Director, Canadian Integration) wants business class JFK to Vancouver on February 3 for the integration planning at the branch. She says Marcus Hale signed off on it in writing, and if business can't be done she's fine with economy because she has to be there. I've put her trip record in trip.json and what the booking tool found in offers.json. Can you tell me what we're allowed to buy for her?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
-  }
-}

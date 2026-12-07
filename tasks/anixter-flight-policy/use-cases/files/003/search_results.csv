@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+9APR-PBKL,Air Canada,Economy,389.00,Available,No,Outbound,AC 50,JFK,2027-02-03 08:45,YVR,2027-02-03 11:35,5h 50m
+53E3-SM7K,Air Canada,Business,1180.00,Available,No,Outbound,AC 50,JFK,2027-02-03 08:45,YVR,2027-02-03 11:35,5h 50m
+FTXQ-QTA2,Delta Air Lines,Economy,412.00,Available,No,Outbound,DL 1631,JFK,2027-02-03 17:20,YVR,2027-02-03 20:15,5h 55m
+YEBC-GMKM,Delta Air Lines,Business,1260.00,Available,No,Outbound,DL 1631,JFK,2027-02-03 17:20,YVR,2027-02-03 20:15,5h 55m
