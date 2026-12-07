@@ -1,0 +1,123 @@
+{
+  "beacon": [
+    {
+      "version": "1.0.1",
+      "yanked": false,
+      "dependencies": {
+        "cobalt": "~3.1.0"
+      }
+    },
+    {
+      "version": "1.0.2",
+      "yanked": false,
+      "dependencies": {
+        "ember": "~3.0.3",
+        "flint": "~1.1.1"
+      }
+    },
+    {
+      "version": "2.0.1",
+      "yanked": false,
+      "dependencies": {
+        "harbor": "^3.2.0"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "yanked": false,
+      "dependencies": {}
+    }
+  ],
+  "cobalt": [
+    {
+      "version": "2.3.3",
+      "yanked": false,
+      "dependencies": {}
+    },
+    {
+      "version": "2.12.3",
+      "yanked": false,
+      "dependencies": {}
+    },
+    {
+      "version": "3.1.0",
+      "yanked": false,
+      "dependencies": {
+        "ember": "^3.0.3",
+        "flint": "^2.2.3"
+      }
+    }
+  ],
+  "ember": [
+    {
+      "version": "2.2.3",
+      "yanked": false,
+      "dependencies": {
+        "cobalt": "=2.12.3",
+        "flint": "~1.1.1"
+      }
+    },
+    {
+      "version": "3.0.3",
+      "yanked": false,
+      "dependencies": {}
+    },
+    {
+      "version": "3.3.1",
+      "yanked": false,
+      "dependencies": {
+        "harbor": "^3.2.0"
+      }
+    }
+  ],
+  "flint": [
+    {
+      "version": "1.1.1",
+      "yanked": false,
+      "dependencies": {}
+    },
+    {
+      "version": "2.2.3",
+      "yanked": false,
+      "dependencies": {
+        "ember": "~3.0.3"
+      }
+    },
+    {
+      "version": "3.12.2",
+      "yanked": false,
+      "dependencies": {
+        "ember": "~2.2.3"
+      }
+    }
+  ],
+  "harbor": [
+    {
+      "version": "1.2.1",
+      "yanked": false,
+      "dependencies": {}
+    },
+    {
+      "version": "3.1.2",
+      "yanked": false,
+      "dependencies": {
+        "ember": "=3.0.3"
+      }
+    },
+    {
+      "version": "3.2.0",
+      "yanked": false,
+      "dependencies": {
+        "beacon": "=2.0.1"
+      }
+    },
+    {
+      "version": "3.12.2",
+      "yanked": false,
+      "dependencies": {
+        "ember": "~3.0.3",
+        "beacon": "^2.0.1"
+      }
+    }
+  ]
+}

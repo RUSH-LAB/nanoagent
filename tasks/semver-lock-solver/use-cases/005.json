@@ -1,0 +1,8 @@
+{
+  "prompt": "pin versions for registry.json against requirements.txt please, highest lock that's valid",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "registry.json": "use-cases/files/005/registry.json",
+    "requirements.txt": "use-cases/files/005/requirements.txt"
+  }
+}

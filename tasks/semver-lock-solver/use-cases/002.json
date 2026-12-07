@@ -1,0 +1,8 @@
+{
+  "prompt": "I need a lock for this project: registry.json has all the packages and releases (some are yanked), requirements.txt has what we depend on directly. Which version of each package should we pin?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "registry.json": "use-cases/files/002/registry.json",
+    "requirements.txt": "use-cases/files/002/requirements.txt"
+  }
+}
