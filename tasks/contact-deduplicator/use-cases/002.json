@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we move to the new CRM I need to know which entries in our Outlook export are the same person. File's outlook_contacts.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "outlook_contacts.csv": "use-cases/files/002/outlook_contacts.csv"
+  }
+}

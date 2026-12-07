@@ -1,0 +1,64 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Johnson;Alice;;;
+FN:Alice Johnson
+EMAIL;type=INTERNET;type=HOME;type=pref:Alice@Example.COM 
+TEL;type=CELL;type=VOICE;type=pref:+1 (555) 123-4567
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Johnson;A.;;;
+FN:A. Johnson
+EMAIL;type=INTERNET;type=HOME;type=pref:alice@example.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Smith;Bob;;;
+FN:Bob Smith
+EMAIL;type=INTERNET;type=HOME;type=pref:bob.smith@example.com
+TEL;type=CELL;type=VOICE;type=pref:1-555-123-4567
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Bobby;;;
+FN:Bobby
+EMAIL;type=INTERNET;type=HOME;type=pref:BOB.SMITH@example.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:White;Carol;;;
+FN:Carol White
+EMAIL;type=INTERNET;type=HOME;type=pref:carol@example.com
+TEL;type=CELL;type=VOICE;type=pref:(444) 555-6666
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:W.;Carol;;;
+FN:Carol W.
+EMAIL;type=INTERNET;type=HOME;type=pref: Carol@Example.com
+TEL;type=CELL;type=VOICE;type=pref:+44 (0) 20 7946 0958
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:White Jr.;Carol;;;
+FN:Carol White Jr.
+EMAIL;type=INTERNET;type=HOME;type=pref:cwhite@example.com
+TEL;type=CELL;type=VOICE;type=pref:44 (0) 20 7946 0958
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Johnson;Alice;;;
+FN:Alice Johnson
+EMAIL;type=INTERNET;type=HOME;type=pref:alice.private@example.com
+TEL;type=CELL;type=VOICE;type=pref:999-999-9999
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Brown;David;;;
+FN:David Brown
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Example;Eve;;;
+FN:Eve Example
+END:VCARD

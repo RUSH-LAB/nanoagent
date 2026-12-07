@@ -1,0 +1,38 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Lee;Sam;;;
+FN:Sam Lee
+EMAIL;type=INTERNET;type=HOME;type=pref:sam.lee@outlook.com
+TEL;type=CELL;type=VOICE;type=pref:+1 415 555 0142
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Lee;Sam;;;
+FN:Sam Lee
+EMAIL;type=INTERNET;type=HOME;type=pref:samlee88@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:415-555-0142
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Park;Nina;;;
+FN:Nina Park
+EMAIL;type=INTERNET;type=HOME;type=pref:nina.park@icloud.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Park;Nina;;;
+FN:Nina Park
+EMAIL;type=INTERNET;type=HOME;type=pref:nina.park@icloud.co
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Office;;;
+FN:Office
+TEL;type=CELL;type=VOICE;type=pref:+1 (415) 555-0100 ext 2
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Front Desk;;;
+FN:Front Desk
+TEL;type=CELL;type=VOICE;type=pref:+1 (415) 555-0100
+END:VCARD

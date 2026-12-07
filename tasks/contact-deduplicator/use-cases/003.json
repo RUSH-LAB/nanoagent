@@ -1,0 +1,7 @@
+{
+  "prompt": "can you find the duplicates in my google contacts export? google-contacts.csv",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "google-contacts.csv": "use-cases/files/003/google-contacts.csv"
+  }
+}

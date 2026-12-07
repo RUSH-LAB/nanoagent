@@ -1,0 +1,84 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Mum;;;
+FN:Mum
+TEL;type=CELL;type=VOICE;type=pref:07700 900123
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Mom;;;
+FN:Mom
+EMAIL;type=INTERNET;type=HOME;type=pref:jane.doe@btinternet.com
+TEL;type=CELL;type=VOICE;type=pref:+44 7700 900123
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Doe;Jane;;;
+FN:Jane Doe
+EMAIL;type=INTERNET;type=HOME;type=pref:Jane.Doe@BTInternet.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Dad;;;
+FN:Dad
+TEL;type=CELL;type=VOICE;type=pref:07700 900456
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Plumber;;;
+FN:Plumber
+TEL;type=CELL;type=VOICE;type=pref:07700 900456
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Plumbing;Kev;;;
+FN:Kev Plumbing
+EMAIL;type=INTERNET;type=HOME;type=pref:kev@kevplumbing.co.uk
+TEL;type=CELL;type=VOICE;type=pref:01632 960 001
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Shaw;Kevin;;;
+FN:Kevin Shaw
+EMAIL;type=INTERNET;type=HOME;type=pref:KEV@kevplumbing.co.uk 
+TEL;type=CELL;type=VOICE;type=pref:(01632) 960001
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Dentist;;;
+FN:Dentist
+TEL;type=CELL;type=VOICE;type=pref:01632 960 222
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Liz;;;
+FN:Liz
+EMAIL;type=INTERNET;type=HOME;type=pref:liz.walsh@gmail.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Walsh;Elizabeth;;;
+FN:Elizabeth Walsh
+EMAIL;type=INTERNET;type=HOME;type=pref:lizwalsh@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:07700 900789
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Walsh;Liz;;;
+FN:Liz Walsh
+TEL;type=CELL;type=VOICE;type=pref:07700-900-789
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Amir;;;
+FN:Amir
+EMAIL;type=INTERNET;type=HOME;type=pref: 
+TEL;type=CELL;type=VOICE;type=pref: 
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Haddad;Amir;;;
+FN:Amir Haddad
+EMAIL;type=INTERNET;type=HOME;type=pref:
+TEL;type=CELL;type=VOICE;type=pref:
+END:VCARD

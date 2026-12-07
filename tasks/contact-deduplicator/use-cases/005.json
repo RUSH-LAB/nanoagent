@@ -1,0 +1,7 @@
+{
+  "prompt": "Cleaning up my contacts before I switch phones. The export is export.vcf. Can you tell me which contacts are duplicates of each other so I can merge them?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "export.vcf": "use-cases/files/005/export.vcf"
+  }
+}
