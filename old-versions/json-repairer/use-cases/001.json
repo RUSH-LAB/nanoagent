@@ -1,7 +1,0 @@
-{
-  "prompt": "My app won't start because orbit-notes.jsonc has comments and stuff in it and the new loader wants plain JSON. Can you clean it up and save it as repaired.json? Please don't touch the actual settings.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "orbit-notes.jsonc": "use-cases/files/001/orbit-notes.jsonc"
-  }
-}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, could you figure out the hidden rule for the widget-code case? The accepted examples are AB-123, ZZ-000, QT-456-R, MN-789, XY-001-R, and the rejected ones are A-123, ABC-123, AB-12, AB-1234, ab-123, AB-123-X, AB123, AB-123-R-R. I need a Python regular expression that matches all the accepted and none of the rejected, and it'll be tested with re.fullmatch so it has to cover the whole string with no anchors needed. It has to express the general rule, not just list those examples, because it'll be judged on a held-out set. Also, I can't use a pattern that's blank, has spaces around it, is over 120 characters, isn't a valid regex, or quantifies a group that already contains a quantifier. Please use the infer-pattern skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

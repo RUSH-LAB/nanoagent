@@ -1,7 +1,0 @@
-{
-  "prompt": "trails.geojson got truncated when the upload died, I think only the very end is missing. fix it -> repaired.json",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trails.geojson": "use-cases/files/003/trails.geojson"
-  }
-}

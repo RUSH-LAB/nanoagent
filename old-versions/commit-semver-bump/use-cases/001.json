@@ -1,4 +1,0 @@
-{
-  "prompt": "The current version is 0.9.3. Here are the 12 commits since the last release, oldest first, one per numbered item. Each item is one commit's whole message; a message with more than one line has each of its lines quoted in order.\n\n1. feat(api): add export endpoint\n2. fix: handle empty input\n3. perf(db): cache lookups\n4. docs: update README\n5. Update stuff\n6. feat!: drop python 3.8\n7. Three lines: \"refactor: split config module\", then an empty line, then \"BREAKING CHANGE: settings moved to config.toml\"\n8. chore: bump dependencies\n9. Three lines: \"fix(core): retry on timeout\", then an empty line, then \"BREAKING-CHANGE: retries now async\"\n10. feat(ui)!: new theme\n11. perf: cache auth tokens\n12. feat:missing space\n\nPlease use the next-release skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
