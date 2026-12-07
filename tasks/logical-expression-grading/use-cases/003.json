@@ -1,0 +1,8 @@
+{
+  "prompt": "Question 3 of the quiz, the relay warning light: how did each student do? The key is in quiz_key.txt and the answers in responses.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "quiz_key.txt": "use-cases/files/003/quiz_key.txt",
+    "responses.csv": "use-cases/files/003/responses.csv"
+  }
+}

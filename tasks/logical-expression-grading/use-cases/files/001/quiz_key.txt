@@ -1,0 +1,34 @@
+Logic quiz, answer key
+
+Question 1. A lab door unlocks if a badge is valid and the visitor is either staff or escorted. Write an expression that is true exactly when the door unlocks.
+Variables, in this order:
+  B: The visitor's badge is valid
+  S: The visitor is staff
+  E: The visitor is escorted
+Answer key: B AND (S OR E)
+
+Question 2. A backup generator starts when mains power is unavailable and the generator is ready. Write an expression that is true exactly when it starts.
+Variables, in this order:
+  M: Mains power is available
+  R: The generator is ready
+Answer key: NOT M AND R
+
+Question 3. A warning light comes on when exactly one of two relays is closed. Write an expression that is true exactly when the light comes on.
+Variables, in this order:
+  L: The left relay is closed
+  R: The right relay is closed
+Answer key: (L OR R) AND NOT (L AND R)
+
+Question 4. A garden controller waters if all three conditions hold: the schedule permits watering, the soil is dry, and rain is not forecast. Otherwise it stays off. Write an expression that is true exactly when it waters.
+Variables, in this order:
+  F: The watering schedule permits watering
+  D: The soil is dry
+  R: Rain is forecast
+Answer key: F AND D AND NOT R
+
+Question 5. A warehouse releases a package when it has both a shipping label and approval, or when an emergency override is active. The override works even if the label or approval is missing. Write an expression that is true exactly when the package is released.
+Variables, in this order:
+  S: The package has a shipping label
+  A: The package has approval
+  E: The emergency override is active
+Answer key: (S AND A) OR E

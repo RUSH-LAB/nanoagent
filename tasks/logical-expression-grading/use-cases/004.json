@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you mark question 4, the garden controller, for the whole section? Use the rubric as usual. Answer key and the export from the quiz site are here.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "quiz_key.txt": "use-cases/files/004/quiz_key.txt",
+    "responses.csv": "use-cases/files/004/responses.csv"
+  }
+}

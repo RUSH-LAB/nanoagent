@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you grade question 1 of last week's logic quiz for my section? The answer key is in quiz_key.txt and everyone's answers are in responses.csv, exported from the quiz site.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "quiz_key.txt": "use-cases/files/001/quiz_key.txt",
+    "responses.csv": "use-cases/files/001/responses.csv"
+  }
+}
