@@ -1,11 +1,19 @@
 Harbour Lights
-Key: Bb    Tempo: 76
+Key: Bb    Tempo: 84
+
+Intro
+| Bbmaj7 | Gm7 | Cm7 | F7 |
 
 Verse
-| Bb6 | Fadd9/C | Gm |
-
-Chorus
-| Adim Cm7 | Dm | Bbaug |
+| Bbmaj7 | Gm7 | Cm7 | F7 |
+| Dm7 | G7 | Cm7 | F7 |
+| Bbmaj7 | D7/F# | Gm | C7/E |
+| Ebmaj7 | Ab7 | Bbmaj7/F | F7 |
 
 Bridge
-| % | Bb6 | Dm/A |
+| Dm7 | G7 | Cm7 | % |
+| Ebm6 | Bb/D | C9 | F7sus4 |
+
+Last Verse
+| Bbmaj7 | D7/F# | Gm | C7/E |
+| Ebmaj7 | Ab7 | Bbmaj7 F/A | Bb6 |

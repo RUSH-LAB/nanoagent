@@ -1,14 +1,17 @@
 Paper Moon Waltz
-Key: Db    Tempo: 132
+Key: Db    Tempo: 138
 
 Intro
-| Dbsus4 Abmaj7#11 | A6 | Dbaug Ebm7 | Bbm/F |
+| Db | Ab/C | Bbm7 | Gb |
 
 Verse
-| Gb Dbaug | Gb/Bb | Bbm | Gbm6/A Bbm6 |
+| Db | % | Ab/C | % |
+| Bbm7 | Fm7 | Gb | Ab7 |
+| Db | Db7/Cb | Gb/Bb | Gbm6/A |
+| Db/Ab | Ab7 | Db | % |
 
 Chorus
-| Bb7 | Cbadd9 | Cbadd9 Dbsus4/Cb | Gb |
-
-Outro
-| Cbsus4 | Db7#11 C9/G | Amaj7#11 |
+| Gb | Ab | Fm7 | Bbm7 |
+| Ebm7 | C7/E | Fm | Cb |
+| Gb | Ab | Fm7 Bbm7 | Ebm7 |
+| Gb/Ab | Ab7 | Db | % |

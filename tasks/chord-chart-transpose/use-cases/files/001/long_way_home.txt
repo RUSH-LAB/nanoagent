@@ -1,11 +1,21 @@
 Long Way Home
-Key: F    Tempo: 92
+Key: F    Tempo: 72
 
 Intro
-| Fadd9 | Bbadd9/F Ebadd9 | Fmaj7 |
+| F | C/E | Dm7 | Bbmaj7 |
 
 Verse
-| D7b9 | F6/Eb | Fmaj7#11 |
+| F | C/E | Dm7 | Bb |
+| F/A | Gm7 | C7sus4 | C7 |
+| F | C/E | Dm7 | Bb |
+| Gm7 | Bb/C | F | % |
+
+Pre-Chorus
+| Bb | C/Bb | Am7 | A7b9 |
+| Dm | Db | C7sus4 | C7 |
 
 Chorus
-| Faug | % |
+| F | A7/C# | Dm | F/C |
+| Bb | Gm7 | Csus4 | C |
+| F | A7/C# | Dm | Eb |
+| Bb | C7sus4 | F | % |

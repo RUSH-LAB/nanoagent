@@ -2,13 +2,16 @@ Saltwater
 Key: E    Tempo: 104
 
 Verse
-| E6/D G#m7 | Badd9/F# | Am/C C#m | Eaug |
+| E | % | B/D# | % |
+| C#m7 | A | E/G# | F#m7 |
+| E | % | B/D# | % |
+| C#m7 | A | Bsus4 | B |
 
 Chorus
-| % | C#m7 | Eaug | C#7 |
+| A | E/G# | F#m7 | E |
+| A | E/G# | Bsus4 | B |
+| C | D | E | % |
 
 Bridge
-| Eaug Eaug | D#9 E9 | Eaug F#m6 | Am |
-
-Chorus
-| Emaj7#11 F#m/A | Am |
+| G | D/F# | Am7 | C |
+| G | D/F# | Asus2 | B7 |
