@@ -77,6 +77,8 @@ To improve a harness or add your own, open the repo in Claude Code and type `/wr
 - Improve a provided harness by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
 - Add a new harness: your own agent, or a fork of an existing one when you change how it works inside (its loop, memory or context handling). It must be a command-line program (CLI). You pin its version and write a short runner so the benchmark can start it and record what it does. The skill walks you through it with a small, complete example.
 
+A big change to an existing harness, such as Codex, is made in your own fork of that harness's repository (for example your fork of github.com/openai/codex), in your GitHub account, separate from your fork of the benchmark. Your benchmark pull request (Step 5) pins that fork at an exact commit and adds its runner, so we can build and run exactly what you ran. A pull request to the harness's own project (to OpenAI's Codex, say) is a separate matter and not required: only the benchmark pull request counts for the course. Most ideas need no harness fork at all, since a prompt or a tool is the first way above.
+
 Then compare it with its baseline, the harness it builds on (for a harness all your own, the reference harnesses), on the same tasks and model, for example `./run.sh sweep 'tasks=[<task>,<task>]' 'harnesses=[<baseline>,<name>]' repeats=3`, and look at both in `./run.sh view`. `repeats` is how many runs each case gets on each harness and model; several show how stable the results are (report section 7). A sweep makes only the runs still missing, so the runs you already have count.
 
 The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in report section 6, Harness Modifications. It also needs an offline formalization step: turning each task's text skill into NanoAgent's formal task definition, done once before the runs. Count the tokens and cost of that formalization and report them as part of the harness's cost. After it, run the same use cases with the same user prompts, and the verifiers we provide judge the results. Not using the NanoAgent harness is 100% fine.
@@ -92,7 +94,7 @@ Push your branch to your fork of the benchmark repository (Step 1), and open a p
 - Your name or your group members' names, and the affected task names.
 - A brief description of what you changed and why.
 - The settings needed to reproduce your runs: your `./run.sh sweep` commands and any change to `benchmark/config.yaml`.
-- Your `harnesses/<name>/` folder, or your harness's pin and runner, if you changed or added a harness.
+- Your `harnesses/<name>/` folder, or your harness's pin and runner, if you changed or added a harness. For a fork of an existing harness, the pin names your public fork of its repository and the exact commit.
 - A short comparison with your baseline on the same model and cases (report section 5).
 - A download link to your outputs, if you share them. Don't commit run folders: `outputs/` is git-ignored.
 
@@ -217,7 +219,7 @@ Run tasks and evaluate performance.
 Execute the tasks using your harness and compare its performance against existing harnesses, using the same underlying LLM for each comparison. Identify opportunities to improve efficiency, functionality, or task performance, then implement and test your improvements.
 
 Submit your contributions.
-Develop your changes on a branch of your fork of the benchmark repository (Step 1), and test your implementation. Submit a Pull Request (PR) from that fork against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code may live in its own repository, pinned from the benchmark.
+Develop your changes on a branch of your fork of the benchmark repository (Step 1), and test your implementation. Submit a Pull Request (PR) from that fork against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code lives in your fork of that harness's repository, pinned from your benchmark pull request at an exact commit; a pull request to the harness's own project is optional and separate.
 
 Please contact the course staff if you need help.
 
