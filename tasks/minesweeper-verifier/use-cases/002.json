@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the board from my bot test in board.txt, star is a mine and S is where it clicked first. Then it planned this order by index (row times 5 plus column): 10, 23, 1, 17, 21, 16, 19, 11, 6, 22, 24, 15, 5, 0, 20, 18. Which clicks really did something, and did it survive?",
+  "prompt": "Here's the board from my bot test, star is a mine and S is where it clicked first. Then it planned this order by index (row times 5 plus column): 10, 23, 1, 17, 21, 16, 19, 11, 6, 22, 24, 15, 5, 0, 20, 18. Which clicks really did something, and did it survive?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "board.txt": "use-cases/files/002/board.txt"
