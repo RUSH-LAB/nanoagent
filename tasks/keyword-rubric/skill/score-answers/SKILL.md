@@ -5,7 +5,7 @@ description: Score short written answers against a keyword rubric of equally wei
 
 # Score answers with a keyword rubric
 
-A rubric is a list of keyword groups, all weighted equally. Each group has one or more alternatives. An alternative has phrases that must all appear ("all of") and phrases that must not appear ("none of", often empty). A teacher may describe the rubric in words ("`collision` or `collisions`, but neither counts if the answer also says `can't happen`" is one group of two alternatives, each with `can't happen` as a "none of" phrase) or give it as a JSON export: a list of groups, each `{"alternatives": [{"all_of": [...], "none_of": [...]}, ...]}`. Score in code, not by eye.
+A rubric is a list of keyword groups, all weighted equally. Each group has one or more alternatives. An alternative has phrases that must all appear ("all of") and phrases that must not appear ("none of", often empty). A teacher may describe the rubric in words ("`collision` or `collisions`, but neither counts if the answer also says `can't happen`" is one group of two alternatives, each with `can't happen` as a "none of" phrase). Score in code, not by eye.
 
 ## Matching
 

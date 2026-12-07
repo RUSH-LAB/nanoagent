@@ -1,8 +1,7 @@
 {
-  "prompt": "Our biology dept exported the photosynthesis rubric and the class's short answers, both attached. Could you score every response with it? Someone left theirs blank, they should still be on the list.",
+  "prompt": "Our biology dept exported the class's short answers on photosynthesis, attached. Could you score every response with my keyword rubric? Eight groups, equal weight. Group 1 is \"photosynthesis\". Group 2 is \"chlorophyll\" or \"chloroplast\". Group 3 is \"carbon dioxide\" or \"CO2\". Group 4 is \"water\". Group 5 is \"sunlight\", or \"light\" as long as the answer doesn't say \"no light\". Group 6 is \"glucose\" or \"sugar\". Group 7 is \"oxygen\". Group 8 needs both \"energy\" and \"stored\". Someone left theirs blank, they should still be on the list.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "rubric.json": "use-cases/files/004/rubric.json",
     "responses.json": "use-cases/files/004/responses.json"
   }
 }

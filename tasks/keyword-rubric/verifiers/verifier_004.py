@@ -2,7 +2,7 @@
 
 import json
 
-from grades import FILES, check_answer, lines, rubric_file
+from grades import FILES, check_answer, lines, rubric
 
 
 def json_answers():
@@ -12,7 +12,7 @@ def json_answers():
 
 ANSWERS = json_answers()
 # The rubric, as the prompt gives it.
-RUBRIC = rubric_file("004", "rubric.json")
+RUBRIC = rubric(["photosynthesis"], ["chlorophyll", "chloroplast"], ["carbon dioxide", "co2"], ["water"], [(["light"], ["no light"]), "sunlight"], ["glucose", "sugar"], ["oxygen"], [["energy", "stored"]])
 EXPECTED = lines(ANSWERS, RUBRIC)
 
 

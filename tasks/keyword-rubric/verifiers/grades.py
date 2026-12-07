@@ -23,11 +23,6 @@ def rubric(*groups):
     return [EvidenceGroup([alternative(given) for given in group]) for group in groups]
 
 
-def rubric_file(case, name):
-    groups = json.loads((FILES / case / name).read_text(encoding="utf-8"))
-    return [EvidenceGroup([PhraseAlternative(a["all_of"], a["none_of"]) for a in g["alternatives"]]) for g in groups]
-
-
 def lines(answers, groups):
     """One `student: score` line per answer, in the order given; the score as a plain decimal."""
     grades = score_answers([StudentAnswer(student, text) for student, text in answers], groups)
