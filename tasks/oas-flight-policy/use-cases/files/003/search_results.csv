@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+YNSX-4APT,American Airlines,Economy,290.00,Available,No,Outbound,AA 2283,IAD,2027-05-03 07:00,DFW,2027-05-03 08:45,2h 45m
+YNSX-4APT,American Airlines,Economy,290.00,Available,No,Outbound,AA 316,DFW,2027-05-03 10:05,LAX,2027-05-03 10:55,2h 50m
+P3S6-89F7,American Airlines,Business,1040.00,Available,No,Outbound,AA 2283,IAD,2027-05-03 07:00,DFW,2027-05-03 08:45,2h 45m
+P3S6-89F7,American Airlines,Business,1040.00,Available,No,Outbound,AA 316,DFW,2027-05-03 10:05,LAX,2027-05-03 10:55,2h 50m
+LD6H-USAK,United Airlines,Economy,310.00,Available,No,Outbound,UA 2714,IAD,2027-05-03 08:15,LAX,2027-05-03 10:05,4h 50m
+4S2H-8EJ9,United Airlines,Business,980.00,Available,No,Outbound,UA 2714,IAD,2027-05-03 08:15,LAX,2027-05-03 10:05,4h 50m
+Y9TW-JXHY,United Airlines,First,1290.00,Available,No,Outbound,UA 2714,IAD,2027-05-03 08:15,LAX,2027-05-03 10:05,4h 50m

@@ -1,0 +1,7 @@
+{
+  "prompt": "Simone Adeyemi, Trade Policy Advisor in the Department of Economic Development, presents at the Pacific trade forum in Los Angeles at 9 am on Tuesday, May 4, and flies from Dulles the day before. Her director, Gabriel Monteiro, approved the travel request on March 10, and on March 12 the Secretary General approved her Premium Fare Authorization Form for business class on this trip (medical certificate on file). Her message: \"First class is only about $300 more on the United nonstop, so could you put me in first? If the form doesn't cover that, book what it does cover.\" The search is attached. What should I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

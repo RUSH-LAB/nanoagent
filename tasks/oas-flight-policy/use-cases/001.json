@@ -1,0 +1,7 @@
+{
+  "prompt": "Gabriel Monteiro, Director of the Department of Economic Development, is flying Dulles to Sao Paulo on Monday, April 12, overnight, for the trade-facilitation workshop that starts at 2 pm the next day. His travel request was approved by Secretary Kim Osei-Barrow on February 19. He wrote: \"I'd like business class for the overnight flight if the policy allows it, and if not, book what it allows.\" There's no Premium Fare Authorization Form. The agency's search results are attached. Which one should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

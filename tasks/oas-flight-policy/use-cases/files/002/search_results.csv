@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+MM72-26QT,American Airlines,Economy,310.00,Available,No,Outbound,AA 1273,IAD,2027-03-15 08:00,DFW,2027-03-15 10:20,3h 20m
+MM72-26QT,American Airlines,Economy,310.00,Available,No,Outbound,AA 2199,DFW,2027-03-15 11:40,LAX,2027-03-15 13:00,3h 20m
+9J9C-BQJA,United Airlines,Economy,511.00,Available,No,Outbound,UA 279,IAD,2027-03-15 08:00,LAX,2027-03-15 10:30,5h 30m
