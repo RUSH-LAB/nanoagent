@@ -1,0 +1,7 @@
+{
+  "prompt": "I tightened the AST LSH again, 16 bands of 8 rows with a 0.4 threshold, and ran it over a fresh set of 20 probe queries. I have a feeling most of them came back with nothing. Here's the per-query output from the eval, can you work out the full set of metrics?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "results.jsonl": "use-cases/files/006/results.jsonl"
+  }
+}

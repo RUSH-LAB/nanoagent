@@ -1,0 +1,9 @@
+{
+  "prompt": "The solver benchmark had some sandbox crashes in the first trial, I haven't rerun those yet. Can you summarize the three trials I have anyway, base variant as the reference? I need to know how many cases are still missing a verdict, too.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trial1/runs.json": "use-cases/files/003/trial1/runs.json",
+    "trial2/runs.json": "use-cases/files/003/trial2/runs.json",
+    "trial3/runs.json": "use-cases/files/003/trial3/runs.json"
+  }
+}

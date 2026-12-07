@@ -1,0 +1,12 @@
+{"query_id": "mbpp-211", "retrieved": ["mbpp-707", "mbpp-884", "mbpp-767", "mbpp-903", "mbpp-945"], "relevant": [], "latency_ms": 1.49}
+{"query_id": "mbpp-505", "retrieved": ["mbpp-632", "mbpp-619", "mbpp-913", "mbpp-586", "mbpp-593"], "relevant": [], "latency_ms": 1.41}
+{"query_id": "mbpp-65", "retrieved": ["mbpp-873", "mbpp-687", "mbpp-827", "mbpp-881", "mbpp-805"], "relevant": [], "latency_ms": 1.18}
+{"query_id": "mbpp-294", "retrieved": ["mbpp-613", "mbpp-968", "mbpp-924", "mbpp-832", "mbpp-658"], "relevant": ["mbpp-538", "mbpp-569", "mbpp-614", "mbpp-857"], "latency_ms": 1.42}
+{"query_id": "mbpp-447", "retrieved": ["mbpp-8", "mbpp-623", "mbpp-697", "mbpp-864", "mbpp-939"], "relevant": ["mbpp-8", "mbpp-623", "mbpp-744", "mbpp-514", "mbpp-569", "mbpp-614", "mbpp-857", "mbpp-864", "mbpp-697"], "latency_ms": 1.43}
+{"query_id": "mbpp-39", "retrieved": ["mbpp-532", "mbpp-885", "mbpp-871", "mbpp-636", "mbpp-741"], "relevant": [], "latency_ms": 1.96}
+{"query_id": "mbpp-127", "retrieved": ["mbpp-682", "mbpp-919", "mbpp-600", "mbpp-887", "mbpp-690"], "relevant": [], "latency_ms": 1.45}
+{"query_id": "mbpp-480", "retrieved": ["mbpp-602", "mbpp-666", "mbpp-546", "mbpp-937", "mbpp-684"], "relevant": [], "latency_ms": 1.43}
+{"query_id": "mbpp-286", "retrieved": ["mbpp-559", "mbpp-842", "mbpp-798", "mbpp-706", "mbpp-588"], "relevant": [], "latency_ms": 1.9}
+{"query_id": "mbpp-424", "retrieved": ["mbpp-686", "mbpp-695", "mbpp-809", "mbpp-878", "mbpp-580"], "relevant": [], "latency_ms": 1.55}
+{"query_id": "mbpp-161", "retrieved": ["mbpp-942", "mbpp-718", "mbpp-824", "mbpp-614", "mbpp-920"], "relevant": [], "latency_ms": 1.38}
+{"query_id": "mbpp-141", "retrieved": ["mbpp-516", "mbpp-940", "mbpp-877", "mbpp-662", "mbpp-939"], "relevant": [], "latency_ms": 1.22}

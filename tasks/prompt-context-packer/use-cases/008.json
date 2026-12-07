@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one: q08, intermediate, 190 tokens max for the entire prompt, usual 0.15 floor. retrieval results attached. make the prompt file",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "retrieved.json": "use-cases/files/008/retrieved.json"
+  }
+}

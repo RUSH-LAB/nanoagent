@@ -1,0 +1,10 @@
+{
+  "prompt": "What concepts do these four use?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "find_rect_num.py": "use-cases/files/008/find_rect_num.py",
+    "parallelogram_area.py": "use-cases/files/008/parallelogram_area.py",
+    "subject_marks.py": "use-cases/files/008/subject_marks.py",
+    "tetrahedral_number.py": "use-cases/files/008/tetrahedral_number.py"
+  }
+}

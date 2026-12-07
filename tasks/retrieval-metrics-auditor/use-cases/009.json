@@ -1,0 +1,7 @@
+{
+  "prompt": "Looser LSH config this time (32 bands x 4 rows, threshold 0.2). My teammate says the recall looks perfect, which seems too good, so can you recompute all the numbers from the raw export? It's attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "results.csv": "use-cases/files/009/results.csv"
+  }
+}

@@ -1,0 +1,19 @@
+query_id,retrieved,relevant,latency_ms
+mbpp-324,mbpp-791 mbpp-806 mbpp-512 mbpp-602 mbpp-764,,2.23
+mbpp-82,mbpp-535 mbpp-731 mbpp-519 mbpp-626 mbpp-606,,1.88
+mbpp-222,mbpp-533 mbpp-808 mbpp-942 mbpp-791 mbpp-580,,1.99
+mbpp-25,mbpp-777 mbpp-802 mbpp-804 mbpp-899 mbpp-564,,2.37
+mbpp-204,mbpp-666 mbpp-914 mbpp-764 mbpp-818 mbpp-684,mbpp-666,2.0
+mbpp-34,mbpp-793 mbpp-733 mbpp-627 mbpp-702 mbpp-962,,2.67
+mbpp-164,mbpp-681 mbpp-803 mbpp-511 mbpp-541 mbpp-781,,2.44
+mbpp-51,mbpp-521 mbpp-703 mbpp-904 mbpp-820 mbpp-670,mbpp-636 mbpp-637 mbpp-840,1.85
+mbpp-85,mbpp-535 mbpp-731 mbpp-574 mbpp-626 mbpp-606,,1.68
+mbpp-35,mbpp-555 mbpp-600 mbpp-641 mbpp-962 mbpp-797,,1.45
+mbpp-233,mbpp-574 mbpp-731 mbpp-882 mbpp-535 mbpp-654,mbpp-574 mbpp-848 mbpp-535,1.89
+mbpp-452,mbpp-954 mbpp-637 mbpp-670 mbpp-680 mbpp-866,mbpp-954,1.77
+mbpp-13,mbpp-946 mbpp-862 mbpp-902 mbpp-937 mbpp-810,mbpp-937,1.72
+mbpp-169,mbpp-577 mbpp-600 mbpp-655 mbpp-634 mbpp-903,,2.36
+mbpp-415,mbpp-922 mbpp-841 mbpp-564 mbpp-831 mbpp-633,mbpp-922,2.5
+mbpp-103,mbpp-934 mbpp-926 mbpp-960 mbpp-873 mbpp-671,,2.19
+mbpp-263,mbpp-902 mbpp-653 mbpp-1 mbpp-2 mbpp-3,,1.59
+mbpp-494,mbpp-553 mbpp-686 mbpp-740 mbpp-514 mbpp-920,,1.9

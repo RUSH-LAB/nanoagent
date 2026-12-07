@@ -24,7 +24,7 @@ Turn every time into milliseconds; only differences between times matter.
    too, not only the LLM calls.
 6. **Tokens**: prompt and completion tokens, each summed over every `llm` run (failed ones included).
 7. **Cost**: the sum over `llm` runs of prompt tokens × that model's input price / 1,000,000 plus completion tokens
-   × its output price / 1,000,000, each run at its own model's price, rounded to 6 decimals.
+   × its output price / 1,000,000, each run at its own model's price, rounded to 6 decimals, a half rounding up (0.0007185 is 0.000719).
 8. **Slowest LLM call**: the `llm` run with the largest end time minus start time; on a tie, the smallest id.
 9. **Critical path**: start at the root and repeatedly step to the child that ends last (the largest end time, not
    the longest duration; on a tie, the smallest id) until a run with no children. List every id on the way, root
