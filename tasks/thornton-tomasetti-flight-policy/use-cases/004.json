@@ -1,5 +1,5 @@
 {
-  "prompt": "Ben Achebe, one of our engineers, is flying Boston to Austin on {{+9d|%B %o}} for a client meeting about a laboratory building. He's in economy. He says: \"I'd rather take the nonstop to Austin on the {{+9d|%o}} if possible. If my meeting ends early I may switch to an earlier flight home on standby. I think that's covered up to a point.\" I've attached what the booking tool found. Which flight do I book?",
+  "prompt": "ben achebe is going boston to austin on {{+9d|%B %o}} to meet the client about the lab building, economy. he'd rather take the nonstop if he can. (he also said something about flying home on standby if the meeting ends early, not sure that matters here.) results from the booking tool attached, which flight?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

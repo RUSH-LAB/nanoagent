@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Raman, senior project engineer, is coming back from London Heathrow to JFK on {{+10d|%B %o}} and going straight into the client's design review. Dana Whitfield, our office director, has signed off on business class for this flight and noted that the extra fare is reasonable. Priya's note: \"I'm flying back from London to New York on the {{+10d|%o}} and going straight from the airport into the client's design review, so I really need to sleep on the plane.\" Search results from the booking tool are attached.",
+  "prompt": "Priya Raman, our senior project engineer, flies back from Heathrow to JFK on {{+10d|%B %o}} and goes straight from the airport into the client's design review, so she really needs to sleep on the plane. Rachel Oyelaran, our office director, has signed off on business class for this flight and noted that the extra fare is reasonable. The booking tool's results are attached.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
