@@ -1,0 +1,8 @@
+{
+  "prompt": "How much was 1000 US dollars in Japanese yen on March 14, 2015, using the ECB reference rates?",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "I got paid \u00a3850 on Christmas Day 2020 and my accountant wants it in euros at the ECB rate. What's the figure?",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

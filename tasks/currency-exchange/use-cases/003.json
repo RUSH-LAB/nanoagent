@@ -1,0 +1,8 @@
+{
+  "prompt": "Converting an old invoice: 2500 Swiss francs to US dollars on April 19, 2019. ECB reference rate please.",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

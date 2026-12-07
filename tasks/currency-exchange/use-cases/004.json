@@ -1,0 +1,8 @@
+{
+  "prompt": "what were 12000 russian rubles worth in euros on 1 June 2022, at the european central bank's rate?",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}
