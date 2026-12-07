@@ -1,5 +1,5 @@
 {
-  "prompt": "ruth adebayo, our biodiversity partnerships manager, sent her request for the SADC biodiversity forum in johannesburg. helen ashworth, her line manager, already approved her flying. ruth wrote: \"Heathrow to Johannesburg on 23 March. The forum opens at 9am on the 25th. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" search_results.csv is attached, what should I do with it?",
+  "prompt": "ruth adebayo, our biodiversity partnerships manager, sent her request for the SADC biodiversity forum in johannesburg. helen ashworth, her line manager, already approved her flying. ruth wrote: \"Heathrow to Johannesburg on 23 March. The forum opens at 9am on the 25th. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" The booking tool's results are attached, what should I do with it?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
