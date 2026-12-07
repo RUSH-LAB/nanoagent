@@ -1,5 +1,5 @@
 {
-  "prompt": "Before we print the day-two programme I need the schedule as it stands after all the changes in changes.csv, applied in posting order to the original export in schedule.csv. Please list the final sessions, the cancelled ones, and any room or speaker clashes that remain.",
+  "prompt": "Before we print the day-two programme I need the schedule as it stands after all the changes in the attached change log, applied in posting order to the original export, also attached. Please list the final sessions, the cancelled ones, and any room or speaker clashes that remain.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "schedule.csv": "use-cases/files/002/schedule.csv",

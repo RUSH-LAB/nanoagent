@@ -1,5 +1,5 @@
 {
-  "prompt": "The schedule for Thursday changed a lot this week. Attached is the export from our conference tool (schedule.csv) and the change log from the organizers' channel (changes.csv), in the order they were posted. Can you work out the final schedule, what's cancelled, and which clashes are still left?",
+  "prompt": "The schedule for Thursday changed a lot this week. Attached is the export from our conference tool and the change log from the organizers' channel, in the order they were posted. Can you work out the final schedule, what's cancelled, and which clashes are still left?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "schedule.csv": "use-cases/files/001/schedule.csv",

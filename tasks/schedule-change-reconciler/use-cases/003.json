@@ -1,5 +1,5 @@
 {
-  "prompt": "Our volunteers posted a pile of schedule changes and corrections (changes.csv). Apply them to the original schedule export (schedule.csv) and tell me where everything ended up, what's cancelled, and what still clashes.",
+  "prompt": "Our volunteers posted a pile of schedule changes and corrections, the log is attached. Apply them to the original schedule export (attached too) and tell me where everything ended up, what's cancelled, and what still clashes.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "schedule.csv": "use-cases/files/003/schedule.csv",
