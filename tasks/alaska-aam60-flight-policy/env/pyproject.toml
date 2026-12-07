@@ -1,0 +1,6 @@
+[project]
+name = "alaska-aam60-flight-policy"
+version = "0.1.0"
+description = "The Python environment of every run of the alaska-aam60-flight-policy task."
+requires-python = ">=3.13"
+dependencies = []

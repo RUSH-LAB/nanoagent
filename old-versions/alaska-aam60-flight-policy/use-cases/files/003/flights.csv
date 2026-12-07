@@ -1,4 +1,0 @@
-flight,airline,departs,arrives,stops,cabin,fare_usd,refundable,seats_left
-AS 1985,Alaska Airlines,2026-12-09 17:30,2026-12-09 21:45,0,economy,290.00,no,yes
-AS 2258,Alaska Airlines,2026-12-10 07:00,2026-12-10 11:15,0,economy,310.00,no,yes
-DL 2183,Delta Air Lines,2026-12-10 09:30,2026-12-10 13:45,0,economy,260.00,no,yes

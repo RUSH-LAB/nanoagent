@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi! Could you help me book a flight for Megan Tran, one of our fisheries biologists here in Anchorage? She's going to the Pacific Salmon Commission panel meetings in Vancouver and flies down Wednesday January 13. The opening session is at 6 that evening. The trip is paid from our federal salmon grant, and the agency, the deputy commissioner and the Governor's office have all signed off.\n\nHere's what I found for the 13th, all nonrefundable economy fares. Air Canada 576 nonstop, leaves 10:05 am and gets in at 2:05 pm, $232. Alaska 94 to Seattle at 6:00 am, landing 10:15, then Alaska 2310 at 11:30 into Vancouver at 12:15, $259. Delta 1210 to Seattle at 8:40 am, landing 12:55, then Delta 4890 at 2:20 pm into Vancouver at 3:05, $244, but it shows sold out. Alaska 88 to Seattle at 1:00 pm, landing 5:15, then Alaska 2312 at 7:05 pm into Vancouver at 7:50, $236.\n\nWhich one should I buy?",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,7 +1,0 @@
-{
-  "prompt": "Hi, I'm Alicia Grant, Port Development Planner with DOT&PF in Anchorage. I need to be in Seattle for the regional ports meeting at 1:30 p.m. on Wednesday December 9, so I have to land by 1:00. Economy, whatever is cheapest that gets me there in time. Today is November 23. Approvals on file (all signed 11/18): Marisol Vega, Section Chief (the division's approving official) for the agency; Peter Ahn, Deputy Commissioner (Commissioner's designee for travel); Ruth Kanaya, Office of the Governor.\n\nThe flight search is in flights.csv (times are local). Which one should the state buy? End with Decision / Flight / Cabin lines.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "flights.csv": "use-cases/files/001/flights.csv"
-  }
-}
