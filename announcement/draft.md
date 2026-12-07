@@ -12,17 +12,7 @@ A few things to know up front:
 
 The fastest way: let a coding agent do it end to end
 
-1. Fork https://github.com/RUSH-LAB/nanoagent with its `student-benchmark` branch, and clone your fork.
-2. Install it with `bash install.sh`, and put your OpenRouter key in `.env` (step 1 below has the details).
-3. Open the folder in Claude Code, or another coding agent, and give it a prompt like this one, filled in:
-
-```text
-Read this repository's code, README.md and announcement/draft.md, then follow the announcement end to end. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names> (if I didn't list them, find them by matching my GitHub repositories to submissions/). First, find my tasks in tasks/, or their drop reasons in submissions/invalid.json, check each against the /write-task checklist, and fix what fails. Then choose five tasks for my final project and run the reference harnesses on them on at least two models for Task 0. My idea is <your idea in a sentence>: build it with /write-harness and compare it with its baseline on the same model and cases. Write the final report as a PDF following the announcement's Final Report Format, with every number taken from the runs, and open a pull request as step 5 describes.
-```
-
-4. Review everything it did before you submit: the report, its numbers against `./run.sh view`, and your task changes. You are responsible for the result.
-
-We list your task names in the prompt because the repo doesn't record which GitHub ID wrote which submission.
+`announcement/end-to-end.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit:** a person on your team reads and checks all of it and makes sure it is logical and makes sense. That page ends with the checklist.
 
 1. Get the current benchmark
 
