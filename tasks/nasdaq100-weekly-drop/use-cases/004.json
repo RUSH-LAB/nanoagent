@@ -1,5 +1,5 @@
 {
-  "prompt": "Going back over my notes from early on Tuesday, January 20, 2026, before the market opened: which Nasdaq-100 stocks had lost 5% or more over the past week at that point, and how much did each lose? Everything I pulled that morning is in the folder.",
+  "prompt": "Which Nasdaq-100 stocks had lost 5% or more over the past week as of Tuesday, January 20, 2026, before the market opened, and how much did each lose? Everything is in the folder.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "calendar.csv": "use-cases/files/004/calendar.csv",

@@ -1,5 +1,5 @@
 {
-  "prompt": "Picking up my Saturday portfolio review from October 17, 2026, which I started that morning and never finished. Which Nasdaq-100 stocks had fallen 5% or more over the past week as of that morning, and by how much? Everything I pulled is in the folder, including the member list I saved at the start of that month.",
+  "prompt": "Here's the Nasdaq-100 data for the week ending Friday, October 16, 2026. Which stocks dropped 5% or more that week, and by how much?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "calendar.csv": "use-cases/files/001/calendar.csv",

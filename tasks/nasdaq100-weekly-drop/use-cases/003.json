@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you work this out for me?\n\n---------- Forwarded message ---------\nFrom: Risk Desk\nDate: Thu, Dec 3, 2026 at 10:14 AM\nSubject: NDX weekly movers\n\nHi, could you send back the Nasdaq-100 names that are down 5% or more on the week, with each one's move, as of this morning's 10:00 snapshot? Snapshot attached.\n\nThanks,\nRisk",
+  "prompt": "As of 10 am Eastern on Thursday, December 3, 2026, which Nasdaq-100 stocks had fallen 5% or more over the past week? Please list each one with its change. The snapshot is attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "calendar.csv": "use-cases/files/003/calendar.csv",
