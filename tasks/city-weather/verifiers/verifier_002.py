@@ -9,12 +9,12 @@ VALUES = {
     'Beijing': 27.1,
     'Seoul': 22.4,
     'Tokyo': 0.0,
-    'Paris': 19.0,
     'Amsterdam': 17.8,
     'London': 2.7,
     'Mexico City': 14.2,
     'Mumbai': 12.3,
     'Singapore': 10.9,
+    'Chicago': 6.9,
 }
 EXPECTED = screened(VALUES, "at_least", 20.0)
 

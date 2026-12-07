@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm putting together a summer storms roundup. Which of Hong Kong, Beijing, Seoul, Tokyo, Paris, Amsterdam, London, Mexico City, Mumbai and Singapore got 20 mm of rain or more on 20 July 2025?",
+  "prompt": "I'm putting together a summer storms roundup. Which of Hong Kong, Beijing, Seoul, Tokyo, Amsterdam, London, Mexico City, Mumbai, Singapore and Chicago got 20 mm of rain or more on 20 July 2025?",
   "verifier": "verifiers/verifier_002.py",
   "hosts": [
     "geocoding-api.open-meteo.com",

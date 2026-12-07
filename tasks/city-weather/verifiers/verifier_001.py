@@ -1,4 +1,4 @@
-"""Use case 001 of city-weather: temperature_max_c at_least 32 on 2025-01-15, for the cities the prompt names."""
+"""Use case 001 of city-weather: temperature_max_c at_least 30 on 2025-01-15, for the cities the prompt names."""
 
 from screen import check_answer, screened
 
@@ -10,12 +10,13 @@ VALUES = {
     'Santiago': 32.0,
     'Jakarta': 32.0,
     'Lagos': 31.8,
-    'Mumbai': 30.2,
-    'Singapore': 29.0,
+    'Sao Paulo': 28.7,
     'Sydney': 28.2,
     'Dubai': 25.1,
+    'Cairo': 21.7,
+    'Delhi': 18.4,
 }
-EXPECTED = screened(VALUES, "at_least", 32.0)
+EXPECTED = screened(VALUES, "at_least", 30.0)
 
 
 def check(run):

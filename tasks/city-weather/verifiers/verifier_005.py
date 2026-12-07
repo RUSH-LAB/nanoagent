@@ -11,7 +11,7 @@ VALUES = {
     'Madrid': 14.5,
     'Shanghai': 10.7,
     'Seoul': 9.8,
-    'Athens': 5.5,
+    'Lagos': 2.0,
     'Istanbul': 1.8,
     'Sydney': 1.6,
     'Singapore': 0.9,

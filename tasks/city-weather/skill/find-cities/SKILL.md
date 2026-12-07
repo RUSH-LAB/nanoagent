@@ -28,4 +28,4 @@ The measures are `temperature_2m_max` for the day's high (°C), `temperature_2m_
 
 ## Output format
 
-End your reply with the qualifying cities inside `<answer>` and `</answer>`, one line per city, each written `city: value`, for example `Bangkok: 34.6`. The city is its name as the person writes it, and the value is the archive's number without a unit. For a threshold the value must reach or exceed, list the highest value first; for one it must stay at or under, list the lowest first; cities with equal values go in alphabetical order. When no city qualifies, the block holds the single line `none`. Nothing else goes inside the block.
+End your reply with the qualifying cities inside `<answer>` and `</answer>`, one line per city, each written `city: value`, for example `Lisbon: 27.3`. The city is its name as the person writes it, and the value is the archive's number without a unit. For a threshold the value must reach or exceed, list the highest value first; for one it must stay at or under, list the lowest first; cities with equal values go in alphabetical order. When no city qualifies, the block holds the single line `none`. Nothing else goes inside the block.
