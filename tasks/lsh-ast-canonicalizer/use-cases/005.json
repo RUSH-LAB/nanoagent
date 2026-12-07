@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's check_env.py, a script from our setup docs. Our plagiarism pipeline needs every file in the anonymized names form, this one too. Can you produce that version?",
+  "prompt": "One of my students handed in check_env.py as their own work, and I'm fairly sure it's just the script from our setup docs with the names changed. I already have a name-neutral version of the original, could you make one of theirs so I can diff the two?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "check_env.py": "use-cases/files/005/check_env.py"

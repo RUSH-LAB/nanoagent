@@ -60,16 +60,15 @@ def expand(rows, quiet=False, width=12):
     for row in rows:
         by_store.setdefault(row["store"], []).append(row["amount"])
     lines = []
-    for store, amounts in sorted(by_store.items(), key=lambda pair, key=sum: -key(pair[1])):
+    for store, amounts in sorted(by_store.items(), key=lambda pair: -sum(pair[1])):
         mean = average(amounts)
         lines.append(f"{store:<{width}}{sum(amounts):>10.2f}{mean:>10.2f}")
         if not quiet:
             lines.extend(f"    {amount:.2f}" for amount in sorted(amounts, reverse=True)[:3])
     if any((big := row) for row in rows if row["amount"] > 1000):
-        lines.append(f"largest sale over 1 000 € at {big['store']}")
+        lines.append(f"a sale over 1 000 € at {big['store']}")
     total, *_ = summarize(rows)
     lines.append(f"{'total':<{width}}{Settings().label(total):>10}")
-    del by_store
     return "\n".join(lines)
 
 

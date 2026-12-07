@@ -1,81 +1,82 @@
 """Lab 4 - accounts. Kevin Park"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-CHARGE = 1.5
+CHARGE = 1.50  # fee per withdrawal
+MIN_BALANCE = 10.0
 book = {}
+log = []
 
 
 def process(cmds):
+    global fees, num_open
+    num_open = 0
+    fees = 0.0
     for cmd in cmds:
         handle(cmd.split())
-    return show_all() if any_open() else show_none()
+    if book:
+        show_all()
+    else:
+        print('nothing to show')
 
 
 @dataclass
 class Account:
     owner: str
     balance: float = 0.0
-    CHARGE = 0.0
+    log: list = field(default_factory=list)
 
     def withdraw(self, amt):
         due = amt + CHARGE
         if due > self.balance:
-            raise ValueError(f"€{due:.2f} is more than {self.owner} has")
+            raise ValueError(f'{self.owner} only has €{self.balance:.2f}, needs €{due:.2f}')
         self.balance -= due
+        log.append(('withdraw', self.owner, amt))
         return due
 
 
 def handle(parts):
-    global fees, count_open
-    # each command is: type name [amount]
+    global fees, num_open
+    # e.g. 'deposit ann 50'
     type, who, *args = parts
     if type == 'open':
-        book[who] = Account(owner=who)
-        count_open += 1
+        balance = float(args[0]) if args else 0.0
+        book[who] = Account(owner=who, balance=balance)
+        num_open += 1
     elif type == 'deposit':
         book[who].balance += float(args[0])
+        log.append(('deposit', who, float(args[0])))
     elif type == 'withdraw':
         try:
             charged = book[who].withdraw(float(args[0]))
-            fees = fees + charged - float(args[0])
+            fees += charged - float(args[0])
         except ValueError as err:
-            print('refused:', err)
+            print('err:', err)
+    else:
+        print('bad command:', type)
 
 
-def make_log():
+def counter():
     n = 0
 
-    def log_line(who, amt=0.0):
+    def next_n():
         nonlocal n
         n += 1
-        return f"{n:>3} {who:<8} {amt:>9.2f}"
+        return n
 
-    return log_line
+    return next_n
 
 
-def show_all(ordered=True):
-    log_line = make_log()
-    people = sorted(book) if ordered else list(book)
+def show_all(book=book):
+    num = counter()
+    people = sorted(book)
     for who in people:
-        print(log_line(who, amt=book[who].balance))
-    top = max(people, key=lambda who, book=book: book[who].balance)
-    if any((poor := who) for who in people if book[who].balance < 10):
-        print('low balance:', poor)
-    print(f"richest: {top}, opened: {count_open}, fees: {fees:.2f}")
-    return [who for who in people if book[who].balance > 0]
+        print(f'{num():>3} {who:<8} {book[who].balance:>9.2f}')
+    top = max(people, key=lambda who: book[who].balance)
+    if any((low := who) for who in people if book[who].balance < MIN_BALANCE):
+        print('low balance:', low)
+    print(f'top: {top}, num_open: {num_open}, fees: {fees:.2f}, {len(log)} transactions')
 
 
-def any_open():
-    return len(book) > 0
-
-
-def show_none():
-    print('no accounts')
-    return []
-
-
-count_open = 0
-fees = 0.0
 if __name__ == '__main__':
-    process(['open ann', 'open bo', 'deposit ann 100', 'withdraw ann 30', 'withdraw bo 5', 'deposit bo 8'])
+    process(['open ann 20', 'open bo', 'deposit ann 80', 'withdraw ann 30', 'withdraw bo 5', 'deposit bo 8'])

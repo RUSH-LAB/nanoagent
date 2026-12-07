@@ -41,6 +41,6 @@ Functions and variables are numbered separately, each from 0, in the order in wh
 
 If the file is not valid Python, or it already uses a name like `var_3` or `func_0` for something that is not renamed, stop and say so instead of saving anything.
 
-## The result
+## Output format
 
 For each Python file you are given, save a new file beside it, named after it with `_canonical` before `.py` (`homework.py` becomes `homework_canonical.py`). It holds the original text with each renamed name replaced where it is written, and every other character exactly as it was: comments (also where they mention a name), docstrings and other strings, spacing, quotes, blank lines and line breaks. Leave the original files unchanged.
