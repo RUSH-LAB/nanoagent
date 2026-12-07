@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+36ZB-R473,United Airlines,Economy,236.00,Available,No,Outbound,UA 2369,ORD,2027-02-24 08:20,PHX,2027-02-24 10:35,3h 15m
+Z3R9-6GEP,United Airlines,Premium Economy,237.00,Available,No,Outbound,UA 2369,ORD,2027-02-24 08:20,PHX,2027-02-24 10:35,3h 15m
+6R47-4RJJ,American Airlines,Economy,244.00,Available,No,Outbound,AA 2614,ORD,2027-02-24 10:05,PHX,2027-02-24 12:20,3h 15m
+VHNF-E2XV,American Airlines,Premium Economy,289.00,Available,No,Outbound,AA 2614,ORD,2027-02-24 10:05,PHX,2027-02-24 12:20,3h 15m

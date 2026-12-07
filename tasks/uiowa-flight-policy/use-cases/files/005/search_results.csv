@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+ZGET-CMQX,Delta Air Lines,Economy,178.00,Available,No,Outbound,DL 1812,ORD,2027-01-13 07:10,DTW,2027-01-13 09:25,1h 15m
+ZGET-CMQX,Delta Air Lines,Economy,178.00,Available,No,Outbound,DL 2871,DTW,2027-01-13 10:15,BOS,2027-01-13 12:05,1h 50m
+PU88-BHLF,United Airlines,Economy,246.00,Available,No,Outbound,UA 412,ORD,2027-01-13 08:00,BOS,2027-01-13 11:15,2h 15m
+66XJ-NPWB,American Airlines,Economy,221.00,Available,No,Outbound,AA 1923,ORD,2027-01-13 09:45,BOS,2027-01-13 13:00,2h 15m

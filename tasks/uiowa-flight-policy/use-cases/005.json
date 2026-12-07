@@ -1,0 +1,7 @@
+{
+  "prompt": "Booking for Grace Liu, Associate Professor of Public Health, flying O'Hare to Boston on January 13th to present at the afternoon session of the New England public health forum (January 13 to 14). In Grace's words: \"I'm presenting at the 1:30 pm session of the public health forum that day, so I need to land by noon.\" Our chair Raj Patel approved the trip in workflow. I'm booking today, December 3rd. The options from the booking tool are attached. Which flight should I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Dean Robert Ashford of the College of Pharmacy needs O'Hare to Reagan National on February 9th for the pharmacy deans' annual meeting in Washington, February 10 to 11. The dean told me: \"I approved the trip in ProTrav myself, so go ahead and book coach.\" We've also sent it to Vice-President Kevin Lund for approval, but there's no answer yet. Today is December 21st. The fares are attached. Can I book it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

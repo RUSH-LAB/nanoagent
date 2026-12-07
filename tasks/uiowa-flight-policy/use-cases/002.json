@@ -1,0 +1,7 @@
+{
+  "prompt": "Sofia Mendes, Assistant Professor of Statistics, is going to the data science conference in Las Vegas, February 22 to 24. Sofia asked: \"I'd like to fly O'Hare to Los Angeles on February 20th, spend a couple of days with my sister, and drive over to Vegas. Please book the Los Angeles flight.\" Raj Patel, our chair, approved the trip in workflow. Today is January 6th. I've attached the flight options for the 20th. Which one should I buy?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

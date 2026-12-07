@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+4F5L-MQW4,United Airlines,Economy,980.00,Available,No,Outbound,UA 2870,ORD,2027-03-08 11:00,NRT,2027-03-09 14:30,12h 30m
+SCM4-UVYM,United Airlines,Business,4200.00,Available,No,Outbound,UA 2870,ORD,2027-03-08 11:00,NRT,2027-03-09 14:30,12h 30m
+R859-RE93,Japan Airlines,Economy,1040.00,Available,No,Outbound,JL 139,ORD,2027-03-08 12:30,NRT,2027-03-09 16:00,12h 30m
+XS2F-DCQN,Japan Airlines,Business,3950.00,Available,No,Outbound,JL 139,ORD,2027-03-08 12:30,NRT,2027-03-09 16:00,12h 30m
