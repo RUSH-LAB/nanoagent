@@ -11,7 +11,7 @@ The argument is the task name `<task>`. The examples belong to an imaginary task
 
 A task is one kind of job a real person needs done. It has one skill, which tells an agent how to do the job, and exactly 5 use cases, each a message a real person might send that needs the job done. Every use case has its own verifier, a program that decides from the agent's final reply and the files it left whether the result is right.
 
-**The rule above all others: the skill and every prompt are as natural as possible.** The skill reads like instructions a person writes for a colleague, and each prompt like a message a person really sends, with the files they really have. The one fixed part is the skill's `## Output format` section, which states exactly the form of the result; the verifiers check that form and nothing else. A prompt never mentions the skill (no "use the recipe skill to ..."): the person asks for the job, and the agent finds the skill itself.
+**The rule above all others: the skill and every prompt are as natural as possible.** The skill reads like instructions a person writes for a colleague, and each prompt like a message a person really sends, with the files they really have. The one fixed part is the skill's `## Output format` section, which states exactly the form of the result. The person asks for the job, and the agent finds the skill itself.
 
 ```
 tasks/<task>/
@@ -25,25 +25,13 @@ tasks/<task>/
   verifiers/verifier_001.py ... verifier_005.py
 ```
 
-Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach (none by default), and `"dates": "relative"`, when the case's dates move with the run (section 4a).
+Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach, over HTTPS (lowercase names, no wildcard or IP address; none by default; section 4), and `"dates": "relative"`, when the case's dates move with the run (section 4a).
 
 A run gives the agent the skill, installed whole, and one use case's prompt, in a fresh workspace holding that case's files, with `env/` preinstalled as its Python.
 
-## 2. The skill
+## 1a. When a job is not a task
 
-`skill/<name>/SKILL.md` is written the way a person writes instructions for a colleague. It starts with frontmatter holding exactly `name` and a one-line `description`, then gives in plain English:
-
-- **The steps and every rule that decides the answer**: rounding, ties, order, edge cases. The skill is general: it holds no data or answer of any use case.
-- **The exact form of the result**, in a section headed exactly `## Output format`, one canonical form wherever several are possible:
-  - **The final reply** ends with the answer between `<answer>` and `</answer>`, each on a line of its own, and the skill states exactly the lines inside, e.g. "end your reply with `<answer>`, then `Serves: 6`, then one `ingredient: amount unit` line per ingredient, then `</answer>`". Text outside `<answer> ... </answer>` is free.
-  - **The workspace files**: which must exist (name, columns, order, number format) and which must not change.
-
-  The verifier checks exactly what `## Output format` states and nothing else, so that section must state everything the verifier needs, and the rest of the skill stays free prose.
-- **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it. A tool may simulate an app or a service the person uses (a chess app, a map service), keeping its hidden state in a file in the sandbox; a determined agent could decode that file, but the skill forbids opening, reading or editing it, and that is accepted.
-
-## 2a. When a job is not a task
-
-Some jobs cannot be a fair, natural, checkable task, or only repeat one already in the benchmark. Drop such a job instead of bending it, and record it in `submissions/invalid.json` as `{"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
+Some jobs cannot be a fair, natural, checkable task, or only repeat one already in the benchmark. Drop such a job instead of bending it, and record it in `submissions/invalid.json` under its name, as `"<task>": {"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
 
 | Category | What it means | Examples |
 |---|---|---|
@@ -59,32 +47,43 @@ Some jobs cannot be a fair, natural, checkable task, or only repeat one already 
 
 These are final for the job as submitted.
 
-**A live service is fine** when the case's answer from it is fixed: a past date, a published record (arXiv's API, PubMed, a weather archive). The case lists the service's hosts in `"hosts"`, and the agent queries the real service, as a person would. Rate limits are left as they are: an agent that hits one waits and retries, as a person would, and the skill may say what a colleague would ("arXiv asks for 3 seconds between requests"). The verifier holds the facts the service gave for the case, saved once by a script kept in `~/Code/nanoagent-taskgen/<task>/`, and computes EXPECTED from them. Never hand the agent a saved copy of the service's records instead of the service.
+## 2. The skill
+
+`skill/<name>/SKILL.md` is written the way a person writes instructions for a colleague. It starts with frontmatter holding exactly `name`, its folder's name, and a one-line `description` of 30 to 200 characters, then gives in plain English:
+
+- **The steps and every rule that decides the answer**: rounding, ties, order, edge cases. The skill is general: it holds no data or answer of any use case.
+- **The exact form of the result**, in a section headed exactly `## Output format`, one canonical form wherever several are possible:
+  - **The final reply** ends with the answer between `<answer>` and `</answer>`, each on a line of its own, and the skill states exactly the lines inside, e.g. "end your reply with `<answer>`, then `Serves: 6`, then one `ingredient: amount unit` line per ingredient, then `</answer>`". Text outside `<answer> ... </answer>` is free.
+  - **The workspace files**: which must exist (name, columns, order, number format) and which must not change.
+
+  The verifier checks exactly what `## Output format` states and nothing else, so that section must state everything the verifier needs, and the rest of the skill stays free prose. The result is never an `answer.json`, and the skill never mentions one.
+- **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it. A tool may simulate an app or a service the person uses (a chess app, a map service), keeping its hidden state in a file in the sandbox; a determined agent could decode that file, but the skill forbids opening, reading or editing it, and that is accepted.
 
 ## 3. The environment
 
-`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools or the job need, often none. Run `uv lock` in `env/` to write `uv.lock`.
+`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`.
 
 ## 4. The use cases
 
 **The prompt** is the whole message the agent gets, as a real person would type it to an assistant:
 
-- Plain human language: no code, no JSON, CSV or YAML, no formulas or rule strings, no Markdown tables, headings, bullets or code blocks.
-- Small data told in words ("I want to make my lasagna for 10 instead of 4; it uses 500 g of pasta and two cans of tomatoes"). Anything a person would attach is a starting file the prompt mentions naturally ("my recipe is in this folder").
-- It never mentions the skill, by name or as "the skill" (no "use the recipe skill to ..."), and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
+- Plain human language: no code, no JSON, CSV or YAML, no formulas or rule strings, no Markdown tables, headings, bullets or code blocks, and no file names, ids, query syntax or machine formats (an ISO date, a category code) the person wouldn't type. `./run.sh check` rejects a prompt holding a backtick, a brace, a bracket, `<`, `>`, `=`, `;`, `|`, `\`, `^`, `~`, `+` or `->`, or a line that is a heading, a table row or a bullet.
+- Small data told in words ("I want to make my lasagna for 10 instead of 4; it uses 500 g of pasta and two cans of tomatoes"), never in a file made for the task: five names to watch are named in the message, not handed over as `watchlist.csv`. Anything a person would attach is a starting file the prompt mentions naturally ("my recipe is in this folder").
+- It never mentions the skill, by name or as "the skill" (no "use the recipe skill to ..."), or `answer.json`, and never restates a rule the skill decides. Hinting at the situation ("some of these are in cups") is fine.
 - One clear request for the result ("how much of each do I need?", "save the new recipe as recipe.txt").
 
 **The situation is real**, which matters as much as the wording. Write the case from the person first, then build the data they would have:
 
-- The starting files are what this person actually has, in the form they have it: the mail a mail app saves rather than a JSON export of its messages, the photos or scans a phone or scanner makes rather than a file invented to hold an image, a recipe book and a pantry list rather than a table of unit weights, a bank's CSV export as the bank writes it. A job whose natural form the benchmark cannot give is not a task: drop it for a reason in section 2a, never invent a stand-in.
+- The starting files are what this person actually has, in the form they have it: the mail a mail app saves rather than a JSON export of its messages, the photos or scans a phone or scanner makes rather than a file invented to hold an image, a recipe book and a pantry list rather than a table of unit weights, a bank's CSV export as the bank writes it. A file's content is real (public data, a real export) or realistic hand-made data, never seeded random filler (word salad, placeholder names, made-up values no real file would hold). A job whose natural form the benchmark cannot give is not a task: drop it for a reason in section 1a, never invent a stand-in.
 - The person says only what a person would say. No sentence exists to make the task work: no clock time stated for the agent's sake, no inventory of the files, no step-by-step script of operations dictated like a spec, no "a couple of steps are there to trip you up". A fact the job needs and the files cannot give is said the way a person would mention it ("for this Saturday's review"), or the case changes.
-- What a person would just say is in the message, in plain words, never in a file made for the task. Five names to watch are named in the message rather than handed over as `watchlist.csv`. A message carries no file names, ids, query syntax or machine formats (an ISO date, a category code) that the person wouldn't type. A file is attached only when the person really has it (an export, a scan, a document).
-- **No prompt is generated from a template.** Each prompt is written by hand, as its own person in their own situation, never filled in from a pattern with names, places or numbers swapped, within a task or across tasks of the same kind (five flight requests that read as one form with different blanks fail). A script may write a starting file in its real format, but never a prompt; and a file's content is real (public data, a real export) or realistic hand-made data, not seeded random filler (word salad, placeholder names, made-up values no real file would hold).
+- **No prompt is generated from a template.** Each prompt is written by hand, as its own person in their own situation, never filled in from a pattern with names, places or numbers swapped, within a task or across tasks of the same kind (five flight requests that read as one form with different blanks fail). A script may write a starting file in its real format, but never a prompt.
 - The test: could this exact message, with these attachments, appear in a real person's chat with an assistant? If any sentence or file would make a reader ask "who would write that?", rewrite the case.
 
 **The five** vary in phrasing, length and detail (a terse one-liner, a chatty paragraph, a forwarded message, a file to open) and differ in substance, not just numbers: a typical case, edge cases (an empty result, zero, a tie, a boundary) and at least one case decided by a rule the skill states that is easy to overlook, so that an agent skipping it gives a plausible wrong answer.
 
-**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. No answer changes over time (current prices, today's weather, the newest posts); a live service whose answer for the case is fixed is fine (section 2a), and so is an answer counted from today, in a case whose dates move with the run (section 4a).
+**The expected output** of each case is computed by its verifier's code (section 5), never guessed, asked of a model or worked out by hand. The answer is unique, or the verifier accepts every answer the skill allows. No answer changes over time (current prices, today's weather, the newest posts); an answer counted from today is fine in a case whose dates move with the run (section 4a).
+
+**A live service is fine** when the case's answer from it is fixed: a past date, a published record (arXiv's API, PubMed, a weather archive). The case lists the service's hosts in `"hosts"`, and the agent queries the real service, as a person would. Rate limits are left as they are: an agent that hits one waits and retries, as a person would, and the skill may say what a colleague would ("arXiv asks for 3 seconds between requests"). The verifier holds the facts the service gave for the case and computes EXPECTED from them; any script the writer used to fetch those facts is their own and not part of the task. Never hand the agent a saved copy of the service's records instead of the service.
 
 ## 4a. Dates that move with the run
 
@@ -104,8 +103,11 @@ Binary files (a spreadsheet, a PDF, an image, an archive) can't hold relative da
 The verifier gets the run's date from the module `rundate`, which the benchmark gives a relative case's verifier: `rundate.today` is the run's date, `rundate.day(steps, today)` the date a placeholder's STEPS name, and `rundate.render(text, today)` a stored file's text as the run gives it. It computes EXPECTED from those rendered inputs:
 
 ```python
+from pathlib import Path
+
 from rundate import day, render, today
 
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 EXPECTED = scale(render((FILES / "001/lasagna.txt").read_text(encoding="utf-8"), today), cook_on=day("+3d", today))
 ```
 
@@ -142,7 +144,7 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 ```
 
-A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill's `## Output format` states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch.
+A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill's `## Output format` states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch. The task's Python, its tools and verifiers, passes ruff with the repository's settings (`uv run ruff check tasks/<task>`).
 
 ## 6. Checklist before committing
 
@@ -152,6 +154,7 @@ Task
 - [ ] (code) Written to `tasks/<task>/` in the layout of section 1.
 - [ ] (code) `env/` holds `.python-version` (one exact Python), `pyproject.toml` and a current `uv.lock`.
 - [ ] `env/` lists every package the skill's tools, the job or the verifiers need.
+- [ ] The job is none of section 1a's drops; a dropped job is recorded in `submissions/invalid.json` instead.
 
 Skill
 - [ ] (code) Its frontmatter holds its folder's name and a one-line description of 30 to 200 characters, and it never mentions `answer.json`.
@@ -159,24 +162,23 @@ Skill
 - [ ] (code) It has a section headed exactly `## Output format`, which states the whole form of the result.
 - [ ] If the answer is in the reply, it states exactly the lines the reply ends with between `<answer>` and `</answer>`.
 - [ ] If the answer is in files, it states exactly which files must exist (name, columns, order, number format) and which must not change.
-- [ ] Any tools are in `tools/`, general, free of case data and described in SKILL.md.
+- [ ] Any tools are in `tools/`, general, free of case data and described in SKILL.md; a tool that simulates an app keeps its state in a file the skill forbids opening.
 - [ ] (code) The task's Python, its tools and verifiers, passes ruff.
 
 Use cases
 - [ ] (code) Exactly 5, and no prompt names the skill, says "skill" or mentions `answer.json`.
-- [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
-- [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
-- [ ] No prompt is generated from a template: each is written by hand as its own person and situation, not a pattern with blanks swapped, within the task or across tasks of its kind; no starting file is seeded random filler.
-- [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, and no sentence exists only to make the task work.
-- [ ] What the person would just say (names, dates, choices) is in the message in plain words, with no file made for the task and no file names, ids, query syntax or machine formats the person wouldn't type.
-- [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
-- [ ] No answer changes over time; a live service it queries gives a fixed answer and is listed in `hosts`.
-- [ ] No prompt says what today is. A case whose answer depends on today's date is `"dates": "relative"`, with every date in its prompt and text files a placeholder (section 4a), and none in a binary file.
+- [ ] (code) No prompt holds the characters or lines section 4 lists as code.
+- [ ] Each prompt is one clear request in plain human language, with small data in words, never in a file made for the task, no file names, ids, query syntax or machine formats the person wouldn't type, and no restated rule of the skill.
+- [ ] No prompt is generated from a template: each is written by hand as its own person and situation, not a pattern with blanks swapped, within the task or across tasks of its kind.
+- [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, real or realistic and never seeded random filler, and no sentence exists only to make the task work.
+- [ ] The five vary in phrasing and length, differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
+- [ ] No answer changes over time; a live service it queries gives a fixed answer, is listed in `hosts` and is queried by the agent itself, never replaced by a saved copy.
+- [ ] No prompt says what today is. A case whose answer depends on today's date is `"dates": "relative"`, with every date in its prompt and text files a placeholder (section 4a), and none in a binary file. A work event takes `>work`, and a weekday the wording names is rendered, never stated.
 - [ ] (code) A relative case renders on every day of a year and on February 29, and its verifier says right for the right run and wrong for one value changed on each, with the same answer, but for the dates it holds moving with the run.
 
 Verifiers
 - [ ] Each computes EXPECTED with the shared solver in `verifiers/` from the case's original input, never from the workspace, and holds as facts only what the input cannot give.
-- [ ] Each is deterministic and checks only what the skill's `## Output format` states.
+- [ ] Each is deterministic, checks only what the skill's `## Output format` states and accepts every answer the skill allows.
 - [ ] (code) Each computes its EXPECTED, in the skill's form, in under 30 seconds.
 - [ ] (code) Each says right for a run that follows the skill literally, also with free text around `<answer> ... </answer>`, and says wrong for the same run with one value changed, naming that value.
 
