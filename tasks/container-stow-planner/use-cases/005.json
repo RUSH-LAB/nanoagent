@@ -1,5 +1,5 @@
 {
-  "prompt": "We're loading tonight and the draft plan in draft_plan.csv fails the check. Loading list is loading_list.csv. We discharge at Tromso, Hammerfest, Honningsvag, then Vardo, in that order. Reefer plugs: stack 1 tier 3, stack 2 tier 2 and stack 3 tier 1. Stack limit 53 t, port/starboard difference at most 4 t. Which two containers should trade places?",
+  "prompt": "We're loading tonight and the attached draft plan fails the check. The loading list is attached too. We discharge at Tromso, Hammerfest, Honningsvag, then Vardo, in that order. Reefer plugs: stack 1 tier 3, stack 2 tier 2 and stack 3 tier 1. Stack limit 53 t, port/starboard difference at most 4 t. Which two containers should trade places?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "loading_list.csv": "use-cases/files/005/loading_list.csv",
