@@ -1,6 +1,7 @@
 {
-  "prompt": "Graham Pike, one of our applications engineers, has the customer design review in San Francisco and needs to fly Boston to San Francisco on Tuesday, February 9. I'm booking today, January 19. He wrote: \"I'd like to leave around 8 in the morning. Nonstop or a connection, whatever the policy calls for.\" Economy. The search results are attached. Which one do I book?",
+  "prompt": "Graham Pike, one of our applications engineers, has the customer design review in San Francisco and needs to fly Boston to San Francisco on {{+21d|%A, %B %-d}}. He wrote: \"I'd like to leave around 8 in the morning. Nonstop or a connection, whatever the policy calls for.\" Economy. The search results are attached. Which one do I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

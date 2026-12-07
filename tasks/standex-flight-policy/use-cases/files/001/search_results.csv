@@ -1,6 +1,6 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-C8JZ-NFXT,Delta Air Lines,Economy,369.00,Available,No,DL 355,BOS,2027-02-09 07:15,DTW,2027-02-09 09:25,2h 10m
-C8JZ-NFXT,Delta Air Lines,Economy,369.00,Available,No,DL 2215,DTW,2027-02-09 10:25,SFO,2027-02-09 12:15,4h 50m
-GKC3-HZTQ,United Airlines,Economy,618.00,Available,No,UA 2904,BOS,2027-02-09 08:00,SFO,2027-02-09 11:35,6h 35m
-DSYW-LYLT,American Airlines,Economy,528.00,Available,No,AA 798,BOS,2027-02-09 11:00,ORD,2027-02-09 12:45,2h 45m
-DSYW-LYLT,American Airlines,Economy,528.00,Available,No,AA 1615,ORD,2027-02-09 14:20,SFO,2027-02-09 16:55,4h 35m
+C8JZ-NFXT,Delta Air Lines,Economy,369.00,Available,No,DL 355,BOS,{{+21d}} 07:15,DTW,{{+21d}} 09:25,2h 10m
+C8JZ-NFXT,Delta Air Lines,Economy,369.00,Available,No,DL 2215,DTW,{{+21d}} 10:25,SFO,{{+21d}} 12:15,4h 50m
+GKC3-HZTQ,United Airlines,Economy,618.00,Available,No,UA 2904,BOS,{{+21d}} 08:00,SFO,{{+21d}} 11:35,6h 35m
+DSYW-LYLT,American Airlines,Economy,528.00,Available,No,AA 798,BOS,{{+21d}} 11:00,ORD,{{+21d}} 12:45,2h 45m
+DSYW-LYLT,American Airlines,Economy,528.00,Available,No,AA 1615,ORD,{{+21d}} 14:20,SFO,{{+21d}} 16:55,4h 35m

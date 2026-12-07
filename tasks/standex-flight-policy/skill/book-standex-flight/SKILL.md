@@ -5,7 +5,7 @@ description: Decide a one-way flight booking for a Standex traveller under the c
 
 # Book a flight under the Standex travel policy
 
-The request says who flies (an employee, or an employee's spouse or companion), why, from where to where, on which day, today's date, the cabin they want, any wish (a time to leave, an airline, a nonstop, a changeable fare) and any sign-off already given. The booking tool's export, `search_results.csv`, has one row per flight: `Option` (the id to book), `Airline`, `Cabin`, `Fare (USD)`, `Availability`, `Refundable`, `Flight`, `From`, `Departs`, `To`, `Arrives` (local times) and `Duration`. An option with two rows is a connection. Only options that are `Available` can be bought. Each booking is one one-way ticket.
+The request says who flies (an employee, or an employee's spouse or companion), why, from where to where, on which day, the cabin they want, any wish (a time to leave, an airline, a nonstop, a changeable fare) and any sign-off already given. The booking tool's export, `search_results.csv`, has one row per flight: `Option` (the id to book), `Airline`, `Cabin`, `Fare (USD)`, `Availability`, `Refundable`, `Flight`, `From`, `Departs`, `To`, `Arrives` (local times) and `Duration`. An option with two rows is a connection. Only options that are `Available` can be bought. Each booking is one one-way ticket.
 
 ## Who is covered
 

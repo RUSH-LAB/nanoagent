@@ -1,6 +1,7 @@
 """The case input as the student's solver (rules.solve) takes it: the booking tool's export, search_results.csv (one row
 per flight of a one-way option, an option's rows together), read into Offers, and what the coordinator's message says
-(RECORD, the student's trip record) built into a Trip; the solver's key is written as the skill's answer lines."""
+(RECORD, the student's trip record) built into a Trip; the solver's key is written as the skill's answer lines. Every case's dates move with the
+run: the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -8,6 +9,7 @@ import re
 from pathlib import Path
 
 from contract import Cabin, Decision, Offer, Segment, Trip, TripType
+from rundate import day, render, today
 from rules import solve
 from scenarios import build
 from world import minute_text, utc_minute, utc_offset
@@ -45,11 +47,15 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_offers(case):
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
