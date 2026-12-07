@@ -1,10 +1,34 @@
-"""Use case 004 of dollar-general-flight-policy: the student's scenario wren-cobble."""
+"""Use case 004 of dollar-general-flight-policy: a trip booked six days ahead with a business reason but no officer approval."""
 
 from booking import check_decision, decide
 
-# What the traveller's request, quoted in the prompt, asks for.
-FACTS = {'requested_cabin': 'ECONOMY', 'requested_routing': 'ANY', 'requested_time': '', 'requested_time_is_arrival': False, 'preferred_airline': '', 'personal_travel_date': '', 'late_booking_reason': 'The year-end inventory count came up short and the recount starts Monday'}
-EXPECTED, ACCEPTED = decide("004", FACTS)
+# What the coordinator's message says about the traveller and the trip.
+RECORD = {
+    'traveller_name': 'Nathan Cho',
+    'traveller_title': 'Inventory Control Manager',
+    'passenger': 'EMPLOYEE',
+    'accompanies': '',
+    'workplace': 'STORE_SUPPORT_CENTER',
+    'department': 'Inventory Control',
+    'is_officer': False,
+    'origin': 'SEA',
+    'destination': 'DEN',
+    'travel_date': '2027-01-03',
+    'booking_date': '2026-12-28',
+    'purpose': 'Lead the year-end inventory recount at the Denver distribution center',
+    'purpose_kind': 'STORE_VISIT',
+    'hardship_on_file': False,
+    'sign_offs': [{'role': 'SENIOR_MANAGER', 'name': 'Olivia Grant', 'title': 'Senior Manager, Inventory Control', 'subject': 'TRIP', 'written_to_travel_administrator': False}],
+    'colleagues_on_flights': [],
+    'requested_cabin': 'ECONOMY',
+    'requested_routing': 'ANY',
+    'requested_time': '',
+    'requested_time_is_arrival': False,
+    'preferred_airline': '',
+    'personal_travel_date': '',
+    'late_booking_reason': 'The year-end inventory count came up short and the recount starts Monday',
+}
+EXPECTED, ACCEPTED = decide("004", RECORD)
 
 
 def check(run):

@@ -1,8 +1,7 @@
 {
-  "prompt": "Lauren Pike in Merchandising needs a flight: \"Chicago to Atlanta on February 17th for the merchandising line review with the vendor. A few of us are going, Karen approved the team travel. Cheapest economy please.\" I've attached her Concur trip and the search. What do I book?",
+  "prompt": "Lauren Pike in Merchandising (a buyer at the Store Support Center) needs a flight: \"Chicago to Atlanta on February 17th for the merchandising line review with the vendor. A few of us are going, Karen approved the team travel. Cheapest economy please.\" Karen Holt signed off on both her trip and the group travel. Eight of the merchandising team are already booked: Maya Lopez, Ryan Hart, Ellen Shaw and Victor Huang on Delta 1857, and Erin Walsh, Jacob Stone, Priya Nair and Tom Becker on Delta 580. None of them are officers. The search is attached. What do I book?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
+    "search_results.csv": "use-cases/files/003/search_results.csv"
   }
 }

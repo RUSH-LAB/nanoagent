@@ -1,0 +1,14 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+ZQL4-BUT2,Delta Air Lines,Economy,324.00,Available,No,Outbound,DL 11,ATL,2027-03-15 07:45,DEN,2027-03-15 08:35,2h 50m
+UNHJ-ED6T,Southwest Airlines,Economy,847.86,Available,No,Outbound,WN 1814,ATL,2027-03-15 09:00,DEN,2027-03-15 09:50,2h 50m
+WKNN-VUBB,Southwest Airlines,Economy,339.00,Available,No,Outbound,WN 169,ATL,2027-03-15 11:20,DEN,2027-03-15 12:10,2h 50m
+RVWT-TPB4,United Airlines,Economy,927.10,Available,No,Outbound,UA 748,ATL,2027-03-15 17:10,DEN,2027-03-15 18:00,2h 50m
+6FUK-UK8A,American Airlines,Economy,792.40,Available,No,Outbound,AA 1046,ATL,2027-03-15 20:10,DFW,2027-03-15 21:05,1h 55m
+6FUK-UK8A,American Airlines,Economy,792.40,Available,No,Outbound,AA 863,DFW,2027-03-15 23:35,DEN,2027-03-16 00:20,1h 45m
+SSVX-GT8Q,Delta Air Lines,Economy,369.00,Available,No,Outbound,DL 2478,ATL,2027-03-13 09:10,DEN,2027-03-13 10:00,2h 50m
+B4W4-9ERT,Southwest Airlines,Economy,882.00,Available,No,Outbound,WN 2101,ATL,2027-03-13 11:30,AUS,2027-03-13 12:35,2h 05m
+B4W4-9ERT,Southwest Airlines,Economy,882.00,Available,No,Outbound,WN 165,AUS,2027-03-13 14:20,DEN,2027-03-13 15:20,2h 00m
+PZEQ-RSEH,United Airlines,Economy,395.00,Available,No,Outbound,UA 2197,ATL,2027-03-13 13:35,DEN,2027-03-13 14:25,2h 50m
+VVWC-JD3F,American Airlines,Economy,882.00,Available,No,Outbound,AA 1652,ATL,2027-03-13 14:20,DFW,2027-03-13 15:15,1h 55m
+VVWC-JD3F,American Airlines,Economy,882.00,Available,No,Outbound,AA 2581,DFW,2027-03-13 17:15,DEN,2027-03-13 18:00,1h 45m
+J7XF-PXTD,United Airlines,Economy,987.84,Available,No,Outbound,UA 1672,ATL,2027-03-13 16:20,DEN,2027-03-13 17:10,2h 50m

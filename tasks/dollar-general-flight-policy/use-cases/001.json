@@ -1,8 +1,7 @@
 {
-  "prompt": "Calvin Shaw from Real Estate sent this: \"Philadelphia to Dallas-Fort Worth on February 2nd for the new-site visits. I'd like to leave around 8 in the morning. Economy.\" His trip is in trip.json and the flight search is in offers.json. Which flight should I book for him?",
+  "prompt": "Calvin Shaw from Real Estate here at the Store Support Center sent this: \"Philadelphia to Dallas-Fort Worth on February 2nd for the new-site visits. I'd like to leave around 8 in the morning. Economy.\" Angela Moss, his senior manager, has approved the trip. The flight search is in search_results.csv. Which flight should I book for him?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
+    "search_results.csv": "use-cases/files/001/search_results.csv"
   }
 }

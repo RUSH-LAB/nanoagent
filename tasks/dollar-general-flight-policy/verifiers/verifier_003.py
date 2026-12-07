@@ -1,10 +1,34 @@
-"""Use case 003 of dollar-general-flight-policy: the student's scenario kestrel-mire."""
+"""Use case 003 of dollar-general-flight-policy: a team trip where the two cheapest flights already carry four of the department."""
 
 from booking import check_decision, decide
 
-# What the traveller's request, quoted in the prompt, asks for.
-FACTS = {'requested_cabin': 'ECONOMY', 'requested_routing': 'ANY', 'requested_time': '', 'requested_time_is_arrival': False, 'preferred_airline': '', 'personal_travel_date': '', 'late_booking_reason': ''}
-EXPECTED, ACCEPTED = decide("003", FACTS)
+# What the coordinator's message says about the traveller and the trip.
+RECORD = {
+    'traveller_name': 'Lauren Pike',
+    'traveller_title': 'Buyer',
+    'passenger': 'EMPLOYEE',
+    'accompanies': '',
+    'workplace': 'STORE_SUPPORT_CENTER',
+    'department': 'Merchandising',
+    'is_officer': False,
+    'origin': 'ORD',
+    'destination': 'ATL',
+    'travel_date': '2027-02-17',
+    'booking_date': '2027-01-20',
+    'purpose': "Merchandising line review at a vendor's Atlanta office",
+    'purpose_kind': 'VENDOR_MEETING',
+    'hardship_on_file': False,
+    'sign_offs': [{'role': 'SENIOR_MANAGER', 'name': 'Karen Holt', 'title': 'Senior Manager, Merchandising Operations', 'subject': 'TRIP', 'written_to_travel_administrator': False}, {'role': 'SENIOR_MANAGER', 'name': 'Karen Holt', 'title': 'Senior Manager, Merchandising Operations', 'subject': 'GROUP_TRAVEL', 'written_to_travel_administrator': False}],
+    'colleagues_on_flights': [{'name': 'Maya Lopez', 'title': 'Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 1857', 'date': '2027-02-17'}, {'name': 'Ryan Hart', 'title': 'Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 1857', 'date': '2027-02-17'}, {'name': 'Ellen Shaw', 'title': 'Senior Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 1857', 'date': '2027-02-17'}, {'name': 'Victor Huang', 'title': 'Merchandising Analyst', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 1857', 'date': '2027-02-17'}, {'name': 'Erin Walsh', 'title': 'Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 580', 'date': '2027-02-17'}, {'name': 'Jacob Stone', 'title': 'Senior Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 580', 'date': '2027-02-17'}, {'name': 'Priya Nair', 'title': 'Merchandising Analyst', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 580', 'date': '2027-02-17'}, {'name': 'Tom Becker', 'title': 'Assistant Buyer', 'department': 'Merchandising', 'is_officer': False, 'flight_number': 'DL 580', 'date': '2027-02-17'}],
+    'requested_cabin': 'ECONOMY',
+    'requested_routing': 'ANY',
+    'requested_time': '',
+    'requested_time_is_arrival': False,
+    'preferred_airline': '',
+    'personal_travel_date': '',
+    'late_booking_reason': '',
+}
+EXPECTED, ACCEPTED = decide("003", RECORD)
 
 
 def check(run):
