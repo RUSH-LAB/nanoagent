@@ -53,6 +53,7 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 | needs an account | The job runs against the person's own account or credentials (a mailbox, a cloud console, an authenticated data source). | connect-and-report |
 | the answer changes over time | The right answer depends on when the run happens: current availability, today's prices or weather, the newest papers. A saved snapshot is a stand-in nobody has. | citibike-nearby |
 | not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
+| runs the agent's code | The job's answer is code the agent writes, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. A query the verifier runs read-only, under an authorizer that allows only reads and a step budget (as sql-query-repair does), is not this. | mbpp-verified-solver |
 
 These are final for the job as submitted.
 
