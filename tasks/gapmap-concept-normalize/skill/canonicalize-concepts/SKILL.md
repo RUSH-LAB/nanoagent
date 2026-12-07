@@ -37,4 +37,4 @@ A study's concepts are its final forms, each once, sorted in plain character ord
 
 ## Output format
 
-Save a CSV file under the name you are asked for, with exactly two columns and this header: `study_id,concepts`. Write one row per study, every study included, sorted by `study_id` in plain character order (as text, so `S10` comes before `S2`). The `study_id` is the study's id as given. The `concepts` cell holds its concepts joined by `; ` (a semicolon and a space), sorted, and is empty when it has none. Leave the export and the synonym list as they are.
+Save a CSV file under the name you are asked for, with exactly two columns and this header: `study_id,concepts`. Write one row per study, every study included, sorted by `study_id` in plain character order (as text, so `S10` comes before `S2`). The `study_id` is the study's id as given. The `concepts` cell holds its concepts joined by `; ` (a semicolon and a space), sorted, and is empty when it has none.
