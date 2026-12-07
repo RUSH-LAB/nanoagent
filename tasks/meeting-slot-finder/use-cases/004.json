@@ -1,9 +1,9 @@
 {
-  "prompt": "Ivan, June and Kai need two hours together on Wednesday or Thursday (January 13 or 14), sometime between 8:30 and 5:30. Here are their calendar files. When's the earliest we can do it?",
+  "prompt": "We need two hours with Beatriz, Nate and Yuki to rehearse the board presentation. It has to be Wednesday the 13th or Thursday the 14th, and the office is open 8:30 to 5:30. Their calendar exports are attached. When's the earliest we can all sit down?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "Ivan.ics": "use-cases/files/004/Ivan.ics",
-    "June.ics": "use-cases/files/004/June.ics",
-    "Kai.ics": "use-cases/files/004/Kai.ics"
+    "Beatriz.ics": "use-cases/files/004/Beatriz.ics",
+    "Nate.ics": "use-cases/files/004/Nate.ics",
+    "Yuki.ics": "use-cases/files/004/Yuki.ics"
   }
 }

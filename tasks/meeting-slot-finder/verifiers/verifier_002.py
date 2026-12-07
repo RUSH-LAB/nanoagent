@@ -5,7 +5,7 @@ from datetime import date
 from calendars import check_slot, earliest
 
 # What the person asks: who, the dates, the working day, the meeting's length in minutes.
-NAMES = ['Dana', 'Eli']
+NAMES = ['Olga', 'Wes']
 FIRST, LAST = date(2027, 1, 11), date(2027, 1, 12)
 DAY_START, DAY_END, MINUTES = "09:00", "17:00", 45
 EXPECTED = earliest("002", NAMES, FIRST, LAST, DAY_START, DAY_END, MINUTES)

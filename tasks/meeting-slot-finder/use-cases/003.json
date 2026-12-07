@@ -1,9 +1,9 @@
 {
-  "prompt": "Can you find the earliest 90 minute slot next week (Mon Jan 11 to Fri Jan 15, 9:00 to 17:00) where Farah, Gus and Hana are all free? I've exported their calendars from Outlook.",
+  "prompt": "I'm setting up the kickoff with the new vendor and need Sophie, Kwame and Lin together for an hour and a half. Any day from Monday January 11th to Friday the 15th is fine, as long as it's between 9 and 5. I pulled their calendars out of Outlook and saved them in the folder. What's the earliest time I can send the invite for?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "Farah.ics": "use-cases/files/003/Farah.ics",
-    "Gus.ics": "use-cases/files/003/Gus.ics",
-    "Hana.ics": "use-cases/files/003/Hana.ics"
+    "Kwame.ics": "use-cases/files/003/Kwame.ics",
+    "Lin.ics": "use-cases/files/003/Lin.ics",
+    "Sophie.ics": "use-cases/files/003/Sophie.ics"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "prompt": "is there any 90 minute window where Leo and Mia are both free on monday or tuesday (the 11th and 12th), 9 to 5? calendars attached",
+  "prompt": "harold and simone need a 90 minute handover before simone goes on leave. is there any window monday the 11th or tuesday the 12th, 9 to 5, where they're both free? their calendars are attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "Leo.ics": "use-cases/files/005/Leo.ics",
-    "Mia.ics": "use-cases/files/005/Mia.ics"
+    "Harold.ics": "use-cases/files/005/Harold.ics",
+    "Simone.ics": "use-cases/files/005/Simone.ics"
   }
 }

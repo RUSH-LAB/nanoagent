@@ -1,8 +1,8 @@
 {
-  "prompt": "When's the first time Dana and Eli are both free for 45 minutes on Monday the 11th or Tuesday the 12th? Office hours are 9 to 5. Calendars attached.",
+  "prompt": "Olga from finance wants 45 minutes with Wes to go through the open invoices, either Monday the 11th or Tuesday the 12th, and within office hours, so 9 to 5. Both their calendars are attached. What's the first slot they're both free?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "Dana.ics": "use-cases/files/002/Dana.ics",
-    "Eli.ics": "use-cases/files/002/Eli.ics"
+    "Olga.ics": "use-cases/files/002/Olga.ics",
+    "Wes.ics": "use-cases/files/002/Wes.ics"
   }
 }

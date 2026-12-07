@@ -1,9 +1,9 @@
 {
-  "prompt": "I need a two and a half hour block with Alice, Bob and Cara sometime Monday to Wednesday next week (January 11 to 13), between 8am and 6pm. Their calendars are exported in the folder. What's the earliest time that works?",
+  "prompt": "I'm trying to get Marcus, Ingrid and Ravi in a room for a two and a half hour working session, some time from Monday the 11th through Wednesday the 13th of January. Anything between 8 in the morning and 6 in the evening is fair game. I've exported all three of their Google calendars into the folder. What's the earliest block that works for everyone?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "Alice.ics": "use-cases/files/001/Alice.ics",
-    "Bob.ics": "use-cases/files/001/Bob.ics",
-    "Cara.ics": "use-cases/files/001/Cara.ics"
+    "Ingrid.ics": "use-cases/files/001/Ingrid.ics",
+    "Marcus.ics": "use-cases/files/001/Marcus.ics",
+    "Ravi.ics": "use-cases/files/001/Ravi.ics"
   }
 }
