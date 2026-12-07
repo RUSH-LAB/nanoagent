@@ -5,7 +5,7 @@ description: Group research concepts into clusters from GapMap's similarity scor
 
 # Cluster concepts by similarity
 
-A researcher gives you their list of concepts (`concepts.txt`, one per line) and the similar pairs GapMap found among them (`similar_pairs.csv`: `concept_a`, `concept_b` and an integer `similarity` from 0 to 100), and names a similarity cutoff. Group the concepts into clusters.
+A researcher lists their concepts and gives you the similar pairs GapMap found among them (`similar_pairs.csv`: `concept_a`, `concept_b` and an integer `similarity` from 0 to 100), and names a similarity cutoff. Group the concepts into clusters.
 
 ## The rules
 
@@ -16,7 +16,7 @@ A researcher gives you their list of concepts (`concepts.txt`, one per line) and
 
 ## Output format
 
-Give the clusters in a sentence or two, then end your reply with `<answer>` on a line of its own, then one line per cluster, single-concept clusters included, holding its concepts exactly as `concepts.txt` writes them, separated by `, `, then `</answer>` on a line of its own. The order of the lines and of the concepts within a line does not matter. For example:
+Give the clusters in a sentence or two, then end your reply with `<answer>` on a line of its own, then one line per cluster, single-concept clusters included, holding its concepts exactly as the researcher writes them, separated by `, `, then `</answer>` on a line of its own. The order of the lines and of the concepts within a line does not matter. For example:
 
 ```
 <answer>

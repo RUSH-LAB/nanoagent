@@ -2,8 +2,9 @@
 
 from graph import check_clusters, cluster_lines
 
+CONCEPTS = ['cnn', 'computer vision', 'convolution', 'gru', 'image classification', 'lstm', 'object detection', 'rnn', 'sequence modeling', 'speech recognition']  # the concepts the researcher lists
 THRESHOLD = 80  # the similarity cutoff the researcher names
-EXPECTED = cluster_lines("001", THRESHOLD)
+EXPECTED = cluster_lines("001", CONCEPTS, THRESHOLD)
 
 
 def check(run):

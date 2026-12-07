@@ -1,8 +1,7 @@
 {
-  "prompt": "cluster these concepts for me, threshold 85. concept list and the gapmap csv are attached",
+  "prompt": "cluster these concepts for me, threshold 85: attention, bert, elmo, fasttext, glove, gpt 35, gpt 4, gpt 4o, llama 13b, llama 7b, ontology, roberta, seq2seq, tokenization, transformer and word2vec. the gapmap pairs are attached",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "concepts.txt": "use-cases/files/003/concepts.txt",
     "similar_pairs.csv": "use-cases/files/003/similar_pairs.csv"
   }
 }

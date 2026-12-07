@@ -1,4 +1,4 @@
-"""What every gapmap-concept-clusters verifier shares: a case's concept list and GapMap's similar-pairs export read
+"""What every gapmap-concept-clusters verifier shares: the researcher's concepts and GapMap's similar-pairs export read
 into the student's graph, clustered by the student's rules.clusters, written in SKILL.md's form, and the check of
 the final reply's last <answer> block (clusters and members in any order)."""
 
@@ -12,10 +12,9 @@ from rules import clusters, graph_problem
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def read_graph(case):
-    """(concepts, edges) of use-cases/files/<case>/: concepts.txt one per line, similar_pairs.csv one row per pair."""
-    concepts = sorted(line.strip() for line in (FILES / case / "concepts.txt").read_text(encoding="utf-8").splitlines()
-                      if line.strip())
+def read_graph(case, concepts):
+    """(concepts, edges): the concepts the researcher lists, and use-cases/files/<case>/similar_pairs.csv one row per pair."""
+    concepts = sorted(concepts)
     with open(FILES / case / "similar_pairs.csv", newline="", encoding="utf-8") as f:
         edges = [{"a": row["concept_a"], "b": row["concept_b"], "score": int(row["similarity"])} for row in csv.DictReader(f)]
     edges.sort(key=lambda edge: (edge["a"], edge["b"], edge["score"]))
@@ -25,9 +24,9 @@ def read_graph(case):
     return concepts, edges
 
 
-def cluster_lines(case, threshold):
+def cluster_lines(case, concepts, threshold):
     """The answer's lines: one cluster per line, its members joined by ", "."""
-    concepts, edges = read_graph(case)
+    concepts, edges = read_graph(case, concepts)
     return [", ".join(cluster["members"]) for cluster in clusters(concepts, edges, threshold)]
 
 
