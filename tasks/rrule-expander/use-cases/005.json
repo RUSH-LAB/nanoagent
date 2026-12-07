@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you list the dates my pool shock reminder comes up in February and March 2028? Here's the calendar entry.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "pool.ics": "use-cases/files/005/pool.ics"
+  }
+}

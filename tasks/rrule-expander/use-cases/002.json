@@ -1,0 +1,7 @@
+{
+  "prompt": "This is the reminder my doctor's office sent for my antibiotics. Which reminders will go off between March 9 and March 20?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "reminder.ics": "use-cases/files/002/reminder.ics"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Daily standup, DTSTART 20260901T080000, rule FREQ=DAILY, no end. From 20260910T000000 through 20261231T235959 I just need the first 5 occurrences, saved to occurrences.txt.",
-  "verifier": "verifiers/verifier_004.py"
-}

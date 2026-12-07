@@ -1,4 +1,0 @@
-{
-  "prompt": "DTSTART:20261201T140000Z\nRRULE:FREQ=DAILY;UNTIL=20261205T140000Z\n\nexpand this for December 2026 (20261201T000000Z to 20261231T235959Z), one per line in occurrences.txt",
-  "verifier": "verifiers/verifier_002.py"
-}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Is there any bootcamp session the week of April 13 to 19? The invite is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "bootcamp.ics": "use-cases/files/004/bootcamp.ics"
+  }
+}

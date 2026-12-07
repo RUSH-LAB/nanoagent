@@ -1,4 +1,0 @@
-{
-  "prompt": "I've got a medication reminder: starts 20270301T070000, every 3 days, 4 times total (FREQ=DAILY;INTERVAL=3;COUNT=4). Does any of it land in the second half of March, 20270315T000000 to 20270331T235959? Write whatever falls in that range to occurrences.txt (empty file if nothing does).",
-  "verifier": "verifiers/verifier_003.py"
-}

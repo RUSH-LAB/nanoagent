@@ -1,4 +1,0 @@
-{
-  "prompt": "My pottery class starts 20260105T183000 and repeats with RRULE FREQ=DAILY;INTERVAL=2;COUNT=6. I'm away until the 8th, so which sessions fall between 20260108T000000 and 20260131T235959? Put them in occurrences.txt.",
-  "verifier": "verifiers/verifier_001.py"
-}
