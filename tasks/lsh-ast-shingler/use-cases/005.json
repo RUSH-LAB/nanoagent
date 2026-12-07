@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you compute the AST 3-shingles for temps.py and save them in shingles.csv? We hash these into MinHash signatures afterwards.",
+  "prompt": "temps.py is the first script going into our MinHash dedup index, so I need its AST 3-shingles to check the pipeline end to end. Put them in shingles.csv please.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "temps.py": "use-cases/files/005/temps.py"
