@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "e": 1,
+      "h": 2,
+      "m": 3,
+      "n": 4,
+      "r": 5,
+      "s": 6,
+      "t": 7,
+      "▁": 8,
+      "he": 9,
+      "the": 10,
+      "▁the": 11,
+      "▁them": 12,
+      "re": 13,
+      "se": 14,
+      "▁then": 15,
+      "▁there": 16,
+      "▁these": 17,
+      "▁theme": 18
+    },
+    "merges": [
+      [
+        "h",
+        "e"
+      ],
+      [
+        "t",
+        "he"
+      ],
+      [
+        "▁",
+        "the"
+      ],
+      [
+        "▁the",
+        "m"
+      ],
+      [
+        "r",
+        "e"
+      ],
+      [
+        "s",
+        "e"
+      ],
+      [
+        "▁the",
+        "n"
+      ],
+      [
+        "▁the",
+        "re"
+      ],
+      [
+        "▁the",
+        "se"
+      ],
+      [
+        "▁them",
+        "e"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4,
+      "e": 5,
+      "f": 6,
+      "g": 7,
+      "h": 8,
+      "i": 9,
+      "j": 10,
+      "k": 11,
+      "l": 12,
+      "m": 13,
+      "n": 14,
+      "o": 15,
+      "p": 16,
+      "q": 17,
+      "r": 18,
+      "s": 19,
+      "t": 20,
+      "u": 21,
+      "w": 22,
+      "x": 23,
+      "y": 24,
+      "z": 25,
+      "▁": 26,
+      "▁t": 27,
+      "er": 28,
+      "▁m": 29,
+      "en": 30,
+      "▁a": 31,
+      "▁s": 32,
+      "ds": 33,
+      "erg": 34,
+      "erge": 35,
+      "ken": 36,
+      "oken": 37,
+      "▁w": 38,
+      "▁merge": 39,
+      "▁th": 40,
+      "▁token": 41,
+      "in": 42,
+      "or": 43,
+      "▁the": 44,
+      "▁tokens": 45,
+      "ords": 46,
+      "▁merges": 47,
+      "▁words": 48,
+      "at": 49,
+      "co": 50,
+      "ir": 51,
+      "li": 52,
+      "re": 53,
+      "▁b": 54,
+      "▁p": 55,
+      "air": 56,
+      "ca": 57,
+      "com": 58,
+      "ing": 59,
+      "int": 60,
+      "into": 61,
+      "le": 62,
+      "lit": 63,
+      "of": 64,
+      "plit": 65,
+      "st": 66
+    },
+    "merges": [
+      [
+        "▁",
+        "t"
+      ],
+      [
+        "e",
+        "r"
+      ],
+      [
+        "▁",
+        "m"
+      ],
+      [
+        "e",
+        "n"
+      ],
+      [
+        "▁",
+        "a"
+      ],
+      [
+        "▁",
+        "s"
+      ],
+      [
+        "d",
+        "s"
+      ],
+      [
+        "er",
+        "g"
+      ],
+      [
+        "erg",
+        "e"
+      ],
+      [
+        "k",
+        "en"
+      ],
+      [
+        "o",
+        "ken"
+      ],
+      [
+        "▁",
+        "w"
+      ],
+      [
+        "▁m",
+        "erge"
+      ],
+      [
+        "▁t",
+        "h"
+      ],
+      [
+        "▁t",
+        "oken"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "o",
+        "r"
+      ],
+      [
+        "▁th",
+        "e"
+      ],
+      [
+        "▁token",
+        "s"
+      ],
+      [
+        "or",
+        "ds"
+      ],
+      [
+        "▁merge",
+        "s"
+      ],
+      [
+        "▁w",
+        "ords"
+      ],
+      [
+        "a",
+        "t"
+      ],
+      [
+        "c",
+        "o"
+      ],
+      [
+        "i",
+        "r"
+      ],
+      [
+        "l",
+        "i"
+      ],
+      [
+        "r",
+        "e"
+      ],
+      [
+        "▁",
+        "b"
+      ],
+      [
+        "▁",
+        "p"
+      ],
+      [
+        "a",
+        "ir"
+      ],
+      [
+        "c",
+        "a"
+      ],
+      [
+        "co",
+        "m"
+      ],
+      [
+        "in",
+        "g"
+      ],
+      [
+        "in",
+        "t"
+      ],
+      [
+        "int",
+        "o"
+      ],
+      [
+        "l",
+        "e"
+      ],
+      [
+        "li",
+        "t"
+      ],
+      [
+        "o",
+        "f"
+      ],
+      [
+        "p",
+        "lit"
+      ],
+      [
+        "s",
+        "t"
+      ]
+    ]
+  }
+}

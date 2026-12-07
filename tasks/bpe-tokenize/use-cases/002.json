@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm playing with a toy tokenizer to see how BPE copes with repeated letters. It's the tokenizer.json in this folder. How does it tokenize \"aaaaa banana aa aaa\", and what are the ids?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/002/tokenizer.json"
+  }
+}

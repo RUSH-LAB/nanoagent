@@ -1,0 +1,7 @@
+{
+  "prompt": "We keep a tiny tokenizer for unit tests, trained on a couple of sentences about a cat and a rat (tokenizer.json here). I need the exact tokens and ids it gives for \"the café cat ate 42 hats!\" so I can write the expected output into a test.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/003/tokenizer.json"
+  }
+}

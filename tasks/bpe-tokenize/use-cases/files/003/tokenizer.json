@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "c": 2,
+      "d": 3,
+      "e": 4,
+      "h": 5,
+      "m": 6,
+      "n": 7,
+      "o": 8,
+      "r": 9,
+      "s": 10,
+      "t": 11,
+      "▁": 12,
+      "at": 13,
+      "th": 14,
+      "▁th": 15,
+      "▁the": 16,
+      "cat": 17,
+      "rat": 18,
+      "▁at": 19,
+      "▁cat": 20,
+      "▁rat": 21,
+      "mat": 22,
+      "on": 23,
+      "sat": 24
+    },
+    "merges": [
+      [
+        "a",
+        "t"
+      ],
+      [
+        "t",
+        "h"
+      ],
+      [
+        "▁",
+        "th"
+      ],
+      [
+        "▁th",
+        "e"
+      ],
+      [
+        "c",
+        "at"
+      ],
+      [
+        "r",
+        "at"
+      ],
+      [
+        "▁",
+        "at"
+      ],
+      [
+        "▁",
+        "cat"
+      ],
+      [
+        "▁",
+        "rat"
+      ],
+      [
+        "m",
+        "at"
+      ],
+      [
+        "o",
+        "n"
+      ],
+      [
+        "s",
+        "at"
+      ]
+    ]
+  }
+}

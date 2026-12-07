@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "b": 2,
+      "d": 3,
+      "n": 4,
+      "▁": 5,
+      "aa": 6,
+      "an": 7,
+      "▁aa": 8,
+      "ana": 9,
+      "ban": 10,
+      "▁ban": 11
+    },
+    "merges": [
+      [
+        "a",
+        "a"
+      ],
+      [
+        "a",
+        "n"
+      ],
+      [
+        "▁",
+        "aa"
+      ],
+      [
+        "an",
+        "a"
+      ],
+      [
+        "b",
+        "an"
+      ],
+      [
+        "▁",
+        "ban"
+      ]
+    ]
+  }
+}

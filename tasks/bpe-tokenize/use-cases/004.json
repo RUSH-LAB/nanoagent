@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you run this sentence through the tokenizer in this folder by hand and give me the token ids? the merger of rarer tokens is lending common pieces to words",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/004/tokenizer.json"
+  }
+}

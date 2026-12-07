@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you tokenize some text with byte-pair encoding using the tokenize-case skill and put the result in answer.json? The text is exactly: lowest newer wider low\n\nThe merge rules in rank order are: rank 1 merges e and s, rank 2 merges es and t, rank 3 merges l and o, rank 4 merges lo and w, rank 5 merges the word-start mark ▁ and low, rank 6 merges e and w, rank 7 merges ew and est, rank 8 merges n and ewest, rank 9 merges ▁ and newest, and rank 10 merges d and est.\n\nThe vocabulary has 22 entries, token then id: <unk> 0, d 1, e 2, i 3, l 4, n 5, o 6, r 7, s 8, t 9, w 10, ▁ 11, es 12, est 13, lo 14, low 15, ▁low 16, ew 17, ewest 18, newest 19, ▁newest 20, dest 21. The unknown token is <unk>, with id 0.",
-  "verifier": "verifiers/verifier_001.py"
-}

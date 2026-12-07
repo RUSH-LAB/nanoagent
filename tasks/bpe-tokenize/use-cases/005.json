@@ -1,0 +1,7 @@
+{
+  "prompt": "For a lecture demo I trained a tokenizer only on lower case words starting with the. What does it give for \"The THE the theme thee\"? Tokens and ids please, the file is tokenizer.json.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/005/tokenizer.json"
+  }
+}
