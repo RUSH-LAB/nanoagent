@@ -1,0 +1,6 @@
+[project]
+name = "gates-vendor-flight-ranking"
+version = "0.1.0"
+description = "The Python environment of every run of the gates-vendor-flight-ranking task."
+requires-python = ">=3.13"
+dependencies = []

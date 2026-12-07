@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you handle Rosa Delgado's booking? She wrote: \"Setting up the foundation's booth at the grantee expo in Tampa. I fly February 23 from Seattle, ideally around 9am. I'm bringing two checked bags of display banners, so please cover both. I'm a Marriott loyalty member and the Water Street Marriott is closest to the convention center.\" I pulled the flights and the Tampa hotels, they're attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "flight_search.csv": "use-cases/files/004/flight_search.csv",
+    "hotels.csv": "use-cases/files/004/hotels.csv"
+  }
+}
