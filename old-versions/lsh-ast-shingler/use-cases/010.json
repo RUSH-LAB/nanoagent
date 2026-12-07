@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you count the AST k-shingles for this Python snippet: lambda a, b: a + b, with k equal to 3? Use Python's own ast module to parse it. Use the count-ast-shingles skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_010.py"
-}

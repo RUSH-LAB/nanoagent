@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you count the AST shingles for this Python snippet? The snippet is exactly x = 1 with a newline after it, and k is 2. Please use the count-ast-shingles skill. Parse it with Python's own ast module, then list the syntax tree's node class names in depth-first preorder: each parent before its children, and children in the order of the node's fields. Leave out the Load, Store and Del contexts. With k equal to 2, take shingles as 2 consecutive entries from that list, list each distinct shingle once in order of first occurrence with its count, and report the total number of shingles and the number of distinct ones. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

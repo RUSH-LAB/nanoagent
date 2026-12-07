@@ -1,0 +1,7 @@
+{
+  "prompt": "For the code clone study I need the AST 1-shingles of stack.py, i.e. just the node type counts, in shingles.csv.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "stack.py": "use-cases/files/004/stack.py"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Could you count the AST k-shingles for this Python snippet using Python's own ast module? The snippet is:\n\ndef broken(:\n    pass\n\nk is 2. Use the count-ast-shingles skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_013.py"
-}

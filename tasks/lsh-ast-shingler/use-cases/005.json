@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you compute the AST 3-shingles for temps.py and save them in shingles.csv? We hash these into MinHash signatures afterwards.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "temps.py": "use-cases/files/005/temps.py"
+  }
+}

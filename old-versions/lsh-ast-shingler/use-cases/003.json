@@ -1,4 +1,0 @@
-{
-  "prompt": "Please use the count-ast-shingles skill on this Python snippet, which is exactly:\n\nfor i in range(3):\n    print(i)\n\nwith k equal to 2. Parse it with Python's own ast module and put the result in answer.json.",
-  "verifier": "verifiers/verifier_003.py"
-}

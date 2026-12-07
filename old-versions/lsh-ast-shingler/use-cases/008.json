@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, could you count the AST shingles for this Python snippet? The snippet is exactly the line `x = 1` with a newline after it, so it's x, space, equals, space, one, then a newline. The k value is 20. Please use the count-ast-shingles skill, and make sure to parse it with Python's own ast module. Then put the result in answer.json.",
-  "verifier": "verifiers/verifier_008.py"
-}

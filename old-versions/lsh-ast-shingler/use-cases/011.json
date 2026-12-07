@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you run the count-ast-shingles skill for me? The snippet I need to analyze is:\n\nwhile True:\n    break\n\nThat's the whole thing. The k value is 2. So parse it with Python's own ast module, list the syntax tree’s node class names in depth-first preorder—parent before children, and children in field order. Leave out the Load, Store, and Del contexts. Then take shingles of 2 consecutive entries from that list, count each distinct one in order of first occurrence, and report total and distinct counts. Use the skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_011.py"
-}

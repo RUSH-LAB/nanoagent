@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the count-ast-shingles skill on this Python snippet: exactly `x = = 1` followed by a newline? The k value is 2. Please parse it with Python's own ast module. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_014.py"
-}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you count the AST shingles for this snippet? Here's the source:\n\nif x > 0:\n    y = 1\nelse:\n    y = -1\n\nThe k is 2. Use the count-ast-shingles skill. To do it, parse the snippet with Python's own ast module, list the syntax tree's node class names in depth-first preorder—parent before children, children in the order of the node's fields—and leave out the Load, Store and Del contexts. Then a shingle is 2 consecutive entries from that list; list each distinct shingle once in order of first occurrence with its count. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_005.py"
-}

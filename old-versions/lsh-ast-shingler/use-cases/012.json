@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you run the count-ast-shingles skill on this Python snippet? It's parsed with Python's own ast module. Here's the source exactly as written:\n\nd = {'a': 1, 'b': 2}\nprint(d['a'])\n\nThat's the whole thing, and the k value is 3. Use the skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_012.py"
-}

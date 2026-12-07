@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the count-ast-shingles skill to count the AST k-shingles for this Python snippet, using Python's own ast module? The source is:\n\nclass A:\n    def m(self):\n        return 1\n\nThe k value is 4. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_007.py"
-}
