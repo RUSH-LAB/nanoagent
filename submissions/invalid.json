@@ -99,6 +99,11 @@
     "category": "no code computes the answer",
     "reason": "each case asks whether two sentences from PAWS mean the same thing, and the answer is the human annotators' label: no code decides whether two sentences are paraphrases, so the verifier could only compare against stored labels, not compute the answer"
   },
+  "product-match": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "each case asks which pairs of web-shop offers from the WDC product corpus sell the same product, and the answer is the corpus's human gold label: no code decides from two free-text offers whether they are the same product, so the verifier could only compare against stored labels"
+  },
   "telecommunications-flight-booking": {
     "valid": false,
     "category": "not made fair",
