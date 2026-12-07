@@ -1,5 +1,5 @@
 {
-  "prompt": "daniel park (vp channel sales) wants a ticket for his wife elena, chicago to vegas on feb 22 for the partner conference. per the conference plan she's hosting the partners' spouses program. results attached, what do i book?",
+  "prompt": "quick one. daniel park (vp channel sales) asked me to get his wife elena to the partner conference in vegas, from chicago on feb 22. she's not just tagging along, the conference plan has her hosting the partners' spouses program. search export attached, what do i book for her?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

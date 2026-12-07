@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! Nora Feld (she's a director in the New York office) wants business class from JFK to Vancouver on February 3 for the integration planning at the branch there. She already got an email OK for business from Paul Brandt, our VP of Treasury, who reports to the CFO. The flights I found are attached. What am I allowed to book for her?",
+  "prompt": "Nora Feld came back to me on the cabin question for her Vancouver trip: \"Paul Brandt OK'd business for me in writing yesterday, I'll forward you his email. He's our VP of Treasury, reports straight to the CFO.\" She's a director here in New York, flying JFK to Vancouver on February 3 for the integration planning at the branch. The flights I found are in the attached export. So can I put her in business, or what do I book?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
