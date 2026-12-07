@@ -1,5 +1,5 @@
 {
-  "prompt": "Tom needs to be in Boston for the extension advisory board meeting, which starts at 6:30pm on {{+36d|%A %B %-d}}. He'll fly out of Denver that day. His request is approved. Which flight should I book?",
+  "prompt": "Tom's extension advisory board meeting in Boston starts at 6:30pm on {{+36d|%A %B %-d}}, and he's flying out of Denver the same day. Request is approved. Here are the flights, which one?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
