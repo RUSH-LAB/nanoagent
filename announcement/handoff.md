@@ -6,8 +6,8 @@ A coding agent such as Claude Code can do most of the final project for you: fin
 
 ## For you
 
-1. Get the benchmark, install it and add your OpenRouter key, as Step 1 of `announcement/final-project.md` says.
-2. Open the folder in Claude Code, or another coding agent.
+1. Get the benchmark, install it and add your OpenRouter key, as Step 1 of `announcement/final-project.md` says. On Windows, first set up WSL2 and Ubuntu as the next section says.
+2. Open the folder in Claude Code, or another coding agent. On Windows, open the checkout in Ubuntu (`~/student-benchmark`), not a copy in `C:\`.
 3. Paste the prompt below, with the blanks filled in.
 4. Verify everything, using the checklist at the end of this page.
 5. Submit: the report PDF on Canvas, and the pull request.
@@ -15,6 +15,45 @@ A coding agent such as Claude Code can do most of the final project for you: fin
 ```text
 Read README.md, announcement/final-project.md and announcement/handoff.md, then follow the "Instructions for the coding agent" in handoff.md. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names, or leave blank>. My idea is <your idea in a sentence, or leave blank>.
 ```
+
+## Setting up on Windows
+
+The benchmark runs every harness in a Linux sandbox (bubblewrap), so on Windows it runs in Ubuntu under WSL2, never in PowerShell or Git Bash. Once:
+
+1. **Install WSL2 and Ubuntu.** In PowerShell as administrator: `wsl --install -d Ubuntu`. Restart Windows when it asks. After the restart, check with `wsl -l -v`: Ubuntu must be listed with VERSION 2. If no distribution is listed, run `wsl --install -d Ubuntu` again; if it says VERSION 1, run `wsl --set-version Ubuntu 2`.
+2. **Create your Linux user.** Open Ubuntu from the Start menu once, and pick a username and password when it asks. Everything after this runs as that user, never as root: a setup done as root puts the tools and the checkout in `/root`, where your user can't find them.
+3. **Install the system packages.** In Ubuntu:
+
+   ```bash
+   sudo apt update && sudo apt install -y bubblewrap git curl build-essential
+   ```
+
+4. **Install Node and uv at the versions the repo pins** (Node 26.12.1, uv 0.13.10), then open a new Ubuntu window so they are on your PATH:
+
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+   source ~/.nvm/nvm.sh && nvm install 26.12.1
+   curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
+   ```
+
+5. **Clone your fork into Linux's home**, not `/mnt/c`, which is slow and breaks the sandbox's paths. Your fork is the one Step 1 of `announcement/final-project.md` has you make, and your tasks, harness and runs go on a branch of it, for your pull request against `student-benchmark`. A fork usually copies only the default branch, so take `student-benchmark` from the course repository, `upstream`, which is also how you pull its later updates:
+
+   ```bash
+   git clone https://github.com/<your GitHub ID>/nanoagent.git ~/student-benchmark
+   cd ~/student-benchmark
+   git remote add upstream https://github.com/RUSH-LAB/nanoagent.git
+   git fetch upstream student-benchmark
+   git switch -c student-benchmark upstream/student-benchmark
+   echo 'OPENROUTER_API_KEY=<your key>' > .env
+   bash install.sh
+   ```
+
+   If `install.sh` says AppArmor refuses the sandbox its namespaces, run the `sysctl` command it prints and run it again.
+6. **Check it works:** `./run.sh check task=<any task in tasks/>` must end with "passes every check".
+
+From then on, run every `./run.sh` command in Ubuntu, from `~/student-benchmark`. `./run.sh view` prints a URL your Windows browser opens directly. You can open the folder from Windows as `\\wsl$\Ubuntu\home\<user>\student-benchmark`, or with VS Code's WSL extension, but run the benchmark and the coding agent inside Ubuntu.
+
+A coding agent running on Windows rather than inside Ubuntu sends each command through `wsl -d Ubuntu -- bash <script>`. PowerShell rewrites `$`, quotes and parentheses in an inline `bash -c '...'`, so the agent writes each command to a script file and runs that file. It works in the Linux checkout, and copies back to Windows any file the student wants there.
 
 ## Instructions for the coding agent
 
