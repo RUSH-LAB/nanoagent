@@ -1,5 +1,6 @@
 """The case input as the student's oracle (rules.oracle) takes it: the booking tool's export read into the student's
-world (segments and itineraries), the request's facts into a scenario, and the audit written as the skill's lines."""
+world (segments and itineraries), the request's facts into a scenario, and the audit written as the skill's lines.
+Every case's dates move with the run: they are counted from the run's date (rundate.today)."""
 
 import csv
 import json
@@ -7,6 +8,7 @@ import re
 from pathlib import Path
 
 from rules import oracle
+from rundate import day, render, today
 from world import day_number
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
@@ -31,14 +33,19 @@ def duration(text):
     return int(hours) * 60 + int(minutes)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: today)."""
+    return day(steps, today).isoformat()
+
+
 def read_world(case):
     """The student's world from the case's search_results.csv: one row per flight of an option, the same flights
     offered once per cabin. An itinerary is a sequence of flights; its layovers are the ground time at each
-    connecting airport and its elapsed time is its flying plus its layovers."""
+    connecting airport and its elapsed time is its flying plus its layovers. The export is read as the run gives it,
+    its dates rendered for the run's date."""
     options = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            options.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        options.setdefault(row["Option"], []).append(row)
     segments, itineraries = {}, {}
     for rows in options.values():
         key = " / ".join(row["Flight"] for row in rows)

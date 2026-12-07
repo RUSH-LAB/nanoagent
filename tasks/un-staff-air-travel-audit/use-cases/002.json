@@ -1,6 +1,7 @@
 {
-  "prompt": "Forwarding a request I need to sign off. Pierre Lambert (P-5, DPPA Horn of Africa Team, Geneva) is joining a political mission assessment in Mogadishu on official business. He wants business class on Dune Pearl D5 96 Geneva to Doha on May 3, overnight in Doha, then D5 1271 to Mogadishu the next morning. Request submitted April 4, arrangements finalised April 12. In his words: \"Counting the night in Doha it's a 23-hour journey, which is twice the eleven hours in the rules, so business all the way, please.\" What the booking tool found for May 3 is attached. Is he entitled to it, and is anything else wrong?",
+  "prompt": "Forwarding a request I need to sign off. Pierre Lambert (P-5, DPPA Horn of Africa Team, Geneva) is joining a political mission assessment in Mogadishu on official business. He wants business class on Dune Pearl D5 96 Geneva to Doha on {{+19d|%B %-d}}, overnight in Doha, then D5 1271 to Mogadishu the next morning. Request submitted {{-10d|%B %-d}}, arrangements finalised {{-2d|%B %-d}}. In his words: \"Counting the night in Doha it's a 23-hour journey, which is twice the eleven hours in the rules, so business all the way, please.\" What the booking tool found for {{+19d|%B %-d}} is attached. Is he entitled to it, and is anything else wrong?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

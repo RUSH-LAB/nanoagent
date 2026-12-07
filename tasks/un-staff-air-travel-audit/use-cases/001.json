@@ -1,6 +1,7 @@
 {
-  "prompt": "Travel request to certify. Mekdes Alemu, a P-4 statistician in ECA's Statistics Division in Addis Ababa, is going to Geneva on official business to brief the Statistical Commission's bureau, flying out on November 8. She submitted the request on October 11 and the ticket will be issued on October 19. She has proposed business class on Taurus Anatolia T6 702 to Istanbul, connecting to T6 1919 to Geneva. Her justification: \"Addis to Istanbul is just under five hours, the connection is two hours and a minute, then four hours to Geneva. That adds up to eleven hours of travel, so I've proposed business.\" The booking tool's options for the 8th are attached. Does this comply?",
+  "prompt": "Travel request to certify. Mekdes Alemu, a P-4 statistician in ECA's Statistics Division in Addis Ababa, is going to Geneva on official business to brief the Statistical Commission's bureau, flying out on {{+26d|%B %-d}}. She submitted the request on {{-2d|%B %-d}} and the ticket will be issued on {{+6d|%B %-d}}. She has proposed business class on Taurus Anatolia T6 702 to Istanbul, connecting to T6 1919 to Geneva. Her justification: \"Addis to Istanbul is just under five hours, the connection is two hours and a minute, then four hours to Geneva. That adds up to eleven hours of travel, so I've proposed business.\" The booking tool's options for the {{+26d|%o}} are attached. Does this comply?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

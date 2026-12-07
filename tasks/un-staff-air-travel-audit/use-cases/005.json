@@ -1,6 +1,7 @@
 {
-  "prompt": "Ingrid Solberg (UNHCR Division of International Protection, P-4, Geneva) is briefing partners on the regional refugee response plan in Amman, official business. She's booked economy on Taurus Anatolia T6 1922 Geneva to Istanbul and T6 812 on to Amman, on May 24. She submitted the request on April 24 and the ticket was issued May 4. She asks: \"Our office manager says a connection that adds about four hours is never allowed, so do I have to switch to the nonstop?\" The options for the 24th from the booking tool are attached. Is her trip compliant?",
+  "prompt": "Ingrid Solberg (UNHCR Division of International Protection, P-4, Geneva) is briefing partners on the regional refugee response plan in Amman, official business. She's booked economy on Taurus Anatolia T6 1922 Geneva to Istanbul and T6 812 on to Amman, on {{+19d|%B %-d}}. She submitted the request on {{-11d|%B %-d}} and the ticket was issued {{-1d|%B %-d}}. She asks: \"Our office manager says a connection that adds about four hours is never allowed, so do I have to switch to the nonstop?\" The options for the {{+19d|%o}} from the booking tool are attached. Is her trip compliant?",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

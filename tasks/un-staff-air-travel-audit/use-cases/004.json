@@ -1,6 +1,7 @@
 {
-  "prompt": "Hi, I'd like a second opinion before I approve this one. Beatrix Hoffmann from UNIDO Procurement Services in Vienna is the instructor for the procurement certification clinic at the Nairobi campus, so it's travel for a learning and development course, but she's teaching it, not attending. She's proposed business on Meridian Gulf M8 130 Vienna to Dubai, connecting to M8 727 to Nairobi, on October 4. Request submitted August 30, ticket issued September 9. She writes: \"Flying through Dubai is a twelve-hour-plus day, so business, and I prefer Meridian Gulf for the lie-flat seat. The Doha routing is a bit cheaper, but it's twenty minutes shorter, so same difference, surely.\" The search results for October 4 are attached. Is the trip compliant?",
+  "prompt": "Hi, I'd like a second opinion before I approve this one. Beatrix Hoffmann from UNIDO Procurement Services in Vienna is the instructor for the procurement certification clinic at the Nairobi campus, so it's travel for a learning and development course, but she's teaching it, not attending. She's proposed business on Meridian Gulf M8 130 Vienna to Dubai, connecting to M8 727 to Nairobi, on {{+24d|%B %-d}}. Request submitted {{-11d|%B %-d}}, ticket issued {{-1d|%B %-d}}. She writes: \"Flying through Dubai is a twelve-hour-plus day, so business, and I prefer Meridian Gulf for the lie-flat seat. The Doha routing is a bit cheaper, but it's twenty minutes shorter, so same difference, surely.\" The search results for {{+24d|%B %-d}} are attached. Is the trip compliant?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

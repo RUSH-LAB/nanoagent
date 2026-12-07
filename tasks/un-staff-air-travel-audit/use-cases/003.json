@@ -1,6 +1,7 @@
 {
-  "prompt": "can you audit Aisha Bello's trip? UN-Habitat, P-3 in Nairobi, official business, she's speaking on an HLPF panel in New York. Business on the Aurora Atlantic A4 52 nonstop from Nairobi to JFK on July 12. Her request went in on June 22 and the ticket is being issued June 25. booking tool options attached",
+  "prompt": "can you audit Aisha Bello's trip? UN-Habitat, P-3 in Nairobi, official business, she's speaking on a panel at UN Headquarters in New York. Business on the Aurora Atlantic A4 52 nonstop from Nairobi to JFK on {{+17d|%B %-d}}. Her request went in on {{-3d|%B %-d}} and the ticket is being issued today. booking tool options attached",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

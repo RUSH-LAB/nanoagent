@@ -1,25 +1,25 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-APLJ-PANM,Kestrel Airways,Economy,1048.00,K2 3064,GVA,2027-05-03 10:05,NBO,2027-05-03 20:05,9h 00m
-APLJ-PANM,Kestrel Airways,Economy,1048.00,K2 3065,NBO,2027-05-04 14:25,MGQ,2027-05-04 16:05,1h 40m
-GFNC-ELBA,Kestrel Airways,Business,3760.00,K2 3064,GVA,2027-05-03 10:05,NBO,2027-05-03 20:05,9h 00m
-GFNC-ELBA,Kestrel Airways,Business,3760.00,K2 3065,NBO,2027-05-04 14:25,MGQ,2027-05-04 16:05,1h 40m
-FELD-NAGC,Taurus Anatolia,Economy,1156.00,T6 3060,GVA,2027-05-03 11:30,IST,2027-05-03 15:40,3h 10m
-FELD-NAGC,Taurus Anatolia,Economy,1156.00,T6 3061,IST,2027-05-04 06:40,MGQ,2027-05-04 12:30,5h 50m
-MANB-DEHA,Taurus Anatolia,Business,4140.00,T6 3060,GVA,2027-05-03 11:30,IST,2027-05-03 15:40,3h 10m
-MANB-DEHA,Taurus Anatolia,Business,4140.00,T6 3061,IST,2027-05-04 06:40,MGQ,2027-05-04 12:30,5h 50m
-MCAL-JLLM,Nilegate Air,Economy,995.00,N7 3066,GVA,2027-05-03 12:50,CAI,2027-05-03 17:55,4h 05m
-MCAL-JLLM,Nilegate Air,Economy,995.00,N7 3067,CAI,2027-05-04 15:35,MGQ,2027-05-04 20:55,5h 20m
-IADL-OKDJ,Nilegate Air,Business,3580.00,N7 3066,GVA,2027-05-03 12:50,CAI,2027-05-03 17:55,4h 05m
-IADL-OKDJ,Nilegate Air,Business,3580.00,N7 3067,CAI,2027-05-04 15:35,MGQ,2027-05-04 20:55,5h 20m
-EHDF-BGON,Meridian Gulf,Economy,1189.00,M8 88,GVA,2027-05-03 14:00,DXB,2027-05-03 22:15,6h 15m
-EHDF-BGON,Meridian Gulf,Economy,1189.00,M8 1734,DXB,2027-05-04 11:25,MGQ,2027-05-04 15:15,4h 50m
-KFCN-MOAI,Meridian Gulf,Business,4260.00,M8 88,GVA,2027-05-03 14:00,DXB,2027-05-03 22:15,6h 15m
-KFCN-MOAI,Meridian Gulf,Business,4260.00,M8 1734,DXB,2027-05-04 11:25,MGQ,2027-05-04 15:15,4h 50m
-DKPG-OAOA,Dune Pearl Airways,Economy,1123.00,D5 96,GVA,2027-05-03 15:10,DOH,2027-05-03 22:10,6h 00m
-DKPG-OAOA,Dune Pearl Airways,Economy,1123.00,D5 1271,DOH,2027-05-04 10:11,MGQ,2027-05-04 15:11,5h 00m
-KMPK-FBKG,Dune Pearl Airways,Business,4020.00,D5 96,GVA,2027-05-03 15:10,DOH,2027-05-03 22:10,6h 00m
-KMPK-FBKG,Dune Pearl Airways,Business,4020.00,D5 1271,DOH,2027-05-04 10:11,MGQ,2027-05-04 15:11,5h 00m
-EGMI-PFON,Highland Rift Airways,Economy,1214.00,H3 3062,GVA,2027-05-03 21:40,ADD,2027-05-04 05:20,6h 40m
-EGMI-PFON,Highland Rift Airways,Economy,1214.00,H3 3063,ADD,2027-05-04 22:00,MGQ,2027-05-05 00:00,2h 00m
-OMGM-MANI,Highland Rift Airways,Business,4370.00,H3 3062,GVA,2027-05-03 21:40,ADD,2027-05-04 05:20,6h 40m
-OMGM-MANI,Highland Rift Airways,Business,4370.00,H3 3063,ADD,2027-05-04 22:00,MGQ,2027-05-05 00:00,2h 00m
+APLJ-PANM,Kestrel Airways,Economy,1048.00,K2 3064,GVA,{{+19d}} 10:05,NBO,{{+19d}} 20:05,9h 00m
+APLJ-PANM,Kestrel Airways,Economy,1048.00,K2 3065,NBO,{{+20d}} 14:25,MGQ,{{+20d}} 16:05,1h 40m
+GFNC-ELBA,Kestrel Airways,Business,3760.00,K2 3064,GVA,{{+19d}} 10:05,NBO,{{+19d}} 20:05,9h 00m
+GFNC-ELBA,Kestrel Airways,Business,3760.00,K2 3065,NBO,{{+20d}} 14:25,MGQ,{{+20d}} 16:05,1h 40m
+FELD-NAGC,Taurus Anatolia,Economy,1156.00,T6 3060,GVA,{{+19d}} 11:30,IST,{{+19d}} 15:40,3h 10m
+FELD-NAGC,Taurus Anatolia,Economy,1156.00,T6 3061,IST,{{+20d}} 06:40,MGQ,{{+20d}} 12:30,5h 50m
+MANB-DEHA,Taurus Anatolia,Business,4140.00,T6 3060,GVA,{{+19d}} 11:30,IST,{{+19d}} 15:40,3h 10m
+MANB-DEHA,Taurus Anatolia,Business,4140.00,T6 3061,IST,{{+20d}} 06:40,MGQ,{{+20d}} 12:30,5h 50m
+MCAL-JLLM,Nilegate Air,Economy,995.00,N7 3066,GVA,{{+19d}} 12:50,CAI,{{+19d}} 17:55,4h 05m
+MCAL-JLLM,Nilegate Air,Economy,995.00,N7 3067,CAI,{{+20d}} 15:35,MGQ,{{+20d}} 20:55,5h 20m
+IADL-OKDJ,Nilegate Air,Business,3580.00,N7 3066,GVA,{{+19d}} 12:50,CAI,{{+19d}} 17:55,4h 05m
+IADL-OKDJ,Nilegate Air,Business,3580.00,N7 3067,CAI,{{+20d}} 15:35,MGQ,{{+20d}} 20:55,5h 20m
+EHDF-BGON,Meridian Gulf,Economy,1189.00,M8 88,GVA,{{+19d}} 14:00,DXB,{{+19d}} 22:15,6h 15m
+EHDF-BGON,Meridian Gulf,Economy,1189.00,M8 1734,DXB,{{+20d}} 11:25,MGQ,{{+20d}} 15:15,4h 50m
+KFCN-MOAI,Meridian Gulf,Business,4260.00,M8 88,GVA,{{+19d}} 14:00,DXB,{{+19d}} 22:15,6h 15m
+KFCN-MOAI,Meridian Gulf,Business,4260.00,M8 1734,DXB,{{+20d}} 11:25,MGQ,{{+20d}} 15:15,4h 50m
+DKPG-OAOA,Dune Pearl Airways,Economy,1123.00,D5 96,GVA,{{+19d}} 15:10,DOH,{{+19d}} 22:10,6h 00m
+DKPG-OAOA,Dune Pearl Airways,Economy,1123.00,D5 1271,DOH,{{+20d}} 10:11,MGQ,{{+20d}} 15:11,5h 00m
+KMPK-FBKG,Dune Pearl Airways,Business,4020.00,D5 96,GVA,{{+19d}} 15:10,DOH,{{+19d}} 22:10,6h 00m
+KMPK-FBKG,Dune Pearl Airways,Business,4020.00,D5 1271,DOH,{{+20d}} 10:11,MGQ,{{+20d}} 15:11,5h 00m
+EGMI-PFON,Highland Rift Airways,Economy,1214.00,H3 3062,GVA,{{+19d}} 21:40,ADD,{{+20d}} 05:20,6h 40m
+EGMI-PFON,Highland Rift Airways,Economy,1214.00,H3 3063,ADD,{{+20d}} 22:00,MGQ,{{+21d}} 00:00,2h 00m
+OMGM-MANI,Highland Rift Airways,Business,4370.00,H3 3062,GVA,{{+19d}} 21:40,ADD,{{+20d}} 05:20,6h 40m
+OMGM-MANI,Highland Rift Airways,Business,4370.00,H3 3063,ADD,{{+20d}} 22:00,MGQ,{{+21d}} 00:00,2h 00m
