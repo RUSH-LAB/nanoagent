@@ -3,7 +3,7 @@
 from route import Case, right_workspace as right_workspace
 
 # What the message says: the page to reach, and each (page, link) the person says failed.
-CASE = Case("002", 'Ticket Submitted', [('Account Overview', 'Fast Track'), ('Saved Searches', 'Open Community Forum'), ('Notification Rules', 'Quick Checkout')])
+CASE = Case("002", 'Ticket Submitted', [('Support', 'Priority Support'), ('Contact Us', 'Live Chat'), ('New Ticket', 'Attach Logs')])
 EXPECTED = CASE.shortest_route()
 
 

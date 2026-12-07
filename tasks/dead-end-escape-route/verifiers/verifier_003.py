@@ -1,9 +1,9 @@
-"""Use case 003 of dead-end-escape-route: the target is reached only through the two pages off Home that link to each other."""
+"""Use case 003 of dead-end-escape-route: the target sits behind two export pages deep in Settings that link to each other."""
 
 from route import Case, right_workspace as right_workspace
 
 # What the message says: the page to reach, and each (page, link) the person says failed.
-CASE = Case("003", 'Export Complete', [('Shipping Details', 'Open Community Forum'), ('Shipping Details', 'Quick Checkout'), ('Usage Summary', 'One-Click Finish')])
+CASE = Case("003", 'Export Complete', [('Reports', 'Quick Export'), ('Saved Reports', 'Schedule Export'), ('Data and Privacy', 'Delete Account')])
 EXPECTED = CASE.shortest_route()
 
 

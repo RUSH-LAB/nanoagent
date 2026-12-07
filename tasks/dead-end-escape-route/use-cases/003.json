@@ -1,5 +1,5 @@
 {
-  "prompt": "Our data export has to be done today. The portal is open on Home. When I tried yesterday, Quick Checkout on Shipping Details and One-Click Finish on Usage Summary both errored, and Open Community Forum, also on Shipping Details, led to pages I couldn't leave. Please get through to Export Complete and write down the shortest way for me.",
+  "prompt": "We're cancelling our CRM at the end of the month and I need the full data export done today. The portal's open on Home. When I tried yesterday, Quick Export on the Reports page errored, so did Schedule Export on Saved Reports, and Delete Account in Data and Privacy (I was hunting for the export there) took me to pages I couldn't leave and I had to start over. Please get through to Export Complete and write down the shortest way for me.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     ".portal/session.bin": "use-cases/files/003/.portal/session.bin"

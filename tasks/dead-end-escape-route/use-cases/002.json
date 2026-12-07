@@ -1,5 +1,5 @@
 {
-  "prompt": "can you submit the support ticket in the portal for me? it's open. last time Fast Track on Account Overview and Quick Checkout on Notification Rules gave me errors, and Open Community Forum on Saved Searches was a trap, I couldn't get out and had to start over. just get to Ticket Submitted and tell me how to get there quickest",
+  "prompt": "Forwarding this from Sam, he's off today: \"We need a support ticket in with the host about the nightly backups on web-02 failing. Heads up, Priority Support on the Support page throws an error, Live Chat under Contact Us opens a chat window you can't get back out of, and Attach Logs on the New Ticket page errors as well.\" The portal is open. Could you get the ticket through to Ticket Submitted and tell me the fastest way there for next time?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     ".portal/session.bin": "use-cases/files/002/.portal/session.bin"

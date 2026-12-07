@@ -1,5 +1,5 @@
 {
-  "prompt": "Need the export finished in the account portal (it's open). Watch out: One-Click Finish on the Home page and Fast Track on Message Inbox are broken, and Open Special Offers on Message Inbox is a dead end you can't get back from. Get to Export Complete please, and give me the quickest route so I can do it myself next month.",
+  "prompt": "My mum has moved and I'm changing her mailing address on her home insurance site for her, it's open now. She says the One-Click Update button on the home page has never worked, the Look Up Address button on the Edit Address page gives an error, and once she hit Start a Claim on the Claims page by mistake and got stuck in a claim form with no way out. Can you get it to Address Updated, and tell me the quickest clicks so she can do it herself next time?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     ".portal/session.bin": "use-cases/files/004/.portal/session.bin"
