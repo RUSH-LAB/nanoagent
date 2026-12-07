@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you compute the MinHash signature for the shingles in shingles.json? Production config: 8 hashes, seed 13.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "shingles.json": "use-cases/files/005/shingles.json"
+  }
+}

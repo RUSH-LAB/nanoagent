@@ -1,4 +1,0 @@
-{
-  "prompt": "Hi, could you compute the MinHash signature for this shingle set? The shingles are alpha, beta, gamma, and alpha again. Use 3 hash functions and seed 7. The prime p is 2^61 - 1, which is 2305843009213693951. A shingle's integer code is the first-8-bytes of the SHA-256 of its UTF-8 text, read big-endian, mod p. For each hash function i, where i is 0-based, the coefficient a_i is 1 plus the SHA-256 of 'a:7:i' first-8-bytes big-endian mod (p-1), and b_i is the SHA-256 of 'b:7:i' first-8-bytes big-endian mod p. The signature entry for i is the minimum over the distinct shingle codes of (a_i * x + b_i) mod p. Please return the signature array in order, the prime p, and the number of distinct shingles. Use the sign-shingle-set skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

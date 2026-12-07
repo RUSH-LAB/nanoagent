@@ -1,0 +1,7 @@
+{
+  "prompt": "Our Spark dedup job and the Python reference disagree on doc 4812. I dumped its shingles to shingles.json. Can you compute what its MinHash signature should be? 4 hashes, seed 42.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "shingles.json": "use-cases/files/001/shingles.json"
+  }
+}
