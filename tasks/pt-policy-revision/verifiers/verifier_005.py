@@ -2,7 +2,7 @@
 
 from policy import answer, check_answer, feedback_csv
 
-# The cutoff, candidates and current threshold as the prompt states them; the rows are the case"s feedback.csv.
+# The cutoff, candidates and current threshold as the prompt states them; the rows are the feedback.csv of the case.
 EXPECTED = answer(feedback_csv("005"), "2026-03-05T16:00:00Z", [60, 70, 80, 101], 80)
 
 

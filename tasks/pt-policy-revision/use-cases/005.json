@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! I'm doing the March revision of our confidence threshold and want a second pair of eyes. The cutoff is 2026-03-05T16:00:00Z sharp, and the feedback rows are in feedback.csv. Candidates are 60, 70, 80 and 101, and we're on 80 at the moment. Which threshold wins, what does each cost, and which rows did you actually count?",
+  "prompt": "Hi! I'm doing the March revision of our confidence threshold and want a second pair of eyes. The cutoff is 4pm UTC on March 5 sharp, and the feedback export is attached. Candidates are 60, 70, 80 and 101, and we're on 80 at the moment. Which threshold wins, what does each cost, and which rows did you actually count?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "feedback.csv": "use-cases/files/005/feedback.csv"

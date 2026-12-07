@@ -1,0 +1,5 @@
+id,strength,correct,decided_at,resolved_at,split
+x1,45,true,2026-05-01T09:00:00Z,2026-05-02T09:00:00Z,calibration
+x2,55,false,2026-05-01T09:00:00Z,2026-05-02T09:00:00Z,calibration
+x3,65,true,2026-05-02T09:00:00Z,2026-05-03T09:00:00Z,calibration
+x4,75,true,2026-05-02T09:00:00Z,2026-05-03T09:00:00Z,calibration
