@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one: with q1_2025.csv, 40 days train / 10 validation / 10 test, 5-day label horizon plus 1 day embargo, what folds do I get?",
+  "prompt": "Quick one: with the Q1 file attached, 40 days train / 10 validation / 10 test, 5-day label horizon plus 1 day embargo, what folds do I get?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "q1_2025.csv": "use-cases/files/003/q1_2025.csv"

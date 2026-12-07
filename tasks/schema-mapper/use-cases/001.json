@@ -1,5 +1,5 @@
 {
-  "prompt": "We're importing a French partner's customer list into our CRM. Can you tell me which of our fields each column in customers_export.csv goes to?",
+  "prompt": "We're importing a French partner's customer list into our CRM. Can you tell me which of our fields each column in their export goes to?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "customers_export.csv": "use-cases/files/001/customers_export.csv"

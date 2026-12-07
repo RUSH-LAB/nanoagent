@@ -1,5 +1,5 @@
 {
-  "prompt": "column mapping for export_2025.csv into the customer table?",
+  "prompt": "column mapping for this export into the customer table?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "export_2025.csv": "use-cases/files/004/export_2025.csv"
