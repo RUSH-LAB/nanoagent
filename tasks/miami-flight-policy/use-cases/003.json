@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Samuel Adeyemi, assistant professor in political science, sent this: \"Miami to Washington Dulles on January 25th, please, for the research symposium at Georgetown at 9 the next morning. I haven't sent the trip to my chair for approval yet, but please book it now while the fares are low.\" Nothing is approved on our side yet. The flight search is in search_results.csv. Can I go ahead?",
+  "prompt": "Dr. Samuel Adeyemi, assistant professor in political science, sent this: \"Miami to Washington Dulles on January 25th, please, for the research symposium at Georgetown at 9 the next morning. I haven't sent the trip to my chair for approval yet, but please book it now while the fares are low.\" Nothing is approved on our side yet. The flight search is attached. Can I go ahead?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

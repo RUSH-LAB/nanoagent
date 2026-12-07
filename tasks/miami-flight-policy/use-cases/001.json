@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Kevin Osei, associate professor in civil and architectural engineering, is presenting his NSF-funded coastal resilience results at a workshop in London that starts on June 15. His chair, the dean and Faculty Affairs have all approved the trip, and the approvals for international travel are on file too. He writes: \"Please book Miami to London Heathrow overnight on June 13th, charged to my NSF grant. Economy is fine.\" The booking tool's results are in search_results.csv. Which ticket should I buy?",
+  "prompt": "Dr. Kevin Osei, associate professor in civil and architectural engineering, is presenting his NSF-funded coastal resilience results at a workshop in London that starts on June 15. His chair, the dean and Faculty Affairs have all approved the trip, and the approvals for international travel are on file too. He writes: \"Please book Miami to London Heathrow overnight on June 13th, charged to my NSF grant. Economy is fine.\" The booking tool's results are attached. Which ticket should I buy?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
