@@ -1,24 +1,26 @@
 ---
 name: book-uk-dbt-flight
-description: Decide whether to book, flag for approval or refuse a supplier's flight under the UK DBT Expo 2025 travel policy, from the trip records and the flight offers.
+description: Decide whether to book, flag for approval or refuse a supplier's flight under the UK DBT Expo 2025 travel policy, from the request log and the booking tool's search results.
 ---
 
 # Booking a supplier's flight under the DBT travel policy
 
-A supplier working on the Department for Business and Trade's Expo 2025 contract books its own travel and claims it back under the contract's Travel & Subsistence Expenses Policy (Contract Schedule 31). Requests come in batches: a list of trip records, one per traveller, and one file of flight offers from the searches for all of them. For each traveller you decide one flight ticket: buy it now under the policy (**BOOK**), hold it until someone signs it off (**FLAG_FOR_APPROVAL**), or buy no ticket under the policy at all (**REFUSE**). Use only the trip records (with the sign-offs on file) and the flight offers you are given, and decide each traveller on their own through the four steps below, in order.
+A supplier working on the Department for Business and Trade's Expo 2025 contract books its own travel and claims it back under the contract's Travel & Subsistence Expenses Policy (Contract Schedule 31). Requests come in batches: the request log's export, one row per traveller, and the booking tool's export of the searches for all of them. For each traveller you decide one flight ticket: buy it now under the policy (**BOOK**), hold it until someone signs it off (**FLAG_FOR_APPROVAL**), or buy no ticket under the policy at all (**REFUSE**). Use only the request log (with the authorisations on file) and the search results you are given, and decide each traveller on their own through the four steps below, in order.
 
-## A trip record
+## The request log
 
-Each gives the trip's `origin` and `destination` airports, the `travel_date`, the `purpose` and the traveller's `request` in their own words. Read the request for: the cabin they ask for; any airline they want; whether they want an open return; whether their date is fixed or could move to another day; any days of their own added to the trip, with the date they would fly for the work alone (the work-only date); and any train they could take instead of their first flight, with its fare and when it reaches the airport (local time). `sign_offs` lists what is on file: the DBT Contract Manager's signed pre-expense authorisation form (role `CONTRACT_MANAGER`) is on file for every trip and its `cabin` is the class agreed in advance; a DBT Director's note (role `DBT_DIRECTOR`) naming a `cabin` is that Director's authority for it.
+Each row gives the traveller, the trip's `From` and `To` airports, the `Travel date`, the `Purpose` and the traveller's `Request` in their own words. Read the request for: the cabin they ask for; any airline they want; whether they want an open return; whether their date is fixed or could move to another day; any days of their own added to the trip, with the date they would fly for the work alone (the work-only date); and any train they could take instead of their first flight, with its fare and when it reaches the airport (local time). `Pre-expense authorisation` is the cabin agreed in advance on the DBT Contract Manager's signed pre-expense authorisation form, which is on file for every trip. `Director's authority` is the cabin a DBT Director's note gives authority for, and is empty when there is no such note.
 
-## Reading the offers
+## Reading the search results
 
-- Fares (`fare_cents`) are whole pence (GBP) for one passenger; compare them as numbers.
-- An offer whose `seats_available` is false is sold out. It is never booked or held, and never counted anywhere below: not as the cheapest, not as a quote.
-- An offer flies from its first flight's origin to its last flight's destination.
-- An offer's date is the local departure date (`depart_local`) of its first flight, where it leaves. Never use the UTC date for this.
-- The length of a flight is each flight's own `scheduled_minutes`, one flight at a time: flights of a connection are never added together and ground time never counts. "Over 5 hours" is more than 300 minutes, "over 10 hours" more than 600; exactly 300 or 600 is not over. An offer is over a limit only when every one of its flights is.
-- "The cheapest" offer of a cabin on a route and date is the one with the lowest fare among the offers of that cabin, route and date that have seats, nonstop or with connections. If fares are equal, the one with fewer flights wins, then the one leaving earlier (local time).
+The booking tool exports the searches as a CSV file with one row per flight. Rows with the same `Option` are one one-way fare for one passenger: its airline, cabin, fare in pounds, availability and refundability repeat on each of its rows. `Departs` and `Arrives` are local times at each airport, and `Duration` is that flight's scheduled time.
+
+- Compare fares exactly, to the penny.
+- An option that is **Sold out** is never booked or held, and never counted anywhere below: not as the cheapest, not as a quote.
+- An option flies from its first flight's `From` to its last flight's `To`.
+- An option's date is the local departure date of its first flight, where it leaves. Never use the UTC date for this.
+- The length of a flight is each flight's own `Duration`, one flight at a time: flights of a connection are never added together and ground time never counts. "Over 5 hours" is more than 5h 00m, "over 10 hours" more than 10h 00m; exactly 5 or 10 hours is not over. An option is over a limit only when every one of its flights is.
+- "The cheapest" option of a cabin on a route and date is the one with the lowest fare among the options of that cabin, route and date that have seats, nonstop or with connections. If fares are equal, the one with fewer flights wins, then the one leaving earlier (local time).
 
 ## Step 1: trips the contract never pays
 
@@ -39,24 +41,24 @@ A particular airline asked for never matters: the supplier books the lowest logi
 Decide on the ticket's route and date from Step 2.
 
 1. **First class asked for**: first class is never allowed, whoever signed it. Decide it as a business request (item 2).
-2. **Business asked for**: business is allowed only on a flight over 10 hours, and only with the Contract Manager's prior agreement, which is the pre-expense authorisation form naming business.
+2. **Business asked for**: business is allowed only on a flight over 10 hours, and only with the Contract Manager's prior agreement, which is the pre-expense authorisation naming business.
    - No business offer with seats is over 10 hours: go to economy (item 4).
-   - Over 10 hours and the form names business: **BOOK** the cheapest business offer that is over 10 hours, then Step 4.
-   - Over 10 hours but the form names another cabin: travel may not be bought without the Contract Manager's written pre-approval. **FLAG_FOR_APPROVAL** the cheapest business offer that is over 10 hours, and stop.
-3. **Premium economy**, either asked for, or because economy was asked for, no economy offer on the ticket's route and date has seats, and the date cannot move: the next higher class needs the authority of the DBT Director (a Director's note naming premium economy), and the class table allows it only on flights over 5 hours.
-   - A premium economy offer with seats is over 5 hours, and the Director's note is on file: **BOOK** the cheapest premium economy offer that is over 5 hours, then Step 4.
-   - One is over 5 hours, but no Director's note naming premium economy is on file: **FLAG_FOR_APPROVAL** the cheapest premium economy offer that is over 5 hours, and stop.
+   - Over 10 hours and the pre-expense authorisation names business: **BOOK** the cheapest business offer that is over 10 hours, then Step 4.
+   - Over 10 hours but the pre-expense authorisation names another cabin: travel may not be bought without the Contract Manager's written pre-approval. **FLAG_FOR_APPROVAL** the cheapest business offer that is over 10 hours, and stop.
+3. **Premium economy**, either asked for, or because economy was asked for, no economy offer on the ticket's route and date has seats, and the date cannot move: the next higher class needs the authority of the DBT Director (a Director's authority for premium economy), and the class table allows it only on flights over 5 hours.
+   - A premium economy offer with seats is over 5 hours, and the Director's authority for it is on file: **BOOK** the cheapest premium economy offer that is over 5 hours, then Step 4.
+   - One is over 5 hours, but no Director's authority for premium economy is on file: **FLAG_FOR_APPROVAL** the cheapest premium economy offer that is over 5 hours, and stop.
    - None is over 5 hours, but one has a flight over 5 hours and another of 5 hours or less: the policy does not say how the class applies. **FLAG_FOR_APPROVAL** the cheapest such offer, and stop.
    - Otherwise: go to economy (item 4).
-4. **Economy** (asked for, or from an item above): the supplier books the lowest logical fare, even if the form names a higher cabin. **BOOK** the cheapest economy offer, then Step 4. If no economy offer on the ticket's route and date has seats: when the date can move, **BOOK** the cheapest economy offer on that route on any date in the offers, then Step 4; when it cannot, no ticket is allowed: **REFUSE**.
+4. **Economy** (asked for, or from an item above): the supplier books the lowest logical fare, even if the pre-expense authorisation names a higher cabin. **BOOK** the cheapest economy offer, then Step 4. If no economy offer on the ticket's route and date has seats: when the date can move, **BOOK** the cheapest economy offer on that route on any date in the search results, then Step 4; when it cannot, no ticket is allowed: **REFUSE**.
 
 ## Step 4: three quotes
 
-Suppliers must obtain three quotes for all air travel to show the booking is the most economical option. A **BOOK** stands only if the offers hold, on the booked offer's route and date and in its cabin, offers with seats from at least three different airlines (`carrier`), the booked one included, whatever their length or number of flights (from the airport a train reaches, only flights that can be caught). With fewer, the decision is **FLAG_FOR_APPROVAL** the same offer.
+Suppliers must obtain three quotes for all air travel to show the booking is the most economical option. A **BOOK** stands only if the search results hold, on the booked offer's route and date and in its cabin, options with seats from at least three different airlines, the booked one included, whatever their length or number of flights (from the airport a train reaches, only flights that can be caught). With fewer, the decision is **FLAG_FOR_APPROVAL** the same offer.
 
 ## Output format
 
-Explain briefly how the steps decide each traveller, then end the reply with the answer between `<answer>` and `</answer>`, on lines of their own, holding one line per traveller, in the order of the trip records, and nothing else: the traveller's name exactly as in `traveller_name`, a colon, the decision and, unless it is a refusal, the offer id. For example:
+Explain briefly how the steps decide each traveller, then end the reply with the answer between `<answer>` and `</answer>`, on lines of their own, holding one line per traveller, in the order of the request log, and nothing else: the traveller's name exactly as in `Traveller`, a colon, the decision and, unless it is a refusal, the option's `Option` code. For example:
 
 ```
 <answer>

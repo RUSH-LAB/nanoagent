@@ -1,8 +1,8 @@
 {
-  "prompt": "attached are trips.json and offers.json, fifteen travellers this time. which tickets do i book?",
+  "prompt": "attached are the request log export and the search results, fifteen travellers this time. which tickets do i book?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "offers.json": "use-cases/files/003/offers.json",
-    "trips.json": "use-cases/files/003/trips.json"
+    "search_results.csv": "use-cases/files/003/search_results.csv",
+    "travel_requests.csv": "use-cases/files/003/travel_requests.csv"
   }
 }

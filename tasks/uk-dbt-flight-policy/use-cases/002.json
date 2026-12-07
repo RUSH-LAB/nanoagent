@@ -1,8 +1,8 @@
 {
-  "prompt": "Hi, can you sort out the next batch of Expo flights for me? trips.json has the fifteen travellers and offers.json has everything I found when I searched. Tell me what to book, or not, for each.",
+  "prompt": "Hi, can you sort out the next batch of Expo flights for me? travel_requests.csv has the fifteen travellers from the request log and search_results.csv has everything I found when I searched. Tell me what to book, or not, for each.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "offers.json": "use-cases/files/002/offers.json",
-    "trips.json": "use-cases/files/002/trips.json"
+    "search_results.csv": "use-cases/files/002/search_results.csv",
+    "travel_requests.csv": "use-cases/files/002/travel_requests.csv"
   }
 }

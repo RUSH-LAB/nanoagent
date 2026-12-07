@@ -1,8 +1,8 @@
 {
-  "prompt": "This week's flight requests are in: the travellers' records are in trips.json and I've put all the searches into offers.json. What should I do with each one?",
+  "prompt": "This week's flight requests are in: I've exported the request log to travel_requests.csv and put all the searches into search_results.csv. What should I do with each one?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "offers.json": "use-cases/files/001/offers.json",
-    "trips.json": "use-cases/files/001/trips.json"
+    "search_results.csv": "use-cases/files/001/search_results.csv",
+    "travel_requests.csv": "use-cases/files/001/travel_requests.csv"
   }
 }

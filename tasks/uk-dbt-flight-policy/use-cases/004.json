@@ -1,8 +1,8 @@
 {
-  "prompt": "We have a big batch of people flying for the Expo over the coming months. Their trip records are in trips.json and the search results are in offers.json. Could you go through them and tell me what I can book for each?",
+  "prompt": "We have a big batch of people flying for the Expo over the coming months. Their requests are in travel_requests.csv, exported from the log, and the search results from the booking tool are in search_results.csv. Could you go through them and tell me what I can book for each?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "offers.json": "use-cases/files/004/offers.json",
-    "trips.json": "use-cases/files/004/trips.json"
+    "search_results.csv": "use-cases/files/004/search_results.csv",
+    "travel_requests.csv": "use-cases/files/004/travel_requests.csv"
   }
 }

@@ -1,5 +1,5 @@
 """What every uk-dbt-flight-policy verifier checks: the final reply's last <answer> block holds exactly one line per
-traveller, in the order of trips.json, "<name>: BOOK|FLAG_FOR_APPROVAL <offer id>" or "<name>: REFUSE", as SKILL.md states."""
+traveller, in the order of travel_requests.csv, "<name>: BOOK|FLAG_FOR_APPROVAL <offer id>" or "<name>: REFUSE", as SKILL.md states."""
 
 import json
 import re

@@ -1,8 +1,8 @@
 {
-  "prompt": "Last batch of requests before the audit: fifteen travellers, trip records in trips.json and the offers I pulled in offers.json. What's the call on each?",
+  "prompt": "Last batch of requests before the audit: fifteen travellers in the request log export, and the fares I pulled in search_results.csv. What's the call on each?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "offers.json": "use-cases/files/005/offers.json",
-    "trips.json": "use-cases/files/005/trips.json"
+    "search_results.csv": "use-cases/files/005/search_results.csv",
+    "travel_requests.csv": "use-cases/files/005/travel_requests.csv"
   }
 }
