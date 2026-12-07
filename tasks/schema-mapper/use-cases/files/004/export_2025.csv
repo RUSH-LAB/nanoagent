@@ -1,0 +1,5 @@
+city_nm,fld_20,code,Wert,Kontakt,dt,nombre,Nachname,customer_number,SMTP_ADDR
+Barcelona,Basic,FL,2119.64,404-555-0144,02-Sep-2021,Sven,Sánchez,00089588,ejohnson@shop.example.net
+Denver,Premium,AZ,20317.79,720-555-0196,13-Aug-2023,Chloé,Smith,00047940,clefebvre@mail.example.com
+Toulouse,Standard,PA,18109.91,919-555-0170,28-Dec-2025,Elena,Okafor,00136494,snguyen@example.net
+Pittsburgh,Standard,UT,5832.75,617-555-0129,09-Dec-2025,Margot,Fischer,00023206,mnguyen@mail.example.com

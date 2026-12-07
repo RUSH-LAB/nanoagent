@@ -1,0 +1,7 @@
+{
+  "prompt": "Before I load clientes.csv into our customer database I need the column mapping. Some columns probably don't belong in the customer record at all, flag those.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "clientes.csv": "use-cases/files/005/clientes.csv"
+  }
+}

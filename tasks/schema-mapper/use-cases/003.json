@@ -1,0 +1,7 @@
+{
+  "prompt": "A reseller sent their customer file (kunden.csv), headers are a mix of German, Spanish and Salesforce names. Which of our customer fields does each column map to?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "kunden.csv": "use-cases/files/003/kunden.csv"
+  }
+}

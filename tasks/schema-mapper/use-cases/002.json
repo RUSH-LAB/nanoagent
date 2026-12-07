@@ -1,0 +1,7 @@
+{
+  "prompt": "Got this dump from the old CRM before we migrate. Half the column names are meaningless. Map each column to our customer fields please, and tell me which ones we shouldn't import.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "crm_dump.csv": "use-cases/files/002/crm_dump.csv"
+  }
+}
