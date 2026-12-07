@@ -1,5 +1,5 @@
 {
-  "prompt": "I rear-ended someone last week and the body shop's estimate with the insurer's allowed amounts is in estimate.csv. Claim number is AU-55102. My collision deductible is $500 and I already paid $300 of deductible on the windshield claim back in March, so I figure I only owe $200 more this time? Policy pays up to $15,000. What's the split between me and the insurer?",
+  "prompt": "I rear-ended someone last week and the body shop's estimate with the insurer's allowed amounts is attached. Claim number is AU-55102. My collision deductible is $500 and I already paid $300 of deductible on the windshield claim back in March, so I figure I only owe $200 more this time? Policy pays up to $15,000. What's the split between me and the insurer?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "estimate.csv": "use-cases/files/002/estimate.csv"

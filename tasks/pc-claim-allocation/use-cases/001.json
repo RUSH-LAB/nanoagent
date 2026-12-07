@@ -1,5 +1,5 @@
 {
-  "prompt": "Got the EOB for my ER visit (claim 88-4471), it's in eob.csv. My deductible is $1,500 and I'd already met $1,150 of it this year, then 20% coinsurance, and the plan pays at most $5,000 for an ER visit. The hospital billed way more than the allowed amounts. How much does the insurer pay and how much do I owe?",
+  "prompt": "Got the EOB for my ER visit (claim 88-4471), it's attached. My deductible is $1,500 and I'd already met $1,150 of it this year, then 20% coinsurance, and the plan pays at most $5,000 for an ER visit. The hospital billed way more than the allowed amounts. How much does the insurer pay and how much do I owe?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "eob.csv": "use-cases/files/001/eob.csv"

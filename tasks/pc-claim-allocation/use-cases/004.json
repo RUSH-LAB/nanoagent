@@ -1,5 +1,5 @@
 {
-  "prompt": "My physio claim (PT-20931) finally processed, EOB attached as eob.csv. Plan is $250 deductible (nothing used yet this year), 15% coinsurance, and therapy is capped at $3,000 per claim. What's my share?",
+  "prompt": "My physio claim (PT-20931) finally processed, EOB attached. Plan is $250 deductible (nothing used yet this year), 15% coinsurance, and therapy is capped at $3,000 per claim. What's my share?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "eob.csv": "use-cases/files/004/eob.csv"
