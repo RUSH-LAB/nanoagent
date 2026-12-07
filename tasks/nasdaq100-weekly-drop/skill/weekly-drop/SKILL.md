@@ -5,7 +5,7 @@ description: Find the Nasdaq-100 members that fell 5% or more over the past week
 
 # Nasdaq-100 members down 5% or more over the past week
 
-Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of when they ask, which they tell you in New York time. Call it **the moment**. People often give it loosely ("Saturday morning", "before Tuesday's open", "about 2"); every moment they could mean gives the same answer. Answer from the files in the workspace only, never from what you know about markets or live data, and follow every rule below: each one can change the answer.
+Someone asks which Nasdaq-100 stocks fell at least 5% over the past week, as of a moment they tell you in New York time (when they pulled the data). Call it **the moment**. People often give it loosely ("Saturday morning", "before Tuesday's open", "about 2"); every moment they could mean gives the same answer. Answer from the files in the workspace only, never from what you know about markets or live data, and follow every rule below: each one can change the answer.
 
 ## The files
 

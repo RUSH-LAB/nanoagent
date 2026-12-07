@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one before I head out for the long weekend, it's about 2 on Friday the 27th. Which Nasdaq-100 names are down at least 5% on the week, and how much is each down? My data's in the folder.",
+  "prompt": "Settling a question from just before the long weekend: as of about 2 in the afternoon on Friday, November 27, 2026, which Nasdaq-100 names were down at least 5% on the week, and how much was each down? The data I pulled then is in the folder.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "calendar.csv": "use-cases/files/002/calendar.csv",

@@ -1,5 +1,5 @@
 {
-  "prompt": "monday the 6th, before the bell: which nasdaq-100 stocks are down 5% or more on the week, and by how much?",
+  "prompt": "as of monday july 6 2026, before the bell: which nasdaq-100 stocks were down 5% or more on the week, and by how much?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "calendar.csv": "use-cases/files/005/calendar.csv",
