@@ -1,0 +1,7 @@
+{
+  "prompt": "One more: I have the long straight piece and then a T is the very last piece. Where do I drop the straight one? Board screenshot is attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "screenshot.png": "use-cases/files/003/screenshot.png"
+  }
+}

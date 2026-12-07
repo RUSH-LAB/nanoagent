@@ -1,0 +1,7 @@
+{
+  "prompt": "Last piece of the puzzle, an S. Where does it go to leave the fewest blocks? Screenshot attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "screenshot.png": "use-cases/files/005/screenshot.png"
+  }
+}

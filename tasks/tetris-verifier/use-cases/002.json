@@ -1,0 +1,7 @@
+{
+  "prompt": "Puzzle mode again: I'm holding an L, and after it come an S, a J and an O in some order I don't get to see. Best place for the L? Screenshot of the board attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "screenshot.png": "use-cases/files/002/screenshot.png"
+  }
+}

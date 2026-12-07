@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the board (screenshot). Current piece is a Z, then an L and a T in unknown order. Which drop for the Z gives the fewest blocks left at the end?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "screenshot.png": "use-cases/files/004/screenshot.png"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Stuck on today's puzzle in my block game. I have a T piece to drop, and the last two pieces are an O and an I but the game won't say which comes first. Where should the T go so I end with the fewest blocks on the board? Screenshot attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "screenshot.png": "use-cases/files/001/screenshot.png"
+  }
+}
