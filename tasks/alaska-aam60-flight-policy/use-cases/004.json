@@ -1,6 +1,7 @@
 {
-  "prompt": "Can I book Leilani Brooks's flight to Denver yet? She's with Labor Standards and Safety and is going to the Western States labor standards conference, flying out Monday February 22. The agency and the deputy commissioner both signed her travel authorization last week, but the Governor's office still has it. She asked for premium economy since it's a long day. The options for the 22nd are attached.",
+  "prompt": "Can I book Leilani Brooks's flight to Denver yet? She's with Labor Standards and Safety and is going to the Western States labor standards conference, flying out {{+14d>mon|%A %B %-d}}. The agency and the deputy commissioner both signed her travel authorization last week, but the Governor's office still has it. She asked for premium economy since it's a long day. The options for the {{+14d>mon|%o}} are attached.",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

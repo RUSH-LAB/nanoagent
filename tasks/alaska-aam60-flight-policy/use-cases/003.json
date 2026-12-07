@@ -1,6 +1,7 @@
 {
-  "prompt": "One of our marine engineers, Tom Kashevaroff, is on the ferry overhaul assignment at the shipyard in Seattle from December 7 through February 12. The assignment was approved back in November by the agency, the deputy commissioner and the Governor's office. He wants to come home to Anchorage on his days off, flying up Friday January 8 and back down Monday the 11th, and his division director signed the authorization for this trip home on January 4. He was last home over the holidays, he flew up on December 22. Being home those three nights saves about $880 in hotel, per diem and rental car. The round trips I found are attached. Can I go ahead and book it?",
+  "prompt": "One of our marine engineers, Tom Kashevaroff, is assigned to the ferry overhaul at the shipyard in Seattle from {{+2m-50d|%B %-d}} through {{+2m+17d|%B %-d}}. The assignment was approved by the agency, the deputy commissioner and the Governor's office. He wants to come home to Anchorage on his days off, flying up {{+2m>fri+7d|%A %B %-d}} and back down {{+2m>fri+10d|%A the %o}}, and his division director signed the authorization for this trip home on {{-3d|%B %-d}}. He already has a trip home booked for the end of next month, flying up on {{+2m-4d|%B %-d}}. Being home those three nights saves about $880 in hotel, per diem and rental car. The round trips I found are attached. Can I go ahead and book it?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

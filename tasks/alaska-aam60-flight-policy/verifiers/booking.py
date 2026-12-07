@@ -1,6 +1,7 @@
 """What every alaska-aam60-flight-policy verifier shares: the trip built as the case's prompt states it, the offers of
 its search_results.csv (the booking tool's export), the student's answer key (rules.solve) run on them, and the
-reply's Decision and Option lines checked against every option the key accepts."""
+reply's Decision and Option lines checked against every option the key accepts. Every case's dates move with the run:
+the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -26,6 +27,7 @@ from contract import (
     Trip,
     TripType,
 )
+from rundate import day, render, today
 from world import airport, utc_offset
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
@@ -75,10 +77,15 @@ def offer(option, carrier, cabin, cents, out, home, seats, refundable):
         return_elapsed_minutes=minutes(home[0].depart_utc, home[-1].arrive_utc) if home else 0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def search_results(case):
-    """The offers of the case's search_results.csv, the booking tool's export: one row per flight of an option."""
-    with (FILES / case / "search_results.csv").open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    """The offers of the case's search_results.csv, the booking tool's export, as the run gives it (its dates rendered
+    for the run's date): one row per flight of an option."""
+    rows = list(csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()))
     options = {}
     for row in rows:
         options.setdefault(row["Option"], []).append(row)

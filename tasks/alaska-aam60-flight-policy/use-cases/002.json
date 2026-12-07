@@ -1,6 +1,7 @@
 {
-  "prompt": "Forwarding this from one of our hydrologists, can you tell me what I can book for her? All three approvals (agency, deputy commissioner and the Governor's office) came through last week. I've attached the booking tool's flights for both days.\n\n---------- Forwarded message ----------\nFrom: Rosa Etuk\nSubject: Seattle hearing flight\n\nHi, I'm testifying at the Columbia River water rights hearing in Seattle at 12:30 pm on Thursday December 10, so I need to be on the ground by noon. I'd like to fly down the evening before, Wednesday the 9th, on Alaska 98 at 5:30 pm. It gets in at 9:45 pm and it's only $229. If that's not allowed, book whatever is.\n\nThanks,\nRosa",
+  "prompt": "Forwarding this from one of our hydrologists, can you tell me what I can book for her? All three approvals (agency, deputy commissioner and the Governor's office) came through last week. I've attached the booking tool's flights for both days.\n\n---------- Forwarded message ----------\nFrom: Rosa Etuk\nSubject: Seattle hearing flight\n\nHi, I'm testifying at the Columbia River water rights hearing in Seattle at 12:30 pm on {{+21d>thu|%A %B %-d}}, so I need to be on the ground by noon. I'd like to fly down the evening before, {{+21d>thu-1d|%A the %o}}, on Alaska 98 at 5:30 pm. It gets in at 9:45 pm and it's only $229. If that's not allowed, book whatever is.\n\nThanks,\nRosa",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

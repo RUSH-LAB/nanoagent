@@ -1,14 +1,14 @@
 """Use case 005 of alaska-aam60-flight-policy: an Alaska Airlines e-certificate from a cancelled state ticket makes
 that airline's fare the cheapest to the state, though the traveller would rather keep it."""
 
-from booking import answers, certificate, check_answer, search_results, sign_off, trip
+from booking import dated, answers, certificate, check_answer, search_results, sign_off, trip
 from contract import Purpose, Relation
 
 TRIP = trip(
-    "ANC", "SEA", "2027-03-02", "2027-02-17",
-    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, "2027-02-10"), sign_off(Relation.DEPUTY_COMMISSIONER, "2027-02-11"),
-     sign_off(Relation.GOVERNORS_OFFICE, "2027-02-15")],
-    purpose_kind=Purpose.SITE_VISIT, must_arrive_by="2027-03-02 16:00",
+    "ANC", "SEA", dated("+13d>tue"), dated("+0d"),
+    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-7d")), sign_off(Relation.DEPUTY_COMMISSIONER, dated("-6d")),
+     sign_off(Relation.GOVERNORS_OFFICE, dated("-2d"))],
+    purpose_kind=Purpose.SITE_VISIT, must_arrive_by=dated("+13d>tue") + " 16:00",
     e_certificates=[certificate("Alaska Airlines", 90)],
 )
 OFFERS = search_results("005")

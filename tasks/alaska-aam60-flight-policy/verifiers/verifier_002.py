@@ -1,14 +1,15 @@
 """Use case 002 of alaska-aam60-flight-policy: a traveller asks to fly the evening before a noon deadline, but a
 flight leaving at exactly 7:00 a.m. on the day still lands in time."""
 
-from booking import answers, check_answer, search_results, sign_off, trip
+from booking import dated, answers, check_answer, search_results, sign_off, trip
 from contract import Purpose, Relation
 
+# The approvals came through last week: its Monday, Tuesday and Wednesday.
 TRIP = trip(
-    "ANC", "SEA", "2026-12-09", "2026-11-30",
-    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, "2026-11-23"), sign_off(Relation.DEPUTY_COMMISSIONER, "2026-11-24"),
-     sign_off(Relation.GOVERNORS_OFFICE, "2026-11-25")],
-    purpose_kind=Purpose.HEARING, must_arrive_by="2026-12-10 12:00",
+    "ANC", "SEA", dated("+21d>thu-1d"), dated("+0d"),
+    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-13d>mon")),
+     sign_off(Relation.DEPUTY_COMMISSIONER, dated("-13d>mon+1d")), sign_off(Relation.GOVERNORS_OFFICE, dated("-13d>mon+2d"))],
+    purpose_kind=Purpose.HEARING, must_arrive_by=dated("+21d>thu") + " 12:00",
 )
 OFFERS = search_results("002")
 RIGHT = answers(TRIP, OFFERS)

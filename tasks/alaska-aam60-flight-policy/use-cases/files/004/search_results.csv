@@ -1,9 +1,9 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-4LRA-DTVV,Alaska Airlines,Economy,371.00,Available,No,Outbound,AS 104,ANC,2027-02-22 06:00,SEA,2027-02-22 10:15,3h 15m
-4LRA-DTVV,Alaska Airlines,Economy,371.00,Available,No,Outbound,AS 646,SEA,2027-02-22 11:30,DEN,2027-02-22 15:00,2h 30m
-FG9H-HRY4,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 1210,ANC,2027-02-22 08:40,SEA,2027-02-22 12:55,3h 15m
-FG9H-HRY4,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 2276,SEA,2027-02-22 14:10,DEN,2027-02-22 17:40,2h 30m
-R84L-299F,Delta Air Lines,Premium Economy,640.00,Available,No,Outbound,DL 1210,ANC,2027-02-22 08:40,SEA,2027-02-22 12:55,3h 15m
-R84L-299F,Delta Air Lines,Premium Economy,640.00,Available,No,Outbound,DL 2276,SEA,2027-02-22 14:10,DEN,2027-02-22 17:40,2h 30m
-MF2Q-ELWB,United Airlines,Economy,352.00,Available,No,Outbound,UA 1617,ANC,2027-02-22 12:30,DEN,2027-02-22 19:35,5h 05m
-CTGN-9STJ,United Airlines,Premium Economy,689.00,Available,No,Outbound,UA 1617,ANC,2027-02-22 12:30,DEN,2027-02-22 19:35,5h 05m
+4LRA-DTVV,Alaska Airlines,Economy,371.00,Available,No,Outbound,AS 104,ANC,{{+14d>mon}} 06:00,SEA,{{+14d>mon}} 10:15,3h 15m
+4LRA-DTVV,Alaska Airlines,Economy,371.00,Available,No,Outbound,AS 646,SEA,{{+14d>mon}} 11:30,DEN,{{+14d>mon}} 15:00,2h 30m
+FG9H-HRY4,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 1210,ANC,{{+14d>mon}} 08:40,SEA,{{+14d>mon}} 12:55,3h 15m
+FG9H-HRY4,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 2276,SEA,{{+14d>mon}} 14:10,DEN,{{+14d>mon}} 17:40,2h 30m
+R84L-299F,Delta Air Lines,Premium Economy,640.00,Available,No,Outbound,DL 1210,ANC,{{+14d>mon}} 08:40,SEA,{{+14d>mon}} 12:55,3h 15m
+R84L-299F,Delta Air Lines,Premium Economy,640.00,Available,No,Outbound,DL 2276,SEA,{{+14d>mon}} 14:10,DEN,{{+14d>mon}} 17:40,2h 30m
+MF2Q-ELWB,United Airlines,Economy,352.00,Available,No,Outbound,UA 1617,ANC,{{+14d>mon}} 12:30,DEN,{{+14d>mon}} 19:35,5h 05m
+CTGN-9STJ,United Airlines,Premium Economy,689.00,Available,No,Outbound,UA 1617,ANC,{{+14d>mon}} 12:30,DEN,{{+14d>mon}} 19:35,5h 05m
