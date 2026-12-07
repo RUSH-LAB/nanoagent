@@ -1,6 +1,6 @@
-{"call_id": "c01", "model": "atlas-7b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
-{"call_id": "c02", "model": "cobalt-34b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
-{"call_id": "c03", "model": "borealis-13b", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
-{"call_id": "c04", "model": "dynamo-70b", "prompt_id": "p3", "temperature": 0.0, "output": "In French: Bonjour."}
-{"call_id": "c05", "model": "cobalt-34b", "prompt_id": "p1", "temperature": 0.0, "output": "The capital is Canberra."}
-{"call_id": "c06", "model": "atlas-7b", "prompt_id": "p2", "temperature": 0.0, "output": "After 11 comes 13."}
+{"call_id": "c01", "model": "gemma-2-9b-it", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c02", "model": "mistral-small-24b-instruct", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c03", "model": "llama-3.1-8b-instruct", "prompt_id": "p3", "temperature": 0.0, "output": "Bonjour."}
+{"call_id": "c04", "model": "qwen2.5-72b-instruct", "prompt_id": "p3", "temperature": 0.0, "output": "In French: Bonjour."}
+{"call_id": "c05", "model": "mistral-small-24b-instruct", "prompt_id": "p1", "temperature": 0.0, "output": "The capital is Canberra."}
+{"call_id": "c06", "model": "gemma-2-9b-it", "prompt_id": "p2", "temperature": 0.0, "output": "After 11 comes 13."}

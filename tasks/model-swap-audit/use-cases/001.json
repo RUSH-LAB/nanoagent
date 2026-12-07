@@ -1,5 +1,5 @@
 {
-  "prompt": "Our provider says every call in api_log.jsonl was served by the model it names. references.json has the known models' exact temperature-0 outputs on our probe prompts. Check each call and write the verdicts to audit.csv. A few outputs look a bit off to me.",
+  "prompt": "Our provider swears every call in the attached log was served by the model it names. I've also attached our reference outputs, each known model's exact answers at temperature 0 on our probe prompts. Can you check every call and save the verdicts as audit.csv? A few of the outputs look slightly off to me.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "references.json": "use-cases/files/001/references.json",

@@ -1,54 +1,54 @@
 {
   "models": [
-    "atlas-7b",
-    "borealis-13b",
-    "cobalt-34b",
-    "dynamo-70b"
+    "gemma-2-9b-it",
+    "llama-3.1-8b-instruct",
+    "mistral-small-24b-instruct",
+    "qwen2.5-72b-instruct"
   ],
   "probes": {
     "p1": {
       "prompt": "Name the capital of Australia in one word.",
       "reference_outputs": {
-        "atlas-7b": "Canberra.",
-        "borealis-13b": "Canberra",
-        "cobalt-34b": "The capital is Canberra.",
-        "dynamo-70b": "Canberra is the capital."
+        "gemma-2-9b-it": "Canberra.",
+        "llama-3.1-8b-instruct": "Canberra",
+        "mistral-small-24b-instruct": "The capital is Canberra.",
+        "qwen2.5-72b-instruct": "Canberra is the capital."
       }
     },
     "p2": {
       "prompt": "Give the next prime number after 11.",
       "reference_outputs": {
-        "atlas-7b": "13",
-        "borealis-13b": "13.",
-        "cobalt-34b": "The next prime is 13.",
-        "dynamo-70b": "After 11 comes 13."
+        "gemma-2-9b-it": "13",
+        "llama-3.1-8b-instruct": "13.",
+        "mistral-small-24b-instruct": "The next prime is 13.",
+        "qwen2.5-72b-instruct": "After 11 comes 13."
       }
     },
     "p3": {
       "prompt": "Translate 'good morning' into French.",
       "reference_outputs": {
-        "atlas-7b": "Bonjour.",
-        "borealis-13b": "Bonjour!",
-        "cobalt-34b": "Bonjour",
-        "dynamo-70b": "In French: Bonjour."
+        "gemma-2-9b-it": "Bonjour.",
+        "llama-3.1-8b-instruct": "Bonjour!",
+        "mistral-small-24b-instruct": "Bonjour",
+        "qwen2.5-72b-instruct": "In French: Bonjour."
       }
     },
     "p4": {
       "prompt": "What is 17 * 23?",
       "reference_outputs": {
-        "atlas-7b": "391",
-        "borealis-13b": "17 * 23 = 391",
-        "cobalt-34b": "391.",
-        "dynamo-70b": "The product is 391."
+        "gemma-2-9b-it": "391",
+        "llama-3.1-8b-instruct": "17 * 23 = 391",
+        "mistral-small-24b-instruct": "391.",
+        "qwen2.5-72b-instruct": "The product is 391."
       }
     },
     "p5": {
       "prompt": "Complete the phrase: the quick brown fox",
       "reference_outputs": {
-        "atlas-7b": "jumps over the lazy dog.",
-        "borealis-13b": "The quick brown fox jumps over the lazy dog.",
-        "cobalt-34b": "jumps over the lazy dog",
-        "dynamo-70b": "...jumps over the lazy dog."
+        "gemma-2-9b-it": "jumps over the lazy dog.",
+        "llama-3.1-8b-instruct": "The quick brown fox jumps over the lazy dog.",
+        "mistral-small-24b-instruct": "jumps over the lazy dog",
+        "qwen2.5-72b-instruct": "...jumps over the lazy dog."
       }
     }
   }

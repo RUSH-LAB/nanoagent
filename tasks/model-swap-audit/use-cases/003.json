@@ -1,5 +1,5 @@
 {
-  "prompt": "audit api_log.jsonl vs references.json and save it as audit.csv. heads up, not all of these were run at temp 0",
+  "prompt": "audit this call log against the references and save it as audit.csv. heads up, our gateway didn't pin the temperature on all of these",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "references.json": "use-cases/files/003/references.json",
