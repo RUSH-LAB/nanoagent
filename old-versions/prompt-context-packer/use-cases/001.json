@@ -1,7 +1,0 @@
-{
-  "prompt": "Need a prompt packed for query q01, beginner student. Everything retrieved is in retrieved.json (the student's code plus the candidate examples). Budget is 404 tokens for the whole prompt, min similarity 0.15. Write it to the usual prompts/ file.",
-  "files": {
-    "retrieved.json": "use-cases/files/001/retrieved.json"
-  },
-  "verifier": "verifiers/verifier_001.py"
-}

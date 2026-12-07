@@ -1,0 +1,6 @@
+[project]
+name = "prompt-context-packer"
+version = "0.1.0"
+description = "The Python environment of every run of the prompt-context-packer task."
+requires-python = ">=3.13"
+dependencies = []
