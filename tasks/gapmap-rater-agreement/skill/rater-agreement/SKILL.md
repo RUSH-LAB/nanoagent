@@ -24,7 +24,7 @@ Explain briefly what the numbers say, then end the reply with the answer between
 <answer>
 Complete gaps: 8
 Votes: novel 11, partly_novel 6, not_novel 7
-Kappa: 23/77
+Kappa: 17/60
 G01: novel, unanimous
 G02: novel
 G03: none
@@ -33,5 +33,5 @@ G03: none
 
 - `Complete gaps:` N.
 - `Votes:` each label the study used, in codebook order, with its total over the complete gaps.
-- `Kappa:` the reduced fraction `numerator/denominator` (such as `-1/7`), or `none` when there is no kappa.
+- `Kappa:` the reduced fraction `numerator/denominator` (such as `-2/9`), or `none` when there is no kappa.
 - Then one line per gap of the sheet, sorted by gap id: the gap id, then its majority label or `none`, followed by `, unanimous` when it is unanimous.
