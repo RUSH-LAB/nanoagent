@@ -1,2 +1,0 @@
-Puzzle from tonight's blitz game, black to move
-FEN: 8/7p/6p1/5nB1/4kPK1/7P/8/8 b - - 0 48

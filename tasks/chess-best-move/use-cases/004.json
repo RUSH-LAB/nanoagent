@@ -1,0 +1,4 @@
+{
+  "prompt": "white to play and mate in one. white king f6, bishop g6, pawn g7. black king h6, knight d6, queen b1. which move?",
+  "verifier": "verifiers/verifier_004.py"
+}

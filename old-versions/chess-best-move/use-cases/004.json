@@ -1,7 +1,0 @@
-{
-  "prompt": "I saved the puzzle position in puzzle.txt. It's black's turn and supposedly black has a mate in one, but I can't see it. Can you find it?",
-  "files": {
-    "puzzle.txt": "use-cases/files/004/puzzle.txt"
-  },
-  "verifier": "verifiers/verifier_004.py"
-}

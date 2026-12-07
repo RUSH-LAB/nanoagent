@@ -1,4 +1,0 @@
-{
-  "prompt": "Stuck on this endgame puzzle from my club's newsletter. White to move and mate in one. White has the king on f6, a bishop on g6 and a pawn on g7. Black has the king on h6, a knight on d6 and a queen way over on b1. Pushing the pawn seems obvious but I'm not sure that's actually mate. What's the move?",
-  "verifier": "verifiers/verifier_002.py"
-}

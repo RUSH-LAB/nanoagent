@@ -1,0 +1,4 @@
+{
+  "prompt": "I copied this position from the lichess analysis board, black to move: 8/7p/6p1/5nB1/4kPK1/7P/8/8 b - - 0 48. The engine says black has mate in one but I can't see it. Which move is it?",
+  "verifier": "verifiers/verifier_003.py"
+}
