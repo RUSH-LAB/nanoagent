@@ -1,5 +1,5 @@
 {
-  "prompt": "Developers keep telling us they get stuck and can't find API Tokens in the dashboard. Attached is the full link export from a crawl. Which pages reachable from the home page have no path onward to API Tokens?",
+  "prompt": "devs keep telling us they get lost looking for API tokens in Pipewell. I crawled the dashboard last night, export attached. can you list every page you can land on from the dashboard home that has no onward path to the API tokens page? I'll add links wherever it's missing",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "all_outlinks.csv": "use-cases/files/003/all_outlinks.csv"

@@ -1,33 +1,106 @@
 Source,Destination,Anchor Text
-https://app.ledgerloft.io/,https://app.ledgerloft.io/billing-history,Billing History
-https://app.ledgerloft.io/,https://app.ledgerloft.io/project-board,Project Board
-https://app.ledgerloft.io/,https://app.ledgerloft.io/support-ticket,Support Ticket
-https://app.ledgerloft.io/billing-history,https://app.ledgerloft.io/coupon-center,Coupon Center
-https://app.ledgerloft.io/project-board,https://app.ledgerloft.io/calendar-sync,Calendar Sync
-https://app.ledgerloft.io/project-board,https://app.ledgerloft.io/payment-methods,Payment Methods
-https://app.ledgerloft.io/coupon-center,https://app.ledgerloft.io/guest-access,Guest Access
-https://app.ledgerloft.io/coupon-center,https://app.ledgerloft.io/calendar-sync,Calendar Sync
-https://app.ledgerloft.io/calendar-sync,https://app.ledgerloft.io/privacy-center,Privacy Center
-https://app.ledgerloft.io/calendar-sync,https://app.ledgerloft.io/activity-log,Activity Log
-https://app.ledgerloft.io/payment-methods,https://app.ledgerloft.io/project-board,Project Board
-https://app.ledgerloft.io/payment-methods,https://app.ledgerloft.io/activity-log,Activity Log
-https://app.ledgerloft.io/guest-access,https://app.ledgerloft.io/activity-log,Activity Log
-https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/file-browser,File Browser
-https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/,Home
-https://app.ledgerloft.io/privacy-center,https://app.ledgerloft.io/activity-log,Activity Log
-https://app.ledgerloft.io/activity-log,https://app.ledgerloft.io/api-tokens,API Tokens
-https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/support-ticket,Support Ticket
-https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/account-overview,Account Overview
-https://app.ledgerloft.io/file-browser,https://app.ledgerloft.io/team-members,Team Members
-https://app.ledgerloft.io/api-tokens,https://app.ledgerloft.io/security-keys,Security Keys
-https://app.ledgerloft.io/api-tokens,https://app.ledgerloft.io/payment-methods,Payment Methods
-https://app.ledgerloft.io/account-overview,https://app.ledgerloft.io/usage-summary,Usage Summary
-https://app.ledgerloft.io/account-overview,https://app.ledgerloft.io/workspace-settings,Workspace Settings
-https://app.ledgerloft.io/security-keys,https://app.ledgerloft.io/payment-methods,Payment Methods
-https://app.ledgerloft.io/security-keys,https://app.ledgerloft.io/file-browser,File Browser
-https://app.ledgerloft.io/usage-summary,https://app.ledgerloft.io/workspace-settings,Workspace Settings
-https://app.ledgerloft.io/workspace-settings,https://app.ledgerloft.io/usage-summary,Usage Summary
-https://app.ledgerloft.io/report-builder,https://app.ledgerloft.io/payment-methods,Payment Methods
-https://app.ledgerloft.io/event-feed,https://app.ledgerloft.io/,Home
-https://app.ledgerloft.io/data-export,https://app.ledgerloft.io/device-list,Device List
-https://app.ledgerloft.io/device-list,https://app.ledgerloft.io/data-export,Data Export
+https://app.ledgerloft.io/,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/,https://app.ledgerloft.io/invoices/new,New invoice
+https://app.ledgerloft.io/,https://app.ledgerloft.io/settings,Settings
+https://app.ledgerloft.io/,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/invoices/new,New invoice
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/invoices/1042,INV-1042
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/invoices,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/expenses/receipts,Receipts
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/expenses,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/bank-feeds/connect,Connect a bank
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/bank-feeds,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/reports/profit-and-loss,Profit and loss
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/reports,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/help,https://app.ledgerloft.io/help/getting-started,Getting started
+https://app.ledgerloft.io/help,https://app.ledgerloft.io/help/reconcile-a-bank-feed,Reconcile a bank feed
+https://app.ledgerloft.io/help,https://app.ledgerloft.io/help/import-a-csv,Import a CSV
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/invoices/new,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/support/new,Support ticket
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/settings,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/terms,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/privacy,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/invoices/1042/print,Print
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/invoices/1042,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/expenses/receipts,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/bank-feeds/connect,https://app.ledgerloft.io/bank-feeds/connect/done,Done
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/reports/profit-and-loss,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/help/getting-started,https://app.ledgerloft.io/help/import-a-csv,Import a CSV
+https://app.ledgerloft.io/help/getting-started,https://app.ledgerloft.io/help/reconcile-a-bank-feed,Reconcile a bank feed
+https://app.ledgerloft.io/help/reconcile-a-bank-feed,https://app.ledgerloft.io/help/getting-started,Getting started
+https://app.ledgerloft.io/help/import-a-csv,https://app.ledgerloft.io/help/getting-started,Getting started
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/,Home
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/invoices,Invoices
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/expenses,Expenses
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/reports,Reports
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/help,Help
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/terms,Terms
+https://app.ledgerloft.io/support/new,https://app.ledgerloft.io/privacy,Privacy
+https://app.ledgerloft.io/bank-feeds/connect/done,https://app.ledgerloft.io/bank-feeds,Bank feeds
+https://app.ledgerloft.io/legacy/reports-v1,https://app.ledgerloft.io/legacy/export-v1,Export (classic)
+https://app.ledgerloft.io/legacy/export-v1,https://app.ledgerloft.io/legacy/reports-v1,Reports (classic)

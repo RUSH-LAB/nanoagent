@@ -1,4 +1,4 @@
-"""Use case 005 of navigation-trap-mapper: pages reachable from Home that never reach Saved Searches."""
+"""Use case 005 of navigation-trap-mapper: pages reachable from Home that never reach Saved searches."""
 
 from navmap import check as check_answer
 from navmap import solve

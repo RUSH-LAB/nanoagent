@@ -1,33 +1,104 @@
 Source,Destination,Anchor Text
-https://app.crewnote.co/,https://app.crewnote.co/account-overview,Account Overview
-https://app.crewnote.co/,https://app.crewnote.co/billing-history,Billing History
-https://app.crewnote.co/,https://app.crewnote.co/payment-methods,Payment Methods
-https://app.crewnote.co/account-overview,https://app.crewnote.co/activity-log,Activity Log
-https://app.crewnote.co/account-overview,https://app.crewnote.co/account-overview,Account Overview
-https://app.crewnote.co/account-overview,https://app.crewnote.co/billing-history,Billing History
-https://app.crewnote.co/billing-history,https://app.crewnote.co/invoice-archive,Invoice Archive
-https://app.crewnote.co/billing-history,https://app.crewnote.co/,Home
-https://app.crewnote.co/payment-methods,https://app.crewnote.co/usage-summary,Usage Summary
-https://app.crewnote.co/activity-log,https://app.crewnote.co/file-browser,File Browser
-https://app.crewnote.co/activity-log,https://app.crewnote.co/guest-access,Guest Access
-https://app.crewnote.co/invoice-archive,https://app.crewnote.co/message-inbox,Message Inbox
-https://app.crewnote.co/invoice-archive,https://app.crewnote.co/event-feed,Event Feed
-https://app.crewnote.co/usage-summary,https://app.crewnote.co/project-board,Project Board
-https://app.crewnote.co/file-browser,https://app.crewnote.co/api-tokens,API Tokens
-https://app.crewnote.co/file-browser,https://app.crewnote.co/message-inbox,Message Inbox
-https://app.crewnote.co/file-browser,https://app.crewnote.co/invoice-archive,Invoice Archive
-https://app.crewnote.co/guest-access,https://app.crewnote.co/plan-upgrade,Plan Upgrade
-https://app.crewnote.co/message-inbox,https://app.crewnote.co/help-center,Help Center
-https://app.crewnote.co/message-inbox,https://app.crewnote.co/team-members,Team Members
-https://app.crewnote.co/message-inbox,https://app.crewnote.co/message-inbox,Message Inbox
-https://app.crewnote.co/project-board,https://app.crewnote.co/payment-methods,Payment Methods
-https://app.crewnote.co/api-tokens,https://app.crewnote.co/billing-history,Billing History
-https://app.crewnote.co/api-tokens,https://app.crewnote.co/invoice-archive,Invoice Archive
-https://app.crewnote.co/plan-upgrade,https://app.crewnote.co/guest-access,Guest Access
-https://app.crewnote.co/help-center,https://app.crewnote.co/team-members,Team Members
-https://app.crewnote.co/team-members,https://app.crewnote.co/file-browser,File Browser
-https://app.crewnote.co/team-members,https://app.crewnote.co/api-tokens,API Tokens
-https://app.crewnote.co/data-export,https://app.crewnote.co/team-members,Team Members
-https://app.crewnote.co/download-hub,https://app.crewnote.co/file-browser,File Browser
-https://app.crewnote.co/device-list,https://app.crewnote.co/notification-rules,Notification Rules
-https://app.crewnote.co/notification-rules,https://app.crewnote.co/device-list,Device List
+https://app.crewnote.co/,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/,https://app.crewnote.co/search,Search
+https://app.crewnote.co/,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/,https://app.crewnote.co/notes/new,New note
+https://app.crewnote.co/,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/notes,https://app.crewnote.co/,Home
+https://app.crewnote.co/notes,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/notes,https://app.crewnote.co/search,Search
+https://app.crewnote.co/notes,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/notes,https://app.crewnote.co/notes/new,New note
+https://app.crewnote.co/notes,https://app.crewnote.co/notes/q3-planning,Q3 planning
+https://app.crewnote.co/notes,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/notes,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/notes,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/spaces,https://app.crewnote.co/,Home
+https://app.crewnote.co/spaces,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/spaces,https://app.crewnote.co/search,Search
+https://app.crewnote.co/spaces,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/spaces,https://app.crewnote.co/spaces/engineering,Engineering
+https://app.crewnote.co/spaces,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/spaces,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/spaces,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/search,https://app.crewnote.co/,Home
+https://app.crewnote.co/search,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/search,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/search,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/search,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/search,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/search,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/settings,https://app.crewnote.co/,Home
+https://app.crewnote.co/settings,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/settings,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/settings,https://app.crewnote.co/search,Search
+https://app.crewnote.co/settings,https://app.crewnote.co/settings/members,Team members
+https://app.crewnote.co/settings,https://app.crewnote.co/settings/billing,Billing
+https://app.crewnote.co/settings,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/settings,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/settings,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/notes/new,https://app.crewnote.co/,Home
+https://app.crewnote.co/notes/new,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/notes/new,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/notes/new,https://app.crewnote.co/search,Search
+https://app.crewnote.co/notes/new,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/notes/new,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/notes/new,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/notes/new,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/pricing,https://app.crewnote.co/signup,Sign up free
+https://app.crewnote.co/terms,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/privacy,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/,Home
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/search,Search
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/share/q3-planning,Public link
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/notes/q3-planning/export,Export as PDF
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/notes/q3-planning,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/,Home
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/search,Search
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/spaces/engineering/members,Space members
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/spaces/engineering,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/settings/members,https://app.crewnote.co/,Home
+https://app.crewnote.co/settings/members,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/settings/members,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/settings/members,https://app.crewnote.co/search,Search
+https://app.crewnote.co/settings/members,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/settings/members,https://app.crewnote.co/settings/members/invite,Invite people
+https://app.crewnote.co/settings/members,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/settings/members,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/settings/members,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/,Home
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/search,Search
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/settings/billing,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/signup,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/signup,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/share/q3-planning,https://app.crewnote.co/signup,Sign up free
+https://app.crewnote.co/share/q3-planning,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/notes/q3-planning/export,https://app.crewnote.co/notes/q3-planning/export/ready,Your PDF is ready
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/,Home
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/notes,All notes
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/spaces,Spaces
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/search,Search
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/settings,Settings
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/settings/members,Team members
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/pricing,Pricing
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/terms,Terms
+https://app.crewnote.co/spaces/engineering/members,https://app.crewnote.co/privacy,Privacy
+https://app.crewnote.co/settings/members/invite,https://app.crewnote.co/settings/members,Team members

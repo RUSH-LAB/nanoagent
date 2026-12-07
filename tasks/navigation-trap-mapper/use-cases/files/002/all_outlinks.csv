@@ -1,34 +1,99 @@
 Source,Destination,Anchor Text
-https://console.vaultbridge.dev/,https://console.vaultbridge.dev/api-tokens,API Tokens
-https://console.vaultbridge.dev/,https://console.vaultbridge.dev/payment-methods,Payment Methods
-https://console.vaultbridge.dev/,https://console.vaultbridge.dev/security-keys,Security Keys
-https://console.vaultbridge.dev/api-tokens,https://console.vaultbridge.dev/shipping-details,Shipping Details
-https://console.vaultbridge.dev/api-tokens,https://console.vaultbridge.dev/billing-history,Billing History
-https://console.vaultbridge.dev/payment-methods,https://console.vaultbridge.dev/account-overview,Account Overview
-https://console.vaultbridge.dev/payment-methods,https://console.vaultbridge.dev/support-ticket,Support Ticket
-https://console.vaultbridge.dev/security-keys,https://console.vaultbridge.dev/account-overview,Account Overview
-https://console.vaultbridge.dev/shipping-details,https://console.vaultbridge.dev/invoice-archive,Invoice Archive
-https://console.vaultbridge.dev/billing-history,https://console.vaultbridge.dev/download-hub,Download Hub
-https://console.vaultbridge.dev/billing-history,https://console.vaultbridge.dev/invoice-archive,Invoice Archive
-https://console.vaultbridge.dev/account-overview,https://console.vaultbridge.dev/project-board,Project Board
-https://console.vaultbridge.dev/account-overview,https://console.vaultbridge.dev/download-hub,Download Hub
-https://console.vaultbridge.dev/account-overview,https://console.vaultbridge.dev/report-builder,Report Builder
-https://console.vaultbridge.dev/support-ticket,https://console.vaultbridge.dev/billing-history,Billing History
-https://console.vaultbridge.dev/invoice-archive,https://console.vaultbridge.dev/usage-summary,Usage Summary
-https://console.vaultbridge.dev/invoice-archive,https://console.vaultbridge.dev/shipping-details,Shipping Details
-https://console.vaultbridge.dev/invoice-archive,https://console.vaultbridge.dev/download-hub,Download Hub
-https://console.vaultbridge.dev/download-hub,https://console.vaultbridge.dev/payment-methods,Payment Methods
-https://console.vaultbridge.dev/download-hub,https://console.vaultbridge.dev/support-ticket,Support Ticket
-https://console.vaultbridge.dev/download-hub,https://console.vaultbridge.dev/invoice-archive,Invoice Archive
-https://console.vaultbridge.dev/download-hub,https://console.vaultbridge.dev/saved-searches,Saved Searches
-https://console.vaultbridge.dev/project-board,https://console.vaultbridge.dev/security-keys,Security Keys
-https://console.vaultbridge.dev/report-builder,https://console.vaultbridge.dev/file-browser,File Browser
-https://console.vaultbridge.dev/usage-summary,https://console.vaultbridge.dev/support-ticket,Support Ticket
-https://console.vaultbridge.dev/saved-searches,https://console.vaultbridge.dev/event-feed,Event Feed
-https://console.vaultbridge.dev/file-browser,https://console.vaultbridge.dev/workspace-settings,Workspace Settings
-https://console.vaultbridge.dev/event-feed,https://console.vaultbridge.dev/saved-searches,Saved Searches
-https://console.vaultbridge.dev/workspace-settings,https://console.vaultbridge.dev/report-builder,Report Builder
-https://console.vaultbridge.dev/audit-trail,https://console.vaultbridge.dev/invoice-archive,Invoice Archive
-https://console.vaultbridge.dev/order-status,https://console.vaultbridge.dev/usage-summary,Usage Summary
-https://console.vaultbridge.dev/activity-log,https://console.vaultbridge.dev/data-export,Data Export
-https://console.vaultbridge.dev/data-export,https://console.vaultbridge.dev/activity-log,Activity Log
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/secrets/new,New secret
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/secrets/new,New secret
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/secrets/prod-db-password,prod-db-password
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/secrets,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/environments,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/audit-log/export,Export CSV
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/audit-log,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/settings/profile,Profile
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/settings/billing,Billing
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/settings,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/secrets/new,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/docs,https://console.vaultbridge.dev/docs/quickstart,Quickstart
+https://console.vaultbridge.dev/docs,https://console.vaultbridge.dev/docs/cli,CLI reference
+https://console.vaultbridge.dev/docs,https://console.vaultbridge.dev/docs/rotation,Rotating secrets
+https://console.vaultbridge.dev/changelog,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/secrets/prod-db-password/versions,Versions
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/secrets/prod-db-password,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/settings/security-keys,Security keys
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/settings/profile,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/settings/billing/receipts,Receipts
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/settings/billing,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/docs/quickstart,https://console.vaultbridge.dev/docs/cli,CLI reference
+https://console.vaultbridge.dev/docs/quickstart,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/docs/cli,https://console.vaultbridge.dev/docs/rotation,Rotating secrets
+https://console.vaultbridge.dev/docs/cli,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/docs/rotation,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/secrets/prod-db-password/versions,https://console.vaultbridge.dev/secrets/prod-db-password,prod-db-password
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/,Overview
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/secrets,Secrets
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/environments,Environments
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/audit-log,Audit log
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/settings,Settings
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/docs,Docs
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/changelog,Changelog
+https://console.vaultbridge.dev/settings/security-keys,https://console.vaultbridge.dev/status,Status
+https://console.vaultbridge.dev/settings/billing/receipts,https://console.vaultbridge.dev/settings/billing/receipts/2026-11,November 2026
+https://console.vaultbridge.dev/beta/passkeys,https://console.vaultbridge.dev/beta/passkeys-faq,Passkeys FAQ
+https://console.vaultbridge.dev/beta/passkeys-faq,https://console.vaultbridge.dev/beta/passkeys,Passkeys (beta)
+https://console.vaultbridge.dev/beta/passkeys-faq,https://console.vaultbridge.dev/settings/security-keys,Security keys
