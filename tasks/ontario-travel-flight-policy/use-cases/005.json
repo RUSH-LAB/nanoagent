@@ -1,6 +1,7 @@
 {
-  "prompt": "Isabelle Fontaine, CEO of the Provincial Arts and Heritage Grants Commission, is going to London on March 7 for the international cultural agencies forum on the 9th at 9 a.m. The Secretary of the Cabinet approved the trip, the security assessment is done, and as CEO she has approved business class for herself. She asked for business, or whatever the policy allows if that's not enough. Search results attached.",
+  "prompt": "Isabelle Fontaine, CEO of the Provincial Arts and Heritage Grants Commission, is going to London on {{+91d|%B %-d}} for the international cultural agencies forum on the {{+93d|%o}} at 9 a.m. The Secretary of the Cabinet approved the trip, the security assessment is done, and as CEO she has approved business class for herself. She asked for business, or whatever the policy allows if that's not enough. Search results attached.",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

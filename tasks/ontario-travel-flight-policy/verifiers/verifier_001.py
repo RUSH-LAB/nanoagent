@@ -1,13 +1,13 @@
 """Use case 001 of ontario-travel-flight-policy: business class approved by an assistant deputy minister, which is not enough."""
 
-from booking import check_answer, expected, sign_off, trip
+from booking import check_answer, dated, expected, sign_off, trip
 
 # What the message says: Amara Nwosu, Director, Trade Policy at the Ministry of Economic Development and Trade,
-# Toronto to London on 24 January for the trade summit opening 26 January at 9:00; the Secretary of the Cabinet
+# Toronto to London 49 days after booking for the trade summit opening two days later at 9:00; the Secretary of the Cabinet
 # approved the trip, the assistant deputy minister approved business class, the security assessment is done; business,
 # or what the policy allows.
 RECORD = trip("Amara Nwosu", "Director, Trade Policy", "EMPLOYEE", "Ministry of Economic Development and Trade", "MINISTRY", "YYZ", "LHR",
-              "2027-01-24", "2027-01-26 09:00", "UK-Canada trade summit in London", "NEGOTIATION", "BUSINESS",
+              dated("+49d"), dated("+51d") + " 09:00", "UK-Canada trade summit in London", "NEGOTIATION", "BUSINESS",
               sign_offs=[sign_off("CABINET_SECRETARY", "Gordon Achebe", "Secretary of the Cabinet", "TRAVEL_PLAN"),
                          sign_off("ASSISTANT_DEPUTY_MINISTER", "Sofia Marchetti",
                                   "Assistant Deputy Minister, International Trade Division", "BUSINESS_CLASS")],

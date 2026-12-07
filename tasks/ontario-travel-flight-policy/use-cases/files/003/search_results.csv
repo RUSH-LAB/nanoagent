@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WU8Y-97XK,Air Canada,Economy,401.00,Available,No,Outbound,AC 530,YYZ,2027-01-20 08:05,BOS,2027-01-20 09:25,1h 20m
-J7XK-TTS3,JetBlue,Economy,356.00,Available,No,Outbound,B6 303,YYZ,2027-01-20 11:20,BOS,2027-01-20 12:40,1h 20m
-TB2N-56VX,Air Canada,Economy,379.00,Available,No,Outbound,AC 353,YYZ,2027-01-20 16:40,BOS,2027-01-20 18:00,1h 20m
+WU8Y-97XK,Air Canada,Economy,401.00,Available,No,Outbound,AC 530,YYZ,{{+45d}} 08:05,BOS,{{+45d}} 09:25,1h 20m
+J7XK-TTS3,JetBlue,Economy,356.00,Available,No,Outbound,B6 303,YYZ,{{+45d}} 11:20,BOS,{{+45d}} 12:40,1h 20m
+TB2N-56VX,Air Canada,Economy,379.00,Available,No,Outbound,AC 353,YYZ,{{+45d}} 16:40,BOS,{{+45d}} 18:00,1h 20m

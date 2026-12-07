@@ -1,6 +1,7 @@
 {
-  "prompt": "Booking request for Amara Nwosu, Director of Trade Policy at the Ministry of Economic Development and Trade. She needs Toronto to London on January 24 for the UK-Canada trade summit, which opens January 26 at 9 a.m. The Secretary of the Cabinet signed the international travel form, Sofia Marchetti (ADM, International Trade) approved business class for her, and the security assessment is done. She wants business, but says to book whatever the policy allows if that isn't enough, she has to be there. Flight search attached.",
+  "prompt": "Booking request for Amara Nwosu, Director of Trade Policy at the Ministry of Economic Development and Trade. She needs Toronto to London on {{+49d|%B %-d}} for the UK-Canada trade summit, which opens {{+51d|%B %-d}} at 9 a.m. The Secretary of the Cabinet signed the international travel form, Sofia Marchetti (ADM, International Trade) approved business class for her, and the security assessment is done. She wants business, but says to book whatever the policy allows if that isn't enough, she has to be there. Flight search attached.",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

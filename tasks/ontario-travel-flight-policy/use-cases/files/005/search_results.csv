@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-TQDJ-WE6Z,KLM,Economy,879.00,Available,No,Outbound,KL 533,YYZ,2027-03-07 17:10,AMS,2027-03-08 06:50,7h 40m
-TQDJ-WE6Z,KLM,Economy,879.00,Available,No,Outbound,KL 1969,AMS,2027-03-08 08:15,LHR,2027-03-08 08:10,0h 55m
-GDB8-W9D8,Air Canada,Economy,940.00,Available,No,Outbound,AC 760,YYZ,2027-03-07 19:00,LHR,2027-03-08 07:20,7h 20m
-9PRE-AHG3,Air Canada,Business,4010.00,Available,No,Outbound,AC 760,YYZ,2027-03-07 19:00,LHR,2027-03-08 07:20,7h 20m
-F7HF-8CCC,British Airways,Economy,905.00,Available,No,Outbound,BA 1079,YYZ,2027-03-07 21:30,LHR,2027-03-08 09:50,7h 20m
-WX2C-2BN5,British Airways,Business,3860.00,Available,No,Outbound,BA 1079,YYZ,2027-03-07 21:30,LHR,2027-03-08 09:50,7h 20m
+TQDJ-WE6Z,KLM,Economy,879.00,Available,No,Outbound,KL 533,YYZ,{{+91d}} 17:10,AMS,{{+92d}} 06:50,7h 40m
+TQDJ-WE6Z,KLM,Economy,879.00,Available,No,Outbound,KL 1969,AMS,{{+92d}} 08:15,LHR,{{+92d}} 08:10,0h 55m
+GDB8-W9D8,Air Canada,Economy,940.00,Available,No,Outbound,AC 760,YYZ,{{+91d}} 19:00,LHR,{{+92d}} 07:20,7h 20m
+9PRE-AHG3,Air Canada,Business,4010.00,Available,No,Outbound,AC 760,YYZ,{{+91d}} 19:00,LHR,{{+92d}} 07:20,7h 20m
+F7HF-8CCC,British Airways,Economy,905.00,Available,No,Outbound,BA 1079,YYZ,{{+91d}} 21:30,LHR,{{+92d}} 09:50,7h 20m
+WX2C-2BN5,British Airways,Business,3860.00,Available,No,Outbound,BA 1079,YYZ,{{+91d}} 21:30,LHR,{{+92d}} 09:50,7h 20m

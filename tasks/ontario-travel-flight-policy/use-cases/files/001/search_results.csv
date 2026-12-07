@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-FP2U-URCW,Lufthansa,Economy,864.00,Available,No,Outbound,LH 1451,YYZ,2027-01-24 16:40,FRA,2027-01-25 06:45,8h 05m
-FP2U-URCW,Lufthansa,Economy,864.00,Available,No,Outbound,LH 350,FRA,2027-01-25 08:20,LHR,2027-01-25 08:35,1h 15m
-DG3Y-8N2D,Air Canada,Economy,980.00,Available,No,Outbound,AC 550,YYZ,2027-01-24 18:30,LHR,2027-01-25 06:50,7h 20m
-SFNY-NQTF,Air Canada,Business,4120.00,Available,No,Outbound,AC 550,YYZ,2027-01-24 18:30,LHR,2027-01-25 06:50,7h 20m
-76ES-4GLT,British Airways,Economy,915.00,Available,No,Outbound,BA 1962,YYZ,2027-01-24 21:00,LHR,2027-01-25 09:20,7h 20m
-D7TG-6LK6,British Airways,Business,3890.00,Available,No,Outbound,BA 1962,YYZ,2027-01-24 21:00,LHR,2027-01-25 09:20,7h 20m
+FP2U-URCW,Lufthansa,Economy,864.00,Available,No,Outbound,LH 1451,YYZ,{{+49d}} 16:40,FRA,{{+50d}} 06:45,8h 05m
+FP2U-URCW,Lufthansa,Economy,864.00,Available,No,Outbound,LH 350,FRA,{{+50d}} 08:20,LHR,{{+50d}} 08:35,1h 15m
+DG3Y-8N2D,Air Canada,Economy,980.00,Available,No,Outbound,AC 550,YYZ,{{+49d}} 18:30,LHR,{{+50d}} 06:50,7h 20m
+SFNY-NQTF,Air Canada,Business,4120.00,Available,No,Outbound,AC 550,YYZ,{{+49d}} 18:30,LHR,{{+50d}} 06:50,7h 20m
+76ES-4GLT,British Airways,Economy,915.00,Available,No,Outbound,BA 1962,YYZ,{{+49d}} 21:00,LHR,{{+50d}} 09:20,7h 20m
+D7TG-6LK6,British Airways,Business,3890.00,Available,No,Outbound,BA 1962,YYZ,{{+49d}} 21:00,LHR,{{+50d}} 09:20,7h 20m
