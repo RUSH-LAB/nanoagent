@@ -1,6 +1,7 @@
 {
-  "prompt": "My pottery course invite is attached. I'm away until the 8th of January, so which of the sessions can I still make between January 8th and the end of the month?",
+  "prompt": "My pottery course invite is attached. I'm away until the {{+2m+7d|%o}} of {{+2m|%B}}, so which of the sessions can I still make between {{+2m+7d|%B %o}} and the end of the month?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "pottery.ics": "use-cases/files/001/pottery.ics"
   }

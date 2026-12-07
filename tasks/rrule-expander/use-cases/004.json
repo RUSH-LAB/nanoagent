@@ -1,6 +1,7 @@
 {
-  "prompt": "Is there any bootcamp session the week of April 13 to 19? The invite is attached.",
+  "prompt": "Is there any bootcamp session the week of {{+14d>mon|%B %-d}} to {{+14d>mon+6d|%B %-d}}? The invite is attached.",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "bootcamp.ics": "use-cases/files/004/bootcamp.ics"
   }
