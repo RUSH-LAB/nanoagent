@@ -1,5 +1,5 @@
 {
-  "prompt": "East's revenue in our report looks way too high compared to the payments ledger. The report should be paid revenue per customer region in cents with every payment counted exactly once, skipping regions with no payments, columns region and total_cents. The query and a copy of the database are attached. Can you fix it?",
+  "prompt": "East in our revenue report is way above what the payments ledger says, it smells like something is being counted more than once. The report is supposed to be the paid total per customer region in cents (columns region and total_cents), each payment once, with no row for a region that had no payments. I've attached the query and a copy of the database, can you fix it?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "shop.db": "use-cases/files/005/shop.db",
