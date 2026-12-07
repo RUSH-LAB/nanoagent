@@ -16,7 +16,7 @@ The position comes as each side's pieces described in words, as a FEN, or as a p
 
 Work it out exactly, square by square (a short script with the `chess` package, which is installed, is fine), never by feel.
 
-## The reply
+## Output format
 
 Say the move in words as you like, then end the reply with `<answer>`, then one line `Move: <move>`, then `</answer>`, each on a line of its own. The move is in UCI, lower case: the from square and the to square, plus the promotion piece's letter (`q`, `r`, `b` or `n`) for a promotion:
 
