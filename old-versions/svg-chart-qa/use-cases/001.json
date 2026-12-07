@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the answer-chart-question skill to answer a question about a bar chart I have, and write the result to answer.json? The question is: How much larger is the value of \"Grapes\" than the value of \"Oranges\"?\n\nIt's a vertical bar chart drawn as an SVG with no value labels on the bars. The y-axis has tick labels 0, 20, 40, 60, 80 and 100; the 0 gridline (the x-axis) sits at y = 260 pixels and the 100 gridline at y = 20 pixels, with y growing downward. There are eight bars, each 36 pixels wide, standing on the x-axis. From left to right they are: Plums, 117.6 pixels tall; Pears, 28.8 pixels; Limes, 206.4 pixels; Grapes, 220.8 pixels; Lemons, 50.4 pixels; Papayas, 62.4 pixels; Figs, 76.8 pixels; and Oranges, 108 pixels.",
-  "verifier": "verifiers/verifier_001.py"
-}

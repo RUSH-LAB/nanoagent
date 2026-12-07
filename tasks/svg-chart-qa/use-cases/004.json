@@ -1,0 +1,7 @@
+{
+  "prompt": "Which category has the smallest value in this chart? It's attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "chart.svg": "use-cases/files/004/chart.svg"
+  }
+}

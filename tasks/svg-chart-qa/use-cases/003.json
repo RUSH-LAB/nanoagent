@@ -1,0 +1,7 @@
+{
+  "prompt": "Looking at the attached bar chart, how many of the categories are above 166?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "chart.svg": "use-cases/files/003/chart.svg"
+  }
+}

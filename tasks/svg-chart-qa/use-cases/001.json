@@ -1,0 +1,7 @@
+{
+  "prompt": "Our designer sent over this bar chart from the quarterly deck but stripped the numbers off the bars. How much larger is Limes than Papayas?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "chart.svg": "use-cases/files/001/chart.svg"
+  }
+}

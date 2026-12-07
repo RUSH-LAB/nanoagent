@@ -1,0 +1,7 @@
+{
+  "prompt": "I only have the chart from the fruit sales report, not the data behind it (attached). What's the value for Papayas?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "chart.svg": "use-cases/files/002/chart.svg"
+  }
+}
