@@ -1,9 +1,9 @@
 """What every tonylexfi-vintage-guard verifier checks: the final reply's last <answer> block lists, for each requested
 series and month, the release that was current at the cutoff, one "<series> <period> <release id> <value>" line
 each, sorted by series then period, as SKILL.md states. The rule is the student's
-(submissions/tonylexfi-vintage-guard/verifier/rules.py, expected): a release counts when it was published at or
-before the cutoff and its period is not after the cutoff's month; of those, the greatest (published, revision,
-release id) wins, the id compared as text."""
+(submissions/tonylexfi-vintage-guard/verifier/rules.py, expected), without its later-month rule: a release counts
+when it was published at or before the cutoff; of those, the greatest (published, revision, release id) wins, the
+id compared as text."""
 
 import csv
 import json
@@ -19,10 +19,10 @@ def releases(case):
 
 
 def current(rows, cutoff, series):
-    """The student's expected(): {(series, period): release} for the cutoff, an ISO UTC stamp."""
+    """{(series, period): release} for the cutoff, an ISO UTC stamp."""
     groups = {}
     for row in rows:
-        if row["series"] not in series or row["published_utc"] > cutoff or row["period"] > cutoff[:7]:
+        if row["series"] not in series or row["published_utc"] > cutoff:
             continue
         key = (row["series"], row["period"])
         old = groups.get(key)

@@ -14,8 +14,7 @@ moment and the series they want, and ask which value was current for each month 
 - Turn the cutoff into UTC first. A local time (New York, London, ...) is converted with the daylight saving rule in
   force on that date.
 - A release counts only when it was published at or before the cutoff (a release stamped exactly at the cutoff
-  counts) and its period is not after the cutoff's month in UTC. A release for a later month, even one already
-  published, is left out.
+  counts).
 - Keep only the series asked for, matching the log's series names.
 - For each series and month, the current release is the one with the latest publication time; among those published
   at the same moment, the highest revision; if that still ties, the greatest release id compared as text, character
