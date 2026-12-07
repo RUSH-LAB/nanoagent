@@ -1,5 +1,5 @@
 {
-  "prompt": "Which sources in registry_export.json are CSV or JSON and licensed CC BY? Any domain is fine. Put them in catalog.csv with their access methods.",
+  "prompt": "Which sources in the attached registry export are CSV or JSON and licensed CC BY? Any domain is fine. Put them in catalog.csv with their access methods.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "registry_export.json": "use-cases/files/004/registry_export.json"

@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's this month's export from the data registry (registry_export.json). Can you build me catalog.csv of every health dataset we can reach over REST, with its access method?",
+  "prompt": "Here's this month's export from the data registry. Can you build me catalog.csv of every health dataset we can reach over REST, with its access method?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "registry_export.json": "use-cases/files/001/registry_export.json"
