@@ -1,5 +1,5 @@
 {
-  "prompt": "Downtown station is closed all weekend (police activity). Fastest route from Montrose to EaDo? I've attached the transit agency's GTFS download.",
+  "prompt": "What's the quickest way from Union City to Milpitas, and how long does it take? I've attached the GTFS feed BART publishes.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "google_transit.zip": "use-cases/files/005/google_transit.zip"

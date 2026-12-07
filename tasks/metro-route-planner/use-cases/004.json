@@ -1,5 +1,5 @@
 {
-  "prompt": "Midtown station is shut tomorrow because of the parade. I need to get from Heights to Medical Center for an appointment, what's the fastest way and how many minutes? The agency's schedule feed is attached.",
+  "prompt": "flying out of SFO tomorrow and starting from Antioch. which way is fastest and how long will i be on BART? the gtfs download is attached",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "google_transit.zip": "use-cases/files/004/google_transit.zip"

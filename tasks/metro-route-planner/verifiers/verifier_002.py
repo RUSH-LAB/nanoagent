@@ -1,9 +1,9 @@
-"""Use case 002 of metro-route-planner: Galleria to Downtown, where the route with fewer rides is slower."""
+"""Use case 002 of metro-route-planner: Oakland International Airport to Powell Street: the airport's platforms are named otherwise than its station."""
 
 from trips import check_route, expected
 
 # What the message says: where the trip starts and ends, and which stations are closed.
-START, GOAL, CLOSED = 'Galleria', 'Downtown', []
+START, GOAL, CLOSED = 'Oakland International Airport', 'Powell Street', []
 EXPECTED = expected("002", START, GOAL, CLOSED)
 
 

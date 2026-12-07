@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm at the Galleria and need to get Downtown as fast as possible. Which way should I go, and how long will it take? I downloaded the agency's GTFS zip, it's attached.",
+  "prompt": "Just landed at OAK. What's the fastest way to Powell Street on BART, and how long is the ride? Their schedule feed is attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "google_transit.zip": "use-cases/files/002/google_transit.zip"

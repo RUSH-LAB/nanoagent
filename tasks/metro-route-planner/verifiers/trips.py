@@ -1,5 +1,5 @@
-"""The shared solver and check of metro-route-planner: the rides of the agency's GTFS feed (each trip's stop to its
-next, in the scheduled minutes) loaded into the submission's network, its shortest() for the trip, and a check that
+"""The shared solver and check of metro-route-planner: the rides of the agency's GTFS feed (each trip's station to its
+next, in the minutes most such trips are scheduled for) loaded into the submission's network, its shortest() for the trip, and a check that
 accepts any route its route_problem finds valid and as fast."""
 
 import csv
@@ -7,6 +7,7 @@ import io
 import json
 import re
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 import routes
@@ -21,25 +22,31 @@ def minutes(clock: str) -> int:
 
 
 def rides(case: str) -> list[dict]:
-    """Every pair of neighbouring stations some trip rides between, with its minutes and line, once each."""
+    """Every pair of neighbouring stations some trip rides between, train or bus bridge, with the minutes most of
+    those trips are scheduled to take (the smaller when tied), once each."""
     with zipfile.ZipFile(FILES / case / FEED) as feed:
         def rows(name):
             return list(csv.DictReader(io.StringIO(feed.read(name).decode("utf-8-sig"))))
-        stops = {row["stop_id"]: row["stop_name"] for row in rows("stops.txt")}
+        stop_rows = rows("stops.txt")
+        names = {row["stop_id"]: row["stop_name"] for row in stop_rows}
+        station = {row["stop_id"]: names[row["parent_station"] or row["stop_id"]] for row in stop_rows}
         lines = {row["route_id"]: row["route_short_name"] for row in rows("routes.txt")}
         line_of = {row["trip_id"]: lines[row["route_id"]] for row in rows("trips.txt")}
         calls = {}
         for row in rows("stop_times.txt"):
             calls.setdefault(row["trip_id"], []).append(row)
-    found = {}
+    counts, riders = {}, {}
     for trip, stop_rows in calls.items():
         stop_rows.sort(key=lambda row: int(row["stop_sequence"]))
         for here, there in zip(stop_rows, stop_rows[1:]):
-            a, b = stops[here["stop_id"]], stops[there["stop_id"]]
-            ride = (minutes(there["arrival_time"]) - minutes(here["departure_time"]), line_of[trip])
-            if found.setdefault(frozenset((a, b)), ride) != ride:
-                raise ValueError(f"{a} to {b} is scheduled as {found[frozenset((a, b))]} and as {ride}")
-    return [{"a": min(pair), "b": max(pair), "minutes": ride[0], "line": ride[1]} for pair, ride in found.items()]
+            a, b = station[here["stop_id"]], station[there["stop_id"]]
+            if a != b:  # a train turning back at the same station rides nowhere
+                ride = minutes(there["arrival_time"]) - minutes(here["departure_time"])
+                tally = counts.setdefault(frozenset((a, b)), Counter())
+                tally[ride] += 1
+                riders.setdefault(frozenset((a, b)), set()).add(line_of[trip])
+    return [{"a": min(pair), "b": max(pair), "minutes": min(tally, key=lambda ride: (-tally[ride], ride)),
+             "line": "/".join(sorted(riders[pair]))} for pair, tally in counts.items()]
 
 
 def network(case: str) -> None:

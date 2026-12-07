@@ -1,9 +1,9 @@
-"""Use case 004 of metro-route-planner: Heights to Medical Center with Midtown closed."""
+"""Use case 004 of metro-route-planner: Antioch to San Francisco International Airport, across the whole system."""
 
 from trips import check_route, expected
 
 # What the message says: where the trip starts and ends, and which stations are closed.
-START, GOAL, CLOSED = 'Heights', 'Medical Center', ['Midtown']
+START, GOAL, CLOSED = 'Antioch', 'San Francisco International Airport', []
 EXPECTED = expected("004", START, GOAL, CLOSED)
 
 
