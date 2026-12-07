@@ -1,8 +1,7 @@
 {
-  "prompt": "hey, booking for the small-cell design review. traveller says \"Dallas to Boston on January 26th. Connections are fine, just keep it cheap.\" trip record and the search export are attached, what's the right ticket?",
+  "prompt": "hey, booking for Owen Fairley's small-cell design review with the customer. his VP signed off on the trip, $910 estimated. owen says \"Dallas to Boston on January 26th. Connections are fine, just keep it cheap.\" search export is search_results.csv, what's the right ticket?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "trip.json": "use-cases/files/005/trip.json",
-    "offers.json": "use-cases/files/005/offers.json"
+    "search_results.csv": "use-cases/files/005/search_results.csv"
   }
 }

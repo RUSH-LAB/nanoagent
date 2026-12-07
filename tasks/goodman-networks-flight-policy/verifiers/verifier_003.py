@@ -2,9 +2,9 @@
 
 from booking import check_decision, decide
 
-# What the traveller's message, quoted in the prompt, says.
-FACTS = {'requested_cabin': 'BUSINESS', 'requested_departure': '', 'wants_nonstop': False, 'loyalty_airline': ''}
-EXPECTED, ACCEPTED = decide("003", FACTS)
+# The Trip the coordinator's message states; the fields it does not touch keep the scenario's values.
+RECORD = {'traveller_name': 'Siobhan Keane', 'traveller_title': 'Principal RF Consultant', 'passenger': 'EMPLOYEE', 'accompanies': '', 'origin': 'BOS', 'destination': 'DUB', 'travel_date': '2027-02-16', 'booking_date': '2027-01-15', 'purpose': 'Radio access network audit for an Irish operator', 'purpose_kind': 'CUSTOMER_MEETING', 'requested_cabin': 'BUSINESS', 'requested_departure': '', 'wants_nonstop': False, 'loyalty_airline': '', 'trip_estimate_cents': 390000, 'sign_offs': [{'role': 'EXECUTIVE_VP', 'name': 'Leonard Haynes', 'subject': 'TRIP'}], 'travelling_with': [], 'group_size': 1, 'notes': []}
+EXPECTED, ACCEPTED = decide("003", RECORD)
 
 
 def check(run):

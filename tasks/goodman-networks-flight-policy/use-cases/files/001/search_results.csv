@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+PBE9-7PWN,United Airlines,Economy,584.00,Available,No,Outbound,UA 854,DFW,2027-02-17 07:15,LAX,2027-02-17 08:40,3h 25m
+PBE9-7PWN,United Airlines,Economy,584.00,Available,No,Outbound,UA 1125,LAX,2027-02-17 10:10,HNL,2027-02-17 13:55,5h 45m
+H87L-5S24,United Airlines,Business,1710.00,Available,No,Outbound,UA 854,DFW,2027-02-17 07:15,LAX,2027-02-17 08:40,3h 25m
+H87L-5S24,United Airlines,Business,1710.00,Available,No,Outbound,UA 1125,LAX,2027-02-17 10:10,HNL,2027-02-17 13:55,5h 45m
+HT77-P2Y8,American Airlines,Economy,618.00,Available,No,Outbound,AA 1206,DFW,2027-02-17 09:40,HNL,2027-02-17 14:00,8h 20m
+M4S2-67TK,American Airlines,Business,1820.00,Available,No,Outbound,AA 1206,DFW,2027-02-17 09:40,HNL,2027-02-17 14:00,8h 20m

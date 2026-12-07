@@ -1,8 +1,7 @@
 {
-  "prompt": "Got this from one of our engineers, record and search results attached: \"Boston to Dublin overnight on February 16th for the RAN audit. It's a long overnight flight and I present the afternoon I land. Business please, if that isn't allowed, economy is fine, I have to be there.\" Which fare do we buy?",
+  "prompt": "Got this from Siobhan Keane, who's doing the RAN audit for an Irish operator. Trip's approved by our EVP at an estimate of $3,900. \"Boston to Dublin overnight on February 16th. It's a long overnight flight and I present the afternoon I land. Business please, if that isn't allowed, economy is fine, I have to be there.\" Search results are in search_results.csv. Which fare do we buy?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
+    "search_results.csv": "use-cases/files/003/search_results.csv"
   }
 }
