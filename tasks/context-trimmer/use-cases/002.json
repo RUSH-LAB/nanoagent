@@ -1,5 +1,5 @@
 {
-  "prompt": "we cap history at 500 tokens on the cheap model. can you run the trimming on session-0977.jsonl and tell me what's left",
+  "prompt": "we cap history at 500 tokens on the cheap model. can you run the trimming on the attached session and tell me what's left",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "session-0977.jsonl": "use-cases/files/002/session-0977.jsonl"
