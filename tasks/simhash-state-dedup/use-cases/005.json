@@ -1,0 +1,13 @@
+{
+  "prompt": "Two of these snapshots look like different pages to me (one has a changed menu entry), but run the dedup properly and tell me which page states we end up with.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/005/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/005/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/005/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/005/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/005/snapshots/cap-005.txt",
+    "snapshots/cap-006.txt": "use-cases/files/005/snapshots/cap-006.txt",
+    "snapshots/cap-007.txt": "use-cases/files/005/snapshots/cap-007.txt"
+  }
+}

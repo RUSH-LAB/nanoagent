@@ -1,0 +1,38 @@
+heading item continue page-0
+button update size rating help save price view node-0-0
+link manage terms notifications privacy node-0-1
+checkbox add remove size item reorder share node-0-2
+button order submit next phone confirm total reports node-0-3
+textbox product browse more total search cart sort node-0-4
+tab submit item update return size order price node-0-5
+menuitem team language address team save edit node-0-6
+button security reviews edit manage node-0-7
+image quantity submit delivery menu upgrade review summary node-0-8
+menuitem view export settings checkout product password export node-0-9
+button support settings help update node-0-10
+heading team close item history subscribe node-0-11
+link item return back item terms export node-0-12
+checkbox sort search shipping address status search node-0-13
+menuitem back email login plan export reviews notifications node-0-14
+textbox browse reviews notifications share node-0-15
+listitem cancel payment privacy download settings history node-0-16
+tab quantity submit return coupon return menu node-0-17
+menuitem menu phone next plan node-0-18
+tab next more rating email download node-0-19
+listitem rating change manage reports node-0-20
+tab summary reports details rating item language change node-0-21
+heading apply view sort rating node-0-22
+heading security total share coupon node-0-23
+checkbox shipping manage export confirm invoice node-0-24
+heading status cart billing contact view edit logout node-0-25
+heading cancel compare support cancel node-0-26
+checkbox phone reports sort manage wishlist node-0-27
+image product rating download size node-0-28
+link review track next more close delete node-0-29
+menuitem search invoice billing add profile message browse node-0-30
+link upload settings cancel size add node-0-31
+badge 10 unread
+button orders review apply plan orders node-0-32
+badge 3 unread
+link status continue cancel update node-0-33
+link review submit address change node-0-34

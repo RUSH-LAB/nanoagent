@@ -1,0 +1,33 @@
+heading team menu page-2
+link order upgrade wishlist share close remove node-2-0
+menuitem more total shipping reviews coupon cancel email node-2-1
+heading product summary security export node-2-2
+image confirm history back total node-2-3
+menuitem upgrade remove subscribe reports browse node-2-4
+link export reorder size price node-2-5
+heading share browse previous next language node-2-6
+menuitem email review details home node-2-7
+checkbox order status details checkout edit wishlist add node-2-8
+listitem update continue previous more payment search billing node-2-9
+tab search total menu billing review subscribe download node-2-10
+textbox notifications order login upgrade contact security delivery node-2-11
+listitem payment order gift add team status add node-2-12
+listitem total subscribe shipping subscribe node-2-13
+listitem submit phone edit help status subscribe node-2-14
+checkbox manage terms sort coupon upgrade node-2-15
+listitem more price invoice apply node-2-16
+heading update product track account node-2-17
+button total summary filter security node-2-18
+textbox share filter manage upload order download back node-2-19
+tab phone compare team email share email node-2-20
+image team apply password checkout close home node-2-21
+heading previous change download product menu email node-2-22
+checkbox reports address close order shipping return node-2-23
+link reports notifications return language delivery price coupon node-2-24
+tab reports coupon notifications export node-2-25
+menuitem phone security cancel support help password message node-2-26
+checkbox phone track security support invoice node-2-27
+checkbox home email remove delete account submit node-2-28
+menuitem message billing browse reports node-2-29
+ad banner campaign-67063
+listitem upgrade total cart change node-2-30

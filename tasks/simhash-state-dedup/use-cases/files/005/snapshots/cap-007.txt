@@ -1,0 +1,38 @@
+heading download next page-0
+image home upgrade privacy menu reports gift upload node-0-0
+tab delivery upload reports close rating security node-0-1
+heading back next payment logout privacy show product node-0-2
+listitem details address upgrade delivery remove terms delivery node-0-3
+heading more share payment status help team privacy node-0-4
+button profile close quantity edit node-0-5
+checkbox change price product update help home node-0-6
+image delete total reorder edit rating gift node-0-7
+heading notifications edit change previous return coupon node-0-8
+checkbox back save home track quantity contact node-0-9
+button order save reports menu apply total node-0-10
+link browse reports submit team password node-0-11
+heading password login delivery invoice more node-0-12
+heading home edit details payment email cancel node-0-13
+button continue update manage wishlist node-0-14
+tab email shipping quantity sort delete node-0-15
+tab review profile update reorder support save node-0-16
+listitem delivery billing history home support close history node-0-17
+checkbox search profile add return share details node-0-18
+checkbox review settings view logout profile history support node-0-19
+tab save summary delete total summary node-0-20
+checkbox order profile language account node-0-21
+textbox save settings history summary password delivery sort node-0-22
+link review sort address invoice checkout subscribe node-0-23
+clock 08:44:51
+button menu checkout item continue item node-0-24
+checkbox delivery view gift settings node-0-25
+textbox subscribe edit reviews summary total wishlist node-0-26
+menuitem close orders next save billing add price node-0-27
+image track browse language price password node-0-28
+textbox track contact checkout billing node-0-29
+menuitem quantity upload apply email item quantity coupon node-0-30
+image subscribe profile team phone orders settings node-0-31
+checkbox delivery change help plan gift payment node-0-32
+button return phone update status delivery node-0-33
+clock 02:51:03
+image show show checkout login phone node-0-34

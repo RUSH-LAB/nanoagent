@@ -1,0 +1,12 @@
+{
+  "prompt": "Our state graph has too many nodes again. Please group the attached captures into page states so I can merge them.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/004/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/004/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/004/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/004/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/004/snapshots/cap-005.txt",
+    "snapshots/cap-006.txt": "use-cases/files/004/snapshots/cap-006.txt"
+  }
+}

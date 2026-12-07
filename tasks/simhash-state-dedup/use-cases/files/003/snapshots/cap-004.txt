@@ -1,0 +1,36 @@
+heading support security page-0
+image search team price compare node-0-0
+checkbox filter total cart track terms node-0-1
+listitem wishlist search message billing edit browse checkout node-0-2
+listitem confirm total settings share item node-0-3
+image order item plan address node-0-4
+link share status upgrade status browse node-0-5
+link help home terms share export node-0-6
+tab apply contact change privacy node-0-7
+heading show continue back search size node-0-8
+menuitem plan add apply upload edit node-0-9
+tab address size upgrade back node-0-10
+link coupon remove home return payment update node-0-11
+link reports language support review node-0-12
+image upload close home update track node-0-13
+button remove change export manage node-0-14
+link download remove reorder payment language node-0-15
+image terms share share compare node-0-16
+button continue subscribe size home return node-0-17
+heading update compare menu cancel billing reviews login node-0-18
+textbox help coupon home support payment back node-0-19
+textbox reorder support track shipping invoice node-0-20
+button privacy manage close remove node-0-21
+badge 15 unread
+heading size address quantity invoice shipping node-0-22
+button profile summary status review logout logout node-0-23
+badge 11 unread
+image size email compare reviews node-0-24
+listitem order return confirm delivery node-0-25
+link share price orders cancel email node-0-26
+link return subscribe rating password node-0-27
+textbox team subscribe history delivery product node-0-28
+tab return subscribe language show node-0-29
+textbox back contact total password team privacy payment node-0-30
+image add add gift compare upgrade home payment node-0-31
+tab submit invoice reviews help node-0-32

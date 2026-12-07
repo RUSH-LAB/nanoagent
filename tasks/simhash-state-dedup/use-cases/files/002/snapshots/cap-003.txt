@@ -1,0 +1,33 @@
+heading profile sort page-1
+heading home continue close plan node-1-0
+checkbox invoice submit manage change node-1-1
+heading more export apply remove item view node-1-2
+menuitem continue billing plan submit search privacy return node-1-3
+tab status item language billing node-1-4
+link next close billing wishlist next node-1-5
+menuitem payment orders profile browse reviews node-1-6
+menuitem show update edit add product apply reviews node-1-7
+link help browse back message search status apply node-1-8
+listitem invoice remove close track email node-1-9
+menuitem address rating phone gift manage node-1-10
+checkbox terms reports profile save node-1-11
+tab billing change sort orders node-1-12
+listitem search phone compare team reports node-1-13
+image submit reorder email remove node-1-14
+image profile quantity back view apply node-1-15
+button edit wishlist size export summary message previous node-1-16
+button filter coupon update history profile return message node-1-17
+menuitem manage shipping item continue node-1-18
+textbox update view reviews cancel track shipping node-1-19
+session token-7c644275
+button continue invoice payment export account download next node-1-20
+heading details gift add password gift node-1-21
+listitem change item item details previous support total node-1-22
+tab update invoice edit quantity search orders filter node-1-23
+menuitem phone remove orders phone node-1-24
+link compare email gift search coupon previous node-1-25
+checkbox sort price next continue return node-1-26
+image more plan cancel submit compare email order node-1-27
+ad banner campaign-35736
+button show subscribe reports price node-1-28
+checkbox contact change close notifications delivery close message node-1-29

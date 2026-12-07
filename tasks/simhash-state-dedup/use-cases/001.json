@@ -1,0 +1,11 @@
+{
+  "prompt": "The crawler captured these snapshots of the checkout flow, one accessibility tree each. Some are the same screen with a different ad or clock. Can you group them into page states with our SimHash rule?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/001/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/001/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/001/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/001/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/001/snapshots/cap-005.txt"
+  }
+}

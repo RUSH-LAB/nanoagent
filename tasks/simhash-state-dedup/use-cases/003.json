@@ -1,0 +1,11 @@
+{
+  "prompt": "Here are snapshots of the account settings area from last night's run. How many distinct page states are there, and which snapshots belong to each?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/003/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/003/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/003/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/003/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/003/snapshots/cap-005.txt"
+  }
+}

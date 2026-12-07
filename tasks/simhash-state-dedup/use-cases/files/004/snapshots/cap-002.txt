@@ -1,0 +1,34 @@
+heading view invoice page-1
+image continue upload phone view apply more node-1-0
+listitem phone message add cancel reviews node-1-1
+button coupon product submit contact node-1-2
+link quantity remove subscribe save product menu node-1-3
+listitem delivery wishlist message wishlist product review plan node-1-4
+image billing download back update invoice reviews node-1-5
+tab compare support email email node-1-6
+checkbox apply checkout total profile invoice filter node-1-7
+menuitem next summary login password export node-1-8
+tab show logout settings password edit next apply node-1-9
+heading review address settings order node-1-10
+listitem upload team price profile menu notifications team node-1-11
+link plan browse cancel review node-1-12
+link browse view upgrade invoice add reorder view node-1-13
+tab contact remove language payment submit node-1-14
+textbox settings help back home checkout node-1-15
+image password cancel status cart export delete node-1-16
+link plan remove login edit item node-1-17
+button more review view reports export checkout next node-1-18
+checkbox edit payment address more message show privacy node-1-19
+image checkout manage download login change review node-1-20
+link reports reviews reports track reviews reports node-1-21
+textbox rating edit gift order cart node-1-22
+clock 03:55:40
+tab summary profile account account total submit price node-1-23
+listitem remove price terms reports node-1-24
+heading more address next checkout remove coupon node-1-25
+ad banner campaign-68936
+checkbox billing account return save password history node-1-26
+button address subscribe login login previous node-1-27
+textbox cart confirm remove plan wishlist submit node-1-28
+checkbox save history submit team node-1-29
+menuitem security cancel summary profile add notifications node-1-30

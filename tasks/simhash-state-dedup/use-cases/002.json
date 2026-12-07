@@ -1,0 +1,14 @@
+{
+  "prompt": "I need the distinct page states among the attached snapshots. Dedupe them the usual way, SimHash with the threshold of 6.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/002/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/002/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/002/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/002/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/002/snapshots/cap-005.txt",
+    "snapshots/cap-006.txt": "use-cases/files/002/snapshots/cap-006.txt",
+    "snapshots/cap-007.txt": "use-cases/files/002/snapshots/cap-007.txt",
+    "snapshots/cap-008.txt": "use-cases/files/002/snapshots/cap-008.txt"
+  }
+}
