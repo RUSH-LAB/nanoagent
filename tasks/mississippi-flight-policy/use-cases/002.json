@@ -1,5 +1,5 @@
 {
-  "prompt": "Tamika Rowe (Hydrologist II, DEQ Office of Land and Water in Picayune) is going to the hydrology modelling training course in Denver on Wednesday, January 27, flying from New Orleans, and needs to land by 3 pm. The executive director signed off on her attendance. She said: \"I'd love a nonstop to Denver if that's allowed, otherwise just book me the cheaper one.\" We haven't filed an eWaiver for it. Search results attached. What should I buy?",
+  "prompt": "Tamika Rowe (Hydrologist II, DEQ's Office of Land and Water in Picayune) has the executive director's okay for the hydrology modelling course in Denver on Wednesday, January 27. She'll fly out of New Orleans and has to land by 3 pm. In her words: \"A nonstop would be great if that's allowed, if not just book me the cheaper one.\" There's no eWaiver filed for this trip. Search results attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

@@ -1,5 +1,5 @@
 {
-  "prompt": "Victor Lusk, Logistics Bureau Director at MEMA's south region office, is presenting at the Pacific emergency management conference in Honolulu and flies from New Orleans on Monday, April 26, and he has to land by 8 pm local. The executive director approved his attendance, and DFA has approved the Travel Authorization Form. He'd like business class since it's a long trip. The executive director signed the eWaiver for business class and it's with the State Travel Office for approval now. Search results attached. What do I do?",
+  "prompt": "Not sure what to do with this one. Victor Lusk, the Logistics Bureau Director at MEMA's south region office, is presenting at the Pacific emergency management conference in Honolulu. He flies from New Orleans on Monday, April 26 and has to land by 8 pm Honolulu time. The executive director approved his attendance and DFA approved the Travel Authorization Form. He'd like business since it's such a long trip, and the executive director has signed an eWaiver for business class, but it's still sitting with the State Travel Office waiting for approval. The search is attached. What do I do?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

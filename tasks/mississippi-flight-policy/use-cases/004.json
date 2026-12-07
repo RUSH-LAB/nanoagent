@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Raymond Pickens sits on the State Board of Health. He's paid the board per diem in lieu of salary. He's going to the national association of state boards of health annual conference near Washington Dulles on Monday, March 22, from New Orleans, and needs to land at Dulles by 7 pm. The State Health Officer approved his attendance. Cheapest economy, please. The search is attached. What do I book for him?",
+  "prompt": "Dr. Raymond Pickens from the State Board of Health is going to the national association of state boards of health annual conference out by Dulles. He flies from New Orleans on Monday, March 22 and needs to land at Dulles by 7 pm. He isn't salaried, the board pays him per diem instead. The State Health Officer approved his attendance. Cheapest economy, please. The search is attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
