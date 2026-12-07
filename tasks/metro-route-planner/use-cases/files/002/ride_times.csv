@@ -1,0 +1,24 @@
+From,To,Line,Minutes
+Northline,Downtown,Red,12
+Downtown,Midtown,Red,5
+Midtown,Museum District,Red,4
+Museum District,Medical Center,Red,5
+Medical Center,NRG Park,Red,6
+NRG Park,Fannin South,Red,4
+Downtown,EaDo,Green,4
+EaDo,Magnolia Park,Green,8
+EaDo,UH Central,Purple,6
+UH Central,Palm Center,Purple,9
+Palm Center,Medical Center,Bus 87,12
+Northline,Heights,Bus 40,9
+Heights,Downtown,Bus 40,10
+Heights,Montrose,Bus 40,11
+Midtown,Montrose,Bus 25,6
+Montrose,Greenway,Bus 25,7
+Greenway,Uptown,Bus 25,8
+Uptown,Galleria,Silver,5
+Museum District,Rice Village,Bus 41,9
+Rice Village,Greenway,Bus 41,12
+Medical Center,Rice Village,Bus 65,7
+Rice Village,Galleria,Bus 65,14
+Clear Lake,Webster,Bus 249,6

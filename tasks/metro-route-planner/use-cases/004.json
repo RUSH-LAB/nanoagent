@@ -1,0 +1,7 @@
+{
+  "prompt": "Midtown station is shut tomorrow because of the parade. I need to get from Heights to Medical Center for an appointment, what's the fastest way and how many minutes? Ride times attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "ride_times.csv": "use-cases/files/004/ride_times.csv"
+  }
+}

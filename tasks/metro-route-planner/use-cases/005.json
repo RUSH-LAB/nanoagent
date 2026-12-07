@@ -1,0 +1,7 @@
+{
+  "prompt": "Downtown station is closed all weekend (police activity). Fastest route from Montrose to EaDo? I've attached the ride times table.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "ride_times.csv": "use-cases/files/005/ride_times.csv"
+  }
+}
