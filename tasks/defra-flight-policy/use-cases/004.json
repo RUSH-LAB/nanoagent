@@ -1,8 +1,7 @@
 {
-  "prompt": "ruth adebayo's johannesburg request came in: \"Heathrow to Johannesburg on 23 March for the SADC biodiversity forum, which starts on the 25th. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" trip.json and offers.json are attached, what should I do with it?",
+  "prompt": "ruth adebayo, our biodiversity partnerships manager, sent her request for the SADC biodiversity forum in johannesburg. helen ashworth, her line manager, already approved her flying. ruth wrote: \"Heathrow to Johannesburg on 23 March. The forum opens at 9am on the 25th. I'd like business class. I've asked my line manager to approve it but she hasn't answered yet.\" search_results.csv is attached, what should I do with it?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "trip.json": "use-cases/files/004/trip.json",
-    "offers.json": "use-cases/files/004/offers.json"
+    "search_results.csv": "use-cases/files/004/search_results.csv"
   }
 }

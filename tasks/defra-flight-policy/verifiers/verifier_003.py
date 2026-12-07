@@ -2,8 +2,9 @@
 
 from booking import check_decision, decide
 
-# What the traveller's request, quoted in the prompt, says.
-FACTS = {'requested_cabin': 'FIRST', 'straight_to_work': True, 'date_fixed': True, 'feels_unsafe': False, 'manager_reachable': True}
+# What the coordinator's message says about the trip, as the student's Trip (airports by code; the booking day and
+# the sign-offs' notes are not used by the rules).
+FACTS = {'traveller_name': 'Eleanor Rhys', 'traveller_title': 'Lead Negotiator, Food Security', 'origin': 'LHR', 'destination': 'DOH', 'travel_date': '2027-01-26', 'booking_date': '2026-12-29', 'business_starts': '2027-01-26 20:00', 'purpose': 'Food security agreement talks in Doha', 'purpose_kind': 'NEGOTIATION', 'requested_cabin': 'FIRST', 'straight_to_work': True, 'date_fixed': True, 'health_letter_on_file': False, 'first_is_business_grade': False, 'feels_unsafe': False, 'manager_reachable': True, 'sign_offs': [{'role': 'MANAGER', 'name': 'Gareth Pryce', 'subject': 'AIR_TRAVEL', 'outcome': 'GIVEN', 'note': ''}]}
 EXPECTED, ACCEPTED = decide("003", FACTS)
 
 

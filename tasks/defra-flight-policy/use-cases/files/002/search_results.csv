@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+42J9-TLQD,Air China,Economy,546.00,Available,No,Outbound,CA 2666,LHR,2027-02-23 12:00,PEK,2027-02-24 06:00,10h 00m
+9W4V-JKZ2,Air China,Business,2980.00,Available,No,Outbound,CA 2666,LHR,2027-02-23 12:00,PEK,2027-02-24 06:00,10h 00m
+AQ38-SAH9,British Airways,Economy,599.00,Available,No,Outbound,BA 1752,LHR,2027-02-23 13:30,PEK,2027-02-24 07:30,10h 00m
+UHP7-9BPM,British Airways,Business,3150.00,Available,No,Outbound,BA 1752,LHR,2027-02-23 13:30,PEK,2027-02-24 07:30,10h 00m

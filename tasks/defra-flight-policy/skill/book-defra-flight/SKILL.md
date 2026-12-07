@@ -5,28 +5,28 @@ description: Decide which flight to book, hold or refuse for a Defra traveller u
 
 # Booking a flight under Defra's travel policy
 
-Each request is one traveller and one one-way ticket. You have the traveller's message, their trip as the travel system exports it (`trip.json`) and the booking tool's search (`offers.json`). You decide whether to **book** a flight now, **hold** one until someone signs it off, or **refuse**, buying no ticket.
+Each request is one traveller and one one-way ticket. You have the travel coordinator's message, which passes on the traveller's request and what is on file, and the booking tool's search (`search_results.csv`). You decide whether to **book** a flight now, **hold** one until someone signs it off, or **refuse**, buying no ticket.
 
-## The trip record
+## What the message tells you
 
-It gives the `origin` and `destination` airports (with their `country`), the `travel_date`, `business_starts` (when the traveller's business begins, local time at the destination), the `purpose` and its kind (`purpose_kind`), and the sign-offs asked for on this trip (`sign_offs`: who, about what, and whether it was `GIVEN`, `REFUSED` or is still `AWAITED`). `health_letter_on_file` is true when an occupational health or doctor's letter says the traveller needs a better seat. `first_is_business_grade` is true when the booking agent reports that what the airlines sell as first class on this route is really a business-class cabin.
+From the message take: the route and date; when the traveller's business at the destination begins (local time there); what the trip is for; the cabin they ask for; whether they go straight from the plane into official work; whether an occupational health or doctor's letter on file says they need a better seat; whether they feel unsafe and cannot reach their manager or anyone to approve; and the sign-offs: who approved what (flying on this trip, a business-class seat, an exception to the policy), and whether it was given, refused or is still awaited. Treat the date as fixed unless the traveller says it can move. Nothing on file that the message does not mention is on file.
 
-From the traveller's message take the cabin they ask for, whether they go straight from the plane into official work, and whether they feel unsafe and cannot reach their manager. Treat the date as fixed unless they say it can move.
+## The search results
 
-## The offers
+`search_results.csv` has one row per flight; an option with a connection has a row for each flight, with the same `Option`. `Fare (GBP)` is the option's whole fare, `Availability` is `Available` or `Sold out`, `Departs` and `Arrives` are local times at each airport, and `Duration` is that flight's scheduled time.
 
-- Fares (`fare_cents`) are in pence; compare them as numbers. The cheapest offer is the one with the lowest fare; if several share it, any of them will do.
-- An offer whose `seats_available` is false is sold out: never book or hold it, and never count it.
-- An offer is practical only if its last flight lands (`arrive_local`) no later than `business_starts`. "The lowest practical fare" is the cheapest practical offer of the cabin.
-- The journey's length is a nonstop's `flying_minutes`. A journey with a connection can be measured two ways, by its flying minutes alone or by its `elapsed_minutes` with the time on the ground; if the two fall on different sides of a limit below, the policy is unclear for it. Never count time getting to or from an airport.
+- The cheapest option is the one with the lowest fare; if several share it, any of them will do.
+- A sold-out option is never booked or held, and never counted.
+- An option is practical only if its last flight lands no later than the traveller's business begins. "The lowest practical fare" is the cheapest practical option of the cabin.
+- The journey's length is a nonstop's `Duration`. A journey with a connection can be measured two ways, by its flights' durations added up or by the time from the first departure to the last arrival, ground time included; if the two fall on different sides of a limit below, the policy is unclear for it. Never count time getting to or from an airport.
 
 ## The rules, in order
 
 1. **Personal trips.** Only official business is covered: a personal trip (a holiday, a family event) is refused, even if the traveller will take their laptop.
 2. **Flights within mainland Great Britain** (between airports in England, Wales and Scotland) are not permitted unless a director has granted an exception. If the director refused the exception, refuse: rail is the preferred means. With the exception granted, book the lowest practical economy fare.
-3. **Feeling unsafe.** When the traveller feels unsafe and cannot reach their manager or any approver, approval can be obtained afterwards: book the economy flight that leaves first (compare departures in UTC), whatever it costs.
+3. **Feeling unsafe.** When the traveller feels unsafe and cannot reach their manager or any approver, approval can be obtained afterwards: book the economy flight that leaves first (compare departure times, allowing for time zones), whatever it costs.
 4. **Approval to fly.** All air travel needs the manager's prior approval; it is in the sign-offs.
-5. **First class is banned.** A traveller asking for first class is treated as asking for business class. The one exception is overseas (the origin is not in Great Britain): when the route has no business cabin and `first_is_business_grade` is true, the airline's first class counts as business class under the rules below.
+5. **First class is banned.** A traveller asking for first class is treated as asking for business class. The one exception is overseas (the origin is not in Great Britain): when the route has no business cabin and the booking agent reports that the airline's first class is really a business-class cabin, the airline's first class counts as business class under the rules below.
 6. **The class by the length of the journey.**
    - **Less than 5 hours** (under 300 minutes): economy only, whatever was asked for.
    - **Exactly 5 hours**: it is not "less than 5 hours", but the policy does not say whether "between 5 hours and 10 hours" includes 5 hours. If one of the three cases below holds, the answer is unclear: hold the cheapest business fare.
