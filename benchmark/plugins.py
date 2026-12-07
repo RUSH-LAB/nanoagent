@@ -16,6 +16,7 @@ import select
 import socket
 import socketserver
 import subprocess
+import tempfile
 import threading
 import tomllib
 from collections.abc import Iterator, Sequence
@@ -33,8 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
 
 
-# What install.sh fetches and runs share, apart from outputs/ (which holds only run folders): the cases'
-# Python packages (.cache/uv-env) and the upload slots (.cache/upload-slots).
+# What runs share, apart from outputs/ (which holds only run folders): the cases' Python packages
+# (.cache/uv-env) and the upload slots (.cache/upload-slots).
 CACHE = ROOT / ".cache"
 ENV_CACHE = CACHE / "uv-env"
 
@@ -48,6 +49,13 @@ def env_sync(project: Path, environment: Path, offline: bool, timeout: float = 1
     completed = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
     if completed.returncode:
         raise RuntimeError(f"the environment {project} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
+
+
+def env_fetch(project: Path) -> None:
+    """The packages of the uv project at ``project`` fetched online into ENV_CACHE, so a run builds it offline; with
+    them all there already, this is only uv's check of its lock. Run, outside any sandbox, before a run starts."""
+    with tempfile.TemporaryDirectory() as scratch:
+        env_sync(project, Path(scratch) / "venv", offline=False)
 
 
 # ---------------------------------------------------------------------------------------------------

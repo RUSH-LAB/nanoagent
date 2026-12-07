@@ -19,8 +19,9 @@ Every run is independent of the others, its own process with its own folders and
 schedules each (task, case, harness, model, repeat) as its own run, many at once.
 
 claude, codex and dsh run from benchmark/harnesses-npm/, which install.sh installs (npm ci) from its
-package-lock.json. `run.py prepare` (install.sh) fetches every task's Python environment's packages; a
-run does not, and fails when they are missing.
+package-lock.json. Before a run starts, its task's Python environment's packages are fetched online into
+plugins.ENV_CACHE (plugins.env_fetch: by main, and by sweep.py for each of its tasks before any run), and
+the run builds the environment offline from there.
 
 Setup that fails (the plugin, the reference, launching the harness) fails the run with
 no result. Once the harness has its work, the run always has a result: a harness that fails, for any
@@ -614,6 +615,7 @@ def main(config: RunConfig) -> int:
     if done >= config.repeats:
         print(f"{label}: {done} finished run(s) of task code {task_code_hash} and benchmark version {benchmark_version}, {config.repeats} wanted")
         return 0
+    plugins.env_fetch(case.env)
     result = run_use_case(config, task_code_hash, benchmark_version, case)
     print(
         f"{label}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
@@ -623,16 +625,5 @@ def main(config: RunConfig) -> int:
     return 1 if result.result["error"] is not None else 0
 
 
-def prepare() -> int:
-    """install.sh: fetch every task's Python environment's packages into plugins.ENV_CACHE, so a run builds it offline."""
-    for task in plugins.task_code_hashes():
-        print(f"fetching the environment of {task}")
-        with tempfile.TemporaryDirectory() as scratch:
-            plugins.env_sync(plugins.use_cases(task)[0].env, Path(scratch) / "venv", offline=False)
-    return 0
-
-
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["prepare"]:
-        sys.exit(prepare())
     sys.exit(main(load_config(RunConfig, [str(HERE / "config.yaml"), *sys.argv[1:]])))

@@ -11,7 +11,9 @@ record is its run folder.
 OpenRouter reserves credit for every model call in flight, as much as the call could cost at its output limit,
 and answers a call it cannot reserve for with a 402, which fails the run. Every harness makes one model call at a
 time, so before any run starts the sweep checks that the OpenRouter key can pay now for one such call per run
-going at once (:func:`check_credit`), and fails if it cannot.
+going at once (:func:`check_credit`), and fails if it cannot. Before any run starts it also fetches each of its
+tasks' Python environments into plugins.ENV_CACHE (plugins.env_fetch), once per task, and fails if one cannot be
+fetched; each run then builds its environment offline from there.
 """
 
 import asyncio
@@ -109,6 +111,9 @@ def main(config: SweepConfig) -> int:
     if config.max_parallel < 1:
         raise ValueError(f"max_parallel must be at least 1, not {config.max_parallel}")
     todo = units(config)
+    for task in sorted({unit[0] for unit in todo}):
+        print(f"fetching the environment of {task}", flush=True)
+        plugins.env_fetch(plugins.use_cases(task)[0].env)
     check_credit(load_config(RunConfig, [str(HERE / "config.yaml")]), config.models, min(config.max_parallel, len(todo)))
     print(f"{len(todo)} runs to make, at most {config.max_parallel} at once", flush=True)
     failed = asyncio.run(sweep(todo, config.max_parallel, config.repeats))
