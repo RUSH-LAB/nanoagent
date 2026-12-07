@@ -52,14 +52,13 @@ A division director may authorize a round trip home on days off at state expense
 
 ## Output format
 
-Explain briefly how the rules decide the request, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly three lines:
+Explain briefly how the rules decide the request, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own:
 
 ```
 <answer>
 Decision: book
-Flight: AS 2392
-Cabin: economy
+Option: 7KQ2-MX4D
 </answer>
 ```
 
-`Decision` is `book`, `refuse` or `hold`. `Flight` is every flight of the ticket as the airline numbers it (airline code and number, such as `AS 2392`), in the order flown, out and then back, joined with ` + ` (for example `DL 1210 + DL 4890`). `Cabin` is the cabin of that fare: `economy`, `premium economy`, `business` or `first`. On a hold, give the ticket that is held; on a refusal, write `Flight: none` and `Cabin: none`.
+`Decision` is `book`, `refuse` or `hold`. `Option` is the booking tool's Option code of the fare booked, or of the fare held on a hold. A refusal has the `Decision` line alone.

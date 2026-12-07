@@ -1,4 +1,7 @@
 {
-  "prompt": "Can I book Leilani Brooks's flight to Denver yet? She's with Labor Standards and Safety and is going to the Western States labor standards conference, flying out Monday February 22. The agency and the deputy commissioner both signed her travel authorization last week, but the Governor's office still has it. She asked for premium economy since it's a long day.\n\nOptions for the 22nd, all nonrefundable: United 1617 nonstop at 12:30 pm, landing 7:35 pm, economy $352 or premium economy $689. Alaska 104 at 6:00 am to Seattle, landing 10:15, then Alaska 646 at 11:30 into Denver at 3:00 pm, economy $371. Delta 1210 at 8:40 am to Seattle, landing 12:55, then Delta 2276 at 2:10 pm into Denver at 5:40 pm, economy $399 or premium economy $640.",
-  "verifier": "verifiers/verifier_004.py"
+  "prompt": "Can I book Leilani Brooks's flight to Denver yet? She's with Labor Standards and Safety and is going to the Western States labor standards conference, flying out Monday February 22. The agency and the deputy commissioner both signed her travel authorization last week, but the Governor's office still has it. She asked for premium economy since it's a long day. Options for the 22nd are in search_results.csv.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
 }

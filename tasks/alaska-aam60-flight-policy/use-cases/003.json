@@ -1,4 +1,7 @@
 {
-  "prompt": "One of our marine engineers, Tom Kashevaroff, is on the ferry overhaul assignment at the shipyard in Seattle from December 7 through February 12. The assignment was approved back in November by the agency, the deputy commissioner and the Governor's office. He wants to come home to Anchorage on his days off, flying up Friday January 8 and back down Monday the 11th, and his division director signed the authorization for this trip home on January 4. He was last home over the holidays, he flew up on December 22. Being home those three nights saves about $880 in hotel, per diem and rental car.\n\nRound trips I found, all economy: Delta 1517 leaving Seattle at 6:05 pm and landing in Anchorage at 8:20 pm, back on Delta 1690 leaving Anchorage at 6:30 am Monday and landing in Seattle at 10:45 am, $372 nonrefundable or $612 refundable. Alaska 87 leaving Seattle at 4:00 pm and landing at 6:15 pm, back on Alaska 84 at 7:15 am Monday landing at 11:30 am, $398 nonrefundable.\n\nCan I go ahead and book it?",
-  "verifier": "verifiers/verifier_003.py"
+  "prompt": "One of our marine engineers, Tom Kashevaroff, is on the ferry overhaul assignment at the shipyard in Seattle from December 7 through February 12. The assignment was approved back in November by the agency, the deputy commissioner and the Governor's office. He wants to come home to Anchorage on his days off, flying up Friday January 8 and back down Monday the 11th, and his division director signed the authorization for this trip home on January 4. He was last home over the holidays, he flew up on December 22. Being home those three nights saves about $880 in hotel, per diem and rental car. The round trips I found are in search_results.csv. Can I go ahead and book it?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
 }

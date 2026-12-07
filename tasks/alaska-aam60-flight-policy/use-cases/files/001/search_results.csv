@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+BCHV-JTCZ,Alaska Airlines,Economy,259.00,Available,No,Outbound,AS 94,ANC,2027-01-13 06:00,SEA,2027-01-13 10:15,3h 15m
+BCHV-JTCZ,Alaska Airlines,Economy,259.00,Available,No,Outbound,AS 2310,SEA,2027-01-13 11:30,YVR,2027-01-13 12:15,0h 45m
+AS87-HMMH,Delta Air Lines,Economy,244.00,Sold out,No,Outbound,DL 1210,ANC,2027-01-13 08:40,SEA,2027-01-13 12:55,3h 15m
+AS87-HMMH,Delta Air Lines,Economy,244.00,Sold out,No,Outbound,DL 4890,SEA,2027-01-13 14:20,YVR,2027-01-13 15:05,0h 45m
+G33C-CZ2W,Air Canada,Economy,232.00,Available,No,Outbound,AC 576,ANC,2027-01-13 10:05,YVR,2027-01-13 14:05,3h 00m
+AJ5J-Q596,Alaska Airlines,Economy,236.00,Available,No,Outbound,AS 88,ANC,2027-01-13 13:00,SEA,2027-01-13 17:15,3h 15m
+AJ5J-Q596,Alaska Airlines,Economy,236.00,Available,No,Outbound,AS 2312,SEA,2027-01-13 19:05,YVR,2027-01-13 19:50,0h 45m

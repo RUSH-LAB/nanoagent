@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+GCJN-7HE8,Alaska Airlines,Economy,398.00,Available,No,Outbound,AS 87,SEA,2027-01-08 16:00,ANC,2027-01-08 18:15,3h 15m
+GCJN-7HE8,Alaska Airlines,Economy,398.00,Available,No,Return,AS 84,ANC,2027-01-11 07:15,SEA,2027-01-11 11:30,3h 15m
+3W9D-T3S4,Delta Air Lines,Economy,372.00,Available,No,Outbound,DL 1517,SEA,2027-01-08 18:05,ANC,2027-01-08 20:20,3h 15m
+3W9D-T3S4,Delta Air Lines,Economy,372.00,Available,No,Return,DL 1690,ANC,2027-01-11 06:30,SEA,2027-01-11 10:45,3h 15m
+CGA3-NF9A,Delta Air Lines,Economy,612.00,Available,Yes,Outbound,DL 1517,SEA,2027-01-08 18:05,ANC,2027-01-08 20:20,3h 15m
+CGA3-NF9A,Delta Air Lines,Economy,612.00,Available,Yes,Return,DL 1690,ANC,2027-01-11 06:30,SEA,2027-01-11 10:45,3h 15m

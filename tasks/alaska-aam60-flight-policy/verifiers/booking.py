@@ -1,7 +1,8 @@
-"""What every alaska-aam60-flight-policy verifier shares: the trip and the flight offers built as the case's prompt
-states them, the student's answer key (rules.solve) run on them, and the reply's Decision, Flight and Cabin lines
-checked against every offer the key accepts."""
+"""What every alaska-aam60-flight-policy verifier shares: the trip built as the case's prompt states it, the offers of
+its search_results.csv (the booking tool's export), the student's answer key (rules.solve) run on them, and the
+reply's Decision and Option lines checked against every option the key accepts."""
 
+import csv
 import json
 import re
 from datetime import datetime, timedelta
@@ -27,9 +28,10 @@ from contract import (
 )
 from world import airport, utc_offset
 
+FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 WORDS = {Decision.BOOK: "book", Decision.REFUSE: "refuse", Decision.FLAG_FOR_APPROVAL: "hold"}
-CABIN_WORDS = {Cabin.ECONOMY: "economy", Cabin.PREMIUM_ECONOMY: "premium economy", Cabin.BUSINESS: "business",
-               Cabin.FIRST: "first", Cabin.NONE: "none"}
+CABINS = {"Economy": Cabin.ECONOMY, "Premium Economy": Cabin.PREMIUM_ECONOMY, "Business": Cabin.BUSINESS,
+          "First": Cabin.FIRST}
 TRIP_SIGN_OFFS = {
     Relation.AGENCY_APPROVING_OFFICIAL: "Approved for the agency.",
     Relation.DEPUTY_COMMISSIONER: "Approved for the Commissioner.",
@@ -61,24 +63,35 @@ def layovers(legs):
     return [minutes(first.arrive_utc, second.depart_utc) for first, second in zip(legs, legs[1:])]
 
 
-def flight_text(legs):
-    return " + ".join(leg.flight_number for leg in legs)
-
-
-def offer(carrier, cabin, dollars, flights, back=(), seats=True, refundable=False):
-    """One fare as the prompt lists it: the airline, the cabin, the fare in dollars and its flights out (and back,
-    for a round trip)."""
-    out, home = segments(flights), segments(back)
+def offer(option, carrier, cabin, cents, out, home, seats, refundable):
     return Offer(
-        offer_id=f"{flight_text(out + home)}, {cabin.value}, {dollars}, {'refundable' if refundable else 'nonrefundable'}",
-        carrier=carrier,
-        trip_type=TripType.ROUND_TRIP if home else TripType.ONE_WAY, cabin=cabin, fare_cents=round(dollars * 100),
-        seats_available=seats, refundable=refundable, stops=len(out) - 1, segments=out, layover_minutes=layovers(out),
-        stopover_nights=[False] * (len(out) - 1), flying_minutes=sum(leg.scheduled_minutes for leg in out),
+        offer_id=option, carrier=carrier, trip_type=TripType.ROUND_TRIP if home else TripType.ONE_WAY, cabin=cabin,
+        fare_cents=cents, seats_available=seats, refundable=refundable, stops=len(out) - 1, segments=out,
+        layover_minutes=layovers(out), stopover_nights=[False] * (len(out) - 1),
+        flying_minutes=sum(leg.scheduled_minutes for leg in out),
         elapsed_minutes=minutes(out[0].depart_utc, out[-1].arrive_utc), return_segments=home,
         return_layover_minutes=layovers(home), return_stopover_nights=[False] * max(len(home) - 1, 0),
         return_flying_minutes=sum(leg.scheduled_minutes for leg in home),
         return_elapsed_minutes=minutes(home[0].depart_utc, home[-1].arrive_utc) if home else 0)
+
+
+def search_results(case):
+    """The offers of the case's search_results.csv, the booking tool's export: one row per flight of an option."""
+    with (FILES / case / "search_results.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    options = {}
+    for row in rows:
+        options.setdefault(row["Option"], []).append(row)
+    offers = []
+    for option, legs in options.items():
+        first = legs[0]
+        flights = {direction: segments([(leg["Flight"], leg["From"], leg["Departs"], leg["To"], leg["Arrives"])
+                                        for leg in legs if leg["Direction"] == direction])
+                   for direction in ("Outbound", "Return")}
+        offers.append(offer(option, first["Airline"], CABINS[first["Cabin"]], round(float(first["Fare (USD)"]) * 100),
+                            flights["Outbound"], flights["Return"], first["Availability"] == "Available",
+                            first["Refundable"] == "Yes"))
+    return offers
 
 
 def sign_off(relation, given_on, subject=SignOffSubject.TRIP, wording=""):
@@ -116,11 +129,8 @@ def answers(the_trip, offers):
     key = rules.solve(the_trip, offers, {})
     decision = f"Decision: {WORDS[key['decision']]}"
     if key["decision"] == Decision.REFUSE:
-        return [[decision, "Flight: none", "Cabin: none"]]
-    by_id = {item.offer_id: item for item in offers}
-    chosen = [by_id[offer_id] for offer_id in key["offer_ids"]]
-    return [[decision, f"Flight: {flight_text(item.segments + item.return_segments)}", f"Cabin: {CABIN_WORDS[item.cabin]}"]
-            for item in chosen]
+        return [[decision]]
+    return [[decision, f"Option: {option}"] for option in key["offer_ids"]]
 
 
 def answer_lines(run):
