@@ -1,5 +1,5 @@
 {
-  "prompt": "summarize results.csv for me, LSH vs naive at each corpus size. we're writing this up for the paper so require at least 4 ok runs per method",
+  "prompt": "summarize results.csv for me, LSH vs naive at each corpus size. this is the big run for the paper (10k and 40k papers, 5 runs each) so require at least 4 ok runs per method",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "results.csv": "use-cases/files/005/results.csv"

@@ -1,5 +1,5 @@
 {
-  "prompt": "results.csv is the edge-case benchmark set. My advisor says 2 successful runs per method is fine for this set, so can you do the per-size summary with that?",
+  "prompt": "I ran LSH vs naive on some small corpora to see where LSH starts paying off (results.csv). Is it already faster at 200 papers? Give me the per-size summary. 2 successful runs per method is enough.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "results.csv": "use-cases/files/004/results.csv"
