@@ -1,5 +1,5 @@
 {
-  "prompt": "Looking at the attached bar chart, how many of the categories are above 166?",
+  "prompt": "Looking at the attached chart of the world's tallest buildings, how many of them are taller than 600 metres?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "chart.svg": "use-cases/files/003/chart.svg"

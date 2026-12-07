@@ -1,5 +1,5 @@
 {
-  "prompt": "I only have the chart from the fruit sales report, not the data behind it (attached). What's the value for Papayas?",
+  "prompt": "All I have is this chart from my kid's civics handout, not the numbers behind it (attached). How many electoral votes does it give Ohio?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "chart.svg": "use-cases/files/002/chart.svg"

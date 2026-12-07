@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you read the Oranges number off the attached chart? There are no labels on the bars, and I need it exactly.",
+  "prompt": "Can you read Federer's number off the attached Grand Slam chart? There are no labels on the bars, and I need it exactly.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "chart.svg": "use-cases/files/005/chart.svg"

@@ -1,32 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="sans-serif" font-size="12">
-<line x1="60" y1="260" x2="540" y2="260" stroke="#dddddd"/>
-<text x="52" y="264" text-anchor="end">0</text>
-<line x1="60" y1="212" x2="540" y2="212" stroke="#dddddd"/>
-<text x="52" y="216" text-anchor="end">40</text>
-<line x1="60" y1="164" x2="540" y2="164" stroke="#dddddd"/>
-<text x="52" y="168" text-anchor="end">80</text>
-<line x1="60" y1="116" x2="540" y2="116" stroke="#dddddd"/>
-<text x="52" y="120" text-anchor="end">120</text>
-<line x1="60" y1="68" x2="540" y2="68" stroke="#dddddd"/>
-<text x="52" y="72" text-anchor="end">160</text>
-<line x1="60" y1="20" x2="540" y2="20" stroke="#dddddd"/>
-<text x="52" y="24" text-anchor="end">200</text>
-<line x1="60" y1="20" x2="60" y2="260" stroke="#333333"/>
-<line x1="60" y1="260" x2="540" y2="260" stroke="#333333"/>
-<rect class="bar" x="72" y="124.4" width="36" height="135.6" fill="#4e79a7"/>
-<text x="90" y="278" text-anchor="middle">Melons</text>
-<rect class="bar" x="132" y="60.8" width="36" height="199.2" fill="#4e79a7"/>
-<text x="150" y="278" text-anchor="middle">Figs</text>
-<rect class="bar" x="192" y="83.6" width="36" height="176.4" fill="#4e79a7"/>
-<text x="210" y="278" text-anchor="middle">Grapes</text>
-<rect class="bar" x="252" y="59.6" width="36" height="200.4" fill="#4e79a7"/>
-<text x="270" y="278" text-anchor="middle">Papayas</text>
-<rect class="bar" x="312" y="81.2" width="36" height="178.8" fill="#4e79a7"/>
-<text x="330" y="278" text-anchor="middle">Mangoes</text>
-<rect class="bar" x="372" y="218" width="36" height="42" fill="#4e79a7"/>
-<text x="390" y="278" text-anchor="middle">Cherries</text>
-<rect class="bar" x="432" y="166.4" width="36" height="93.6" fill="#4e79a7"/>
-<text x="450" y="278" text-anchor="middle">Apples</text>
-<rect class="bar" x="492" y="232.4" width="36" height="27.6" fill="#4e79a7"/>
-<text x="510" y="278" text-anchor="middle">Limes</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" font-family="sans-serif" font-size="12">
+<text x="60" y="22" text-anchor="start" font-size="14" font-weight="bold">World Cup titles</text>
+<line x1="60" y1="310" x2="540" y2="310" stroke="#dddddd"/>
+<text x="52" y="314" text-anchor="end">0</text>
+<line x1="60" y1="265" x2="540" y2="265" stroke="#dddddd"/>
+<text x="52" y="269" text-anchor="end">1</text>
+<line x1="60" y1="220" x2="540" y2="220" stroke="#dddddd"/>
+<text x="52" y="224" text-anchor="end">2</text>
+<line x1="60" y1="175" x2="540" y2="175" stroke="#dddddd"/>
+<text x="52" y="179" text-anchor="end">3</text>
+<line x1="60" y1="130" x2="540" y2="130" stroke="#dddddd"/>
+<text x="52" y="134" text-anchor="end">4</text>
+<line x1="60" y1="85" x2="540" y2="85" stroke="#dddddd"/>
+<text x="52" y="89" text-anchor="end">5</text>
+<line x1="60" y1="40" x2="540" y2="40" stroke="#dddddd"/>
+<text x="52" y="44" text-anchor="end">6</text>
+<line x1="60" y1="40" x2="60" y2="310" stroke="#333333"/>
+<line x1="60" y1="310" x2="540" y2="310" stroke="#333333"/>
+<rect class="bar" x="72" y="85" width="36" height="225" fill="#4e79a7"/>
+<text x="90" y="328" text-anchor="middle">BRA</text>
+<rect class="bar" x="132" y="130" width="36" height="180" fill="#4e79a7"/>
+<text x="150" y="328" text-anchor="middle">GER</text>
+<rect class="bar" x="192" y="130" width="36" height="180" fill="#4e79a7"/>
+<text x="210" y="328" text-anchor="middle">ITA</text>
+<rect class="bar" x="252" y="175" width="36" height="135" fill="#4e79a7"/>
+<text x="270" y="328" text-anchor="middle">ARG</text>
+<rect class="bar" x="312" y="220" width="36" height="90" fill="#4e79a7"/>
+<text x="330" y="328" text-anchor="middle">FRA</text>
+<rect class="bar" x="372" y="220" width="36" height="90" fill="#4e79a7"/>
+<text x="390" y="328" text-anchor="middle">URU</text>
+<rect class="bar" x="432" y="265" width="36" height="45" fill="#4e79a7"/>
+<text x="450" y="328" text-anchor="middle">ENG</text>
+<rect class="bar" x="492" y="265" width="36" height="45" fill="#4e79a7"/>
+<text x="510" y="328" text-anchor="middle">ESP</text>
 </svg>

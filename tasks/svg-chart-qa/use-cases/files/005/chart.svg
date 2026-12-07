@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360" viewBox="0 0 500 360" font-family="sans-serif" font-size="12">
-<line x1="60" y1="320" x2="480" y2="320" stroke="#dddddd"/>
-<text x="52" y="324" text-anchor="end">0</text>
-<line x1="60" y1="260" x2="480" y2="260" stroke="#dddddd"/>
-<text x="52" y="264" text-anchor="end">40</text>
-<line x1="60" y1="200" x2="480" y2="200" stroke="#dddddd"/>
-<text x="52" y="204" text-anchor="end">80</text>
-<line x1="60" y1="140" x2="480" y2="140" stroke="#dddddd"/>
-<text x="52" y="144" text-anchor="end">120</text>
-<line x1="60" y1="80" x2="480" y2="80" stroke="#dddddd"/>
-<text x="52" y="84" text-anchor="end">160</text>
-<line x1="60" y1="20" x2="480" y2="20" stroke="#dddddd"/>
-<text x="52" y="24" text-anchor="end">200</text>
-<line x1="60" y1="20" x2="60" y2="320" stroke="#333333"/>
-<line x1="60" y1="320" x2="480" y2="320" stroke="#333333"/>
-<rect class="bar" x="72" y="149" width="36" height="171" fill="#4e79a7"/>
-<text x="90" y="338" text-anchor="middle">Mangoes</text>
-<rect class="bar" x="132" y="101" width="36" height="219" fill="#4e79a7"/>
-<text x="150" y="338" text-anchor="middle">Bananas</text>
-<rect class="bar" x="192" y="207.5" width="36" height="112.5" fill="#4e79a7"/>
-<text x="210" y="338" text-anchor="middle">Lemons</text>
-<rect class="bar" x="252" y="287" width="36" height="33" fill="#4e79a7"/>
-<text x="270" y="338" text-anchor="middle">Figs</text>
-<rect class="bar" x="312" y="165.5" width="36" height="154.5" fill="#4e79a7"/>
-<text x="330" y="338" text-anchor="middle">Papayas</text>
-<rect class="bar" x="372" y="110" width="36" height="210" fill="#4e79a7"/>
-<text x="390" y="338" text-anchor="middle">Oranges</text>
-<rect class="bar" x="432" y="231.5" width="36" height="88.5" fill="#4e79a7"/>
-<text x="450" y="338" text-anchor="middle">Melons</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="410" viewBox="0 0 500 410" font-family="sans-serif" font-size="12">
+<text x="60" y="22" text-anchor="start" font-size="14" font-weight="bold">Grand Slam singles titles</text>
+<line x1="60" y1="370" x2="480" y2="370" stroke="#dddddd"/>
+<text x="52" y="374" text-anchor="end">0</text>
+<line x1="60" y1="304" x2="480" y2="304" stroke="#dddddd"/>
+<text x="52" y="308" text-anchor="end">5</text>
+<line x1="60" y1="238" x2="480" y2="238" stroke="#dddddd"/>
+<text x="52" y="242" text-anchor="end">10</text>
+<line x1="60" y1="172" x2="480" y2="172" stroke="#dddddd"/>
+<text x="52" y="176" text-anchor="end">15</text>
+<line x1="60" y1="106" x2="480" y2="106" stroke="#dddddd"/>
+<text x="52" y="110" text-anchor="end">20</text>
+<line x1="60" y1="40" x2="480" y2="40" stroke="#dddddd"/>
+<text x="52" y="44" text-anchor="end">25</text>
+<line x1="60" y1="40" x2="60" y2="370" stroke="#333333"/>
+<line x1="60" y1="370" x2="480" y2="370" stroke="#333333"/>
+<rect class="bar" x="72" y="53.2" width="36" height="316.8" fill="#4e79a7"/>
+<text x="90" y="388" text-anchor="middle">Djokovic</text>
+<rect class="bar" x="132" y="79.6" width="36" height="290.4" fill="#4e79a7"/>
+<text x="150" y="388" text-anchor="middle">Nadal</text>
+<rect class="bar" x="192" y="106" width="36" height="264" fill="#4e79a7"/>
+<text x="210" y="388" text-anchor="middle">Federer</text>
+<rect class="bar" x="252" y="185.2" width="36" height="184.8" fill="#4e79a7"/>
+<text x="270" y="388" text-anchor="middle">Sampras</text>
+<rect class="bar" x="312" y="211.6" width="36" height="158.4" fill="#4e79a7"/>
+<text x="330" y="388" text-anchor="middle">Emerson</text>
+<rect class="bar" x="372" y="224.8" width="36" height="145.2" fill="#4e79a7"/>
+<text x="390" y="388" text-anchor="middle">Borg</text>
+<rect class="bar" x="432" y="224.8" width="36" height="145.2" fill="#4e79a7"/>
+<text x="450" y="388" text-anchor="middle">Laver</text>
 </svg>

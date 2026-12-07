@@ -1,5 +1,5 @@
 {
-  "prompt": "Our designer sent over this bar chart from the quarterly deck but stripped the numbers off the bars. How much larger is Limes than Papayas?",
+  "prompt": "Our designer sent over this chart of the Paris 2024 gold medal table for the newsletter, but stripped the numbers off the bars. How many more golds did Japan win than Great Britain?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "chart.svg": "use-cases/files/001/chart.svg"

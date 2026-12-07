@@ -1,30 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="330" viewBox="0 0 500 330" font-family="sans-serif" font-size="12">
-<line x1="60" y1="290" x2="480" y2="290" stroke="#dddddd"/>
-<text x="52" y="294" text-anchor="end">0</text>
-<line x1="60" y1="236" x2="480" y2="236" stroke="#dddddd"/>
-<text x="52" y="240" text-anchor="end">50</text>
-<line x1="60" y1="182" x2="480" y2="182" stroke="#dddddd"/>
-<text x="52" y="186" text-anchor="end">100</text>
-<line x1="60" y1="128" x2="480" y2="128" stroke="#dddddd"/>
-<text x="52" y="132" text-anchor="end">150</text>
-<line x1="60" y1="74" x2="480" y2="74" stroke="#dddddd"/>
-<text x="52" y="78" text-anchor="end">200</text>
-<line x1="60" y1="20" x2="480" y2="20" stroke="#dddddd"/>
-<text x="52" y="24" text-anchor="end">250</text>
-<line x1="60" y1="20" x2="60" y2="290" stroke="#333333"/>
-<line x1="60" y1="290" x2="480" y2="290" stroke="#333333"/>
-<rect class="bar" x="72" y="238.16" width="36" height="51.84" fill="#4e79a7"/>
-<text x="90" y="308" text-anchor="middle">Dates</text>
-<rect class="bar" x="132" y="250.04" width="36" height="39.96" fill="#4e79a7"/>
-<text x="150" y="308" text-anchor="middle">Limes</text>
-<rect class="bar" x="192" y="35.12" width="36" height="254.88" fill="#4e79a7"/>
-<text x="210" y="308" text-anchor="middle">Apples</text>
-<rect class="bar" x="252" y="23.24" width="36" height="266.76" fill="#4e79a7"/>
-<text x="270" y="308" text-anchor="middle">Papayas</text>
-<rect class="bar" x="312" y="62.12" width="36" height="227.88" fill="#4e79a7"/>
-<text x="330" y="308" text-anchor="middle">Grapes</text>
-<rect class="bar" x="372" y="261.92" width="36" height="28.08" fill="#4e79a7"/>
-<text x="390" y="308" text-anchor="middle">Kiwis</text>
-<rect class="bar" x="432" y="94.52" width="36" height="195.48" fill="#4e79a7"/>
-<text x="450" y="308" text-anchor="middle">Pears</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="668" height="380" viewBox="0 0 668 380" font-family="sans-serif" font-size="12">
+<text x="60" y="22" text-anchor="start" font-size="14" font-weight="bold">World's tallest buildings (m)</text>
+<line x1="60" y1="340" x2="648" y2="340" stroke="#dddddd"/>
+<text x="52" y="344" text-anchor="end">0</text>
+<line x1="60" y1="306.67" x2="648" y2="306.67" stroke="#dddddd"/>
+<text x="52" y="310.67" text-anchor="end">100</text>
+<line x1="60" y1="273.33" x2="648" y2="273.33" stroke="#dddddd"/>
+<text x="52" y="277.33" text-anchor="end">200</text>
+<line x1="60" y1="240" x2="648" y2="240" stroke="#dddddd"/>
+<text x="52" y="244" text-anchor="end">300</text>
+<line x1="60" y1="206.67" x2="648" y2="206.67" stroke="#dddddd"/>
+<text x="52" y="210.67" text-anchor="end">400</text>
+<line x1="60" y1="173.33" x2="648" y2="173.33" stroke="#dddddd"/>
+<text x="52" y="177.33" text-anchor="end">500</text>
+<line x1="60" y1="140" x2="648" y2="140" stroke="#dddddd"/>
+<text x="52" y="144" text-anchor="end">600</text>
+<line x1="60" y1="106.67" x2="648" y2="106.67" stroke="#dddddd"/>
+<text x="52" y="110.67" text-anchor="end">700</text>
+<line x1="60" y1="73.33" x2="648" y2="73.33" stroke="#dddddd"/>
+<text x="52" y="77.33" text-anchor="end">800</text>
+<line x1="60" y1="40" x2="648" y2="40" stroke="#dddddd"/>
+<text x="52" y="44" text-anchor="end">900</text>
+<line x1="60" y1="40" x2="60" y2="340" stroke="#333333"/>
+<line x1="60" y1="340" x2="648" y2="340" stroke="#333333"/>
+<rect class="bar" x="76.8" y="64" width="50.4" height="276" fill="#4e79a7"/>
+<text x="102" y="358" text-anchor="middle">Burj Khalifa</text>
+<rect class="bar" x="160.8" y="113.67" width="50.4" height="226.33" fill="#4e79a7"/>
+<text x="186" y="358" text-anchor="middle">Merdeka 118</text>
+<rect class="bar" x="244.8" y="129.33" width="50.4" height="210.67" fill="#4e79a7"/>
+<text x="270" y="358" text-anchor="middle">Shanghai Tower</text>
+<rect class="bar" x="328.8" y="139.67" width="50.4" height="200.33" fill="#4e79a7"/>
+<text x="354" y="358" text-anchor="middle">Abraj Al-Bait</text>
+<rect class="bar" x="412.8" y="140.33" width="50.4" height="199.67" fill="#4e79a7"/>
+<text x="438" y="358" text-anchor="middle">Ping An</text>
+<rect class="bar" x="496.8" y="155" width="50.4" height="185" fill="#4e79a7"/>
+<text x="522" y="358" text-anchor="middle">Lotte World</text>
+<rect class="bar" x="580.8" y="159.67" width="50.4" height="180.33" fill="#4e79a7"/>
+<text x="606" y="358" text-anchor="middle">One WTC</text>
 </svg>

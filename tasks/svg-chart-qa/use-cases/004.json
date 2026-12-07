@@ -1,5 +1,5 @@
 {
-  "prompt": "This chart came out of our reporting tool without any numbers on it. What's the smallest value on it? It's attached.",
+  "prompt": "This World Cup titles chart came out of our quiz night slides without any numbers on it. What's the smallest value on it? It's attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "chart.svg": "use-cases/files/004/chart.svg"
