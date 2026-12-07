@@ -9,7 +9,7 @@ You get daily closing prices, usually a price history export, sometimes a few cl
 
 ## The prices
 
-- A Yahoo Finance download has `Date` (YYYY-MM-DD), `Open`, `High`, `Low`, `Close`, `Adj Close` and `Volume`. Use **Adj Close**: it accounts for splits and dividends, and `Close` does not.
+- A Yahoo Finance download has `Date` (YYYY-MM-DD), `Open`, `High`, `Low`, `Close`, `Adj Close` and `Volume`. Use **Adj Close**: Yahoo adjusts both `Close` and `Adj Close` for splits, so a split needs no further adjustment, but only `Adj Close` accounts for dividends.
 - A nasdaq.com export has `Date` (MM/DD/YYYY), `Close/Last` (with a `$`), `Volume`, `Open`, `High`, `Low`, newest first. Use `Close/Last`.
 - Put the sessions in date order, oldest first, and keep only those on or before the as-of date (it is included). Later rows, even when the file has them, must not be used.
 
