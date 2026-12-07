@@ -1,5 +1,5 @@
 {
-  "prompt": "Going through my grandfather's things I found a notebook with one page written in some kind of code. I typed it up exactly as it's written, it's in notebook_page.txt. Can you figure out what it says?",
+  "prompt": "Going through my grandfather's things I found a notebook with one page written in some kind of code. I typed it up exactly as it's written and attached it. Can you figure out what it says?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "notebook_page.txt": "use-cases/files/004/notebook_page.txt"
