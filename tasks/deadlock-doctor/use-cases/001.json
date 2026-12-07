@@ -1,0 +1,7 @@
+{
+  "prompt": "Our order pipeline froze about ten minutes ago. I exported the lock monitor to lock_monitor.csv. We can kill sessions to get things moving, but nothing from payments-api, those are live customer payments. Which sessions should I kill so we lose the least work?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/001/lock_monitor.csv"
+  }
+}

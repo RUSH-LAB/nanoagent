@@ -1,0 +1,5 @@
+pid,application,user,holding,waiting_for,rows_modified
+7310,pricing-batch,svc_price,products:77 prices:77,products:78,25
+7305,catalog-import,etl,products:78,promos:5,180
+7302,promo-scheduler,svc_promo,promos:5 promos:6 banners:2,products:77,25
+7308,search-indexer,svc_search,,prices:77,1

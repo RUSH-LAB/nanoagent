@@ -1,0 +1,8 @@
+pid,application,user,holding,waiting_for,rows_modified
+5101,payments-api,svc_pay,orders:1042,orders:1043,12
+5102,inventory-sync,svc_inv,orders:1043 stock:88,customers:7,340
+5103,crm-import,etl,customers:7,orders:1042,95
+5104,report-builder,analyst,invoices:301,invoices:302,8
+5105,billing-batch,svc_bill,invoices:302,invoices:301,60
+5106,report-builder,analyst,,stock:88,3
+5107,crm-import,etl,shipments:12,,40

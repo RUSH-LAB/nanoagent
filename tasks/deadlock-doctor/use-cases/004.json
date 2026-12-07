@@ -1,0 +1,7 @@
+{
+  "prompt": "The catalog jobs are stuck again. Here is the lock monitor export (lock_monitor.csv). Any of these can be killed and rerun, just tell me which ones to kill so we redo the least work.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/004/lock_monitor.csv"
+  }
+}

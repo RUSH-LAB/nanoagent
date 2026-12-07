@@ -1,0 +1,7 @@
+pid,application,user,holding,waiting_for,rows_modified
+6201,checkout-api,svc_web,carts:551,orders:2210,4
+6202,order-worker,svc_orders,orders:2210,stock:19,27
+6203,inventory-sync,svc_inv,stock:19 stock:20,warehouses:3,118
+6204,warehouse-feed,svc_wh,warehouses:3,,2650
+6205,checkout-api,svc_web,carts:552,carts:551,1
+6206,report-builder,analyst,,orders:2210,1

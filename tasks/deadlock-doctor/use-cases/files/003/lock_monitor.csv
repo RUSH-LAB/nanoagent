@@ -1,0 +1,6 @@
+pid,application,user,holding,waiting_for,rows_modified
+3301,ledger-writer,svc_ledger,accounts:900,accounts:901,15
+3302,payments-api,svc_pay,accounts:901,accounts:900,6
+3303,crm-import,etl,contacts:41,contacts:42,70
+3304,newsletter-job,svc_mail,contacts:42,contacts:41,9
+3305,report-builder,analyst,,accounts:901,2

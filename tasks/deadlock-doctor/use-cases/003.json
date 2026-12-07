@@ -1,0 +1,7 @@
+{
+  "prompt": "Got paged for lock waits on the accounting DB. Snapshot from the monitor is in lock_monitor.csv. Ledger-writer and payments-api sessions must never be killed, everything else is fair game. What should we kill?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/003/lock_monitor.csv"
+  }
+}
