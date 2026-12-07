@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm new on the till and want to be sure I charge the right prices today, Friday 8 October. This week the pink tags are half off. Could you go through the items in the attached export and give me each price, and flag anything that should have been pulled?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "tagged_items.csv": "use-cases/files/004/tagged_items.csv"
+  }
+}

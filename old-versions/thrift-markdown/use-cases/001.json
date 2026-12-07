@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you work out what every item in the thrift store inventory costs for the store day, using the age markdowns and the colour of the week, or whether it has been pulled from the floor? Everything is in tests/fixtures/inventory.json in this folder; refer to it by exactly that path: the query day, the weekly colour rotation, the markdown rules (age bands with their percent off, the pull age, the colour-of-the-week percent and the minimum price), and the twelve items, t01 through t12, each with its tag colour, original price and the day it was tagged. Use the price-day skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "tests/fixtures/inventory.json": "use-cases/files/001/tests/fixtures/inventory.json"
-  }
-}

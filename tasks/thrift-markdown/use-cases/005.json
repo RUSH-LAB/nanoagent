@@ -1,0 +1,7 @@
+{
+  "prompt": "Saturday sale day! Orange tags are this week's half price. What does each of these sell for today (15 January) and what should go to the back? I've attached the till export.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "tagged_items.csv": "use-cases/files/005/tagged_items.csv"
+  }
+}
