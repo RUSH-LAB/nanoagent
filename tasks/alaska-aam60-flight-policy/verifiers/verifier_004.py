@@ -6,7 +6,7 @@ from contract import Cabin, Purpose, Relation
 
 # Signed last week, its Tuesday and Wednesday.
 TRIP = trip(
-    "ANC", "DEN", dated("+14d>mon"), dated("+0d"),
+    "ANC", "DEN", dated("+14d>mon>work"), dated("+0d"),
     [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-13d>mon+1d")),
      sign_off(Relation.DEPUTY_COMMISSIONER, dated("-13d>mon+2d"))],
     purpose_kind=Purpose.CONFERENCE, requested_cabin=Cabin.PREMIUM_ECONOMY,

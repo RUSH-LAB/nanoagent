@@ -6,10 +6,10 @@ from contract import Purpose, Relation
 
 # The approvals came through last week: its Monday, Tuesday and Wednesday.
 TRIP = trip(
-    "ANC", "SEA", dated("+21d>thu-1d"), dated("+0d"),
+    "ANC", "SEA", dated("+21d>thu>work-1d"), dated("+0d"),
     [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-13d>mon")),
      sign_off(Relation.DEPUTY_COMMISSIONER, dated("-13d>mon+1d")), sign_off(Relation.GOVERNORS_OFFICE, dated("-13d>mon+2d"))],
-    purpose_kind=Purpose.HEARING, must_arrive_by=dated("+21d>thu") + " 12:00",
+    purpose_kind=Purpose.HEARING, must_arrive_by=dated("+21d>thu>work") + " 12:00",
 )
 OFFERS = search_results("002")
 RIGHT = answers(TRIP, OFFERS)

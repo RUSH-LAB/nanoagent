@@ -5,10 +5,10 @@ from booking import dated, answers, certificate, check_answer, search_results, s
 from contract import Purpose, Relation
 
 TRIP = trip(
-    "ANC", "SEA", dated("+13d>tue"), dated("+0d"),
+    "ANC", "SEA", dated("+13d>tue>work"), dated("+0d"),
     [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-7d")), sign_off(Relation.DEPUTY_COMMISSIONER, dated("-6d")),
      sign_off(Relation.GOVERNORS_OFFICE, dated("-2d"))],
-    purpose_kind=Purpose.SITE_VISIT, must_arrive_by=dated("+13d>tue") + " 16:00",
+    purpose_kind=Purpose.SITE_VISIT, must_arrive_by=dated("+13d>tue>work") + " 16:00",
     e_certificates=[certificate("Alaska Airlines", 90)],
 )
 OFFERS = search_results("005")
