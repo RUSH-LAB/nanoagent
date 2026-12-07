@@ -1,5 +1,5 @@
 {
-  "prompt": "Sipho Ndlovu (Senior Manager, Professional SAIs) is doing the two-week public sector audit methodology course in London, starting the {{+32d|%o}}. He flies Johannesburg to London on {{+30d|%B %o}} and asked for business because it's a long flight. He's sent his exemption form to the DG, no answer yet. He was clear that he must get to the course either way, so if business can't happen he'll take what's allowed. Kari signed his travel authority. Fares for the {{+30d|%o}} attached, what should I do?",
+  "prompt": "Sipho Ndlovu (Senior Manager, Professional SAIs) is doing the two-week public sector audit methodology course in London, starting the {{+32d>work|%o}}. He flies Johannesburg to London on {{+32d>work-2d|%B %o}} and asked for business because it's a long flight. He's sent his exemption form to the DG, no answer yet. He was clear that he must get to the course either way, so if business can't happen he'll take what's allowed. Kari signed his travel authority. Fares for the {{+32d>work-2d|%o}} attached, what should I do?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

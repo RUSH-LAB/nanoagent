@@ -3,7 +3,7 @@
 from booking import check_answer, dated, expected, trip
 
 # What the message says, as the facts the rules read.
-RECORD = trip(origin='JNB', destination='LHR', travel_date=dated('+30d'), booking_date=dated('+0d'), purpose_kind='COURSE', cabin='BUSINESS', exemption_pending=True)
+RECORD = trip(origin='JNB', destination='LHR', travel_date=dated('+32d>work-2d'), booking_date=dated('+0d'), purpose_kind='COURSE', cabin='BUSINESS', exemption_pending=True)
 EXPECTED = expected("004", RECORD)
 
 

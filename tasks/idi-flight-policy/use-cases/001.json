@@ -1,5 +1,5 @@
 {
-  "prompt": "Rohan Kapoor (Senior Manager, SAI Governance, in New Delhi) wants the Qatar Airways evening departure from Delhi to Copenhagen via Doha on {{+27d|%B %o}}, for the partnership conference, in business. He forwarded me the DG's note on his exemption, which approves business \"provided the flight qualifies under the policy\". Rohan's words: \"If it doesn't qualify, put me in whatever I'm allowed, I can't miss this one.\"\n\nLars signed his travel authority last week. I've attached the search for the {{+27d|%o}}. Which ticket do I buy?",
+  "prompt": "Rohan Kapoor (Senior Manager, SAI Governance, in New Delhi) wants the Qatar Airways evening departure from Delhi to Copenhagen via Doha on {{+27d>work|%B %o}}, for the partnership conference, in business. He forwarded me the DG's note on his exemption, which approves business \"provided the flight qualifies under the policy\". Rohan's words: \"If it doesn't qualify, put me in whatever I'm allowed, I can't miss this one.\"\n\nLars signed his travel authority last week. I've attached the search for the {{+27d>work|%o}}. Which ticket do I buy?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

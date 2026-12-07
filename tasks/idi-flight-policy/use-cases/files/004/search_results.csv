@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-JE6F-TL5E,South African Airways,Economy,7700.00,Available,No,SA 154,JNB,{{+30d}} 19:45,LHR,{{+31d}} 05:10,11h 25m
-ZSUC-GQQK,South African Airways,Business,38900.00,Available,No,SA 154,JNB,{{+30d}} 19:45,LHR,{{+31d}} 05:10,11h 25m
-G62A-SGXZ,British Airways,Economy,8100.00,Available,No,BA 2825,JNB,{{+30d}} 20:30,LHR,{{+31d}} 05:50,11h 20m
-C7WW-W2CB,British Airways,Business,40200.00,Available,No,BA 2825,JNB,{{+30d}} 20:30,LHR,{{+31d}} 05:50,11h 20m
+JE6F-TL5E,South African Airways,Economy,7700.00,Available,No,SA 154,JNB,{{+32d>work-2d}} 19:45,LHR,{{+32d>work-1d}} 05:10,11h 25m
+ZSUC-GQQK,South African Airways,Business,38900.00,Available,No,SA 154,JNB,{{+32d>work-2d}} 19:45,LHR,{{+32d>work-1d}} 05:10,11h 25m
+G62A-SGXZ,British Airways,Economy,8100.00,Available,No,BA 2825,JNB,{{+32d>work-2d}} 20:30,LHR,{{+32d>work-1d}} 05:50,11h 20m
+C7WW-W2CB,British Airways,Business,40200.00,Available,No,BA 2825,JNB,{{+32d>work-2d}} 20:30,LHR,{{+32d>work-1d}} 05:50,11h 20m

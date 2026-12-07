@@ -1,9 +1,9 @@
 Option,Airline,Cabin,Fare (NOK),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-P6Y7-XY5Y,South African Airways,Economy,8600.00,Available,No,SA 1708,JNB,{{+25d}} 20:00,AMS,{{+26d}} 06:20,11h 20m
-ZA6C-CXG8,South African Airways,Business,44000.00,Available,No,SA 1708,JNB,{{+25d}} 20:00,AMS,{{+26d}} 06:20,11h 20m
-2ZNP-6N92,KLM,Economy,8200.00,Available,No,KL 2905,JNB,{{+25d}} 21:00,AMS,{{+26d}} 07:15,11h 15m
-TXBU-XLWR,KLM,Business,41500.00,Available,No,KL 2905,JNB,{{+25d}} 21:00,AMS,{{+26d}} 07:15,11h 15m
-ER5R-TL3J,South African Airways,Economy,9100.00,Available,No,SA 1708,JNB,{{+31d}} 20:00,AMS,{{+32d}} 06:20,11h 20m
-CWCY-9TRX,South African Airways,Business,45500.00,Available,No,SA 1708,JNB,{{+31d}} 20:00,AMS,{{+32d}} 06:20,11h 20m
-YQSY-JNWH,KLM,Economy,8900.00,Available,No,KL 2905,JNB,{{+31d}} 21:00,AMS,{{+32d}} 07:15,11h 15m
-XZ3A-NG87,KLM,Business,43000.00,Available,No,KL 2905,JNB,{{+31d}} 21:00,AMS,{{+32d}} 07:15,11h 15m
+P6Y7-XY5Y,South African Airways,Economy,8600.00,Available,No,SA 1708,JNB,{{+32d>work-7d}} 20:00,AMS,{{+32d>work-6d}} 06:20,11h 20m
+ZA6C-CXG8,South African Airways,Business,44000.00,Available,No,SA 1708,JNB,{{+32d>work-7d}} 20:00,AMS,{{+32d>work-6d}} 06:20,11h 20m
+2ZNP-6N92,KLM,Economy,8200.00,Available,No,KL 2905,JNB,{{+32d>work-7d}} 21:00,AMS,{{+32d>work-6d}} 07:15,11h 15m
+TXBU-XLWR,KLM,Business,41500.00,Available,No,KL 2905,JNB,{{+32d>work-7d}} 21:00,AMS,{{+32d>work-6d}} 07:15,11h 15m
+ER5R-TL3J,South African Airways,Economy,9100.00,Available,No,SA 1708,JNB,{{+32d>work-1d}} 20:00,AMS,{{+32d>work}} 06:20,11h 20m
+CWCY-9TRX,South African Airways,Business,45500.00,Available,No,SA 1708,JNB,{{+32d>work-1d}} 20:00,AMS,{{+32d>work}} 06:20,11h 20m
+YQSY-JNWH,KLM,Economy,8900.00,Available,No,KL 2905,JNB,{{+32d>work-1d}} 21:00,AMS,{{+32d>work}} 07:15,11h 15m
+XZ3A-NG87,KLM,Business,43000.00,Available,No,KL 2905,JNB,{{+32d>work-1d}} 21:00,AMS,{{+32d>work}} 07:15,11h 15m
