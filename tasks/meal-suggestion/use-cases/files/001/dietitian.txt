@@ -1,6 +1,0 @@
-Targets from the dietitian, for dinner
-
-Diet: vegetarian
-Protein: at least 65 g
-Calories: no more than 1600 kcal
-Fibre: at least 20 g

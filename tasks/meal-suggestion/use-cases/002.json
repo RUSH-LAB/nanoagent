@@ -1,10 +1,9 @@
 {
-  "prompt": "Lunch plan please. My targets are in the note, recipes and pantry are next to it. Three dishes max, two servings of each max.",
+  "prompt": "Lunch plan please. Dairy-free and nut-free, at least 45 g protein and 25 g fibre, no more than 1100 calories, 45 g fat or 800 mg sodium. Recipes, pantry list and food sheet are attached. Three dishes max, two servings of each max.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "ingredients.csv": "use-cases/files/002/ingredients.csv",
-    "pantry.csv": "use-cases/files/002/pantry.csv",
-    "recipes.md": "use-cases/files/002/recipes.md",
-    "targets.txt": "use-cases/files/002/targets.txt"
+    "food-sheet.csv": "use-cases/files/002/food-sheet.csv",
+    "pantry.txt": "use-cases/files/002/pantry.txt",
+    "recipes.md": "use-cases/files/002/recipes.md"
   }
 }

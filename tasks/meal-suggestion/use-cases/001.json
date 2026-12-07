@@ -1,10 +1,9 @@
 {
-  "prompt": "I'm trying to plan tonight's dinner and I keep going round in circles. My dietitian's targets are in the folder with our family recipe book, which has everyone's ratings, and what's in the pantry. I don't want to cook more than three different dishes, or more than three servings of any one of them. What should I cook, and how many servings of each?",
+  "prompt": "I'm trying to plan tonight's dinner and I keep going round in circles. My dietitian has me vegetarian, with at least 65 grams of protein and 20 grams of fibre, and no more than 1600 calories. Our family recipe book with everyone's ratings is in the folder, with my food sheet and what's in the pantry. I don't want to cook more than three different dishes, or more than three servings of any one of them. What should I cook, and how many servings of each?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "dietitian.txt": "use-cases/files/001/dietitian.txt",
-    "ingredients.csv": "use-cases/files/001/ingredients.csv",
-    "pantry.csv": "use-cases/files/001/pantry.csv",
+    "food-sheet.csv": "use-cases/files/001/food-sheet.csv",
+    "pantry.txt": "use-cases/files/001/pantry.txt",
     "recipes.md": "use-cases/files/001/recipes.md"
   }
 }

@@ -1,12 +1,16 @@
-"""Use case 005 of meal-suggestion: lunch for the sender's partner, the diet and nutrient limits in the nutritionist's
-note, the caps in the forwarded message."""
+"""Use case 005 of meal-suggestion: lunch, the goals told in the prompt."""
 
-from meals import CASES, Kitchen, answer, check_plan, optimal_plans, targets
+from meals import CASES, Kitchen, answer, check_plan, optimal_plans
 
-FOLDER = CASES / "files/005"
-# The meal and the caps on dishes and servings as the message tells them; the diet and limits from the note.
-GOALS = {"meal": "lunch", "max_dishes": 4, "max_servings_per_dish": 3, **targets(FOLDER / "nutritionist.txt")}
-PLANS = optimal_plans(Kitchen(FOLDER), GOALS)
+# The goals as the prompt tells them.
+GOALS = {
+    "meal": "lunch",
+    "diet": ["vegetarian", "gluten-free", "sesame-free"],
+    "max_dishes": 4,
+    "max_servings_per_dish": 3,
+    "nutrients": {"protein_g": {"min": 65}, "fiber_g": {"min": 35}, "sodium_mg": {"max": 1100}},
+}
+PLANS = optimal_plans(Kitchen(CASES / "files/005"), GOALS)
 EXPECTED = answer(PLANS)
 
 

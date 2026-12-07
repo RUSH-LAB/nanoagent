@@ -11,15 +11,17 @@ from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
 
-NUTRIENTS = ["kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sodium_mg"]
+# The food sheet's column, per 100 g, for each nutrient.
+COLUMNS = {"kcal": "Calories", "protein_g": "Protein (g)", "carbs_g": "Carbs (g)", "fat_g": "Fat (g)", "fiber_g": "Fibre (g)", "sodium_mg": "Sodium (mg)"}
+NUTRIENTS = list(COLUMNS)
 EXCLUDES = {
-    "vegetarian": {"meat", "poultry", "fish", "shellfish", "gelatin", "animal_rennet"},
-    "vegan": {"meat", "poultry", "fish", "shellfish", "gelatin", "animal_rennet", "dairy", "egg", "honey"},
-    "pescatarian": {"meat", "poultry", "gelatin"},
+    "vegetarian": {"meat", "poultry", "fish", "shellfish", "gelatine", "animal rennet"},
+    "vegan": {"meat", "poultry", "fish", "shellfish", "gelatine", "animal rennet", "dairy", "egg", "honey"},
+    "pescatarian": {"meat", "poultry", "gelatine"},
     "dairy-free": {"dairy"},
     "egg-free": {"egg"},
     "gluten-free": {"gluten"},
-    "nut-free": {"tree_nut", "peanut"},
+    "nut-free": {"tree nuts", "peanuts"},
     "soy-free": {"soy"},
     "sesame-free": {"sesame"},
 }
@@ -32,7 +34,8 @@ def rows(path):
 
 
 UNITS = {"g": "g", "ml": "ml", "tbsp": "tbsp", "piece": "piece", "pieces": "piece", "slice": "slice", "slices": "slice", "clove": "clove", "cloves": "clove", "serving": "serving", "servings": "serving"}
-LABELS = {"Calories": "kcal", "Protein": "protein_g", "Carbs": "carbs_g", "Fat": "fat_g", "Fibre": "fiber_g", "Sodium": "sodium_mg"}
+# The pantry list's units: grams, millilitres, or a count of pieces or slices.
+PANTRY_UNITS = {"g": ("g", 1), "kg": ("g", 1000), "ml": ("ml", 1), "litre": ("ml", 1000), "litres": ("ml", 1000), "piece": ("piece", 1), "pieces": ("piece", 1), "slice": ("slice", 1), "slices": ("slice", 1)}
 
 
 def number(text):
@@ -63,29 +66,28 @@ def recipe_book(path):
     return recipes
 
 
-def targets(path):
-    """A note of targets as the goals it gives: the diet and the nutrient limits."""
-    goals = {"diet": [], "nutrients": {}}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("Diet: "):
-            goals["diet"] = re.split(r", | and ", line[len("Diet: "):].strip().rstrip("."))
-        found = re.fullmatch(r"(\w+): (at least|no more than) ([\d.]+) \w+", line.strip())
-        if found:
-            goals["nutrients"].setdefault(LABELS[found[1]], {})["min" if found[2] == "at least" else "max"] = Fraction(found[3])
-    return goals
-
-
 class Kitchen:
     """A case's files: what one serving of each dish holds and what a meal takes from the pantry."""
 
     def __init__(self, folder):
         self.ingredients, self.weights = {}, {}
-        for row in rows(folder / "ingredients.csv"):
-            self.ingredients[row["name"]] = {"tags": set(row["tags"].split()), "cost": Fraction(row["cost_cents"]), **{nutrient: Fraction(row[nutrient]) for nutrient in NUTRIENTS}}
-            if row["measure"]:
-                count, unit, grams = re.fullmatch(r"([\d.]+) (\w+) = ([\d.]+) g", row["measure"]).groups()
-                self.weights[(row["name"], unit)] = Fraction(grams) / Fraction(count)
-        self.pantry = {row["ingredient"]: Fraction(row["on_hand_g"]) for row in rows(folder / "pantry.csv")}
+        for row in rows(folder / "food-sheet.csv"):
+            price = re.fullmatch(r"£(\d+\.\d\d)", row["Price per kg"])[1]
+            tags = {tag.strip() for tag in row["Contains"].split(",") if tag.strip()}
+            # cost: pence per 100 g, which is pounds per kg times 10.
+            self.ingredients[row["Food"]] = {"tags": tags, "cost": Fraction(price) * 10, **{nutrient: Fraction(row[column]) for nutrient, column in COLUMNS.items()}}
+            if row["Household measure"]:
+                count, unit, grams = re.fullmatch(r"([\d.]+) (\w+) = ([\d.]+) g", row["Household measure"]).groups()
+                self.weights[(row["Food"], unit)] = Fraction(grams) / Fraction(count)
+        self.pantry = {}
+        for line in (folder / "pantry.txt").read_text(encoding="utf-8").splitlines()[1:]:
+            if not line.strip():
+                continue
+            found = re.fullmatch(r"(.+): ([\d.]+) (\w+)", line.strip())
+            if not found:
+                raise ValueError(f"the pantry list has an unreadable line {line!r}")
+            unit, factor = PANTRY_UNITS[found[3]]
+            self.pantry[found[1]] = self.to_grams(found[1], Fraction(found[2]) * factor, unit)
         self.recipes = {recipe["name"]: recipe for recipe in recipe_book(folder / "recipes.md")}
         # Per serving of a dish, or per batch of a component: the grams of each ingredient and the servings of each
         # component it uses, leaving out optional ingredients.
@@ -101,7 +103,7 @@ class Kitchen:
                         raise ValueError(f"{name} uses a serving of {item['item']}, which is no component")
                     self.uses[name][item["item"]] = self.uses[name].get(item["item"], 0) + amount
                 else:
-                    grams = amount if item["unit"] == "g" else amount * self.weights[(item["item"], item["unit"])]
+                    grams = self.to_grams(item["item"], amount, item["unit"])
                     self.grams[name][item["item"]] = self.grams[name].get(item["item"], 0) + grams
         # Components ordered so that each comes before every component it uses.
         self.order = []
@@ -116,6 +118,10 @@ class Kitchen:
         for name, recipe in self.recipes.items():
             if recipe["kind"] == "component":
                 visit(name)
+
+    def to_grams(self, ingredient, amount, unit):
+        """amount of ingredient in unit (g, ml, tbsp, piece, slice or clove) in grams, through its household measure."""
+        return amount if unit == "g" else amount * self.weights[(ingredient, unit)]
 
     def serving(self, name):
         """Tags and nutrients of one eaten serving of the recipe name (a component's: its batch divided by makes)."""

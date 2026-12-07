@@ -1,11 +1,16 @@
-"""Use case 001 of meal-suggestion: dinner, the diet and nutrient limits in the dietitian's note, the caps in the prompt."""
+"""Use case 001 of meal-suggestion: dinner, the goals told in the prompt."""
 
-from meals import CASES, Kitchen, answer, check_plan, optimal_plans, targets
+from meals import CASES, Kitchen, answer, check_plan, optimal_plans
 
-FOLDER = CASES / "files/001"
-# The meal and the caps on dishes and servings as the prompt tells them; the diet and limits from the note.
-GOALS = {"meal": "dinner", "max_dishes": 3, "max_servings_per_dish": 3, **targets(FOLDER / "dietitian.txt")}
-PLANS = optimal_plans(Kitchen(FOLDER), GOALS)
+# The goals as the prompt tells them.
+GOALS = {
+    "meal": "dinner",
+    "diet": ["vegetarian"],
+    "max_dishes": 3,
+    "max_servings_per_dish": 3,
+    "nutrients": {"protein_g": {"min": 65}, "kcal": {"max": 1600}, "fiber_g": {"min": 20}},
+}
+PLANS = optimal_plans(Kitchen(CASES / "files/001"), GOALS)
 EXPECTED = answer(PLANS)
 
 

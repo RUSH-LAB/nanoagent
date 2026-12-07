@@ -1,9 +1,9 @@
 {
-  "prompt": "Can you sort out breakfast for me tomorrow? I'm vegan. I want at least 35 grams of protein and 20 grams of fibre, and no more than 1200 calories. I can't be bothered making more than two different things, and two servings of any one thing is my limit. My recipes and what's in the cupboard are in the folder.",
+  "prompt": "Can you sort out breakfast for me tomorrow? I'm vegan. I want at least 35 grams of protein and 20 grams of fibre, and no more than 1200 calories. I can't be bothered making more than two different things, and two servings of any one thing is my limit. My recipes, my food sheet and what's in the cupboard are in the folder.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "ingredients.csv": "use-cases/files/003/ingredients.csv",
-    "pantry.csv": "use-cases/files/003/pantry.csv",
+    "food-sheet.csv": "use-cases/files/003/food-sheet.csv",
+    "pantry.txt": "use-cases/files/003/pantry.txt",
     "recipes.md": "use-cases/files/003/recipes.md"
   }
 }
