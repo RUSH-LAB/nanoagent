@@ -1,0 +1,6 @@
+_ > review.ReviewConfig:
+
+# The site's folder, relative to the project root unless absolute; emptied first. outputs/ is git-ignored.
+site: outputs/review
+# Tasks whose EXPECTED are computed at once, each in its own environment.
+parallel: 8
