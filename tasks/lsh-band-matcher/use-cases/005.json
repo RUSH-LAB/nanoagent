@@ -1,0 +1,7 @@
+{
+  "prompt": "Re-ran the signature job overnight, new dump is signatures.jsonl. Can you check which documents are LSH candidates for incoming-0219-03 at 32 bands x 4 rows?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/005/signatures.jsonl"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "If we switched the LSH layout to 16 bands of 8 rows, which docs in signatures.jsonl would still be candidates for incoming-0219-03? Need the bands they collide in too.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/002/signatures.jsonl"
+  }
+}

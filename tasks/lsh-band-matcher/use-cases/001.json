@@ -1,0 +1,7 @@
+{
+  "prompt": "Our near-duplicate check dumped MinHash signatures to signatures.jsonl (128 permutations). With our usual 32 bands of 4 rows, which documents would come up as candidates for the new one, incoming-0219-03, and in which bands?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/001/signatures.jsonl"
+  }
+}
