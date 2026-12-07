@@ -1,5 +1,5 @@
 {
-  "prompt": "what were 12000 russian rubles worth in euros on 1 June 2022, at the european central bank's rate?",
+  "prompt": "found 12000 rubles in an old travel wallet from when I got back from Moscow on 1 june 2022. what were they worth in euros that day at the european central bank's rate?",
   "verifier": "verifiers/verifier_004.py",
   "hosts": [
     "www.ecb.europa.eu",
