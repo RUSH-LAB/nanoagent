@@ -1,0 +1,21 @@
+TRAVEL AUTHORIZATION
+
+Traveler: Samuel Okoro
+Traveler ID: E9061
+Organization: U.S. Geological Survey, Pasadena office
+Traveler type: Federal civilian employee
+
+TRIP
+Travel status begins: 2027-03-02 05:30
+Travel status ends: 2027-03-07 20:00
+TDY location: Denver / Aurora (Denver / Adams / Arapahoe / Jefferson)
+M&IE rate: $92.00 per day
+
+AIR RESERVATION, ONE WAY OUTBOUND
+From: LAX, Los Angeles, CA
+To: DEN, Denver, CO
+Flight 1: UA 2410 LAX 2027-03-02 08:00 to DEN 2027-03-02 11:25, 145 minutes in the air
+Scheduled journey time: 2h 25m (145 minutes), stops and changes of planes included
+Requested cabin: Economy
+Capacity-controlled (_CA) seats: available
+Public fare quote: Sagebrush Air (SG), $96.00 one way, open to the general public, adds $20.99 of other trip costs

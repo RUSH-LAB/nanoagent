@@ -1,0 +1,22 @@
+TRAVEL AUTHORIZATION
+
+Traveler: Mei-Lin Chang
+Traveler ID: E8830
+Organization: Department of Commerce, National Institute of Standards and Technology
+Traveler type: Federal civilian employee
+
+TRIP
+Travel status begins: 2027-03-01 07:00
+Travel status ends: 2027-03-06 21:00
+TDY location: Tokyo, Japan (OCONUS: State Department rate, not in this snapshot)
+M&IE rate: none listed (outside the continental US)
+
+AIR RESERVATION, ONE WAY OUTBOUND
+From: DCA, Washington National, VA
+To: HND, Tokyo Haneda, Japan
+Flight 1: UA 1712 DCA 2027-03-01 09:00 to ORD 2027-03-01 10:00, 120 minutes in the air
+Flight 2: UA 881 ORD 2027-03-01 11:00 to HND 2027-03-02 13:00, 660 minutes in the air
+Scheduled journey time: 14h 00m (840 minutes), stops and changes of planes included
+Requested cabin: Business
+Capacity-controlled (_CA) seats: available
+Public fare quote: none

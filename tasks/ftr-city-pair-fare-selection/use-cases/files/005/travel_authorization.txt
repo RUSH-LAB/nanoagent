@@ -1,0 +1,21 @@
+TRAVEL AUTHORIZATION
+
+Traveler: Owen Patel
+Traveler ID: E3374
+Organization: NOAA, Oceanic and Atmospheric Research (Silver Spring)
+Traveler type: Federal civilian employee
+
+TRIP
+Travel status begins: 2026-12-16 05:15
+Travel status ends: 2026-12-16 17:15
+TDY location: Boulder / Broomfield
+M&IE rate: $80.00 per day
+
+AIR RESERVATION, ONE WAY OUTBOUND
+From: DCA, Washington National, VA
+To: DEN, Denver, CO
+Flight 1: UA 455 DCA 2026-12-16 06:00 to DEN 2026-12-16 08:10, 250 minutes in the air
+Scheduled journey time: 4h 10m (250 minutes), stops and changes of planes included
+Requested cabin: Economy
+Capacity-controlled (_CA) seats: available
+Public fare quote: none

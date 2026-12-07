@@ -1,8 +1,8 @@
 {
-  "prompt": "Owen Patel's day trip to Boulder needs pricing. He asked: \"Quick Boulder day trip for a calibration check. I'll be gone a full 12 hours door to door, so I should get the 75% first-and-last-day meal rate, right?\" The trip record and the City Pair rows are attached.",
+  "prompt": "Owen Patel's day trip to Boulder needs pricing. He asked: \"Quick Boulder day trip for a calibration check. I'll be gone a full 12 hours door to door, so I should get the 75% first-and-last-day meal rate, right?\" His travel authorization and the City Pair rows are attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "trip.json": "use-cases/files/005/trip.json",
+    "travel_authorization.txt": "use-cases/files/005/travel_authorization.txt",
     "city_pairs.csv": "use-cases/files/005/city_pairs.csv"
   }
 }

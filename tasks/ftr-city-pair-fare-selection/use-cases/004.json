@@ -1,8 +1,8 @@
 {
-  "prompt": "Luis Ferreira needs his Sigonella trip priced. From his request: \"Port-infrastructure inspection near Sigonella. Last fiscal year I flew United for $555 on the government fare, so the same again please, it's cheaper. Premium economy if I'm allowed it on a trip this long.\" His trip.json and our city_pairs.csv are here.",
+  "prompt": "Luis Ferreira needs his Sigonella trip priced. From his request: \"Port-infrastructure inspection near Sigonella. Last fiscal year I flew United for $555 on the government fare, so the same again please, it's cheaper. Premium economy if I'm allowed it on a trip this long.\" His travel authorization and our city_pairs.csv are here.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "trip.json": "use-cases/files/004/trip.json",
+    "travel_authorization.txt": "use-cases/files/004/travel_authorization.txt",
     "city_pairs.csv": "use-cases/files/004/city_pairs.csv"
   }
 }

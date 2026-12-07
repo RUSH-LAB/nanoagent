@@ -1,0 +1,21 @@
+TRAVEL AUTHORIZATION
+
+Traveler: Priya Raman
+Traveler ID: E5103
+Organization: U.S. EPA, Region 5 (Chicago)
+Traveler type: Federal civilian employee
+
+TRIP
+Travel status begins: 2026-11-16 05:30
+Travel status ends: 2026-11-18 20:45
+TDY location: District of Columbia (with Alexandria, Arlington, Fairfax, Montgomery, Prince George's)
+M&IE rate: $92.00 per day
+
+AIR RESERVATION, ONE WAY OUTBOUND
+From: ORD, Chicago O'Hare, IL
+To: DCA, Washington National, VA
+Flight 1: UA 2214 ORD 2026-11-16 07:05 to DCA 2026-11-16 10:10, 125 minutes in the air
+Scheduled journey time: 2h 05m (125 minutes), stops and changes of planes included
+Requested cabin: Economy
+Capacity-controlled (_CA) seats: available
+Public fare quote: none

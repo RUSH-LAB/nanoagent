@@ -1,8 +1,8 @@
 {
-  "prompt": "Can you price Samuel Okoro's Denver trip for the authorization? His note says: \"Aquifer panel in Denver, most of the week. Sagebrush Air has a $96 public fare but its late arrival adds about twenty dollars of extra costs, so the difference is a wash and I would rather just fly United, the contract carrier.\" His trip details are in trip.json and I've put the City Pair award rows we use in city_pairs.csv.",
+  "prompt": "Can you price Samuel Okoro's Denver trip for the authorization? His note says: \"Aquifer panel in Denver, most of the week. Sagebrush Air has a $96 public fare but its late arrival adds about twenty dollars of extra costs, so the difference is a wash and I would rather just fly United, the contract carrier.\" His travel authorization is in this folder and I've put the City Pair award rows we use in city_pairs.csv.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "trip.json": "use-cases/files/001/trip.json",
+    "travel_authorization.txt": "use-cases/files/001/travel_authorization.txt",
     "city_pairs.csv": "use-cases/files/001/city_pairs.csv"
   }
 }

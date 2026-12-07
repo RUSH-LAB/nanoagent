@@ -1,0 +1,17 @@
+[
+ {"code": "ATL", "city_code": "ATL", "city": "Atlanta, GA", "country": "US", "conus": true},
+ {"code": "BOS", "city_code": "BOS", "city": "Boston, MA", "country": "US", "conus": true},
+ {"code": "BWI", "city_code": "WAS", "city": "Baltimore/Washington, MD", "country": "US", "conus": true},
+ {"code": "CTA", "city_code": "CTA", "city": "Catania, Italy", "country": "IT", "conus": false},
+ {"code": "DCA", "city_code": "WAS", "city": "Washington National, VA", "country": "US", "conus": true},
+ {"code": "DEN", "city_code": "DEN", "city": "Denver, CO", "country": "US", "conus": true},
+ {"code": "FCO", "city_code": "ROM", "city": "Rome Fiumicino, Italy", "country": "IT", "conus": false},
+ {"code": "FRA", "city_code": "FRA", "city": "Frankfurt, Germany", "country": "DE", "conus": false},
+ {"code": "HND", "city_code": "TYO", "city": "Tokyo Haneda, Japan", "country": "JP", "conus": false},
+ {"code": "HNL", "city_code": "HNL", "city": "Honolulu, HI", "country": "US", "conus": false},
+ {"code": "IAD", "city_code": "WAS", "city": "Washington Dulles, VA", "country": "US", "conus": true},
+ {"code": "JFK", "city_code": "NYC", "city": "New York JFK, NY", "country": "US", "conus": true},
+ {"code": "LAX", "city_code": "LAX", "city": "Los Angeles, CA", "country": "US", "conus": true},
+ {"code": "LHR", "city_code": "LON", "city": "London Heathrow, UK", "country": "GB", "conus": false},
+ {"code": "ORD", "city_code": "CHI", "city": "Chicago O'Hare, IL", "country": "US", "conus": true}
+]

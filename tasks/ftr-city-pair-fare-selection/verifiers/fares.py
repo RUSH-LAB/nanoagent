@@ -1,6 +1,8 @@
 """The five cases' shared solver (copied into tasks/ftr-city-pair-fare-selection/verifiers/fares.py): a case's travel
-authorization (trip.json) and GSA City Pair awards file (city_pairs.csv), turned into the student's world and scenario
-and priced by the student's rules.oracle, and the check of the final reply's answer."""
+authorization as the travel system prints it (travel_authorization.txt) and GSA City Pair awards file (city_pairs.csv),
+turned into the student's world and scenario and priced by the student's rules.oracle, and the check of the final
+reply's answer. airports.json (the student's) gives each airport's city code, country and whether it is in the
+continental US."""
 
 import csv
 import json
@@ -10,32 +12,59 @@ from pathlib import Path
 from rules import oracle
 from world import day_number, route_key, stamp_minutes
 
-FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+HERE = Path(__file__).resolve().parent
+FILES = HERE.parent / "use-cases" / "files"
+AIRPORTS = {a["code"]: a for a in json.loads((HERE / "airports.json").read_text(encoding="utf-8"))}
 CABIN = {"economy": "economy", "premium_economy": "premium economy", "business": "business"}
 DECISION = {"use_contract_fare": "contract fare", "use_non_contract_fare": "non-contract fare"}
+TRAVELER = {"Federal civilian employee": "federal_civilian", "District of Columbia Courts employee": "dc_courts",
+            "Contractor": "contractor", "District of Columbia government employee": "dc_government"}
+REQUESTED = {"Economy": "economy", "Premium economy": "premium_economy", "Business": "business", "First": "first"}
 
 
 def dollars(cents):
     return f"{cents // 100}.{cents % 100:02d}"
 
 
+def cents(text):
+    whole, _, part = text.replace(",", "").partition(".")
+    return int(whole) * 100 + int((part + "00")[:2])
+
+
+def field(form, label):
+    return re.search(rf"^{re.escape(label)}:\s*(.+)$", form, re.M)[1].strip()
+
+
 def load(case):
     """The student's world and scenario for the case."""
-    trip = json.loads((FILES / case / "trip.json").read_text(encoding="utf-8"))
+    form = (FILES / case / "travel_authorization.txt").read_text(encoding="utf-8")
     with open(FILES / case / "city_pairs.csv", encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     pairs = {}
     for row in rows:
         pairs.setdefault(route_key(row["ORIGIN_AIRPORT_ABBREV"], row["DESTINATION_AIRPORT_ABBREV"]), []).append(row)
-    rate = trip["per_diem"]["mie_rate_cents"]
-    start, end = trip["per_diem"]["travel_status_start_local"], trip["per_diem"]["travel_status_end_local"]
-    world = {"airports": {trip[end_]["code"]: trip[end_] for end_ in ("origin", "destination")},
-             "per_diem": {"trip": {"meals_usd": None if rate is None else rate // 100}}, "city_pairs": pairs}
+    flights = re.findall(r"^Flight \d+: \S+ \S+ ([A-Z]{3}) (\d{4}-\d\d-\d\d) \d\d:\d\d to ([A-Z]{3})", form, re.M)
+    origin, destination, travel_date = flights[0][0], flights[-1][2], flights[0][1]
+    rate = field(form, "M&IE rate")
+    start = field(form, "Travel status begins").replace(" ", "T")
+    end = field(form, "Travel status ends").replace(" ", "T")
+    quote = field(form, "Public fare quote")
+    offer = None
+    if quote != "none":
+        found = re.fullmatch(r".+ \((\w\w)\), \$([\d,.]+) one way, (open to the general public|government travelers "
+                             r"only), adds \$([\d,.]+) of other trip costs", quote)
+        offer = {"carrier": found[1], "fare_cents": cents(found[2]),
+                 "restricted_to_government": found[3] != "open to the general public", "added_trip_costs_cents": cents(found[4])}
+    world = {"airports": {code: AIRPORTS[code] for code in (origin, destination)},
+             "per_diem": {"trip": {"meals_usd": None if rate.startswith("none") else cents(rate.split()[0].lstrip("$")) // 100}},
+             "city_pairs": pairs}
     scenario = {
-        "scenario": case, "traveler": trip["traveler"], "origin": trip["origin"]["code"],
-        "destination": trip["destination"]["code"], "travel_date": trip["travel_date"],
-        "requested_cabin": trip["requested_cabin"], "scheduled_journey_minutes": trip["scheduled_journey_minutes"],
-        "ca_seats_available": trip["ca_seats_available"], "public_fare_offer": trip["public_fare_offer"],
+        "scenario": case, "traveler": {"employer_type": TRAVELER[field(form, "Traveler type")]}, "origin": origin,
+        "destination": destination, "travel_date": travel_date,
+        "requested_cabin": REQUESTED[field(form, "Requested cabin")],
+        "scheduled_journey_minutes": int(re.search(r"\((\d+) minutes\)", field(form, "Scheduled journey time"))[1]),
+        "ca_seats_available": field(form, "Capacity-controlled (_CA) seats") == "available",
+        "public_fare_offer": offer,
         "per_diem": {"location_id": "trip", "travel_status_minutes": stamp_minutes(end) - stamp_minutes(start),
                      "calendar_days": day_number(end[:10]) - day_number(start[:10]) + 1},
     }
