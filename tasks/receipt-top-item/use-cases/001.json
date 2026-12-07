@@ -1,0 +1,7 @@
+{
+  "prompt": "What did I spend the most on in this grocery run? Photo of the receipt attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/001/receipt.jpg"
+  }
+}

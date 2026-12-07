@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you run the find-top-item skill on the receipt in receipt.json? The OCR JSON has width, height, tokens, and the question; each token has text and a bounding box [x0, y0, x1, y1] in pixels. y grows downward, and the tokens are in no particular order. For each printed line, words on it have nearly the same y, so order them by x to read the line. Each item line is the item name (one to three words), then the quantity, then x, then the unit price, then the line total at the right. After the items are the SUBTOTAL, TAX 8.25%, and TOTAL lines. Compare the printed line totals and submit the full name of the item with the highest line total, exactly as printed. Put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "receipt.json": "use-cases/files/001/receipt.json"
-  }
-}

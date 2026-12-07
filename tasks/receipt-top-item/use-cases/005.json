@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's a receipt from yesterday. What's the single biggest line item?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/005/receipt.jpg"
+  }
+}
