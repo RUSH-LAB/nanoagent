@@ -1,0 +1,8 @@
+{
+  "prompt": "Writing the postmortem for this afternoon's incident. From the attached alert export and the dependency map, which service was the root cause, how many alerting services failed because of it, and which alerts were independent of it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/004/dependencies.csv",
+    "alerts.csv": "use-cases/files/004/alerts.csv"
+  }
+}

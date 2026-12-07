@@ -1,0 +1,8 @@
+{
+  "prompt": "can you find the root cause for me? alerts and the service dependency list are attached. also how many alerting services it took down and whether anything else is failing on its own",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/003/dependencies.csv",
+    "alerts.csv": "use-cases/files/003/alerts.csv"
+  }
+}

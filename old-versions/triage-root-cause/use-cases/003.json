@@ -1,4 +1,0 @@
-{
-  "prompt": "Small staging outage, here's everything that was involved:\n\ndb-x: alerted 12:02:00, no deps\napi-x: alerted 12:03:00, calls db-x\nweb-x: alerted 12:04:00, calls api-x\ncache-y: alerted 12:01:30, no deps\napi-y: alerted 12:02:40, calls cache-y\nweb-y: alerted 12:03:30, calls api-y\nweb-z: no alert, calls api-x\n\n(all times UTC, 2026-10-31). Two chains went red at once, so which one do we call the root cause?",
-  "verifier": "verifiers/verifier_003.py"
-}

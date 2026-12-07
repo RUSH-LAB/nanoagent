@@ -1,0 +1,10 @@
+fired_at,service,alert,severity
+2026-10-31T12:01:53Z,notify-svc,HealthCheckFailing,critical
+2026-10-31T12:02:50Z,checkout-svc,HighErrorRate,critical
+2026-10-31T12:03:41Z,auth-api,HighErrorRate,critical
+2026-10-31T12:04:08Z,promo-api,HighLatency,warning
+2026-10-31T12:04:42Z,media-web,HealthCheckFailing,critical
+2026-10-31T12:06:38Z,ads-api,HealthCheckFailing,critical
+2026-10-31T12:07:53Z,identity-web,HighLatency,warning
+2026-10-31T12:09:10Z,media-web,HighErrorRate,critical
+2026-10-31T12:14:16Z,identity-web,HealthCheckFailing,critical

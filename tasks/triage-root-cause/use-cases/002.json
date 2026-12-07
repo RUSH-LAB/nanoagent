@@ -1,0 +1,8 @@
+{
+  "prompt": "Lots of alerts firing at once. Dependency export and the alerts so far are attached. What's the root cause, how many alerting services is it responsible for, and are there any independent failures?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/002/dependencies.csv",
+    "alerts.csv": "use-cases/files/002/alerts.csv"
+  }
+}

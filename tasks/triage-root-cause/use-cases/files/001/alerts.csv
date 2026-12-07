@@ -1,0 +1,12 @@
+fired_at,service,alert,severity
+2026-10-31T12:02:22Z,sessions-db,HighLatency,warning
+2026-10-31T12:03:42Z,messages-cache,HighLatency,warning
+2026-10-31T12:03:47Z,ratings-api,HighErrorRate,critical
+2026-10-31T12:04:34Z,delivery-api,HighLatency,warning
+2026-10-31T12:04:40Z,cart-svc,HighErrorRate,critical
+2026-10-31T12:05:03Z,ads-svc,HealthCheckFailing,critical
+2026-10-31T12:05:05Z,orders-svc,HealthCheckFailing,critical
+2026-10-31T12:05:27Z,invoices-web,HighLatency,warning
+2026-10-31T12:05:30Z,orders-api,HighErrorRate,critical
+2026-10-31T12:05:33Z,catalog-api,HealthCheckFailing,critical
+2026-10-31T12:05:40Z,messages-cache,HealthCheckFailing,critical
