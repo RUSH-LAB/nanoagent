@@ -1,0 +1,6 @@
+[project]
+name = "zl166-ranked-choice-recounter"
+version = "0.1.0"
+description = "The Python environment of every run of the zl166-ranked-choice-recounter task."
+requires-python = ">=3.13"
+dependencies = []

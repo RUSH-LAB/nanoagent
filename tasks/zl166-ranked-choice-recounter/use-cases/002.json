@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you count our student council vote? It's ranked choice between Hughes, Nakamura and Ortiz. The seven ballots, first choice first:\n\n1. Ortiz then Hughes\n2. Ortiz\n3. Nakamura then Ortiz\n4. Ortiz then Nakamura\n5. Hughes\n6. Ortiz then Hughes then Nakamura\n7. Ortiz\n\nWho won?",
+  "verifier": "verifiers/verifier_002.py"
+}

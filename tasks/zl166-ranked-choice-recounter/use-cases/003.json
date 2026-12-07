@@ -1,0 +1,4 @@
+{
+  "prompt": "Need a ranked-choice recount for our class rep election, I think it comes down to a tie somewhere. Candidates: anna, bea, cal, dirk. Ten ballots (first choice listed first):\n\n1. anna, cal\n2. anna, dirk\n3. anna\n4. bea, cal\n5. bea, dirk\n6. bea\n7. cal, bea\n8. cal, bea\n9. dirk, anna\n10. dirk, anna\n\nWho wins, and in what order were people eliminated?",
+  "verifier": "verifiers/verifier_003.py"
+}

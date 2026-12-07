@@ -1,4 +1,0 @@
-{
-  "prompt": "rcv count please. candidates hughes, nakamura, ortiz. ballots: ortiz>hughes | ortiz | nakamura>ortiz | ortiz>nakamura | hughes | ortiz>hughes>nakamura | ortiz. winner?",
-  "verifier": "verifiers/verifier_002.py"
-}
