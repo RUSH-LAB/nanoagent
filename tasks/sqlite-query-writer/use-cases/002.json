@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you write me a SQL query that lists the customers in Canada we don't have an email address for? Name and country, sorted by name. Our bookstore database is attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "bookstore.db": "use-cases/files/002/bookstore.db"
+  }
+}

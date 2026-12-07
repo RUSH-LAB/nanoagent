@@ -1,0 +1,7 @@
+{
+  "prompt": "What query gives me the author id of everyone who has a book published in 2020 or later? Each author only once, lowest id first.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "bookstore.db": "use-cases/files/005/bookstore.db"
+  }
+}

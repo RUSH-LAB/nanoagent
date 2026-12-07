@@ -1,0 +1,7 @@
+{
+  "prompt": "I need a query for our shop database: the title, price and stock of every book with \"guide\" in its title that costs $15.50 or more and has fewer than 100 copies in stock. Cheapest first, ties alphabetically by title, and only the first 5.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "bookstore.db": "use-cases/files/001/bookstore.db"
+  }
+}

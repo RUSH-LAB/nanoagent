@@ -1,0 +1,7 @@
+{
+  "prompt": "Query please: every author whose country is something other than the USA, with their country, sorted by country and then name.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "bookstore.db": "use-cases/files/004/bookstore.db"
+  }
+}

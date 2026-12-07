@@ -1,0 +1,7 @@
+{
+  "prompt": "Need a query for the ten oldest pending orders worth more than $100: order number, date and total, oldest first (by order number when two share a date).",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "bookstore.db": "use-cases/files/003/bookstore.db"
+  }
+}
