@@ -1,5 +1,5 @@
 {
-  "prompt": "Camille Bernard, project officer in the digital rail unit, is going on mission to the signalling users' group in Amsterdam, which starts at 9:00 on {{+34d|%-d %B}}. Her mission order is signed by her head of unit and by the authorising officer. She wrote: \"Could you book me a flight from Paris to Amsterdam on {{+33d|%-d %B}}? I simply prefer flying.\" For what it's worth, the train for that trip is 505 km, €109 in first class and about 3 hours 20. The flight search is attached. What do we do?",
+  "prompt": "Camille Bernard (project officer, digital rail unit) wants to fly Paris to Amsterdam on {{+33d|%-d %B}} for the signalling users' group, which opens at 9:00 the next morning. Her words: \"I simply prefer flying.\" Her mission order has both signatures, head of unit and authorising officer. I checked the train too: 505 km, about 3 hours 20, €109 in first class. Flights attached. What do we do with this one?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
