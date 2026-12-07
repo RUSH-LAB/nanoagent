@@ -27,7 +27,7 @@ RECORD = {
     'fare_budget_cents': 0,
     'rail_fare_cents': 0,
     'rail_arrival': '',
-    'sign_offs': [{'role': 'PROJECT_MANAGER', 'name': 'Helen Achterberg', 'subject': 'TRIP', 'cabin': 'NONE'}, {'role': 'CLIENT_OR_DONOR', 'name': "Prime contractor's agreement officer, in writing", 'subject': 'TRIP', 'cabin': 'NONE'}],
+    'sign_offs': [{'role': 'PROJECT_MANAGER', 'name': 'Helen Achterberg', 'subject': 'TRIP', 'cabin': 'NONE'}, {'role': 'CLIENT_OR_DONOR', 'name': "USAID's agreement officer, in writing", 'subject': 'TRIP', 'cabin': 'NONE'}],
     'notes': ["In OPM's booking tool, an economy fare marked refundable (changed or refunded without a fee) is the fare OPM's travel service providers sell as flexible economy; an economy fare that is not refundable is a restricted saver fare."],
 }
 EXPECTED, ACCEPTED = decide("001", RECORD)
