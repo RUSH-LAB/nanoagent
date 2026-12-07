@@ -1,0 +1,9 @@
+{
+  "prompt": "Help me plan the week at the restaurant group office. meetings.csv lists the meetings, rooms.csv our rooms, busy.csv when people are out. Schedule as many meetings as will fit and save schedule.csv please.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "meetings.csv": "use-cases/files/004/meetings.csv",
+    "rooms.csv": "use-cases/files/004/rooms.csv",
+    "busy.csv": "use-cases/files/004/busy.csv"
+  }
+}

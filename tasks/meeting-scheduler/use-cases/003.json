@@ -1,0 +1,9 @@
+{
+  "prompt": "Our lab needs a schedule for the coming week. The meetings we want are in meetings.csv, the rooms in rooms.csv, and busy.csv has everyone's calendar blocks. Can you fit the most meetings you can and write schedule.csv?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "meetings.csv": "use-cases/files/003/meetings.csv",
+    "rooms.csv": "use-cases/files/003/rooms.csv",
+    "busy.csv": "use-cases/files/003/busy.csv"
+  }
+}

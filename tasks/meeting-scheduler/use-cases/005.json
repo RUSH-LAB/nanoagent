@@ -1,0 +1,9 @@
+{
+  "prompt": "Could you schedule this week's meetings for the agency team into our rooms? Everything is in meetings.csv, rooms.csv and busy.csv. Hold as many as possible, and save the plan as schedule.csv.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "meetings.csv": "use-cases/files/005/meetings.csv",
+    "rooms.csv": "use-cases/files/005/rooms.csv",
+    "busy.csv": "use-cases/files/005/busy.csv"
+  }
+}

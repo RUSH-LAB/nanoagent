@@ -1,0 +1,9 @@
+{
+  "prompt": "I have to book rooms for all of next week's meetings at the foundation and I don't think they all fit. Meetings, rooms and calendars attached. Please get as many in as possible and give me schedule.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "meetings.csv": "use-cases/files/002/meetings.csv",
+    "rooms.csv": "use-cases/files/002/rooms.csv",
+    "busy.csv": "use-cases/files/002/busy.csv"
+  }
+}
