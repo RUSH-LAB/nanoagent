@@ -1,0 +1,7 @@
+{
+  "prompt": "Before the license renewal I want to know which energy sources in the catalog are XML under a proprietary license and were updated since 2015. Can you check?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/005/.catalog/session.bin"
+  }
+}

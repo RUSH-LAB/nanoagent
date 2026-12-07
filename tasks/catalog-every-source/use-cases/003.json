@@ -1,0 +1,7 @@
+{
+  "prompt": "We're only allowed to use openly licensed sources (CC BY or CC0) that we can pull over a REST API or from a hub. Which ones in the catalog qualify, across every domain?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/003/.catalog/session.bin"
+  }
+}

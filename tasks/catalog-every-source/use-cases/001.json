@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you go through our data catalog and list every current climate source, with how each one is accessed? I'm putting together the inventory for the climate team.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/001/.catalog/session.bin"
+  }
+}

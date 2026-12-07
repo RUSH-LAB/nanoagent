@@ -1,0 +1,7 @@
+{
+  "prompt": "I need all the health and finance datasets in the catalog that come as CSV or Parquet and were updated in 2020 or later. Ids and access methods please, skip anything that's been replaced by a newer listing.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/002/.catalog/session.bin"
+  }
+}

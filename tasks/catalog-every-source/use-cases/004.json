@@ -1,0 +1,7 @@
+{
+  "prompt": "list the transport and education sources we read through sql that were updated 2022 or later",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/004/.catalog/session.bin"
+  }
+}
