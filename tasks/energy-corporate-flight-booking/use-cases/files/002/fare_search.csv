@@ -1,0 +1,25 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+20270119-20270122-01,Southwest Airlines,Round trip,Economy,No,356.24,Outbound,WN 50,SEA,2027-01-19 09:25,STL,2027-01-19 14:54,3h 29m
+20270119-20270122-01,Southwest Airlines,Round trip,Economy,No,356.24,Outbound,WN 1102,STL,2027-01-19 15:44,ORD,2027-01-19 16:33,0h 49m
+20270119-20270122-01,Southwest Airlines,Round trip,Economy,No,356.24,Return,WN 47,ORD,2027-01-22 10:55,STL,2027-01-22 11:44,0h 49m
+20270119-20270122-01,Southwest Airlines,Round trip,Economy,No,356.24,Return,WN 2561,STL,2027-01-22 13:49,SEA,2027-01-22 15:18,3h 29m
+20270119-20270122-02,Southwest Airlines,Two one-ways,Economy,No,394.55,Outbound,WN 50,SEA,2027-01-19 09:25,STL,2027-01-19 14:54,3h 29m
+20270119-20270122-02,Southwest Airlines,Two one-ways,Economy,No,394.55,Outbound,WN 1102,STL,2027-01-19 15:44,ORD,2027-01-19 16:33,0h 49m
+20270119-20270122-02,Southwest Airlines,Two one-ways,Economy,No,394.55,Return,WN 47,ORD,2027-01-22 10:55,STL,2027-01-22 11:44,0h 49m
+20270119-20270122-02,Southwest Airlines,Two one-ways,Economy,No,394.55,Return,WN 2561,STL,2027-01-22 13:49,SEA,2027-01-22 15:18,3h 29m
+20270119-20270122-03,Southwest Airlines,Round trip,Economy,Yes,459.54,Outbound,WN 50,SEA,2027-01-19 09:25,STL,2027-01-19 14:54,3h 29m
+20270119-20270122-03,Southwest Airlines,Round trip,Economy,Yes,459.54,Outbound,WN 1102,STL,2027-01-19 15:44,ORD,2027-01-19 16:33,0h 49m
+20270119-20270122-03,Southwest Airlines,Round trip,Economy,Yes,459.54,Return,WN 47,ORD,2027-01-22 10:55,STL,2027-01-22 11:44,0h 49m
+20270119-20270122-03,Southwest Airlines,Round trip,Economy,Yes,459.54,Return,WN 2561,STL,2027-01-22 13:49,SEA,2027-01-22 15:18,3h 29m
+20270119-20270122-04,United Airlines,Round trip,Economy,No,580.85,Outbound,UA 1307,SEA,2027-01-19 11:05,ORD,2027-01-19 16:35,3h 30m
+20270119-20270122-04,United Airlines,Round trip,Economy,No,580.85,Return,UA 1287,ORD,2027-01-22 10:15,SEA,2027-01-22 11:45,3h 30m
+20270119-20270122-05,United Airlines,Round trip,Economy,Yes,813.19,Outbound,UA 1307,SEA,2027-01-19 11:05,ORD,2027-01-19 16:35,3h 30m
+20270119-20270122-05,United Airlines,Round trip,Economy,Yes,813.19,Return,UA 1287,ORD,2027-01-22 10:15,SEA,2027-01-22 11:45,3h 30m
+20270119-20270122-06,United Airlines,Round trip,First,No,987.44,Outbound,UA 1307,SEA,2027-01-19 11:05,ORD,2027-01-19 16:35,3h 30m
+20270119-20270122-06,United Airlines,Round trip,First,No,987.44,Return,UA 1287,ORD,2027-01-22 10:15,SEA,2027-01-22 11:45,3h 30m
+20270119-20270122-07,Delta Air Lines,Round trip,Economy,No,610.19,Outbound,DL 2381,SEA,2027-01-19 12:40,ORD,2027-01-19 18:10,3h 30m
+20270119-20270122-07,Delta Air Lines,Round trip,Economy,No,610.19,Return,DL 2556,ORD,2027-01-22 07:30,SEA,2027-01-22 09:00,3h 30m
+20270119-20270122-08,Delta Air Lines,Round trip,Economy,Yes,878.67,Outbound,DL 2381,SEA,2027-01-19 12:40,ORD,2027-01-19 18:10,3h 30m
+20270119-20270122-08,Delta Air Lines,Round trip,Economy,Yes,878.67,Return,DL 2556,ORD,2027-01-22 07:30,SEA,2027-01-22 09:00,3h 30m
+20270119-20270122-09,Delta Air Lines,Round trip,First,Yes,1147.15,Outbound,DL 2381,SEA,2027-01-19 12:40,ORD,2027-01-19 18:10,3h 30m
+20270119-20270122-09,Delta Air Lines,Round trip,First,Yes,1147.15,Return,DL 2556,ORD,2027-01-22 07:30,SEA,2027-01-22 09:00,3h 30m

@@ -1,7 +1,0 @@
-{
-  "prompt": "Hi! I need to book a trip home for Morgan Alvarez. Morgan's on a temporary assignment in Houston (IAH) that runs 2026-09-01 through 2027-05-31, and home is Denver (DEN), about 1035 miles by road. Single, still renting the Denver apartment, last flew home on 2026-12-10. The manager signed off on this one. Morgan wants to fly out 2027-01-12 and come back 2027-01-15. Today is 2026-12-01. I ran the fare search already, it's in fares.json. What should I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "fares.json": "use-cases/files/001/fares.json"
-  }
-}

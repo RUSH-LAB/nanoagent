@@ -1,7 +1,0 @@
-{
-  "prompt": "Luis Ferreira (assignment in Las Vegas, LAS, 2026-11-02 to 2027-04-30; home in Orlando, MCO, roughly 2443 miles drive) wants a home visit out 2027-01-19 and back 2027-01-21.\n\n- family status: unaccompanied, still owns the Orlando house\n- last home visit: left 2027-01-05\n- manager: approved\n- today: 2026-12-20\n\nThe search results for those days are attached as fares.json. Book him the right flight or tell me why not.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "fares.json": "use-cases/files/005/fares.json"
-  }
-}

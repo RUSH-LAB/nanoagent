@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one, it's Jan 6 - Priya Natarajan wants to fly home SEA to ORD on Jan 19, back Jan 22. she's single, keeps her place in Chicago (2,059 mi drive), assignment runs Oct 15 to June 30, last went home Nov 30, manager ok'd it. fares attached, can we book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "fare_search.csv": "use-cases/files/002/fare_search.csv"
+  }
+}

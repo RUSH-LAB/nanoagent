@@ -1,0 +1,17 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+20270112-20270115-01,American Airlines,Round trip,Economy,No,348.31,Outbound,AA 1213,IAH,2027-01-12 13:30,DFW,2027-01-12 14:15,0h 45m
+20270112-20270115-01,American Airlines,Round trip,Economy,No,348.31,Outbound,AA 313,DFW,2027-01-12 15:30,DEN,2027-01-12 16:01,1h 31m
+20270112-20270115-01,American Airlines,Round trip,Economy,No,348.31,Return,AA 2672,DEN,2027-01-15 19:55,DFW,2027-01-15 22:26,1h 31m
+20270112-20270115-01,American Airlines,Round trip,Economy,No,348.31,Return,AA 1269,DFW,2027-01-16 00:26,IAH,2027-01-16 01:11,0h 45m
+20270112-20270115-02,American Airlines,Round trip,Economy,Yes,459.76,Outbound,AA 1213,IAH,2027-01-12 13:30,DFW,2027-01-12 14:15,0h 45m
+20270112-20270115-02,American Airlines,Round trip,Economy,Yes,459.76,Outbound,AA 313,DFW,2027-01-12 15:30,DEN,2027-01-12 16:01,1h 31m
+20270112-20270115-02,American Airlines,Round trip,Economy,Yes,459.76,Return,AA 2672,DEN,2027-01-15 19:55,DFW,2027-01-15 22:26,1h 31m
+20270112-20270115-02,American Airlines,Round trip,Economy,Yes,459.76,Return,AA 1269,DFW,2027-01-16 00:26,IAH,2027-01-16 01:11,0h 45m
+20270112-20270115-03,Southwest Airlines,Two one-ways,Economy,No,280.30,Outbound,WN 2039,IAH,2027-01-12 20:00,DEN,2027-01-12 20:56,1h 56m
+20270112-20270115-03,Southwest Airlines,Two one-ways,Economy,No,280.30,Return,WN 434,DEN,2027-01-15 20:45,IAH,2027-01-15 23:41,1h 56m
+20270112-20270115-04,Southwest Airlines,Round trip,Economy,No,333.70,Outbound,WN 2039,IAH,2027-01-12 20:00,DEN,2027-01-12 20:56,1h 56m
+20270112-20270115-04,Southwest Airlines,Round trip,Economy,No,333.70,Return,WN 434,DEN,2027-01-15 20:45,IAH,2027-01-15 23:41,1h 56m
+20270112-20270115-05,Southwest Airlines,Round trip,Economy,Yes,567.29,Outbound,WN 2039,IAH,2027-01-12 20:00,DEN,2027-01-12 20:56,1h 56m
+20270112-20270115-05,Southwest Airlines,Round trip,Economy,Yes,567.29,Return,WN 434,DEN,2027-01-15 20:45,IAH,2027-01-15 23:41,1h 56m
+20270112-20270115-06,United Airlines,Round trip,Economy,Yes,319.40,Outbound,UA 1544,IAH,2027-01-12 07:10,DEN,2027-01-12 08:12,2h 02m
+20270112-20270115-06,United Airlines,Round trip,Economy,Yes,319.40,Return,UA 1871,DEN,2027-01-15 16:40,IAH,2027-01-15 19:42,2h 02m

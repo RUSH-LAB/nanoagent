@@ -1,0 +1,7 @@
+{
+  "prompt": "Home visit request for Sam Okafor, writing this on January 15. Sam's assignment is in Phoenix from November 9 through February 7, home is Boston (2,754 miles by road). Unaccompanied, the family is still in the Boston house. Last trip home left January 9, and the manager approved this one: out of PHX February 5, back February 8. Search results are attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "fare_search.csv": "use-cases/files/004/fare_search.csv"
+  }
+}
