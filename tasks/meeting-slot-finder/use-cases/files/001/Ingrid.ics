@@ -24,8 +24,8 @@ RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T100000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T110000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T100000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T110000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:ae6268e3da93b7a0449f75f0c6@google.com
 CREATED:{{-4d|%Y%m%d}}T151731Z
@@ -36,8 +36,8 @@ SUMMARY:1:1
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T140000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T150000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T140000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T150000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:70843855a4b02778299c88ac65@google.com
 CREATED:{{-5d|%Y%m%d}}T163402Z
@@ -48,8 +48,8 @@ SUMMARY:Interview
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T150000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T170000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T150000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T170000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:41c4f324346d692d644eeb63f2@google.com
 CREATED:{{-6d|%Y%m%d}}T175133Z
@@ -60,8 +60,8 @@ SUMMARY:Offsite prep
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T130000
-DTEND;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T140000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T130000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T140000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:c6ce34c273067cdcc5cd918380@google.com
 CREATED:{{-7d|%Y%m%d}}T140804Z
@@ -72,8 +72,8 @@ SUMMARY:Budget
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T110000
-DTEND;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T120000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T110000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T120000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:90889622ce1214d9edee669653@google.com
 CREATED:{{-8d|%Y%m%d}}T152535Z

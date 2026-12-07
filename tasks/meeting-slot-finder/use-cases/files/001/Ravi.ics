@@ -24,8 +24,8 @@ RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T110000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T120000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T110000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T120000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:e40cdf226ff3d0a21843a35afd@google.com
 CREATED:{{-4d|%Y%m%d}}T151731Z
@@ -36,8 +36,8 @@ SUMMARY:Standup
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T150000
-DTEND;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T160000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T150000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T160000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:52ee87403eb4448af0cae4cf5a@google.com
 CREATED:{{-5d|%Y%m%d}}T163402Z
@@ -48,8 +48,8 @@ SUMMARY:Hiring sync
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T100000
-DTEND;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T103000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T100000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T103000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:706290d8fee05f722774eec25a@google.com
 CREATED:{{-6d|%Y%m%d}}T175133Z

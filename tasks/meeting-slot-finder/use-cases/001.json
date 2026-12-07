@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm trying to get Marcus, Ingrid and Ravi in a room for a two and a half hour working session, some time from {{+7d>mon|%A %B %o}} through {{+7d>mon+2d|%A the %o}}. Anything between 8 in the morning and 6 in the evening is fair game. I've exported all three of their Google calendars into the folder. What's the earliest block that works for everyone?",
+  "prompt": "I'm trying to get Marcus, Ingrid and Ravi in a room for a two and a half hour working session, some time from {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%A %B %o}} through {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%A the %o}}. Anything between 8 in the morning and 6 in the evening is fair game. I've exported all three of their Google calendars into the folder. What's the earliest block that works for everyone?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

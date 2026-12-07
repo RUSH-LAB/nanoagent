@@ -21,9 +21,9 @@ END:VTIMEZONE
 BEGIN:VEVENT
 CLASS:PUBLIC
 CREATED:{{-4d|%Y%m%d}}T151731Z
-DTEND;TZID="Eastern Standard Time":{{+7d>mon-7d|%Y%m%d}}T100000
+DTEND;TZID="Eastern Standard Time":{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon-14d>work>mon>work>mon|%Y%m%d}}T100000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
-DTSTART;TZID="Eastern Standard Time":{{+7d>mon-7d|%Y%m%d}}T093000
+DTSTART;TZID="Eastern Standard Time":{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon-14d>work>mon>work>mon|%Y%m%d}}T093000
 LAST-MODIFIED:{{-4d|%Y%m%d}}T151731Z
 PRIORITY:5
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -37,9 +37,9 @@ END:VEVENT
 BEGIN:VEVENT
 CLASS:PUBLIC
 CREATED:{{-5d|%Y%m%d}}T163402Z
-DTEND;TZID="Eastern Standard Time":{{+7d>mon+1d|%Y%m%d}}T110000
+DTEND;TZID="Eastern Standard Time":{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+1d|%Y%m%d}}T110000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
-DTSTART;TZID="Eastern Standard Time":{{+7d>mon+1d|%Y%m%d}}T103000
+DTSTART;TZID="Eastern Standard Time":{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+1d|%Y%m%d}}T103000
 LAST-MODIFIED:{{-5d|%Y%m%d}}T163402Z
 PRIORITY:5
 SEQUENCE:0

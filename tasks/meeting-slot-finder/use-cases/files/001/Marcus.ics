@@ -24,8 +24,8 @@ RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T090000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T103000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T090000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T103000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:8bde177e6c63070d97727e7ac0@google.com
 CREATED:{{-4d|%Y%m%d}}T151731Z
@@ -36,8 +36,8 @@ SUMMARY:Planning
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T130000
-DTEND;TZID=America/Chicago:{{+7d>mon|%Y%m%d}}T140000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T130000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon|%Y%m%d}}T140000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:6ec5809f0f55ce59723291765a@google.com
 CREATED:{{-5d|%Y%m%d}}T163402Z
@@ -48,8 +48,8 @@ SUMMARY:Lunch with vendor
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T090000
-DTEND;TZID=America/Chicago:{{+7d>mon+1d|%Y%m%d}}T103000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T090000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+1d|%Y%m%d}}T103000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:55e86ca21faf90210ed1b93baf@google.com
 CREATED:{{-6d|%Y%m%d}}T175133Z
@@ -60,8 +60,8 @@ SUMMARY:Design review
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T090000
-DTEND;TZID=America/Chicago:{{+7d>mon+2d|%Y%m%d}}T110000
+DTSTART;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T090000
+DTEND;TZID=America/Chicago:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+2d|%Y%m%d}}T110000
 DTSTAMP:{{-1d|%Y%m%d}}T153012Z
 UID:2c87a9b12d1b2e654ba62cdd10@google.com
 CREATED:{{-7d|%Y%m%d}}T140804Z

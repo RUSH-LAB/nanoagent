@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm setting up the kickoff with the new vendor and need Sophie, Kwame and Lin together for an hour and a half. Any day from {{+7d>mon|%A %B %o}} to {{+7d>mon+4d|%A %B %o}} is fine, as long as it's between 9 and 5. I pulled their calendars out of Outlook and saved them in the folder. What's the earliest time I can send the invite for?",
+  "prompt": "I'm setting up the kickoff with the new vendor and need Sophie, Kwame and Lin together for an hour and a half. Any day from {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon|%A %B %o}} to {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%A %B %o}} is fine, as long as it's between 9 and 5. I pulled their calendars out of Outlook and saved them in the folder. What's the earliest time I can send the invite for?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
