@@ -1,0 +1,123 @@
+{
+  "users": [
+    "ivan",
+    "jo",
+    "kai"
+  ],
+  "actions": [
+    "read",
+    "write"
+  ],
+  "groups": [
+    {
+      "group_id": "staff",
+      "member_users": [
+        "ivan",
+        "jo",
+        "kai"
+      ]
+    },
+    {
+      "group_id": "legal",
+      "member_users": [
+        "jo"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "drive",
+      "parent_id": null
+    },
+    {
+      "resource_id": "drive/legal",
+      "parent_id": "drive",
+      "inherit": false
+    },
+    {
+      "resource_id": "drive/legal/contracts",
+      "parent_id": "drive/legal"
+    },
+    {
+      "resource_id": "drive/legal/contracts/2024",
+      "parent_id": "drive/legal/contracts"
+    },
+    {
+      "resource_id": "drive/legal/contracts/archive",
+      "parent_id": "drive/legal/contracts",
+      "inherit": false
+    },
+    {
+      "resource_id": "drive/shared",
+      "parent_id": "drive"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "staff-read",
+      "principal_type": "group",
+      "principal_id": "staff",
+      "resource_id": "drive",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "ivan-deny",
+      "principal_type": "user",
+      "principal_id": "ivan",
+      "resource_id": "drive",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "legal-read",
+      "principal_type": "group",
+      "principal_id": "legal",
+      "resource_id": "drive/legal",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "legal-write",
+      "principal_type": "group",
+      "principal_id": "legal",
+      "resource_id": "drive/legal",
+      "actions": [
+        "write"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "kai-contracts",
+      "principal_type": "user",
+      "principal_id": "kai",
+      "resource_id": "drive/legal/contracts",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "shared-write",
+      "principal_type": "group",
+      "principal_id": "staff",
+      "resource_id": "drive/shared",
+      "actions": [
+        "write"
+      ],
+      "effect": "allow",
+      "propagate": true
+    }
+  ]
+}

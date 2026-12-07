@@ -1,0 +1,103 @@
+{
+  "users": [
+    "kim",
+    "lee",
+    "max"
+  ],
+  "actions": [
+    "approve",
+    "view"
+  ],
+  "groups": [
+    {
+      "group_id": "finance",
+      "member_users": [
+        "kim"
+      ]
+    },
+    {
+      "group_id": "auditors",
+      "member_users": [
+        "lee"
+      ],
+      "member_groups": [
+        "finance"
+      ]
+    },
+    {
+      "group_id": "interns",
+      "member_users": [
+        "max"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "ledger",
+      "parent_id": null
+    },
+    {
+      "resource_id": "ledger/q3",
+      "parent_id": "ledger"
+    },
+    {
+      "resource_id": "ledger/q4",
+      "parent_id": "ledger"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "view-all",
+      "principal_type": "group",
+      "principal_id": "auditors",
+      "resource_id": "ledger",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "kim-approve-q4",
+      "principal_type": "user",
+      "principal_id": "kim",
+      "resource_id": "ledger/q4",
+      "actions": [
+        "approve"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "auditor-no-approve",
+      "principal_type": "group",
+      "principal_id": "auditors",
+      "resource_id": "ledger",
+      "actions": [
+        "approve"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "intern-view",
+      "principal_type": "group",
+      "principal_id": "interns",
+      "resource_id": "ledger",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "max-q4",
+      "principal_type": "user",
+      "principal_id": "max",
+      "resource_id": "ledger/q4",
+      "actions": [
+        "approve",
+        "view"
+      ],
+      "effect": "allow"
+    }
+  ]
+}

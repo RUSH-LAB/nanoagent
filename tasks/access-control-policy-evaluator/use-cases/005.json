@@ -1,0 +1,7 @@
+{
+  "prompt": "We're setting up the new project space. Nothing has been created yet, so there are no folders and no rules, only the people and groups I've put in policy.json. Can you still produce the baseline access files for the security review?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "policy.json": "use-cases/files/005/policy.json"
+  }
+}

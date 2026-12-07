@@ -1,0 +1,149 @@
+{
+  "users": [
+    "ben",
+    "carla",
+    "dev",
+    "mia"
+  ],
+  "actions": [
+    "edit",
+    "view"
+  ],
+  "groups": [
+    {
+      "group_id": "Design",
+      "member_users": [
+        "mia",
+        "ben"
+      ]
+    },
+    {
+      "group_id": "all-staff",
+      "member_users": [
+        "carla",
+        "dev"
+      ],
+      "member_groups": [
+        "Design"
+      ]
+    },
+    {
+      "group_id": "contractors",
+      "member_users": [
+        "dev"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "Clients",
+      "parent_id": null
+    },
+    {
+      "resource_id": "Clients/Acme",
+      "parent_id": "Clients"
+    },
+    {
+      "resource_id": "Clients/Acme/Contracts",
+      "parent_id": "Clients/Acme",
+      "inherit": false
+    },
+    {
+      "resource_id": "Clients/Acme/Invoices",
+      "parent_id": "Clients/Acme"
+    },
+    {
+      "resource_id": "Templates",
+      "parent_id": null
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "staff-view",
+      "principal_type": "group",
+      "principal_id": "all-staff",
+      "resource_id": "Clients",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "design-edit",
+      "principal_type": "group",
+      "principal_id": "Design",
+      "resource_id": "Clients",
+      "actions": [
+        "edit"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "contractors-no-edit",
+      "principal_type": "group",
+      "principal_id": "contractors",
+      "resource_id": "Clients",
+      "actions": [
+        "edit"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "dev-acme-edit",
+      "principal_type": "user",
+      "principal_id": "dev",
+      "resource_id": "Clients/Acme",
+      "actions": [
+        "edit"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "mia-contracts",
+      "principal_type": "user",
+      "principal_id": "mia",
+      "resource_id": "Clients/Acme/Contracts",
+      "actions": [
+        "edit",
+        "view"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "carla-invoices",
+      "principal_type": "user",
+      "principal_id": "carla",
+      "resource_id": "Clients/Acme/Invoices",
+      "actions": [
+        "edit",
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": false
+    },
+    {
+      "rule_id": "templates-view",
+      "principal_type": "group",
+      "principal_id": "all-staff",
+      "resource_id": "Templates",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "ben-templates",
+      "principal_type": "user",
+      "principal_id": "ben",
+      "resource_id": "Templates",
+      "actions": [
+        "edit"
+      ],
+      "effect": "allow"
+    }
+  ]
+}

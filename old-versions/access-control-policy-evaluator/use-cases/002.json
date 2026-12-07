@@ -1,7 +1,0 @@
-{
-  "prompt": "I exported our infra access policy to policy.json. Before the audit I need the full effective access matrix: decisions.csv for every user/resource/action and memberships.csv with everyone's groups. Note member_groups means the listed groups are nested inside that group.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "policy.json": "use-cases/files/002/policy.json"
-  }
-}

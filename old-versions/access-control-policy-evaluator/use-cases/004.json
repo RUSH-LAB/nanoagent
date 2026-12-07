@@ -1,4 +1,0 @@
-{
-  "prompt": "Hey, I'm trying to figure out why Kim can't approve Q4 even though we gave her a direct rule. Can you evaluate the whole thing?\n\nUsers: kim, lee, max. Actions: approve, view.\nGroups: finance has kim. auditors has lee and also contains the finance group. interns has max.\nResources: ledger (root, inherits) with ledger/q4 underneath (inherits).\nRules:\nview-all — allow, group auditors, view, on ledger, propagates\nkim-approve-q4 — allow, user kim, approve, on ledger/q4, doesn't propagate\nauditor-no-approve — deny, group auditors, approve, on ledger, propagates\nintern-view — allow, group interns, view, on ledger, doesn't propagate\nmax-approve — allow, user max, approve and view, on ledger/q4, doesn't propagate\n\nPut the results in memberships.csv and decisions.csv.",
-  "verifier": "verifiers/verifier_004.py"
-}

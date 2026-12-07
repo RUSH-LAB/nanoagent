@@ -1,4 +1,0 @@
-{
-  "prompt": "Quick access check for our wiki. Users: alice, bob, carol. Actions: read, write.\nGroups: engineering = alice, bob. contractors = carol.\nResources: wiki (top level, inherits), and wiki/hr which sits under wiki and inherits from it.\nRules:\n- wiki-read: allow engineering to read wiki, propagates to children\n- wiki-write: allow alice to write wiki, propagates\n- contractor-read: allow contractors to read wiki, does NOT propagate\n- hr-lockdown: deny engineering read+write on wiki/hr, no propagation\n\nCan you work out who can do what and give me memberships.csv and decisions.csv?",
-  "verifier": "verifiers/verifier_001.py"
-}

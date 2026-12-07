@@ -58,15 +58,14 @@
         "gus"
       ],
       "member_groups": [
-        "admins"
+        "oncall"
       ]
     }
   ],
   "resources": [
     {
       "resource_id": "prod",
-      "parent_id": null,
-      "inherit": true
+      "parent_id": null
     },
     {
       "resource_id": "prod/db",
@@ -80,8 +79,7 @@
     },
     {
       "resource_id": "staging",
-      "parent_id": null,
-      "inherit": true
+      "parent_id": null
     }
   ],
   "rules": [
@@ -153,6 +151,17 @@
         "write"
       ],
       "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "r-staging-read",
+      "principal_type": "group",
+      "principal_id": "everyone",
+      "resource_id": "staging",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
       "propagate": true
     }
   ]

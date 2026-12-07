@@ -1,4 +1,0 @@
-{
-  "prompt": "New project, nothing created yet so there are no resources and no rules. Users are pat, oscar and nia; actions read and write. Group team has oscar and includes the leads group; leads has nia. Can you still produce memberships.csv and decisions.csv for the baseline?",
-  "verifier": "verifiers/verifier_005.py"
-}
