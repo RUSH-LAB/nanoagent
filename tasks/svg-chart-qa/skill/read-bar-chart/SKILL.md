@@ -26,6 +26,7 @@ The chart is a vertical bar chart in SVG with no value labels on the bars, so ev
 - How much larger one category is than another: the first named minus the second named.
 - How many categories are above a number: count the bars strictly greater than it.
 - Which category is largest or smallest: its label.
+- The largest or smallest value: that bar's value.
 
 ## Output format
 

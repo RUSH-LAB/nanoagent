@@ -34,8 +34,9 @@ def answer(case, name, kind, targets=(), threshold=None):
         return str(value[targets[0]] - value[targets[1]])
     if kind == "count_above":
         return str(sum(each > threshold for _, each in bars))
-    pick = max if kind == "largest" else min
-    return pick(bars, key=lambda bar: bar[1])[0]
+    pick = max if kind.startswith("largest") else min
+    label, each = pick(bars, key=lambda bar: bar[1])
+    return str(each) if kind.endswith("_value") else label
 
 
 def expected(case, name, kind, targets=(), threshold=None):
