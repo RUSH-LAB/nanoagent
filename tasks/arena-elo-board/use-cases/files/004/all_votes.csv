@@ -1,43 +1,43 @@
 battle_id,timestamp,model_a,model_b,winner,voter
-4c1264c885a1,2025-03-14 09:08:48,ember-3b,harbor-405b,model_b,2e2992ef
-087602b13fc2,2025-03-14 09:16:18,ember-3b,basil-13b,model_b,0255c5d0
-6f75bf4bb045,2025-03-14 09:49:06,basil-13b,fjord-34b,model_b,3885e747
-f2cf4b13a24f,2025-03-14 10:06:34,harbor-405b,cedar-70b,model_b,62fa0ae4
-8245c47ce620,2025-03-14 10:11:56,basil-13b,garnet-9b,model_a,0255c5d0
-2cbddc5df350,2025-03-14 10:23:15,cedar-70b,basil-13b,model_a,fbb75851
-df1be63ddb72,2025-03-14 10:36:20,garnet-9b,cedar-70b,model_b,0255c5d0
-ed8e17f0fd9e,2025-03-14 10:51:44,harbor-405b,fjord-34b,model_a,2e2992ef
-a784231fb3f5,2025-03-14 11:14:36,dune-8x7b,harbor-405b,model_b,2e2992ef
-56f455d272a4,2025-03-14 11:27:26,garnet-9b,ember-3b,model_a,3885e747
-cd64a6d8b40b,2025-03-14 11:52:55,dune-8x7b,harbor-405b,model_b,9b98e8e5
-257bf65d9cbe,2025-03-14 12:04:04,fjord-34b,basil-13b,model_a,9b98e8e5
-def38879f8d1,2025-03-14 12:05:32,garnet-9b,basil-13b,model_b,0255c5d0
-9f8352fb9389,2025-03-14 12:35:20,basil-13b,dune-8x7b,model_b,2e2992ef
-faa39880490d,2025-03-14 12:43:59,aurora-7b,basil-13b,model_a,62fa0ae4
-518e71b3730f,2025-03-14 13:09:40,dune-8x7b,dune-8x7b,model_a,62fa0ae4
-6c2282ca6e1f,2025-03-14 13:29:08,basil-13b,aurora-7b,model_a,3885e747
-c627aec4e1c8,2025-03-14 13:33:56,aurora-7b,basil-13b,model_a,3885e747
-f33738d16522,2025-03-14 08:34:27,ember-3b,garnet-9b,tie,62fa0ae4
-216b4e3441a1,2025-03-14 08:38:15,ember-3b,fjord-34b,tie (bothbad),fbb75851
-8a31de4bbfa5,2025-03-14 08:51:51,ember-3b,cedar-70b,model_b,62fa0ae4
-8a6afebfb728,2025-03-14 09:04:08,dune-8x7b,cedar-70b,model_b,fbb75851
-8c075f7b71a8,2025-03-14 09:29:40,fjord-34b,cedar-70b,model_b,62fa0ae4
-16789312dbdd,2025-03-14 09:39:43,basil-13b,ember-3b,model_a,3885e747
-23b2edd52105,2025-03-14 09:53:23,fjord-34b,harbor-405b,model_a,62fa0ae4
-9429a3b4cdcd,2025-03-14 10:20:09,basil-13b,dune-8x7b,tie (bothbad),3885e747
-ab2a522710b8,2025-03-14 10:42:15,ember-3b,cedar-70b,model_b,fbb75851
-08371cc1090c,2025-03-14 10:46:57,harbor-405b,garnet-9b,tie (bothbad),fbb75851
-49eba246db1e,2025-03-14 10:57:24,garnet-9b,fjord-34b,tie,2e2992ef
-3683eb5fa8f7,2025-03-14 11:04:43,basil-13b,harbor-405b,model_b,0255c5d0
-6e16e8faa75a,2025-03-14 11:38:25,cedar-70b,aurora-7b,model_b,2e2992ef
-6c5f385d83e8,2025-03-14 12:08:29,aurora-7b,cedar-70b,model_b,62fa0ae4
-23ca7475f4c9,2025-03-14 12:11:40,aurora-7b,fjord-34b,model_a,62fa0ae4
-4220ff749848,2025-03-14 12:12:23,basil-13b,aurora-7b,model_a,3885e747
-fb41dd3ea725,2025-03-14 12:16:36,cedar-70b,fjord-34b,model_a,62fa0ae4
-8c075f7b71a8,2025-03-14 12:24:04,fjord-34b,cedar-70b,model_a,0255c5d0
-3aa078ea31e1,2025-03-14 12:29:34,harbor-405b,basil-13b,model_b,0255c5d0
-357adb260f26,2025-03-14 12:50:05,basil-13b,ember-3b,model_b,fbb75851
-0bfc5f4131e6,2025-03-14 12:53:11,fjord-34b,aurora-7b,tie,2e2992ef
-6eccf6c74746,2025-03-14 12:56:14,dune-8x7b,basil-13b,tie (bothbad),2e2992ef
-38903aebdf5e,2025-03-14 13:17:02,harbor-405b,basil-13b,model_b,2e2992ef
-3998c3ff24e1,2025-03-14 13:24:09,dune-8x7b,cedar-70b,tie,9b98e8e5
+4c1264c885a1,2025-03-14 09:08:48,gemma-2-9b-it,llama-3.1-8b-instruct,model_b,2e2992ef
+087602b13fc2,2025-03-14 09:16:18,gemma-2-9b-it,deepseek-v3,model_b,0255c5d0
+6f75bf4bb045,2025-03-14 09:49:06,deepseek-v3,gpt-4o-mini-2024-07-18,model_b,3885e747
+f2cf4b13a24f,2025-03-14 10:06:34,llama-3.1-8b-instruct,gemini-1.5-flash-002,model_b,62fa0ae4
+8245c47ce620,2025-03-14 10:11:56,deepseek-v3,llama-3.1-405b-instruct,model_a,0255c5d0
+2cbddc5df350,2025-03-14 10:23:15,gemini-1.5-flash-002,deepseek-v3,model_a,fbb75851
+df1be63ddb72,2025-03-14 10:36:20,llama-3.1-405b-instruct,gemini-1.5-flash-002,model_b,0255c5d0
+ed8e17f0fd9e,2025-03-14 10:51:44,llama-3.1-8b-instruct,gpt-4o-mini-2024-07-18,model_a,2e2992ef
+a784231fb3f5,2025-03-14 11:14:36,gemma-2-27b-it,llama-3.1-8b-instruct,model_b,2e2992ef
+56f455d272a4,2025-03-14 11:27:26,llama-3.1-405b-instruct,gemma-2-9b-it,model_a,3885e747
+cd64a6d8b40b,2025-03-14 11:52:55,gemma-2-27b-it,llama-3.1-8b-instruct,model_b,9b98e8e5
+257bf65d9cbe,2025-03-14 12:04:04,gpt-4o-mini-2024-07-18,deepseek-v3,model_a,9b98e8e5
+def38879f8d1,2025-03-14 12:05:32,llama-3.1-405b-instruct,deepseek-v3,model_b,0255c5d0
+9f8352fb9389,2025-03-14 12:35:20,deepseek-v3,gemma-2-27b-it,model_b,2e2992ef
+faa39880490d,2025-03-14 12:43:59,claude-3-5-haiku-20241022,deepseek-v3,model_a,62fa0ae4
+518e71b3730f,2025-03-14 13:09:40,gemma-2-27b-it,gemma-2-27b-it,model_a,62fa0ae4
+6c2282ca6e1f,2025-03-14 13:29:08,deepseek-v3,claude-3-5-haiku-20241022,model_a,3885e747
+c627aec4e1c8,2025-03-14 13:33:56,claude-3-5-haiku-20241022,deepseek-v3,model_a,3885e747
+f33738d16522,2025-03-14 08:34:27,gemma-2-9b-it,llama-3.1-405b-instruct,tie,62fa0ae4
+216b4e3441a1,2025-03-14 08:38:15,gemma-2-9b-it,gpt-4o-mini-2024-07-18,tie (bothbad),fbb75851
+8a31de4bbfa5,2025-03-14 08:51:51,gemma-2-9b-it,gemini-1.5-flash-002,model_b,62fa0ae4
+8a6afebfb728,2025-03-14 09:04:08,gemma-2-27b-it,gemini-1.5-flash-002,model_b,fbb75851
+8c075f7b71a8,2025-03-14 09:29:40,gpt-4o-mini-2024-07-18,gemini-1.5-flash-002,model_b,62fa0ae4
+16789312dbdd,2025-03-14 09:39:43,deepseek-v3,gemma-2-9b-it,model_a,3885e747
+23b2edd52105,2025-03-14 09:53:23,gpt-4o-mini-2024-07-18,llama-3.1-8b-instruct,model_a,62fa0ae4
+9429a3b4cdcd,2025-03-14 10:20:09,deepseek-v3,gemma-2-27b-it,tie (bothbad),3885e747
+ab2a522710b8,2025-03-14 10:42:15,gemma-2-9b-it,gemini-1.5-flash-002,model_b,fbb75851
+08371cc1090c,2025-03-14 10:46:57,llama-3.1-8b-instruct,llama-3.1-405b-instruct,tie (bothbad),fbb75851
+49eba246db1e,2025-03-14 10:57:24,llama-3.1-405b-instruct,gpt-4o-mini-2024-07-18,tie,2e2992ef
+3683eb5fa8f7,2025-03-14 11:04:43,deepseek-v3,llama-3.1-8b-instruct,model_b,0255c5d0
+6e16e8faa75a,2025-03-14 11:38:25,gemini-1.5-flash-002,claude-3-5-haiku-20241022,model_b,2e2992ef
+6c5f385d83e8,2025-03-14 12:08:29,claude-3-5-haiku-20241022,gemini-1.5-flash-002,model_b,62fa0ae4
+23ca7475f4c9,2025-03-14 12:11:40,claude-3-5-haiku-20241022,gpt-4o-mini-2024-07-18,model_a,62fa0ae4
+4220ff749848,2025-03-14 12:12:23,deepseek-v3,claude-3-5-haiku-20241022,model_a,3885e747
+fb41dd3ea725,2025-03-14 12:16:36,gemini-1.5-flash-002,gpt-4o-mini-2024-07-18,model_a,62fa0ae4
+8c075f7b71a8,2025-03-14 12:24:04,gpt-4o-mini-2024-07-18,gemini-1.5-flash-002,model_a,0255c5d0
+3aa078ea31e1,2025-03-14 12:29:34,llama-3.1-8b-instruct,deepseek-v3,model_b,0255c5d0
+357adb260f26,2025-03-14 12:50:05,deepseek-v3,gemma-2-9b-it,model_b,fbb75851
+0bfc5f4131e6,2025-03-14 12:53:11,gpt-4o-mini-2024-07-18,claude-3-5-haiku-20241022,tie,2e2992ef
+6eccf6c74746,2025-03-14 12:56:14,gemma-2-27b-it,deepseek-v3,tie (bothbad),2e2992ef
+38903aebdf5e,2025-03-14 13:17:02,llama-3.1-8b-instruct,deepseek-v3,model_b,2e2992ef
+3998c3ff24e1,2025-03-14 13:24:09,gemma-2-27b-it,gemini-1.5-flash-002,tie,9b98e8e5

@@ -1,11 +1,11 @@
 battle_id,timestamp,model_a,model_b,winner,voter
-077ee5b1ceda,2025-03-12 14:19:32,aurora-7b,basil-13b,tie,71079c7d
-26c4f4194131,2025-03-12 14:27:11,cedar-70b,aurora-7b,model_a,71079c7d
-93a198d3044c,2025-03-12 14:42:34,basil-13b,dune-8x7b,tie (bothbad),d594cb8f
-fc96d485ea05,2025-03-12 15:00:57,dune-8x7b,cedar-70b,model_b,9092c3da
-157c9013feb1,2025-03-12 15:38:00,aurora-7b,dune-8x7b,model_a,71079c7d
-23a55ac52383,2025-03-12 16:02:31,basil-13b,cedar-70b,tie,38b3e5ca
-d301764b7315,2025-03-12 16:07:07,cedar-70b,dune-8x7b,tie (bothbad),38b3e5ca
-fd0c9a7993db,2025-03-12 16:23:37,basil-13b,aurora-7b,model_a,71079c7d
-5814e0fd6993,2025-03-12 16:27:55,dune-8x7b,aurora-7b,tie,0a5b2a08
-17977de2406e,2025-03-12 16:36:29,cedar-70b,basil-13b,model_b,38b3e5ca
+077ee5b1ceda,2025-03-12 14:19:32,gemma-2-2b-it,llama-3.2-3b-instruct,tie,71079c7d
+26c4f4194131,2025-03-12 14:27:11,phi-3.5-mini-instruct,gemma-2-2b-it,model_a,71079c7d
+93a198d3044c,2025-03-12 14:42:34,llama-3.2-3b-instruct,qwen2.5-7b-instruct,tie (bothbad),d594cb8f
+fc96d485ea05,2025-03-12 15:00:57,qwen2.5-7b-instruct,phi-3.5-mini-instruct,model_b,9092c3da
+157c9013feb1,2025-03-12 15:38:00,gemma-2-2b-it,qwen2.5-7b-instruct,model_a,71079c7d
+23a55ac52383,2025-03-12 16:02:31,llama-3.2-3b-instruct,phi-3.5-mini-instruct,tie,38b3e5ca
+d301764b7315,2025-03-12 16:07:07,phi-3.5-mini-instruct,qwen2.5-7b-instruct,tie (bothbad),38b3e5ca
+fd0c9a7993db,2025-03-12 16:23:37,llama-3.2-3b-instruct,gemma-2-2b-it,model_a,71079c7d
+5814e0fd6993,2025-03-12 16:27:55,qwen2.5-7b-instruct,gemma-2-2b-it,tie,0a5b2a08
+17977de2406e,2025-03-12 16:36:29,phi-3.5-mini-instruct,llama-3.2-3b-instruct,model_b,38b3e5ca

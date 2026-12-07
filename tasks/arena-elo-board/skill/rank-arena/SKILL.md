@@ -41,4 +41,4 @@ Sort the models by final rating, highest first; models whose ratings are the sam
 
 ## Output format
 
-End your reply with `<answer>` on a line of its own, then one line per model in leaderboard order, `<place>. <model> <rating> <wins>-<losses>-<ties>`, the rating with exactly 2 decimals (for example `1. cedar-70b 1047.23 3-1-0`), then the line `Skipped: ` followed by the `battle_id` of every skipped row in time order, separated by `, ` (or `Skipped: none`), then `</answer>` on a line of its own.
+End your reply with `<answer>` on a line of its own, then one line per model in leaderboard order, `<place>. <model> <rating> <wins>-<losses>-<ties>`, the rating with exactly 2 decimals (for example `1. gemini-1.5-flash-002 1047.23 3-1-0`), then the line `Skipped: ` followed by the `battle_id` of every skipped row in time order, separated by `, ` (or `Skipped: none`), then `</answer>` on a line of its own.
