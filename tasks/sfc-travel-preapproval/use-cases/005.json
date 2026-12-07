@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you audit this booking? The 17:30 Harborline nonstop (HB 845) in economy, booked today for a funder briefing in Chicago, carry-on only. From the traveler: \"Briefing a funder in Chicago on {{+31d|%B %-d}}. I took the 17:30 Harborline nonstop \u2014 the 7am flight means a 4am alarm. My colleague always takes this evening flight and it's only about $200 more than the early one, so it's within the band. No checked bags, carry-on only.\" The day's search results are attached.",
+  "prompt": "Can you audit this one? United's 5:30 pm nonstop from Austin to Chicago, UA 1845, economy, booked today for a funder briefing on {{+31d|%B %-d}}, carry-on only. The traveler's reasoning: \"The 7 am flight means a 4 am alarm, so I took the evening one. My colleague always does, and it's only about $200 more than the early flight, so it's inside the band.\" The day's search results are attached.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

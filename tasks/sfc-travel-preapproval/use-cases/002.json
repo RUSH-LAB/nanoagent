@@ -1,5 +1,5 @@
 {
-  "prompt": "Expense audit question. Our security lead booked the 9:40 Cascadia Air nonstop (CQ 1135) in economy today for the crypto workshop in Honolulu, with one checked bag, and wrote this: \"Ironbark crypto security workshop in Honolulu. Hawaii is five hours over the ocean, so the international $1,500 limit applies and my $825 Cascadia nonstop is well under it. One checked bag.\" The same-day options from the booking tool are attached. Which pre-approvals, if any, does this booking need?",
+  "prompt": "Expense audit question. Dana Okafor on our security team booked the 9:40 United nonstop from San Francisco to Honolulu today, UA 1158, economy with one checked bag, for the Ironbark crypto security workshop. Dana's note: \"Hawaii is five hours out over the Pacific, so it's international and the $1,500 limit applies. My $825 fare is well under it.\" The same-day options from the booking tool are attached. Which pre-approvals, if any, does this booking need?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

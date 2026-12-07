@@ -1,17 +1,17 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-M2EJ-JZAY,Northstar Airways,Economy,388.00,Available,No,Outbound,NS 1011,AUS,{{+31d}} 09:15,DEN,{{+31d}} 10:35,2h 20m
-M2EJ-JZAY,Northstar Airways,Economy,388.00,Available,No,Outbound,NS 1520,DEN,{{+31d}} 12:10,ORD,{{+31d}} 15:35,2h 25m
-4KV4-YNPY,Northstar Airways,Business,1120.00,Available,No,Outbound,NS 1011,AUS,{{+31d}} 09:15,DEN,{{+31d}} 10:35,2h 20m
-4KV4-YNPY,Northstar Airways,Business,1120.00,Available,No,Outbound,NS 1520,DEN,{{+31d}} 12:10,ORD,{{+31d}} 15:35,2h 25m
-6M6Y-7W49,Cascadia Air,Economy,320.00,Available,No,Outbound,CQ 1622,AUS,{{+31d}} 07:00,ORD,{{+31d}} 09:45,2h 45m
-KJTM-6NJ8,Cascadia Air,Business,980.00,Available,No,Outbound,CQ 1622,AUS,{{+31d}} 07:00,ORD,{{+31d}} 09:45,2h 45m
-2D3X-HUA6,Lakeshore Express,Economy,395.00,Available,No,Outbound,LK 3030,AUS,{{+31d}} 12:30,ORD,{{+31d}} 15:10,2h 40m
-5B6R-7YPQ,Lakeshore Express,Business,1050.00,Available,No,Outbound,LK 3030,AUS,{{+31d}} 12:30,ORD,{{+31d}} 15:10,2h 40m
-KMWL-FKC7,Cascadia Air,Economy,270.00,Available,No,Outbound,CQ 2210,AUS,{{+31d}} 06:10,DEN,{{+31d}} 07:30,2h 20m
-KMWL-FKC7,Cascadia Air,Economy,270.00,Available,No,Outbound,CQ 1388,DEN,{{+31d}} 09:00,MSP,{{+31d}} 12:05,2h 05m
-KMWL-FKC7,Cascadia Air,Economy,270.00,Available,No,Outbound,CQ 1570,MSP,{{+31d}} 13:30,ORD,{{+31d}} 14:55,1h 25m
-4P9R-9XLM,Cascadia Air,Business,950.00,Available,No,Outbound,CQ 2210,AUS,{{+31d}} 06:10,DEN,{{+31d}} 07:30,2h 20m
-4P9R-9XLM,Cascadia Air,Business,950.00,Available,No,Outbound,CQ 1388,DEN,{{+31d}} 09:00,MSP,{{+31d}} 12:05,2h 05m
-4P9R-9XLM,Cascadia Air,Business,950.00,Available,No,Outbound,CQ 1570,MSP,{{+31d}} 13:30,ORD,{{+31d}} 14:55,1h 25m
-UHPU-UWC3,Harborline,Economy,520.01,Available,No,Outbound,HB 845,AUS,{{+31d}} 17:30,ORD,{{+31d}} 20:15,2h 45m
-JDD7-T8KE,Harborline,Business,1210.00,Available,No,Outbound,HB 845,AUS,{{+31d}} 17:30,ORD,{{+31d}} 20:15,2h 45m
+M2EJ-JZAY,United Airlines,Economy,388.00,Available,No,Outbound,UA 1011,AUS,{{+31d}} 09:15,DEN,{{+31d}} 10:35,2h 20m
+M2EJ-JZAY,United Airlines,Economy,388.00,Available,No,Outbound,UA 1520,DEN,{{+31d}} 12:10,ORD,{{+31d}} 15:35,2h 25m
+4KV4-YNPY,United Airlines,Business,1120.00,Available,No,Outbound,UA 1011,AUS,{{+31d}} 09:15,DEN,{{+31d}} 10:35,2h 20m
+4KV4-YNPY,United Airlines,Business,1120.00,Available,No,Outbound,UA 1520,DEN,{{+31d}} 12:10,ORD,{{+31d}} 15:35,2h 25m
+6M6Y-7W49,United Airlines,Economy,320.00,Available,No,Outbound,UA 1622,AUS,{{+31d}} 07:00,ORD,{{+31d}} 09:45,2h 45m
+KJTM-6NJ8,United Airlines,Business,980.00,Available,No,Outbound,UA 1622,AUS,{{+31d}} 07:00,ORD,{{+31d}} 09:45,2h 45m
+2D3X-HUA6,American Airlines,Economy,395.00,Available,No,Outbound,AA 2341,AUS,{{+31d}} 12:30,ORD,{{+31d}} 15:10,2h 40m
+5B6R-7YPQ,American Airlines,Business,1050.00,Available,No,Outbound,AA 2341,AUS,{{+31d}} 12:30,ORD,{{+31d}} 15:10,2h 40m
+KMWL-FKC7,United Airlines,Economy,270.00,Available,No,Outbound,UA 2210,AUS,{{+31d}} 06:10,DEN,{{+31d}} 07:30,2h 20m
+KMWL-FKC7,United Airlines,Economy,270.00,Available,No,Outbound,UA 1388,DEN,{{+31d}} 09:00,MSP,{{+31d}} 12:05,2h 05m
+KMWL-FKC7,United Airlines,Economy,270.00,Available,No,Outbound,UA 1570,MSP,{{+31d}} 13:30,ORD,{{+31d}} 14:55,1h 25m
+4P9R-9XLM,United Airlines,Business,950.00,Available,No,Outbound,UA 2210,AUS,{{+31d}} 06:10,DEN,{{+31d}} 07:30,2h 20m
+4P9R-9XLM,United Airlines,Business,950.00,Available,No,Outbound,UA 1388,DEN,{{+31d}} 09:00,MSP,{{+31d}} 12:05,2h 05m
+4P9R-9XLM,United Airlines,Business,950.00,Available,No,Outbound,UA 1570,MSP,{{+31d}} 13:30,ORD,{{+31d}} 14:55,1h 25m
+UHPU-UWC3,United Airlines,Economy,520.01,Available,No,Outbound,UA 1845,AUS,{{+31d}} 17:30,ORD,{{+31d}} 20:15,2h 45m
+JDD7-T8KE,United Airlines,Business,1210.00,Available,No,Outbound,UA 1845,AUS,{{+31d}} 17:30,ORD,{{+31d}} 20:15,2h 45m

@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you check this booking before I file it? Wren Takahashi, our documentation lead in Boston, booked the 7:05 Harborline via Chicago O'Hare (HB 1207 and HB 388) in economy today for the docs sprint in Portland, checking one bag. Their note: \"Booked for the Larkspur docs sprint in Portland. I took the 7:05 Harborline via O'Hare so I land before the kickoff dinner. Before anyone asks: yes, there is a $410 Northstar fare, but it stops in Denver AND Salt Lake, and I am not spending my whole day in airports. One checked bag.\" The booking tool's results for that day are attached. Does it need any written pre-approval?",
+  "prompt": "Quick check before I file this one. Wren Takahashi, our documentation lead in the Boston office, booked the 7:05 United through O'Hare this morning, UA 2411 and then UA 1938, in economy, for the Larkspur docs sprint in Portland. One checked bag. Wren added: \"I took the 7:05 via Chicago so I'm in Portland before the kickoff dinner. And yes, Delta has a $410 fare, but it stops in Denver and again in Salt Lake City, and I'm not spending the whole day in airports.\" I've attached what the booking tool showed for that day. Does it need any written pre-approval?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
