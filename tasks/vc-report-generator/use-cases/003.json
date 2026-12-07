@@ -1,5 +1,5 @@
 {
-  "prompt": "Partner asked for a quick screen on Twitch as of this year, 2026. Competitors from the attached export, risk score and recommendation please.",
+  "prompt": "Partner asked for a quick screen on Twitch as of 2026. Competitors from the attached export, risk score and recommendation please.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
