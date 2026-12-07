@@ -1,12 +1,8 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-BG72-5UT5,JetBlue,Economy,850.29,Available,No,B6 1185,BOS,{{+28d}} 08:00,JFK,{{+28d}} 08:50,0h 50m
-BG72-5UT5,JetBlue,Economy,850.29,Available,No,B6 1550,JFK,{{+28d}} 10:35,LAS,{{+28d}} 12:25,4h 50m
-KS8N-FJX6,JetBlue,Business,2550.87,Available,No,B6 1185,BOS,{{+28d}} 08:00,JFK,{{+28d}} 08:50,0h 50m
-KS8N-FJX6,JetBlue,Business,2550.87,Available,No,B6 1550,JFK,{{+28d}} 10:35,LAS,{{+28d}} 12:25,4h 50m
+BG72-5UT5,JetBlue,Economy,389.00,Available,No,B6 1185,BOS,{{+28d}} 08:00,JFK,{{+28d}} 08:50,0h 50m
+BG72-5UT5,JetBlue,Economy,389.00,Available,No,B6 1550,JFK,{{+28d}} 10:35,LAS,{{+28d}} 12:25,4h 50m
+KS8N-FJX6,JetBlue,Business,1240.00,Available,No,B6 1185,BOS,{{+28d}} 08:00,JFK,{{+28d}} 08:50,0h 50m
+KS8N-FJX6,JetBlue,Business,1240.00,Available,No,B6 1550,JFK,{{+28d}} 10:35,LAS,{{+28d}} 12:25,4h 50m
 Z25D-3J5B,JetBlue,Economy,326.00,Available,No,B6 2423,BOS,{{+28d}} 08:30,LAS,{{+28d}} 10:35,5h 05m
 MCLJ-6F2L,Southwest Airlines,Economy,298.00,Available,No,WN 2634,BOS,{{+28d}} 10:50,DEN,{{+28d}} 12:40,3h 50m
 MCLJ-6F2L,Southwest Airlines,Economy,298.00,Available,No,WN 1478,DEN,{{+28d}} 13:50,LAS,{{+28d}} 14:30,1h 40m
-CFD4-A6JM,WestJet,Economy,771.60,Available,No,WS 1988,BOS,{{+28d}} 11:55,YYZ,{{+28d}} 13:15,1h 20m
-CFD4-A6JM,WestJet,Economy,771.60,Available,No,WS 1452,YYZ,{{+28d}} 15:10,LAS,{{+28d}} 16:25,4h 15m
-M86H-MJ42,WestJet,Business,2345.66,Available,No,WS 1988,BOS,{{+28d}} 11:55,YYZ,{{+28d}} 13:15,1h 20m
-M86H-MJ42,WestJet,Business,2345.66,Available,No,WS 1452,YYZ,{{+28d}} 15:10,LAS,{{+28d}} 16:25,4h 15m
