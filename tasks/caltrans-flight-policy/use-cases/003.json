@@ -1,5 +1,5 @@
 {
-  "prompt": "I've got an eminent domain hearing in Oakland at 9:30 a.m. on {{+15d|%B %-d}} and I'm flying up from LAX that morning. Getting from SFO to the hearing room takes about 45 minutes. I pulled the flights (attached), can you tell me which one to book? Tomas Reyes, District 7 Right of Way.",
+  "prompt": "I'm due at an eminent domain hearing in Oakland at 9:30 on {{+15d|%B %-d}} and I'll fly up from LAX that same morning. From SFO it's about 45 minutes to the hearing room, so I can't cut it close. I pulled the flights from the booking tool, file's attached. Which one do I grab?\n\nTomas",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

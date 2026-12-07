@@ -1,5 +1,5 @@
 {
-  "prompt": "I telework from San Diego, and my headquarters is the District 4 office in Oakland. I need to fly up to SFO on {{+17d|%B %-d}} for my in-office days. The flights I found are attached. Which one can I book? Nadia Haddad, Traffic Safety.",
+  "prompt": "Hi there, I'm a traffic safety engineer with District 4. I've been teleworking full time from San Diego since spring, but my headquarters is still the D4 office in Oakland, and my manager wants me in for a couple of days starting {{+17d|%B %-d}}. So I need to fly San Diego to SFO that morning. The flights I found are in the attached file. Which one should I get?\n\nNadia Haddad",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

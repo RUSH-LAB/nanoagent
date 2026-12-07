@@ -1,5 +1,5 @@
 {
-  "prompt": "Teresa Morales (Senior Transportation Planner, D7) is going to the ferry systems workshop in Seattle on {{+17d|%B %-d}}, so she'd fly out of LAX on the {{+16d|%o}}. Her out-of-state request is approved. Flights are attached. Book, hold or refuse?",
+  "prompt": "Good news, Teresa Morales's out-of-state request for the ferry systems workshop in Seattle came back approved. The workshop is {{+17d|%B %-d}}, so she'll fly up from LAX the day before. I exported the search from the booking tool, it's attached. Can I go ahead and buy her ticket?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {
