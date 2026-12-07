@@ -1,0 +1,4 @@
+{
+  "prompt": "Checking my OS homework. Disk with 200 cylinders (0 to 199), head at 53 and moving toward 0, queue is 98, 183, 37, 122, 14, 124, 65, 67. What's the SCAN schedule and the total head movement?",
+  "verifier": "verifiers/verifier_001.py"
+}

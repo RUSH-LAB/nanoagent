@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one: SSTF on a 100-cylinder disk, head at cylinder 50, pending requests 45, 55, 30, 70 and 62 in that order. What order does it serve them and how far does the head travel in total?",
+  "verifier": "verifiers/verifier_002.py"
+}

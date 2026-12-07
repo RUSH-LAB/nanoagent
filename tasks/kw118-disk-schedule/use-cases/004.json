@@ -1,0 +1,4 @@
+{
+  "prompt": "Our toy disk simulator has 64 cylinders. Head at 12, sweeping upward, and the requests waiting are 40, 19, 33, 27 and 51. I want the SCAN path and total movement to check the simulator's output.",
+  "verifier": "verifiers/verifier_004.py"
+}

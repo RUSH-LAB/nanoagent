@@ -1,0 +1,4 @@
+{
+  "prompt": "Head is at 63 on a 100-cylinder disk, heading towards the higher cylinders. Requests arrive as 70, 12, 70, 45, 88, 12. Can you give me the FCFS and the SCAN schedules with total head movement for each?",
+  "verifier": "verifiers/verifier_005.py"
+}

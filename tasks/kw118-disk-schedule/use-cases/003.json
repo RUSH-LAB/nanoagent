@@ -1,0 +1,4 @@
+{
+  "prompt": "Exam practice question: a disk drive has 5,000 cylinders, numbered 0 to 4999. The drive is currently serving a request at cylinder 2150, and the previous request was at cylinder 1805. The queue of pending requests, in FIFO order, is 2069, 1212, 2296, 2800, 544, 1618, 356, 1523, 4965, 3681. Starting from the current head position, what is the total distance (in cylinders) that the disk arm moves to satisfy all the pending requests for FCFS, SSTF and SCAN? Please give the paths too so I can compare with my working.",
+  "verifier": "verifiers/verifier_003.py"
+}
