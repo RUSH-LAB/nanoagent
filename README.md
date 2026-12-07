@@ -14,7 +14,7 @@ OpenRouter reserves credit for every model call in flight, as much as it could c
 
 `./run.sh review` (`benchmark/review.py`, `benchmark/review.yaml`) writes, with no model call, an index of the tasks, searchable, with chips for dates that move with the run and a live service, and a page per task with its skill's description and `## Output format` and each case's prompt, attachments and EXPECTED behind a click, in light and dark. A case is shown as a run started now gets it, a relative one rendered for today, and its EXPECTED is computed as a run computes it, by its verifier in its task's env/. It prints the site's path, and fails if a verifier cannot compute EXPECTED or a link points at nothing.
 
-Course staff's announcements to students are in `announcement/`: `draft.md` the next one, `review.md` its review against the code, `old.md` the last one sent.
+Course staff's announcements to students are in `announcement/`: `draft.md` the next one, `final-project.md` the final project's report and submission, `review.md` the draft's review against the code, `old.md` the last ones sent.
 
 ## A task
 
