@@ -41,63 +41,105 @@
   \input{tables/categories}
 \end{table}
 
+\begin{table}[ht]
+  \caption{Number of dropped submissions for each reason a job cannot be a task.}
+  \label{tab:drops}
+  \centering
+  \small
+  \input{tables/drops}
+\end{table}
+
 \subsection{Tasks and Use Cases}
 \label{sec:tasks}
 
-To compare harnesses, we build a benchmark of real-world use cases, all collected in a university course that we teach.
-Each student submits five \emph{tasks}, each a kind of job from their own work or daily life.
+We build a benchmark of real-world use cases, collected in a university course that we teach.
+Each student submits \emph{tasks}, each a kind of job from their own work or daily life.
 Every task consists of a \emph{skill}, an \emph{environment} and five \emph{use cases}, and every use case has its own \emph{verifier}.
 \Cref{fig:task} shows these parts in the folder of one task.
 
 \textbf{Skill.}
 The skill is a short document in plain English that tells the agent how to do the job, the way a person writes instructions for a colleague.
 It states the steps and every rule that decides the answer, such as rounding, ties and edge cases.
-It also states the exact form of the result, namely that the final reply of the agent ends with an answer block between the tags \texttt{<answer>} and \texttt{</answer>}, exactly what goes in that block, and which files the agent must leave in its workspace, with their names, columns, order and number format.
-The skill may also give the agent general programs, each described in plain English, that work for every use case.
+It also states, in a section headed \emph{Output format}, the exact form of the result, namely that the final reply of the agent ends with an answer block between the tags \texttt{<answer>} and \texttt{</answer>}, exactly what goes in that block, and which files the agent must leave in its workspace, with their names, columns, order and number format, or must leave unchanged.
+The skill may also give the agent general programs of any kind, each described in plain English and holding no data of any use case, as \NumToolTasks{} tasks do, for example a program that simulates the chess app whose screen the agent reads and clicks.
 The skill is general, so it applies to every use case of the task and holds none of their data or expected outputs.
 
 \textbf{Environment.}
 Every task pins the Python environment that its runs get, namely the exact Python version and the exact versions of its packages.
-Before the harness starts and off its clock, we install this environment outside the workspace and make it the active Python of the agent, so no agent spends time or tokens setting up Python.
+Before the harness starts and off its clock, we install this environment outside the workspace, offline, and make it the active Python of the agent, so no agent spends time or tokens setting up Python.
 
 \textbf{Use case.}
 A use case is one concrete request for the job.
-Its input is a user prompt together with any starting files, and its expected output is the result that the skill prescribes for that input.
-The prompt reads as a person would type it to an assistant, in plain language with no code, data syntax or tables.
-Small data appear in its words, and anything a person would attach, such as a gradebook or a log, is a starting file in the workspace, which the prompt mentions naturally.
-A prompt never names the skill and never restates a rule that the skill decides.
+Its input is a user prompt together with any starting files, which \NumFileCases{} of the \NumCases{} use cases have, and its expected output is the result that the skill prescribes for that input.
 The five use cases of a task differ in substance rather than only in numbers.
 They cover a typical case, edge cases such as an empty result, a tie or a boundary, and at least one case decided by a rule that is easy to overlook.
 Such a case tests instruction following, since the skill states the rule plainly, the obvious answer ignores it, and only an agent that applies the rule gets the case right.
-No expected output is typed in by hand or produced by a model, since the verifier of the use case computes it, as we describe next.
+No expected output is typed in by hand or produced by a model, since the verifier of the use case computes it, as we describe below.
+
+\textbf{Realism.}
+The rule above all others is that the skill and every prompt are as natural as possible, so that each use case is a request a real person would make.
+A prompt reads as a person would type it to an assistant, in plain words with no code, data syntax, tables, file inventories or machine formats such as an ISO date, and it never names the skill or restates a rule that the skill decides.
+Small data appear in its words, and what a person would just say, such as the names to watch or the day of an event, is said in the message rather than handed over in a file made for the task.
+The starting files are what the person actually has, in the form they have it, such as the mail a mail app saves, a scan, or the CSV export of a bank or a gradebook, never a stand-in invented to make the task work, and their content is real public data or realistic data made by hand, never random filler.
+No prompt comes from a template.
+Each is written by hand as its own person in their own situation, never as a pattern with names or numbers swapped, within a task or across tasks of the same kind.
+The test for every use case is whether this exact message, with these attachments, could appear in a real chat with an assistant.
+
+\textbf{Dates.}
+No prompt says what day it is.
+As in real use, the agent learns the date of its run from its harness and its machine, and Codex CLI writes it into the environment message described in \Cref{sec:background}.
+A use case whose answer depends on the date, for example a rule counted from today, a month named without a year or a weekday, has its dates move with the run, as \NumRelativeCases{} use cases of \NumRelativeTasks{} tasks do.
+Every date in its prompt and in its text files is then written relative to the day of the run, such as five weeks from today or the first Saturday of the month after next, and we render it as a natural date before the agent starts, so the agent sees only dates as a person writes them and the answer stays the same whenever the run happens.
+A work event, such as a meeting, a travel day, a deadline or a hearing, moves forward to the next working day, a weekday that is no US federal holiday, so that no run puts it on a weekend or a holiday, and a date counted from it, such as the flight the evening before, is counted from the moved day.
+\NumWorkCases{} use cases hold such an event.
+The verifier receives the date of the run and computes the expected output from the rendered inputs.
+
+\textbf{Live services.}
+A run reaches no network except the model, unless its use case names the hosts it needs, and then only those.
+\NumLiveCases{} use cases of \NumLiveTasks{} tasks query a real public service over \NumLiveHosts{} hosts, such as PubMed, arXiv, the archive of the European Central Bank or the earthquake catalog of the USGS, as a person would.
+Each asks for a record that no longer changes, such as a past date or a published paper, so its answer is fixed.
+The verifier holds the facts the service gave for the use case, saved once by a script, and computes the expected output from them, while the agent queries the service itself, with its rate limits left as they are.
 
 \textbf{Verifier.}
 The verifier of a use case is a deterministic program, not a language model, that decides whether a run is right or wrong.
-It computes the expected output itself, with code that applies the rules of the skill to the original input files of the use case, which it reads from the task and not from the workspace of the run.
+It defines the expected output, in the form the skill prescribes, and a function \texttt{check} that receives the folder of the run and returns right or wrong with a reason.
+It computes the expected output itself, with a solver that applies the rules of the skill and that the five use cases share, from the original input of the use case, namely its starting files, which it reads from the task and not from the workspace of the run, and the data its prompt gives in words.
 Where the input cannot give the answer, the verifier holds only the ground-truth facts and computes the rest, for example the digit that each handwritten image shows in the mnist-math task.
 It then reads the answer of the agent from the last answer block of the final reply, which is the last assistant message of the transcript, ignoring whitespace and blank lines, and reads any files the skill requires from the workspace.
 Because the skill fixes the exact form of the result, the verifier can parse the result by fixed rules, and it checks exactly what the skill states and nothing more.
 A run is right when every checked value equals the expected output and wrong otherwise, and the verifier names the first mismatch as its reason.
 When the skill allows several answers, the verifier accepts each of them and nothing else.
-This design requires that every use case has an expected output that can be checked by rule.
-A vague request, such as making a page look good, therefore cannot be a use case, and neither can one that depends on live data such as the weather or current prices.
+It runs in the environment of its task, isolated, with no model, network, clock or randomness, and computes its expected output in under thirty seconds.
 
-\textbf{Building a task.}
-We turn each submitted task into its skill, environment, use cases and verifiers by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
+\textbf{Building and checking a task.}
+We turn each submission into its skill, environment, use cases and verifiers by a fixed written procedure, which a coding agent, Claude Code \citep{claudecode}, carries out and which we then review.
 The agent reads the submission, writes the skill and the five prompts by the rules above, and writes each verifier so that it computes the expected output from the input of its use case.
-\todo[inline]{A script that checks every task before it is accepted is planned, for example that it has exactly five use cases, that no prompt names the skill or contains machine syntax, and that each verifier accepts a run that follows the skill and rejects the same run with one value changed. Describe it here once it exists.}
-We then read the skill and every prompt against the rules.
-\todo[inline]{The counts below and the results are still those of the earlier, model-proposed use cases; regenerate them once every task is rebuilt by this procedure.}
-In total, the benchmark contains \NumTasks{} tasks from \NumAccounts{} students and \NumCases{} use cases.
+A script then checks what code can check before a task is accepted, namely its layout, its pinned environment, the frontmatter and output format of its skill, that no prompt names the skill or holds code or machine syntax, and that each verifier computes its expected output in time, accepts a made-up run that gives it, also with free text around the answer block, and rejects the same run with one value changed, naming that value.
+For a use case whose dates move with the run, the script does this on every day of a year and on February 29, and fails it if its answer changes beyond its dates moving along.
+We then read each skill and every prompt, with its attachments and its expected output, against the rules.
+
+\textbf{Dropped submissions.}
+Some jobs cannot be a fair, natural and checkable task, or only repeat one already in the benchmark.
+We drop such a job instead of bending it, and record it with one of \NumDropCategories{} reasons, which \Cref{tab:drops} counts.
+A job is not verifiable by design when no program can decide right or wrong, for example when the verdict depends on the speed of the machine or on taste, and it has no code that computes the answer when nothing in the submission computes the expected output from the input.
+It is not natural without a repository when the person would hand over a git repository with its history, and it needs an account when it runs against the mailbox, cloud console or other data of the person.
+Its answer changes over time when the right answer depends on when the run happens, such as current availability or prices, and it is not made fair when the use cases cannot give everything the answer depends on.
+It runs the code of the agent when the answer is a program that only running it can check, since the verifier runs outside the sandbox, and it is not a real request when no person makes it or has its input in that form.
+Last, a job is a duplicate of another task when it has the same job and decision structure as a task already in the benchmark with another organization's names or numbers, so it measures nothing new.
+Among such look-alikes we keep the task whose use cases exercise a rule that no kept task does.
+This is the most common reason, with \NumDuplicates{} of the \NumDropped{} drops, \NumFlightDuplicates{} of them flight bookings under the travel policy of one more organization.
+
+\textbf{Totals.}
+Of the \NumSubmissions{} submissions of \NumSubmitters{} students, we keep \NumStudentTasks{} from \NumAccounts{} students and drop \NumDropped{}, and we add \NumOwnTasks{} tasks that we wrote ourselves.
+In total, the benchmark, at version \BenchmarkVersion{}, contains \NumTasks{} tasks and \NumCases{} use cases.
 We group the tasks into \NumCategories{} categories by their domain, and \Cref{tab:categories} gives the number of tasks in each.
 
 \textbf{A running example.} We illustrate these concepts with the grade-calculator task and return to it throughout the paper.
-\todo[inline]{grade-calculator is now in old-versions and not among the current tasks. Move the running example to a current task, here and in the rest of the paper.}
-Its skill tells the agent how to work out the final percentage and letter grade of every student from a course syllabus and gradebook.
-It fixes the tricky rules, for example that an item with no score counts as zero, that a late item loses percentage points rather than a share of its score, and that a student with no item at all in some category is incomplete.
-It also fixes the result, a file grades.csv with the header \texttt{student,percent,letter} and one row per student, in which an incomplete student has an empty percentage and the letter INC.
-One of its use cases starts with the files syllabus.json and gradebook.json of a course in the workspace, and its user prompt reads ``Could you grade MATH 150? \ldots{} A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.''
-Its verifier applies the rules of the skill to the syllabus.json and gradebook.json of the use case and computes the expected output, the three rows \texttt{Priya,84.50,B} and \texttt{Quinn,,INC} and \texttt{Ravi,63.00,D}.
+Its skill tells the agent how to work out the final percentage and letter grade of every student from a course syllabus and the export of its gradebook.
+It fixes the tricky rules, for example that a missing score counts as zero, that a late item loses percentage points rather than a share of its score, and that a student with no item at all in some category is incomplete.
+It also fixes the result, a file grades.csv with the header \ExampleHeader{} and one row per student, in the order the students first appear in the gradebook, in which an incomplete student has an empty percentage and the letter INC.
+One of its use cases starts with the files syllabus.txt and gradebook.csv of a calculus course in the workspace, and its user prompt reads ``Could you grade MATH 150? I've put the syllabus and the gradebook here. A couple of homeworks were never turned in, and I think one student never took the final. Write the results to grades.csv.''
+Its verifier applies the rules of the skill to the syllabus and gradebook of the use case and computes the expected output, \ExampleRows{} rows that begin with \ExampleRowA{}, \ExampleRowB{} and \ExampleRowC{}.
 The row of Quinn is the rule that is easy to overlook, since Quinn has no exam at all and is therefore incomplete rather than failing.
 The verifier then reads grades.csv from the workspace and requires the header and exactly these rows in this order, ignoring whitespace around each cell.
 A run that grades Quinn F, or that writes grades.csv with an extra column, is therefore wrong.
@@ -105,30 +147,35 @@ A run that grades Quinn F, or that writes grades.csv with an extra column, is th
 \subsection{Running Agents on Use Cases}
 \label{sec:run}
 
-\textbf{Running an agent on a use case.} 
-A \emph{run} is one agent attempting one use case. 
-Besides the default tools and context management of its harness, the agent receives the skill of the task, the user prompt of the use case and the fixed system prompt ``You are a helpful assistant.'' 
-These inputs are the only task information available to the agent, and each run executes in an isolated sandbox within a fixed time limit.
-The agent starts in a fresh workspace that holds only the starting files of the use case.
-It can reach only the model, through a proxy that fixes the model settings, except that a use case may name the hosts it needs, and only those are reachable.
-Every harness learns what the model can do from its own model specification, the field each harness already has for describing a model, and we fill it in with the same facts for all of them, namely the context window of the model and its input types, text and images.
-Each harness then decides by itself what to offer, for example a tool for viewing an image, so no behavior is hardcoded and every harness offers the abilities the model has.
-It cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
+\textbf{Running an agent on a use case.}
+A \emph{run} is one agent attempting one use case.
+Besides the default tools and context management of its harness, the agent receives the skill of the task, installed where the harness reads skills, the user prompt of the use case and the fixed system prompt ``You are a helpful assistant.''
+These inputs are the only task information available to the agent, and each run executes in a sandbox within a fixed time limit.
+The agent starts in a fresh workspace that holds only the starting files of the use case, with the dates of a relative use case rendered for the day of the run.
+It reaches the model only through a proxy that fixes the model, its provider, its reasoning effort and its output limit, and that alone holds the key to the model API, so the harness gets a token of its own run in its place and no agent ever sees the key.
+The harness learns what the model can do from its own model specification, which we fill in with the context window of the model and its input types, text and images, so the harness itself decides what to offer, such as its tool for viewing an image.
+The agent cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
-In the running example, Codex CLI reads the skill and the two JSON files with shell commands, works out the grades in its messages, writes grades.csv with a shell command and reads it back, and ends with a reply that summarizes the grades in a table.
+\todo[inline]{Describe what Codex CLI does in the run of the running example, from its transcript in the new sweep.}
+
+\textbf{Sandbox.}
+Every run is confined by the operating system, with \texttt{sandbox-exec} on macOS and with bubblewrap on Linux and on Windows through WSL2, which gives the run namespaces of its own.
+The harness writes only its workspace, its raw logs and the home, temporary and program folders of a sandbox folder of its own, and every other path appears to be missing, whether it exists or not, such as the home of the user, the secrets of the benchmark, other runs and the verifiers.
+It reaches the network only through two ports of the local machine, that of its model proxy and that of a proxy that passes on connections to the hosts its use case names, and it sees no process but its own.
+The verifier runs after the run, outside the sandbox, in the environment of its task, which the harness can read but not write.
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
 We describe its parts in the order they are produced.
 The raw logs come first and are kept in two folders.
 The proxy writes the first one while the agent works, with an exact copy of every request it sends to the model and of every response as it arrives.
-The second, named after the harness, holds what the harness prints and the session files it saves on its own, such as the conversation log of Claude Code.
+The second, named after the harness, holds what the harness prints and the session files it saves on its own, such as the session log of Codex CLI.
 Meanwhile the agent works in its workspace, which we keep as the agent leaves it.
 It holds the starting files of the use case and whatever the agent changed or added, such as the files the skill asks for.
 After the run, we build the transcript from the events the harness reported and the requests the proxy logged.
-To do so, we define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and map the events of every harness onto these types.
-As a result, the transcripts of all harnesses read the same way and can be compared directly, and the final reply of the agent is the last assistant message of its transcript.
+To do so, we define one set of \EntryTypes{} entry types in five groups, listed in \Cref{tab:entry-types}, and map every kind of event the harness can report at its pinned version, listed from its source, onto these types, so a kind outside the list fails the run rather than being lost.
+The final reply of the agent is the last assistant message of its transcript.
 If the harness ended without an error, we then run the verifier of the use case on the run folder, which reads the workspace and the transcript and returns right or wrong together with the reason.
-In the running example, the workspace ends with the two starting files and the new grades.csv, which holds the three expected rows, so the verdict is right.
+In the running example, a right run leaves the two starting files and a new grades.csv that holds the \ExampleRows{} expected rows.
 Last, we write the result file, which records the verdict and its reason, or else the error, along with the final reply, the expected output and the metrics of \Cref{sec:metrics}.
 Total time comes from our own clock.
 Model time comes from the proxy, which times every model call, and tool time from the start and end of each tool result in the transcript.
@@ -148,5 +195,4 @@ Overhead is the rest of the total time and never falls below zero.
 We also record the time to first token, from sending the request of the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
 For tokens, we record the input of all model calls with the parts read from and written to the cache, and the output with the part spent on reasoning.
 Finally, we record the cost of all model calls in US dollars, the number of model calls and the number of tool calls the model makes.
-In the running example, the run of Codex CLI takes \ExampleTotal{} seconds in total, of which \ExampleModel{} seconds are model time and \ExampleTool{} seconds tool time, over \ExampleModelCalls{} model calls and \ExampleToolCalls{} tool calls, and costs \ExampleCost{} US cents.
-On the same use case, Claude Code writes grades.csv with a column for each category and grades Quinn F instead of INC, so its verdict is wrong with the reason that the header of grades.csv is not \texttt{student,percent,letter}.
+\todo[inline]{State the metrics of the run of the running example (the Example macros of make\_tables.py) once the sweep has finished.}

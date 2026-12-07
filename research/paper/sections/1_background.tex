@@ -1,36 +1,22 @@
 \section{Background}
 \label{sec:background}
 
-\begin{table*}[ht]
-  \caption{Default behavior of each harness, namely how many tools it offers and whether it adds instructions to the system prompt, injects messages into the conversation or compacts its context. \Cref{app:versions} lists the version of each.}
-  \label{tab:harnesses}
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.15}
-  \input{tables/harnesses}
-\end{table*}
-
-\textbf{Agents and harnesses.} A coding agent is a language model together with the tools it can use and the way its context is managed. We call the program that wraps the model, offers it tools and manages its context a \emph{harness}. When every harness uses the same model, as in our benchmark, the tools and the context management are what make one agent different from another. We evaluate \Harnesses{} harnesses, Claude Code \citep{claudecode}, Codex CLI \citep{codexcli}, Hermes Agent \citep{hermesagent}, Pi \citep{pi} and DeepSeek Harness \citep{deepseekharness}, and \Cref{tab:harnesses} summarizes the default tools and context management of each.
+\textbf{Agents and harnesses.} A coding agent is a language model together with the tools it can use and the way its context is managed. We call the program that wraps the model, offers it tools and manages its context a \emph{harness}. Our experiments use one harness, Codex CLI \citep{codexcli}, at version \CodexVersion{}, with one model, so every run gets the same tools and the same context management, and what differs from run to run is the task.
 
 \textbf{Tools.} Tools are what a harness offers the model to act with, such as running shell commands, reading and editing files and searching them.
-These are the default tools of each harness, offered in every run whatever the task.
-Harnesses differ in how many tools they offer and which.
-Pi offers only a shell and tools to read, write and edit files, whereas DeepSeek Harness and Hermes Agent add tools for searching files, keeping a to-do list and more.
+They are the default tools of the harness, offered in every run whatever the task.
+Codex CLI acts mainly through a shell, in which the model runs commands to read, write and search files and to run programs, and it also offers a tool for editing files by patches and one for viewing an image, among others.
 
 \textbf{Context management.}
 Context management is what a harness adds to the conversation beyond the inputs it was given, and how it keeps the conversation within the context window of the model.
-First, a harness may add instructions of its own to the system prompt.
-Every harness we test does this except Codex CLI.
-The added text typically says who the agent is, explains how to use its tools, lists the available skills and describes the environment, such as the working directory, the platform or the date.
-It is fixed in the code of the harness rather than written by the model, so it stays the same from run to run apart from details such as the working directory.
-Codex CLI instead leaves our system prompt unchanged and sends its own instructions as separate messages.
-Second, a harness may add messages or text of its own to the conversation, beyond the system prompt.
-This text can be a whole message or a few lines attached to an existing message.
-For example, Claude Code attaches to the user message a reminder that tells the model how to sign any git commit or pull request it creates, and Codex CLI places before the output of a command a short header that reports facts about the command, such as its exit code and running time.
-Both are produced by the harness from a fixed template and not by the model, and the reminder is the same in every run.
-Third, a harness may compact its context when the conversation approaches the context window of the model.
-Every harness we test does so by asking a model to summarize the earlier conversation and replacing those turns with the summary, so unlike the other additions this text is written by a model rather than fixed in the code.
-Claude Code and Pi compact once only a fixed reserve of tokens is left in the window and Codex CLI once a configurable token limit is reached, whereas DeepSeek Harness starts at four fifths of the window and Hermes Agent at half of it, or three quarters for smaller windows.
-The harnesses also differ in what they keep.
-Pi, DeepSeek Harness and Hermes Agent leave the most recent turns untouched and summarize only the older ones, and Hermes Agent also keeps the first turns of the conversation.
-Before asking for a summary, DeepSeek Harness and Hermes Agent shorten long or old tool outputs by fixed rules, which saves space without calling a model.
+First, a harness may add instructions of its own to the system prompt, typically saying who the agent is, how to use its tools, which skills are available and what the environment is, such as the working directory, the platform or the date.
+Codex CLI leaves our system prompt unchanged and sends its own instructions as separate messages instead, a developer message that lists the installed skills and a user message that describes the environment, including the working directory and the current date.
+Second, a harness may add text of its own to the conversation, a whole message or a few lines attached to an existing one.
+Codex CLI places before the output of a command a short header that reports facts about the command, such as its exit code and running time.
+This text is produced by the harness from a fixed template and not by the model.
+Third, a harness may compact its context when the conversation approaches the context window of the model, by asking a model to summarize the earlier conversation and replacing those turns with the summary.
+Codex CLI compacts once a configurable token limit is reached.
+
+\textbf{Skills.} A skill is a folder of instructions, and optionally programs, that a harness installs where it reads skills and lists for the model by name and a one-line description.
+The model opens a skill when the request at hand matches its description and then follows it.
+Each task of our benchmark is given to the agent as one skill, so the agent must find the skill for a request, read it and apply its rules, as it would with any skill a person installs.

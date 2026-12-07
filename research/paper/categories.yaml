@@ -2,10 +2,10 @@
 access-control-policy-evaluator: Developer tools and systems
 aiib-delegation-entitlement: Travel and expense policy
 alaska-aam60-flight-policy: Travel and expense policy
-anixter-flight-policy: Travel and expense policy
 archive-manifest-builder: Developer tools and systems
 arena-elo-board: AI agents and language models
 argument-validity: Research and public data lookup
+arxiv-daily-digest: Research and public data lookup
 arxiv-source: Research and public data lookup
 av-coin-change: Algorithms and optimization
 av-linear-solver: Algorithms and optimization
@@ -14,39 +14,30 @@ av-mystery-cipher: Games and puzzles
 av-sudoku-solver: Games and puzzles
 avl-tree-operations: Algorithms and optimization
 baseball-elimination-proof: Sports
+bibtex-hallucination-check: Research and public data lookup
 bill-split: Finance and commerce
 binge-watch-planner: Scheduling and planning
 blackbaud-flight-policy: Travel and expense policy
 bloom-memory-auditor: AI agents and language models
 bpe-tokenize: AI agents and language models
 browsing-retry-auditor: AI agents and language models
-caltrans-flight-policy: Travel and expense policy
 caption-writer: Images, media and documents
-carters-flight-policy: Travel and expense policy
 cash-flow-bridge-auditor: Finance and commerce
 catalog-every-source: AI agents and language models
 ce52-booklet-page-imposer: Images, media and documents
 ce52-byte-fragment-rebuilder: Developer tools and systems
 ce52-dungeon-replay-checker: Games and puzzles
-ce52-fragmented-file-reconstructor: Developer tools and systems
-ce52-grid-game-replay-validator: Games and puzzles
 ce52-pixel-layer-compositor: Images, media and documents
-ce52-subtitle-gap-planner: Images, media and documents
 ce52-subtitle-timeline-repairer: Images, media and documents
-chess-best-move: Games and puzzles
+chess-app-move: Games and puzzles
 chess-forced-mate: Games and puzzles
 chord-chart-transpose: Images, media and documents
 cipher-crack: Games and puzzles
 citations-not-on-pubmed: Research and public data lookup
-cite-every-entry: AI agents and language models
-citibike-nearby: Research and public data lookup
-city-weather: Research and public data lookup
 college-savings: Finance and commerce
-commit-semver-bump: Developer tools and systems
 complementary-or-contrastive: Research and public data lookup
 concept-cooccurrence-query: Research and public data lookup
 concept-gap-detection: Research and public data lookup
-connect-and-report: AI agents and language models
 contact-deduplicator: Text and data processing
 container-stow-planner: Scheduling and planning
 context-trimmer: AI agents and language models
@@ -65,14 +56,9 @@ dndi-flight-policy: Travel and expense policy
 dns-zone-resolution-simulator: Developer tools and systems
 dollar-general-flight-policy: Travel and expense policy
 duplicate-bridge-scorer: Games and puzzles
-duplicate-question-triage: Text and data processing
 energy-corporate-flight-booking: Travel and expense policy
-enisa-flight-policy: Travel and expense policy
-etf-finder: Finance and commerce
-eu-rail-flight-policy: Travel and expense policy
 event-order-planner: Scheduling and planning
 expense-settler: Finance and commerce
-fedex-office-flight-policy: Travel and expense policy
 financial-covenant-screener: Finance and commerce
 financial-filing-fact-retriever: Finance and commerce
 financial-ratio-evidence-builder: Finance and commerce
@@ -87,24 +73,16 @@ gapmap-concept-normalize: Research and public data lookup
 gapmap-rater-agreement: Research and public data lookup
 gapmap-venn-regions: Research and public data lookup
 gates-vendor-flight-ranking: Travel and expense policy
-georgia-sao-flight-policy: Travel and expense policy
-git-bisect-forensics: Developer tools and systems
-gitignore-decision-explainer: Developer tools and systems
-goodman-networks-flight-policy: Travel and expense policy
 grade-calculator: Education and grading
 grocery-basket-optimizer: Finance and commerce
 group-stage-standings: Sports
 hidden-unicode-scan: AI agents and language models
-hillrom-flight-policy: Travel and expense policy
 holiday-deadline: Scheduling and planning
-houston-concerts: Research and public data lookup
 houston-crash-qa: Research and public data lookup
 identifier-validator: Text and data processing
 idi-flight-policy: Travel and expense policy
 invoice-reconciliation: Finance and commerce
 ipa-flight-policy: Travel and expense policy
-iucn-flight-policy: Travel and expense policy
-json-repairer: Text and data processing
 json-schema-migration: Text and data processing
 keyword-rubric: Education and grading
 kv-cache-planner: AI agents and language models
@@ -115,44 +93,31 @@ kw118-ipv4-header: Developer tools and systems
 kw118-page-translate: Developer tools and systems
 llm-trace-auditor: AI agents and language models
 log-failure-detection: Developer tools and systems
-log-triage: Developer tools and systems
 logical-expression-grading: Education and grading
 lsh-ast-canonicalizer: Developer tools and systems
 lsh-ast-shingler: Developer tools and systems
 lsh-band-matcher: Text and data processing
 lsh-markdown-auditor: Developer tools and systems
 lsh-minhash-signer: Text and data processing
-lsh-similar-pairs: Text and data processing
-lsu-pm13-flight-policy: Travel and expense policy
-mate-in-n: Games and puzzles
 mbpp-concept-tagger: Research and public data lookup
-mbpp-verified-solver: Developer tools and systems
-mcq-grading: Education and grading
 meal-plan-grocery: Scheduling and planning
+meal-suggestion: Scheduling and planning
 meeting-scheduler: Scheduling and planning
 meeting-slot-finder: Scheduling and planning
 memory-pressure-planner: Algorithms and optimization
 metro-route-planner: Algorithms and optimization
-miami-flight-policy: Travel and expense policy
 minesweeper-verifier: Games and puzzles
-mississippi-flight-policy: Travel and expense policy
 mnist-math: Images, media and documents
 model-swap-audit: AI agents and language models
 mortgage-payoff: Finance and commerce
-nasdaq-drops: Finance and commerce
+nasdaq100-weekly-drop: Finance and commerce
 navigation-trap-mapper: AI agents and language models
 nebraska-flight-policy: Travel and expense policy
 netcode-delay-replay: Games and puzzles
 njc-cabin-meal-allowance: Travel and expense policy
-njc-v328-flight-policy: Travel and expense policy
 nutrition-facts-label: Images, media and documents
-oas-flight-policy: Travel and expense policy
-ontario-travel-flight-policy: Travel and expense policy
-open-ended-rubric-grading: Education and grading
-opml-flight-policy: Travel and expense policy
 order-record-repair: Text and data processing
 oscar-film-finder: Research and public data lookup
-paraphrase-check: Text and data processing
 parcel-postage: Finance and commerce
 path-probe: Algorithms and optimization
 pc-claim-allocation: Finance and commerce
@@ -160,13 +125,11 @@ pc-coverage-timeline: Finance and commerce
 pc-evidence-audit: Finance and commerce
 pc-payment-ledger: Finance and commerce
 pc-recheck-planner: Developer tools and systems
-pharma-distributor-flight-booking: Travel and expense policy
 photo-editor: Images, media and documents
 pogo-calculate-verifier: Games and puzzles
 poisoned-listing: AI agents and language models
 preference-aware-flight-booking: Travel and expense policy
 prereq-semester-planner: Education and grading
-product-match: Finance and commerce
 prompt-context-packer: AI agents and language models
 pt-constraint-check: Finance and commerce
 pt-edgar-extractor: Finance and commerce
@@ -180,12 +143,10 @@ pt-technical-signals: Finance and commerce
 pt-trade-replay: Finance and commerce
 pubmed-coauthor-paper-count: Research and public data lookup
 pubmed-full-text-available: Research and public data lookup
-pubmed-related-paper: Research and public data lookup
-puzzle-solver: Images, media and documents
+puzzle-solver: Games and puzzles
 quake-finder: Research and public data lookup
 receipt-top-item: Finance and commerce
 regex-from-examples: Developer tools and systems
-regex-infer: Developer tools and systems
 restatement-aware-growth-calculator: Finance and commerce
 retirement-planner: Finance and commerce
 retrieval-metrics-auditor: AI agents and language models
@@ -194,7 +155,6 @@ schedule-change-reconciler: Scheduling and planning
 schema-call-check: AI agents and language models
 schema-mapper: Text and data processing
 secret-santa-matcher: Scheduling and planning
-semver-lock-solver: Developer tools and systems
 sfc-travel-preapproval: Travel and expense policy
 shape-scene-qa: Images, media and documents
 shipping-company-flight-booking: Travel and expense policy
@@ -202,15 +162,12 @@ shortest-path-grid: Algorithms and optimization
 simhash-state-dedup: AI agents and language models
 spec-from-openapi: Developer tools and systems
 sportsbrief-budget: Sports
-sportsbrief-changes: Sports
 sportsbrief-dedup: Sports
 sportsbrief-factcheck: Sports
 sportsbrief-standings: Sports
 spreadsheet-recalc: Text and data processing
 sql-query-repair: Developer tools and systems
 sqlite-query-writer: Developer tools and systems
-standex-flight-policy: Travel and expense policy
-stat-pick: Text and data processing
 stoich-yield: Research and public data lookup
 stuck-at-fault-locator: Developer tools and systems
 survivor-alliance: Games and puzzles
@@ -223,7 +180,6 @@ sz-reference-reconcile: Finance and commerce
 tamucc-flight-policy: Travel and expense policy
 tetris-verifier: Games and puzzles
 tfidf-keyword-extract: Research and public data lookup
-thornton-tomasetti-flight-policy: Travel and expense policy
 thrift-markdown: Finance and commerce
 tic-tac-toe-best-move: Games and puzzles
 tonylexfi-budget-portfolio: Algorithms and optimization
@@ -232,8 +188,6 @@ tonylexfi-evidence-audit: Text and data processing
 tonylexfi-facility-link: Text and data processing
 tonylexfi-vintage-guard: Finance and commerce
 tool-index: AI agents and language models
-tool-index-selector: AI agents and language models
-top-ncbi-cite: Research and public data lookup
 traffic-light-schedule-evaluator: Scheduling and planning
 transcribe-exams: Education and grading
 travel-planning: Travel and expense policy
@@ -244,8 +198,6 @@ triage-root-cause: Developer tools and systems
 triage-similar-incidents: Developer tools and systems
 tsp-map: Algorithms and optimization
 uc-g28-expense-audit: Travel and expense policy
-uc-g28-flight-policy: Travel and expense policy
-ucf-flight-policy: Travel and expense policy
 uiowa-flight-policy: Travel and expense policy
 uk-dbt-flight-policy: Travel and expense policy
 un-staff-air-travel-audit: Travel and expense policy
@@ -255,7 +207,6 @@ vc-query-evaluator: Finance and commerce
 vc-report-generator: Finance and commerce
 vc-yc-extractor: Finance and commerce
 vt-airfare-policy-booking: Travel and expense policy
-vumc-flight-policy: Travel and expense policy
 wa-saam-travel-versioned-audit: Travel and expense policy
 wash-sale-lot-auditor: Finance and commerce
 weather-alert: Research and public data lookup

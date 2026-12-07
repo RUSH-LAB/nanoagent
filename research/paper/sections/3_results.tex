@@ -1,39 +1,24 @@
 \section{Experimental Results}
 \label{sec:results}
 
-\begin{table*}[ht]
-  \caption{Accuracy and efficiency of each agent, named by its harness, averaged over its \NumCases{} runs. \emph{Accuracy} is the share of runs whose verdict is right. \emph{Time} gives the total time, the model time and the tool time of \Cref{sec:metrics}. \emph{Number of calls} counts model calls and tool calls. \emph{Tokens} counts input, cached input and output tokens. \emph{Cost} is in US cents. Bold marks the highest accuracy and the lowest value in every other column.}
-  \label{tab:efficiency}
-  \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \input{tables/efficiency}
-\end{table*}
+\todo[inline]{Table difficulty (tables/difficulty.tex): the number of tasks at each level, the range of the mean tool calls that defines it, and the mean model time, cost and accuracy per run of the Codex CLI agent on its tasks, with the accuracy over all runs. make\_tables.py writes it once the sweep has finished.}
 
-\begin{table}[ht]
-  \caption{Number of tasks at each difficulty level, with the mean tool calls, model time and cost per run of the Codex CLI agent, running \Model{}, whose tool calls define the levels. Cost is in US cents.}
-  \label{tab:difficulty}
-  \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \input{tables/difficulty}
-\end{table}
+\todo[inline]{Table hardness (tables/hardness.tex): for each category, its tasks at each level and the accuracy of the Codex CLI agent on its use cases. make\_tables.py writes it once the sweep has finished.}
 
-We evaluate \Harnesses{} agents that differ only in their harness and share one model, \Model{}, whose specifications are listed in \Cref{tab:model}.
-Each agent runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}, for \NumRuns{} runs in total.
-We first describe how much work the tasks require and then compare the agents.
-\todo[inline]{Add more models and more use cases.}
-\todo[inline]{Give every task the same number of use cases.}
+We run one agent, Codex CLI with the model \Model{}, whose setup is listed in \Cref{tab:model}.
+It runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}.
+Since the harness and the model are fixed, the runs differ only in their task, and we use them to ask how hard the tasks are.
+\todo[inline]{State the number of runs (NumRuns) and how many ended in an error before the verifier ran (NumErrors), once the sweep has finished.}
+\todo[inline]{Add more models and harnesses.}
 
 \textbf{Difficulty of the tasks.}
-Tasks differ in how much an agent must do to finish them, from writing a single answer file to inspecting and editing several files first.
-Since each tool call is one action in the environment, we measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its use cases.
-A task is easy if this mean is at most \EasyBound{}, medium if it is between \EasyBound{} and \MediumBound{} and hard if it is over \MediumBound{}.
-\Cref{tab:difficulty} reports the number of tasks at each level, with the mean model time and cost of this agent.
-Both grow with the level, so harder tasks take this agent longer and cost more.
+Tasks differ in how much an agent must do to finish them, from writing a single answer to inspecting several files, querying a service and writing files of its own.
+Since each tool call is one action in the environment, we measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its five use cases.
+A task is easy if this mean is at most \EasyBound{}, medium if it is over \EasyBound{} and at most \MediumBound{}, and hard if it is over \MediumBound{}.
+\todo[inline]{Report the number of tasks at each level, their mean model time and cost, and whether both grow with the level, from the difficulty table.}
 
-\textbf{Comparison of the agents.}
-\Cref{tab:efficiency} reports the accuracy and efficiency of each agent.
-Because all agents share the model, any difference between them comes from the harness, namely from its tools and its context management described in \Cref{sec:background}.
-Accuracy shows how often an agent gets a use case right, and the efficiency columns show how long it takes, how many calls it makes, how many tokens it sends and what it costs.
-For every agent, model time makes up most of the total time, while tool time takes only a small part.
+\textbf{Accuracy.}
+\todo[inline]{Report the accuracy over all use cases (Accuracy) and at each level, and whether it falls as the level rises, from the difficulty table.}
+
+\textbf{What makes a task hard.}
+\todo[inline]{From the hardness table and the transcripts, state which categories hold the most hard tasks and the lowest accuracy, and what their tasks require that easy tasks do not.}

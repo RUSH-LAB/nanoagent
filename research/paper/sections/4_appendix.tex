@@ -2,27 +2,14 @@
 \label[appendix]{app:model}
 
 \begin{table}[ht]
-  \caption{Specifications of \Model{}.}
+  \caption{The setup of every run: the model, the harness, how the harness reaches the model, and the time limit.}
   \label{tab:model}
   \centering
   \small
   \input{tables/model}
 \end{table}
 
-\Cref{tab:model} lists the model every harness uses and its specifications.
-
-\section{Harness Versions}
-\label[appendix]{app:versions}
-
-\begin{table}[ht]
-  \caption{The version of each harness.}
-  \label{tab:versions}
-  \centering
-  \small
-  \input{tables/versions}
-\end{table}
-
-\Cref{tab:versions} lists the version of each harness, and every run installs exactly this version.
+\Cref{tab:model} lists the model, its serving and the harness every run uses, and every run installs exactly this version of the harness.
 
 \section{A Run in the Dashboard}
 \label[appendix]{app:dashboard}
@@ -30,7 +17,7 @@
 We inspect runs in a local dashboard that lists every run in a grid of use cases against harnesses. Opening a run shows one page with a header that names the task, the use case, the model and the harness, followed by five sections, namely the given inputs, the transcript, the result, the workspace and the efficiency. The transcript lists every entry in time order, grouped by model call and tool execution, and shows entries the harness injected in a color of their own.
 
 The pages that follow show, with every section unfolded, the run of Codex CLI on the first use case of the sqlite-query-writer task, which asks for an SQLite query over a bookstore schema. Before the first model call, Codex CLI injects a developer message and a user message. Over three model calls, the model reads the skill with a shell command, writes answer.json and reports the query. Codex CLI adds a short header to each tool result, which the transcript shows as injected text. The verifier finds answer.json equal to the expected output, so the verdict is right.
-\todo[inline]{This run is of an earlier task that still answers in answer.json; replace it with a run of a rebuilt task, such as grade-calculator.}
+\todo[inline]{This run is of an earlier version of sqlite-query-writer that still answered in answer.json, on an earlier model; replace it with a run of the new sweep, such as the running example, and describe that run here.}
 
 \clearpage
 \includepdf[pages=-, scale=0.85, pagecommand={}]{figures/dashboard_run.pdf}
