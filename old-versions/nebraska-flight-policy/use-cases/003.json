@@ -1,8 +1,0 @@
-{
-  "prompt": "Neil Ashworth wrote:\n\n> Denver to Phoenix on January 7th for the desert agriculture meeting the next morning. On November 28th I found my Southwest flight on Expedia for $171, everything included, less than the agency is charging today, so I'd like to buy it myself. If I can't, book it through the agency.\n\nHis trip record (trip.json) and today's agency search (offers.json) are here. Can he buy it himself, and if not which agency fare?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
-  }
-}

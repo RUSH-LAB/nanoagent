@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+FQQU-Y2TR,American Airlines,Economy,836.00,Available,No,Outbound,AA 2290,DEN,2027-01-18 11:20,DFW,2027-01-18 14:25,2h 05m
+FQQU-Y2TR,American Airlines,Economy,836.00,Available,No,Outbound,AA 80,DFW,2027-01-18 16:35,LHR,2027-01-19 07:55,9h 20m
+4688-7ZGQ,United Airlines,Economy,768.00,Available,No,Outbound,UA 1904,DEN,2027-01-18 13:05,ORD,2027-01-18 16:35,2h 30m
+4688-7ZGQ,United Airlines,Economy,768.00,Available,No,Outbound,UA 958,ORD,2027-01-18 17:50,LHR,2027-01-19 08:05,8h 15m
+B2LZ-9VGT,United Airlines,Economy,745.00,Sold out,No,Outbound,UA 14,DEN,2027-01-18 17:30,LHR,2027-01-19 10:00,9h 30m
+EHCU-R6ZX,British Airways,Economy,812.00,Available,No,Outbound,BA 218,DEN,2027-01-18 19:40,LHR,2027-01-19 12:15,9h 35m
+FY8H-XUW2,British Airways,Premium Economy,1450.00,Available,No,Outbound,BA 218,DEN,2027-01-18 19:40,LHR,2027-01-19 12:15,9h 35m

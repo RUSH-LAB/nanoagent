@@ -1,0 +1,7 @@
+{
+  "prompt": "Hannah (extension educator out at the Panhandle center) is going to a soil health workshop in Chicago on December 14, flying out of Denver that morning. She's covered by her blanket travel authorization for the year, which Craig and Lori signed. Search results attached, which one should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}
