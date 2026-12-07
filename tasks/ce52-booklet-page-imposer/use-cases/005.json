@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one: a 5 page poetry chapbook, folded and stapled. What's the page order on each sheet?",
+  "verifier": "verifiers/verifier_005.py"
+}

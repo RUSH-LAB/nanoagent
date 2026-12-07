@@ -1,0 +1,4 @@
+{
+  "prompt": "My recipe booklet is 9 pages. I'd like the inside of the front cover left blank so the first recipe starts on a right hand page. How do I arrange the pages for printing it double sided and folding it?",
+  "verifier": "verifiers/verifier_004.py"
+}

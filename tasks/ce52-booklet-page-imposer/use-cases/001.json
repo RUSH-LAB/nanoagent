@@ -1,0 +1,4 @@
+{
+  "prompt": "I've finished my zine, it's 10 pages, and I want to print it at home as a little folded booklet: print double sided, fold the stack in half and staple it. Which pages go on which side of each sheet?",
+  "verifier": "verifiers/verifier_001.py"
+}

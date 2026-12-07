@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you impose this booklet for me? The pages are 'Cover', '  Two  ' (two spaces, the word Two, then two spaces), '章三', 'Draft v2', 'notes', 'Page 6', '7', 'EIGHT', 'ix', and '10'. The run token is 0123456789abcdef0123456789abcdef. The task object holds just that list of pages, and the padded pages are exactly 'Cover', '  Two  ', '章三', 'Draft v2', 'notes', 'Page 6', '7', 'EIGHT', 'ix', '10', '__BLANK__', and '__BLANK__'. There are three sheets. Please use the impose-booklet skill to build the sheets outside-first, numbered from 1, keeping each page exactly as written and not reordering or moving blanks, and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
