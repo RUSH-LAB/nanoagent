@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+KE5G-VU77,Delta Air Lines,Economy,308.00,Available,No,Outbound,DL 2767,IAH,2026-12-04 08:00,ATL,2026-12-04 10:50,1h 50m
+NHKP-NJWB,United Airlines,Economy,266.00,Available,No,Outbound,UA 1218,IAH,2026-12-04 09:30,ATL,2026-12-04 12:20,1h 50m
+AQ6J-D4X7,American Airlines,Economy,287.00,Available,No,Outbound,AA 2147,IAH,2026-12-04 12:10,CLT,2026-12-04 15:25,2h 15m
+AQ6J-D4X7,American Airlines,Economy,287.00,Available,No,Outbound,AA 1393,CLT,2026-12-04 16:40,ATL,2026-12-04 17:35,0h 55m
+YGY8-SGME,Delta Air Lines,Economy,817.08,Available,No,Outbound,DL 433,IAH,2026-12-04 12:45,ATL,2026-12-04 15:35,1h 50m
+DVKP-CLEC,United Airlines,Economy,839.36,Available,No,Outbound,UA 1532,IAH,2026-12-04 13:40,ATL,2026-12-04 16:30,1h 50m

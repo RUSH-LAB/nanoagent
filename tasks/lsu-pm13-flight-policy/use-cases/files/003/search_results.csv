@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+UAER-PARG,United Airlines,Economy,991.02,Available,No,Outbound,UA 2270,IAH,2027-01-25 08:05,MEX,2027-01-25 10:05,2h 00m
+5WUC-GWDW,Aeromexico,Economy,389.00,Available,No,Outbound,AM 923,IAH,2027-01-25 08:15,MEX,2027-01-25 10:15,2h 00m
+RX9W-UZ4Q,United Airlines,Economy,412.00,Available,No,Outbound,UA 1353,IAH,2027-01-25 11:00,MEX,2027-01-25 13:00,2h 00m
+47BM-WMCC,Aeromexico,Economy,1072.85,Available,No,Outbound,AM 2297,IAH,2027-01-25 19:55,MEX,2027-01-25 21:55,2h 00m

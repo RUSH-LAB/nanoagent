@@ -1,0 +1,7 @@
+{
+  "prompt": "Brenda Savoie, Regional Director with the LSU AgCenter Extension, needs Houston to Atlanta on Friday, December 4, for the extension directors' meeting. Her words: \"Please put me on Delta: I'm chasing Diamond Medallion status this year and this trip would get me there, even if it's a bit more than the others.\" Her supervisor Dana Thibodeaux signed the trip authorization. The agency's search is attached, which one do I buy?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

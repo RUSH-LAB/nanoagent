@@ -1,0 +1,7 @@
+{
+  "prompt": "Professor Paul Dupuis in Chemistry is going to the ACS meeting in San Diego on Tuesday, December 15, and his own ticket is already booked and his trip authorized. He's asked us to book his wife, Jennifer, a seat on his flight from Houston so she can come along. I've attached the search. Which fare should I put her on?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

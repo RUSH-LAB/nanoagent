@@ -1,0 +1,7 @@
+{
+  "prompt": "Camille Doucet (Professor, Oceanography and Coastal Sciences, LSU A&M) is going to Tokyo for the Pacific Rim coastal hazards meeting, flying out of Houston on Tuesday, January 12. She'd like business class on the nonstop if the University will cover it, and she won't pay any of it herself. Her trip authorization from Dana Thibodeaux and the Global Travel office's approval for travel outside the US (Renee Fontenot) are both signed. Search results from the agency are attached. What should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

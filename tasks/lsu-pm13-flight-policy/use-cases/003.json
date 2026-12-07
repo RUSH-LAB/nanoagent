@@ -1,0 +1,7 @@
+{
+  "prompt": "Isabel Cormier, assistant professor in Plant Pathology on the Baton Rouge campus, is flying Houston to Mexico City on Monday, January 25, then driving to the research plots in Guerrero state for two weeks of field sampling. Economy is fine. Her trip authorization (Dana Thibodeaux) and the Global Travel office's approval for travel outside the US (Renee Fontenot) are signed. Note the State Department has Guerrero at Level 4, Do Not Travel. Search results attached. Can I go ahead and ticket her?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

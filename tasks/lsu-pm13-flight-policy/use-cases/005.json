@@ -1,0 +1,7 @@
+{
+  "prompt": "Request from Rachel Boudreaux, Director of the Office of Sponsored Programs (LSU A&M): \"Business class to Los Angeles on Tuesday, December 8, please, on the morning United flight from Houston, for the federal research administrators' regional meeting. I know the University only covers coach. I'll pay the difference myself, up to $411.\" Her trip authorization from Dana Thibodeaux is signed. Search results are attached. What do I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

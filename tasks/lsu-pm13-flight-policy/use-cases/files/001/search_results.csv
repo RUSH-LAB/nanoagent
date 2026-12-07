@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+HC2Z-QA8T,All Nippon Airways,Economy,1480.00,Available,No,Outbound,NH 1490,IAH,2027-01-12 10:25,NRT,2027-01-13 14:30,13h 05m
+CVLK-LDRT,All Nippon Airways,Business,1629.00,Available,No,Outbound,NH 1490,IAH,2027-01-12 10:25,NRT,2027-01-13 14:30,13h 05m
+H36Y-M4PC,United Airlines,Economy,1520.00,Available,No,Outbound,UA 1177,IAH,2027-01-12 12:15,NRT,2027-01-13 16:25,13h 10m
+AK5W-JYYP,United Airlines,Business,2050.00,Available,No,Outbound,UA 1177,IAH,2027-01-12 12:15,NRT,2027-01-13 16:25,13h 10m
