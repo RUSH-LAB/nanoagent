@@ -1,5 +1,5 @@
 {
-  "prompt": "Forwarding Leilani Akana's request: \"Presenting our cold-chain monitoring results at the immunization forum in Toronto on February 19, flying out of Honolulu on the 18th, ideally around 8am. If there's anything near Queen West I'd love to stay there.\" The flight search and the Toronto hotel list are attached. What should we book?",
+  "prompt": "Can you book Leilani Akana, Honolulu to Toronto on Feb 18, ideally a flight around 8 in the morning? She's presenting the cold-chain monitoring results at the immunization forum on the 19th and would love a hotel near Queen West. Files attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "flight_search.csv": "use-cases/files/005/flight_search.csv",

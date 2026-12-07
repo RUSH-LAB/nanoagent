@@ -1,7 +1,7 @@
 Property ID,Property,Brand,City,Nightly rate before tax (USD),Taxes per night (USD)
-H906,Back Bay Ledger Hotel,Ledger Hotels,Boston,412.00,68.00
-H491,Beacon Hill Lantern Inn,Independent,Boston,386.00,64.00
 H290,Four Seasons Hotel Boston,Four Seasons,Boston,379.00,63.00
-H645,Harborview Commons Hotel,Commons Collection,Boston,399.50,66.00
-H752,Seaport Tidewater Hotel,Independent,Boston,394.00,65.00
+H752,Hotel Commonwealth,Independent,Boston,394.00,65.00
+H645,Kimpton Nine Zero,Kimpton,Boston,399.50,66.00
 H336,The Charles Hotel,Independent,Boston,369.00,61.00
+H906,The Lenox Hotel,Independent,Boston,412.00,68.00
+H491,XV Beacon,Independent,Boston,386.00,64.00

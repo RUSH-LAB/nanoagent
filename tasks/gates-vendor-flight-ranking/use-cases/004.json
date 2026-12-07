@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you handle Rosa Delgado's booking? She wrote: \"Setting up the foundation's booth at the grantee expo in Tampa. I fly February 23 from Seattle, ideally around 9am. I'm bringing two checked bags of display banners, so please cover both. I'm a Marriott loyalty member and the Water Street Marriott is closest to the convention center.\" I pulled the flights and the Tampa hotels, they're attached.",
+  "prompt": "Re: Tampa expo booth\n\nSure, I'll take Rosa's booking. What she sent me: she's flying out of Seattle on February 23 and a flight around 9am would suit her best. She's bringing two checked bags of display banners and asked if we'd cover both. She's also a Marriott member and asked for the Water Street Marriott, since it's right next to the convention center. Flights and Tampa hotels are attached. What should I book?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "flight_search.csv": "use-cases/files/004/flight_search.csv",

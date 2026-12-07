@@ -1,5 +1,5 @@
 {
-  "prompt": "New vendor trip from Dana Whitfield (Northbeam Facilitation, flying out of Seattle). Her note: \"I'm facilitating the grantee board retreat in Boston on the morning of December 8, so I need to fly overnight on the 7th, ideally leaving around 9:30pm. I'd love business on the red-eye so I can actually sleep. Please add the lounge pass, and the Four Seasons is right by the venue.\" Flight search and Boston hotels attached. What do I book?",
+  "prompt": "Here's Dana's note. She's the facilitator from Northbeam running the grantee board retreat:\n\n\"Hi! The retreat in Boston kicks off the morning of December 8, so I'll fly out of Seattle overnight on the 7th, ideally on something leaving around 9:30pm. Any chance of business on the red-eye? I'd love to actually sleep. A lounge pass would be lovely too, and the Four Seasons is right by the venue if that works.\"\n\nFlights and Boston hotels attached. What do we book?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "flight_search.csv": "use-cases/files/001/flight_search.csv",

@@ -12,8 +12,8 @@ from pathlib import Path
 
 from world import day_number, itinerary_segments, itinerary_view, load_world, search
 
-# The foundation's preferred carriers in this toy world (fictional airlines; handbook G6).
-PREFERRED_CARRIERS = ("CW", "NS", "RG", "TB")
+# The foundation's preferred carriers (handbook G6).
+PREFERRED_CARRIERS = ("AS", "DL", "AM", "AC")
 DURATION_OVER = 300  # one flight (segment) must exceed this many in-air minutes for business (G2)
 LATE_AFTER = 21 * 60  # "after 9:00pm": a segment leaves strictly after 21:00 local at its origin ... (G3)
 LATE_BEFORE = 5 * 60  # ... or before 05:00 local (an overnight departure); 05:00 itself does not count

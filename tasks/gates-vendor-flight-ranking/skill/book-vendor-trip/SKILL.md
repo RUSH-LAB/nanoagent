@@ -17,7 +17,7 @@ The policy decides, not the vendor: their wishes about airlines, loyalty program
 
 ## The flight
 
-The foundation's preferred carriers are Cascade Airways, Northstar Air, Regent Airways and Tulip Blue. Rank the options by these keys in order, looking at a key only when every earlier key ties:
+The foundation's preferred carriers are Alaska Airlines, Delta Air Lines, Aeromexico and Air Canada. Rank the options by these keys in order, looking at a key only when every earlier key ties:
 
 1. Nonstop (a single flight) before any connection.
 2. Preferred: every flight of the option is on a preferred carrier.
