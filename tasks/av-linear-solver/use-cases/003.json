@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm trying to work out the prices at the bakery near work since they don't put them up. A loaf, two bagels and a coffee came to $9. Another day two loaves, a bagel and three coffees was $15, and when I got stuff for the team, three loaves, three bagels and four coffees, it was $24. What does each thing cost?",
+  "verifier": "verifiers/verifier_003.py"
+}

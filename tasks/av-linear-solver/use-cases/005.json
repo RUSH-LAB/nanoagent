@@ -1,0 +1,4 @@
+{
+  "prompt": "My son is stuck on his algebra homework and honestly so am I. It's 2x plus y minus z equals 1, x minus y plus z equals 3, and x plus 2y plus 3z equals 3. He says the answers come out as horrible numbers. What are x, y and z?",
+  "verifier": "verifiers/verifier_005.py"
+}

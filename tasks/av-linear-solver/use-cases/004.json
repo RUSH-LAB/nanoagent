@@ -1,0 +1,4 @@
+{
+  "prompt": "Forwarding this from our PTA treasurer: \"We sold 412 tickets for the school play and took $2,676. Adults were $10, students $6, children $4 and seniors $7. I didn't keep the breakdown, but I remember there were twice as many students as seniors, and 40 more children than adults. Can someone work out how many of each we sold for the report?\"",
+  "verifier": "verifiers/verifier_004.py"
+}

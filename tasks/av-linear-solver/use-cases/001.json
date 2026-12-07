@@ -1,0 +1,4 @@
+{
+  "prompt": "Our office does a coffee run every morning and the café's receipts only show the total, which is a pain for expenses. Monday we got two lattes, a croissant and an orange juice for $15.75. Tuesday was one latte, two croissants and two juices for $18. Wednesday three lattes and a juice, $17. How much is each thing?",
+  "verifier": "verifiers/verifier_001.py"
+}
