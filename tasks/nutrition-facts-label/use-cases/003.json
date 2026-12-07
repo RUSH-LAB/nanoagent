@@ -1,5 +1,5 @@
 {
-  "prompt": "We sell our weeknight chili in tubs at the farmers market and the market now wants a Nutrition Facts panel. chili.txt is the recipe and ingredients.csv has the nutrient data we use.",
+  "prompt": "We sell our weeknight chili in tubs at the farmers market and the market now wants a Nutrition Facts panel. The recipe and the ingredient nutrient data we use are attached.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "ingredients.csv": "use-cases/files/003/ingredients.csv",
