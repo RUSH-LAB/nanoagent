@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you reconcile invoices.csv against payments.csv for me? I want each invoice's remaining balance. I think a couple of clients paid too much.",
+  "prompt": "Can you reconcile the attached invoices against the payments for me? I want each invoice's remaining balance. I think a couple of clients paid too much.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "invoices.csv": "use-cases/files/003/invoices.csv",
