@@ -12,7 +12,7 @@ VOUCHER = {
     "pov_drives": [],
     "lodging": {
         "location": "Boston",
-        "hotel": "Back Bay Conference Hotel",
+        "hotel": "Boston Marriott Copley Place",
         "nights": 3,
         "nightly_rate_cents": 72000,
         "max_lodging_cents": 36500,

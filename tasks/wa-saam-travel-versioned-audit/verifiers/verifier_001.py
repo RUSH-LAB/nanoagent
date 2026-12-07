@@ -13,7 +13,7 @@ VOUCHER = {
         "destination": "NRT",
         "segments": [
             {
-                "flight": "CP 51",
+                "flight": "JL 67",
                 "origin": "SEA",
                 "destination": "NRT",
                 "depart_local": "2024-12-31T12:40",

@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you check Lena Vogel's voucher (Labor and Industries)? She covered the New Year's Eve crowd-safety inspection at the Spokane arena, driving her own car 321 miles from Olympia to Spokane on December 31, 2025 and 321 miles back on January 1, 2026. She stayed overnight with her brother, so there's no lodging, and no flight. Her note:\n\n\"The trip started on December 31, so please use last year's rate for all of it.\"\n\nWhich rate applies, and what's the total?",
+  "prompt": "Lena Vogel (Labor and Industries) drove her own car to Spokane for the New Year's Eve crowd-safety inspection at the arena: 321 miles from Olympia on December 31, 2025, and 321 miles back on January 1, 2026. She stayed with her brother, so no lodging, and no flight. She's asked: \"The trip started on December 31, so please use last year's rate for all of it.\" Which rate applies, and what's the total?",
   "verifier": "verifiers/verifier_004.py"
 }

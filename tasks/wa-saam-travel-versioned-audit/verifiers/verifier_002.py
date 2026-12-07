@@ -13,7 +13,7 @@ VOUCHER = {
         "destination": "ORD",
         "segments": [
             {
-                "flight": "SA 128",
+                "flight": "AS 26",
                 "origin": "SEA",
                 "destination": "ORD",
                 "depart_local": "2026-10-18T09:00",
@@ -43,7 +43,7 @@ VOUCHER = {
     ],
     "lodging": {
         "location": "Chicago",
-        "hotel": "Lakeshore Grand Hotel",
+        "hotel": "Hyatt Regency Chicago",
         "nights": 4,
         "nightly_rate_cents": 41000,
         "max_lodging_cents": 23200,
