@@ -1,5 +1,6 @@
 """The case input as the student's solver (rules.solve) takes it: the fare search export read into Offers, the
-request's facts into a Trip, and the solver's answer written as the skill's answer line."""
+request's facts into a Trip, and the solver's answer written as the skill's answer line. Every case's dates move with
+the run: the request is written on the run's date (rundate.today) and its other dates are counted from it."""
 
 import csv
 import json
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from contract import Airport, Cabin, FamilyStatus, Offer, Refusal, Segment, TicketType, Trip
 from rules import assignment_days, days_between, solve
+from rundate import day, render, today
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 TICKET = {"Round trip": TicketType.ROUND_TRIP, "Two one-ways": TicketType.TWO_ONE_WAYS}
@@ -19,15 +21,20 @@ def segment(row):
 
 
 def read_offers(case):
-    """Every option of the case's fare_search.csv, one row per flight, an option's rows together."""
+    """Every option of the case's fare_search.csv as the run gives it (its dates rendered for the run's date), one row
+    per flight, an option's rows together."""
     groups = {}
-    with open(CASES / case / "fare_search.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "fare_search.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [Offer(rows[0]["Option"], rows[0]["Airline"], TICKET[rows[0]["Ticket"]], Cabin(rows[0]["Cabin"].upper()),
                   rows[0]["Refundable"] == "Yes", round(float(rows[0]["Total fare (USD)"]) * 100),
                   [segment(row) for row in rows if row["Direction"] == "Outbound"],
                   [segment(row) for row in rows if row["Direction"] == "Return"]) for rows in groups.values()]
+
+
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the day the request is written)."""
+    return day(steps, today).isoformat()
 
 
 def visit(name, tda, home, start, end, family, keeps_home, last_visit, approved, miles, outbound, back, today):

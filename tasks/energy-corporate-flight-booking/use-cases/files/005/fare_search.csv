@@ -1,4 +1,4 @@
 Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
-20270119-20270121-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Outbound,DL 2930,LAS,2027-01-19 07:30,ATL,2027-01-19 14:03,3h 33m
-20270119-20270121-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Outbound,DL 2518,ATL,2027-01-19 14:48,MCO,2027-01-19 15:53,1h 05m
-20270119-20270121-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Return,B6 2257,MCO,2027-01-21 09:25,LAS,2027-01-21 10:31,4h 06m
+{{+44d|%Y%m%d}}-{{+46d|%Y%m%d}}-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Outbound,DL 2930,LAS,{{+44d}} 07:30,ATL,{{+44d}} 14:03,3h 33m
+{{+44d|%Y%m%d}}-{{+46d|%Y%m%d}}-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Outbound,DL 2518,ATL,{{+44d}} 14:48,MCO,{{+44d}} 15:53,1h 05m
+{{+44d|%Y%m%d}}-{{+46d|%Y%m%d}}-01,Delta Air Lines / JetBlue,Two one-ways,Economy,No,464.17,Return,B6 2257,MCO,{{+46d}} 09:25,LAS,{{+46d}} 10:31,4h 06m

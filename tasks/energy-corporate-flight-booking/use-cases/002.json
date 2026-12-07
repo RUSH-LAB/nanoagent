@@ -1,6 +1,7 @@
 {
-  "prompt": "quick one, it's Jan 6 - Priya Natarajan wants to fly home SEA to ORD on Jan 19, back Jan 22. she's single, keeps her place in Chicago (2,059 mi drive), assignment runs Oct 15 to June 30, last went home Nov 30, manager ok'd it. fares attached, can we book?",
+  "prompt": "quick one - Priya Natarajan wants to fly home SEA to ORD on {{+13d|%b %-d}}, back {{+16d|%b %-d}}. she's single, keeps her place in Chicago (2,059 mi drive), assignment runs {{-83d|%b %-d}} to {{+175d|%B %-d}}, last went home {{-37d|%b %-d}}, manager ok'd it. fares attached, can we book?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "fare_search.csv": "use-cases/files/002/fare_search.csv"
   }

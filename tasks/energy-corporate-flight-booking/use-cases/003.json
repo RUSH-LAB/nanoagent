@@ -1,6 +1,7 @@
 {
-  "prompt": "Jordan Pike started the Atlanta assignment on December 28 and it runs to June 30. Jordan is single, kept the apartment back in Minneapolis (about 1,088 miles by car) and hasn't been home yet. The manager approved a visit out January 22, back January 25. Booking it today, January 4. Fare search attached, what should I book?",
+  "prompt": "Jordan Pike started the Atlanta assignment on {{-7d|%B %-d}} and it runs to {{+177d|%B %-d}}. Jordan is single, kept the apartment back in Minneapolis (about 1,088 miles by car) and hasn't been home yet. The manager approved a visit out {{+18d|%B %-d}}, back {{+21d|%B %-d}}. Fare search attached, what should I book?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "fare_search.csv": "use-cases/files/003/fare_search.csv"
   }

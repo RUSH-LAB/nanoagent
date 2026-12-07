@@ -1,13 +1,13 @@
 Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
-20270205-20270208-01,Southwest Airlines,Round trip,Economy,No,557.81,Outbound,WN 2259,PHX,2027-02-05 13:15,DEN,2027-02-05 14:42,1h 27m
-20270205-20270208-01,Southwest Airlines,Round trip,Economy,No,557.81,Outbound,WN 1398,DEN,2027-02-05 16:07,BOS,2027-02-05 21:41,3h 34m
-20270205-20270208-01,Southwest Airlines,Round trip,Economy,No,557.81,Return,WN 1424,BOS,2027-02-08 06:15,DEN,2027-02-08 07:49,3h 34m
-20270205-20270208-01,Southwest Airlines,Round trip,Economy,No,557.81,Return,WN 51,DEN,2027-02-08 11:44,PHX,2027-02-08 13:11,1h 27m
-20270205-20270208-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Outbound,WN 2259,PHX,2027-02-05 13:15,DEN,2027-02-05 14:42,1h 27m
-20270205-20270208-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Outbound,WN 1398,DEN,2027-02-05 16:07,BOS,2027-02-05 21:41,3h 34m
-20270205-20270208-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Return,WN 1424,BOS,2027-02-08 06:15,DEN,2027-02-08 07:49,3h 34m
-20270205-20270208-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Return,WN 51,DEN,2027-02-08 11:44,PHX,2027-02-08 13:11,1h 27m
-20270205-20270208-03,Delta Air Lines,Round trip,Economy,No,927.08,Outbound,DL 555,PHX,2027-02-05 14:20,BOS,2027-02-05 20:55,4h 35m
-20270205-20270208-03,Delta Air Lines,Round trip,Economy,No,927.08,Return,DL 1408,BOS,2027-02-08 11:20,PHX,2027-02-08 13:55,4h 35m
-20270205-20270208-04,Delta Air Lines,Round trip,First,No,2632.90,Outbound,DL 555,PHX,2027-02-05 14:20,BOS,2027-02-05 20:55,4h 35m
-20270205-20270208-04,Delta Air Lines,Round trip,First,No,2632.90,Return,DL 1408,BOS,2027-02-08 11:20,PHX,2027-02-08 13:55,4h 35m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,557.81,Outbound,WN 2259,PHX,{{+21d}} 13:15,DEN,{{+21d}} 14:42,1h 27m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,557.81,Outbound,WN 1398,DEN,{{+21d}} 16:07,BOS,{{+21d}} 21:41,3h 34m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,557.81,Return,WN 1424,BOS,{{+24d}} 06:15,DEN,{{+24d}} 07:49,3h 34m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,557.81,Return,WN 51,DEN,{{+24d}} 11:44,PHX,{{+24d}} 13:11,1h 27m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Outbound,WN 2259,PHX,{{+21d}} 13:15,DEN,{{+21d}} 14:42,1h 27m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Outbound,WN 1398,DEN,{{+21d}} 16:07,BOS,{{+21d}} 21:41,3h 34m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Return,WN 1424,BOS,{{+24d}} 06:15,DEN,{{+24d}} 07:49,3h 34m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,736.30,Return,WN 51,DEN,{{+24d}} 11:44,PHX,{{+24d}} 13:11,1h 27m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,927.08,Outbound,DL 555,PHX,{{+21d}} 14:20,BOS,{{+21d}} 20:55,4h 35m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,927.08,Return,DL 1408,BOS,{{+24d}} 11:20,PHX,{{+24d}} 13:55,4h 35m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-04,Delta Air Lines,Round trip,First,No,2632.90,Outbound,DL 555,PHX,{{+21d}} 14:20,BOS,{{+21d}} 20:55,4h 35m
+{{+21d|%Y%m%d}}-{{+24d|%Y%m%d}}-04,Delta Air Lines,Round trip,First,No,2632.90,Return,DL 1408,BOS,{{+24d}} 11:20,PHX,{{+24d}} 13:55,4h 35m

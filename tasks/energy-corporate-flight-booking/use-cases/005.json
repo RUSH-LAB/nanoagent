@@ -1,6 +1,7 @@
 {
-  "prompt": "Luis Ferreira (assignment in Las Vegas, November 2 to April 30, home in Orlando, roughly 2,443 miles away) wants a home visit out January 19 and back January 21. His wife and kids stayed in Orlando and they still own the house. His last home visit left December 1, and his manager approved this one. Today is December 6. The fare search for those days is attached. Book him the right flight or tell me why not.",
+  "prompt": "Luis Ferreira (assignment in Las Vegas, {{-34d|%B %-d}} to {{+145d|%B %-d}}, home in Orlando, roughly 2,443 miles away) wants a home visit out {{+44d|%B %-d}} and back {{+46d|%B %-d}}. His wife and kids stayed in Orlando and they still own the house. His last home visit left {{-5d|%B %-d}}, and his manager approved this one. The fare search for those days is attached. Book him the right flight or tell me why not.",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "fare_search.csv": "use-cases/files/005/fare_search.csv"
   }

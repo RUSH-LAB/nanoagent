@@ -1,25 +1,25 @@
 Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
-20270122-20270125-01,United Airlines,Round trip,Economy,No,298.05,Outbound,UA 1055,ATL,2027-01-22 12:15,ORD,2027-01-22 12:42,1h 27m
-20270122-20270125-01,United Airlines,Round trip,Economy,No,298.05,Outbound,UA 151,ORD,2027-01-22 14:22,MSP,2027-01-22 15:19,0h 57m
-20270122-20270125-01,United Airlines,Round trip,Economy,No,298.05,Return,UA 1900,MSP,2027-01-25 09:35,ORD,2027-01-25 10:32,0h 57m
-20270122-20270125-01,United Airlines,Round trip,Economy,No,298.05,Return,UA 468,ORD,2027-01-25 11:37,ATL,2027-01-25 14:04,1h 27m
-20270122-20270125-02,United Airlines,Round trip,Economy,Yes,381.50,Outbound,UA 1055,ATL,2027-01-22 12:15,ORD,2027-01-22 12:42,1h 27m
-20270122-20270125-02,United Airlines,Round trip,Economy,Yes,381.50,Outbound,UA 151,ORD,2027-01-22 14:22,MSP,2027-01-22 15:19,0h 57m
-20270122-20270125-02,United Airlines,Round trip,Economy,Yes,381.50,Return,UA 1900,MSP,2027-01-25 09:35,ORD,2027-01-25 10:32,0h 57m
-20270122-20270125-02,United Airlines,Round trip,Economy,Yes,381.50,Return,UA 468,ORD,2027-01-25 11:37,ATL,2027-01-25 14:04,1h 27m
-20270122-20270125-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Outbound,WN 297,ATL,2027-01-22 18:35,BNA,2027-01-22 18:19,0h 44m
-20270122-20270125-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Outbound,WN 1709,BNA,2027-01-22 19:14,MSP,2027-01-22 20:51,1h 37m
-20270122-20270125-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Return,UA 1900,MSP,2027-01-25 09:35,ORD,2027-01-25 10:32,0h 57m
-20270122-20270125-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Return,UA 468,ORD,2027-01-25 11:37,ATL,2027-01-25 14:04,1h 27m
-20270122-20270125-04,Southwest Airlines,Round trip,Economy,No,277.89,Outbound,WN 297,ATL,2027-01-22 18:35,BNA,2027-01-22 18:19,0h 44m
-20270122-20270125-04,Southwest Airlines,Round trip,Economy,No,277.89,Outbound,WN 1709,BNA,2027-01-22 19:14,MSP,2027-01-22 20:51,1h 37m
-20270122-20270125-04,Southwest Airlines,Round trip,Economy,No,277.89,Return,WN 901,MSP,2027-01-25 06:10,BNA,2027-01-25 07:47,1h 37m
-20270122-20270125-04,Southwest Airlines,Round trip,Economy,No,277.89,Return,WN 1183,BNA,2027-01-25 08:32,ATL,2027-01-25 10:16,0h 44m
-20270122-20270125-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Outbound,WN 297,ATL,2027-01-22 18:35,BNA,2027-01-22 18:19,0h 44m
-20270122-20270125-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Outbound,WN 1709,BNA,2027-01-22 19:14,MSP,2027-01-22 20:51,1h 37m
-20270122-20270125-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Return,WN 901,MSP,2027-01-25 06:10,BNA,2027-01-25 07:47,1h 37m
-20270122-20270125-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Return,WN 1183,BNA,2027-01-25 08:32,ATL,2027-01-25 10:16,0h 44m
-20270122-20270125-06,Delta Air Lines,Round trip,Economy,No,413.49,Outbound,DL 1849,ATL,2027-01-22 21:20,MSP,2027-01-22 22:21,2h 01m
-20270122-20270125-06,Delta Air Lines,Round trip,Economy,No,413.49,Return,DL 94,MSP,2027-01-25 12:05,ATL,2027-01-25 15:06,2h 01m
-20270122-20270125-07,Delta Air Lines,Round trip,First,Yes,479.64,Outbound,DL 1849,ATL,2027-01-22 21:20,MSP,2027-01-22 22:21,2h 01m
-20270122-20270125-07,Delta Air Lines,Round trip,First,Yes,479.64,Return,DL 94,MSP,2027-01-25 12:05,ATL,2027-01-25 15:06,2h 01m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,298.05,Outbound,UA 1055,ATL,{{+18d}} 12:15,ORD,{{+18d}} 12:42,1h 27m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,298.05,Outbound,UA 151,ORD,{{+18d}} 14:22,MSP,{{+18d}} 15:19,0h 57m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,298.05,Return,UA 1900,MSP,{{+21d}} 09:35,ORD,{{+21d}} 10:32,0h 57m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,298.05,Return,UA 468,ORD,{{+21d}} 11:37,ATL,{{+21d}} 14:04,1h 27m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,381.50,Outbound,UA 1055,ATL,{{+18d}} 12:15,ORD,{{+18d}} 12:42,1h 27m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,381.50,Outbound,UA 151,ORD,{{+18d}} 14:22,MSP,{{+18d}} 15:19,0h 57m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,381.50,Return,UA 1900,MSP,{{+21d}} 09:35,ORD,{{+21d}} 10:32,0h 57m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,381.50,Return,UA 468,ORD,{{+21d}} 11:37,ATL,{{+21d}} 14:04,1h 27m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Outbound,WN 297,ATL,{{+18d}} 18:35,BNA,{{+18d}} 18:19,0h 44m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Outbound,WN 1709,BNA,{{+18d}} 19:14,MSP,{{+18d}} 20:51,1h 37m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Return,UA 1900,MSP,{{+21d}} 09:35,ORD,{{+21d}} 10:32,0h 57m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-03,Southwest Airlines / United Airlines,Two one-ways,Economy,No,261.29,Return,UA 468,ORD,{{+21d}} 11:37,ATL,{{+21d}} 14:04,1h 27m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-04,Southwest Airlines,Round trip,Economy,No,277.89,Outbound,WN 297,ATL,{{+18d}} 18:35,BNA,{{+18d}} 18:19,0h 44m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-04,Southwest Airlines,Round trip,Economy,No,277.89,Outbound,WN 1709,BNA,{{+18d}} 19:14,MSP,{{+18d}} 20:51,1h 37m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-04,Southwest Airlines,Round trip,Economy,No,277.89,Return,WN 901,MSP,{{+21d}} 06:10,BNA,{{+21d}} 07:47,1h 37m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-04,Southwest Airlines,Round trip,Economy,No,277.89,Return,WN 1183,BNA,{{+21d}} 08:32,ATL,{{+21d}} 10:16,0h 44m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Outbound,WN 297,ATL,{{+18d}} 18:35,BNA,{{+18d}} 18:19,0h 44m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Outbound,WN 1709,BNA,{{+18d}} 19:14,MSP,{{+18d}} 20:51,1h 37m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Return,WN 901,MSP,{{+21d}} 06:10,BNA,{{+21d}} 07:47,1h 37m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-05,Southwest Airlines,Round trip,Economy,Yes,350.14,Return,WN 1183,BNA,{{+21d}} 08:32,ATL,{{+21d}} 10:16,0h 44m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-06,Delta Air Lines,Round trip,Economy,No,413.49,Outbound,DL 1849,ATL,{{+18d}} 21:20,MSP,{{+18d}} 22:21,2h 01m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-06,Delta Air Lines,Round trip,Economy,No,413.49,Return,DL 94,MSP,{{+21d}} 12:05,ATL,{{+21d}} 15:06,2h 01m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-07,Delta Air Lines,Round trip,First,Yes,479.64,Outbound,DL 1849,ATL,{{+18d}} 21:20,MSP,{{+18d}} 22:21,2h 01m
+{{+18d|%Y%m%d}}-{{+21d|%Y%m%d}}-07,Delta Air Lines,Round trip,First,Yes,479.64,Return,DL 94,MSP,{{+21d}} 12:05,ATL,{{+21d}} 15:06,2h 01m
