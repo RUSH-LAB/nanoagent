@@ -1,5 +1,5 @@
 {
-  "prompt": "For my NLP homework we had to train a BPE tokenizer with 10 merges on the textbook corpus (low five times, lower twice, newest six times, widest three times). Mine is saved as tokenizer.json. What tokens and ids does it give for \"lowest newer wider low\"? I want to check what I worked out by hand.",
+  "prompt": "For my NLP homework we had to train a BPE tokenizer with 10 merges on the textbook corpus (low five times, lower twice, newest six times, widest three times). I've attached mine. What tokens and ids does it give for \"lowest newer wider low\"? I want to check what I worked out by hand.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "tokenizer.json": "use-cases/files/001/tokenizer.json"
