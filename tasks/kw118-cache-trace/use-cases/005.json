@@ -1,0 +1,7 @@
+{
+  "prompt": "My simulator dumped an address trace, it's attached. I want to trace it by hand through a 2-way set associative cache with 4 sets and 64-byte blocks using FIFO replacement, starting cold. Which accesses hit, what's evicted, and what's left in each set?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trace.txt": "use-cases/files/005/trace.txt"
+  }
+}

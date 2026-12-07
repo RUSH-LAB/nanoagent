@@ -1,0 +1,5 @@
+{
+  "prompt": "I'm studying for my architecture midterm. Two-way set associative cache with 2 sets and 16-byte blocks, LRU, initially empty. The CPU reads byte addresses 3, 18, 35, 7, 50, 66, 19, 34, 82, 2, 51 and 98. Can you work out every hit and miss, the evictions and what the cache holds at the end?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {}
+}

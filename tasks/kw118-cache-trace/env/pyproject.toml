@@ -1,0 +1,6 @@
+[project]
+name = "kw118-cache-trace"
+version = "0.1.0"
+description = "The Python environment of every run of the kw118-cache-trace task."
+requires-python = ">=3.13"
+dependencies = []

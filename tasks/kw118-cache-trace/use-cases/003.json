@@ -1,0 +1,5 @@
+{
+  "prompt": "direct mapped cache, 4 sets, 16 byte blocks. accesses (byte addresses): 0, 32, 64, 16, 96, 0, 128, 32, 80, 64. hit or miss for each one, and the final contents?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {}
+}
