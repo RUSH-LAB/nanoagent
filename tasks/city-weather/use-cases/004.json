@@ -1,0 +1,10 @@
+{
+  "prompt": "Facilities wants to know which of our offices had a frost on 18 November 2025, so a low of 0°C or below. The office list with coordinates is offices.csv.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "offices.csv": "use-cases/files/004/offices.csv"
+  },
+  "hosts": [
+    "archive-api.open-meteo.com"
+  ]
+}

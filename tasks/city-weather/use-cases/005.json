@@ -1,0 +1,10 @@
+{
+  "prompt": "Did any of the cities in cities.csv get 25 mm or more of precipitation on 3 March 2025? Which ones?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "cities.csv": "use-cases/files/001/cities.csv"
+  },
+  "hosts": [
+    "archive-api.open-meteo.com"
+  ]
+}

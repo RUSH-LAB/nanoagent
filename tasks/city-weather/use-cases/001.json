@@ -1,0 +1,10 @@
+{
+  "prompt": "For a piece on the January heat I need to know which of the cities in cities.csv reached at least 32°C on 15 January 2025. Can you check the weather archive?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "cities.csv": "use-cases/files/001/cities.csv"
+  },
+  "hosts": [
+    "archive-api.open-meteo.com"
+  ]
+}
