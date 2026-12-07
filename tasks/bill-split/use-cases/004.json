@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you split our anniversary dinner? Five people: Ana, Ben, Cleo, Dev and Ivy.\n\nAna had the steak, $32.00. Ben had the risotto, $24.00. Ana, Ben and Cleo shared a bottle of red wine, $48.00. Cleo and Dev shared a tiramisu, $9.00. Ivy didn't eat anything, she just came along.\n\nFood tax is 8.25%, alcohol tax 10%, tip 18%. It's Cleo's anniversary so she's on us.",
+  "prompt": "Can you split Rosa's birthday dinner from last night? She's not paying, obviously, the rest of us are covering her share.\n\nAna had the steak, $32. Hannah had the risotto, $24. Ana, Hannah and Rosa shared a bottle of red, $48. Rosa and Kenji split a tiramisu, $9. Mei came straight from work and didn't eat anything.\n\nFood tax is 8.25%, alcohol is taxed at 10%, and we tipped 18%.",
   "verifier": "verifiers/verifier_004.py"
 }
