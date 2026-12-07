@@ -1,5 +1,5 @@
 {
-  "prompt": "I telework from San Diego, and my headquarters is the District 4 office in Oakland. I need to fly up to SFO on December 10 for my in-office days. Here are the flights I found (search_results.csv). Which one can I book? Nadia Haddad, Traffic Safety.",
+  "prompt": "I telework from San Diego, and my headquarters is the District 4 office in Oakland. I need to fly up to SFO on December 10 for my in-office days. The flights I found are attached. Which one can I book? Nadia Haddad, Traffic Safety.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
