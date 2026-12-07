@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one: does the Aurora Media FY2024 cash bridge match the audited statement? The draft has opening 100, operating 50, investing -20, financing 10, FX -5 and closing 140, USD m. The statement is aurora_media_cash_flow_2024.csv.",
+  "prompt": "Quick one: does the Aurora Media FY2024 cash bridge match the audited statement? The draft has opening 100, operating 50, investing -20, financing 10, FX -5 and closing 140, USD m. The statement is attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "aurora_media_cash_flow_2024.csv": "use-cases/files/005/aurora_media_cash_flow_2024.csv"
