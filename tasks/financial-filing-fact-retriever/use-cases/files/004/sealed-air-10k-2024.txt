@@ -1,0 +1,95 @@
+Sealed Air Corporation
+FORM 10-K, fiscal year ended December 31, 2024
+
+CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions, except per share amounts)
+                                                                                    Year ended December 31
+                                                                          2024          2023          2022
+Net sales                                                              5,392.6       5,488.9       5,641.9
+Cost of sales                                                          3,767.5       3,847.6       3,869.0
+Gross profit                                                           1,625.1       1,641.3       1,772.9
+Selling, general and administrative expenses                             752.6         759.1         786.2
+(Loss) Gain on disposal and sale of businesses and property
+and equipment, net                                                      (16.2)        (49.3)           6.3
+Amortization expense of intangible assets                                 62.6          62.7          36.1
+Restructuring charges (Note 13)                                           57.8          15.6          12.1
+Operating profit                                                         735.9         754.6         944.8
+Interest expense, net                                                  (247.6)       (263.0)       (162.3)
+Other expense, net (Note 24)                                            (29.9)        (61.9)        (53.2)
+Earnings before income tax provision                                     458.4         429.7         729.3
+Income tax provision (Note 20)                                           188.9          90.4         238.0
+Net earnings from continuing operations                                  269.5         339.3         491.3
+(Loss) Gain on sale of discontinued operations, net of tax               (4.8)           2.3           0.3
+Net earnings                                                             264.7         341.6         491.6
+Basic:
+Continuing operations (in dollars per share)                              1.85          2.35          3.37
+Discontinued operations (in dollars per share)                          (0.03)          0.02             0
+Net earnings per common share - basic (in dollars per share)              1.82          2.37          3.37
+
+CONSOLIDATED BALANCE SHEETS
+(in millions, except per share amounts)
+                                                                                 December 31
+                                                                          2024          2023
+Current assets:
+Cash and cash equivalents                                                371.8         346.1
+Trade receivables, net of allowance for credit losses of
+$12.6 in 2024 and $14.9 in 2023                                          443.1         442.6
+Income tax receivables                                                    25.0          44.9
+Other receivables                                                         99.8          94.2
+Advances and deposits                                                     36.1          72.8
+Inventories, net of inventory reserves of $45.4 in 2024 and
+$43.3 in 2023 (Note 7)                                                   722.2         774.3
+Prepaid expenses and other current assets                                193.8         188.4
+Total current assets                                                   1,891.8       1,963.3
+Property and equipment, net (Note 8)                                   1,397.9       1,416.4
+Goodwill (Note 9)                                                      2,878.5       2,892.5
+Identifiable intangible assets, net (Note 9)                             381.6         439.0
+Deferred taxes                                                           112.0         130.8
+Operating lease right-of-use-assets (Note 4)                              98.0          86.5
+Other non-current assets                                                 262.3         272.1
+Total assets                                                           7,022.1       7,200.6
+Current liabilities:
+Short-term borrowings (Note 15)                                          140.5         140.7
+Current portion of long-term debt (Note 15)                               64.6          35.7
+Current portion of operating lease liabilities (Note 4)                   29.7          29.2
+Accounts payable                                                         771.0         764.6
+Accrued restructuring costs (Note 13)                                     42.6          23.1
+Income tax payable                                                        53.3          28.7
+Other current liabilities (Note 14)                                      533.8         487.0
+Total current liabilities                                              1,635.5       1,509.0
+Long-term debt, less current portion (Note 15)                         4,198.8       4,513.9
+Long-term operating lease liabilities, less current portion
+(Note 4)                                                                  74.8          66.7
+Deferred taxes                                                            26.1          35.8
+Other non-current liabilities (Note 14)                                  462.4         525.7
+Total liabilities                                                      6,397.6       6,651.1
+Commitments and contingencies (Note 21)
+Stockholders’ equity:
+Preferred stock, $0.10 par value per share, 50,000,000
+shares authorized; no shares issued in 2024 and 2023                       0.0           0.0
+Common stock, $0.10 par value per share, 400,000,000 shares
+authorized; shares issued: 154,610,375 in 2024 and
+154,054,011 in 2023; shares outstanding: 145,731,673 in 2024
+and 144,467,719 in 2023 (Note 22)                                         15.5          15.4
+Additional paid-in capital                                             1,445.7       1,429.5
+Retained earnings                                                        643.4         496.5
+Common stock in treasury, 8,878,702 shares in 2024 and
+9,586,292 shares in 2023 (Note 22)                                     (404.2)       (436.4)
+Accumulated other comprehensive loss, net of taxes:
+Unrecognized pension items                                             (141.8)       (146.4)
+Cumulative translation adjustment                                      (917.1)       (770.6)
+Unrealized net loss on net investment hedges                            (20.7)        (38.1)
+Unrealized net gain (loss) on cash flow hedges                             3.7         (0.4)
+Total accumulated other comprehensive loss, net of taxes
+(Note 23)                                                            (1,075.9)       (955.5)
+Total stockholders’ equity                                               624.5         549.5
+Total liabilities and stockholders’ equity                             7,022.1       7,200.6
+
+SEGMENT INFORMATION, NET SALES BY REPORTABLE SEGMENT
+(in millions, except per share amounts)
+                                       Year ended December 31
+                             2024          2023          2022
+Net sales
+Food                      3,582.6       3,519.7       3,317.2
+Protective                1,810.0       1,969.2       2,324.7
+Total net sales           5,392.6       5,488.9       5,641.9

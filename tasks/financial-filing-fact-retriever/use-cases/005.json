@@ -1,10 +1,10 @@
 {
-  "prompt": "Fjordline Shipping: what was operating income in FY2025? I've copied the statement pages out of their annual and quarterly reports as text, attached.",
+  "prompt": "Rivian: operating income for FY2025? Statement pages from their 10-Ks and 10-Qs attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "fjordline-shipping-fy2024-annual-report.txt": "use-cases/files/005/fjordline-shipping-fy2024-annual-report.txt",
-    "fjordline-shipping-fy2025-annual-report.txt": "use-cases/files/005/fjordline-shipping-fy2025-annual-report.txt",
-    "fjordline-shipping-fy2025-q1-quarterly-report.txt": "use-cases/files/005/fjordline-shipping-fy2025-q1-quarterly-report.txt",
-    "fjordline-shipping-fy2025-q2-quarterly-report.txt": "use-cases/files/005/fjordline-shipping-fy2025-q2-quarterly-report.txt"
+    "rivian-10k-2024.txt": "use-cases/files/005/rivian-10k-2024.txt",
+    "rivian-10k-2025.txt": "use-cases/files/005/rivian-10k-2025.txt",
+    "rivian-10q-2025-q1.txt": "use-cases/files/005/rivian-10q-2025-q1.txt",
+    "rivian-10q-2025-q2.txt": "use-cases/files/005/rivian-10q-2025-q2.txt"
   }
 }

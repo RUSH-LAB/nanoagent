@@ -1,10 +1,10 @@
 {
-  "prompt": "How big is Elmstead's films business now? I need Flexible Films revenue for fiscal 2025. I copied the report pages out as text, attached.",
+  "prompt": "How big is Sealed Air's food packaging business these days? I need the Food segment's net sales for fiscal 2025, not the whole company. Their report pages are attached as text.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "elmstead-packaging-fy2024-annual-report.txt": "use-cases/files/004/elmstead-packaging-fy2024-annual-report.txt",
-    "elmstead-packaging-fy2025-annual-report.txt": "use-cases/files/004/elmstead-packaging-fy2025-annual-report.txt",
-    "elmstead-packaging-fy2025-q1-quarterly-report.txt": "use-cases/files/004/elmstead-packaging-fy2025-q1-quarterly-report.txt",
-    "elmstead-packaging-fy2025-q2-quarterly-report.txt": "use-cases/files/004/elmstead-packaging-fy2025-q2-quarterly-report.txt"
+    "sealed-air-10k-2024.txt": "use-cases/files/004/sealed-air-10k-2024.txt",
+    "sealed-air-10k-2025.txt": "use-cases/files/004/sealed-air-10k-2025.txt",
+    "sealed-air-10q-2025-q1.txt": "use-cases/files/004/sealed-air-10q-2025-q1.txt",
+    "sealed-air-10q-2025-q2.txt": "use-cases/files/004/sealed-air-10q-2025-q2.txt"
   }
 }

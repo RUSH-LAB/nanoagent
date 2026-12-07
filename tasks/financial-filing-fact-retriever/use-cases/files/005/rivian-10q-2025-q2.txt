@@ -1,0 +1,77 @@
+Rivian Automotive, Inc.
+FORM 10-Q, quarterly period ended June 30, 2025
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions, except per share amounts)
+                                                                  Three months ended June 30    Six months ended June 30
+                                                                          2025          2024          2025          2024
+Total revenues (Note 3)                                                  1,303         1,158         2,543         2,362
+Total cost of revenues                                                   1,509         1,609         2,543         3,340
+Gross profit                                                             (206)         (451)             0         (978)
+Operating expenses
+Research and development                                                   410           428           791           889
+Selling, general, and administrative                                       498           496           978           992
+Total operating expenses                                                   908           924         1,769         1,881
+Loss from operations                                                   (1,114)       (1,375)       (1,769)       (2,859)
+Interest income                                                             72            95           153           207
+Interest expense (Note 8)                                                 (69)          (75)         (141)         (150)
+Loss on convertible notes, net (Note 8)                                      0          (90)             0          (90)
+Other (expense) income, net                                                (2)          (11)           105           (9)
+Loss before income taxes                                               (1,113)       (1,456)       (1,652)       (2,901)
+Provision for income taxes                                                 (2)           (1)           (4)           (2)
+Net loss                                                               (1,115)       (1,457)       (1,656)       (2,903)
+Less: Net income attributable to noncontrolling interest                     2             0             6             0
+Net loss attributable to common stockholders                           (1,117)       (1,457)       (1,662)       (2,903)
+Net loss attributable to common stockholders, basic                    (1,117)       (1,457)       (1,662)       (2,903)
+Net loss attributable to common stockholders, diluted                  (1,117)       (1,457)       (1,662)       (2,903)
+Net loss per share attributable to Class A and Class B
+common stockholders, basic (in dollars per share)                       (0.97)        (1.46)        (1.45)        (2.93)
+Net loss per share attributable to Class A and Class B
+common stockholders, diluted (in dollars per share)                     (0.97)        (1.46)        (1.45)        (2.93)
+Weighted-average common shares outstanding, basic (in
+shares)                                                                  1,155         1,001         1,146           990
+Weighted-average common shares outstanding, diluted (in
+shares)                                                                  1,155         1,001         1,146           990
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions, except per share amounts)
+                                                                       June 30   December 31
+                                                                          2025          2024
+Current assets:
+Cash and cash equivalents (Note 5)                                       4,812         5,294
+Short-term investments (Note 5)                                          2,696         2,406
+Accounts receivable, net                                                   254           443
+Inventory (Note 6)                                                       2,103         2,248
+Other current assets                                                       255           192
+Total current assets                                                    10,120        10,583
+Property, plant, and equipment, net (Note 7)                             4,421         3,965
+Operating lease assets, net                                                493           416
+Other non-current assets                                                   563           446
+Total assets                                                            15,597        15,410
+Current liabilities:
+Accounts payable                                                           489           499
+Accrued liabilities (Note 9)                                             1,017           835
+Current portion of deferred revenues, lease liabilities, and
+other liabilities                                                        1,437           917
+Total current liabilities                                                2,943         2,251
+Long-term debt (Note 8)                                                  4,436         4,441
+Non-current lease liabilities                                              462           379
+Other non-current liabilities                                            1,677         1,777
+Total liabilities                                                        9,518         8,848
+Commitments and contingencies (Note 13)
+Stockholders' equity:
+Preferred stock, $0.001 par value; 10 shares authorized and
+0 shares issued and outstanding as of December 31, 2024 and
+June 30, 2025                                                                0             0
+Common stock, $0.001 par value; 3,508 and 5,258 shares
+authorized and 1,131 and 1,214 shares issued and outstanding
+as of December 31, 2024 and June 30, 2025, respectively
+(Note 14)                                                                    1             1
+Additional paid-in capital                                              31,028        29,866
+Accumulated deficit                                                   (24,967)      (23,305)
+Accumulated other comprehensive (loss) income                                6           (4)
+Noncontrolling interest                                                     11             4
+Total stockholders' equity                                               6,079         6,562
+Total liabilities and stockholders' equity                              15,597        15,410
+Common stock, shares issued (in shares)                                  1,214         1,131
+Common stock, shares outstanding (in shares)                             1,214         1,131

@@ -1,0 +1,87 @@
+Sealed Air Corporation
+FORM 10-Q, quarterly period ended June 30, 2025
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions, except per share amounts)
+                                                                  Three months ended June 30    Six months ended June 30
+                                                                          2025          2024          2025          2024
+Net sales                                                              1,335.0       1,345.1       2,607.5       2,674.7
+Cost of sales                                                            928.8         929.1       1,809.6       1,857.9
+Gross profit                                                             406.2         416.0         797.9         816.8
+Selling, general and administrative expenses                             184.2         190.3         370.8         376.7
+Loss on disposal of long-lived assets, net                               (6.0)         (1.3)         (9.9)         (0.4)
+Amortization expense of intangible assets                                 14.9          16.3          30.1          31.1
+Restructuring charges (Note 12)                                            2.8           2.5           5.4          18.0
+Operating profit                                                         198.3         205.6         381.7         390.6
+Interest expense, net                                                   (55.7)        (63.3)       (112.5)       (128.4)
+Other expense, net (Note 21)                                            (11.3)         (6.8)        (10.8)         (7.6)
+Earnings before income tax provision                                     131.3         135.5         258.4         254.6
+Income tax provision (Note 17)                                            37.1          37.7          47.3          73.4
+Net earnings from continuing operations                                   94.2          97.8         211.1         181.2
+(Loss) Gain on sale of discontinued operations, net of tax               (1.1)           0.5         (4.5)         (0.9)
+Net earnings                                                              93.1          98.3         206.6         180.3
+Basic:
+Continuing operations (in dollars per share)                              0.64          0.67          1.44          1.25
+Discontinued operations (in dollars per share)                          (0.01)             0        (0.03)        (0.01)
+Net earnings per common share - basic (in dollars per share)              0.63          0.67          1.41          1.24
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions, except per share amounts)
+                                                                       June 30   December 31
+                                                                          2025          2024
+Current assets:
+Cash and cash equivalents                                                354.4         371.8
+Trade receivables, net of allowance for credit losses of
+$11.8 in 2025 and $12.6 in 2024                                          488.2         443.1
+Income tax receivables                                                    35.5          25.0
+Other receivables                                                        109.9         135.9
+Inventories, net of inventory reserves of $51.9 in 2025 and
+$45.4 in 2024 (Note 6)                                                   824.5         722.2
+Prepaid expenses and other current assets                                216.1         193.8
+Total current assets                                                   2,028.6       1,891.8
+Property and equipment, net (Note 7)                                   1,446.6       1,397.9
+Goodwill (Note 8)                                                      2,902.5       2,878.5
+Identifiable intangible assets, net (Note 8)                             357.8         381.6
+Deferred taxes                                                           140.6         112.0
+Operating lease right-of-use-assets (Note 4)                              91.6          98.0
+Other non-current assets                                                 279.7         262.3
+Total assets                                                           7,247.4       7,022.1
+Current liabilities:
+Short-term borrowings (Note 13)                                          317.6         140.5
+Current portion of long-term debt (Note 13)                               42.1          64.6
+Current portion of operating lease liabilities (Note 4)                   31.3          29.7
+Accounts payable                                                         805.6         771.0
+Accrued restructuring costs (Note 12)                                     25.9          42.6
+Income tax payable                                                        23.0          53.3
+Other current liabilities                                                453.9         533.8
+Total current liabilities                                              1,699.4       1,635.5
+Long-term debt, less current portion (Note 13)                         3,982.4       4,198.8
+Long-term operating lease liabilities, less current portion
+(Note 4)                                                                  68.8          74.8
+Deferred taxes                                                            27.2          26.1
+Other non-current liabilities                                            516.5         462.4
+Total liabilities                                                      6,294.3       6,397.6
+Commitments and contingencies (Note 18)
+Stockholders’ equity:
+Preferred stock, $0.10 par value per share, 50,000,000
+shares authorized; no shares issued in 2025 and 2024                       0.0           0.0
+Common stock, $0.10 par value per share, 400,000,000 shares
+authorized; shares issued: 155,147,267 in 2025 and
+154,610,375 in 2024; shares outstanding: 147,092,958 in 2025
+and 145,731,673 in 2024                                                   15.5          15.5
+Additional paid-in capital                                             1,447.2       1,445.7
+Retained earnings                                                        790.4         643.4
+Common stock in treasury, 8,054,309 shares in 2025 and
+8,878,702 shares in 2024                                               (366.6)       (404.2)
+Accumulated other comprehensive loss, net of taxes (Note 20)           (933.4)     (1,075.9)
+Total stockholders’ equity                                               953.1         624.5
+Total liabilities and stockholders’ equity                             7,247.4       7,022.1
+
+SEGMENT INFORMATION, NET SALES BY REPORTABLE SEGMENT
+(in millions, except per share amounts)
+                     Three months ended June 30    Six months ended June 30
+                             2025          2024          2025          2024
+Net sales
+Food                        896.1         893.8       1,748.2       1,762.2
+Protective                  438.9         451.3         859.3         912.5
+Total net sales           1,335.0       1,345.1       2,607.5       2,674.7

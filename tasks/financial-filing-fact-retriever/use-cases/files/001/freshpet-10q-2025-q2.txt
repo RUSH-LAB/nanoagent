@@ -1,0 +1,72 @@
+Freshpet, Inc.
+FORM 10-Q, quarterly period ended June 30, 2025
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE INCOME (LOSS)
+(in thousands, except per share amounts)
+                                                                  Three months ended June 30    Six months ended June 30
+                                                                          2025          2024          2025          2024
+NET SALES                                                              264,689       235,253       527,938       459,102
+COST OF GOODS SOLD                                                     156,499       141,301       315,960       276,992
+GROSS PROFIT                                                           108,190        93,952       211,978       182,110
+SELLING, GENERAL, AND ADMINISTRATIVE EXPENSES                           90,386        95,702       205,671       175,396
+INCOME (LOSS) FROM OPERATIONS                                           17,804       (1,750)         6,307         6,714
+OTHER (EXPENSES) INCOME:
+Interest and Other Income, net                                           2,199         2,861         4,592         6,195
+Interest Expense                                                       (3,749)       (2,751)       (7,208)       (5,811)
+Gain on Equity Investment                                                    0             0             0         9,918
+Other income (expenses)                                                (1,550)           110       (2,616)        10,302
+INCOME (LOSS) BEFORE INCOME TAXES                                       16,254       (1,640)         3,691        17,016
+INCOME TAX (BENEFIT) EXPENSE                                             (102)            54            32           108
+INCOME (LOSS) ATTRIBUTABLE TO COMMON STOCKHOLDERS                       16,356       (1,694)         3,659        16,908
+OTHER COMPREHENSIVE INCOME (LOSS):
+Change in foreign currency translation                                     240          (79)           451         (197)
+TOTAL OTHER COMPREHENSIVE INCOME (LOSS)                                    240          (79)           451         (197)
+TOTAL COMPREHENSIVE INCOME (LOSS)                                       16,596       (1,773)         4,110        16,711
+NET INCOME (LOSS) PER SHARE ATTRIBUTABLE TO COMMON
+STOCKHOLDERS
+-BASIC (in dollars per share)                                             0.34        (0.03)          0.08          0.35
+-DILUTED (in dollars per share)                                           0.33        (0.03)          0.07          0.34
+WEIGHTED AVERAGE SHARES OF COMMON STOCK OUTSTANDING
+-BASIC (in shares)                                                      48,778        48,461        48,755        48,400
+-DILUTED (in shares)                                                    50,198        48,461        50,256        50,154
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in thousands, except per share amounts)
+                                                                       June 30   December 31
+                                                                          2025          2024
+CURRENT ASSETS:
+Cash and cash equivalents                                              243,684       268,633
+Accounts receivable, net of allowance for doubtful accounts             60,375        68,419
+Inventories, net                                                        90,583        80,794
+Prepaid expenses                                                        10,702        16,026
+Other current assets                                                     3,833         3,126
+Total Current Assets                                                   409,177       436,998
+Property, plant and equipment, net                                   1,101,367     1,065,869
+Deposits on equipment                                                      450         1,047
+Operating lease right of use assets                                     67,505         3,366
+Long term investment in equity securities                               33,446        33,446
+Other assets                                                            35,549        34,152
+Total Assets                                                         1,647,494     1,574,878
+CURRENT LIABILITIES:
+Accounts payable                                                        42,817        39,164
+Accrued expenses                                                        37,872        56,263
+Current operating lease liabilities                                      2,074         1,322
+Current finance lease liabilities                                        2,218         2,120
+Total Current Liabilities                                               84,981        98,869
+Convertible senior notes                                               396,237       395,163
+Long term operating lease liabilities                                   65,655         2,213
+Long term finance lease liabilities                                     28,967        23,273
+Total Liabilities                                                      575,840       519,518
+Commitments and contingencies                                                0             0
+STOCKHOLDERS' EQUITY:
+Common stock — voting, $0.001 par value, 200,000 shares
+authorized, 48,792 issued and 48,778 outstanding on June 30,
+2025, and 48,716 issued and 48,702 outstanding on December
+31, 2024                                                                    49            49
+Additional paid-in capital                                           1,350,344     1,338,160
+Accumulated deficit                                                  (278,147)     (281,806)
+Accumulated other comprehensive loss                                     (336)         (787)
+Treasury stock, at cost — 14 shares on June 30, 2025 and on
+December 31, 2024                                                        (256)         (256)
+Total Stockholders' Equity                                           1,071,654     1,055,360
+Total Liabilities and Stockholders' Equity                           1,647,494     1,574,878

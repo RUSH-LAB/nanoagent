@@ -1,0 +1,84 @@
+Intuitive Surgical, Inc.
+FORM 10-Q, quarterly period ended June 30, 2025
+
+CONDENSED CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (UNAUDITED)
+(in millions, except per share amounts)
+                                                                  Three months ended June 30    Six months ended June 30
+                                                                          2025          2024          2025          2024
+Revenue:
+Total revenue                                                          2,440.0       2,009.9       4,693.4       3,900.5
+Cost of revenue:
+Total cost of revenue                                                    822.1         637.2       1,617.8       1,282.4
+Gross profit                                                           1,617.9       1,372.7       3,075.6       2,618.1
+Operating expenses:
+Selling, general, and administrative                                     561.2         525.3       1,124.6       1,016.8
+Research and development                                                 313.3         280.1         629.5         564.6
+Total operating expenses                                                 874.5         805.4       1,754.1       1,581.4
+Income from operations                                                   743.4         567.3       1,321.5       1,036.7
+Interest and other income, net                                            88.7          87.2         179.1         156.3
+Income before taxes                                                      832.1         654.5       1,500.6       1,193.0
+Income tax expense                                                       167.9         123.0         132.7         114.1
+Net income                                                               664.2         531.5       1,367.9       1,078.9
+Less: net income attributable to noncontrolling interest in
+joint venture                                                              5.8           4.6          11.1           7.1
+Net income attributable to Intuitive Surgical, Inc.                      658.4         526.9       1,356.8       1,071.8
+Net income per share attributable to Intuitive Surgical,
+Inc.:
+Basic (in dollars per share)                                              1.84          1.48          3.79          3.03
+Diluted (in dollars per share)                                            1.81          1.46          3.72          2.97
+Shares used in computing net income per share attributable
+to Intuitive Surgical, Inc.:
+Basic (in shares)                                                        358.5         355.0         358.0         354.2
+Diluted (in shares)                                                      364.1         361.0         364.4         360.8
+Other comprehensive income (loss), net of tax:
+Unrealized gains (losses) on hedge instruments                          (15.3)           4.8        (25.7)          10.4
+Unrealized gains on available-for-sale securities                          7.4           5.5          36.5           1.3
+Foreign currency translation gains (losses)                               38.1        (25.3)          43.6        (23.5)
+Employee benefit plan adjustments                                          0.2           0.0           0.3         (0.1)
+Other comprehensive income (loss)                                         30.4        (15.0)          54.7        (11.9)
+Total comprehensive income                                               694.6         516.5       1,422.6       1,067.0
+Less: comprehensive income attributable to noncontrolling
+interest                                                                   6.1           4.4          11.5           6.5
+Total comprehensive income attributable to Intuitive
+Surgical, Inc.                                                           688.5         512.1       1,411.1       1,060.5
+
+CONDENSED CONSOLIDATED BALANCE SHEETS (UNAUDITED)
+(in millions, except per share amounts)
+                                                                       June 30   December 31
+                                                                          2025          2024
+Current assets:
+Cash and cash equivalents                                              3,403.1       2,027.4
+Short-term investments                                                 1,923.4       1,985.9
+Accounts receivable, net                                               1,269.2       1,225.4
+Inventory                                                              1,667.0       1,487.2
+Prepaids and other current assets                                        483.2         385.1
+Total current assets                                                   8,745.9       7,111.0
+Property, plant, and equipment, net                                    4,985.3       4,646.6
+Long-term investments                                                  4,206.0       4,819.1
+Deferred tax assets                                                    1,070.3       1,045.1
+Intangible and other assets, net                                         807.0         773.9
+Goodwill                                                                 348.7         347.5
+Total assets                                                          20,163.2      18,743.2
+Current liabilities:
+Accounts payable                                                         266.8         193.4
+Accrued compensation and employee benefits                               420.8         535.6
+Deferred revenue                                                         499.9         468.8
+Other accrued liabilities                                                505.1         547.5
+Total current liabilities                                              1,692.6       1,745.3
+Other long-term liabilities                                              517.5         468.3
+Total liabilities                                                      2,210.1       2,213.6
+Contingencies (Note 8)
+Stockholders’ equity:
+Preferred stock, 2.5 shares authorized, $0.001 par value,
+issuable in series; zero shares issued and outstanding as of
+June 30, 2025, and December 31, 2024                                       0.0           0.0
+Common stock, 600.0 shares authorized, $0.001 par value,
+358.4 shares and 356.6 shares issued and outstanding as of
+June 30, 2025, and December 31, 2024, respectively                         0.4           0.4
+Additional paid-in capital                                            10,236.8       9,681.3
+Retained earnings                                                      7,605.5       6,803.3
+Accumulated other comprehensive income (loss)                              3.0        (51.3)
+Total Intuitive Surgical, Inc. stockholders’ equity                   17,845.7      16,433.7
+Noncontrolling interest in joint venture                                 107.4          95.9
+Total stockholders’ equity                                            17,953.1      16,529.6
+Total liabilities and stockholders’ equity                            20,163.2      18,743.2

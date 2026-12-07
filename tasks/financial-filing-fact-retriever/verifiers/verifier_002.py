@@ -1,9 +1,9 @@
-"""Use case 002 of financial-filing-fact-retriever: Aster Vale's revenue for the second quarter of FY2025, not the year."""
+"""Use case 002 of financial-filing-fact-retriever: Intuitive Surgical's revenue for the second quarter of FY2025, not the six months or the year."""
 
 from filings import answer, check_answer
 
 # The fact the prompt asks for: company, period, scope and metric.
-EXPECTED = answer("002", "Aster Vale Robotics", "FY2025 Q2", "Consolidated", "Revenue")
+EXPECTED = answer("002", "Intuitive Surgical, Inc.", "FY2025 Q2", "Consolidated", "Revenue")
 
 
 def check(run):

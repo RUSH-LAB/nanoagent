@@ -1,0 +1,100 @@
+Fifth Third Bancorp
+FORM 10-Q, quarterly period ended March 31, 2025
+
+CONDENSED CONSOLIDATED STATEMENTS OF INCOME (UNAUDITED)
+(in millions, except per share amounts)
+                                                            Three months ended March 31
+                                                                     2025          2024
+Interest Income
+Interest and fees on loans and leases                               1,816         1,859
+Interest on securities                                                451           455
+Interest on other short-term investments                              165           294
+Total interest income                                               2,432         2,608
+Interest Expense
+Interest on deposits                                                  743           954
+Interest on federal funds purchased                                     2             3
+Interest on other short-term borrowings                                56            47
+Interest on long-term debt                                            194           220
+Total interest expense                                                995         1,224
+Net Interest Income                                                 1,437         1,384
+Provision for credit losses                                           174            94
+Net Interest Income After Provision for Credit Losses               1,263         1,290
+Noninterest Income
+Wealth and asset management revenue                                   172           161
+Commercial payments revenue                                           153           145
+Consumer banking revenue                                              137           135
+Capital markets fees                                                   90            97
+Commercial banking revenue                                             80            85
+Mortgage banking net revenue                                           57            54
+Other noninterest income                                               14            23
+Securities (losses) gains, net                                        (9)            10
+Total noninterest income                                              694           710
+Noninterest Expense
+Compensation and benefits                                             750           753
+Technology and communications                                         123           117
+Net occupancy expense                                                  87            87
+Equipment expense                                                      42            37
+Loan and lease expense                                                 30            29
+Marketing expense                                                      28            32
+Card and processing expense                                            21            20
+Other noninterest expense                                             223           267
+Total noninterest expense                                           1,304         1,342
+Income Before Income Taxes                                            653           658
+Applicable income tax expense                                         138           138
+Net Income                                                            515           520
+Dividends on preferred stock                                           37            40
+Net Income Available to Common Shareholders                           478           480
+Shares Disclosures
+Earnings per share - basic (in dollars per share)                    0.71          0.70
+Earnings per share - diluted (in dollars per share)                  0.71          0.70
+Average common shares outstanding - basic (in shares)         671,052,320   685,749,673
+Average common shares outstanding - diluted (in shares)       676,040,080   690,633,531
+
+CONDENSED CONSOLIDATED BALANCE SHEETS (UNAUDITED)
+(in millions, except per share amounts)
+                                                                      March 31   December 31
+                                                                          2025          2024
+Assets
+Cash and due from banks                                                                3,009         3,014
+Other short-term investments                                                          14,965        17,120
+Available-for-sale debt and other securities (amortized cost
+of $43,445 and $43,878)                                                               39,747        39,547
+Held-to-maturity securities                                                           11,185        11,278
+Trading debt securities                                                                1,159         1,185
+Equity securities                                                                        494           341
+Loans and leases held for sale (includes $445 and $574 of
+residential mortgage loans measured at fair value)                                       473           640
+Portfolio loans and leases                                                           122,191       119,791
+Allowance for loan and lease losses                                                  (2,384)       (2,352)
+Portfolio loans and leases, net                                                      119,807       117,439
+Bank premises and equipment (includes $14 and $14 held for
+sale)                                                                                  2,506         2,475
+Operating lease equipment                                                                314           319
+Goodwill                                                                               4,918         4,918
+Intangible assets                                                                         82            90
+Servicing rights                                                                       1,663         1,704
+Other assets                                                                          12,347        12,857
+Total Assets                                                                         212,669       212,927
+Deposits:
+Noninterest-bearing deposits                                                          40,855        41,038
+Interest-bearing deposits                                                            124,650       126,214
+Total deposits                                                                       165,505       167,252
+Federal funds purchased                                                                  227           204
+Other short-term borrowings                                                            5,457         4,450
+Accrued taxes, interest and expenses                                                   1,722         2,137
+Other liabilities                                                                      4,816         4,902
+Long-term debt                                                                        14,539        14,337
+Total Liabilities                                                                    192,266       193,282
+Equity
+Common stock                                                                           2,051         2,051
+Preferred stock                                                                        2,116         2,116
+Capital surplus                                                                        3,773         3,804
+Retained earnings                                                                     24,377        24,150
+Accumulated other comprehensive loss                                                 (3,895)       (4,636)
+Treasury stock                                                                       (8,019)       (7,840)
+Total Equity                                                                          20,403        19,645
+Total Liabilities and Equity                                                         212,669       212,927
+
+                                                                Includes $47 and $51 of other short-term investments, $874 and $1,000 of portfolio loans and leases, $(16) and $(19) of ALLL, $6 and $5 of other assets, $12 and $12 of other liabilities and $774 and $889 of long-term debt from consolidated VIEs that are included in their respective captions above at March 31, 2025 and December 31, 2024, respectively. For further information, refer to Note 7.
+                                                                Common shares: Stated value $2.22 per share; authorized 2,000,000,000; outstanding at March 31, 2025 – 667,272,067 (excludes 256,620,514 treasury shares), December 31, 2024 – 669,853,830 (excludes 254,038,751 treasury shares).
+                                                                500,000 shares of no par value preferred stock were authorized at both March 31, 2025 and December 31, 2024. There were 422,000 unissued shares of undesignated no par value preferred stock at both March 31, 2025 and December 31, 2024. Each issued share of no par value preferred stock has a liquidation preference of $25,000. 500,000 shares of no par value Class B preferred stock were authorized at both March 31, 2025 and December 31, 2024. There were 300,000 unissued shares of undesignated no par value Class B preferred stock at both March 31, 2025 and December 31, 2024. Each issued share of no par value Class B preferred stock has a liquidation preference of $1,000.

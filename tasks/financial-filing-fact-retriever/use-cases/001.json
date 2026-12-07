@@ -1,10 +1,10 @@
 {
-  "prompt": "What were Blue Harbor's total assets at the end of fiscal 2025? I copied the statement pages out of their last few reports as text, attached.",
+  "prompt": "What were Freshpet's total assets at the end of fiscal 2025? I copied the statement pages out of their last few 10-Ks and 10-Qs as text, they're attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "blue-harbor-foods-fy2024-annual-report.txt": "use-cases/files/001/blue-harbor-foods-fy2024-annual-report.txt",
-    "blue-harbor-foods-fy2025-annual-report.txt": "use-cases/files/001/blue-harbor-foods-fy2025-annual-report.txt",
-    "blue-harbor-foods-fy2025-q1-quarterly-report.txt": "use-cases/files/001/blue-harbor-foods-fy2025-q1-quarterly-report.txt",
-    "blue-harbor-foods-fy2025-q2-quarterly-report.txt": "use-cases/files/001/blue-harbor-foods-fy2025-q2-quarterly-report.txt"
+    "freshpet-10k-2024.txt": "use-cases/files/001/freshpet-10k-2024.txt",
+    "freshpet-10k-2025.txt": "use-cases/files/001/freshpet-10k-2025.txt",
+    "freshpet-10q-2025-q1.txt": "use-cases/files/001/freshpet-10q-2025-q1.txt",
+    "freshpet-10q-2025-q2.txt": "use-cases/files/001/freshpet-10q-2025-q2.txt"
   }
 }

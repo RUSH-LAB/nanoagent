@@ -7,12 +7,24 @@ import re
 from pathlib import Path
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
-COMPANIES = {"Aster Vale Robotics, Inc.": "Aster Vale Robotics", "Blue Harbor Foods, Inc.": "Blue Harbor Foods",
-             "Cinder Peak Energy SE": "Cinder Peak Energy", "Elmstead Packaging Corp.": "Elmstead Packaging",
-             "Fjordline Shipping ASA": "Fjordline Shipping"}
-UNITS = {"(in millions of US dollars)": "USD million", "(in thousands of US dollars)": "USD thousand",
-         "(in millions of euros)": "EUR million"}
+UNITS = {"(in millions of euros": "EUR million", "(in thousands": "USD thousand", "(in millions": "USD million"}
 QUARTERS = {"March 31": "Q1", "June 30": "Q2"}
+# Each metric's line, however the company names it (compared in lower case, a "(Note N)" reference dropped).
+METRICS = {"Revenue": {"revenue", "revenues", "total revenue", "total revenues", "net sales", "total net sales",
+                       "net revenue", "net revenues"},
+           "Operating income": {"operating income", "operating profit", "income from operations", "loss from operations",
+                                "operating loss", "income (loss) from operations", "(loss) income from operations",
+                                "operating income (loss)", "operating (loss) income"},
+           "Total assets": {"total assets"}}
+
+
+def metric(label):
+    plain = re.sub(r"\s*\(note \d+\)$", "", label.strip().lower())
+    return next((name for name, labels in METRICS.items() if plain in labels), label)
+
+
+def unit_of(line):
+    return next((unit for start, unit in UNITS.items() if line.lower().startswith(start)), None)
 
 
 def amount(printed):
@@ -44,25 +56,26 @@ def records(case):
     found = []
     for path in sorted((FILES / case).glob("*.txt")):
         lines = path.read_text(encoding="utf-8").splitlines()
-        company, quarterly = COMPANIES[lines[0]], lines[1].startswith("QUARTERLY")
+        company, quarterly = lines[0], "10-Q" in lines[1]
         i = 0
         while i < len(lines):
-            if lines[i] not in UNITS:
+            if not unit_of(lines[i]):
                 i += 1
                 continue
-            title, unit = lines[i - 1], UNITS[lines[i]]
+            title, unit = lines[i - 1], unit_of(lines[i])
             cols = [period(caption, year, quarterly) for caption, year in columns(lines[i + 1], lines[i + 2])]
             section, i = None, i + 3
             while i < len(lines) and lines[i]:
-                label, values = lines[i][:46].strip(), lines[i][46:].split()
+                label, _, rest = lines[i].partition("  ")
+                values = rest.split()
                 if not values:
                     section = label
                 elif "SEGMENT INFORMATION" in title:
-                    if section == "Revenue" and label != "Total revenue":
+                    if metric(section) == "Revenue" and not label.lower().startswith("total"):
                         found += [{"company": company, "period": p, "scope": f"Segment: {label}", "metric": "Revenue",
                                    "value": amount(v), "unit": unit} for p, v in zip(cols, values) if p]
                 else:
-                    found += [{"company": company, "period": p, "scope": "Consolidated", "metric": label,
+                    found += [{"company": company, "period": p, "scope": "Consolidated", "metric": metric(label),
                                "value": amount(v), "unit": unit} for p, v in zip(cols, values) if p]
                 i += 1
     return found

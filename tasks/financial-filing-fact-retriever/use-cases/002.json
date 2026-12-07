@@ -1,10 +1,10 @@
 {
-  "prompt": "quick one: how much revenue did Aster Vale do in Q2 of FY2025? i copied their report pages out as text, attached",
+  "prompt": "quick one: how much revenue did Intuitive Surgical do in Q2 2025? their filings are attached, i pasted the statements into text files",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "aster-vale-robotics-fy2024-annual-report.txt": "use-cases/files/002/aster-vale-robotics-fy2024-annual-report.txt",
-    "aster-vale-robotics-fy2025-annual-report.txt": "use-cases/files/002/aster-vale-robotics-fy2025-annual-report.txt",
-    "aster-vale-robotics-fy2025-q1-quarterly-report.txt": "use-cases/files/002/aster-vale-robotics-fy2025-q1-quarterly-report.txt",
-    "aster-vale-robotics-fy2025-q2-quarterly-report.txt": "use-cases/files/002/aster-vale-robotics-fy2025-q2-quarterly-report.txt"
+    "intuitive-surgical-10k-2024.txt": "use-cases/files/002/intuitive-surgical-10k-2024.txt",
+    "intuitive-surgical-10k-2025.txt": "use-cases/files/002/intuitive-surgical-10k-2025.txt",
+    "intuitive-surgical-10q-2025-q1.txt": "use-cases/files/002/intuitive-surgical-10q-2025-q1.txt",
+    "intuitive-surgical-10q-2025-q2.txt": "use-cases/files/002/intuitive-surgical-10q-2025-q2.txt"
   }
 }

@@ -1,10 +1,10 @@
 {
-  "prompt": "I'm putting together a comp table and need Cinder Peak Energy's operating income for fiscal 2025, whole company. I copied the pages out of their annual and quarterly reports as text, attached. Can you find it for me?",
+  "prompt": "I'm putting together a comp table and need operating income for fiscal 2025, whole company, for each name. Next up is Fifth Third Bancorp. I've attached the statement pages from their annual and quarterly reports. Can you find it?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "cinder-peak-energy-fy2024-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2024-annual-report.txt",
-    "cinder-peak-energy-fy2025-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-annual-report.txt",
-    "cinder-peak-energy-fy2025-q1-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-q1-quarterly-report.txt",
-    "cinder-peak-energy-fy2025-q2-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-q2-quarterly-report.txt"
+    "fifth-third-bancorp-10k-2024.txt": "use-cases/files/003/fifth-third-bancorp-10k-2024.txt",
+    "fifth-third-bancorp-10k-2025.txt": "use-cases/files/003/fifth-third-bancorp-10k-2025.txt",
+    "fifth-third-bancorp-10q-2025-q1.txt": "use-cases/files/003/fifth-third-bancorp-10q-2025-q1.txt",
+    "fifth-third-bancorp-10q-2025-q2.txt": "use-cases/files/003/fifth-third-bancorp-10q-2025-q2.txt"
   }
 }
