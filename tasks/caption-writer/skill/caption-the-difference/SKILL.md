@@ -43,7 +43,7 @@ A clue is right when **every** fact is true of the answer sprite and **at least 
 
 Read both sprites into grids and find the blocks where they differ. For a color in the answer but not in the decoy at some block, look for a region around it that holds that color in the answer and not in the decoy, and write `<color> in <region>`. For a color in the decoy but not in the answer, find a region that holds it in the decoy and not in the answer, and write `no <color> in <region>`. Check the clue against both grids before giving it.
 
-## The reply
+## Output format
 
 Say briefly how the clue tells the sprites apart, then end the reply with the clue alone between `<answer>` and `</answer>`, each on a line of its own:
 
