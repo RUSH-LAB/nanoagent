@@ -1,0 +1,6 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+NRSS-DJ2M,United Airlines,Economy,305.00,Available,No,Outbound,UA 2317,MSY,2027-03-22 06:30,IAH,2027-03-22 07:35,1h 05m
+NRSS-DJ2M,United Airlines,Economy,305.00,Available,No,Outbound,UA 293,IAH,2027-03-22 08:50,IAD,2027-03-22 12:35,2h 45m
+EBHK-3XJT,American Airlines,Economy,287.00,Available,No,Outbound,AA 596,MSY,2027-03-22 07:00,CLT,2027-03-22 09:45,1h 45m
+EBHK-3XJT,American Airlines,Economy,287.00,Available,No,Outbound,AA 1372,CLT,2027-03-22 10:50,IAD,2027-03-22 11:55,1h 05m
+ZMTS-XFS7,United Airlines,Economy,312.00,Available,No,Outbound,UA 467,MSY,2027-03-22 08:15,IAD,2027-03-22 11:35,2h 20m

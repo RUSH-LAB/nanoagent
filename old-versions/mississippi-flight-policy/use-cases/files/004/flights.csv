@@ -1,5 +1,0 @@
-offer,airline,cabin,fare_usd,seats,refundable,stops,flights,departs,arrives,flight_minutes,layover_minutes
-CHQG-UUC5,United Airlines,economy,348.00,available,no,0,UA 159 BTR-ORD,2027-01-20 06:30 BTR,2027-01-20 08:35 ORD,125,
-SAET-VLJ6,American Airlines,economy,362.00,available,no,1,AA 984 BTR-DFW / AA 239 DFW-ORD,2027-01-20 07:10 BTR,2027-01-20 11:35 ORD,75 / 120,70
-VBCK-DUKM,United Airlines,economy,186.00,available,no,0,UA 1276 MSY-ORD,2027-01-20 08:00 MSY,2027-01-20 10:05 ORD,125,
-4SXW-KVMB,American Airlines,economy,214.00,available,no,0,AA 515 MSY-ORD,2027-01-20 10:30 MSY,2027-01-20 12:35 ORD,125,

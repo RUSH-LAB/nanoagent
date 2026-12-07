@@ -1,7 +1,0 @@
-{
-  "prompt": "Wesley Carraway, Bridge Inspection Engineer with MDOT's District 7 bridge unit (duty station Woodville, local airport BTR), needs to get to Chicago O'Hare on Jan 20, 2027 for acceptance testing of bridge-inspection equipment at the manufacturer. Has to land by 4 pm. His note: \"I'd like to drive down to New Orleans and fly to Chicago from there on January 20th, if that's acceptable; if not, I'll fly out of Baton Rouge.\" I estimate driving to MSY adds $95.00 in mileage, parking and staff time. Both airports' fares are in flights.csv. Today is 12/30/2026. Which flight should I book?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "flights.csv": "use-cases/files/004/flights.csv"
-  }
-}

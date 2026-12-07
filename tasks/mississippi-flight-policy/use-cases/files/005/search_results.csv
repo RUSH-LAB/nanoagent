@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+M32Q-XJ7G,Delta Air Lines,Economy,672.00,Available,No,Outbound,DL 1351,MSY,2027-04-26 07:30,LAX,2027-04-26 09:20,3h 50m
+M32Q-XJ7G,Delta Air Lines,Economy,672.00,Available,No,Outbound,DL 106,LAX,2027-04-26 10:30,HNL,2027-04-26 14:05,5h 35m
+Y5YQ-NYF2,Delta Air Lines,Business,3180.00,Available,No,Outbound,DL 1351,MSY,2027-04-26 07:30,LAX,2027-04-26 09:20,3h 50m
+Y5YQ-NYF2,Delta Air Lines,Business,3180.00,Available,No,Outbound,DL 106,LAX,2027-04-26 10:30,HNL,2027-04-26 14:05,5h 35m
+TNJN-VLUW,American Airlines,Economy,698.00,Available,No,Outbound,AA 1298,MSY,2027-04-26 08:00,DFW,2027-04-26 09:50,1h 50m
+TNJN-VLUW,American Airlines,Economy,698.00,Available,No,Outbound,AA 2651,DFW,2027-04-26 11:15,HNL,2027-04-26 15:05,7h 50m
+S5VX-JXNK,American Airlines,Business,3420.00,Available,No,Outbound,AA 1298,MSY,2027-04-26 08:00,DFW,2027-04-26 09:50,1h 50m
+S5VX-JXNK,American Airlines,Business,3420.00,Available,No,Outbound,AA 2651,DFW,2027-04-26 11:15,HNL,2027-04-26 15:05,7h 50m

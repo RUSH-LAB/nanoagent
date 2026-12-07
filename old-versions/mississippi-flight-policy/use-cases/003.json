@@ -1,7 +1,0 @@
-{
-  "prompt": "ugh, got this from Corey Saucier (Planning Section Chief, MEMA south region office, Picayune — MSY is his airport): \"I'm taking two weeks of annual leave for a family vacation in Honolulu over spring break. While I'm there I'll drop by the Hawaii emergency management office to say hello, so can the state buy my ticket?\" Leave is approved, nobody here asked for the visit. He'd fly Mar 20, 2027. Fares are in flights.csv. What's the answer?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "flights.csv": "use-cases/files/003/flights.csv"
-  }
-}

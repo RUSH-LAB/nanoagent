@@ -1,0 +1,7 @@
+{
+  "prompt": "Victor Lusk, Logistics Bureau Director at MEMA's south region office, is presenting at the Pacific emergency management conference in Honolulu and flies from New Orleans on Monday, April 26, and he has to land by 8 pm local. The executive director approved his attendance, and DFA has approved the Travel Authorization Form. He'd like business class since it's a long trip. The executive director signed the eWaiver for business class and it's with the State Travel Office for approval now. He said: \"If business can be authorized on this trip, hold the business seat until the waiver is approved, and if it can't be authorized on this trip at all, book me economy.\" Search results attached. What do I do?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

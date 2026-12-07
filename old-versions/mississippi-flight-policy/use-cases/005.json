@@ -1,7 +1,0 @@
-{
-  "prompt": "Victor Lusk (Logistics Bureau Director, MEMA south region office, Picayune, local airport MSY) is presenting at the Pacific emergency management conference in Honolulu and wants to fly April 26, 2027, landing by 8 pm. His words: \"Honolulu for the conference on April 26th. It's a long trip, so I'd like business class. Our executive director signed the eWaiver and it's with the State Travel Office now. If business can be authorized on this trip, hold the business seat until the waiver is approved; if it can't be authorized on this trip at all, book me economy.\"\n\nOn file: the executive director's written approval to attend, DFA's approved travel authorization for the trip, and the eWaiver for business class signed by the executive director (as agency head). The State Travel Office hasn't approved the eWaiver yet. Today is March 29, 2027. Search results attached as flights.csv. What should I do?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "flights.csv": "use-cases/files/005/flights.csv"
-  }
-}

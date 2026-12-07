@@ -1,7 +1,0 @@
-{
-  "prompt": "Booking request from Marcus Thibodeaux (Fisheries Biologist II, Wildlife, Fisheries and Parks, Woodville hatchery; duty station Woodville MS, his local airport is Baton Rouge BTR). He writes: \"Baton Rouge to Dallas on January 12th for the factory inspection of the new hatchery aeration equipment. Cheapest economy is fine.\" He has to be on the ground at DFW by 2:00 pm on Jan 12. No sign-offs needed or pending as far as I know. Today is Dec 28, 2026. The search results are in flights.csv. What do I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "flights.csv": "use-cases/files/001/flights.csv"
-  }
-}
