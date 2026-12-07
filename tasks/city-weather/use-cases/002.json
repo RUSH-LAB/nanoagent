@@ -1,9 +1,6 @@
 {
-  "prompt": "Which of these cities got 20 mm of rain or more on 20 July 2025? The list is cities.csv. I'm putting together a summer storms roundup.",
+  "prompt": "Which of our cities got 20 mm of rain or more on 20 July 2025? I'm putting together a summer storms roundup.",
   "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "cities.csv": "use-cases/files/001/cities.csv"
-  },
   "hosts": [
     "archive-api.open-meteo.com"
   ]

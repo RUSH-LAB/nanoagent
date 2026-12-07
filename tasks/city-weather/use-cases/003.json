@@ -1,9 +1,6 @@
 {
-  "prompt": "Can you look up which cities in cities.csv had at least 10 mm of precipitation on 10 February 2025, snow included?",
+  "prompt": "Can you look up which of our cities had at least 10 mm of precipitation on 10 February 2025, snow included?",
   "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "cities.csv": "use-cases/files/001/cities.csv"
-  },
   "hosts": [
     "archive-api.open-meteo.com"
   ]

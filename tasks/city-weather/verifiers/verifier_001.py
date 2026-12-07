@@ -1,4 +1,4 @@
-"""Use case 001 of city-weather: temperature_max_c at_least 32 on 2025-01-15, in cities.csv."""
+"""Use case 001 of city-weather: temperature_max_c at_least 32 on 2025-01-15, for the desk's cities."""
 
 from screen import check_answer, screened
 

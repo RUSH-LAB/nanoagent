@@ -1,4 +1,4 @@
-"""Use case 002 of city-weather: precipitation_mm at_least 20 on 2025-07-20, in cities.csv."""
+"""Use case 002 of city-weather: precipitation_mm at_least 20 on 2025-07-20, for the desk's cities."""
 
 from screen import check_answer, screened
 
