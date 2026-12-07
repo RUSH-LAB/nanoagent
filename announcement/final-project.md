@@ -12,21 +12,21 @@ A few things to know up front:
 
 The fastest way: let a coding agent do it end to end and you verify very carefully
 
-`announcement/handoff.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit:** a person on your team reads and checks all of it and makes sure it is logical and makes sense. That page ends with the checklist.
+`announcement/handoff.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit.** That page ends with the checklist for it.
 
-1. Get the current benchmark
+Step 1. Get the current benchmark
 
-Pull the latest `student-benchmark` branch into your fork and follow its README to install:
+Fork the repository and clone your fork, or, if you already have one, pull the latest `student-benchmark` branch into it:
 
 https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark
 
-Put your OpenRouter key in a file named `.env` at the top of the repo. Everything runs through OpenRouter. It works on Mac and Linux, and on Windows through WSL2; the README explains the Windows setup.
+Install it by running `bash install.sh` at the top of the repo. Then create a file named `.env` there with the line `OPENROUTER_API_KEY=<your key>`. Everything runs through OpenRouter. It works on Mac and Linux, and on Windows through WSL2; the README's "Windows (WSL2)" section explains the Windows setup.
 
-2. Find your task
+Step 2. Find your task
 
 We have already turned your original submissions in GitHub into tasks, each in `tasks/<name>/`. Each task is a skill, plain-English instructions for the job, and for each skill we have 5 diverse and natural use cases, each with a verifier: code that checks the answer.
 
-If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website where you can browse every task's prompts and expected answers.
+If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website, `outputs/review/index.html`, where you can browse every task's prompts and expected answers, with no model calls.
 
 If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `submissions/invalid.json`.
 
@@ -44,9 +44,9 @@ A duplicate is a task with the same job and rules as one already in the benchmar
 
 If you can't find your submission in either place, contact the course staff with its original name and repository link.
 
-3. Revise or add a task
+Step 3. Revise or add a task
 
-Open the repo in Claude Code and type `/write-task <name>`, with your task's name. It explains every rule a task must follow and checks your task as you go. In short:
+Open the repo in Claude Code and type `/write-task <name>`, with your task's name (a new name for a new task). It explains every rule a task must follow and checks your task as you go. In short:
 
 - The task is a real job someone needs done, and none of the drop reasons above applies to it.
 - The skill reads like instructions you would write for a colleague. It states every rule that decides the answer, and it has an `## Output format` section that says exactly what the result looks like.
@@ -62,35 +62,35 @@ Before you open a pull request, your task must pass:
 ./run.sh check task=<name>
 ```
 
-The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`, and `/write-task` walks you through it.
+The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`.
 
-4. Evaluate your agent or harness
+Step 4. Evaluate your agent or harness
 
-**When you benchmark a harness, the user prompts, the expected answers and the verifiers are fixed as provided, and you may not modify them. Your change must be in the harness alone.** Fixing or adding a task is a separate contribution, made through `/write-task` (step 3) in its own pull request, and every harness is compared on the same, current version of the tasks.
+**When you benchmark a harness, the user prompts, the expected answers and the verifiers are fixed as provided, and you may not modify them. Your change must be in the harness alone.** Fixing or adding a task is a separate contribution, made through `/write-task` (Step 3) in its own pull request. Within a comparison, every harness runs on the same version of the tasks: if you change a task, run every harness you compare on it again.
 
-To improve a harness or add your own, open the repo in Claude Code and type `/write-harness <name>`. There are two ways:
+To improve a harness or add your own, open the repo in Claude Code and type `/write-harness <name>`. The benchmark provides five harnesses, `claude`, `codex`, `hermes`, `pi` and `dsh`; the final project calls them the reference harnesses. There are two ways:
 
-- Improve a provided harness (`claude`, `codex`, `hermes`, `pi` or `dsh`) by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
+- Improve a provided harness by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
 - Add a new harness: your own agent, or a fork of an existing one when you change how it works inside (its loop, memory or context handling). It must be a command-line program (CLI). You pin its version and write a short runner so the benchmark can start it and record what it does. The skill walks you through it with a small, complete example.
 
-Then compare it against its original with `./run.sh sweep` on the same tasks and model, and look at both in `./run.sh view`.
+Then compare it with its baseline, the harness it builds on (for a harness all your own, the reference harnesses), on the same tasks and model, for example `./run.sh sweep 'tasks=[<task>,<task>]' 'harnesses=[<baseline>,<name>]' repeats=3`, and look at both in `./run.sh view`. `repeats` is how many runs each case gets on each harness and model; several show how stable the results are (report section 7).
 
-The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in section 6, Harness Modifications. It also needs an offline formalization step: turning each task's text skill into NanoAgent's formal task definition, done once before the runs. Count the tokens and cost of that formalization and report them as part of the harness's cost. After it, run the same use cases with the same user prompts, and the verifiers we provide judge the results. Not using the NanoAgent harness is 100% fine.
+The NanoAgent harness in the Rush Lab app was built for the formal task definitions of your original submissions (typed tools and plugins), so it doesn't fit the current benchmark, whose tasks are plain-text skills. If you want to use it, give it a command-line interface and add it as a new harness (`/write-harness`, the second way), and describe that work in report section 6, Harness Modifications. It also needs an offline formalization step: turning each task's text skill into NanoAgent's formal task definition, done once before the runs. Count the tokens and cost of that formalization and report them as part of the harness's cost. After it, run the same use cases with the same user prompts, and the verifiers we provide judge the results. Not using the NanoAgent harness is 100% fine.
 
 **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
-You are welcome to try other models. Within each comparison, keep the model, the cases and the settings the same.
+The benchmark comes set up for one model, `deepseek/deepseek-v4.1-flash-1017`, and you are welcome to try others. To add one, add its OpenRouter id to `Model` in `benchmark/run.py` and its prices under `prices` in `benchmark/config.yaml`, then pass it in the sweep's `models` list. The provider and limits in that file (`openrouter.provider`, `max_output_tokens`, `context_window`, `input_modalities`) apply to every model, so check that they fit the new one. Within each comparison, keep the model, the cases and the settings the same.
 
-5. Submit a pull request
+Step 5. Submit a pull request
 
 Open a pull request against the `student-benchmark` branch. Include:
 
 - Your name or your group members' names, and the affected task names.
 - A brief description of what you changed and why.
-- The settings needed to reproduce your runs.
+- The settings needed to reproduce your runs: your `./run.sh sweep` commands and any change to `benchmark/config.yaml`.
 - Your `harnesses/<name>/` folder, or your harness's pin and runner, if you changed or added a harness.
-- A short comparison with the reference harnesses on the same model.
-- A download link to your outputs if they are too large to include.
+- A short comparison with your baseline on the same model and cases (report section 5).
+- A download link to your outputs, if you share them. Don't commit run folders: `outputs/` is git-ignored.
 
 ---
 
@@ -98,7 +98,7 @@ Open a pull request against the `student-benchmark` branch. Include:
 
 Please submit your final report through Canvas as a PDF, following the format below. Only the report PDF should be submitted through Canvas.
 
-You must also check in your code through the repository workflow described below. If that process does not work, you may send a separate ZIP file containing your code, Makefile, instructions for running the code, and a script that generates the main plot in your report.
+You must also check in your code through a pull request, as in Step 5 above. If that process does not work, you may send a separate ZIP file containing your code, Makefile, instructions for running the code, and a script that generates the main plot in your report.
 
 Final Report Due: December 15, 11:59 p.m. CT
 
@@ -106,9 +106,9 @@ IMPORTANT: The report MUST include the NetIDs of ALL team members.
 
 Final Report Format
 
-0. Explore and Evaluate the Benchmark
+0. Explore and Evaluate the Benchmark (Task 0)
 
-Before developing your improvements, spend time exploring the benchmark. Run each of your five selected tasks with the reference harnesses through the benchmark's run commands, using different models through OpenRouter, to understand how they behave and where they succeed or fail.
+Before developing your improvements, spend time exploring the benchmark. Run each of your five selected tasks with the reference harnesses through the benchmark's run commands, using different models through OpenRouter (Step 4 says how to add a model), to understand how they behave and where they succeed or fail.
 
 Include these results in your report, organized by task and model. For each task–model combination, report:
 
@@ -120,7 +120,7 @@ Include these results in your report, organized by task and model. For each task
 - For failures: where the execution failed and why
 - Latency
 
-Each run records all of these. Present these results in a table so they are easy to compare. Report the results for each task separately rather than providing only an aggregate across all tasks.
+Each run's `result.json` records all of these (its input tokens include the cached ones). Present these results in a table so they are easy to compare. Report the results for each task separately rather than providing only an aggregate across all tasks.
 
 1. Task Selection — 1–2 paragraphs
 
@@ -160,11 +160,11 @@ Describe how you ensured that the evaluation measures the effect of your propose
 
 5. Baseline and Fair Comparisons
 
-Clearly identify your baseline and provide links to any baseline codebase you used. The benchmark's reference harnesses, run on the same model and cases, can serve as baselines; we will share Codex baseline results soon.
+Clearly identify your baseline and provide links to any baseline codebase you used. The benchmark's reference harnesses, run on the same model and cases, can serve as baselines.
 
 You must report numerical baseline results. Compare your method against a baseline that does not include your proposed modification. Reporting only your method's results, without a baseline comparison, is not sufficient.
 
-An apples-to-apples comparison of harnesses must use the same underlying LLM. Compare your modified harness with the baseline using the same model and version, the same task inputs (the provided prompts, expected answers and verifiers, unmodified), and consistent model settings and evaluation conditions.
+An apples-to-apples comparison of harnesses must use the same underlying LLM. Compare your modified harness with the baseline using the same model and version, the same task inputs (unmodified, as the bold rule in Step 4 says), and consistent model settings and evaluation conditions.
 
 You may evaluate multiple LLMs, but compare the harnesses separately within each model. This allows you to assess the effect of the harness change without confounding it with a change in the LLM.
 
@@ -176,11 +176,11 @@ Be concrete. For example:
 
 "We added a Bloom filter module and a command-line flag that enables or disables it."
 
-Explain where your changes fit into the existing harness and how they affect its behavior. If you brought in the Rush Lab NanoAgent harness (step 4), describe its command-line interface and how you wired it into the runner here.
+Explain where your changes fit into the existing harness and how they affect its behavior. If you brought in the Rush Lab NanoAgent harness (Step 4), describe its command-line interface and how you wired it into the runner here.
 
 7. Evaluation Metrics
 
-In addition to reporting all the required measurements in Task 0, identify the 2–3 primary metrics you are focusing on to evaluate your hypothesis. Explain why these metrics are appropriate.
+In addition to reporting all the required measurements in Task 0 (section 0), identify the 2–3 primary metrics you are focusing on to evaluate your hypothesis. Explain why these metrics are appropriate.
 
 Describe how you checked that the measurements are stable across multiple trials. What other sources of variation could affect the results, and how did you account for them? Make sure your chosen metrics do not hide effects that would undermine your conclusion.
 
@@ -199,19 +199,19 @@ Summarize what your experiments demonstrate and why the evidence supports your c
 Running the Benchmark
 
 Install the benchmark.
-Follow step 1 above.
+Follow Step 1 above.
 
 Explore the benchmark and complete Task 0.
-Run each of your selected tasks with the reference harnesses using different models. Record the required token counts, outcomes, failure details, and latency before developing your improvements.
+Do section 0 above before developing your improvements.
 
 Develop or improve a harness.
-You may create your own coding harness using existing open-source implementations, such as Codex, Claude Code, pi, Hermes, dsh, or other harnesses available on GitHub, as references. Follow step 4 above (`/write-harness <name>`).
+You may create your own coding harness using existing open-source implementations, such as Codex, Claude Code, pi, Hermes, dsh, or other harnesses available on GitHub, as references. Follow Step 4 above (`/write-harness <name>`).
 
 Run tasks and evaluate performance.
 Execute the tasks using your harness and compare its performance against existing harnesses, using the same underlying LLM for each comparison. Identify opportunities to improve efficiency, functionality, or task performance, then implement and test your improvements.
 
 Submit your contributions.
-Fork the relevant GitHub repository, develop your changes locally, and test your implementation. Submit a Pull Request (PR) against the `student-benchmark` branch, as in step 5 above, or the relevant harness repository, clearly describing your contributions and evaluation results.
+Fork the relevant GitHub repository, develop your changes locally, and test your implementation. Submit a Pull Request (PR) against the `student-benchmark` branch, as in Step 5 above, clearly describing your contributions and evaluation results. A forked harness's own code may live in its own repository, pinned from the benchmark.
 
 Please contact the course staff if you need help.
 
