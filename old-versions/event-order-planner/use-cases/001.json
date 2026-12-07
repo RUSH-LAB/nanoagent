@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you order the events for graph g18? The events are G, J, N, R, T and W. The prerequisites are: G has none; J requires G; N requires G and T; R requires J and W; T has none; and W requires N. This graph is one of the bundled set g01 to g20, so it's a known graph. Please use the plan-event-order skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

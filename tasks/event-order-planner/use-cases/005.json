@@ -1,0 +1,4 @@
+{
+  "prompt": "We're redoing the kitchen and living room. The jobs are plumbing, electrics, plastering, painting, flooring and kitchen fitting. Plastering has to come after the electrics, painting after plastering, flooring after painting, and the kitchen can only be fitted once the electrics and plumbing are done. Can you give me an order to book the trades in?",
+  "verifier": "verifiers/verifier_005.py"
+}

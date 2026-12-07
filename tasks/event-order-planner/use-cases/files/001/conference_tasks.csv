@@ -1,0 +1,17 @@
+Task,Owner,Status,Depends on
+Set the date,Priya,Not started,
+Set the budget,Tom,Not started,
+Book the venue,Ines,Not started,Set the date; Set the budget
+Confirm the keynote speaker,Kwame,Not started,Set the date
+Open the call for talks,Priya,Not started,Set the date
+Close the call for talks,Tom,Not started,Open the call for talks
+Pick the talks,Ines,Not started,Close the call for talks
+Build the schedule,Kwame,Not started,Pick the talks; Confirm the keynote speaker; Book the venue
+Open registration,Priya,Not started,Book the venue; Set the budget
+Close registration,Tom,Not started,Open registration
+Order catering,Ines,Not started,Close registration; Book the venue
+Print badges,Kwame,Not started,Close registration
+Print the programme,Priya,Not started,Build the schedule
+Book the AV crew,Tom,Not started,Book the venue
+Rehearse with speakers,Ines,Not started,Build the schedule; Book the AV crew
+Send the attendee info pack,Kwame,Not started,Build the schedule; Close registration

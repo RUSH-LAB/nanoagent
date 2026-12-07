@@ -1,0 +1,7 @@
+{
+  "prompt": "launch_checklist.md is our release checklist, each item says what it comes after. what's the order?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "launch_checklist.md": "use-cases/files/004/launch_checklist.md"
+  }
+}

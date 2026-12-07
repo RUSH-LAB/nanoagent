@@ -1,0 +1,12 @@
+Task,Owner,Status,Depends on
+Sign the new lease,Priya,Not started,
+Give notice on the old office,Tom,In progress,Sign the new lease
+Plan the floor layout,Ines,Not started,Sign the new lease
+Order furniture,Kwame,In progress,Plan the floor layout
+Book the movers,Priya,Not started,Pick the move date
+Pick the move date,Tom,In progress,Confirm the internet install date
+Confirm the internet install date,Ines,Not started,Sign the new lease; Book the movers
+Pack the desks,Kwame,In progress,Pick the move date
+Move the servers,Priya,Not started,Confirm the internet install date; Pick the move date
+Update the address on the website,Tom,In progress,Move the servers
+Hand back the old keys,Ines,Not started,Pack the desks; Give notice on the old office
