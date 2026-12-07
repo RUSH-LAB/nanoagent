@@ -25,7 +25,7 @@ The `chess` package (python-chess) is installed in your Python; write a search w
 6. **Search as far as the person asks**, counting the attacker's moves: 1, 2, 3 or 4. If they don't say, search up to 4; never search beyond 4. Never search beyond what they ask either: if they ask for mate in two and the fastest mate takes three moves, there is no forced mate within the moves searched. Report the **fewest** moves that force mate, even when they asked about more: if they ask for mate in three and there is a mate in one, the answer is mate in 1.
 7. **Every first move**: list every first move of the attacker that forces mate in that fewest number of moves, not just the first one you find. A move that forces mate only in more moves is not listed.
 
-## The reply
+## Output format
 
 Write moves in coordinates: the from-square then the to-square, in lowercase, such as `e2e4`; a promotion adds the new piece's lowercase letter, such as `a7a8n`; castling is the king's move, such as `e1g1`.
 

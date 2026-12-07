@@ -1,4 +1,4 @@
 {
-  "prompt": "White to move. I have the king on f3, the queen on h4 and a rook on b7, and my king has already moved. Black has the king on e8, rooks on a8 and h8 and pawns on f6 and h7, and neither his king nor either of his rooks has moved yet. Can White force mate in three moves or fewer? Give me every first move that does it.",
+  "prompt": "White to move in a position from my game last night. I had my king on f3, the queen on h4 and a rook on b7. Black had his king on e8, rooks on a8 and h8 and pawns on f6 and h7, and he hadn't moved his king or either rook yet. Could White have forced mate in three moves or fewer? Give me every first move that does it.",
   "verifier": "verifiers/verifier_003.py"
 }
