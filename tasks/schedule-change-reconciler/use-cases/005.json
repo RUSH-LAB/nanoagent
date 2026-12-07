@@ -1,0 +1,8 @@
+{
+  "prompt": "Here's the session export and the change log for the workshop day. Some changes were corrected later, so please apply them in the order posted and give me the final schedule, what's cancelled and the clashes we still have to fix.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "schedule.csv": "use-cases/files/005/schedule.csv",
+    "changes.csv": "use-cases/files/005/changes.csv"
+  }
+}

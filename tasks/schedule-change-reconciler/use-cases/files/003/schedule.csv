@@ -1,0 +1,8 @@
+Session,Title,Room,Speakers,Start,End
+S01,Opening keynote,Atlas,,2027-06-03T13:30:00-05:00,2027-06-03T14:00:00-05:00
+S02,Data pipelines that scale,Delta,,2027-06-03T15:30:00Z,2027-06-03T17:00:00Z
+S03,Panel: open source sustainability,Atlas,aruiz,2027-06-03T18:30:00Z,2027-06-03T19:15:00Z
+S04,Hands-on with WebAssembly,Birch,gsato,2027-06-03T20:30:00+05:30,2027-06-03T22:00:00+05:30
+S05,Lightning talks,Delta,cliang,2027-06-03T08:30:00-05:00,2027-06-03T09:15:00-05:00
+S06,Securing the supply chain,Atlas,,2027-06-03T14:30:00-05:00,2027-06-03T15:15:00-05:00
+S07,Accessibility in practice,Delta,,2027-06-03T18:00:00Z,2027-06-03T19:30:00Z

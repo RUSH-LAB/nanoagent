@@ -1,0 +1,12 @@
+Message,Change
+M19,Move S09 to room Delta.
+M40,Reschedule S04 to 2027-06-04T12:45:00-07:00 through 2027-06-04T13:30:00-07:00.
+M65,Move S07 to room Delta.
+M92,Reschedule S05 to 2027-06-04T20:00:00+01:00 through 2027-06-04T20:30:00+01:00.
+M57,Move S04 to room Cedar.
+M06,Correction: Reschedule S04 to 2027-06-04T08:15:00-07:00 through 2027-06-04T09:15:00-07:00.
+M49,Move S02 to room Atlas.
+M41,Correction: Move S04 to room Birch.
+M39,Reschedule S03 to 2027-06-04T08:45:00-05:00 through 2027-06-04T09:15:00-05:00.
+M12,Swap rooms of S01 and S02.
+M32,Cancel S04.

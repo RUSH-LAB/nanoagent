@@ -1,0 +1,10 @@
+Message,Change
+M62,Move S01 to room Fjord.
+M50,Move S01 to room Birch.
+M26,Cancel S01.
+M48,Move S03 to room Delta.
+M14,Swap rooms of S04 and S03.
+M23,Move S07 to room Elm.
+M79,Correction: Reschedule S07 to 2027-06-03T15:00:00Z through 2027-06-03T16:00:00Z.
+M34,Swap rooms of S07 and S06.
+M96,Move S05 to room Birch.
