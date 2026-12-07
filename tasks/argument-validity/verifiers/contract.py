@@ -5,15 +5,6 @@ from enum import Enum
 from typing import Annotated
 
 
-
-class Tool(Enum):
-    EVALUATE_ARGUMENT = "evaluate_argument"
-
-
-class Task(Enum):
-    ARGUMENT_VALIDITY = "argument-validity"
-
-
 class Validity(Enum):
     VALID = "valid"
     INVALID = "invalid"
@@ -66,7 +57,3 @@ class ArgumentOutput:
     inconsistency_certificate: Annotated[
         list[int], "Same proof format for inconsistent premises; otherwise []. Independently checked without an LLM."
     ]
-
-
-TOOLS = {Tool.EVALUATE_ARGUMENT: (ArgumentInput, ArgumentOutput)}
-TASKS = {Task.ARGUMENT_VALIDITY: (ArgumentInput, ArgumentOutput)}
