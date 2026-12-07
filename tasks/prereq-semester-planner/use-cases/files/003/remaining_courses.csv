@@ -1,0 +1,6 @@
+Course,Title,Credits,Prerequisites
+ELEC 220,Fundamentals of Computer Engineering,4,
+ELEC 242,Fundamentals of Electrical Engineering II,4,ELEC 220
+ELEC 326,Digital Logic Design,4,ELEC 220; ELEC 327
+ELEC 327,Digital Systems Laboratory,1,ELEC 326
+ELEC 305,Introduction to Physical Electronics,3,ELEC 242

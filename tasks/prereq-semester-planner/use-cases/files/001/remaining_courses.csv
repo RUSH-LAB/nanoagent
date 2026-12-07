@@ -1,0 +1,9 @@
+Course,Title,Credits,Prerequisites
+MATH 101,Single Variable Calculus I,3,
+COMP 140,Computational Thinking,4,
+MATH 102,Single Variable Calculus II,3,MATH 101
+COMP 182,Algorithmic Thinking,4,COMP 140; MATH 102
+PHYS 101,Mechanics,3,MATH 101
+COMP 215,Introduction to Program Design,4,COMP 182
+STAT 210,Probability and Statistics,3,MATH 102
+COMP 321,Introduction to Computer Systems,3,COMP 215; STAT 210

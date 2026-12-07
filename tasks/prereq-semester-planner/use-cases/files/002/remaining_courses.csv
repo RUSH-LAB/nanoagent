@@ -1,0 +1,10 @@
+Course,Title,Credits,Prerequisites
+DSCI 101,Introduction to Data Science,3,
+STAT 280,Statistical Computing,4,
+MATH 211,Linear Algebra,3,
+DSCI 201,Data Wrangling,4,DSCI 101
+STAT 310,Regression Analysis,4,STAT 280; MATH 211
+DSCI 220,Data Visualization,3,DSCI 101
+DSCI 303,Machine Learning,4,STAT 310; DSCI 201
+DSCI 435,Data Science Capstone,3,DSCI 303; DSCI 220
+DSCI 210,Data Ethics Seminar,1,DSCI 101

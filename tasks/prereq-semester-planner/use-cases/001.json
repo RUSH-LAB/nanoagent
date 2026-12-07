@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm doing the CS minor part time and can only manage 8 credits a semester. Here's my remaining courses export from the degree planner. Can you lay out which courses I take each semester?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/001/remaining_courses.csv"
+  }
+}

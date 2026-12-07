@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you plan my remaining ELEC courses into semesters? I take up to 16 credits. The list from the planner is attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/003/remaining_courses.csv"
+  }
+}

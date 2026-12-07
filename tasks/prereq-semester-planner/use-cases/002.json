@@ -1,0 +1,7 @@
+{
+  "prompt": "Planning out my data science certificate. Max 10 credits per term because of work. What should each term look like? Remaining courses attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/002/remaining_courses.csv"
+  }
+}

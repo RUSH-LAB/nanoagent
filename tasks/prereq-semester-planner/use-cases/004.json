@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm going part time next year, no more than 6 credits a semester (that's what my employer's tuition benefit covers). Could you map out my remaining nursing courses by semester?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/004/remaining_courses.csv"
+  }
+}

@@ -1,0 +1,10 @@
+Course,Title,Credits,Prerequisites
+ECON 100,Principles of Economics,3,
+MATH 101,Single Variable Calculus I,3,
+STAT 280,Statistical Computing,4,
+ECON 200,Intermediate Microeconomics,4,ECON 100; MATH 101
+ECON 203,Intermediate Macroeconomics,4,ECON 100
+ECON 209,Applied Econometrics,4,STAT 280; ECON 200
+MATH 212,Multivariable Calculus,3,MATH 101
+ECON 400,Game Theory,3,ECON 200; MATH 212
+ECON 446,Senior Seminar,3,ECON 209; ECON 203

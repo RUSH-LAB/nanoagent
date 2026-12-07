@@ -1,0 +1,6 @@
+Course,Title,Credits,Prerequisites
+NURS 301,Health Assessment,3,
+NURS 310,Pathophysiology,3,
+NURS 320,Pharmacology,3,NURS 310
+NURS 410,Clinical Practicum,8,NURS 301; NURS 320
+NURS 420,Community Health,3,NURS 301

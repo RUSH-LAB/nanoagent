@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you plan my courses into semesters using the plan-semesters skill and put the result in answer.json? Here's the full catalog. MATH 101 is 3 credits with no prerequisites. COMP 140 is 4 credits with no prerequisites. MATH 102 is 3 credits and requires MATH 101. COMP 182 is 4 credits and requires COMP 140 and MATH 102. PHYS 101 is 3 credits and requires MATH 101. COMP 215 is 4 credits and requires COMP 182. STAT 210 is 3 credits and requires MATH 102. COMP 321 is 3 credits and requires COMP 215 and STAT 210. I can take at most 8 credits per semester. The catalog order is exactly as I listed it.",
-  "verifier": "verifiers/verifier_001.py"
-}

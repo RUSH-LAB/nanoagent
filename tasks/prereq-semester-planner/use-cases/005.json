@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, full time, 16 credits max per semester. what's my semester by semester plan for the rest of the econ major? export attached",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/005/remaining_courses.csv"
+  }
+}
