@@ -1,5 +1,5 @@
 {
-  "prompt": "Request from Lucía Romero (Madrid office): \"Please book me to Amsterdam on Tuesday 15 December for the threat-landscape meeting the next morning, on a ticket I can change, just in case. If the guide doesn't allow a changeable one, book what it allows. I have to be at the meeting.\" The host has confirmed the meeting's date and programme, and Javier and Eleni have signed her mission order. Madrid to Amsterdam by train would be 1,770 km, €365 first class. She returns on the 16th on a 2h20 nonstop. The fares from the booking tool are in search_results.csv. Which fare do we buy?",
+  "prompt": "Request from Lucía Romero (Madrid office): \"Please book me to Amsterdam on Tuesday 15 December for the threat-landscape meeting the next morning, on a ticket I can change, just in case. If the guide doesn't allow a changeable one, book what it allows. I have to be at the meeting.\" The host has confirmed the meeting's date and programme, and Javier and Eleni have signed her mission order. Madrid to Amsterdam by train would be 1,770 km, €365 first class. She returns on the 16th on a 2h20 nonstop. The fares from the booking tool are attached. Which fare do we buy?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
