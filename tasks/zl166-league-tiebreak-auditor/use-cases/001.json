@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you work out the table for our five-a-side league? Teams are Athletic, Borough, Celtic, Dynamo, Eagles and Falcons. Results so far: Dynamo beat Celtic 2-1, Eagles and Celtic drew 1-1, Athletic and Eagles drew 1-1, Borough beat Celtic 4-1, Dynamo and Eagles drew 1-1, Dynamo beat Falcons 1-0, Falcons beat Athletic 2-1, Eagles beat Borough 1-0, Falcons and Eagles drew 2-2 and Athletic beat Borough 2-1. Usual 3 points for a win, 1 for a draw.",
+  "verifier": "verifiers/verifier_001.py"
+}

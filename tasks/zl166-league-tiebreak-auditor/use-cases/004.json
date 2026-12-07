@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the results export for the county under-14 division. Before I post the standings, can you work them out? Win 3, draw 1, loss 0.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "results.csv": "use-cases/files/004/results.csv"
+  }
+}

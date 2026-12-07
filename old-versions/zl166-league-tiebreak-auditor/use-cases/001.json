@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you run the audit-league-standings skill on these completed match scores? The teams are a, b, c, d, e, and f. The results are: a beat c 3-1, b beat d 3-1, c beat e 3-1, d beat f 3-1, c and f drew 2-2, d and e drew 2-2, e beat a 1-0, f beat b 2-1, a beat f 4-2, and b beat e 3-1. A win gets 3 points, a draw gets 1 point, and a loss gets 0 points. Please put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

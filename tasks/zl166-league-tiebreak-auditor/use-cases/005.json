@@ -1,0 +1,4 @@
+{
+  "prompt": "Our futsal league gives 3 points for a win, 2 for a draw and 1 for a loss (you get a point just for turning up). Teams are Cobras, Jets, Orcas, Pumas, Vipers and Wolves, and the results are Vipers beat Cobras 3-0, Wolves and Orcas drew 2-2, Wolves beat Pumas 4-1, Cobras beat Pumas 3-1, Jets beat Vipers 2-0, Orcas and Vipers drew 1-1, Jets beat Cobras 1-0, Pumas beat Orcas 3-0, Wolves beat Vipers 2-1, Orcas beat Cobras 3-1, Cobras beat Wolves 1-0 and Pumas beat Vipers 2-1. What's the table?",
+  "verifier": "verifiers/verifier_005.py"
+}

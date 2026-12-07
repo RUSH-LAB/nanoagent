@@ -1,0 +1,4 @@
+{
+  "prompt": "Kids' league table please! We give 2 points for a win and 1 for a draw, nothing for a loss. Teams: Bluebirds, Comets, Hornets, Lions, Tigers. Results: Tigers beat Bluebirds 3-1, Lions beat Comets 1-0, Hornets beat Tigers 2-1, Hornets beat Comets 1-0, Comets beat Bluebirds 2-1, Hornets and Lions drew 1-1, Tigers and Lions drew 1-1 and Bluebirds beat Lions 1-0.",
+  "verifier": "verifiers/verifier_003.py"
+}

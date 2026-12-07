@@ -1,0 +1,7 @@
+{
+  "prompt": "I run the Sunday league and the website's standings page is broken, so I exported the results from the app (attached). Can you give me the current table? 3 for a win, 1 for a draw. St. Jude's joined late and haven't played yet, but they still go in the table.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "results.csv": "use-cases/files/002/results.csv"
+  }
+}
