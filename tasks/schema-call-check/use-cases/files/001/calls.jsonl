@@ -5,6 +5,6 @@
 {"id": "c5", "name": "book_room", "arguments": "{\"room\": 7, \"guests\": 2, \"date\": null}"}
 {"id": "c6", "name": "book_room", "arguments": "{\"guests\": 2, \"date\": \"2026-11-06\", \"floor\": 3}"}
 {"id": "c7", "name": "book_room", "arguments": "{\"Room\": \"small\", \"guests\": 1, \"date\": \"2026-11-07\"}"}
-{"id": "c8", "name": "list_notes", "arguments": "{}"}
-{"id": "c9", "name": "log_reading", "arguments": "{\"sensor\": \"s1\", \"value\": 3, \"tags\": []}"}
-{"id": "c10", "name": "log_reading", "arguments": "{\"sensor\": \"s1\", \"value\": \"2.5\", \"tags\": [\"a\", 2]}"}
+{"id": "c8", "name": "list_bookings", "arguments": "{}"}
+{"id": "c9", "name": "find_rooms", "arguments": "{\"building\": \"HQ\", \"hours\": 3, \"features\": []}"}
+{"id": "c10", "name": "find_rooms", "arguments": "{\"building\": \"HQ\", \"hours\": \"2.5\", \"features\": [\"projector\", 2]}"}

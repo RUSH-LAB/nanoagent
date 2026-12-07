@@ -1,4 +1,4 @@
-"""Use case 001 of schema-call-check: the student's first batch."""
+"""Use case 001 of schema-call-check: the student's first batch, a room-booking agent's calls."""
 
 from calls import answer, check_answer
 

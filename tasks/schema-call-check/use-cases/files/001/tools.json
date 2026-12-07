@@ -30,47 +30,47 @@
     }
   },
   {
-    "name": "log_reading",
-    "description": "Log a sensor reading.",
+    "name": "find_rooms",
+    "description": "Find rooms free for a stretch of hours.",
     "parameters": {
       "type": "object",
       "properties": {
-        "sensor": {
+        "building": {
           "type": "string"
         },
-        "value": {
+        "hours": {
           "type": "number"
         },
-        "tags": {
+        "features": {
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "unit": {
+        "sort": {
           "type": "string",
           "enum": [
-            "c",
-            "f"
+            "capacity",
+            "name"
           ]
         }
       },
       "required": [
-        "sensor",
-        "value"
+        "building",
+        "hours"
       ]
     }
   },
   {
-    "name": "list_notes",
-    "description": "List notes.",
+    "name": "list_bookings",
+    "description": "List upcoming bookings.",
     "parameters": {
       "type": "object",
       "properties": {
         "limit": {
           "type": "integer"
         },
-        "folder": {
+        "building": {
           "type": "string"
         }
       },
@@ -78,28 +78,20 @@
     }
   },
   {
-    "name": "set_levels",
-    "description": "Set mixer channel levels.",
+    "name": "cancel_booking",
+    "description": "Cancel a booking.",
     "parameters": {
       "type": "object",
       "properties": {
-        "levels": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
+        "booking_id": {
+          "type": "string"
         },
-        "channel": {
-          "type": "integer",
-          "enum": [
-            1,
-            2,
-            3
-          ]
+        "notify_guests": {
+          "type": "boolean"
         }
       },
       "required": [
-        "levels"
+        "booking_id"
       ]
     }
   }
