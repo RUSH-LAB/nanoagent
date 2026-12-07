@@ -1,0 +1,10 @@
+{
+  "prompt": "My co-author sent the reference list for our smoking cessation review, it's attached. Which of them have free full text in PubMed? I need to know what our students will be able to open.",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ],
+  "files": {
+    "smoking_refs.txt": "use-cases/files/004/smoking_refs.txt"
+  }
+}

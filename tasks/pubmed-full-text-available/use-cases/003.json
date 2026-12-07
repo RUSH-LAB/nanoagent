@@ -1,0 +1,7 @@
+{
+  "prompt": "Which papers on my deep learning in medicine list have free full text in PubMed? 10.1038/nature21056, 10.1001/jama.2016.17216, 10.1109/CVPR.2016.90, 10.1038/s41746-018-0029-1 and 10.1038/s41591-018-0300-7",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm putting together background reading on the early COVID-19 outbreak for a seminar. Which of these does PubMed have free full text for? PMID 31995857, DOI 10.1056/NEJMoa2001017, DOI 10.1136/bmj.m806, DOI 10.1016/S0140-6736(20)30183-5 and PMID 32108495.",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

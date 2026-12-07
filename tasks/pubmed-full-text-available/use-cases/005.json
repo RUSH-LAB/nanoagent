@@ -1,0 +1,10 @@
+{
+  "prompt": "Can you check which papers on the attached reading list are free full text in PubMed? I'd like to share only the ones everyone can open.",
+  "verifier": "verifiers/verifier_005.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ],
+  "files": {
+    "reading_list.txt": "use-cases/files/005/reading_list.txt"
+  }
+}
