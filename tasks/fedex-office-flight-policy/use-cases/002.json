@@ -1,8 +1,7 @@
 {
-  "prompt": "Andre wants \"Charlotte to Denver on February 10th for the district center visits, which start the next morning. I'd really prefer the nonstop if I can have it.\" trip and search attached, which one?",
+  "prompt": "Andre (district manager for the Mountain district, Charlotte based) wants \"Charlotte to Denver on February 10th for the district center visits, which start the next morning. I'd really prefer the nonstop if I can have it.\" trip's approved by Dana, search attached, which one?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
+    "search_results.csv": "use-cases/files/002/search_results.csv"
   }
 }

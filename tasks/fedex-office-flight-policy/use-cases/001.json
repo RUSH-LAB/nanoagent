@@ -1,8 +1,7 @@
 {
-  "prompt": "Siobhan Carter asked for this: \"Boston to Dublin overnight on March 16th for the quarterly review with the Dublin team. Business class please, if the policy allows it.\" Her trip record and the flight search are attached. What should I book?",
+  "prompt": "Siobhan Carter (senior manager, print services, in our Boston office) asked for this: \"Boston to Dublin overnight on March 16th for the quarterly review with the Dublin team. Business class please, if the policy allows it.\" Dana Whitfield has approved the trip. The flight search is attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
+    "search_results.csv": "use-cases/files/001/search_results.csv"
   }
 }

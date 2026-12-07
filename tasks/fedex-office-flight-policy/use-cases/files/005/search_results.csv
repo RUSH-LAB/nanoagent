@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+3ZF4-NT9W,American Airlines,Economy,528.00,Available,No,Outbound,AA 2064,DEN,2027-03-04 06:30,MIA,2027-03-04 12:25,3h 55m
+3ZF4-NT9W,American Airlines,Economy,528.00,Available,No,Outbound,AA 1742,MIA,2027-03-04 13:40,BOG,2027-03-04 17:05,3h 25m
+4C37-T6HH,American Airlines,Business,1980.00,Available,No,Outbound,AA 2064,DEN,2027-03-04 06:30,MIA,2027-03-04 12:25,3h 55m
+4C37-T6HH,American Airlines,Business,1980.00,Available,No,Outbound,AA 1742,MIA,2027-03-04 13:40,BOG,2027-03-04 17:05,3h 25m
+HYN7-EJWL,American Airlines,Economy,554.00,Available,No,Outbound,AA 678,DEN,2027-03-04 11:45,MIA,2027-03-04 17:40,3h 55m
+HYN7-EJWL,American Airlines,Economy,554.00,Available,No,Outbound,AA 1495,MIA,2027-03-04 19:00,BOG,2027-03-04 22:25,3h 25m
+3UBR-NFME,American Airlines,Business,2120.00,Available,No,Outbound,AA 678,DEN,2027-03-04 11:45,MIA,2027-03-04 17:40,3h 55m
+3UBR-NFME,American Airlines,Business,2120.00,Available,No,Outbound,AA 1495,MIA,2027-03-04 19:00,BOG,2027-03-04 22:25,3h 25m
