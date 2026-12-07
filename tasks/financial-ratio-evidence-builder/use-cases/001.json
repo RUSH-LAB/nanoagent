@@ -1,7 +1,7 @@
 {
-  "prompt": "Can you work out Harbor Lane Foods' return on assets for 2024? I downloaded their statements from the investor relations page, they're in the attached CSV.",
+  "prompt": "I'm looking at B&G Foods for the food sector screen and want their return on assets for fiscal 2024. I copied the income statement and balance sheet out of their 10-K into the attached CSV.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "harbor-lane-foods-financials.csv": "use-cases/files/001/harbor-lane-foods-financials.csv"
+    "bgs-fy2024-statements.csv": "use-cases/files/001/bgs-fy2024-statements.csv"
   }
 }

@@ -22,6 +22,7 @@ METRICS = {
     "Total assets": ("Total assets", "year-end instant"),
     "Net income": ("Net income", "full fiscal year"),
     "Net income (loss)": ("Net income", "full fiscal year"),
+    "Net loss": ("Net income", "full fiscal year"),
 }
 CURRENCIES = {"U.S. dollars": "USD", "SEK": "SEK", "euros": "EUR"}
 NAMES = {Ratio.CURRENT_RATIO: "Current ratio", Ratio.RETURN_ON_ASSETS: "Return on assets"}

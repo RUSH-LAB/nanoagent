@@ -12,7 +12,7 @@ The person gives a company's financial statements (a balance sheet, often an inc
 - Each statement states its unit, such as "(In thousands of U.S. dollars)" or "(Amounts in SEK millions)". Statements in the same file can use different units: convert every amount to plain currency units (× 1,000 for thousands, × 1,000,000 for millions) before combining amounts from different statements.
 - An amount in parentheses is negative: `(1,250)` is −1,250. Commas are thousands separators.
 - A fiscal year is named by the calendar year in which it ends: a year ending 30 June 2024 is fiscal 2024. A balance-sheet column is the position at the end of that fiscal year; an income-statement column covers the whole year.
-- Use the lines `Total current assets`, `Total current liabilities` and `Total assets` from the balance sheet, and from the income statement the consolidated `Net income` (or `Net income (loss)`) line, which includes any non-controlling interests, not a line of net income attributable to one group of owners.
+- Use the lines `Total current assets`, `Total current liabilities` and `Total assets` from the balance sheet, and from the income statement the consolidated `Net income` line (`Net income (loss)` or `Net loss` in some statements), which includes any non-controlling interests, not a line of net income attributable to one group of owners.
 
 ## The ratios
 

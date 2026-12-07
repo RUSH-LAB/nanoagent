@@ -1,7 +1,7 @@
 {
-  "prompt": "Could you give me Pinecrest Software's return on assets for 2023 and for 2024? I copied the statements out of their 10-K into a CSV.",
+  "prompt": "Could you give me AppFolio's return on assets for 2023 and for 2024? I pulled the statements out of their latest 10-K into a CSV.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "pinecrest-10k-statements.csv": "use-cases/files/004/pinecrest-10k-statements.csv"
+    "appfolio-10k-2024.csv": "use-cases/files/004/appfolio-10k-2024.csv"
   }
 }
