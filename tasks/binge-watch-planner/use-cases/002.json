@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm on episode 5 of Copper Line and it leaves on Thursday at 10pm. Episodes 5, 6 and 7 are 50 minutes each and the finale, episode 8, is 55. I've got Monday 8 to 9pm, Tuesday 8:30 to 9:30pm, Thursday 9:10 to 10pm and Friday 8 to 9pm. How far do I get?",
+  "verifier": "verifiers/verifier_002.py"
+}
