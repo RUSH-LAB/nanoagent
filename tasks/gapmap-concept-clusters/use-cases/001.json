@@ -1,0 +1,8 @@
+{
+  "prompt": "I've got these deep learning concepts and the similar pairs GapMap found for them. Can you group them into clusters using a similarity cutoff of 80?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "concepts.txt": "use-cases/files/001/concepts.txt",
+    "similar_pairs.csv": "use-cases/files/001/similar_pairs.csv"
+  }
+}

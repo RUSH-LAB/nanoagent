@@ -1,0 +1,21 @@
+concept_a,concept_b,similarity
+bert,sentence embedding,84
+contrastive learning,sentence embedding,87
+dense retrieval,question answering,80
+dense retrieval,retrieval augmented generation,91
+dense retrieval,sentence embedding,76
+few shot learning,in context learning,93
+in context learning,prompt engineering,89
+instruction tuning,large language model,72
+instruction tuning,rlhf,86
+knowledge distillation,large language model,55
+knowledge distillation,model compression,95
+large language model,prompt engineering,70
+large language model,rlhf,78
+machine translation,large language model,45
+machine translation,summarization,62
+question answering,retrieval augmented generation,85
+rlhf,instruction tuning,68
+sentence embedding,bert,90
+summarization,question answering,69
+summarization,summarization,99

@@ -1,0 +1,8 @@
+{
+  "prompt": "I want fairly broad groups for these NLP concepts. Using GapMap's similarity scores with a cutoff of 70, what clusters do I get?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "concepts.txt": "use-cases/files/004/concepts.txt",
+    "similar_pairs.csv": "use-cases/files/004/similar_pairs.csv"
+  }
+}

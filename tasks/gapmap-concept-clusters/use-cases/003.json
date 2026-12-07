@@ -1,0 +1,8 @@
+{
+  "prompt": "cluster these concepts for me, threshold 85. concept list and the gapmap csv are attached",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "concepts.txt": "use-cases/files/003/concepts.txt",
+    "similar_pairs.csv": "use-cases/files/003/similar_pairs.csv"
+  }
+}

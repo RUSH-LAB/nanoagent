@@ -1,0 +1,6 @@
+[project]
+name = "gapmap-concept-clusters"
+version = "0.1.0"
+description = "The Python environment of every run of the gapmap-concept-clusters task."
+requires-python = ">=3.13"
+dependencies = []

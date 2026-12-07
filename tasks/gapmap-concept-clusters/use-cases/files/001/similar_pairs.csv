@@ -1,0 +1,13 @@
+concept_a,concept_b,similarity
+cnn,computer vision,80
+cnn,convolution,95
+cnn,image classification,88
+computer vision,image classification,75
+computer vision,object detection,90
+gru,lstm,100
+gru,rnn,85
+image classification,object detection,82
+lstm,rnn,92
+lstm,sequence modeling,78
+rnn,sequence modeling,70
+sequence modeling,speech recognition,65

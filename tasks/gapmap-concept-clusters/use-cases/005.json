@@ -1,0 +1,8 @@
+{
+  "prompt": "My advisor wants to see which of these model and embedding names GapMap thinks belong together. Please cluster them at similarity 60 or above. Files attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "concepts.txt": "use-cases/files/005/concepts.txt",
+    "similar_pairs.csv": "use-cases/files/005/similar_pairs.csv"
+  }
+}

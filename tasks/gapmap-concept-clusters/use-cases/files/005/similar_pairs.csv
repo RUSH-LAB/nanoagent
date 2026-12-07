@@ -1,0 +1,15 @@
+concept_a,concept_b,similarity
+bert,roberta,60
+bert,transformer,84
+elmo,fasttext,69
+fasttext,glove,70
+gpt 35,gpt 4,88
+gpt 35,gpt 4o,40
+gpt 4,gpt 4o,86
+gpt 4o,llama 7b,0
+llama 7b,llama 13b,100
+roberta,bert,90
+seq2seq,attention,90
+tokenization,tokenization,100
+transformer,seq2seq,85
+word2vec,glove,72

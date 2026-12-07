@@ -1,0 +1,8 @@
+{
+  "prompt": "Here's my list of NLP topics from the survey plus GapMap's pair scores export. I want clusters at a threshold of 85 so I can organize the related work section.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "concepts.txt": "use-cases/files/002/concepts.txt",
+    "similar_pairs.csv": "use-cases/files/002/similar_pairs.csv"
+  }
+}
