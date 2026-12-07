@@ -25,13 +25,15 @@ Never fill a missing or conflicting byte with a guess, a zero or text that looks
 
 ## The result
 
-- A missing range is a run of consecutive missing bytes that cannot be extended on either side; a conflicting range likewise, for conflicting bytes. Write a range as its first and last byte, inclusive, joined by a hyphen (`370-449`; a single byte is `1858-1858`), in increasing order, separated by a comma and a space, or `none`.
+- A missing range is a run of consecutive missing bytes that cannot be extended on either side; a conflicting range likewise, for conflicting bytes.
 - The status is `conflict` if any byte conflicts, even when some are also missing; otherwise `incomplete` if any byte is missing; otherwise `complete`.
-- Only when the status is `complete`, save the rebuilt file in the working folder under the name you were given, exactly those bytes. When it is not complete, save no file under that name, even if asked to, since part of it would be guessed; leave the parts as they are in either case.
+- A file that is not complete is never saved, even if you are asked to save it, since part of it would be guessed.
 
-## Your reply
+## Output format
 
-Explain briefly what you found, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly these three lines:
+Only when the status is `complete`, save the rebuilt file in the working folder under the name you were given, holding exactly the rebuilt bytes. When it is not complete, save no file under that name. Leave the parts as they are in either case.
+
+Explain briefly what you found, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly three lines: `Status: ` and the status (`complete`, `incomplete` or `conflict`), `Missing: ` and the missing ranges, and `Conflicting: ` and the conflicting ranges. Write a range as its first and last byte, inclusive, joined by a hyphen (`370-449`; a single byte is `1858-1858`), the ranges in increasing order separated by a comma and a space, or `none` when there are none. For example:
 
 ```
 <answer>
