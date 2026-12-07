@@ -19,7 +19,7 @@ The key is the letter that says how far each letter was moved forward when the m
 
 A few lines of Python are the quickest way to print all 26 readings.
 
-## The reply
+## Output format
 
 Say briefly how you found the key, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly two lines:
 
