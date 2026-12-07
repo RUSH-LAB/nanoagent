@@ -54,7 +54,7 @@ A raw entry is **real** when some reference entry has the same type (after `@con
 
 The reference file holds only verified entries in the schema.
 
-## Your reply
+## Output format
 
 Explain briefly what decided the hallucinated entries, then end the reply with the answer between `<answer>` and `</answer>`, on lines of their own, holding one line per distinct key of the raw file, in the order the keys first appear, and nothing else: the key spelled as at its first appearance, a colon, a space, and `real` or `hallucinated`. For example:
 
