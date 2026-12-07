@@ -1,9 +1,0 @@
-Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-WHBS-FQ2S,Turkish Airlines,Economy,430.00,Available,No,Outbound,TK 1567,MAD,2026-12-02 08:30,IST,2026-12-02 14:15,3h 45m
-WHBS-FQ2S,Turkish Airlines,Economy,430.00,Available,No,Outbound,TK 2780,IST,2026-12-02 15:25,DOH,2026-12-02 19:15,3h 50m
-RE3P-HDQ8,Turkish Airlines,Business,1490.00,Available,No,Outbound,TK 1567,MAD,2026-12-02 08:30,IST,2026-12-02 14:15,3h 45m
-RE3P-HDQ8,Turkish Airlines,Business,1490.00,Available,No,Outbound,TK 2780,IST,2026-12-02 15:25,DOH,2026-12-02 19:15,3h 50m
-PR4Q-7LHG,Turkish Airlines,Economy,455.00,Available,No,Outbound,TK 32,MAD,2026-12-02 10:05,IST,2026-12-02 15:50,3h 45m
-PR4Q-7LHG,Turkish Airlines,Economy,455.00,Available,No,Outbound,TK 2136,IST,2026-12-02 17:00,DOH,2026-12-02 20:50,3h 50m
-GG27-GN6Y,Turkish Airlines,Business,1580.00,Available,No,Outbound,TK 32,MAD,2026-12-02 10:05,IST,2026-12-02 15:50,3h 45m
-GG27-GN6Y,Turkish Airlines,Business,1580.00,Available,No,Outbound,TK 2136,IST,2026-12-02 17:00,DOH,2026-12-02 20:50,3h 50m

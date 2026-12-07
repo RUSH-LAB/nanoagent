@@ -1,8 +1,0 @@
-{
-  "prompt": "marcus bell from store ops is helping open the new seattle store, needs to be there {{+15d|%b %-d}}. leaving from atlanta. he asked me twice for a nonstop lol. results attached, what should i book",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

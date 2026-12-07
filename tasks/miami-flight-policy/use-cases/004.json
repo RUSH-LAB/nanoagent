@@ -1,8 +1,0 @@
-{
-  "prompt": "Marcus Bell, one of our research computing analysts (he's staff), is flying Miami to Denver on {{+35d|%B %-d}} for the research computing workshop, which starts at 9 the next morning. His supervisor and the vice president have signed off. He's asked whether he can have premium economy, and said that if not he'll take whatever he's allowed, because he needs to be at the workshop. Fares attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

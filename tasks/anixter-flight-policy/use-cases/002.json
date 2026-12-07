@@ -1,7 +1,0 @@
-{
-  "prompt": "Forwarding this one from Marc Gagnon in our Toronto office:\n\n'Hi, could you book me business class to Bogota on January 19? It's for the Andean distributor launch. The Aeromexico routing through Mexico City is the one that works for me. Thanks, Marc'\n\nI searched it, the results are attached. Can we give him business?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

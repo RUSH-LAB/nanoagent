@@ -1,7 +1,0 @@
-{
-  "prompt": "Alberto Sanz in Madrid has asked for business class to Doha on Wednesday 2 December, since it's a long day of flying. The workshop is Thursday morning, and if business isn't on, he's fine in economy. Javier and Eleni have signed the mission order. His way back on the 4th is already booked separately, Doha to Istanbul (3h55) and on to Madrid (3h50). What can I give him? Search attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

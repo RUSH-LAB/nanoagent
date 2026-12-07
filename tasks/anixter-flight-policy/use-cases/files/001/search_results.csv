@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-56YH-ZDFC,American Airlines,Economy,389.00,Available,No,Outbound,AA 1282,ATL,2026-12-11 06:15,LAX,2026-12-11 07:30,4h 15m
-BXFA-9783,Delta Air Lines,Economy,389.00,Available,No,Outbound,DL 942,ATL,2026-12-11 09:30,LAX,2026-12-11 10:45,4h 15m
-2BCB-99PM,United Airlines,Economy,415.00,Available,No,Outbound,UA 49,ATL,2026-12-11 11:45,DEN,2026-12-11 12:35,2h 50m
-2BCB-99PM,United Airlines,Economy,415.00,Available,No,Outbound,UA 2629,DEN,2026-12-11 14:00,LAX,2026-12-11 15:10,2h 10m
-RJT4-LEHS,Delta Air Lines,Economy,459.00,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m
-CVDH-WY4Y,Delta Air Lines,Business,1289.00,Available,No,Outbound,DL 1049,ATL,2026-12-11 21:45,LAX,2026-12-11 23:00,4h 15m

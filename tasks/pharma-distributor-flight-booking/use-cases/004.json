@@ -1,8 +1,0 @@
-{
-  "prompt": "Rush job: Dev Patel has to be in Denver first thing on {{+3d|%A %B %-d}}, landing between 8 and 9 am, out of LAX. The SVP already approved it. What came back from the search is attached. Which fare do I take?",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

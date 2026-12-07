@@ -1,7 +1,0 @@
-{
-  "prompt": "From Lucía Romero in Madrid:\n\n\"Hi, could you book me to Amsterdam on Tuesday 15 December? The threat-landscape meeting is the next morning. Ideally a ticket I can change, just in case. I'm back on the 16th on the 2h20 nonstop.\"\n\nThe hosts have already confirmed the meeting's date and programme, and Javier and Eleni signed her mission order. By train it would be 1,770 km and €365 in first. The fares are attached. Which one do I buy?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

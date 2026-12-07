@@ -1,8 +1,0 @@
-{
-  "prompt": "Sofia from Forestry is off to the wildfire incident command training in Denver on {{+23d|%B %o}}. She mentioned she'd love a nonstop if we can swing it. Paul (her supervisor) approved the trip on the {{-2d|%o}}. Booking tool results attached.",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

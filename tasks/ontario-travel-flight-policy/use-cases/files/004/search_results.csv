@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-CF9F-SQUD,Air Canada,Economy,398.00,Available,No,Outbound,AC 1520,YYZ,{{+52d}} 07:30,YUL,{{+52d}} 08:35,1h 05m
-CF9F-SQUD,Air Canada,Economy,398.00,Available,No,Outbound,AC 377,YUL,{{+52d}} 09:40,YHZ,{{+52d}} 12:05,1h 25m
-HQPD-E4YD,Air Canada,Economy,462.00,Available,No,Outbound,AC 1105,YYZ,{{+52d}} 09:10,YHZ,{{+52d}} 12:10,2h 00m
-Y5FY-K2N7,WestJet,Economy,433.00,Available,No,Outbound,WS 1989,YYZ,{{+52d}} 14:20,YHZ,{{+52d}} 17:20,2h 00m

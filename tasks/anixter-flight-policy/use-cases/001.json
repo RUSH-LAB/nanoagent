@@ -1,7 +1,0 @@
-{
-  "prompt": "Derek Hughes (territory sales, Atlanta) is going out to LA for the West region sales meeting on the 11th of December. He's happy in coach, he just needs to get there that day. I pulled the options from the booking tool and exported them, file attached. We're on the Delta corporate agreement if that matters. Which one do I put him on?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

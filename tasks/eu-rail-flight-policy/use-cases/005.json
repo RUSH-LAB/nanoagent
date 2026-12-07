@@ -1,8 +1,0 @@
-{
-  "prompt": "Sophie Lambert, freight unit, Nordic rail freight forum in Copenhagen, starts 9:00 on {{+44d|%-d %B}}. She flies from Paris on the {{+43d|%o}}, doesn't mind which airline. Mission order signed by her head of unit and the AO. Search attached, which one should I book?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

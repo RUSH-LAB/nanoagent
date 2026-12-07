@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-N65A-76NK,American Airlines,Economy,269.00,Available,No,Outbound,AA 544,DFW,{{+29d}} 06:45,ORD,{{+29d}} 08:45,2h 00m
-ESSY-U4RM,American Airlines,Economy,259.00,Available,No,Outbound,AA 2137,DFW,{{+29d}} 08:15,ORD,{{+29d}} 10:15,2h 00m
-C9YN-V24X,United Airlines,Economy,216.00,Available,No,Outbound,UA 1429,DFW,{{+29d}} 11:05,ORD,{{+29d}} 13:05,2h 00m
-JUSJ-M7K9,American Airlines,Economy,198.00,Available,No,Outbound,AA 1656,DFW,{{+29d}} 14:30,ORD,{{+29d}} 16:30,2h 00m

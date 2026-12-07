@@ -1,8 +1,0 @@
-{
-  "prompt": "andre wallace (district manager for the mountain district, based in charlotte) is flying charlotte to denver on {{+35d|%B %-d}} to start his center visits the next morning. he asked for the nonstop if at all possible. dana's approved the trip. which option from the attached search?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "for sabine krüger: frankfurt to munich wed 9 dec, standards meeting thursday morning, back on the 10th on the 60 min nonstop. mission order signed by petra and eleni, transport as the guide allows. the train is 395 km, €129 in first one way, and the rail desk would book that themselves if it comes to it. flights attached, what do i do?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

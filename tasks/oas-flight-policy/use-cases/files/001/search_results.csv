@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-HE3L-BELJ,United Airlines,Economy,985.00,Available,No,Outbound,UA 42,IAD,{{+49d}} 21:30,GRU,{{+50d}} 09:25,9h 55m
-UV9M-N8JS,United Airlines,Business,4350.00,Available,No,Outbound,UA 42,IAD,{{+49d}} 21:30,GRU,{{+50d}} 09:25,9h 55m
-D6NB-NW56,LATAM Airlines,Economy,1020.00,Available,No,Outbound,LA 781,IAD,{{+49d}} 22:10,GRU,{{+50d}} 10:10,10h 00m
-FQ9R-UDR5,LATAM Airlines,Business,3900.00,Available,No,Outbound,LA 781,IAD,{{+49d}} 22:10,GRU,{{+50d}} 10:10,10h 00m

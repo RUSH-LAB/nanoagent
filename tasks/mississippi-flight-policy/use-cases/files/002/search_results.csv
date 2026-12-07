@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-M7KD-L43H,American Airlines,Economy,241.00,Available,No,Outbound,AA 312,MSY,2027-01-27 06:05,DFW,2027-01-27 07:25,1h 20m
-M7KD-L43H,American Airlines,Economy,241.00,Available,No,Outbound,AA 1594,DFW,2027-01-27 08:35,DEN,2027-01-27 09:20,1h 45m
-LTGC-3EPX,United Airlines,Economy,286.00,Available,No,Outbound,UA 941,MSY,2027-01-27 08:40,DEN,2027-01-27 10:10,2h 30m
-YSEJ-V6XZ,Southwest Airlines,Economy,299.00,Available,No,Outbound,WN 2084,MSY,2027-01-27 12:15,DEN,2027-01-27 13:45,2h 30m

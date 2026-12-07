@@ -1,8 +1,0 @@
-{
-  "prompt": "Re Cairo: Youssef Haddad (consultant, social policy, London) emailed me on {{-3d|%-d %B}} to say the ministry has brought the review mission forward to {{+3d|%-d %B}}, so he needs to fly out of Heathrow on {{+2d|%-d %B}}, economy, coming back {{+9d|%-d %B}}. It's the FCDO social protection programme, economy under the contract. Helen Achterberg approved the trip and its costs as project manager on {{-1d|%-d %B}}. Fares attached. What do I book?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

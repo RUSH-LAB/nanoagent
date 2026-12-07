@@ -1,7 +1,0 @@
-{
-  "prompt": "Rafael Ortega, our Assistant Dean of Admissions at UCLA, is flying back from a recruiting trip, New York JFK to Los Angeles on December 15, on campus general funds. He wrote: \"Business class on the 8 a.m. American flight is showing at about the same price as economy. Can you put me in business?\" Nothing else is on file for the trip. Search results attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

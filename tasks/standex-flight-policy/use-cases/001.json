@@ -1,8 +1,0 @@
-{
-  "prompt": "Graham Pike (applications engineer) is flying out for the customer design review in San Francisco, Boston to SFO on {{+21d|%A, %B %-d}}, economy. He'd like to leave around 8 in the morning and said nonstop or connection, he'll go with whatever the policy says. Search results attached, which one should I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

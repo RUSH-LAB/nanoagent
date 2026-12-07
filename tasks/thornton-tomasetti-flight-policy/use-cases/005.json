@@ -1,8 +1,0 @@
-{
-  "prompt": "Priya Raman, our senior project engineer, flies back from Heathrow to JFK on {{+10d|%B %o}} and goes straight from the airport into the client's design review, so she really needs to sleep on the plane. Rachel Oyelaran, our office director, has signed off on business class for this flight and noted that the extra fare is reasonable. The booking tool's results are attached.",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

@@ -1,6 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-8NBW-WC4V,Southwest Airlines,Economy,149.00,Non-refundable,Sold out,WN 602,LAX,{{+17d}} 06:10,DEN,{{+17d}} 09:20,2h 10m
-N6ZQ-BED8,United Airlines,Economy,219.00,State contract (capacity-controlled),Available,UA 767,LAX,{{+17d}} 07:00,DEN,{{+17d}} 10:10,2h 10m
-B5YM-77XY,United Airlines,Economy,239.00,Non-refundable,Available,UA 767,LAX,{{+17d}} 07:00,DEN,{{+17d}} 10:10,2h 10m
-JYMY-GEUD,United Airlines,Economy,412.00,State contract (YCAL),Available,UA 767,LAX,{{+17d}} 07:00,DEN,{{+17d}} 10:10,2h 10m
-KDSH-B329,Delta Air Lines,Economy,164.00,Non-refundable,Available,DL 1560,LAX,{{+17d}} 09:20,DEN,{{+17d}} 12:30,2h 10m

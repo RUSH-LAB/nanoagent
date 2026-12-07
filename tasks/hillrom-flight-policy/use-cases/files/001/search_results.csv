@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-9Y7S-UNCF,Delta Air Lines,Economy,368.00,Available,No,Outbound,DL 2477,ORD,2026-12-08 07:15,MSP,2026-12-08 08:25,1h 10m
-9Y7S-UNCF,Delta Air Lines,Economy,368.00,Available,No,Outbound,DL 2438,MSP,2026-12-08 09:45,SEA,2026-12-08 10:55,3h 10m
-9Y7S-UNCF,Delta Air Lines,Economy,368.00,Available,No,Return,DL 595,SEA,2026-12-11 15:10,MSP,2026-12-11 20:10,3h 00m
-9Y7S-UNCF,Delta Air Lines,Economy,368.00,Available,No,Return,DL 378,MSP,2026-12-11 21:10,ORD,2026-12-11 22:25,1h 15m
-MQB7-N5UV,United Airlines,Economy,618.00,Available,No,Outbound,UA 1881,ORD,2026-12-08 08:00,SEA,2026-12-08 10:10,4h 10m
-MQB7-N5UV,United Airlines,Economy,618.00,Available,No,Return,UA 1379,SEA,2026-12-11 16:00,ORD,2026-12-11 21:45,3h 45m

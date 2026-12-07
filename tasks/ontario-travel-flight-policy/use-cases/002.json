@@ -1,8 +1,0 @@
-{
-  "prompt": "DM Doyle (Agriculture and Food) has the federal-provincial committee of deputies in Ottawa at 10:30 a.m. on {{+72d|%B %-d}}. She'll fly up from Toronto that morning, economy. Can you pick her flight from the attached search?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

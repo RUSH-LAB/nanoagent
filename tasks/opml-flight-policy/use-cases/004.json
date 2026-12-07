@@ -1,8 +1,0 @@
-{
-  "prompt": "I'm not sure about this one. Iain Ross, the independent evaluator we've subcontracted on the FCDO-funded water programme, wants economy from Edinburgh to Nairobi on {{+26d|%-d %B}} for the endline evaluation fieldwork, staying until {{+37d|%-d %B}}. Helen Achterberg approved the trip as project manager and the contract provides for economy. But his subcontract ends on {{+29d|%-d %B %Y}}, and nobody is extending or renewing it. He sent the request on {{-2d|%-d %B}}. Can I book it? Search attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

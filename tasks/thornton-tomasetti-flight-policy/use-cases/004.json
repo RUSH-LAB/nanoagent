@@ -1,8 +1,0 @@
-{
-  "prompt": "ben achebe is going boston to austin on {{+9d|%B %o}} to meet the client about the lab building, economy. he'd rather take the nonstop if he can. (he also said something about flying home on standby if the meeting ends early, not sure that matters here.) results from the booking tool attached, which flight?",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

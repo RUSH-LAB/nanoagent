@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (CHF),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-58M2-RX2A,Swiss,Economy,520.00,Available,No,Outbound,LX 844,ZRH,2027-01-18 10:15,DXB,2027-01-18 19:25,6h 10m
-39G7-DDLM,Swiss,Business,2450.00,Available,No,Outbound,LX 844,ZRH,2027-01-18 10:15,DXB,2027-01-18 19:25,6h 10m
-AHWW-GFYD,Emirates,Economy,495.00,Available,No,Outbound,EK 662,ZRH,2027-01-18 14:40,DXB,2027-01-18 23:50,6h 10m
-HPN9-M963,Emirates,Business,2280.00,Available,No,Outbound,EK 662,ZRH,2027-01-18 14:40,DXB,2027-01-18 23:50,6h 10m

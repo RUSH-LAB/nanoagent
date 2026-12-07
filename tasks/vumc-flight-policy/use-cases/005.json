@@ -1,8 +1,0 @@
-{
-  "prompt": "Hannah Lindqvist (Simulation Education Specialist) is teaching the 10 a.m. simulation workshop at our Boston partner hospital on {{+93d|%A, %B %-d}}, and wants to fly Seattle to Boston the night before. She asked for the cheapest economy flight that gets her there for it. Department funds, and her manager Omar Haddad approved the trip. Search export attached.",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

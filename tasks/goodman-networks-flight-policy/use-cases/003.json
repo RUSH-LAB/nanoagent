@@ -1,8 +1,0 @@
-{
-  "prompt": "Siobhan Keane is doing the RAN audit for the Irish operator and flies the overnight from Boston to Dublin on {{+32d|%B %-d}}. She presents the afternoon she lands, so she'd like business. If that's not allowed she'll go economy, she has to be there either way. Leonard Haynes, our EVP, approved the trip at an estimated $3,900. She's our principal RF consultant. Search results attached. Which fare do we buy?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

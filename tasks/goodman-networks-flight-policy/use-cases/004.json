@@ -1,8 +1,0 @@
-{
-  "prompt": "For Hector Villanueva's quarterly deployment review at the carrier's Chicago office: he wants to fly Dallas to O'Hare on {{+29d|%B %-d}}, leaving around 9 in the morning, in economy. Karen Ostrowski, his manager, approved the trip at $460 estimated. Which flight should I put him on? The search is attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

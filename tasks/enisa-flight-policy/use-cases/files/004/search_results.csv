@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-23W4-BT3M,Iberia,Economy,168.00,Available,No,Outbound,IB 1052,MAD,2026-12-15 09:15,AMS,2026-12-15 11:30,2h 15m
-UJXR-A8SN,Iberia,Economy,305.00,Available,Yes,Outbound,IB 1052,MAD,2026-12-15 09:15,AMS,2026-12-15 11:30,2h 15m
-MJFW-YSKH,KLM,Economy,159.00,Available,No,Outbound,KL 1832,MAD,2026-12-15 14:20,AMS,2026-12-15 16:35,2h 15m
-XZWS-NLFP,KLM,Economy,338.00,Available,Yes,Outbound,KL 1832,MAD,2026-12-15 14:20,AMS,2026-12-15 16:35,2h 15m

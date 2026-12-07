@@ -1,7 +1,0 @@
-{
-  "prompt": "Claire Fontaine (senior programme officer, Marine and Polar, here at HQ) has asked for business class to Dubai on 18 January, flying from Zurich for the Gulf mangrove partners' meeting the day after. She says her specialist's certificate is on file with HR and should cover it, and if it doesn't, she still has to be at the meeting, so book whatever is allowed. HR tells me the certificate they hold is dated 5 March 2026, and her next appointment with the specialist isn't until March 2027. Henrik Larsen approved her travel authorization and it goes on her own programme's core funds. Search attached. What do I book?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you book a flight to Honolulu for one of our analysts? She works in our Ottawa office but is flying out of Toronto on January 25 for the Pacific ocean science meeting. Her director has authorized the trip in writing. She'd like the best class of seat she's allowed on that flight. The fares are attached.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

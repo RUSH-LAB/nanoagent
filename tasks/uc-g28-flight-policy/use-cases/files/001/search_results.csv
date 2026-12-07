@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-BMYQ-5LS8,China Eastern Airlines,Economy,1210.00,Non-refundable,Available,MU 1979,SAN,2027-01-10 11:00,PVG,2027-01-11 15:40,12h 40m
-M6FX-MJRX,United Airlines,Economy,1680.00,Non-refundable,Available,UA 1043,SAN,2027-01-10 11:00,SFO,2027-01-10 12:40,1h 40m
-M6FX-MJRX,United Airlines,Economy,1680.00,Non-refundable,Available,UA 2150,SFO,2027-01-10 16:49,PVG,2027-01-11 21:39,12h 50m

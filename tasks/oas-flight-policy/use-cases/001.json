@@ -1,8 +1,0 @@
-{
-  "prompt": "Gabriel Monteiro, our Director of Economic Development, is taking the overnight from Dulles to Sao Paulo on {{+49d|%A, %B %-d}} for the trade-facilitation workshop, which opens at 2 pm the following afternoon. Secretary Kim Osei-Barrow approved his travel request on {{-3d|%B %-d}}. He's hoping for business on the overnight, but told me to go with whatever the rules allow. There's no Premium Fare Authorization Form for this trip. The search results are attached.",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

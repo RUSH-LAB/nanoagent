@@ -1,7 +1,0 @@
-{
-  "prompt": "Paul Dupuis from Chemistry stopped by. His own trip to the ACS meeting in San Diego is authorized and ticketed, Houston on Tuesday, December 15, and he'd like his wife Jennifer to come along on the same flight. He asked if we could book her seat. I've attached the search, which fare do I put her on?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "tomas varga (research associate, mechanical and aerospace engineering) has a site visit at the automotive battery test lab in detroit, 8:30 to 4 on {{+17d|%B %-d}}, home on the {{+18d|%o}}. he wants to fly up from orlando on the {{+16d|%o}}. department funds, spend authorization approved by his cost center manager. he has a $60 american airlines credit in his concur profile from a cancelled orlando to chicago trip in {{-1m|%B}} and says use it if it saves the university money. search attached, which ticket?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

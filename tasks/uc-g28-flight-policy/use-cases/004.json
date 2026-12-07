@@ -1,7 +1,0 @@
-{
-  "prompt": "Dr. Mina Castellanos (Associate Professor of Chemistry, UC Davis) asked: \"Please book me the cheapest flight to Atlanta on January 20 for the CDC workshop.\" She flies from San Francisco, on campus general funds. She still holds a nonrefundable Delta ticket worth 390 dollars from her University trip to Atlanta in November, which was canceled when the organizer called off the meeting. Search results attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

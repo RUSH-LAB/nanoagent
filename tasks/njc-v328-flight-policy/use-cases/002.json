@@ -1,7 +1,0 @@
-{
-  "prompt": "One of our Ottawa analysts is going to the Arctic Council working group in Edinburgh, with a written travel authorization from his director on file. He leaves Ottawa on December 14 (about 45 minutes from his place to the airport) and wants to go through London. From Edinburgh airport it's half an hour to the hotel, and his first meeting isn't until the afternoon after he lands. He's asked for business if the directive allows it. Which fare from the attached search?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

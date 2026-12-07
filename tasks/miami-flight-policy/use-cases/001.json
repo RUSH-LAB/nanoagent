@@ -1,8 +1,0 @@
-{
-  "prompt": "Kevin Osei forwarded me his London trip: \"The workshop starts {{+50d|%B %-d}} and I'm presenting the coastal resilience results. Could you get me on an overnight from Miami to Heathrow on the {{+48d|%o}}? Economy is fine, and it goes on my NSF grant.\" He's an associate professor in Civil and Architectural Engineering. His chair, the dean and Faculty Affairs have signed off, and the international travel approvals are in. Results from the booking tool are attached. Which ticket do I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

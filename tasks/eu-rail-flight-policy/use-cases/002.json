@@ -1,8 +1,0 @@
-{
-  "prompt": "Marco from international cooperation (Marco Bellini, adviser) is off to the Gulf railway conference in Doha, which opens at 9:00 on {{+37d|%-d %B}}. He flies out of Rome the day before, {{+36d|%-d %B}}, and asked: \"Am I entitled to business on this one? If so business, if not economy is fine.\" Mission order fully signed. Fares attached, which ticket do I take?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "Dr. Camille Doucet (Oceanography and Coastal Sciences, LSU A&M) is presenting at the Pacific Rim coastal hazards meeting in Tokyo. She flies out of Houston on Tuesday, January 12, and asked about business on the nonstop: only if the University covers it, she's not putting in any of her own money. Dana Thibodeaux signed her trip authorization, and Renee Fontenot in Global Travel signed off on the travel outside the US. The agency's search is attached. What should I book her?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

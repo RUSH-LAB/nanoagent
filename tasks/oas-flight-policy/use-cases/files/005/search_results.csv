@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-JJKV-9XWZ,United Airlines,Economy,990.00,Available,No,Outbound,UA 42,IAD,{{+49d}} 21:30,GRU,{{+50d}} 09:25,9h 55m
-R4UY-XBFN,United Airlines,Business,4200.00,Available,No,Outbound,UA 42,IAD,{{+49d}} 21:30,GRU,{{+50d}} 09:25,9h 55m
-78SB-MNZS,LATAM Airlines,Economy,1030.00,Available,No,Outbound,LA 781,IAD,{{+49d}} 22:10,GRU,{{+50d}} 10:10,10h 00m
-2PAL-FSKC,LATAM Airlines,Business,3950.00,Available,No,Outbound,LA 781,IAD,{{+49d}} 22:10,GRU,{{+50d}} 10:10,10h 00m

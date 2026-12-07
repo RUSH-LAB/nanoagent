@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-4R64-DKLA,United Airlines,Economy,1130.00,Non-refundable,Available,UA 701,SFO,2027-02-02 11:00,ICN,2027-02-03 15:40,11h 40m
-FEUC-SP3A,United Airlines,Business,4520.00,Non-refundable,Available,UA 701,SFO,2027-02-02 11:00,ICN,2027-02-03 15:40,11h 40m
-E3LA-FBZE,Korean Air,Economy,1090.00,Non-refundable,Available,KE 1134,SFO,2027-02-02 12:30,ICN,2027-02-03 17:15,11h 45m
-62YA-BGK5,Korean Air,Business,4340.00,Non-refundable,Available,KE 1134,SFO,2027-02-02 12:30,ICN,2027-02-03 17:15,11h 45m

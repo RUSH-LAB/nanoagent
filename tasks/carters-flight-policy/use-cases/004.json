@@ -1,8 +1,0 @@
-{
-  "prompt": "Jess Okafor (Merchandise Planning) is registered for the Kidswear Sourcing Summit in Vegas and flies out of Atlanta on {{+10d|%B %-d}}. Her manager signed off on the trip yesterday. Just a normal economy seat. I'd like to get it ticketed today, the search is attached. Which one?",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

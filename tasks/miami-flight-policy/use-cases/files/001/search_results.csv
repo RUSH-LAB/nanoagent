@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-LVUX-D552,American Airlines,Economy,1020.00,Available,No,Outbound,AA 56,MIA,{{+48d}} 18:10,LHR,{{+49d}} 07:55,8h 45m
-4M2A-C2RS,American Airlines,Business,5200.00,Available,No,Outbound,AA 56,MIA,{{+48d}} 18:10,LHR,{{+49d}} 07:55,8h 45m
-BRYL-ZVEU,British Airways,Economy,795.00,Available,No,Outbound,BA 206,MIA,{{+48d}} 19:00,LHR,{{+49d}} 08:50,8h 50m
-K4B3-NRKY,Virgin Atlantic,Economy,760.00,Available,No,Outbound,VS 6,MIA,{{+48d}} 20:15,LHR,{{+49d}} 10:00,8h 45m

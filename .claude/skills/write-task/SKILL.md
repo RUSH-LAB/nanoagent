@@ -43,7 +43,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 ## 2a. When a job is not a task
 
-Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of bending it, and record it in `submissions/invalid.json` as `{"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
+Some jobs cannot be a fair, natural, checkable task, or only repeat one already in the benchmark. Drop such a job instead of bending it, and record it in `submissions/invalid.json` as `{"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
 
 | Category | What it means | Examples |
 |---|---|---|
@@ -55,6 +55,7 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 | not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
 | runs the agent's code | The job's answer is code the agent writes, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. A query the verifier runs read-only, under an authorizer that allows only reads and a step budget (as sql-query-repair does), is not this. | mbpp-verified-solver |
 | not a real request | No real person makes this request, or has its input in that form, so the task can't simulate a real user. | semver-lock-solver, sportsbrief-changes |
+| duplicate of another task | The same job and decision structure as a task already in the benchmark, with another organization's names or numbers, so it measures nothing new. Of look-alikes, keep the one whose cases exercise a rule no kept task does, and name in the reason the kept tasks that cover each rule. | standex-flight-policy, vumc-flight-policy, pharma-distributor-flight-booking |
 
 These are final for the job as submitted.
 

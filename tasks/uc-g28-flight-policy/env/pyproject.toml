@@ -1,6 +1,0 @@
-[project]
-name = "uc-g28-flight-policy"
-version = "0.1.0"
-description = "The Python environment of every run of the uc-g28-flight-policy task."
-requires-python = ">=3.13"
-dependencies = []

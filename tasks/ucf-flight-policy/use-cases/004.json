@@ -1,8 +1,0 @@
-{
-  "prompt": "Derek Olsen (lecturer, civil, environmental and construction engineering) sent me this:\n\n\"I'd like to fly to San Diego on {{+14d|%A the %o}} to spend a few days with my sister before the coastal engineering conference on {{+17d|%A the %o}}. If the university won't pay for the {{+14d|%A}} flight, book me on {{+16d|%A the %o}} instead.\"\n\nThe conference runs the {{+17d|%o}} and {{+18d|%o}}, starting at 8:30 both days, and he flies home on the {{+19d|%o}}. The {{+14d|%o}} to the {{+16d|%o}} are personal days with family, and I checked: nothing leaving Orlando on the {{+17d|%o}} lands before the conference opens. It's on department funds, and his cost center manager approved the Spend Authorization. I searched both days, results attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

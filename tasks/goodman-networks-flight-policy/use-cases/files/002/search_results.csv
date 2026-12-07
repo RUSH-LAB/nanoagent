@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-5PB4-Y6N5,Delta Air Lines,Economy,263.00,Available,No,Outbound,DL 892,DFW,{{+30d}} 07:50,MSP,{{+30d}} 10:00,2h 10m
-TS6P-N2D4,American Airlines,Economy,241.00,Available,No,Outbound,AA 2763,DFW,{{+30d}} 10:15,MSP,{{+30d}} 12:25,2h 10m
-2VAV-L2UT,Delta Air Lines,Economy,278.00,Available,No,Outbound,DL 1956,DFW,{{+30d}} 16:20,MSP,{{+30d}} 18:30,2h 10m

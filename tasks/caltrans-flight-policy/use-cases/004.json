@@ -1,8 +1,0 @@
-{
-  "prompt": "Good news, Teresa Morales's out-of-state request for the ferry systems workshop in Seattle came back approved. The workshop is {{+17d|%B %-d}}, so she'll fly up from LAX the day before. I exported the search from the booking tool, it's attached. Can I go ahead and buy her ticket?",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

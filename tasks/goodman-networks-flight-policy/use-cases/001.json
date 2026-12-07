@@ -1,8 +1,0 @@
-{
-  "prompt": "Kai Nakamura is flying Dallas to Honolulu on {{+29d|%B %-d}} for the island network survey we're doing for our wireless carrier customer. Angela Ruiz, his VP, approved the trip at an estimated $1,040 all in and also signed off on business class, and Kai has asked for business because it's a long overseas flight. He says economy is fine if business isn't allowed, he just needs to be there. He's a senior network planner on the field team. Fares are attached. What should I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Our CFO, Richard Westfall, needs Atlanta to O'Hare on the {{+12d|%o}} for investor meetings. Economy is fine for him. One thing before you pick: Mike Casey and Brian Lyons (Chairman and CEO, and President) are already ticketed on DL 1180 that morning. Results are attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

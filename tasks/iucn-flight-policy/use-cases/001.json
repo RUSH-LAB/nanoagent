@@ -1,7 +1,0 @@
-{
-  "prompt": "Elena Petrova wants business to Johannesburg and I'd like a second pair of eyes before I book it. She's our Senior Programme Manager for World Heritage here at headquarters, and she goes straight from her Asia missions into the site managers' workshop. Her note:\n\n\"Zurich to Johannesburg overnight on February 14th, please, in business. Nomvula Mokoena, the Regional Director for Southern Africa, whose workshop it is, has authorised business class because I go straight from Asia into the workshop. If it still needs someone else's sign-off, hold it for them.\"\n\nJonas Berg approved her travel authorization and it's charged to her own programme's core funds. The search results are attached.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

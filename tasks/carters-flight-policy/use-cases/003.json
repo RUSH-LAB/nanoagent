@@ -1,8 +1,0 @@
-{
-  "prompt": "I just got this from Priya Raman, our VP of Global Sourcing:\n\n\"Hi, I have supplier meetings in London. Could you book me business out of Atlanta on {{+14d|%B %-d}}? Thanks!\"\n\nThe booking tool's options are in the attached file. What am I allowed to get her?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

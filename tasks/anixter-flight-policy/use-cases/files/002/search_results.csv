@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-NBJ4-BLNM,Aeromexico,Economy,610.00,Available,No,Outbound,AM 2486,YYZ,2027-01-19 07:20,MEX,2027-01-19 11:10,4h 50m
-NBJ4-BLNM,Aeromexico,Economy,610.00,Available,No,Outbound,AM 191,MEX,2027-01-19 12:35,BOG,2027-01-19 18:10,4h 35m
-MQPX-BUYD,Aeromexico,Business,1890.00,Available,No,Outbound,AM 2486,YYZ,2027-01-19 07:20,MEX,2027-01-19 11:10,4h 50m
-MQPX-BUYD,Aeromexico,Business,1890.00,Available,No,Outbound,AM 191,MEX,2027-01-19 12:35,BOG,2027-01-19 18:10,4h 35m

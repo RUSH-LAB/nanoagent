@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-E847-2AT6,JetBlue,Economy,228.00,Available,No,B6 2404,BOS,{{+24d}} 07:15,ATL,{{+24d}} 09:35,2h 20m
-MNHC-TS74,Delta Air Lines,Economy,229.00,Available,No,DL 1265,BOS,{{+24d}} 08:00,ATL,{{+24d}} 10:20,2h 20m
-CEZC-Y9FG,Delta Air Lines,Economy,264.00,Available,No,DL 835,BOS,{{+24d}} 12:30,ATL,{{+24d}} 14:50,2h 20m

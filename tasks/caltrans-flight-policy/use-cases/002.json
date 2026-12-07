@@ -1,8 +1,0 @@
-{
-  "prompt": "Jasmine Patel from our office needs to get from LAX to San Francisco on {{+17d|%B %-d}}. She has the toll bridge program meeting in Oakland first thing on the {{+18d|%o}}. Search results are attached. What do I book?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

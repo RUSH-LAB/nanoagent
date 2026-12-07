@@ -1,8 +1,0 @@
-{
-  "prompt": "Market week again! Dana Ortiz in Wholesale has to be at the Times Square office on {{+16d|%B %-d}} and is flying up from Atlanta. Her note to me: \"LaGuardia if you can, it's only about 9 miles from the office. Newark works too, it's 16 or so.\" I ran the search and exported it, it's attached. What do I book for her?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "hey, Tom Alvarez needs to get from Seattle to SF for the cold-chain vendor review on {{+7d|%A %B %-d}}, ideally on the ground between 9 and 11 that morning. He'd really love a refundable ticket in case the review moves. No SVP approval, he hasn't asked anyone. Options attached, what do I get him?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

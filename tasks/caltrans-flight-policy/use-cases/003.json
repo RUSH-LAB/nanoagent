@@ -1,8 +1,0 @@
-{
-  "prompt": "I'm due at an eminent domain hearing in Oakland at 9:30 on {{+15d|%B %-d}} and I'll fly up from LAX that same morning. From SFO it's about 45 minutes to the hearing room, so I can't cut it close. I pulled the flights from the booking tool, file's attached. Which one do I grab?\n\nTomas",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

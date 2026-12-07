@@ -1,8 +1,0 @@
-{
-  "prompt": "Grace Mensah (senior consultant, public financial management, London) asked yesterday for the direct overnight to Johannesburg on {{+35d|%-d %B}} if possible, for the Treasury workshop on the FCDO budget reform programme starting the {{+37d|%o}}. Back {{+45d|%-d %B}}. Economy under the contract, and the project has capped this fare at \u00a3900. Helen Achterberg approved it as PM. She flies from Heathrow. Which flight do I book? Search attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

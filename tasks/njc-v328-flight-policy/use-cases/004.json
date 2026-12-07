@@ -1,7 +1,0 @@
-{
-  "prompt": "Our legal counsel in Baie-Comeau is off to the maritime law conference in Madrid, which starts the day after she lands. Her director authorized it in writing. She'll drive two and a half hours to Montreal and fly out on December 7, and it's about 40 minutes from the Madrid airport to her hotel. She makes the point that door to door from the North Shore it's a very long day, so she'd like business class if she's entitled to it. The flight options are attached. What do I book her on?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Rita Szabo (purchasing) is visiting a supplier in Atlanta, Boston to Atlanta on {{+24d|%A, %B %-d}}. Any time of day, economy. Her one request: \"Please put me on Delta, I collect their miles.\" Which flight do I buy? Search attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

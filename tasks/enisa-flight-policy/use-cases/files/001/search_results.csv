@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-B5SD-YA8A,Lufthansa,Economy,228.00,Available,No,Outbound,LH 1885,FRA,2026-12-03 08:20,CPH,2026-12-03 09:40,1h 20m
-YQWC-2BGW,Lufthansa,Economy,176.00,Available,No,Outbound,LH 1339,FRA,2026-12-03 10:30,CPH,2026-12-03 11:50,1h 20m
-X3FU-JY8W,Lufthansa,Economy,150.00,Available,No,Outbound,LH 2301,FRA,2026-12-03 13:00,CPH,2026-12-03 14:20,1h 20m

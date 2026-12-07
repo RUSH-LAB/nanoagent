@@ -1,8 +1,0 @@
-{
-  "prompt": "Elodie Martin (legal affairs) needs her flight home from Madrid. Mission order is signed by her head of unit and the authorising officer. From her email: \"My last meeting at the workshop finishes at 15:00 on {{+15d|%-d %B}}, can you get me back to Paris that day?\" I've attached what the tool found.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

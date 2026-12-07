@@ -1,7 +1,0 @@
-{
-  "prompt": "Alan Brooks, our CFO, needs to get to LaGuardia on December 9 for the board meeting. He says economy is fine, and the earlier flight the rest of the leadership team is on would be ideal. Marcus (our CEO) and Joan, the Chief Legal Officer, are both booked on UA 375. Flights attached, what do I book for Alan?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

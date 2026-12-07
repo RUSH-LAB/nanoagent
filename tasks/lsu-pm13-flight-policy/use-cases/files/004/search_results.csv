@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-2HNJ-8LSN,Southwest Airlines,Economy,776.51,Available,No,Outbound,WN 2872,IAH,2026-12-15 06:35,PHX,2026-12-15 08:00,2h 25m
-2HNJ-8LSN,Southwest Airlines,Economy,776.51,Available,No,Outbound,WN 1447,PHX,2026-12-15 09:00,SAN,2026-12-15 09:05,1h 05m
-QY3F-35D5,United Airlines,Economy,302.00,Available,No,Outbound,UA 910,IAH,2026-12-15 09:40,SAN,2026-12-15 10:40,3h 00m
-937J-QCWN,Alaska Airlines,Economy,319.00,Available,No,Outbound,AS 86,IAH,2026-12-15 12:05,SAN,2026-12-15 13:05,3h 00m
-TGHV-ACLB,United Airlines,Economy,798.42,Available,No,Outbound,UA 2383,IAH,2026-12-15 15:05,SAN,2026-12-15 16:05,3h 00m
-D7TD-PLWK,Alaska Airlines,Economy,897.27,Available,No,Outbound,AS 1038,IAH,2026-12-15 15:55,SAN,2026-12-15 16:55,3h 00m

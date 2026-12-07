@@ -1,7 +1,0 @@
-{
-  "prompt": "Olivia Brandon has to testify at a federal regulatory hearing in Atlanta on Wednesday, March 3. She's a staff attorney in the Public Utilities Staff's Gloster office, so Baton Rouge is her airport, and she needs to be on the ground by 11:30 that morning. The executive director approved her attendance in writing. She just wants the cheapest flight that gets her there in time. Our search is attached. Which one should I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

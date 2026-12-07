@@ -1,9 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-QA3N-8UMN,United Airlines,Economy,712.00,Available,No,Outbound,UA 2105,ATL,{{+22d}} 07:00,LAX,{{+22d}} 08:50,4h 50m
-QA3N-8UMN,United Airlines,Economy,712.00,Available,No,Outbound,UA 1176,LAX,{{+22d}} 10:30,HNL,{{+22d}} 14:15,5h 45m
-8VP9-492C,United Airlines,Business,2295.00,Available,No,Outbound,UA 2105,ATL,{{+22d}} 07:00,LAX,{{+22d}} 08:50,4h 50m
-8VP9-492C,United Airlines,Business,2295.00,Available,No,Outbound,UA 1176,LAX,{{+22d}} 10:30,HNL,{{+22d}} 14:15,5h 45m
-V7Y5-88F4,American Airlines,Business,2180.00,Sold out,No,Outbound,AA 2410,ATL,{{+22d}} 08:15,LAX,{{+22d}} 10:05,4h 50m
-V7Y5-88F4,American Airlines,Business,2180.00,Sold out,No,Outbound,AA 163,LAX,{{+22d}} 12:05,HNL,{{+22d}} 15:45,5h 40m
-WL5K-Q6F8,Delta Air Lines,Economy,784.00,Available,No,Outbound,DL 655,ATL,{{+22d}} 09:30,HNL,{{+22d}} 15:15,10h 45m
-PQGH-H6JP,Delta Air Lines,Business,2450.00,Available,No,Outbound,DL 655,ATL,{{+22d}} 09:30,HNL,{{+22d}} 15:15,10h 45m

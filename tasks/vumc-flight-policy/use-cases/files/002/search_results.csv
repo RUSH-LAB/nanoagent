@@ -1,3 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-M2KC-69JX,United Airlines,Economy,1010.00,Non-refundable,Available,UA 2504,ORD,{{+190d}} 16:50,MUC,{{+191d}} 08:40,8h 50m
-5BA6-ZGTS,Lufthansa,Economy,905.00,Non-refundable,Available,LH 930,ORD,{{+190d}} 17:35,MUC,{{+191d}} 09:20,8h 45m

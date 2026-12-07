@@ -1,8 +1,0 @@
-{
-  "prompt": "Wei Ling Tan (climate finance, London office) has asked whether she can fly premium economy to Singapore for the ADB project's regional inception workshop on {{+35d|%-d %B}}. She'd go from Heathrow on {{+33d|%-d %B}} and be back on {{+43d|%-d %B}}. Our contract with the Asian Development Bank provides for economy class. She said that if premium economy isn't possible she'll take what she's allowed, she can't miss the workshop. Helen Achterberg approved the trip as project manager, and Wei Ling sent the request yesterday. She's a senior consultant. Search results attached. What should I book?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

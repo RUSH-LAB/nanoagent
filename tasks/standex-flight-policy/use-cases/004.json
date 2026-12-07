@@ -1,8 +1,0 @@
-{
-  "prompt": "Quick question before I book. Nora Alvarez in Marketing Communications is working our booth at the Las Vegas trade show, and her husband Ben wants to come along and see the sights while she works. Can I put his flight on the company account? Boston to Las Vegas, {{+28d|%A, %B %-d}}, economy. I've attached the search.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

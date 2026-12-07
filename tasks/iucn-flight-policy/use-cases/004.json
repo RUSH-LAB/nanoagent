@@ -1,7 +1,0 @@
-{
-  "prompt": "Nora Albrecht (Business and Biodiversity, at HQ) needs Zurich to Istanbul on 17 February in economy for the forestry partners' workshop the next morning, and would rather have the nonstop if that's fine. Marc Dubois signed her travel authorization and it's her own programme's core funds. Search attached, which one do I book?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

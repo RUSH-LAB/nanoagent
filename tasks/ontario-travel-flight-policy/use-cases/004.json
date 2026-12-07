@@ -1,8 +1,0 @@
-{
-  "prompt": "We need Ethan Clarke in Halifax for the Atlantic licensing hearings at 9 a.m. on {{+53d|%B %-d}}. He's the contract transcriptionist we use at the Provincial Land and Licensing Hearings Commission. He'd fly from Toronto on the {{+52d|%o}}, on the commission's account, and Daniel Mercer (our CEO) has approved the trip. Ethan did mention that his contract only covers his fees, not travel. The flight options are attached.",
-  "verifier": "verifiers/verifier_004.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "Megan Shaw, our regional sales manager, is meeting Mass General in Boston on December 16 and flying from O'Hare in economy. She'd like to be on American because she's close to Platinum, and she points out it's the same price as United anyway. Search is attached. Can I put her on American?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "search_results.csv": "use-cases/files/004/search_results.csv"
-  }
-}

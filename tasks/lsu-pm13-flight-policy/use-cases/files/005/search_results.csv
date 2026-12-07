@@ -1,8 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-82U5-DK9C,United Airlines,Economy,279.00,Available,No,Outbound,UA 2815,IAH,2026-12-08 08:45,LAX,2026-12-08 09:55,3h 10m
-3VLH-AQTE,United Airlines,Business,691.00,Available,No,Outbound,UA 2815,IAH,2026-12-08 08:45,LAX,2026-12-08 09:55,3h 10m
-ZTN4-KDVM,American Airlines,Economy,299.00,Available,No,Outbound,AA 1523,IAH,2026-12-08 11:05,LAX,2026-12-08 12:15,3h 10m
-6KZE-XFHS,Delta Air Lines,Economy,757.53,Available,No,Outbound,DL 1836,IAH,2026-12-08 19:10,LAX,2026-12-08 20:20,3h 10m
-KP7Z-9GBM,American Airlines,Economy,728.40,Available,No,Outbound,AA 1274,IAH,2026-12-08 20:10,PHX,2026-12-08 21:35,2h 25m
-KP7Z-9GBM,American Airlines,Economy,728.40,Available,No,Outbound,AA 2730,PHX,2026-12-08 23:15,LAX,2026-12-08 23:25,1h 10m
-RYTR-HPLU,United Airlines,Economy,823.09,Available,No,Outbound,UA 1861,IAH,2026-12-08 20:35,LAX,2026-12-08 21:45,3h 10m

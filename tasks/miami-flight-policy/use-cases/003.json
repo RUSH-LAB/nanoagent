@@ -1,8 +1,0 @@
-{
-  "prompt": "Samuel Adeyemi (assistant professor, Political Science) is pushing me to book Miami to Dulles for {{+28d|%B %-d}} today. He's speaking at a research symposium at Georgetown at 9 the next morning and is worried the fares will go up. Thing is, he hasn't even sent the trip to his chair yet, so nothing is approved on our side. Can I book it anyway? The search is attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

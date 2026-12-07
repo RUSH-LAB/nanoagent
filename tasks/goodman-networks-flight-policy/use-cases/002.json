@@ -1,8 +1,0 @@
-{
-  "prompt": "nadia brooks (fiber tech) has her two-day splicing certification course in minneapolis. dallas to minneapolis on {{+30d|%B %-d}}, economy, cheapest flight. paul whitaker, her director, approved the trip, total estimate $751. search results attached",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

@@ -1,6 +1,0 @@
-[project]
-name = "pharma-distributor-flight-booking"
-version = "0.1.0"
-description = "The Python environment of every run of the pharma-distributor-flight-booking task."
-requires-python = ">=3.13"
-dependencies = []

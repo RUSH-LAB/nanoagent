@@ -1,7 +1,0 @@
-{
-  "prompt": "Anja in Frankfurt needs a flight to Copenhagen for Thursday. From her:\n\n\"The incident-response workshop starts at 12:00 on Thursday 3 December and the venue is a way out from the airport, so I need to be on the ground by 11:00. Could you get me the cheapest flight that morning that makes it?\"\n\nPetra and Eleni have signed her mission order, by air, and she's coming back on the 4th on the 85-minute nonstop. For the record, DB has Frankfurt to Copenhagen at 860 km by rail, €254 each way in first. The fares are attached.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Maya Chen is doing the distributor audit in Boston on {{+14d|%A %B %-d}} and will fly in from Chicago that day. She'd like to land sometime between 1 and 5 in the afternoon, Boston time. Nobody at SVP level has signed off on this one, if that matters. The search is attached. What should I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

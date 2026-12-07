@@ -1,7 +1,0 @@
-{
-  "prompt": "Request from Thomas Reyes, VP Global Marketing: \"I'm headed to Anchorage on December 10 for the Alaska Native Medical Center visit the next day. It's well over seven hours of flying through Seattle, so business class please.\" He's flying out of O'Hare. The search is attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

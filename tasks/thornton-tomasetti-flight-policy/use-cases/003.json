@@ -1,8 +1,0 @@
-{
-  "prompt": "Mei Tanaka, one of our computational engineers, is going to the Dubai office for a week of internal software training. She flies out of JFK on {{+5d|%B %-d}} and would like business. Rafael Ortiz, the managing principal, has signed off on business class and wrote that the extra fare is reasonable. Her travel record shows JFK to Boston on {{-3d|%B %o}} (1 hour 15 minutes) and, before that, Hong Kong to New York on {{-40d|%B %o}} (15 hours 50 minutes). The flight options are attached. What should I book?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

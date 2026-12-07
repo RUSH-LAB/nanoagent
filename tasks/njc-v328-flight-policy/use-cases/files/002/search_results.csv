@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-XDZ8-V4WJ,Air Canada,Economy,1120.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
-XDZ8-V4WJ,Air Canada,Economy,1120.00,Available,No,Outbound,BA 1446,LHR,2026-12-15 11:00,EDI,2026-12-15 12:25,1h 25m
-8R3G-9ASG,Air Canada,Business,4460.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
-8R3G-9ASG,Air Canada,Business,4460.00,Available,No,Outbound,BA 1446,LHR,2026-12-15 11:00,EDI,2026-12-15 12:25,1h 25m
-JDQB-2PGL,Air Canada,Economy,1185.00,Available,No,Outbound,AC 888,YOW,2026-12-14 21:15,LHR,2026-12-15 09:00,6h 45m
-JDQB-2PGL,Air Canada,Economy,1185.00,Available,No,Outbound,BA 1450,LHR,2026-12-15 13:00,EDI,2026-12-15 14:25,1h 25m

@@ -1,6 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-8YU2-BSAT,Southwest Airlines,Economy,99.00,Non-refundable,Available,WN 634,LAX,{{+15d}} 06:00,LAS,{{+15d}} 06:55,0h 55m
-8YU2-BSAT,Southwest Airlines,Economy,99.00,Non-refundable,Available,WN 2608,LAS,{{+15d}} 07:45,SFO,{{+15d}} 09:05,1h 20m
-G3PA-53B4,Alaska Airlines,Economy,139.00,State contract (capacity-controlled),Available,AS 1757,LAX,{{+15d}} 06:30,SFO,{{+15d}} 07:40,1h 10m
-H4GF-4ACC,Alaska Airlines,Economy,268.00,State contract (YCAL),Available,AS 1757,LAX,{{+15d}} 06:30,SFO,{{+15d}} 07:40,1h 10m
-VCTM-BMZ7,United Airlines,Economy,159.00,Non-refundable,Available,UA 2039,LAX,{{+15d}} 07:15,SFO,{{+15d}} 08:25,1h 10m

@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (CAD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-LT95-CSJ2,Air Canada,Economy,346.00,Available,No,Outbound,AC 735,YYZ,{{+72d}} 06:45,YOW,{{+72d}} 07:50,1h 05m
-LF3P-GFFU,Air Canada,Business,610.00,Available,No,Outbound,AC 735,YYZ,{{+72d}} 06:45,YOW,{{+72d}} 07:50,1h 05m
-KS3J-JMHL,WestJet,Economy,268.00,Available,No,Outbound,WS 1210,YYZ,{{+72d}} 09:40,YOW,{{+72d}} 10:45,1h 05m

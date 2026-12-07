@@ -1,8 +1,0 @@
-{
-  "prompt": "Arjun Mehta (Supplier Development Manager) is going to Hong Kong for the supplier development program, out of Chicago O'Hare on {{+28d|%A, %B %-d}}. He wants business class, says it's a very long flight. Nobody has signed anything for this trip yet. The options are attached. What do I do?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

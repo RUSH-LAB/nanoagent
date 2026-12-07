@@ -1,8 +1,0 @@
-{
-  "prompt": "Can you book Daniel Achterberg, the CICTE program officer, from Dulles to LA on {{+49d|%A, %B %-d}}? He's going to the Inter-American cybersecurity forum, which opens at 9 the next morning. Secretary Farah Mendoza-Lyle approved his travel request on {{-5d|%B %-d}}. He'd like a nonstop, as long as he doesn't have to write up a justification for it. Search attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

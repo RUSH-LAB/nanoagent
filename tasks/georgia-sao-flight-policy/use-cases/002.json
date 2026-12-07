@@ -1,8 +1,0 @@
-{
-  "prompt": "Dr. Park emailed me about the coral reef management conference in Honolulu. He's presenting, leaves {{+22d|%A}} the {{+22d|%o}}, and asked for business class since it's such a long way. All I have on file is his trip approval from Linda (his supervisor), dated {{-5d|%B %o}}. The booking site results are attached. What should I do here?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

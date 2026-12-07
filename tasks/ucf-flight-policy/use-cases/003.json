@@ -1,8 +1,0 @@
-{
-  "prompt": "Dr. Min-jun Park (associate professor, electrical and computer engineering) is giving a plenary talk at the international photonics conference in Seoul, 9 to 5 on {{+17d|%B %-d}}, and wants business class from Orlando to Seoul on {{+15d|%B %-d}}, coming back on the {{+20d|%o}}. It's paid from department money plus the Dean's Engineering Excellence Fund, an unrestricted gift. His Spend Authorization is approved, his cost center manager and the gift fund's worktag manager have both approved business class, and UCF Global approved his Travel Approval Petition. The Vice President for Research got the business class request on {{-3d|%B %-d}} and hasn't signed yet. Fares are attached. What do I do?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

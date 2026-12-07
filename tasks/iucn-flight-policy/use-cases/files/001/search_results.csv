@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (CHF),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-SD68-XD5L,South African Airways,Economy,860.00,Available,No,Outbound,SA 809,ZRH,2027-02-14 20:15,JNB,2027-02-15 07:45,10h 30m
-99VZ-NKTU,South African Airways,Premium Economy,1390.00,Available,No,Outbound,SA 809,ZRH,2027-02-14 20:15,JNB,2027-02-15 07:45,10h 30m
-4UZH-YXJ3,South African Airways,Business,3980.00,Available,No,Outbound,SA 809,ZRH,2027-02-14 20:15,JNB,2027-02-15 07:45,10h 30m
-5J2Q-FY7S,Swiss,Economy,890.00,Available,No,Outbound,LX 82,ZRH,2027-02-14 21:40,JNB,2027-02-15 09:10,10h 30m
-ZUMC-JFHG,Swiss,Premium Economy,1450.00,Available,No,Outbound,LX 82,ZRH,2027-02-14 21:40,JNB,2027-02-15 09:10,10h 30m
-FG3V-AT2U,Swiss,Business,4200.00,Available,No,Outbound,LX 82,ZRH,2027-02-14 21:40,JNB,2027-02-15 09:10,10h 30m

@@ -1,8 +1,0 @@
-{
-  "prompt": "Camila Restrepo (senior manager, Franchise Development, Denver) wants business for the Latin America franchise launch: Denver to Bogotá on {{+35d|%B %-d}}, connecting in Miami, which she says makes it more than seven hours of flying. Trip approved by Dana Whitfield. Search attached, how do I handle it?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

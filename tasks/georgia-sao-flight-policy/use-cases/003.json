@@ -1,8 +1,0 @@
-{
-  "prompt": "Angela Brooks, one of our epidemiologists, is going to the WHO disease surveillance workshop in London. She leaves Atlanta {{+21d|%B %-d}}, economy is fine. This one's paid from the CDC grant, and Commissioner Ellis signed off on the international travel in writing on {{-6d|%B %-d}}. Results are attached, which flight?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

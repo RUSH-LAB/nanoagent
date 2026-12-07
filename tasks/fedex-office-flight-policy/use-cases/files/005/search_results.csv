@@ -1,9 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-3ZF4-NT9W,American Airlines,Economy,528.00,Available,No,Outbound,AA 2064,DEN,{{+35d}} 06:30,MIA,{{+35d}} 12:25,3h 55m
-3ZF4-NT9W,American Airlines,Economy,528.00,Available,No,Outbound,AA 921,MIA,{{+35d}} 13:40,BOG,{{+35d}} 17:05,3h 25m
-4C37-T6HH,American Airlines,Business,1980.00,Available,No,Outbound,AA 2064,DEN,{{+35d}} 06:30,MIA,{{+35d}} 12:25,3h 55m
-4C37-T6HH,American Airlines,Business,1980.00,Available,No,Outbound,AA 921,MIA,{{+35d}} 13:40,BOG,{{+35d}} 17:05,3h 25m
-HYN7-EJWL,American Airlines,Economy,554.00,Available,No,Outbound,AA 678,DEN,{{+35d}} 11:45,MIA,{{+35d}} 17:40,3h 55m
-HYN7-EJWL,American Airlines,Economy,554.00,Available,No,Outbound,AA 1049,MIA,{{+35d}} 19:00,BOG,{{+35d}} 22:25,3h 25m
-3UBR-NFME,American Airlines,Business,2120.00,Available,No,Outbound,AA 678,DEN,{{+35d}} 11:45,MIA,{{+35d}} 17:40,3h 55m
-3UBR-NFME,American Airlines,Business,2120.00,Available,No,Outbound,AA 1049,MIA,{{+35d}} 19:00,BOG,{{+35d}} 22:25,3h 25m

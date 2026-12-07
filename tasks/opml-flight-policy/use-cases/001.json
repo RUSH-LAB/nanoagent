@@ -1,8 +1,0 @@
-{
-  "prompt": "USAID trip to book: Daniel Price from the DC office (senior consultant, nutrition) is going to Nairobi for the mid-term review of our USAID-funded nutrition programme in Kenya. The review opens {{+29d|%-d %B}}. He'd fly out of Dulles on the {{+27d|%o}} and come back on {{+37d|%-d %B}}, in economy, which is what the contract covers. Helen Achterberg signed it off as project manager, and USAID's agreement officer has approved it in writing. He put the request in on {{-2d|%-d %B}}. Which of the attached fares do I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

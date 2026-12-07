@@ -1,4 +1,19 @@
 {
+  "anixter-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy (cabin by flight duration, approval from the right role, spouse or personal travel refused, personal days priced on business dates, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "caltrans-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (spouse or personal travel refused, a connection that saves enough, arrive before the business, refundable fare threshold, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "carters-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and fsd-africa-flight-policy (cabin by flight duration, extra approval by destination or purpose, a connection that saves enough, alternate airports, travellers per aircraft) with another organization's names and numbers."
+  },
   "cite-every-entry": {
     "valid": false,
     "category": "needs an account",
@@ -34,15 +49,35 @@
     "category": "not made fair",
     "reason": "the answer is which Cross Validated question a new one duplicates, a judgement no rule in a skill can decide; the key is the site's duplicate links, and its 'none' cases only mean the real original was left out of the five candidates (picked by MinHash), not that no candidate duplicates the question, so a right answer needs a guess at the moderators' call"
   },
+  "enisa-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (cabin by flight duration, a connection that saves enough, arrive before the business, refundable fare threshold, rail under a distance or time) with another organization's names and numbers."
+  },
   "etf-finder": {
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the job is which ETFs hold a stock most heavily, which changes with every holdings report; the plugin answers from a frozen SEC N-PORT 2026q3 snapshot (src/plugin/data/snapshot.json.gz), a stand-in nobody asking would hold"
   },
+  "eu-rail-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy and nebraska-flight-policy (cabin by flight duration, approval from the right role, a connection that saves enough, arrive before the business, rail under a distance or time) with another organization's names and numbers."
+  },
+  "fedex-office-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy and dndi-flight-policy (cabin by flight duration, domestic always coach, cabin by grade or rank, a connection that saves enough) with another organization's names and numbers."
+  },
   "file-organizer": {
     "valid": false,
     "category": "not made fair",
     "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
+  },
+  "georgia-sao-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and alaska-aam60-flight-policy (domestic always coach, a connection that saves enough, refundable fare threshold, Fly America, airline credit) with another organization's names and numbers."
   },
   "git-bisect-forensics": {
     "valid": false,
@@ -54,6 +89,16 @@
     "category": "no code computes the answer",
     "reason": "the person's question is what git ignores, but the submission's rules (verifier/rules.py) are an invented subset that git contradicts: a pattern without a slash matches only at the root, * crosses /, a negation re-includes a file inside an excluded directory, and a directory pattern matches a file; nothing in it computes git's real decision"
   },
+  "goodman-networks-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy, dndi-flight-policy and dollar-general-flight-policy (cabin by flight duration, domestic always coach, approval above a fare amount, lowest fare in a time window) with another organization's names and numbers."
+  },
+  "hillrom-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy and uk-dbt-flight-policy (cabin by grade or rank, a connection that saves enough, refundable fare threshold, preferred or contract carrier, travellers per aircraft) with another organization's names and numbers."
+  },
   "houston-concerts": {
     "valid": false,
     "category": "the answer changes over time",
@@ -63,6 +108,11 @@
     "valid": false,
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier needs a live repository checkout with its installed environment (start_instance) and a judge that runs the project's tests and fetches the upstream fix over the network (submissions/issue-repro/verifier/instance.py, judge.py)"
+  },
+  "iucn-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, ipa-flight-policy and dndi-flight-policy (cabin by flight duration, medical reason for a higher cabin, approval from the right role, a connection that saves enough, rail under a distance or time) with another organization's names and numbers."
   },
   "json-repairer": {
     "valid": false,
@@ -84,6 +134,11 @@
     "category": "not made fair",
     "reason": "in a case the agent holds the embeddings, so the job is every keyword pair with cosine at least t, and on the student's real data (nlp-small, nlp-large) no rule a person could skip changes an answer: the vectors are all unit length (norm 1000000 plus or minus 1), so an unnormalized dot product or Euclidean distance selects the same pairs, there are no duplicate spellings, and no pair lies within 3.6e-5 of any threshold from 0.6 to 0.9; only the synthetic edge-cases set, whose keywords are names like cos-0.80-with-base, has ties"
   },
+  "lsu-pm13-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uiowa-flight-policy, nebraska-flight-policy and uk-dbt-flight-policy (higher cabin only at no extra cost, extra approval by destination or purpose, spouse or personal travel refused, arrive before the business, preferred or contract carrier) with another organization's names and numbers."
+  },
   "mbpp-verified-solver": {
     "valid": false,
     "category": "runs the agent's code",
@@ -94,20 +149,55 @@
     "category": "no code computes the answer",
     "reason": "the submission grades nothing: pin_exam_grades returns Expected_MCQ_Grades.csv, the dataset's manual evaluations, typed in; the only grades that differ from comparing letters with the key are 22 written-out answers judged by hand under a rule of taste (a small typo allowed 'when its meaning is preserved')"
   },
+  "miami-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uiowa-flight-policy, uk-dbt-flight-policy, defra-flight-policy, dndi-flight-policy and vt-airfare-policy-booking (higher cabin only at no extra cost, economy sold out, approval not yet given, a connection that saves enough, Fly America) with another organization's names and numbers."
+  },
+  "mississippi-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as defra-flight-policy, shipping-company-flight-booking, dndi-flight-policy, nebraska-flight-policy and alaska-aam60-flight-policy (approval not yet given, who is covered, a connection that saves enough, arrive before the business, airline credit) with another organization's names and numbers."
+  },
   "nasdaq-drops": {
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the job screens the Nasdaq-100's members as of the run (nasdaq.nasdaq100() reads today's list from api.nasdaq.com) over the week to yesterday, with closes as Nasdaq lists them now (split-adjusted later): even a past window's answer moves as the index's members and the adjusted closes change"
+  },
+  "njc-v328-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy and nebraska-flight-policy (cabin by flight duration, economy sold out, extra approval by destination or purpose) with another organization's names and numbers."
+  },
+  "oas-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as idi-flight-policy, defra-flight-policy, uk-dbt-flight-policy, blackbaud-flight-policy and dndi-flight-policy (a cabin approval's conditions, approval not yet given, approval from the right role, already ticketed, a connection that saves enough) with another organization's names and numbers."
+  },
+  "ontario-travel-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy and shipping-company-flight-booking (approval from the right role, extra approval by destination or purpose, who is covered, arrive before the business) with another organization's names and numbers."
   },
   "open-ended-rubric-grading": {
     "valid": false,
     "category": "no code computes the answer",
     "reason": "the expected result is five teachers' rubric scores for free-text answers (src/plugin/dataset, Sheikh and Soni 2026); nothing in the submission computes a score from an answer, and the verifier only checks the agent's scores against the teachers' within a point, a judgement of how well prose meets each criterion"
   },
+  "opml-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as tamucc-flight-policy, shipping-company-flight-booking, dndi-flight-policy, vt-airfare-policy-booking and dollar-general-flight-policy (the funding source, who is covered, a connection that saves enough, Fly America, advance-booking days) with another organization's names and numbers."
+  },
   "paraphrase-check": {
     "valid": false,
     "category": "no code computes the answer",
     "reason": "each case asks whether two sentences from PAWS mean the same thing, and the answer is the human annotators' label: no code decides whether two sentences are paraphrases, so the verifier could only compare against stored labels, not compute the answer"
+  },
+  "pharma-distributor-flight-booking": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as dollar-general-flight-policy and fsd-africa-flight-policy (lowest fare in a time window, refundable fare threshold, advance-booking days) with another organization's names and numbers."
   },
   "product-match": {
     "valid": false,
@@ -134,6 +224,11 @@
     "category": "not a real request",
     "reason": "its input is a league event-log CSV, which a sports fan does not have and no real source publishes"
   },
+  "standex-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy and dndi-flight-policy (cabin by flight duration, approval above a fare amount, spouse or personal travel refused, a connection that saves enough, preferred or contract carrier) with another organization's names and numbers."
+  },
   "stat-pick": {
     "valid": false,
     "category": "no code computes the answer",
@@ -144,6 +239,11 @@
     "category": "not made fair",
     "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   },
+  "thornton-tomasetti-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, defra-flight-policy and dndi-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval not yet given, a connection that saves enough) with another organization's names and numbers."
+  },
   "tool-index-selector": {
     "valid": false,
     "category": "no code computes the answer",
@@ -153,5 +253,20 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "The most-cited paper and its count come from live NIH iCite citation counts, which grow as new papers cite them, so a saved answer goes stale."
+  },
+  "uc-g28-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, uk-dbt-flight-policy and alaska-aam60-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval from the right role, Fly America, airline credit) with another organization's names and numbers."
+  },
+  "ucf-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as vt-airfare-policy-booking, defra-flight-policy, uk-dbt-flight-policy and alaska-aam60-flight-policy (rest or work on arrival, approval not yet given, an emergency relaxing approval, personal days priced on business dates, airline credit) with another organization's names and numbers."
+  },
+  "vumc-flight-policy": {
+    "valid": false,
+    "category": "duplicate of another task",
+    "reason": "Same job and rules as uk-dbt-flight-policy, idi-flight-policy, defra-flight-policy, nebraska-flight-policy and vt-airfare-policy-booking (cabin by flight duration, a cabin approval's conditions, approval not yet given, arrive before the business, Fly America) with another organization's names and numbers."
   }
 }

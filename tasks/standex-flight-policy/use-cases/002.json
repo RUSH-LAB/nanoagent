@@ -1,8 +1,0 @@
-{
-  "prompt": "Hannah Okafor, our Channel Marketing Manager, has the regional distributor meeting down in Miami and flies from Boston on {{+22d|%A, %B %-d}}. She asked: \"Could I get premium economy on this one, if I'm allowed it? If not, regular economy is fine.\" Nobody's signed off on anything for her. What should I book? Results are attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

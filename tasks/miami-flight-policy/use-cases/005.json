@@ -1,8 +1,0 @@
-{
-  "prompt": "Urgent: Sofia Alvarez (professor, Public Health Sciences) is presenting our proposal to a foundation board in Los Angeles at 4 pm tomorrow. Her chair, the dean and Faculty Affairs all approved the trip this morning. She just texted me: \"Economy is sold out on everything from Miami that lands before 4. Just put me in business on whatever gets me there in time.\" Today's search is attached. Which one?",
-  "verifier": "verifiers/verifier_005.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/005/search_results.csv"
-  }
-}

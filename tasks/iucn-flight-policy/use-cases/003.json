@@ -1,7 +1,0 @@
-{
-  "prompt": "From Thomas Keller in Species Survival here at headquarters:\n\n\"Can you book me Zurich to Nairobi on February 7th? The regional planning week starts on the 9th. Premium economy if I'm allowed it, otherwise economy is fine. Don't worry about a return yet, I may go straight on to field work in the region.\"\n\nSofia Lindgren signed his travel authorization, and it's on his own programme's core funds. The fares are attached.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

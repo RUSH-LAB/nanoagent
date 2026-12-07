@@ -1,8 +1,0 @@
-{
-  "prompt": "Simone Adeyemi's message (she's a Trade Policy Advisor in Economic Development):\n\n\"I'm presenting at the Pacific trade forum in LA at 9 am on {{+50d|%A, %B %-d}}, so I'll fly from Dulles the day before. First class on the United nonstop is only about $300 more than business, could you put me in first? If my form doesn't cover that, book what it does cover.\"\n\nHer director, Gabriel Monteiro, approved her travel request on {{-5d|%B %-d}}, and on {{-3d|%B %-d}} the Secretary General approved her Premium Fare Authorization Form for business class on this trip, with her medical certificate on file. The search is attached. What should I book?",
-  "verifier": "verifiers/verifier_003.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

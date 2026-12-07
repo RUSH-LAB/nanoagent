@@ -1,7 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-7ZC9-KGG9,American Airlines,Economy,331.00,Available,No,Outbound,AA 1781,MCO,{{+14d}} 07:30,DFW,{{+14d}} 09:15,2h 45m
-7ZC9-KGG9,American Airlines,Economy,331.00,Available,No,Outbound,AA 907,DFW,{{+14d}} 10:25,SAN,{{+14d}} 11:30,3h 05m
-9CRD-34LZ,Southwest Airlines,Economy,294.00,Available,No,Outbound,WN 1531,MCO,{{+14d}} 09:00,SAN,{{+14d}} 11:45,5h 45m
-Y6QL-VRHQ,Delta Air Lines,Economy,312.00,Available,No,Outbound,DL 252,MCO,{{+16d}} 07:15,ATL,{{+16d}} 08:50,1h 35m
-Y6QL-VRHQ,Delta Air Lines,Economy,312.00,Available,No,Outbound,DL 2356,ATL,{{+16d}} 10:10,SAN,{{+16d}} 11:40,4h 30m
-X9NF-FAKS,Southwest Airlines,Economy,289.00,Available,No,Outbound,WN 1531,MCO,{{+16d}} 09:00,SAN,{{+16d}} 11:45,5h 45m

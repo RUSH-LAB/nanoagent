@@ -1,7 +1,0 @@
-{
-  "prompt": "ben alvarez (clinical sales) has the UCHealth demo in Denver on dec 9 and wants a refundable economy ticket out of O'Hare, since the customer might still move the date. search attached, what should i get him?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

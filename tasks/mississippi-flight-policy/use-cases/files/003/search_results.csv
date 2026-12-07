@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-STDN-YJJ3,American Airlines,Economy,228.00,Available,No,Outbound,AA 2770,MSY,2027-01-06 06:15,CLT,2027-01-06 09:00,1h 45m
-STDN-YJJ3,American Airlines,Economy,228.00,Available,No,Outbound,AA 2639,CLT,2027-01-06 10:00,ATL,2027-01-06 10:55,0h 55m
-7YZ5-XWA2,Delta Air Lines,Economy,205.00,Available,No,Outbound,DL 2492,MSY,2027-01-06 07:00,ATL,2027-01-06 09:20,1h 20m

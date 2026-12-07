@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-AZCU-LMGY,American Airlines,Economy,214.00,Available,No,Outbound,AA 39,BTR,2027-03-03 05:30,DFW,2027-03-03 06:55,1h 25m
-AZCU-LMGY,American Airlines,Economy,214.00,Available,No,Outbound,AA 1699,DFW,2027-03-03 09:25,ATL,2027-03-03 12:20,1h 55m
-LWMY-AUDV,Delta Air Lines,Economy,268.00,Available,No,Outbound,DL 2350,BTR,2027-03-03 06:00,ATL,2027-03-03 08:20,1h 20m
-7BZC-M2C6,Delta Air Lines,Economy,239.00,Available,No,Outbound,DL 1016,BTR,2027-03-03 09:30,ATL,2027-03-03 11:50,1h 20m

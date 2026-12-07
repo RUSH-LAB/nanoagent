@@ -1,8 +1,0 @@
-{
-  "prompt": "Amara Nwosu, our Director of Trade Policy (Economic Development and Trade), is heading to the UK-Canada trade summit in London. It opens at 9 a.m. on {{+51d|%B %-d}} and she'd fly out of Toronto on the {{+49d|%o}}. Paperwork so far: the Secretary of the Cabinet signed her international travel form, her ADM Sofia Marchetti (International Trade) approved business class, and the security assessment is complete. She'd like business, but she was clear that she has to be there, so if that sign-off doesn't cut it, book what the policy does allow. Flight search attached.",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

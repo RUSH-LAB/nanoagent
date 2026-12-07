@@ -1,8 +1,0 @@
-{
-  "prompt": "Samuel Okoro (senior engineer) just pinged me: \"Can you put me in business for LA on the {{+2d|%o}}? On the morning flight it's barely more than coach.\" He's flying out of JFK for the seismic retrofit meeting with the building owner. The booking tool's results are attached. What do I book?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

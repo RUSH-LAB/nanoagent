@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-2GER-9NXA,Delta Air Lines,Economy,270.00,Available,No,Outbound,DL 1534,MIA,{{+28d}} 08:00,ATL,{{+28d}} 09:50,1h 50m
-2GER-9NXA,Delta Air Lines,Economy,270.00,Available,No,Outbound,DL 2656,ATL,{{+28d}} 10:40,MSP,{{+28d}} 12:05,2h 25m
-J8GN-MHF8,American Airlines,Economy,471.00,Available,No,Outbound,AA 1668,MIA,{{+28d}} 08:00,MSP,{{+28d}} 10:30,3h 30m

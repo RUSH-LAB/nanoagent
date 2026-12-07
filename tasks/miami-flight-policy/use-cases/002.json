@@ -1,8 +1,0 @@
-{
-  "prompt": "jordan pierce from the School of Nursing (program manager) wants the nonstop to Minneapolis on {{+28d|%B %-d}}, flying from Miami. it's for the planning retreat with our partner nursing school, which starts at 9 the next morning. supervisor and dean have both approved. search attached, what do I book?",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

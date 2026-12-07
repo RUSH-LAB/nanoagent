@@ -1,5 +1,0 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-ZJJG-TREV,United Airlines,Economy,410.00,Sold out,No,Outbound,UA 1511,LGA,{{+5d}} 07:00,IAH,{{+5d}} 09:15,3h 15m
-U6UT-NSQX,United Airlines,Business,680.00,Available,No,Outbound,UA 1511,LGA,{{+5d}} 07:00,IAH,{{+5d}} 09:15,3h 15m
-EF88-SZFP,United Airlines,Economy,440.00,Available,No,Outbound,UA 1950,LGA,{{+5d}} 17:15,IAH,{{+5d}} 19:30,3h 15m
-VAXT-5XAV,United Airlines,Business,790.00,Available,No,Outbound,UA 1950,LGA,{{+5d}} 17:15,IAH,{{+5d}} 19:30,3h 15m

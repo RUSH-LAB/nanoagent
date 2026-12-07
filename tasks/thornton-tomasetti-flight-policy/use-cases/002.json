@@ -1,8 +1,0 @@
-{
-  "prompt": "From Daniel Brooks, field engineer, on the hospital project's charge number:\n\n\"I need to be at the Houston hospital site on the {{+5d|%o}} for the concrete pour inspection. If I take the 7 am out of LaGuardia to Houston Intercontinental, I can inspect the same afternoon. If I go on the evening flight the pour slips a day and we pay the crew overtime plus another hotel night, which the PM puts at about $310. Coach is sold out on the morning flight but business still has seats. Can you get me on it?\"\n\nSearch results attached.",
-  "verifier": "verifiers/verifier_002.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/002/search_results.csv"
-  }
-}

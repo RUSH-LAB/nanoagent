@@ -1,7 +1,0 @@
-{
-  "prompt": "Booking for an Ottawa-based analyst: Toronto to Cairo on February 8 for the water ministers' meeting. Her director has signed a written travel authorization. She asked me to book the highest class she qualifies for. Search export attached, what do I book?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "search_results.csv": "use-cases/files/003/search_results.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "Grace Holloway in right-of-way has the administrative hearing in Philadelphia and flies up {{+15d|%A %B %-d}}. Problem is the hearing date isn't final yet, so she'd like a refundable ticket, or the cheapest regular fare if refundable isn't allowed. Marcus, her supervisor, approved the trip on the {{-3d|%o}}. I've attached the search. What should I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "dates": "relative",
-  "files": {
-    "search_results.csv": "use-cases/files/001/search_results.csv"
-  }
-}

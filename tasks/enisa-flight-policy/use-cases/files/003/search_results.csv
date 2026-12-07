@@ -1,4 +1,0 @@
-Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-7NBQ-SFWL,Lufthansa,Economy,238.00,Available,No,Outbound,LH 2615,FRA,2026-12-09 08:30,MUC,2026-12-09 09:20,0h 50m
-D6Z3-L4AY,Lufthansa,Economy,212.00,Available,No,Outbound,LH 1060,FRA,2026-12-09 12:15,MUC,2026-12-09 13:05,0h 50m
-988H-7NP3,Lufthansa,Economy,256.00,Available,No,Outbound,LH 941,FRA,2026-12-09 18:40,MUC,2026-12-09 19:30,0h 50m
