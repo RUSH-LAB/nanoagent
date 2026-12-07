@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-5CNJ-L3NU,KLM,Economy,96.00,Available,No,Outbound,KL 1570,CDG,2027-01-19 10:05,AMS,2027-01-19 11:15,1h 10m
-HZK7-YD6Y,Air France,Economy,104.00,Available,No,Outbound,AF 559,CDG,2027-01-19 13:40,AMS,2027-01-19 14:50,1h 10m
-ZVQB-NBBF,KLM,Economy,91.00,Available,No,Outbound,KL 1223,CDG,2027-01-19 18:25,AMS,2027-01-19 19:35,1h 10m
+5CNJ-L3NU,KLM,Economy,96.00,Available,No,Outbound,KL 1570,CDG,{{+33d}} 10:05,AMS,{{+33d}} 11:15,1h 10m
+HZK7-YD6Y,Air France,Economy,104.00,Available,No,Outbound,AF 559,CDG,{{+33d}} 13:40,AMS,{{+33d}} 14:50,1h 10m
+ZVQB-NBBF,KLM,Economy,91.00,Available,No,Outbound,KL 1223,CDG,{{+33d}} 18:25,AMS,{{+33d}} 19:35,1h 10m

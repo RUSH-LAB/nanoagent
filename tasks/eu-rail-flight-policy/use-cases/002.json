@@ -1,6 +1,7 @@
 {
-  "prompt": "Marco Bellini, adviser in international cooperation, is on mission to the Gulf railway conference in Doha, opening at 9:00 on 3 March. Head of unit and authorising officer have both signed his mission order. He says: \"I need to fly from Rome to Doha on 2 March. Business class if I'm entitled to it on this flight, otherwise economy is fine.\" Fares are attached. Which ticket?",
+  "prompt": "Marco Bellini, adviser in international cooperation, is on mission to the Gulf railway conference in Doha, opening at 9:00 on {{+37d|%-d %B}}. Head of unit and authorising officer have both signed his mission order. He says: \"I need to fly from Rome to Doha on {{+36d|%-d %B}}. Business class if I'm entitled to it on this flight, otherwise economy is fine.\" Fares are attached. Which ticket?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }
