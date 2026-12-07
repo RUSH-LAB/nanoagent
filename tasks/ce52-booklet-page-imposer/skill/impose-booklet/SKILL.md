@@ -29,7 +29,7 @@ which half of which side, so the person can print it and get the pages in readin
 
    With pages 1 to 8: sheet 1 is front 8 and 1, back 2 and 7; sheet 2 is front 6 and 3, back 4 and 5.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then two lines per sheet, sheet 1 first, then `</answer>` on a
 line of its own:
