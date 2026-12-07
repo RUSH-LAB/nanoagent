@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the office move plan our ops lead put together in the project tool (office_move_plan.csv). What order do the tasks need to happen in?",
+  "prompt": "Here's the office move plan our ops lead put together in the project tool. What order do the tasks need to happen in?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "office_move_plan.csv": "use-cases/files/003/office_move_plan.csv"

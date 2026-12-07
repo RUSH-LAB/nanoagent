@@ -1,5 +1,5 @@
 {
-  "prompt": "I exported our conference planning board to conference_tasks.csv. Can you put the tasks in an order we can actually work through, so nothing gets started before the things it depends on?",
+  "prompt": "I exported our conference planning board, it's attached. Can you put the tasks in an order we can actually work through, so nothing gets started before the things it depends on?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "conference_tasks.csv": "use-cases/files/001/conference_tasks.csv"
