@@ -1,5 +1,5 @@
 {
-  "prompt": "Got a packets.csv from the sensor board, one Hamming(7,4) word per packet in the bits column. Assume at most one flipped bit per packet. Please decode them in order and say which position was corrupted in each.",
+  "prompt": "Got a packet export from the sensor board (attached), one Hamming(7,4) word per packet in the bits column. Assume at most one flipped bit per packet. Please decode them in order and say which position was corrupted in each.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "packets.csv": "use-cases/files/003/packets.csv"
