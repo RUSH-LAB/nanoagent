@@ -1,0 +1,8 @@
+{
+  "prompt": "How do I get leaf_autumn.png from leaf.png with our engine's sprite ops (quarter turns, mirroring, palette swaps)? Both files are attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "leaf.png": "use-cases/files/004/leaf.png",
+    "leaf_autumn.png": "use-cases/files/004/leaf_autumn.png"
+  }
+}

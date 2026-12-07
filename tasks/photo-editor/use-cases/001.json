@@ -1,0 +1,8 @@
+{
+  "prompt": "I made enemy.png from hero.png in Aseprite a while ago and lost the steps. Our engine can rotate sprites in quarter turns, mirror them and swap palette colors. What do I apply to hero.png to get enemy.png?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "hero.png": "use-cases/files/001/hero.png",
+    "enemy.png": "use-cases/files/001/enemy.png"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "mushroom_cave.png should just be mushroom.png transformed and recolored. Which steps reproduce it exactly? Pixel for pixel, I don't want to keep the extra file.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "mushroom.png": "use-cases/files/005/mushroom.png",
+    "mushroom_cave.png": "use-cases/files/005/mushroom_cave.png"
+  }
+}

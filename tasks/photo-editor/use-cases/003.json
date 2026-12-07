@@ -1,0 +1,8 @@
+{
+  "prompt": "Our artist sent potion_alt.png as a variant of potion.png. Can you work out the transform and palette swap that turns potion.png into it, so I can do it in code?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "potion.png": "use-cases/files/003/potion.png",
+    "potion_alt.png": "use-cases/files/003/potion_alt.png"
+  }
+}

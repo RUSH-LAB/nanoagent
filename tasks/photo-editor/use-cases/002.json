@@ -1,0 +1,8 @@
+{
+  "prompt": "key_side.png is supposed to be key.png turned on its side. Which turn or flip gets me there from key.png? I'd rather transform it at runtime than ship a second sprite.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "key.png": "use-cases/files/002/key.png",
+    "key_side.png": "use-cases/files/002/key_side.png"
+  }
+}
