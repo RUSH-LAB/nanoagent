@@ -104,6 +104,11 @@
     "category": "no code computes the answer",
     "reason": "each case asks which pairs of web-shop offers from the WDC product corpus sell the same product, and the answer is the corpus's human gold label: no code decides from two free-text offers whether they are the same product, so the verifier could only compare against stored labels"
   },
+  "regex-infer": {
+    "valid": false,
+    "category": "not made fair",
+    "reason": "each case gives a few accepted and rejected strings and judges the regex on a held-out set drawn from a hidden rule the student invented; the examples do not determine that rule (many regexes fit them and differ on the held-out strings), so a right answer needs a guess, and checking only the given examples would accept a regex that just lists them"
+  },
   "telecommunications-flight-booking": {
     "valid": false,
     "category": "not made fair",
