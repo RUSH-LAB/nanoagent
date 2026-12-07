@@ -1,0 +1,7 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Lakeside Lions,Moor Lane,played,0,0,1,0,0,0,2,0,0,0
+1,Quarry Bank,Bridgefield,played,3,0,3,0,1,0,3,0,0,0
+2,Lakeside Lions,Bridgefield,played,0,1,3,0,0,1,3,0,0,0
+2,Moor Lane,Quarry Bank,played,1,0,2,0,1,0,1,0,0,0
+3,Quarry Bank,Lakeside Lions,played,0,1,2,0,1,0,1,0,0,0
+3,Bridgefield,Moor Lane,played,1,0,2,0,1,0,2,0,0,0

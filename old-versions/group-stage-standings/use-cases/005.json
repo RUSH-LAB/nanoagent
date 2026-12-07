@@ -1,4 +1,0 @@
-{
-  "prompt": "Mid-tournament check, UEFA rules. Seeds: Ajax, Benfica, Celtic, Dynamo.\nMatchday 1: Ajax 2-2 Benfica, Celtic 1-0 Dynamo\nMatchday 2: Benfica 3-1 Celtic, Dynamo 2-2 Ajax\nMatchday 3: Dynamo v Benfica was postponed (waterlogged pitch), Celtic v Ajax not played yet\nWhat's the table right now? Save it to standings.csv.",
-  "verifier": "verifiers/verifier_005.py"
-}

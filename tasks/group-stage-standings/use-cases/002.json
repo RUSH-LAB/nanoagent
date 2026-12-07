@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you work out the final standings for our under-14 group? The tournament follows FIFA's World Cup tiebreakers. teams.csv has the teams and seeds, results.csv has all six matches with the cards.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "teams.csv": "use-cases/files/002/teams.csv",
+    "results.csv": "use-cases/files/002/results.csv"
+  }
+}

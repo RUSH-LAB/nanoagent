@@ -1,0 +1,7 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Riverside Rovers,Hillcrest United,played,2,1,3,0,0,0,2,0,0,0
+1,Canal Street FC,Old Mill Athletic,played,1,0,1,0,0,0,3,0,0,0
+2,Old Mill Athletic,Riverside Rovers,played,2,1,2,0,0,0,1,0,0,0
+2,Hillcrest United,Canal Street FC,played,1,3,2,0,0,0,3,0,0,0
+3,Riverside Rovers,Canal Street FC,played,1,0,2,0,0,0,1,0,1,0
+3,Hillcrest United,Old Mill Athletic,played,0,1,3,1,0,0,3,0,0,0

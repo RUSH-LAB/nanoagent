@@ -1,4 +1,0 @@
-{
-  "prompt": "Our five-a-side league runs its groups on UEFA rules. Group A (seeded Lions, Eagles, Wolves, Sharks) finished like this:\n\n- Lions 1-0 Eagles\n- Wolves 2-1 Sharks\n- Eagles 1-0 Wolves\n- Sharks 0-5 Lions\n- Wolves 2-0 Lions\n- Eagles 4-0 Sharks\n\nThree teams ended on 6 points and people are arguing about who goes through. Please work out the standings and save them as standings.csv.",
-  "verifier": "verifiers/verifier_002.py"
-}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Group G is done! Seeds in order: Brazil, Serbia, Switzerland, Cameroon. Results:\nBrazil 2-0 Serbia\nSwitzerland 1-0 Cameroon\nBrazil 1-0 Switzerland\nCameroon 3-3 Serbia\nSerbia 2-3 Switzerland\nCameroon 1-0 Brazil\nCan you make me the final table using FIFA tiebreakers, as standings.csv?",
-  "verifier": "verifiers/verifier_001.py"
-}

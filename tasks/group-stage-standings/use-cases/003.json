@@ -1,0 +1,8 @@
+{
+  "prompt": "For the club newsletter I need the group table as it stood after matchday 2, under the FIFA tiebreakers we use. Everything's in teams.csv and results.csv (one game got postponed).",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "teams.csv": "use-cases/files/003/teams.csv",
+    "results.csv": "use-cases/files/003/results.csv"
+  }
+}

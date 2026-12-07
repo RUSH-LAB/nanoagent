@@ -1,0 +1,8 @@
+{
+  "prompt": "results.csv and teams.csv for group C attached. FIFA tiebreakers. who finishes where?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "teams.csv": "use-cases/files/004/teams.csv",
+    "results.csv": "use-cases/files/004/results.csv"
+  }
+}

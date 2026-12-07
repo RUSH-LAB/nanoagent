@@ -1,4 +1,0 @@
-{
-  "prompt": "fifa tiebreakers, group of Lions, Eagles, Wolves, Sharks (seeded in that order). Lions 1-0 Eagles, Wolves 2-1 Sharks, Eagles 1-0 Wolves, Sharks 0-5 Lions, Wolves 2-0 Lions, Eagles 4-0 Sharks. table -> standings.csv",
-  "verifier": "verifiers/verifier_003.py"
-}

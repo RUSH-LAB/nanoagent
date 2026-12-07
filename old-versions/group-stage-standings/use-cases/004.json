@@ -1,7 +1,0 @@
-{
-  "prompt": "I put our youth cup's Group B results in matches.csv, cards included (yellow and direct red per team). Teams were seeded Northfield, Riverside, Lakeview, Hillcrest. We use the FIFA tiebreak order. Can you rank the group and write standings.csv? I have a feeling two teams can't be split on the scores alone.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "matches.csv": "use-cases/files/004/matches.csv"
-  }
-}
