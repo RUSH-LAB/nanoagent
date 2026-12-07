@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-NA79-VUSK,Turkish Airlines,Economy,325.00,Available,No,Outbound,TK 231,IST,2026-12-04 09:10,LHR,2026-12-04 10:05,3h 55m
-DQU9-4P74,British Airways,Economy,274.00,Available,No,Outbound,BA 365,IST,2026-12-04 13:45,LHR,2026-12-04 14:45,4h 00m
-XKUL-8PSQ,Turkish Airlines,Economy,218.00,Available,No,Outbound,TK 2415,IST,2026-12-04 18:30,LHR,2026-12-04 19:25,3h 55m
+NA79-VUSK,Turkish Airlines,Economy,325.00,Available,No,Outbound,TK 231,IST,{{+0d}} 09:10,LHR,{{+0d}} 10:05,3h 55m
+DQU9-4P74,British Airways,Economy,274.00,Available,No,Outbound,BA 365,IST,{{+0d}} 13:45,LHR,{{+0d}} 14:45,4h 00m
+XKUL-8PSQ,Turkish Airlines,Economy,218.00,Available,No,Outbound,TK 2415,IST,{{+0d}} 18:30,LHR,{{+0d}} 19:25,3h 55m

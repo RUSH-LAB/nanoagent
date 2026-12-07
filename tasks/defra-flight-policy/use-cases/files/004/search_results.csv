@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-PECQ-EKUN,British Airways,Economy,638.00,Available,No,Outbound,BA 1227,LHR,2027-03-23 18:40,JNB,2027-03-24 08:00,11h 20m
-V9LX-T6YP,British Airways,Business,3420.00,Available,No,Outbound,BA 1227,LHR,2027-03-23 18:40,JNB,2027-03-24 08:00,11h 20m
-MK9X-BDWD,South African Airways,Economy,596.00,Available,No,Outbound,SA 2726,LHR,2027-03-23 20:15,JNB,2027-03-24 09:45,11h 30m
-WDLA-DJLA,South African Airways,Business,3180.00,Available,No,Outbound,SA 2726,LHR,2027-03-23 20:15,JNB,2027-03-24 09:45,11h 30m
+PECQ-EKUN,British Airways,Economy,638.00,Available,No,Outbound,BA 1227,LHR,{{+27d}} 18:40,JNB,{{+28d}} 08:00,11h 20m
+V9LX-T6YP,British Airways,Business,3420.00,Available,No,Outbound,BA 1227,LHR,{{+27d}} 18:40,JNB,{{+28d}} 08:00,11h 20m
+MK9X-BDWD,South African Airways,Economy,596.00,Available,No,Outbound,SA 2726,LHR,{{+27d}} 20:15,JNB,{{+28d}} 09:45,11h 30m
+WDLA-DJLA,South African Airways,Business,3180.00,Available,No,Outbound,SA 2726,LHR,{{+27d}} 20:15,JNB,{{+28d}} 09:45,11h 30m

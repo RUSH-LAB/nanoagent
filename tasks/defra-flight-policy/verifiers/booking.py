@@ -1,6 +1,7 @@
 """What every defra-flight-policy verifier shares (copied into tasks/defra-flight-policy/verifiers/booking.py): the
 booking tool's export (search_results.csv) read into the student's Offers, the coordinator's message (the verifier's
-facts) built into a Trip, both decided by the student's rules.solve, and the check of the final reply's answer."""
+facts) built into a Trip, both decided by the student's rules.solve, and the check of the final reply's answer. Every
+case's dates move with the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -8,6 +9,7 @@ import re
 from pathlib import Path
 
 from contract import Cabin, Offer, Segment, Trip, TripType
+from rundate import day, render, today
 from rules import solve
 from scenarios import build
 from world import minute_text, utc_minute, utc_offset
@@ -41,12 +43,17 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_offers(case):
-    """Every option of the case's search_results.csv, one row per flight, an option's rows together."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered for the run's date), one
+    row per flight, an option's rows together."""
     groups = {}
-    with open(FILES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
