@@ -1,0 +1,8 @@
+{
+  "prompt": "Hospice providers from the state survey are in the attached feed, and our facility master is attached too. Which of our facilities is each one? Flag any you can't pin down.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/005/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/005/incoming_feed.csv"
+  }
+}

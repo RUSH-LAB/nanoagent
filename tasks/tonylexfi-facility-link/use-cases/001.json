@@ -1,0 +1,8 @@
+{
+  "prompt": "This quarter's hospital licensing feed from the state came in. Can you link each record to our facility master? Both exports are attached. Anything you can't link with confidence, just say so.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/001/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/001/incoming_feed.csv"
+  }
+}

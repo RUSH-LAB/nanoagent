@@ -1,0 +1,8 @@
+{
+  "prompt": "dialysis center feed is attached along with our master list. can you tell me which master facility each record is?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/003/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/003/incoming_feed.csv"
+  }
+}

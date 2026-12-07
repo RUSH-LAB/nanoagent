@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you match the nursing home list the ombudsman's office sent us against our facility master? I've attached both. I only want links we can stand behind.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/002/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/002/incoming_feed.csv"
+  }
+}
