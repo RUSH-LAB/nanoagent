@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+27KM-6VW7,United Airlines,Economy,274.00,Available,No,Outbound,UA 403,ORD,2026-12-09 08:20,DEN,2026-12-09 10:05,2h 45m
+LLMG-Y2R3,United Airlines,Economy,424.00,Available,Yes,Outbound,UA 403,ORD,2026-12-09 08:20,DEN,2026-12-09 10:05,2h 45m
+USQ8-J5XM,American Airlines,Economy,299.00,Available,No,Outbound,AA 1772,ORD,2026-12-09 11:45,DEN,2026-12-09 13:35,2h 50m

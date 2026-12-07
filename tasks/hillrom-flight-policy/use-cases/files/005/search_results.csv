@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+3XCR-PRP9,United Airlines,Economy,218.00,Available,No,Outbound,UA 375,ORD,2026-12-09 07:00,LGA,2026-12-09 10:05,2h 05m
+S5WN-ZSAA,United Airlines,Business,640.00,Available,No,Outbound,UA 375,ORD,2026-12-09 07:00,LGA,2026-12-09 10:05,2h 05m
+LTGZ-WHUQ,American Airlines,Economy,246.00,Available,No,Outbound,AA 2343,ORD,2026-12-09 08:30,LGA,2026-12-09 11:40,2h 10m
+R5QA-5SBU,American Airlines,Business,660.00,Available,No,Outbound,AA 2343,ORD,2026-12-09 08:30,LGA,2026-12-09 11:40,2h 10m

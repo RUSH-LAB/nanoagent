@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+5944-MGN5,American Airlines,Economy,314.00,Available,No,Outbound,AA 936,ORD,2026-12-16 07:40,BOS,2026-12-16 11:05,2h 25m
+FD2L-BHVX,United Airlines,Economy,314.00,Available,No,Outbound,UA 2401,ORD,2026-12-16 09:05,BOS,2026-12-16 12:25,2h 20m
+L3DT-ZVQV,Delta Air Lines,Economy,339.00,Available,No,Outbound,DL 2968,ORD,2026-12-16 11:30,BOS,2026-12-16 14:55,2h 25m

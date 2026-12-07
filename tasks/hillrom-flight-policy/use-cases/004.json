@@ -1,0 +1,7 @@
+{
+  "prompt": "megan shaw (regional sales manager) needs ORD to boston on dec 16 for the mass general meeting. she wrote \"put me on American, I'm close to Platinum and it's the same price as United anyway. if American isn't possible, book what the policy allows. economy.\" search attached",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Ben Alvarez, one of our clinical sales specialists, is going to Denver on December 9 for the UCHealth demo. His words: \"the date may still move, so a refundable economy fare please.\" Flight search is attached. What should I book?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

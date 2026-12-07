@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+7DLP-924M,Delta Air Lines,Economy,462.00,Available,No,Outbound,DL 1564,ORD,2026-12-10 07:30,SEA,2026-12-10 09:20,3h 50m
+7DLP-924M,Delta Air Lines,Economy,462.00,Available,No,Outbound,DL 606,SEA,2026-12-10 10:30,ANC,2026-12-10 12:45,3h 15m
+XV2Z-UCFK,Delta Air Lines,Business,1180.00,Available,No,Outbound,DL 1564,ORD,2026-12-10 07:30,SEA,2026-12-10 09:20,3h 50m
+XV2Z-UCFK,Delta Air Lines,Business,1180.00,Available,No,Outbound,DL 606,SEA,2026-12-10 10:30,ANC,2026-12-10 12:45,3h 15m
+2SNA-X737,Alaska Airlines,Economy,449.00,Available,No,Outbound,AS 156,ORD,2026-12-10 09:10,SEA,2026-12-10 11:05,3h 55m
+2SNA-X737,Alaska Airlines,Economy,449.00,Available,No,Outbound,AS 2141,SEA,2026-12-10 12:30,ANC,2026-12-10 14:50,3h 20m
+KX4P-AEFV,Alaska Airlines,Business,1120.00,Available,No,Outbound,AS 156,ORD,2026-12-10 09:10,SEA,2026-12-10 11:05,3h 55m
+KX4P-AEFV,Alaska Airlines,Business,1120.00,Available,No,Outbound,AS 2141,SEA,2026-12-10 12:30,ANC,2026-12-10 14:50,3h 20m

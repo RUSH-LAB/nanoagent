@@ -1,0 +1,7 @@
+{
+  "prompt": "Nina Patel (Implementation Specialist, field service) needs a round trip Chicago O'Hare to Seattle, out December 8 and back December 11, for the Swedish Medical install. She said she'd like the nonstop both ways if policy allows, economy. Search results attached, which option do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}
