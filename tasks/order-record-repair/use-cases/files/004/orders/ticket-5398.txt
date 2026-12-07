@@ -1,6 +1,1 @@
-order_id: ord 10316
-email: keiko@mail.example.net
-quantity: 1
-country: Japan
-ship_date: 2027-03-14
-express: no
+{"order_id": "ORD-10425", "email": "luis.ortega@cafeortega.mx", "quantity": "100", "unit_price": "$2,400", "country": "Mexico", "ship_date": "2027-01-05", "express": false}

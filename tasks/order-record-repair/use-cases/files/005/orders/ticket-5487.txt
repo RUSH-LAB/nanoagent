@@ -1,1 +1,7 @@
-<order><id>ORD-10008</id><email>hal@example.com</email></order>
+order_id: ORD-10441
+email: hugo@lamarque
+quantity: 1
+unit_price: $64.90
+country: Holland
+ship_date: 31/12/2026
+express: maybe

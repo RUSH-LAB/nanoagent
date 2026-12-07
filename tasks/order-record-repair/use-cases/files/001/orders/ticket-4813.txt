@@ -1,1 +1,1 @@
-{"order_id": "ORD-10001", "email": "ana@example.com", "quantity": 2, "unit_price": 19.99, "country": "US", "ship_date": "2026-12-18", "express": false}
+{"order_id": "ORD-10231", "customer": "Mara Kowalski", "email": "mara.kowalski@fernhill.co.uk", "quantity": 2, "unit_price": 18.5, "country": "United Kingdom", "ship_date": "2026-11-18", "express": false, "notes": "gift wrap"}

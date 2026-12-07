@@ -1,5 +1,5 @@
 {
-  "prompt": "Our old order tool died and all we have left are these saved records in the orders folder. Please repair them into the import format for the new shop and leave unrepairable fields blank.",
+  "prompt": "Finance says some of the orders we saved from the old shop look off. They're in the orders folder. Could you repair them into the import format and leave blank anything that isn't valid?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "orders/ticket-5281.txt": "use-cases/files/004/orders/ticket-5281.txt",
@@ -7,7 +7,6 @@
     "orders/ticket-5329.txt": "use-cases/files/004/orders/ticket-5329.txt",
     "orders/ticket-5356.txt": "use-cases/files/004/orders/ticket-5356.txt",
     "orders/ticket-5360.txt": "use-cases/files/004/orders/ticket-5360.txt",
-    "orders/ticket-5398.txt": "use-cases/files/004/orders/ticket-5398.txt",
-    "orders/ticket-5424.txt": "use-cases/files/004/orders/ticket-5424.txt"
+    "orders/ticket-5398.txt": "use-cases/files/004/orders/ticket-5398.txt"
   }
 }

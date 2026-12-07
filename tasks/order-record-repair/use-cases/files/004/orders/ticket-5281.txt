@@ -1,7 +1,1 @@
-order_id: ORD#10005
-email: mailto:eve@shop.co.uk
-quantity: 99
-unit_price: USD 7
-country: U.K.
-ship_date: Feb 29, 2027
-express: TRUE
+{"order_id": "ORD-10402", "email": "dev.sharma@pinecrest-labs.com", "quantity": "2.5", "unit_price": "18.00", "country": "US", "ship_date": "2026-12-04", "express": "no"}

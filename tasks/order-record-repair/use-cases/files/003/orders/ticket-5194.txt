@@ -1,1 +1,6 @@
-{order_id: "10286", email: " Dev@Example.COM ", quantity: "99", unit_price: "$12.30", country: "U.S.A", ship_date: "December 9, 2026", express: "no"}
+order_id: ORD-10348
+customer: Chloe Martin
+email: chloe.martin@atelier-claire.fr
+quantity: 2
+country: FR
+express: no

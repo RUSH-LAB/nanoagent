@@ -1,1 +1,2 @@
-{order_id: "ORD10004", email: "dev@example.org", quantity: 1.0, express: 1}
+Hi, I'd like to order 2 of the linen aprons (ORD-10297) at $14.50 each, shipping to Canada. I need them by 2027-01-08 so express please.
+Thanks, Kim Park (kim.park@mapleandthread.ca)

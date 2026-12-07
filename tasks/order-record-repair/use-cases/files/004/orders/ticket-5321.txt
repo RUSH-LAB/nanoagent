@@ -1,1 +1,1 @@
-{"order_id": "10006", "email": "frank@example", "quantity": "100", "unit_price": "-5.00", "country": "japan", "ship_date": "2026-13-01", "express": "f"}
+{"order_id": "ORD-10409", "email": "amelie.roux@papeterie-roux.fr", "quantity": 3, "unit_price": "12.345", "country": "FR", "ship_date": "2026-12-07", "express": "yes"}

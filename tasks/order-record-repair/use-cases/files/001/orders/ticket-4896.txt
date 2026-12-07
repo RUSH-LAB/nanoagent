@@ -1,1 +1,8 @@
-{'order_id': 'ORD-1024', 'email': ' Oscar@Example.COM ', 'quantity': '100', 'ship_date': '2027-03-14', 'express': 'f'}
+order_id: 10258
+customer: Priya Nair
+email: mailto:priya.n@lotusloom.com
+quantity: 4
+unit_price: 12.30
+country: U.S.A
+ship_date: December 14, 2026
+express: Y

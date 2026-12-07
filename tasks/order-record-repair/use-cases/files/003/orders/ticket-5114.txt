@@ -1,1 +1,1 @@
-{"order_id": "ord 10277", "unit_price": "3,99", "country": "US", "ship_date": "2026-12-30", "express": "yes"}
+<order><id>ORD-10335</id><email>amara.okoye@baobab-living.com</email><qty>3</qty><country>US</country></order>
