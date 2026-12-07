@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you find the shortest word ladder from love to hate? Use the solve-ladder skill and put the result in answer.json. Each step changes exactly one letter (no adding, removing or rearranging letters), every word including both ends has to be in the skill's dictionary, even the uncommon ones count, and no word can repeat. I want the fewest words possible, and if there's no ladder at all, say so with solvable false and an empty ladder.",
-  "verifier": "verifiers/verifier_001.py"
-}

@@ -1,0 +1,4 @@
+{
+  "prompt": "My son's puzzle book wants HEAD turned into TAIL one letter at a time and says the best answer takes six words. Can you do it in fewer, or is six really the shortest?",
+  "verifier": "verifiers/verifier_002.py"
+}

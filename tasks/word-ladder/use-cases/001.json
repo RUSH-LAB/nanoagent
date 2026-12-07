@@ -1,0 +1,4 @@
+{
+  "prompt": "Settling a bet with my partner: what's the shortest word ladder from LOVE to HATE, changing one letter at a time?",
+  "verifier": "verifiers/verifier_001.py"
+}

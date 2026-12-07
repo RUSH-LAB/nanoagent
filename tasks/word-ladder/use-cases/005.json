@@ -1,0 +1,4 @@
+{
+  "prompt": "Word ladder challenge from my book club group chat: UGLY to NICE, one letter changed per step, fewest words wins. What's the shortest you can find?",
+  "verifier": "verifiers/verifier_005.py"
+}

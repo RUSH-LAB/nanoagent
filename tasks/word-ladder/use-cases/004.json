@@ -1,0 +1,4 @@
+{
+  "prompt": "I've been stuck for ages trying to get from AQUA to HURL in a word ladder. Is it even possible? If it is, give me the shortest one.",
+  "verifier": "verifiers/verifier_004.py"
+}

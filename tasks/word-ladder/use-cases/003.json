@@ -1,0 +1,4 @@
+{
+  "prompt": "For our classroom word ladder wall I need FISH to BIRD, changing a single letter each step, in as few words as possible. What's the ladder?",
+  "verifier": "verifiers/verifier_003.py"
+}
