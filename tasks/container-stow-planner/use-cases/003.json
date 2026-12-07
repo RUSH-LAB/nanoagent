@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, I'm covering for our planner this week and the deck plan she left (attached, with the loading list) is breaking the rules somewhere. The voyage goes Apra, Saipan, Tinian, then Rota. The ship has reefer sockets at stack 2 tier 1, stack 2 tier 2 and stack 3 tier 3, a stack weight limit of 59 tonnes and a port/starboard limit of 35 tonnes. Can it be fixed just by swapping two containers?",
+  "prompt": "I'm filling in on the Marianas feeder while our planner is on leave, and the last draft she left won't pass. Her draft and the loading list are attached. We discharge at Apra first, then Saipan, then Tinian, and finish at Rota. There are three reefer sockets, two in stack 2 (bottom and middle tier) and one at the top of stack 3. Stacks can take 59 tonnes, and the master wants port and starboard within 35 tonnes. Can this be fixed just by swapping two containers, and if so, which two?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "loading_list.csv": "use-cases/files/003/loading_list.csv",

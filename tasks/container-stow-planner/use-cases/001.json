@@ -1,5 +1,5 @@
 {
-  "prompt": "Our planning tool flagged the draft deck plan for Thursday's sailing. The loading list and the draft are attached. We call Kodiak, Dutch Harbor, Akutan, then Adak. Reefer plugs are at stack 1 tier 1, stack 3 tier 1 and stack 4 tier 3, each stack is rated for 58 t, and the chief mate wants port and starboard within 54 t of each other. Which single swap of two boxes would fix the plan?",
+  "prompt": "Thursday's Aleutian run: the planning tool rejected the deck plan and our planner has already gone home. Her draft and the loading list are attached. We call at Kodiak first, then Dutch Harbor and Akutan, and Adak last. On this ship the reefer sockets are on the bottom tier of stacks 1 and 3 and the top tier of stack 4. Each deck stack is good for 58 tonnes, and the chief mate won't sail with more than 54 tonnes between port and starboard. Is there one swap of two boxes that gets it through?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "loading_list.csv": "use-cases/files/001/loading_list.csv",

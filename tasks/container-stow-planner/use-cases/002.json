@@ -1,5 +1,5 @@
 {
-  "prompt": "draft plan doesn't pass, draft and loading list attached. rotation is Nassau, Freeport, Marsh Harbour, then George Town. plugs at stack 1 tier 3, stack 2 tier 2 and stack 3 tier 3, stack limit 59 t, max list difference 60 t. what swaps fix it?",
+  "prompt": "draft keeps failing the check and i can't see it. files attached. we go nassau, freeport, marsh harbour and george town last. reefer power on this boat is top tier of stack 1, middle of stack 2, top of stack 3. 59 t max per stack, port and starboard within 60 t of each other. which boxes do i swap?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "loading_list.csv": "use-cases/files/002/loading_list.csv",

@@ -1,5 +1,5 @@
 {
-  "prompt": "We're loading tonight and the attached draft plan fails the check. The loading list is attached too. We discharge at Tromso, Hammerfest, Honningsvag, then Vardo, in that order. Reefer plugs: stack 1 tier 3, stack 2 tier 2 and stack 3 tier 1. Stack limit 53 t, port/starboard difference at most 4 t. Which two containers should trade places?",
+  "prompt": "Sanity check before we start loading tonight. The draft (attached, with the loading list) fails our checker and I can't spot why. Discharge order is Tromso, Hammerfest, Honningsvag, then Vardo. Plugs are stack 1 tier 3, stack 2 tier 2 and stack 3 tier 1. Stacks max out at 53 t, and the list margin is tight this trip: no more than 4 t between port and starboard. Which two containers should trade places?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "loading_list.csv": "use-cases/files/005/loading_list.csv",
