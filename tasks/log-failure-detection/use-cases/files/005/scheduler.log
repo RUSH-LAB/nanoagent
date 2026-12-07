@@ -1,0 +1,8 @@
+2026-11-04T03:00:00Z seq=1 job=refresh-features START
+2026-11-04T03:10:00Z seq=2 job=refresh-features SUCCESS
+2026-11-04T03:10:00Z seq=3 job=train-recommender START
+2026-11-04T03:42:17Z worker-3 heartbeat
+2026-11-04T03:42:17Z seq=4 job=train-recommender ERROR
+2026-11-04T03:42:17Z seq=7 job=train-recommender ERROR
+2026-11-04T03:15:00Z seq=6 job=score-churn START
+2026-11-04T03:42:17Z seq=5 job=train-recommender SUCCESS

@@ -1,0 +1,8 @@
+{
+  "prompt": "Sanity check on the maintenance jobs (jobs.txt, scheduler.log): did everything finish?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "jobs.txt": "use-cases/files/003/jobs.txt",
+    "scheduler.log": "use-cases/files/003/scheduler.log"
+  }
+}

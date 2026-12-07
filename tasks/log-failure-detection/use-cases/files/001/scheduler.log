@@ -1,0 +1,16 @@
+2026-10-01T00:05:00Z seq=8 job=etl-customers ERROR
+2026-10-01T00:01:00Z seq=2 job=etl-orders START
+2026-10-01T00:10:00Z seq=15 job=nightly-backup START
+2026-10-01T00:06:00Z seq=11 job=export-finance QUEUED
+2026-10-01T00:02:00Z seq=3 job=etl-orders ERROR
+2026-10-01T00:04:00Z seq=7 job=etl-customers START
+2026-10-01T00:08:00Z seq=10 job=rebuild-search-index START
+2026-10-01T00:00:00Z worker-2 heartbeat
+2026-10-01T00:00:00Z seq=1 job=etl-orders QUEUED
+2026-10-01T00:03:00Z seq=4 job=etl-orders START
+2026-10-01T00:04:00Z seq=5 job=etl-orders SUCCESS
+2026-10-01T00:03:00Z seq=6 job=etl-customers QUEUED
+2026-10-01T00:06:00Z seq=12 job=nightly-backup QUEUED
+2026-10-01T00:07:00Z seq=13 job=nightly-backup START
+2026-10-01T00:09:00Z seq=14 job=nightly-backup SUCCESS
+2026-10-01T00:07:00Z seq=9 job=rebuild-search-index QUEUED

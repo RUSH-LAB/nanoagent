@@ -1,0 +1,8 @@
+{
+  "prompt": "Morning. Can you tell me which of last night's jobs need attention? The jobs we expect are in jobs.txt and the scheduler's log is scheduler.log.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "jobs.txt": "use-cases/files/001/jobs.txt",
+    "scheduler.log": "use-cases/files/001/scheduler.log"
+  }
+}

@@ -1,0 +1,4 @@
+2026-10-01T00:03:00Z seq=4 job=cert-renewal-check SUCCESS
+2026-10-01T00:01:00Z seq=2 job=db-vacuum SUCCESS
+2026-10-01T00:02:00Z seq=3 job=cert-renewal-check START
+2026-10-01T00:00:00Z seq=1 job=db-vacuum START

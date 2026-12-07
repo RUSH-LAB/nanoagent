@@ -1,0 +1,7 @@
+2026-10-01T00:05:00Z seq=8 job=sync-inventory SUCCESS
+2026-10-01T00:07:00Z seq=10 job=refresh-dashboards SUCCESS
+2026-10-01T00:02:00Z seq=3 job=send-digest-emails QUEUED
+2026-10-01T00:05:00Z seq=7 job=sync-inventory ERROR
+2026-10-01T00:08:00Z seq=11 job=refresh-dashboards ERROR
+2026-10-01T00:01:00Z seq=1 job=sync-inventory START
+2026-10-01T00:06:00Z seq=9 job=refresh-dashboards START
