@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, Tom Alvarez (Seattle) needs to be in San Francisco for the cold-chain vendor review, landing between 9 and 11 am on {{+7d|%A %B %-d}}. He hasn't asked anyone senior to sign off. He'd really like a refundable ticket in case the review moves. The options are attached, what should I book?",
+  "prompt": "hey, Tom Alvarez needs to get from Seattle to SF for the cold-chain vendor review on {{+7d|%A %B %-d}}, ideally on the ground between 9 and 11 that morning. He'd really love a refundable ticket in case the review moves. No SVP approval, he hasn't asked anyone. Options attached, what do I get him?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

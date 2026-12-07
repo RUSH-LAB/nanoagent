@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking for Maya Chen, Chicago to Boston for the distributor audit. She needs to land on {{+14d|%A %B %-d}} between 1 and 5 pm Boston time. No SVP approval on this one. The search results are attached. Which one do I book?",
+  "prompt": "Maya Chen is doing the distributor audit in Boston on {{+14d|%A %B %-d}} and will fly in from Chicago that day. She'd like to land sometime between 1 and 5 in the afternoon, Boston time. Nobody at SVP level has signed off on this one, if that matters. The search is attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
