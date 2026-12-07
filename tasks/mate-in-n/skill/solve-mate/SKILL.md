@@ -5,7 +5,7 @@ description: Find every key move of a chess mate-in-one or mate-in-two problem g
 
 # Solving a mate-in-n problem
 
-The person gives a position as FEN (the side to move is in its second field) and says mate in 1 or mate in 2. Find every key: every first move of the side to move that forces checkmate within n of its own moves, whatever the other side replies. Search it with code (a chess library or your own move generator) from the given position; do not trust the eye.
+The person gives a position as FEN (the side to move is in its second field) and says mate in 1 or mate in 2. Find every key: every first move of the side to move that forces checkmate within n of its own moves, whatever the other side replies. Search it with code from the given position (the `chess` package is installed); do not trust the eye.
 
 ## Rules
 

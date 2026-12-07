@@ -3,4 +3,4 @@ name = "mate-in-n"
 version = "0.1.0"
 description = "The Python environment of every run of the mate-in-n task."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["chess>=1.10,<2"]
