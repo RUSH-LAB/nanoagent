@@ -14,6 +14,11 @@
     "category": "not made fair by the cutoff",
     "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
   },
+  "git-bisect-forensics": {
+    "valid": false,
+    "category": "not natural without a repository",
+    "reason": "its natural input is a git repository, which a case cannot hold (a case's files are single stored files); the stand-in, a JSON export of the commit history, fails write-task's real-chat test, since nobody hands over their history that way"
+  },
   "issue-repro": {
     "valid": false,
     "category": "not verifiable by design",

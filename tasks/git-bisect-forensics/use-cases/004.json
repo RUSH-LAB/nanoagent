@@ -1,7 +1,0 @@
-{
-  "prompt": "Somewhere in the history of our slugify package the test suite went from passing to failing. Here's the history as slugify.json, side branches and all. Which commits broke it?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "slugify.json": "use-cases/files/004/slugify.json"
-  }
-}
