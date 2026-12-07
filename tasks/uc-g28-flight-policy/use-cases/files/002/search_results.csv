@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
+4PPB-QV6B,American Airlines,Economy,620.00,Non-refundable,Available,AA 682,JFK,2026-12-15 08:00,LAX,2026-12-15 11:20,6h 20m
+ZEZS-4CSE,American Airlines,Business,619.00,Non-refundable,Available,AA 682,JFK,2026-12-15 08:00,LAX,2026-12-15 11:20,6h 20m
+FCTA-LKCR,Delta Air Lines,Economy,635.00,Non-refundable,Available,DL 228,JFK,2026-12-15 10:15,LAX,2026-12-15 13:35,6h 20m

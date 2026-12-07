@@ -1,0 +1,6 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
+A7R5-XUL5,Delta Air Lines,Economy,966.14,Non-refundable,Available,DL 411,SFO,2027-01-20 06:30,ATL,2027-01-20 14:05,4h 35m
+G6R2-GMRC,Delta Air Lines,Business,2714.85,Non-refundable,Available,DL 411,SFO,2027-01-20 06:30,ATL,2027-01-20 14:05,4h 35m
+EPEG-8YWU,United Airlines,Economy,415.00,Non-refundable,Available,UA 1945,SFO,2027-01-20 07:00,ATL,2027-01-20 14:50,4h 50m
+R9TQ-LD6B,Delta Air Lines,Economy,430.00,Non-refundable,Available,DL 2990,SFO,2027-01-20 08:20,ATL,2027-01-20 16:10,4h 50m
+PPMC-ZG6L,Alaska Airlines,Economy,994.28,Non-refundable,Available,AS 357,SFO,2027-01-20 18:30,ATL,2027-01-21 02:05,4h 35m

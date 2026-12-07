@@ -1,0 +1,7 @@
+{
+  "prompt": "Dr. Hana Sato (Professor of Economics, UC Berkeley) is doing an external review of a partner research center in Boston. She's taking the red-eye from San Francisco on Sunday night, January 31, and the review opens Monday morning, February 1, at 9. She asked for business so she can sleep on the plane. The review agenda and the host's note that no later date or time is available are in the campus file. It's on campus general funds. The flight search is attached, what should I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

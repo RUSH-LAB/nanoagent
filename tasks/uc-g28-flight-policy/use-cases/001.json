@@ -1,0 +1,7 @@
+{
+  "prompt": "Dr. Arjun Mehta (Professor of Medicine, UC San Diego) is presenting his NIH-funded results at a symposium in Shanghai on January 12 and wants to fly San Diego to Shanghai on January 10. The airfare goes on his NIH R01 grant, and economy is fine. I've attached the flight search. Which one do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

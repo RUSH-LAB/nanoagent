@@ -1,0 +1,7 @@
+{
+  "prompt": "Dr. Ben Okoro (Professor of Materials Science, UC Riverside) is giving the keynote at a materials conference in Seoul and flies San Francisco to Seoul on February 2, on campus general funds. He says: \"Dean Paulsen signed off on business class for my trip. If anything about that isn't settled, please hold the business seat rather than buy anything yet.\" Dean Karin Paulsen's signed approval, dated December 3, is the only approval in his file. The flight search is attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}
