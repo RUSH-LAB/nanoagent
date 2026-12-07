@@ -1,5 +1,5 @@
 {
-  "prompt": "I've got a conservative investor asking about TLT, bear regime, decision as of 4pm Eastern on December 1, 2026. Memories expire after 60 days. The store is attached. Give me the top 3 to feed into the prompt.",
+  "prompt": "A conservative client asked the desk about adding TLT, and the agent makes the call at the 4pm Eastern close on December 1, 2026. We're in a bear regime. For bond names we keep memories for 60 days instead of the usual 30. I only want the best three going into the prompt. The memory store is attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "memories.csv": "use-cases/files/004/memories.csv"

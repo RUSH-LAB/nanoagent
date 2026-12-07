@@ -1,5 +1,5 @@
 {
-  "prompt": "Different query on the same memory store (attached): income profile, KO, bear regime, as of 5pm New York time on October 5, 2026, memories good for 30 days. Top 4 please.",
+  "prompt": "Same store as before, attaching it again. I'm chasing why the income book keeps getting odd context on KO. The regime model said bear at that point, and it's the same cutoff, 5pm New York on October 5, 2026, with the same 30 day lifetime. The income prompt only takes four memories. What should have come back?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "memories.csv": "use-cases/files/002/memories.csv"

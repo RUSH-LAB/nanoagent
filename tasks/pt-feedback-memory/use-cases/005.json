@@ -1,5 +1,5 @@
 {
-  "prompt": "which memories should come back for a growth profile on AAPL in a bull market? as of 4pm new york time june 15 2026, memories last 14 days, top 4. store attached",
+  "prompt": "aapl, growth profile, bull regime. what does recall give me as of the 4pm ny close on june 15 2026? we've cut the memory lifetime to 14 days for this experiment, and I want the top 4. store attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "memories.csv": "use-cases/files/005/memories.csv"

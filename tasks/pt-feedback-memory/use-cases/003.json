@@ -1,5 +1,5 @@
 {
-  "prompt": "Memory lookup for a balanced profile, SPY, bear regime. As of 4pm New York time on December 4, 2026, memories last 30 days, return up to 10. The store is attached.",
+  "prompt": "I'm writing a regression test for recall right at the closing bell. Balanced profile, SPY, bear regime, and the cutoff is exactly 4pm New York time on December 4, 2026. Memories last 30 days and we allow up to 10 in the prompt. Store attached. What's the expected hit list?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "memories.csv": "use-cases/files/003/memories.csv"

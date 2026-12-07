@@ -1,5 +1,5 @@
 {
-  "prompt": "Our trading agent is about to make a call on NVDA for a growth profile, market's in a bull regime. Can you pull the top 5 memories it should recall from the attached memory store? Only count what was resolved by 5pm New York time on October 5, 2026, and memories live for 30 days.",
+  "prompt": "We're replaying Monday's NVDA decision to see what the agent should have had in its context. The client is on the growth profile and the regime model had us in a bull market. The decision went out at 5pm New York time on October 5, 2026. Our store keeps a memory for 30 days, and the prompt has room for five. The store's attached. Which memories should recall have pulled?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "memories.csv": "use-cases/files/001/memories.csv"
