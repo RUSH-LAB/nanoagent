@@ -94,8 +94,9 @@ def answer_lines(run):
     return [line.strip() for line in blocks[-1].splitlines() if line.strip()] if blocks else None
 
 
-def check_answer(run, people, excluded, one_loop, expected):
-    """Whether the answer is Impossible exactly when expected is, and otherwise an assignment breaking no rule."""
+def check_answer(run, people, excluded, one_loop, expected, aliases=None):
+    """Whether the answer is Impossible exactly when expected is, and otherwise an assignment breaking no rule.
+    aliases maps another name the message gives a person (such as "Grandma Rosa") to their name in people."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
@@ -105,7 +106,8 @@ def check_answer(run, people, excluded, one_loop, expected):
         return {"correct": True, "reason": "no valid assignment exists, and the answer says Impossible"}
     if lines == ["Impossible"]:
         return {"correct": False, "reason": f"a valid assignment exists, such as {expected!r}"}
-    pairs = [tuple(part.strip() for part in line.split(":", 1)) for line in lines]
+    aliases = aliases or {}
+    pairs = [tuple(aliases.get(part.strip(), part.strip()) for part in line.split(":", 1)) for line in lines]
     if any(len(pair) != 2 for pair in pairs):
         return {"correct": False, "reason": f"every line must be '<giver>: <receiver>': {lines!r}"}
     found = problems(people, set(excluded), one_loop, pairs)
