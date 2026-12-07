@@ -7,4 +7,4 @@ EXPECTED = download.expected_result("003", NAME)
 
 
 def check(run):
-    return download.check(run, EXPECTED, NAME)
+    return download.check(run, EXPECTED, NAME, "003")

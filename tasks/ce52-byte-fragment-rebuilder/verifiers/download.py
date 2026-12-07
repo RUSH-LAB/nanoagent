@@ -45,7 +45,17 @@ def answer_lines(run):
     return [" ".join(line.split()) for line in found[-1].splitlines() if line.strip()] if found else None
 
 
-def check(run, expected_value, name):
+def changed_input(run, case):
+    """The first starting file (the state file or a part) the run changed or removed, or None."""
+    folder = CASES / "files" / case
+    for original in sorted(path for path in folder.rglob("*") if path.is_file()):
+        left = Path(run) / "workspace" / original.relative_to(folder)
+        if not left.is_file() or left.read_bytes() != original.read_bytes():
+            return original.relative_to(folder).as_posix()
+    return None
+
+
+def check(run, expected_value, name, case):
     lines = answer_lines(run)
     want = expected_value["answer"] if isinstance(expected_value, dict) else expected_value
     if lines is None:
@@ -63,4 +73,7 @@ def check(run, expected_value, name):
             return {"correct": False, "reason": f"the rebuilt {name} differs from the original at character {at}, at {word!r}"}
     elif rebuilt.exists():
         return {"correct": False, "reason": f"the download is not complete, yet {name} was written"}
+    touched = changed_input(run, case)
+    if touched:
+        return {"correct": False, "reason": f"{touched} was changed or removed; the state file and parts must stay as they are"}
     return {"correct": True, "reason": "the status, the missing and conflicting ranges and the rebuilt file are right"}
