@@ -19,6 +19,23 @@ SCHEMA = """CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, region TEXT
 CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, status TEXT NOT NULL, due_date TEXT NOT NULL);
 CREATE TABLE payments (payment_id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL, amount_cents INTEGER NOT NULL);"""
 COLUMNS = {"region-revenue": ["region", "total_cents"], "overdue-count": ["region", "overdue_orders"]}
+# The overdue report's terms, as its prompts state them: open orders due before October 1, 2026.
+OPEN = "OPEN"
+DUE_BEFORE = "2026-10-01"
+
+
+def solution(report):
+    """The right query's lines, built from the report the prompt describes: its measure per customer region, over
+    inner joins so that only regions that have some appear, each payment joined to its own order once."""
+    region, value = COLUMNS[report]
+    joins = ["JOIN orders AS o ON o.customer_id = c.customer_id"]
+    if report == "region-revenue":
+        measure, where = "SUM(p.amount_cents)", []
+        joins.append("JOIN payments AS p ON p.order_id = o.order_id")
+    else:
+        measure, where = "COUNT(*)", [f"WHERE o.status = '{OPEN}' AND o.due_date < '{DUE_BEFORE}'"]
+    return [f"SELECT c.{region} AS {region}, {measure} AS {value}", "FROM customers AS c", *joins, *where,
+            f"GROUP BY c.{region} ORDER BY c.{region}"]
 
 
 def fixtures(seed):
@@ -69,7 +86,7 @@ def expected_rows(report, fixture):
             totals[region[owner[order_id]]] += cents
     else:
         for _, customer, status, due in orders:
-            if status == "OPEN" and due < "2026-10-01":
+            if status == OPEN and due < DUE_BEFORE:
                 totals[region[customer]] += 1
     return Counter(totals.items())
 

@@ -1,12 +1,11 @@
 """Verifier for sql-query-repair case 001: the region-revenue report, checked on the student's three test databases and the boundary one for
 seed 7 (repair.py)."""
 
-from repair import check_answer
+from repair import check_answer, solution
 
 REPORT = "region-revenue"
 SEED = 7
-# The student's solution, one right query.
-EXPECTED = ['SELECT c.region AS region, SUM(p.amount_cents) AS total_cents', 'FROM customers AS c', 'JOIN orders AS o ON o.customer_id = c.customer_id', 'JOIN payments AS p ON p.order_id = o.order_id', 'GROUP BY c.region ORDER BY c.region']
+EXPECTED = solution(REPORT)  # one right query, built from the report's terms
 
 
 def check(run):
