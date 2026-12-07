@@ -5,11 +5,11 @@ description: Work out each scheduled job's final status from the scheduler's mer
 
 # Which jobs need attention
 
-The person gives the jobs that should have run (`jobs.txt`, one job id per line) and the scheduler's log (`scheduler.log`). Each event line reads `<timestamp> seq=<n> job=<job id> <EVENT>`, with EVENT one of `QUEUED`, `START`, `ERROR`, `SUCCESS`; other lines (worker notes, heartbeats) carry no event. The log is merged from several workers, so its lines are not in time order.
+The person names the jobs that should have run and gives the scheduler's log. Each event line reads `<timestamp> seq=<n> job=<job id> <EVENT>`, with EVENT one of `QUEUED`, `START`, `ERROR`, `SUCCESS`; other lines (worker notes, heartbeats) carry no event. The log is merged from several workers, so its lines are not in time order.
 
 ## Final status
 
-- For each job in `jobs.txt`, take all its events and order them by timestamp; two events with the same timestamp are ordered by `seq`, the larger one later. Never use the order the lines appear in the file.
+- For each job the person names, take all its events and order them by timestamp; two events with the same timestamp are ordered by `seq`, the larger one later. Never use the order the lines appear in the file.
 - The latest event decides the status: `QUEUED` is `queued`, `START` is `running`, `ERROR` is `failed`, `SUCCESS` is `succeeded`.
 - A job with no events at all is `missing`.
 
@@ -19,7 +19,7 @@ A job needs attention when its final status is `failed`, `running` (it started a
 
 ## Output format
 
-Explain briefly what happened, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own: one line per job, in the order of `jobs.txt`, as `<job id>: <status>`, then a last line `Needs attention:` with those jobs in the order of `jobs.txt`, separated by `, `, or `none`.
+Explain briefly what happened, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own: one line per job, in the order the person named them, as `<job id>: <status>`, then a last line `Needs attention:` with those jobs in that order, separated by `, `, or `none`.
 
 ```
 <answer>

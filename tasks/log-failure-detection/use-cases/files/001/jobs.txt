@@ -1,6 +1,0 @@
-etl-orders
-etl-customers
-rebuild-search-index
-export-finance
-nightly-backup
-purge-temp-files

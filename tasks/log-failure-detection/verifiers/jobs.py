@@ -1,5 +1,5 @@
-"""What every log-failure-detection verifier shares: the case's jobs.txt and scheduler.log read into the student's
-jobs and events, the student's replay (verifier/rules.py, copied below with its KINDS and FAIL) for each job's final
+"""What every log-failure-detection verifier shares: the jobs the prompt names and the case's scheduler.log read
+into the student's jobs and events, the student's replay (verifier/rules.py, copied below with its KINDS and FAIL) for each job's final
 status, and the reply's lines checked."""
 
 import json
@@ -36,20 +36,20 @@ def replay(jobs, events):
 
 
 def read(case):
-    """The registered jobs (jobs.txt, one per line, # comments) and the events of scheduler.log, whose lines read
-    `<timestamp> seq=<n> job=<id> <EVENT>` (other lines, such as worker notes, carry no event)."""
-    jobs = [line.split("#")[0].strip() for line in (FILES / case / "jobs.txt").read_text(encoding="utf-8").splitlines()]
+    """The events of the case's scheduler.log, whose lines read `<timestamp> seq=<n> job=<id> <EVENT>` (other lines,
+    such as worker notes, carry no event)."""
     events = []
     for line in (FILES / case / "scheduler.log").read_text(encoding="utf-8").splitlines():
         found = re.fullmatch(r"(\S+Z) seq=(\d+) job=(\S+) (QUEUED|START|ERROR|SUCCESS)", line.strip())
         if found:
             stamp, seq, job, kind = found.groups()
             events.append(Event(job, stamp, int(seq), kind))
-    return [job for job in jobs if job], events
+    return events
 
 
-def answer(case):
-    jobs, events = read(case)
+def answer(case, jobs):
+    """The answer lines for the jobs the prompt names, in its order."""
+    events = read(case)
     statuses = replay(jobs, events)
     if statuses is None:
         raise ValueError(f"case {case}: the student's replay rejects the log")

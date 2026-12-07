@@ -1,2 +1,0 @@
-db-vacuum
-cert-renewal-check

@@ -1,4 +1,0 @@
-send-digest-emails
-sync-inventory
-refresh-dashboards
-rotate-logs

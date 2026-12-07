@@ -1,8 +1,7 @@
 {
-  "prompt": "Morning. Can you tell me which of last night's jobs need attention? I've attached the list of jobs we expect and the scheduler's log.",
+  "prompt": "Morning. Can you tell me which of last night's jobs need attention? We expect etl-orders, etl-customers, rebuild-search-index, export-finance, nightly-backup and purge-temp-files. The scheduler's log is attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "jobs.txt": "use-cases/files/001/jobs.txt",
     "scheduler.log": "use-cases/files/001/scheduler.log"
   }
 }

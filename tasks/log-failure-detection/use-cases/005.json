@@ -1,8 +1,7 @@
 {
-  "prompt": "The ML pipeline alerted at 3:42. Can you go through the attached scheduler log and tell me where each job on the attached job list ended up, and what needs someone to look at it?",
+  "prompt": "The ML pipeline alerted at 3:42. It runs train-recommender, score-churn, refresh-features and publish-model. Can you go through the attached scheduler log and tell me where each job ended up, and what needs someone to look at it?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "jobs.txt": "use-cases/files/005/jobs.txt",
     "scheduler.log": "use-cases/files/005/scheduler.log"
   }
 }

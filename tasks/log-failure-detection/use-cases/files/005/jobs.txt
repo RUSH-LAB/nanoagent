@@ -1,4 +1,0 @@
-train-recommender
-score-churn
-refresh-features
-publish-model
