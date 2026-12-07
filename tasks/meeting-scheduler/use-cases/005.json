@@ -1,13 +1,13 @@
 {
-  "prompt": "Could you schedule this week's meetings for the agency team into our rooms? Oak has 4 seats, Pine 5, Elm 8. Calendars attached. Client kickoff: Cleo, Eve, Gia, 1 hour, 3 seats. Code review: Ana, Ben, Gia, 1 hour, 3 seats. Architecture: Ben and Eve, 1 hour, 3 seats, Thursday. Standup deep dive: Ben, Cleo, Dev, 1 hour, 3 seats. QA triage: Ana and Dev, 2 hours, 3 seats. Release planning: Eve and Finn, 2 hours, 3 seats. Customer demo: Cleo and Dev, 2 hours, 2 seats, Friday. Ops review: Ana, Ben, Dev and Gia, 2 hours, 7 seats. Hold as many as possible, and save the plan as schedule.csv.",
+  "prompt": "Two of this week's meetings are pinned: Architecture has to be Thursday (Felix and Ruth, an hour, 3 seats) and the Customer demo has to be Friday (Nadia and Omar, 2 hours, 2 seats). Around those, fit in as many of the rest as you can. Client kickoff is Nadia, Ruth and Ines for an hour, 3 seats. Code review is Zoe, Felix and Ines, an hour, 3 seats. Standup deep dive is Felix, Nadia and Omar, an hour, 3 seats. QA triage is Zoe and Omar for 2 hours, 3 seats. Release planning is Ruth and Callum for 2 hours, 3 seats. Ops review is Zoe, Felix, Omar and Ines for 2 hours, and it needs 7 seats because the client's ops people come. Our rooms are the Snug (4 seats), the Studio (5) and the Boardroom (8), and everyone's calendar export is attached. Save the plan as schedule.csv.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "ana.ics": "use-cases/files/005/ana.ics",
-    "ben.ics": "use-cases/files/005/ben.ics",
-    "cleo.ics": "use-cases/files/005/cleo.ics",
-    "dev.ics": "use-cases/files/005/dev.ics",
-    "eve.ics": "use-cases/files/005/eve.ics",
-    "finn.ics": "use-cases/files/005/finn.ics",
-    "gia.ics": "use-cases/files/005/gia.ics"
+    "zoe.ics": "use-cases/files/005/zoe.ics",
+    "felix.ics": "use-cases/files/005/felix.ics",
+    "nadia.ics": "use-cases/files/005/nadia.ics",
+    "omar.ics": "use-cases/files/005/omar.ics",
+    "ruth.ics": "use-cases/files/005/ruth.ics",
+    "callum.ics": "use-cases/files/005/callum.ics",
+    "ines.ics": "use-cases/files/005/ines.ics"
   }
 }

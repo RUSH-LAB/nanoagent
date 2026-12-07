@@ -1,13 +1,13 @@
 {
-  "prompt": "Our lab needs a schedule for the coming week. Calendars for everyone are attached. Rooms: Oak seats 3, Pine 5, Elm 8. What we want to meet about, all 1 hour unless I say otherwise: lab meeting with Ana and Dev (3 seats), journal club with Eve and Gia for 2 hours (2 seats), thesis committee with Cleo, Eve and Gia (6 seats, the external members come in), safety briefing with Ben and Finn (3 seats), data review with Ana, Dev and Finn (3 seats), grant writing with Dev and Finn (3 seats), seminar prep with Ana, Ben, Cleo and Dev for 2 hours (5 seats), equipment demo with Ana, Dev, Finn and Gia (5 seats), and paper planning with Cleo, Dev, Eve and Finn (4 seats). Can you fit the most meetings you can and write schedule.csv?",
+  "prompt": "Could you put together the lab's schedule for the coming week? Calendars for all seven of us are attached, and we can book B204 (3 seats), B210 (5) or the Seminar Room (8). Everything is an hour unless I say otherwise. Yusuf and Arjun need a lab meeting (3 seats). Mei and Lucia want 2 hours for journal club (2 seats). Ingrid, Mei and Lucia have the thesis committee, which needs 6 seats because the external members come in. Chloe and Tobias have the safety briefing (3 seats). Yusuf, Arjun and Tobias need a data review (3 seats), and Arjun and Tobias need an hour of grant writing (3 seats). Then there's seminar prep for Yusuf, Chloe, Ingrid and Arjun, 2 hours (5 seats), the equipment demo for Yusuf, Arjun, Tobias and Lucia (5 seats), and paper planning for Ingrid, Arjun, Mei and Tobias (4 seats). I know it won't all fit, so hold as many as you can and write it to schedule.csv.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "ana.ics": "use-cases/files/003/ana.ics",
-    "ben.ics": "use-cases/files/003/ben.ics",
-    "cleo.ics": "use-cases/files/003/cleo.ics",
-    "dev.ics": "use-cases/files/003/dev.ics",
-    "eve.ics": "use-cases/files/003/eve.ics",
-    "finn.ics": "use-cases/files/003/finn.ics",
-    "gia.ics": "use-cases/files/003/gia.ics"
+    "yusuf.ics": "use-cases/files/003/yusuf.ics",
+    "chloe.ics": "use-cases/files/003/chloe.ics",
+    "ingrid.ics": "use-cases/files/003/ingrid.ics",
+    "arjun.ics": "use-cases/files/003/arjun.ics",
+    "mei.ics": "use-cases/files/003/mei.ics",
+    "tobias.ics": "use-cases/files/003/tobias.ics",
+    "lucia.ics": "use-cases/files/003/lucia.ics"
   }
 }

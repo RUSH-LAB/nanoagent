@@ -1,13 +1,13 @@
 {
-  "prompt": "Can you work out next week's meeting schedule for the product team? Everyone's calendar export is attached. Our rooms are Oak (4 seats), Pine (6) and Elm (10). The meetings: sprint planning with Ana, Cleo, Dev and Eve, 1 hour, room for 4. Design review with Cleo, Eve and Gia, 2 hours, it needs 6 seats because we put it on the big screen. Budget check-in with Cleo and Eve, 1 hour, 3 seats, has to be Friday. Hiring sync with Finn and Gia, 1 hour, 3 seats. Vendor call with Eve and Finn, 1 hour, 3 seats. Roadmap with Ana and Eve, 2 hours, 3 seats, on Monday. Retro with Ben, Cleo, Dev and Finn, 1 hour, 5 seats. Onboarding with Dev, Eve and Finn, 2 hours, 3 seats, Monday too. Fit in as many as you can and save it as schedule.csv.",
+  "prompt": "I'm trying to lock in next week for the product team and I doubt everything fits. Everyone's calendar export is attached. We have three rooms: the Fishbowl seats 4, Atlas 6 and the Big Room 10. Here's what people have asked for. First, sprint planning, an hour with Priya, Marta, Kenji and Rachel, so room for 4. Design review is 2 hours with Marta, Rachel and Hannah, and it needs 6 seats because we put it on the big screen. Budget check-in is Marta and Rachel for an hour, 3 seats, and finance wants it on Friday. Hiring sync for Luis and Hannah and Vendor call for Rachel and Luis are an hour each, 3 seats each. Roadmap is Priya and Rachel for 2 hours on Monday, 3 seats. Retro is Tom, Marta, Kenji and Luis for an hour, 5 seats. And Onboarding, Kenji, Rachel and Luis, 2 hours, 3 seats, also on Monday. Fit in as many as you can and save it as schedule.csv.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "ana.ics": "use-cases/files/001/ana.ics",
-    "ben.ics": "use-cases/files/001/ben.ics",
-    "cleo.ics": "use-cases/files/001/cleo.ics",
-    "dev.ics": "use-cases/files/001/dev.ics",
-    "eve.ics": "use-cases/files/001/eve.ics",
-    "finn.ics": "use-cases/files/001/finn.ics",
-    "gia.ics": "use-cases/files/001/gia.ics"
+    "priya.ics": "use-cases/files/001/priya.ics",
+    "tom.ics": "use-cases/files/001/tom.ics",
+    "marta.ics": "use-cases/files/001/marta.ics",
+    "kenji.ics": "use-cases/files/001/kenji.ics",
+    "rachel.ics": "use-cases/files/001/rachel.ics",
+    "luis.ics": "use-cases/files/001/luis.ics",
+    "hannah.ics": "use-cases/files/001/hannah.ics"
   }
 }

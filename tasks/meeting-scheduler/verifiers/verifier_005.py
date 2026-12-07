@@ -3,16 +3,16 @@
 from schedule import check_file, expected
 
 # The rooms (name, seats) and meetings (title, attendees, hours, seats needed, day or None), as the message gives them.
-ROOMS = [('Oak', 4), ('Pine', 5), ('Elm', 8)]
+ROOMS = [('Snug', 4), ('Studio', 5), ('Boardroom', 8)]
 MEETINGS = [
-    ('Client kickoff', ['Cleo', 'Eve', 'Gia'], 1, 3, None),
-    ('Code review', ['Ana', 'Ben', 'Gia'], 1, 3, None),
-    ('Architecture', ['Ben', 'Eve'], 1, 3, 'Thursday'),
-    ('Standup deep dive', ['Ben', 'Cleo', 'Dev'], 1, 3, None),
-    ('QA triage', ['Ana', 'Dev'], 2, 3, None),
-    ('Release planning', ['Eve', 'Finn'], 2, 3, None),
-    ('Customer demo', ['Cleo', 'Dev'], 2, 2, 'Friday'),
-    ('Ops review', ['Ana', 'Ben', 'Dev', 'Gia'], 2, 7, None),
+    ('Client kickoff', ['Nadia', 'Ruth', 'Ines'], 1, 3, None),
+    ('Code review', ['Zoe', 'Felix', 'Ines'], 1, 3, None),
+    ('Architecture', ['Felix', 'Ruth'], 1, 3, 'Thursday'),
+    ('Standup deep dive', ['Felix', 'Nadia', 'Omar'], 1, 3, None),
+    ('QA triage', ['Zoe', 'Omar'], 2, 3, None),
+    ('Release planning', ['Ruth', 'Callum'], 2, 3, None),
+    ('Customer demo', ['Nadia', 'Omar'], 2, 2, 'Friday'),
+    ('Ops review', ['Zoe', 'Felix', 'Omar', 'Ines'], 2, 7, None),
 ]
 EXPECTED = expected("005", ROOMS, MEETINGS)
 
