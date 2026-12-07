@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-F8PT-CFVV,United Airlines,Economy,236.00,Available,No,Outbound,UA 2108,MIA,2027-01-25 07:50,IAD,2027-01-25 10:05,2h 15m
-ZYXN-XJ5V,American Airlines,Economy,219.00,Available,No,Outbound,AA 2625,MIA,2027-01-25 10:15,IAD,2027-01-25 12:30,2h 15m
-CCRJ-U2S4,United Airlines,Economy,248.00,Available,No,Outbound,UA 699,MIA,2027-01-25 13:40,IAD,2027-01-25 15:55,2h 15m
+F8PT-CFVV,United Airlines,Economy,236.00,Available,No,Outbound,UA 2108,MIA,{{+28d}} 07:50,IAD,{{+28d}} 10:05,2h 15m
+ZYXN-XJ5V,American Airlines,Economy,219.00,Available,No,Outbound,AA 2625,MIA,{{+28d}} 10:15,IAD,{{+28d}} 12:30,2h 15m
+CCRJ-U2S4,United Airlines,Economy,248.00,Available,No,Outbound,UA 699,MIA,{{+28d}} 13:40,IAD,{{+28d}} 15:55,2h 15m
