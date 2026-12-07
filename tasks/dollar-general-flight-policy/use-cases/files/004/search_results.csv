@@ -1,8 +1,8 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
 TVU3-QJFK,Alaska Airlines,Economy,238.00,Available,No,Outbound,AS 2487,SEA,{{+6d}} 07:20,DEN,{{+6d}} 10:50,2h 30m
 WFZZ-ZCKV,United Airlines,Economy,265.00,Available,No,Outbound,UA 2719,SEA,{{+6d}} 10:05,DEN,{{+6d}} 13:35,2h 30m
-EAZS-N5UN,Southwest Airlines,Economy,694.22,Available,No,Outbound,WN 1915,SEA,{{+6d}} 11:00,DEN,{{+6d}} 14:30,2h 30m
-5RXG-GQSU,WestJet,Economy,674.00,Available,No,Outbound,WS 1199,SEA,{{+6d}} 13:50,YYC,{{+6d}} 16:10,1h 20m
-5RXG-GQSU,WestJet,Economy,674.00,Available,No,Outbound,WS 2036,YYC,{{+6d}} 17:05,DEN,{{+6d}} 19:20,2h 15m
+EAZS-N5UN,Southwest Airlines,Economy,289.00,Available,No,Outbound,WN 1915,SEA,{{+6d}} 11:00,DEN,{{+6d}} 14:30,2h 30m
+5RXG-GQSU,WestJet,Economy,398.00,Available,No,Outbound,WS 1199,SEA,{{+6d}} 13:50,YYC,{{+6d}} 16:10,1h 20m
+5RXG-GQSU,WestJet,Economy,398.00,Available,No,Outbound,WS 2036,YYC,{{+6d}} 17:05,DEN,{{+6d}} 19:20,2h 15m
 JG53-XWEQ,Southwest Airlines,Economy,249.00,Available,No,Outbound,WN 2167,SEA,{{+6d}} 14:45,DEN,{{+6d}} 18:15,2h 30m
-KZL4-WK35,Alaska Airlines,Economy,700.96,Available,No,Outbound,AS 14,SEA,{{+6d}} 17:00,DEN,{{+6d}} 20:30,2h 30m
+KZL4-WK35,Alaska Airlines,Economy,274.00,Available,No,Outbound,AS 14,SEA,{{+6d}} 17:00,DEN,{{+6d}} 20:30,2h 30m
