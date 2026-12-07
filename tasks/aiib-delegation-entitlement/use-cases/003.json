@@ -1,0 +1,8 @@
+{
+  "prompt": "Bangkok mission for Climate and Environment, all three asked for business. Ana flies nonstop from Beijing, exactly 4 hours in the air, economy 560 or business 1,780 dollars. Arjun Mehta from Infrastructure joins from Hanoi on a 1h50 nonstop, 210 or 690. Jonas comes from Ulaanbaatar via Guangzhou, 3h30 and then 2h40 with a long layover in between, 640 or 2,050. No first class on any of them. Directory and units exports attached. What is each of them entitled to, what do they pay, and who signs off?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "staff_directory.csv": "use-cases/files/003/staff_directory.csv",
+    "org_units.csv": "use-cases/files/003/org_units.csv"
+  }
+}

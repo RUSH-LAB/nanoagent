@@ -1,0 +1,6 @@
+[project]
+name = "aiib-delegation-entitlement"
+version = "0.1.0"
+description = "The Python environment of every run of the aiib-delegation-entitlement task."
+requires-python = ">=3.13"
+dependencies = []

@@ -1,0 +1,9 @@
+{
+  "prompt": "Can you help me with this before I answer the travel desk? This is what Lin's office sent me:\n\n\"Hi Elena, for the green bond roadshow in Seoul, Lin Hao would like to fly first class. The hosts at the ministry have offered to cover first class for him, so it shouldn't cost the Bank anything. Thanks, Fatima\"\n\nThe Finance Department is organising and paying for the roadshow. Besides Lin it's me (I asked for business), Hugo Lam and Chen Wei in economy, and Kenji Watanabe in business. Chen flies in from Shanghai, everyone else from Beijing. The quote, the staff directory and the units list are attached. What is everyone entitled to, what do they pay, and who approves each trip?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "staff_directory.csv": "use-cases/files/004/staff_directory.csv",
+    "org_units.csv": "use-cases/files/004/org_units.csv",
+    "Seoul roadshow - flight options.eml": "use-cases/files/004/Seoul roadshow - flight options.eml"
+  }
+}

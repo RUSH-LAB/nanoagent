@@ -1,0 +1,9 @@
+{
+  "prompt": "Hi! Infrastructure is sending four people to Jakarta for the mission on 15 March. Yuki asked for business, Priya Nair from Climate is joining us and asked for first, Kwame is happy in economy, and Sam, who's coming straight from his site visit in Ho Chi Minh City, asked for business. I've put the travel desk's quote in the folder along with the staff directory and org units exports from the HR portal. Can you work out what everyone is entitled to, what they'd pay for anything above that, and who needs to sign off on each trip?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "staff_directory.csv": "use-cases/files/001/staff_directory.csv",
+    "org_units.csv": "use-cases/files/001/org_units.csv",
+    "Quote - Jakarta mission 15 March.eml": "use-cases/files/001/Quote - Jakarta mission 15 March.eml"
+  }
+}

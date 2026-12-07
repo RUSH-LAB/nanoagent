@@ -1,0 +1,9 @@
+{
+  "prompt": "The quote for our Ulaanbaatar evaluation mission is attached, with the HR directory and units files. Hassan and Ingrid Johansson asked for business, so did Julia Santos, who flies in from Tokyo, and I asked for first if at all possible. CEIU is planning and paying for the mission. Can you tell me everyone's entitlement, what each person would pay out of pocket, and who approves each trip?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "staff_directory.csv": "use-cases/files/005/staff_directory.csv",
+    "org_units.csv": "use-cases/files/005/org_units.csv",
+    "Ulaanbaatar evaluation mission - quote.eml": "use-cases/files/005/Ulaanbaatar evaluation mission - quote.eml"
+  }
+}

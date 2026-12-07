@@ -1,0 +1,40 @@
+Staff No.,Name,Position Title,Grade,Unit,Reports To (Staff No.)
+1001,Amara Osei,President,President,OOP,
+1002,Daniel Wu,Chief of Staff,Director,OOP,1001
+1003,Hannah Kim,Executive Assistant,Associate,OOP,1002
+1010,Lin Hao,"Vice President, Investment Operations",Vice President,IOO,1001
+1011,Fatima Zahra,"Director, Operations Coordination",Director,IOO,1010
+1012,Ravi Menon,Operations Officer,Professional,IOO,1011
+1020,Arjun Mehta,"Director General, Infrastructure",Director General,INF,1010
+1021,Tomas Berg,"Manager, Energy",Manager,INF,1020
+1022,Rita Gomes,"Manager, Portfolio and Budget",Manager,INF,1020
+1023,Lena Fischer,Senior Investment Officer,Senior Professional,INF,1021
+1024,Sam Okafor,Investment Associate,Associate,INF,1023
+1025,Yuki Sato,Investment Officer,Professional,INF,1021
+1026,Kwame Asante,Principal Investment Officer,Senior Professional,INF,1020
+1030,Beatriz Costa,"Director General, Climate and Environment",Director General,ENV,1010
+1031,Priya Nair,"Manager, Climate Finance",Manager,ENV,1030
+1032,Omar Haddad,Senior Climate Specialist,Senior Professional,ENV,1031
+1033,Ana Ruiz,Climate Analyst,Professional,ENV,1032
+1034,Jonas Weber,Environmental Specialist,Professional,ENV,1031
+1040,Sophie Laurent,Chief Financial Officer,Director General,FIN,1001
+1041,Grace Liu,"Director, Treasury",Director,FIN,1040
+1042,Hugo Lam,"Manager, Budget",Manager,FIN,1041
+1043,Elena Petrova,Treasury Officer,Professional,FIN,1041
+1044,Marco Bianchi,Senior Treasury Specialist,Senior Professional,FIN,1041
+1045,Aisha Bello,Treasury Associate,Associate,FIN,1044
+1050,Kenji Watanabe,Chief Risk Officer,Director General,RSK,1001
+1051,Chen Wei,"Manager, Credit Risk",Manager,RSK,1050
+1052,Sofia Rossi,Risk Officer,Professional,RSK,1051
+1060,Olivia Grant,General Counsel,Director General,LEG,1001
+1061,Noura Saleh,"Director, Legal Operations",Director,LEG,1060
+1062,Peter Novak,Senior Counsel,Senior Professional,LEG,1061
+1070,Hassan Qureshi,"Head, Complaints-resolution, Evaluation and Integrity Unit",Director,CEIU,1001
+1071,Laila Karimi,Integrity Officer,Professional,CEIU,1070
+1080,Mariam Haidari,"Director, Human Resources",Director,HR,1090
+1081,Diego Alvarez,"Manager, Learning and Development",Manager,HR,1080
+1082,Nina Popescu,Learning Specialist,Professional,HR,1081
+1090,Erik Lindqvist,"Vice President, Corporate",Vice President,CRP,1001
+1091,Tariq Aziz,"Director, Corporate Services",Director,CRP,1090
+1100,Ingrid Johansson,"Head, Economics Unit",Director,EAU,1001
+1101,Julia Santos,Senior Economist,Senior Professional,EAU,1100

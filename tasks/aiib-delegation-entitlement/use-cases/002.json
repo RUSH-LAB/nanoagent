@@ -1,0 +1,9 @@
+{
+  "prompt": "hi, I'm organising our Learning and Development course in Singapore next month and need to sort out the flights before the travel desk's hold runs out. Sophie Laurent and Aisha Bello from Finance are attending as participants. Diego and I are going too, him to teach and me to run the logistics, so we're both on mission. Sophie, Aisha and Diego all asked for business, I'm fine with economy. HR is paying for the whole thing. The travel desk's reply is in the folder with the staff directory and the units list. What cabin is each of us entitled to, does anyone have to pay extra, and who has to approve each trip?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "staff_directory.csv": "use-cases/files/002/staff_directory.csv",
+    "org_units.csv": "use-cases/files/002/org_units.csv",
+    "RE_ Singapore course flights.eml": "use-cases/files/002/RE_ Singapore course flights.eml"
+  }
+}

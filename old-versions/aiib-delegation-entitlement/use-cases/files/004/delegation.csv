@@ -1,6 +1,0 @@
-traveler,purpose,requested_cabin,leg_minutes,economy_fare,business_fare,first_fare
-E4,mission,first,230,800.00,2600.00,5100.00
-E5,mission,business,230+15,820.00,2650.00,5200.00
-E6,mission,business,239,790.00,2500.00,4900.00
-E3,training,business,239,790.00,2500.00,4900.00
-E8,mission,first,300,1010.00,2990.00,5600.00
