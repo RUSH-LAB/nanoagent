@@ -1,5 +1,5 @@
 {
-  "prompt": "Graham Pike, one of our applications engineers, has the customer design review in San Francisco and needs to fly Boston to San Francisco on {{+21d|%A, %B %-d}}. He wrote: \"I'd like to leave around 8 in the morning. Nonstop or a connection, whatever the policy calls for.\" Economy. The search results are attached. Which one do I book?",
+  "prompt": "Graham Pike (applications engineer) is flying out for the customer design review in San Francisco, Boston to SFO on {{+21d|%A, %B %-d}}, economy. He'd like to leave around 8 in the morning and said nonstop or connection, he'll go with whatever the policy says. Search results attached, which one should I book?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

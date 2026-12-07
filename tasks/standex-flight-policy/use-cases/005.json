@@ -1,5 +1,5 @@
 {
-  "prompt": "Arjun Mehta, Supplier Development Manager, needs Chicago O'Hare to Hong Kong on {{+28d|%A, %B %-d}}, for the supplier development program. He said: \"Business class please, it's a very long flight.\" Nobody has signed anything for this trip yet. The search results are attached. What do I do?",
+  "prompt": "Arjun Mehta (Supplier Development Manager) is going to Hong Kong for the supplier development program, out of Chicago O'Hare on {{+28d|%A, %B %-d}}. He wants business class, says it's a very long flight. Nobody has signed anything for this trip yet. The options are attached. What do I do?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

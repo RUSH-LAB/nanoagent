@@ -1,5 +1,5 @@
 {
-  "prompt": "Nora Alvarez in Marketing Communications is working our booth at the trade show in Las Vegas, and her husband Ben would like to come along and see the sights while she's working. Can I book his flight, Boston to Las Vegas on {{+28d|%A, %B %-d}}, economy, on the company account? Search results attached.",
+  "prompt": "Quick question before I book. Nora Alvarez in Marketing Communications is working our booth at the Las Vegas trade show, and her husband Ben wants to come along and see the sights while she works. Can I put his flight on the company account? Boston to Las Vegas, {{+28d|%A, %B %-d}}, economy. I've attached the search.",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

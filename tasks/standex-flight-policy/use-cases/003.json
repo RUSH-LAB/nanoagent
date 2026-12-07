@@ -1,5 +1,5 @@
 {
-  "prompt": "Rita Szabo, our purchasing manager, has a supplier visit in Atlanta and flies Boston to Atlanta on {{+24d|%A, %B %-d}}. She asked: \"Please put me on Delta, I collect their miles.\" Economy, no particular time. The search is attached. Which flight do I buy?",
+  "prompt": "Rita Szabo (purchasing) is visiting a supplier in Atlanta, Boston to Atlanta on {{+24d|%A, %B %-d}}. Any time of day, economy. Her one request: \"Please put me on Delta, I collect their miles.\" Which flight do I buy? Search attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
