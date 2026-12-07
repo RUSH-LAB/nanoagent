@@ -1,5 +1,5 @@
 {
-  "prompt": "my advisor thinks some pair of topics shows up together in at least 13 of the AMTA papers. amta_concepts.csv has every AMTA paper we've tagged, taxonomy.csv is our taxonomy. is that right, and which pairs?",
+  "prompt": "my advisor thinks some pair of topics shows up together in at least 13 of the AMTA papers. attached is every AMTA paper we've tagged, plus our taxonomy. is that right, and which pairs?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "amta_concepts.csv": "use-cases/files/003/amta_concepts.csv",
