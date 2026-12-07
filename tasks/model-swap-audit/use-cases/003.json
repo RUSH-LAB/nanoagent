@@ -1,5 +1,5 @@
 {
-  "prompt": "audit api_log.jsonl vs references.json -> audit.csv. heads up, not all of these were run at temp 0",
+  "prompt": "audit api_log.jsonl vs references.json and save it as audit.csv. heads up, not all of these were run at temp 0",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "references.json": "use-cases/files/003/references.json",

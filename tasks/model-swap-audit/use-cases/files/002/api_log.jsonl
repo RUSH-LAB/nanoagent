@@ -1,0 +1,6 @@
+{"call_id": "c01", "model": "helios-405b", "prompt_id": "p1", "temperature": 0.0, "output": "Canberra."}
+{"call_id": "c02", "model": "helios-405b", "prompt_id": "p2", "temperature": 0.0, "output": "After 11 comes 17."}
+{"call_id": "c03", "model": "atlas-7b", "prompt_id": "p4", "temperature": 0.0, "output": "391"}
+{"call_id": "c04", "model": "helios-405b", "prompt_id": "p5", "temperature": 0.0, "output": "...jumps over the lazy dog."}
+{"call_id": "c05", "model": "borealis-13b", "prompt_id": "p1", "temperature": 0.0, "output": "Canberra"}
+{"call_id": "c06", "model": "helios-405b", "prompt_id": "u2", "temperature": 0.0, "output": "Try Middlemarch by George Eliot."}

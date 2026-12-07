@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you audit the calls in api_log.jsonl against references.json and save audit.csv? Some of them claim helios-405b, which isn't one of our benchmarked models.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "references.json": "use-cases/files/002/references.json",
+    "api_log.jsonl": "use-cases/files/002/api_log.jsonl"
+  }
+}

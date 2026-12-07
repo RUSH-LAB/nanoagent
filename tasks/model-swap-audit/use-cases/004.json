@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm auditing a reseller. Probe references are in references.json, their call log is api_log.jsonl. For each call I need genuine, swapped, unknown or unverifiable, and which known models it matches. Put it in audit.csv please. (I noticed two of the models give the same answer on one probe.)",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "references.json": "use-cases/files/004/references.json",
+    "api_log.jsonl": "use-cases/files/004/api_log.jsonl"
+  }
+}

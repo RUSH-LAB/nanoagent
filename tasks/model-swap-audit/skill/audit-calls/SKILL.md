@@ -18,7 +18,7 @@ You get the known models with each one's exact output for every probe prompt at 
 
 Read outputs exactly as stored (from the file with code, not by eye), so trailing spaces and punctuation are not lost.
 
-## The result
+## Output format
 
 Save `audit.csv` in the working folder with the header
 
