@@ -78,5 +78,9 @@
     "valid": false,
     "category": "live service, pending",
     "reason": "the answer is a conversion at the ECB euro reference rates of a past date, from a public live service whose answer for a case is fixed; the submission reads a saved snapshot of the ECB's history (verifier/data.py, built from eurofxref-hist.csv), a saved copy of the service's records"
-  }
+  },
+  "gitignore-decision-explainer": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "the person's question is what git ignores, but the submission's rules (verifier/rules.py) are an invented subset that git contradicts: a pattern without a slash matches only at the root, * crosses /, a negation re-includes a file inside an excluded directory, and a directory pattern matches a file; nothing in it computes git's real decision"  }
 }
