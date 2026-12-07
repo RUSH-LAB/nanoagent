@@ -1,0 +1,600 @@
+2026-10-31T12:00:00Z INFO auth Token refreshed for user 191922 expires in 244605 seconds
+2026-10-31T12:00:01Z ERROR gateway Upstream 10.27.129.214:37513 refused connection on retry 108835 of 5
+2026-10-31T12:00:02Z INFO auth Token refreshed for user 153884 expires in 738572 seconds
+2026-10-31T12:00:03Z INFO payments Charge 0a76c7c9-848d-bf48-cc9c-f4d67c6a8634 captured amount 710.39 currency "USD"
+2026-10-31T12:00:04Z WARN search Cache miss ratio 88.87 above threshold 246.48
+2026-10-31T12:00:05Z INFO auth User 562318 logged in from 10.185.84.233 session 821b3df6-ab5e-fe81-1207-35f893d31e5b
+2026-10-31T12:00:06Z INFO gateway GET /api/orders/700241 returned 200 in 4165ms
+2026-10-31T12:00:07Z INFO search Query "promo refund" returned 335776 hits in 3252ms
+2026-10-31T12:00:08Z INFO search Query "invoice invoice" returned 728053 hits in 6207ms
+2026-10-31T12:00:09Z INFO gateway Accepted connection from 10.102.107.138:22561
+2026-10-31T12:00:10Z INFO inventory Reserved 422038 units of sku 9bf2953642 in warehouse 771143
+2026-10-31T12:00:11Z INFO notifier Sent email to user 269361 with template "zulu echo"
+2026-10-31T12:00:12Z INFO search Query "refund kilo" returned 221594 hits in 3314ms
+2026-10-31T12:00:13Z INFO orders Order 64a9319b-fa4b-104f-c10e-f32920d975a5 created with 366389 items total 24.44
+2026-10-31T12:00:14Z INFO gateway GET /api/orders/820094 returned 200 in 5039ms
+2026-10-31T12:00:15Z ERROR orders Database timeout after 863ms on shard 778271 query 0xb754
+2026-10-31T12:00:16Z INFO search Query "promo refund" returned 926525 hits in 7397ms
+2026-10-31T12:00:17Z INFO gateway GET /api/orders/795836 returned 200 in 854ms
+2026-10-31T12:00:18Z INFO billing Invoice 528355 generated for account 0xf98f
+2026-10-31T12:00:19Z INFO auth User 443914 logged in from 10.193.212.104 session a633a5cf-6f51-724b-34d7-cb56989381da
+2026-10-31T12:00:20Z INFO billing Invoice 700762 generated for account 0xc519
+2026-10-31T12:00:21Z ERROR auth Token signature invalid for session 21f4ee7f-3d29-9c1a-fcdd-1aa233ca930a from 10.180.86.187
+2026-10-31T12:00:22Z WARN search Cache miss ratio 160.27 above threshold 383.90
+2026-10-31T12:00:23Z INFO gateway GET /api/orders/906269 returned 200 in 4407ms
+2026-10-31T12:00:24Z WARN auth Failed login for user "zulu invoice" from 10.178.218.203
+2026-10-31T12:00:25Z INFO orders Order d1b33db8-f7a0-2917-d147-a891030bf408 created with 337113 items total 500.37
+2026-10-31T12:00:26Z INFO gateway GET /api/orders/360144 returned 200 in 6948ms
+2026-10-31T12:00:27Z WARN auth Failed login for user "alpha alpha" from 10.51.99.111
+2026-10-31T12:00:28Z INFO search Query "quota promo" returned 850713 hits in 8973ms
+2026-10-31T12:00:29Z INFO gateway GET /api/orders/437262 returned 200 in 1540ms
+2026-10-31T12:00:30Z INFO gateway GET /api/orders/313924 returned 200 in 3180ms
+2026-10-31T12:00:31Z INFO notifier Sent email to user 71081 with template "bravo invoice"
+2026-10-31T12:00:32Z ERROR gateway Upstream 10.19.56.35:25176 refused connection on retry 778508 of 5
+2026-10-31T12:00:33Z INFO payments Charge 23f315f0-ec60-d6f7-f42e-76a593ffbf0e captured amount 485.67 currency "USD"
+2026-10-31T12:00:34Z WARN auth Failed login for user "echo alpha" from 10.102.20.67
+2026-10-31T12:00:35Z INFO gateway Accepted connection from 10.224.239.172:6853
+2026-10-31T12:00:36Z INFO auth User 46051 logged in from 10.141.165.191 session c8e7f1ea-fd3a-1107-38b5-788f53460b56
+2026-10-31T12:00:37Z INFO auth Token refreshed for user 810882 expires in 818861 seconds
+2026-10-31T12:00:38Z INFO search Query "quota delta" returned 227681 hits in 8633ms
+2026-10-31T12:00:39Z INFO gateway GET /api/orders/132019 returned 200 in 5173ms
+2026-10-31T12:00:40Z INFO gateway Accepted connection from 10.132.68.83:5072
+2026-10-31T12:00:41Z INFO orders Order 3fad0c6e-8b30-cade-139d-b0fa75573213 created with 904581 items total 531.64
+2026-10-31T12:00:42Z INFO payments Charge 926847ca-0890-dd36-0d20-93e21b20e03a captured amount 415.39 currency "USD"
+2026-10-31T12:00:43Z INFO gateway GET /api/orders/14886 returned 200 in 3006ms
+2026-10-31T12:00:44Z INFO search Query "quota invoice" returned 296375 hits in 2815ms
+2026-10-31T12:00:45Z INFO notifier Sent email to user 30427 with template "cart alpha"
+2026-10-31T12:00:46Z INFO gateway GET /api/orders/175492 returned 200 in 587ms
+2026-10-31T12:00:47Z INFO auth User 827964 logged in from 10.108.49.190 session 89a2b896-64a3-4e65-62ee-e3686d8d9d0f
+2026-10-31T12:00:48Z INFO auth User 889689 logged in from 10.53.13.33 session ac935d90-38f8-2cdc-9115-a402d66dd58c
+2026-10-31T12:00:49Z INFO billing Invoice 177408 generated for account 0x4a18
+2026-10-31T12:00:50Z WARN inventory Stock for sku 7807a3fcbe below 701231 units
+2026-10-31T12:00:51Z WARN gateway Slow upstream 10.232.216.33:36359 took 8697ms
+2026-10-31T12:00:52Z INFO gateway Accepted connection from 10.193.64.252:55787
+2026-10-31T12:00:53Z WARN gateway Slow upstream 10.249.25.26:45436 took 638ms
+2026-10-31T12:00:54Z ERROR billing Failed to write /var/lib/billing/batch-851/part-43.parquet with disk usage 670.62 percent
+2026-10-31T12:00:55Z INFO auth Token refreshed for user 77286 expires in 901001 seconds
+2026-10-31T12:00:56Z ERROR payments Payment provider returned 502 for charge 6631622c-133b-b48d-af13-c7d4ee003c5a
+2026-10-31T12:00:57Z WARN gateway Slow upstream 10.235.218.244:3201 took 4104ms
+2026-10-31T12:00:58Z INFO auth User 420970 logged in from 10.173.37.116 session 5731a370-7ea9-e16c-c50c-b3a923a8fb1f
+2026-10-31T12:00:59Z INFO gateway Accepted connection from 10.58.141.83:45914
+2026-10-31T12:01:00Z INFO auth User 522035 logged in from 10.37.231.71 session 81080e2f-5659-8582-9160-b9cf79fb8ff5
+2026-10-31T12:01:01Z WARN auth Failed login for user "delta cart" from 10.36.133.131
+2026-10-31T12:01:02Z INFO orders Order 98fa17ee-0c60-cce1-4da0-439a404c245f created with 727193 items total 186.43
+2026-10-31T12:01:03Z WARN search Cache miss ratio 687.93 above threshold 0.59
+2026-10-31T12:01:04Z INFO gateway GET /api/orders/143313 returned 200 in 4435ms
+2026-10-31T12:01:05Z INFO auth Token refreshed for user 947240 expires in 880076 seconds
+2026-10-31T12:01:06Z INFO gateway GET /api/orders/122807 returned 200 in 2758ms
+2026-10-31T12:01:07Z INFO billing Invoice 547128 generated for account 0xead0
+2026-10-31T12:01:08Z INFO gateway Accepted connection from 10.238.151.245:59003
+2026-10-31T12:01:09Z INFO search Query "alpha quota" returned 994736 hits in 6376ms
+2026-10-31T12:01:10Z INFO gateway GET /api/orders/41177 returned 200 in 726ms
+2026-10-31T12:01:11Z INFO gateway GET /api/orders/211100 returned 200 in 8464ms
+2026-10-31T12:01:12Z ERROR billing Failed to write /var/lib/billing/batch-868/part-42.parquet with disk usage 48.62 percent
+2026-10-31T12:01:13Z INFO gateway GET /api/orders/799731 returned 200 in 1840ms
+2026-10-31T12:01:14Z INFO gateway GET /api/orders/606458 returned 200 in 8197ms
+2026-10-31T12:01:15Z INFO gateway GET /api/orders/635517 returned 200 in 3724ms
+2026-10-31T12:01:16Z INFO inventory Reserved 792604 units of sku 57e72840b0 in warehouse 516334
+2026-10-31T12:01:17Z INFO gateway GET /api/orders/495232 returned 200 in 3737ms
+2026-10-31T12:01:18Z WARN gateway Slow upstream 10.41.52.211:64865 took 1474ms
+2026-10-31T12:01:19Z INFO notifier Sent email to user 454751 with template "invoice alpha"
+2026-10-31T12:01:20Z INFO gateway Accepted connection from 10.68.196.42:12446
+2026-10-31T12:01:21Z WARN auth Failed login for user "bravo quota" from 10.90.239.160
+2026-10-31T12:01:22Z INFO billing Invoice 644593 generated for account 0x7bd2
+2026-10-31T12:01:23Z INFO auth User 647467 logged in from 10.134.181.183 session 92025b42-3c04-fb1b-7a03-6ae75a0e56ef
+2026-10-31T12:01:24Z INFO search Query "refund kilo" returned 827142 hits in 354ms
+2026-10-31T12:01:25Z INFO auth Token refreshed for user 909603 expires in 676669 seconds
+2026-10-31T12:01:26Z WARN gateway Slow upstream 10.39.150.54:39815 took 8967ms
+2026-10-31T12:01:27Z INFO orders Order ec102d44-0541-2b87-812b-83cc4eeb30ee created with 569650 items total 591.50
+2026-10-31T12:01:28Z WARN inventory Stock for sku 9563729483 below 428153 units
+2026-10-31T12:01:29Z INFO gateway GET /api/orders/487120 returned 200 in 7888ms
+2026-10-31T12:01:30Z INFO gateway GET /api/orders/173096 returned 200 in 6103ms
+2026-10-31T12:01:31Z INFO notifier Sent email to user 272613 with template "quota echo"
+2026-10-31T12:01:32Z INFO orders Order 6e8419e8-5e7c-76df-2730-d7732e32f068 created with 751853 items total 575.75
+2026-10-31T12:01:33Z INFO auth User 216871 logged in from 10.69.161.195 session cb349b1a-7075-88a5-aaca-44584560fe65
+2026-10-31T12:01:34Z WARN inventory Stock for sku 99eb62e5af below 922814 units
+2026-10-31T12:01:35Z INFO gateway Accepted connection from 10.33.45.221:53745
+2026-10-31T12:01:36Z ERROR gateway Upstream 10.67.183.129:32344 refused connection on retry 217385 of 5
+2026-10-31T12:01:37Z INFO gateway GET /api/orders/307543 returned 200 in 2189ms
+2026-10-31T12:01:38Z INFO auth User 585555 logged in from 10.71.170.89 session 3273f41c-e5e5-e8ff-4d16-beeca4fdf336
+2026-10-31T12:01:39Z INFO gateway Accepted connection from 10.200.127.196:42195
+2026-10-31T12:01:40Z INFO gateway Accepted connection from 10.130.36.33:36545
+2026-10-31T12:01:41Z INFO search Query "kilo kilo" returned 411601 hits in 5180ms
+2026-10-31T12:01:42Z INFO orders Order d64c9783-12f8-7f48-6be2-11f8d32b3ee0 created with 846508 items total 756.76
+2026-10-31T12:01:43Z INFO orders Order d2dd1ba9-9161-f85f-f30b-4cfaad0516d9 created with 606844 items total 414.98
+2026-10-31T12:01:44Z INFO orders Order bfdfa885-c4fb-e9e8-2de1-174f609ef672 created with 864911 items total 287.51
+2026-10-31T12:01:45Z ERROR auth Token signature invalid for session 39e8fde5-020a-21a1-446c-eae1fb958042 from 10.195.118.132
+2026-10-31T12:01:46Z INFO inventory Reserved 564291 units of sku 262813b9c9 in warehouse 859401
+2026-10-31T12:01:47Z INFO gateway GET /api/orders/527394 returned 200 in 5185ms
+2026-10-31T12:01:48Z INFO gateway GET /api/orders/479921 returned 200 in 1130ms
+2026-10-31T12:01:49Z INFO gateway GET /api/orders/939282 returned 200 in 7208ms
+2026-10-31T12:01:50Z INFO notifier Sent email to user 950321 with template "refund echo"
+2026-10-31T12:01:51Z WARN auth Failed login for user "kilo promo" from 10.185.60.17
+2026-10-31T12:01:52Z INFO auth User 67279 logged in from 10.24.90.193 session 816cae73-9cb9-c48b-a2ad-77e560dc47f7
+2026-10-31T12:01:53Z INFO gateway GET /api/orders/143317 returned 200 in 6322ms
+2026-10-31T12:01:54Z INFO search Query "lima kilo" returned 712580 hits in 1942ms
+2026-10-31T12:01:55Z INFO inventory Reserved 865471 units of sku 2f606edc42 in warehouse 548358
+2026-10-31T12:01:56Z INFO orders Order 758c933d-9c37-49ef-c325-1f9261146bec created with 744088 items total 881.55
+2026-10-31T12:01:57Z INFO search Query "quota promo" returned 38472 hits in 7052ms
+2026-10-31T12:01:58Z INFO gateway Accepted connection from 10.188.154.219:5122
+2026-10-31T12:01:59Z INFO auth Token refreshed for user 972834 expires in 318557 seconds
+2026-10-31T12:02:00Z INFO search Query "bravo lima" returned 274007 hits in 300ms
+2026-10-31T12:02:01Z INFO inventory Reserved 665408 units of sku 320b44de65 in warehouse 516402
+2026-10-31T12:02:02Z WARN auth Failed login for user "delta lima" from 10.122.71.193
+2026-10-31T12:02:03Z WARN gateway Slow upstream 10.185.153.88:38020 took 3532ms
+2026-10-31T12:02:04Z INFO gateway GET /api/orders/785478 returned 200 in 7722ms
+2026-10-31T12:02:05Z INFO orders Order 671507ed-3cac-4f11-b419-71095b34f4b1 created with 405729 items total 980.29
+2026-10-31T12:02:06Z INFO gateway GET /api/orders/702127 returned 200 in 1723ms
+2026-10-31T12:02:07Z INFO notifier Sent email to user 968105 with template "cart bravo"
+2026-10-31T12:02:08Z INFO search Query "delta zulu" returned 560125 hits in 815ms
+2026-10-31T12:02:09Z INFO gateway Accepted connection from 10.224.250.137:12645
+2026-10-31T12:02:10Z INFO orders Order c18f5ad0-3ddd-afcc-9380-1cbca1b65063 created with 553853 items total 535.52
+2026-10-31T12:02:11Z INFO auth User 484592 logged in from 10.85.35.10 session 7f9fbe53-7d98-5f6c-5666-255c681e7097
+2026-10-31T12:02:12Z INFO gateway GET /api/orders/290076 returned 200 in 7983ms
+2026-10-31T12:02:13Z WARN inventory Stock for sku 84c8e602bb below 926047 units
+2026-10-31T12:02:14Z INFO search Query "kilo cart" returned 78651 hits in 1741ms
+2026-10-31T12:02:15Z WARN auth Failed login for user "bravo delta" from 10.219.235.220
+2026-10-31T12:02:16Z INFO gateway GET /api/orders/669475 returned 200 in 7702ms
+2026-10-31T12:02:17Z WARN auth Failed login for user "zulu echo" from 10.139.124.170
+2026-10-31T12:02:18Z INFO auth Token refreshed for user 125455 expires in 119475 seconds
+2026-10-31T12:02:19Z INFO gateway GET /api/orders/93723 returned 200 in 2106ms
+2026-10-31T12:02:20Z WARN auth Failed login for user "invoice quota" from 10.19.255.5
+2026-10-31T12:02:21Z INFO auth User 925674 logged in from 10.103.173.142 session 1bb4bc8c-a349-b31b-8ad3-3740add3adf5
+2026-10-31T12:02:22Z INFO search Query "invoice kilo" returned 956207 hits in 1627ms
+2026-10-31T12:02:23Z INFO search Query "cart invoice" returned 340335 hits in 5285ms
+2026-10-31T12:02:24Z INFO billing Invoice 523133 generated for account 0xd92e
+2026-10-31T12:02:25Z INFO payments Charge 16259276-53fa-bbde-c8d8-a85028918fda captured amount 893.28 currency "USD"
+2026-10-31T12:02:26Z WARN inventory Stock for sku 2f85916159 below 36505 units
+2026-10-31T12:02:27Z INFO inventory Reserved 160846 units of sku 9bd8bcabec in warehouse 986096
+2026-10-31T12:02:28Z WARN gateway Slow upstream 10.189.230.161:41167 took 2088ms
+2026-10-31T12:02:29Z ERROR billing Failed to write /var/lib/billing/batch-596/part-42.parquet with disk usage 388.59 percent
+2026-10-31T12:02:30Z INFO orders Order 1f13a8f8-d669-134c-b66a-1ae4ddd427bc created with 383045 items total 766.94
+2026-10-31T12:02:31Z INFO gateway GET /api/orders/840773 returned 200 in 6850ms
+2026-10-31T12:02:32Z INFO search Query "zulu invoice" returned 410829 hits in 1998ms
+2026-10-31T12:02:33Z INFO gateway GET /api/orders/378406 returned 200 in 6130ms
+2026-10-31T12:02:34Z ERROR payments Payment provider returned 502 for charge f95958c4-7dd4-0d5f-c859-5c8030bcd1df
+2026-10-31T12:02:35Z INFO auth Token refreshed for user 993148 expires in 583510 seconds
+2026-10-31T12:02:36Z INFO billing Invoice 308342 generated for account 0x87db
+2026-10-31T12:02:37Z INFO auth User 489488 logged in from 10.5.164.210 session 26675f10-e3d5-35d0-270d-3854dfc26c16
+2026-10-31T12:02:38Z WARN inventory Stock for sku 40a727aa80 below 317171 units
+2026-10-31T12:02:39Z INFO auth Token refreshed for user 361727 expires in 2276 seconds
+2026-10-31T12:02:40Z WARN inventory Stock for sku 915871d058 below 344970 units
+2026-10-31T12:02:41Z INFO notifier Sent email to user 191741 with template "promo kilo"
+2026-10-31T12:02:42Z WARN auth Failed login for user "promo refund" from 10.152.80.115
+2026-10-31T12:02:43Z ERROR payments Payment provider returned 502 for charge 8cbb8e2e-4bef-180e-50e4-5bdd8a7824dc
+2026-10-31T12:02:44Z INFO gateway GET /api/orders/312331 returned 200 in 6851ms
+2026-10-31T12:02:45Z INFO orders Order af5b2da8-578a-3343-6846-ea5219c2d349 created with 54418 items total 844.23
+2026-10-31T12:02:46Z INFO notifier Sent email to user 535487 with template "lima kilo"
+2026-10-31T12:02:47Z INFO search Query "alpha zulu" returned 544140 hits in 4269ms
+2026-10-31T12:02:48Z WARN inventory Stock for sku 4ad9a9d9bf below 983333 units
+2026-10-31T12:02:49Z WARN auth Failed login for user "alpha delta" from 10.105.187.68
+2026-10-31T12:02:50Z INFO search Query "zulu bravo" returned 842623 hits in 8588ms
+2026-10-31T12:02:51Z INFO payments Charge fb9d5943-a5ae-e97f-6aa9-05e2b8af5da2 captured amount 618.20 currency "USD"
+2026-10-31T12:02:52Z INFO search Query "kilo promo" returned 783106 hits in 1842ms
+2026-10-31T12:02:53Z INFO search Query "kilo lima" returned 726203 hits in 3196ms
+2026-10-31T12:02:54Z INFO orders Order 54bba16b-5c8d-e922-3741-660ec5e7aedc created with 230308 items total 349.08
+2026-10-31T12:02:55Z WARN gateway Slow upstream 10.21.88.247:25435 took 2904ms
+2026-10-31T12:02:56Z INFO gateway GET /api/orders/800645 returned 200 in 6590ms
+2026-10-31T12:02:57Z INFO orders Order a064d0c6-0121-1b4c-afe1-d2ed7ff762fa created with 307481 items total 307.55
+2026-10-31T12:02:58Z INFO auth User 629961 logged in from 10.121.217.169 session 60974d36-9ecc-f3d3-a649-95144def4bd6
+2026-10-31T12:02:59Z INFO inventory Reserved 932367 units of sku 713d94da05 in warehouse 116064
+2026-10-31T12:03:00Z INFO orders Order 6be1ec2d-514b-3f5b-df66-ab775ff4b62c created with 265383 items total 495.26
+2026-10-31T12:03:01Z INFO gateway Accepted connection from 10.118.210.237:24579
+2026-10-31T12:03:02Z INFO gateway Accepted connection from 10.157.13.2:24936
+2026-10-31T12:03:03Z INFO notifier Sent email to user 24165 with template "zulu alpha"
+2026-10-31T12:03:04Z INFO payments Charge ff1399dc-a280-d971-6468-28c2d343bb0d captured amount 371.60 currency "USD"
+2026-10-31T12:03:05Z INFO notifier Sent email to user 538511 with template "echo quota"
+2026-10-31T12:03:06Z INFO orders Order b2912d72-da36-ec75-7ffd-3fbd61e5c223 created with 590993 items total 134.87
+2026-10-31T12:03:07Z INFO gateway GET /api/orders/508672 returned 200 in 1413ms
+2026-10-31T12:03:08Z INFO gateway GET /api/orders/842943 returned 200 in 3823ms
+2026-10-31T12:03:09Z WARN inventory Stock for sku 6f9abe5c36 below 990566 units
+2026-10-31T12:03:10Z INFO auth Token refreshed for user 998199 expires in 685046 seconds
+2026-10-31T12:03:11Z INFO gateway GET /api/orders/402557 returned 200 in 515ms
+2026-10-31T12:03:12Z INFO notifier Sent email to user 116154 with template "quota refund"
+2026-10-31T12:03:13Z ERROR billing Failed to write /var/lib/billing/batch-175/part-30.parquet with disk usage 438.01 percent
+2026-10-31T12:03:14Z INFO orders Order 7a5881bc-0374-421d-6fab-50fc41377181 created with 705082 items total 107.16
+2026-10-31T12:03:15Z INFO gateway Accepted connection from 10.101.157.211:32467
+2026-10-31T12:03:16Z ERROR inventory Lock wait exceeded on row 175698 trace 5d6e62da5b
+2026-10-31T12:03:17Z INFO search Query "echo refund" returned 541331 hits in 409ms
+2026-10-31T12:03:18Z INFO gateway Accepted connection from 10.250.118.59:59204
+2026-10-31T12:03:19Z INFO payments Charge 4e2c2246-279d-7e12-9afd-3f6e5e40690f captured amount 229.76 currency "USD"
+2026-10-31T12:03:20Z INFO gateway GET /api/orders/138613 returned 200 in 2318ms
+2026-10-31T12:03:21Z INFO search Query "bravo delta" returned 208753 hits in 5236ms
+2026-10-31T12:03:22Z INFO orders Order de9e93aa-fc87-317c-716c-ca70d4a40bd4 created with 567220 items total 73.20
+2026-10-31T12:03:23Z INFO gateway GET /api/orders/291783 returned 200 in 6628ms
+2026-10-31T12:03:24Z INFO inventory Reserved 140682 units of sku 6e52edb843 in warehouse 216976
+2026-10-31T12:03:25Z ERROR billing Failed to write /var/lib/billing/batch-775/part-74.parquet with disk usage 339.81 percent
+2026-10-31T12:03:26Z INFO auth Token refreshed for user 837815 expires in 141125 seconds
+2026-10-31T12:03:27Z INFO auth Token refreshed for user 149851 expires in 892826 seconds
+2026-10-31T12:03:28Z INFO notifier Sent email to user 875162 with template "lima bravo"
+2026-10-31T12:03:29Z INFO orders Order 03e2561a-98fa-72ee-ac17-9a65e5425007 created with 900734 items total 259.44
+2026-10-31T12:03:30Z INFO search Query "bravo invoice" returned 533374 hits in 5864ms
+2026-10-31T12:03:31Z ERROR orders Database timeout after 3441ms on shard 725481 query 0xe226
+2026-10-31T12:03:32Z ERROR auth Token signature invalid for session 5f968055-085d-21b9-5ad0-48f3ebc384ce from 10.233.150.204
+2026-10-31T12:03:33Z INFO gateway GET /api/orders/69033 returned 200 in 7358ms
+2026-10-31T12:03:34Z INFO auth Token refreshed for user 52230 expires in 994790 seconds
+2026-10-31T12:03:35Z INFO auth User 79300 logged in from 10.131.78.200 session 31abc0c0-e6fb-b059-d538-71ca8f14876a
+2026-10-31T12:03:36Z INFO gateway Accepted connection from 10.17.175.150:61835
+2026-10-31T12:03:37Z INFO search Query "bravo refund" returned 641185 hits in 4914ms
+2026-10-31T12:03:38Z INFO orders Order aef01412-56c1-f97a-d520-d254aab73e14 created with 448623 items total 556.59
+2026-10-31T12:03:39Z ERROR billing Failed to write /var/lib/billing/batch-147/part-18.parquet with disk usage 975.76 percent
+2026-10-31T12:03:40Z INFO gateway Accepted connection from 10.43.154.142:2786
+2026-10-31T12:03:41Z ERROR inventory Lock wait exceeded on row 34279 trace 1148b81446
+2026-10-31T12:03:42Z ERROR billing Failed to write /var/lib/billing/batch-412/part-22.parquet with disk usage 118.01 percent
+2026-10-31T12:03:43Z ERROR auth Token signature invalid for session f9df59fc-eca7-f7c2-9634-a121b5a5ceac from 10.36.47.229
+2026-10-31T12:03:44Z INFO orders Order e4803885-dca1-e429-501a-b2e48edfe8fd created with 759067 items total 38.82
+2026-10-31T12:03:45Z INFO gateway Accepted connection from 10.81.206.173:9055
+2026-10-31T12:03:46Z INFO auth Token refreshed for user 409223 expires in 397872 seconds
+2026-10-31T12:03:47Z INFO gateway GET /api/orders/305326 returned 200 in 7900ms
+2026-10-31T12:03:48Z INFO auth Token refreshed for user 75963 expires in 305172 seconds
+2026-10-31T12:03:49Z INFO gateway GET /api/orders/613471 returned 200 in 203ms
+2026-10-31T12:03:50Z INFO billing Invoice 811964 generated for account 0xd552
+2026-10-31T12:03:51Z INFO inventory Reserved 571061 units of sku 62c3773de8 in warehouse 766000
+2026-10-31T12:03:52Z INFO search Query "zulu promo" returned 805114 hits in 7815ms
+2026-10-31T12:03:53Z INFO gateway Accepted connection from 10.139.120.213:33947
+2026-10-31T12:03:54Z INFO auth User 279512 logged in from 10.209.18.122 session b00d19ac-f26b-d9ec-f008-31b0babd16f2
+2026-10-31T12:03:55Z INFO orders Order c3357c13-4f0a-db6c-eb1e-0b8607551198 created with 315853 items total 37.46
+2026-10-31T12:03:56Z INFO inventory Reserved 962725 units of sku 97fd87845c in warehouse 538784
+2026-10-31T12:03:57Z WARN gateway Slow upstream 10.208.143.27:51381 took 1200ms
+2026-10-31T12:03:58Z INFO search Query "promo kilo" returned 224994 hits in 5990ms
+2026-10-31T12:03:59Z INFO gateway Accepted connection from 10.231.72.68:21651
+2026-10-31T12:04:00Z INFO search Query "promo echo" returned 941247 hits in 4979ms
+2026-10-31T12:04:01Z INFO gateway Accepted connection from 10.155.220.127:46022
+2026-10-31T12:04:02Z INFO gateway GET /api/orders/121758 returned 200 in 6696ms
+2026-10-31T12:04:03Z INFO gateway Accepted connection from 10.185.249.246:33622
+2026-10-31T12:04:04Z INFO notifier Sent email to user 617226 with template "quota lima"
+2026-10-31T12:04:05Z INFO auth User 447831 logged in from 10.31.243.153 session 4419e929-4c3d-fa3f-6f43-5655e28dbcf3
+2026-10-31T12:04:06Z INFO notifier Sent email to user 87530 with template "promo refund"
+2026-10-31T12:04:07Z INFO gateway Accepted connection from 10.221.140.156:56180
+2026-10-31T12:04:08Z WARN auth Failed login for user "lima invoice" from 10.136.173.225
+2026-10-31T12:04:09Z INFO orders Order fd05a582-06d8-afc4-960a-2b8855809207 created with 665351 items total 369.25
+2026-10-31T12:04:10Z INFO inventory Reserved 804951 units of sku 424ad36b2d in warehouse 682463
+2026-10-31T12:04:11Z INFO gateway GET /api/orders/20854 returned 200 in 7895ms
+2026-10-31T12:04:12Z INFO inventory Reserved 477237 units of sku 885c1039ac in warehouse 297561
+2026-10-31T12:04:13Z INFO auth User 213257 logged in from 10.251.181.222 session 7136d71c-d8b1-3e35-5cf6-10e57dc998fc
+2026-10-31T12:04:14Z INFO notifier Sent email to user 265501 with template "kilo delta"
+2026-10-31T12:04:15Z INFO auth User 134455 logged in from 10.28.108.2 session 4b5afb9b-608a-0bfd-0d31-2f4b927c2a03
+2026-10-31T12:04:16Z INFO orders Order 33165508-504b-e215-8bc3-cb01b940c8df created with 664062 items total 42.30
+2026-10-31T12:04:17Z INFO search Query "echo invoice" returned 788150 hits in 7106ms
+2026-10-31T12:04:18Z INFO search Query "bravo bravo" returned 635144 hits in 987ms
+2026-10-31T12:04:19Z INFO billing Invoice 853459 generated for account 0x733f
+2026-10-31T12:04:20Z INFO search Query "invoice cart" returned 557398 hits in 1961ms
+2026-10-31T12:04:21Z WARN auth Failed login for user "cart quota" from 10.169.185.126
+2026-10-31T12:04:22Z INFO billing Invoice 644248 generated for account 0xe672
+2026-10-31T12:04:23Z INFO orders Order fc45345c-e3c8-da83-5f4a-c1fd8541b1e9 created with 732685 items total 802.74
+2026-10-31T12:04:24Z INFO inventory Reserved 301771 units of sku 27836ad675 in warehouse 852031
+2026-10-31T12:04:25Z INFO auth Token refreshed for user 946140 expires in 518244 seconds
+2026-10-31T12:04:26Z WARN inventory Stock for sku 912f2eb181 below 106811 units
+2026-10-31T12:04:27Z INFO inventory Reserved 591522 units of sku 47b8d8168f in warehouse 679515
+2026-10-31T12:04:28Z INFO billing Invoice 20703 generated for account 0xbf0f
+2026-10-31T12:04:29Z WARN search Cache miss ratio 290.47 above threshold 216.00
+2026-10-31T12:04:30Z INFO billing Invoice 330239 generated for account 0x38e4
+2026-10-31T12:04:31Z INFO payments Charge c43b2cc8-3b63-1bc1-cd78-9e36d88da3ed captured amount 831.91 currency "USD"
+2026-10-31T12:04:32Z INFO gateway Accepted connection from 10.112.176.115:39521
+2026-10-31T12:04:33Z ERROR billing Failed to write /var/lib/billing/batch-586/part-67.parquet with disk usage 359.74 percent
+2026-10-31T12:04:34Z WARN gateway Slow upstream 10.101.80.162:52735 took 1947ms
+2026-10-31T12:04:35Z INFO gateway Accepted connection from 10.205.213.39:7147
+2026-10-31T12:04:36Z INFO orders Order d9103b71-ff13-bf20-b64d-1fc0f26776ba created with 469179 items total 622.02
+2026-10-31T12:04:37Z INFO auth User 219941 logged in from 10.47.195.236 session 2541159a-e2d6-1d12-9682-36a10571997c
+2026-10-31T12:04:38Z INFO payments Charge 239918a6-a720-ecde-cef5-50cb93213c68 captured amount 717.22 currency "USD"
+2026-10-31T12:04:39Z INFO notifier Sent email to user 178436 with template "quota quota"
+2026-10-31T12:04:40Z INFO gateway Accepted connection from 10.9.167.227:11390
+2026-10-31T12:04:41Z WARN inventory Stock for sku 3023a85c0e below 854725 units
+2026-10-31T12:04:42Z WARN auth Failed login for user "promo kilo" from 10.207.97.248
+2026-10-31T12:04:43Z INFO auth Token refreshed for user 116158 expires in 434984 seconds
+2026-10-31T12:04:44Z INFO auth Token refreshed for user 215920 expires in 489206 seconds
+2026-10-31T12:04:45Z INFO search Query "invoice delta" returned 992389 hits in 5002ms
+2026-10-31T12:04:46Z INFO gateway Accepted connection from 10.154.236.62:24491
+2026-10-31T12:04:47Z INFO gateway GET /api/orders/861824 returned 200 in 6443ms
+2026-10-31T12:04:48Z INFO orders Order 16f6cbc9-9ba5-f091-0039-99e1678ea4b1 created with 881326 items total 410.57
+2026-10-31T12:04:49Z INFO gateway GET /api/orders/920800 returned 200 in 5291ms
+2026-10-31T12:04:50Z WARN gateway Slow upstream 10.92.131.248:33579 took 8891ms
+2026-10-31T12:04:51Z INFO auth User 888043 logged in from 10.174.173.70 session 8209d93c-bf97-f279-8075-b9d7aaccc316
+2026-10-31T12:04:52Z INFO inventory Reserved 416835 units of sku 0e62cc9e05 in warehouse 940260
+2026-10-31T12:04:53Z INFO gateway GET /api/orders/582394 returned 200 in 7701ms
+2026-10-31T12:04:54Z ERROR gateway Upstream 10.56.207.222:46869 refused connection on retry 806915 of 5
+2026-10-31T12:04:55Z INFO orders Order bb285860-03af-4973-9aa7-4445127c59ab created with 143521 items total 141.37
+2026-10-31T12:04:56Z WARN gateway Slow upstream 10.122.79.236:61507 took 830ms
+2026-10-31T12:04:57Z INFO auth Token refreshed for user 170185 expires in 67408 seconds
+2026-10-31T12:04:58Z INFO orders Order 285cdc6f-c3ab-fc33-1abc-8bc886c607f7 created with 65074 items total 565.15
+2026-10-31T12:04:59Z ERROR inventory Lock wait exceeded on row 421915 trace 6b5f9b8be4
+2026-10-31T12:05:00Z INFO billing Invoice 320008 generated for account 0x62bc
+2026-10-31T12:05:01Z INFO search Query "echo invoice" returned 822980 hits in 8804ms
+2026-10-31T12:05:02Z INFO billing Invoice 719718 generated for account 0x7e43
+2026-10-31T12:05:03Z ERROR notifier SMTP send failed for recipient "invoice delta" with code 137442
+2026-10-31T12:05:04Z INFO search Query "refund echo" returned 14174 hits in 3107ms
+2026-10-31T12:05:05Z INFO auth Token refreshed for user 50332 expires in 265992 seconds
+2026-10-31T12:05:06Z WARN search Cache miss ratio 177.53 above threshold 779.33
+2026-10-31T12:05:07Z WARN gateway Slow upstream 10.2.161.133:63787 took 169ms
+2026-10-31T12:05:08Z INFO orders Order 90865252-3ae5-e87d-12d2-a06e7e2fdbbc created with 603604 items total 843.10
+2026-10-31T12:05:09Z INFO auth Token refreshed for user 338176 expires in 652467 seconds
+2026-10-31T12:05:10Z WARN inventory Stock for sku 43132f5646 below 320858 units
+2026-10-31T12:05:11Z INFO gateway Accepted connection from 10.252.236.226:23317
+2026-10-31T12:05:12Z INFO gateway Accepted connection from 10.195.106.46:58704
+2026-10-31T12:05:13Z INFO auth Token refreshed for user 919322 expires in 837481 seconds
+2026-10-31T12:05:14Z INFO gateway Accepted connection from 10.70.73.109:45719
+2026-10-31T12:05:15Z ERROR orders Database timeout after 7395ms on shard 717938 query 0x1552
+2026-10-31T12:05:16Z INFO gateway GET /api/orders/583675 returned 200 in 3972ms
+2026-10-31T12:05:17Z INFO search Query "promo kilo" returned 723653 hits in 4776ms
+2026-10-31T12:05:18Z INFO orders Order 5b4594a2-101f-7364-334d-ae4bf94d1389 created with 749796 items total 573.49
+2026-10-31T12:05:19Z WARN search Cache miss ratio 17.99 above threshold 465.06
+2026-10-31T12:05:20Z INFO payments Charge de87fb81-fd37-1aa1-5cbe-7b78ab6ce96d captured amount 786.57 currency "USD"
+2026-10-31T12:05:21Z WARN gateway Slow upstream 10.217.197.10:50979 took 3268ms
+2026-10-31T12:05:22Z INFO orders Order b0aeded8-3635-6ea8-9b94-aab5bf114926 created with 61476 items total 583.20
+2026-10-31T12:05:23Z INFO search Query "zulu kilo" returned 442435 hits in 4716ms
+2026-10-31T12:05:24Z INFO auth Token refreshed for user 331202 expires in 865689 seconds
+2026-10-31T12:05:25Z INFO auth Token refreshed for user 277867 expires in 551471 seconds
+2026-10-31T12:05:26Z INFO search Query "quota lima" returned 675322 hits in 4815ms
+2026-10-31T12:05:27Z INFO orders Order 4a338c9b-2a83-79cc-ade4-b2d74fd6aae5 created with 481882 items total 506.53
+2026-10-31T12:05:28Z ERROR billing Failed to write /var/lib/billing/batch-804/part-55.parquet with disk usage 931.63 percent
+2026-10-31T12:05:29Z WARN gateway Slow upstream 10.7.231.254:16349 took 8862ms
+2026-10-31T12:05:30Z INFO auth Token refreshed for user 118788 expires in 858541 seconds
+2026-10-31T12:05:31Z INFO billing Invoice 418718 generated for account 0x737b
+2026-10-31T12:05:32Z WARN auth Failed login for user "kilo quota" from 10.141.44.24
+2026-10-31T12:05:33Z INFO auth User 618705 logged in from 10.136.199.94 session cfda0146-f8a2-0fcd-a64a-fbad74e5b18e
+2026-10-31T12:05:34Z ERROR notifier SMTP send failed for recipient "invoice refund" with code 800628
+2026-10-31T12:05:35Z INFO notifier Sent email to user 209145 with template "bravo quota"
+2026-10-31T12:05:36Z INFO gateway GET /api/orders/964945 returned 200 in 3135ms
+2026-10-31T12:05:37Z WARN auth Failed login for user "zulu lima" from 10.192.224.65
+2026-10-31T12:05:38Z INFO auth User 903840 logged in from 10.189.27.24 session 52be07d0-4f21-4e1e-7d79-7bac08f4a71a
+2026-10-31T12:05:39Z INFO billing Invoice 541572 generated for account 0xb38d
+2026-10-31T12:05:40Z INFO billing Invoice 237884 generated for account 0x7e84
+2026-10-31T12:05:41Z INFO auth Token refreshed for user 28012 expires in 174991 seconds
+2026-10-31T12:05:42Z INFO gateway Accepted connection from 10.28.235.223:43791
+2026-10-31T12:05:43Z WARN inventory Stock for sku 3950724d10 below 385727 units
+2026-10-31T12:05:44Z ERROR billing Failed to write /var/lib/billing/batch-64/part-77.parquet with disk usage 870.54 percent
+2026-10-31T12:05:45Z INFO auth User 670459 logged in from 10.225.129.239 session ba233209-6d6d-38aa-1ac2-7bfa1cb5bc63
+2026-10-31T12:05:46Z WARN inventory Stock for sku 051b84761e below 844091 units
+2026-10-31T12:05:47Z INFO auth User 945654 logged in from 10.135.149.208 session 3e754261-cf7d-5994-2acd-41c43eedf9f9
+2026-10-31T12:05:48Z INFO auth User 801453 logged in from 10.199.44.227 session 0d1ad970-3c57-ee6d-6a35-cf24e4003379
+2026-10-31T12:05:49Z INFO gateway GET /api/orders/377523 returned 200 in 1007ms
+2026-10-31T12:05:50Z WARN gateway Slow upstream 10.242.30.224:23220 took 8897ms
+2026-10-31T12:05:51Z INFO search Query "invoice bravo" returned 200483 hits in 5054ms
+2026-10-31T12:05:52Z INFO notifier Sent email to user 447466 with template "refund kilo"
+2026-10-31T12:05:53Z INFO gateway GET /api/orders/814220 returned 200 in 7855ms
+2026-10-31T12:05:54Z INFO gateway Accepted connection from 10.123.93.198:37800
+2026-10-31T12:05:55Z ERROR notifier SMTP send failed for recipient "bravo cart" with code 47704
+2026-10-31T12:05:56Z INFO gateway Accepted connection from 10.156.93.56:37208
+2026-10-31T12:05:57Z INFO inventory Reserved 360646 units of sku 040f962eaf in warehouse 935543
+2026-10-31T12:05:58Z INFO gateway GET /api/orders/503266 returned 200 in 6255ms
+2026-10-31T12:05:59Z INFO gateway GET /api/orders/431795 returned 200 in 6556ms
+2026-10-31T12:06:00Z INFO gateway GET /api/orders/969732 returned 200 in 2752ms
+2026-10-31T12:06:01Z INFO billing Invoice 418331 generated for account 0x6b0a
+2026-10-31T12:06:02Z INFO inventory Reserved 406885 units of sku 9d631510b4 in warehouse 988972
+2026-10-31T12:06:03Z INFO auth Token refreshed for user 705112 expires in 479382 seconds
+2026-10-31T12:06:04Z WARN search Cache miss ratio 687.52 above threshold 14.16
+2026-10-31T12:06:05Z INFO gateway Accepted connection from 10.138.156.238:57856
+2026-10-31T12:06:06Z INFO gateway Accepted connection from 10.184.30.245:27770
+2026-10-31T12:06:07Z INFO orders Order d6374820-9bbb-bf20-fd0b-aca86335439d created with 651345 items total 918.28
+2026-10-31T12:06:08Z ERROR notifier SMTP send failed for recipient "quota lima" with code 516352
+2026-10-31T12:06:09Z INFO gateway GET /api/orders/779823 returned 200 in 604ms
+2026-10-31T12:06:10Z INFO search Query "invoice refund" returned 342567 hits in 3414ms
+2026-10-31T12:06:11Z INFO inventory Reserved 197885 units of sku 106266dfc8 in warehouse 281330
+2026-10-31T12:06:12Z INFO auth User 525436 logged in from 10.217.122.200 session 4860f359-65ea-5885-eba1-7db44c17da32
+2026-10-31T12:06:13Z INFO orders Order f909a2b2-e485-d4c9-2280-10aa0215fdf0 created with 398215 items total 510.31
+2026-10-31T12:06:14Z INFO orders Order 62279ddf-12e5-dbbf-ec70-ff06144cfa53 created with 452253 items total 682.93
+2026-10-31T12:06:15Z INFO notifier Sent email to user 849339 with template "bravo lima"
+2026-10-31T12:06:16Z INFO gateway Accepted connection from 10.50.254.81:31914
+2026-10-31T12:06:17Z WARN search Cache miss ratio 285.71 above threshold 793.00
+2026-10-31T12:06:18Z INFO search Query "echo cart" returned 994179 hits in 2946ms
+2026-10-31T12:06:19Z INFO auth Token refreshed for user 493418 expires in 940076 seconds
+2026-10-31T12:06:20Z INFO inventory Reserved 950366 units of sku 203a6d15a5 in warehouse 257608
+2026-10-31T12:06:21Z ERROR orders Database timeout after 5147ms on shard 94647 query 0xc004
+2026-10-31T12:06:22Z INFO search Query "quota kilo" returned 622086 hits in 74ms
+2026-10-31T12:06:23Z INFO billing Invoice 569420 generated for account 0xd708
+2026-10-31T12:06:24Z INFO auth Token refreshed for user 306022 expires in 674376 seconds
+2026-10-31T12:06:25Z WARN gateway Slow upstream 10.116.87.50:43640 took 2776ms
+2026-10-31T12:06:26Z INFO orders Order e20060fc-a7d8-1446-41f4-572cdc3edff2 created with 485690 items total 875.46
+2026-10-31T12:06:27Z INFO search Query "delta invoice" returned 407229 hits in 5024ms
+2026-10-31T12:06:28Z INFO auth Token refreshed for user 136348 expires in 86567 seconds
+2026-10-31T12:06:29Z INFO auth Token refreshed for user 858040 expires in 862839 seconds
+2026-10-31T12:06:30Z INFO gateway Accepted connection from 10.32.163.131:35798
+2026-10-31T12:06:31Z WARN search Cache miss ratio 178.68 above threshold 211.56
+2026-10-31T12:06:32Z WARN search Cache miss ratio 667.86 above threshold 593.13
+2026-10-31T12:06:33Z INFO gateway Accepted connection from 10.167.41.70:29447
+2026-10-31T12:06:34Z INFO payments Charge be42c614-d99f-48b1-915e-907ed5665252 captured amount 201.56 currency "USD"
+2026-10-31T12:06:35Z ERROR notifier SMTP send failed for recipient "bravo cart" with code 133142
+2026-10-31T12:06:36Z INFO orders Order 5dfc2f7b-272c-64df-3c56-6a6a0cf4adce created with 319406 items total 503.92
+2026-10-31T12:06:37Z INFO orders Order 15895c59-7f9b-9111-5029-dd2c8e6f6af6 created with 469813 items total 328.36
+2026-10-31T12:06:38Z INFO search Query "quota promo" returned 471686 hits in 1806ms
+2026-10-31T12:06:39Z INFO search Query "zulu refund" returned 291190 hits in 8727ms
+2026-10-31T12:06:40Z INFO gateway Accepted connection from 10.59.120.228:38984
+2026-10-31T12:06:41Z INFO gateway GET /api/orders/945988 returned 200 in 1636ms
+2026-10-31T12:06:42Z INFO search Query "echo kilo" returned 795981 hits in 6615ms
+2026-10-31T12:06:43Z INFO auth Token refreshed for user 921069 expires in 802349 seconds
+2026-10-31T12:06:44Z ERROR auth Token signature invalid for session d56dbc66-816b-9712-d1f8-c347d7dae002 from 10.103.133.72
+2026-10-31T12:06:45Z INFO auth User 39256 logged in from 10.17.62.178 session 5cd4fb6c-228d-50b7-9975-de9a783ed7dc
+2026-10-31T12:06:46Z ERROR billing Failed to write /var/lib/billing/batch-927/part-57.parquet with disk usage 951.62 percent
+2026-10-31T12:06:47Z INFO gateway Accepted connection from 10.22.18.139:14763
+2026-10-31T12:06:48Z ERROR orders Database timeout after 7444ms on shard 754895 query 0xe740
+2026-10-31T12:06:49Z INFO inventory Reserved 94228 units of sku 99a1a5bea6 in warehouse 544599
+2026-10-31T12:06:50Z INFO gateway Accepted connection from 10.23.189.244:15294
+2026-10-31T12:06:51Z INFO notifier Sent email to user 103412 with template "echo zulu"
+2026-10-31T12:06:52Z INFO orders Order b0a2297b-baf0-650c-ac1f-8fc2d73db13a created with 769096 items total 655.00
+2026-10-31T12:06:53Z ERROR inventory Lock wait exceeded on row 741371 trace 8d78fed259
+2026-10-31T12:06:54Z INFO auth Token refreshed for user 550386 expires in 974333 seconds
+2026-10-31T12:06:55Z ERROR inventory Lock wait exceeded on row 224430 trace 549ed17722
+2026-10-31T12:06:56Z WARN auth Failed login for user "alpha zulu" from 10.203.30.81
+2026-10-31T12:06:57Z INFO gateway GET /api/orders/760826 returned 200 in 3480ms
+2026-10-31T12:06:58Z ERROR auth Token signature invalid for session 3419c1d6-530d-92df-8fda-b5b0b07710c2 from 10.139.143.166
+2026-10-31T12:06:59Z INFO auth User 725155 logged in from 10.34.10.142 session 11a20cad-2fc3-7e83-8626-c96b42139e84
+2026-10-31T12:07:00Z ERROR gateway Upstream 10.205.201.50:63388 refused connection on retry 173251 of 5
+2026-10-31T12:07:01Z INFO gateway Accepted connection from 10.241.80.75:13318
+2026-10-31T12:07:02Z INFO notifier Sent email to user 289811 with template "promo cart"
+2026-10-31T12:07:03Z INFO orders Order c55a07ee-92c7-314a-5d6b-f17ff90ba988 created with 837842 items total 124.27
+2026-10-31T12:07:04Z INFO inventory Reserved 141079 units of sku 1eee57970a in warehouse 974586
+2026-10-31T12:07:05Z WARN gateway Slow upstream 10.197.141.69:28468 took 1097ms
+2026-10-31T12:07:06Z INFO notifier Sent email to user 418736 with template "refund kilo"
+2026-10-31T12:07:07Z ERROR orders Database timeout after 8867ms on shard 784430 query 0x1ce0
+2026-10-31T12:07:08Z INFO inventory Reserved 29298 units of sku 4e31f4ff0a in warehouse 143260
+2026-10-31T12:07:09Z WARN search Cache miss ratio 273.51 above threshold 110.42
+2026-10-31T12:07:10Z INFO payments Charge 34b8e27e-cb11-3601-4fd9-a66d82f16b36 captured amount 775.99 currency "USD"
+2026-10-31T12:07:11Z INFO payments Charge 2d59e07a-8e33-b422-1180-3b2b0b5c29dd captured amount 550.70 currency "USD"
+2026-10-31T12:07:12Z INFO search Query "lima invoice" returned 839284 hits in 2136ms
+2026-10-31T12:07:13Z INFO auth User 247888 logged in from 10.105.224.201 session 5ce82863-19f8-3821-c341-a2f47a25bfe8
+2026-10-31T12:07:14Z INFO auth User 777971 logged in from 10.249.18.42 session 778fe763-a763-e863-7d1c-901467e2c9fb
+2026-10-31T12:07:15Z INFO gateway Accepted connection from 10.224.16.91:35885
+2026-10-31T12:07:16Z INFO auth Token refreshed for user 360328 expires in 58291 seconds
+2026-10-31T12:07:17Z ERROR inventory Lock wait exceeded on row 648277 trace 95088b62d2
+2026-10-31T12:07:18Z WARN gateway Slow upstream 10.149.172.203:61879 took 2492ms
+2026-10-31T12:07:19Z INFO notifier Sent email to user 704300 with template "delta kilo"
+2026-10-31T12:07:20Z ERROR orders Database timeout after 347ms on shard 336426 query 0x1fe9
+2026-10-31T12:07:21Z INFO auth Token refreshed for user 436489 expires in 622833 seconds
+2026-10-31T12:07:22Z INFO auth Token refreshed for user 973250 expires in 752972 seconds
+2026-10-31T12:07:23Z INFO notifier Sent email to user 95236 with template "promo lima"
+2026-10-31T12:07:24Z INFO auth User 58924 logged in from 10.229.27.212 session 346c5c48-9510-1fa2-09ab-c5cd77689417
+2026-10-31T12:07:25Z WARN search Cache miss ratio 15.87 above threshold 787.01
+2026-10-31T12:07:26Z INFO gateway Accepted connection from 10.65.54.23:11736
+2026-10-31T12:07:27Z INFO gateway Accepted connection from 10.17.139.27:60760
+2026-10-31T12:07:28Z INFO gateway Accepted connection from 10.43.246.163:4777
+2026-10-31T12:07:29Z ERROR notifier SMTP send failed for recipient "bravo echo" with code 835453
+2026-10-31T12:07:30Z INFO gateway Accepted connection from 10.169.6.146:28295
+2026-10-31T12:07:31Z INFO orders Order d6733f40-4692-fd97-4ee0-128d579a0692 created with 51316 items total 191.59
+2026-10-31T12:07:32Z INFO gateway GET /api/orders/757760 returned 200 in 7099ms
+2026-10-31T12:07:33Z INFO auth User 229319 logged in from 10.147.104.212 session f5b513e9-7535-2aa6-b162-8400f05430b7
+2026-10-31T12:07:34Z INFO gateway GET /api/orders/947389 returned 200 in 8776ms
+2026-10-31T12:07:35Z INFO payments Charge ec8dc55d-d691-7e6c-9d99-f2a5785b212a captured amount 881.21 currency "USD"
+2026-10-31T12:07:36Z WARN inventory Stock for sku 78b575ee2b below 556564 units
+2026-10-31T12:07:37Z INFO search Query "refund invoice" returned 788425 hits in 1158ms
+2026-10-31T12:07:38Z INFO gateway GET /api/orders/450864 returned 200 in 2398ms
+2026-10-31T12:07:39Z ERROR notifier SMTP send failed for recipient "refund cart" with code 13424
+2026-10-31T12:07:40Z INFO payments Charge c4df67ef-261e-898e-e184-3fa5f3ffe541 captured amount 163.94 currency "USD"
+2026-10-31T12:07:41Z INFO gateway GET /api/orders/986987 returned 200 in 1079ms
+2026-10-31T12:07:42Z INFO auth User 373081 logged in from 10.169.231.221 session 3c2d37a5-556e-5b01-c2c7-00244ce8d17a
+2026-10-31T12:07:43Z INFO inventory Reserved 427138 units of sku 3e5383df3c in warehouse 633547
+2026-10-31T12:07:44Z INFO gateway Accepted connection from 10.214.12.202:60561
+2026-10-31T12:07:45Z INFO auth Token refreshed for user 348803 expires in 891386 seconds
+2026-10-31T12:07:46Z INFO gateway GET /api/orders/524531 returned 200 in 5158ms
+2026-10-31T12:07:47Z ERROR billing Failed to write /var/lib/billing/batch-227/part-66.parquet with disk usage 488.87 percent
+2026-10-31T12:07:48Z ERROR notifier SMTP send failed for recipient "alpha cart" with code 264974
+2026-10-31T12:07:49Z INFO auth Token refreshed for user 372566 expires in 447951 seconds
+2026-10-31T12:07:50Z WARN inventory Stock for sku 489ff60d16 below 521119 units
+2026-10-31T12:07:51Z WARN gateway Slow upstream 10.77.1.61:3524 took 4763ms
+2026-10-31T12:07:52Z INFO payments Charge 7ec7d694-cc40-f7ac-01cb-fd1c2f7b1d34 captured amount 336.67 currency "USD"
+2026-10-31T12:07:53Z INFO gateway Accepted connection from 10.71.159.107:57143
+2026-10-31T12:07:54Z INFO auth Token refreshed for user 512839 expires in 326704 seconds
+2026-10-31T12:07:55Z INFO orders Order c1abd850-22ff-6958-7c39-8e4675a42186 created with 752561 items total 193.08
+2026-10-31T12:07:56Z INFO auth User 417316 logged in from 10.215.127.7 session 40bb6101-d832-9273-e61f-69dcee643ca3
+2026-10-31T12:07:57Z ERROR auth Token signature invalid for session 8acb44f1-904a-2695-9beb-dcaf350cfe27 from 10.5.210.242
+2026-10-31T12:07:58Z ERROR auth Token signature invalid for session abf2bb10-e1a8-e27a-b7ff-2e9860c11440 from 10.47.232.236
+2026-10-31T12:07:59Z INFO notifier Sent email to user 355067 with template "quota cart"
+2026-10-31T12:08:00Z INFO search Query "kilo delta" returned 855382 hits in 7118ms
+2026-10-31T12:08:01Z INFO search Query "invoice lima" returned 483538 hits in 6506ms
+2026-10-31T12:08:02Z INFO inventory Reserved 965914 units of sku 8ad4ab428d in warehouse 45427
+2026-10-31T12:08:03Z ERROR payments Payment provider returned 502 for charge 318ecca7-c3e8-cf7b-8d07-9133bc3888d5
+2026-10-31T12:08:04Z INFO search Query "quota lima" returned 274033 hits in 5981ms
+2026-10-31T12:08:05Z ERROR auth Token signature invalid for session fa963721-a3a2-8cf0-8938-3a2fb7a0e094 from 10.46.43.19
+2026-10-31T12:08:06Z ERROR inventory Lock wait exceeded on row 394484 trace 29abbc1c2d
+2026-10-31T12:08:07Z WARN gateway Slow upstream 10.158.194.111:37113 took 8945ms
+2026-10-31T12:08:08Z INFO auth User 936637 logged in from 10.139.146.153 session ecb511a3-c582-6766-899d-279cb5e85533
+2026-10-31T12:08:09Z ERROR inventory Lock wait exceeded on row 670470 trace 42900c4957
+2026-10-31T12:08:10Z WARN auth Failed login for user "zulu lima" from 10.254.94.50
+2026-10-31T12:08:11Z INFO gateway Accepted connection from 10.3.205.229:17193
+2026-10-31T12:08:12Z INFO gateway Accepted connection from 10.49.143.18:27778
+2026-10-31T12:08:13Z ERROR notifier SMTP send failed for recipient "cart zulu" with code 136463
+2026-10-31T12:08:14Z WARN auth Failed login for user "lima delta" from 10.148.77.225
+2026-10-31T12:08:15Z INFO gateway Accepted connection from 10.23.168.128:36718
+2026-10-31T12:08:16Z INFO billing Invoice 262680 generated for account 0xcc13
+2026-10-31T12:08:17Z INFO gateway Accepted connection from 10.135.178.8:56729
+2026-10-31T12:08:18Z WARN gateway Slow upstream 10.174.163.170:8485 took 4107ms
+2026-10-31T12:08:19Z ERROR notifier SMTP send failed for recipient "promo promo" with code 847976
+2026-10-31T12:08:20Z INFO inventory Reserved 318313 units of sku 985df3fc9a in warehouse 298500
+2026-10-31T12:08:21Z ERROR notifier SMTP send failed for recipient "quota lima" with code 648988
+2026-10-31T12:08:22Z INFO notifier Sent email to user 738367 with template "promo quota"
+2026-10-31T12:08:23Z ERROR payments Payment provider returned 502 for charge 23086ee5-c082-ae01-0107-d9dbb4cdd2a1
+2026-10-31T12:08:24Z INFO gateway GET /api/orders/835680 returned 200 in 3136ms
+2026-10-31T12:08:25Z ERROR notifier SMTP send failed for recipient "delta delta" with code 534944
+2026-10-31T12:08:26Z INFO billing Invoice 666297 generated for account 0x2f74
+2026-10-31T12:08:27Z ERROR notifier SMTP send failed for recipient "lima lima" with code 45057
+2026-10-31T12:08:28Z INFO search Query "zulu zulu" returned 451324 hits in 2445ms
+2026-10-31T12:08:29Z INFO notifier Sent email to user 631704 with template "delta bravo"
+2026-10-31T12:08:30Z INFO auth Token refreshed for user 97763 expires in 193963 seconds
+2026-10-31T12:08:31Z WARN gateway Slow upstream 10.86.105.45:1796 took 7146ms
+2026-10-31T12:08:32Z INFO inventory Reserved 72713 units of sku 5f87af4aaa in warehouse 100880
+2026-10-31T12:08:33Z INFO auth Token refreshed for user 39615 expires in 283117 seconds
+2026-10-31T12:08:34Z INFO gateway Accepted connection from 10.63.130.11:4687
+2026-10-31T12:08:35Z INFO auth Token refreshed for user 76885 expires in 211342 seconds
+2026-10-31T12:08:36Z INFO payments Charge 664e4248-b121-9e2a-cd7b-665af7d4f04c captured amount 606.12 currency "USD"
+2026-10-31T12:08:37Z INFO auth User 344086 logged in from 10.157.105.196 session b5b15145-26b5-7b17-b7c7-d6ad5a8c9adf
+2026-10-31T12:08:38Z ERROR inventory Lock wait exceeded on row 777395 trace 2c1f6f8c80
+2026-10-31T12:08:39Z INFO auth Token refreshed for user 341286 expires in 972334 seconds
+2026-10-31T12:08:40Z ERROR notifier SMTP send failed for recipient "invoice alpha" with code 719634
+2026-10-31T12:08:41Z INFO gateway GET /api/orders/966648 returned 200 in 895ms
+2026-10-31T12:08:42Z INFO auth User 693770 logged in from 10.42.46.45 session 1934fd90-c350-f744-d307-c8b51a717e9f
+2026-10-31T12:08:43Z INFO gateway GET /api/orders/277978 returned 200 in 4110ms
+2026-10-31T12:08:44Z ERROR auth Token signature invalid for session bdebd7e1-6115-aeaf-6b21-7b16f103866b from 10.7.132.44
+2026-10-31T12:08:45Z INFO gateway GET /api/orders/131067 returned 200 in 7591ms
+2026-10-31T12:08:46Z INFO inventory Reserved 816925 units of sku 04ede036cd in warehouse 255740
+2026-10-31T12:08:47Z INFO auth Token refreshed for user 198611 expires in 382844 seconds
+2026-10-31T12:08:48Z WARN auth Failed login for user "refund promo" from 10.183.183.33
+2026-10-31T12:08:49Z INFO gateway Accepted connection from 10.229.69.59:54877
+2026-10-31T12:08:50Z INFO billing Invoice 971998 generated for account 0x8ef2
+2026-10-31T12:08:51Z INFO payments Charge 2ec69b12-5c75-478c-5be0-cd2c6ee938b8 captured amount 233.11 currency "USD"
+2026-10-31T12:08:52Z INFO auth User 198230 logged in from 10.97.144.79 session 904357f2-232d-5147-2a1a-856d773d07b8
+2026-10-31T12:08:53Z ERROR notifier SMTP send failed for recipient "cart delta" with code 73978
+2026-10-31T12:08:54Z INFO inventory Reserved 186594 units of sku 0de0957a92 in warehouse 302080
+2026-10-31T12:08:55Z INFO auth User 896275 logged in from 10.110.232.71 session bb72163b-41d9-9d1f-d417-a208b191f047
+2026-10-31T12:08:56Z WARN auth Failed login for user "bravo invoice" from 10.77.57.149
+2026-10-31T12:08:57Z INFO notifier Sent email to user 495168 with template "promo refund"
+2026-10-31T12:08:58Z INFO gateway Accepted connection from 10.68.194.178:35812
+2026-10-31T12:08:59Z INFO payments Charge 5ad6aea1-f6fc-a217-94b4-de1c5df8136c captured amount 536.31 currency "USD"
+2026-10-31T12:09:00Z INFO gateway GET /api/orders/779382 returned 200 in 4309ms
+2026-10-31T12:09:01Z ERROR billing Failed to write /var/lib/billing/batch-317/part-1.parquet with disk usage 348.06 percent
+2026-10-31T12:09:02Z WARN gateway Slow upstream 10.114.239.213:26677 took 8717ms
+2026-10-31T12:09:03Z INFO gateway Accepted connection from 10.218.10.164:64199
+2026-10-31T12:09:04Z INFO inventory Reserved 376849 units of sku 768e5383a5 in warehouse 234315
+2026-10-31T12:09:05Z ERROR notifier SMTP send failed for recipient "echo cart" with code 470541
+2026-10-31T12:09:06Z INFO gateway GET /api/orders/608609 returned 200 in 2828ms
+2026-10-31T12:09:07Z INFO gateway GET /api/orders/923588 returned 200 in 7387ms
+2026-10-31T12:09:08Z INFO orders Order 24b0a317-29ae-c3bf-5df3-10e7e9c2d471 created with 590893 items total 900.98
+2026-10-31T12:09:09Z ERROR inventory Lock wait exceeded on row 565478 trace 5b7cba7443
+2026-10-31T12:09:10Z INFO gateway GET /api/orders/260738 returned 200 in 2351ms
+2026-10-31T12:09:11Z INFO search Query "echo lima" returned 242061 hits in 3321ms
+2026-10-31T12:09:12Z INFO search Query "kilo kilo" returned 320336 hits in 2133ms
+2026-10-31T12:09:13Z INFO search Query "bravo echo" returned 391265 hits in 4591ms
+2026-10-31T12:09:14Z ERROR notifier SMTP send failed for recipient "zulu promo" with code 506282
+2026-10-31T12:09:15Z INFO gateway Accepted connection from 10.107.214.146:26125
+2026-10-31T12:09:16Z INFO notifier Sent email to user 631666 with template "delta delta"
+2026-10-31T12:09:17Z INFO gateway Accepted connection from 10.158.181.70:21655
+2026-10-31T12:09:18Z INFO inventory Reserved 139672 units of sku 46974e68fa in warehouse 171166
+2026-10-31T12:09:19Z INFO gateway Accepted connection from 10.117.59.23:28359
+2026-10-31T12:09:20Z INFO inventory Reserved 494066 units of sku 986d8effbe in warehouse 266400
+2026-10-31T12:09:21Z WARN gateway Slow upstream 10.91.79.59:63641 took 6908ms
+2026-10-31T12:09:22Z INFO auth User 9877 logged in from 10.141.30.234 session de3bc517-a6c7-8f27-b319-94a7b44f32d7
+2026-10-31T12:09:23Z INFO auth User 490475 logged in from 10.215.146.102 session 2ff7cd7a-a7ed-ffea-b04b-3d0f65e5fb20
+2026-10-31T12:09:24Z ERROR orders Database timeout after 2654ms on shard 797390 query 0xdb11
+2026-10-31T12:09:25Z INFO inventory Reserved 839170 units of sku 4c12bbde2b in warehouse 723126
+2026-10-31T12:09:26Z INFO auth User 656906 logged in from 10.24.22.254 session ce295c8e-501c-9020-7e01-6f034a033c75
+2026-10-31T12:09:27Z ERROR notifier SMTP send failed for recipient "refund kilo" with code 227332
+2026-10-31T12:09:28Z INFO gateway GET /api/orders/730218 returned 200 in 8149ms
+2026-10-31T12:09:29Z WARN auth Failed login for user "refund quota" from 10.211.101.55
+2026-10-31T12:09:30Z INFO gateway GET /api/orders/542181 returned 200 in 417ms
+2026-10-31T12:09:31Z INFO orders Order 20f15c0a-d7f9-60ac-99ea-db9cb87456c1 created with 375697 items total 829.12
+2026-10-31T12:09:32Z INFO gateway GET /api/orders/683819 returned 200 in 4899ms
+2026-10-31T12:09:33Z INFO search Query "invoice invoice" returned 735392 hits in 2004ms
+2026-10-31T12:09:34Z INFO gateway GET /api/orders/899358 returned 200 in 4837ms
+2026-10-31T12:09:35Z INFO gateway GET /api/orders/638924 returned 200 in 3190ms
+2026-10-31T12:09:36Z INFO auth Token refreshed for user 630865 expires in 90894 seconds
+2026-10-31T12:09:37Z INFO gateway GET /api/orders/169732 returned 200 in 8860ms
+2026-10-31T12:09:38Z INFO auth Token refreshed for user 824067 expires in 247031 seconds
+2026-10-31T12:09:39Z INFO gateway GET /api/orders/785002 returned 200 in 6311ms
+2026-10-31T12:09:40Z INFO auth User 380036 logged in from 10.56.89.134 session 40e2e5e0-dedc-1d63-013b-29ee05b050ff
+2026-10-31T12:09:41Z INFO gateway GET /api/orders/913573 returned 200 in 243ms
+2026-10-31T12:09:42Z INFO orders Order 4b7be866-6663-0bde-5d4e-84f65f46f5d5 created with 638048 items total 514.83
+2026-10-31T12:09:43Z INFO gateway GET /api/orders/273217 returned 200 in 3884ms
+2026-10-31T12:09:44Z INFO gateway GET /api/orders/813429 returned 200 in 250ms
+2026-10-31T12:09:45Z INFO notifier Sent email to user 80905 with template "promo zulu"
+2026-10-31T12:09:46Z INFO auth User 611547 logged in from 10.12.93.97 session 99978840-0e60-f783-81d7-b40a43d793bd
+2026-10-31T12:09:47Z INFO notifier Sent email to user 397740 with template "cart quota"
+2026-10-31T12:09:48Z INFO gateway GET /api/orders/263060 returned 200 in 7163ms
+2026-10-31T12:09:49Z WARN auth Failed login for user "invoice quota" from 10.19.13.239
+2026-10-31T12:09:50Z INFO gateway GET /api/orders/63124 returned 200 in 1105ms
+2026-10-31T12:09:51Z INFO gateway Accepted connection from 10.63.77.31:52111
+2026-10-31T12:09:52Z INFO billing Invoice 99251 generated for account 0x77f0
+2026-10-31T12:09:53Z INFO auth Token refreshed for user 829956 expires in 416792 seconds
+2026-10-31T12:09:54Z WARN auth Failed login for user "refund echo" from 10.150.83.76
+2026-10-31T12:09:55Z INFO gateway Accepted connection from 10.166.174.217:18883
+2026-10-31T12:09:56Z INFO inventory Reserved 315787 units of sku 2ebfe59e19 in warehouse 901187
+2026-10-31T12:09:57Z ERROR notifier SMTP send failed for recipient "zulu quota" with code 843214
+2026-10-31T12:09:58Z INFO billing Invoice 53791 generated for account 0x5fdf
+2026-10-31T12:09:59Z WARN inventory Stock for sku 6ba0882e03 below 725465 units

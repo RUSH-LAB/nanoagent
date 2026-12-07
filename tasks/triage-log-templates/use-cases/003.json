@@ -1,0 +1,7 @@
+{
+  "prompt": "Writing up the postmortem for Saturday's order outage. The log export is attached. I'd like the error that increased the most from the first half of the log to the second, with how many times it shows up in each half.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "orders-incident.log": "use-cases/files/003/orders-incident.log"
+  }
+}

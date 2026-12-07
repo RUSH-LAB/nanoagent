@@ -1,0 +1,7 @@
+{
+  "prompt": "We had an incident on the checkout service around noon UTC on October 31 and I pulled the app log for it, attached. Things were fine at the start and went bad partway through. Comparing the first half of the log with the second half, which error grew the most?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "app.log": "use-cases/files/001/app.log"
+  }
+}

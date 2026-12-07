@@ -1,0 +1,7 @@
+{
+  "prompt": "Our on-call saw warehouse reservations failing. Here's the full app log from that window, attached. Split it into a first and second half and tell me which error spiked, with its count in each half.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "app.log": "use-cases/files/004/app.log"
+  }
+}
