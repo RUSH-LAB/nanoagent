@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is my lab's paper database export. Which 8 terms are most distinctive of the sentiment analysis papers published in 2019? Use TF-IDF the usual way, the rest of the database as background.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/002/reading_list.csv"
+  }
+}

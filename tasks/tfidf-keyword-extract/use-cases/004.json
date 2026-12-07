@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one: top 6 tf-idf keywords for the text normalization papers in my list, 2018 through 2019. export attached",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/004/reading_list.csv"
+  }
+}

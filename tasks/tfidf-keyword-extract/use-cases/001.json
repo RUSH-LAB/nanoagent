@@ -1,0 +1,7 @@
+{
+  "prompt": "I keep a tagged reading list of ACL papers and exported it, it's attached. For the related-work section I want the words that set our question answering papers apart from the rest of the list, over everything I have from 2018 and 2019. Can you give me the top 10 by TF-IDF?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/001/reading_list.csv"
+  }
+}

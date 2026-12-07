@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you run the TF-IDF keyword extraction on my reading list (attached export)? Topic is discourse parsing, only the 2019 papers, and I'd like the top 10 terms.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/003/reading_list.csv"
+  }
+}

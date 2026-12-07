@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing a short survey on data augmentation and want its vocabulary. From the attached export of my reading list, what are the 15 highest TF-IDF terms of the data augmentation papers from 2019?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/005/reading_list.csv"
+  }
+}
