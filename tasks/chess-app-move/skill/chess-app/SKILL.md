@@ -56,9 +56,11 @@ Click the centre of the moving piece's square, take a screenshot to check that i
 
 A click on another of your pieces selects that one instead, and a click on a square the selected piece cannot reach clears the selection, so a misplaced click before the move is harmless. Once the move is played, take a screenshot to confirm it: the panel says the move was sent.
 
-## The reply
+## Output format
 
-Say what position you read and why the move is the one the rules choose. End the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding one line: `Move: ` and the move you played in coordinates, the from-square then the to-square in lowercase, a promotion adding the new piece's lowercase letter (`q`, `r`, `b` or `n`), castling written as the king's move:
+The move itself is played in the app, by clicks only: afterwards the app's record holds exactly the move you chose, and nothing in `.chess-app` has changed in any other way. When the rules choose no move, the app is left as it was.
+
+In the reply, say what position you read and why the move is the one the rules choose. End the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding one line: `Move: ` and the move you played in coordinates, the from-square then the to-square in lowercase, a promotion adding the new piece's lowercase letter (`q`, `r`, `b` or `n`), castling written as the king's move:
 
 ```
 <answer>
