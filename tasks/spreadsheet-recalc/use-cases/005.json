@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's a sheet with some rounding and counting formulas in column B (attached). Column C is deliberately empty. Can you give me B1 to B8?",
+  "prompt": "Here's a sheet with some rounding and counting formulas in column B (attached). Can you give me B1 to B8?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "rounding.csv": "use-cases/files/005/rounding.csv"

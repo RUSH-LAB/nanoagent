@@ -1,5 +1,5 @@
 {
-  "prompt": "Settling an argument at work about how formulas get evaluated. I typed the contested ones into column A of the attached sheet, A1 to A8. What does each give?",
+  "prompt": "I'm writing test cases for our team's formula engine and the team can't agree on a few expected values. I put the disputed formulas in column A of the attached sheet, A1 to A8. What should each one give?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "precedence.csv": "use-cases/files/004/precedence.csv"
