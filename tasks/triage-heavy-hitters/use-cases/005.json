@@ -1,5 +1,5 @@
 {
-  "prompt": "The error budget dashboard dipped and I need to know where to look. The access log export is attached. Which endpoint has the most 5xx, and is it high traffic? We call anything with 10% of requests or more high traffic.",
+  "prompt": "The error budget dashboard dipped and I need to know where to look. The access log export is attached. Which endpoint has the most 5xx, and is it high traffic? We call anything with 5% of requests or more high traffic.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "access_log.csv": "use-cases/files/005/access_log.csv"

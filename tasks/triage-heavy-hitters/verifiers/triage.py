@@ -12,11 +12,11 @@ from checks import exact_counts, read_log
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 ENDPOINT = SimpleNamespace(value="endpoint")
 SERVER_ERROR, ANY = SimpleNamespace(value="5xx"), SimpleNamespace(value="any")
-HEAVY_SHARE = 0.1  # the person's high-traffic line: 10% of all requests
 
 
-def hotspot_lines(case):
-    """'Endpoint: X', 'Endpoint 5xx: N', 'All 5xx: N', 'High traffic: yes|no' for the case's log."""
+def hotspot_lines(case, percent):
+    """'Endpoint: X', 'Endpoint 5xx: N', 'All 5xx: N', 'High traffic: yes|no' for the case's log, high traffic
+    meaning at least ``percent`` percent of all requests, the line the person gives."""
     rows = read_log(FILES / case, "access_log.csv")
     if isinstance(rows, str):
         raise ValueError(rows)
@@ -27,7 +27,7 @@ def hotspot_lines(case):
     if len(hotspots) != 1:
         raise ValueError(f"case {case}: {hotspots} tie for the most 5xx responses")
     endpoint = hotspots[0]
-    heavy = "yes" if traffic[endpoint] >= HEAVY_SHARE * total else "no"
+    heavy = "yes" if traffic[endpoint] * 100 >= percent * total else "no"
     return [f"Endpoint: {endpoint}", f"Endpoint 5xx: {most}", f"All 5xx: {error_total}", f"High traffic: {heavy}"]
 
 

@@ -2,7 +2,7 @@
 
 from triage import check_hotspot, hotspot_lines
 
-EXPECTED = hotspot_lines("001")
+EXPECTED = hotspot_lines("001", 10)
 
 
 def check(run):
