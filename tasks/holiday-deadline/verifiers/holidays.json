@@ -1,0 +1,2715 @@
+{
+ "US 2024": [
+  {
+   "date": "2024-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-01-15",
+   "name": "Martin Luther King, Jr. Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-02-12",
+   "name": "Lincoln's Birthday",
+   "nationwide": false,
+   "regions": [
+    "US-CA",
+    "US-CT",
+    "US-IL",
+    "US-IN",
+    "US-KY",
+    "US-MI",
+    "US-MO",
+    "US-NY",
+    "US-OH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-02-19",
+   "name": "Presidents Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-29",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-CT",
+    "US-DE",
+    "US-HI",
+    "US-IN",
+    "US-KY",
+    "US-LA",
+    "US-NC",
+    "US-ND",
+    "US-NJ",
+    "US-TN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-29",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-TX"
+   ],
+   "types": [
+    "Optional"
+   ]
+  },
+  {
+   "date": "2024-05-08",
+   "name": "Truman Day",
+   "nationwide": false,
+   "regions": [
+    "US-MO"
+   ],
+   "types": [
+    "Authorities",
+    "School"
+   ]
+  },
+  {
+   "date": "2024-05-27",
+   "name": "Memorial Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-06-19",
+   "name": "Juneteenth National Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-07-04",
+   "name": "Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-09-02",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-10-14",
+   "name": "Columbus Day",
+   "nationwide": false,
+   "regions": [
+    "US-AL",
+    "US-AZ",
+    "US-CO",
+    "US-CT",
+    "US-GA",
+    "US-IA",
+    "US-ID",
+    "US-IL",
+    "US-IN",
+    "US-KS",
+    "US-KY",
+    "US-LA",
+    "US-MA",
+    "US-MD",
+    "US-ME",
+    "US-MO",
+    "US-MS",
+    "US-MT",
+    "US-NC",
+    "US-NE",
+    "US-NH",
+    "US-NJ",
+    "US-NM",
+    "US-NY",
+    "US-OH",
+    "US-OK",
+    "US-PA",
+    "US-RI",
+    "US-SC",
+    "US-TN",
+    "US-UT",
+    "US-VA",
+    "US-WV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-10-14",
+   "name": "Columbus Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank"
+   ]
+  },
+  {
+   "date": "2024-10-14",
+   "name": "Indigenous Peoples' Day",
+   "nationwide": false,
+   "regions": [
+    "US-AK",
+    "US-AL",
+    "US-CA",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-ME",
+    "US-MI",
+    "US-MN",
+    "US-NC",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-OR",
+    "US-SD",
+    "US-TX",
+    "US-VA",
+    "US-VT",
+    "US-WI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-11-11",
+   "name": "Veterans Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-11-28",
+   "name": "Thanksgiving Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  }
+ ],
+ "US 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-20",
+   "name": "Martin Luther King, Jr. Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-12",
+   "name": "Lincoln's Birthday",
+   "nationwide": false,
+   "regions": [
+    "US-CA",
+    "US-CT",
+    "US-IL",
+    "US-IN",
+    "US-KY",
+    "US-MI",
+    "US-MO",
+    "US-NY",
+    "US-OH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "name": "Presidents Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-CT",
+    "US-DE",
+    "US-HI",
+    "US-IN",
+    "US-KY",
+    "US-LA",
+    "US-NC",
+    "US-ND",
+    "US-NJ",
+    "US-TN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-TX"
+   ],
+   "types": [
+    "Optional"
+   ]
+  },
+  {
+   "date": "2025-05-08",
+   "name": "Truman Day",
+   "nationwide": false,
+   "regions": [
+    "US-MO"
+   ],
+   "types": [
+    "Authorities",
+    "School"
+   ]
+  },
+  {
+   "date": "2025-05-26",
+   "name": "Memorial Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "name": "Juneteenth National Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-07-04",
+   "name": "Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "name": "Columbus Day",
+   "nationwide": false,
+   "regions": [
+    "US-AL",
+    "US-AZ",
+    "US-CO",
+    "US-CT",
+    "US-GA",
+    "US-IA",
+    "US-ID",
+    "US-IL",
+    "US-IN",
+    "US-KS",
+    "US-KY",
+    "US-LA",
+    "US-MA",
+    "US-MD",
+    "US-ME",
+    "US-MO",
+    "US-MS",
+    "US-MT",
+    "US-NC",
+    "US-NE",
+    "US-NH",
+    "US-NJ",
+    "US-NM",
+    "US-NY",
+    "US-OH",
+    "US-OK",
+    "US-PA",
+    "US-RI",
+    "US-SC",
+    "US-TN",
+    "US-UT",
+    "US-VA",
+    "US-WV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "name": "Columbus Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank"
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "name": "Indigenous Peoples' Day",
+   "nationwide": false,
+   "regions": [
+    "US-AK",
+    "US-AL",
+    "US-CA",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-ME",
+    "US-MI",
+    "US-MN",
+    "US-NC",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-OR",
+    "US-SD",
+    "US-TX",
+    "US-VA",
+    "US-VT",
+    "US-WI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-11",
+   "name": "Veterans Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-27",
+   "name": "Thanksgiving Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  }
+ ],
+ "DE 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-ST"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-08",
+   "name": "International Women's Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BE",
+    "DE-MV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-20",
+   "name": "Easter Sunday",
+   "nationwide": false,
+   "regions": [
+    "DE-BB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-08",
+   "name": "Liberation Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-29",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-08",
+   "name": "Pentecost",
+   "nationwide": false,
+   "regions": [
+    "DE-BB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "name": "Whit Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-HE",
+    "DE-NW",
+    "DE-RP",
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "name": "Assumption Day",
+   "nationwide": false,
+   "regions": [
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-20",
+   "name": "World Children's Day",
+   "nationwide": false,
+   "regions": [
+    "DE-TH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-03",
+   "name": "German Unity Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-31",
+   "name": "Reformation Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BB",
+    "DE-HB",
+    "DE-HH",
+    "DE-MV",
+    "DE-NI",
+    "DE-SH",
+    "DE-SN",
+    "DE-ST",
+    "DE-TH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-NW",
+    "DE-RP",
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-19",
+   "name": "Repentance and Prayer Day",
+   "nationwide": false,
+   "regions": [
+    "DE-SN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "DE 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-ST"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-08",
+   "name": "International Women's Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BE",
+    "DE-MV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-05",
+   "name": "Easter Sunday",
+   "nationwide": false,
+   "regions": [
+    "DE-BB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-14",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-24",
+   "name": "Pentecost",
+   "nationwide": false,
+   "regions": [
+    "DE-BB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-25",
+   "name": "Whit Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-04",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-HE",
+    "DE-NW",
+    "DE-RP",
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-15",
+   "name": "Assumption Day",
+   "nationwide": false,
+   "regions": [
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "name": "World Children's Day",
+   "nationwide": false,
+   "regions": [
+    "DE-TH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "name": "German Unity Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-31",
+   "name": "Reformation Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BB",
+    "DE-HB",
+    "DE-HH",
+    "DE-MV",
+    "DE-NI",
+    "DE-SH",
+    "DE-SN",
+    "DE-ST",
+    "DE-TH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "DE-BW",
+    "DE-BY",
+    "DE-NW",
+    "DE-RP",
+    "DE-SL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "name": "Repentance and Prayer Day",
+   "nationwide": false,
+   "regions": [
+    "DE-SN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "GB 2024": [
+  {
+   "date": "2024-01-01",
+   "name": "New Year's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-SCT",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-01-02",
+   "name": "2 January",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-18",
+   "name": "Saint Patrick's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-NIR"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-29",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-04-01",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-06",
+   "name": "Early May Bank Holiday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-27",
+   "name": "Spring Bank Holiday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-07-12",
+   "name": "Battle of the Boyne",
+   "nationwide": false,
+   "regions": [
+    "GB-NIR"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-08-05",
+   "name": "Summer Bank Holiday",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-08-26",
+   "name": "Summer Bank Holiday",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-02",
+   "name": "Saint Andrew's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "GB 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-SCT",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-02",
+   "name": "2 January",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-17",
+   "name": "Saint Patrick's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-NIR"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "name": "Early May Bank Holiday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-26",
+   "name": "Spring Bank Holiday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-07-14",
+   "name": "Battle of the Boyne",
+   "nationwide": false,
+   "regions": [
+    "GB-NIR"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Summer Bank Holiday",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-25",
+   "name": "Summer Bank Holiday",
+   "nationwide": false,
+   "regions": [
+    "GB-ENG",
+    "GB-NIR",
+    "GB-WLS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-01",
+   "name": "Saint Andrew's Day",
+   "nationwide": false,
+   "regions": [
+    "GB-SCT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "CH 2024": [
+  {
+   "date": "2024-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-01-02",
+   "name": "St. Berchtold's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-BE",
+    "CH-FR",
+    "CH-SH",
+    "CH-TG",
+    "CH-VD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-03-01",
+   "name": "Republic Day",
+   "nationwide": false,
+   "regions": [
+    "CH-NE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-19",
+   "name": "Saint Joseph's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-SZ",
+    "CH-VS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-03-19",
+   "name": "Saint Joseph's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-LU",
+    "CH-NW",
+    "CH-TI",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-03-29",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-LU",
+    "CH-NE",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SH",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TG",
+    "CH-UR",
+    "CH-VD",
+    "CH-ZG",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-04-01",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-TI",
+    "CH-VD",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-04-01",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-04-04",
+   "name": "Näfels procession",
+   "nationwide": false,
+   "regions": [
+    "CH-GL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-01",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "CH-BL",
+    "CH-BS",
+    "CH-JU",
+    "CH-NE",
+    "CH-SH",
+    "CH-SO",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-01",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "CH-TG",
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-05-09",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-20",
+   "name": "Whit Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-VD",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-20",
+   "name": "Whit Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-05-30",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-FR",
+    "CH-JU",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SO",
+    "CH-SZ",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-05-30",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-06-29",
+   "name": "Saint Peter and Saint Paul",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-08-01",
+   "name": "Swiss National Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-08-15",
+   "name": "Assumption of the Virgin Mary",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-08-15",
+   "name": "Assumption of the Virgin Mary",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-09-05",
+   "name": "Geneva Prayday",
+   "nationwide": false,
+   "regions": [
+    "CH-GE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-09-15",
+   "name": "Federal Day of Thanksgiving",
+   "nationwide": false,
+   "regions": [
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-GL",
+    "CH-GR",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SH",
+    "CH-SO",
+    "CH-SZ",
+    "CH-ZH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-09-16",
+   "name": "Federal Fast Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-VD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-GL",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-12-08",
+   "name": "Immaculate Conception",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-NW",
+    "CH-OW",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-08",
+   "name": "Immaculate Conception",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU",
+    "CH-LU",
+    "CH-SZ",
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GL",
+    "CH-GR",
+    "CH-LU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-TI",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2024-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2024-12-31",
+   "name": "Restoration Day",
+   "nationwide": false,
+   "regions": [
+    "CH-GE"
+   ],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "CH 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-02",
+   "name": "St. Berchtold's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-BE",
+    "CH-FR",
+    "CH-SH",
+    "CH-TG",
+    "CH-VD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-06",
+   "name": "Epiphany",
+   "nationwide": false,
+   "regions": [
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-03-01",
+   "name": "Republic Day",
+   "nationwide": false,
+   "regions": [
+    "CH-NE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-19",
+   "name": "Saint Joseph's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-SZ",
+    "CH-VS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-19",
+   "name": "Saint Joseph's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-LU",
+    "CH-NW",
+    "CH-TI",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-04-04",
+   "name": "Näfels procession",
+   "nationwide": false,
+   "regions": [
+    "CH-GL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-LU",
+    "CH-NE",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SH",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TG",
+    "CH-UR",
+    "CH-VD",
+    "CH-ZG",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-TI",
+    "CH-VD",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "CH-BL",
+    "CH-BS",
+    "CH-JU",
+    "CH-NE",
+    "CH-SH",
+    "CH-SO",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "CH-TG",
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-05-29",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "name": "Whit Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GE",
+    "CH-GL",
+    "CH-GR",
+    "CH-JU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-VD",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "name": "Whit Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-FR",
+    "CH-JU",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SO",
+    "CH-SZ",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "name": "Corpus Christi",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-06-29",
+   "name": "Saint Peter and Saint Paul",
+   "nationwide": false,
+   "regions": [
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-08-01",
+   "name": "Swiss National Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "name": "Assumption of the Virgin Mary",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "name": "Assumption of the Virgin Mary",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-09-11",
+   "name": "Geneva Prayday",
+   "nationwide": false,
+   "regions": [
+    "CH-GE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-21",
+   "name": "Federal Day of Thanksgiving",
+   "nationwide": false,
+   "regions": [
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-GL",
+    "CH-GR",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SH",
+    "CH-SO",
+    "CH-SZ",
+    "CH-ZH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-09-22",
+   "name": "Federal Fast Monday",
+   "nationwide": false,
+   "regions": [
+    "CH-VD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-GL",
+    "CH-LU",
+    "CH-NW",
+    "CH-OW",
+    "CH-SG",
+    "CH-SO",
+    "CH-SZ",
+    "CH-TI",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-01",
+   "name": "All Saints' Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-12-08",
+   "name": "Immaculate Conception",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-FR",
+    "CH-NW",
+    "CH-OW",
+    "CH-UR",
+    "CH-VS",
+    "CH-ZG"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-08",
+   "name": "Immaculate Conception",
+   "nationwide": false,
+   "regions": [
+    "CH-AI",
+    "CH-JU",
+    "CH-LU",
+    "CH-SZ",
+    "CH-TI"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-AG",
+    "CH-AI",
+    "CH-AR",
+    "CH-BE",
+    "CH-BL",
+    "CH-BS",
+    "CH-FR",
+    "CH-GL",
+    "CH-GR",
+    "CH-LU",
+    "CH-SG",
+    "CH-SH",
+    "CH-TG",
+    "CH-TI",
+    "CH-ZH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CH-OW",
+    "CH-SZ",
+    "CH-UR"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2025-12-31",
+   "name": "Restoration Day",
+   "nationwide": false,
+   "regions": [
+    "CH-GE"
+   ],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "US 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-19",
+   "name": "Martin Luther King, Jr. Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-12",
+   "name": "Lincoln's Birthday",
+   "nationwide": false,
+   "regions": [
+    "US-CA",
+    "US-CT",
+    "US-IL",
+    "US-IN",
+    "US-KY",
+    "US-MI",
+    "US-MO",
+    "US-NY",
+    "US-OH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "name": "Presidents Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-CT",
+    "US-DE",
+    "US-HI",
+    "US-IN",
+    "US-KY",
+    "US-LA",
+    "US-NC",
+    "US-ND",
+    "US-NJ",
+    "US-TN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-TX"
+   ],
+   "types": [
+    "Optional"
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "name": "Truman Day",
+   "nationwide": false,
+   "regions": [
+    "US-MO"
+   ],
+   "types": [
+    "Authorities",
+    "School"
+   ]
+  },
+  {
+   "date": "2026-05-25",
+   "name": "Memorial Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-19",
+   "name": "Juneteenth National Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-07-03",
+   "name": "Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-07",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "name": "Columbus Day",
+   "nationwide": false,
+   "regions": [
+    "US-AL",
+    "US-AZ",
+    "US-CO",
+    "US-CT",
+    "US-GA",
+    "US-IA",
+    "US-ID",
+    "US-IL",
+    "US-IN",
+    "US-KS",
+    "US-KY",
+    "US-LA",
+    "US-MA",
+    "US-MD",
+    "US-ME",
+    "US-MO",
+    "US-MS",
+    "US-MT",
+    "US-NC",
+    "US-NE",
+    "US-NH",
+    "US-NJ",
+    "US-NM",
+    "US-NY",
+    "US-OH",
+    "US-OK",
+    "US-PA",
+    "US-RI",
+    "US-SC",
+    "US-TN",
+    "US-UT",
+    "US-VA",
+    "US-WV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "name": "Columbus Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "name": "Indigenous Peoples' Day",
+   "nationwide": false,
+   "regions": [
+    "US-AK",
+    "US-AL",
+    "US-CA",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-ME",
+    "US-MI",
+    "US-MN",
+    "US-NC",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-OR",
+    "US-SD",
+    "US-TX",
+    "US-VA",
+    "US-VT",
+    "US-WI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "name": "Veterans Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "name": "Thanksgiving Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  }
+ ],
+ "US 2027": [
+  {
+   "date": "2027-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "name": "Martin Luther King, Jr. Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "name": "Lincoln's Birthday",
+   "nationwide": false,
+   "regions": [
+    "US-CA",
+    "US-CT",
+    "US-IL",
+    "US-IN",
+    "US-KY",
+    "US-MI",
+    "US-MO",
+    "US-NY",
+    "US-OH"
+   ],
+   "types": [
+    "Observance"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "name": "Presidents Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-03-26",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-CT",
+    "US-DE",
+    "US-HI",
+    "US-IN",
+    "US-KY",
+    "US-LA",
+    "US-NC",
+    "US-ND",
+    "US-NJ",
+    "US-TN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-03-26",
+   "name": "Good Friday",
+   "nationwide": false,
+   "regions": [
+    "US-TX"
+   ],
+   "types": [
+    "Optional"
+   ]
+  },
+  {
+   "date": "2027-05-08",
+   "name": "Truman Day",
+   "nationwide": false,
+   "regions": [
+    "US-MO"
+   ],
+   "types": [
+    "Authorities",
+    "School"
+   ]
+  },
+  {
+   "date": "2027-05-31",
+   "name": "Memorial Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-06-18",
+   "name": "Juneteenth National Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-07-05",
+   "name": "Independence Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-09-06",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-10-11",
+   "name": "Columbus Day",
+   "nationwide": false,
+   "regions": [
+    "US-AL",
+    "US-AZ",
+    "US-CO",
+    "US-CT",
+    "US-GA",
+    "US-IA",
+    "US-ID",
+    "US-IL",
+    "US-IN",
+    "US-KS",
+    "US-KY",
+    "US-LA",
+    "US-MA",
+    "US-MD",
+    "US-ME",
+    "US-MO",
+    "US-MS",
+    "US-MT",
+    "US-NC",
+    "US-NE",
+    "US-NH",
+    "US-NJ",
+    "US-NM",
+    "US-NY",
+    "US-OH",
+    "US-OK",
+    "US-PA",
+    "US-RI",
+    "US-SC",
+    "US-TN",
+    "US-UT",
+    "US-VA",
+    "US-WV"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-10-11",
+   "name": "Columbus Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank"
+   ]
+  },
+  {
+   "date": "2027-10-11",
+   "name": "Indigenous Peoples' Day",
+   "nationwide": false,
+   "regions": [
+    "US-AK",
+    "US-AL",
+    "US-CA",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-ME",
+    "US-MI",
+    "US-MN",
+    "US-NC",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-OR",
+    "US-SD",
+    "US-TX",
+    "US-VA",
+    "US-VT",
+    "US-WI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-11-11",
+   "name": "Veterans Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-11-25",
+   "name": "Thanksgiving Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  },
+  {
+   "date": "2027-12-24",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Bank",
+    "Public"
+   ]
+  }
+ ]
+}

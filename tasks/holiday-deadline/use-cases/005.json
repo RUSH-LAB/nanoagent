@@ -1,0 +1,7 @@
+{
+  "prompt": "Our Seattle office got a records request on Friday October 9th and the policy is to acknowledge within 3 business days. What was the deadline? Banks were closed on the 12th, if that matters.",
+  "verifier": "verifiers/verifier_005.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

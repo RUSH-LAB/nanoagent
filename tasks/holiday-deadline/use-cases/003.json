@@ -1,0 +1,7 @@
+{
+  "prompt": "A tenant in Edinburgh was served notice on Friday 20 December 2024 and had 10 working days to reply. Which day was the last one?",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

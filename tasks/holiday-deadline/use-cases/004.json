@@ -1,0 +1,7 @@
+{
+  "prompt": "Our customer in Altdorf, in the canton of Uri, had 5 working days from 30 December 2024 to get back to us. When did that run out?",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

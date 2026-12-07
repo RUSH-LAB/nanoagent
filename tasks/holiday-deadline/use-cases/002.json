@@ -1,0 +1,7 @@
+{
+  "prompt": "Our Munich supplier confirmed an order on 2 January 2025 with delivery promised within 5 business days. What was the latest day it should have arrived?",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}
