@@ -1,0 +1,7 @@
+{
+  "prompt": "first try at a 7x7, draft.txt. I know the middle row is solid black, it's just a draft. what are the clue numbers and lengths?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "draft.txt": "use-cases/files/005/draft.txt"
+  }
+}

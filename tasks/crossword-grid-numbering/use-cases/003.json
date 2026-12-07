@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm trying out a new 9x9 pattern, it's in pattern_v3.txt. Before I start filling it, what would the across and down clue numbers be, and the answer lengths?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "pattern_v3.txt": "use-cases/files/003/pattern_v3.txt"
+  }
+}

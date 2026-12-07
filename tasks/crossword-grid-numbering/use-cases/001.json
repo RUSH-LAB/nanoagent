@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm making a 5x5 mini for our office newsletter. Every square is white except the top-left and bottom-right corners, which are black. How do the clues get numbered, and how long is each answer?",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you number my 15x15? The pattern is in daily_15x15.txt. I need the full list of across and down clue numbers with the length of each slot so I can set up my clue sheet.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "daily_15x15.txt": "use-cases/files/004/daily_15x15.txt"
+  }
+}
