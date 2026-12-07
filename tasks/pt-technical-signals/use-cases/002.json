@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the price history I exported from nasdaq.com for KLNX (HistoricalData_KLNX.csv). Using closes through Friday April 25, 2025, give me the 10-day and 30-day SMAs, the 14-day RSI and the signal.",
+  "prompt": "Here's the price history I exported from nasdaq.com for KLNX. Using closes through Friday April 25, 2025, give me the 10-day and 30-day SMAs, the 14-day RSI and the signal.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "HistoricalData_KLNX.csv": "use-cases/files/002/HistoricalData_KLNX.csv"

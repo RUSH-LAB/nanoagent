@@ -1,5 +1,5 @@
 {
-  "prompt": "I downloaded MRDN's daily history from Yahoo Finance (MRDN.csv). As of the close on March 31, 2025, what were the 20-day and 50-day simple moving averages, the 14-day RSI, and is it a buy, sell or hold by our crossover rule?",
+  "prompt": "I downloaded MRDN's daily history from Yahoo Finance, it's attached. As of the close on March 31, 2025, what were the 20-day and 50-day simple moving averages, the 14-day RSI, and is it a buy, sell or hold by our crossover rule?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "MRDN.csv": "use-cases/files/001/MRDN.csv"
