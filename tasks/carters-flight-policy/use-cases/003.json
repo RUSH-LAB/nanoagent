@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! Priya Raman (VP, Global Sourcing) has asked for business class to London on December 20 for supplier meetings, flying out of Atlanta. Here's what the booking tool found (search_results.csv). What can I book for her?",
+  "prompt": "Hi! Priya Raman (VP, Global Sourcing) has asked for business class to London on December 20 for supplier meetings, flying out of Atlanta. Here's what the booking tool found. What can I book for her?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
