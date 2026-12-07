@@ -1,0 +1,7 @@
+{
+  "prompt": "battery.svg is the low battery icon for my matrix. I've been trying a few versions so there are some layers in there. Which colour is each LED?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "battery.svg": "use-cases/files/004/battery.svg"
+  }
+}

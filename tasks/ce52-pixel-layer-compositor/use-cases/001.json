@@ -1,0 +1,7 @@
+{
+  "prompt": "I drew a little heart for the 8x8 LED matrix on my desk, it's heart.svg from Inkscape. What colour should each LED be?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "heart.svg": "use-cases/files/001/heart.svg"
+  }
+}

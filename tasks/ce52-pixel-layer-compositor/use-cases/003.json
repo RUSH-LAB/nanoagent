@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's my sunset design for the 8x8 matrix (sunset.svg). I wasn't careful to keep everything on the page, I just let the shapes run off the edges. What does each LED come out as?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "sunset.svg": "use-cases/files/003/sunset.svg"
+  }
+}

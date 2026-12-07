@@ -1,0 +1,7 @@
+{
+  "prompt": "My kid designed this arrow for our LED matrix in Inkscape, arrow.svg. Could you work out the colours, row by row?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "arrow.svg": "use-cases/files/005/arrow.svg"
+  }
+}

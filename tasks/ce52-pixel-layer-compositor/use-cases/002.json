@@ -1,0 +1,7 @@
+{
+  "prompt": "Making a smiley for my RGB LED matrix badge. I did it in Inkscape with a few layers, smiley.svg. Can you tell me which colour every LED needs so I can put it in my Arduino sketch?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "smiley.svg": "use-cases/files/002/smiley.svg"
+  }
+}
