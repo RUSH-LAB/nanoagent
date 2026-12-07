@@ -1,4 +1,9 @@
 {
+  "cite-every-entry": {
+    "valid": false,
+    "category": "needs an account",
+    "reason": "the job audits the person's own catalog through its authenticated API, and no public service can stand in for it"
+  },
   "citibike-nearby": {
     "valid": false,
     "category": "the answer changes over time",

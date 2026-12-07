@@ -1,7 +1,0 @@
-{
-  "prompt": "We're moving open datasets to the new lake. List every source in the catalog that's parquet and licensed cc-by or cc0, with access method, updated year, record count and version, each traced to the catalog call it came from.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    ".catalog/session.bin": "use-cases/files/003/.catalog/session.bin"
-  }
-}
