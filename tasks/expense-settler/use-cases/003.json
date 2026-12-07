@@ -1,5 +1,5 @@
 {
-  "prompt": "Our concert weekend spreadsheet is attached as expenses.csv. A couple of things got refunded afterwards and Rae and Uma put those in as negative amounts. What does everyone owe, and to whom?",
+  "prompt": "Our concert weekend spreadsheet is attached. A couple of things got refunded afterwards and Rae and Uma put those in as negative amounts. What does everyone owe, and to whom?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "expenses.csv": "use-cases/files/003/expenses.csv"

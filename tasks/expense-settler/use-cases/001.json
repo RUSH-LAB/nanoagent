@@ -1,5 +1,5 @@
 {
-  "prompt": "We're back from the beach trip and everyone logged what they paid in our shared sheet, which I exported as expenses.csv. Who needs to pay whom so we're all square? We'd like as few transfers as possible, nobody wants six Venmo requests.",
+  "prompt": "We're back from the beach trip and everyone logged what they paid in our shared sheet, which I exported and attached. Who needs to pay whom so we're all square? We'd like as few transfers as possible, nobody wants six Venmo requests.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "expenses.csv": "use-cases/files/001/expenses.csv"
