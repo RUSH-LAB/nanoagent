@@ -1,20 +1,49 @@
-"""The shared solver and check of metro-route-planner: the agency's ride-time table loaded into the submission's
-network, its shortest() for the trip, and a check that accepts any route its route_problem finds valid and as fast."""
+"""The shared solver and check of metro-route-planner: the rides of the agency's GTFS feed (each trip's stop to its
+next, in the scheduled minutes) loaded into the submission's network, its shortest() for the trip, and a check that
+accepts any route its route_problem finds valid and as fast."""
 
 import csv
+import io
 import json
 import re
+import zipfile
 from pathlib import Path
 
 import routes
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
+FEED = "google_transit.zip"
+
+
+def minutes(clock: str) -> int:
+    hours, mins, _ = clock.split(":")
+    return int(hours) * 60 + int(mins)
+
+
+def rides(case: str) -> list[dict]:
+    """Every pair of neighbouring stations some trip rides between, with its minutes and line, once each."""
+    with zipfile.ZipFile(FILES / case / FEED) as feed:
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(feed.read(name).decode("utf-8-sig"))))
+        stops = {row["stop_id"]: row["stop_name"] for row in rows("stops.txt")}
+        lines = {row["route_id"]: row["route_short_name"] for row in rows("routes.txt")}
+        line_of = {row["trip_id"]: lines[row["route_id"]] for row in rows("trips.txt")}
+        calls = {}
+        for row in rows("stop_times.txt"):
+            calls.setdefault(row["trip_id"], []).append(row)
+    found = {}
+    for trip, stop_rows in calls.items():
+        stop_rows.sort(key=lambda row: int(row["stop_sequence"]))
+        for here, there in zip(stop_rows, stop_rows[1:]):
+            a, b = stops[here["stop_id"]], stops[there["stop_id"]]
+            ride = (minutes(there["arrival_time"]) - minutes(here["departure_time"]), line_of[trip])
+            if found.setdefault(frozenset((a, b)), ride) != ride:
+                raise ValueError(f"{a} to {b} is scheduled as {found[frozenset((a, b))]} and as {ride}")
+    return [{"a": min(pair), "b": max(pair), "minutes": ride[0], "line": ride[1]} for pair, ride in found.items()]
 
 
 def network(case: str) -> None:
-    with (FILES / case / "ride_times.csv").open(encoding="utf-8", newline="") as handle:
-        routes.load([{"a": row["From"], "b": row["To"], "minutes": int(row["Minutes"]), "line": row["Line"]}
-                     for row in csv.DictReader(handle)])
+    routes.load(rides(case))
 
 
 def expected(case: str, start: str, goal: str, closed: list[str]) -> list[str]:

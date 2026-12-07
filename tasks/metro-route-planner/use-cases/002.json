@@ -1,7 +1,7 @@
 {
-  "prompt": "I'm at the Galleria and need to get Downtown as fast as possible. Which way should I go, and how long will it take? Ride times are in the csv.",
+  "prompt": "I'm at the Galleria and need to get Downtown as fast as possible. Which way should I go, and how long will it take? I downloaded the agency's GTFS zip, it's attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "ride_times.csv": "use-cases/files/002/ride_times.csv"
+    "google_transit.zip": "use-cases/files/002/google_transit.zip"
   }
 }

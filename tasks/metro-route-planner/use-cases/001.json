@@ -1,7 +1,7 @@
 {
-  "prompt": "Museum District station is closed this week for platform work. What's my fastest way from Downtown to Medical Center now? I saved the agency's ride times table, attached.",
+  "prompt": "Museum District station is closed this week for platform work. What's my fastest way from Downtown to Medical Center now? The agency's GTFS feed is attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "ride_times.csv": "use-cases/files/001/ride_times.csv"
+    "google_transit.zip": "use-cases/files/001/google_transit.zip"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "prompt": "Can I get from Northline to Webster on transit? If so what's the quickest route? Here's the ride times file from the agency site.",
+  "prompt": "Can I get from Northline to Webster on transit? If so what's the quickest route? Here's the GTFS feed from the agency's developer page.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "ride_times.csv": "use-cases/files/003/ride_times.csv"
+    "google_transit.zip": "use-cases/files/003/google_transit.zip"
   }
 }
