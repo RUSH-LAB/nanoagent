@@ -1,0 +1,7 @@
+{
+  "prompt": "frag.pcap has one packet from a big ping that got fragmented. Decode the IPv4 header please, I want the flags and fragment offset in particular.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "frag.pcap": "use-cases/files/005/frag.pcap"
+  }
+}

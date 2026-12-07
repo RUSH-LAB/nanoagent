@@ -1,0 +1,4 @@
+{
+  "prompt": "Copied this packet out of Wireshark as a hex stream, can you decode the IP header and check the checksum? 45000024b3e240008006acc8c0a801178efa486ee1a201bb5f3c2a910000000050022000",
+  "verifier": "verifiers/verifier_002.py"
+}

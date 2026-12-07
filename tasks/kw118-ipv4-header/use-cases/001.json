@@ -1,0 +1,7 @@
+{
+  "prompt": "I captured one packet on the tun interface and saved it as capture.pcap. Can you decode its IPv4 header for me and tell me whether the header checksum is right? It has some option in it I don't recognise.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "capture.pcap": "use-cases/files/001/capture.pcap"
+  }
+}

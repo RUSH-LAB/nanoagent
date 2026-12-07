@@ -1,0 +1,4 @@
+{
+  "prompt": "Our IDS flagged this packet as malformed and I'm trying to see why. Hex: 4500001c0539800034111558c633644dc0a80117d4310035001c0000. Can you decode the IPv4 header?",
+  "verifier": "verifiers/verifier_004.py"
+}
