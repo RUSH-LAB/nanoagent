@@ -1,5 +1,5 @@
 {
-  "prompt": "Back from vacation and catching up. What did my usual people post to arXiv on July 2, 2024? That's Sergey Levine, Chelsea Finn and Khyathi R. Chandu for computer science, Wei Wang for computer vision and machine learning, Nancy F. Chen for electrical engineering and computational linguistics, and William Y. Wang for computational linguistics. Write me the digest and save the PDFs so I can read them on the plane.",
+  "prompt": "Back from vacation and catching up. What did my usual people post to arXiv on July 2, 2024? That's Sergey Levine and Chelsea Finn for computer science, Wei Wang for computer vision and machine learning, Nancy F. Chen for electrical engineering and computational linguistics, and Khyathi R. Chandu and William Y. Wang for computational linguistics. Write me the digest and save the PDFs so I can read them on the plane.",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "export.arxiv.org",

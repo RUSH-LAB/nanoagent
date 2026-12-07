@@ -7,7 +7,7 @@ from digest import solve
 PEOPLE = [
     ("Sergey Levine", ["computer science"]),
     ("Chelsea Finn", ["computer science"]),
-    ("Khyathi R. Chandu", ["computer science"]),
+    ("Khyathi R. Chandu", ["computational linguistics"]),
     ("Wei Wang", ["computer vision", "machine learning"]),
     ("Nancy F. Chen", ["electrical engineering", "computational linguistics"]),
     ("William Y. Wang", ["computational linguistics"]),

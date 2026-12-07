@@ -8,10 +8,11 @@ PEOPLE = [
     ("Sergey Levine", ["computer science"]),
     ("Chelsea Finn", ["computer science"]),
     ("Noah A. Smith", ["computer science"]),
-    ("Wei Wang", ["computer science"]),
-    ("Jun Zhu", ["computer science", "statistical machine learning"]),
+    ("Wei Wang", ["computer vision"]),
+    ("Jun Zhu", ["statistical machine learning"]),
     ("Percy Liang", ["computer science"]),
     ("Weiyao Wang", ["computer science"]),
+    ("Faming Liang", ["machine learning"]),
 ]
 EXPECTED = solve("001", "2024-03-19", PEOPLE)
 
