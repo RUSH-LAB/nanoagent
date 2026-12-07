@@ -26,7 +26,7 @@ itself; do not assume a library is installed.
 5. Give each token its id from `vocab`. A token the vocabulary lacks (such as a character the tokenizer never saw)
    is written as the `unk_token` with that token's id, one for each such symbol. Never drop it.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then one line per token, in order, then `</answer>` on a line
 of its own. Each line is the token, a space, and its id, for example `▁cat 7` or `<unk> 0`.
