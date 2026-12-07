@@ -1,4 +1,4 @@
-"""Use case 005 of flight-watch-alerts: the student's fare watch DFW-BOS-LEAP."""
+"""Use case 005 of flight-watch-alerts: a $205 watch with a repeat alert 12 hours later across a month end."""
 
 from watch import alert_times, check_alerts
 
