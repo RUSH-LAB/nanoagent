@@ -59,6 +59,11 @@
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier needs a live repository checkout with its installed environment (start_instance) and a judge that runs the project's tests and fetches the upstream fix over the network (submissions/issue-repro/verifier/instance.py, judge.py)"
   },
+  "json-repairer": {
+    "valid": false,
+    "category": "no code computes the answer",
+    "reason": "the submission computes no repair: pin_case returns the original document bundled in cases.py, and tools_dev/generate_cases.py only goes the other way (it corrupts the original); the verifier would hold the typed-in original as its answer"
+  },
   "ledger-reconcile": {
     "valid": false,
     "category": "not made fair",
