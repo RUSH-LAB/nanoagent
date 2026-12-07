@@ -32,8 +32,8 @@ End your reply with `<answer>` on a line of its own, then these lines, then `</a
 
 ```
 Status: calculated
-Earlier: NA23-AMEND 110000000
-Later: NA24-AMEND 121000000
+Earlier: QRVX-10KA-FY22 48250000
+Later: QRVX-10K-FY23 53075000
 Currency: USD
 Growth: 10.00%
 ```

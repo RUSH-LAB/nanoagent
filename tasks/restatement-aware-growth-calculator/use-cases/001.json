@@ -1,5 +1,5 @@
 {
-  "prompt": "What was Northstar Analytics' revenue growth from FY2023 to FY2024, as of July 1, 2025? Both years got restated, so use whatever was out by then. The filings are attached.",
+  "prompt": "What was Northstar Analytics' revenue growth from FY2023 to FY2024, as of July 1, 2025? Our filings tracker export is attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "filings.csv": "use-cases/files/001/filings.csv"

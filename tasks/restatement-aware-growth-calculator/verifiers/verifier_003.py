@@ -1,4 +1,4 @@
-"""Use case 003 of restatement-aware-growth-calculator: one year in millions and the other in thousands, revenue falling."""
+"""Use case 003 of restatement-aware-growth-calculator: the two years in different scales."""
 
 from growth import check_answer, expected
 

@@ -1,13 +1,11 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-NA23-ORIG,Northstar Analytics,FY2023,2024-02-15,original,100.00,USD,million
-NA23-AMEND,Northstar Analytics,FY2023,2025-04-01,amended,110000,USD,thousand
-NA24-ORIG,Northstar Analytics,FY2024,2025-02-20,original,132.00,USD,million
-NA24-AMEND,Northstar Analytics,FY2024,2025-06-15,amended,121.00,USD,million
-HT23-ORIG,Harbor Textiles,FY2023,2024-03-01,original,200,EUR,million
-HT24-ORIG,Harbor Textiles,FY2024,2025-03-01,original,150000,EUR,thousand
-LT23-ORIG,Lumen Transit,FY2023,2024-01-31,original,0,USD,million
-LT24-ORIG,Lumen Transit,FY2024,2025-01-31,original,50,USD,million
-MB23-ORIG,Meridian Bio,FY2023,2024-04-10,original,-5.0,USD,million
-MB24-ORIG,Meridian Bio,FY2024,2025-04-10,original,10.0,USD,million
-CF23-ORIG,Cobalt Foods,FY2023,2024-03-20,original,80.00,USD,million
-CF24-ORIG,Cobalt Foods,FY2024,2025-03-18,original,80.996,USD,million
+NSTA-10K-FY22,Northstar Analytics,FY2022,2023-02-16,original,86.40,USD,million
+NSTA-10K-FY23,Northstar Analytics,FY2023,2024-02-15,original,100.00,USD,million
+NSTA-10KA-FY23,Northstar Analytics,FY2023,2025-04-01,amended,110000,USD,thousand
+NSTA-10K-FY24,Northstar Analytics,FY2024,2025-02-20,original,132.00,USD,million
+NSTA-10KA-FY24,Northstar Analytics,FY2024,2025-06-15,amended,121.00,USD,million
+CLDR-10K-FY23,Calder Robotics,FY2023,2024-03-12,original,244.7,USD,million
+CLDR-10K-FY24,Calder Robotics,FY2024,2025-03-11,original,268.1,USD,million
+BWTR-10K-FY23,Brightwater Utilities,FY2023,2024-02-28,original,1312.5,USD,million
+BWTR-10K-FY24,Brightwater Utilities,FY2024,2025-02-26,original,1388.9,USD,million
+BWTR-10KA-FY24,Brightwater Utilities,FY2024,2025-08-12,amended,1371.4,USD,million

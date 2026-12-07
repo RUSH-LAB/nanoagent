@@ -1,4 +1,4 @@
-"""Use case 001 of restatement-aware-growth-calculator: both years restated before the cutoff, the earlier one in thousands."""
+"""Use case 001 of restatement-aware-growth-calculator: both restatements published before the as-of date."""
 
 from growth import check_answer, expected
 

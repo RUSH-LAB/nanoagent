@@ -1,13 +1,7 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-NA23-ORIG,Northstar Analytics,FY2023,2024-02-15,original,100.00,USD,million
-NA23-AMEND,Northstar Analytics,FY2023,2025-04-01,amended,110000,USD,thousand
-NA24-ORIG,Northstar Analytics,FY2024,2025-02-20,original,132.00,USD,million
-NA24-AMEND,Northstar Analytics,FY2024,2025-06-15,amended,121.00,USD,million
-HT23-ORIG,Harbor Textiles,FY2023,2024-03-01,original,200,EUR,million
-HT24-ORIG,Harbor Textiles,FY2024,2025-03-01,original,150000,EUR,thousand
-LT23-ORIG,Lumen Transit,FY2023,2024-01-31,original,0,USD,million
-LT24-ORIG,Lumen Transit,FY2024,2025-01-31,original,50,USD,million
-MB23-ORIG,Meridian Bio,FY2023,2024-04-10,original,-5.0,USD,million
-MB24-ORIG,Meridian Bio,FY2024,2025-04-10,original,10.0,USD,million
-CF23-ORIG,Cobalt Foods,FY2023,2024-03-20,original,80.00,USD,million
-CF24-ORIG,Cobalt Foods,FY2024,2025-03-18,original,80.996,USD,million
+CBLT-10K-FY22,Cobalt Foods,FY2022,2023-03-22,original,78415,USD,thousand
+CBLT-10K-FY23,Cobalt Foods,FY2023,2024-03-20,original,80000,USD,thousand
+CBLT-10K-FY24,Cobalt Foods,FY2024,2025-03-18,original,80996,USD,thousand
+MRWN-10K-FY23,Marlow Nutrition,FY2023,2024-03-06,original,33120,USD,thousand
+MRWN-10K-FY24,Marlow Nutrition,FY2024,2025-03-05,original,35874,USD,thousand
+MRWN-10KA-FY24,Marlow Nutrition,FY2024,2025-05-21,amended,35402,USD,thousand

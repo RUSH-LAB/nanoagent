@@ -1,4 +1,4 @@
-"""Use case 005 of restatement-aware-growth-calculator: growth of exactly 1.245 percent, rounded half up."""
+"""Use case 005 of restatement-aware-growth-calculator: growth of exactly 1.245%."""
 
 from growth import check_answer, expected
 

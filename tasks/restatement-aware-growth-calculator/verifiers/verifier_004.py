@@ -1,4 +1,4 @@
-"""Use case 004 of restatement-aware-growth-calculator: an earlier revenue of zero."""
+"""Use case 004 of restatement-aware-growth-calculator: a base year with no revenue."""
 
 from growth import check_answer, expected
 
