@@ -37,10 +37,10 @@ An episode counts for the day it ends on. Midnight opens a new day: an episode e
 
 End your reply with `<answer>`, then the lines below, then `</answer>`, each on a line of its own.
 
-First seven lines, one per day from Monday to Sunday: the day, a colon, then the episodes that end that day in the order watched, each as the show's title, a space and the episode number, separated by `, `; or `none`. For example `Tuesday: Glass Harbour 3, The Ninth Kitchen 1`.
+First seven lines, one per day from Monday to Sunday: the day, a colon, then the episodes that end that day in the order watched, each as the show's title, a space and the episode number, separated by `, `; or `none`. For example `Tuesday: Low Tide 3, Paper Moons 1`.
 
 Then one line per show in the order given: the title, a colon, then
-- `finished` and the weekday and 24-hour time its last episode ended, as in `The Ninth Kitchen: finished Thursday 00:20`;
-- or `left` or `out of time`, a comma, `unwatched` and the unwatched episode numbers in order, separated by `, `, as in `Saltmarsh: out of time, unwatched 2, 3`.
+- `finished` and the weekday and 24-hour time its last episode ended, as in `Paper Moons: finished Thursday 00:20`;
+- or `left` or `out of time`, a comma, `unwatched` and the unwatched episode numbers in order, separated by `, `, as in `Orchard Lane: out of time, unwatched 2, 3`.
 
 Write titles exactly as the person does.
