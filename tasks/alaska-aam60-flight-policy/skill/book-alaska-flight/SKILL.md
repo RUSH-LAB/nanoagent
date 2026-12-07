@@ -50,7 +50,7 @@ A division director may authorize a round trip home on days off at state expense
 - another trip home left in the previous calendar month, less than four weeks before this one: the words "one per month" are unclear (calendar month or any month-long period), so hold the lowest nonrefundable economy round trip;
 - otherwise: book the lowest nonrefundable economy round trip, out and back on the days asked.
 
-## The reply
+## Output format
 
 Explain briefly how the rules decide the request, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly three lines:
 
