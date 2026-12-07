@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, this is from Ethan Cole, inventory planning manager at the support center: \"I'm going to the Denver inventory summit on Monday {{+33d>sat+2d|%B %o}}. I'd like to fly out on Saturday the {{+33d>sat|%o}} instead and spend the weekend with my sister there (no hotel needed). Andrea approved mixing in the personal days. If Saturday doesn't work, book what the policy allows for the Monday. Economy.\" Victor Lam approved the trip, and Andrea Whitfield (EVP Supply Chain, the officer over Inventory Planning) sent her approval of the personal days to the Travel Administrator in writing. The search covers both days. Which ticket do I buy?",
+  "prompt": "Ethan Cole (inventory planning manager, support center) emailed:\n\n\"The Denver inventory summit is Monday {{+33d>sat+2d|%B %o}}. Could I fly out Saturday the {{+33d>sat|%o}} instead? I'd spend the weekend at my sister's, so no hotel. If Saturday's no good, just get me there for Monday under the policy. Economy.\"\n\nVictor Lam approved the trip, and Andrea Whitfield, the EVP of Supply Chain who's the officer over Inventory Planning, sent the Travel Administrator her written OK for the personal days. I searched both days, results attached. Which ticket?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

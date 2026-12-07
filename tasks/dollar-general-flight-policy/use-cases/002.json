@@ -1,5 +1,5 @@
 {
-  "prompt": "can you sort out Rachel Kim's flight? she's a pricing manager at the support center, Monica Hale (her senior manager) approved the trip. she wrote \"Denver to Boston on {{+35d|%B %o}} for the Northeast pricing workshop. I'd much prefer the nonstop, economy is fine.\" search results attached",
+  "prompt": "Rachel Kim, pricing manager here at the support center, is going to the Northeast pricing workshop in Boston on {{+35d|%B %o}}, out of Denver. Monica Hale (her senior manager) approved it. Rachel's only ask was \"nonstop please, economy is fine\". I've attached the search. What do I book?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {
