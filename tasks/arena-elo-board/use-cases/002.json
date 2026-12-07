@@ -1,0 +1,7 @@
+{
+  "prompt": "This is the export from our second arena, the one for the small models. That board seeds new models at 1200 and uses a K of 24 rather than our usual settings. Could you work out the standings?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "small_models_votes.csv": "use-cases/files/002/small_models_votes.csv"
+  }
+}

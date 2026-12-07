@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's yesterday's arena export. What does the leaderboard look like?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "arena_export.csv": "use-cases/files/003/arena_export.csv"
+  }
+}

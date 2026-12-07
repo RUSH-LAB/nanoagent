@@ -1,0 +1,7 @@
+{
+  "prompt": "only a handful of votes came in during the pilot, but my boss wants to see a leaderboard anyway. export attached, can you make one?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "pilot_votes.csv": "use-cases/files/005/pilot_votes.csv"
+  }
+}

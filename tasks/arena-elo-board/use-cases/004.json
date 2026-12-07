@@ -1,0 +1,7 @@
+{
+  "prompt": "We ran Friday's arena session on two servers, so I pasted the second server's export under the first one's and saved it as all_votes.csv. It's for the main board, where everyone starts at 1500 and K is 16. Who came out on top, and how does everyone else rank?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "all_votes.csv": "use-cases/files/004/all_votes.csv"
+  }
+}

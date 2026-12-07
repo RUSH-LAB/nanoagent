@@ -1,0 +1,6 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+a98b59055256,2025-03-17 15:20:25,lynx-7b,orca-7b,tie,89ae9785
+e11daa2a8a69,2025-03-17 15:33:31,aurora-7b,ember-3b,model_a,2dd23996
+537027b1ee0a,2025-03-17 15:40:09,basil-13b,fjord-34b,model_a,bf0702ff
+3ec33086f21a,2025-03-17 15:42:45,cedar-70b,dune-8x7b,model_b,2dd23996
+020351267b3c,2025-03-17 15:56:39,aurora-7b,basil-13b,tie,a5091731

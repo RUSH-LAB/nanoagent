@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you turn this week's arena votes into a leaderboard? The export is attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "votes.csv": "use-cases/files/001/votes.csv"
+  }
+}

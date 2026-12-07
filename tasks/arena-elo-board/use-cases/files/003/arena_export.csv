@@ -1,0 +1,14 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+3adbbeca09a8,2025-03-13 10:21:09,aurora-7b,basil-13b,model_a,20198ffe
+e645e7e5bf55,2025-03-13 10:30:08,cedar-70b,cedar-70b,model_a,20198ffe
+953f83ca4e8a,2025-03-13 10:50:37,basil-13b,cedar-70b,,c62ea116
+88159c5d4393,2025-03-13 11:14:59,aurora-7b,cedar-70b,model_b,c62ea116
+c4a8832fd88f,2025-03-13 11:30:00,ember-3b,ember-3b,tie,4cf0ac10
+44371c84268e,2025-03-13 11:53:42,basil-13b,fjord-34b,flagged,20198ffe
+3adbbeca09a8,2025-03-13 11:57:51,aurora-7b,basil-13b,model_b,c62ea116
+d27dd50363fa,2025-03-13 12:16:31,cedar-70b,basil-13b,model_a,8977b6fd
+953f83ca4e8a,2025-03-13 12:18:13,basil-13b,cedar-70b,model_b,20198ffe
+7c52025c8e9b,2025-03-13 12:39:37,basil-13b,aurora-7b,tie,e888e445
+88159c5d4393,2025-03-13 12:53:33,cedar-70b,aurora-7b,model_a,c62ea116
+c86b3089c479,2025-03-13 12:56:25,aurora-7b,cedar-70b,model_a,42bea83f
+11ad4f9636be,2025-03-13 13:19:21,dune-8x7b,aurora-7b,model_b,8977b6fd
