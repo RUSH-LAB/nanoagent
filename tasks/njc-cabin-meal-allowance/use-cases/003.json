@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Raman is going to Nairobi for the water-monitoring workshop, staying at the conference hotel. Her itinerary is attached. Status starts 18:00 on March 1 and ends when she gets home at 06:40 on March 5. The hotel provides breakfast and dinner on the 2nd, nothing else is provided. Her manager says the five-hour wait at Heathrow splits the journey into two short flights so they're booking economy. Is that right? And what are her allowances?",
+  "prompt": "My manager wants to book me economy to Nairobi for the water-monitoring workshop because, as he puts it, the five-hour wait at Heathrow splits the trip into two short flights. That doesn't sound right to me. Could you check what I'm actually entitled to? The flights are attached. I leave home at 6 pm on March 1 and get back home at 6:40 in the morning on March 5. I'm at the conference hotel, which gives us breakfast and dinner on the 2nd and nothing else. And what will my meal and incidental allowances come to?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "itinerary.csv": "use-cases/files/003/itinerary.csv"

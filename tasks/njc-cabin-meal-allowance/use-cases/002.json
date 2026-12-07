@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you work out cabins and allowances for Daniel Okafor's Anchorage trip? Hotel stay, itinerary attached. Travel status from 06:00 on August 9 until 01:30 on the 12th, when the red-eye gets him home. Lunch is provided on the 9th and dinner on the 11th. He wrote:\n\n\"Port logistics study in Anchorage. Alaska isn't the lower 48, so this is international travel: business class on the ten-hour journey please, and the foreign allowance in US dollars. The Vancouver stop is over an hour and a half, I know, but the flying adds up.\"",
+  "prompt": "I'm off to Anchorage for the port logistics study and I'm filling in my travel request. I leave the house at 6 am on August 9 and the red-eye gets me home at 1:30 am on the 12th. I'll be in a hotel. Lunch is laid on the first day and there's a hosted dinner on the 11th, otherwise I'm on my own. Flights attached. The way I read it, Alaska isn't the lower 48, so this is international travel: business class for a ten-hour journey, and the foreign allowance in US dollars. I know the Vancouver stop is over an hour and a half, but the flying adds up. What should I put down for cabins and allowances?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "itinerary.csv": "use-cases/files/002/itinerary.csv"
