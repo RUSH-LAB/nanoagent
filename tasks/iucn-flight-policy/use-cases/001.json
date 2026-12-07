@@ -1,0 +1,7 @@
+{
+  "prompt": "Elena Petrova, our senior programme manager for World Heritage here at headquarters, wants to fly business to Johannesburg for the World Heritage site managers' workshop. Her line manager Jonas Berg has approved her travel authorization, the trip is charged to her own programme's core funds, and Thandiwe Nkosi, the Regional Director for Southern Africa, has signed off business class. Elena wrote: \"Zurich to Johannesburg on February 14th, overnight. The Regional Director for Southern Africa, whose workshop it is, has authorised business class because I go straight from the Asia missions into the workshop. Please book business. If it needs someone else's sign-off first, hold it for them.\" The booking tool's search results are attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

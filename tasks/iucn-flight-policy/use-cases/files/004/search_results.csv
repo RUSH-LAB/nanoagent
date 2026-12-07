@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (CHF),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+5AXV-T8YY,Lufthansa,Economy,389.00,Available,No,Outbound,LH 958,ZRH,2027-02-17 06:15,FRA,2027-02-17 07:05,0h 50m
+5AXV-T8YY,Lufthansa,Economy,389.00,Available,No,Outbound,LH 2033,FRA,2027-02-17 12:05,IST,2027-02-17 16:45,2h 40m
+55PM-6X48,Swiss,Economy,412.00,Available,No,Outbound,LX 708,ZRH,2027-02-17 08:40,IST,2027-02-17 13:15,2h 35m

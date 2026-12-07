@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (CHF),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+GA37-SAAR,Swiss,Economy,820.00,Available,No,Outbound,LX 1946,ZRH,2027-02-07 22:30,NBO,2027-02-08 08:30,8h 00m
+99KJ-J7LJ,Swiss,Premium Economy,1380.00,Available,No,Outbound,LX 1946,ZRH,2027-02-07 22:30,NBO,2027-02-08 08:30,8h 00m
+M2MZ-8LM9,Swiss,Business,3950.00,Available,No,Outbound,LX 1946,ZRH,2027-02-07 22:30,NBO,2027-02-08 08:30,8h 00m

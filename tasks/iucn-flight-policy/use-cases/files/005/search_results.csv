@@ -1,0 +1,3 @@
+Option,Airline,Cabin,Fare (CHF),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+GQVY-QHAC,Swiss,Economy,210.00,Available,No,Outbound,LX 556,ZRH,2027-02-04 07:15,FRA,2027-02-04 08:05,0h 50m
+4CR2-8THW,Lufthansa,Economy,195.00,Available,No,Outbound,LH 2511,ZRH,2027-02-04 09:30,FRA,2027-02-04 10:20,0h 50m

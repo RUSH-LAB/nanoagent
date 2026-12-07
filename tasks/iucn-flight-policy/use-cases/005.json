@@ -1,0 +1,7 @@
+{
+  "prompt": "Anna Weber, senior finance officer in Donor Relations at headquarters, wrote: \"Please book me a flight from Zurich to Frankfurt on February 4th for the KfW portfolio review, which starts at 10:00 the next day.\" Marc Dubois approved her travel authorization and it's charged to her own programme's core funds. For what it's worth, the fastest train from Zurich to Frankfurt takes 3 hours 59 minutes. The flight options from the booking tool are attached. What should I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}
