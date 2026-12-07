@@ -62,6 +62,8 @@ Before you open a pull request, your task must pass:
 ./run.sh check task=<name>
 ```
 
+Then pilot it: `./run.sh sweep 'tasks=[<name>]'` runs its 5 cases on every reference harness. With the default model, a pilot costs about 10 to 25 cents. If every harness solves all 5 cases, the task doesn't separate harnesses, so revise it to need more real work.
+
 The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`.
 
 Step 4. Evaluate your agent or harness

@@ -21,7 +21,7 @@ Read README.md, announcement/final-project.md and announcement/handoff.md, then 
 Follow these steps in order, and tell the student what you did after each one.
 
 1. **Find the student's tasks.** Use the task names they gave. If they gave none, find the submissions whose repository in `submissions/sources.json` is under their GitHub ID, and confirm the list with the student. Each one is either in `tasks/<name>/` or listed in `submissions/invalid.json` with its drop reason.
-2. **Check and fix the tasks.** For each kept task, check it against the `/write-task` checklist and fix what fails, until `./run.sh check task=<name>` passes. This is a task contribution of its own, separate from the harness work, and it comes before any run, so that every run uses the fixed tasks.
+2. **Check and fix the tasks.** For each kept task, check it against the `/write-task` checklist and fix what fails, until `./run.sh check task=<name>` passes and its pilot (Step 3 of the announcement) shows that not every harness solves all 5 cases. This is a task contribution of its own, separate from the harness work, and it comes before any run, so that every run uses the fixed tasks.
 3. **Choose five tasks** for the final project and write down why they are representative (report section 1).
 4. **Task 0.** Run the reference harnesses on those five tasks on at least two models (Step 4 of `announcement/final-project.md` says how to add a model), with `./run.sh sweep 'tasks=[<five tasks>]' 'models=[<models>]'`. From each run's `result.json`, build one table per task, one row per model and harness, with the measurements report section 0 lists.
 5. **Build the idea** with `/write-harness <name>`, as Step 4 of `announcement/final-project.md` describes.
