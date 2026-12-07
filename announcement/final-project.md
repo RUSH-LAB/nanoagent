@@ -54,7 +54,7 @@ Open the repo in Claude Code and type `/write-task <name>`, with your task's nam
 - The starting files are what that person really has, with real or realistic data.
 - The 5 cases differ in substance, and at least one turns on a rule that is easy to overlook.
 - No answer changes over time. If a case uses a live service, that service gives a fixed answer.
-- Each verifier computes the answer with code from the case's input, never with an LLM and never as a hand-typed answer. It accepts every answer the skill allows, and it catches a run with one value changed.
+- Each verifier computes the answer with code from the case's input, never with an LLM and never as a hand-typed answer. It reads the case's starting files itself, never a copy of their data pasted into the verifier, so editing a file changes the answer. It accepts every answer the skill allows, and it catches a run with one value changed.
 
 Before you open a pull request, your task must pass:
 
