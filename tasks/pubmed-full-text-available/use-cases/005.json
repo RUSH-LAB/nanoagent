@@ -1,10 +1,7 @@
 {
-  "prompt": "Can you check which papers on the attached reading list are free full text in PubMed? I'd like to share only the ones everyone can open.",
+  "prompt": "Here's the hypertension journal club list for the spring term: PMID 26551272, doi:10.1056/NEJMoa1001286, https://doi.org/10.1056/NEJMoa1600177, PMID 34491661, PMID 26551272 again, and https://doi.org/10.1056/NEJMoa2111437. Which of them are free full text in PubMed? I'd like to share only the ones everyone can open.",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
-  ],
-  "files": {
-    "reading_list.txt": "use-cases/files/005/reading_list.txt"
-  }
+  ]
 }
