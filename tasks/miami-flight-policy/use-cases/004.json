@@ -1,5 +1,5 @@
 {
-  "prompt": "Marcus Bell, research computing analyst (staff), is going to the research computing workshop in Denver, which starts at 9 on {{+36d|%B %-d}}. His supervisor and the vice president have signed off. He asks: \"Miami to Denver on {{+35d|%B %o}}. Premium economy please, if the policy allows it, otherwise book what it allows. I have to be at the workshop.\" The fares are attached.",
+  "prompt": "Marcus Bell, one of our research computing analysts (he's staff), is flying Miami to Denver on {{+35d|%B %-d}} for the research computing workshop, which starts at 9 the next morning. His supervisor and the vice president have signed off. He's asked whether he can have premium economy, and said that if not he'll take whatever he's allowed, because he needs to be at the workshop. Fares attached.",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

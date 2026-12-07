@@ -1,5 +1,5 @@
 {
-  "prompt": "Urgent one. Dr. Sofia Alvarez, professor of public health sciences, has to present our proposal to a foundation board in Los Angeles tomorrow, {{+1d|%B %o}}, at 4 pm. Her chair, the dean and Faculty Affairs approved the trip this morning. She says: \"I've checked: economy is sold out on every flight that lands before then. Please book business on whatever gets me there in time.\" Today's search is attached. Which one?",
+  "prompt": "Urgent: Sofia Alvarez (professor, Public Health Sciences) is presenting our proposal to a foundation board in Los Angeles at 4 pm tomorrow. Her chair, the dean and Faculty Affairs all approved the trip this morning. She just texted me: \"Economy is sold out on everything from Miami that lands before 4. Just put me in business on whatever gets me there in time.\" Today's search is attached. Which one?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

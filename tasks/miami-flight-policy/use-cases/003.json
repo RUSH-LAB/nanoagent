@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Samuel Adeyemi, assistant professor in political science, sent this: \"Miami to Washington Dulles on {{+28d|%B %o}}, please, for the research symposium at Georgetown at 9 the next morning. I haven't sent the trip to my chair for approval yet, but please book it now while the fares are low.\" Nothing is approved on our side yet. The flight search is attached. Can I go ahead?",
+  "prompt": "Samuel Adeyemi (assistant professor, Political Science) is pushing me to book Miami to Dulles for {{+28d|%B %-d}} today. He's speaking at a research symposium at Georgetown at 9 the next morning and is worried the fares will go up. Thing is, he hasn't even sent the trip to his chair yet, so nothing is approved on our side. Can I book it anyway? The search is attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
