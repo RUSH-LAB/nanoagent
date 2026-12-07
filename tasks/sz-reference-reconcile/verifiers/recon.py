@@ -1,6 +1,7 @@
 """What every sz-reference-reconcile verifier shares: the bank statement and ledger exports read into the student's
 entries (amounts in cents), the student's operation.expected as the reconciliation (input_problem must pass), the
-answer's lines, and the check of the final reply."""
+answer's lines, and the check of the final reply. Every case's dates move with the run: its exports are read as the
+run gives them (rundate.render, for the run's date)."""
 
 import csv
 import json
@@ -10,24 +11,26 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from operation import expected, input_problem
+from rundate import render
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def entries(path, id_column):
-    with open(path, newline="", encoding="utf-8") as handle:
-        return [SimpleNamespace(entry_id=row[id_column], reference=row["Reference"],
-                                cents=int(Decimal(row["Amount"]) * 100)) for row in csv.DictReader(handle)]
+def entries(path, id_column, today):
+    rows = csv.DictReader(render(path.read_text(encoding="utf-8"), today).splitlines())
+    return [SimpleNamespace(entry_id=row[id_column], reference=row["Reference"], cents=int(Decimal(row["Amount"]) * 100))
+            for row in rows]
 
 
 def money(cents):
     return f"{'-' if cents < 0 else ''}{abs(cents) // 100}.{abs(cents) % 100:02d}"
 
 
-def reconcile_lines(case):
-    """One line per reference, 'REF bank ledger difference' (none for a side with no entry), then 'Total: X'."""
-    given = SimpleNamespace(bank=entries(FILES / case / "bank_statement.csv", "Transaction ID"),
-                            ledger=entries(FILES / case / "ledger.csv", "Entry No"), destination="reconcile.json")
+def reconcile_lines(case, today):
+    """One line per reference, 'REF bank ledger difference' (none for a side with no entry), then 'Total: X', for a
+    run on ``today``."""
+    given = SimpleNamespace(bank=entries(FILES / case / "bank_statement.csv", "Transaction ID", today),
+                            ledger=entries(FILES / case / "ledger.csv", "Entry No", today), destination="reconcile.json")
     problem = input_problem(given)
     if problem:
         raise ValueError(f"case {case}: {problem}")

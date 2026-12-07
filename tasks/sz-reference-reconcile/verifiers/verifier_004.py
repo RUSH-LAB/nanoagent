@@ -1,8 +1,9 @@
-"""Use case 004 of sz-reference-reconcile: 2027-06."""
+"""Use case 004 of sz-reference-reconcile: the month before the run's (written for 2027-06)."""
 
 from recon import check_reconciliation, reconcile_lines
+from rundate import today
 
-EXPECTED = reconcile_lines("004")
+EXPECTED = reconcile_lines("004", today)
 
 
 def check(run):

@@ -1,5 +1,5 @@
 Date,Entry No,Account,Reference,Memo,Amount
-2027-06-02,JE-601,Accounts receivable,INV-5120,Ashgrove,1500.00
-2027-06-09,JE-602,Postage,PAY-0609,Parcelway June,-95.00
-2027-06-15,JE-603,Accounts receivable,INV-5124,Quill Studio,730.00
-2027-06-22,JE-604,Rent,RNT-0622,June rent,-1800.00
+{{-1m+1d}},JE-4401,Accounts receivable,INV-5120,Ashgrove,1500.00
+{{-1m+8d}},JE-4402,Postage,PAY-4609,Parcelway {{-1m|%B}},-95.00
+{{-1m+14d}},JE-4403,Accounts receivable,INV-5124,Quill Studio,730.00
+{{-1m+21d}},JE-4404,Rent,RNT-4622,{{-1m|%B}} rent,-1800.00
