@@ -1,5 +1,5 @@
 {
-  "prompt": "Taylor Novak (Biological Sciences) is visiting a collaborator in Frankfurt on Taylor's NSF award, flying {{+37d|%B %o}} from Blacksburg. Economy, one checked bag, straight there and back. Taylor's note says \"I'd rather stick to United metal to be safe with the federal rules, but whatever is cheapest and allowed is fine.\" Search results are attached.",
+  "prompt": "Taylor Novak (Biological Sciences) is visiting a collaborator in Frankfurt on Taylor's NSF award, flying {{+37d>work|%B %o}} from Blacksburg. Economy, one checked bag, straight there and back. Taylor's note says \"I'd rather stick to United metal to be safe with the federal rules, but whatever is cheapest and allowed is fine.\" Search results are attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

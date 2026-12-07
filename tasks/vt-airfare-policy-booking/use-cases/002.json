@@ -1,5 +1,5 @@
 {
-  "prompt": "Riley Chen in Physics is off to the Max Planck workshop in Munich, flying out {{+42d|%B %o}}. Paid from the department, one bag, no extra days. Riley's message: \"The nonstop is a full eight hours in the air, so premium economy please. Delta out of Atlanta has a cheap premium economy fare too.\" Riley is based here in Blacksburg. Flight options attached, what do I book?",
+  "prompt": "Riley Chen in Physics is off to the Max Planck workshop in Munich, flying out {{+42d>work|%B %o}}. Paid from the department, one bag, no extra days. Riley's message: \"The nonstop is a full eight hours in the air, so premium economy please. Delta out of Atlanta has a cheap premium economy fare too.\" Riley is based here in Blacksburg. Flight options attached, what do I book?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

@@ -1,22 +1,22 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-I491-Y,Delta Air Lines,Economy,471.00,Available,No,Outbound,DL 1390,RIC,{{+31d}} 06:30,ATL,{{+31d}} 08:05,1h 35m
-I491-Y,Delta Air Lines,Economy,471.00,Available,No,Outbound,DL 2314,ATL,{{+31d}} 09:40,SAN,{{+31d}} 11:40,5h 00m
-I491-F,Delta Air Lines,First,1099.00,Available,No,Outbound,DL 1390,RIC,{{+31d}} 06:30,ATL,{{+31d}} 08:05,1h 35m
-I491-F,Delta Air Lines,First,1099.00,Available,No,Outbound,DL 2314,ATL,{{+31d}} 09:40,SAN,{{+31d}} 11:40,5h 00m
-I100-Y,American Airlines,Economy,478.00,Available,No,Outbound,AA 1234,RDU,{{+31d}} 07:00,PHX,{{+31d}} 09:35,4h 35m
-I100-Y,American Airlines,Economy,478.00,Available,No,Outbound,AA 561,PHX,{{+31d}} 11:15,SAN,{{+31d}} 11:25,1h 10m
-I100-F,American Airlines,First,1155.00,Available,No,Outbound,AA 1234,RDU,{{+31d}} 07:00,PHX,{{+31d}} 09:35,4h 35m
-I100-F,American Airlines,First,1155.00,Available,No,Outbound,AA 561,PHX,{{+31d}} 11:15,SAN,{{+31d}} 11:25,1h 10m
-I728-Y,United Airlines,Economy,589.00,Available,No,Outbound,UA 4530,ROA,{{+31d}} 07:45,IAD,{{+31d}} 08:50,1h 05m
-I728-Y,United Airlines,Economy,589.00,Available,No,Outbound,UA 1714,IAD,{{+31d}} 10:00,SAN,{{+31d}} 12:35,5h 35m
-I728-F,United Airlines,First,1390.00,Available,No,Outbound,UA 4530,ROA,{{+31d}} 07:45,IAD,{{+31d}} 08:50,1h 05m
-I728-F,United Airlines,First,1390.00,Available,No,Outbound,UA 1714,IAD,{{+31d}} 10:00,SAN,{{+31d}} 12:35,5h 35m
-I366-Y,Southwest Airlines,Economy,377.00,Available,No,Outbound,WN 1620,BWI,{{+31d}} 08:30,SAN,{{+31d}} 11:00,5h 30m
-I374-Y,American Airlines,Economy,468.90,Available,No,Outbound,AA 1958,CLT,{{+31d}} 09:15,SAN,{{+31d}} 11:35,5h 20m
-I374-F,American Airlines,First,1120.00,Available,No,Outbound,AA 1958,CLT,{{+31d}} 09:15,SAN,{{+31d}} 11:35,5h 20m
-I613-Y,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 2314,ATL,{{+31d}} 09:40,SAN,{{+31d}} 11:40,5h 00m
-I613-F,Delta Air Lines,First,988.00,Available,No,Outbound,DL 2314,ATL,{{+31d}} 09:40,SAN,{{+31d}} 11:40,5h 00m
-I792-Y,United Airlines,Economy,521.75,Available,No,Outbound,UA 1714,IAD,{{+31d}} 10:00,SAN,{{+31d}} 12:35,5h 35m
-I792-F,United Airlines,First,1299.00,Available,No,Outbound,UA 1714,IAD,{{+31d}} 10:00,SAN,{{+31d}} 12:35,5h 35m
-I112-Y,Alaska Airlines,Economy,494.00,Available,No,Outbound,AS 25,DCA,{{+31d}} 17:00,SAN,{{+31d}} 19:30,5h 30m
-I112-F,Alaska Airlines,First,1180.00,Available,No,Outbound,AS 25,DCA,{{+31d}} 17:00,SAN,{{+31d}} 19:30,5h 30m
+I491-Y,Delta Air Lines,Economy,471.00,Available,No,Outbound,DL 1390,RIC,{{+32d>work-1d}} 06:30,ATL,{{+32d>work-1d}} 08:05,1h 35m
+I491-Y,Delta Air Lines,Economy,471.00,Available,No,Outbound,DL 2314,ATL,{{+32d>work-1d}} 09:40,SAN,{{+32d>work-1d}} 11:40,5h 00m
+I491-F,Delta Air Lines,First,1099.00,Available,No,Outbound,DL 1390,RIC,{{+32d>work-1d}} 06:30,ATL,{{+32d>work-1d}} 08:05,1h 35m
+I491-F,Delta Air Lines,First,1099.00,Available,No,Outbound,DL 2314,ATL,{{+32d>work-1d}} 09:40,SAN,{{+32d>work-1d}} 11:40,5h 00m
+I100-Y,American Airlines,Economy,478.00,Available,No,Outbound,AA 1234,RDU,{{+32d>work-1d}} 07:00,PHX,{{+32d>work-1d}} 09:35,4h 35m
+I100-Y,American Airlines,Economy,478.00,Available,No,Outbound,AA 561,PHX,{{+32d>work-1d}} 11:15,SAN,{{+32d>work-1d}} 11:25,1h 10m
+I100-F,American Airlines,First,1155.00,Available,No,Outbound,AA 1234,RDU,{{+32d>work-1d}} 07:00,PHX,{{+32d>work-1d}} 09:35,4h 35m
+I100-F,American Airlines,First,1155.00,Available,No,Outbound,AA 561,PHX,{{+32d>work-1d}} 11:15,SAN,{{+32d>work-1d}} 11:25,1h 10m
+I728-Y,United Airlines,Economy,589.00,Available,No,Outbound,UA 4530,ROA,{{+32d>work-1d}} 07:45,IAD,{{+32d>work-1d}} 08:50,1h 05m
+I728-Y,United Airlines,Economy,589.00,Available,No,Outbound,UA 1714,IAD,{{+32d>work-1d}} 10:00,SAN,{{+32d>work-1d}} 12:35,5h 35m
+I728-F,United Airlines,First,1390.00,Available,No,Outbound,UA 4530,ROA,{{+32d>work-1d}} 07:45,IAD,{{+32d>work-1d}} 08:50,1h 05m
+I728-F,United Airlines,First,1390.00,Available,No,Outbound,UA 1714,IAD,{{+32d>work-1d}} 10:00,SAN,{{+32d>work-1d}} 12:35,5h 35m
+I366-Y,Southwest Airlines,Economy,377.00,Available,No,Outbound,WN 1620,BWI,{{+32d>work-1d}} 08:30,SAN,{{+32d>work-1d}} 11:00,5h 30m
+I374-Y,American Airlines,Economy,468.90,Available,No,Outbound,AA 1958,CLT,{{+32d>work-1d}} 09:15,SAN,{{+32d>work-1d}} 11:35,5h 20m
+I374-F,American Airlines,First,1120.00,Available,No,Outbound,AA 1958,CLT,{{+32d>work-1d}} 09:15,SAN,{{+32d>work-1d}} 11:35,5h 20m
+I613-Y,Delta Air Lines,Economy,399.00,Available,No,Outbound,DL 2314,ATL,{{+32d>work-1d}} 09:40,SAN,{{+32d>work-1d}} 11:40,5h 00m
+I613-F,Delta Air Lines,First,988.00,Available,No,Outbound,DL 2314,ATL,{{+32d>work-1d}} 09:40,SAN,{{+32d>work-1d}} 11:40,5h 00m
+I792-Y,United Airlines,Economy,521.75,Available,No,Outbound,UA 1714,IAD,{{+32d>work-1d}} 10:00,SAN,{{+32d>work-1d}} 12:35,5h 35m
+I792-F,United Airlines,First,1299.00,Available,No,Outbound,UA 1714,IAD,{{+32d>work-1d}} 10:00,SAN,{{+32d>work-1d}} 12:35,5h 35m
+I112-Y,Alaska Airlines,Economy,494.00,Available,No,Outbound,AS 25,DCA,{{+32d>work-1d}} 17:00,SAN,{{+32d>work-1d}} 19:30,5h 30m
+I112-F,Alaska Airlines,First,1180.00,Available,No,Outbound,AS 25,DCA,{{+32d>work-1d}} 17:00,SAN,{{+32d>work-1d}} 19:30,5h 30m

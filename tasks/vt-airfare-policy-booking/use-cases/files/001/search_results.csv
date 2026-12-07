@@ -1,34 +1,34 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-I255-Y,United Airlines,Economy,1214.00,Available,No,Outbound,UA 1049,IAD,{{+71d}} 06:20,ORD,{{+71d}} 07:25,2h 05m
-I255-Y,United Airlines,Economy,1214.00,Available,No,Outbound,UA 881,ORD,{{+71d}} 11:54,HND,{{+72d}} 15:54,13h 00m
-I255-W,United Airlines,Premium Economy,2360.00,Available,No,Outbound,UA 1049,IAD,{{+71d}} 06:20,ORD,{{+71d}} 07:25,2h 05m
-I255-W,United Airlines,Premium Economy,2360.00,Available,No,Outbound,UA 881,ORD,{{+71d}} 11:54,HND,{{+72d}} 15:54,13h 00m
-I255-J,United Airlines,Business,5710.00,Available,No,Outbound,UA 1049,IAD,{{+71d}} 06:20,ORD,{{+71d}} 07:25,2h 05m
-I255-J,United Airlines,Business,5710.00,Available,No,Outbound,UA 881,ORD,{{+71d}} 11:54,HND,{{+72d}} 15:54,13h 00m
-I680-Y,Delta Air Lines,Economy,1287.00,Available,No,Outbound,DL 1234,CLT,{{+71d}} 07:00,ATL,{{+71d}} 08:25,1h 25m
-I680-Y,Delta Air Lines,Economy,1287.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I680-W,Delta Air Lines,Premium Economy,2440.00,Available,No,Outbound,DL 1234,CLT,{{+71d}} 07:00,ATL,{{+71d}} 08:25,1h 25m
-I680-W,Delta Air Lines,Premium Economy,2440.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I680-J,Delta Air Lines,Business,6040.00,Available,No,Outbound,DL 1234,CLT,{{+71d}} 07:00,ATL,{{+71d}} 08:25,1h 25m
-I680-J,Delta Air Lines,Business,6040.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I700-Y,American Airlines,Economy,1199.00,Available,No,Outbound,AA 1890,CLT,{{+71d}} 08:00,SEA,{{+71d}} 10:45,5h 45m
-I700-Y,Delta Air Lines,Economy,1199.00,Available,No,Outbound,DL 167,SEA,{{+71d}} 15:30,HND,{{+72d}} 19:20,10h 50m
-I700-W,American Airlines,Premium Economy,2315.00,Available,No,Outbound,AA 1890,CLT,{{+71d}} 08:00,SEA,{{+71d}} 10:45,5h 45m
-I700-W,Delta Air Lines,Premium Economy,2315.00,Available,No,Outbound,DL 167,SEA,{{+71d}} 15:30,HND,{{+72d}} 19:20,10h 50m
-I700-J,American Airlines,Business,5410.00,Available,No,Outbound,AA 1890,CLT,{{+71d}} 08:00,SEA,{{+71d}} 10:45,5h 45m
-I700-J,Delta Air Lines,Business,5410.00,Available,No,Outbound,DL 167,SEA,{{+71d}} 15:30,HND,{{+72d}} 19:20,10h 50m
-I837-Y,United Airlines,Economy,1499.00,Available,No,Outbound,UA 4425,ROA,{{+71d}} 09:30,IAD,{{+71d}} 10:35,1h 05m
-I837-Y,United Airlines,Economy,1499.00,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
-I837-W,United Airlines,Premium Economy,2790.00,Available,No,Outbound,UA 4425,ROA,{{+71d}} 09:30,IAD,{{+71d}} 10:35,1h 05m
-I837-W,United Airlines,Premium Economy,2790.00,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
-I837-J,United Airlines,Business,6389.00,Available,No,Outbound,UA 4425,ROA,{{+71d}} 09:30,IAD,{{+71d}} 10:35,1h 05m
-I837-J,United Airlines,Business,6389.00,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
-I516-Y,ANA,Economy,1388.00,Available,No,Outbound,NH 101,IAD,{{+71d}} 10:40,HND,{{+72d}} 14:45,14h 05m
-I516-W,ANA,Premium Economy,2599.00,Available,No,Outbound,NH 101,IAD,{{+71d}} 10:40,HND,{{+72d}} 14:45,14h 05m
-I516-J,ANA,Business,5980.00,Available,No,Outbound,NH 101,IAD,{{+71d}} 10:40,HND,{{+72d}} 14:45,14h 05m
-I883-Y,Delta Air Lines,Economy,1173.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I883-W,Delta Air Lines,Premium Economy,2280.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I883-J,Delta Air Lines,Business,5660.00,Available,No,Outbound,DL 7,ATL,{{+71d}} 10:50,HND,{{+72d}} 14:45,13h 55m
-I915-Y,United Airlines,Economy,1420.50,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
-I915-W,United Airlines,Premium Economy,2689.00,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
-I915-J,United Airlines,Business,6124.00,Available,No,Outbound,UA 803,IAD,{{+71d}} 12:55,HND,{{+72d}} 16:55,14h 00m
+I255-Y,United Airlines,Economy,1214.00,Available,No,Outbound,UA 1049,IAD,{{+72d>work-1d}} 06:20,ORD,{{+72d>work-1d}} 07:25,2h 05m
+I255-Y,United Airlines,Economy,1214.00,Available,No,Outbound,UA 881,ORD,{{+72d>work-1d}} 11:54,HND,{{+72d>work}} 15:54,13h 00m
+I255-W,United Airlines,Premium Economy,2360.00,Available,No,Outbound,UA 1049,IAD,{{+72d>work-1d}} 06:20,ORD,{{+72d>work-1d}} 07:25,2h 05m
+I255-W,United Airlines,Premium Economy,2360.00,Available,No,Outbound,UA 881,ORD,{{+72d>work-1d}} 11:54,HND,{{+72d>work}} 15:54,13h 00m
+I255-J,United Airlines,Business,5710.00,Available,No,Outbound,UA 1049,IAD,{{+72d>work-1d}} 06:20,ORD,{{+72d>work-1d}} 07:25,2h 05m
+I255-J,United Airlines,Business,5710.00,Available,No,Outbound,UA 881,ORD,{{+72d>work-1d}} 11:54,HND,{{+72d>work}} 15:54,13h 00m
+I680-Y,Delta Air Lines,Economy,1287.00,Available,No,Outbound,DL 1234,CLT,{{+72d>work-1d}} 07:00,ATL,{{+72d>work-1d}} 08:25,1h 25m
+I680-Y,Delta Air Lines,Economy,1287.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I680-W,Delta Air Lines,Premium Economy,2440.00,Available,No,Outbound,DL 1234,CLT,{{+72d>work-1d}} 07:00,ATL,{{+72d>work-1d}} 08:25,1h 25m
+I680-W,Delta Air Lines,Premium Economy,2440.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I680-J,Delta Air Lines,Business,6040.00,Available,No,Outbound,DL 1234,CLT,{{+72d>work-1d}} 07:00,ATL,{{+72d>work-1d}} 08:25,1h 25m
+I680-J,Delta Air Lines,Business,6040.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I700-Y,American Airlines,Economy,1199.00,Available,No,Outbound,AA 1890,CLT,{{+72d>work-1d}} 08:00,SEA,{{+72d>work-1d}} 10:45,5h 45m
+I700-Y,Delta Air Lines,Economy,1199.00,Available,No,Outbound,DL 167,SEA,{{+72d>work-1d}} 15:30,HND,{{+72d>work}} 19:20,10h 50m
+I700-W,American Airlines,Premium Economy,2315.00,Available,No,Outbound,AA 1890,CLT,{{+72d>work-1d}} 08:00,SEA,{{+72d>work-1d}} 10:45,5h 45m
+I700-W,Delta Air Lines,Premium Economy,2315.00,Available,No,Outbound,DL 167,SEA,{{+72d>work-1d}} 15:30,HND,{{+72d>work}} 19:20,10h 50m
+I700-J,American Airlines,Business,5410.00,Available,No,Outbound,AA 1890,CLT,{{+72d>work-1d}} 08:00,SEA,{{+72d>work-1d}} 10:45,5h 45m
+I700-J,Delta Air Lines,Business,5410.00,Available,No,Outbound,DL 167,SEA,{{+72d>work-1d}} 15:30,HND,{{+72d>work}} 19:20,10h 50m
+I837-Y,United Airlines,Economy,1499.00,Available,No,Outbound,UA 4425,ROA,{{+72d>work-1d}} 09:30,IAD,{{+72d>work-1d}} 10:35,1h 05m
+I837-Y,United Airlines,Economy,1499.00,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
+I837-W,United Airlines,Premium Economy,2790.00,Available,No,Outbound,UA 4425,ROA,{{+72d>work-1d}} 09:30,IAD,{{+72d>work-1d}} 10:35,1h 05m
+I837-W,United Airlines,Premium Economy,2790.00,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
+I837-J,United Airlines,Business,6389.00,Available,No,Outbound,UA 4425,ROA,{{+72d>work-1d}} 09:30,IAD,{{+72d>work-1d}} 10:35,1h 05m
+I837-J,United Airlines,Business,6389.00,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
+I516-Y,ANA,Economy,1388.00,Available,No,Outbound,NH 101,IAD,{{+72d>work-1d}} 10:40,HND,{{+72d>work}} 14:45,14h 05m
+I516-W,ANA,Premium Economy,2599.00,Available,No,Outbound,NH 101,IAD,{{+72d>work-1d}} 10:40,HND,{{+72d>work}} 14:45,14h 05m
+I516-J,ANA,Business,5980.00,Available,No,Outbound,NH 101,IAD,{{+72d>work-1d}} 10:40,HND,{{+72d>work}} 14:45,14h 05m
+I883-Y,Delta Air Lines,Economy,1173.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I883-W,Delta Air Lines,Premium Economy,2280.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I883-J,Delta Air Lines,Business,5660.00,Available,No,Outbound,DL 7,ATL,{{+72d>work-1d}} 10:50,HND,{{+72d>work}} 14:45,13h 55m
+I915-Y,United Airlines,Economy,1420.50,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
+I915-W,United Airlines,Premium Economy,2689.00,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
+I915-J,United Airlines,Business,6124.00,Available,No,Outbound,UA 803,IAD,{{+72d>work-1d}} 12:55,HND,{{+72d>work}} 16:55,14h 00m
