@@ -54,7 +54,7 @@ Decide on the ticket's route and date from Step 2.
 
 Suppliers must obtain three quotes for all air travel to show the booking is the most economical option. A **BOOK** stands only if the offers hold, on the booked offer's route and date and in its cabin, offers with seats from at least three different airlines (`carrier`), the booked one included, whatever their length or number of flights (from the airport a train reaches, only flights that can be caught). With fewer, the decision is **FLAG_FOR_APPROVAL** the same offer.
 
-## Your reply
+## Output format
 
 Explain briefly how the steps decide each traveller, then end the reply with the answer between `<answer>` and `</answer>`, on lines of their own, holding one line per traveller, in the order of the trip records, and nothing else: the traveller's name exactly as in `traveller_name`, a colon, the decision and, unless it is a refusal, the offer id. For example:
 

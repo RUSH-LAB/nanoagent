@@ -18,7 +18,7 @@
     "travel_date": "2025-10-03",
     "booking_date": "2025-09-09",
     "purpose": "Pavilion lighting maintenance at the Expo site, Osaka (onward by rail from Tokyo)",
-    "request": "Could you get me an economy seat from Edinburgh Airport to Tokyo Haneda Airport on Friday 3 October? I could also take the train instead of the first flight: Edinburgh to London King's Cross by the 05:10 train, then the Heathrow Express. It costs £112.00 and gets me to Heathrow at 11:20 on Friday 3 October. I have to fly on that day.",
+    "request": "Hi, I'm flying Edinburgh to Haneda on 3 October, economy is fine. I could get the train instead of the first flight, the 05:10 Edinburgh to King's Cross and then the Heathrow Express, £112 all in, getting me to Heathrow at 11:20 that day. The date's fixed, I can't do another day. Thanks, Stuart",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -49,7 +49,7 @@
     "travel_date": "2025-09-09",
     "booking_date": "2025-08-15",
     "purpose": "Re-lamping the pavilion's façade lighting at the Expo site, Osaka (onward by rail from Tokyo)",
-    "request": "I need to fly Edinburgh Airport to Tokyo Haneda Airport on Tuesday 9 September and I'd like economy. I could also take the train instead of the first flight: Edinburgh to London King's Cross by the 05:40 train, then the Heathrow Express. It costs £112.00 and gets me to Heathrow at 11:50 on Tuesday 9 September. I have to fly on that day.",
+    "request": "Hi, could you book me Edinburgh to Haneda on Tuesday 9 September, economy? I could get the train instead of the first flight, the 05:40 Edinburgh to King's Cross and then the Heathrow Express, £112 all in, getting me to Heathrow at 11:50 that day. I can't move the date. Cheers, Freya",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -80,7 +80,7 @@
     "travel_date": "2025-06-27",
     "booking_date": "2025-06-09",
     "purpose": "Flying home after an events programme; no work is booked in London for the next fortnight",
-    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Friday 27 June, economy. Any nearby day would work for me too.",
+    "request": "Hi, could you book me Haneda to Heathrow on Friday 27 June, economy? The date isn't set in stone, another day is fine. Thanks!",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -111,7 +111,7 @@
     "travel_date": "2025-07-12",
     "booking_date": "2025-06-19",
     "purpose": "Design walk-through for the pavilion's next exhibition change",
-    "request": "I need to fly London Heathrow Airport to Tokyo Haneda Airport on Saturday 12 July and I'd like premium economy. I have to fly on that day.",
+    "request": "Hi, I'm flying Heathrow to Haneda on 12 July, premium economy please. It has to be that day. Thanks!",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -150,7 +150,7 @@
     "travel_date": "2025-05-20",
     "booking_date": "2025-05-02",
     "purpose": "Flying home after servicing the pavilion's AV systems",
-    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Tuesday 20 May, economy. That date is fixed, I can't fly on another day.",
+    "request": "Can you sort me a flight Haneda to Heathrow for Tuesday 20 May? Economy is fine. It has to be that day. Thanks, Hamish",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -181,7 +181,7 @@
     "travel_date": "2025-05-23",
     "booking_date": "2025-04-30",
     "purpose": "Design sign-off for the pavilion's exhibition refresh",
-    "request": "I need to fly London Heathrow Airport to Tokyo Haneda Airport on Friday 23 May and I'd like premium economy. I'm adding three days of my own before the work starts; for the work alone I'd fly on Monday 26 May. The Contract Manager knows about the extra days. That date is fixed, I can't fly on another day.",
+    "request": "Hi, I'm flying Heathrow to Haneda on Friday 23 May, premium economy. I'm adding three days' leave before the work starts, so for the work alone I'd fly on 26 May. Helen knows about the extra days. I can't move the date. Thanks very much.",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -220,7 +220,7 @@
     "travel_date": "2025-06-04",
     "booking_date": "2025-05-07",
     "purpose": "Flying home after a pavilion structural inspection",
-    "request": "I need to fly Tokyo Haneda Airport to London Heathrow Airport on Wednesday 4 June and I'd like economy. I'm staying on for three days of my own after the work; for the work alone I'd fly on Sunday 1 June. The Contract Manager knows about the extra days. That date is fixed, I can't fly on another day.",
+    "request": "Hi, I'm flying Haneda to Heathrow on 4 June, economy. I'm tacking three days of my own on after the job, otherwise I'd fly on Sunday the 1st of June. Helen knows about the extra days. I can't move the date. Thanks very much.",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -251,7 +251,7 @@
     "travel_date": "2025-09-14",
     "booking_date": "2025-08-24",
     "purpose": "Rigging for the pavilion's events programme",
-    "request": "Could you get me an economy seat from London Heathrow Airport to Tokyo Haneda Airport on Sunday 14 September? I'd really like to fly Japan Airlines, I collect their points. Can you make it an open return? I don't know yet when I'll come back. That date is fixed, I can't fly on another day.",
+    "request": "Hi, I'm flying Heathrow to Haneda on Sunday 14 Sep, economy. Would prefer Japan Airlines, I'm collecting their miles. Could it be an open return? I don't know yet when I'll come back. It has to be that day. Thanks very much.",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -282,7 +282,7 @@
     "travel_date": "2025-08-07",
     "booking_date": "2025-07-15",
     "purpose": "Flying home after the pavilion's visitor-experience review",
-    "request": "Could you get me an economy seat from Tokyo Haneda Airport to London Heathrow Airport on Thursday 7 August? I'd really like to fly British Airways, I collect their points. That date is fixed, I can't fly on another day.",
+    "request": "Can you sort me a flight Haneda to Heathrow for 7 August? In economy. British Airways if you can, I collect their points. The date's fixed, I can't do another day. Cheers, Grace",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -313,7 +313,7 @@
     "travel_date": "2025-06-02",
     "booking_date": "2025-05-07",
     "purpose": "UK pavilion programme of ministerial and investor events at the Expo, Osaka",
-    "request": "Could you get me a first class seat from London Heathrow Airport to Tokyo Haneda Airport on Monday 2 June? I have to fly on that day.",
+    "request": "Hello, I need a flight from Heathrow to Haneda on Monday 2 June, first class. It has to be that day. Thanks very much.",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -344,7 +344,7 @@
     "travel_date": "2025-07-22",
     "booking_date": "2025-07-04",
     "purpose": "Flying home to brief DBT on the stakeholder programme",
-    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Tuesday 22 July, business class. That date is fixed, I can't fly on another day.",
+    "request": "Can you sort me a flight Haneda to Heathrow for Tuesday the 22nd of July? In business. I can't move the date. Thanks, Anya",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -375,7 +375,7 @@
     "travel_date": "2025-09-27",
     "booking_date": "2025-09-06",
     "purpose": "Presenting visitor research at an Expo symposium, Osaka",
-    "request": "Please book me London Heathrow Airport to Tokyo Haneda Airport on Saturday 27 September, business class. I have to fly on that day.",
+    "request": "Can you sort me a flight Heathrow to Haneda for Sat 27 Sep? Business please. I can't move the date. Thanks!",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -406,7 +406,7 @@
     "travel_date": "2025-10-08",
     "booking_date": "2025-10-04",
     "purpose": "Flying home for the UK pavilion's handover inspection in London, fixed for the next working day",
-    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Wednesday 8 October, economy. I'd really like to fly All Nippon Airways, I collect their points. Can you make it an open return? I don't know yet when I'll come back. I have to fly on that day.",
+    "request": "Can you sort me a flight Haneda to Heathrow for Wednesday the 8th of October? Economy is fine. All Nippon Airways if you can, I collect their points. Could it be an open return? I don't know yet when I'll come back. It has to be that day. Thanks very much.",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -437,7 +437,7 @@
     "travel_date": "2025-06-06",
     "booking_date": "2025-05-23",
     "purpose": "Quarterly contract review at DBT, Old Admiralty Building, London",
-    "request": "Please book me Edinburgh Airport to London Heathrow Airport on Friday 6 June, premium economy. I have to fly on that day.",
+    "request": "Hello, I need a flight from Edinburgh to Heathrow on Fri 6 Jun, premium economy please. It has to be that day. Thanks!",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
@@ -476,7 +476,7 @@
     "travel_date": "2025-09-08",
     "booking_date": "2025-08-22",
     "purpose": "A visit home to London in the middle of a three-month posting at the UK pavilion",
-    "request": "Please book me Tokyo Haneda Airport to London Heathrow Airport on Monday 8 September, economy. It's a few days at home in the middle of my posting; I fly back out to Japan straight after. I have to fly on that day.",
+    "request": "Hi, could you book me Haneda to Heathrow on Monday 8 September, economy? This is a quick trip home mid-posting, I'm back out to Japan a few days later. The date's fixed, I can't do another day. Thanks, Ravi",
     "sign_offs": [
       {
         "role": "CONTRACT_MANAGER",
