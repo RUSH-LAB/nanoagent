@@ -1,0 +1,4 @@
+{
+  "prompt": "I want to fit a 90 minute focus block into Thursday. I'm in from 8:30 to 6 and I start things on the quarter hour. The calendar has a team meeting 9 to 10, lunch with a vendor 11:45 to 12:30, a reminder to call the dentist at 1:15 with no duration, the quarterly review 2 to 3:30, and a quick sync 5 to 5:15. Where could the block go?",
+  "verifier": "verifiers/verifier_004.py"
+}

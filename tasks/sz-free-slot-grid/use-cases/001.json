@@ -1,0 +1,4 @@
+{
+  "prompt": "Trying to find times to offer a client for a 45 minute call tomorrow. I'm working 9am to 5pm, and our booking page only offers start times on the hour and the half hour. Already in my calendar: standup 10 to 10:30, a design review that runs 10:15 to 11, a reminder at 12:30 that has no length, a workshop 2 to 3, a one-on-one from 3 to 3:30, and the school run 4 to 4:30. Which slots can I give them?",
+  "verifier": "verifiers/verifier_001.py"
+}

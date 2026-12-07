@@ -1,0 +1,4 @@
+{
+  "prompt": "Our band needs a soundcheck at the venue on Saturday and it takes us 25 minutes. The venue has the stage free for soundchecks from 11am to 3pm, and they only start them every half hour from 11. Already taken: the headliner from 10 to 12:15, the crew's lunch 1 to 1:30, another band 1:30 to 2:05, and the stage closes for a safety check 2:55 to 3:30. Which slots could we ask for?",
+  "verifier": "verifiers/verifier_003.py"
+}

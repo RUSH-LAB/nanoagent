@@ -1,0 +1,4 @@
+{
+  "prompt": "I run a physio clinic. My afternoon session starts at 1:10 and appointments can start every 20 minutes from then, until I finish at 5:30. A new patient needs a 40 minute assessment. Booked so far are 1:30 to 2:10, 2:50 to 3:30, and a team meeting 4:10 to 4:50. What can I offer them?",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Our lab's mass spec can be booked in runs that start every 30 minutes from 8:40, when it comes out of calibration, until it shuts down at 6pm. My run takes 50 minutes. Others have it booked 9 to 10:30, 11:10 to 12, 12 to 12:20, and 3:15 to 5. When could I run?",
+  "verifier": "verifiers/verifier_005.py"
+}
