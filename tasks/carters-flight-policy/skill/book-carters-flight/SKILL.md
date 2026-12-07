@@ -52,7 +52,7 @@ The company buys the lowest logical airfare: the cheapest non-refundable economy
 
 Industry conferences and external training events must be approved in advance by the SVP of Human Resources and Talent Development. Without that approval (the manager's OK for the trip is not it): **HOLD** the ticket the rules above choose. With it: **BOOK** that ticket.
 
-## Your reply
+## Output format
 
 Explain briefly which rules decide it, then end the reply with `<answer>`, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then, unless you refuse, one `Offer: <Option>` line naming the option booked or held (when the rules allow several, name any one of them), then `</answer>`, each on a line of its own. For example:
 
