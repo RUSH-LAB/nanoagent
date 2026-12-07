@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's this week's screen from my scoring model (screen.csv). Can you build my allocation for the moderate profile? That's no single stock above 20 percent, no sector above 40 percent, and at least 10 percent left in cash. I want the highest total score the limits allow.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "screen.csv": "use-cases/files/001/screen.csv"
+  }
+}

@@ -1,0 +1,13 @@
+Ticker,Company,Sector,Score
+NVDA,NVIDIA,Technology,0.88
+MSFT,Microsoft,Technology,0.84
+AVGO,Broadcom,Technology,0.71
+LLY,Eli Lilly,Health Care,0.79
+UNH,UnitedHealth Group,Health Care,0.12
+JPM,JPMorgan Chase,Financials,0.64
+V,Visa,Financials,0.58
+XOM,Exxon Mobil,Energy,-0.31
+COST,Costco,Consumer Staples,0.47
+PG,Procter & Gamble,Consumer Staples,0.09
+CAT,Caterpillar,Industrials,0.52
+NEE,NextEra Energy,Utilities,-0.04

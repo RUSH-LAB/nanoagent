@@ -1,0 +1,11 @@
+Ticker,Company,Sector,Score
+TSLA,Tesla,Consumer Discretionary,-0.42
+NKE,Nike,Consumer Discretionary,-0.18
+INTC,Intel,Technology,-0.55
+PFE,Pfizer,Health Care,0.07
+BA,Boeing,Industrials,-0.27
+DIS,Walt Disney,Communication Services,-0.11
+WMT,Walmart,Consumer Staples,0.15
+CVX,Chevron,Energy,-0.09
+T,AT&T,Communication Services,-0.02
+MMM,3M,Industrials,-0.36

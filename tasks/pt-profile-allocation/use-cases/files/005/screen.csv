@@ -1,0 +1,12 @@
+Ticker,Company,Sector,Score
+ASML,ASML Holding,Technology,0.91
+TSM,Taiwan Semiconductor,Technology,0.87
+SAP,SAP,Technology,0.83
+NVO,Novo Nordisk,Health Care,0.77
+AZN,AstraZeneca,Health Care,0.74
+SHEL,Shell,Energy,0.35
+TTE,TotalEnergies,Energy,0.33
+HSBC,HSBC Holdings,Financials,0.29
+UL,Unilever,Consumer Staples,0.26
+SONY,Sony Group,Consumer Discretionary,0.18
+TM,Toyota Motor,Consumer Discretionary,0.16

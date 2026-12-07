@@ -1,0 +1,10 @@
+Ticker,Company,Sector,Score
+AMD,Advanced Micro Devices,Technology,0.73
+CRM,Salesforce,Technology,0.69
+ORCL,Oracle,Technology,0.66
+ADBE,Adobe,Technology,0.61
+ABBV,AbbVie,Health Care,0.44
+MRK,Merck,Health Care,0.42
+GS,Goldman Sachs,Financials,0.38
+HD,Home Depot,Consumer Discretionary,0.21
+KO,Coca-Cola,Consumer Staples,0.06

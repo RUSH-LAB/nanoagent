@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the latest model screen. I'm keeping the conservative limits this quarter: at most 10 percent in any one name, at most 30 percent in any sector, and a 20 percent cash floor. What weights give the best total score?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "screen.csv": "use-cases/files/002/screen.csv"
+  }
+}

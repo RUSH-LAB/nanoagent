@@ -1,0 +1,7 @@
+{
+  "prompt": "New screen attached. I'm running the aggressive profile on this account, so up to 35 percent in a single stock, up to 60 percent in one sector, and no cash floor at all. Please work out the allocation with the highest total score.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "screen.csv": "use-cases/files/003/screen.csv"
+  }
+}
