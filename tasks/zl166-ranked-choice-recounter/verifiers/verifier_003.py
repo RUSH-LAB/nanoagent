@@ -2,8 +2,8 @@
 
 from rcv import answer, check_answer
 
-CANDIDATES = ['anna', 'bea', 'cal', 'dirk']
-BALLOTS = [['anna', 'cal'], ['anna', 'dirk'], ['anna'], ['bea', 'cal'], ['bea', 'dirk'], ['bea'], ['cal', 'bea'], ['cal', 'bea'], ['dirk', 'anna'], ['dirk', 'anna']]
+CANDIDATES = ['Farah', 'Hollis', 'Mateo', 'Tobias']
+BALLOTS = [['Farah', 'Mateo'], ['Farah', 'Tobias'], ['Farah'], ['Hollis', 'Mateo'], ['Hollis', 'Tobias'], ['Hollis'], ['Mateo', 'Hollis'], ['Mateo', 'Hollis'], ['Tobias', 'Farah'], ['Tobias', 'Farah']]
 EXPECTED = answer(CANDIDATES, BALLOTS)
 
 
