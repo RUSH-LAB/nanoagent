@@ -1,7 +1,7 @@
 """What every thrift-markdown verifier shares: the shop's tagged-items export read into the student's items (tag
 dates as day numbers), the shop's markdown rules as SKILL.md states them read by the student's parse_markdown, each
 item priced by the student's rules.price_line with the colour of the week the volunteer names, and the check of the
-final reply."""
+final reply. Every case's tag dates move with the run: the export is read as a run on ``today`` gives it."""
 
 import csv
 import json
@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from rules import parse_markdown, price_line
+from rundate import render
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 EPOCH = date(2000, 1, 1)
@@ -19,12 +20,11 @@ RULES = {"bands": [{"max_age": 13, "percent": 0}, {"max_age": 27, "percent": 25}
 
 
 def price_lines(case, today, colour):
-    """One line per item in the export's order: 'ITEM price', or 'ITEM pull'."""
+    """One line per item in the export's order, priced on today (the run's date): 'ITEM price', or 'ITEM pull'."""
     markdown, problem = parse_markdown(RULES)
     if problem:
         raise ValueError(problem)
-    with open(FILES / case / "tagged_items.csv", newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+    rows = list(csv.DictReader(render((FILES / case / "tagged_items.csv").read_text(encoding="utf-8"), today).splitlines()))
     store = {"markdown": markdown, "query_day": (today - EPOCH).days}
     lines = []
     for row in rows:

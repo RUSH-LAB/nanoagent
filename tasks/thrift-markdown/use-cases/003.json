@@ -1,6 +1,7 @@
 {
-  "prompt": "colour of the week is yellow. can you price up the attached list for today (sat 21 aug) and tell me what to pull?",
+  "prompt": "colour of the week is yellow. can you price up the attached list for today and tell me what to pull?",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "tagged_items.csv": "use-cases/files/003/tagged_items.csv"
   }

@@ -1,10 +1,10 @@
 Item,Description,Tag Colour,Price,Date Tagged
-5501,Puffer jacket,Orange,22.00,2027-12-19
-5502,Board shorts,Blue,4.30,2027-12-19
-5503,Snow globe,Orange,1.10,2027-12-08
-5504,Cutlery set,Yellow,8.50,2028-01-09
-5505,Orange teapot,Orange,6.00,2027-12-04
-5506,Comic,Blue,0.95,2027-12-13
-5507,Desk organiser,Yellow,0.49,2028-01-01
-5508,Blanket,Orange,12.50,2028-01-02
-5509,Phone case,Yellow,2.90,2027-12-24
+5501,Puffer jacket,Orange,22.00,{{-27d}}
+5502,Board shorts,Blue,4.30,{{-27d}}
+5503,Snow globe,Orange,1.10,{{-38d}}
+5504,Cutlery set,Yellow,8.50,{{-6d}}
+5505,Orange teapot,Orange,6.00,{{-42d}}
+5506,Comic,Blue,0.95,{{-33d}}
+5507,Desk organiser,Yellow,0.49,{{-14d}}
+5508,Blanket,Orange,12.50,{{-13d}}
+5509,Phone case,Yellow,2.90,{{-22d}}

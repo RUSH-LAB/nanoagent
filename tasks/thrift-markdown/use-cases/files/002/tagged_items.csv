@@ -1,9 +1,9 @@
 Item,Description,Tag Colour,Price,Date Tagged
-2210,Summer dress,Green,11.00,2027-05-02
-2211,Picture frame,Orange,3.30,2027-04-07
-2212,Cookbook,Green,2.50,2027-03-25
-2213,Vinyl record,Blue,8.00,2027-03-24
-2214,Glass jug,Green,0.60,2027-04-18
-2215,Trainers,Orange,14.00,2027-03-22
-2216,Silk tie,Blue,2.10,2027-04-13
-2217,Jigsaw puzzle,Green,0.45,2027-04-04
+2210,Summer dress,Green,11.00,{{-2d}}
+2211,Picture frame,Orange,3.30,{{-27d}}
+2212,Cookbook,Green,2.50,{{-40d}}
+2213,Vinyl record,Blue,8.00,{{-41d}}
+2214,Glass jug,Green,0.60,{{-16d}}
+2215,Trainers,Orange,14.00,{{-43d}}
+2216,Silk tie,Blue,2.10,{{-21d}}
+2217,Jigsaw puzzle,Green,0.45,{{-30d}}

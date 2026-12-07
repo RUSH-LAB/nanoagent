@@ -1,6 +1,7 @@
 {
-  "prompt": "We're doing a price check before opening. Today is Tuesday 4 May and green is the colour of the week. What's each item's price today, and which ones come off the floor? Export attached.",
+  "prompt": "We're doing a price check before opening. Green is the colour of the week. What's each item's price today, and which ones come off the floor? Export attached.",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "tagged_items.csv": "use-cases/files/002/tagged_items.csv"
   }

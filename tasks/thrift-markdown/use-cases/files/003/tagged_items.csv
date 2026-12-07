@@ -1,10 +1,10 @@
 Item,Description,Tag Colour,Price,Date Tagged
-3301,Raincoat,Yellow,16.00,2027-08-12
-3302,Mug,Pink,1.50,2027-07-17
-3303,Handbag,Yellow,10.00,2027-07-27
-3304,DVD box set,Blue,5.70,2027-08-07
-3305,Cushion,Yellow,4.00,2027-07-02
-3306,Hardback atlas,Pink,0.90,2027-07-23
-3307,Hair clips,Blue,0.30,2027-08-01
-3308,Wine glasses,Yellow,3.15,2027-07-16
-3309,Knitted jumper,Pink,7.00,2027-08-21
+3301,Raincoat,Yellow,16.00,{{-9d}}
+3302,Mug,Pink,1.50,{{-35d}}
+3303,Handbag,Yellow,10.00,{{-25d}}
+3304,DVD box set,Blue,5.70,{{-14d}}
+3305,Cushion,Yellow,4.00,{{-50d}}
+3306,Hardback atlas,Pink,0.90,{{-29d}}
+3307,Hair clips,Blue,0.30,{{-20d}}
+3308,Wine glasses,Yellow,3.15,{{-36d}}
+3309,Knitted jumper,Pink,7.00,{{+0d}}

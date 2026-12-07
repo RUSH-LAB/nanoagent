@@ -1,6 +1,7 @@
 {
-  "prompt": "Morning! It's Saturday and this week's half-off tag is blue. Can you tell me what everything on the floor rings up at today, and what needs pulling? The tagged items export from the till is attached.",
+  "prompt": "Morning! This week's half-off tag is blue. Can you tell me what everything on the floor rings up at today, and what needs pulling? The tagged items export from the till is attached.",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "tagged_items.csv": "use-cases/files/001/tagged_items.csv"
   }

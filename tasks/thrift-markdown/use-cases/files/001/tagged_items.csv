@@ -1,11 +1,11 @@
 Item,Description,Tag Colour,Price,Date Tagged
-1041,Denim jacket,Blue,18.00,2027-02-21
-1042,Ceramic vase,Green,6.00,2027-02-27
-1043,Paperback novel,Blue,0.75,2027-03-10
-1044,Wool scarf,Yellow,1.90,2027-02-26
-1045,Table lamp,Blue,12.00,2027-01-28
-1046,Kids' wellies,Pink,4.00,2027-02-28
-1047,Postcard,Green,0.40,2027-02-11
-1048,Board game,Yellow,7.50,2027-01-30
-1049,Leather belt,Blue,5.00,2027-02-08
-1050,Teacup set,Pink,9.99,2027-02-13
+1041,Denim jacket,Blue,18.00,{{-20d}}
+1042,Ceramic vase,Green,6.00,{{-14d}}
+1043,Paperback novel,Blue,0.75,{{-3d}}
+1044,Wool scarf,Yellow,1.90,{{-15d}}
+1045,Table lamp,Blue,12.00,{{-44d}}
+1046,Kids' wellies,Pink,4.00,{{-13d}}
+1047,Postcard,Green,0.40,{{-30d}}
+1048,Board game,Yellow,7.50,{{-42d}}
+1049,Leather belt,Blue,5.00,{{-33d}}
+1050,Teacup set,Pink,9.99,{{-28d}}

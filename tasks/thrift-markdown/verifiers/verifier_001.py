@@ -1,10 +1,9 @@
-"""Use case 001 of thrift-markdown: 2027-03-13, blue tags half off."""
+"""Use case 001 of thrift-markdown: blue tags half off, priced on the run's date."""
 
-from datetime import date
-
+from rundate import today
 from shop import check_prices, price_lines
 
-EXPECTED = price_lines("001", date(2027, 3, 13), "blue")
+EXPECTED = price_lines("001", today, "blue")
 
 
 def check(run):
