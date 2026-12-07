@@ -1,6 +1,7 @@
 {
-  "prompt": "Derek Olsen, a lecturer in civil, environmental and construction engineering, is going to the coastal engineering conference in San Diego, December 10 and 11, starting at 8:30 both days, and flies home on the 12th. Department funds, and his cost center manager approved the Spend Authorization. Monday the 7th to Wednesday the 9th are personal days with family, and no flight leaving Orlando on the Thursday lands before the conference opens. He writes: \"I'd like to fly to San Diego on Monday the 7th to spend a few days with my sister before the conference on Thursday the 10th. If the university won't pay for the Monday flight, book me on Wednesday the 9th instead.\" The search for both days is attached.",
+  "prompt": "Derek Olsen, a lecturer in civil, environmental and construction engineering, is going to the coastal engineering conference in San Diego, {{+17d|%B %-d}} and {{+18d|%B %-d}}, starting at 8:30 both days, and flies home on the {{+19d|%o}}. Department funds, and his cost center manager approved the Spend Authorization. {{+14d|%A the %o}} to {{+16d|%A the %o}} are personal days with family, and no flight leaving Orlando on the {{+17d|%A}} lands before the conference opens. He writes: \"I'd like to fly to San Diego on {{+14d|%A the %o}} to spend a few days with my sister before the conference on {{+17d|%A the %o}}. If the university won't pay for the {{+14d|%A}} flight, book me on {{+16d|%A the %o}} instead.\" The search for both days is attached.",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

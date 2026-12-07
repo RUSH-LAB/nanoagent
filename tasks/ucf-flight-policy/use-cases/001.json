@@ -1,6 +1,7 @@
 {
-  "prompt": "Urgent one this morning, December 8. Dr. Priyanka Shah, associate professor in mechanical and aerospace engineering, is on an NSF proposal review panel in Alexandria at 1 pm today. The venue is 30 minutes from Washington National, so she has to land by 12:15. Her Spend Authorization was approved by her cost center manager, on department funds. Delta cancelled her 6 am Orlando to Washington National flight, DL 1187, and when she called Delta at 5:10 their first open seat lands at 6:40 tonight. She writes: \"Please buy me a new ticket that gets me there in time.\" This morning's search from Orlando is attached. What do I book?",
+  "prompt": "Urgent one this morning. Dr. Priyanka Shah, associate professor in mechanical and aerospace engineering, is on an NSF proposal review panel in Alexandria at 1 pm today. The venue is 30 minutes from Washington National, so she has to land by 12:15. Her Spend Authorization was approved by her cost center manager, on department funds. Delta cancelled her 6 am Orlando to Washington National flight, DL 1187, and when she called Delta at 5:10 their first open seat lands at 6:40 tonight. She writes: \"Please buy me a new ticket that gets me there in time.\" This morning's search from Orlando is attached. What do I book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

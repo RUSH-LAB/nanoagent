@@ -1,7 +1,7 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-P73G-DR2J,Delta Air Lines,Economy,1190.00,Available,No,Outbound,DL 1258,MCO,2026-12-08 10:30,ATL,2026-12-08 12:05,1h 35m
-P73G-DR2J,Delta Air Lines,Economy,1190.00,Available,No,Outbound,DL 2966,ATL,2026-12-08 13:30,ICN,2026-12-09 17:40,14h 10m
-7X4X-BF85,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 1258,MCO,2026-12-08 10:30,ATL,2026-12-08 12:05,1h 35m
-7X4X-BF85,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 2966,ATL,2026-12-08 13:30,ICN,2026-12-09 17:40,14h 10m
-6932-L9HT,Korean Air,Economy,1260.00,Available,No,Outbound,KE 1745,MCO,2026-12-08 12:00,ICN,2026-12-09 16:20,14h 20m
-VAGB-ZLSZ,Korean Air,Business,5120.00,Available,No,Outbound,KE 1745,MCO,2026-12-08 12:00,ICN,2026-12-09 16:20,14h 20m
+P73G-DR2J,Delta Air Lines,Economy,1190.00,Available,No,Outbound,DL 1258,MCO,{{+15d}} 10:30,ATL,{{+15d}} 12:05,1h 35m
+P73G-DR2J,Delta Air Lines,Economy,1190.00,Available,No,Outbound,DL 2966,ATL,{{+15d}} 13:30,ICN,{{+16d}} 17:40,14h 10m
+7X4X-BF85,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 1258,MCO,{{+15d}} 10:30,ATL,{{+15d}} 12:05,1h 35m
+7X4X-BF85,Delta Air Lines,Business,4890.00,Available,No,Outbound,DL 2966,ATL,{{+15d}} 13:30,ICN,{{+16d}} 17:40,14h 10m
+6932-L9HT,Korean Air,Economy,1260.00,Available,No,Outbound,KE 1745,MCO,{{+15d}} 12:00,ICN,{{+16d}} 16:20,14h 20m
+VAGB-ZLSZ,Korean Air,Business,5120.00,Available,No,Outbound,KE 1745,MCO,{{+15d}} 12:00,ICN,{{+16d}} 16:20,14h 20m

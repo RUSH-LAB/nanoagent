@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-6YYE-DFER,American Airlines,Economy,360.00,Available,No,Outbound,AA 1913,MCO,2026-12-09 06:45,CLT,2026-12-09 08:20,1h 35m
-6YYE-DFER,American Airlines,Economy,360.00,Available,No,Outbound,AA 146,CLT,2026-12-09 09:20,DTW,2026-12-09 11:05,1h 45m
-EEDH-L5TL,Delta Air Lines,Economy,280.00,Available,No,Outbound,DL 1019,MCO,2026-12-09 07:10,DTW,2026-12-09 09:50,2h 40m
-9238-QKEP,Southwest Airlines,Economy,315.00,Available,No,Outbound,WN 187,MCO,2026-12-09 11:25,DTW,2026-12-09 14:10,2h 45m
+6YYE-DFER,American Airlines,Economy,360.00,Available,No,Outbound,AA 1913,MCO,{{+16d}} 06:45,CLT,{{+16d}} 08:20,1h 35m
+6YYE-DFER,American Airlines,Economy,360.00,Available,No,Outbound,AA 146,CLT,{{+16d}} 09:20,DTW,{{+16d}} 11:05,1h 45m
+EEDH-L5TL,Delta Air Lines,Economy,280.00,Available,No,Outbound,DL 1019,MCO,{{+16d}} 07:10,DTW,{{+16d}} 09:50,2h 40m
+9238-QKEP,Southwest Airlines,Economy,315.00,Available,No,Outbound,WN 187,MCO,{{+16d}} 11:25,DTW,{{+16d}} 14:10,2h 45m
