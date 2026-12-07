@@ -2,9 +2,10 @@
 
 from groceries import check_list, expected
 
-# What the message plans: each recipe and its servings.
+# What the message says: each planned recipe and its servings, and what the pantry holds.
 PLAN = [('omelette', 2), ('pancakes', 2)]
-EXPECTED = expected("004", PLAN)
+PANTRY = [('egg', '12', 'count'), ('milk', '1', 'l'), ('oil', '250', 'ml'), ('cheese', '0.5', 'lb'), ('flour', '1', 'kg')]
+EXPECTED = expected(PLAN, PANTRY)
 
 
 def check(run):

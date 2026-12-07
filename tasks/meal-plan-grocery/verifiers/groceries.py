@@ -1,5 +1,6 @@
-"""The shared solver and check of meal-plan-grocery: the household's recipe and pantry sheets and the week's plan
-(from the message) turned into the submission's types, the shopping list and flags computed by its rules.shopping."""
+"""The shared solver and check of meal-plan-grocery: the household's recipes (recipes.json, the submission's, which
+each case's recipe book prints), the week's plan and the pantry (from the message) turned into the submission's
+types, the shopping list and flags computed by its rules.shopping."""
 
 import csv
 import json
@@ -10,7 +11,6 @@ from contract import Family, Line, Meal, Recipe, Stock, UnitRow
 from rules import shopping
 
 TASK = Path(__file__).resolve().parent.parent
-FILES = TASK / "use-cases/files"
 
 
 def rows(path: Path) -> list[dict]:
@@ -23,17 +23,14 @@ def units() -> dict[str, UnitRow]:
             for row in rows(TASK / "skill/plan-groceries/units.csv")}
 
 
-def recipes(case: str) -> dict[str, Recipe]:
-    found: dict[str, Recipe] = {}
-    for row in rows(FILES / case / "recipes.csv"):
-        recipe = found.setdefault(row["Recipe"], Recipe(row["Recipe"], row["Serves"], []))
-        recipe.lines.append(Line(row["Ingredient"], row["Amount"], row["Unit"]))
-    return found
+def recipes() -> dict[str, Recipe]:
+    return {r["name"]: Recipe(r["name"], r["serves"], [Line(x["ingredient"], x["amount"], x["unit"]) for x in r["lines"]])
+            for r in json.loads((Path(__file__).resolve().parent / "recipes.json").read_text(encoding="utf-8"))}
 
 
-def expected(case: str, plan: list[tuple[str, int]]) -> list[str]:
-    pantry = [Stock(row["Ingredient"], row["Amount"], row["Unit"]) for row in rows(FILES / case / "pantry.csv")]
-    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], pantry, recipes(case), units())
+def expected(plan: list[tuple[str, int]], pantry: list[tuple[str, str, str]]) -> list[str]:
+    stock = [Stock(*item) for item in pantry]
+    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], stock, recipes(), units())
     return ([f"Buy: {item.ingredient} {item.amount} {item.unit.value}" for item in items] or ["Buy: nothing"]) + [
         f"Flag: {flag.ingredient}" for flag in flags]
 

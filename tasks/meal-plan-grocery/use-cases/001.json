@@ -1,8 +1,7 @@
 {
-  "prompt": "This week I'm making pancakes for 6 on Saturday and an omelette just for me. I'd put tomato soup on the plan but nobody's home that night, so zero servings. Recipes and what's in the pantry are in the two sheets. What do I need to buy?",
+  "prompt": "This week I'm making pancakes for 6 on Saturday and an omelette just for me. I'd put tomato soup on the plan but nobody's home that night, so zero servings. In the pantry we've got half a litre of milk, 6 eggs, a teaspoon and a half of oil, 20 g of cheese, a 500 g bag of rice and 2 tomatoes. Our recipes are attached. What do I need to buy?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "recipes.csv": "use-cases/files/001/recipes.csv",
-    "pantry.csv": "use-cases/files/001/pantry.csv"
+    "recipes.txt": "use-cases/files/001/recipes.txt"
   }
 }

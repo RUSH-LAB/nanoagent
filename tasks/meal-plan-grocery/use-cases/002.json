@@ -1,8 +1,7 @@
 {
-  "prompt": "Meal plan: custard for 2, pancakes for 2 and one portion of lentil stew. Can you make me the shopping list from our recipe sheet and pantry sheet?",
+  "prompt": "Meal plan: custard for 2, pancakes for 2 and one portion of lentil stew. We have a cup of milk, one stick of butter, a quarter kilo of lentils and 5 carrots at home. Can you make me the shopping list from our recipe book?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "recipes.csv": "use-cases/files/002/recipes.csv",
-    "pantry.csv": "use-cases/files/002/pantry.csv"
+    "recipes.txt": "use-cases/files/002/recipes.txt"
   }
 }
