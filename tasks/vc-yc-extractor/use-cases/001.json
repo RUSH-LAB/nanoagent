@@ -1,0 +1,7 @@
+{
+  "prompt": "I saved the YC company directory page in my browser, it's attached. Which of the companies on it are fintech companies?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

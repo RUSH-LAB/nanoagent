@@ -143,10 +143,5 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the memo's competitors (which set the risk score and recommendation) and the company's location and tags come from the live YC Startup Directory, which keeps adding companies and changing tags; the bundled 40-company snapshot (src/plugin/data/companies.json) is a stand-in nobody has"
-  },
-  "vc-yc-extractor": {
-    "valid": false,
-    "category": "the answer changes over time",
-    "reason": "which YC companies match an industry, season and year range is a question about the live YC Startup Directory, which keeps adding companies and changing their tags; the bundled 40-card page snapshot (src/plugin/data/yc_directory.html) is a stand-in nobody has"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "prompt": "From the YC directory page I saved, which B2B companies went through a summer batch between 2010 and 2014? Include both of those years.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

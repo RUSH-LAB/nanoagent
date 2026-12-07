@@ -1,0 +1,7 @@
+{
+  "prompt": "Our healthcare partner wants to meet founders from YC winter batches. Using the attached directory page, which healthcare companies were in a winter batch?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm building a list of consumer startups from YC's 2014, 2015 and 2016 batches. Here's the directory page I saved. Which companies qualify?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

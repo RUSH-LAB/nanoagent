@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one: in the attached saved YC directory, which industrials companies are from 2014 through 2016 batches?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}
