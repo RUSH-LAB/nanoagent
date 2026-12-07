@@ -1,0 +1,59 @@
+[
+  {
+    "name": "create_event",
+    "description": "Create a calendar event.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "duration_minutes": {
+          "type": "integer"
+        },
+        "attendees": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ]
+    }
+  },
+  {
+    "name": "find_free_slot",
+    "description": "Find a free slot on a day.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "length_minutes": {
+          "type": "integer"
+        },
+        "working_hours_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date",
+        "length_minutes"
+      ]
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{"id": "call_01", "name": "create_event", "arguments": "{\"title\": \"Design review\", \"start\": \"2027-02-09T14:00\", \"duration_minutes\": 45, \"attendees\": [\"ana@acme.io\", \"raj@acme.io\"]}"}
+{"id": "call_02", "name": "create_event", "arguments": "{\"title\": \"1:1\", \"start\": \"2027-02-10T09:30\", \"duration_minutes\": 30.5}"}
+{"id": "call_03", "name": "create_event", "arguments": "{\"title\": null, \"start\": \"2027-02-10T11:00\", \"visibility\": \"Private\"}"}
+{"id": "call_04", "name": "create_event", "arguments": "{\"title\": \"Offsite\", \"attendees\": \"team@acme.io\", \"visibility\": 1}"}
+{"id": "call_05", "name": "create_event", "arguments": "{\"Title\": \"Standup\", \"start\": \"2027-02-11T09:00\", \"visibility\": \"public\"}"}
+{"id": "call_06", "name": "find_free_slot", "arguments": "{\"date\": \"2027-02-12\", \"length_minutes\": 60, \"working_hours_only\": \"true\"}"}
+{"id": "call_07", "name": "find_free_slot", "arguments": "{\"date\": \"2027-02-12\", \"length\": 30}"}
+{"id": "call_08", "name": "find_free_slot", "arguments": "{\"date\": \"2027-02-13\", \"length_minutes\": 90, \"working_hours_only\": false}"}

@@ -1,0 +1,8 @@
+{"id": "t1", "name": "set_thermostat", "arguments": "{\"zone\": 2, \"target\": 21}"}
+{"id": "t2", "name": "set_thermostat", "arguments": "{\"zone\": \"2\", \"target\": 20.5, \"mode\": \"Heat\"}"}
+{"id": "t3", "name": "set_thermostat", "arguments": "{\"zone\": 4, \"target\": 19.5, \"mode\": \"cool\"}"}
+{"id": "t4", "name": "set_thermostat", "arguments": "{\"zone\": 1.0, \"mode\": \"auto\"}"}
+{"id": "t5", "name": "set_lights", "arguments": "{\"rooms\": [], \"on\": false}"}
+{"id": "t6", "name": "set_lights", "arguments": "{\"rooms\": [\"kitchen\", \"hall\"], \"brightness\": 75.0, \"on\": 1}"}
+{"id": "t7", "name": "set_lights", "arguments": "{\"rooms\": \"kitchen\", \"on\": true, \"colour\": \"warm\"}"}
+{"id": "t8", "name": "set_lights", "arguments": "{\"brightness\": 40, \"on\": null}"}

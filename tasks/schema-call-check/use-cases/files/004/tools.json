@@ -1,0 +1,58 @@
+[
+  {
+    "name": "create_refund",
+    "description": "Refund a payment, in full or in part.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "payment_id": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "duplicate",
+            "fraudulent",
+            "requested_by_customer"
+          ]
+        },
+        "notify": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "payment_id"
+      ]
+    }
+  },
+  {
+    "name": "list_payments",
+    "description": "List recent payments.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "succeeded",
+            "pending",
+            "failed"
+          ]
+        },
+        "customer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": []
+    }
+  }
+]

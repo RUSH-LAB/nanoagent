@@ -1,0 +1,106 @@
+[
+  {
+    "name": "book_room",
+    "description": "Book a meeting room.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "small",
+            "large"
+          ]
+        },
+        "guests": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string"
+        },
+        "projector": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "room",
+        "guests",
+        "date"
+      ]
+    }
+  },
+  {
+    "name": "log_reading",
+    "description": "Log a sensor reading.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sensor": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "c",
+            "f"
+          ]
+        }
+      },
+      "required": [
+        "sensor",
+        "value"
+      ]
+    }
+  },
+  {
+    "name": "list_notes",
+    "description": "List notes.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "folder": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "set_levels",
+    "description": "Set mixer channel levels.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "channel": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "required": [
+        "levels"
+      ]
+    }
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "prompt": "Our support bot's ticket calls keep failing validation. tools.json has its function definitions and calls.jsonl the calls from this morning. Can you check every call against its schema and tell me exactly what each one gets wrong?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "tools.json": "use-cases/files/002/tools.json",
+    "calls.jsonl": "use-cases/files/002/calls.jsonl"
+  }
+}

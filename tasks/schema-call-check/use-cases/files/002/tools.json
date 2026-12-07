@@ -1,0 +1,57 @@
+[
+  {
+    "name": "create_ticket",
+    "description": "Open a support ticket.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "customer_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "priority"
+      ]
+    }
+  },
+  {
+    "name": "search_tickets",
+    "description": "Search support tickets.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "max_results": {
+          "type": "integer"
+        },
+        "include_closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  }
+]

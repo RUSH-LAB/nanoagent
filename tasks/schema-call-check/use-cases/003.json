@@ -1,0 +1,8 @@
+{
+  "prompt": "We're evaluating a calendar assistant model. tools.json has the function definitions we gave it and calls.jsonl has the calls it produced. Please go through each call and list every schema violation.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "tools.json": "use-cases/files/003/tools.json",
+    "calls.jsonl": "use-cases/files/003/calls.jsonl"
+  }
+}

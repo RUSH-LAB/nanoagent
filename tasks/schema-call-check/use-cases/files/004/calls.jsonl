@@ -1,0 +1,8 @@
+{"id": "r1", "name": "create_refund", "arguments": "{\"payment_id\": \"pay_8812\", \"amount\": 12, \"reason\": \"duplicate\"}"}
+{"id": "r2", "name": "create_refund", "arguments": "{\"payment_id\": \"pay_8813\", \"amount\": \"12.50\", \"notify\": true}"}
+{"id": "r3", "name": "create_refund", "arguments": "{\"payment_id\": \"pay_8814\", \"reason\": null, \"currency\": \"usd\"}"}
+{"id": "r4", "name": "create_refund", "arguments": "{\"amount\": 30.0, \"reason\": \"Fraudulent\"}"}
+{"id": "r5", "name": "list_payments", "arguments": "{}"}
+{"id": "r6", "name": "list_payments", "arguments": "{\"limit\": 2.0e1, \"status\": \"SUCCEEDED\"}"}
+{"id": "r7", "name": "list_payments", "arguments": "{\"customer_ids\": [\"cus_1\", null, 3], \"status\": \"failed\"}"}
+{"id": "r8", "name": "list_payments", "arguments": "{\"limit\": 50, \"customer_ids\": \"cus_9\"}"}

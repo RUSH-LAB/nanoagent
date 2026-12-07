@@ -1,0 +1,59 @@
+[
+  {
+    "name": "set_thermostat",
+    "description": "Set a heating zone's target temperature.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "zone": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "target": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "heat",
+            "cool",
+            "auto"
+          ]
+        }
+      },
+      "required": [
+        "zone",
+        "target"
+      ]
+    }
+  },
+  {
+    "name": "set_lights",
+    "description": "Switch lights in some rooms.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "rooms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "brightness": {
+          "type": "integer"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rooms",
+        "on"
+      ]
+    }
+  }
+]

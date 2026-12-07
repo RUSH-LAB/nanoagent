@@ -1,0 +1,8 @@
+{"id": "d1", "name": "create_ticket", "arguments": "{\"subject\": \"Card charged twice\", \"priority\": 2, \"tags\": [\"billing\"], \"customer_id\": \"C-1093\"}"}
+{"id": "d2", "name": "create_ticket", "arguments": "{\"subject\": \"Login loop\", \"priority\": 1e0, \"tags\": [\"auth\", 2, false]}"}
+{"id": "d3", "name": "create_ticket", "arguments": "{\"subject\": \"Export broken\", \"priority\": 5, \"tags\": \"bug\"}"}
+{"id": "d4", "name": "search_tickets", "arguments": "{}"}
+{"id": "d5", "name": "search_tickets", "arguments": "{\"query\": \"refund\", \"max_results\": -1.5e2}"}
+{"id": "d6", "name": "search_tickets", "arguments": "{\"query\": \"refund\", \"include_closed\": 0, \"Max_results\": 10}"}
+{"id": "d7", "name": "create_ticket", "arguments": "{\"subject\": \"Slow dashboard\", \"priority\": \"2\", \"customer_id\": null}"}
+{"id": "d8", "name": "search_tickets", "arguments": "{\"query\": \"outage\", \"max_results\": 25, \"include_closed\": true}"}
