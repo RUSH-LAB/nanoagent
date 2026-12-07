@@ -1,6 +1,7 @@
 {
-  "prompt": "Hi, I'm Marisol Ortega in District 7. I need to fly from LA to Denver on December 10 for the Western States bridge preservation conference, which starts the next morning. My out-of-state travel request came back approved last week. I ran the search in the booking tool and attached the export. Which flight should I take?",
+  "prompt": "Hi, I'm Marisol Ortega in District 7. I need to fly from LA to Denver on {{+17d|%B %-d}} for the Western States bridge preservation conference, which starts the next morning. My out-of-state travel request came back approved last week. I ran the search in the booking tool and attached the export. Which flight should I take?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

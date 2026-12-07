@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Fare type,Availability,Flight,From,Departs,To,Arrives,Duration
-QVJX-KYD9,Southwest Airlines,Economy,119.00,Non-refundable,Available,WN 2334,SAN,2026-12-10 07:10,LAS,2026-12-10 08:10,1h 00m
-QVJX-KYD9,Southwest Airlines,Economy,119.00,Non-refundable,Available,WN 145,LAS,2026-12-10 08:55,SFO,2026-12-10 10:15,1h 20m
-99NG-SCBN,Alaska Airlines,Economy,154.00,State contract (capacity-controlled),Available,AS 1021,SAN,2026-12-10 08:00,SFO,2026-12-10 09:20,1h 20m
-4WBG-KWAA,Alaska Airlines,Economy,298.00,State contract (YCAL),Available,AS 1021,SAN,2026-12-10 08:00,SFO,2026-12-10 09:20,1h 20m
+QVJX-KYD9,Southwest Airlines,Economy,119.00,Non-refundable,Available,WN 2334,SAN,{{+17d}} 07:10,LAS,{{+17d}} 08:10,1h 00m
+QVJX-KYD9,Southwest Airlines,Economy,119.00,Non-refundable,Available,WN 145,LAS,{{+17d}} 08:55,SFO,{{+17d}} 10:15,1h 20m
+99NG-SCBN,Alaska Airlines,Economy,154.00,State contract (capacity-controlled),Available,AS 1021,SAN,{{+17d}} 08:00,SFO,{{+17d}} 09:20,1h 20m
+4WBG-KWAA,Alaska Airlines,Economy,298.00,State contract (YCAL),Available,AS 1021,SAN,{{+17d}} 08:00,SFO,{{+17d}} 09:20,1h 20m

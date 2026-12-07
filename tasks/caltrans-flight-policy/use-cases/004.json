@@ -1,6 +1,7 @@
 {
-  "prompt": "Teresa Morales (Senior Transportation Planner, D7) is going to the ferry systems workshop in Seattle on December 10, so she'd fly out of LAX on the 9th. Her out-of-state request is approved. Flights are attached. Book, hold or refuse?",
+  "prompt": "Teresa Morales (Senior Transportation Planner, D7) is going to the ferry systems workshop in Seattle on {{+17d|%B %-d}}, so she'd fly out of LAX on the {{+16d|%o}}. Her out-of-state request is approved. Flights are attached. Book, hold or refuse?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }
