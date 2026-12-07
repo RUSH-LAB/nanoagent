@@ -1,6 +1,7 @@
 {
-  "prompt": "Olga from finance wants 45 minutes with Wes to go through the open invoices, either Monday the 11th or Tuesday the 12th, and within office hours, so 9 to 5. Both their calendars are attached. What's the first slot they're both free?",
+  "prompt": "Olga from finance wants 45 minutes with Wes to go through the open invoices, either {{+7d>mon|%A the %o}} or {{+7d>mon+1d|%A the %o}}, and within office hours, so 9 to 5. Both their calendars are attached. What's the first slot they're both free?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "Olga.ics": "use-cases/files/002/Olga.ics",
     "Wes.ics": "use-cases/files/002/Wes.ics"

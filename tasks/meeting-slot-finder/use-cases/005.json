@@ -1,6 +1,7 @@
 {
-  "prompt": "harold and simone need a 90 minute handover before simone goes on leave. is there any window monday the 11th or tuesday the 12th, 9 to 5, where they're both free? their calendars are attached",
+  "prompt": "harold and simone need a 90 minute handover before simone goes on leave. is there any window {{+7d>mon|%A the %o}} or {{+7d>mon+1d|%A the %o}}, 9 to 5, where they're both free? their calendars are attached",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "Harold.ics": "use-cases/files/005/Harold.ics",
     "Simone.ics": "use-cases/files/005/Simone.ics"

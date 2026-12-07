@@ -1,6 +1,7 @@
 {
-  "prompt": "We need two hours with Beatriz, Nate and Yuki to rehearse the board presentation. It has to be Wednesday the 13th or Thursday the 14th, and the office is open 8:30 to 5:30. Their calendar exports are attached. When's the earliest we can all sit down?",
+  "prompt": "We need two hours with Beatriz, Nate and Yuki to rehearse the board presentation. It has to be {{+7d>mon+2d|%A the %o}} or {{+7d>mon+3d|%A the %o}}, and the office is open 8:30 to 5:30. Their calendar exports are attached. When's the earliest we can all sit down?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "Beatriz.ics": "use-cases/files/004/Beatriz.ics",
     "Nate.ics": "use-cases/files/004/Nate.ics",

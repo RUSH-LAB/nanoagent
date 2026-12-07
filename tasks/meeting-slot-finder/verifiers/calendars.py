@@ -15,9 +15,10 @@ WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"]
 NONE = "No slot"
 
 
-def events(path):
-    """The VEVENTs of an .ics file, each {property: value}, folded lines joined and parameters dropped."""
-    text = re.sub(r"\r?\n[ \t]", "", path.read_text(encoding="utf-8"))
+def events(path, render):
+    """The VEVENTs of an .ics file as ``render`` gives its text (rendered for the run's date), each {property: value},
+    folded lines joined and parameters dropped."""
+    text = re.sub(r"\r?\n[ \t]", "", render(path.read_text(encoding="utf-8")))
     found, current = [], None
     for line in text.splitlines():
         if line == "BEGIN:VEVENT":
@@ -55,12 +56,13 @@ def busy_on(event, days):
     return [Busy(day=list(Day)[d.weekday()], start=start, end="24:00" if end == "00:00" else end) for d in on if d in days]
 
 
-def earliest(case, names, first_day, last_day, day_start, day_end, minutes):
-    """The answer's line: the date and times of the earliest slot of ``minutes`` everyone is free, or NONE."""
+def earliest(case, names, first_day, last_day, day_start, day_end, minutes, render):
+    """The answer's line: the date and times of the earliest slot of ``minutes`` everyone is free, or NONE; ``render``
+    gives a calendar file's text as the run does."""
     days = [first_day + timedelta(n) for n in range((last_day - first_day).days + 1)]
     if len(days) > 7:
         raise ValueError("the student's days are weekdays of one week")
-    people = [Person(name=name, busy=[b for e in events(FILES / case / f"{name}.ics") for b in busy_on(e, days)])
+    people = [Person(name=name, busy=[b for e in events(FILES / case / f"{name}.ics", render) for b in busy_on(e, days)])
               for name in names]
     by_day = {list(Day)[d.weekday()]: d for d in days}
     gaps = free_gaps(GapsInput(people=people, days=list(by_day), day_start=day_start, day_end=day_end), None).gaps
