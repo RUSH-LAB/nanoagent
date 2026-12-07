@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you score these four recursion answers with my keyword rubric? It has three groups, equal weight: \"stack\", then \"push\" or \"pushed\", then \"base case\".\n\nJordan: Each call gets pushed on the stack until we hit the base case.\nPriya: Recursion uses a stack. Calls push frames.\nSam: The function calls itself until the base case returns.\nLee: It stacks up calls and pushes them.",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "I teach German 2 and I'm trying keyword scoring on the giving directions question. Rubric is four groups, equal weight: \"geradeaus\", then \"links abbiegen\" or \"biegen Sie links ab\", then \"Straße\", then \"Café\". Here are four answers:\n\nJonas: Gehen Sie geradeaus bis zur Ampel, dann links abbiegen. Das Café ist in der Bahnhofstraße.\n\nMia: Geradeaus, dann LINKS ABBIEGEN in die Strasse am Cafe.\n\nBen: Biegen Sie links ab und gehen Sie die Straße entlang, das Café ist rechts.\n\nLara: Gehen Sie\ngeradeaus, die Straße hoch. Links  abbiegen beim Café.",
+  "verifier": "verifiers/verifier_005.py"
+}

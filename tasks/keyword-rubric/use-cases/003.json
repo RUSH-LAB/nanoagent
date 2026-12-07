@@ -1,0 +1,4 @@
+{
+  "prompt": "score these against the rubric pls\n\nrubric:\n(a) both \"last in\" and \"first out\", OR just \"LIFO\"\n(b) \"call stack\"\n(c) \"return address\" or \"local variables\"\n(d) \"stack overflow\"\n\ns1: A stack is LIFO: last  in,\nfirst out. The Call Stack keeps local variables.\ns2: The call-stack stores each frame's return address, and too deep gives you a stack-overflow.\ns3: call_stack holds local_variables. Deep recursion causes StackOverflow.\ns4: Last in first out. Frames on the call stack hold the return address and local variables, and too much recursion gives a stack overflow.\ns5: Whatever went in last comes first out. The call stack has the return address of each call.",
+  "verifier": "verifiers/verifier_003.py"
+}
