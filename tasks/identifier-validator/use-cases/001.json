@@ -1,0 +1,4 @@
+{
+  "prompt": "A new contractor emailed me her bank details for payroll and wrote the IBAN as DE89-3704-0044-0532-0130-00. Is that valid? Our system won't take it.",
+  "verifier": "verifiers/verifier_001.py"
+}

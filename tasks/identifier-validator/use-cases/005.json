@@ -1,0 +1,7 @@
+{
+  "prompt": "We're onboarding four new publishers and the team typed their bank IBANs and a sample ISBN from each into new_suppliers.csv. A couple look off to me. Could you check every identifier in it and save the results as results.csv?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "new_suppliers.csv": "use-cases/files/005/new_suppliers.csv"
+  }
+}

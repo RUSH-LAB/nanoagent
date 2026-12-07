@@ -1,0 +1,4 @@
+{
+  "prompt": "The library system rejects the barcode on this magazine, 977-0317-8471-02. Is it a valid ISBN-13?",
+  "verifier": "verifiers/verifier_004.py"
+}

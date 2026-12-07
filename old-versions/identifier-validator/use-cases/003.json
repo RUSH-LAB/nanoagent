@@ -1,4 +1,0 @@
-{
-  "prompt": "Hi! A new contractor gave me her German bank details for payroll: IBAN DE89 3704 0044 0532 0130 001. Our payroll system keeps rejecting it and I can't tell whether I mistyped something or she did. Can you check it and tell me what's wrong, and what check digits it should have?",
-  "verifier": "verifiers/verifier_003.py"
-}

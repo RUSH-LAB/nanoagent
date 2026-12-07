@@ -1,4 +1,0 @@
-{
-  "prompt": "is this IBAN legit? gb82 west 1234 5698 7654 32",
-  "verifier": "verifiers/verifier_001.py"
-}

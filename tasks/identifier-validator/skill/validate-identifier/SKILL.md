@@ -36,21 +36,17 @@ The check digit it should carry is worked out whenever there are exactly 13 digi
 
 An identifier is valid only when no step fails.
 
-## What you give back
+## Output format
 
-For one identifier, explain briefly, then end your reply with these four lines:
+For identifiers given in the message, explain briefly, then end your reply with `<answer>`, then four lines per identifier, then `</answer>`, each on a line of its own:
 
 ```
+<answer>
 Normalized: <the normalised text>
 Valid: yes | no
 Reason: <reason code, or none when valid>
 Check: <the check digits it should carry, or none>
+</answer>
 ```
 
-For a list of identifiers in a file (columns `kind` with `iban` or `isbn13`, and `value`), write `results.csv` in the working directory with one row per identifier in the same order and exactly this header:
-
-```
-normalized,valid,reason,check
-```
-
-using the same values as the lines above (`yes`/`no`, `none` for no reason or no check digits).
+For identifiers listed in a file, write `results.csv` in the working directory with exactly the header `normalized,valid,reason,check` and one row per identifier, in the file's order, with the same four values (`yes`/`no`, `none` for no reason or no check digits).

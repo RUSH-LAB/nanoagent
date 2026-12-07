@@ -1,4 +1,0 @@
-{
-  "prompt": "A supplier sent us an invoice quoting the textbook as ISBN 978-0-306-40615-8. Before I order 40 copies, can you check the ISBN is actually valid?",
-  "verifier": "verifiers/verifier_002.py"
-}

@@ -1,0 +1,4 @@
+{
+  "prompt": "is this iban ok? gb82 west 1234 5698 7654 3. and if not what check digits should it have",
+  "verifier": "verifiers/verifier_003.py"
+}

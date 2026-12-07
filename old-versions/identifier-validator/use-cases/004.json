@@ -1,4 +1,0 @@
-{
-  "prompt": "Quick one, this came off a barcode on a magazine and the library system says no: 977-1234-5678-90. Is it a valid ISBN-13?",
-  "verifier": "verifiers/verifier_004.py"
-}

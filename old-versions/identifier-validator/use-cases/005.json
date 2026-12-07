@@ -1,7 +1,0 @@
-{
-  "prompt": "I've got a batch of identifiers from the vendor onboarding form in identifiers.csv, a mix of IBANs and ISBNs. Some of them look dodgy to me. Can you check each one and save the results as results.csv?",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "identifiers.csv": "use-cases/files/005/identifiers.csv"
-  }
-}
