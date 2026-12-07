@@ -1,0 +1,4 @@
+{
+  "prompt": "Next voucher: Marcus Tran, State Auditor's Office, Boston, October 12 to 15, 2026. No flight or mileage on this one. He stayed 3 nights at the Back Bay Conference Hotel at $720 a night. Boston's maximum lodging rate is $365 and M&IE is $92. The above-150% exception was approved on September 15, 2026, citing the conference venue, his attendance was required, and the hotel's lowest advertised rate that week, $705, is documented on the voucher. His note:\n\n\"I presented at the national state-auditors meeting in Boston (attendance required by my office). The Back Bay Conference Hotel's lowest advertised rate that week was $705 and it's documented on the voucher, but I booked a $720 room with a desk. The deputy approved the above-150% exception on September 15.\"\n\nWhat's reimbursable: which cabin, the mileage, lodging per night, whether same-day meals are allowed, and the total?",
+  "verifier": "verifiers/verifier_003.py"
+}
