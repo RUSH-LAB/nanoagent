@@ -14,7 +14,7 @@ A coding agent such as Claude Code can do most of the final project for you: fin
 6. Submit: the report PDF on Canvas, and the pull request.
 
 ```text
-Read README.md, announcement/draft.md and announcement/end-to-end.md, then follow the part of end-to-end.md for the coding agent. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names, or leave blank>. My idea is <your idea in a sentence, or leave blank>.
+Read README.md, announcement/final-project.md and announcement/handoff.md, then follow the part of handoff.md for the coding agent. My GitHub ID is <your GitHub ID>, and my team's NetIDs are <NetIDs>. My submitted tasks are <task names, or leave blank>. My idea is <your idea in a sentence, or leave blank>.
 ```
 
 ## Instructions for the coding agent
@@ -27,7 +27,7 @@ Follow these steps in order, and tell the student what you did after each one.
 4. **Task 0.** Run the reference harnesses on those five tasks on at least two models with `./run.sh sweep` (its `tasks`, `harnesses` and `models` lists). From each run's `result.json`, build one table per task, one row per model and harness: model, cached, input and output tokens, success or failure, where and why it failed, and latency.
 5. **Build the idea** with `/write-harness <name>`: a variant of a provided harness if it adds tools or system-prompt instructions, a new harness if it changes how a harness works inside.
 6. **Compare it with its baseline** on the same model and cases, with several repeats so the report can show how stable the results are (section 7).
-7. **Write the report** as a PDF following the Final Report Format in `announcement/draft.md`, sections 0 to 9. Take every number from the runs, and include a script that makes the main plot from the run folders.
+7. **Write the report** as a PDF following the Final Report Format in `announcement/final-project.md`, sections 0 to 9. Take every number from the runs, and include a script that makes the main plot from the run folders.
 8. **Prepare the pull request** as step 5 of the announcement describes, without opening it.
 9. **Hand over the checklist** below, saying for each item where the student should look.
 

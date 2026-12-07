@@ -10,9 +10,9 @@ A few things to know up front:
 - We will share Codex baseline results and an updated paper soon.
 - The `outputs.zip` we shared earlier no longer matches the benchmark, so please don't compare against it.
 
-The fastest way: let a coding agent do it end to end
+The fastest way: let a coding agent do it end to end and you verify very carefully
 
-`announcement/end-to-end.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit:** a person on your team reads and checks all of it and makes sure it is logical and makes sense. That page ends with the checklist.
+`announcement/handoff.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit:** a person on your team reads and checks all of it and makes sure it is logical and makes sense. That page ends with the checklist.
 
 1. Get the current benchmark
 
