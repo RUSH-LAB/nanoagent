@@ -1,6 +1,7 @@
 {
-  "prompt": "Hector Villanueva has the quarterly deployment review at the carrier's Chicago office. His manager approved the trip, estimated at $460. He wants: \"Dallas to Chicago O'Hare on February 23rd. I'd like to leave around 9 in the morning. Economy.\" The flight search is attached. Which flight should I put Hector on?",
+  "prompt": "Hector Villanueva has the quarterly deployment review at the carrier's Chicago office. His manager approved the trip, estimated at $460. He wants: \"Dallas to Chicago O'Hare on {{+29d|%B %o}}. I'd like to leave around 9 in the morning. Economy.\" The flight search is attached. Which flight should I put Hector on?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }
