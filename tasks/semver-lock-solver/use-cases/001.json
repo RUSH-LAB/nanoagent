@@ -1,8 +1,0 @@
-{
-  "prompt": "Can you work out which versions to pin? I've attached the internal registry dump and our project's requirements file. I want the newest versions possible, with packages earlier in the alphabet taking priority.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "registry.json": "use-cases/files/001/registry.json",
-    "requirements.txt": "use-cases/files/001/requirements.txt"
-  }
-}

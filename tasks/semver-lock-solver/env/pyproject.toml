@@ -1,6 +1,0 @@
-[project]
-name = "semver-lock-solver"
-version = "0.1.0"
-description = "The Python environment of every run of the semver-lock-solver task."
-requires-python = ">=3.13"
-dependencies = []

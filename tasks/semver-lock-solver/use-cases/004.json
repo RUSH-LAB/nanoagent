@@ -1,8 +1,0 @@
-{
-  "prompt": "Could you pin every package in the attached registry so that our requirements and all the dependencies are satisfied? Highest versions first, going A to Z.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "registry.json": "use-cases/files/004/registry.json",
-    "requirements.txt": "use-cases/files/004/requirements.txt"
-  }
-}

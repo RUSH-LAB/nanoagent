@@ -119,6 +119,11 @@
     "category": "not made fair",
     "reason": "each case gives a few accepted and rejected strings and judges the regex on a held-out set drawn from a hidden rule the student invented; the examples do not determine that rule (many regexes fit them and differ on the held-out strings), so a right answer needs a guess, and checking only the given examples would accept a regex that just lists them"
   },
+  "semver-lock-solver": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "its rule, pin every package in the registry, even unused ones, choosing versions in A-to-Z priority, is no real resolver's behaviour, so no real person asks for this lock"
+  },
   "stat-pick": {
     "valid": false,
     "category": "no code computes the answer",
