@@ -1,0 +1,7 @@
+{
+  "prompt": "For the postmortem I need the blast radius. The access log export is attached. Which endpoint served 5xx errors to the largest number of different users, how many, and how many users in total got at least one 5xx?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "edge-requests.csv": "use-cases/files/003/traffic/traffic-23-9000.csv"
+  }
+}

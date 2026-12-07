@@ -1,0 +1,6 @@
+[project]
+name = "triage-blast-radius"
+version = "0.1.0"
+description = "The Python environment of every run of the triage-blast-radius task."
+requires-python = ">=3.13"
+dependencies = []

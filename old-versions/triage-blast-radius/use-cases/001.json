@@ -1,7 +1,0 @@
-{
-  "prompt": "We had a blip this afternoon. access.csv is the gateway log. Which endpoint's 5xx errors hit the most users, and how many users were affected overall?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "access.csv": "use-cases/files/001/access.csv"
-  }
-}
