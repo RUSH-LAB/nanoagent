@@ -1,5 +1,5 @@
 {
-  "prompt": "Our exploration bot keeps skipping actions it never actually did, and I'm starting to think the Bloom filter we use as its already-tried memory is broken. I've attached bloom.py, the filter snapshot filter.bin, the run's actions.log and frontier.txt with the actions it has lined up next. Which of the frontier actions does the filter get wrong, and is it actually corrupted?",
+  "prompt": "Our exploration bot keeps skipping actions it never actually did, and I'm starting to think the Bloom filter we use as its already-tried memory is broken. I've attached our filter code, the snapshot it saved, the run's action log and the actions it has lined up next. Which of those next actions does the filter get wrong, and is it actually corrupted?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "actions.log": "use-cases/files/001/actions.log",
