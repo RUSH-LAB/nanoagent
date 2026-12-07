@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick trivia check for a quiz I'm writing: how many authors are on PMID 13054692 according to PubMed?",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

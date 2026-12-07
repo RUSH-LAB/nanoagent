@@ -1,0 +1,7 @@
+{
+  "prompt": "How many people are on the author list of the Pfizer vaccine NEJM paper on PubMed (PMID 33301246)? A reviewer asked us to report it.",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

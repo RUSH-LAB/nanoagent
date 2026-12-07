@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm filling in our citation database and the field is 'number of authors' as PubMed lists them. What do I put for the RECOVERY dexamethasone paper, PMID 32678530?",
+  "verifier": "verifiers/verifier_003.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

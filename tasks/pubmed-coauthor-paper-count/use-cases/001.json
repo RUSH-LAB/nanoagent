@@ -1,0 +1,7 @@
+{
+  "prompt": "For our journal club slides: how many authors does PubMed list on the Fire et al. RNAi paper, doi 10.1038/35888?",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}
