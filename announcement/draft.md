@@ -20,6 +20,8 @@ Put your OpenRouter key in a file named `.env` at the top of the repo. Everythin
 
 2. Find your task
 
+We have already turned your original submissions in GitHub into tasks, each in `tasks/<name>/`. Each task is a skill, plain-English instructions for the job, and for each skill we have 5 diverse and natural use cases, each with a verifier: code that checks the answer.
+
 If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website where you can browse every task's prompts and expected answers.
 
 If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `submissions/invalid.json`.
@@ -40,11 +42,24 @@ If you can't find your submission in either place, contact the course staff with
 
 3. Revise or add a task
 
-Open the repo in Claude Code and type `/write-task <name>`, with your task's name. It explains every rule a task must follow and checks your task as you go. In short, a task should be a natural request from a real person, with real files, whose answer code can check. Before you open a pull request, your task must pass:
+Open the repo in Claude Code and type `/write-task <name>`, with your task's name. It explains every rule a task must follow and checks your task as you go. In short:
+
+- The task is a real job someone needs done, and none of the drop reasons above applies to it.
+- The skill reads like instructions you would write for a colleague. It states every rule that decides the answer, and it has an `## Output format` section that says exactly what the result looks like.
+- Each prompt is a natural message a real person would send, written by hand and not from a template. It doesn't restate the skill's rules, and it has no file names or ids a person wouldn't type.
+- The starting files are what that person really has, with real or realistic data.
+- The 5 cases differ in substance, and at least one turns on a rule that is easy to overlook.
+- No answer changes over time. If a case uses a live service, that service gives a fixed answer.
+- No prompt says today's date. A case whose answer depends on the date moves its dates with the run.
+- Each verifier computes the answer with code from the case's input, never with an LLM and never as a hand-typed answer. It accepts every answer the skill allows, and it catches a run with one value changed.
+
+Before you open a pull request, your task must pass:
 
 ```bash
 ./run.sh check task=<name>
 ```
+
+The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`, and `/write-task` walks you through it.
 
 4. Evaluate your agent or harness
 
