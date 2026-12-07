@@ -1,5 +1,6 @@
-"""What every pc-claim-allocation verifier shares: the case's line file read into claims, the student's Decimal
-allocation (verifier/allocation.py, copied below), and the reply's one line per claim checked."""
+"""What every pc-claim-allocation verifier shares: the case's lines (from its CSV export, or the lines its PDF
+statement was printed from) as cents, the student's Decimal allocation (verifier/allocation.py, copied below), and
+the reply's one line per claim checked."""
 
 import csv
 import json
@@ -40,6 +41,11 @@ def lines_of(case, name, claim=None):
     with (FILES / case / name).open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     return [(cents(row["Billed"]), cents(row["Allowed"])) for row in rows if claim is None or row["Claim"] == claim]
+
+
+def printed(rows):
+    """(billed, allowed) cents of a statement's lines: (date, code, description, charge, allowed) as printed."""
+    return [(cents(row[3]), cents(row[4])) for row in rows]
 
 
 def answer(claims):
