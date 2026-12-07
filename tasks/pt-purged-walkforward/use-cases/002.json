@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you give me the walk-forward folds for this data? Train 60 sessions, validate 20, test 10. My target is the next day's return, and I don't need any embargo beyond that.",
+  "prompt": "Can you lay out walk-forward folds on the attached KO bars? Train 60 sessions, validate 20, test 10. The target is just the next day's return and I don't need an embargo beyond that.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "daily_bars.csv": "use-cases/files/002/daily_bars.csv"

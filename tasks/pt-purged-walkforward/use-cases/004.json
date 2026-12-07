@@ -1,5 +1,5 @@
 {
-  "prompt": "For the attached 2023 prices I want purged walk-forward splits: 100 sessions training, 50 validation, 50 test. The labels look 20 sessions ahead and we embargo another 5. List the folds with their dates please.",
+  "prompt": "My thesis committee wants purged walk-forward splits instead of a single train and test cut. On the attached 2023 Alphabet prices: 100 sessions of training, 50 of validation, 50 of test. The labels look 20 sessions ahead and we embargo another 5. Can you list the folds with their dates?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "prices.csv": "use-cases/files/004/prices.csv"

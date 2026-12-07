@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm setting up walk-forward validation on the attached daily bars. 120 trading days to train, 40 for validation, 20 for test, rolling forward by the test window. Labels are 5-day forward returns and I want a 2-day embargo on top of that. What are the date ranges for each fold?",
+  "prompt": "I'm backtesting a short-horizon model on Apple's 2024 daily bars, attached. The plan is 120 sessions of training, 40 of validation and 20 of test, rolling forward by the test window. Labels are 5-day forward returns, and I'd like a 2-day embargo on top of the purge. What dates does each fold cover?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "prices.csv": "use-cases/files/001/prices.csv"
