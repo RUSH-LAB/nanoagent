@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick one: Cobalt Foods' FY2023 to FY2024 revenue growth as of 2025-07-01, to two decimals. Filings are in filings.csv.",
+  "prompt": "Quick one: Cobalt Foods' FY2023 to FY2024 revenue growth as of July 1, 2025, to two decimals. Filings attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "filings.csv": "use-cases/files/005/filings.csv"

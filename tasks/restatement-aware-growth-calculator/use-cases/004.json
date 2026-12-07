@@ -1,5 +1,5 @@
 {
-  "prompt": "Lumen Transit revenue growth, FY2023 to FY2024, as of 1 July 2025, from filings.csv please.",
+  "prompt": "Lumen Transit revenue growth, FY2023 to FY2024, as of 1 July 2025, from the attached filings please.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "filings.csv": "use-cases/files/004/filings.csv"
