@@ -1,0 +1,7 @@
+{
+  "prompt": "frames.txt has the Hamming(7,4) frames our UART test captured, with a timestamp before each frame. Decode every frame, fixing a single-bit error where there is one, and tell me the data and the flipped position for each.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "frames.txt": "use-cases/files/005/frames.txt"
+  }
+}

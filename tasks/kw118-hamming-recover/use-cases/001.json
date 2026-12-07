@@ -1,0 +1,4 @@
+{
+  "prompt": "Homework check: we use Hamming(7,4) with the bits numbered 1 to 7 from the left, parity in positions 1, 2 and 4 and data in 3, 5, 6 and 7. The received words are 0110101, 0011001, 1000001 and 1110011. For each one, which bit was flipped, if any, and what are the four data bits?",
+  "verifier": "verifiers/verifier_001.py"
+}

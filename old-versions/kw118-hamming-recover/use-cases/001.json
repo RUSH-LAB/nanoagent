@@ -1,4 +1,0 @@
-{
-  "prompt": "Use the hamming-recover skill to recover these four Hamming(7,4) codewords, in this order: 0101010, 1100000, 1111111 and 0000000. Each is seven bits with positions 1 to 7 numbered left to right; positions 1, 2 and 4 are even-parity bits and positions 3, 5, 6 and 7 carry the payload. Assume at most one bit got flipped in each word. Save the recovery to result.json and then write answer.json as the skill describes.",
-  "verifier": "verifiers/verifier_001.py"
-}

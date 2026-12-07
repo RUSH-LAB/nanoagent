@@ -1,0 +1,7 @@
+{
+  "prompt": "Our radio link sends Hamming(7,4) words and I logged what came in, in rx_log.txt, one word per line. Can you correct each word and tell me the data that was actually sent, plus which bit got hit?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "rx_log.txt": "use-cases/files/002/rx_log.txt"
+  }
+}

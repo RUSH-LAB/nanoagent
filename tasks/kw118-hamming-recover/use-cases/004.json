@@ -1,0 +1,4 @@
+{
+  "prompt": "Quick one, I keep getting a different answer from my decoder. Received Hamming(7,4) words 1100001, 0010011, 0011010 and 0010110, at most one error each. Which bit flipped in each, and what's the data nibble?",
+  "verifier": "verifiers/verifier_004.py"
+}
