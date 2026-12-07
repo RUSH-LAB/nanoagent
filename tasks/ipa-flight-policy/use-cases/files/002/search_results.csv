@@ -1,0 +1,6 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+5QNK-5G64,American Airlines,Economy,199.00,Sold out,No,Outbound,AA 1302,DCA,2026-12-14 06:00,ORD,2026-12-14 07:20,2h 20m
+CHYD-A8JM,United Airlines,Economy,214.00,Available,No,Outbound,UA 3512,DCA,2026-12-14 06:30,EWR,2026-12-14 07:45,1h 15m
+CHYD-A8JM,United Airlines,Economy,214.00,Available,No,Outbound,UA 1147,EWR,2026-12-14 08:40,ORD,2026-12-14 10:10,2h 30m
+B3EJ-4295,American Airlines,Economy,289.00,Available,No,Outbound,AA 2140,DCA,2026-12-14 08:00,ORD,2026-12-14 09:20,2h 20m
+4S7W-AHJQ,United Airlines,Economy,312.00,Available,No,Outbound,UA 618,DCA,2026-12-14 10:15,ORD,2026-12-14 11:40,2h 25m

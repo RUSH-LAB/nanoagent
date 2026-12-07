@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+8GAE-5JYJ,Delta Air Lines,Premium Economy,795.00,Available,No,Outbound,DL 2414,BOS,2027-01-06 07:00,ATL,2027-01-06 09:55,2h 55m
+8GAE-5JYJ,Delta Air Lines,Premium Economy,795.00,Available,No,Outbound,DL 1260,ATL,2027-01-06 10:15,SFO,2027-01-06 12:30,5h 15m
+HZP6-7YPZ,United Airlines,Economy,342.00,Available,No,Outbound,UA 1520,BOS,2027-01-06 08:05,SFO,2027-01-06 11:40,6h 35m
+NR4V-LCBB,United Airlines,Premium Economy,718.00,Available,No,Outbound,UA 1520,BOS,2027-01-06 08:05,SFO,2027-01-06 11:40,6h 35m
+FPPY-4CC9,JetBlue,Economy,365.00,Available,No,Outbound,B6 433,BOS,2027-01-06 10:30,SFO,2027-01-06 14:10,6h 40m
+LL3B-RUWC,JetBlue,Premium Economy,689.00,Sold out,No,Outbound,B6 433,BOS,2027-01-06 10:30,SFO,2027-01-06 14:10,6h 40m

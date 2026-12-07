@@ -1,0 +1,7 @@
+{
+  "prompt": "Robert is flying Boston to San Francisco on January 6th for the evidence conference (starts 9am on the 7th). He's asked for premium economy because of his back and has a signed letter from his doctor dated May 12 this year, which I have on file. Amy approved the trip. Nothing from the CFO about the seat yet. What should I book?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}
