@@ -1,5 +1,5 @@
 {
-  "prompt": "lucia ferrante (principal consultant, boston office) wants business for her bogota trip. her words: \"I need to get from Boston to Bogota on {{+29d|%B %o}} for the implementation workshop. Alan, my VP, signed off on business class in advance. Please book business.\" alan prescott's approval is on file. search results attached, what do I do?",
+  "prompt": "Lucia Ferrante is off to Bogotá for the implementation workshop with the customer, leaving Boston on {{+29d|%B %-d}}. She's one of our principal consultants here in Boston. She'd like business, and Alan Prescott, her VP, okayed that ahead of time. I've attached the fares. Can I put her in business?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {
