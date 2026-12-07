@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I need to book Thandiwe Nkosi, one of our health economics consultants. She's flying Johannesburg to London Heathrow on 15 March for meetings with our UK funding partners, which start on the afternoon of the 16th, and she wants business class. Laurent, our Executive Director, already approved business class for this trip, and Anna (Head of Financial Control) approved the air cost in writing. The search results are attached. Can I go ahead and book?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

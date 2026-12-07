@@ -1,0 +1,7 @@
+{
+  "prompt": "faith njoroge (QA manager, nairobi) is going to delhi on feb 1 to visit our indian manufacturing partner, meetings start on the 2nd. she asked for premium economy if the policy allows it, otherwise economy is fine. search attached, what should I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

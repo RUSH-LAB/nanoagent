@@ -1,0 +1,7 @@
+{
+  "prompt": "Esther Chebet (Clinical Trial Manager, Nairobi office) needs Nairobi to Johannesburg on 8 February for the clinical-trial investigators' meeting on the 9th. Her message: \"Five of our team are already booked on the Kenya Airways morning flight, KQ 1460. Book me on whatever the handbook prefers.\" Search results attached, which one do I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

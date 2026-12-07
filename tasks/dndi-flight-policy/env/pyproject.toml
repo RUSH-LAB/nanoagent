@@ -1,0 +1,6 @@
+[project]
+name = "dndi-flight-policy"
+version = "0.1.0"
+description = "The Python environment of every run of the dndi-flight-policy task."
+requires-python = ">=3.13"
+dependencies = []

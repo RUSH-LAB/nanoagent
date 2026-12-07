@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
+QBWD-WHLM,Kenya Airways,Economy,410.00,Available,No,KQ 2994,NBO,2027-02-01 09:40,DEL,2027-02-01 18:10,6h 00m
+YHCC-3AW9,Kenya Airways,Premium Economy,690.00,Available,No,KQ 2994,NBO,2027-02-01 09:40,DEL,2027-02-01 18:10,6h 00m
+63S2-6RRS,Air India,Economy,445.00,Available,No,AI 919,NBO,2027-02-01 11:20,DEL,2027-02-01 19:50,6h 00m
+357G-PRWU,Air India,Premium Economy,730.00,Available,No,AI 919,NBO,2027-02-01 11:20,DEL,2027-02-01 19:50,6h 00m
