@@ -27,7 +27,7 @@ Which files go in:
 
 The `archive-rules` file is a candidate like any other: it goes in only if the rules pick it.
 
-## The manifest
+## Output format
 
 For each file that goes in, record its path (as above, relative to the project folder), its size in bytes, and the SHA-256 of its exact bytes as 64 lowercase hex digits. Read files as bytes: never let line endings or text decoding change what you measure.
 
