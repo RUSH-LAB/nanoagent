@@ -1,0 +1,7 @@
+{
+  "prompt": "For the speedrun par time on the arena map I need the minimum number of moves from spawn to exit, and the route itself. The map is arena.txt.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "arena.txt": "use-cases/files/005/arena.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm making a little dungeon crawler and level 3's layout is in level3.txt. What's the shortest way from the spawn to the exit? I want to make sure it isn't too quick to run through.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "level3.txt": "use-cases/files/001/level3.txt"
+  }
+}

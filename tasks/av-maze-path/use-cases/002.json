@@ -1,0 +1,7 @@
+{
+  "prompt": "Playtesters say they can't finish the crypt level. Can you check crypt.txt and tell me if the exit is even reachable from the spawn?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "crypt.txt": "use-cases/files/002/crypt.txt"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you solve maze-03 with the solve-maze skill and put the result in answer.json? I need to know whether the goal can be reached and, if so, the moves of a shortest path from the start to the goal. It's a 15 by 15 grid, rows from top to bottom:\n\n###############\n#S....#...#...#\n#####.#.#.#.#.#\n#...#.#.#...#.#\n#.#.#.#.###.###\n#.#...#.......#\n#.#######.#.#.#\n#.#.....#.#...#\n#.###.#.###.#.#\n#.....#.....#.#\n###########.#.#\n#.#...#.......#\n#.#.#.#.###.###\n#...#........G#\n###############\n\nIn the grid, # is a wall, . is open floor, S is the start and G is the goal. You move one cell at a time up, down, left or right, and you can't move into a wall or outside the grid.",
-  "verifier": "verifiers/verifier_001.py"
-}

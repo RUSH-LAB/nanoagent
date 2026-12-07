@@ -1,0 +1,7 @@
+{
+  "prompt": "Hey, could you look at keep_level.txt for me? I put a bunch of doors in this one and I'd like to know how long the fastest route from the start to the exit is now, and what it is.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "keep_level.txt": "use-cases/files/004/keep_level.txt"
+  }
+}
