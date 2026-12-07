@@ -1,5 +1,5 @@
 {
-  "prompt": "My manager wants to know how many customers the outage actually touched. I exported the load balancer log for the day. Which endpoint's errors reached the most users, how many users is that, and how many users hit a server error anywhere?",
+  "prompt": "My manager wants to know how many customers the outage actually touched. I exported the load balancer log for the 19th, midnight to midnight UTC. Which endpoint's errors reached the most users, how many users is that, and how many users hit a server error anywhere?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "lb_logs_day.csv": "use-cases/files/004/traffic/traffic-41-18000.csv"

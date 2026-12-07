@@ -1,5 +1,5 @@
 {
-  "prompt": "Pulled the access log from our edge for the whole day. Something was throwing 5xx for a few hours. Can you tell me which endpoint affected the most distinct users with server errors, the number of users, and the total number of users who saw any 5xx?",
+  "prompt": "Pulled the access log from our edge for all of November 7 (UTC). Something was throwing 5xx for a few hours. Can you tell me which endpoint affected the most distinct users with server errors, the number of users, and the total number of users who saw any 5xx?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "access_log_export.csv": "use-cases/files/002/traffic/traffic-19-15000.csv"
