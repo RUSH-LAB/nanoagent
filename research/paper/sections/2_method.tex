@@ -116,7 +116,8 @@ We turn each submission into its skill, environment, use cases and verifiers by 
 The agent reads the submission, writes the skill and the five prompts by the rules above, and writes each verifier so that it computes the expected output from the input of its use case.
 A script then checks what code can check before a task is accepted, namely its layout, its pinned environment, the frontmatter and output format of its skill, that no prompt names the skill or holds code or machine syntax, and that each verifier computes its expected output in time, accepts a made-up run that gives it, also with free text around the answer block, and rejects the same run with one value changed, naming that value.
 For a use case whose dates move with the run, the script does this on every day of a year and on February 29, and fails it if its answer changes beyond its dates moving along.
-We then read each skill and every prompt, with its attachments and its expected output, against the rules.
+We then read each skill and every prompt, with its attachments and its expected output, against the rules, on a static site that the benchmark writes without any model call, with a page per task that shows its skill and each use case as a run started that day would get it, with its dates rendered and its expected output computed by its verifier, as a run computes it.
+Before a task enters the benchmark, a pilot runs its use cases, and a task that the agent solves in all five goes back for revision, since it separates nothing.
 
 \textbf{Dropped submissions.}
 Some jobs cannot be a fair, natural and checkable task, or only repeat one already in the benchmark.
@@ -155,13 +156,17 @@ The agent starts in a fresh workspace that holds only the starting files of the 
 It reaches the model only through a proxy that fixes the model, its provider, its reasoning effort and its output limit, and that alone holds the key to the model API, so the harness gets a token of its own run in its place and no agent ever sees the key.
 The harness learns what the model can do from its own model specification, which we fill in with the context window of the model and its input types, text and images, so the harness itself decides what to offer, such as its tool for viewing an image.
 The agent cannot see other runs or any verifier or expected output, and it works as a single agent with its tools for starting subagents turned off.
+Codex CLI runs with a home folder of its own, with its own sandbox turned off since ours confines it, and with no login shell, so every shell it starts keeps the Python of the task first on its path.
+Before the harness starts, the verifier computes its expected output once, so a use case whose verifier cannot compute it fails at setup rather than after the run.
+A run of a use case whose dates move with the run fails without a result if it crosses local midnight, since its inputs were rendered for the day it started.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
 \todo[inline]{Describe what Codex CLI does in the run of the running example, from its transcript in the new sweep.}
 
 \textbf{Sandbox.}
 Every run is confined by the operating system, with \texttt{sandbox-exec} on macOS and with bubblewrap on Linux and on Windows through WSL2, which gives the run namespaces of its own.
 The harness writes only its workspace, its raw logs and the home, temporary and program folders of a sandbox folder of its own, and every other path appears to be missing, whether it exists or not, such as the home of the user, the secrets of the benchmark, other runs and the verifiers.
-It reaches the network only through two ports of the local machine, that of its model proxy and that of a proxy that passes on connections to the hosts its use case names, and it sees no process but its own.
+It reaches the network only through two ports of the local machine, that of its model proxy and that of a proxy that passes on connections, over HTTPS, to the hosts its use case names, and it sees no process but its own.
+The model proxy refuses a request for any other model than that of the run, without failing the run, since only a program the agent wrote sends one.
 The verifier runs after the run, outside the sandbox, in the environment of its task, which the harness can read but not write.
 
 \textbf{Output of a run.} Each run saves its output in a folder of its own, shown in \Cref{fig:folder}.
@@ -182,6 +187,13 @@ Model time comes from the proxy, which times every model call, and tool time fro
 Token counts and cost both come from the usage the provider returns with each model call, as the proxy records it.
 The proxy also counts the model calls, and the transcript counts the tool calls.
 To inspect this output, we built a dashboard that opens each run on one page with its inputs, its transcript, its verdict and its metrics, and \Cref{app:dashboard} illustrates one run there.
+
+\textbf{Sweeps and versions.}
+A sweep runs every use case of every task on the harness and model, each run its own process, and starts the next run as soon as one ends, with at most \MaxParallel{} at once, few because some use cases query public services whose rate limits we leave as they are.
+Before any run starts, the sweep checks that the account of the model API can pay for one call at the output limit for every run going at once, since the API refuses a call it cannot reserve credit for, which would fail the run.
+The folder of each run is named by its task, a hash of the code of the task, the version of the benchmark, its use case, its harness and the version of the harness, its model and its start time.
+Only runs of the current code of their task and the current version of the benchmark count, so changing a task retires its runs, and we raise the version of the benchmark, which retires every run, whenever a change can alter the result of a run.
+One script installs everything from lock files, the harness at its exact release and the exact versions of Node, Python and uv, and a run fails if its harness reports another version than the one it is named for.
 
 \subsection{Evaluation Metrics}
 \label{sec:metrics}

@@ -121,6 +121,7 @@ def settings() -> dict[str, object]:
         "CodexVersion": run.harness_version(HARNESS),
         "BenchmarkVersion": plugins.benchmark_version(),
         "EntryTypes": len(run.ENTRY_TYPES),
+        "MaxParallel": yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())["max_parallel"],
         "EasyBound": LEVELS[0][1],
         "MediumBound": LEVELS[1][1],
     }
