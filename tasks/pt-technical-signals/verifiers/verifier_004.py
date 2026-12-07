@@ -1,9 +1,9 @@
-"""Use case 004 of pt-technical-signals: VRTA.csv as of 2025-07-03."""
+"""Use case 004 of pt-technical-signals: FAST.csv as of 2025-06-13."""
 
 from signals import answer, bars, check_answer
 
 # The date and windows the prompt asks for.
-EXPECTED = answer(bars("004", "VRTA.csv"), "2025-07-03", 5, 20, 14)
+EXPECTED = answer(bars("004", "FAST.csv"), "2025-06-13", 5, 20, 14)
 
 
 def check(run):

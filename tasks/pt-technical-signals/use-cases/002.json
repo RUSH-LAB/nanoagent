@@ -1,7 +1,7 @@
 {
-  "prompt": "Here's the price history I exported from nasdaq.com for KLNX. Using closes through Friday April 25, 2025, give me the 10-day and 30-day SMAs, the 14-day RSI and the signal.",
+  "prompt": "Intel has been all over the place this year. Here's the price history I exported from nasdaq.com. Using closes through Friday April 25, 2025, what are the 10-day and 30-day SMAs, the 14-day RSI and the signal?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "HistoricalData_KLNX.csv": "use-cases/files/002/HistoricalData_KLNX.csv"
+    "HistoricalData_INTC.csv": "use-cases/files/002/HistoricalData_INTC.csv"
   }
 }

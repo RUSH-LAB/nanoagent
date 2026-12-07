@@ -1,7 +1,7 @@
 {
-  "prompt": "VRTA did a 2-for-1 split in June. With the attached Yahoo download, what are the 5-day and 20-day SMAs and the 14-day RSI as of July 3, 2025, and the signal?",
+  "prompt": "Fastenal did a 2-for-1 split in May. With the attached Yahoo download, what were the 5-day and 20-day SMAs and the 14-day RSI as of June 13, 2025, and the signal?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "VRTA.csv": "use-cases/files/004/VRTA.csv"
+    "FAST.csv": "use-cases/files/004/FAST.csv"
   }
 }
