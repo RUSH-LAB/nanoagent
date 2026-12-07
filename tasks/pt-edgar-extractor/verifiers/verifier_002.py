@@ -1,8 +1,8 @@
-"""Use case 002 of pt-edgar-extractor: a loss in parentheses."""
+"""Use case 002 of pt-edgar-extractor: Snap 10-K for fiscal 2025 (EDGAR 0001564408-26-000013): a net loss in parentheses, in thousands."""
 
 from filings import answer, check_answer
 
-EXPECTED = answer("f3")  # the student's key for this filing, whose text is the case's file
+EXPECTED = answer("snap_10k_excerpt.txt")  # parsed from the case's file
 
 
 def check(run):

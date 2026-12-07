@@ -1,7 +1,7 @@
 {
-  "prompt": "Hi! My analyst left me the Lakeside Turbine Holdings 10-K, attached. Before I plug it in, can you read off this year's total revenues, net income and total assets? Please convert to whole dollars so I don't mess up the units again like last time.",
+  "prompt": "Hi! My analyst left me the statements from Ford's latest 10-K, attached. Before I plug them in, can you read off the latest year's total revenues, net income and total assets? Please convert to whole dollars so I don't mess up the units again like last time.",
   "files": {
-    "lakeside_10k.txt": "use-cases/files/005/lakeside_10k.txt"
+    "ford_10k.txt": "use-cases/files/005/ford_10k.txt"
   },
   "verifier": "verifiers/verifier_005.py"
 }

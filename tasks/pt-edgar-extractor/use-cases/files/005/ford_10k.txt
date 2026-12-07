@@ -1,0 +1,100 @@
+FORD MOTOR COMPANY AND SUBSIDIARIES
+CONSOLIDATED INCOME STATEMENTS
+(in millions, except per share amounts)
+For the years ended December 31,
+                                                                        2023          2024          2025
+Revenues
+Company excluding Ford Credit                                        165,901       172,706       173,996
+Ford Credit                                                           10,290        12,286        13,271
+Total revenues (Note 4)                                              176,191       184,992       187,267
+Costs and expenses
+Cost of sales (Note 13)                                              150,550       158,434       174,466
+Selling, administrative, and other expenses                           10,702        10,287        10,849
+Ford Credit interest, operating, and other expenses                    9,481        11,052        11,121
+Total costs and expenses                                             170,733       179,773       196,436
+Operating income/(loss)                                                5,458         5,219       (9,169)
+Interest expense on Company debt excluding Ford Credit                 1,302         1,115         1,254
+Other income/(loss), net (Note 5)                                      (603)         2,451         1,746
+Equity in net income/(loss) of affiliated companies (Note 14 and Note 23)           414           678       (3,153)
+Income/(Loss) before income taxes                                      3,967         7,233      (11,830)
+Provision for/(Benefit from) income taxes (Note 7)                     (362)         1,339       (3,668)
+Net income/(loss)                                                      4,329         5,894       (8,162)
+Less: Income/(Loss) attributable to noncontrolling interests            (18)            15            20
+Net income/(loss) attributable to Ford Motor Company                   4,347         5,879       (8,182)
+EARNINGS/(LOSS) PER SHARE ATTRIBUTABLE TO FORD MOTOR COMPANY COMMON AND CLASS B STOCK (Note 8)
+Basic income/(loss)                                                     1.09          1.48        (2.06)
+Diluted income/(loss)                                                   1.08          1.46        (2.06)
+Weighted-average shares used in computation of earnings/(loss) per share
+Basic shares                                                           3,998         3,978         3,979
+Diluted shares                                                         4,041         4,021         3,979
+CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(in millions)
+For the years ended December 31,
+                                                                        2023          2024          2025
+Net income/(loss)                                                      4,329         5,894       (8,162)
+Other comprehensive income/(loss), net of tax (Note 22)
+Foreign currency translation                                             974       (1,457)         2,020
+Marketable securities                                                    272           120           131
+Derivative instruments                                                 (460)           608         (315)
+Pension and other postretirement benefits                              (488)           131            92
+Total other comprehensive income/(loss), net of tax                      298         (598)         1,928
+Comprehensive income/(loss)                                            4,627         5,296       (6,234)
+Less: Comprehensive income/(loss) attributable to noncontrolling interests          (17)            14            19
+Comprehensive income/(loss) attributable to Ford Motor Company         4,644         5,282       (6,253)
+The accompanying notes are part of the consolidated financial statements.
+111
+FORD MOTOR COMPANY AND SUBSIDIARIES
+CONSOLIDATED BALANCE SHEETS
+(in millions)
+December 31,2024                                              December 31,2025
+ASSETS
+Cash and cash equivalents (Note 9)                                    22,935        23,356
+Marketable securities (Note 9)                                        15,413        15,131
+Ford Credit finance receivables, net of allowance for credit losses of 247 and 261 (Note 10)        51,850        49,130
+Trade and other receivables, less allowances of 84 and 108            14,723        15,398
+Inventories (Note 11)                                                 14,951        15,285
+Other assets                                                           4,602         5,187
+Total current assets                                                 124,474       123,487
+Ford Credit finance receivables, net of allowance for credit losses of 617 and 650 (Note 10)        59,786        61,449
+Net investment in operating leases (Note 12)                          22,947        28,540
+Net property (Note 13)                                                41,928        37,288
+Equity in net assets of affiliated companies (Note 14 and Note 23)         6,821         2,753
+Deferred income taxes (Note 7)                                        16,375        21,953
+Other assets                                                          12,865        13,690
+Total assets                                                         285,196       289,160
+LIABILITIES
+Payables                                                              24,128        25,809
+Other liabilities and deferred revenue (Note 15 and Note 24)          27,782        31,779
+Debt payable within one year (Note 18)
+Company excluding Ford Credit                                          1,756         5,550
+Ford Credit                                                           53,193        51,752
+Total current liabilities                                            106,859       114,890
+Other liabilities and deferred revenue (Note 15 and Note 24)          28,832        30,902
+Long-term debt (Note 18)
+Company excluding Ford Credit                                         18,898        16,369
+Ford Credit                                                           84,675        89,665
+Deferred income taxes (Note 7)                                         1,074         1,354
+Total liabilities                                                    240,338       253,180
+EQUITY
+Common Stock, par value 0.01 per share (4,138 million shares issued of 6 billion authorized)            41            41
+Class B Stock, par value 0.01 per share (71 million shares issued of 530 million authorized)             1             1
+Capital in excess of par value of stock                               23,502        23,922
+Retained earnings                                                     33,740        22,508
+Accumulated other comprehensive income/(loss) (Note 22)              (9,639)       (7,710)
+Treasury stock                                                       (2,810)       (2,810)
+Total equity attributable to Ford Motor Company                       44,835        35,952
+Equity attributable to noncontrolling interests                           23            28
+Total equity                                                          44,858        35,980
+Total liabilities and equity                                         285,196       289,160
+The following table includes assets to be used to settle liabilities of the consolidated variable interest entities (“VIEs”). These assets and liabilities are included in the consolidated balance sheets above. See Note 23 for additional information on our VIEs.
+December 31,2024                                              December 31,2025
+ASSETS
+Cash and cash equivalents                                              2,494         2,523
+Ford Credit finance receivables, net                                  60,717        55,773
+Net investment in operating leases                                    13,309        13,572
+Other assets                                                              34            21
+LIABILITIES
+Other liabilities and deferred revenue                                   100            40
+Debt                                                                  50,855        52,054
+The accompanying notes are part of the consolidated financial statements.
+112

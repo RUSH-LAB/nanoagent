@@ -1,0 +1,45 @@
+NETFLIX, INC.
+CONSOLIDATED STATEMENTS OF OPERATIONS
+(in thousands, except per share data)
+Year ended December 31,
+                                                                        2025          2024          2023
+Revenues                                                          45,183,036    39,000,966    33,723,297
+Cost of revenues                                                  23,275,329    21,038,464    19,715,368
+Sales and marketing                                                3,301,306     2,917,554     2,657,883
+Technology and development                                         3,391,390     2,925,295     2,675,758
+General and administrative                                         1,888,408     1,702,039     1,720,285
+Operating income                                                  13,326,603    10,417,614     6,954,003
+Other income (expense):
+Interest expense                                                   (776,510)     (718,733)     (699,826)
+Interest and other income (expense)                                  172,459       266,776      (48,772)
+Income before income taxes                                        12,722,552     9,965,657     6,205,405
+Provision for income taxes                                       (1,741,351)   (1,254,026)     (797,415)
+Net income                                                        10,981,201     8,711,631     5,407,990
+Earnings per share:
+Basic                                                                   2.58          2.03          1.22
+Diluted                                                                 2.53          1.98          1.20
+Weighted-average shares of common stock outstanding:
+Basic                                                              4,249,512     4,295,191     4,415,712
+Diluted                                                            4,343,863     4,392,608     4,494,966
+See accompanying notes to consolidated financial statements.
+39
+Table of Contents
+NETFLIX, INC.
+CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(in thousands)
+Year ended December 31,
+                                                                        2025          2024          2023
+Net income                                                        10,981,201     8,711,631     5,407,990
+Other comprehensive income (loss):
+Foreign currency translation adjustments, net of income tax benefit (expense) of 33 million, (7) million, and 0, respectively        72,011     (247,949)       113,384
+Net change in unrealized gains (losses) on available-for-sale securities, net of income tax benefit (expense) of 1 million, (1) million, and 0, respectively       (2,511)         2,511             —
+Cash flow hedges:
+Net unrealized gains (losses)                                    (1,071,168)       921,227     (120,023)
+Reclassification of net (gains) losses included in net income         68,962      (96,795)             —
+Net change, net of income tax benefit (expense) of 301 million, (246) million, and 36 million, respectively   (1,002,206)       824,432     (120,023)
+Fair value hedges:
+Net change in unrealized gains (losses) excluded from the assessment of effectiveness, net of income tax benefit (expense) of 3 million, (2) million, and 0, respectively       (9,838)         7,113             —
+Total other comprehensive income (loss)                            (942,544)       586,107       (6,639)
+Comprehensive income                                              10,038,657     9,297,738     5,401,351
+See accompanying notes to consolidated financial statements.
+40

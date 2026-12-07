@@ -1,0 +1,84 @@
+Snap Inc.
+Consolidated Statements of Operations
+(in thousands, except per share amounts)
+Year Ended December 31,
+                                                                        2025          2024          2023
+Revenue                                                            5,931,447     5,361,398     4,606,115
+Costs and expenses:
+Cost of revenue                                                    2,669,575     2,474,237     2,114,117
+Research and development                                           1,793,601     1,691,683     1,910,862
+Sales and marketing                                                1,021,305     1,063,675     1,122,092
+General and administrative                                           979,133       919,097       857,423
+Total costs and expenses                                           6,463,614     6,148,692     6,004,494
+Operating loss                                                     (532,167)     (787,294)   (1,398,379)
+Interest income                                                      134,159       153,466       168,394
+Interest expense                                                   (121,998)      (21,552)      (22,024)
+Other income (expense), net                                           68,870      (16,846)      (42,414)
+Loss before income taxes                                           (451,136)     (672,226)   (1,294,423)
+Income tax benefit (expense)                                         (9,353)      (25,630)      (28,062)
+Net loss                                                           (460,489)     (697,856)   (1,322,485)
+Net loss per share attributable to Class A, Class B, and Class C common stockholders (Note 3):
+Basic                                                                 (0.27)        (0.42)        (0.82)
+Diluted                                                               (0.27)        (0.42)        (0.82)
+Weighted average shares used in computation of net loss per share:
+Basic                                                              1,694,598     1,659,147     1,612,504
+Diluted                                                            1,694,598     1,659,147     1,612,504
+See Notes to Consolidated Financial Statements.
+85
+Table of Contents
+Snap Inc.
+Consolidated Statements of Comprehensive Income (Loss)
+(in thousands)
+Year Ended December 31,
+                                                                        2025          2024          2023
+Net loss                                                           (460,489)     (697,856)   (1,322,485)
+Other comprehensive income (loss), net of tax
+Unrealized gain (loss) on marketable securities, net of tax            4,745         4,590         8,269
+Foreign currency translation                                          19,253       (9,027)        12,836
+Total other comprehensive income (loss), net of tax                   23,998       (4,437)        21,105
+Total comprehensive loss                                           (436,491)     (702,293)   (1,301,380)
+See Notes to Consolidated Financial Statements.
+86
+Table of Contents
+Snap Inc.
+Consolidated Balance Sheets
+(in thousands, except par value)
+December 31,
+                                                                        2025          2024
+Assets
+Current assets
+Cash and cash equivalents                                          1,030,435     1,046,534
+Marketable securities                                              1,910,137     2,329,745
+Accounts receivable, net of allowance                              1,372,237     1,348,472
+Prepaid expenses and other current assets                            272,065       182,006
+Total current assets                                               4,584,874     4,906,757
+Property and equipment, net                                          578,075       489,088
+Operating lease right-of-use assets                                  506,216       530,441
+Intangible assets, net                                                66,613        86,363
+Goodwill                                                           1,720,769     1,689,785
+Other assets                                                         221,255       233,914
+Total assets                                                       7,677,802     7,936,348
+Liabilities and Stockholders’ Equity
+Current liabilities
+Accounts payable                                                     219,793       173,197
+Operating lease liabilities                                           48,479        24,885
+Accrued expenses and other current liabilities                       971,627     1,009,254
+Short-term debt, net                                                  46,969        36,212
+Total current liabilities                                          1,286,868     1,243,548
+Long-term debt, net                                                3,489,860     3,607,717
+Operating lease liabilities, noncurrent                              557,823       575,082
+Other liabilities                                                     61,756        59,240
+Total liabilities                                                  5,396,307     5,485,587
+Commitments and contingencies (Note 8)
+Stockholders’ equity
+Class A non-voting common stock, 0.00001 par value. 3,000,000 shares authorized, 1,502,073 shares issued, 1,457,403 shares outstanding as of December 31, 2025, and 3,000,000 shares authorized, 1,483,718 shares issued, 1,436,495 shares outstanding as of December 31, 2024.            15            14
+Class B voting common stock, 0.00001 par value. 700,000 shares authorized, 22,523 shares issued and outstanding as of December 31, 2025, and December 31, 2024.             —             —
+Class C voting common stock, 0.00001 par value. 260,888 shares authorized, 231,627 shares issued and outstanding as of December 31, 2025 and December 31, 2024.             2             2
+Treasury stock, at cost. 44,670 and 47,222 shares of Class A non-voting common stock as of December 31, 2025 and December 31, 2024, respectively.     (435,722)     (460,620)
+Additional paid-in capital                                        16,637,324    15,644,132
+Accumulated deficit                                             (13,946,816)  (12,735,461)
+Accumulated other comprehensive income (loss)                         26,692         2,694
+Total stockholders’ equity                                         2,281,495     2,450,761
+Total liabilities and stockholders’ equity                         7,677,802     7,936,348
+See Notes to Consolidated Financial Statements.
+87

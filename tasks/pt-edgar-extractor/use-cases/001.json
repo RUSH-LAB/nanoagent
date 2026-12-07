@@ -1,7 +1,7 @@
 {
-  "prompt": "Can you grab revenue, net income and total assets from the attached Northwind 10-K? I need them in plain dollars for my model.",
+  "prompt": "Can you grab revenue, net income and total assets from the attached Chipotle 10-K pages? I need them in plain dollars for my model.",
   "files": {
-    "northwind_10k_2025.txt": "use-cases/files/001/northwind_10k_2025.txt"
+    "chipotle_10k_2025.txt": "use-cases/files/001/chipotle_10k_2025.txt"
   },
   "verifier": "verifiers/verifier_001.py"
 }

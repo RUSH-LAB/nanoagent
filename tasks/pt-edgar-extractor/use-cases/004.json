@@ -1,7 +1,7 @@
 {
-  "prompt": "Got the Q3 10-Q for Cobalt Ridge Logistics, attached. Could you pull total revenues, net income (loss) and total assets for the latest quarter? Want everything in actual dollars, not thousands.",
+  "prompt": "Got Uber's Q3 10-Q, attached. Could you pull total revenue, net income and total assets for the latest quarter? Want everything in actual dollars, not millions.",
   "files": {
-    "cobalt_ridge_10q_q3.txt": "use-cases/files/004/cobalt_ridge_10q_q3.txt"
+    "uber_10q_q3_2025.txt": "use-cases/files/004/uber_10q_q3_2025.txt"
   },
   "verifier": "verifiers/verifier_004.py"
 }

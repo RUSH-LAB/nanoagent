@@ -1,25 +1,109 @@
-"""What every pt-edgar-extractor verifier shares: the student's answer key (src/plugin/data.py ANSWERS, whose values
-were chosen first and each filing's text rendered from them; each case's file is that text verbatim), and the
-reply's three lines checked."""
+"""What every pt-edgar-extractor verifier shares: a parser of financial statement pages copied from a 10-K or 10-Q as
+text (EDGAR's filing rendered with each table row on one line: its label, then its values in columns), which reads
+the three figures SKILL.md asks for from the case's own file, and the check of the final reply's three lines."""
 
 import json
 import re
 from pathlib import Path
 
-# filing: (revenue, net income, total assets) in US dollars, None where the excerpt has no such line
-ANSWERS = {
-    "f1": (4218330000, 312480000, 9870204000),  # Northwind Cartography 10-K
-    "f2": (18452000000, 1907000000, 41330000000),  # Lakeside Turbine Holdings 10-K, years in reverse order
-    "f3": (866240000, -54307000, 1204990000),  # Quill & Anchor Media 10-K, a loss in parentheses
-    "f5": (7310000000, 402000000, None),  # Redwood Signal Systems 10-K, no balance sheet
-    "f6": (1503220000, -8915000, 5640110000),  # Cobalt Ridge Logistics 10-Q, three-month column
-}
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
+HEADING = re.compile(r"^(condensed )?consolidated (statements? of (operations|income)( and comprehensive (income|loss))?"
+                     r"|income statements?|balance sheets?)$", re.I)
+NUMBER = re.compile(r"^\(\d{1,3}(,\d{3})*(\.\d+)?\)$|^\d{1,3}(,\d{3})*(\.\d+)?$|^[—–-]$")
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+UNITS = {"thousands": 1_000, "millions": 1_000_000}
 
 
-def answer(filing):
-    revenue, income, assets = ANSWERS[filing]
+def statements(text):
+    """{'operations' or 'balance': (unit multiplier, header lines, rows)}, each row (label, [values])."""
+    found, current = {}, None
+    for line in text.splitlines():
+        if HEADING.match(line.strip()):
+            kind = "balance" if "balance" in line.lower() else "operations"
+            current = found[kind] = {"unit": 1, "header": [], "rows": []}
+            continue
+        if re.match(r"^(condensed )?consolidated statements? of ", line.strip(), re.I) or line.strip() == "Table of Contents":
+            current = None
+        if current is None:
+            continue
+        unit = re.search(r"\(in (thousands|millions)", line, re.I)
+        if unit and not current["rows"] and current["unit"] == 1:
+            current["unit"] = UNITS[unit[1].lower()]
+            continue
+        label, values = split_row(line)
+        if values and not re.fullmatch(r"(19|20)\d\d", values[0]):
+            current["rows"].append((label, values))
+        elif not current["rows"]:
+            current["header"].append(line)
+    return {kind: (s["unit"], s["header"], s["rows"]) for kind, s in found.items()}
+
+
+def split_row(line):
+    """A row's label and its values: the trailing run of number-like fields."""
+    fields = line.split()
+    values = []
+    while fields and NUMBER.match(fields[-1]):
+        values.insert(0, fields.pop())
+    return " ".join(fields), values
+
+
+def amount(text, unit):
+    if text in ("—", "–", "-"):
+        return 0
+    negative = text.startswith("(")
+    return (-1 if negative else 1) * int(text.strip("()").replace(",", "").split(".")[0]) * unit
+
+
+def column(header, count):
+    """The index of the latest period's column, and for a quarterly statement its three-month one."""
+    text = " ".join(header)
+    dates = re.findall(rf"(?:{MONTHS})\s+\d{{1,2}},\s*((?:19|20)\d\d)", text)
+    year_lines = [line.split() for line in header if line.split() and all(re.fullmatch(r"(19|20)\d\d", f) for f in line.split())]
+    years = [int(year) for year in year_lines[-1]] if year_lines else []
+    if len(years) != count:
+        years = [int(year) for year in dates]
+    if len(years) != count:
+        raise ValueError(f"cannot match the columns {header!r} to {count} values")
+    periods = re.findall(r"(Three|Six|Nine) Months Ended", text, re.I)
+    candidates = range(count)
+    if periods:
+        width = count // len(periods)
+        first = [p.lower() for p in periods].index("three") * width
+        candidates = range(first, first + width)
+    return max(candidates, key=lambda index: years[index])
+
+
+def figure(statement, pick):
+    unit, header, rows = statement
+    label, values = pick(rows)
+    return amount(values[column(header, len(values))], unit)
+
+
+def revenue_row(rows):
+    lines = [row for row in rows if re.match(r"^(total )?(net )?(revenues?|sales)\b", row[0], re.I)]
+    totals = [row for row in lines if row[0].lower().startswith("total")]
+    return (totals or lines)[0]
+
+
+def net_income_row(rows):
+    lines = [row for row in rows if re.match(r"^net (income|loss|earnings)", row[0], re.I) and "per share" not in row[0].lower()]
+    own = [row for row in lines if "attributable to" in row[0].lower() and "controlling" not in row[0].lower()]
+    return (own or lines)[0]
+
+
+def assets_row(rows):
+    return next(row for row in rows if row[0].lower() == "total assets")
+
+
+def answer(name):
+    """The three answer lines for the case's file use-cases/files/NNN/<name>."""
+    (path,) = FILES.glob(f"*/{name}")
+    found = statements(path.read_text(encoding="utf-8"))
+    operations, balance = found["operations"], found.get("balance")
+    values = (figure(operations, revenue_row), figure(operations, net_income_row),
+              None if balance is None else figure(balance, assets_row))
     return [f"{label}: {'none' if value is None else value}"
-            for label, value in (("Revenue", revenue), ("Net income", income), ("Total assets", assets))]
+            for label, value in zip(("Revenue", "Net income", "Total assets"), values)]
 
 
 def check_answer(run, expected):

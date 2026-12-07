@@ -1,0 +1,78 @@
+CHIPOTLE MEXICAN GRILL, INC.
+CONSOLIDATED BALANCE SHEETS
+(in thousands, except per share data)
+December 31,
+                                                                        2025          2024
+Assets
+Current assets:
+Cash and cash equivalents                                            350,545       748,537
+Accounts receivable, net                                             156,466       143,963
+Inventory                                                             49,508        48,942
+Prepaid expenses and other current assets                            120,450        97,538
+Income tax receivable                                                 91,393        67,229
+Investments                                                          698,591       674,378
+Total current assets                                               1,466,953     1,780,587
+Leasehold improvements, property and equipment, net                2,679,361     2,390,126
+Long-term investments                                                197,123       868,025
+Restricted cash                                                       35,364        29,842
+Operating lease assets                                             4,463,010     4,000,127
+Other assets                                                         130,781       113,728
+Goodwill                                                              21,939        21,939
+Total assets                                                       8,994,531     9,204,374
+Liabilities and shareholders' equity
+Current liabilities:
+Accounts payable                                                     212,813       210,695
+Accrued payroll and benefits                                         250,126       261,913
+Accrued liabilities                                                  182,448       179,747
+Unearned revenue                                                     240,375       238,577
+Current operating lease liabilities                                  302,380       277,836
+Total current liabilities                                          1,188,142     1,168,768
+Commitments and contingencies (Note 11)
+Long-term operating lease liabilities                              4,773,434     4,262,782
+Deferred income tax liabilities                                      125,674        46,208
+Other liabilities                                                     76,674        71,070
+Total liabilities                                                  6,163,924     5,548,828
+Shareholders' equity:
+Common stock, 0.01 par value, 11,500,000 shares authorized, 1,304,360 and 1,358,751 shares issued as of December 31, 2025 and 2024, respectively        13,044        13,586
+Additional paid-in capital                                         2,204,944     2,078,010
+Accumulated other comprehensive loss                                 (7,289)      (10,282)
+Retained earnings                                                    619,908     1,574,232
+Total shareholders' equity                                         2,830,607     3,655,546
+Total liabilities and shareholders' equity                         8,994,531     9,204,374
+See accompanying notes to consolidated financial statements.
+36
+Table of Contents
+CHIPOTLE MEXICAN GRILL, INC.
+CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME
+(in thousands, except per share data)
+Year ended December 31,
+                                                                        2025          2024          2023
+Food and beverage revenue                                         11,866,051    11,247,384     9,804,124
+Delivery service revenue                                              59,550        66,469        67,525
+Total revenue                                                     11,925,601    11,313,853     9,871,649
+Restaurant operating costs (exclusive of depreciation and amortization shown separately below):
+Food, beverage and packaging                                       3,526,992     3,374,516     2,912,564
+Labor                                                              2,991,680     2,789,789     2,440,982
+Occupancy                                                            624,898       563,374       503,264
+Other operating costs                                              1,755,824     1,568,482     1,428,747
+General and administrative expenses                                  652,017       697,483       633,584
+Depreciation and amortization                                        361,382       335,030       319,394
+Pre-opening costs                                                     49,507        41,897        36,931
+Impairment, closure costs, and asset disposals                        27,503        26,949        38,370
+Total operating expenses                                           9,989,803     9,397,520     8,313,836
+Income from operations                                             1,935,798     1,916,333     1,557,813
+Interest and other income, net                                        73,721        93,897        62,693
+Income before income taxes                                         2,009,519     2,010,230     1,620,506
+Provision for income taxes                                           473,758       476,120       391,769
+Net income                                                         1,535,761     1,534,110     1,228,737
+Earnings per share:
+Basic                                                                   1.15          1.12          0.89
+Diluted                                                                 1.14          1.11          0.89
+Weighted-average common shares outstanding:
+Basic                                                              1,337,336     1,368,343     1,377,768
+Diluted                                                            1,342,616     1,376,555     1,385,500
+Other comprehensive income/(loss), net of income taxes:
+Foreign currency translation adjustments                               2,993       (3,625)         1,231
+Comprehensive income                                               1,538,754     1,530,485     1,229,968
+See accompanying notes to consolidated financial statements.
+37

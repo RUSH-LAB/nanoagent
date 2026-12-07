@@ -1,0 +1,95 @@
+UBER TECHNOLOGIES, INC.
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(In millions, except share amounts which are reflected in thousands, and per share amounts)
+(Unaudited)
+As of December 31, 2024                                       As of September 30, 2025
+Assets
+Cash and cash equivalents                                              5,893         8,432
+Short-term investments                                                 1,084           654
+Restricted cash and cash equivalents                                     545           477
+Accounts receivable, net of allowance of 95 and 93, respectively         3,333         3,773
+Prepaid expenses and other current assets                              1,390         1,803
+Total current assets                                                  12,245        15,139
+Restricted cash and cash equivalents                                   2,172         2,574
+Restricted investments                                                 7,019         7,882
+Investments                                                            8,460        10,330
+Equity method investments                                                302           315
+Property and equipment, net                                            1,952         1,930
+Operating lease right-of-use assets                                    1,158         1,126
+Intangible assets, net                                                 1,125         1,104
+Goodwill                                                               8,066         8,917
+Deferred tax assets                                                    6,171        10,710
+Other assets                                                           2,574         3,317
+Total assets                                                          51,244        63,344
+Liabilities, redeemable non-controlling interests and equity
+Accounts payable                                                         858         1,119
+Short-term insurance reserves                                          2,754         3,268
+Operating lease liabilities, current                                     175           163
+Accrued and other current liabilities                                  7,689         8,571
+Total current liabilities                                             11,476        13,121
+Long-term insurance reserves                                           7,042         8,611
+Long-term debt, net of current portion                                 8,347        10,615
+Operating lease liabilities, non-current                               1,454         1,412
+Other long-term liabilities                                              449           430
+Total liabilities                                                     28,768        34,189
+Commitments and contingencies (Note 10)
+Redeemable non-controlling interests                                      93           158
+Equity
+Common stock, 0.00001 par value, 5,000,000 shares authorized for both periods, 2,107,953 and 2,079,769 shares issued and outstanding, respectively             —             —
+Additional paid-in capital                                            42,801        39,499
+Accumulated other comprehensive loss                                   (517)         (430)
+Accumulated deficit                                                 (20,726)      (10,935)
+Total Uber Technologies, Inc. stockholders' equity                    21,558        28,134
+Non-redeemable non-controlling interests                                 825           863
+Total equity                                                          22,383        28,997
+Total liabilities, redeemable non-controlling interests and equity        51,244        63,344
+The accompanying notes are an integral part of these condensed consolidated financial statements.
+4
+UBER TECHNOLOGIES, INC.
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(In millions, except share amounts which are reflected in thousands, and per share amounts)
+(Unaudited)
+Three Months Ended September 30,                              Nine Months Ended September 30,
+                                                                        2024          2025          2024          2025
+Revenue                                                               11,188        13,467        32,019        37,651
+Costs and expenses
+Cost of revenue, exclusive of depreciation and amortization shown separately below         6,761         8,109        19,417        22,657
+Operations and support                                                   687           735         2,054         2,099
+Sales and marketing                                                    1,096         1,277         3,128         3,544
+Research and development                                                 774           862         2,324         2,517
+General and administrative                                               630         1,183         2,525         2,509
+Depreciation and amortization                                            179           188           542           534
+Total costs and expenses                                              10,127        12,354        29,990        33,860
+Income from operations                                                 1,061         1,113         2,029         3,791
+Interest expense                                                       (143)         (112)         (406)         (325)
+Other income (expense), net                                            1,851         1,619         1,593         2,043
+Income before income taxes and loss from equity method investments         2,769         2,620         3,216         5,509
+Provision for (benefit from) income taxes                                158       (4,046)           244       (4,306)
+Loss from equity method investments                                     (12)          (14)          (28)          (39)
+Net income including non-controlling interests                         2,599         6,652         2,944         9,776
+Less: net income (loss) attributable to non-controlling interests, net of tax          (13)            26          (29)            19
+Net income attributable to Uber Technologies, Inc.                     2,612         6,626         2,973         9,757
+Net income per share attributable to Uber Technologies, Inc. common stockholders:
+Basic                                                                   1.24          3.18          1.42          4.67
+Diluted                                                                 1.20          3.11          1.36          4.57
+Weighted-average shares used to compute net income per share attributable to common stockholders:
+Basic                                                              2,101,660     2,084,180     2,090,809     2,089,220
+Diluted                                                            2,154,466     2,124,391     2,153,183     2,124,293
+The accompanying notes are an integral part of these condensed consolidated financial statements.
+5
+UBER TECHNOLOGIES, INC.
+CONDENSED CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+(In millions)
+(Unaudited)
+Three Months Ended September 30,                              Nine Months Ended September 30,
+                                                                        2024          2025          2024          2025
+Net income including non-controlling interests                         2,599         6,652         2,944         9,776
+Other comprehensive income (loss), net of tax:
+Change in foreign currency translation adjustment                         27             —          (22)            83
+Change in unrealized gain (loss) on investments in available-for-sale debt securities            28             5            19             4
+Other comprehensive income (loss), net of tax                             55             5           (3)            87
+Comprehensive income including non-controlling interests               2,654         6,657         2,941         9,863
+Less: comprehensive income (loss) attributable to non-controlling interests          (13)            26          (29)            19
+Comprehensive income attributable to Uber Technologies, Inc.           2,667         6,631         2,970         9,844
+The accompanying notes are an integral part of these condensed consolidated financial statements.
+6
