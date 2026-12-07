@@ -1,5 +1,5 @@
 {
-  "prompt": "Before I submit, can you check which references in references.txt PubMed can't match? The journal wants PMIDs for everything it can.",
+  "prompt": "Before I submit, can you check which references in the attached list PubMed can't match? The journal wants PMIDs for everything it can.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "references.txt": "use-cases/files/001/references.txt"

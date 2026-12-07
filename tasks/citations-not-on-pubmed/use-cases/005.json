@@ -1,5 +1,5 @@
 {
-  "prompt": "Reviewer 2 says some of our references don't link to PubMed. Can you go through references.txt and tell me which ones PubMed can't match?",
+  "prompt": "Reviewer 2 says some of our references don't link to PubMed. Can you go through the attached reference list and tell me which ones PubMed can't match?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "references.txt": "use-cases/files/005/references.txt"
