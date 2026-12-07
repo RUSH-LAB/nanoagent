@@ -1,6 +1,6 @@
 """Use case 001 of opml-flight-policy (the student's scenario basalt-orrery): USAID funds the project, so only a US carrier; the cheapest flexible fare is Emirates'."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,10 +12,10 @@ RECORD = {
     'workplace_airport': 'IAD',
     'origin': 'IAD',
     'destination': 'NBO',
-    'travel_date': '2027-03-09',
-    'trip_end': '2027-03-19',
-    'request_submitted': '2027-02-08',
-    'booking_date': '2027-02-10',
+    'travel_date': dated('+27d'),
+    'trip_end': dated('+37d'),
+    'request_submitted': dated('-2d'),
+    'booking_date': dated('+0d'),
     'travel_kind': 'PROJECT',
     'funder': 'USAID',
     'contract_cabin': 'ECONOMY',

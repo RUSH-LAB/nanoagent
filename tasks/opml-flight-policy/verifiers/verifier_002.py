@@ -1,6 +1,6 @@
 """Use case 002 of opml-flight-policy (the student's scenario garnet-thistle): premium economy asked for, but the ADB contract allows economy and no donor approved more."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,10 +12,10 @@ RECORD = {
     'workplace_airport': 'LHR',
     'origin': 'LHR',
     'destination': 'SIN',
-    'travel_date': '2027-02-23',
-    'trip_end': '2027-03-05',
-    'request_submitted': '2027-01-20',
-    'booking_date': '2027-01-21',
+    'travel_date': dated('+33d'),
+    'trip_end': dated('+43d'),
+    'request_submitted': dated('-1d'),
+    'booking_date': dated('+0d'),
     'travel_kind': 'PROJECT',
     'funder': 'Asian Development Bank',
     'contract_cabin': 'ECONOMY',

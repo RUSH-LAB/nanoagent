@@ -1,6 +1,6 @@
 """Use case 003 of opml-flight-policy (the student's scenario pewter-rill): the nonstop asked for costs 915 pounds flexible, over the 900-pound budget."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,10 +12,10 @@ RECORD = {
     'workplace_airport': 'LHR',
     'origin': 'LHR',
     'destination': 'JNB',
-    'travel_date': '2027-01-26',
-    'trip_end': '2027-02-05',
-    'request_submitted': '2026-12-21',
-    'booking_date': '2026-12-22',
+    'travel_date': dated('+35d'),
+    'trip_end': dated('+45d'),
+    'request_submitted': dated('-1d'),
+    'booking_date': dated('+0d'),
     'travel_kind': 'PROJECT',
     'funder': 'FCDO',
     'contract_cabin': 'ECONOMY',

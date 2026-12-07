@@ -1,6 +1,6 @@
 """Use case 005 of opml-flight-policy (the student's scenario cobble-larch): the request went in exactly five days before the flight, which is in time."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,10 +12,10 @@ RECORD = {
     'workplace_airport': 'LHR',
     'origin': 'LHR',
     'destination': 'CAI',
-    'travel_date': '2026-12-02',
-    'trip_end': '2026-12-09',
-    'request_submitted': '2026-11-27',
-    'booking_date': '2026-11-30',
+    'travel_date': dated('+2d'),
+    'trip_end': dated('+9d'),
+    'request_submitted': dated('-3d'),
+    'booking_date': dated('+0d'),
     'travel_kind': 'PROJECT',
     'funder': 'FCDO',
     'contract_cabin': 'ECONOMY',

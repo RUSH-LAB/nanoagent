@@ -1,6 +1,6 @@
 """Use case 004 of opml-flight-policy (the student's scenario bracken-tarn): a subcontractor whose contract ends before the trip does."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,14 +12,14 @@ RECORD = {
     'workplace_airport': 'EDI',
     'origin': 'EDI',
     'destination': 'NBO',
-    'travel_date': '2026-12-28',
-    'trip_end': '2027-01-08',
-    'request_submitted': '2026-11-30',
-    'booking_date': '2026-12-02',
+    'travel_date': dated('+26d'),
+    'trip_end': dated('+37d'),
+    'request_submitted': dated('-2d'),
+    'booking_date': dated('+0d'),
     'travel_kind': 'PROJECT',
     'funder': 'FCDO',
     'contract_cabin': 'ECONOMY',
-    'contract_end': '2026-12-31',
+    'contract_end': dated('+29d'),
     'purpose': 'Endline evaluation fieldwork for an FCDO-funded water programme',
     'purpose_kind': 'PROJECT_WORK',
     'requested_cabin': 'ECONOMY',

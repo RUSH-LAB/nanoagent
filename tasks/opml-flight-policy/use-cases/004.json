@@ -1,6 +1,7 @@
 {
-  "prompt": "Iain Ross, an independent evaluation consultant subcontracted on our FCDO-funded water programme, sent this: \"I fly out to Nairobi from Edinburgh on 28 December for the endline evaluation fieldwork, and I'm out there until 8 January. Economy, please.\" His subcontract runs until 31 December 2026, and no extension or renewal is pending or planned. The contract provides for economy. Helen Achterberg approved the trip as project manager. He sent the request on 30 November, and I'm booking on 2 December. The search is attached. Can I book it?",
+  "prompt": "Iain Ross, an independent evaluation consultant subcontracted on our FCDO-funded water programme, sent this: \"I fly out to Nairobi from Edinburgh on {{+26d|%-d %B}} for the endline evaluation fieldwork, and I'm out there until {{+37d|%-d %B}}. Economy, please.\" His subcontract runs until {{+29d|%-d %B %Y}}, and no extension or renewal is pending or planned. The contract provides for economy. Helen Achterberg approved the trip as project manager. He sent the request on {{-2d|%-d %B}}. The search is attached. Can I book it?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }
