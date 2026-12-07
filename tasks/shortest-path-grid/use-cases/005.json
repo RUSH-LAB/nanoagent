@@ -1,0 +1,7 @@
+{
+  "prompt": "cheapest path through the maze in grid.txt, top left to bottom right? digits are cell costs, # are walls, no diagonal moves",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "grid.txt": "use-cases/files/005/grid.txt"
+  }
+}

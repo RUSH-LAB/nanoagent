@@ -1,0 +1,7 @@
+{
+  "prompt": "In grid.txt (digits are cell costs, # is a wall), what's the cheapest path from the top-left corner to row 3, column 3? Rows and columns count from 0 at the top left, and moves are only up, down, left or right.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "grid.txt": "use-cases/files/003/grid.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Our robot moves on the floor plan in grid.txt: each digit is the energy to cross that tile, # is an obstacle, and it only moves in the four straight directions. What's the cheapest route from the top-left tile to the bottom-right one, and how much does it cost?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "grid.txt": "use-cases/files/004/grid.txt"
+  }
+}
