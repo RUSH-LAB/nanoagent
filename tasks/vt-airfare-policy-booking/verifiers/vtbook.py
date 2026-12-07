@@ -5,7 +5,10 @@ decided by the student's rules.oracle, unchanged, and the check of the final rep
 
 Times: the export gives local times and the meeting is given in the destination's local time, so the verifier passes
 local times where the student's rules read UTC stamps. The rules only subtract a landing from the meeting (both at the
-destination) and compare landings at the same destination, so the differences are the same."""
+destination) and compare landings at the same destination, so the differences are the same.
+
+Every case's dates move with the run: the booking day is the run's date (rundate.today) and the others are counted
+from it; the export is read as the run gives it."""
 
 import csv
 import json
@@ -13,6 +16,7 @@ import re
 from pathlib import Path
 
 from rules import oracle
+from rundate import day, render, today
 
 HERE = Path(__file__).resolve().parent
 FILES = HERE.parent / "use-cases" / "files"
@@ -21,6 +25,11 @@ DOCUMENTS = {"fly_america_exception_form": "Fly America exception form", "cost_c
              "bag_justification": "bag justification"}
 ITEMS = {"travel_insurance": "travel insurance", "paid_seat_selection": "paid seat selection",
          "first_class": "first class"}
+
+
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
 
 
 def stamp(local):
@@ -38,9 +47,8 @@ def world_of(case):
              for table, key in (("airports", "code"), ("carriers", "code"))}
     world["segments"], world["itineraries"] = {}, {}
     options = {}
-    with open(FILES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            options.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        options.setdefault(row["Option"], []).append(row)
     for option, rows in options.items():
         segment_ids = []
         for row in rows:

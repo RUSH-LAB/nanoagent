@@ -1,16 +1,16 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-I783-Y,Aer Lingus,Economy,701.00,Available,No,Outbound,EI 120,IAD,2027-02-01 17:55,DUB,2027-02-02 05:35,6h 40m
-I783-W,Aer Lingus,Premium Economy,1380.00,Available,No,Outbound,EI 120,IAD,2027-02-01 17:55,DUB,2027-02-02 05:35,6h 40m
-I783-J,Aer Lingus,Business,3660.00,Available,No,Outbound,EI 120,IAD,2027-02-01 17:55,DUB,2027-02-02 05:35,6h 40m
-I242-Y,Delta Air Lines,Economy,662.00,Available,No,Outbound,DL 176,ATL,2027-02-01 18:05,DUB,2027-02-02 06:40,7h 35m
-I242-W,Delta Air Lines,Premium Economy,1310.00,Available,No,Outbound,DL 176,ATL,2027-02-01 18:05,DUB,2027-02-02 06:40,7h 35m
-I242-J,Delta Air Lines,Business,3550.00,Available,No,Outbound,DL 176,ATL,2027-02-01 18:05,DUB,2027-02-02 06:40,7h 35m
-I599-Y,United Airlines,Economy,739.00,Available,No,Outbound,UA 123,IAD,2027-02-01 18:20,DUB,2027-02-02 06:05,6h 45m
-I599-W,United Airlines,Premium Economy,1420.00,Available,No,Outbound,UA 123,IAD,2027-02-01 18:20,DUB,2027-02-02 06:05,6h 45m
-I599-J,United Airlines,Business,3740.00,Available,No,Outbound,UA 123,IAD,2027-02-01 18:20,DUB,2027-02-02 06:05,6h 45m
-I993-Y,American Airlines,Economy,695.00,Available,No,Outbound,AA 720,CLT,2027-02-01 18:35,LHR,2027-02-02 06:50,7h 15m
-I993-Y,Aer Lingus,Economy,695.00,Available,No,Outbound,EI 157,LHR,2027-02-02 08:50,DUB,2027-02-02 10:05,1h 15m
-I993-W,American Airlines,Premium Economy,1350.00,Available,No,Outbound,AA 720,CLT,2027-02-01 18:35,LHR,2027-02-02 06:50,7h 15m
-I993-W,Aer Lingus,Premium Economy,1350.00,Available,No,Outbound,EI 157,LHR,2027-02-02 08:50,DUB,2027-02-02 10:05,1h 15m
-I993-J,American Airlines,Business,3610.00,Available,No,Outbound,AA 720,CLT,2027-02-01 18:35,LHR,2027-02-02 06:50,7h 15m
-I993-J,Aer Lingus,Business,3610.00,Available,No,Outbound,EI 157,LHR,2027-02-02 08:50,DUB,2027-02-02 10:05,1h 15m
+I783-Y,Aer Lingus,Economy,701.00,Available,No,Outbound,EI 120,IAD,{{+91d}} 17:55,DUB,{{+92d}} 05:35,6h 40m
+I783-W,Aer Lingus,Premium Economy,1380.00,Available,No,Outbound,EI 120,IAD,{{+91d}} 17:55,DUB,{{+92d}} 05:35,6h 40m
+I783-J,Aer Lingus,Business,3660.00,Available,No,Outbound,EI 120,IAD,{{+91d}} 17:55,DUB,{{+92d}} 05:35,6h 40m
+I242-Y,Delta Air Lines,Economy,662.00,Available,No,Outbound,DL 176,ATL,{{+91d}} 18:05,DUB,{{+92d}} 06:40,7h 35m
+I242-W,Delta Air Lines,Premium Economy,1310.00,Available,No,Outbound,DL 176,ATL,{{+91d}} 18:05,DUB,{{+92d}} 06:40,7h 35m
+I242-J,Delta Air Lines,Business,3550.00,Available,No,Outbound,DL 176,ATL,{{+91d}} 18:05,DUB,{{+92d}} 06:40,7h 35m
+I599-Y,United Airlines,Economy,739.00,Available,No,Outbound,UA 123,IAD,{{+91d}} 18:20,DUB,{{+92d}} 06:05,6h 45m
+I599-W,United Airlines,Premium Economy,1420.00,Available,No,Outbound,UA 123,IAD,{{+91d}} 18:20,DUB,{{+92d}} 06:05,6h 45m
+I599-J,United Airlines,Business,3740.00,Available,No,Outbound,UA 123,IAD,{{+91d}} 18:20,DUB,{{+92d}} 06:05,6h 45m
+I993-Y,American Airlines,Economy,695.00,Available,No,Outbound,AA 720,CLT,{{+91d}} 18:35,LHR,{{+92d}} 06:50,7h 15m
+I993-Y,Aer Lingus,Economy,695.00,Available,No,Outbound,EI 157,LHR,{{+92d}} 08:50,DUB,{{+92d}} 10:05,1h 15m
+I993-W,American Airlines,Premium Economy,1350.00,Available,No,Outbound,AA 720,CLT,{{+91d}} 18:35,LHR,{{+92d}} 06:50,7h 15m
+I993-W,Aer Lingus,Premium Economy,1350.00,Available,No,Outbound,EI 157,LHR,{{+92d}} 08:50,DUB,{{+92d}} 10:05,1h 15m
+I993-J,American Airlines,Business,3610.00,Available,No,Outbound,AA 720,CLT,{{+91d}} 18:35,LHR,{{+92d}} 06:50,7h 15m
+I993-J,Aer Lingus,Business,3610.00,Available,No,Outbound,EI 157,LHR,{{+92d}} 08:50,DUB,{{+92d}} 10:05,1h 15m

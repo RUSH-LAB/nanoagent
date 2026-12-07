@@ -1,6 +1,7 @@
 {
-  "prompt": "Taylor Novak from Biological Sciences, based in Blacksburg, is visiting a collaborator in Frankfurt and flies December 9th. The trip is paid from Taylor's NSF award. Economy, one checked bag, no vacation days added, and today is November 2nd. Taylor's note: \"I'd rather stick to United metal to be safe with the federal rules, but whatever is cheapest and allowed.\" Search results are attached.",
+  "prompt": "Taylor Novak from Biological Sciences, based in Blacksburg, is visiting a collaborator in Frankfurt and flies {{+37d|%B %o}}. The trip is paid from Taylor's NSF award. Economy, one checked bag, no vacation days added. Taylor's note: \"I'd rather stick to United metal to be safe with the federal rules, but whatever is cheapest and allowed.\" Search results are attached.",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

@@ -1,6 +1,7 @@
 {
-  "prompt": "Booking question. Jordan Patel from Mechanical Engineering, based in Blacksburg, is flying to Tokyo Haneda on January 12th. Today is November 2nd. It's on department funds, nothing federal, with one checked bag and no personal days. Jordan wrote: \"Business class to Tokyo please. It's a 14-hour flight and I'm meeting our Toyota research partners at their Haneda office the evening I land, January 13 at 6:55 pm Tokyo time. Leaving January 12. The Chicago connection has the better business fare if you can make it work.\" The booking tool's search results are attached.",
+  "prompt": "Booking question. Jordan Patel from Mechanical Engineering, based in Blacksburg, is flying to Tokyo Haneda on {{+71d|%B %o}}. It's on department funds, nothing federal, with one checked bag and no personal days. Jordan wrote: \"Business class to Tokyo please. It's a 14-hour flight and I'm meeting our Toyota research partners at their Haneda office the evening I land, {{+72d|%B %-d}} at 6:55 pm Tokyo time. Leaving {{+71d|%B %-d}}. The Chicago connection has the better business fare if you can make it work.\" The booking tool's search results are attached.",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

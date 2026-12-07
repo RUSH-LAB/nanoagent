@@ -1,10 +1,11 @@
 """Use case 002 of vt-airfare-policy-booking: the student's scenario munich-workshop."""
 
 from vtbook import check as check_answer
-from vtbook import decide
+from vtbook import dated, decide
 
-# What the travel desk's message says, as the student's scenario fields (the meeting in the destination's local time).
-FACTS = {'scenario': 'munich-workshop', 'booking_date': '2026-11-02', 'destination': 'MUC', 'departure_date': '2026-12-14', 'meeting_start_local': None, 'requested_cabin': 'premium_economy', 'funding': 'non_federal', 'personal_days': 0, 'business_only_fare_cents': None, 'checked_bags': 1, 'requested_extras': [], 'meeting_start_utc': None}
+# What the travel desk's message says, as the student's scenario fields (the meeting in the destination's local time),
+# its dates counted from the booking day, the run's date.
+FACTS = {'scenario': 'munich-workshop', 'booking_date': dated('+0d'), 'destination': 'MUC', 'departure_date': dated('+42d'), 'meeting_start_local': None, 'requested_cabin': 'premium_economy', 'funding': 'non_federal', 'personal_days': 0, 'business_only_fare_cents': None, 'checked_bags': 1, 'requested_extras': [], 'meeting_start_utc': None}
 EXPECTED = decide("002", FACTS)
 
 
