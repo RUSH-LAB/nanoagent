@@ -1,4 +1,4 @@
 {
-  "prompt": "Hypothetical for our Survivor league: eight at tribal, Gus, Hana, Ivo, Jade, Kai, Lena, Moe and Nico. I'm Hana, allied with Jade and Moe. Gus has the immunity necklace. Votes: Gus, Jade and I vote Kai, Ivo, Kai and Nico vote Moe, Moe votes Lena, and Lena votes me. Lena plays an idol on herself. In the revote Gus, Jade and I stay on Kai, while Ivo, Lena and Nico vote Moe. Nobody budges after that and we haven't drawn rocks yet. Where does that leave us?",
+  "prompt": "Hypothetical for our league's Discord. Eight at tribal: Derek, Priya, Marcus, Kelly, Owen, Bianca, Trent and Sofia. I'm playing Priya, and Kelly and Trent are my alliance. Derek has the necklace. Derek, Kelly and I put Owen's name down, Marcus, Owen and Sofia went after Trent, Trent wrote Bianca and Bianca wrote me. Bianca played an idol on herself. The revote went the same way, Derek, Kelly and me on Owen and Marcus, Bianca and Sofia on Trent, and nobody's budging. We haven't drawn rocks. Where does that leave us?",
   "verifier": "verifiers/verifier_002.py"
 }

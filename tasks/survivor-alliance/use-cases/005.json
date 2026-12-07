@@ -1,4 +1,4 @@
 {
-  "prompt": "Thought experiment: Xan, Yara, Zed, Abe and Bea at tribal. My alliance is Yara and Bea, and I'm Bea. Bea has immunity. Votes: Xan and Zed vote Yara, Yara and Bea vote Zed, Abe votes Yara. Zed blocks Abe's vote. We haven't decided the revote yet. What's the situation?",
+  "prompt": "Thought experiment from last night's watch party. Kyle, Noura, Brett, Leo and Chloe at tribal. I'm Chloe, working with Noura, and I've got immunity. Kyle and Brett vote Noura, Noura and I vote Brett, and Leo votes Noura too, but Brett uses a vote block on Leo. We haven't decided how a revote would go. What's the situation?",
   "verifier": "verifiers/verifier_005.py"
 }

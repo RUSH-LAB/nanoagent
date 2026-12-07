@@ -4,13 +4,13 @@ from council import answer, check_answer
 
 # The tribal council as the prompt tells it.
 EXPECTED = answer(
-    names=["Tess", "Uma", "Vic", "Wren"],
-    alliance=["Tess", "Uma"],
-    you="Uma",
-    votes=[("Tess", "Vic"), ("Uma", "Vic"), ("Vic", "Tess"), ("Wren", "Tess")],
-    revotes=[("Uma", "Vic"), ("Wren", "Tess")],
+    names=["Hannah", "Gabby", "Tony", "Erin"],
+    alliance=["Hannah", "Gabby"],
+    you="Gabby",
+    votes=[("Hannah", "Tony"), ("Gabby", "Tony"), ("Tony", "Hannah"), ("Erin", "Hannah")],
+    revotes=[("Gabby", "Tony"), ("Erin", "Hannah")],
     final_four="vote",
-    fire_winner="Tess",
+    fire_winner="Hannah",
 )
 
 
