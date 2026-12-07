@@ -1,4 +1,4 @@
 {
-  "prompt": "Quick one about the X1 crossing signal: green from 12:01:40, then 30 s green, 5 s yellow, 25 s red. Pedestrians arrived as p1 at 12:02:10, p2 at 12:02:15, p3 at 12:02:40, p4 at 12:02:39, p5 at 12:02:09, p6 at 12:02:14. I want to see the ones right on the changeovers.",
+  "prompt": "Quick one about the X1 pedestrian crossing. It turns green at 12:01:40 and then runs 30 s green, 5 s yellow, 25 s red. I logged six people: p1 at 12:02:10, p2 at 12:02:15, p3 at 12:02:40, p4 at 12:02:39, p5 at 12:02:09 and p6 at 12:02:14. I mostly care about the ones who arrived right as it changed.",
   "verifier": "verifiers/verifier_004.py"
 }

@@ -1,4 +1,4 @@
 {
-  "prompt": "North Gate light: green begins at 8:15:50, then 12 s green, 3 s yellow and 15 s red, repeating all morning. Cars came at v1 at 8:15:10, v2 at 8:15:35, v3 at 8:15:49, v4 at 8:15:50, v5 at 8:16:02. Some showed up before 8:15:50, which I'm not sure how to handle. What did each one get?",
+  "prompt": "We're reviewing the North Gate light at the plant entrance. It first goes green at 8:15:50 and then cycles 12 s green, 3 s yellow, 15 s red all morning. The gate camera caught five vehicles: v1 at 8:15:10, v2 at 8:15:35, v3 at 8:15:49, v4 at 8:15:50 and v5 at 8:16:02. A few of them turned up before that first green, and I'm not sure how to treat those. What did each one get?",
   "verifier": "verifiers/verifier_003.py"
 }
