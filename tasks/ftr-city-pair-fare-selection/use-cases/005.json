@@ -1,5 +1,5 @@
 {
-  "prompt": "Owen Patel's day trip to Boulder needs pricing. He asked: \"Quick Boulder day trip for a calibration check. I'll be gone a full 12 hours door to door, so I should get the 75% first-and-last-day meal rate, right?\" His travel authorization and this year's City Pair awards are attached.",
+  "prompt": "Owen Patel is doing a Boulder day trip for a calibration check and has already asked me twice about meals: \"I'll be gone a full 12 hours door to door, so I should get the 75% first-and-last-day rate, right?\" Can you settle it and price his flight? TA and GSA's City Pair file attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/005/travel_authorization.txt",

@@ -1,5 +1,5 @@
 {
-  "prompt": "Mei-Lin Chang is going to Tokyo for the standards session and wrote: \"Standards session in Tokyo via Chicago. Fourteen hours of travel is a long day, so business class please. Failing that, premium economy, which GSA surely sells on a route this long.\" Her travel authorization and the City Pair awards file are attached. What fare do we book, and what's her M&IE?",
+  "prompt": "Mei-Lin Chang's Tokyo request came through the portal with this comment: \"Fourteen hours of travel via Chicago is a long day, so business class please. Failing that, premium economy, which GSA surely sells on a route this long.\" I've attached her travel authorization and this year's awards file. What fare do I put on it, and how much M&IE does she get?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/002/travel_authorization.txt",

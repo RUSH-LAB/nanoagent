@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Raman from Region 5 sent this with her travel request: \"Hi, I'm presenting our Great Lakes grant review at EPA headquarters Monday through Wednesday. Please put me on the cheap government _CA fare out of O'Hare. A colleague says BWI is four dollars cheaper than National, but the meetings are right off the Metro from DCA, so National please. And how much will I get for meals?\" Her travel authorization and the awards file are in this folder.",
+  "prompt": "Forwarding from Priya Raman in Region 5:\n\n\"Hi, I'm presenting our Great Lakes grant review at EPA headquarters Monday through Wednesday. Please put me on the cheap government _CA fare out of O'Hare. A colleague says BWI is four dollars cheaper than National, but the meetings are right off the Metro from DCA, so National please. And how much will I get for meals?\"\n\nHer TA and the City Pair awards are in this folder. Can you price it?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/003/travel_authorization.txt",

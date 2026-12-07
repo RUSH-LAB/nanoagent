@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you price Samuel Okoro's Denver trip for the authorization? His note says: \"Aquifer panel in Denver, most of the week. Sagebrush Air has a $96 public fare but its late arrival adds about twenty dollars of extra costs, so the difference is a wash and I would rather just fly United, the contract carrier.\" His travel authorization is in this folder and I've attached GSA's City Pair awards file.",
+  "prompt": "Samuel Okoro just replied on the Denver authorization thread:\n\n\"It's the aquifer panel in Denver, most of the week. Sagebrush Air has a $96 public fare, but its late arrival adds about twenty dollars of extra costs, so the difference is a wash and I'd rather just fly United, the contract carrier.\"\n\nBefore I approve it, what should we actually book, and what's his M&IE? His TA and GSA's City Pair awards file are in the folder.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/001/travel_authorization.txt",

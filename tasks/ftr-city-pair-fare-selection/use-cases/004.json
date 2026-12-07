@@ -1,5 +1,5 @@
 {
-  "prompt": "Luis Ferreira needs his Sigonella trip priced. From his request: \"Port-infrastructure inspection near Sigonella. Last fiscal year I flew United for $555 on the government fare, so the same again please, it's cheaper. Premium economy if I'm allowed it on a trip this long.\" His travel authorization and GSA's awards file are here.",
+  "prompt": "I'm stuck on Luis Ferreira's Sigonella inspection trip. He wants the same deal as last fiscal year (\"I flew United for $555 on the government fare, so the same again please, it's cheaper\") and asks for premium economy if a trip this long allows it. Is any of that right? His TA and the awards file are attached. I need the fare and his M&IE.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/004/travel_authorization.txt",
