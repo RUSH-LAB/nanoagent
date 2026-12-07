@@ -9,7 +9,7 @@ Someone sends a calendar invite (`.ics`) of a repeating event and asks when it h
 
 ## Reading the invite
 
-In the `VEVENT`, the first occurrence is `DTSTART` (e.g. `DTSTART:20260105T183000`, 5 January 2026 at 18:30, local time) and the repetition is `RRULE`, e.g. `RRULE:FREQ=DAILY;INTERVAL=2;COUNT=6`. A long line may be folded onto the next one, which then starts with a space.
+In the `VEVENT`, the first occurrence is `DTSTART` (e.g. `DTSTART:20250818T071500`, 18 August 2025 at 07:15, local time) and the repetition is `RRULE`, e.g. `RRULE:FREQ=DAILY;INTERVAL=4;COUNT=8`. A long line may be folded onto the next one, which then starts with a space.
 
 The rules handled here are `FREQ=DAILY` with:
 
@@ -30,7 +30,7 @@ Explain briefly, then end the reply with `<answer>`, one occurrence per line as 
 
 ```
 <answer>
-2026-01-09 18:30
-2026-01-11 18:30
+2025-08-22 07:15
+2025-08-26 07:15
 </answer>
 ```
