@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm putting captions on a 20-second video of the pre-show announcement at our community theatre. The timing is right where it is, but whoever typed these up let lines overlap all over the place, and our caption player needs half a second of blank between captions or it glitches. Can you clean up preshow_announcement.srt for me?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "preshow_announcement.srt": "use-cases/files/005/preshow_announcement.srt"
+  }
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Trailer is 15 s long, subtitles need to come in 400 ms later, no gap needed between cues. Here's the SRT:\n\n1\n00:00:01,000 --> 00:00:03,000\nThis summer...\n\n2\n00:00:03,000 --> 00:00:06,000\none man will face his past.\n\n3\n00:00:06,500 --> 00:00:12,000\nCOMING SOON\n\n4\n00:00:13,500 --> 00:00:15,500\nRated PG-13\n\n5\n00:00:14,800 --> 00:00:16,000\nwww.example-film.com\n\nSave the fixed version please.",
-  "verifier": "verifiers/verifier_003.py"
-}

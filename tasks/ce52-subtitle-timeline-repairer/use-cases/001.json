@@ -1,0 +1,7 @@
+{
+  "prompt": "The subs in episode3_clip.srt show up about a second and a half too early, can you push them 1500 ms later? The clip is exactly 30 seconds long, and keep at least 100 ms between lines so they don't flash into each other.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "episode3_clip.srt": "use-cases/files/001/episode3_clip.srt"
+  }
+}

@@ -1,7 +1,0 @@
-{
-  "prompt": "I'm reusing recap.srt from the full episode on a 40 second promo, but the promo starts 45 seconds into the episode's timeline so every cue has to shift +45000 ms. Gap 200 ms. Fix it up and tell me what had to go.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "recap.srt": "use-cases/files/004/recap.srt"
-  }
-}
