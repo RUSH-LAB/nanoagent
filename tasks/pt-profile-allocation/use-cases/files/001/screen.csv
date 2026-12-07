@@ -1,11 +1,11 @@
 Ticker,Company,Sector,Score
-AAA,Aldara Systems,Tech,0.92
-BBB,Brightline Software,Tech,0.81
-CCC,Corvex Semiconductor,Tech,0.77
-DDD,Delmar Health,Health,0.66
-EEE,Evergreen Biologics,Health,0.40
-FFF,Fairhaven Energy,Energy,0.35
-GGG,Granite Oil & Gas,Energy,0.10
-HHH,Harborview Bank,Finance,-0.20
-III,Ironclad Financial,Finance,0.55
-JJJ,Juniper Power,Utilities,0.05
+CRWD,CrowdStrike,Technology,0.92
+NOW,ServiceNow,Technology,0.81
+AMAT,Applied Materials,Technology,0.77
+ISRG,Intuitive Surgical,Health Care,0.66
+VRTX,Vertex Pharmaceuticals,Health Care,0.40
+COP,ConocoPhillips,Energy,0.35
+OXY,Occidental Petroleum,Energy,0.10
+C,Citigroup,Financials,-0.20
+GS,Goldman Sachs,Financials,0.55
+DUK,Duke Energy,Utilities,0.05
