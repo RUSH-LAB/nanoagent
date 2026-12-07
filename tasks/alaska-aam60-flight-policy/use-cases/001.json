@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! Could you help me book a flight for Megan Tran, one of our fisheries biologists here in Anchorage? She's going to the Pacific Salmon Commission panel meetings in Vancouver and flies down Wednesday January 13. The opening session is at 6 that evening. The trip is paid from our federal salmon grant, and the agency, the deputy commissioner and the Governor's office have all signed off. What the booking tool found for the 13th is in search_results.csv. Which one should I buy?",
+  "prompt": "Hi! Could you help me book a flight for Megan Tran, one of our fisheries biologists here in Anchorage? She's going to the Pacific Salmon Commission panel meetings in Vancouver and flies down Wednesday January 13. The opening session is at 6 that evening. The trip is paid from our federal salmon grant, and the agency, the deputy commissioner and the Governor's office have all signed off. I've attached what the booking tool found for the 13th. Which one should I buy?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
