@@ -1,5 +1,5 @@
 {
-  "prompt": "Daniel has a donor meeting in Chicago at 3pm on Monday the 14th and wants to fly out of Reagan that morning. Ruth approved the trip. Which of these fares do I book?",
+  "prompt": "Daniel has a donor meeting in Chicago at 3pm on Monday the 14th and wants to fly out of Reagan that morning. His supervisor Ruth approved the trip. Which of these fares do I book?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

@@ -1,5 +1,5 @@
 {
-  "prompt": "keisha needs to get to atlanta the morning of dec 15 for the finance systems training (starts 3pm). she'd like a refundable ticket in case the date moves. tom approved the trip. search attached",
+  "prompt": "keisha needs to get to atlanta the morning of dec 15 for the finance systems training (starts 3pm). she'd like a refundable ticket in case the date moves. her supervisor tom approved the trip. search attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
