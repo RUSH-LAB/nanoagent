@@ -5,7 +5,7 @@ description: Fact-check one-sentence claims about a basketball game against its 
 
 # Check claims against a box score
 
-The box score gives the two teams, which one was at home, the final score and one line per player: team, minutes, points, rebounds and assists.
+The box score gives one line per player: team, minutes, points, rebounds and assists. The two teams, which one was at home and the final score come with it (in the file, or in the message when the file has only the players).
 
 ## Reading a claim
 
@@ -31,12 +31,14 @@ So a stat equal to N satisfies at least, exactly and at most, and fails more tha
 - **contradicted**: it does not;
 - **not found**: there is no number.
 
-## The reply
+## Output format
 
-End the reply with one line per claim, in the order given, numbered as the claims are (1, 2, ...): the label, and the number looked up in brackets (whether the claim holds or not; none for not found).
+End your reply with `<answer>`, then one line per claim in the order given, numbered as the claims are (1, 2, ...), then `</answer>`, each on a line of its own. Each line is `Claim `, the number, `: `, the label, and, unless the label is `not found`, a space and the number looked up in parentheses (whether the claim holds or not):
 
 ```
+<answer>
 Claim 1: supported (31)
 Claim 2: contradicted (31)
 Claim 3: not found
+</answer>
 ```
