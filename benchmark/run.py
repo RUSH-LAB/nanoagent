@@ -1,8 +1,8 @@
-"""One run: one task, one harness and one model, judged by each use case's verifier.
+"""One run: one use case of one task, on one harness and one model, judged by the case's verifier.
 
-    ./run.sh run task=bill-split harness=pi model=deepseek/deepseek-v4.1-flash-1017
+    ./run.sh run task=bill-split "case='001'" harness=pi model=deepseek/deepseek-v4.1-flash-1017
 
-Each case runs in a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
+The run has a folder of its own, outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/
 (run_prefix), laid out as :class:`RunFolder`: result.json, transcript.json (the trace, our normalized view of raw/), workspace/
 (what the harness wrote, its working directory) and raw/, the ground truth: every model request and its
 response as they crossed the proxy (proxy.py), and the harness's own records, byte for byte (harnesses.py).
@@ -11,11 +11,12 @@ verbatim and the task's skill folder, installed in the folder of its private hom
 use case's verifier file, run by the task's Python environment the agent got (plugins.judge), judges what the run left
 (its folder: workspace/, transcript.json and raw/) against its EXPECTED, once transcript.json is written and before
 result.json is. A run reads only tasks/<plugin>/
-(plugins.task_folder refuses any other folder), never the student's submission. A run makes only the runs `repeats` still needs of this task code
-and benchmark version (plugins.task_code_hash, plugins.benchmark_version), case, harness and model, so running again resumes. Every harness reaches OpenRouter
+(plugins.task_folder refuses any other folder), never the student's submission. A run is made only when its case has fewer than `repeats` finished runs of this task code
+and benchmark version (plugins.task_code_hash, plugins.benchmark_version), harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call the config's one provider, reasoning effort and output token ceiling.
 It reaches no other network but the hosts its use case lists, through plugins.egress.
-sweep.py runs many at once.
+Every run is independent of the others, its own process with its own folders and ports: sweep.py
+schedules each (task, case, harness, model, repeat) as its own run, many at once.
 
 claude, codex and dsh run from benchmark/harnesses-npm/, which install.sh installs (npm ci) from its
 package-lock.json. `run.py prepare` (install.sh) fetches every task's Python environment's packages; a
@@ -134,11 +135,13 @@ class Prices(Config):
 
 @dataclass
 class RunConfig(Config):
-    # The run's plugin in tasks/, harness and model: each given on the command line, and required.
+    # The run's plugin in tasks/, its use case (the id of a use-cases/<id>.json), harness and model: each given on
+    # the command line, and required.
     task: str | None = MISSING
+    case: str | None = MISSING
     harness: Harness | None = MISSING
     model: Model | None = MISSING
-    # Finished runs each case needs of this code, harness and model: a run makes the ones missing.
+    # Finished runs the case needs of this code, harness and model: the run is made only when it has fewer.
     repeats: int = MISSING
     # Seconds the harness may take before the run fails.
     timeout: float = MISSING
@@ -573,9 +576,9 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
 
 
 def main(config: RunConfig) -> int:
-    for name in ("task", "harness", "model"):
+    for name in ("task", "case", "harness", "model"):
         if getattr(config, name) is None:
-            raise ValueError(f"{name}= is required: one run is one task, one harness and one model")
+            raise ValueError(f"{name}= is required: one run is one use case of one task, on one harness and one model")
     if config.harness not in config.harness_options:
         raise ValueError(f"harness_options has no {config.harness.value}")
     if config.model not in config.prices:
@@ -588,35 +591,24 @@ def main(config: RunConfig) -> int:
     if len(socket) > 103:
         raise ValueError(f"a run's longest Unix socket, {os.fsdecode(socket)}, is {len(socket)} bytes, over macOS's 103: the home folder's path is too long")
     use_cases = {case.id: case for case in plugins.use_cases(config.task)}
-    if not use_cases:
-        raise ValueError(f"{config.task} has no use cases in tasks/{config.task}/use-cases/")
-    for case in use_cases.values():
-        # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
-        plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
-    ids = list(use_cases)
+    if config.case not in use_cases:
+        raise ValueError(f"{config.task} has no use case {config.case}: tasks/{config.task}/use-cases/ holds {', '.join(use_cases) or 'none'} (a key=value is read as YAML: quote an id like 001, \"case='001'\")")
+    case = use_cases[config.case]
+    # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
+    plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     task_code_hash, benchmark_version = plugins.task_code_hash(config.task), plugins.benchmark_version()
-    todo = []
-    for case_id in ids:
-        done = finished(config.task, task_code_hash, benchmark_version, case_id, config.harness.value, config.model.value)
-        todo += [case_id] * max(0, config.repeats - done)
-        if done:
-            print(f"{config.task} · {config.harness.value} · {config.model.value} · {case_id}: {done} finished run(s) of task code {task_code_hash} and benchmark version {benchmark_version}, {config.repeats} wanted")
-    if not todo:
+    label = f"{config.task} · {case.id} · {config.harness.value} · {config.model.value}"
+    done = finished(config.task, task_code_hash, benchmark_version, case.id, config.harness.value, config.model.value)
+    if done >= config.repeats:
+        print(f"{label}: {done} finished run(s) of task code {task_code_hash} and benchmark version {benchmark_version}, {config.repeats} wanted")
         return 0
-    errors = 0
-
-    def report(result: Result) -> None:
-        nonlocal errors
-        errors += result.result["error"] is not None
-        print(
-            f"{config.task} · {config.harness.value} · {config.model.value} · {result.run['case']}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
-            + ("" if outcome(result.result) == "right" else f" · {result.result['error'] if result.result['check'] is None else result.result['check']['reason']}"),
-            flush=True,
-        )
-
-    for case_id in todo:
-        report(run_use_case(config, task_code_hash, benchmark_version, use_cases[case_id]))
-    return 1 if errors else 0
+    result = run_use_case(config, task_code_hash, benchmark_version, case)
+    print(
+        f"{label}: {outcome(result.result)} · {result.efficiency['seconds']['total']:.1f}s · ${result.efficiency['cost_usd']:.4f}"
+        + ("" if outcome(result.result) == "right" else f" · {result.result['error'] if result.result['check'] is None else result.result['check']['reason']}"),
+        flush=True,
+    )
+    return 1 if result.result["error"] is not None else 0
 
 
 def prepare() -> int:

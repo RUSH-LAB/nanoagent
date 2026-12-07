@@ -1,12 +1,14 @@
 _ > run.RunConfig:
 
-# The run's task in tasks/ (one with use cases), harness and model: required, each given
-# on the command line (task=bill-split harness=pi model=deepseek/deepseek-v4.1-flash-1017).
+# The run's task in tasks/ (one with use cases), its use case, harness and model: required, each given on
+# the command line (task=bill-split "case='001'" harness=pi model=deepseek/deepseek-v4.1-flash-1017; the case quoted,
+# since a key=value is read as YAML, which reads 001 as the number 1).
 task: null
+case: null
 harness: null
 model: null
-# Finished runs each case needs, of this task's code and the benchmark's version (plugins.task_code_hash,
-# plugins.benchmark_version), harness and model: a run makes only the ones missing, each in its own
+# Finished runs the case needs, of this task's code and the benchmark's version (plugins.task_code_hash,
+# plugins.benchmark_version), harness and model: the run is made only when it has fewer, in its own
 # outputs/task-<plugin>--task-code-hash-<8 hex>--benchmark-version-<version>--case-<case>--harness-<harness>--model-<model>--started-at-<start>/.
 repeats: 1
 # Seconds the harness may take before the run fails.

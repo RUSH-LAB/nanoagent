@@ -2,10 +2,12 @@
 
 ```bash
 bash install.sh     # the exact setup: locked harnesses, Node, Python and uv
-./run.sh sweep      # every task × harness × model in benchmark/sweep.yaml, 16 at once
+./run.sh sweep      # every case of every task × harness × model in benchmark/sweep.yaml, 8 runs at once
 ./run.sh view       # the dashboard of the finished runs
 ./run.sh check task=<task>   # whether a task may be submitted, with no model call
 ```
+
+Every run is one case of one task on one harness and model, its own process, and the sweep schedules each one on its own: the next starts as soon as one ends, so a task's cases run at the same time like any other runs. At most 8 go at once (`max_parallel`), few because some cases query live public services whose rate limits we leave alone.
 
 OpenRouter reserves credit for every model call in flight, as much as it could cost at the output limit, and refuses one it cannot reserve for (402), which fails the run. So before any run starts, the sweep checks that the key can pay now for one such call per run going at once, and fails if it cannot.
 
