@@ -5,7 +5,7 @@ from schedule import check_file, expected
 # The rooms (name, seats) and meetings (title, attendees, hours, seats needed, day or None), as the message gives them.
 ROOMS = [('Oak', 3), ('Pine', 5), ('Elm', 8)]
 MEETINGS = [
-    ('Menu tasting', ['Cleo', 'Finn'], 1, 2, None),
+    ('menu tasting', ['Cleo', 'Finn'], 1, 2, None),
     ('Supplier call', ['Ana', 'Ben', 'Cleo'], 1, 4, None),
     ('Shift planning', ['Cleo', 'Dev', 'Eve', 'Finn'], 1, 5, None),
     ('Health inspection prep', ['Cleo', 'Eve', 'Gia'], 1, 3, None),
