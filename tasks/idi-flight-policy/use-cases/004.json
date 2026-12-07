@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking request from Sipho Ndlovu, Senior Manager, Professional SAIs: \"I'm flying Johannesburg to London on {{+30d|%B %o}} for the two-week public sector audit methodology course that starts on the {{+32d|%o}}. It's a long flight, so business please. I've sent my exemption form to the DG. If the policy rules business out for this flight, book what it allows. I have to be at the course.\"\n\nKari signed the travel authority, the DG hasn't answered on the exemption yet. The fares for the {{+30d|%o}} are attached. What should I do?",
+  "prompt": "Sipho Ndlovu (Senior Manager, Professional SAIs) is doing the two-week public sector audit methodology course in London, starting the {{+32d|%o}}. He flies Johannesburg to London on {{+30d|%B %o}} and asked for business because it's a long flight. He's sent his exemption form to the DG, no answer yet. He was clear that he must get to the course either way, so if business can't happen he'll take what's allowed. Kari signed his travel authority. Fares for the {{+30d|%o}} attached, what should I do?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

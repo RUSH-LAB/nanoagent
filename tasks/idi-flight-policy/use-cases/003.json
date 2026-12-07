@@ -1,5 +1,5 @@
 {
-  "prompt": "Lerato Dlamini (Manager, Women Leadership Academy, Johannesburg) emailed me this: \"The DG approved business class for my Johannesburg to Amsterdam flight to the {{+32d|%B %o}} meeting. I've since decided to take a week of annual leave in Amsterdam before it, so please book me out on {{+25d|%B %o}} instead of {{+31d|%B %o}}, business as approved. If the policy rules business out for this flight, book what it allows. I have to be at the meeting.\"\n\nHer travel authority is signed. I searched both dates, results attached. Can I just book the business seat on the {{+25d|%o}}?",
+  "prompt": "Lerato Dlamini just emailed me. She's the Manager of the Women Leadership Academy in Johannesburg, and the DG approved business class for her flight to Amsterdam for the meeting on the {{+32d|%o}}.\n\n\"I've decided to take a week of annual leave in Amsterdam before the meeting, so could you fly me out on {{+25d|%B %o}} rather than the {{+31d|%o}}? Business as approved please. And if that doesn't work under the policy, book whatever does, I do need to be at that meeting.\"\n\nHer travel authority is signed. I searched both dates (attached). Can I go ahead with the business seat on the {{+25d|%o}}?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {
