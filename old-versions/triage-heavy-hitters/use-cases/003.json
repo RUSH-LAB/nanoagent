@@ -1,7 +1,0 @@
-{
-  "prompt": "Hi, I'm writing up yesterday's postmortem. The access log is access_log.csv (15,000 requests). Please identify the endpoint responsible for the server errors, give me the overall 5xx count and that endpoint's share in absolute numbers, and tell me whether the endpoint gets at least a tenth of all traffic. Thanks!",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "access_log.csv": "use-cases/files/003/access_log.csv"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "Error rate alarm went off. Can you look at access.csv and tell me which endpoint the 5xx errors are coming from? I also want to know if it's one of our high-traffic endpoints (10%+ of requests).",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "access.csv": "use-cases/files/001/access.csv"
-  }
-}

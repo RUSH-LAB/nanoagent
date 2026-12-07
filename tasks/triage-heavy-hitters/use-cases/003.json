@@ -1,0 +1,7 @@
+{
+  "prompt": "5xx alert fired, access log attached. which endpoint is throwing them and how many? also is it one of the endpoints that gets 10% or more of our traffic",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "access_log.csv": "use-cases/files/003/access_log.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing up yesterday's incident. From the attached access log, which endpoint served the most server errors, how many 5xx did it serve out of how many in total, and did that endpoint carry at least 10% of all requests?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "access_log.csv": "use-cases/files/004/access_log.csv"
+  }
+}
