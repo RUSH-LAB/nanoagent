@@ -30,7 +30,7 @@ Several of these overlap: a caesar shift is also an affine cipher (a = 1), a vig
 
 Study the message: word lengths and patterns, repeated letters and words, letter frequencies (on every n-th letter, for a repeating key). Python in your shell is good for counting letters and trying keys. Short common words (the, and, a, I, of, to) and known shapes in the text (a date, coordinates, a signature) give the key away. Before you answer, encode your decoded text with the cipher and key you found and confirm it gives back the message exactly, letter for letter and case for case. The decoded text must be sensible English throughout.
 
-## Your reply
+## Output format
 
 Say briefly how you worked out the cipher and its key, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly two lines: `Method: ` followed by the cipher's name exactly as written above (`caesar`, `atbash`, `affine`, `substitution`, `vigenere` or `progressive_shift`), then the decoded message on one line, every letter, space, digit and punctuation mark as in the original, in its original case. Do not correct or reword it. For example:
 
