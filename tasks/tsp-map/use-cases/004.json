@@ -1,0 +1,4 @@
+{
+  "prompt": "Saturday I'm walking between three open houses and back to the office. Using the town grid in metres, the office is at 99 east 85 north, the Maple Street house at 212 east 171 north, Oak Avenue at 106 east 191 north and Birch Lane at 186 east 298 north. What's the shortest way round?",
+  "verifier": "verifiers/verifier_004.py"
+}

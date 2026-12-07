@@ -1,0 +1,4 @@
+{
+  "prompt": "Planning tomorrow's drone inspection at the wind farm. The drone takes off from the base, photographs turbines T1 to T4 and comes back to the base. On the site grid, in metres east and north of the gate, the base is at 289 east 27 north, T1 at 370 east 47 north, T2 at 300 east 93 north, T3 at 30 east 157 north and T4 at 454 east 247 north. What's the shortest loop, and how long is it?",
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "quick one for the groundskeeping rota. starting at the north gate i check the west bed, the fountain, the east bed and the south gate and then go back to the north gate. in metres on the park plan the fountain is at 240, 180, the gates are 100 m due north and south of it, and the beds 100 m due west and east of it. shortest round?",
+  "verifier": "verifiers/verifier_003.py"
+}

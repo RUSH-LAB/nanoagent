@@ -1,0 +1,4 @@
+{
+  "prompt": "I have to check four survey stakes on the site today and I'd like the shortest walk. Site coordinates in metres, east then north: stake 1 at 361 and 71, stake 2 at 323 and 200, stake 3 at 427 and 218, stake 4 at 146 and 224. I'll leave from the truck, parked at 202 and 207, and come back to it. What order, and how far?",
+  "verifier": "verifiers/verifier_005.py"
+}

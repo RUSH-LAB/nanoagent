@@ -1,0 +1,4 @@
+{
+  "prompt": "I pick orders on foot and I'm trying to stop wasting steps. I start and finish at the packing station. On our floor plan, measured in metres from the dock corner (first along the dock wall, then into the building), the packing station is at 215 and 128, bin A12 at 281 and 210, B07 at 399 and 218, C03 at 190 and 225, D15 at 268 and 282 and E09 at 350 and 319. Which order should I walk them in, and how far is that?",
+  "verifier": "verifiers/verifier_002.py"
+}
