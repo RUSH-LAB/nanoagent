@@ -24,12 +24,14 @@ Ignore every other line (cost of revenues, total liabilities, cash) and the disc
 - A number in parentheses is negative: `(54,307)` in thousands is -54307000.
 - If the excerpt does not contain a figure at all (for example no balance sheet), report `none`. Never guess it and never write 0 for it.
 
-## The reply
+## Output format
 
-End the reply with these three lines, each a whole number of dollars without commas (a minus sign for a negative), or `none`:
+Explain briefly, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding these three lines, each a whole number of dollars without commas (a minus sign for a negative), or `none`:
 
 ```
+<answer>
 Revenue: 4218330000
 Net income: -54307000
 Total assets: none
+</answer>
 ```
