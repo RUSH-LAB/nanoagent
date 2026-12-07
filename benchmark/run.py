@@ -46,6 +46,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import re
 import resource
 import shutil
 from datetime import date, datetime
@@ -58,6 +59,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import yaml
 from omegaconf import MISSING
 from slimconfig import Config, Layout, Output, Workspace, load_config, write_output
 from slimconfig.layouts import close_layout, open_layout
@@ -69,6 +71,8 @@ from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
+# The harnesses made from a provided one, each harnesses/<name>/harness.yaml (variant).
+HARNESSES = plugins.ROOT / "harnesses"
 # Every run's sandbox folder is ~/.cache/taskbench/<8 random characters>/: a short path whatever the checkout's, so
 # the Unix sockets a harness binds in its temp folder fit macOS's 104 bytes (103 and the closing NUL). The longest
 # is Hermes's execute_code's, tmp/hermes_rpc_<32 hex>.sock (harnesses.hermes_socket_in_temp).
@@ -85,11 +89,67 @@ TOKENS = ("prompt_tokens", "completion_tokens", "cached_tokens", "cache_write_to
 
 
 class Harness(Enum):
+    """The harnesses with a runner of their own in harnesses.py (pi's in pi-runner/): the provided five and any
+    added (README.md, "Adding or improving a harness"). A run's harness is one of them or a variant of one (:func:`variant`)."""
+
     CLAUDE = "claude"
     CODEX = "codex"
     HERMES = "hermes"
     PI = "pi"
     DSH = "dsh"
+
+
+def variant(harness: str) -> dict[str, Any] | None:
+    """A provided harness improved (README.md, "Adding or improving a harness"): harnesses/<harness>/harness.yaml,
+    holding its ``base`` (a provided harness, whose runner and options it runs with) and maybe a ``system_prompt``
+    added to config.yaml's and ``mcp_servers``, the tools it adds: each server ``{"command", "args"}``, which the
+    harness starts in the run's sandbox, a ``./`` path naming a file of harnesses/<harness>/. None for a provided
+    harness; a clear failure for any other name or a malformed file."""
+    provided = [member.value for member in Harness]
+    if harness in provided:
+        return None
+    file = HARNESSES / harness / "harness.yaml"
+    if "--" in harness or not file.is_file():
+        raise ValueError(f"there is no harness {harness}: it is neither one of {', '.join(provided)} nor harnesses/{harness}/harness.yaml")
+    spec = yaml.safe_load(file.read_text(encoding="utf-8"))
+    if not isinstance(spec, dict) or "base" not in spec or not set(spec) <= {"base", "system_prompt", "mcp_servers"}:
+        raise ValueError(f"{file} must hold base and maybe system_prompt and mcp_servers, not {spec!r}")
+    if spec["base"] not in provided:
+        raise ValueError(f"{file}'s base must be one of {', '.join(provided)}, not {spec['base']!r}")
+    if "system_prompt" in spec and (not isinstance(spec["system_prompt"], str) or not spec["system_prompt"].strip()):
+        raise ValueError(f"{file}'s system_prompt must be text")
+    servers = spec.get("mcp_servers", {})
+    if not isinstance(servers, dict) or "mcp_servers" in spec and not servers:
+        raise ValueError(f"{file}'s mcp_servers must map server names to servers")
+    for name, server in servers.items():
+        # The names every harness takes (dsh's mcp-client allows the fewest: [A-Za-z0-9_-]{1,32}).
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", name):
+            raise ValueError(f"{file}'s MCP server name {name!r} must be 1 to 32 letters, digits, _ or -")
+        if not isinstance(server, dict) or set(server) != {"command", "args"} or not isinstance(server["command"], str) or not isinstance(server["args"], list) or not all(isinstance(arg, str) for arg in server["args"]):
+            raise ValueError(f"{file}'s MCP server {name} must be {{command: <text>, args: [<text>, ...]}}, not {server!r}")
+    return spec
+
+
+def mcp_servers(harness: str) -> dict[str, dict[str, Any]]:
+    """A variant's MCP servers as its harness starts them: each ``./`` path made the absolute path of its file in
+    harnesses/<harness>/, which must exist."""
+    folder = (HARNESSES / harness).resolve()
+
+    def resolved(value: str) -> str:
+        if not value.startswith("./"):
+            return value
+        if not (folder / value).is_file():
+            raise FileNotFoundError(f"harnesses/{harness}/harness.yaml names {value}, which harnesses/{harness}/ does not hold")
+        return str(folder / value)
+
+    servers = (variant(harness) or {}).get("mcp_servers", {})
+    return {name: {"command": resolved(server["command"]), "args": [resolved(arg) for arg in server["args"]]} for name, server in servers.items()}
+
+
+def base(harness: str) -> str:
+    """The provided harness a run's harness runs on: itself, or a variant's base."""
+    spec = variant(harness)
+    return harness if spec is None else spec["base"]
 
 
 class Model(Enum):
@@ -141,7 +201,8 @@ class RunConfig(Config):
     # the command line, and required.
     task: str | None = MISSING
     case: str | None = MISSING
-    harness: Harness | None = MISSING
+    # A provided harness (Harness) or a variant of one (harnesses/<name>/harness.yaml).
+    harness: str | None = MISSING
     model: Model | None = MISSING
     # Finished runs the case needs of this code, harness and model: the run is made only when it has fewer.
     repeats: int = MISSING
@@ -174,8 +235,8 @@ class Result(Output):
     and date, the host's local date when it started (YYYY-MM-DD): the date its harness and sandbox give the agent,
     and the one a relative case is rendered for (rundate.py); and platform, the system it ran on (platform.platform(): on WSL2 its
     kernel names it).
-    given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered) and the skill (name and
-    text). What the harness sent the model is in the transcript.
+    given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered), the skill (name and
+    text) and the harness (a variant's harness.yaml as written; null for a provided harness). What the harness sent the model is in the transcript.
     result: what the verifier's check(run) returned on the run's folder, verbatim (null when the harness
     failed, so check did not run), and what failed (error); the case's EXPECTED, the harness's last reply
     (final_message) and the verifier file, relative to the task's folder.
@@ -253,7 +314,10 @@ def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: s
 def harness_version(harness: str) -> str:
     """The release of the harness a run uses, known before it starts: the npm release benchmark/harnesses-npm
     installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
-    bundles. A run's runner reports the same release (record checks it)."""
+    bundles. A run's runner reports the same release (record checks it). A variant's is its base's and the code hash
+    of harnesses/<harness>/ (plugins.code_hash), <release>+<8 hex>, so a changed variant starts its runs afresh."""
+    if variant(harness) is not None:
+        return f"{harness_version(base(harness))}+{plugins.code_hash(HARNESSES / harness)}"
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
     if harness == "pi":
@@ -264,6 +328,12 @@ def harness_version(harness: str) -> str:
 def finished(plugin: str, task_code_hash: str, benchmark_version: str, case: str, harness: str, model: str) -> int:
     """How many runs of this task code, benchmark version, case, harness and model have a result.json."""
     return len(list(OUTPUTS.glob(f"{run_prefix(plugin, task_code_hash, benchmark_version, case, harness, model)}--started-at-{'[0-9]' * 8}T{'[0-9]' * 12}/result.json")))
+
+
+def system_prompt(config: RunConfig) -> str:
+    """The system prompt the run's harness gets: config.yaml's, and a variant's addition after it."""
+    spec = variant(config.harness) or {}
+    return config.system_prompt + (f"\n\n{spec['system_prompt']}" if "system_prompt" in spec else "")
 
 
 def cpu() -> float:
@@ -329,10 +399,14 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
-    given = config.harness_options[Harness(harness)].given()
-    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": config.system_prompt, "raw": str(raw / harness), "context_window": str(config.context_window), "input_modalities": ",".join(config.input_modalities), **given}
-    (raw / harness).mkdir()
-    command = ["node", str(HERE / "pi-runner/dist/index.js")] if harness == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), harness]
+    # A variant runs on its base's runner and options, with its system prompt and MCP servers.
+    runner_name = base(harness)
+    given = config.harness_options[Harness(runner_name)].given()
+    options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": system_prompt(config), "raw": str(raw / runner_name), "context_window": str(config.context_window), "input_modalities": ",".join(config.input_modalities), **given}
+    if servers := mcp_servers(harness):
+        options["mcp_servers"] = json.dumps(servers)
+    (raw / runner_name).mkdir()
+    command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
     timeline: list[dict[str, Any]] = []
     started = wall = used = None
     result: RunnerResult | None = None
@@ -345,10 +419,12 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 
     try:
         # The run's sandbox folder, which holds the venv (work_use_case), gets the harness's home, temp and bin.
-        prefix, env = coding_environment(workspace, venv.parent, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=pythons, raw=raw)
+        # A variant's folder is read too: its MCP servers' files, which the harness starts in the sandbox.
+        reads = (*pythons, *([HARNESSES / harness] if runner_name != harness else []))
+        prefix, env = coding_environment(workspace, venv.parent, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw)
         name, _, source = skill
         shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
-        runner = SubprocessRunner(harness, command, cwd=workspace, options=options, prefix=prefix, env=env, )
+        runner = SubprocessRunner(runner_name, command, cwd=workspace, options=options, prefix=prefix, env=env, )
         started, wall, used = time.monotonic(), time.time(), cpu()
         try:
             result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
@@ -391,9 +467,9 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     usage, cost_usd = spent(folder.raw / "model")
     tokens = {name: usage.get(name, 0) for name in TOKENS}
     calls = sorted(({"model_call": clock["call"], "started_at": clock["started_at"] - done["wall"], "ended_at": clock["ended_at"] - done["wall"]} for clock in done["clocks"]), key=lambda call: call["model_call"])
-    if done["version"] is not None and done["version"] != harness_version(config.harness.value):
-        raise RuntimeError(f"{config.harness.value} reported version {done['version']}, not {harness_version(config.harness.value)}, the release the run is named for")
-    trace = entries(config.system_prompt, prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
+    if done["version"] is not None and done["version"] != harness_version(base(config.harness)):
+        raise RuntimeError(f"{config.harness} reported version {done['version']}, not {harness_version(base(config.harness))}, the release the run is named for")
+    trace = entries(system_prompt(config), prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
     write_output(str(home / "transcript.json"), Transcript(trace, calls))
     judged = plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None, None if done["error"] is not None else home)
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
@@ -412,10 +488,10 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     generation = sum(clock["ended_at"] - clock["first_event_at"] for clock in streamed) if streamed else None
     result = Result(
         run={
-            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness.value, "harness_version": harness_version(config.harness.value),
+            "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness, "harness_version": harness_version(config.harness),
             "model": config.model.value, "started_at": started, "date": today.isoformat(), "platform": platform.platform(),
         },
-        given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}},
+        given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}, "harness": variant(config.harness)},
         result={
             "check": judged["check"], "error": done["error"], "expected": judged["expected"], "final_message": done["answer"],
             "verifier": str(case.verifier),
@@ -540,7 +616,7 @@ def workspace_record(files: dict[str, bytes], workspace: Path) -> dict[str, Any]
 def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the run's folder against its EXPECTED."""
-    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness.value)
+    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness)
     try:
         return work_use_case(config, task_code_hash, benchmark_version, case, home, folder, started)
     except Exception:
@@ -578,7 +654,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
-        done = asyncio.run(work(config, config.harness.value, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
+        done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
         # A relative case's dates hold only for the day it was rendered for: a run that crossed midnight gave the
         # agent two dates, and has no result.
         if case.relative and (ended := date.today()) != today:
@@ -592,8 +668,8 @@ def main(config: RunConfig) -> int:
     for name in ("task", "case", "harness", "model"):
         if getattr(config, name) is None:
             raise ValueError(f"{name}= is required: one run is one use case of one task, on one harness and one model")
-    if config.harness not in config.harness_options:
-        raise ValueError(f"harness_options has no {config.harness.value}")
+    if Harness(base(config.harness)) not in config.harness_options:
+        raise ValueError(f"harness_options has no {base(config.harness)}")
     if config.model not in config.prices:
         raise ValueError(f"prices has no {config.model.value}")
     if "text" not in config.input_modalities or not set(config.input_modalities) <= {"text", "image"}:
@@ -610,8 +686,8 @@ def main(config: RunConfig) -> int:
     # A harness skips a skill whose frontmatter it cannot parse, and harnesses parse differently.
     plugins.skill_frontmatter(case.skill.read_text(encoding="utf-8"))
     task_code_hash, benchmark_version = plugins.task_code_hash(config.task), plugins.benchmark_version()
-    label = f"{config.task} · {case.id} · {config.harness.value} · {config.model.value}"
-    done = finished(config.task, task_code_hash, benchmark_version, case.id, config.harness.value, config.model.value)
+    label = f"{config.task} · {case.id} · {config.harness} · {config.model.value}"
+    done = finished(config.task, task_code_hash, benchmark_version, case.id, config.harness, config.model.value)
     if done >= config.repeats:
         print(f"{label}: {done} finished run(s) of task code {task_code_hash} and benchmark version {benchmark_version}, {config.repeats} wanted")
         return 0

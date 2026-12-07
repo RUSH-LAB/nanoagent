@@ -30,7 +30,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
-from run import Harness, Model, RunConfig, finished
+from run import Model, RunConfig, finished
 
 HERE = Path(__file__).resolve().parent
 
@@ -39,7 +39,8 @@ HERE = Path(__file__).resolve().parent
 class SweepConfig(Config):
     # Tasks in tasks/; empty runs every one.
     tasks: list[str] = MISSING
-    harnesses: list[Harness] = MISSING
+    # Provided harnesses (run.Harness) or variants of them (harnesses/<name>/harness.yaml).
+    harnesses: list[str] = MISSING
     models: list[Model] = MISSING
     max_parallel: int = MISSING
     # Finished runs each case needs per harness and model; the sweep makes only the ones missing (run.finished).
@@ -84,8 +85,8 @@ def units(config: SweepConfig) -> list[Unit]:
         for case in plugins.use_cases(task):
             for harness in config.harnesses:
                 for model in config.models:
-                    have = finished(task, code, version, case.id, harness.value, model.value)
-                    todo += [(task, case.id, harness.value, model.value, repeat) for repeat in range(have + 1, config.repeats + 1)]
+                    have = finished(task, code, version, case.id, harness, model.value)
+                    todo += [(task, case.id, harness, model.value, repeat) for repeat in range(have + 1, config.repeats + 1)]
     return todo
 
 

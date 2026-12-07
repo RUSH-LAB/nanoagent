@@ -9,8 +9,8 @@ dependencies = [
     "omegaconf>=2.2",
     # SKILL.md frontmatter.
     "pyyaml",
-    # The hermes harness, which `harnesses.py hermes` imports.
-    "hermes-agent==0.19.0",
+    # The hermes harness, which `harnesses.py hermes` imports, with its MCP client (a variant's MCP servers).
+    "hermes-agent[mcp]==0.19.0",
 ]
 
 [dependency-groups]

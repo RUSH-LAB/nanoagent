@@ -454,6 +454,13 @@ def input_modalities(options: dict[str, Any]) -> list[str]:
     return required(options, "input_modalities").split(",")
 
 
+def mcp_servers(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """The MCP servers a variant adds (run.mcp_servers), ``{name: {"command", "args"}}``, each started by the harness
+    in its sandbox; none for a provided harness. Every runner fails the run when one does not start."""
+    value = option(options, "mcp_servers")
+    return {} if value is None else json.loads(value)
+
+
 def npm_version(harness: str) -> str:
     """The release of an npm harness installed in harnesses-npm/, from its package.json."""
     return json.loads((NPM / NPM_PACKAGES[harness] / "package.json").read_text(encoding="utf-8"))["version"]
@@ -584,7 +591,7 @@ CLAUDE_IGNORED = {
     ("system", "files_persisted"): "files uploaded for a cloud session",
     ("system", "file_attachments_missing"): "files a message sent by reference over Remote Control",
     ("system", "commands_changed"): "the slash-command list",
-    ("system", "elicitation_complete"): "an MCP server's URL elicitation done; the run has no MCP servers",
+    ("system", "elicitation_complete"): "an MCP server's URL elicitation done; a variant's servers ask for none",
     ("system", "notification"): "a notification line for a host, not sent to the model",
     ("system", "informational"): "a status banner for a host, not sent to the model",
     ("system", "instruction_size_warning"): "a warning for Claude Desktop that instruction files are large",
@@ -650,6 +657,7 @@ class ClaudeRelay:
         # The ids of the tasks Claude Code ran besides subagents (shell commands, monitors, ...).
         self.background_tasks: set[str] = set()
         self.session: str | None = None
+        self.mcp: dict[str, str] = {}
 
     def start_call(self, at: float | None = None) -> None:
         emit_step(self.profiler.model_start(at))
@@ -708,6 +716,8 @@ class ClaudeRelay:
         elif kind == "system" and subtype == "init":
             self.version = event.get("claude_code_version")
             self.session = event["session_id"]
+            # Each MCP server's name and status as Claude Code started it.
+            self.mcp = {server["name"]: server["status"] for server in event.get("mcp_servers", [])}
             self.start_call()
         elif kind == "stream_event":
             self.stream(event["event"])
@@ -844,6 +854,10 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     command += ["--system-prompt", required(options, "system_prompt")]
     # Every agent runs as a single loop: no tool that starts or talks to another agent.
     command += ["--disallowedTools", "Agent", "Workflow", "ListAgents", "SendMessage"]
+    # A variant's MCP servers, and no other (no user, project or plugin server).
+    servers = mcp_servers(options)
+    if servers:
+        command += ["--mcp-config", json.dumps({"mcpServers": {name: {"type": "stdio", **server} for name, server in servers.items()}}), "--strict-mcp-config"]
     relay = ClaudeRelay()
     window = required(options, "context_window")
     env = {
@@ -857,6 +871,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     result = relay.result
     if result is None:
         raise HarnessFailure(diagnostics or f"Claude Code exited with status {status} and no result", relay.version)
+    if any(relay.mcp.get(name) != "connected" for name in servers):
+        raise HarnessFailure(f"Claude Code did not connect every MCP server: {relay.mcp}", relay.version)
     # Claude Code's own session record: ~/.claude/projects/<cwd>/<session>.jsonl, with its subagents'
     # (<session>/subagents/agent-<id>.jsonl).
     keep(Path.home() / ".claude" / "projects", raw)
@@ -900,8 +916,11 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
 # The turns Codex injects (its developer messages, its environment context) run.py reads from its requests.
 
 EXIT = re.compile(r"Process exited with code (-?\d+)")
-TOOL_CALLS = {"function_call", "custom_tool_call", "local_shell_call"}
-TOOL_OUTPUTS = {"function_call_output", "custom_tool_call_output"}  # ResponseItem has no output kind of a local shell call's own
+# tool_search_call: Codex's search of the tools it defers, which are a variant's MCP tools (Codex 0.167.0 always defers
+# them: `codex features list` shows tool_search_always_defer_mcp_tools removed, always on, and no setting turns it off), relayed
+# as the call of a tool named tool_search, its output the tools it found. No provided harness's run defers a tool.
+TOOL_CALLS = {"function_call", "custom_tool_call", "local_shell_call", "tool_search_call"}
+TOOL_OUTPUTS = {"function_call_output", "custom_tool_call_output", "tool_search_output"}  # ResponseItem has no output kind of a local shell call's own
 # Every kind of event Codex 0.167.0 prints with `exec --json` and every kind of item they carry: ThreadEvent and
 # ThreadItemDetails in codex-rs/exec/src/exec_events.rs at tag rust-v0.167.0. On an upgrade, list them again.
 CODEX_EVENTS = {"thread.started", "turn.started", "turn.completed", "turn.failed", "item.started", "item.updated", "item.completed", "error"}
@@ -945,8 +964,6 @@ CODEX_RECORDS = {
 # The kinds that would leave out of the trace what it must hold, which fail the run.
 CODEX_RECORDS_REFUSED = {
     ("response_item", "agent_message"): "a message to or from another agent, which multi_agent off should send none of",
-    ("response_item", "tool_search_call"): "a search of tools it defers, which the relay does not relay",
-    ("response_item", "tool_search_output"): "a search of tools it defers, which the relay does not relay",
     ("response_item", "web_search_call"): "a hosted web search, which the relay does not relay",
     ("response_item", "image_generation_call"): "a hosted image generation, which the relay does not relay",
     **{("event_msg", kind): "of a legacy history, which the trace does not read" for kind in (
@@ -1019,9 +1036,11 @@ def _codex_usage(counts: dict[str, int]) -> dict[str, int]:
 
 def _codex_arguments(payload: dict[str, Any]) -> Any:
     """What a tool call of Codex's asked: a function's JSON arguments, a custom tool's input text (an
-    apply_patch patch), a local shell call's action."""
+    apply_patch patch), a tool search's query, a local shell call's action."""
     if payload["type"] == "function_call":
         return json.loads(payload["arguments"])
+    if payload["type"] == "tool_search_call":
+        return payload["arguments"]
     return payload["input"] if payload["type"] == "custom_tool_call" else payload["action"]
 
 
@@ -1096,8 +1115,9 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
             if calling:
                 profiler.model_end()
             calls[payload["call_id"]] = payload
-            profiler.tool_start(payload["call_id"], payload.get("name") or kind)
-            relay({"type": "tool_start", "id": payload["call_id"], "name": payload.get("name") or kind, "at": now})
+            name = payload.get("name") or ("tool_search" if kind == "tool_search_call" else kind)
+            profiler.tool_start(payload["call_id"], name)
+            relay({"type": "tool_start", "id": payload["call_id"], "name": name, "at": now})
         elif kind == "token_usage_record" and calling:
             profiler.model_end()
             calling, asked = False, now
@@ -1106,13 +1126,13 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
         elif kind in TOOL_OUTPUTS:
             failed = _tool_failed(payload)
             profiler.tool_end(payload["call_id"], is_error=failed)
-            call, output = calls[payload["call_id"]], payload["output"]
+            call, output = calls[payload["call_id"]], payload["tools"] if kind == "tool_search_output" else payload["output"]
             output = output if isinstance(output, str) else json.dumps(output)
             exit_code = {"exit_code": int(found.group(1))} if (found := EXIT.search(output)) else {}
             if payload["call_id"] in commands:
                 command = commands[payload["call_id"]]
                 output, exit_code = command["aggregated_output"], {"exit_code": command["exit_code"]}
-            name = call.get("name") or call["type"]
+            name = call.get("name") or ("tool_search" if call["type"] == "tool_search_call" else call["type"])
             relay({"type": "tool", "id": payload["call_id"], "name": name, "arguments": _codex_arguments(call), "output": output, "is_error": failed, **exit_code, "at": now})
             if not profiler.tools_running:
                 asked = now
@@ -1164,6 +1184,9 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         # puts /usr/bin ahead of the task's environment on PATH.
         "-c", "allow_login_shell=false",
     ]
+    # A variant's MCP servers, each required: Codex fails when one does not start.
+    for name, server in mcp_servers(options).items():
+        command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true"]
     relay = CodexRelay()
     try:
         with tempfile.TemporaryDirectory(prefix="taskbench-codex-") as home:
@@ -1474,9 +1497,12 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # that shell before taking the environment (terminal.shell_init_files) gives PATH back as Hermes got it.
     path = soul.parent / "path.sh"
     path.write_text(f"export PATH={shlex.quote(os.environ['PATH'])}\n", encoding="utf-8")
+    servers = mcp_servers(options)
     (soul.parent / "config.yaml").write_text(
         f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [delegation]\n"
-        f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n",
+        f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n"
+        # A variant's MCP servers (tools/mcp_tool.py reads mcp_servers; JSON is YAML).
+        + (f"mcp_servers: {json.dumps(servers)}\n" if servers else ""),
         encoding="utf-8",
     )
     # Hermes treats a route as OpenRouter's only at OpenRouter's own address (at a local one it probes
@@ -1507,6 +1533,13 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     os.environ.update(NO_PROXY=f"{os.environ['NO_PROXY']},{OPENROUTER_HOST}", no_proxy=f"{os.environ['no_proxy']},{OPENROUTER_HOST}")
     os.environ.update(TERMINAL_CWD=str(workspace), HERMES_YOLO_MODE="1", HERMES_ACCEPT_HOOKS="1", OPENROUTER_BASE_URL=f"https://{OPENROUTER_HOST}{route.path}", OPENROUTER_API_KEY=os.environ[key])
     hermes_socket_in_temp(code_execution_tool)
+    if servers:
+        # As `hermes` starts them before its first turn (hermes_cli/main.py), which _run_agent does not.
+        from tools.mcp_tool import discover_mcp_tools, get_mcp_status
+
+        discover_mcp_tools()
+        if failed := [server for server in get_mcp_status() if server["status"] != "connected"]:
+            raise RuntimeError(f"Hermes did not connect every MCP server: {failed}")
     declare_stateless_channel()
     logging.disable(logging.CRITICAL)
     shipped, run_agent.AIAgent = run_agent.AIAgent, ProfiledAgent
@@ -1860,6 +1893,12 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
         f"        models:\n          - id: {json.dumps(model)}\n            contextWindow: {int(required(options, 'context_window'))}\n"
         f"            input: {json.dumps(input_modalities(options))}\n"
         f"- id: agent-default-model\n  config:\n    provider: {json.dumps(provider)}\n    model: {json.dumps(model)}\n"
+        # A variant's MCP servers, one mcp-client plugin each, which fails dsh's start when its server does not start.
+        + "".join(
+            f"- insert:\n    - id: {json.dumps(f'mcp-{name}')}\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "
+            + json.dumps({"serverName": name, "transport": "stdio", **server, "failOnStartupError": True}) + "\n"
+            for name, server in mcp_servers(options).items()
+        )
     )
     final: dict[str, Any] | None = None
 

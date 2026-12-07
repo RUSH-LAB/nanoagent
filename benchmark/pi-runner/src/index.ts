@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 
-import {Agent, type AgentEvent, type ThinkingLevel} from "@earendil-works/pi-agent-core";
+import {Agent, type AgentEvent, type AgentTool, type ThinkingLevel} from "@earendil-works/pi-agent-core";
 import type {AssistantMessage, Message, Usage} from "@earendil-works/pi-ai";
 import {setBedrockProviderModule} from "@earendil-works/pi-ai/api/bedrock-converse-stream.lazy";
 import {bedrockProviderModule} from "@earendil-works/pi-ai/bedrock-provider";
 import {builtinModels} from "@earendil-works/pi-ai/providers/all";
 import {createCodingTools, formatSkillsForPrompt, loadSkills, SessionManager} from "@earendil-works/pi-coding-agent";
+import {createMcpToolName, McpClient, normalizeMcpInputSchema, StdioTransport, toLlmContent} from "@earendil-works/pi-mcp";
 import {appendFileSync, writeFileSync} from "node:fs";
 import {homedir} from "node:os";
 import {join} from "node:path";
@@ -49,6 +50,8 @@ export interface PiOptions {
   input: ("text" | "image")[];
   // "coding": PI's own coding tools (read, bash, edit, write) in the request's workspace; else none.
   tools?: "coding";
+  // A variant's MCP servers (the benchmark's run.mcp_servers), whose tools PI gets besides its own.
+  mcpServers: Record<string, {command: string; args: string[]}>;
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
   raw: string;
 }
@@ -79,6 +82,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     throw new Error("input_modalities must hold text and maybe image");
   }
   const tools = value.tools;
+  const mcpServers = value.mcp_servers === undefined ? {} : JSON.parse(String(value.mcp_servers));
   const raw = value.raw;
   if (typeof raw !== "string" || !raw) throw new Error("PI option 'raw' is required");
   if (typeof provider !== "string" || !provider) throw new Error("PI option 'provider' is required");
@@ -120,6 +124,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     contextWindow,
     input: input as ("text" | "image")[],
     tools,
+    mcpServers,
     raw,
   };
 }
@@ -175,6 +180,32 @@ function codingTools(options: PiOptions, request: RunnerRequest) {
   return createCodingTools(request.workspace);
 }
 
+/** The tools of a variant's MCP servers, each started in the workspace by PI's own MCP client (pi-mcp, as PI's CLI
+ * starts its servers) and named as PI's CLI names them (mcp__<server>__<tool>); a server that does not start fails the
+ * run. The clients, closed once the run ends. */
+async function mcpTools(options: PiOptions, request: RunnerRequest): Promise<{tools: AgentTool[]; clients: McpClient[]}> {
+  const tools: AgentTool[] = [];
+  const clients: McpClient[] = [];
+  for (const [server, {command, args}] of Object.entries(options.mcpServers)) {
+    const client = new McpClient({name: "pi-runner", version: PI_VERSION});
+    clients.push(client);
+    await client.connect(new StdioTransport({command, args, cwd: request.workspace ?? process.cwd()}));
+    for (const tool of await client.listTools()) {
+      tools.push({
+        name: createMcpToolName(server, tool.name, (name) => tools.some((other) => other.name === name)),
+        label: `${server}/${tool.name}`,
+        description: tool.description?.trim() || `MCP tool ${tool.name} from server ${server}`,
+        parameters: normalizeMcpInputSchema(tool.inputSchema),
+        execute: async (_id, params, signal) => {
+          const result = await client.callTool(tool.name, params as Record<string, unknown>, {signal});
+          return {content: toLlmContent(result), details: undefined, ...(result.isError ? {isError: true} : {})};
+        },
+      });
+    }
+  }
+  return {tools, clients};
+}
+
 /** What PI's own buildSystemPrompt adds to a custom system prompt when it has its coding tools: the skills it
  * finds in its home (~/.pi/agent/skills) and the workspace (.pi/skills), then the working directory. Without
  * that line the only absolute path the model knows is the skill's, so it writes its files there. A skill PI
@@ -210,6 +241,7 @@ async function readEnvelope(): Promise<Envelope> {
 
 async function main(): Promise<void> {
   let agent: Agent | undefined;
+  let clients: McpClient[] = [];
   try {
     const envelope = await readEnvelope();
     const options = parseOptions(envelope.options);
@@ -230,8 +262,10 @@ async function main(): Promise<void> {
     const instructions = envelope.request.instructions?.trim();
     const base = options.systemPrompt + codingSection(options, envelope.request);
     const systemPrompt = instructions ? `${base.trim()}\n\nApplication instructions:\n${instructions}` : base;
+    const mcp = await mcpTools(options, envelope.request);
+    clients = mcp.clients;
     agent = new Agent({
-      initialState: {systemPrompt, model, thinkingLevel: options.thinkingLevel, tools: codingTools(options, envelope.request)},
+      initialState: {systemPrompt, model, thinkingLevel: options.thinkingLevel, tools: [...codingTools(options, envelope.request), ...mcp.tools]},
       // The run's sampling settings go with every model call.
       streamFn: (callModel, context, streamOptions) => models.streamSimple(callModel, context, {
         ...streamOptions,
@@ -371,6 +405,8 @@ async function main(): Promise<void> {
     });
   } catch (error) {
     write({type: "error", code: "pi_error", version: PI_VERSION, error: error instanceof Error ? error.message : String(error)});
+  } finally {
+    await Promise.all(clients.map((client) => client.close()));
   }
 }
 
