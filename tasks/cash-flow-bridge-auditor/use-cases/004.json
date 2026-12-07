@@ -1,0 +1,7 @@
+{
+  "prompt": "delta arts bridge check: 50 opening, 0 operating, 0 investing, 0 financing, 1.25 fx, 50 closing, in millions. statement attached",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "delta_arts_statement_of_cash_flows.csv": "use-cases/files/004/delta_arts_statement_of_cash_flows.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My analyst sent over the draft cash bridge for the Aurora Media board pack: opening cash 100, operating 45, investing -20, financing 12, FX -5 and closing 135, all in USD millions. The audited cash flow statement is attached. Can you check the bridge against it before it goes out?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "aurora_media_cash_flow_2024.csv": "use-cases/files/001/aurora_media_cash_flow_2024.csv"
+  }
+}

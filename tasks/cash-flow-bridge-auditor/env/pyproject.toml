@@ -1,0 +1,6 @@
+[project]
+name = "cash-flow-bridge-auditor"
+version = "0.1.0"
+description = "The Python environment of every run of the cash-flow-bridge-auditor task."
+requires-python = ">=3.13"
+dependencies = []

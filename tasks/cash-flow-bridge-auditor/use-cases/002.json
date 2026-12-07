@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you audit this bridge for Beacon Labs against the FY24 statement I've attached? Opening 0, operating -10, investing -25, financing 55, FX 0, closing 20, in USD m. The numbers tie out, so it should be quick.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Beacon Labs FY24 cash flow statement.csv": "use-cases/files/002/Beacon Labs FY24 cash flow statement.csv"
+  }
+}

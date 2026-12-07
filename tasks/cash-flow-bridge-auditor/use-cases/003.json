@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding from Priya: \"Cedar Shipping FY2024 bridge, USD m: opening cash 200.0, operating cash flow 30, investing -40, financing -10, FX effect 5.0, closing cash 185.\" The statement is cedar_cfs_fy2024.csv. Anything wrong with it?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "cedar_cfs_fy2024.csv": "use-cases/files/003/cedar_cfs_fy2024.csv"
+  }
+}
