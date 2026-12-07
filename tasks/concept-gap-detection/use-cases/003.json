@@ -1,0 +1,7 @@
+{
+  "prompt": "My advisor wants this for Monday: \"Using the tagger output for the full Anthology, find concept pairs that are both well covered, at least 50 papers each, semantically close at cosine 0.8 or more, yet whose paper sets barely overlap, Jaccard no more than 0.02. Those are our candidate gaps.\" The file is concepts.jsonl. What are the pairs?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/003/concepts.jsonl"
+  }
+}

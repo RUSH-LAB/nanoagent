@@ -1,0 +1,7 @@
+{
+  "prompt": "Are there any research gaps in concepts.jsonl if I'm strict about it? Each concept in at least 80 papers, cosine 0.8 or higher, paper overlap Jaccard at most 0.01.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/002/concepts.jsonl"
+  }
+}
