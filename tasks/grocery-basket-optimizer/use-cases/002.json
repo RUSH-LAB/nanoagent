@@ -1,5 +1,5 @@
 {
-  "prompt": "Pasta night for eight on Friday. I need 1.5 kg of penne, 1.2 kg of organic chopped tomatoes and 200 g of vegetarian hard cheese, one of the guests is vegetarian so no actual parmesan. The supermarket's search results are in basket.txt. Which should I buy to spend the least?",
+  "prompt": "Pasta night for eight on Friday. I need 1.5 kg of penne, 1.2 kg of organic chopped tomatoes and 200 g of vegetarian hard cheese, one of the guests is vegetarian so no actual parmesan. I've attached the supermarket's search results. Which should I buy to spend the least?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "basket.txt": "use-cases/files/002/basket.txt"
