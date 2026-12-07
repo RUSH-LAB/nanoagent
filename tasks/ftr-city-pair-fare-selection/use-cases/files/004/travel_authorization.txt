@@ -8,7 +8,7 @@ Traveler type: Federal civilian employee
 TRIP
 Travel status begins: 2026-11-10 15:00
 Travel status ends: 2026-11-20 20:00
-TDY location: Catania, Italy (OCONUS: State Department rate, not in this snapshot)
+TDY location: Catania, Italy (OCONUS: State Department rate)
 M&IE rate: none listed (outside the continental US)
 
 AIR RESERVATION, ONE WAY OUTBOUND

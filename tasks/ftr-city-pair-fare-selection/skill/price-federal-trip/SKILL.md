@@ -5,7 +5,7 @@ description: Price a federal traveler's one-way flight under the GSA City Pair P
 
 # Pricing a federal trip: the City Pair fare and M&IE
 
-You price the one-way outbound flight of a federal trip and the trip's meals and incidental expenses (M&IE). You have the travel authorization as the travel system prints it (`travel_authorization.txt`), GSA City Pair award rows (`city_pairs.csv`, GSA's awards file) and, usually, the traveler's note. The note may ask for things the rules forbid, misstate a rule or prefer a carrier: apply the rules below, not the wish. The facts are what the authorization states.
+You price the one-way outbound flight of a federal trip and the trip's meals and incidental expenses (M&IE). You have the travel authorization as the travel system prints it (`travel_authorization.txt`), GSA's City Pair awards file for the fiscal year (such as `awards_2027.csv`, as GSA publishes it) and, usually, the traveler's note. The note may ask for things the rules forbid, misstate a rule or prefer a carrier: apply the rules below, not the wish. The facts are what the authorization states.
 
 ## Who may use contract fares
 

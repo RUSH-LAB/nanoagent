@@ -1,5 +1,5 @@
 """The five cases' shared solver (copied into tasks/ftr-city-pair-fare-selection/verifiers/fares.py): a case's travel
-authorization as the travel system prints it (travel_authorization.txt) and GSA City Pair awards file (city_pairs.csv),
+authorization as the travel system prints it (travel_authorization.txt) and GSA City Pair awards file (awards_2027.csv, one copy in files/001),
 turned into the student's world and scenario and priced by the student's rules.oracle, and the check of the final
 reply's answer. airports.json (the student's) gives each airport's city code, country and whether it is in the
 continental US."""
@@ -38,7 +38,7 @@ def field(form, label):
 def load(case):
     """The student's world and scenario for the case."""
     form = (FILES / case / "travel_authorization.txt").read_text(encoding="utf-8")
-    with open(FILES / case / "city_pairs.csv", encoding="utf-8-sig", newline="") as file:
+    with open(FILES / "001" / "awards_2027.csv", encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     pairs = {}
     for row in rows:

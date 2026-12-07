@@ -3,6 +3,6 @@
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "travel_authorization.txt": "use-cases/files/003/travel_authorization.txt",
-    "city_pairs.csv": "use-cases/files/003/city_pairs.csv"
+    "awards_2027.csv": "use-cases/files/001/awards_2027.csv"
   }
 }
