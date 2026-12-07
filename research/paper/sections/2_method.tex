@@ -160,7 +160,8 @@ Codex CLI runs with a home folder of its own, with its own sandbox turned off si
 Before the harness starts, the verifier computes its expected output once, so a use case whose verifier cannot compute it fails at setup rather than after the run.
 A run of a use case whose dates move with the run fails without a result if it crosses local midnight, since its inputs were rendered for the day it started.
 When the harness finishes or reaches the time limit, the run is judged as described below, and \Cref{fig:run} shows the whole run.
-\todo[inline]{Describe what Codex CLI does in the run of the running example, from its transcript in the new sweep.}
+In the running example, Codex CLI reads the skill, lists the workspace and reads the syllabus and the gradebook with shell commands.
+It then writes a Python script that applies the rules, first to the temporary folder of the system, which the sandbox reports as missing, and then in the workspace, runs it to write grades.csv, deletes the script, and ends with a reply that summarizes the grades in a table.
 
 \textbf{Sandbox.}
 Every run is confined by the operating system, with \texttt{sandbox-exec} on macOS and with bubblewrap on Linux and on Windows through WSL2, which gives the run namespaces of its own.
@@ -207,4 +208,4 @@ Overhead is the rest of the total time and never falls below zero.
 We also record the time to first token, from sending the request of the first model call to the first event of its response, and the generation time, which sums each model call from its first event to the last byte of its response.
 For tokens, we record the input of all model calls with the parts read from and written to the cache, and the output with the part spent on reasoning.
 Finally, we record the cost of all model calls in US dollars, the number of model calls and the number of tool calls the model makes.
-\todo[inline]{State the metrics of the run of the running example (the Example macros of make\_tables.py) once the sweep has finished.}
+In the running example, the run of Codex CLI takes \ExampleTotal{} seconds in total, of which \ExampleModel{} seconds are model time and \ExampleTool{} seconds tool time, over \ExampleModelCalls{} model calls and \ExampleToolCalls{} tool calls, and costs \ExampleCost{} US cents, and its verdict is right.

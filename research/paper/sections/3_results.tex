@@ -1,24 +1,51 @@
 \section{Experimental Results}
 \label{sec:results}
 
-\todo[inline]{Table difficulty (tables/difficulty.tex): the number of tasks at each level, the range of the mean tool calls that defines it, and the mean model time, cost and accuracy per run of the Codex CLI agent on its tasks, with the accuracy over all runs. make\_tables.py writes it once the sweep has finished.}
+\begin{table}[ht]
+  \caption{Number of tasks at each difficulty level, by the mean number of tool calls the Codex CLI agent made over the five use cases of a task, with its mean model time and cost per run on the tasks of the level and the share of those runs that are right. Cost is in US cents.}
+  \label{tab:difficulty}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/difficulty}
+\end{table}
 
-\todo[inline]{Table hardness (tables/hardness.tex): for each category, its tasks at each level and the accuracy of the Codex CLI agent on its use cases. make\_tables.py writes it once the sweep has finished.}
+\begin{table*}[ht]
+  \caption{Number of tasks of each category at each difficulty level, and the accuracy of the Codex CLI agent on the use cases of the category.}
+  \label{tab:hardness}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/hardness}
+\end{table*}
 
 We run one agent, Codex CLI with the model \Model{}, whose setup is listed in \Cref{tab:model}.
-It runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}.
+It runs every one of the \NumCases{} use cases once, under the conditions of \Cref{sec:run}, for \NumRuns{} runs in total.
 Since the harness and the model are fixed, the runs differ only in their task, and we use them to ask how hard the tasks are.
-\todo[inline]{State the number of runs (NumRuns) and how many ended in an error before the verifier ran (NumErrors), once the sweep has finished.}
 \todo[inline]{Add more models and harnesses.}
 
 \textbf{Difficulty of the tasks.}
 Tasks differ in how much an agent must do to finish them, from writing a single answer to inspecting several files, querying a service and writing files of its own.
 Since each tool call is one action in the environment, we measure the difficulty of a task by the mean number of tool calls the Codex CLI agent made over its five use cases.
 A task is easy if this mean is at most \EasyBound{}, medium if it is over \EasyBound{} and at most \MediumBound{}, and hard if it is over \MediumBound{}.
-\todo[inline]{Report the number of tasks at each level, their mean model time and cost, and whether both grow with the level, from the difficulty table.}
+\Cref{tab:difficulty} reports the number of tasks at each level.
+Few tasks are easy, \NumEasyTasks{} of \NumTasks{}, and the rest divide almost evenly, with \NumMediumTasks{} medium and \NumHardTasks{} hard.
+The effort grows with the level.
+A run on an easy task spends \EasyModelTime{} seconds of model time and costs \EasyCost{} cents on average, a run on a medium task \MediumModelTime{} seconds and \MediumCost{} cents, and a run on a hard task \HardModelTime{} seconds and \HardCost{} cents, so a hard task takes the agent several times the model time and cost of a medium one.
 
 \textbf{Accuracy.}
-\todo[inline]{Report the accuracy over all use cases (Accuracy) and at each level, and whether it falls as the level rises, from the difficulty table.}
+The agent gets \Accuracy{}\% of the use cases right.
+Accuracy is high at every level, \EasyAccuracy{}\% on easy tasks, \MediumAccuracy{}\% on medium tasks and \HardAccuracy{}\% on hard tasks, and it does not fall as the level rises.
+On these tasks, therefore, the levels separate the agent by effort rather than by correctness: a hard task costs it more model time, tool calls and money, but it is not more likely to be wrong.
+\NumErrors{} runs ended in an error before the verifier ran, and both count as wrong.
+The run on the first use case of arxiv-daily-digest, which asks for the arXiv digest of the researchers a person follows on one date, reached the time limit of \TimeLimit{} seconds, having spent most of it waiting while arXiv answered its queries with a rate limit.
+The run on the third use case of mnist-math, which reads handwritten digits from scanned sheets, viewed the sheets one image at a time until its next model request, carrying every image so far, exceeded the largest request body the model API accepts, which refused it.
 
 \textbf{What makes a task hard.}
-\todo[inline]{From the hardness table and the transcripts, state which categories hold the most hard tasks and the lowest accuracy, and what their tasks require that easy tasks do not.}
+\Cref{tab:hardness} gives the levels by category.
+Research and public data lookup and AI agents and language models hold most of their tasks at the hard level, while finance and commerce and travel and expense policy hold most of theirs at the medium level, and accuracy stays high in every category.
+What a task gives the agent to work with explains much of its level.
+A task that queries a live service is usually hard, as \NumHardLiveTasks{} of the \NumLiveTasks{} such tasks are, since the agent must send its own queries to the service and read its answers.
+An easy task usually starts from the prompt alone, as \NumEasyNoFileTasks{} of the \NumEasyTasks{} easy tasks do, so the agent reads the skill and answers with little else to inspect.
+A task whose dates move with the run is almost always medium, as \NumMediumRelativeTasks{} of the \NumRelativeTasks{} such tasks are, most of them flight bookings or audits under a travel policy.
+The tasks that take the most tool calls make the agent act through an interface step by step, such as clicking moves into a simulated chess app, or read images, such as a sudoku screenshot or scanned digits.

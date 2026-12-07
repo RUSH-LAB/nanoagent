@@ -122,6 +122,7 @@ def settings() -> dict[str, object]:
         "BenchmarkVersion": plugins.benchmark_version(),
         "EntryTypes": len(run.ENTRY_TYPES),
         "MaxParallel": yaml.safe_load((ROOT / "benchmark/sweep.yaml").read_text())["max_parallel"],
+        "TimeLimit": f"{yaml.safe_load((ROOT / 'benchmark/config.yaml').read_text())['timeout']:g}",
         "EasyBound": LEVELS[0][1],
         "MediumBound": LEVELS[1][1],
     }
@@ -284,19 +285,26 @@ def levels(results: list[dict]) -> dict[str, str]:
     return {task: next(name for name, bound in LEVELS if bound is None or mean(made) <= bound) for task, made in calls.items()}
 
 
+def per_level(results: list[dict], level: dict[str, str]) -> dict[str, list[str]]:
+    """Each level's HARNESS mean model seconds, cost in US cents and accuracy per run on its tasks; a level that holds no
+    task has no runs to average, and its cells are a dash."""
+    cells = {}
+    for name, _ in LEVELS:
+        runs = [r for r in results if level[r["run"]["task"]] == name]
+        cells[name] = [f"{mean(r['efficiency']['seconds']['model'] for r in runs):.1f}", f"{100 * mean(r['efficiency']['cost_usd'] for r in runs):.2f}",
+                       accuracy(runs)] if runs else ["--"] * 3
+    return cells
+
+
 def difficulty(results: list[dict], level: dict[str, str]) -> str:
-    """One row per level: its tasks, the range of their mean tool calls and HARNESS's mean model seconds, cost in US cents
-    and accuracy per run on them."""
+    """One row per level: its tasks, the range of their mean tool calls and per_level's cells."""
     lines = ["\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrlrrr@{}}", "\\toprule",
-             "Level & Tasks & Tool calls & Model time (s) & Cost (\\textcent) & Accuracy (\\%) \\\\", "\\midrule"]
+             "Level & Tasks & Tool calls & Model (s) & Cost (\\textcent) & Right (\\%) \\\\", "\\midrule"]
+    cells = per_level(results, level)
     low = None
     for name, bound in LEVELS:
         span = f"Up to {bound}" if low is None else f"Over {low}" if bound is None else f"{low}--{bound}"
-        runs = [r for r in results if level[r["run"]["task"]] == name]
-        # A level that holds no task has no runs to average: its cells are a dash.
-        cells = [f"{mean(r['efficiency']['seconds']['model'] for r in runs):.1f}", f"{100 * mean(r['efficiency']['cost_usd'] for r in runs):.2f}",
-                 accuracy(runs)] if runs else ["--"] * 3
-        lines.append(f"{name} & {list(level.values()).count(name)} & {span} & {' & '.join(cells)} \\\\")
+        lines.append(f"{name} & {list(level.values()).count(name)} & {span} & {' & '.join(cells[name])} \\\\")
         low = bound
     return "\n".join([*lines, "\\midrule", f"All & {len(level)} & & & & {accuracy(results)} \\\\", "\\bottomrule", "\\end{tabular*}"]) + "\n"
 
@@ -321,6 +329,11 @@ def run_numbers(results: list[dict], level: dict[str, str]) -> dict[str, object]
         "NumErrors": len([r for r in results if r["result"]["check"] is None]),
         "Accuracy": accuracy(results),
         **{f"Num{name}Tasks": list(level.values()).count(name) for name, _ in LEVELS},
+        **{f"{name}{key}": value for name, cells in per_level(results, level).items() for key, value in zip(("ModelTime", "Cost", "Accuracy"), cells)},
+        # What the tasks at a level hold: a live service, starting files, dates that move with the run.
+        "NumHardLiveTasks": len([task for task in level if level[task] == "Hard" and any(case.hosts for case in plugins.use_cases(task))]),
+        "NumEasyNoFileTasks": len([task for task in level if level[task] == "Easy" and not any(case.files for case in plugins.use_cases(task))]),
+        "NumMediumRelativeTasks": len([task for task in level if level[task] == "Medium" and any(case.relative for case in plugins.use_cases(task))]),
         "ExampleTotal": f"{spent['seconds']['total']:.1f}",
         "ExampleModel": f"{spent['seconds']['model']:.1f}",
         "ExampleTool": f"{spent['seconds']['tools']:.1f}",
