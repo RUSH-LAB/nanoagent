@@ -1,25 +1,25 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-APLJ-PANM,Kenya Airways,Economy,1048.00,KQ 117,GVA,{{+19d}} 10:05,NBO,{{+19d}} 20:05,9h 00m
-APLJ-PANM,Kenya Airways,Economy,1048.00,KQ 362,NBO,{{+20d}} 14:25,MGQ,{{+20d}} 16:05,1h 40m
-GFNC-ELBA,Kenya Airways,Business,3760.00,KQ 117,GVA,{{+19d}} 10:05,NBO,{{+19d}} 20:05,9h 00m
-GFNC-ELBA,Kenya Airways,Business,3760.00,KQ 362,NBO,{{+20d}} 14:25,MGQ,{{+20d}} 16:05,1h 40m
-FELD-NAGC,Turkish Airlines,Economy,1156.00,TK 1918,GVA,{{+19d}} 11:30,IST,{{+19d}} 15:40,3h 10m
-FELD-NAGC,Turkish Airlines,Economy,1156.00,TK 655,IST,{{+20d}} 06:40,MGQ,{{+20d}} 12:30,5h 50m
-MANB-DEHA,Turkish Airlines,Business,4140.00,TK 1918,GVA,{{+19d}} 11:30,IST,{{+19d}} 15:40,3h 10m
-MANB-DEHA,Turkish Airlines,Business,4140.00,TK 655,IST,{{+20d}} 06:40,MGQ,{{+20d}} 12:30,5h 50m
-MCAL-JLLM,EgyptAir,Economy,995.00,MS 780,GVA,{{+19d}} 12:50,CAI,{{+19d}} 17:55,4h 05m
-MCAL-JLLM,EgyptAir,Economy,995.00,MS 851,CAI,{{+20d}} 15:35,MGQ,{{+20d}} 20:55,5h 20m
-IADL-OKDJ,EgyptAir,Business,3580.00,MS 780,GVA,{{+19d}} 12:50,CAI,{{+19d}} 17:55,4h 05m
-IADL-OKDJ,EgyptAir,Business,3580.00,MS 851,CAI,{{+20d}} 15:35,MGQ,{{+20d}} 20:55,5h 20m
-EHDF-BGON,Emirates,Economy,1189.00,EK 88,GVA,{{+19d}} 14:00,DXB,{{+19d}} 22:15,6h 15m
-EHDF-BGON,flydubai,Economy,1189.00,FZ 661,DXB,{{+20d}} 11:25,MGQ,{{+20d}} 15:15,4h 50m
-KFCN-MOAI,Emirates,Business,4260.00,EK 88,GVA,{{+19d}} 14:00,DXB,{{+19d}} 22:15,6h 15m
-KFCN-MOAI,flydubai,Business,4260.00,FZ 661,DXB,{{+20d}} 11:25,MGQ,{{+20d}} 15:15,4h 50m
-DKPG-OAOA,Qatar Airways,Economy,1123.00,QR 96,GVA,{{+19d}} 15:10,DOH,{{+19d}} 22:10,6h 00m
-DKPG-OAOA,Qatar Airways,Economy,1123.00,QR 1371,DOH,{{+20d}} 10:11,MGQ,{{+20d}} 15:11,5h 00m
-KMPK-FBKG,Qatar Airways,Business,4020.00,QR 96,GVA,{{+19d}} 15:10,DOH,{{+19d}} 22:10,6h 00m
-KMPK-FBKG,Qatar Airways,Business,4020.00,QR 1371,DOH,{{+20d}} 10:11,MGQ,{{+20d}} 15:11,5h 00m
-EGMI-PFON,Ethiopian Airlines,Economy,1214.00,ET 731,GVA,{{+19d}} 21:40,ADD,{{+20d}} 05:20,6h 40m
-EGMI-PFON,Ethiopian Airlines,Economy,1214.00,ET 380,ADD,{{+20d}} 22:00,MGQ,{{+21d}} 00:00,2h 00m
-OMGM-MANI,Ethiopian Airlines,Business,4370.00,ET 731,GVA,{{+19d}} 21:40,ADD,{{+20d}} 05:20,6h 40m
-OMGM-MANI,Ethiopian Airlines,Business,4370.00,ET 380,ADD,{{+20d}} 22:00,MGQ,{{+21d}} 00:00,2h 00m
+APLJ-PANM,Kenya Airways,Economy,1048.00,KQ 117,GVA,{{+19d>work}} 10:05,NBO,{{+19d>work}} 20:05,9h 00m
+APLJ-PANM,Kenya Airways,Economy,1048.00,KQ 362,NBO,{{+19d>work+1d}} 14:25,MGQ,{{+19d>work+1d}} 16:05,1h 40m
+GFNC-ELBA,Kenya Airways,Business,3760.00,KQ 117,GVA,{{+19d>work}} 10:05,NBO,{{+19d>work}} 20:05,9h 00m
+GFNC-ELBA,Kenya Airways,Business,3760.00,KQ 362,NBO,{{+19d>work+1d}} 14:25,MGQ,{{+19d>work+1d}} 16:05,1h 40m
+FELD-NAGC,Turkish Airlines,Economy,1156.00,TK 1918,GVA,{{+19d>work}} 11:30,IST,{{+19d>work}} 15:40,3h 10m
+FELD-NAGC,Turkish Airlines,Economy,1156.00,TK 655,IST,{{+19d>work+1d}} 06:40,MGQ,{{+19d>work+1d}} 12:30,5h 50m
+MANB-DEHA,Turkish Airlines,Business,4140.00,TK 1918,GVA,{{+19d>work}} 11:30,IST,{{+19d>work}} 15:40,3h 10m
+MANB-DEHA,Turkish Airlines,Business,4140.00,TK 655,IST,{{+19d>work+1d}} 06:40,MGQ,{{+19d>work+1d}} 12:30,5h 50m
+MCAL-JLLM,EgyptAir,Economy,995.00,MS 780,GVA,{{+19d>work}} 12:50,CAI,{{+19d>work}} 17:55,4h 05m
+MCAL-JLLM,EgyptAir,Economy,995.00,MS 851,CAI,{{+19d>work+1d}} 15:35,MGQ,{{+19d>work+1d}} 20:55,5h 20m
+IADL-OKDJ,EgyptAir,Business,3580.00,MS 780,GVA,{{+19d>work}} 12:50,CAI,{{+19d>work}} 17:55,4h 05m
+IADL-OKDJ,EgyptAir,Business,3580.00,MS 851,CAI,{{+19d>work+1d}} 15:35,MGQ,{{+19d>work+1d}} 20:55,5h 20m
+EHDF-BGON,Emirates,Economy,1189.00,EK 88,GVA,{{+19d>work}} 14:00,DXB,{{+19d>work}} 22:15,6h 15m
+EHDF-BGON,flydubai,Economy,1189.00,FZ 661,DXB,{{+19d>work+1d}} 11:25,MGQ,{{+19d>work+1d}} 15:15,4h 50m
+KFCN-MOAI,Emirates,Business,4260.00,EK 88,GVA,{{+19d>work}} 14:00,DXB,{{+19d>work}} 22:15,6h 15m
+KFCN-MOAI,flydubai,Business,4260.00,FZ 661,DXB,{{+19d>work+1d}} 11:25,MGQ,{{+19d>work+1d}} 15:15,4h 50m
+DKPG-OAOA,Qatar Airways,Economy,1123.00,QR 96,GVA,{{+19d>work}} 15:10,DOH,{{+19d>work}} 22:10,6h 00m
+DKPG-OAOA,Qatar Airways,Economy,1123.00,QR 1371,DOH,{{+19d>work+1d}} 10:11,MGQ,{{+19d>work+1d}} 15:11,5h 00m
+KMPK-FBKG,Qatar Airways,Business,4020.00,QR 96,GVA,{{+19d>work}} 15:10,DOH,{{+19d>work}} 22:10,6h 00m
+KMPK-FBKG,Qatar Airways,Business,4020.00,QR 1371,DOH,{{+19d>work+1d}} 10:11,MGQ,{{+19d>work+1d}} 15:11,5h 00m
+EGMI-PFON,Ethiopian Airlines,Economy,1214.00,ET 731,GVA,{{+19d>work}} 21:40,ADD,{{+19d>work+1d}} 05:20,6h 40m
+EGMI-PFON,Ethiopian Airlines,Economy,1214.00,ET 380,ADD,{{+19d>work+1d}} 22:00,MGQ,{{+19d>work+2d}} 00:00,2h 00m
+OMGM-MANI,Ethiopian Airlines,Business,4370.00,ET 731,GVA,{{+19d>work}} 21:40,ADD,{{+19d>work+1d}} 05:20,6h 40m
+OMGM-MANI,Ethiopian Airlines,Business,4370.00,ET 380,ADD,{{+19d>work+1d}} 22:00,MGQ,{{+19d>work+2d}} 00:00,2h 00m

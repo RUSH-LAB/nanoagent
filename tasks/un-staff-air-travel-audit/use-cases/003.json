@@ -1,5 +1,5 @@
 {
-  "prompt": "audit please: aisha bello, P-3 at UN-Habitat in nairobi, official business, she's speaking on a panel at UN Headquarters in new york. business on the kenya airways nonstop, KQ 2 to JFK on {{+17d|%B %-d}}. request went in on {{-3d|%B %-d}} and the ticket is being issued today. options from the booking tool attached",
+  "prompt": "audit please: aisha bello, P-3 at UN-Habitat in nairobi, official business, she's speaking on a panel at UN Headquarters in new york. business on the kenya airways nonstop, KQ 2 to JFK on {{+17d|%B %-d}}. request went in on {{-3d>work|%B %-d}} and the ticket is being issued today. options from the booking tool attached",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

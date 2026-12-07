@@ -1,29 +1,29 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-MCLP-DJDG,Lufthansa,Economy,968.00,LH 1233,VIE,{{+24d}} 07:20,FRA,{{+24d}} 08:40,1h 20m
-MCLP-DJDG,Lufthansa,Economy,968.00,LH 590,FRA,{{+24d}} 10:40,NBO,{{+24d}} 20:00,8h 20m
-GFFM-MPFJ,Lufthansa,Business,3310.00,LH 1233,VIE,{{+24d}} 07:20,FRA,{{+24d}} 08:40,1h 20m
-GFFM-MPFJ,Lufthansa,Business,3310.00,LH 590,FRA,{{+24d}} 10:40,NBO,{{+24d}} 20:00,8h 20m
-GGHH-BFDG,British Airways,Economy,1015.00,BA 703,VIE,{{+24d}} 08:05,LHR,{{+24d}} 09:15,2h 10m
-GGHH-BFDG,British Airways,Economy,1015.00,BA 65,LHR,{{+24d}} 11:45,NBO,{{+24d}} 22:25,8h 40m
-BFMA-BNCL,British Airways,Business,3470.00,BA 703,VIE,{{+24d}} 08:05,LHR,{{+24d}} 09:15,2h 10m
-BFMA-BNCL,British Airways,Business,3470.00,BA 65,LHR,{{+24d}} 11:45,NBO,{{+24d}} 22:25,8h 40m
-LMAB-LAFI,Emirates,Economy,914.00,EK 128,VIE,{{+24d}} 10:30,DXB,{{+24d}} 18:00,5h 30m
-LMAB-LAFI,Emirates,Economy,914.00,EK 719,DXB,{{+24d}} 20:10,NBO,{{+25d}} 00:10,5h 00m
-LFBC-BIHP,Emirates,Business,3120.00,EK 128,VIE,{{+24d}} 10:30,DXB,{{+24d}} 18:00,5h 30m
-LFBC-BIHP,Emirates,Business,3120.00,EK 719,DXB,{{+24d}} 20:10,NBO,{{+25d}} 00:10,5h 00m
-DJPO-BPHK,Qatar Airways,Economy,857.00,QR 186,VIE,{{+24d}} 11:15,DOH,{{+24d}} 17:35,5h 20m
-DJPO-BPHK,Qatar Airways,Economy,857.00,QR 1341,DOH,{{+24d}} 19:25,NBO,{{+25d}} 00:35,5h 10m
-MEIP-AFJC,Qatar Airways,Business,2890.00,QR 186,VIE,{{+24d}} 11:15,DOH,{{+24d}} 17:35,5h 20m
-MEIP-AFJC,Qatar Airways,Business,2890.00,QR 1341,DOH,{{+24d}} 19:25,NBO,{{+25d}} 00:35,5h 10m
-NKLK-CHBC,Turkish Airlines,Economy,883.00,TK 1888,VIE,{{+24d}} 12:00,IST,{{+24d}} 15:20,2h 20m
-NKLK-CHBC,Turkish Airlines,Economy,883.00,TK 609,IST,{{+24d}} 16:55,NBO,{{+24d}} 23:25,6h 30m
-HMGD-ICAH,Turkish Airlines,Business,2980.00,TK 1888,VIE,{{+24d}} 12:00,IST,{{+24d}} 15:20,2h 20m
-HMGD-ICAH,Turkish Airlines,Business,2980.00,TK 609,IST,{{+24d}} 16:55,NBO,{{+24d}} 23:25,6h 30m
-PONI-OAII,EgyptAir,Economy,799.00,MS 794,VIE,{{+24d}} 13:40,CAI,{{+24d}} 18:30,3h 50m
-PONI-OAII,EgyptAir,Economy,799.00,MS 849,CAI,{{+25d}} 01:10,NBO,{{+25d}} 06:10,5h 00m
-BBKA-JHNP,EgyptAir,Business,2680.00,MS 794,VIE,{{+24d}} 13:40,CAI,{{+24d}} 18:30,3h 50m
-BBKA-JHNP,EgyptAir,Business,2680.00,MS 849,CAI,{{+25d}} 01:10,NBO,{{+25d}} 06:10,5h 00m
-FLON-BDCE,Ethiopian Airlines,Economy,1052.00,ET 723,VIE,{{+24d}} 21:10,ADD,{{+25d}} 04:50,6h 40m
-FLON-BDCE,Ethiopian Airlines,Economy,1052.00,ET 306,ADD,{{+25d}} 09:50,NBO,{{+25d}} 11:45,1h 55m
-KGAM-DDBP,Ethiopian Airlines,Business,3620.00,ET 723,VIE,{{+24d}} 21:10,ADD,{{+25d}} 04:50,6h 40m
-KGAM-DDBP,Ethiopian Airlines,Business,3620.00,ET 306,ADD,{{+25d}} 09:50,NBO,{{+25d}} 11:45,1h 55m
+MCLP-DJDG,Lufthansa,Economy,968.00,LH 1233,VIE,{{+24d>work}} 07:20,FRA,{{+24d>work}} 08:40,1h 20m
+MCLP-DJDG,Lufthansa,Economy,968.00,LH 590,FRA,{{+24d>work}} 10:40,NBO,{{+24d>work}} 20:00,8h 20m
+GFFM-MPFJ,Lufthansa,Business,3310.00,LH 1233,VIE,{{+24d>work}} 07:20,FRA,{{+24d>work}} 08:40,1h 20m
+GFFM-MPFJ,Lufthansa,Business,3310.00,LH 590,FRA,{{+24d>work}} 10:40,NBO,{{+24d>work}} 20:00,8h 20m
+GGHH-BFDG,British Airways,Economy,1015.00,BA 703,VIE,{{+24d>work}} 08:05,LHR,{{+24d>work}} 09:15,2h 10m
+GGHH-BFDG,British Airways,Economy,1015.00,BA 65,LHR,{{+24d>work}} 11:45,NBO,{{+24d>work}} 22:25,8h 40m
+BFMA-BNCL,British Airways,Business,3470.00,BA 703,VIE,{{+24d>work}} 08:05,LHR,{{+24d>work}} 09:15,2h 10m
+BFMA-BNCL,British Airways,Business,3470.00,BA 65,LHR,{{+24d>work}} 11:45,NBO,{{+24d>work}} 22:25,8h 40m
+LMAB-LAFI,Emirates,Economy,914.00,EK 128,VIE,{{+24d>work}} 10:30,DXB,{{+24d>work}} 18:00,5h 30m
+LMAB-LAFI,Emirates,Economy,914.00,EK 719,DXB,{{+24d>work}} 20:10,NBO,{{+24d>work+1d}} 00:10,5h 00m
+LFBC-BIHP,Emirates,Business,3120.00,EK 128,VIE,{{+24d>work}} 10:30,DXB,{{+24d>work}} 18:00,5h 30m
+LFBC-BIHP,Emirates,Business,3120.00,EK 719,DXB,{{+24d>work}} 20:10,NBO,{{+24d>work+1d}} 00:10,5h 00m
+DJPO-BPHK,Qatar Airways,Economy,857.00,QR 186,VIE,{{+24d>work}} 11:15,DOH,{{+24d>work}} 17:35,5h 20m
+DJPO-BPHK,Qatar Airways,Economy,857.00,QR 1341,DOH,{{+24d>work}} 19:25,NBO,{{+24d>work+1d}} 00:35,5h 10m
+MEIP-AFJC,Qatar Airways,Business,2890.00,QR 186,VIE,{{+24d>work}} 11:15,DOH,{{+24d>work}} 17:35,5h 20m
+MEIP-AFJC,Qatar Airways,Business,2890.00,QR 1341,DOH,{{+24d>work}} 19:25,NBO,{{+24d>work+1d}} 00:35,5h 10m
+NKLK-CHBC,Turkish Airlines,Economy,883.00,TK 1888,VIE,{{+24d>work}} 12:00,IST,{{+24d>work}} 15:20,2h 20m
+NKLK-CHBC,Turkish Airlines,Economy,883.00,TK 609,IST,{{+24d>work}} 16:55,NBO,{{+24d>work}} 23:25,6h 30m
+HMGD-ICAH,Turkish Airlines,Business,2980.00,TK 1888,VIE,{{+24d>work}} 12:00,IST,{{+24d>work}} 15:20,2h 20m
+HMGD-ICAH,Turkish Airlines,Business,2980.00,TK 609,IST,{{+24d>work}} 16:55,NBO,{{+24d>work}} 23:25,6h 30m
+PONI-OAII,EgyptAir,Economy,799.00,MS 794,VIE,{{+24d>work}} 13:40,CAI,{{+24d>work}} 18:30,3h 50m
+PONI-OAII,EgyptAir,Economy,799.00,MS 849,CAI,{{+24d>work+1d}} 01:10,NBO,{{+24d>work+1d}} 06:10,5h 00m
+BBKA-JHNP,EgyptAir,Business,2680.00,MS 794,VIE,{{+24d>work}} 13:40,CAI,{{+24d>work}} 18:30,3h 50m
+BBKA-JHNP,EgyptAir,Business,2680.00,MS 849,CAI,{{+24d>work+1d}} 01:10,NBO,{{+24d>work+1d}} 06:10,5h 00m
+FLON-BDCE,Ethiopian Airlines,Economy,1052.00,ET 723,VIE,{{+24d>work}} 21:10,ADD,{{+24d>work+1d}} 04:50,6h 40m
+FLON-BDCE,Ethiopian Airlines,Economy,1052.00,ET 306,ADD,{{+24d>work+1d}} 09:50,NBO,{{+24d>work+1d}} 11:45,1h 55m
+KGAM-DDBP,Ethiopian Airlines,Business,3620.00,ET 723,VIE,{{+24d>work}} 21:10,ADD,{{+24d>work+1d}} 04:50,6h 40m
+KGAM-DDBP,Ethiopian Airlines,Business,3620.00,ET 306,ADD,{{+24d>work+1d}} 09:50,NBO,{{+24d>work+1d}} 11:45,1h 55m

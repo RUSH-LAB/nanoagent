@@ -1,27 +1,27 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-ACCM-FOEL,ITA Airways,Economy,526.00,AZ 573,GVA,{{+19d}} 06:30,FCO,{{+19d}} 08:05,1h 35m
-ACCM-FOEL,ITA Airways,Economy,526.00,AZ 828,FCO,{{+19d}} 10:05,AMM,{{+19d}} 14:40,3h 35m
-HCBM-JCDD,ITA Airways,Business,1630.00,AZ 573,GVA,{{+19d}} 06:30,FCO,{{+19d}} 08:05,1h 35m
-HCBM-JCDD,ITA Airways,Business,1630.00,AZ 828,FCO,{{+19d}} 10:05,AMM,{{+19d}} 14:40,3h 35m
-OHIP-ADPN,Turkish Airlines,Economy,448.00,TK 1922,GVA,{{+19d}} 07:10,IST,{{+19d}} 11:20,3h 10m
-OHIP-ADPN,Turkish Airlines,Economy,448.00,TK 812,IST,{{+19d}} 13:39,AMM,{{+19d}} 16:39,3h 00m
-LIMA-PIHB,Turkish Airlines,Business,1420.00,TK 1922,GVA,{{+19d}} 07:10,IST,{{+19d}} 11:20,3h 10m
-LIMA-PIHB,Turkish Airlines,Business,1420.00,TK 812,IST,{{+19d}} 13:39,AMM,{{+19d}} 16:39,3h 00m
-CEPN-LMAF,Lufthansa,Economy,584.00,LH 1209,GVA,{{+19d}} 08:05,FRA,{{+19d}} 09:05,1h 00m
-CEPN-LMAF,Lufthansa,Economy,584.00,LH 692,FRA,{{+19d}} 10:55,AMM,{{+19d}} 16:05,4h 10m
-MBFL-PDFG,Lufthansa,Business,1810.00,LH 1209,GVA,{{+19d}} 08:05,FRA,{{+19d}} 09:05,1h 00m
-MBFL-PDFG,Lufthansa,Business,1810.00,LH 692,FRA,{{+19d}} 10:55,AMM,{{+19d}} 16:05,4h 10m
-JDPP-BHHL,Royal Jordanian,Economy,612.00,RJ 136,GVA,{{+19d}} 09:00,AMM,{{+19d}} 14:30,4h 30m
-EKEB-OIHL,Royal Jordanian,Business,1880.00,RJ 136,GVA,{{+19d}} 09:00,AMM,{{+19d}} 14:30,4h 30m
-CBGL-JIGG,Austrian Airlines,Economy,569.00,OS 576,GVA,{{+19d}} 10:15,VIE,{{+19d}} 11:50,1h 35m
-CBGL-JIGG,Austrian Airlines,Economy,569.00,OS 851,VIE,{{+19d}} 14:20,AMM,{{+19d}} 19:00,3h 40m
-DIFG-HLJB,Austrian Airlines,Business,1750.00,OS 576,GVA,{{+19d}} 10:15,VIE,{{+19d}} 11:50,1h 35m
-DIFG-HLJB,Austrian Airlines,Business,1750.00,OS 851,VIE,{{+19d}} 14:20,AMM,{{+19d}} 19:00,3h 40m
-JMPJ-AJLL,EgyptAir,Economy,413.00,MS 780,GVA,{{+19d}} 12:40,CAI,{{+19d}} 17:45,4h 05m
-JMPJ-AJLL,EgyptAir,Economy,413.00,MS 715,CAI,{{+19d}} 21:05,AMM,{{+19d}} 22:35,1h 30m
-OOBN-KJLO,EgyptAir,Business,1310.00,MS 780,GVA,{{+19d}} 12:40,CAI,{{+19d}} 17:45,4h 05m
-OOBN-KJLO,EgyptAir,Business,1310.00,MS 715,CAI,{{+19d}} 21:05,AMM,{{+19d}} 22:35,1h 30m
-EMMD-ENCJ,Qatar Airways,Economy,389.00,QR 98,GVA,{{+19d}} 14:30,DOH,{{+19d}} 21:30,6h 00m
-EMMD-ENCJ,Qatar Airways,Economy,389.00,QR 402,DOH,{{+20d}} 00:30,AMM,{{+20d}} 03:30,3h 00m
-CIPO-ENIF,Qatar Airways,Business,1240.00,QR 98,GVA,{{+19d}} 14:30,DOH,{{+19d}} 21:30,6h 00m
-CIPO-ENIF,Qatar Airways,Business,1240.00,QR 402,DOH,{{+20d}} 00:30,AMM,{{+20d}} 03:30,3h 00m
+ACCM-FOEL,ITA Airways,Economy,526.00,AZ 573,GVA,{{+19d>work}} 06:30,FCO,{{+19d>work}} 08:05,1h 35m
+ACCM-FOEL,ITA Airways,Economy,526.00,AZ 828,FCO,{{+19d>work}} 10:05,AMM,{{+19d>work}} 14:40,3h 35m
+HCBM-JCDD,ITA Airways,Business,1630.00,AZ 573,GVA,{{+19d>work}} 06:30,FCO,{{+19d>work}} 08:05,1h 35m
+HCBM-JCDD,ITA Airways,Business,1630.00,AZ 828,FCO,{{+19d>work}} 10:05,AMM,{{+19d>work}} 14:40,3h 35m
+OHIP-ADPN,Turkish Airlines,Economy,448.00,TK 1922,GVA,{{+19d>work}} 07:10,IST,{{+19d>work}} 11:20,3h 10m
+OHIP-ADPN,Turkish Airlines,Economy,448.00,TK 812,IST,{{+19d>work}} 13:39,AMM,{{+19d>work}} 16:39,3h 00m
+LIMA-PIHB,Turkish Airlines,Business,1420.00,TK 1922,GVA,{{+19d>work}} 07:10,IST,{{+19d>work}} 11:20,3h 10m
+LIMA-PIHB,Turkish Airlines,Business,1420.00,TK 812,IST,{{+19d>work}} 13:39,AMM,{{+19d>work}} 16:39,3h 00m
+CEPN-LMAF,Lufthansa,Economy,584.00,LH 1209,GVA,{{+19d>work}} 08:05,FRA,{{+19d>work}} 09:05,1h 00m
+CEPN-LMAF,Lufthansa,Economy,584.00,LH 692,FRA,{{+19d>work}} 10:55,AMM,{{+19d>work}} 16:05,4h 10m
+MBFL-PDFG,Lufthansa,Business,1810.00,LH 1209,GVA,{{+19d>work}} 08:05,FRA,{{+19d>work}} 09:05,1h 00m
+MBFL-PDFG,Lufthansa,Business,1810.00,LH 692,FRA,{{+19d>work}} 10:55,AMM,{{+19d>work}} 16:05,4h 10m
+JDPP-BHHL,Royal Jordanian,Economy,612.00,RJ 136,GVA,{{+19d>work}} 09:00,AMM,{{+19d>work}} 14:30,4h 30m
+EKEB-OIHL,Royal Jordanian,Business,1880.00,RJ 136,GVA,{{+19d>work}} 09:00,AMM,{{+19d>work}} 14:30,4h 30m
+CBGL-JIGG,Austrian Airlines,Economy,569.00,OS 576,GVA,{{+19d>work}} 10:15,VIE,{{+19d>work}} 11:50,1h 35m
+CBGL-JIGG,Austrian Airlines,Economy,569.00,OS 851,VIE,{{+19d>work}} 14:20,AMM,{{+19d>work}} 19:00,3h 40m
+DIFG-HLJB,Austrian Airlines,Business,1750.00,OS 576,GVA,{{+19d>work}} 10:15,VIE,{{+19d>work}} 11:50,1h 35m
+DIFG-HLJB,Austrian Airlines,Business,1750.00,OS 851,VIE,{{+19d>work}} 14:20,AMM,{{+19d>work}} 19:00,3h 40m
+JMPJ-AJLL,EgyptAir,Economy,413.00,MS 780,GVA,{{+19d>work}} 12:40,CAI,{{+19d>work}} 17:45,4h 05m
+JMPJ-AJLL,EgyptAir,Economy,413.00,MS 715,CAI,{{+19d>work}} 21:05,AMM,{{+19d>work}} 22:35,1h 30m
+OOBN-KJLO,EgyptAir,Business,1310.00,MS 780,GVA,{{+19d>work}} 12:40,CAI,{{+19d>work}} 17:45,4h 05m
+OOBN-KJLO,EgyptAir,Business,1310.00,MS 715,CAI,{{+19d>work}} 21:05,AMM,{{+19d>work}} 22:35,1h 30m
+EMMD-ENCJ,Qatar Airways,Economy,389.00,QR 98,GVA,{{+19d>work}} 14:30,DOH,{{+19d>work}} 21:30,6h 00m
+EMMD-ENCJ,Qatar Airways,Economy,389.00,QR 402,DOH,{{+19d>work+1d}} 00:30,AMM,{{+19d>work+1d}} 03:30,3h 00m
+CIPO-ENIF,Qatar Airways,Business,1240.00,QR 98,GVA,{{+19d>work}} 14:30,DOH,{{+19d>work}} 21:30,6h 00m
+CIPO-ENIF,Qatar Airways,Business,1240.00,QR 402,DOH,{{+19d>work+1d}} 00:30,AMM,{{+19d>work+1d}} 03:30,3h 00m
