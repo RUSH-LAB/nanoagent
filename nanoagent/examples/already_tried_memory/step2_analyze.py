@@ -71,6 +71,8 @@ class Row(Output):
     blocked: int
     overrides: int
     notes: int
+    # Notes that name an action an earlier attempt failed at (persisting conditions only).
+    past_notes: int
     # Refusals of a pair neither this run took nor an earlier trial of the chain saw fail.
     false_blocks: int
     shortest: int
@@ -152,14 +154,16 @@ def _row(cells: Path, cell: Cell, site: Any, websim: Any, failed_before: set[tup
         if _failed(content):
             failed.add(pair)
     failed_before |= failed
-    notes = sum(PREFIX in str(step.get("message")) for step in trajectory.steps if step.get("source") == "user")
+    user = [str(step.get("message")) for step in trajectory.steps if step.get("source") == "user"]
+    notes = sum(PREFIX in message for message in user)
+    past_notes = sum(PREFIX in message and "earlier attempt" in message for message in user)
     success = verdict is not None and verdict.valid
     failure = "" if success else ("not submitted" if verdict is None else verdict.message)
     return Row(
         cell.condition, cell.plugin, cell.task, cell.seed, cell.trial, cell.model, success, failure,
         metrics["total_prompt_tokens"], metrics.get("total_cached_tokens") or 0, metrics["total_completion_tokens"],
         cell.wall_s, len(_acts(trajectory)) - blocked, repeats, failed_repeats, blocked, overrides, notes,
-        false_blocks, websim.shortest_steps(site),
+        past_notes, false_blocks, websim.shortest_steps(site),
     )
 
 

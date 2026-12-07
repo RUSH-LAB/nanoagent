@@ -219,10 +219,11 @@ class RunGrid(Run):
         results = [r for step in trajectory["steps"] for r in ((step.get("observation") or {}).get("results") or [])]
         blocked = sum(str(r.get("content", "")).startswith(PREFIX) for r in results)
         notes = sum(PREFIX in str(step.get("message")) for step in trajectory["steps"] if step.get("source") == "user")
+        past = sum("earlier attempt" in str(step.get("message")) for step in trajectory["steps"] if step.get("source") == "user")
         print(
             f"{condition:12s} {plugin:26s} seed {seed} trial {trial}: {result}{'' if verdict is None else (' valid' if verdict.valid else ' INVALID')} {wall:.0f}s"
             f" | in={metrics['total_prompt_tokens']} cached={metrics.get('total_cached_tokens') or 0} out={metrics['total_completion_tokens']}"
-            f" acts={len(calls)} blocked={blocked} notes={notes}",
+            f" acts={len(calls)} blocked={blocked} notes={notes} past={past}",
             flush=True,
         )
 
