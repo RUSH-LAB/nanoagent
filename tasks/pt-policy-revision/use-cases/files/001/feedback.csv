@@ -1,0 +1,11 @@
+id,strength,correct,decided_at,resolved_at,split
+a1,10,true,2026-09-01T00:00:00Z,2026-09-02T00:00:00Z,calibration
+b2,20,false,2026-09-02T00:00:00Z,2026-09-03T00:00:00Z,calibration
+c3,50,false,2026-09-03T00:00:00Z,2026-09-04T00:00:00Z,calibration
+d4,55,true,2026-09-04T00:00:00Z,2026-09-05T00:00:00Z,calibration
+e5,58,true,2026-09-05T00:00:00Z,2026-09-06T00:00:00Z,calibration
+f6,62,true,2026-09-06T00:00:00Z,2026-09-07T00:00:00Z,calibration
+g7,85,false,2026-09-07T00:00:00Z,2026-09-08T00:00:00Z,calibration
+h8,90,true,2026-09-08T00:00:00Z,2026-09-09T00:00:00Z,calibration
+i9,5,true,2026-09-09T00:00:00Z,2026-09-10T00:00:00Z,holdout
+j10,95,false,2026-09-30T00:00:00Z,2026-10-05T00:00:00Z,calibration

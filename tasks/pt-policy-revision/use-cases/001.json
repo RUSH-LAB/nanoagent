@@ -1,0 +1,7 @@
+{
+  "prompt": "Need to revisit our signal confidence threshold. The feedback so far is in feedback.csv. Revising as of 2026-10-01T00:00:00Z. Candidates are 0, 40, 70, 100 and 101, and we're at 70 now. What should it be?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "feedback.csv": "use-cases/files/001/feedback.csv"
+  }
+}

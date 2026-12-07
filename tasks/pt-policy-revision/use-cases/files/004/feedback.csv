@@ -1,0 +1,4 @@
+id,strength,correct,decided_at,resolved_at,split
+p1,80,true,2026-11-20T00:00:00Z,2026-11-28T00:00:00Z,calibration
+p2,60,false,2026-11-21T00:00:00Z,2026-11-29T00:00:00Z,calibration
+p3,90,true,2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,holdout

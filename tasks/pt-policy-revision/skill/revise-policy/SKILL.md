@@ -17,12 +17,14 @@ Each feedback row has an id, a signal strength (a whole number 0–100), whether
    Costs are whole numbers. With no kept rows, every candidate costs 0.
 3. Choose the candidate with the lowest cost. On a tie, choose the one closest to the current threshold; if still tied, the smaller threshold.
 
-## Result
+## Output format
 
-End the reply with these lines: the chosen threshold, one `Cost at` line per candidate in ascending threshold order, and the ids of the kept rows sorted as plain text (character by character, so `t10` comes before `t2`), comma-separated, or `none` if there are none.
+Explain briefly, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own: the chosen threshold, one `Cost at` line per candidate in ascending threshold order, and the ids of the kept rows sorted as plain text (character by character, so `t10` comes before `t2`), separated by `, `, or `none` if there are none.
 
 ```
+<answer>
 Chosen threshold: <threshold>
 Cost at <threshold>: <cost>
 Rows used: <id>, <id>, ...
+</answer>
 ```
