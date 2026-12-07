@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you pull the trade vintage as of the end of June 30, 2026, 23:59:59 UTC? I need exports, imports and the inventory change series. Our release log is attached. Heads up, the imports desk sent two revisions at the same moment that day, so go by our usual tie rules.",
+  "prompt": "Can you pull the trade vintage as of the end of June 30, 2026, 23:59:59 UTC? I need exports, imports and the inventory change series. Our release log is attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "release_log.csv": "use-cases/files/004/release_log.csv"
