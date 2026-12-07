@@ -1,163 +1,115 @@
-Published: 2025-12-18 16:30 ET
-Fastenal Company Declares Quarterly Cash Dividend
-
-Fastenal Company (Nasdaq: FAST) today declared a quarterly cash dividend of $1.22 per share, payable on Monday, January 26, 2026 to shareholders of record as of Wednesday, January 7, 2026. The ex-dividend date is Wednesday, January 7, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-23 16:30 ET
-Verisk Analytics, Inc. Declares Quarterly Cash Dividend
-
-Verisk Analytics, Inc. (Nasdaq: VRSK) today declared a quarterly cash dividend of $1.52 per share, payable on Tuesday, January 27, 2026 to shareholders of record as of Monday, January 12, 2026. The ex-dividend date is Monday, January 12, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-24 20:10 ET
-Old Dominion Freight Line, Inc. Announces Stock Split
-
-Old Dominion Freight Line, Inc. (Nasdaq: ODFL) today announced that its Board of Directors approved a 25% stock dividend on its common stock. Shareholders of record as of the close of business on Wednesday, December 31, 2025 will receive 25% more shares, distributed after the close of trading on Tuesday, January 6, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-25 16:00 ET
-Linde plc Declares Special Cash Dividend
-
-Linde plc (Nasdaq: LIN) today declared a special one-time cash dividend of $1.27 per share, payable on Friday, January 30, 2026 to shareholders of record as of Friday, January 9, 2026. The ex-dividend date is Friday, January 9, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-25 17:00 ET
-Microsoft Corporation Announces Stock Split
-
-Microsoft Corporation (Nasdaq: MSFT) today announced that its Board of Directors approved a forward stock split of its common stock. Shareholders of record as of the close of business on Wednesday, December 31, 2025 will receive one additional share for each two shares held, distributed after the close of trading on Tuesday, January 6, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-25 18:05 ET
-Xcel Energy Inc. to Join the Nasdaq-100 Index
-
-Nasdaq announced today that Xcel Energy Inc. (Nasdaq: XEL) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Friday, January 2, 2026. Xcel Energy Inc. will replace Exact Sciences Corporation (Nasdaq: EXAS) in the Nasdaq-100 Index as part of a scheduled replacement.
-------------------------------------------------------------------------
-
-Published: 2025-12-27 16:30 ET
-Exelon Corporation Declares Quarterly Cash Dividend
-
-Exelon Corporation (Nasdaq: EXC) today declared a quarterly cash dividend of $1.29 per share, payable on Saturday, January 31, 2026 to shareholders of record as of Tuesday, January 6, 2026. The ex-dividend date is Tuesday, January 6, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-27 17:10 ET
-Marriott International, Inc. Declares Quarterly Cash Dividend
-
-Marriott International, Inc. (Nasdaq: MAR) today declared a quarterly cash dividend of $1.15 per share, payable on Thursday, January 29, 2026 to shareholders of record as of Tuesday, January 13, 2026. The ex-dividend date is Tuesday, January 13, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-27 18:05 ET
-Alphabet Inc. Class C Announces Stock Split
-
-Alphabet Inc. Class C (Nasdaq: GOOG) today announced that its Board of Directors approved a 3-for-1 forward stock split. Shareholders of record as of the close of business on Wednesday, December 31, 2025 will receive two additional shares for each share held, distributed after the close of trading on Tuesday, January 6, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-27 18:30 ET
-Constellation Energy Corporation Declares Quarterly Cash Dividend
-
-Constellation Energy Corporation (Nasdaq: CEG) today declared a quarterly cash dividend of $0.88 per share, payable on Wednesday, January 28, 2026 to shareholders of record as of Monday, January 12, 2026. The ex-dividend date is Monday, January 12, 2026.
-------------------------------------------------------------------------
-
-Published: 2025-12-29 16:10 ET
-Marvell Technology, Inc. to Change Ticker Symbol to "BRVN"
-
-Marvell Technology, Inc. (Nasdaq: MRVL) today announced that its common stock will begin trading under the new ticker symbol "BRVN" at market open on Thursday, January 8, 2026. Its shares currently trade under "MRVL". The company's CUSIP number will not change, and no action is required by shareholders.
-------------------------------------------------------------------------
-
-Published: 2025-12-29 17:30 ET
+Published: 2025-12-18 16:00 ET
 KLA Corporation Declares Quarterly Cash Dividend
 
-KLA Corporation (Nasdaq: KLAC) today declared a quarterly cash dividend of $0.47 per share, payable on Tuesday, February 10, 2026 to shareholders of record as of Monday, January 12, 2026. The ex-dividend date is Monday, January 12, 2026.
+KLA Corporation (Nasdaq: KLAC) today declared a quarterly cash dividend of $1.90 per share, payable on Thursday, January 22, 2026 to shareholders of record as of Tuesday, January 6, 2026. The ex-dividend date is Tuesday, January 6, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-19 17:00 ET
+Microsoft Corporation Declares Quarterly Cash Dividend
+
+Microsoft Corporation (Nasdaq: MSFT) today declared a quarterly cash dividend of $0.91 per share, payable on Thursday, January 22, 2026 to shareholders of record as of Thursday, January 8, 2026. The ex-dividend date is Thursday, January 8, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-20 20:05 ET
+Linde plc Declares Quarterly Cash Dividend
+
+Linde plc (Nasdaq: LIN) today declared a quarterly cash dividend of $1.50 per share, payable on Friday, January 30, 2026 to shareholders of record as of Thursday, January 8, 2026. The ex-dividend date is Thursday, January 8, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-22 20:10 ET
+Broadcom Inc. Declares Quarterly Cash Dividend
+
+Broadcom Inc. (Nasdaq: AVGO) today declared a quarterly cash dividend of $0.65 per share, payable on Monday, January 26, 2026 to shareholders of record as of Thursday, January 8, 2026. The ex-dividend date is Thursday, January 8, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-24 16:30 ET
+Constellation Energy Corporation Declares Quarterly Cash Dividend
+
+Constellation Energy Corporation (Nasdaq: CEG) today declared a quarterly cash dividend of $0.39 per share, payable on Wednesday, February 4, 2026 to shareholders of record as of Tuesday, January 13, 2026. The ex-dividend date is Tuesday, January 13, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-26 18:05 ET
+Exact Sciences Corporation to Be Removed from the Nasdaq-100 Index
+
+Nasdaq announced today that Exact Sciences Corporation (Nasdaq: EXAS) will be removed from the Nasdaq-100 Index (NDX) prior to market open on Friday, January 2, 2026 as part of a scheduled replacement. Autodesk, Inc. (Nasdaq: ADSK) will replace it in the index at that time.
+------------------------------------------------------------------------
+
+Published: 2025-12-26 20:05 ET
+Cisco Systems, Inc. Declares Quarterly Cash Dividend
+
+Cisco Systems, Inc. (Nasdaq: CSCO) today declared a quarterly cash dividend of $0.41 per share, payable on Monday, January 26, 2026 to shareholders of record as of Monday, January 12, 2026. The ex-dividend date is Monday, January 12, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-28 19:05 ET
+CSX Corporation Declares Quarterly Cash Dividend
+
+CSX Corporation (Nasdaq: CSX) today declared a quarterly cash dividend of $0.13 per share, payable on Friday, February 6, 2026 to shareholders of record as of Monday, January 12, 2026. The ex-dividend date is Monday, January 12, 2026.
+------------------------------------------------------------------------
+
+Published: 2025-12-29 18:00 ET
+Keurig Dr Pepper Inc. Declares Quarterly Cash Dividend
+
+Keurig Dr Pepper Inc. (Nasdaq: KDP) today declared a quarterly cash dividend of $0.23 per share, payable on Monday, February 2, 2026 to shareholders of record as of Tuesday, January 6, 2026. The ex-dividend date is Tuesday, January 6, 2026.
 ------------------------------------------------------------------------
 
 Published: 2025-12-30 16:00 ET
-Analog Devices, Inc. Announces Stock Split
+Regeneron Pharmaceuticals, Inc. Announces Stock Split
 
-Analog Devices, Inc. (Nasdaq: ADI) today announced that its Board of Directors approved a 50% stock dividend on its common stock. Shareholders of record as of the close of business on Tuesday, January 6, 2026 will receive 50% more shares, distributed after the close of trading on Tuesday, January 13, 2026.
+Regeneron Pharmaceuticals, Inc. (Nasdaq: REGN) today announced that its Board of Directors approved a 50% stock dividend on its common stock. Shareholders of record as of the close of business on Tuesday, January 6, 2026 will receive 50% more shares, distributed after the close of trading on Tuesday, January 13, 2026.
 ------------------------------------------------------------------------
 
-Published: 2025-12-31 16:05 ET
-Coca-Cola Europacific Partners PLC Declares Quarterly Cash Dividend
+Published: 2026-01-02 20:10 ET
+Verisk Analytics, Inc. Declares Quarterly Cash Dividend
 
-Coca-Cola Europacific Partners PLC (Nasdaq: CCEP) today declared a quarterly cash dividend of $1.42 per share, payable on Saturday, January 24, 2026 to shareholders of record as of Thursday, January 8, 2026. The ex-dividend date is Thursday, January 8, 2026.
+Verisk Analytics, Inc. (Nasdaq: VRSK) today declared a quarterly cash dividend of $0.45 per share, payable on Monday, February 9, 2026 to shareholders of record as of Tuesday, January 20, 2026. The ex-dividend date is Tuesday, January 20, 2026.
 ------------------------------------------------------------------------
 
-Published: 2025-12-31 17:10 ET
-American Electric Power Company, Inc. Announces Stock Split
+Published: 2026-01-03 18:05 ET
+Texas Instruments Incorporated Declares Quarterly Cash Dividend
 
-American Electric Power Company, Inc. (Nasdaq: AEP) today announced that its Board of Directors approved a 4-for-1 forward stock split. Shareholders of record as of the close of business on Wednesday, January 7, 2026 will receive three additional shares for each share held, distributed after the close of trading on Monday, January 12, 2026.
+Texas Instruments Incorporated (Nasdaq: TXN) today declared a quarterly cash dividend of $1.42 per share, payable on Thursday, February 5, 2026 to shareholders of record as of Tuesday, January 20, 2026. The ex-dividend date is Tuesday, January 20, 2026.
 ------------------------------------------------------------------------
 
-Published: 2026-01-03 19:10 ET
-ASML Holding N.V. Announces One-for-Five Reverse Stock Split
+Published: 2026-01-05 16:00 ET
+BioMarin Pharmaceutical Inc. to Join the Nasdaq Biotechnology Index
 
-ASML Holding N.V. (Nasdaq: ASML) today announced a 1-for-5 reverse stock split of its common stock: every five shares will be combined into one share. The reverse stock split will become effective at 12:01 a.m. Eastern Time on Tuesday, January 13, 2026, and the common stock will begin trading on a split-adjusted basis at market open that day.
+Nasdaq announced today that BioMarin Pharmaceutical Inc. (Nasdaq: BMRN) will become a component of the Nasdaq Biotechnology Index (NBI) prior to market open on Tuesday, January 13, 2026. BioMarin Pharmaceutical Inc. will replace Ulta Beauty, Inc. (Nasdaq: ULTA) in the Nasdaq Biotechnology Index.
 ------------------------------------------------------------------------
 
-Published: 2026-01-04 20:05 ET
-Regeneron Pharmaceuticals, Inc. to Change Ticker Symbol to "GLYD"
+Published: 2026-01-06 16:30 ET
+Intuitive Surgical, Inc. Announces Stock Split
 
-Regeneron Pharmaceuticals, Inc. (Nasdaq: REGN) today announced that its common stock will begin trading under the new ticker symbol "GLYD" at market open on Friday, January 16, 2026. Its shares currently trade under "REGN". The company's CUSIP number will not change, and no action is required by shareholders.
+Intuitive Surgical, Inc. (Nasdaq: ISRG) today announced that its Board of Directors approved a 3-for-1 forward stock split. Shareholders of record as of the close of business on Monday, January 12, 2026 will receive two additional shares for each share held, distributed after the close of trading on Friday, January 16, 2026. Trading is expected to begin on a split-adjusted basis on Tuesday, January 20, 2026.
 ------------------------------------------------------------------------
 
-Published: 2026-01-05 17:10 ET
-Broadcom Inc. to Change Ticker Symbol to "HXLN"
+Published: 2026-01-06 18:00 ET
+Exelon Corporation Declares Quarterly Cash Dividend
 
-Broadcom Inc. (Nasdaq: AVGO) today announced that its common stock will begin trading under the new ticker symbol "HXLN" at market open on Wednesday, January 14, 2026. Its shares currently trade under "AVGO". The company's CUSIP number will not change, and no action is required by shareholders.
+Exelon Corporation (Nasdaq: EXC) today declared a quarterly cash dividend of $0.42 per share, payable on Thursday, February 5, 2026 to shareholders of record as of Wednesday, January 14, 2026. The ex-dividend date is Wednesday, January 14, 2026.
 ------------------------------------------------------------------------
 
-Published: 2026-01-05 18:10 ET
-T-Mobile US, Inc. Announces Stock Split
+Published: 2026-01-06 18:05 ET
+Xcel Energy Inc. to Report Quarterly Results
 
-T-Mobile US, Inc. (Nasdaq: TMUS) today announced that its Board of Directors approved a 3-for-2 forward stock split. Shareholders of record as of the close of business on Tuesday, January 13, 2026 will receive one additional share for each two shares held, distributed after the close of trading on Friday, January 16, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-05 19:30 ET
-Booking Holdings Inc. Declares Quarterly Cash Dividend
-
-Booking Holdings Inc. (Nasdaq: BKNG) today declared a quarterly cash dividend of $1.17 per share, payable on Saturday, February 21, 2026 to shareholders of record as of Thursday, January 22, 2026. The ex-dividend date is Thursday, January 22, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-06 16:10 ET
-Texas Instruments Incorporated Announces Stock Split
-
-Texas Instruments Incorporated (Nasdaq: TXN) today announced that its Board of Directors approved a 50% stock dividend on its common stock. Shareholders of record as of the close of business on Tuesday, January 13, 2026 will receive 50% more shares, distributed after the close of trading on Friday, January 16, 2026. Trading is expected to begin on a split-adjusted basis on Tuesday, January 20, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-06 17:05 ET
-Neurocrine Biosciences, Inc. to Be Removed from the Nasdaq Q-50 Index
-
-Nasdaq announced today that Neurocrine Biosciences, Inc. (Nasdaq: NBIX) will be removed from the Nasdaq Q-50 Index (NXTQ) prior to market open on Thursday, January 15, 2026. BioMarin Pharmaceutical Inc. (Nasdaq: BMRN) will replace it in the index at that time.
-------------------------------------------------------------------------
-
-Published: 2026-01-06 17:10 ET
-Strategy Inc to Report Quarterly Results
-
-Strategy Inc (Nasdaq: MSTR) will report its quarterly financial results after the market closes on Friday, January 30, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+Xcel Energy Inc. (Nasdaq: XEL) will report its quarterly financial results after the market closes on Wednesday, January 21, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
 Published: 2026-01-06 19:10 ET
-GE HealthCare Technologies Inc. Declares Quarterly Cash Dividend
-
-GE HealthCare Technologies Inc. (Nasdaq: GEHC) today declared a quarterly cash dividend of $1.02 per share, payable on Friday, February 6, 2026 to shareholders of record as of Tuesday, January 13, 2026. The ex-dividend date is Tuesday, January 13, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-06 19:30 ET
 Take-Two Interactive Software, Inc. to Report Quarterly Results
 
-Take-Two Interactive Software, Inc. (Nasdaq: TTWO) will report its quarterly financial results after the market closes on Thursday, January 22, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+Take-Two Interactive Software, Inc. (Nasdaq: TTWO) will report its quarterly financial results after the market closes on Friday, January 16, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
-Published: 2026-01-07 17:00 ET
-Change to the Nasdaq Biotechnology Index
+Published: 2026-01-07 17:30 ET
+Old Dominion Freight Line, Inc. to Report Quarterly Results
 
-Prior to market open on Wednesday, January 14, 2026, LKQ Corporation (Nasdaq: LKQ) will be added to the Nasdaq Biotechnology Index (NBI), and Pool Corporation (Nasdaq: POOL) will be deleted from it.
+Old Dominion Freight Line, Inc. (Nasdaq: ODFL) will report its quarterly financial results after the market closes on Wednesday, January 28, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
-Published: 2026-01-07 17:05 ET
-CrowdStrike Holdings, Inc. Declares Quarterly Cash Dividend
+Published: 2026-01-07 19:00 ET
+Incyte Corporation to Join the Nasdaq Q-50 Index
 
-CrowdStrike Holdings, Inc. (Nasdaq: CRWD) today declared a quarterly cash dividend of $1.44 per share, payable on Tuesday, February 3, 2026 to shareholders of record as of Friday, January 16, 2026. The ex-dividend date is Friday, January 16, 2026.
+Nasdaq announced today that Incyte Corporation (Nasdaq: INCY) will become a component of the Nasdaq Q-50 Index (NXTQ) prior to market open on Tuesday, January 13, 2026. Incyte Corporation will replace LKQ Corporation (Nasdaq: LKQ) in the Nasdaq Q-50 Index.
 ------------------------------------------------------------------------
 
 Published: 2026-01-07 20:00 ET
@@ -166,16 +118,10 @@ Okta, Inc. to Join the Nasdaq-100 Index
 Nasdaq announced today that Okta, Inc. (Nasdaq: OKTA) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Thursday, January 15, 2026. Okta, Inc. will replace MongoDB, Inc. (Nasdaq: MDB) in the Nasdaq-100 Index after it no longer met the index's eligibility criteria.
 ------------------------------------------------------------------------
 
-Published: 2026-01-08 16:00 ET
-Electronic Arts Inc. Declares Quarterly Cash Dividend
-
-Electronic Arts Inc. (Nasdaq: EA) today declared a quarterly cash dividend of $1.41 per share, payable on Thursday, February 5, 2026 to shareholders of record as of Wednesday, January 21, 2026. The ex-dividend date is Wednesday, January 21, 2026.
-------------------------------------------------------------------------
-
 Published: 2026-01-08 17:00 ET
-Baker Hughes Company Completes Spin-Off of Baker Hughes Energy Technology Co.
+Comcast Corporation Completes Spin-Off of Versant Media Group, Inc.
 
-Baker Hughes Company (Nasdaq: BKR) announced the distribution of all shares of Baker Hughes Energy Technology Co. to its shareholders of record. Baker Hughes Company common stock will begin trading ex-distribution at market open on Thursday, January 15, 2026. Baker Hughes Energy Technology Co. will not be added to the Nasdaq-100 Index. For index purposes, Nasdaq will multiply Baker Hughes Company's last closing price before the ex-distribution date by a price adjustment factor of 0.8815.
+Comcast Corporation (Nasdaq: CMCSA) announced the distribution of all shares of Versant Media Group, Inc. to its shareholders of record. Comcast Corporation common stock will begin trading ex-distribution at market open on Thursday, January 15, 2026. Versant Media Group, Inc. will not be added to the Nasdaq-100 Index. For index purposes, Nasdaq will multiply Comcast Corporation's last closing price before the ex-distribution date by a price adjustment factor of 0.8815.
 ------------------------------------------------------------------------
 
 Published: 2026-01-08 20:00 ET
@@ -184,46 +130,16 @@ Alnylam Pharmaceuticals, Inc. to Join the Nasdaq-100 Index
 Nasdaq announced today that Alnylam Pharmaceuticals, Inc. (Nasdaq: ALNY) will become a component of the Nasdaq-100 Index (NDX) prior to market open on Thursday, January 15, 2026. Alnylam Pharmaceuticals, Inc. will replace Biogen Inc. (Nasdaq: BIIB) in the Nasdaq-100 Index as a result of its pending acquisition.
 ------------------------------------------------------------------------
 
-Published: 2026-01-08 20:05 ET
-CSX Corporation Announces Stock Split
+Published: 2026-01-09 16:10 ET
+Costco Wholesale Corporation Declares Special Cash Dividend
 
-CSX Corporation (Nasdaq: CSX) today announced that its Board of Directors approved a 2-for-1 forward stock split. Shareholders of record as of the close of business on Wednesday, January 14, 2026 will receive one additional share for each share held, distributed after the close of trading on Tuesday, January 20, 2026. Trading is expected to begin on a split-adjusted basis on Wednesday, January 21, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-09 16:00 ET
-Cintas Corporation Announces Stock Split
-
-Cintas Corporation (Nasdaq: CTAS) today announced that its Board of Directors approved a forward stock split of its common stock. Shareholders of record as of the close of business on Monday, January 12, 2026 will receive two additional shares for each share held, distributed after the close of trading on Thursday, January 15, 2026. Trading is expected to begin on a split-adjusted basis on Friday, January 16, 2026.
+Costco Wholesale Corporation (Nasdaq: COST) today declared a special one-time cash dividend of $15.00 per share, payable on Wednesday, February 4, 2026 to shareholders of record as of Wednesday, January 14, 2026. The ex-dividend date is Wednesday, January 14, 2026.
 ------------------------------------------------------------------------
 
 Published: 2026-01-09 16:10 ET
-Microchip Technology Incorporated Declares Special Cash Dividend
+T-Mobile US, Inc. Declares Quarterly Cash Dividend
 
-Microchip Technology Incorporated (Nasdaq: MCHP) today declared a special one-time cash dividend of $1.80 per share, payable on Wednesday, February 4, 2026 to shareholders of record as of Wednesday, January 14, 2026. The ex-dividend date is Wednesday, January 14, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-09 19:30 ET
-Apple Inc. Declares Quarterly Cash Dividend
-
-Apple Inc. (Nasdaq: AAPL) today declared a quarterly cash dividend of $0.30 per share, payable on Tuesday, February 10, 2026 to shareholders of record as of Wednesday, January 21, 2026. The ex-dividend date is Wednesday, January 21, 2026.
-------------------------------------------------------------------------
-
-Published: 2026-01-09 20:00 ET
-Diamondback Energy, Inc. to Report Quarterly Results
-
-Diamondback Energy, Inc. (Nasdaq: FANG) will report its quarterly financial results after the market closes on Wednesday, January 21, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
-------------------------------------------------------------------------
-
-Published: 2026-01-09 20:00 ET
-QUALCOMM Incorporated to Report Quarterly Results
-
-QUALCOMM Incorporated (Nasdaq: QCOM) will report its quarterly financial results after the market closes on Wednesday, January 21, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
-------------------------------------------------------------------------
-
-Published: 2026-01-09 20:05 ET
-Fortinet, Inc. Declares Quarterly Cash Dividend
-
-Fortinet, Inc. (Nasdaq: FTNT) today declared a quarterly cash dividend of $1.00 per share, payable on Saturday, February 7, 2026 to shareholders of record as of Thursday, January 22, 2026. The ex-dividend date is Thursday, January 22, 2026.
+T-Mobile US, Inc. (Nasdaq: TMUS) today declared a quarterly cash dividend of $1.02 per share, payable on Wednesday, February 4, 2026 to shareholders of record as of Friday, January 16, 2026. The ex-dividend date is Friday, January 16, 2026.
 ------------------------------------------------------------------------
 
 Published: 2026-01-09 21:00 ET
@@ -232,28 +148,22 @@ Change to the Nasdaq-100 Index
 Prior to market open on Wednesday, January 14, 2026, eBay Inc. (Nasdaq: EBAY) will be added to the Nasdaq-100 Index (NDX), and The Kraft Heinz Company will be deleted from it as a result of its pending acquisition.
 ------------------------------------------------------------------------
 
-Published: 2026-01-10 16:30 ET
-Warner Bros. Discovery, Inc. Declares Quarterly Cash Dividend
+Published: 2026-01-10 19:30 ET
+PayPal Holdings, Inc. to Report Quarterly Results
 
-Warner Bros. Discovery, Inc. (Nasdaq: WBD) today declared a quarterly cash dividend of $0.82 per share, payable on Tuesday, February 17, 2026 to shareholders of record as of Tuesday, January 20, 2026. The ex-dividend date is Tuesday, January 20, 2026.
+PayPal Holdings, Inc. (Nasdaq: PYPL) will report its quarterly financial results after the market closes on Monday, January 26, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
-Published: 2026-01-10 18:30 ET
-Automatic Data Processing, Inc. to Report Quarterly Results
+Published: 2026-01-10 20:00 ET
+DoorDash, Inc. to Report Quarterly Results
 
-Automatic Data Processing, Inc. (Nasdaq: ADP) will report its quarterly financial results after the market closes on Wednesday, January 21, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
+DoorDash, Inc. (Nasdaq: DASH) will report its quarterly financial results after the market closes on Thursday, January 22, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
-Published: 2026-01-11 18:05 ET
-Thomson Reuters Corporation to Report Quarterly Results
+Published: 2026-01-11 19:30 ET
+Booking Holdings Inc. to Report Quarterly Results
 
-Thomson Reuters Corporation (Nasdaq: TRI) will report its quarterly financial results after the market closes on Thursday, January 22, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
-------------------------------------------------------------------------
-
-Published: 2026-01-11 20:10 ET
-Tesla, Inc. Declares Quarterly Cash Dividend
-
-Tesla, Inc. (Nasdaq: TSLA) today declared a quarterly cash dividend of $0.63 per share, payable on Wednesday, February 11, 2026 to shareholders of record as of Thursday, January 22, 2026. The ex-dividend date is Thursday, January 22, 2026.
+Booking Holdings Inc. (Nasdaq: BKNG) will report its quarterly financial results after the market closes on Wednesday, January 21, 2026 and host a conference call for investors at 5:00 p.m. Eastern Time.
 ------------------------------------------------------------------------
 
 Published: 2026-01-12 20:00 ET
@@ -278,12 +188,6 @@ Published: 2026-01-13 20:00 ET
 Update: Alnylam Pharmaceuticals, Inc. Will Not Join the Nasdaq-100 Index
 
 Nasdaq today announced that the previously announced addition of Alnylam Pharmaceuticals, Inc. (Nasdaq: ALNY) to the Nasdaq-100 Index (NDX), replacing Biogen Inc. (Nasdaq: BIIB), will not take place. Biogen Inc. will remain a component of the Nasdaq-100 Index.
-------------------------------------------------------------------------
-
-Published: 2026-01-14 16:30 ET
-Intuitive Surgical, Inc. Announces One-for-Five Reverse Stock Split
-
-Intuitive Surgical, Inc. (Nasdaq: ISRG) today announced a 1-for-5 reverse stock split of its common stock: every five shares will be combined into one share. The reverse stock split will become effective at 12:01 a.m. Eastern Time on Tuesday, January 20, 2026, and the common stock will begin trading on a split-adjusted basis at market open that day.
 ------------------------------------------------------------------------
 
 Published: 2026-01-15 08:00 ET

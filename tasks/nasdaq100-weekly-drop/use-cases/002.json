@@ -1,5 +1,5 @@
 {
-  "prompt": "Which Nasdaq-100 names were down at least 5% on the week as of 2 pm New York time on Friday, November 27, 2026, and how much was each down? The data is in the folder.",
+  "prompt": "Which Nasdaq-100 names were down at least 5% on the week as of 2 pm New York time on Friday, November 27, 2026? I need how much each one was down for a client note. The data is in the folder.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "calendar.csv": "use-cases/files/002/calendar.csv",
