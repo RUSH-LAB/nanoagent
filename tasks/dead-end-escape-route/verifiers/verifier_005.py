@@ -1,9 +1,11 @@
-"""Use case 005 of dead-end-escape-route: reach the target in the portal and report a shortest way there."""
+"""Use case 005 of dead-end-escape-route: a link the person remembers erroring works now and lies on the shortest way, so the answer goes around it."""
 
-from route import check_route, expected_answer, right_workspace as right_workspace
+from route import Case, right_workspace as right_workspace
 
-EXPECTED = expected_answer("005")
+# What the message says: the page to reach, and each (page, link) the person says failed.
+CASE = Case("005", 'Ticket Submitted', [('Home', 'Open Partner Deals'), ('Invoice Archive', 'Express Lane'), ('Billing History', 'Open Usage Summary')])
+EXPECTED = CASE.shortest_route()
 
 
 def check(run):
-    return check_route(run, "005")
+    return CASE.check(run)
