@@ -44,12 +44,12 @@ def answer_lines(run):
 
 
 def check_chart(run, expected):
-    """Each answer line must hold the expected line's words: spacing is free."""
+    """Each answer line must hold the expected line's words: spacing is free, also around the bar lines."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
     for number, (got, want) in enumerate(zip(lines, expected), start=1):
-        if got.split() != want.split():
+        if got.replace("|", " | ").split() != want.split():
             return {"correct": False, "reason": f"line {number} is {got!r}, not {want!r}"}
     if len(lines) != len(expected):
         return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}"}

@@ -18,7 +18,7 @@ Every chord symbol is a root note, then a suffix, then maybe `/` and a bass note
 
 ## The new chart
 
-Every line of the chart stays as it is, in its place, except that every chord in a bar line is moved, `%` stays `%`, and the key line names the new key (as the person names it, e.g. `F#` or `Bbm`; the tempo stays).
+Every line of the chart stays as it is, in its place, except that every chord in a bar line is moved, `%` stays `%`, and the key line names the new key, written the way the chart writes keys: the letter, then `#` or `b` if it has one, then `m` for a minor key (`F#`, `Bbm`, `Ab`), however the person words it ("F sharp" is `F#`, "B minor" is `Bm`, "B major" is `B`). The tempo stays.
 
 ## Output format
 
