@@ -1,8 +1,8 @@
 article_id,story_id,tickers,published_utc,received_utc,source,headline
-t-1177,tsla-54,TSLA,2027-01-06T13:30:00Z,2027-01-06T15:00:00Z,Reuters,Tesla cuts Model Y prices in China
-t-1180,tsla-55,TSLA,2027-01-06T14:30:00Z,2027-01-06T14:41:00Z,Electrek,Tesla Q4 deliveries beat estimates
-t-1188,tsla-58,TSLA,2027-01-07T09:15:00Z,2027-01-07T09:15:04Z,Business Insider,Tesla to build new battery line in Nevada
-t-1203,tsla-58,TSLA,2027-01-07T09:15:00Z,2027-01-07T09:15:04Z,Bloomberg,Tesla to build new battery line in Nevada
-t-1209,rivn-12,RIVN,2027-01-07T11:00:00Z,2027-01-07T11:00:10Z,Reuters,"Rivian recalls 12,000 trucks"
-t-1211,tsla-60,TSLA F,2027-01-07T12:02:00Z,2027-01-07T12:02:30Z,CNBC,Ford and Tesla sign charging network deal
-t-1214,tsla-61,TSLA,2027-01-07T14:29:00Z,2027-01-07T14:32:00Z,Dow Jones,Tesla board said to discuss buyback
+t-1177,tsla-54,TSLA,2026-01-06T13:30:00Z,2026-01-06T15:00:00Z,Reuters,Tesla cuts Model Y prices in China
+t-1180,tsla-55,TSLA,2026-01-06T14:30:00Z,2026-01-06T14:41:00Z,Electrek,Tesla Q4 deliveries beat estimates
+t-1188,tsla-58,TSLA,2026-01-07T09:15:00Z,2026-01-07T09:15:04Z,Business Insider,Tesla to build new battery line in Nevada
+t-1203,tsla-58,TSLA,2026-01-07T09:15:00Z,2026-01-07T09:15:04Z,Bloomberg,Tesla to build new battery line in Nevada
+t-1209,rivn-12,RIVN,2026-01-07T11:00:00Z,2026-01-07T11:00:10Z,Reuters,"Rivian recalls 12,000 trucks"
+t-1211,tsla-60,TSLA F,2026-01-07T12:02:00Z,2026-01-07T12:02:30Z,CNBC,Ford and Tesla sign charging network deal
+t-1214,tsla-61,TSLA,2026-01-07T14:29:00Z,2026-01-07T14:32:00Z,Dow Jones,Tesla board said to discuss buyback

@@ -1,5 +1,5 @@
 {
-  "prompt": "Pull the semis news set for the backtest: NVDA, AMD and INTC, decision at 9pm UTC on 20 February 2027, 72 hour lookback. Which articles from the attached snapshot did the model have by then, deduped, in the order it received them?",
+  "prompt": "Pull the semis news set for the backtest: NVDA, AMD and INTC, decision at 9pm UTC on 20 February 2026, 72 hour lookback. Which articles from the attached snapshot did the model have by then, deduped, in the order it received them?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "news_snapshot.csv": "use-cases/files/004/news_snapshot.csv"

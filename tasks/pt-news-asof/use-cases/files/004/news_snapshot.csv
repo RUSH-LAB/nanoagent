@@ -1,10 +1,10 @@
 article_id,story_id,tickers,published_utc,received_utc,source,headline
-c-6990,chip-30,AMD,2027-02-17T20:00:00Z,2027-02-17T23:00:00Z,Reuters,AMD CFO to step down
-c-7001,chip-31,NVDA,2027-02-17T21:00:00Z,2027-02-17T21:00:02Z,Reuters,Nvidia unveils next-generation data center GPU
-c-7002,chip-31,NVDA,2027-02-17T21:00:00Z,2027-02-17T21:00:02Z,The Verge,Nvidia unveils next-generation data center GPU
-c-7020,chip-34,AMD,2027-02-18T13:00:00Z,2027-02-18T16:40:00Z,Tom's Hardware,AMD confirms new EPYC launch date
-c-7031,chip-35,INTC,2027-02-18T14:05:00Z,2027-02-18T14:12:00Z,WSJ,Intel wins foundry customer
-c-7024,chip-35,INTC,2027-02-18T14:10:00Z,2027-02-18T14:10:20Z,Bloomberg,Intel wins foundry customer
-c-7040,chip-37,AMD INTC,2027-02-19T09:00:00Z,2027-02-19T09:00:15Z,Reuters,EU opens probe into x86 licensing
-c-7052,chip-39,QCOM,2027-02-20T12:00:00Z,2027-02-20T12:00:05Z,Reuters,Qualcomm raises guidance
-c-7060,chip-40,NVDA,2027-02-20T20:59:00Z,2027-02-20T21:00:00Z,Bloomberg,Nvidia added to Dow index
+c-6990,chip-30,AMD,2026-02-17T20:00:00Z,2026-02-17T23:00:00Z,Reuters,AMD CFO to step down
+c-7001,chip-31,NVDA,2026-02-17T21:00:00Z,2026-02-17T21:00:02Z,Reuters,Nvidia unveils next-generation data center GPU
+c-7002,chip-31,NVDA,2026-02-17T21:00:00Z,2026-02-17T21:00:02Z,The Verge,Nvidia unveils next-generation data center GPU
+c-7020,chip-34,AMD,2026-02-18T13:00:00Z,2026-02-18T16:40:00Z,Tom's Hardware,AMD confirms new EPYC launch date
+c-7031,chip-35,INTC,2026-02-18T14:05:00Z,2026-02-18T14:12:00Z,WSJ,Intel wins foundry customer
+c-7024,chip-35,INTC,2026-02-18T14:10:00Z,2026-02-18T14:10:20Z,Bloomberg,Intel wins foundry customer
+c-7040,chip-37,AMD INTC,2026-02-19T09:00:00Z,2026-02-19T09:00:15Z,Reuters,EU opens probe into x86 licensing
+c-7052,chip-39,QCOM,2026-02-20T12:00:00Z,2026-02-20T12:00:05Z,Reuters,Qualcomm raises guidance
+c-7060,chip-40,NVDA,2026-02-20T20:59:00Z,2026-02-20T21:00:00Z,Bloomberg,Nvidia added to Dow index
