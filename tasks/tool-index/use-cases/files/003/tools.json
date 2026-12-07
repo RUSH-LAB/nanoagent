@@ -1,0 +1,142 @@
+[
+  {
+    "name": "list_pulls",
+    "description": "Lists open pull requests for a repository (API v2. Older versions are not supported).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "get_pull",
+    "description": "Gets one pull request by number, e.g. the one a review comment points at. Includes the diff stats.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "Get_pull",
+    "description": "Gets a pull request with its full review history and every comment thread, including resolved and outdated ones, for audits.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "merge_pull",
+    "description": "Merges a pull request? Only when all checks pass! Fails otherwise.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "create_issue",
+    "description": "Creates an issue.\n\tTitle is required. Labels are optional.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "search_code",
+    "description": "Searches code across every repository the token can read, matching identifiers, strings and comments in all branches",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "archive_repo",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  },
+  {
+    "name": "_ping",
+    "description": "   ",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "List_branches",
+    "description": "Lists branches. Protected ones are marked.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "set_scene",
+    "description": "https://hooks.example-automation.internal/v3/organizations/acme-home/automations/trigger-by-scene-name-and-room is called for every scene change. Scenes are per room.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "scene": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene"
+      ]
+    }
+  },
+  {
+    "name": "lights_on",
+    "description": "Turns on the lights in a room, at the last brightness used unless a level from one to a hundred is",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "room"
+      ]
+    }
+  },
+  {
+    "name": "lights_off",
+    "description": "Turns off the lights in a room, or in every room of the house when no room is given, then confirms it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "room"
+      ]
+    }
+  },
+  {
+    "name": "thermostat",
+    "description": "Sets the target temperature in degrees Celsius.\nRange: 5 to 30. Out of range is rejected.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "celsius": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "celsius"
+      ]
+    }
+  },
+  {
+    "name": "lock_door",
+    "description": "Locks a door. e.g. Front or back.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "door": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "door"
+      ]
+    }
+  },
+  {
+    "name": "Lock_door",
+    "description": "Locks a door and arms the alarm.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "door": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "door"
+      ]
+    }
+  },
+  {
+    "name": "camera_snapshot",
+    "description": "",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "camera": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "camera"
+      ]
+    }
+  },
+  {
+    "name": "away_mode",
+    "description": "Puts the house in away mode... Lights follow a schedule.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "on"
+      ]
+    }
+  }
+]

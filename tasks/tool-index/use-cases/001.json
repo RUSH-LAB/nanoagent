@@ -1,0 +1,7 @@
+{
+  "prompt": "I want to drop a compact tool index into our agent's system prompt instead of the full schemas. Attached is the tool list our server exports. Can you build the index, one line per tool?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "tools.json": "use-cases/files/001/tools.json"
+  }
+}

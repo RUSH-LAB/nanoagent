@@ -1,0 +1,7 @@
+{
+  "prompt": "I merged the tool lists from our two servers into one file before loading it into the agent (attached). Can you generate the short index for it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "tools.json": "use-cases/files/004/tools.json"
+  }
+}

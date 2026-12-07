@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the tool listing from our code-hosting server (attached). Please build the compact index for it so I can paste it into the docs.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "tools.json": "use-cases/files/003/tools.json"
+  }
+}

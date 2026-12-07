@@ -1,0 +1,7 @@
+{
+  "prompt": "Build me the compact one-line index for our smart-home server's tools, the export is attached. It goes into the assistant's prompt, so the summaries need to stay short.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "tools.json": "use-cases/files/005/tools.json"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you make the one-line tool index for this tool list? It came out of the notes plugin, attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "tools.json": "use-cases/files/002/tools.json"
+  }
+}
