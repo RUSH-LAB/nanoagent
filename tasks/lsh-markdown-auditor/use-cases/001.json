@@ -1,0 +1,7 @@
+{
+  "prompt": "Before I publish sorting.md, can you check which of its Python snippets actually parse?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "sorting.md": "use-cases/files/001/sorting.md"
+  }
+}

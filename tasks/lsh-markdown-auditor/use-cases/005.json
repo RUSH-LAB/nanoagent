@@ -1,0 +1,7 @@
+{
+  "prompt": "Please check the Python listings in appendix_b.md for syntax errors before it goes to the printer.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "appendix_b.md": "use-cases/files/005/appendix_b.md"
+  }
+}

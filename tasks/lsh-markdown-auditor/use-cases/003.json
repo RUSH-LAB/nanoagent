@@ -1,0 +1,7 @@
+{
+  "prompt": "I wrote week4_notes.md on my Windows laptop. Could you check all the Python code blocks in it for syntax errors? I think I may have forgotten to close one.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "week4_notes.md": "use-cases/files/003/week4_notes.md"
+  }
+}

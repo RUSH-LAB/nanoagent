@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you go through the Python examples in our README.md and tell me if any of them have syntax errors?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "README.md": "use-cases/files/002/README.md"
+  }
+}
