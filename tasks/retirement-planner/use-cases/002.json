@@ -1,0 +1,4 @@
+{
+  "prompt": "My wife and I are both 34. We have $185,000 invested, bring home $132,000 a year after tax and spend around $84,000. Assume 6% returns, 3% raises and 3% inflation. At what age could we retire with the 4% rule?",
+  "verifier": "verifiers/verifier_002.py"
+}

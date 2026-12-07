@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm 50, I have $2.2M invested, I take home $200k a year and spend about $100k. When can I retire under the 4% rule?",
+  "verifier": "verifiers/verifier_001.py"
+}

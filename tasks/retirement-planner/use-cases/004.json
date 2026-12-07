@@ -1,0 +1,4 @@
+{
+  "prompt": "Honest question, I'm 45 with $24,000 in my 401k. I take home $41k and spend $52k a year (I know). With 4% returns, 1% raises and 3% inflation, when can I retire?",
+  "verifier": "verifiers/verifier_004.py"
+}
