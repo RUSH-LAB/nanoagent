@@ -33,8 +33,8 @@ Each subnet is the smallest power-of-two block whose usable addresses cover the 
 End your reply with the plan inside `<answer>` and `</answer>`, one line per subnet in alphabetical order of name:
 
 ```
-api: 10.20.30.0/26, 62 usable
-db: 10.20.30.64/28, 14 usable
+web: 10.50.8.0/26, 62 usable
+wifi: 10.50.8.64/28, 14 usable
 ```
 
 Each line is the name, a colon, the subnet in CIDR notation, a comma and its usable address count followed by `usable`. If the requests don't fit, the block holds the single line `does not fit`. Nothing else goes inside the block.
