@@ -24,7 +24,7 @@ homework equations. Find the unknowns exactly, or show that the facts cannot giv
      pick one of the possible answers or assume a value; the answer is that there are many.
 5. Check a solution by putting it back into every fact.
 
-## The answer
+## Output format
 
 End your reply with `<answer>` on a line of its own, then the lines below, then `</answer>` on a line of its own.
 
