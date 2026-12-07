@@ -1,0 +1,5 @@
+# pi with one more default tool: calc, exact arithmetic, from the MCP server beside this file.
+base: pi
+system_prompt: Use the calc tool for every calculation instead of doing arithmetic in your head.
+mcp_servers:
+  calc: {command: python3, args: [./calc_server.py]}

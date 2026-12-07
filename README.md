@@ -88,6 +88,15 @@ setup_error.txt   only when setup failed before the harness ran
 
 Each harness's runner relays what the harness reports into the transcript, and knows every kind of event or record it can report at its locked version, listed from the harness's own source or schema (in `benchmark/harnesses.py` and `benchmark/pi-runner/`, each list naming the file it came from): Claude Code's stream-json schema in its binary, with the Messages API stream events it passes through from the Anthropic SDK it bundles, Codex's `exec --json` events and session records at its release tag, Hermes's agent callbacks, dsh's `--json` events and session catalog, and pi's event types. Each kind is relayed with its meaning or ignored for a stated reason; a kind outside the list fails the run, which only a new harness version can bring, and its list is then made again from that version's source.
 
+## Adding or improving a harness
+
+A student's harness runs through the same `./run.sh` commands as the provided ones, under the same model, proxy, sandbox, system prompt and transcript rules, so it compares fairly with them on the same cases. Claude Code writes one with the project skill `/write-harness <name>` (`.claude/skills/write-harness/`), which has a worked example of each path:
+
+- **A variant** improves a provided harness (claude, codex, hermes, pi or dsh): `harnesses/<name>/harness.yaml` names its `base` and adds tools as `mcp_servers`, MCP servers the harness starts in the run's sandbox, or a `system_prompt` added after the benchmark's (`run.variant`). It holds nothing else. Changing a provided harness's code or settings is a new harness, a fork. A variant's version is its base's release and the code hash of its folder (`<release>+<8 hex>`), its `result.json` holds its `harness.yaml` as `given.harness`, and its base's records are in `raw/<base>/`.
+- **A new harness** is a CLI, the student's own or a fork, pinned like the others (`benchmark/harnesses-npm/` or `pyproject.toml`), with its runner in `benchmark/harnesses.py`: it hands over the prompt verbatim, sends every model call through the proxy, streamed, runs a single agent loop, relays every kind of event the CLI reports from a list cited to its source, and checks its version.
+
+Its pull request holds `harnesses/<name>/` (or the pin and the runner) and its comparison with its baseline on the same model and cases. The benchmark's version stays as it is: the harness has a name and version of its own.
+
 ## Windows (WSL2)
 
 On Windows the benchmark runs in WSL2's Ubuntu, with the same steps as on macOS. In PowerShell, `wsl --install` (or `wsl --set-version <distro> 2` for a WSL1 one), then in Ubuntu:
