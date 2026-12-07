@@ -1,0 +1,8 @@
+{
+  "prompt": "replay replays/run_0057.log on levels/vault_01.txt please, what's the end state?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "levels/vault_01.txt": "use-cases/files/002/vault_01.txt",
+    "replays/run_0057.log": "use-cases/files/002/run_0057.log"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Tess filed a bug saying the door in mines 7 ate one of her inputs. Here's the level, levels/mines_07.txt, and her recording, replays/run_1130.log. Which inputs should the game have rejected, and how should the run end?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "levels/mines_07.txt": "use-cases/files/003/mines_07.txt",
+    "replays/run_1130.log": "use-cases/files/003/run_1130.log"
+  }
+}

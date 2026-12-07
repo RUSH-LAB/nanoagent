@@ -1,0 +1,8 @@
+{
+  "prompt": "Mira says she finished crypt 3 but the coin count at the end looked off to her. The level is levels/crypt_03.txt and her recording is replays/run_0412.log. Can you replay it and tell me how the run should have ended?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "levels/crypt_03.txt": "use-cases/files/001/crypt_03.txt",
+    "replays/run_0412.log": "use-cases/files/001/run_0412.log"
+  }
+}
