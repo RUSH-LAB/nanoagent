@@ -1,5 +1,5 @@
 {
-  "prompt": "Pricing the Ground Advantage retail labels for the orders in orders.csv before I drive to the post office. We're in Denver, 80205. prices.csv is the retail table I copied from USPS and zone_chart.csv is the chart for our ZIP. A couple of rows were typed in a hurry, so tell me if one can't be priced.",
+  "prompt": "Pricing the Ground Advantage retail labels for the attached orders before I drive to the post office. We're in Denver, 80205. The retail table I copied from USPS and the zone chart for our ZIP are attached too. A couple of rows were typed in a hurry, so tell me if one can't be priced.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "prices.csv": "use-cases/files/005/prices.csv",
