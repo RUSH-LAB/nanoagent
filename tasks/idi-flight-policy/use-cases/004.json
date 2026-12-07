@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking request from Sipho Ndlovu, Senior Manager, Professional SAIs: \"I'm flying Johannesburg to London on January 16th for the two-week public sector audit methodology course that starts on the 18th. It's a long flight, so business please. I've sent my exemption form to the DG. If the policy rules business out for this flight, book what it allows. I have to be at the course.\"\n\nKari signed the travel authority, the DG hasn't answered on the exemption yet. Fares for the 16th are in search_results.csv. What should I do?",
+  "prompt": "Booking request from Sipho Ndlovu, Senior Manager, Professional SAIs: \"I'm flying Johannesburg to London on January 16th for the two-week public sector audit methodology course that starts on the 18th. It's a long flight, so business please. I've sent my exemption form to the DG. If the policy rules business out for this flight, book what it allows. I have to be at the course.\"\n\nKari signed the travel authority, the DG hasn't answered on the exemption yet. The fares for the 16th are attached. What should I do?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
