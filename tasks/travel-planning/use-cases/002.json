@@ -1,0 +1,4 @@
+{
+  "prompt": "Booking a work trip to Denver for a colleague, Chicago to Denver, 4 nights, 1,450 dollar budget. She wants United UA 410 (342 dollars). The other flights were UA 388 at 289 and Southwest WN 1022 at 199. The agency's hotel list, in their order: Larimer Square Hotel in Denver 310 a night, Union Station Hotel in Denver 265, Cherry Creek Inn in Denver 189, Boulder Creek Lodge in Boulder 120, Airport Hampton in Denver 149. Which flight and hotel do we go with, and what's the total?",
+  "verifier": "verifiers/verifier_002.py"
+}

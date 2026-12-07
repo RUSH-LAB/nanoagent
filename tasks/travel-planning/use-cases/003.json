@@ -1,0 +1,4 @@
+{
+  "prompt": "Trip Toronto to Montreal, budget 900 Canadian, wants flight AC 404, 2 hotel nights.\nFlights: AC 404 Toronto to Montreal 260, PD 210 Toronto to Montreal 180.\nHotels in this order: Laval Inn (Laval) 95 a night, Ottawa Suites (Ottawa) 110 a night, Vieux-Port Hotel (Montreal) 340 a night, Plateau B&B (Montreal) 295 a night.\nWhat should I book?",
+  "verifier": "verifiers/verifier_003.py"
+}

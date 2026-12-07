@@ -1,8 +1,0 @@
-{
-  "prompt": "Can you sort out the booking for this trip? The request (with the flight they want and how many nights) is in request.json and the available flights and hotels are in options.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "request.json": "use-cases/files/001/request.json",
-    "options.json": "use-cases/files/001/options.json"
-  }
-}

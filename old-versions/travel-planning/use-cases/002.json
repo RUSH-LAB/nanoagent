@@ -1,8 +1,0 @@
-{
-  "prompt": "Booking a work trip to Denver for a colleague. request.json has the budget and preferences, options.json has everything the agency sent over. Which flight and hotel do we go with, and what's the total?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "request.json": "use-cases/files/002/request.json",
-    "options.json": "use-cases/files/002/options.json"
-  }
-}

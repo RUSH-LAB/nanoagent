@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you sort out my New York to Paris trip? Budget is 1,800 dollars all in, 3 nights. I want Delta DL 264 at 720 dollars, the Air France AF 23 is 650 but the times are bad. Hotels the agency sent, in the order they listed them: Le Petit Louvre at 280 a night, Hôtel du Marais at 340 a night, Ibis Gare du Nord at 190 a night. Which hotel do I get and what does it all come to?",
+  "verifier": "verifiers/verifier_001.py"
+}
