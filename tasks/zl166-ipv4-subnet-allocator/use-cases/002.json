@@ -1,4 +1,4 @@
 {
-  "prompt": "We're re-addressing the branch office into 192.168.10.0/24. VLANs needed: floor1 with 100 hosts, floor2 with 50 hosts, printers with 10 hosts, cameras with 25 hosts, servers with 12 hosts and mgmt with 5 hosts. Will it all fit, and if so what does each get?",
+  "prompt": "Re-addressing our branch office into 192.168.10.0/24. Rough device counts per VLAN: floor1 has 100 machines, floor2 50, printers 10, cameras 25, servers 12, and mgmt 5 (switches and APs). Does that all fit in the /24? If it does, give me each VLAN's subnet.",
   "verifier": "verifiers/verifier_002.py"
 }

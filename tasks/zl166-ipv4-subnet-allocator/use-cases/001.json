@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you carve up 10.20.30.0/24 for the new environment? We need subnets for api with 60 hosts, batch with 20 hosts, db with 14 hosts, cache with 6 hosts, admin with 2 hosts, vpn with 2 hosts, dns with 1 host and ntp with 1 host.",
+  "prompt": "We're standing up the new staging environment in 10.20.30.0/24 and I need to split it up. The api tier will have about 60 instances, batch workers 20, db 14 (primaries plus replicas), cache 6, then admin and vpn need 2 each, and dns and ntp just 1 box each. What subnets should each get?",
   "verifier": "verifiers/verifier_001.py"
 }

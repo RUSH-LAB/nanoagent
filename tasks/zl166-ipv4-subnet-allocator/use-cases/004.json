@@ -1,4 +1,4 @@
 {
-  "prompt": "Subnet plan please for 172.16.4.0/23: sales with 30 hosts, support with 31 hosts, eng with 62 hosts, finance with 6 hosts and hr with 6 hosts.",
+  "prompt": "Subnet plan for 172.16.4.0/23 please. Head counts: sales 30, support 31, eng 62, finance 6, hr 6. One address per person.",
   "verifier": "verifiers/verifier_004.py"
 }
