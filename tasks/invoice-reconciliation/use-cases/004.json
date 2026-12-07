@@ -1,5 +1,5 @@
 {
-  "prompt": "Here are this quarter's invoices and the payments we've received, both attached. What's the balance on each invoice? Keep the invoice numbers exactly as they appear.",
+  "prompt": "Here are this quarter's invoices and the payments we've received, both attached. What's the balance on each invoice?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "invoices.csv": "use-cases/files/004/invoices.csv",
