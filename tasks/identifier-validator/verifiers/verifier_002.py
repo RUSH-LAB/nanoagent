@@ -1,9 +1,9 @@
-"""Use case 002 of identifier-validator: an ISBN whose last digit is off."""
+"""Use case 002 of identifier-validator: a real ISBN with two digits swapped, so its check digit is off."""
 
 from identifiers import check_lines, lines
 
 # What the message gives: the ISBN as written.
-EXPECTED = lines("isbn13", "978-0-306-40615-8")
+EXPECTED = lines("isbn13", "978-1-285-71455-0")
 
 
 def check(run):

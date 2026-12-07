@@ -3,7 +3,7 @@
 from identifiers import check_lines, lines
 
 # What the message gives: the IBAN as written.
-EXPECTED = lines("iban", "GB82 WEST 1234 5698 7654 3")
+EXPECTED = lines("iban", "gb56 barc 2032 5373 8491 0")
 
 
 def check(run):

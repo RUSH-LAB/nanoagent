@@ -1,4 +1,4 @@
 {
-  "prompt": "A new contractor emailed me her bank details for payroll and wrote the IBAN as DE89-3704-0044-0532-0130-00. Is that valid? Our system won't take it.",
+  "prompt": "A new contractor emailed me her bank details for payroll, and she wrote the IBAN as DE77-3705-0198-1904-2873-15. Our payroll system keeps refusing it. Is it actually valid?",
   "verifier": "verifiers/verifier_001.py"
 }

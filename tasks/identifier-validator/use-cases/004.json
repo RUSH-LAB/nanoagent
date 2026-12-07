@@ -1,4 +1,4 @@
 {
-  "prompt": "The library system rejects the barcode on this magazine, 977-0317-8471-02. Is it a valid ISBN-13?",
+  "prompt": "I typed the number under the barcode on this week's Economist into the library system, 9 770013 061108, and it says that's not a valid ISBN-13. Did I mistype it, or is it just not an ISBN?",
   "verifier": "verifiers/verifier_004.py"
 }

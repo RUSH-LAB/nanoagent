@@ -1,4 +1,4 @@
 {
-  "prompt": "A supplier's invoice quotes the textbook as ISBN 978-0-306-40615-8. Before I order 40 copies can you check that's a real ISBN?",
+  "prompt": "The supplier's invoice lists Stewart's Calculus: Early Transcendentals, 8th edition, as ISBN 978-1-285-71455-0. Before I put in the order for 40 copies for the fall sections, is that a real ISBN?",
   "verifier": "verifiers/verifier_002.py"
 }

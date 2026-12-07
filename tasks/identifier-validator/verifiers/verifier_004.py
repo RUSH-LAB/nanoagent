@@ -3,7 +3,7 @@
 from identifiers import check_lines, lines
 
 # What the message gives: the ISBN as written.
-EXPECTED = lines("isbn13", "977-0317-8471-02")
+EXPECTED = lines("isbn13", "9 770013 061108")
 
 
 def check(run):

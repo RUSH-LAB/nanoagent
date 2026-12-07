@@ -1,4 +1,4 @@
 {
-  "prompt": "is this iban ok? gb82 west 1234 5698 7654 3. and if not what check digits should it have",
+  "prompt": "a client sent me this for a refund: gb56 barc 2032 5373 8491 0. is that iban ok? and if it isn't, what check digits should it have",
   "verifier": "verifiers/verifier_003.py"
 }
