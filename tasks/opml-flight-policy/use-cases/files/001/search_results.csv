@@ -1,8 +1,8 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-KH7B-DVZV,Emirates,Economy,720.00,Available,No,Outbound,EK 1945,IAD,{{+27d}} 10:15,DXB,{{+28d}} 09:15,14h 00m
-KH7B-DVZV,Emirates,Economy,720.00,Available,No,Outbound,EK 162,DXB,{{+28d}} 11:55,NBO,{{+28d}} 15:40,4h 45m
-PW5F-PRBT,Emirates,Economy,960.00,Available,Yes,Outbound,EK 1945,IAD,{{+27d}} 10:15,DXB,{{+28d}} 09:15,14h 00m
-PW5F-PRBT,Emirates,Economy,960.00,Available,Yes,Outbound,EK 162,DXB,{{+28d}} 11:55,NBO,{{+28d}} 15:40,4h 45m
+KH7B-DVZV,Emirates,Economy,720.00,Available,No,Outbound,EK 232,IAD,{{+27d}} 10:15,DXB,{{+28d}} 09:15,14h 00m
+KH7B-DVZV,Emirates,Economy,720.00,Available,No,Outbound,EK 719,DXB,{{+28d}} 11:55,NBO,{{+28d}} 15:40,4h 45m
+PW5F-PRBT,Emirates,Economy,960.00,Available,Yes,Outbound,EK 232,IAD,{{+27d}} 10:15,DXB,{{+28d}} 09:15,14h 00m
+PW5F-PRBT,Emirates,Economy,960.00,Available,Yes,Outbound,EK 719,DXB,{{+28d}} 11:55,NBO,{{+28d}} 15:40,4h 45m
 2NDX-EC45,Delta Air Lines,Economy,930.00,Available,No,Outbound,DL 583,IAD,{{+27d}} 16:30,JFK,{{+27d}} 17:25,0h 55m
 2NDX-EC45,Delta Air Lines,Economy,930.00,Available,No,Outbound,DL 1981,JFK,{{+27d}} 19:25,NBO,{{+28d}} 18:00,14h 35m
 5LBT-NXB9,Delta Air Lines,Economy,1150.00,Available,Yes,Outbound,DL 583,IAD,{{+27d}} 16:30,JFK,{{+27d}} 17:25,0h 55m
@@ -11,5 +11,5 @@ RE7E-TJU3,United Airlines,Economy,890.00,Available,No,Outbound,UA 1443,IAD,{{+27
 RE7E-TJU3,United Airlines,Economy,890.00,Available,No,Outbound,UA 2429,EWR,{{+27d}} 20:20,NBO,{{+28d}} 19:00,14h 40m
 XP8Y-XM87,United Airlines,Economy,1090.00,Available,Yes,Outbound,UA 1443,IAD,{{+27d}} 17:50,EWR,{{+27d}} 18:45,0h 55m
 XP8Y-XM87,United Airlines,Economy,1090.00,Available,Yes,Outbound,UA 2429,EWR,{{+27d}} 20:20,NBO,{{+28d}} 19:00,14h 40m
-2NB9-B7AU,Qatar Airways,Economy,990.00,Available,Yes,Outbound,QR 1504,IAD,{{+27d}} 18:40,DOH,{{+28d}} 16:25,13h 45m
-2NB9-B7AU,Qatar Airways,Economy,990.00,Available,Yes,Outbound,QR 761,DOH,{{+28d}} 18:45,NBO,{{+28d}} 23:15,4h 30m
+2NB9-B7AU,Qatar Airways,Economy,990.00,Available,Yes,Outbound,QR 708,IAD,{{+27d}} 18:40,DOH,{{+28d}} 16:25,13h 45m
+2NB9-B7AU,Qatar Airways,Economy,990.00,Available,Yes,Outbound,QR 1341,DOH,{{+28d}} 18:45,NBO,{{+28d}} 23:15,4h 30m

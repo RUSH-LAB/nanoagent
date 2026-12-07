@@ -1,5 +1,5 @@
 {
-  "prompt": "Daniel Price (Senior Consultant, Nutrition, based in our Washington DC office) sent this: \"Economy to Nairobi on {{+27d|%-d %B}} for the nutrition programme's mid-term review, please. The review opens on the {{+29d|%o}}.\" He flies from Dulles and is back on {{+37d|%-d %B}}. It's project travel on the USAID-funded nutrition programme in Kenya, and the contract covers economy. Helen Achterberg approved the trip as project manager, and USAID's agreement officer has approved it in writing. He put the request in on {{-2d|%-d %B}}. The fares from the booking tool are attached. Which one do I book?",
+  "prompt": "USAID trip to book: Daniel Price from the DC office (senior consultant, nutrition) is going to Nairobi for the mid-term review of our USAID-funded nutrition programme in Kenya. The review opens {{+29d|%-d %B}}. He'd fly out of Dulles on the {{+27d|%o}} and come back on {{+37d|%-d %B}}, in economy, which is what the contract covers. Helen Achterberg signed it off as project manager, and USAID's agreement officer has approved it in writing. He put the request in on {{-2d|%-d %B}}. Which of the attached fares do I book?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

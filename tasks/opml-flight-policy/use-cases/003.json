@@ -1,5 +1,5 @@
 {
-  "prompt": "Grace Mensah (Senior Consultant, Public Financial Management, London office) wrote: \"Could you book the direct overnight flight to Johannesburg on {{+35d|%-d %B}} if possible? The workshop with the Treasury starts on the {{+37d|%o}}.\" This is project travel on the FCDO budget reform programme, economy under the contract, and the project has set a budget of 900 pounds for this fare. Helen Achterberg approved it as project manager. Grace flies out of Heathrow and returns on {{+45d|%-d %B}}. She asked yesterday. The search is attached. Which flight do I book?",
+  "prompt": "Grace Mensah (senior consultant, public financial management, London) asked yesterday for the direct overnight to Johannesburg on {{+35d|%-d %B}} if possible, for the Treasury workshop on the FCDO budget reform programme starting the {{+37d|%o}}. Back {{+45d|%-d %B}}. Economy under the contract, and the project has capped this fare at \u00a3900. Helen Achterberg approved it as PM. She flies from Heathrow. Which flight do I book? Search attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

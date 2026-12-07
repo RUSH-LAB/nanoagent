@@ -1,5 +1,5 @@
 {
-  "prompt": "Youssef Haddad (Consultant, Social Policy, London) emailed me on {{-3d|%-d %B}}: \"Short notice, I know: the ministry brought the review mission in Cairo forward to {{+3d|%-d %B}}. Please book economy out on {{+2d|%-d %B}}.\" It's for the FCDO social protection programme, economy under the contract. Helen Achterberg approved the trip and its costs as project manager on {{-1d|%-d %B}}. He flies from Heathrow and is back on {{+9d|%-d %B}}. The fares are attached. What do I book?",
+  "prompt": "Re Cairo: Youssef Haddad (consultant, social policy, London) emailed me on {{-3d|%-d %B}} to say the ministry has brought the review mission forward to {{+3d|%-d %B}}, so he needs to fly out of Heathrow on {{+2d|%-d %B}}, economy, coming back {{+9d|%-d %B}}. It's the FCDO social protection programme, economy under the contract. Helen Achterberg approved the trip and its costs as project manager on {{-1d|%-d %B}}. Fares attached. What do I book?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

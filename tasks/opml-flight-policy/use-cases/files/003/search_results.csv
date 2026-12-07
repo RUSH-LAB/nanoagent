@@ -1,11 +1,11 @@
 Option,Airline,Cabin,Fare (GBP),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 1798,LHR,{{+35d}} 09:10,AMS,{{+35d}} 11:05,0h 55m
-6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 2912,AMS,{{+35d}} 12:55,JNB,{{+36d}} 01:10,11h 15m
-YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 463,LHR,{{+35d}} 13:40,DXB,{{+36d}} 00:45,7h 05m
-YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 897,DXB,{{+36d}} 03:20,JNB,{{+36d}} 09:30,8h 10m
-QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 463,LHR,{{+35d}} 13:40,DXB,{{+36d}} 00:45,7h 05m
-QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 897,DXB,{{+36d}} 03:20,JNB,{{+36d}} 09:30,8h 10m
-BNUH-CUR8,British Airways,Economy,610.00,Available,No,Outbound,BA 1971,LHR,{{+35d}} 19:05,JNB,{{+36d}} 08:25,11h 20m
-Y98C-GZ39,British Airways,Economy,915.00,Available,Yes,Outbound,BA 1971,LHR,{{+35d}} 19:05,JNB,{{+36d}} 08:25,11h 20m
-RKCM-XR38,South African Airways,Economy,640.00,Available,No,Outbound,SA 2179,LHR,{{+35d}} 21:15,JNB,{{+36d}} 10:35,11h 20m
-AH5G-KADV,South African Airways,Economy,930.00,Available,Yes,Outbound,SA 2179,LHR,{{+35d}} 21:15,JNB,{{+36d}} 10:35,11h 20m
+6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 1004,LHR,{{+35d}} 09:10,AMS,{{+35d}} 11:05,0h 55m
+6TPB-KHPR,KLM,Economy,760.00,Available,Yes,Outbound,KL 591,AMS,{{+35d}} 12:55,JNB,{{+36d}} 01:10,11h 15m
+YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 2,LHR,{{+35d}} 13:40,DXB,{{+36d}} 00:45,7h 05m
+YMVA-ZHUW,Emirates,Economy,520.00,Available,No,Outbound,EK 761,DXB,{{+36d}} 03:20,JNB,{{+36d}} 09:30,8h 10m
+QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 2,LHR,{{+35d}} 13:40,DXB,{{+36d}} 00:45,7h 05m
+QLGG-7JPB,Emirates,Economy,720.00,Available,Yes,Outbound,EK 761,DXB,{{+36d}} 03:20,JNB,{{+36d}} 09:30,8h 10m
+BNUH-CUR8,British Airways,Economy,610.00,Available,No,Outbound,BA 55,LHR,{{+35d}} 19:05,JNB,{{+36d}} 08:25,11h 20m
+Y98C-GZ39,British Airways,Economy,915.00,Available,Yes,Outbound,BA 55,LHR,{{+35d}} 19:05,JNB,{{+36d}} 08:25,11h 20m
+RKCM-XR38,South African Airways,Economy,640.00,Available,No,Outbound,SA 235,LHR,{{+35d}} 21:15,JNB,{{+36d}} 10:35,11h 20m
+AH5G-KADV,South African Airways,Economy,930.00,Available,Yes,Outbound,SA 235,LHR,{{+35d}} 21:15,JNB,{{+36d}} 10:35,11h 20m
