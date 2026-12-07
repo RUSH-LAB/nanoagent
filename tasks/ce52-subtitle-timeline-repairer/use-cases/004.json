@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm cutting a 40-second promo out of episode 5, from 0:45 to 1:25 of the episode, and I want to reuse the episode's subtitles (harbor_lights_s02e05.srt) for it. Can you retime them for the promo? Our player wants at least 200 ms between subtitles. And tell me which lines didn't make it.",
+  "prompt": "I'm cutting a 40-second promo out of episode 5, from 0:45 to 1:25 of the episode, and I want to reuse the episode's subtitles (attached) for it. Can you retime them for the promo? Our player wants at least 200 ms between subtitles. And tell me which lines didn't make it.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "harbor_lights_s02e05.srt": "use-cases/files/004/harbor_lights_s02e05.srt"

@@ -1,5 +1,5 @@
 {
-  "prompt": "Trailer is 15 s long, the subtitles in trailer_en.srt need to come in 400 ms later, no gap needed between cues. Save the fixed version please.",
+  "prompt": "Trailer is 15 s long, the English subtitles (attached) need to come in 400 ms later, no gap needed between cues. Save the fixed version please.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "trailer_en.srt": "use-cases/files/003/trailer_en.srt"
