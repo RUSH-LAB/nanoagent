@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you find the past incident that matches this one before I start digging? It's on recommendation-engine. Notes: \"still escalated maybe jobs stopped draining in ap-south-1 for recommendation-engine a second wave where health checks failed followed on cache-2 root cause looked like a leaked file handle touching the kafka consumer we traced it to clock skew in image resizer about 86 percent of mobile users repeat today again\" History export attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/003/incidents/incidents-3-200.jsonl"
+  }
+}

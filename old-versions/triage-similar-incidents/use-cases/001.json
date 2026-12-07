@@ -1,8 +1,0 @@
-{
-  "prompt": "We just got paged for NEW-1 on billing-batch and I think it's a repeat of something we've seen before. Can you use the link-new-incident skill to find its past near-duplicate and tell me how that one was fixed? The workspace has incidents/incidents-1-50.jsonl with our 50 past incidents, INC-00001 through INC-00050, and incidents/new-1-50.jsonl with the new incidents NEW-1 through NEW-5. Each line of both files is a JSON object with the string keys id, service, summary and resolution; the new incidents have an empty resolution. Compare NEW-1's summary against every past incident's summary, not just a few candidates. Put the result in answer.json, with incidents_file set to incidents/incidents-1-50.jsonl and new_id set to NEW-1.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "incidents/incidents-1-50.jsonl": "use-cases/files/001/incidents/incidents-1-50.jsonl",
-    "incidents/new-1-50.jsonl": "use-cases/files/001/incidents/new-1-50.jsonl"
-  }
-}

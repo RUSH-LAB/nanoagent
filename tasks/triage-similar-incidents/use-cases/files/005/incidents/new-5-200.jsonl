@@ -1,0 +1,1 @@
+{"id": "NEW-5", "service": "billing-batch", "summary": "pager today noted 09:04 utc when writes stalled on cache-27 root cause looked like clock skew touching the webhook dispatcher we traced it to a runaway cron job in load balancer a second wave where cache hit ratio collapsed followed weekend ongoing", "resolution": ""}

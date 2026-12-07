@@ -1,0 +1,7 @@
+{
+  "prompt": "Paged at 3am, still half asleep. billing-batch again. Here's what the alert says: \"still followup today billing-batch because jobs stopped draining across 9 hosts data team joined while connections were refused near batch exporter new signups in sa-east-1 hit duplicate emails for 176 minutes root cause looked like a thundering herd touching the pager reported\" The incident history is attached. Which past incident does this repeat?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/004/incidents/incidents-4-200.jsonl"
+  }
+}
