@@ -1,7 +1,4 @@
 {
-  "prompt": "Xcode keeps getting killed. I need used memory at 9000 MB or less, and macOS alone is about 2200 MB. Which apps should I close (the monitoring agent's export is attached) to waste the least time reopening them?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "apps.csv": "use-cases/files/002/apps.csv"
-  }
+  "prompt": "Xcode keeps getting killed. I need used memory at 9000 MB or less, and macOS alone is about 2200 MB. Open right now: Xcode, the one I'm working in, uses 3100 MB and takes 40 s to reopen. Simulator uses 2400 MB and takes 30 s to reopen. Slack uses 900 MB and takes 9 s to reopen. Safari uses 1300 MB and takes 6 s to reopen. Spotify uses 500 MB and takes 4 s to reopen. Preview uses 700 MB and takes 2 s to reopen. Figma uses 1100 MB and takes 12 s to reopen. Which apps should I close to waste the least time reopening them?",
+  "verifier": "verifiers/verifier_002.py"
 }

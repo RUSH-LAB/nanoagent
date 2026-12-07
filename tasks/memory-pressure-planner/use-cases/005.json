@@ -1,7 +1,4 @@
 {
-  "prompt": "Can I get my workstation down to 7000 MB used without losing anything? The OS uses 3000 MB. The attached export has what's running.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "apps.csv": "use-cases/files/005/apps.csv"
-  }
+  "prompt": "Can I get my workstation down to 7000 MB used without losing anything? The OS uses 3000 MB. Running: Blender, the one I'm working in, uses 5200 MB and takes 35 s to reopen. Krita, which has unsaved work, uses 1800 MB and takes 9 s to reopen. Discord uses 700 MB and takes 8 s to reopen. Steam uses 900 MB and takes 20 s to reopen. Chrome uses 1100 MB and takes 5 s to reopen.",
+  "verifier": "verifiers/verifier_005.py"
 }

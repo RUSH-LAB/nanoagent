@@ -1,8 +1,0 @@
-App,State,Memory (MB),Unsaved work,Cold start (s)
-Xcode,Foreground,3100,No,40
-Simulator,Background,2400,No,30
-Slack,Background,900,No,9
-Safari,Visible,1300,No,6
-Spotify,Service,500,No,4
-Preview,Cached,700,No,2
-Figma,Background,1100,No,12

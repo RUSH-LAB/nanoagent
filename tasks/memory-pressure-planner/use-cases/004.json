@@ -1,7 +1,4 @@
 {
-  "prompt": "Kiosk PC is swapping. Target is 10000 MB used, Windows takes around 2000 MB. Here's the agent's export. Which apps do we close for the least reopen time?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "apps.csv": "use-cases/files/004/apps.csv"
-  }
+  "prompt": "Kiosk PC is swapping. Target is 10000 MB used, Windows takes around 2000 MB. Open on it: Word, which has unsaved work, uses 2600 MB and takes 3 s to reopen. Excel uses 1900 MB and takes 11 s to reopen. Teams uses 1500 MB and takes 14 s to reopen. Outlook uses 1200 MB and takes 8 s to reopen. Edge, the one I'm working in, uses 2300 MB and takes 5 s to reopen. OneNote uses 600 MB and takes 3 s to reopen. Photoshop uses 2100 MB and takes 22 s to reopen. Which apps do we close for the least reopen time?",
+  "verifier": "verifiers/verifier_004.py"
 }

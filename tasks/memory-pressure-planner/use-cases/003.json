@@ -1,7 +1,4 @@
 {
-  "prompt": "Do I need to close anything to get under 8000 MB? System overhead is about 1800 MB. The current apps are in the attached export.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "apps.csv": "use-cases/files/003/apps.csv"
-  }
+  "prompt": "Do I need to close anything to get under 8000 MB? System overhead is about 1800 MB. Open apps: Terminal, the one I'm working in, uses 300 MB and takes 1 s to reopen. Firefox uses 2100 MB and takes 7 s to reopen. Zoom uses 800 MB and takes 10 s to reopen. Calendar uses 200 MB and takes 2 s to reopen.",
+  "verifier": "verifiers/verifier_003.py"
 }
