@@ -1,5 +1,5 @@
 {
-  "prompt": "Lots of alerts firing at once. Dependency export and the alerts so far are attached. What's the root cause, how many alerting services is it responsible for, and are there any independent failures?",
+  "prompt": "About twenty alerts fired in the last few minutes and the incident channel is just guessing. Before I page another team I'd like to know which service is the actual root, how many of the alerting services trace back to it, and whether any of the alerts have a separate cause. The dependency export and the alerts so far are attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "dependencies.csv": "use-cases/files/002/dependencies.csv",

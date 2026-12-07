@@ -1,5 +1,5 @@
 {
-  "prompt": "The pager went off for a bunch of services. I've attached what fired plus our dependency export. Where do I start, how much did it take down, and is there anything I should look at separately?",
+  "prompt": "Got paged for a whole bunch of services at once and I'm still half asleep. What fired and our dependency export are attached. Where do I start, how many of the paging services is that one responsible for, and is there anything I need to chase separately?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "dependencies.csv": "use-cases/files/005/dependencies.csv",

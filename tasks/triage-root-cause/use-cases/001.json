@@ -1,5 +1,5 @@
 {
-  "prompt": "We're mid-outage and half the dashboards are red. I've attached the service dependencies from the catalog and the alert export. Which service actually broke? How many of the alerting services did it take down with it, and does anything else look like a separate problem?",
+  "prompt": "help, everything's red and I'm alone on call tonight. the alert export and the catalog's dependency dump are attached. which service is the real culprit, how many of the alerting services is it behind, and is anything failing separately?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "dependencies.csv": "use-cases/files/001/dependencies.csv",
