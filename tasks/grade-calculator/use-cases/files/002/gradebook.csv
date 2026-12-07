@@ -1,7 +1,57 @@
 Student,Category,Assignment,Score,Out of,Days late
-Ada,Homework,h1,93,100,0
-Ada,Exams,final,185.99,200,0
-Ben,Homework,h1,90,100,0
-Ben,Exams,final,150,200,0
-Cleo,Homework,h1,85,100,0
-Cleo,Exams,final,170,200,0
+Ada Lindqvist,Homework,HW1: Linear Regression,19,20,0
+Ada Lindqvist,Homework,HW2: Logistic Regression,18,20,0
+Ada Lindqvist,Homework,HW3: SVMs and Kernels,19,20,0
+Ada Lindqvist,Homework,HW4: Neural Networks,18.5,20,0
+Ada Lindqvist,Homework,HW5: Clustering and EM,18.5,20,0
+Ada Lindqvist,Exams,Midterm,92,100,0
+Ada Lindqvist,Exams,Final,141,150,0
+Ben Adeyemi,Homework,HW1: Linear Regression,18,20,0
+Ben Adeyemi,Homework,HW2: Logistic Regression,17,20,0
+Ben Adeyemi,Homework,HW3: SVMs and Kernels,16,20,0
+Ben Adeyemi,Homework,HW4: Neural Networks,18,20,0
+Ben Adeyemi,Homework,HW5: Clustering and EM,16,20,0
+Ben Adeyemi,Exams,Midterm,79,100,0
+Ben Adeyemi,Exams,Final,117,150,0
+Cleo Baptiste,Homework,HW1: Linear Regression,17,20,0
+Cleo Baptiste,Homework,HW2: Logistic Regression,18,20,0
+Cleo Baptiste,Homework,HW3: SVMs and Kernels,16.5,20,0
+Cleo Baptiste,Homework,HW4: Neural Networks,17.5,20,0
+Cleo Baptiste,Homework,HW5: Clustering and EM,16,20,0
+Cleo Baptiste,Exams,Midterm,84,100,0
+Cleo Baptiste,Exams,Final,129,150,0
+Daniel Sato,Homework,HW1: Linear Regression,20,20,0
+Daniel Sato,Homework,HW2: Logistic Regression,19,20,0
+Daniel Sato,Homework,HW3: SVMs and Kernels,18,20,0
+Daniel Sato,Homework,HW4: Neural Networks,19,20,1
+Daniel Sato,Homework,HW5: Clustering and EM,20,20,0
+Daniel Sato,Exams,Midterm,95,100,0
+Daniel Sato,Exams,Final,144,150,0
+Farah Haddad,Homework,HW1: Linear Regression,15,20,0
+Farah Haddad,Homework,HW2: Logistic Regression,16,20,0
+Farah Haddad,Homework,HW3: SVMs and Kernels,14,20,0
+Farah Haddad,Homework,HW4: Neural Networks,13,20,0
+Farah Haddad,Homework,HW5: Clustering and EM,,20,0
+Farah Haddad,Exams,Midterm,71,100,0
+Farah Haddad,Exams,Final,103,150,0
+Gustavo Pereira,Homework,HW1: Linear Regression,19,20,0
+Gustavo Pereira,Homework,HW2: Logistic Regression,20,20,0
+Gustavo Pereira,Homework,HW3: SVMs and Kernels,19,20,0
+Gustavo Pereira,Homework,HW4: Neural Networks,20,20,0
+Gustavo Pereira,Homework,HW5: Clustering and EM,19.5,20,0
+Gustavo Pereira,Exams,Midterm,88,100,0
+Gustavo Pereira,Exams,Final,136,150,0
+Imogen Clarke,Homework,HW1: Linear Regression,16,20,0
+Imogen Clarke,Homework,HW2: Logistic Regression,15,20,0
+Imogen Clarke,Homework,HW3: SVMs and Kernels,17,20,2
+Imogen Clarke,Homework,HW4: Neural Networks,14,20,0
+Imogen Clarke,Homework,HW5: Clustering and EM,15,20,0
+Imogen Clarke,Exams,Midterm,66,100,0
+Imogen Clarke,Exams,Final,97.5,150,0
+Jae-won Park,Homework,HW1: Linear Regression,18,20,0
+Jae-won Park,Homework,HW2: Logistic Regression,19,20,0
+Jae-won Park,Homework,HW3: SVMs and Kernels,17,20,0
+Jae-won Park,Homework,HW4: Neural Networks,18,20,0
+Jae-won Park,Homework,HW5: Clustering and EM,18,20,0
+Jae-won Park,Exams,Midterm,90,100,0
+Jae-won Park,Exams,Final,127,150,0

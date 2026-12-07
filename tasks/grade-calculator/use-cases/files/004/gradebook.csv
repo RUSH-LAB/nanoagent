@@ -1,15 +1,56 @@
 Student,Category,Assignment,Score,Out of,Days late
-Priya,Homework,hw1,10,10,0
-Priya,Homework,hw2,,10,0
-Priya,Homework,hw3,9,10,0
-Priya,Homework,hw4,8,10,0
-Priya,Quizzes,q1,17,20,0
-Priya,Exams,final,79,100,0
-Quinn,Homework,hw1,7,10,0
-Quinn,Homework,hw2,8,10,0
-Quinn,Quizzes,q1,14,20,0
-Ravi,Homework,hw1,,10,0
-Ravi,Homework,hw2,,10,0
-Ravi,Homework,hw3,6,10,0
-Ravi,Quizzes,q1,12,20,0
-Ravi,Exams,final,66,100,0
+Priya Raghunathan,Homework,Homework 1: Limits,10,10,0
+Priya Raghunathan,Homework,Homework 2: Continuity,,10,0
+Priya Raghunathan,Homework,Homework 3: Derivatives,9,10,0
+Priya Raghunathan,Homework,Homework 4: Chain Rule,8,10,0
+Priya Raghunathan,Quizzes,Quiz 1,17,20,0
+Priya Raghunathan,Quizzes,Quiz 2,18,20,0
+Priya Raghunathan,Exams,Final Exam,79,100,0
+Quinn Abernathy,Homework,Homework 1: Limits,7,10,0
+Quinn Abernathy,Homework,Homework 2: Continuity,8,10,0
+Quinn Abernathy,Homework,Homework 3: Derivatives,6,10,0
+Quinn Abernathy,Homework,Homework 4: Chain Rule,7,10,0
+Quinn Abernathy,Quizzes,Quiz 1,14,20,0
+Quinn Abernathy,Quizzes,Quiz 2,13,20,0
+Ravi Chandrasekar,Homework,Homework 1: Limits,,10,0
+Ravi Chandrasekar,Homework,Homework 2: Continuity,,10,0
+Ravi Chandrasekar,Homework,Homework 3: Derivatives,6,10,0
+Ravi Chandrasekar,Homework,Homework 4: Chain Rule,7,10,0
+Ravi Chandrasekar,Quizzes,Quiz 1,12,20,0
+Ravi Chandrasekar,Quizzes,Quiz 2,11,20,0
+Ravi Chandrasekar,Exams,Final Exam,66,100,0
+Sara Lindgren,Homework,Homework 1: Limits,9,10,0
+Sara Lindgren,Homework,Homework 2: Continuity,10,10,0
+Sara Lindgren,Homework,Homework 3: Derivatives,10,10,0
+Sara Lindgren,Homework,Homework 4: Chain Rule,9,10,0
+Sara Lindgren,Quizzes,Quiz 1,19,20,0
+Sara Lindgren,Quizzes,Quiz 2,18,20,0
+Sara Lindgren,Exams,Final Exam,93,100,0
+Tomás Herrera,Homework,Homework 1: Limits,8,10,0
+Tomás Herrera,Homework,Homework 2: Continuity,7,10,0
+Tomás Herrera,Homework,Homework 3: Derivatives,9,10,1
+Tomás Herrera,Homework,Homework 4: Chain Rule,8,10,0
+Tomás Herrera,Quizzes,Quiz 1,15,20,0
+Tomás Herrera,Quizzes,Quiz 2,16,20,0
+Tomás Herrera,Exams,Final Exam,82,100,0
+Victoria Osei,Homework,Homework 1: Limits,6,10,0
+Victoria Osei,Homework,Homework 2: Continuity,7,10,0
+Victoria Osei,Homework,Homework 3: Derivatives,7,10,0
+Victoria Osei,Homework,Homework 4: Chain Rule,5,10,0
+Victoria Osei,Quizzes,Quiz 1,13,20,0
+Victoria Osei,Quizzes,Quiz 2,12,20,0
+Victoria Osei,Exams,Final Exam,71,100,0
+Wei Zhang,Homework,Homework 1: Limits,10,10,0
+Wei Zhang,Homework,Homework 2: Continuity,9,10,0
+Wei Zhang,Homework,Homework 3: Derivatives,10,10,0
+Wei Zhang,Homework,Homework 4: Chain Rule,10,10,0
+Wei Zhang,Quizzes,Quiz 1,20,20,0
+Wei Zhang,Quizzes,Quiz 2,19,20,0
+Wei Zhang,Exams,Final Exam,97,100,0
+Zoe Fitzgerald,Homework,Homework 1: Limits,8,10,0
+Zoe Fitzgerald,Homework,Homework 2: Continuity,9,10,0
+Zoe Fitzgerald,Homework,Homework 3: Derivatives,8,10,0
+Zoe Fitzgerald,Homework,Homework 4: Chain Rule,7,10,2
+Zoe Fitzgerald,Quizzes,Quiz 1,16,20,0
+Zoe Fitzgerald,Quizzes,Quiz 2,14,20,0
+Zoe Fitzgerald,Exams,Final Exam,76,100,0

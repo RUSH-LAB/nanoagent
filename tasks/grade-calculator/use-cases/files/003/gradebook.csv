@@ -1,13 +1,46 @@
 Student,Category,Assignment,Score,Out of,Days late
-Rosa,Essays,e1,90,100,1
-Rosa,Essays,e2,80,100,4
-Rosa,Participation,p,10,10,0
-Rosa,Exams,final,82,100,0
-Theo,Essays,e1,30,100,3
-Theo,Essays,e2,70,100,0
-Theo,Participation,p,8,10,0
-Theo,Exams,final,64,100,0
-Uma,Essays,e1,95,100,0
-Uma,Essays,e2,88,100,2
-Uma,Participation,p,9,10,0
-Uma,Exams,final,91,100,0
+Rosa Delgado,Essays,Essay 1: The Columbian Exchange,90,100,1
+Rosa Delgado,Essays,Essay 2: The Thirty Years' War,80,100,4
+Rosa Delgado,Participation,Participation,10,10,0
+Rosa Delgado,Exams,Midterm,79,100,0
+Rosa Delgado,Exams,Final Exam,85,100,0
+Theo Marsh,Essays,Essay 1: The Columbian Exchange,30,100,3
+Theo Marsh,Essays,Essay 2: The Thirty Years' War,70,100,0
+Theo Marsh,Participation,Participation,8,10,0
+Theo Marsh,Exams,Midterm,61,100,0
+Theo Marsh,Exams,Final Exam,67,100,0
+Uma Krishnan,Essays,Essay 1: The Columbian Exchange,95,100,0
+Uma Krishnan,Essays,Essay 2: The Thirty Years' War,88,100,2
+Uma Krishnan,Participation,Participation,9,10,0
+Uma Krishnan,Exams,Midterm,89,100,0
+Uma Krishnan,Exams,Final Exam,93,100,0
+Felix Hartmann,Essays,Essay 1: The Columbian Exchange,84,100,0
+Felix Hartmann,Essays,Essay 2: The Thirty Years' War,81,100,0
+Felix Hartmann,Participation,Participation,7,10,0
+Felix Hartmann,Exams,Midterm,76,100,0
+Felix Hartmann,Exams,Final Exam,80,100,0
+Grace Oduya,Essays,Essay 1: The Columbian Exchange,92,100,1
+Grace Oduya,Essays,Essay 2: The Thirty Years' War,90,100,0
+Grace Oduya,Participation,Participation,10,10,0
+Grace Oduya,Exams,Midterm,88,100,0
+Grace Oduya,Exams,Final Exam,91,100,0
+Henry Vo,Essays,Essay 1: The Columbian Exchange,72,100,0
+Henry Vo,Essays,Essay 2: The Thirty Years' War,65,100,1
+Henry Vo,Participation,Participation,6,10,0
+Henry Vo,Exams,Midterm,70,100,0
+Henry Vo,Exams,Final Exam,64,100,0
+Isla Fraser,Essays,Essay 1: The Columbian Exchange,88,100,0
+Isla Fraser,Essays,Essay 2: The Thirty Years' War,94,100,0
+Isla Fraser,Participation,Participation,9,10,0
+Isla Fraser,Exams,Midterm,92,100,0
+Isla Fraser,Exams,Final Exam,95,100,0
+Kwame Asante,Essays,Essay 1: The Columbian Exchange,78,100,0
+Kwame Asante,Essays,Essay 2: The Thirty Years' War,85,100,3
+Kwame Asante,Participation,Participation,8,10,0
+Kwame Asante,Exams,Midterm,81,100,0
+Kwame Asante,Exams,Final Exam,74,100,0
+Lucia Romano,Essays,Essay 1: The Columbian Exchange,66,100,0
+Lucia Romano,Essays,Essay 2: The Thirty Years' War,71,100,0
+Lucia Romano,Participation,Participation,5,10,0
+Lucia Romano,Exams,Midterm,58,100,0
+Lucia Romano,Exams,Final Exam,62,100,0

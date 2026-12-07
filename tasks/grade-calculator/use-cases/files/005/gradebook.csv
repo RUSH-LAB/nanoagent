@@ -1,12 +1,59 @@
 Student,Category,Assignment,Score,Out of,Days late
-Ines,Labs,l1,7,10,0
-Ines,Labs,l2,7,10,0
-Ines,Exams,midterm,70,100,0
-Ines,Exams,final,82,100,0
-Kofi,Labs,l1,9,10,0
-Kofi,Exams,final,61,100,0
-Lena,Labs,l1,6,10,0
-Lena,Labs,l2,10,10,0
-Lena,Labs,l3,8,10,0
-Lena,Exams,midterm,90,100,0
-Lena,Exams,final,84,100,0
+Ines Carvalho,Labs,Lab 1: Calorimetry,7,10,0
+Ines Carvalho,Labs,Lab 2: Vapor Pressure,7,10,0
+Ines Carvalho,Labs,Lab 3: Reaction Kinetics,8,10,0
+Ines Carvalho,Labs,Lab 4: IR Spectroscopy,6,10,0
+Ines Carvalho,Labs,Lab 5: Phase Diagrams,8,10,1
+Ines Carvalho,Exams,Exam 1,70,100,0
+Ines Carvalho,Exams,Exam 2,64,100,0
+Ines Carvalho,Exams,Final Exam,82,100,0
+Kofi Mensah,Labs,Lab 5: Phase Diagrams,9,10,0
+Kofi Mensah,Exams,Final Exam,61,100,0
+Lena Fischer,Labs,Lab 1: Calorimetry,6,10,0
+Lena Fischer,Labs,Lab 2: Vapor Pressure,10,10,0
+Lena Fischer,Labs,Lab 3: Reaction Kinetics,8,10,0
+Lena Fischer,Labs,Lab 4: IR Spectroscopy,9,10,0
+Lena Fischer,Labs,Lab 5: Phase Diagrams,9,10,0
+Lena Fischer,Exams,Exam 1,90,100,0
+Lena Fischer,Exams,Exam 2,77,100,0
+Lena Fischer,Exams,Final Exam,84,100,0
+Arjun Mehta,Labs,Lab 1: Calorimetry,9,10,0
+Arjun Mehta,Labs,Lab 2: Vapor Pressure,8,10,0
+Arjun Mehta,Labs,Lab 3: Reaction Kinetics,9,10,0
+Arjun Mehta,Labs,Lab 4: IR Spectroscopy,10,10,0
+Arjun Mehta,Labs,Lab 5: Phase Diagrams,8,10,0
+Arjun Mehta,Exams,Exam 1,85,100,0
+Arjun Mehta,Exams,Exam 2,88,100,0
+Arjun Mehta,Exams,Final Exam,91,100,0
+Beatriz Souza,Labs,Lab 1: Calorimetry,5,10,0
+Beatriz Souza,Labs,Lab 2: Vapor Pressure,6,10,0
+Beatriz Souza,Labs,Lab 3: Reaction Kinetics,7,10,2
+Beatriz Souza,Labs,Lab 4: IR Spectroscopy,6,10,0
+Beatriz Souza,Labs,Lab 5: Phase Diagrams,5,10,0
+Beatriz Souza,Exams,Exam 1,58,100,0
+Beatriz Souza,Exams,Exam 2,63,100,0
+Beatriz Souza,Exams,Final Exam,55,100,0
+Connor Walsh,Labs,Lab 1: Calorimetry,8,10,0
+Connor Walsh,Labs,Lab 2: Vapor Pressure,7,10,0
+Connor Walsh,Labs,Lab 3: Reaction Kinetics,9,10,0
+Connor Walsh,Labs,Lab 4: IR Spectroscopy,8,10,0
+Connor Walsh,Labs,Lab 5: Phase Diagrams,7,10,0
+Connor Walsh,Exams,Exam 1,74,100,0
+Connor Walsh,Exams,Exam 2,69,100,0
+Connor Walsh,Exams,Final Exam,80,100,0
+Dalia Nasser,Labs,Lab 1: Calorimetry,10,10,0
+Dalia Nasser,Labs,Lab 2: Vapor Pressure,9,10,0
+Dalia Nasser,Labs,Lab 3: Reaction Kinetics,10,10,0
+Dalia Nasser,Labs,Lab 4: IR Spectroscopy,9,10,0
+Dalia Nasser,Labs,Lab 5: Phase Diagrams,10,10,0
+Dalia Nasser,Exams,Exam 1,93,100,0
+Dalia Nasser,Exams,Exam 2,89,100,0
+Dalia Nasser,Exams,Final Exam,95,100,0
+Elliot Brooks,Labs,Lab 1: Calorimetry,7,10,0
+Elliot Brooks,Labs,Lab 2: Vapor Pressure,6,10,0
+Elliot Brooks,Labs,Lab 3: Reaction Kinetics,6,10,0
+Elliot Brooks,Labs,Lab 4: IR Spectroscopy,8,10,0
+Elliot Brooks,Labs,Lab 5: Phase Diagrams,,10,0
+Elliot Brooks,Exams,Exam 1,61,100,0
+Elliot Brooks,Exams,Exam 2,72,100,0
+Elliot Brooks,Exams,Final Exam,68,100,0
