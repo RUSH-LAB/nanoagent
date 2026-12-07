@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's a screenshot of today's puzzle (puzzle.png). White to move, and it's supposed to be mate in one. I can't find it, what's the move?",
+  "prompt": "Here's a screenshot of today's puzzle. White to move, and it's supposed to be mate in one. I can't find it, what's the move?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "puzzle.png": "use-cases/files/002/puzzle.png"
