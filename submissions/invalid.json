@@ -133,5 +133,10 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "The most-cited paper and its count come from live NIH iCite citation counts, which grow as new papers cite them, so a saved answer goes stale."
+  },
+  "vc-graph-builder": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "each company's location and industry tags come from the live YC Startup Directory, which changes them over time; the bundled 40-company snapshot (src/plugin/data/companies.json) is a stand-in nobody has, and the competitor links depend on those tags"
   }
 }
