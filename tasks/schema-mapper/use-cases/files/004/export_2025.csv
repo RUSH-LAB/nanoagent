@@ -1,5 +1,25 @@
 city_nm,fld_20,code,Wert,Kontakt,dt,nombre,Nachname,customer_number,SMTP_ADDR
-Barcelona,Basic,FL,2119.64,404-555-0144,02-Sep-2021,Sven,Sánchez,00089588,ejohnson@shop.example.net
-Denver,Premium,AZ,20317.79,720-555-0196,13-Aug-2023,Chloé,Smith,00047940,clefebvre@mail.example.com
-Toulouse,Standard,PA,18109.91,919-555-0170,28-Dec-2025,Elena,Okafor,00136494,snguyen@example.net
-Pittsburgh,Standard,UT,5832.75,617-555-0129,09-Dec-2025,Margot,Fischer,00023206,mnguyen@mail.example.com
+Louisville,Premium,KY,4636.94,502-555-0143,11-Jun-2020,Emily,Thompson,00045157,ethompson@example.net
+Baltimore,Standard,MD,17650.51,410-555-0190,23-Feb-2023,James,Anderson,00029757,janderson@example.com
+Raleigh,Basic,NC,15360.13,919-555-0182,02-Dec-2020,Olivia,Reyes,00030943,oreyes@mail.example.com
+Pittsburgh,Premium,PA,19280.37,412-555-0112,16-Oct-2023,Michael,Martinez,00093169,mmartinez@mail.example.com
+Boston,Premium,MA,16152.90,617-555-0127,19-Jan-2018,Sophia,Hughes,00020798,shughes@shop.example.net
+Birmingham,Premium,AL,22381.67,205-555-0102,10-Aug-2024,Daniel,Patel,00088363,dpatel@example.com
+Des Moines,Basic,IA,8226.72,515-555-0136,09-Jan-2023,Grace,Rivera,00077367,grivera@shop.example.net
+Tampa,Premium,FL,11650.99,813-555-0106,03-Mar-2023,Ethan,Walker,00087317,ewalker@shop.example.net
+Salt Lake City,Standard,UT,21670.60,801-555-0192,25-Jan-2021,Hannah,Okafor,00035092,hokafor@example.com
+Portland,Standard,OR,10295.12,503-555-0191,04-Jun-2022,Noah,Sullivan,00035862,nsullivan@shop.example.net
+Wichita,Standard,KS,24494.45,316-555-0119,21-May-2023,Chloe,Kim,00035444,ckim@shop.example.net
+Nashville,Basic,TN,24343.66,615-555-0130,25-Apr-2025,Ryan,Coleman,00019298,rcoleman@shop.example.net
+Phoenix,Basic,AZ,3040.64,602-555-0116,24-Jun-2020,Maya,Johnson,00033394,mjohnson@example.com
+Denver,Standard,CO,24773.52,720-555-0101,18-Jun-2022,Lucas,Fischer,00044784,lfischer@example.com
+Louisville,Premium,KY,4481.51,502-555-0186,22-Jun-2024,Ava,Nguyen,00019691,anguyen@shop.example.net
+Baltimore,Basic,MD,12167.74,410-555-0171,14-Feb-2020,Nathan,Brooks,00022284,nbrooks@example.net
+Raleigh,Standard,NC,20982.24,919-555-0127,08-Jul-2025,Emily,Walker,00098821,ewalker@mail.example.com
+Pittsburgh,Premium,PA,17275.03,412-555-0170,18-Nov-2023,James,Okafor,00036394,jokafor@example.com
+Boston,Basic,MA,21988.59,617-555-0161,27-Feb-2024,Olivia,Sullivan,00041471,osullivan@example.com
+Birmingham,Standard,AL,14313.33,205-555-0133,15-Feb-2018,Michael,Kim,00026898,mkim@example.com
+Des Moines,Standard,IA,8211.16,515-555-0128,25-Aug-2020,Sophia,Coleman,00098771,scoleman@example.com
+Tampa,Basic,FL,9163.45,813-555-0119,09-Aug-2019,Daniel,Johnson,00077712,djohnson@mail.example.com
+Salt Lake City,Premium,UT,5478.80,801-555-0166,05-Jun-2024,Grace,Fischer,00034743,gfischer@example.com
+Portland,Basic,OR,20505.92,503-555-0193,07-Dec-2018,Ethan,Nguyen,00010411,enguyen@mail.example.com
