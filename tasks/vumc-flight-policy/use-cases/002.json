@@ -1,0 +1,7 @@
+{
+  "prompt": "Brian Kowalski (Associate Professor of Orthopaedic Surgery) is presenting trauma research at a military medicine symposium in Munich on June 16 and flies Chicago O'Hare to Munich on June 14. It's paid from his Department of Defense award (Congressionally Directed Medical Research Programs). He wants Lufthansa, says they're Open Skies compliant, he checked, and if that isn't allowed, whatever the policy allows. His chair approved the trip and Export Compliance approved his International Travel Questionnaire. Flights attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

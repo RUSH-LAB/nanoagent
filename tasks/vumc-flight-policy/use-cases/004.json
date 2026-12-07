@@ -1,0 +1,7 @@
+{
+  "prompt": "Daniel Osei (Associate Professor of Surgery) is giving an invited talk in the afternoon session of the European transplant congress in Paris on February 9, flying overnight from Atlanta on the 8th, on department funds. Dr. Miriam Hale approved the trip as his chair and, as Executive Vice President for Surgical Services, approved business class for it in writing. Export Compliance approved his travel questionnaire. He wants business. The search is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}
