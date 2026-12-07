@@ -1,4 +1,4 @@
 {
-  "prompt": "my kid swears the board was rigged lol. mines were at (0,3) (1,4) (3,2) (4,4) on a 5x5 grid (rows/cols 0-4, index is row times 5 plus col), first click (0,0) auto. then they went 13, 22, 18, 19, 4, 9, 14, 17, 8, 24, 23, 3. what actually happened?",
+  "prompt": "my kid swears the board was rigged lol. 5x5 grid, rows and cols 0-4 from the top left, mines at (0,3) (1,4) (3,2) (4,4). the game opened (0,0) for them, then they clicked (2,3) (4,2) (3,3) (3,4) (0,4) (1,4) (2,4) (3,2) (1,3) (4,4) (4,3) (0,3). what actually happened?",
   "verifier": "verifiers/verifier_005.py"
 }
