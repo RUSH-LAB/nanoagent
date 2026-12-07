@@ -4,97 +4,140 @@ stages:
     cmd: python get_data.py
     deps:
     - path: get_data.py
+      hash: md5
       md5: d96f3654fd1abbe5ea587c2c12144347
-      size: 10967
+      size: 11511
     outs:
     - path: data/raw
-      md5: 86a97532b8a44b447128d481d9403d2c
-      size: 8104
+      hash: md5
+      md5: 0d071b481b4c0b0dc4f577db369f0382.dir
+      size: 13760596
+      nfiles: 11
   clean:
     cmd: python clean.py
     deps:
     - path: data/raw
-      md5: 0d071b481b4c0b0dc4f577db369f0382
-      size: 7976
+      hash: md5
+      md5: 0d071b481b4c0b0dc4f577db369f0382.dir
+      size: 13760596
+      nfiles: 11
     - path: clean.py
+      hash: md5
       md5: 00ff5331c232221cf7d251b4041f4725
-      size: 7976
+      size: 4985
     params:
       params.yaml:
-        clean.drop_na: 5
-        clean.min_year: 30
+        clean.drop_na: true
+        clean.min_year: 2015
     outs:
     - path: data/clean.parquet
-      md5: 489f0150c149a402fdd1abe05db18242
-      size: 18234
+      hash: md5
+      md5: 883e67a8c79bdf9e95a0249ba8c699e5
+      size: 38954
   split:
     cmd: python split.py
     deps:
     - path: data/clean.parquet
+      hash: md5
       md5: 883e67a8c79bdf9e95a0249ba8c699e5
-      size: 17946
+      size: 38954
     - path: split.py
+      hash: md5
       md5: 616aa3c7c729a3fc2a2fe48a999b812c
-      size: 7976
+      size: 39918
     params:
       params.yaml:
-        split.test_size: 44
-        seed: 5
+        split.test_size: 0.2
+        seed: 42
     outs:
     - path: data/train.parquet
-      md5: 11981602db674fb12263f9052e478566
-      size: 18234
+      hash: md5
+      md5: 392634c474c57ded3d5b88db639845f9
+      size: 34983
     - path: data/test.parquet
-      md5: e07ee40d2381541ce5474012a1f4d48f
-      size: 17221
+      hash: md5
+      md5: 0e2f81c2c38ff5ce387a99099ad58244
+      size: 19004
   train_lr:
     cmd: python train.py --model lr
     deps:
     - path: data/train.parquet
+      hash: md5
       md5: 392634c474c57ded3d5b88db639845f9
-      size: 17946
+      size: 34983
     - path: train.py
+      hash: md5
       md5: 3f1f5abf38ac6596ee588e697b77e20b
-      size: 7976
+      size: 19449
     params:
       params.yaml:
-        lr.C: 48
+        lr.C: 1.0
     outs:
     - path: models/lr.joblib
-      md5: efbc52d39c512a5f3aece85815c0df19
-      size: 16208
+      hash: md5
+      md5: 06d8ff9bbaade1f04fca491f83c7fc34
+      size: 28947
+  train_gb:
+    cmd: python train.py --model gb
+    deps:
+    - path: data/train.parquet
+      hash: md5
+      md5: 392634c474c57ded3d5b88db639845f9
+      size: 34983
+    - path: train.py
+      hash: md5
+      md5: 3f1f5abf38ac6596ee588e697b77e20b
+      size: 19449
+    params:
+      params.yaml:
+        gb.depth: 6
+        gb.rounds: 300
+        seed: 42
+    outs:
+    - path: models/gb.joblib
+      hash: md5
+      md5: 7b77bf0b1b3adcad218d8129fd47ffd6
+      size: 26623
   compare:
     cmd: python compare.py
     deps:
     - path: models/lr.joblib
+      hash: md5
       md5: 06d8ff9bbaade1f04fca491f83c7fc34
-      size: 15952
+      size: 28947
     - path: models/gb.joblib
+      hash: md5
       md5: 7b77bf0b1b3adcad218d8129fd47ffd6
-      size: 15952
+      size: 26623
     - path: data/test.parquet
+      hash: md5
       md5: 0e2f81c2c38ff5ce387a99099ad58244
-      size: 16949
+      size: 19004
     - path: compare.py
+      hash: md5
       md5: 33cfbb0e0496748ddda1e299af4bb3d8
-      size: 9970
+      size: 13119
     outs:
     - path: reports/compare.md
-      md5: 82affd3fb118384feceb58a875878513
-      size: 18234
+      hash: md5
+      md5: 0af5f0b8537eff73175f59c56ade4f93
+      size: 5795
   plots:
     cmd: python plots.py
     deps:
     - path: data/clean.parquet
+      hash: md5
       md5: 883e67a8c79bdf9e95a0249ba8c699e5
-      size: 17946
+      size: 38954
     - path: plots.py
+      hash: md5
       md5: d584e9346ef94cdd8aee8f24394ec4d6
-      size: 7976
+      size: 35474
     params:
       params.yaml:
-        plots.bins: 12
+        plots.bins: 40
     outs:
     - path: reports/eda.png
-      md5: 25758d6ad836ad0ea842a5be3ba5c8ee
-      size: 15195
+      hash: md5
+      md5: 24e8f4a83760a9dad629cdd0899a904e
+      size: 32083

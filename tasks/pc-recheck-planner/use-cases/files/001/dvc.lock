@@ -4,83 +4,104 @@ stages:
     cmd: python src/prepare.py
     deps:
     - path: data/raw/reviews.csv
+      hash: md5
       md5: 996db9b070c5f4eb9b498edbe083275b
-      size: 19940
+      size: 29343
     - path: src/prepare.py
+      hash: md5
       md5: c5eaad15a605e800b110153f2d149e43
-      size: 13958
+      size: 11566
     params:
       params.yaml:
-        prepare.split: 9
-        prepare.seed: 21
+        prepare.split: 0.2
+        prepare.seed: 20170428
     outs:
     - path: data/prepared
-      md5: 4e127a19d03bc186b681a8aa1fdb96c0
-      size: 13169
+      hash: md5
+      md5: 96fa7c962bdde89d54d0eb39c4e93ba6.dir
+      size: 68412393
+      nfiles: 40
   featurize:
     cmd: python src/featurize.py
     deps:
     - path: data/prepared
-      md5: 96fa7c962bdde89d54d0eb39c4e93ba6
-      size: 12961
+      hash: md5
+      md5: 96fa7c962bdde89d54d0eb39c4e93ba6.dir
+      size: 68412393
+      nfiles: 40
     - path: src/featurize.py
+      hash: md5
       md5: 54d292e1f4799fb94d634f93e3bb3e07
-      size: 15952
+      size: 28333
     params:
       params.yaml:
-        featurize.max_features: 24
-        featurize.ngrams: 46
+        featurize.max_features: 200
+        featurize.ngrams: 2
     outs:
     - path: data/features
-      md5: 37db0732ac2b74ad95fd8daad2e08717
-      size: 13169
+      hash: md5
+      md5: c8cf244c9244f9b5d9b3a68e78f7fd5f.dir
+      size: 30663652
+      nfiles: 23
   train:
     cmd: python src/train.py
     deps:
     - path: data/features
-      md5: c8cf244c9244f9b5d9b3a68e78f7fd5f
-      size: 12961
+      hash: md5
+      md5: c8cf244c9244f9b5d9b3a68e78f7fd5f.dir
+      size: 30663652
+      nfiles: 23
     - path: src/train.py
+      hash: md5
       md5: 213f3b2f5af43d6487638d358fda3167
-      size: 11964
+      size: 17079
     params:
       params.yaml:
-        train.seed: 31
-        train.n_est: 43
-        train.min_split: 13
+        train.seed: 20170428
+        train.n_est: 100
+        train.min_split: 64
     outs:
     - path: model.pkl
-      md5: 7fb5c09563487ceb9aea9ddef2cf247b
-      size: 9117
+      hash: md5
+      md5: f00e01386ad67e90290ce86b8dd9b93b
+      size: 24164
   evaluate:
     cmd: python src/evaluate.py
     deps:
     - path: model.pkl
+      hash: md5
       md5: f00e01386ad67e90290ce86b8dd9b93b
-      size: 8973
+      size: 24164
     - path: data/features
-      md5: c8cf244c9244f9b5d9b3a68e78f7fd5f
-      size: 12961
+      hash: md5
+      md5: c8cf244c9244f9b5d9b3a68e78f7fd5f.dir
+      size: 30663652
+      nfiles: 23
     - path: src/evaluate.py
+      hash: md5
       md5: 2b0ac6ec58b8b141835ac48d6111e713
-      size: 14955
+      size: 17200
     outs:
     - path: eval/metrics.json
-      md5: 38745750bd0d50f9b52ad406b5458f97
-      size: 17221
+      hash: md5
+      md5: e43682b9dccad4ff5a39af9ac575e106
+      size: 15660
   explain:
     cmd: python src/explain.py
     deps:
     - path: model.pkl
+      hash: md5
       md5: f00e01386ad67e90290ce86b8dd9b93b
-      size: 8973
+      size: 24164
     - path: src/explain.py
+      hash: md5
       md5: 34a1efecca4be31b23d707ef369494d6
-      size: 13958
+      size: 16482
     params:
       params.yaml:
-        explain.samples: 7
+        explain.samples: 500
     outs:
     - path: eval/shap.png
-      md5: af5f88397faab7c79a3d14f146c2c193
-      size: 13169
+      hash: md5
+      md5: b3187961724f49072cdeafdd074bf4d1
+      size: 14475

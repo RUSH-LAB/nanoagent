@@ -4,105 +4,141 @@ stages:
     cmd: python -m etl.ingest
     deps:
     - path: etl/ingest.py
+      hash: md5
       md5: bbf2a4bb3fe8354175f763de440ce32f
-      size: 12961
+      size: 10734
     - path: sources.txt
+      hash: md5
       md5: 66d20e58d339c7a5f8520ffbbdfdf788
-      size: 10967
+      size: 22052
     params:
       params.yaml:
-        ingest.since: 3
+        ingest.since: '2026-01-01'
     outs:
     - path: data/ingested
-      md5: 9bf3256bfe2a6e05a85cebf7624f0470
-      size: 13169
+      hash: md5
+      md5: 20471b7bc61be65ca907ee86aa846715.dir
+      size: 33945687
+      nfiles: 10
   dedupe:
     cmd: python -m etl.dedupe
     deps:
     - path: data/ingested
-      md5: 20471b7bc61be65ca907ee86aa846715
-      size: 12961
+      hash: md5
+      md5: 20471b7bc61be65ca907ee86aa846715.dir
+      size: 33945687
+      nfiles: 10
     - path: etl/dedupe.py
+      hash: md5
       md5: ca303b29824bf18edf14d0ead33932c3
-      size: 12961
+      size: 29063
     params:
       params.yaml:
-        dedupe.threshold: 8
+        dedupe.threshold: 0.92
     outs:
     - path: data/deduped
-      md5: 199f840645eb6fae6dc58997163a7f72
-      size: 12156
+      hash: md5
+      md5: 96d8dac5c0e6b7cb15d36487a20f9526.dir
+      size: 68274636
+      nfiles: 34
   geocode:
     cmd: python -m etl.geocode
     deps:
     - path: data/deduped
-      md5: 96d8dac5c0e6b7cb15d36487a20f9526
-      size: 11964
+      hash: md5
+      md5: 96d8dac5c0e6b7cb15d36487a20f9526.dir
+      size: 68274636
+      nfiles: 34
     - path: etl/geocode.py
+      hash: md5
       md5: 1af69eb2bebe3fc8848234ad8b2fceda
-      size: 13958
+      size: 31341
     outs:
     - path: data/geocoded
-      md5: 0e697b5d212d5ac77d33680d213beede
-      size: 13169
+      hash: md5
+      md5: 3e608f9289b6ca817065d0bf0cfea7af.dir
+      size: 65507225
+      nfiles: 42
   enrich:
     cmd: python -m etl.enrich
     deps:
     - path: data/deduped
-      md5: 96d8dac5c0e6b7cb15d36487a20f9526
-      size: 11964
+      hash: md5
+      md5: 96d8dac5c0e6b7cb15d36487a20f9526.dir
+      size: 68274636
+      nfiles: 34
     - path: etl/enrich.py
+      hash: md5
       md5: 50cec99e83c114c176bbd18a1be4ab64
-      size: 12961
+      size: 11888
     params:
       params.yaml:
-        enrich.fields: 26
+        enrich.fields:
+        - industry
+        - headcount
     outs:
     - path: data/enriched
-      md5: 1cd6b52b56a6b53a65de2b07aeac3988
-      size: 13169
+      hash: md5
+      md5: 4a1cde95842c4fa3d439a957a9545f58.dir
+      size: 77812873
+      nfiles: 30
   join:
     cmd: python -m etl.join
     deps:
     - path: data/geocoded
-      md5: 3e608f9289b6ca817065d0bf0cfea7af
-      size: 12961
+      hash: md5
+      md5: 3e608f9289b6ca817065d0bf0cfea7af.dir
+      size: 65507225
+      nfiles: 42
     - path: data/enriched
-      md5: 4a1cde95842c4fa3d439a957a9545f58
-      size: 12961
+      hash: md5
+      md5: 4a1cde95842c4fa3d439a957a9545f58.dir
+      size: 77812873
+      nfiles: 30
     - path: etl/join.py
+      hash: md5
       md5: 90c0ed7937fe324910da376ba7e9e511
-      size: 10967
+      size: 33810
     outs:
     - path: data/joined
-      md5: e2f82c28ac603cddcbb0a47d51a94f71
-      size: 11143
+      hash: md5
+      md5: 934890cedf5dbf73d74fe18513889f50.dir
+      size: 64537900
+      nfiles: 59
   dashboard:
     cmd: python -m etl.dashboard
     deps:
     - path: data/joined
-      md5: 934890cedf5dbf73d74fe18513889f50
-      size: 10967
+      hash: md5
+      md5: 934890cedf5dbf73d74fe18513889f50.dir
+      size: 64537900
+      nfiles: 59
     - path: etl/dashboard.py
+      hash: md5
       md5: e7d891d6a3f21f6f16e0ebafc5a145e0
-      size: 15952
+      size: 30541
     params:
       params.yaml:
-        dashboard.theme: 22
+        dashboard.theme: light
     outs:
     - path: site/index.html
-      md5: 43836da97c2f68a52a21783e37dafad1
-      size: 15195
+      hash: md5
+      md5: 6212f8bc5f273ba037845afb32ab69c9
+      size: 2611
   export:
     cmd: python -m etl.export
     deps:
     - path: data/joined
-      md5: 934890cedf5dbf73d74fe18513889f50
-      size: 10967
+      hash: md5
+      md5: 934890cedf5dbf73d74fe18513889f50.dir
+      size: 64537900
+      nfiles: 59
     - path: etl/export.py
+      hash: md5
       md5: 6e09c20f6ca3488682410c5206f1698e
-      size: 12961
+      size: 11616
     outs:
     - path: exports/joined.csv
-      md5: 7b4797ba102fb939003e6d100ea69373
-      size: 18234
+      hash: md5
+      md5: 8513e3312aeef039c8ea3e7f57aca186
+      size: 25986
