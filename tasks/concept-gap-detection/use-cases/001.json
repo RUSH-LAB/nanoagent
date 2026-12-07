@@ -1,5 +1,5 @@
 {
-  "prompt": "I ran our concept tagger over a sample of ACL Anthology papers, it's concepts.jsonl, each concept with its embedding and the papers that mention it. For a survey I'm hunting for research gaps: pairs of concepts that each appear in at least 10 papers, whose embeddings have a cosine similarity of at least 0.8, but that hardly ever turn up together, a Jaccard of 0.03 or less on their papers. Which pairs come out?",
+  "prompt": "I ran our concept tagger over a sample of ACL Anthology papers, the output's attached, each concept with its embedding and the papers that mention it. For a survey I'm hunting for research gaps: pairs of concepts that each appear in at least 10 papers, whose embeddings have a cosine similarity of at least 0.8, but that hardly ever turn up together, a Jaccard of 0.03 or less on their papers. Which pairs come out?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "concepts.jsonl": "use-cases/files/001/concepts.jsonl"

@@ -1,5 +1,5 @@
 {
-  "prompt": "Could you go through concepts.jsonl and pull out the research gaps? I'd count a concept once it's in 20 or more papers, call two concepts close at cosine 0.8 and up, and count them as rarely studied together when the Jaccard of their papers is 0.005 or lower.",
+  "prompt": "Could you go through the attached tagger output and pull out the research gaps? I'd count a concept once it's in 20 or more papers, call two concepts close at cosine 0.8 and up, and count them as rarely studied together when the Jaccard of their papers is 0.005 or lower.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "concepts.jsonl": "use-cases/files/005/concepts.jsonl"
