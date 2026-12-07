@@ -1,5 +1,5 @@
 {
-  "prompt": "One more fixture for the game's test suite: the word is hotel and the player typed llama, hello, hotel, crane. The allowed words are in the attached list. Expected tiles for each guess, solved or not, and attempts used?",
+  "prompt": "A player emailed us: the answer was hotel, they typed llama, hello, hotel and then crane, and they say the game let them keep playing after hotel. Our allowed-word list is attached. What should each guess have shown, was the game solved, and how many attempts should it count?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "words.txt": "use-cases/files/004/words.txt"
