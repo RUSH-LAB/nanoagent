@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm doing cupcakes for the year 3 bake sale, one for every kid, so 101 of them. The bakery only sells boxes of 9, 14 and 20. What's the fewest boxes I can buy?",
+  "verifier": "verifiers/verifier_001.py"
+}

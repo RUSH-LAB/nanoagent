@@ -1,0 +1,4 @@
+{
+  "prompt": "Taking 23 scouts camping next month. The hire place has 4 person and 6 person tents, and I want every tent full so nobody ends up rattling around on their own. How few tents can I get away with?",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the make-change skill for the coin puzzle coins-04? The coin values are 9, 14 and 20, and we need to make exactly 101. Each coin can be used as many times as we want. Find the fewest coins that add up to 101, or let me know if it can’t be done. Please put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

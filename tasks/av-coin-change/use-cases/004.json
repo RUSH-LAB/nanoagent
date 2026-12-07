@@ -1,0 +1,4 @@
+{
+  "prompt": "Settle a pub argument. In rugby union a penalty is 3 points, an unconverted try 5 and a converted try 7. What's the smallest number of scores a team needs to finish on exactly 41?",
+  "verifier": "verifiers/verifier_004.py"
+}

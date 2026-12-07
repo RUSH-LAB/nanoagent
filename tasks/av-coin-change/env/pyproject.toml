@@ -1,0 +1,6 @@
+[project]
+name = "av-coin-change"
+version = "0.1.0"
+description = "The Python environment of every run of the av-coin-change task."
+requires-python = ">=3.13"
+dependencies = []

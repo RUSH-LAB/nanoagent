@@ -1,0 +1,4 @@
+{
+  "prompt": "My partner just sent me this: \"The wall for the base units is 210 cm and the kitchen place only does base cabinets 30, 40, 60 or 80 cm wide. Can we fill it with as few cabinets as possible? Fewer cabinets means fewer doors and handles to buy.\" Can you work it out for us?",
+  "verifier": "verifiers/verifier_003.py"
+}
