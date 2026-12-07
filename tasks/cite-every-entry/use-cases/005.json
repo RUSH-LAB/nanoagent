@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing up the mobility and energy data we have. Could you get me every energy or transport source in the catalog updated 2022 or later, with access method, updated year, record count and version, and the catalog call each one came from?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/005/.catalog/session.bin"
+  }
+}

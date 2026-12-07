@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you pull every health dataset from the catalog updated since 2019? For each one I need access method, updated year, number of records and version, plus which catalog call you got each value from.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/002/.catalog/session.bin"
+  }
+}

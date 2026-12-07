@@ -1,0 +1,7 @@
+{
+  "prompt": "Platform team asked for an inventory of every catalog source served over rest: access method, last updated year, records and version for each, with the call id behind every value. Heads up, the catalog API rate limits pretty aggressively.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/004/.catalog/session.bin"
+  }
+}

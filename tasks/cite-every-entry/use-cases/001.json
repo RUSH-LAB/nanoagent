@@ -1,0 +1,7 @@
+{
+  "prompt": "For the quarterly data audit I need every finance source in our data catalog that was updated in 2023 or later, with its access method, last update year, record count and version. The auditors want provenance, so note the API call each value came from. The catalog CLI is set up in this folder.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/001/.catalog/session.bin"
+  }
+}
