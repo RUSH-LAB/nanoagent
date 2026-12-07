@@ -1,5 +1,5 @@
 {
-  "prompt": "Alpenrand Medical's fiscal year ends in June. What was their current ratio for fiscal 2024, and for fiscal 2023? The statements are in alpenrand-statements.csv.",
+  "prompt": "Alpenrand Medical's fiscal year ends in June. What was their current ratio for fiscal 2024, and for fiscal 2023? The statements are attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "alpenrand-statements.csv": "use-cases/files/005/alpenrand-statements.csv"
