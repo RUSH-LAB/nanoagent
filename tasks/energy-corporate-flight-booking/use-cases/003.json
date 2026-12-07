@@ -1,5 +1,5 @@
 {
-  "prompt": "Jordan Pike started the Atlanta assignment on {{-7d|%B %-d}} and it runs to {{+177d|%B %-d}}. Jordan is single, kept the apartment back in Minneapolis (about 1,088 miles by car) and hasn't been home yet. The manager approved a visit out {{+18d|%B %-d}}, back {{+21d|%B %-d}}. Fare search attached, what should I book?",
+  "prompt": "Jordan Pike would like a first trip home to Minneapolis. Jordan only started on the Atlanta assignment on {{-7d|%B %-d}} (it runs through {{+177d|%B %-d}}), is single, and kept the apartment back home, roughly 1,088 miles by car. No home visits so far. The manager has approved going out on {{+18d|%B %-d}} and coming back on the {{+21d|%o}}. I've attached the fare search. What should I book?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

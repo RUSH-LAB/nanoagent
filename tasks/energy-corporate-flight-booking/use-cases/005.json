@@ -1,5 +1,5 @@
 {
-  "prompt": "Luis Ferreira (assignment in Las Vegas, {{-34d|%B %-d}} to {{+145d|%B %-d}}, home in Orlando, roughly 2,443 miles away) wants a home visit out {{+44d|%B %-d}} and back {{+46d|%B %-d}}. His wife and kids stayed in Orlando and they still own the house. His last home visit left {{-5d|%B %-d}}, and his manager approved this one. The fare search for those days is attached. Book him the right flight or tell me why not.",
+  "prompt": "Can you take care of Luis Ferreira's home visit? He wants to fly Vegas to Orlando on {{+44d|%B %-d}} and come back on the {{+46d|%o}}, and his manager has approved it. His wife and kids are in Orlando in the house they own, about 2,443 miles away. He's on the Las Vegas assignment from {{-34d|%B %-d}} to {{+145d|%B %-d}}, and his last home visit left on {{-5d|%B %-d}}. The fare search for those dates is attached. Book him, or tell me why not.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

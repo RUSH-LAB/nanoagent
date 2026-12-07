@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi! Can you book Morgan Alvarez's next trip home? Morgan is on the Houston assignment (flying out of IAH) from {{-119d|%B %-d}} to {{+153d|%B %-d}}, and home is Denver, a 1,035-mile drive. The family stayed in Denver and they're still renting the place there. Morgan last flew home on {{-5d|%B %-d}} and the manager signed off on this visit. Out {{+14d|%B %-d}}, back {{+17d|%B %-d}}. I ran the fare search this morning, it's attached.",
+  "prompt": "Morgan Alvarez wants to go home to Denver for a long weekend, flying out of Houston (IAH) on {{+14d|%B %-d}} and back on the {{+17d|%o}}. Morgan's manager has signed off. Some background: Morgan has been on the Houston assignment since {{-119d|%B %-d}} and it ends {{+153d|%B %-d}}. The family stayed in Denver, where they're still renting, about 1,035 miles by road. Morgan's last trip home left on {{-5d|%B %-d}}. The fare search I ran this morning is attached.",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
