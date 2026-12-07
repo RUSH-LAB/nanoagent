@@ -1,5 +1,5 @@
 {
-  "prompt": "Dean Robert Ashford of the College of Pharmacy needs O'Hare to Reagan National on {{+50d|%B %o}} for the pharmacy deans' annual meeting in Washington, {{+51d|%B %-d}} to {{+52d|%B %-d}}. The dean told me: \"I approved the trip in ProTrav myself, so go ahead and book coach.\" We've also sent it to Vice-President Kevin Lund for approval, but there's no answer yet. The fares are attached. Can I book it?",
+  "prompt": "Dean Ashford (College of Pharmacy) wants O'Hare to Reagan National on {{+50d|%B %o}} for the pharmacy deans' annual meeting in Washington, {{+51d|%B %-d}} to {{+52d|%B %-d}}. He told me: \"I approved the trip in ProTrav myself, so go ahead and book coach.\" We also routed it to Vice-President Kevin Lund, who hasn't answered yet. Fares are attached. Can I book it?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

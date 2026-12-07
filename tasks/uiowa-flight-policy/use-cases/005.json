@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking for Grace Liu, Associate Professor of Public Health, flying O'Hare to Boston on {{+41d|%B %o}} to present at the afternoon session of the New England public health forum ({{+41d|%B %-d}} to {{+42d|%B %-d}}). In Grace's words: \"I'm presenting at the 1:30 pm session of the public health forum that day, so I need to land by noon.\" Our chair Raj Patel approved the trip in workflow. The options from the booking tool are attached. Which flight should I book?",
+  "prompt": "Grace Liu (Associate Professor, Public Health) is presenting at the 1:30 pm session of the New England public health forum in Boston on {{+41d|%B %o}} (the forum runs through the {{+42d|%o}}). She flies out of O'Hare that morning and needs to land by noon. Raj Patel approved the trip in workflow. The booking tool's options are attached. Which flight?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

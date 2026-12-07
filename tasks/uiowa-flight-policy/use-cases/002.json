@@ -1,5 +1,5 @@
 {
-  "prompt": "Sofia Mendes, Assistant Professor of Statistics, is going to the data science conference in Las Vegas, {{+47d|%B %-d}} to {{+49d|%B %-d}}. Sofia asked: \"I'd like to fly O'Hare to Los Angeles on {{+45d|%B %o}}, spend a couple of days with my sister, and drive over to Vegas. Please book the Los Angeles flight.\" Raj Patel, our chair, approved the trip in workflow. I've attached the flight options for the {{+45d|%o}}. Which one should I buy?",
+  "prompt": "Sofia Mendes (Assistant Professor, Statistics) is going to the data science conference in Las Vegas, {{+47d|%B %-d}} to {{+49d|%B %-d}}, but she wants to fly into LA instead: \"Could you book me O'Hare to Los Angeles on {{+45d|%B %o}}? I'll spend a couple of days with my sister and then drive over to Vegas.\" Raj Patel approved her trip in workflow. I've attached the options for the {{+45d|%o}}. Which one should I buy?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {
