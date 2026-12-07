@@ -1,0 +1,51 @@
+{
+  "traveler": {
+    "traveler_id": "E4459",
+    "name": "Luis Ferreira",
+    "agency": "Department of the Navy (civilian), NAVFAC detachment Atlanta",
+    "employer_type": "federal_civilian"
+  },
+  "origin": {
+    "code": "ATL",
+    "city_code": "ATL",
+    "city": "Atlanta, GA",
+    "country": "US",
+    "conus": true
+  },
+  "destination": {
+    "code": "CTA",
+    "city_code": "CTA",
+    "city": "Catania, Italy",
+    "country": "IT",
+    "conus": false
+  },
+  "travel_date": "2026-11-10",
+  "requested_cabin": "premium_economy",
+  "segments": [
+    {
+      "flight": "DL 62",
+      "origin": "ATL",
+      "destination": "FCO",
+      "depart_local": "2026-11-10T17:30",
+      "arrive_local": "2026-11-11T08:40",
+      "in_air_minutes": 550
+    },
+    {
+      "flight": "DL 6820",
+      "origin": "FCO",
+      "destination": "CTA",
+      "depart_local": "2026-11-11T10:30",
+      "arrive_local": "2026-11-11T11:45",
+      "in_air_minutes": 75
+    }
+  ],
+  "scheduled_journey_minutes": 735,
+  "ca_seats_available": true,
+  "public_fare_offer": null,
+  "per_diem": {
+    "location": "Catania, Italy (OCONUS: State Department rate, not in this snapshot)",
+    "mie_rate_cents": null,
+    "travel_status_start_local": "2026-11-10T15:00",
+    "travel_status_end_local": "2026-11-20T20:00"
+  }
+}

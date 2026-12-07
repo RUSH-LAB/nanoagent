@@ -1,0 +1,43 @@
+{
+  "traveler": {
+    "traveler_id": "E5103",
+    "name": "Priya Raman",
+    "agency": "U.S. EPA, Region 5 (Chicago)",
+    "employer_type": "federal_civilian"
+  },
+  "origin": {
+    "code": "ORD",
+    "city_code": "CHI",
+    "city": "Chicago O'Hare, IL",
+    "country": "US",
+    "conus": true
+  },
+  "destination": {
+    "code": "DCA",
+    "city_code": "WAS",
+    "city": "Washington National, VA",
+    "country": "US",
+    "conus": true
+  },
+  "travel_date": "2026-11-16",
+  "requested_cabin": "economy",
+  "segments": [
+    {
+      "flight": "UA 2214",
+      "origin": "ORD",
+      "destination": "DCA",
+      "depart_local": "2026-11-16T07:05",
+      "arrive_local": "2026-11-16T10:10",
+      "in_air_minutes": 125
+    }
+  ],
+  "scheduled_journey_minutes": 125,
+  "ca_seats_available": true,
+  "public_fare_offer": null,
+  "per_diem": {
+    "location": "District of Columbia (with Alexandria, Arlington, Fairfax, Montgomery, Prince George's)",
+    "mie_rate_cents": 9200,
+    "travel_status_start_local": "2026-11-16T05:30",
+    "travel_status_end_local": "2026-11-18T20:45"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "traveler": {
+    "traveler_id": "E8830",
+    "name": "Mei-Lin Chang",
+    "agency": "Department of Commerce, National Institute of Standards and Technology",
+    "employer_type": "federal_civilian"
+  },
+  "origin": {
+    "code": "DCA",
+    "city_code": "WAS",
+    "city": "Washington National, VA",
+    "country": "US",
+    "conus": true
+  },
+  "destination": {
+    "code": "HND",
+    "city_code": "TYO",
+    "city": "Tokyo Haneda, Japan",
+    "country": "JP",
+    "conus": false
+  },
+  "travel_date": "2027-03-01",
+  "requested_cabin": "business",
+  "segments": [
+    {
+      "flight": "UA 1712",
+      "origin": "DCA",
+      "destination": "ORD",
+      "depart_local": "2027-03-01T09:00",
+      "arrive_local": "2027-03-01T10:00",
+      "in_air_minutes": 120
+    },
+    {
+      "flight": "UA 881",
+      "origin": "ORD",
+      "destination": "HND",
+      "depart_local": "2027-03-01T11:00",
+      "arrive_local": "2027-03-02T13:00",
+      "in_air_minutes": 660
+    }
+  ],
+  "scheduled_journey_minutes": 840,
+  "ca_seats_available": true,
+  "public_fare_offer": null,
+  "per_diem": {
+    "location": "Tokyo, Japan (OCONUS: State Department rate, not in this snapshot)",
+    "mie_rate_cents": null,
+    "travel_status_start_local": "2027-03-01T07:00",
+    "travel_status_end_local": "2027-03-06T21:00"
+  }
+}
