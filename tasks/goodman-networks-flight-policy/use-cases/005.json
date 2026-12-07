@@ -1,5 +1,5 @@
 {
-  "prompt": "hey, booking for Owen Fairley's small-cell design review with the customer. his VP signed off on the trip, $910 estimated. owen says \"Dallas to Boston on {{+29d|%B %o}}. Connections are fine, just keep it cheap.\" search export attached, what's the right ticket?",
+  "prompt": "hey, owen fairley needs dallas to boston on {{+29d|%B %-d}} for the small-cell design review with the customer. he's fine with connections, just wants it cheap. angela (his VP) signed off on the trip, $910 estimated. export from the search tool is attached, what's the right ticket?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

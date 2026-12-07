@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking request from Kai Nakamura on the field team, for the island network survey for our wireless carrier customer. Angela, his VP, approved the trip at an estimated $1,040 all in, and also signed off on business class. Kai writes: \"Dallas to Honolulu on {{+29d|%B %o}}. It's an overseas flight over eight hours, so business please. If that isn't allowed, economy is fine, I have to be there.\" The fares are attached. What should I book?",
+  "prompt": "Kai Nakamura is flying Dallas to Honolulu on {{+29d|%B %-d}} for the island network survey we're doing for our wireless carrier customer. Angela Ruiz, his VP, approved the trip at an estimated $1,040 all in and also signed off on business class, and Kai has asked for business because it's a long overseas flight. He says economy is fine if business isn't allowed, he just needs to be there. He's a senior network planner on the field team. Fares are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {

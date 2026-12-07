@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-H6CH-A5K6,Aer Lingus,Economy,685.00,Available,No,Outbound,EI 2049,BOS,{{+32d}} 18:40,DUB,{{+33d}} 05:40,6h 00m
-DS9T-LY7W,Aer Lingus,Business,3120.00,Available,No,Outbound,EI 2049,BOS,{{+32d}} 18:40,DUB,{{+33d}} 05:40,6h 00m
-DJ3A-47BM,Delta Air Lines,Economy,712.00,Available,No,Outbound,DL 2913,BOS,{{+32d}} 20:15,DUB,{{+33d}} 07:15,6h 00m
-7STC-G5WH,Delta Air Lines,Business,2980.00,Available,No,Outbound,DL 2913,BOS,{{+32d}} 20:15,DUB,{{+33d}} 07:15,6h 00m
+H6CH-A5K6,Aer Lingus,Economy,685.00,Available,No,Outbound,EI 138,BOS,{{+32d}} 18:40,DUB,{{+33d}} 05:40,6h 00m
+DS9T-LY7W,Aer Lingus,Business,3120.00,Available,No,Outbound,EI 138,BOS,{{+32d}} 18:40,DUB,{{+33d}} 05:40,6h 00m
+DJ3A-47BM,Delta Air Lines,Economy,712.00,Available,No,Outbound,DL 160,BOS,{{+32d}} 20:15,DUB,{{+33d}} 07:15,6h 00m
+7STC-G5WH,Delta Air Lines,Business,2980.00,Available,No,Outbound,DL 160,BOS,{{+32d}} 20:15,DUB,{{+33d}} 07:15,6h 00m
