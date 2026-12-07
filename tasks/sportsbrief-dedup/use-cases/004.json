@@ -1,5 +1,5 @@
 {
-  "prompt": "Trying a stricter dedup on last week's stories: 5-word shingles instead of 3, still 70% similarity. What gets flagged?",
+  "prompt": "out of curiosity, how much does a stricter check catch on last week's export? 5-word shingles instead of 3, keeping 70%. what gets flagged?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "stories.csv": "use-cases/files/004/stories.csv"

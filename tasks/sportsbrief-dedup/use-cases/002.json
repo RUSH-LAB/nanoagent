@@ -1,5 +1,5 @@
 {
-  "prompt": "Before the digest goes out, which of these stories are near-duplicates of something published earlier? Our usual settings: 3-word shingles, 60% similarity.",
+  "prompt": "Digest goes out at 6. Before it does, can you flag any of these stories that are basically something we already ran? For the digest we use 3-word shingles and a 60% bar.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "stories.csv": "use-cases/files/002/stories.csv"

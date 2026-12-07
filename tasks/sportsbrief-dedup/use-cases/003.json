@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you run the duplicate check on this week's export with word pairs (2-word shingles) and a 50% cutoff? Tell me which stories to drop and what they copy.",
+  "prompt": "An intern suggested comparing word pairs instead of three-word chunks, so let's try it: 2-word shingles, 50% cutoff. Which stories in this week's export would we drop under that, and what is each one copying?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "stories.csv": "use-cases/files/003/stories.csv"

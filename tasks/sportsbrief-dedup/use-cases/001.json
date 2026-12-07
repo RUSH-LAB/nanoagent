@@ -1,5 +1,5 @@
 {
-  "prompt": "Attached are this week's league stories from all the outlets we syndicate. Can you find the ones that are just copies of an earlier story? Use 3-word shingles and a 70% threshold.",
+  "prompt": "This week's league stories from every outlet we syndicate are attached. A lot of it is the same wire copy lightly reworded. Which ones are just copies of something that ran earlier, and of what? We dedupe on 3-word shingles at 70%.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "stories.csv": "use-cases/files/001/stories.csv"
