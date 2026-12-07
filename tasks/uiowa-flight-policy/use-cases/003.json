@@ -1,5 +1,5 @@
 {
-  "prompt": "Priya Nair in Mechanical Engineering asked: \"Can I get an Economy Plus seat if the policy allows it? Otherwise coach.\" She's flying O'Hare to Phoenix on {{+44d|%B %o}} for the materials engineering conference, which opens the next morning and runs through the {{+47d|%o}}. Raj Patel, our chair, approved the trip in workflow. The search results are attached, what do I book?",
+  "prompt": "Priya Nair in Mechanical Engineering asked: \"Can I get an Economy Plus seat if the policy allows it? Otherwise coach.\" She's flying O'Hare to Phoenix on {{+45d>work-1d|%B %o}} for the materials engineering conference, which opens the next morning and runs through the {{+45d>work+2d|%o}}. Raj Patel, our chair, approved the trip in workflow. The search results are attached, what do I book?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

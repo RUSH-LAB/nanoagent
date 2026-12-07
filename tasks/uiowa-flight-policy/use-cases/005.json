@@ -1,5 +1,5 @@
 {
-  "prompt": "Grace Liu (Associate Professor, Public Health) is presenting at the 1:30 pm session of the New England public health forum in Boston on {{+41d|%B %o}} (the forum runs through the {{+42d|%o}}). She flies out of O'Hare that morning and needs to land by noon. Raj Patel approved the trip in workflow. The booking tool's options are attached. Which flight?",
+  "prompt": "Grace Liu (Associate Professor, Public Health) is presenting at the 1:30 pm session of the New England public health forum in Boston on {{+41d>work|%B %o}} (the forum runs through the {{+41d>work+1d|%o}}). She flies out of O'Hare that morning and needs to land by noon. Raj Patel approved the trip in workflow. The booking tool's options are attached. Which flight?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {
