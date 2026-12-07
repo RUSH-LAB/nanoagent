@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's the first packet from our VPN trace (vpn_trace.pcap). What does its IP header say?",
+  "prompt": "Here's the first packet from our VPN trace. What does its IP header say?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "vpn_trace.pcap": "use-cases/files/003/vpn_trace.pcap"
