@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm making a little pixel puzzle game. Each level shows two sprites and a clue, and the player taps the sprite the clue describes. Level 1 is mushroom_a.png against mushroom_b.png, and the clue should point to mushroom_a. Can you write it?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "mushroom_a.png": "use-cases/files/001/mushroom_a.png",
+    "mushroom_b.png": "use-cases/files/001/mushroom_b.png"
+  }
+}

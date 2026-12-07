@@ -1,0 +1,8 @@
+{
+  "prompt": "One more level. heart_broken.png is the answer and heart_whole.png is the trap. Give me a clue that only fits the broken heart.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "heart_broken.png": "use-cases/files/004/heart_broken.png",
+    "heart_whole.png": "use-cases/files/004/heart_whole.png"
+  }
+}

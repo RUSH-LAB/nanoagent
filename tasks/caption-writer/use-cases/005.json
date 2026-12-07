@@ -1,0 +1,8 @@
+{
+  "prompt": "My artist just sent tree_summer.png and tree_apple.png for the autumn level. The clue has to lead players to tree_summer. Could you write one the game's clue parser will accept?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "tree_summer.png": "use-cases/files/005/tree_summer.png",
+    "tree_apple.png": "use-cases/files/005/tree_apple.png"
+  }
+}

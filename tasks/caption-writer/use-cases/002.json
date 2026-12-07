@@ -1,0 +1,8 @@
+{
+  "prompt": "next level for the game: the right answer is cat_night.png, the decoy is cat_firefly.png. need a clue",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "cat_night.png": "use-cases/files/002/cat_night.png",
+    "cat_firefly.png": "use-cases/files/002/cat_firefly.png"
+  }
+}
