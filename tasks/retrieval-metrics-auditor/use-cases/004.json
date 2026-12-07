@@ -1,5 +1,5 @@
 {
-  "prompt": "This is the full-scan baseline, exhaustive nearest neighbours, top 5 per query. results.csv is what the eval script wrote out. It should be the ceiling for recall, so I want its numbers next to the LSH runs. Can you compute them?",
+  "prompt": "This is the full-scan baseline, exhaustive nearest neighbours, top 5 per query. Attached is what the eval script wrote out. It should be the ceiling for recall, so I want its numbers next to the LSH runs. Can you compute them?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "results.csv": "use-cases/files/004/results.csv"

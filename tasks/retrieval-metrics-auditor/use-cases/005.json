@@ -1,5 +1,5 @@
 {
-  "prompt": "Sanity check: I ran a random retriever (5 random examples per query) through the same eval to get a floor. Output is results.jsonl. What are its metrics?",
+  "prompt": "Sanity check: I ran a random retriever (5 random examples per query) through the same eval to get a floor. Output attached. What are its metrics?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "results.jsonl": "use-cases/files/005/results.jsonl"
