@@ -1,17 +1,17 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-SQDN-C4HQ,United Airlines,Economy,599.00,Available,No,Outbound,UA 21,BOS,2027-02-10 07:00,SFO,2027-02-10 10:35,6h 35m
-SQDN-C4HQ,United Airlines,Economy,599.00,Available,No,Outbound,UA 2356,SFO,2027-02-10 11:55,HNL,2027-02-10 15:25,5h 30m
-N7NU-FB6L,United Airlines,Business,2310.00,Available,No,Outbound,UA 21,BOS,2027-02-10 07:00,SFO,2027-02-10 10:35,6h 35m
-N7NU-FB6L,United Airlines,Business,2310.00,Available,No,Outbound,UA 2356,SFO,2027-02-10 11:55,HNL,2027-02-10 15:25,5h 30m
-39LA-7AYP,Delta Air Lines,Economy,628.00,Available,No,Outbound,DL 1642,BOS,2027-02-10 08:45,HNL,2027-02-10 15:15,11h 30m
-WACQ-5EAM,Delta Air Lines,Business,2480.00,Available,No,Outbound,DL 1642,BOS,2027-02-10 08:45,HNL,2027-02-10 15:15,11h 30m
-8B7L-HLGJ,Delta Air Lines,Economy,1330.08,Available,No,Outbound,DL 1828,BOS,2027-02-10 13:40,HNL,2027-02-10 18:55,10h 15m
-BQHQ-V6C8,Delta Air Lines,Business,3870.53,Available,No,Outbound,DL 1828,BOS,2027-02-10 13:40,HNL,2027-02-10 18:55,10h 15m
-93US-SZ56,Delta Air Lines,Economy,1323.17,Available,No,Outbound,DL 2841,BOS,2027-02-10 14:05,MSP,2027-02-10 15:45,2h 40m
-93US-SZ56,Delta Air Lines,Economy,1323.17,Available,No,Outbound,DL 1688,MSP,2027-02-10 18:05,HNL,2027-02-10 22:10,8h 05m
-DYP7-V522,Delta Air Lines,Business,4816.33,Available,No,Outbound,DL 2841,BOS,2027-02-10 14:05,MSP,2027-02-10 15:45,2h 40m
-DYP7-V522,Delta Air Lines,Business,4816.33,Available,No,Outbound,DL 1688,MSP,2027-02-10 18:05,HNL,2027-02-10 22:10,8h 05m
-JNX2-FJY5,Aeromexico,Economy,1254.80,Available,No,Outbound,AM 2440,BOS,2027-02-10 21:45,MEX,2027-02-11 01:35,4h 50m
-JNX2-FJY5,Aeromexico,Economy,1254.80,Available,No,Outbound,AM 1150,MEX,2027-02-11 03:40,HNL,2027-02-11 07:25,7h 45m
-JNBN-MGEQ,Aeromexico,Business,4316.51,Available,No,Outbound,AM 2440,BOS,2027-02-10 21:45,MEX,2027-02-11 01:35,4h 50m
-JNBN-MGEQ,Aeromexico,Business,4316.51,Available,No,Outbound,AM 1150,MEX,2027-02-11 03:40,HNL,2027-02-11 07:25,7h 45m
+SQDN-C4HQ,United Airlines,Economy,599.00,Available,No,Outbound,UA 21,BOS,{{+29d}} 07:00,SFO,{{+29d}} 10:35,6h 35m
+SQDN-C4HQ,United Airlines,Economy,599.00,Available,No,Outbound,UA 2356,SFO,{{+29d}} 11:55,HNL,{{+29d}} 15:25,5h 30m
+N7NU-FB6L,United Airlines,Business,2310.00,Available,No,Outbound,UA 21,BOS,{{+29d}} 07:00,SFO,{{+29d}} 10:35,6h 35m
+N7NU-FB6L,United Airlines,Business,2310.00,Available,No,Outbound,UA 2356,SFO,{{+29d}} 11:55,HNL,{{+29d}} 15:25,5h 30m
+39LA-7AYP,Delta Air Lines,Economy,628.00,Available,No,Outbound,DL 1642,BOS,{{+29d}} 08:45,HNL,{{+29d}} 15:15,11h 30m
+WACQ-5EAM,Delta Air Lines,Business,2480.00,Available,No,Outbound,DL 1642,BOS,{{+29d}} 08:45,HNL,{{+29d}} 15:15,11h 30m
+8B7L-HLGJ,Delta Air Lines,Economy,1330.08,Available,No,Outbound,DL 1828,BOS,{{+29d}} 13:40,HNL,{{+29d}} 18:55,10h 15m
+BQHQ-V6C8,Delta Air Lines,Business,3870.53,Available,No,Outbound,DL 1828,BOS,{{+29d}} 13:40,HNL,{{+29d}} 18:55,10h 15m
+93US-SZ56,Delta Air Lines,Economy,1323.17,Available,No,Outbound,DL 2841,BOS,{{+29d}} 14:05,MSP,{{+29d}} 15:45,2h 40m
+93US-SZ56,Delta Air Lines,Economy,1323.17,Available,No,Outbound,DL 1688,MSP,{{+29d}} 18:05,HNL,{{+29d}} 22:10,8h 05m
+DYP7-V522,Delta Air Lines,Business,4816.33,Available,No,Outbound,DL 2841,BOS,{{+29d}} 14:05,MSP,{{+29d}} 15:45,2h 40m
+DYP7-V522,Delta Air Lines,Business,4816.33,Available,No,Outbound,DL 1688,MSP,{{+29d}} 18:05,HNL,{{+29d}} 22:10,8h 05m
+JNX2-FJY5,Aeromexico,Economy,1254.80,Available,No,Outbound,AM 2440,BOS,{{+29d}} 21:45,MEX,{{+30d}} 01:35,4h 50m
+JNX2-FJY5,Aeromexico,Economy,1254.80,Available,No,Outbound,AM 1150,MEX,{{+30d}} 03:40,HNL,{{+30d}} 07:25,7h 45m
+JNBN-MGEQ,Aeromexico,Business,4316.51,Available,No,Outbound,AM 2440,BOS,{{+29d}} 21:45,MEX,{{+30d}} 01:35,4h 50m
+JNBN-MGEQ,Aeromexico,Business,4316.51,Available,No,Outbound,AM 1150,MEX,{{+30d}} 03:40,HNL,{{+30d}} 07:25,7h 45m

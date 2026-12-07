@@ -1,6 +1,6 @@
 """Use case 001 of blackbaud-flight-policy: a domestic trip where the cheapest seat is a refundable fare."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'on_leadership_team': False,
     'origin': 'ORD',
     'destination': 'LAX',
-    'travel_date': '2027-01-14',
+    'travel_date': dated('+28d'),
     'return_date': '',
-    'booking_date': '2026-12-17',
+    'booking_date': dated('+0d'),
     'purpose': 'Nonprofit customer conference in Los Angeles',
     'purpose_kind': 'CONFERENCE',
     'medical_need_on_file': False,

@@ -1,6 +1,7 @@
 {
-  "prompt": "Kevin Duarte (customer marketing manager in our Chicago office) needs a flight for the nonprofit customer conference. His message: \"Chicago O'Hare to Los Angeles on January 14th for the nonprofit customer conference. Just grab the cheapest seat you can.\" The booking tool's results are in search_results.csv. Which one do we book?",
+  "prompt": "Kevin Duarte (customer marketing manager in our Chicago office) needs a flight for the nonprofit customer conference. His message: \"Chicago O'Hare to Los Angeles on {{+28d|%B %o}} for the nonprofit customer conference. Just grab the cheapest seat you can.\" The booking tool's results are in search_results.csv. Which one do we book?",
   "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"
   }

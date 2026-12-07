@@ -1,6 +1,7 @@
 """What every verifier of blackbaud-flight-policy shares: a case's search_results.csv (the booking tool's export) read
 into the student's Offers, the traveller and trip as the coordinator's message gives them (the verifier's RECORD) into
-the student's Trip, decided by the student's rules.solve, and the check of the final reply's answer."""
+the student's Trip, decided by the student's rules.solve, and the check of the final reply's answer. Every case's dates
+move with the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
 
 import csv
 import json
@@ -8,6 +9,7 @@ import re
 from pathlib import Path
 
 from contract import Cabin, FareRule, Offer, Segment, Trip, TripType
+from rundate import day, render, today
 from rules import solve
 from scenarios import build
 from world import minute_text, utc_minute, utc_offset
@@ -45,14 +47,19 @@ def offer(rows):
         return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def load(case, record):
-    """The case's Trip and offers: every option of search_results.csv, one row per flight, an option's rows together
+    """The case's Trip and offers: every option of search_results.csv as the run gives it (its dates rendered for the
+    run's date), one row per flight, an option's rows together
     (an upgradeable economy fare, whose Cabin reads "Economy (upgradeable)", goes into the Trip's upgradeable_fares as
     the student's record keeps it); record is what the message says."""
     groups = {}
-    with open(FILES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     offers = [offer(rows) for rows in groups.values()]
     upgradeable = [FareRule(flight_number=rows[0]["Flight"], fare_cents=round(float(rows[0]["Fare (USD)"]) * 100))
                    for rows in groups.values() if rows[0]["Cabin"] == "Economy (upgradeable)"]

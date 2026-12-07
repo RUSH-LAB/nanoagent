@@ -1,6 +1,7 @@
 {
-  "prompt": "lucia ferrante (principal consultant, boston office) wants business for her bogota trip. her words: \"I need to get from Boston to Bogota on March 2nd for the implementation workshop. Alan, my VP, signed off on business class in advance. Please book business.\" alan prescott's approval is on file. search results attached, what do I do?",
+  "prompt": "lucia ferrante (principal consultant, boston office) wants business for her bogota trip. her words: \"I need to get from Boston to Bogota on {{+29d|%B %o}} for the implementation workshop. Alan, my VP, signed off on business class in advance. Please book business.\" alan prescott's approval is on file. search results attached, what do I do?",
   "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"
   }

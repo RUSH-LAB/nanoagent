@@ -1,6 +1,6 @@
 """Use case 003 of blackbaud-flight-policy: business to Honolulu with the VP's sign-off, but the trip is domestic."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'on_leadership_team': False,
     'origin': 'BOS',
     'destination': 'HNL',
-    'travel_date': '2027-02-10',
+    'travel_date': dated('+29d'),
     'return_date': '',
-    'booking_date': '2027-01-12',
+    'booking_date': dated('+0d'),
     'purpose': 'Customer conference in Honolulu',
     'purpose_kind': 'CONFERENCE',
     'medical_need_on_file': False,

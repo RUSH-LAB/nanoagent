@@ -1,6 +1,7 @@
 {
-  "prompt": "Request from Brian Castellano, one of our regional sales managers in Austin: \"I'm already ticketed on the 10:15 United from Austin to Chicago on January 21st, but my morning meeting here might run over. Please also book me on the 6:40pm American as a backup. I'll just skip whichever one I don't make.\" He's going up for a customer visit. The search is attached. Can I go ahead?",
+  "prompt": "Request from Brian Castellano, one of our regional sales managers in Austin: \"I'm already ticketed on the 10:15 United from Austin to Chicago on {{+23d|%B %o}}, but my morning meeting here might run over. Please also book me on the 6:40pm American as a backup. I'll just skip whichever one I don't make.\" He's going up for a customer visit. The search is attached. Can I go ahead?",
   "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"
   }

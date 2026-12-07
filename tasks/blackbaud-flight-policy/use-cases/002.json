@@ -1,6 +1,7 @@
 {
-  "prompt": "Thomas Reyes, our CRO (so he's on the ELT), just emailed from Austin: \"I'm going Austin to Boston on January 19th for the leadership offsite in Cambridge. Book me the cheapest economy flight.\" Heads up that Sandra Kim, Victor Hale and Nora Patel (CFO, CTO and Chief People Officer, all ELT) are already ticketed on the 7am JetBlue that day. Flight search attached. What should I book for him?",
+  "prompt": "Thomas Reyes, our CRO (so he's on the ELT), just emailed from Austin: \"I'm going Austin to Boston on {{+35d|%B %o}} for the leadership offsite in Cambridge. Book me the cheapest economy flight.\" Heads up that Sandra Kim, Victor Hale and Nora Patel (CFO, CTO and Chief People Officer, all ELT) are already ticketed on the 7am JetBlue that day. Flight search attached. What should I book for him?",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

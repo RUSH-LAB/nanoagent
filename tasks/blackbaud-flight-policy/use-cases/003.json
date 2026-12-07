@@ -1,6 +1,7 @@
 {
-  "prompt": "Hi, can you handle Simone Achebe's booking? She's Director of Customer Advocacy, based in our Boston office. She says it's Boston to Honolulu on February 10th for the customer conference, \"well over eleven hours, and my VP approved business class, so please book business.\" I can see Paul Brennan's business class approval on her trip, so that part checks out. The fares I found are in search_results.csv.",
+  "prompt": "Hi, can you handle Simone Achebe's booking? She's Director of Customer Advocacy, based in our Boston office. She says it's Boston to Honolulu on {{+29d|%B %o}} for the customer conference, \"well over eleven hours, and my VP approved business class, so please book business.\" I can see Paul Brennan's business class approval on her trip, so that part checks out. The fares I found are in search_results.csv.",
   "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"
   }

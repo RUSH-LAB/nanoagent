@@ -1,6 +1,6 @@
 """Use case 004 of blackbaud-flight-policy: business to Bogota with the VP's sign-off; the trip is over 8 hours only with ground time."""
 
-from booking import check_decision, decide
+from booking import check_decision, dated, decide
 
 # What the coordinator's message says about the traveller and the trip.
 RECORD = {
@@ -12,9 +12,9 @@ RECORD = {
     'on_leadership_team': False,
     'origin': 'BOS',
     'destination': 'BOG',
-    'travel_date': '2027-03-02',
+    'travel_date': dated('+29d'),
     'return_date': '',
-    'booking_date': '2027-02-01',
+    'booking_date': dated('+0d'),
     'purpose': 'Customer implementation workshop in Bogota',
     'purpose_kind': 'CUSTOMER_VISIT',
     'medical_need_on_file': False,
