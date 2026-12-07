@@ -1,23 +1,6 @@
-"""Each case's key and message, and the shift cipher itself.
-
-The messages are invented, so they cannot be recalled from somewhere else: the only way to the
-plaintext is to find the key. A case's ciphertext is derived, never stored, so it cannot drift
-from the message it is meant to encipher.
-"""
-
-from __future__ import annotations
-
-from contract import Case
+"""The shift cipher every cipher-crack verifier deciphers its prompt's ciphertext with."""
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
-# case -> (key letter, message). The keys are spread out so no two cases share a shift.
-PUZZLES = {
-    Case.POSTCARD: ("D", "THE HARBOR LIGHTS BLINK TWICE BEFORE DAWN"),
-    Case.DISPATCH: ("N", "SEND THE SPARE ROTOR BY THE MORNING TRAIN"),
-    Case.LEDGER: ("W", "COUNT NINE CRATES OF AMBER GLASS IN THE WEST SHED"),
-    Case.TELEGRAM: ("Q", "MEET THE GREY BOAT AT THE OLD STONE PIER"),
-}
 
 
 def shift(text: str, places: int) -> str:
@@ -38,14 +21,5 @@ def places_of(key: str) -> int:
     return ALPHABET.index(key)
 
 
-def encipher(message: str, key: str) -> str:
-    return shift(message, places_of(key))
-
-
 def decipher(ciphertext: str, key: str) -> str:
     return shift(ciphertext, -places_of(key))
-
-
-def ciphertext_of(case: Case) -> str:
-    key, message = PUZZLES[case]
-    return encipher(message, key)

@@ -3,7 +3,7 @@
 from cases import decipher
 from reply import check_reply
 
-CIPHERTEXT = "MAX VHWX BL 4719, MKR MAX ZKXXG WHHK YBKLM."
+CIPHERTEXT = "MAX VHWX BL 4719, MKR MAX ZKXXG WHHK YBKLM"
 # The key under which the ciphertext reads as English: the one fact code cannot work out from the input.
 KEY = "T"
 EXPECTED = [f"Key: {KEY}", f"Message: {decipher(CIPHERTEXT, KEY)}"]

@@ -9,7 +9,7 @@ A Caesar (shift) cipher moves every letter of a message forward by the same numb
 
 ## The key
 
-The key is the letter that says how far each letter was moved forward when the message was **enciphered**: A moves it 0 places, B 1, C 2, and so on to Z, 25. So a message enciphered with key D turns THE into WKH, and you get it back by moving every letter of the ciphertext 3 places backward. Give the key in this enciphering sense, never the number of places you moved back.
+The key is the letter that says how far each letter was moved forward when the message was **enciphered**: A moves it 0 places, B 1, C 2, and so on to Z, 25. So a message enciphered with key H turns THE into AOL, and you get it back by moving every letter of the ciphertext 7 places backward. Give the key in this enciphering sense, never the number of places you moved back.
 
 ## How to crack it
 
@@ -25,8 +25,8 @@ Say briefly how you found the key, then end the reply with the answer between `<
 
 ```
 <answer>
-Key: D
-Message: THE PARTY IS AT NOON
+Key: H
+Message: MEET ME BY THE OLD MILL
 </answer>
 ```
 
