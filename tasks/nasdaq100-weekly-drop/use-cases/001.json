@@ -1,5 +1,5 @@
 {
-  "prompt": "Doing my weekly review. These are the Nasdaq-100 files for the week ending Friday, October 16, 2026: which stocks dropped 5% or more over the week, and by how much?",
+  "prompt": "Here's the Nasdaq-100 data for the week ending Friday, October 16, 2026. Which stocks dropped 5% or more that week, and by how much?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "calendar.csv": "use-cases/files/001/calendar.csv",
