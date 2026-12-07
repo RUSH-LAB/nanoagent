@@ -77,6 +77,11 @@ RESENDS = 3
 # The one GET a harness makes (Hermes, for its model metadata, with no credential): OpenRouter's public
 # model list, below its API root. It passes through with no credential; any other GET is refused.
 MODELS = "/models"
+# How Claude Code's Skill tool loads a skill (2.1.332): a user message of its own, one text part, the skill's
+# base directory on this first line and its SKILL.md's body after, with the call's ``args`` filled in for
+# $ARGUMENTS or else appended as "ARGUMENTS: <args>". On the Messages API it joins the user message that
+# carries the call's result. ``args`` may quote the case's prompt.
+SKILL_TOOL, SKILL_LOAD = "Skill", "Base directory for this skill: "
 
 
 class Unanswered(Exception):
@@ -168,7 +173,7 @@ def conversation(path: str, body: dict[str, Any], prompt: str, reported: dict[st
         elif role in {"user", "system", "developer"} and kind == "message" and not (index == 0 and system_first(path, conversation)):
             parts = [] if isinstance(content, str) else [part for part in content or [] if part.get("type") == "tool_result"]
             results = [(part["tool_use_id"], tool_text(part.get("content"))) for part in parts]
-            own = [part for part in texts(content) if prompt not in part]
+            own = [part for part in texts(content) if not holds_prompt(path, conversation, index, part, prompt)]
             if parts or len(own) < len(texts(content)):
                 said += [{"source": "text_in_user", "text": part} for part in own]
             elif own:
@@ -206,13 +211,28 @@ def system_first(path: str, conversation: list[dict[str, Any]]) -> bool:
     return not path.endswith(MESSAGES) and bool(conversation) and conversation[0].get("role") in {"system", "developer"}
 
 
+def skill_load(path: str, conversation: list[dict[str, Any]], index: int, part: str) -> bool:
+    """Whether text ``part`` of message ``index`` is a skill Claude Code's Skill tool loaded (SKILL_LOAD):
+    on the Messages API, it begins with that line, in a user message carrying the result of a Skill call."""
+    if not path.endswith(MESSAGES) or not part.startswith(SKILL_LOAD) or isinstance(content := conversation[index].get("content"), str):
+        return False
+    calls = {call["id"] for item in conversation if item.get("role") == "assistant" and isinstance(item.get("content"), list) for call in item["content"] if call.get("type") == "tool_use" and call.get("name") == SKILL_TOOL}
+    return any(result.get("type") == "tool_result" and result.get("tool_use_id") in calls for result in content or [])
+
+
+def holds_prompt(path: str, conversation: list[dict[str, Any]], index: int, part: str, prompt: str) -> bool:
+    """Whether text ``part`` of message ``index`` is the case's ``prompt`` as the harness sent it: it holds
+    the prompt and is no skill load (:func:`skill_load`), which may quote it."""
+    return prompt in part and not skill_load(path, conversation, index, part)
+
+
 def sent_prompt(path: str, body: dict[str, Any], prompt: str, first: bool) -> dict[str, Any]:
     """The system prompt, tools and user prompt a model request carries, as sent: the Messages API's
     ``system``, the Responses API's ``instructions``, and a first system or developer message
-    (:func:`system_first`); the one text part of a user message that holds the case's ``prompt``."""
+    (:func:`system_first`); the one text part of a user message that is the case's ``prompt`` as sent (:func:`holds_prompt`)."""
     conversation = items(path, body)
     parts = [text(body.get("system")), body.get("instructions") or "", text(conversation[0]["content"]) if system_first(path, conversation) else ""]
-    user = [part for item in conversation if item.get("role") == "user" for part in texts(item.get("content")) if prompt in part]
+    user = [part for index, item in enumerate(conversation) if item.get("role") == "user" for part in texts(item.get("content")) if holds_prompt(path, conversation, index, part, prompt)]
     if len(user) > 1 or (first and not user):
         raise RuntimeError(f"a request of the harness carries {len(user)} user text parts holding the case's prompt, not one")
     return {"system": "\n\n".join(part for part in parts if part), "tools": body.get("tools") or [], **({"user": user[0]} if user else {})}
