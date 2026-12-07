@@ -1,5 +1,5 @@
 {
-  "prompt": "Hi, can you sort out the next batch of Expo flights for me? travel_requests.csv has the fifteen travellers from the request log and search_results.csv has everything I found when I searched. Tell me what to book, or not, for each.",
+  "prompt": "Hi, can you sort out the next batch of Expo flights for me? The request log export has the fifteen travellers, and the other file is everything I found when I searched. Tell me what to book, or not, for each.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv",

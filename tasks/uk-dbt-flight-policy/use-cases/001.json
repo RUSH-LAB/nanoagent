@@ -1,5 +1,5 @@
 {
-  "prompt": "This week's flight requests are in: I've exported the request log to travel_requests.csv and put all the searches into search_results.csv. What should I do with each one?",
+  "prompt": "This week's flight requests are in. I've exported the request log and put all the searches from the booking tool in one file, both attached. What should I do with each one?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv",
