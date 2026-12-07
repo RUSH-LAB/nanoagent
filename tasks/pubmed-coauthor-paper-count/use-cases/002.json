@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick trivia check for a quiz I'm writing: how many authors are on PMID 13054692 according to PubMed?",
+  "prompt": "Quick trivia check for a quiz I'm writing: how many authors does PubMed list on Watson and Crick's 1953 Nature paper on the structure of DNA?",
   "verifier": "verifiers/verifier_002.py",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"

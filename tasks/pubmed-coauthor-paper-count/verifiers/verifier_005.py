@@ -1,4 +1,4 @@
-"""Use case 005 of pubmed-coauthor-paper-count: PMID 11237011, a long byline with two names that appear twice, each appearance counted, plus a consortium."""
+"""Use case 005 of pubmed-coauthor-paper-count: PMID 11237011, a long byline with two names that appear twice, each appearance counted, plus a consortium, the paper named as the person remembers it."""
 
 from byline import answer, check_answer
 

@@ -1,4 +1,4 @@
-"""Use case 004 of pubmed-coauthor-paper-count: PMID 33301246, a trial group closes the byline and is not a person."""
+"""Use case 004 of pubmed-coauthor-paper-count: PMID 33301246, a trial group closes the byline and is not a person, the paper named as the person remembers it."""
 
 from byline import answer, check_answer
 

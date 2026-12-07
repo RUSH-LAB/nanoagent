@@ -1,5 +1,5 @@
 {
-  "prompt": "My PI bet me the human genome paper in Nature (PMID 11237011) has over 250 authors on PubMed. What's the exact number?",
+  "prompt": "My PI bet me the 2001 Nature human genome paper, the Lander one, has over 250 authors on PubMed. What's the exact number?",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
