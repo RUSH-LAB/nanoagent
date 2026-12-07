@@ -1,0 +1,7 @@
+{
+  "prompt": "Quarterly review time. Attached is the spreads export for the dental, signal and farm supply credits. Please test FY2024 against the covenants, which are total debt to EBITDA no more than 4.0x and EBIT to interest at least 2.5x, and tell me where each one stands.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "covenant_spreads.csv": "use-cases/files/002/covenant_spreads.csv"
+  }
+}

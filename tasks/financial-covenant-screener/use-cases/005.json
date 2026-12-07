@@ -1,0 +1,7 @@
+{
+  "prompt": "need the FY2024 covenant results for the three borrowers in the attached export, max leverage 3.25x and min coverage 3.5x",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "covenant_spreads_FY2024.csv": "use-cases/files/005/covenant_spreads_FY2024.csv"
+  }
+}

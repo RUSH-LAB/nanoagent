@@ -1,0 +1,4 @@
+{
+  "prompt": "Kessler Tool & Die just sent their FY2024 compliance numbers. Total debt 19.125 million, EBITDA 5.1 million, EBIT 3.75 million, interest expense 1.25 million. Their agreement has a max leverage of 3.75x and min interest coverage of 3.0x. Are they in compliance?",
+  "verifier": "verifiers/verifier_003.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Running the year-end covenant check on the four names in this export. Covenants are 3.00x max leverage and 4.00x min interest coverage. Can you work out each borrower's ratios and compliance status?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "covenant_spreads_FY2024.csv": "use-cases/files/004/covenant_spreads_FY2024.csv"
+  }
+}

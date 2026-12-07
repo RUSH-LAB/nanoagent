@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you run the FY2024 covenant tests on the borrowers in the attached spread export? Same terms for all four facilities, max total leverage of 3.50x and minimum interest coverage of 3.00x. I need each one's ratios and whether it's in compliance.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "covenant_spreads_FY2024.csv": "use-cases/files/001/covenant_spreads_FY2024.csv"
+  }
+}
