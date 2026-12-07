@@ -1,7 +1,8 @@
 """What every sportsbrief-budget verifier checks: the final reply's last <answer> block holds the best selection's
 ids, its tokens and its importance, as SKILL.md states. The rules are the student's
 (submissions/sportsbrief-budget/verifier/rules.py, best): a snippet's tokens are its whitespace-separated words; the
-most importance within the budget, then the fewest tokens, then the first sorted id list joined by commas."""
+most importance within the budget, then the fewest tokens, then the first sorted id list joined by commas, which
+for the student's zero-padded ids s01, s02, ... is the item numbers compared one by one."""
 
 import itertools
 import json
@@ -10,12 +11,12 @@ from pathlib import Path
 
 
 def answer(snippets, budget):
-    """EXPECTED: "Selected: ...", "Tokens: N", "Importance: N" for the (id, importance, text) snippets."""
+    """EXPECTED: "Selected: ...", "Tokens: N", "Importance: N" for the (item number, importance, text) snippets."""
     sized = [(i, w, len(t.split())) for i, w, t in snippets]
     fits = [c for k in range(len(sized) + 1) for c in itertools.combinations(sorted(sized), k)
             if sum(size for *_, size in c) <= budget]
-    chosen = min(fits, key=lambda c: (-sum(w for _, w, _ in c), sum(s for *_, s in c), ",".join(i for i, *_ in c)))
-    return [f"Selected: {', '.join(i for i, *_ in chosen) or 'none'}", f"Tokens: {sum(s for *_, s in chosen)}",
+    chosen = min(fits, key=lambda c: (-sum(w for _, w, _ in c), sum(s for *_, s in c), [i for i, *_ in c]))
+    return [f"Selected: {', '.join(str(i) for i, *_ in chosen) or 'none'}", f"Tokens: {sum(s for *_, s in chosen)}",
             f"Importance: {sum(w for _, w, _ in chosen)}"]
 
 

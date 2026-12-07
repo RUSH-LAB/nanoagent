@@ -2,8 +2,8 @@
 
 from brief import answer, check_answer
 
-# (id, importance, text), as the message gives them
-SNIPPETS = [('s01', 10, 'Herons coach Dana Whitfield resigned on Sunday night after six seasons and two league titles.'), ('s02', 9, 'Okafor scored 40 as the Lynx won their ninth straight.'), ('s03', 5, 'Foxes guard Teo Lindqvist is out with flu.'), ('s04', 5, 'Bison fans voted Luca Marsh rookie of the month.'), ('s05', 2, 'Tickets go on sale Friday.')]
+# (item number, importance, text), as the message lists them
+SNIPPETS = [(1, 10, 'Herons coach Dana Whitfield resigned on Sunday night after six seasons and two league titles.'), (2, 9, 'Okafor scored 40 as the Lynx won their ninth straight.'), (3, 5, 'Foxes guard Teo Lindqvist is out with flu.'), (4, 5, 'Bison fans voted Luca Marsh rookie of the month.'), (5, 2, 'Tickets go on sale Friday.')]
 BUDGET = 18
 EXPECTED = answer(SNIPPETS, BUDGET)
 
