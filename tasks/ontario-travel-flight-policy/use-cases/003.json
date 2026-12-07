@@ -1,5 +1,5 @@
 {
-  "prompt": "Priyanka Shah, a transit planning analyst at Municipal Affairs, needs to get to Boston on {{+45d|%B %-d}} for the northeast transit planning summit, which opens at 9 the next morning. Her manager, Tom Ellis, approved the trip last week, and the security assessment is done. Economy please, here are the flights.",
+  "prompt": "Hi, I'm booking for Priyanka Shah, a transit planning analyst in Municipal Affairs. The northeast transit planning summit in Boston opens at 9 on {{+46d|%B %-d}}, so she'd fly Toronto to Boston the day before, the {{+45d|%o}}, economy. Tom Ellis, her manager, approved the trip last week and the security assessment is done. Flights attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking request for Amara Nwosu, Director of Trade Policy at the Ministry of Economic Development and Trade. She needs Toronto to London on {{+49d|%B %-d}} for the UK-Canada trade summit, which opens {{+51d|%B %-d}} at 9 a.m. The Secretary of the Cabinet signed the international travel form, Sofia Marchetti (ADM, International Trade) approved business class for her, and the security assessment is done. She wants business, but says to book whatever the policy allows if that isn't enough, she has to be there. Flight search attached.",
+  "prompt": "Amara Nwosu, our Director of Trade Policy (Economic Development and Trade), is heading to the UK-Canada trade summit in London. It opens at 9 a.m. on {{+51d|%B %-d}} and she'd fly out of Toronto on the {{+49d|%o}}. Paperwork so far: the Secretary of the Cabinet signed her international travel form, her ADM Sofia Marchetti (International Trade) approved business class, and the security assessment is complete. She'd like business, but she was clear that she has to be there, so if that sign-off doesn't cut it, book what the policy does allow. Flight search attached.",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
