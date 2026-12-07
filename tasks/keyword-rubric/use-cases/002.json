@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm grading the hash table quiz question. The student answers are in answers.csv. My keyword rubric has four groups, equal weight. Group 1 is \"hash function\". Group 2 is any of \"bucket\", \"buckets\" or \"slot\". Group 3 is \"collision\" or \"collisions\", but neither counts if the answer also says \"can't happen\". Group 4 is any of \"chaining\", \"open addressing\" or \"probing\". What does each student get?",
+  "prompt": "I'm grading the hash table quiz question. The student answers are attached. My keyword rubric has four groups, equal weight. Group 1 is \"hash function\". Group 2 is any of \"bucket\", \"buckets\" or \"slot\". Group 3 is \"collision\" or \"collisions\", but neither counts if the answer also says \"can't happen\". Group 4 is any of \"chaining\", \"open addressing\" or \"probing\". What does each student get?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "answers.csv": "use-cases/files/002/answers.csv"
