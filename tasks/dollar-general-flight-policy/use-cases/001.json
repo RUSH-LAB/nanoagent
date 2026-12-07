@@ -1,0 +1,8 @@
+{
+  "prompt": "Calvin Shaw from Real Estate sent this: \"Philadelphia to Dallas-Fort Worth on February 2nd for the new-site visits. I'd like to leave around 8 in the morning. Economy.\" His trip is in trip.json and the flight search is in offers.json. Which flight should I book for him?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

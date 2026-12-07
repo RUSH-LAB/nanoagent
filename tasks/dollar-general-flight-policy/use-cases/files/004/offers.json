@@ -1,0 +1,202 @@
+[
+  {
+    "offer_id": "TVU3-QJFK",
+    "carrier": "Alaska Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 23800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AS 2487",
+        "origin": "SEA",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 07:20",
+        "arrive_local": "2027-01-03 10:50",
+        "depart_utc": "2027-01-03 15:20",
+        "arrive_utc": "2027-01-03 17:50",
+        "scheduled_minutes": 150
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 150,
+    "elapsed_minutes": 150,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WFZZ-ZCKV",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 26500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 2719",
+        "origin": "SEA",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 10:05",
+        "arrive_local": "2027-01-03 13:35",
+        "depart_utc": "2027-01-03 18:05",
+        "arrive_utc": "2027-01-03 20:35",
+        "scheduled_minutes": 150
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 150,
+    "elapsed_minutes": 150,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "EAZS-N5UN",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69422,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "WN 1915",
+        "origin": "SEA",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 11:00",
+        "arrive_local": "2027-01-03 14:30",
+        "depart_utc": "2027-01-03 19:00",
+        "arrive_utc": "2027-01-03 21:30",
+        "scheduled_minutes": 150
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 150,
+    "elapsed_minutes": 150,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "5RXG-GQSU",
+    "carrier": "WestJet",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 67400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "WS 1199",
+        "origin": "SEA",
+        "destination": "YYC",
+        "depart_local": "2027-01-03 13:50",
+        "arrive_local": "2027-01-03 16:10",
+        "depart_utc": "2027-01-03 21:50",
+        "arrive_utc": "2027-01-03 23:10",
+        "scheduled_minutes": 80
+      },
+      {
+        "flight_number": "WS 2036",
+        "origin": "YYC",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 17:05",
+        "arrive_local": "2027-01-03 19:20",
+        "depart_utc": "2027-01-04 00:05",
+        "arrive_utc": "2027-01-04 02:20",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [
+      55
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 215,
+    "elapsed_minutes": 270,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "JG53-XWEQ",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 24900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "WN 2167",
+        "origin": "SEA",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 14:45",
+        "arrive_local": "2027-01-03 18:15",
+        "depart_utc": "2027-01-03 22:45",
+        "arrive_utc": "2027-01-04 01:15",
+        "scheduled_minutes": 150
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 150,
+    "elapsed_minutes": 150,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "KZL4-WK35",
+    "carrier": "Alaska Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 70096,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AS 14",
+        "origin": "SEA",
+        "destination": "DEN",
+        "depart_local": "2027-01-03 17:00",
+        "arrive_local": "2027-01-03 20:30",
+        "depart_utc": "2027-01-04 01:00",
+        "arrive_utc": "2027-01-04 03:30",
+        "scheduled_minutes": 150
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 150,
+    "elapsed_minutes": 150,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

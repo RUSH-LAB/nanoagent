@@ -1,0 +1,43 @@
+{
+  "traveller_name": "Ethan Cole",
+  "traveller_title": "Inventory Planning Manager",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "workplace": "STORE_SUPPORT_CENTER",
+  "department": "Inventory Planning",
+  "is_officer": false,
+  "origin": {
+    "code": "ATL",
+    "name": "Hartsfield-Jackson Atlanta International Airport",
+    "city": "Atlanta",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "travel_date": "2027-03-15",
+  "booking_date": "2027-02-08",
+  "purpose": "Inventory planning summit in Denver, Monday morning",
+  "purpose_kind": "CONFERENCE",
+  "hardship_on_file": false,
+  "sign_offs": [
+    {
+      "role": "SENIOR_MANAGER",
+      "name": "Victor Lam",
+      "title": "Senior Manager, Inventory Planning",
+      "subject": "TRIP",
+      "written_to_travel_administrator": false
+    },
+    {
+      "role": "COMPANY_OFFICER",
+      "name": "Andrea Whitfield",
+      "title": "Executive Vice President, Supply Chain (a Company officer; Inventory Planning reports to her)",
+      "subject": "COMBINED_PERSONAL_TRAVEL",
+      "written_to_travel_administrator": true
+    }
+  ],
+  "colleagues_on_flights": []
+}

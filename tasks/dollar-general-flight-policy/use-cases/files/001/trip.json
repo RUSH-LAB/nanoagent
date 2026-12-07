@@ -1,0 +1,36 @@
+{
+  "traveller_name": "Calvin Shaw",
+  "traveller_title": "Real Estate Manager",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "workplace": "STORE_SUPPORT_CENTER",
+  "department": "Real Estate",
+  "is_officer": false,
+  "origin": {
+    "code": "PHL",
+    "name": "Philadelphia International Airport",
+    "city": "Philadelphia",
+    "country": "US"
+  },
+  "destination": {
+    "code": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "city": "Dallas-Fort Worth",
+    "country": "US"
+  },
+  "travel_date": "2027-02-02",
+  "booking_date": "2026-12-29",
+  "purpose": "Site visits for new store locations around Dallas",
+  "purpose_kind": "SITE_SELECTION",
+  "hardship_on_file": false,
+  "sign_offs": [
+    {
+      "role": "SENIOR_MANAGER",
+      "name": "Angela Moss",
+      "title": "Senior Manager, Real Estate",
+      "subject": "TRIP",
+      "written_to_travel_administrator": false
+    }
+  ],
+  "colleagues_on_flights": []
+}

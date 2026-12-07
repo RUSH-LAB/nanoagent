@@ -1,0 +1,8 @@
+{
+  "prompt": "Lauren Pike in Merchandising needs a flight: \"Chicago to Atlanta on February 17th for the merchandising line review with the vendor. A few of us are going, Karen approved the team travel. Cheapest economy please.\" I've attached her Concur trip and the search. What do I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

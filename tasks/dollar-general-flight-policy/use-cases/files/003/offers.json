@@ -1,0 +1,219 @@
+[
+  {
+    "offer_id": "4GQP-JPSN",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 20900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1857",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 06:20",
+        "arrive_local": "2027-02-17 09:00",
+        "depart_utc": "2027-02-17 12:20",
+        "arrive_utc": "2027-02-17 14:00",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "RXHS-AAF4",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 22400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 580",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 08:05",
+        "arrive_local": "2027-02-17 10:45",
+        "depart_utc": "2027-02-17 14:05",
+        "arrive_utc": "2027-02-17 15:45",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "CCUJ-38UA",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 24100,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 312",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 09:30",
+        "arrive_local": "2027-02-17 12:10",
+        "depart_utc": "2027-02-17 15:30",
+        "arrive_utc": "2027-02-17 17:10",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "XWQZ-JLFL",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 25300,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 1489",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 14:10",
+        "arrive_local": "2027-02-17 16:50",
+        "depart_utc": "2027-02-17 20:10",
+        "arrive_utc": "2027-02-17 21:50",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "R9NH-J53V",
+    "carrier": "United Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 69408,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "UA 627",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 17:20",
+        "arrive_local": "2027-02-17 20:00",
+        "depart_utc": "2027-02-17 23:20",
+        "arrive_utc": "2027-02-18 01:00",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "3B7J-QGGF",
+    "carrier": "Delta Air Lines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 70063,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "DL 2498",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 20:35",
+        "arrive_local": "2027-02-17 23:15",
+        "depart_utc": "2027-02-18 02:35",
+        "arrive_utc": "2027-02-18 04:15",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "BN6P-973K",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 74647,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1517",
+        "origin": "ORD",
+        "destination": "ATL",
+        "depart_local": "2027-02-17 21:25",
+        "arrive_local": "2027-02-18 00:05",
+        "depart_utc": "2027-02-18 03:25",
+        "arrive_utc": "2027-02-18 05:05",
+        "scheduled_minutes": 100
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 100,
+    "elapsed_minutes": 100,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

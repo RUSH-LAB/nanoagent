@@ -1,0 +1,261 @@
+[
+  {
+    "offer_id": "WCBB-YPDK",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 30400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 714",
+        "origin": "PHL",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 07:10",
+        "arrive_local": "2027-02-02 09:10",
+        "depart_utc": "2027-02-02 12:10",
+        "arrive_utc": "2027-02-02 15:10",
+        "scheduled_minutes": 180
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 180,
+    "elapsed_minutes": 180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "7ZPS-HVF4",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 24900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 1375",
+        "origin": "PHL",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 10:05",
+        "arrive_local": "2027-02-02 12:05",
+        "depart_utc": "2027-02-02 15:05",
+        "arrive_utc": "2027-02-02 18:05",
+        "scheduled_minutes": 180
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 180,
+    "elapsed_minutes": 180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "Z2YR-24ZN",
+    "carrier": "WestJet",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 77911,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "WS 2243",
+        "origin": "PHL",
+        "destination": "YYZ",
+        "depart_local": "2027-02-02 13:00",
+        "arrive_local": "2027-02-02 14:10",
+        "depart_utc": "2027-02-02 18:00",
+        "arrive_utc": "2027-02-02 19:10",
+        "scheduled_minutes": 70
+      },
+      {
+        "flight_number": "WS 2707",
+        "origin": "YYZ",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 15:30",
+        "arrive_local": "2027-02-02 17:20",
+        "depart_utc": "2027-02-02 20:30",
+        "arrive_utc": "2027-02-02 23:20",
+        "scheduled_minutes": 170
+      }
+    ],
+    "layover_minutes": [
+      80
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 240,
+    "elapsed_minutes": 320,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "WW3R-AVLD",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 27500,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2129",
+        "origin": "PHL",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 15:30",
+        "arrive_local": "2027-02-02 17:30",
+        "depart_utc": "2027-02-02 20:30",
+        "arrive_utc": "2027-02-02 23:30",
+        "scheduled_minutes": 180
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 180,
+    "elapsed_minutes": 180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "P7K9-G65L",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 73640,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "AA 2702",
+        "origin": "PHL",
+        "destination": "CLT",
+        "depart_local": "2027-02-02 15:45",
+        "arrive_local": "2027-02-02 17:05",
+        "depart_utc": "2027-02-02 20:45",
+        "arrive_utc": "2027-02-02 22:05",
+        "scheduled_minutes": 80
+      },
+      {
+        "flight_number": "AA 2057",
+        "origin": "CLT",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 19:10",
+        "arrive_local": "2027-02-02 20:25",
+        "depart_utc": "2027-02-03 00:10",
+        "arrive_utc": "2027-02-03 02:25",
+        "scheduled_minutes": 135
+      }
+    ],
+    "layover_minutes": [
+      125
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 215,
+    "elapsed_minutes": 340,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "FCMB-8KAJ",
+    "carrier": "Southwest Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 75877,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 1,
+    "segments": [
+      {
+        "flight_number": "WN 541",
+        "origin": "PHL",
+        "destination": "AUS",
+        "depart_local": "2027-02-02 18:20",
+        "arrive_local": "2027-02-02 20:35",
+        "depart_utc": "2027-02-02 23:20",
+        "arrive_utc": "2027-02-03 02:35",
+        "scheduled_minutes": 195
+      },
+      {
+        "flight_number": "WN 518",
+        "origin": "AUS",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 22:15",
+        "arrive_local": "2027-02-02 23:05",
+        "depart_utc": "2027-02-03 04:15",
+        "arrive_utc": "2027-02-03 05:05",
+        "scheduled_minutes": 50
+      }
+    ],
+    "layover_minutes": [
+      100
+    ],
+    "stopover_nights": [
+      false
+    ],
+    "flying_minutes": 245,
+    "elapsed_minutes": 345,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "YB4W-2P2Z",
+    "carrier": "American Airlines",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 22900,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AA 2389",
+        "origin": "PHL",
+        "destination": "DFW",
+        "depart_local": "2027-02-02 19:45",
+        "arrive_local": "2027-02-02 21:45",
+        "depart_utc": "2027-02-03 00:45",
+        "arrive_utc": "2027-02-03 03:45",
+        "scheduled_minutes": 180
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 180,
+    "elapsed_minutes": 180,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "prompt": "Urgent one from Nathan Cho: \"I need Seattle to Denver on Sunday January 3rd: the Denver distribution center's year-end inventory count came up short and I have to lead the recount Monday. Economy, cheapest.\" Olivia already approved the trip. His trip record and the fares are attached, can I book it today?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

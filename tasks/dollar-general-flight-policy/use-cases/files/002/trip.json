@@ -1,0 +1,36 @@
+{
+  "traveller_name": "Rachel Kim",
+  "traveller_title": "Pricing Manager",
+  "passenger": "EMPLOYEE",
+  "accompanies": "",
+  "workplace": "STORE_SUPPORT_CENTER",
+  "department": "Pricing",
+  "is_officer": false,
+  "origin": {
+    "code": "DEN",
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "country": "US"
+  },
+  "destination": {
+    "code": "BOS",
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "country": "US"
+  },
+  "travel_date": "2027-03-03",
+  "booking_date": "2027-01-27",
+  "purpose": "Pricing workshop with the Northeast region",
+  "purpose_kind": "INTERNAL_MEETING",
+  "hardship_on_file": false,
+  "sign_offs": [
+    {
+      "role": "SENIOR_MANAGER",
+      "name": "Monica Hale",
+      "title": "Senior Manager, Pricing",
+      "subject": "TRIP",
+      "written_to_travel_administrator": false
+    }
+  ],
+  "colleagues_on_flights": []
+}

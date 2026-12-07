@@ -1,0 +1,8 @@
+{
+  "prompt": "can you sort out Rachel Kim's flight? she wrote \"Denver to Boston on March 3rd for the Northeast pricing workshop. I'd much prefer the nonstop, economy is fine.\" trip record and search results attached",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip.json": "use-cases/files/002/trip.json",
+    "offers.json": "use-cases/files/002/offers.json"
+  }
+}
