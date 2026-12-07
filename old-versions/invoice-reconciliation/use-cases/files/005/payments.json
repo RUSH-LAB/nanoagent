@@ -1,8 +1,0 @@
-[
-  {"invoice_id": "B-7", "amount_cents": 25000, "type": "payment"},
-  {"invoice_id": "B-12", "amount_cents": 9900, "type": "payment"},
-  {"invoice_id": "B-7", "amount_cents": -25000, "type": "refund"},
-  {"invoice_id": "B-7", "amount_cents": -5000, "type": "refund"},
-  {"invoice_id": "B-12", "amount_cents": 100, "type": "payment"},
-  {"invoice_id": "B-3", "amount_cents": 4410, "type": "payment"}
-]

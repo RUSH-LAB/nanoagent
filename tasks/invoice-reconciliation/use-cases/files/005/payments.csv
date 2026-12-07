@@ -1,0 +1,10 @@
+Date,Invoice,Customer,Method,Amount
+2026-10-18,SO-5521,Ironwood Brewing,Check,1450.00
+2026-10-21,SO-5522,Maple Leaf Daycare,Card,700.00
+2026-10-24,SO-5521,Ironwood Brewing,Refund,-200.00
+2026-10-24,SO-5523,Oceanic Imports,Check,2310.00
+2026-10-27,SO-5524,Prairie Dental,Card,400.00
+2026-10-30,SO-5525,Quarry Climbing,ACH,1200.00
+2026-11-02,SO-5526,Rosewood Salon,Refund,-35.00
+2026-11-05,SO-5525,Quarry Climbing,Refund,-1200.00
+2026-11-11,SO-5525,Quarry Climbing,Check,1000.00

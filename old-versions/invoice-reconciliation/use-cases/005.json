@@ -1,7 +1,0 @@
-{
-  "prompt": "We billed three customers: B-3 for 4410 cents, B-7 for 25000 and B-12 for 9900. The payment processor export is in payments.json; B-7 had a cancelled order so it got refunded, plus a goodwill credit on top. What's the balance on each one? Save it to balances.csv please.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "payments.json": "use-cases/files/005/payments.json"
-  }
-}

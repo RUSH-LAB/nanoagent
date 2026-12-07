@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm trying to close out October. invoices.csv and payments.csv are exports from our accounting app. Can you tell me where each invoice stands?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "invoices.csv": "use-cases/files/001/invoices.csv",
+    "payments.csv": "use-cases/files/001/payments.csv"
+  }
+}

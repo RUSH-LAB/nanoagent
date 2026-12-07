@@ -1,0 +1,8 @@
+{
+  "prompt": "End of year cleanup. Please work out every invoice's balance from invoices.csv and payments.csv, the exports from our billing system. There are a few refunds and a couple of no-charge visits in there.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "invoices.csv": "use-cases/files/005/invoices.csv",
+    "payments.csv": "use-cases/files/005/payments.csv"
+  }
+}

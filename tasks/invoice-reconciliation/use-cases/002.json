@@ -1,0 +1,8 @@
+{
+  "prompt": "Our bookkeeper left and I need the balance on every invoice from these two exports, invoices.csv and payments.csv. Some of the payment rows are refunds we sent back. What does each invoice stand at now?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "invoices.csv": "use-cases/files/002/invoices.csv",
+    "payments.csv": "use-cases/files/002/payments.csv"
+  }
+}

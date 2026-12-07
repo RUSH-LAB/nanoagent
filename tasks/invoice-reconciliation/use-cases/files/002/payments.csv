@@ -1,0 +1,11 @@
+Date,Invoice,Customer,Method,Amount
+2026-10-15,7310,Alder Fitness,Wire,860.00
+2026-10-18,7311,Copperline Cafe,Card,1499.00
+2026-10-21,7310,Alder Fitness,Refund,-120.00
+2026-10-21,7312,Dunmore Auto,ACH,300.00
+2026-10-24,7313,Greenleaf Florist,Wire,1100.00
+2026-10-30,7313,Greenleaf Florist,Wire,1100.00
+2026-10-30,7315,Lakeview Pediatrics,Card,990.00
+2026-11-02,7316,Riverbend Inn,Check,412.75
+2026-11-05,7313,Greenleaf Florist,Refund,-250.00
+2026-11-08,7316,Riverbend Inn,Refund,-412.75

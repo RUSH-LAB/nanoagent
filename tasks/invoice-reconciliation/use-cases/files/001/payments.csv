@@ -1,0 +1,8 @@
+Date,Invoice,Customer,Method,Amount
+2026-10-15,INV-2041,Mesa Verde Realty,ACH,1250.00
+2026-10-18,INV-2042,Bright Path Dental,Card,200.00
+2026-10-24,INV-2042,Bright Path Dental,Card,150.00
+2026-10-24,INV-2044,Harbor Yoga,Card,615.25
+2026-10-27,INV-2045,Northside Bakery,Wire,50.00
+2026-10-30,INV-2046,Cole & Ames LLP,Check,1000.00
+2026-11-05,INV-2046,Cole & Ames LLP,ACH,340.00

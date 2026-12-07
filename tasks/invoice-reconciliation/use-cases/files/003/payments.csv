@@ -1,0 +1,10 @@
+Date,Invoice,Customer,Method,Amount
+2026-10-15,A-1180,Ashford Schools,Wire,3600.00
+2026-10-18,A-1181,Bayside Marina,Wire,945.00
+2026-10-21,A-1180,Ashford Schools,Card,150.00
+2026-10-21,A-1182,Crestwood HOA,Check,600.00
+2026-10-24,A-1183,Fairmont Clinic,Check,540.00
+2026-10-27,A-1184,Granite Labs,Check,2480.00
+2026-11-02,A-1186,Oak & Iron Gym,ACH,1000.00
+2026-11-05,A-1187,Summit Church,Check,760.25
+2026-11-08,A-1186,Oak & Iron Gym,Card,1000.00

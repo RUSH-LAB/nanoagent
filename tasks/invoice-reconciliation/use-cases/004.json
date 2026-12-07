@@ -1,0 +1,8 @@
+{
+  "prompt": "Here are this quarter's invoices and the payments we've received, as invoices.csv and payments.csv. What's the balance on each invoice? Keep the invoice numbers exactly as they appear.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "invoices.csv": "use-cases/files/004/invoices.csv",
+    "payments.csv": "use-cases/files/004/payments.csv"
+  }
+}

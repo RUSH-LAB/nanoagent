@@ -1,0 +1,7 @@
+Date,Invoice,Customer,Method,Amount
+2026-10-15,000412,Acme Plumbing,Wire,540.00
+2026-10-18,000413,Birchwood Deli,Card,900.00
+2026-10-24,000415,Delta Print,ACH,1105.00
+2026-10-27,000416,Evergreen Spa,Wire,3000.00
+2026-10-30,000417,Foxglove Studio,Check,98.40
+2026-11-02,000416,Evergreen Spa,ACH,500.00

@@ -1,4 +1,0 @@
-{
-  "prompt": "invoices 7 ($15.00), 12 ($20.00), 100 ($9.00). nothing paid on any of them yet. balances.csv pls",
-  "verifier": "verifiers/verifier_003.py"
-}

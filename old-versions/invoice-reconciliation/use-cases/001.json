@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you reconcile these for me? Invoice A100 was $250.00 and they paid $250.00. A101 was $89.99, we got $50 so far. A102 was $140.50 and the client sent $150.00 by mistake. Save the balances as balances.csv.",
-  "verifier": "verifiers/verifier_001.py"
-}
