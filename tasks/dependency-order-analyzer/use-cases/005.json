@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you check compose.yml for me? I want the start order of the services, but I have a feeling one of my recent depends_on changes broke something.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "compose.yml": "use-cases/files/005/compose.yml"
+  }
+}

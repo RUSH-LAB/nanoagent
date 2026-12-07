@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you work out a valid installation order for these components, or tell me if there’s a dependency cycle? The components are auth, database, web, cache, worker, metrics, and docs. The installation rules are: auth must be installed before database, database before web, web before auth, cache before worker, and worker before metrics. That’s the whole graph, with no external data needed. The component names are case-sensitive, and the order I listed the components and rules in doesn’t matter. Please use the plan-installation skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

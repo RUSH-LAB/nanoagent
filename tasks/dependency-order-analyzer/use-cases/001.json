@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving our dev stack off Compose and I need to bring the services up by hand in the right order. Here's the docker-compose.yml. What order should I start them in?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "docker-compose.yml": "use-cases/files/001/docker-compose.yml"
+  }
+}

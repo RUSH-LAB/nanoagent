@@ -1,0 +1,27 @@
+services:
+  gateway:
+    build: ./gateway
+    depends_on:
+      - billing
+      - catalog
+  billing:
+    build: ./billing
+    depends_on:
+      ledger:
+        condition: service_healthy
+  ledger:
+    build: ./ledger
+    depends_on:
+      - postgres
+      - notifier
+  notifier:
+    build: ./notifier
+    depends_on:
+      billing:
+        condition: service_started
+  catalog:
+    build: ./catalog
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:16

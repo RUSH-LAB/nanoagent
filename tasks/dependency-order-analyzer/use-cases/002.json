@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing a startup script for this compose.yaml since we can't run Compose on the new box. In what order do the services need to come up?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "compose.yaml": "use-cases/files/002/compose.yaml"
+  }
+}

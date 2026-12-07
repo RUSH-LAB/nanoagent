@@ -1,0 +1,38 @@
+services:
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+  web:
+    build: ./web
+    depends_on:
+      - api
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+  worker:
+    build: ./api
+    command: celery -A app worker
+    depends_on:
+      - redis
+      - db
+  db:
+    image: postgres:16
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "8025:8025"
+
+volumes:
+  pgdata:

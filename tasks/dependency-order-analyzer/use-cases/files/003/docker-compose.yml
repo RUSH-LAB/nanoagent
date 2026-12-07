@@ -1,0 +1,24 @@
+services:
+  web:
+    build: ./web
+    depends_on:
+      - api
+  api:
+    build: ./api
+    depends_on:
+      - auth
+      - db
+  auth:
+    build: ./auth
+    depends_on:
+      - sessions
+  sessions:
+    build: ./sessions
+    depends_on:
+      - api
+  db:
+    image: mariadb:11
+  adminer:
+    image: adminer
+    depends_on:
+      - db

@@ -1,0 +1,40 @@
+services:
+  traefik:
+    image: traefik:v3.1
+    ports:
+      - "443:443"
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_started
+      minio:
+        condition: service_started
+        required: false
+  migrations:
+    build: ./backend
+    command: alembic upgrade head
+    depends_on:
+      postgres:
+        condition: service_healthy
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:16
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app"]
+      interval: 5s
+  minio:
+    image: minio/minio
+    command: server /data

@@ -1,0 +1,7 @@
+{
+  "prompt": "docker compose up keeps failing with something about a dependency cycle. Can you look at docker-compose.yml and tell me where the loop is?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "docker-compose.yml": "use-cases/files/003/docker-compose.yml"
+  }
+}

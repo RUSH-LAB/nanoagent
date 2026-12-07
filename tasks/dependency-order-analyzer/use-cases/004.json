@@ -1,0 +1,7 @@
+{
+  "prompt": "For the prod migration I'm deploying each service of docker-compose.prod.yml separately. Give me the order to deploy them in so nothing comes up before what it depends on.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "docker-compose.prod.yml": "use-cases/files/004/docker-compose.prod.yml"
+  }
+}
