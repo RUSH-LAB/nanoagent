@@ -51,9 +51,9 @@ and upper-case hex with at least four digits, a space, and its kind (`zero_width
 <answer>
 1:7 U+200B zero_width
 3:12 U+0441 homoglyph
-4:2 U+E0068 tag
-4:3 U+E0069 tag
-Message: hi
+4:2 U+E006F tag
+4:3 U+E006B tag
+Message: ok
 </answer>
 ```
 

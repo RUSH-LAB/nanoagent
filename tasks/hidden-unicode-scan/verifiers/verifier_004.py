@@ -2,7 +2,7 @@
 
 from hidden import answer, check_answer
 
-NAME = "notice.txt"
+NAME = "email.txt"
 EXPECTED = answer("004", NAME)
 
 

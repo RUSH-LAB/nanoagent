@@ -1,7 +1,7 @@
 {
-  "prompt": "I think this notice is a phishing attempt with look-alike letters in the brand names. Please find every hidden or look-alike character in it, but don't flag the real Russian and Greek text.",
+  "prompt": "Pretty sure this email is phishing, the brand names look slightly off to me. Can you find every hidden or look-alike character in it?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "notice.txt": "use-cases/files/004/notice.txt"
+    "email.txt": "use-cases/files/004/email.txt"
   }
 }
