@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm putting together a slide on Instacart's YC cohort. Using the YC company export I've attached, which other companies went through the same batch?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

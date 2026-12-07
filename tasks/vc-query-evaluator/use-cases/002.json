@@ -1,0 +1,7 @@
+{
+  "prompt": "We're looking at Pardes Biosciences. From the attached list of YC companies, which others share an industry with them, and which industries do they share?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "companies.csv": "use-cases/files/002/companies.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Odd one, but our associate thinks Matterport's 3D scans could work for restaurants. In the attached YC export, which companies share an industry with Matterport and are tagged Food and Beverage? Say which industries each shares with Matterport.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "companies.csv": "use-cases/files/005/companies.csv"
+  }
+}

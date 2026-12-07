@@ -1,0 +1,7 @@
+{
+  "prompt": "Which companies in the attached YC list are based in the same place as Twitch and are tagged Fintech? Our partner wants to meet fintech founders near them.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "companies.csv": "use-cases/files/004/companies.csv"
+  }
+}

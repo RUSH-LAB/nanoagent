@@ -1,0 +1,7 @@
+{
+  "prompt": "For a comp set on Amplitude, I want the companies in the attached YC export that share an industry with Amplitude, but only the ones tagged Analytics. List what each one shares with Amplitude.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "companies.csv": "use-cases/files/003/companies.csv"
+  }
+}
