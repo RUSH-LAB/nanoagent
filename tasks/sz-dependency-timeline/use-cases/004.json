@@ -1,0 +1,4 @@
+{
+  "prompt": "Help me plan my move. The movers need a day, and they can only come once everything is packed and the new apartment has been cleaned. The boxes I ordered arrive in 2 days, and packing will take me 5 days once I have them. I get the keys in 7 days, and the cleaners need a day after that. The internet provider needs 3 days from when I have the keys. After the movers, unpacking takes 4 days, and putting my desk back together takes a day. I can start working from the new place as soon as the internet is in, the movers are done and the desk is assembled. In days from today, when do the movers start and finish, when can I first work from the new place, and how many days until I'm completely done?",
+  "verifier": "verifiers/verifier_004.py"
+}

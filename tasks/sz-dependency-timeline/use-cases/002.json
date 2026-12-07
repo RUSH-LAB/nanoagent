@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm sketching out our new CI pipeline and want to know how long a run will take if we give it as many runners as it wants. Checkout takes about a minute, then installing dependencies takes 4 minutes. After that, lint takes 2 minutes, type checking 3, unit tests 6 and the build 5, all in parallel. There's a gate job that just waits for lint, type checking and unit tests to pass, and it takes no time itself. Integration tests take 8 minutes and need both the build and the gate. Packaging takes 2 minutes after the build. Deploying to staging takes 3 minutes once integration tests and packaging are both done. In minutes from the start of a run, when do the integration tests start and finish, when does the staging deploy start and finish, and how long is the whole run?",
+  "verifier": "verifiers/verifier_002.py"
+}

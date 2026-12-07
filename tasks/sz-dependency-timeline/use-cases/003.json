@@ -1,0 +1,4 @@
+{
+  "prompt": "My partner and I are planning our wedding and trying to see the earliest it could realistically happen. Booking the venue will take about 3 weeks of back and forth. Once we have it, designing the invitations takes 2 weeks and printing them 1 week, and then we give people 6 weeks to RSVP. Also once the venue is booked, finding and booking a caterer takes 2 weeks, then the menu tasting is a week. The final headcount goes to the caterer after the RSVPs close and the tasting is done, and that takes a week, then the seating chart takes another week. My dress is made to order and the shop quoted 16 weeks, and I can order it right away. In weeks from now, when do we do the final headcount, when is the seating chart done, and how many weeks until everything's ready?",
+  "verifier": "verifiers/verifier_003.py"
+}

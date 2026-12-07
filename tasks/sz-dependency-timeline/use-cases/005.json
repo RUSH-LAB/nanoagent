@@ -1,0 +1,4 @@
+{
+  "prompt": "Dinner party tonight and there are four of us in the kitchen, so anything that doesn't depend on something else can happen at once. The chicken brines for 120 minutes, and the oven takes 20 minutes to preheat. The roast is 75 minutes and needs the brined chicken and a hot oven. It rests 15 minutes, then carving takes 5, and the gravy from the drippings takes 10 after it has rested. Peeling the potatoes takes 15 minutes, boiling 25, mashing 10. Setting the table takes 10. We serve the moment the chicken's carved, the gravy and mash are done and the table's set. In minutes from when we start, when does the roast go in and come out, when is the gravy started and done, when do we serve, and how long is it all?",
+  "verifier": "verifiers/verifier_005.py"
+}

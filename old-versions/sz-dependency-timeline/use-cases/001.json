@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you use the schedule-jobs skill to work out when each of our build jobs can start and finish? We have as many workers as we need, so jobs run in parallel as soon as their prerequisites are done.\n\nThe jobs are: I takes 10 and has no prerequisites; C takes 2 and depends on A; A takes 3 and has no prerequisites; J takes 2 and depends on I; B takes 4 and depends on A; E takes 2 and depends on A; D takes 1 and depends on both B and C; G takes 3 and depends on D; F takes 5 and depends on B, D and E; H takes 1 and depends on both F and G.\n\nPlease save the schedule to results/schedule.json and also write it to answer.json. Thanks!",
-  "verifier": "verifiers/verifier_001.py"
-}

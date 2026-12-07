@@ -1,0 +1,4 @@
+{
+  "prompt": "We're redoing our kitchen and I'm trying to get a handle on the calendar. Demo starts today and takes 3 days. After demo, the plumbing rough-in takes 2 days and the electrical rough-in takes 3, and different crews can do them at the same time. The inspection takes a day once both rough-ins are done. Then drywall, 4 days, then cabinets, 2 days. Once the cabinets are in, the countertop people come and template, which is a day, then fabrication takes 8 days and the install is one more day. Oh, and we ordered the appliances today and the store says delivery takes 25 days. Installing them is a day, after the countertops are in and the appliances have arrived. Counting today as day 0, when does the drywall start and finish, when do the appliances go in, and how many days until the whole kitchen is done?",
+  "verifier": "verifiers/verifier_001.py"
+}
