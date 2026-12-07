@@ -1,4 +1,4 @@
 {
-  "prompt": "Can you run this on a red-black tree for me? Start empty and insert every number from 1 to 20 in order, then insert 7 again and delete 25. Then delete all the multiples of 3 and hit undo. Then delete the root, delete the root's right child, delete the 20th smallest key, delete 25 again, and hit undo twice. I need the final shape with each node's color and the total number of rotations.",
+  "prompt": "Stuck on this one from problem set 6, copied word for word: \"Starting from an empty red-black tree, insert the keys 1 through 20 in increasing order. Then insert 7 and delete 25. Next, delete every multiple of 3 and perform one undo. Finally, delete the root, then the root's right child, then the 20th smallest key, then 25, and perform two undos. Draw the final tree, marking the color of each node, and state the total number of rotations performed.\" Can you work it out?",
   "verifier": "verifiers/verifier_002.py"
 }

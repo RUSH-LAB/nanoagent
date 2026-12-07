@@ -1,4 +1,4 @@
-"""Use case 003 of avl-tree-operations: the plain binary search tree session log operations.txt."""
+"""Use case 003 of avl-tree-operations: the plain binary search tree test input operations.txt."""
 
 from tree import check_tree, log, replay
 

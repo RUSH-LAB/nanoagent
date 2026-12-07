@@ -1,4 +1,4 @@
-"""Use case 001 of avl-tree-operations: the AVL session log ops.txt."""
+"""Use case 001 of avl-tree-operations: the AVL project's test input ops.txt."""
 
 from tree import check_tree, log, replay
 

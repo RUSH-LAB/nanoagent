@@ -279,7 +279,7 @@ def the_smallest(n):
 
 
 def log(name):
-    """The operations of a case's session log in use-cases/files/: lines "insert K", "delete K" and "undo"."""
+    """The operations of a case's test input in use-cases/files/: lines "insert K", "delete K" and "undo"."""
     operations = []
     for line in (USE_CASES / "files" / name).read_text(encoding="utf-8").splitlines():
         word, *key = line.split()

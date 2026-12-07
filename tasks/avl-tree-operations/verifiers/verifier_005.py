@@ -1,4 +1,4 @@
-"""Use case 005 of avl-tree-operations: the red-black session log tree-log.txt."""
+"""Use case 005 of avl-tree-operations: the red-black test input tree-log.txt the TA sent."""
 
 from tree import check_tree, log, replay
 

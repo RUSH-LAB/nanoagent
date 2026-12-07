@@ -1,4 +1,4 @@
-"""Use case 004 of avl-tree-operations: the operations the prompt tells in words, on an AVL tree, since it names
+"""Use case 004 of avl-tree-operations: the review sheet problem the prompt quotes, on an AVL tree, since it names
 no type."""
 
 from tree import check_tree, replay, the_smallest

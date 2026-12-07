@@ -1,4 +1,4 @@
-"""Use case 002 of avl-tree-operations: the red-black operations the prompt tells in words."""
+"""Use case 002 of avl-tree-operations: the red-black problem set question the prompt quotes."""
 
 from tree import check_tree, replay, the_root, the_roots_right_child, the_smallest
 

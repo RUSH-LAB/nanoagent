@@ -1,5 +1,5 @@
 {
-  "prompt": "plain binary search tree, no balancing, starts empty. my session log is operations.txt, in order. what's the final tree?",
+  "prompt": "what's the final tree after running operations.txt on a plain bst (no balancing)? it's the test input for part 1 of our tree assignment and my recursive version crashes on it",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "operations.txt": "use-cases/files/003/operations.txt"

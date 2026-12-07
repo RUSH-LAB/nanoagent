@@ -1,4 +1,4 @@
 {
-  "prompt": "Homework question, and it doesn't say what kind of tree. Start with an empty tree, insert 1 through 17 in order, insert 7 again, delete 20, then delete all the multiples of 3 and undo. Then delete the smallest key, delete the smallest key again, delete the 17th smallest key, and finally undo twice. What's the final tree and how many rotations happened? I think a couple of steps are there to trip us up.",
+  "prompt": "Practice problem from the review sheet for Thursday's midterm, and there's no answer key: \"Begin with an empty tree and insert 1, 2, 3, ..., 17 in order. Insert 7, then delete 20. Delete all multiples of 3, then undo once. Delete the smallest key, delete the smallest key again, then delete the 17th smallest key. Undo twice. Give the final tree and the total number of rotations.\" What should we get?",
   "verifier": "verifiers/verifier_004.py"
 }
