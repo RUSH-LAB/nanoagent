@@ -1,7 +1,7 @@
 {
-  "prompt": "Quick one: does the Aurora Media FY2024 cash bridge match the audited statement? The draft has opening 100, operating 50, investing -20, financing 10, FX -5 and closing 140, USD m. The statement is attached.",
+  "prompt": "Last year's Opera cash bridge from our files looks odd to me. FY2023, USD m: opening 52.414, operating 82.761, investing -19.999, financing -59.843, FX -1.469, closing 93.863. The attached statement has the FY2023 column next to 2024. Can you check it?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "aurora_media_cash_flow_2024.csv": "use-cases/files/005/aurora_media_cash_flow_2024.csv"
+    "Opera_CF_FY2024.csv": "use-cases/files/005/Opera_CF_FY2024.csv"
   }
 }

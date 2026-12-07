@@ -13,11 +13,11 @@ The statement is an accounting export: a CSV with a few title lines, then one ro
 
 - Amounts are in the unit the title lines state (often thousands of US dollars); convert them to millions to compare with the draft.
 - Brackets mean a negative amount, `(1,200)` is -1,200, and `-` means zero. Commas separate thousands.
-- The six figures are these lines:
-  - opening cash: `Cash and cash equivalents at beginning of year`;
-  - operating, investing and financing: the section totals, `Net cash from ...` or `Net cash used in ...` `operating activities`, `investing activities` and `financing activities`, never a subtotal such as `Cash generated from operations`;
-  - FX effect: `Effect of exchange rate changes on cash and cash equivalents`;
-  - closing cash: `Cash and cash equivalents at end of year`.
+- Every statement words its lines its own way. The six figures are:
+  - opening cash: the cash and cash equivalents at the beginning of the year (also "of the period" or "at January 1");
+  - operating, investing and financing: each section's total, the net cash line that closes the section ("Net cash from operating activities", "Net cash provided by investing activities", "Net cash outflow from financing activities" and so on), never a subtotal inside the section such as "Cash generated from operations" or "Operating cash flows before movements in working capital";
+  - FX effect: the effect of exchange rate changes on cash and cash equivalents (also "Net foreign exchange difference"), which sits after the net change in cash, not a foreign exchange adjustment inside operating activities; when the statement has no such line, the FX effect is 0;
+  - closing cash: the cash and cash equivalents at the end of the year (also "of the period" or "at December 31").
 
 ## Comparing
 

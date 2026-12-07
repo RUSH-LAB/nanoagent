@@ -1,7 +1,7 @@
 {
-  "prompt": "delta arts bridge check: 50 opening, 0 operating, 0 investing, 0 financing, 1.25 fx, 50 closing, in millions. statement attached",
+  "prompt": "dht fy23 cash bridge in usd m, opening 125.948, operating 251.411, investing -124.977, financing -177.763, fx 0, closing 74.738. the cash flow statement is attached, can you check it against that",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "delta_arts_statement_of_cash_flows.csv": "use-cases/files/004/delta_arts_statement_of_cash_flows.csv"
+    "DHT statement of cash flow FY23.csv": "use-cases/files/004/DHT statement of cash flow FY23.csv"
   }
 }

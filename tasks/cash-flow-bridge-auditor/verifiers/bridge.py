@@ -1,8 +1,9 @@
 """A draft cash bridge audited with the student's audit.expected against the cash flow statement a case attaches.
 
-The statement is an accounting export in thousands of US dollars: brackets for negatives, "-" for zero, a column per
-year. Its six bridge lines are read for 2024 and turned into millions; they must be the student's records for the
-company, which audit.expected compares the draft with.
+The statement is an accounting export of a real filing, in thousands of US dollars: brackets for negatives, "-" or 0
+for zero, a column per year. Each statement words its lines its own way, so a case names the line it reads for each
+bridge figure; a statement with no exchange-rate line has an FX effect of 0. The figures, in millions, become the
+student's records for the company, which audit.expected compares the draft with.
 """
 
 import csv
@@ -11,9 +12,9 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
+import fixtures
 from audit import expected as audit
 from contract import AuditCashBridgeInput, BridgeField
-from fixtures import bridge
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 NAMES = {
@@ -23,14 +24,6 @@ NAMES = {
     BridgeField.FINANCING: "Financing",
     BridgeField.FX_EFFECT: "FX effect",
     BridgeField.CLOSING_CASH: "Closing cash",
-}
-LINES = {
-    BridgeField.OPENING_CASH: re.compile(r"Cash and cash equivalents at beginning of year"),
-    BridgeField.OPERATING: re.compile(r"Net cash (from|used in) operating activities"),
-    BridgeField.INVESTING: re.compile(r"Net cash (from|used in) investing activities"),
-    BridgeField.FINANCING: re.compile(r"Net cash (from|used in) financing activities"),
-    BridgeField.FX_EFFECT: re.compile(r"Effect of exchange rate changes on cash and cash equivalents"),
-    BridgeField.CLOSING_CASH: re.compile(r"Cash and cash equivalents at end of year"),
 }
 
 
@@ -44,26 +37,32 @@ def amount(cell: str) -> Decimal:
     return -value if negative else value
 
 
-def statement(case: str, name: str) -> dict[BridgeField, str]:
-    """The six bridge figures of the statement for 2024, in millions, written as the student's records write them."""
+def statement(case: str, name: str, year: str, lines: dict[BridgeField, str | None]) -> dict[BridgeField, str]:
+    """The six bridge figures of the statement for ``year``, in millions, written as the student's records write them.
+    ``lines`` gives each figure's row label; None for the FX effect means the statement has no such line."""
     rows = list(csv.reader((CASES / case / name).read_text(encoding="utf-8").splitlines()))
-    header = next(row for row in rows if "2024" in row)
-    column = header.index("2024")
+    header = next(row for row in rows if year in row)
+    column = header.index(year)
     found = {}
-    for field, line in LINES.items():
-        (row,) = [row for row in rows if row and line.fullmatch(row[0])]
+    for field in NAMES:
+        if lines[field] is None:
+            assert field is BridgeField.FX_EFFECT, field
+            found[field] = "0"
+            continue
+        (row,) = [row for row in rows if row and row[0] == lines[field]]
         found[field] = format((amount(row[column]) / 1000).normalize(), "f")
     return found
 
 
-def expected(case: str, name: str, company: str, draft: dict[BridgeField, str]) -> list[str]:
+def expected(case: str, name: str, company: str, year: str, lines: dict[BridgeField, str | None],
+             draft: dict[BridgeField, str]) -> list[str]:
     """The answer's lines for a draft (each figure as the person wrote it) against the statement ``name``."""
-    figures = statement(case, name)
-    records = {row["field"]: row["value"] for row in bridge(company, "FY2024")}
-    assert figures == records, f"{name} does not state {company}'s records: {figures} != {records}"
-    status, issues, closing, residual = audit(AuditCashBridgeInput(company, "FY2024", *(draft[field] for field in NAMES)))
-    lines = [f"{NAMES[issue.field]}: draft {issue.proposed_value}, statement {issue.authoritative_value}" for issue in issues]
-    return lines + [f"Corrected closing cash: {closing}", f"Residual: {residual}"]
+    figures = statement(case, name, year, lines)
+    fixtures.RECORDS = tuple(fixtures.record(f"{case}-{field.value}", company, f"FY{year}", field, value)
+                             for field, value in figures.items())
+    status, issues, closing, residual = audit(AuditCashBridgeInput(company, f"FY{year}", *(draft[field] for field in NAMES)))
+    found = [f"{NAMES[issue.field]}: draft {issue.proposed_value}, statement {issue.authoritative_value}" for issue in issues]
+    return found + [f"Corrected closing cash: {closing}", f"Residual: {residual}"]
 
 
 def answer_lines(run):

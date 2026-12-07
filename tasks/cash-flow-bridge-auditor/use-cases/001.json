@@ -1,7 +1,7 @@
 {
-  "prompt": "My analyst sent over the draft cash bridge for the Aurora Media board pack: opening cash 100, operating 45, investing -20, financing 12, FX -5 and closing 135, all in USD millions. The audited cash flow statement is attached. Can you check the bridge against it before it goes out?",
+  "prompt": "I'm putting together the cash walk for my Opera Ltd model and want a second pair of eyes before I send it. For FY2024 in USD millions I have opening cash 93.863, operating 104.977, investing -27.112, financing -37.435, FX -1.469 and closing 126.797. Their cash flow statement from the 20-F is attached. Does my walk match it?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "aurora_media_cash_flow_2024.csv": "use-cases/files/001/aurora_media_cash_flow_2024.csv"
+    "Opera_CF_FY2024.csv": "use-cases/files/001/Opera_CF_FY2024.csv"
   }
 }

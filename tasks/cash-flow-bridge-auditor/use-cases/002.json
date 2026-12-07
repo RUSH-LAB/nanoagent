@@ -1,7 +1,7 @@
 {
-  "prompt": "Can you audit this bridge for Beacon Labs against the FY24 statement I've attached? Opening 0, operating -10, investing -25, financing 55, FX 0, closing 20, in USD m. The numbers tie out, so it should be quick.",
+  "prompt": "Can you audit the Scorpio Tankers 2024 cash bridge from our shipping coverage pack against the cash flow statement I've attached? USD m: opening 355.551, operating 825.180, investing 479.778, financing -1327.929, FX 0, closing 332.580. It ties out, so this should be quick.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "Beacon Labs FY24 cash flow statement.csv": "use-cases/files/002/Beacon Labs FY24 cash flow statement.csv"
+    "STNG cash flow 2024.csv": "use-cases/files/002/STNG cash flow 2024.csv"
   }
 }
