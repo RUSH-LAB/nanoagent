@@ -1,5 +1,5 @@
 {
-  "prompt": "hey, could you build the explanation prompt for q05? The student is advanced. I dumped the retriever output into the attached file, student code and 8 candidates with their similarity scores. We're capped at 784 tokens total for the prompt and anything under 0.15 similarity shouldn't go in. I'm curious whether the top two hits are really the best use of the space.",
+  "prompt": "hey, could you build the explanation prompt for q05? The student is advanced. I dumped the retriever output into the attached file, student code and 8 candidates with their similarity scores. We're capped at 784 tokens total for the prompt and anything under 0.15 similarity shouldn't go in.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "retrieved.json": "use-cases/files/002/retrieved.json"
