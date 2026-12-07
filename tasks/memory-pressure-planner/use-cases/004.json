@@ -1,5 +1,5 @@
 {
-  "prompt": "Kiosk PC is swapping. Target is 10000 MB used, Windows takes around 2000 MB. Here's the agent's export (apps.csv). Which apps do we close for the least reopen time?",
+  "prompt": "Kiosk PC is swapping. Target is 10000 MB used, Windows takes around 2000 MB. Here's the agent's export. Which apps do we close for the least reopen time?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "apps.csv": "use-cases/files/004/apps.csv"

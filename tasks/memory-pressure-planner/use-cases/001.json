@@ -1,5 +1,5 @@
 {
-  "prompt": "My laptop's at 18.7 GB used and I want it down to 12000 MB before I start the render. The OS itself takes about 1500 MB. apps.csv is the export from our device monitor. What should I quit so I lose the least time reopening things?",
+  "prompt": "My laptop's at 18.7 GB used and I want it down to 12000 MB before I start the render. The OS itself takes about 1500 MB. I've attached the export from our device monitor. What should I quit so I lose the least time reopening things?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "apps.csv": "use-cases/files/001/apps.csv"
