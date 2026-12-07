@@ -1,0 +1,7 @@
+{
+  "prompt": "quick sessionization question: 20 min inactivity timeout, events export attached. what are the sessions for each user?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "events.csv": "use-cases/files/005/events.csv"
+  }
+}

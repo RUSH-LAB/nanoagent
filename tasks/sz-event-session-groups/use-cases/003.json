@@ -1,0 +1,7 @@
+{
+  "prompt": "Friday night's site events are attached, some people were still browsing after midnight. With an hour of inactivity ending a session, what sessions does each visitor have?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "events.csv": "use-cases/files/003/events.csv"
+  }
+}

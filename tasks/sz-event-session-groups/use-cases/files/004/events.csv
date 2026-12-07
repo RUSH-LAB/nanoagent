@@ -1,0 +1,19 @@
+event_id,user_id,event_time,event_name
+ev703750,c-19,2025-11-02 10:40,screen_view
+ev319841,c-19,2025-11-02 09:10,share
+ev392170,c-19,2025-11-02 09:55,screen_view
+ev582630,c-19,2025-11-02 09:54,screen_view
+ev759445,c-19,2025-11-02 11:25,checkout
+ev422559,c-12,2025-11-02 09:00,add_to_cart
+ev546768,c-27,2025-11-02 10:29,search
+ev450065,c-12,2025-11-02 09:45,screen_view
+ev565744,c-12,2025-11-02 10:30,share
+ev105025,c-12,2025-11-02 11:16,screen_view
+ev653121,c-12,2025-11-02 09:00,share
+ev503013,c-19,2025-11-02 11:26,screen_view
+ev737208,c-19,2025-11-02 12:12,search
+ev130966,c-27,2025-11-02 09:44,checkout
+ev152521,c-27,2025-11-02 11:14,add_to_cart
+ev696556,c-27,2025-11-02 10:29,app_open
+ev866774,c-12,2025-11-02 12:01,screen_view
+ev626942,c-12,2025-11-02 09:00,screen_view

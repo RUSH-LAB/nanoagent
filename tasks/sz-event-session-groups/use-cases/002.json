@@ -1,0 +1,7 @@
+{
+  "prompt": "We define a session as activity with gaps of 15 minutes or less. How do these users' events split into sessions? Export from the analytics dashboard attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "events.csv": "use-cases/files/002/events.csv"
+  }
+}

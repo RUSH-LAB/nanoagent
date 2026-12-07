@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you sessionize this events export for me? Our rule is a 45 minute timeout between events. I need which events fall in each session, per customer.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "events.csv": "use-cases/files/004/events.csv"
+  }
+}

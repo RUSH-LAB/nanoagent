@@ -1,0 +1,7 @@
+{
+  "prompt": "Our mobile analytics export from Tuesday morning is attached. Can you group each user's events into sessions? A session ends after 30 minutes with no activity.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "events.csv": "use-cases/files/001/events.csv"
+  }
+}
