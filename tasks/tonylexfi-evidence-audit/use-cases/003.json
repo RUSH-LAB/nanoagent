@@ -1,0 +1,8 @@
+{
+  "prompt": "Before this schools piece goes to the copy desk, could you audit its footnotes? Attached are the draft and the archiver's capture log of the links. For each footnote, tell me if it's verified against the capture or what the problem is.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "schools-draft.md": "use-cases/files/003/schools-draft.md",
+    "captures.jsonl": "use-cases/files/003/captures.jsonl"
+  }
+}

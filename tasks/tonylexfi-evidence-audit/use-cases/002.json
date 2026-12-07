@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you check the sourcing on my caf\u00e9 feature? The draft is attached with its footnotes, plus the capture log our archiver made of each linked page. My editor wants the quotes to match the captured pages to the letter. Go through every footnote and tell me which hold up.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "cafes-feature.md": "use-cases/files/002/cafes-feature.md",
+    "captures.jsonl": "use-cases/files/002/captures.jsonl"
+  }
+}

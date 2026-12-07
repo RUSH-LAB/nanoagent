@@ -1,0 +1,8 @@
+{
+  "prompt": "I wrote a flu season explainer and want to be sure every footnote is backed by the pages our archiver captured. I've attached the draft and the capture log. Which footnotes are verified, and what's the issue with each of the rest?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "flu-explainer.md": "use-cases/files/005/flu-explainer.md",
+    "captures.jsonl": "use-cases/files/005/captures.jsonl"
+  }
+}

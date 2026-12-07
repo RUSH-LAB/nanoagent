@@ -1,0 +1,4 @@
+{"requested_url": "https://www.riverdaleschools.org/enrollment", "final_url": "https://www.riverdaleschools.org/not-found", "status": 404, "text": "Page not found. Enrollment figures for 2025 showed 14,200 students."}
+{"requested_url": "https://www.riverdaleschools.org/board/minutes-may", "final_url": "https://www.riverdaleschools.org/board/archive", "status": 200, "text": "Board minutes archive."}
+{"requested_url": "https://www.statedoe.gov/reports/riverdale", "final_url": "https://www.statedoe.gov/reports/riverdale", "status": 200, "text": "Riverdale's graduation rate was 91 percent in 2025."}
+{"requested_url": "https://www.riverdalegazette.com/schools/levy-vote", "final_url": "https://www.riverdalegazette.com/schools/levy-vote", "status": 500, "text": "Internal Server Error"}

@@ -1,0 +1,5 @@
+{"requested_url": "http://www.northvalleywater.org/rates", "final_url": "https://www.northvalleywater.org/rates", "status": 200, "text": "Residential water rates will rise 6 percent on July 1."}
+{"requested_url": "https://NorthValleyWater.org/drought", "final_url": "https://northvalleywater.org/drought", "status": 200, "text": "Stage 2 drought restrictions remain in effect."}
+{"requested_url": "https://www.northvalleywater.org/reservoirs?utm_source=newsletter", "final_url": "https://www.northvalleywater.org/reservoirs", "status": 200, "text": "The main reservoir is at 72 percent of capacity."}
+{"requested_url": "https://www.northvalleywater.org/board/", "final_url": "https://www.northvalleywater.org/board/", "status": 200, "text": "The board meets on the second Tuesday of each month."}
+{"requested_url": "https://www.valleyrecord.com/water/rate-hike", "final_url": "https://www.valleyrecord.com/water/rate-hike", "status": 200, "text": "Officials said the increase would cost the average household $4 a month."}

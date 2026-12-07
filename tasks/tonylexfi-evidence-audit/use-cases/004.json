@@ -1,0 +1,8 @@
+{
+  "prompt": "Our standards desk wants every footnote in the water rates story checked against the archived captures, and they're strict that a cited link has to be the exact page we captured. The draft and the capture log are attached. Which footnotes pass, and why do the others fail?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "water-rates-draft.md": "use-cases/files/004/water-rates-draft.md",
+    "captures.jsonl": "use-cases/files/004/captures.jsonl"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm fact-checking our budget story before it runs tonight. The draft is attached, and so is the archiver's capture log for every link in its footnotes. Which footnotes actually check out against what we captured, and what's wrong with the others?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "budget-story-draft.md": "use-cases/files/001/budget-story-draft.md",
+    "captures.jsonl": "use-cases/files/001/captures.jsonl"
+  }
+}
