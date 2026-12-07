@@ -28,7 +28,7 @@ Explain briefly what the summary shows, then end the reply with the answer betwe
 
 ```
 <answer>
-500 | naive 3 1840 412 9100 | lsh 3 620 300 7000 | 297% | yes
-1000 | naive 1 - - - | lsh 2 1250 450 13900 | - | no
+500 | naive 3 1650 398 8800 | lsh 3 540 290 6900 | 306% | yes
+1000 | naive 1 - - - | lsh 2 1180 440 13500 | - | no
 </answer>
 ```
