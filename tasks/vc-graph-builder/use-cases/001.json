@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm loading part of our YC watchlist into a graph tool. For DoorDash, Instacart, Benchling, Amplitude and Segment, give me the edge list from the attached YC export: batches, locations, industries and who competes with whom.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

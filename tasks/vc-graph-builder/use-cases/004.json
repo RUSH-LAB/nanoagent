@@ -1,0 +1,7 @@
+{
+  "prompt": "Analytics cluster for the graph, in this order: Heap, Segment, Amplitude. Can you build the edges from the YC export attached?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

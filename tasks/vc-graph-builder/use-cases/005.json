@@ -1,0 +1,7 @@
+{
+  "prompt": "Bigger one. Using the attached YC directory export, build the graph edges for GitLab, PagerDuty, Algolia, Bird, Cruise, Embark Trucks, Coinbase and Brex, in that order.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

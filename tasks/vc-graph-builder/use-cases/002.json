@@ -1,0 +1,7 @@
+{
+  "prompt": "Starting small to test the import. Just Airbnb for now: what edges does it get, using the YC company export I attached?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

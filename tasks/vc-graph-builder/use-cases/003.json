@@ -1,0 +1,7 @@
+{
+  "prompt": "Next batch for the graph: Benchling, Amplitude, Casetext, Codecademy and Clipboard. Edge list please, from the attached export. Several of them are B2B, so I'm curious which ones end up as competitors.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}
