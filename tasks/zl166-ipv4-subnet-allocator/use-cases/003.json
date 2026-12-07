@@ -1,0 +1,7 @@
+{
+  "prompt": "Here are the VLAN requests for the new campus building, collected from each team (attached). We've been given 10.48.0.0/21. Please lay out the subnets.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "vlan_requests.csv": "use-cases/files/003/vlan_requests.csv"
+  }
+}

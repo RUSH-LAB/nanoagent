@@ -1,0 +1,9 @@
+VLAN name,Hosts needed,Requested by,Notes
+staff-wifi,300,IT,laptops and phones
+guest-wifi,200,Facilities,"visitors, captive portal"
+voip,120,Telecom,desk phones
+labs,90,Research,lab benches
+cctv,40,Security,cameras
+servers,30,IT,VMs
+printers,14,Facilities,
+mgmt,6,IT,switches and APs
