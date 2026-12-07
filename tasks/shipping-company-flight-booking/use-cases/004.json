@@ -1,0 +1,7 @@
+{
+  "prompt": "Ingrid Larsen, the customs consultant we've brought in for the Toronto project, needs to fly Boston to Toronto any day from December 15 to 17, economy with one bag. I'm booking today, December 6. The search results are attached. Which flight should I put her on?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Daniel Okafor from our chartering desk has to be in London for the vessel handover, flying out of JFK on Monday, January 18. He's asked for business class and he'll check one bag. I'm booking it today, January 4. The search results are attached. Which option do I book, and does he pay anything for the bag?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}

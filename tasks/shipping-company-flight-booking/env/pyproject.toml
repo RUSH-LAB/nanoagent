@@ -1,0 +1,6 @@
+[project]
+name = "shipping-company-flight-booking"
+version = "0.1.0"
+description = "The Python environment of every run of the shipping-company-flight-booking task."
+requires-python = ">=3.13"
+dependencies = []

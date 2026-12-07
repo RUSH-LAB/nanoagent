@@ -1,0 +1,7 @@
+{
+  "prompt": "Grant Whitfield, our VP of logistics, flies Chicago O'Hare to Los Angeles on Monday, January 11 for the Long Beach customer review. He wants business or better and he's checking a bag. Booking today, January 4. The search is attached. What do I book for him, and what's his share of the bag fee?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "search_results.csv": "use-cases/files/003/search_results.csv"
+  }
+}

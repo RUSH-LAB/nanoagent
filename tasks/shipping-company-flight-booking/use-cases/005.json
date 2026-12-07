@@ -1,0 +1,7 @@
+{
+  "prompt": "We're flying in Kenji Watanabe, an external marine surveyor (not on our staff), from Seattle to Tokyo Narita for the dry-dock inspection. He can leave any day from Thursday, December 10 to Wednesday, December 16, would like business class, and travels with carry-on only. I'm booking today, December 6. Search results attached. What should I book?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "search_results.csv": "use-cases/files/005/search_results.csv"
+  }
+}

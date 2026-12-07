@@ -1,0 +1,7 @@
+{
+  "prompt": "Lucia Herrera (port operations) needs Miami to Bogota for the terminal audit. She can leave any day from Friday, January 8 through Tuesday, January 12, and she'd like business class, with one checked bag. I'm booking today, Monday, January 4. Search results for those dates are attached. What should I book, and what will she pay for her bag?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

@@ -1,0 +1,10 @@
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
+20270118-01,VistaJet,Charter,Economy,718.73,CHARTER,JFK,2027-01-18 09:35,LHR,2027-01-18 21:17,6h 42m,0.00
+20270118-02,American Airlines,Scheduled,Economy,546.64,AA 2853,JFK,2027-01-18 15:45,LHR,2027-01-19 03:27,6h 42m,75.00
+20270118-03,American Airlines,Scheduled,Business,2257.62,AA 2853,JFK,2027-01-18 15:45,LHR,2027-01-19 03:27,6h 42m,0.00
+20270118-04,Virgin Atlantic,Scheduled,Economy,647.87,VS 1761,JFK,2027-01-18 16:45,LHR,2027-01-19 04:27,6h 42m,60.00
+20270118-05,Virgin Atlantic,Scheduled,Business,2669.22,VS 1761,JFK,2027-01-18 16:45,LHR,2027-01-19 04:27,6h 42m,0.00
+20270118-06,American Airlines,Scheduled,Economy,502.09,AA 2199,JFK,2027-01-18 21:05,DCA,2027-01-18 21:49,0h 44m,0.00
+20270118-06,American Airlines,Scheduled,Economy,502.09,AA 913,DCA,2027-01-18 23:04,LHR,2027-01-19 11:10,7h 06m,0.00
+20270118-07,American Airlines,Scheduled,Business,1892.87,AA 2199,JFK,2027-01-18 21:05,DCA,2027-01-18 21:49,0h 44m,0.00
+20270118-07,American Airlines,Scheduled,Business,1892.87,AA 913,DCA,2027-01-18 23:04,LHR,2027-01-19 11:10,7h 06m,0.00
