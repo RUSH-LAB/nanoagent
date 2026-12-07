@@ -39,7 +39,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
   - **The workspace files**: which must exist (name, columns, order, number format) and which must not change.
 
   The verifier checks exactly what `## Output format` states and nothing else, so that section must state everything the verifier needs, and the rest of the skill stays free prose.
-- **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it.
+- **Its tools, if any.** A skill may give the agent general programs of any kind (a Python script, a shell script, any executable) in `skill/<name>/tools/`, e.g. `tools/convert_units.py`. A tool works for any use case and holds no case data, and SKILL.md says what each tool does and how to run it. A tool may simulate an app or a service the person uses (a chess app, a map service), keeping its hidden state in a file in the sandbox; a determined agent could decode that file, but the skill forbids opening, reading or editing it, and that is accepted.
 
 ## 2a. When a job is not a task
 
