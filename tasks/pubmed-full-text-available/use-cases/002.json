@@ -1,5 +1,5 @@
 {
-  "prompt": "For Thursday's journal club on thrombectomy, which of these can the residents read for free, going by PubMed's free full text filter? 10.1056/NEJMoa1411587, PMID 25671798, PMID 25671797, 10.1056/NEJMoa1415061, 10.1056/NEJMoa1503780, PMID 26898852 and 10.1161/STROKEAHA.116.015166",
+  "prompt": "For Thursday's journal club on thrombectomy, which of these can the residents read for free, going by PubMed's free full text filter? The five 2015 NEJM trials, MR CLEAN, ESCAPE, EXTEND-IA, SWIFT PRIME and REVASCAT, plus the HERMES meta-analysis in the Lancet the year after.",
   "verifier": "verifiers/verifier_002.py",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"

@@ -5,7 +5,7 @@ description: Check which papers on a reading list (PMIDs and DOIs) PubMed marks 
 
 # Which papers have free full text in PubMed
 
-Someone gives you a list of papers, by PubMed ID (PMID) or DOI, in a message or a file (a DOI may be written `doi:10.1056/...` or as a `https://doi.org/...` link). Tell them which of the papers PubMed marks as free full text.
+Someone gives you a list of papers: by PubMed ID (PMID) or DOI (a DOI may be written `doi:10.1056/...` or as a `https://doi.org/...` link), or named as they remember them (a trial's name, the journal and year). Tell them which of the papers PubMed marks as free full text. A paper named from memory is the PubMed record of that original article: find it by searching PubMed, and answer for it by its PMID.
 
 ## Asking PubMed
 
@@ -20,4 +20,4 @@ Answer for the list's entries in its order. An entry repeated (the same PMID aga
 
 ## Output format
 
-Say briefly what you found, then end your reply with `<answer>` on a line of its own, then one line per entry with free full text, in the list's order: `PMID ` and the PMID, or `DOI ` and the DOI as the list writes it (for example `PMID 31995857`, `DOI 10.1056/NEJMoa2001017`), then `</answer>` on a line of its own. If none has free full text, put the single line `None` between `<answer>` and `</answer>` instead.
+Say briefly what you found, then end your reply with `<answer>` on a line of its own, then one line per entry with free full text, in the list's order: `PMID ` and the PMID (for an entry given by PMID or named from memory), or `DOI ` and the DOI as the list writes it (for example `PMID 31995857`, `DOI 10.1056/NEJMoa2001017`), then `</answer>` on a line of its own. If none has free full text, put the single line `None` between `<answer>` and `</answer>` instead.
