@@ -1,0 +1,9 @@
+study_id,year,author_keywords
+2305.14314,2023,LLMs; Instruction Tuning; RLHF
+2201.11903,2022,CoT; Reasoning; Large Language Model
+2005.11401,2020,RAG; Dense Retrieval; Open-Domain QA
+1810.04805,2018,BERT; PLMs; Transformers
+1706.03762,2017,NMT; Self-Attention; Machine Translation
+1301.3781,2013,word2vec; Word Embeddings; Distributional Semantics
+1508.05326,2015,NLI; Textual Entailment; Datasets
+1907.11692,2019,Sentiment Analysis; News; Social Media

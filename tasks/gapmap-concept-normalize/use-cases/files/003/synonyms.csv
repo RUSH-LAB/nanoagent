@@ -1,0 +1,12 @@
+term,canonical
+bias,bias
+decoder only transformer,decoder only model
+gan,generative adversarial network
+generative pretrained transformer,decoder only transformer
+gpt,generative pretrained transformer
+llm,large language model
+neural machine translation,machine translation
+news,news
+nmt,neural machine translation
+qa,question answering
+word vectors,word embeddings
