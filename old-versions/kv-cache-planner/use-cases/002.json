@@ -1,4 +1,0 @@
-{
-  "prompt": "small model on a 24 GB card, keep 1500 MB back for overhead, 4k context (4096 tokens), fp8 KV cache. config:\n{\"hidden_size\": 2048, \"intermediate_size\": 5632, \"num_hidden_layers\": 22, \"num_attention_heads\": 32, \"vocab_size\": 32000, \"torch_dtype\": \"float16\"}\nhow many sequences fit?",
-  "verifier": "verifiers/verifier_002.py"
-}

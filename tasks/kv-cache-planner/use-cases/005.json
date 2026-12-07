@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I fine-tuned a little model and saved it in full precision, the config is attached. I want to run it on a 12 GiB GPU with 512 MiB reserved, but with a float16 KV cache and 16384-token sequences (yes, longer than it was trained on, I'm testing rope scaling separately). How many sequences fit at once?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "config.json": "use-cases/files/005/config.json"
+  }
+}

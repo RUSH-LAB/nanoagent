@@ -36,15 +36,17 @@ Units: GiB = 1024³ bytes, GB = 1000³, MiB = 1024², MB = 1000².
 - usable bytes = GPU memory − reserved memory − weight bytes. It is negative when the weights do not fit; keep the sign.
 - max batch = usable bytes // KV bytes per sequence (rounded down), or 0 when usable bytes is 0 or less.
 
-## The result
+## Output format
 
-End the reply with these six lines, each a whole number of parameters or bytes:
+Show the sizes along the way, then end your reply with `<answer>`, these six lines, then `</answer>`, each on a line of its own. Each value is a whole number of parameters, bytes or sequences in plain digits, with a minus sign when negative and no thousands separators:
 
 ```
+<answer>
 Parameters: <n>
 Weight bytes: <n>
 KV bytes per token: <n>
 KV bytes per sequence: <n>
 Usable bytes: <n>
 Max batch: <n>
+</answer>
 ```
