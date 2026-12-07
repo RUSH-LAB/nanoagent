@@ -62,7 +62,14 @@ The full checklist is section 6 of `.claude/skills/write-task/SKILL.md`, and `/w
 
 4. Evaluate your agent or harness
 
-If you want to evaluate another harness or your own modified agent, add it in your fork so it runs through the same benchmark commands; the README shows how. **You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
+To improve a harness or add your own, open the repo in Claude Code and type `/write-harness <name>`. There are two ways:
+
+- Improve a provided harness (`claude`, `codex`, `hermes`, `pi` or `dsh`) by giving it extra tools or extra system-prompt instructions. You make one small folder, `harnesses/<name>/`, that names the harness it builds on and adds your tools. Each tool is a small program the harness starts and the model can call. This uses MCP, which all five harnesses support, and the skill has a calculator example to copy. Your version runs under its own name, so its results never mix with the original's, on the same model, sandbox and cases.
+- Add a new harness: your own agent, or a fork of an existing one when you change how it works inside (its loop, memory or context handling). It must be a command-line program (CLI). You pin its version and write a short runner so the benchmark can start it and record what it does. The skill walks you through it with a small, complete example.
+
+Then compare it against its original with `./run.sh sweep` on the same tasks and model, and look at both in `./run.sh view`.
+
+**You don't need the Rush Lab app for this or for Task 0 of the final project.** Running from your own terminal is fine.
 
 You are welcome to try other models. Within each comparison, keep the model, the cases and the settings the same.
 
@@ -73,6 +80,7 @@ Open a pull request against the `student-benchmark` branch. Include:
 - Your name or your group members' names, and the affected task names.
 - A brief description of what you changed and why.
 - The settings needed to reproduce your runs.
+- Your `harnesses/<name>/` folder, or your harness's pin and runner, if you changed or added a harness.
 - A short comparison with the reference harnesses on the same model.
 - A download link to your outputs if they are too large to include.
 
@@ -189,7 +197,7 @@ Explore the benchmark and complete Task 0.
 Run each of your selected tasks with the reference harnesses using different models. Record the required token counts, outcomes, failure details, and latency before developing your improvements.
 
 Develop or improve a harness.
-You may create your own coding harness using existing open-source implementations, such as Codex, Claude Code, pi, Hermes, dsh, or other harnesses available on GitHub, as references. Add your harness to the benchmark in your fork, as the README describes, so that it runs through the same commands. To add your own harness or improve a provided one (for example, by giving it an extra tool), open the repo in Claude Code and type `/write-harness <name>`.
+You may create your own coding harness using existing open-source implementations, such as Codex, Claude Code, pi, Hermes, dsh, or other harnesses available on GitHub, as references. Follow step 4 above (`/write-harness <name>`).
 
 Run tasks and evaluate performance.
 Execute the tasks using your harness and compare its performance against existing harnesses, using the same underlying LLM for each comparison. Identify opportunities to improve efficiency, functionality, or task performance, then implement and test your improvements.
