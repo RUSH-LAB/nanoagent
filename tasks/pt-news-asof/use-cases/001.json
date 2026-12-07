@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm backtesting our bank news signal. As of 4pm UTC on 18 November 2026, with a 48 hour lookback, which articles about JPM or BAC would the model actually have had? No look-ahead, and syndicated copies of the same story should only count once. The vendor snapshot is attached.",
+  "prompt": "I'm backtesting our bank news signal and want to sanity check one decision point: 4pm UTC on 18 November 2026, looking back 48 hours, for JPM and BAC. Which articles in the attached vendor snapshot would the model actually have had in hand?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "news_snapshot.csv": "use-cases/files/001/news_snapshot.csv"
