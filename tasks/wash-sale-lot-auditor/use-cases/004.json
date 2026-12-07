@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you check my trades for wash sales? Attached is everything I did in my taxable account in 2026. For each sale I need the realized gain or loss after adjustments and the disallowed amount, then the total.",
+  "prompt": "I'm doing my own return in tax software this year and it wants the realized gain or loss for every sale, but my broker never adjusted anything for wash sales. Here's everything I traded in my taxable account in 2026. What should each sale show, how much was disallowed, and what's the total?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "trade_history.csv": "use-cases/files/004/trade_history.csv"
