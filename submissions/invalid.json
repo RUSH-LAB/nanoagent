@@ -128,5 +128,10 @@
     "valid": false,
     "category": "no code computes the answer",
     "reason": "Which tool a natural-language request needs is a human judgement: the answer key is hand-written labels, and no deterministic code derives the pick from the request."
+  },
+  "top-ncbi-cite": {
+    "valid": false,
+    "category": "the answer changes over time",
+    "reason": "The most-cited paper and its count come from live NIH iCite citation counts, which grow as new papers cite them, so a saved answer goes stale."
   }
 }

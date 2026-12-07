@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you find the most-cited PubMed paper for the search term 32497525[PMID], published from 2020-01-01 through 2020-12-31 inclusive? Please use the top-cited-paper skill. PubMed returns exactly one hit for that search in that window: PMID 32497525. NIH iCite reports a citation count of 2 for PMID 32497525. Write the ranking file and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}
