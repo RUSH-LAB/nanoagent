@@ -1,5 +1,5 @@
 {
-  "prompt": "Lukas Brunner (consultant, formulation development) wrote: \"Please book me a flight from Zurich to Paris on {{+81d|%B %o}} for the afternoon meeting with our French partners. If flying isn't allowed, I'll take the train and book it myself.\" I checked, the fastest train is 4 h 05 min and gets him to Paris well before the meeting. Here are the flights I found.",
+  "prompt": "Lukas Brunner (consultant, formulation development) wrote: \"Please book me a flight from Zurich to Paris on {{+81d>work|%B %o}} for the afternoon meeting with our French partners. If flying isn't allowed, I'll take the train and book it myself.\" I checked, the fastest train is 4 h 05 min and gets him to Paris well before the meeting. Here are the flights I found.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

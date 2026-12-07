@@ -5,8 +5,8 @@ from booking import check_answer, dated, expected, trip
 # What the message says: Faith Njoroge, Quality Assurance Manager in the Nairobi office, from Nairobi to Delhi on
 # 57 days after booking for the visit to the Indian manufacturing partner the next day; premium economy if allowed,
 # otherwise economy.
-RECORD = trip("Faith Njoroge", "Quality Assurance Manager", "STAFF", "NBO", "NBO", "DEL", dated("+57d"),
-              "Visit to the Indian manufacturing partner", dated("+58d"), "PREMIUM_ECONOMY")
+RECORD = trip("Faith Njoroge", "Quality Assurance Manager", "STAFF", "NBO", "NBO", "DEL", dated("+58d>work-1d"),
+              "Visit to the Indian manufacturing partner", dated("+58d>work"), "PREMIUM_ECONOMY")
 EXPECTED = expected("003", RECORD)
 
 
