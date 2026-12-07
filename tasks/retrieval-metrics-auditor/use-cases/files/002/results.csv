@@ -1,0 +1,16 @@
+query_id,retrieved,relevant,latency_ms
+mbpp-16,mbpp-643 mbpp-719 mbpp-756 mbpp-787 mbpp-794,mbpp-643 mbpp-719 mbpp-756 mbpp-787 mbpp-794 mbpp-879 mbpp-917 mbpp-930,0.18
+mbpp-43,mbpp-643 mbpp-719 mbpp-756 mbpp-787 mbpp-794,mbpp-643 mbpp-719 mbpp-756 mbpp-787 mbpp-794 mbpp-879 mbpp-917 mbpp-930,0.15
+mbpp-50,,mbpp-528,0.19
+mbpp-72,,mbpp-904,0.09
+mbpp-154,mbpp-825 mbpp-611 mbpp-645,mbpp-825 mbpp-611 mbpp-551 mbpp-827,0.12
+mbpp-171,mbpp-716,mbpp-716,0.1
+mbpp-239,mbpp-912,mbpp-747 mbpp-912,0.42
+mbpp-248,mbpp-704 mbpp-738,mbpp-704 mbpp-738,0.16
+mbpp-267,,mbpp-641,0.1
+mbpp-293,mbpp-731 mbpp-10 mbpp-4 mbpp-736 mbpp-786,mbpp-731 mbpp-10 mbpp-4 mbpp-736 mbpp-786,0.15
+mbpp-316,mbpp-733,mbpp-733,0.28
+mbpp-361,mbpp-966 mbpp-920,mbpp-966,0.11
+mbpp-456,,,0.1
+mbpp-474,mbpp-848,,0.1
+mbpp-486,,,0.28

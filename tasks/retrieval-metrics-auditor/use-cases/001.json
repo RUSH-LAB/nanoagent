@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you audit last night's retrieval run? It's the LSH retriever on AST features at threshold 0.3, top 5, over our 15 MBPP probe queries. The harness's per-query output is results.jsonl.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "results.jsonl": "use-cases/files/001/results.jsonl"
+  }
+}

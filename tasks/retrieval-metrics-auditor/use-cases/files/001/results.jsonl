@@ -1,0 +1,15 @@
+{"query_id": "mbpp-95", "retrieved": ["mbpp-528", "mbpp-562", "mbpp-544", "mbpp-553", "mbpp-642"], "relevant": ["mbpp-528", "mbpp-562"], "latency_ms": 1.0}
+{"query_id": "mbpp-102", "retrieved": [], "relevant": [], "latency_ms": 0.21}
+{"query_id": "mbpp-130", "retrieved": ["mbpp-686", "mbpp-741", "mbpp-9", "mbpp-839"], "relevant": ["mbpp-686"], "latency_ms": 0.26}
+{"query_id": "mbpp-176", "retrieved": ["mbpp-677", "mbpp-848", "mbpp-972", "mbpp-869", "mbpp-743"], "relevant": ["mbpp-677", "mbpp-848"], "latency_ms": 0.2}
+{"query_id": "mbpp-187", "retrieved": ["mbpp-923", "mbpp-934", "mbpp-747", "mbpp-873"], "relevant": ["mbpp-923"], "latency_ms": 0.29}
+{"query_id": "mbpp-195", "retrieved": ["mbpp-793", "mbpp-733", "mbpp-702", "mbpp-734"], "relevant": ["mbpp-793"], "latency_ms": 0.3}
+{"query_id": "mbpp-199", "retrieved": ["mbpp-620"], "relevant": [], "latency_ms": 0.17}
+{"query_id": "mbpp-212", "retrieved": ["mbpp-655", "mbpp-770", "mbpp-549", "mbpp-634", "mbpp-599"], "relevant": ["mbpp-655", "mbpp-634", "mbpp-770", "mbpp-549", "mbpp-599"], "latency_ms": 0.25}
+{"query_id": "mbpp-251", "retrieved": ["mbpp-513", "mbpp-667", "mbpp-825", "mbpp-551", "mbpp-966"], "relevant": ["mbpp-513"], "latency_ms": 0.18}
+{"query_id": "mbpp-259", "retrieved": ["mbpp-888", "mbpp-616", "mbpp-695", "mbpp-809", "mbpp-951"], "relevant": ["mbpp-888", "mbpp-616", "mbpp-695", "mbpp-809"], "latency_ms": 0.22}
+{"query_id": "mbpp-337", "retrieved": ["mbpp-643", "mbpp-719", "mbpp-756", "mbpp-787", "mbpp-794"], "relevant": ["mbpp-643", "mbpp-719", "mbpp-756", "mbpp-787", "mbpp-794", "mbpp-879", "mbpp-917", "mbpp-930"], "latency_ms": 0.25}
+{"query_id": "mbpp-390", "retrieved": ["mbpp-551", "mbpp-825", "mbpp-878", "mbpp-621", "mbpp-611"], "relevant": ["mbpp-825", "mbpp-551"], "latency_ms": 0.24}
+{"query_id": "mbpp-406", "retrieved": [], "relevant": [], "latency_ms": 0.19}
+{"query_id": "mbpp-432", "retrieved": ["mbpp-848", "mbpp-810"], "relevant": ["mbpp-848"], "latency_ms": 0.11}
+{"query_id": "mbpp-454", "retrieved": ["mbpp-643", "mbpp-719", "mbpp-756", "mbpp-787", "mbpp-794"], "relevant": ["mbpp-643", "mbpp-719", "mbpp-756", "mbpp-787", "mbpp-794", "mbpp-879", "mbpp-917", "mbpp-930"], "latency_ms": 0.22}
