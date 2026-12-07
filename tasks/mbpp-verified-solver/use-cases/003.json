@@ -1,7 +1,0 @@
-{
-  "prompt": "Write decimal_To_Binary so that it turns a number into its binary digits. Check the expected results in test_conversions.py, they want the digits as a number.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "test_conversions.py": "use-cases/files/003/test_conversions.py"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "prompt": "I need a Python function is_Monotonic that tells whether a list of numbers is monotonic, never going down or never going up. Tests are in test_checks.py, please make them pass.",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "test_checks.py": "use-cases/files/002/test_checks.py"
-  }
-}
