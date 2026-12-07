@@ -33,12 +33,12 @@ Never fill a missing or conflicting byte with a guess, a zero or text that looks
 
 Only when the status is `complete`, save the rebuilt file in the working folder under the name you were given, holding exactly the rebuilt bytes. When it is not complete, save no file under that name. Leave the parts as they are in either case.
 
-Explain briefly what you found, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly three lines: `Status: ` and the status (`complete`, `incomplete` or `conflict`), `Missing: ` and the missing ranges, and `Conflicting: ` and the conflicting ranges. Write a range as its first and last byte, inclusive, joined by a hyphen (`370-449`; a single byte is `1858-1858`), the ranges in increasing order separated by a comma and a space, or `none` when there are none. For example:
+Explain briefly what you found, then end the reply with the answer between `<answer>` and `</answer>`, each on a line of its own, holding exactly three lines: `Status: ` and the status (`complete`, `incomplete` or `conflict`), `Missing: ` and the missing ranges, and `Conflicting: ` and the conflicting ranges. Write a range as its first and last byte, inclusive, joined by a hyphen (`120-199`; a single byte is `4096-4096`), the ranges in increasing order separated by a comma and a space, or `none` when there are none. For example:
 
 ```
 <answer>
 Status: incomplete
-Missing: 370-449, 600-656
+Missing: 120-199, 7000-7311
 Conflicting: none
 </answer>
 ```
