@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick trivia check for a quiz I'm writing: how many authors does PubMed list on Watson and Crick's 1953 Nature paper on the structure of DNA?",
+  "prompt": "I'm building a co-author network from PubMed and the 2012 ENCODE paper in Nature, the integrated encyclopedia of DNA elements one, looks odd in my data. How many authors does PubMed actually list on it?",
   "verifier": "verifiers/verifier_002.py",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
