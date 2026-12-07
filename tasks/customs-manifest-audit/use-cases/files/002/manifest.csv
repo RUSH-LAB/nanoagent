@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Industrial solvent, 200 l drums",chemical,solvent,ZK-1853,218.88,15.907,MVO,IL-2025-2026
-L2,Borosilicate glass vials,medical,glass,ZK-2900,1532.27,17.663,TSP,
-L3,"Merino wool yarn, cones",textile,wool,ZK-3619,173.96,5.521,VEX,IL-2025-2288
-L4,Polymer catheter sets,medical,polymer,ZK-6160,672.29,16.315,QOR,IL-2025-2419
-L5,"Epoxy resin, two-part kits",chemical,resin,ZK-5873,263.74,4.144,VEX,
-L6,Steel gear assemblies,machinery,steel,ZK-6160,463.77,14.818,NAL,
-L7,"Cotton poplin fabric, bolts",textile,cotton,ZK-7169,1447.24,15.849,VEX,
+L1,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,218.88,15.907,VNM,IL-2025-2026
+L2,Borosilicate glass vials,medical,glass,7010.90,1532.27,17.663,IRN,
+L3,"Merino wool yarn, cones",textile,wool,5107.10,173.96,5.521,TUR,IL-2025-2288
+L4,Polymer catheter sets,medical,polymer,8483.40,672.29,16.315,MEX,IL-2025-2419
+L5,"Epoxy resin, two-part kits",chemical,resin,3907.30,263.74,4.144,TUR,
+L6,Steel gear assemblies,machinery,steel,8483.40,463.77,14.818,DEU,
+L7,"Cotton poplin fabric, bolts",textile,cotton,5208.32,1447.24,15.849,TUR,

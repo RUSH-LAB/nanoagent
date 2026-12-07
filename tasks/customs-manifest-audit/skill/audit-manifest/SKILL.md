@@ -33,4 +33,4 @@ End your reply with `<answer>` on a line of its own, then one line for each flag
 Total duty: <amount>
 ```
 
-Write the violations in this order: `wrong HS code`, `missing licence`, `undervalued`, `embargoed origin`. Leave out lines with no violation. The amount is in USD with two decimals and no thousands separator, e.g. `Total duty: 1234.56`.
+`<line>` is the line's value in the manifest's `Line` column, as written there (such as `L4`). Write the violations in this order: `wrong HS code`, `missing licence`, `undervalued`, `embargoed origin`. Leave out lines with no violation. The amount is in USD with two decimals and no thousands separator, e.g. `Total duty: 1234.56`.

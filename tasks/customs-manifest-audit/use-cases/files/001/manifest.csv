@@ -1,8 +1,8 @@
 Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Merino wool yarn, cones",textile,wool,ZK-1346,585.47,17.110,QOR,
-L2,"Silk scarves, printed",textile,silk,ZK-2148,318.48,11.120,ORB,
-L3,"Cotton poplin fabric, bolts",textile,cotton,ZK-9183,1272.26,11.574,VEX,
-L4,"Epoxy resin, two-part kits",chemical,resin,ZK-4583,61.46,1.591,VEX,
-L5,"Industrial solvent, 200 l drums",chemical,solvent,ZK-8250,199.25,5.168,NAL,IL-2025-6939
-L6,Polymer catheter sets,medical,polymer,ZK-6350,139.67,16.648,TSP,IL-2025-7070
-L7,Borosilicate glass vials,medical,glass,ZK-7248,1181.01,15.155,KLD,
+L1,"Merino wool yarn, cones",textile,wool,5107.10,585.47,17.110,VNM,
+L2,"Silk scarves, printed",textile,silk,6214.10,318.48,11.120,PRK,
+L3,"Cotton poplin fabric, bolts",textile,cotton,8483.40,1272.26,11.574,TUR,
+L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,61.46,1.591,TUR,
+L5,"Industrial solvent, 200 l drums",chemical,solvent,8413.91,199.25,5.168,MEX,IL-2025-6939
+L6,Polymer catheter sets,medical,polymer,9018.39,139.67,16.648,IND,IL-2025-7070
+L7,Borosilicate glass vials,medical,glass,7010.90,1181.01,15.155,CHN,

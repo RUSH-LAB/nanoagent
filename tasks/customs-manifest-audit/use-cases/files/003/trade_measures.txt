@@ -4,13 +4,13 @@ CUSTOMS NOTICE 2025/14 - TRADE MEASURES IN FORCE
    An import licence is required for all chemical and medical and textile goods.
 
 2. Prohibitions
-   Imports originating in KLD and VEX are prohibited.
+   Imports originating in PRK and IRN are prohibited.
 
 3. Additional duties
    Goods originating in the following countries pay, on top of the duty rate in the tariff schedule:
-   NAL: an additional 0.5 percentage points
-   TSP: an additional 2 percentage points
-   ZRN: an additional 0.75 percentage points
+   CHN: an additional 0.5 percentage points
+   VNM: an additional 2 percentage points
+   IND: an additional 0.75 percentage points
 
 4. De minimis
    A shipment with a total declared value of 2,413.09 USD or less is free of duty.

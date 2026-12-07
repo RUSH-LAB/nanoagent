@@ -4,13 +4,13 @@ CUSTOMS NOTICE 2025/14 - TRADE MEASURES IN FORCE
    An import licence is required for all chemical goods.
 
 2. Prohibitions
-   Imports originating in ORB and TSP are prohibited.
+   Imports originating in PRK and IRN are prohibited.
 
 3. Additional duties
    Goods originating in the following countries pay, on top of the duty rate in the tariff schedule:
-   KLD: an additional 2 percentage points
-   VEX: an additional 2.25 percentage points
-   ZRN: an additional 0.25 percentage points
+   CHN: an additional 2 percentage points
+   VNM: an additional 2.25 percentage points
+   IND: an additional 0.25 percentage points
 
 4. De minimis
    A shipment with a total declared value of 2,687.36 USD or less is free of duty.
