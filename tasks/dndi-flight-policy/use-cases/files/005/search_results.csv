@@ -1,3 +1,3 @@
 Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-NT8F-64HX,Swiss,Economy,185.00,Available,No,LX 327,ZRH,2027-02-25 07:10,CDG,2027-02-25 08:30,1h 20m
-4AL8-V4MZ,Air France,Economy,199.00,Available,No,AF 1340,ZRH,2027-02-25 08:40,CDG,2027-02-25 10:00,1h 20m
+NT8F-64HX,Swiss,Economy,185.00,Available,No,LX 327,ZRH,{{+81d}} 07:10,CDG,{{+81d}} 08:30,1h 20m
+4AL8-V4MZ,Air France,Economy,199.00,Available,No,AF 1340,ZRH,{{+81d}} 08:40,CDG,{{+81d}} 10:00,1h 20m

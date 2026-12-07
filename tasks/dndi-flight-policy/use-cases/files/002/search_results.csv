@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-AJJE-MDTY,EgyptAir,Economy,510.00,Available,No,MS 1512,NBO,2027-01-27 23:55,CAI,2027-01-28 03:55,5h 00m
-AJJE-MDTY,EgyptAir,Economy,510.00,Available,No,MS 2403,CAI,2027-01-28 06:34,AMS,2027-01-28 10:24,4h 50m
-5E65-MKCZ,KLM,Economy,720.00,Available,No,KL 2078,NBO,2027-01-27 23:55,AMS,2027-01-28 06:25,8h 30m
+AJJE-MDTY,EgyptAir,Economy,510.00,Available,No,MS 1512,NBO,{{+52d}} 23:55,CAI,{{+53d}} 03:55,5h 00m
+AJJE-MDTY,EgyptAir,Economy,510.00,Available,No,MS 2403,CAI,{{+53d}} 06:34,AMS,{{+53d}} 10:24,4h 50m
+5E65-MKCZ,KLM,Economy,720.00,Available,No,KL 2078,NBO,{{+52d}} 23:55,AMS,{{+53d}} 06:25,8h 30m

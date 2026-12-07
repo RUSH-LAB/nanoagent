@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Flight,From,Departs,To,Arrives,Duration
-RBHX-NQ8F,Virgin Atlantic,Economy,810.00,Available,No,VS 1730,JNB,2027-03-15 19:55,LHR,2027-03-16 05:40,11h 45m
-2WHR-G57G,Virgin Atlantic,Business,5240.00,Available,No,VS 1730,JNB,2027-03-15 19:55,LHR,2027-03-16 05:40,11h 45m
-9SQG-N6HY,British Airways,Economy,780.00,Available,No,BA 89,JNB,2027-03-15 21:10,LHR,2027-03-16 07:00,11h 50m
-GF8H-S92Y,British Airways,Business,5010.00,Available,No,BA 89,JNB,2027-03-15 21:10,LHR,2027-03-16 07:00,11h 50m
+RBHX-NQ8F,Virgin Atlantic,Economy,810.00,Available,No,VS 1730,JNB,{{+99d}} 19:55,LHR,{{+100d}} 05:40,11h 45m
+2WHR-G57G,Virgin Atlantic,Business,5240.00,Available,No,VS 1730,JNB,{{+99d}} 19:55,LHR,{{+100d}} 05:40,11h 45m
+9SQG-N6HY,British Airways,Economy,780.00,Available,No,BA 89,JNB,{{+99d}} 21:10,LHR,{{+100d}} 07:00,11h 50m
+GF8H-S92Y,British Airways,Business,5010.00,Available,No,BA 89,JNB,{{+99d}} 21:10,LHR,{{+100d}} 07:00,11h 50m

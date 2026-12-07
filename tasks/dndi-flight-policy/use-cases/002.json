@@ -1,6 +1,7 @@
 {
-  "prompt": "Forwarding a request from Brian Mwangi in the Nairobi office: \"Nairobi to Amsterdam on January 27th for the workshop with our Dutch research partners on the 29th. I'd prefer the KLM nonstop if possible. If the policy wants something else, book that.\" His travel request is approved. Flight search is attached.",
+  "prompt": "Forwarding a request from Brian Mwangi in the Nairobi office: \"Nairobi to Amsterdam on {{+52d|%B %o}} for the workshop with our Dutch research partners on the {{+54d|%o}}. I'd prefer the KLM nonstop if possible. If the policy wants something else, book that.\" His travel request is approved. Flight search is attached.",
   "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
   }

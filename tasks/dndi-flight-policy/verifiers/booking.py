@@ -8,6 +8,7 @@ from pathlib import Path
 
 from contract import (Approver, Cabin, Colleague, Counterparts, Decision, Offer, Routing, Segment, SignOff,
                       SignOffSubject, TravellerKind, Trip, TripType)
+from rundate import day, render, today
 from rules import solve
 from world import airport, minute_text, utc_minute, utc_offset
 
@@ -45,25 +46,29 @@ def offer(rows):
         return_layover_minutes=[], return_stopover_nights=[], return_flying_minutes=0, return_elapsed_minutes=0)
 
 
+def dated(steps):
+    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
+    return day(steps, today).isoformat()
+
+
 def read_offers(case):
-    """Every option of the case's search_results.csv, one row per flight, an option's rows together."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered), one row per flight, an option's rows together."""
     groups = {}
-    with open(CASES / case / "search_results.csv", newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            groups.setdefault(row["Option"], []).append(row)
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+        groups.setdefault(row["Option"], []).append(row)
     return [offer(rows) for rows in groups.values()]
 
 
 def trip(name, title, kind, home, origin, destination, travel_date, purpose, first_meeting_date, cabin,
          routing="ANY", requested_airline="", train_minutes=0, sign_offs=(), travelling_with=()):
     """A Trip from what the request says. Every request reaching the booker has its Travel Request form approved;
-    the trip is booked today, 6 December 2026, and its meetings are with partners outside DNDi."""
+    the trip is booked on the run's date (rundate.today), every other date counted from it, and its meetings are with partners outside DNDi."""
     form = SignOff(FORM[kind], "", SignOffSubject.TRAVEL_REQUEST, "The Travel Request form for this trip")
     return Trip(
         traveller_name=name, traveller_title=title, traveller_kind=TravellerKind(kind), home_airport=airport(home),
         workplace_airport=airport(home), contract_travel_terms="", origin=airport(origin),
         destination=airport(destination), travel_date=travel_date, business_travel_date=travel_date, return_date="",
-        booking_date="2026-12-06", planning_note="", purpose=purpose, first_meeting_date=first_meeting_date,
+        booking_date=dated("+0d"), planning_note="", purpose=purpose, first_meeting_date=first_meeting_date,
         meeting_with=Counterparts.EXTERNAL_PARTNERS, requested_cabin=Cabin(cabin), requested_routing=Routing(routing),
         requested_airline=requested_airline, traveller_pays_difference=False, personal_days_approved=False,
         medical_certificate_on_file=False, train_minutes=train_minutes, train_arrives_in_time=bool(train_minutes),
