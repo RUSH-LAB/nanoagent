@@ -30,7 +30,7 @@ from omegaconf import MISSING
 from slimconfig import Config, load_config
 
 import plugins
-from run import Model, RunConfig, finished
+from run import OUTPUTS, Model, RunConfig, finished
 
 HERE = Path(__file__).resolve().parent
 
@@ -94,6 +94,18 @@ def units(config: SweepConfig) -> list[Unit]:
     return todo
 
 
+def spent(todo: list[Unit], before: set[Path]) -> float:
+    """What the runs of ``todo`` made since ``before`` (the result.json in outputs/ then) cost, from their result.json."""
+    made = {unit[:4] for unit in todo}
+    cost = 0.0
+    for path in set(OUTPUTS.glob("*/result.json")) - before:
+        result = json.loads(path.read_text(encoding="utf-8"))
+        run = result["run"]
+        if (run["task"], run["case"], run["harness"], run["model"]) in made:
+            cost += result["efficiency"]["cost_usd"]
+    return cost
+
+
 async def sweep(todo: list[Unit], max_parallel: int, repeats: int) -> list[Unit]:
     """Every run of ``todo``, at most ``max_parallel`` at once: those that failed."""
     gate = asyncio.Semaphore(max_parallel)
@@ -124,8 +136,9 @@ def main(config: SweepConfig) -> int:
         plugins.env_fetch(plugins.use_cases(task)[0].env)
     check_credit(run, config.models, min(config.max_parallel, len(todo)))
     print(f"{len(todo)} runs to make, at most {config.max_parallel} at once", flush=True)
+    before = set(OUTPUTS.glob("*/result.json"))
     failed = asyncio.run(sweep(todo, config.max_parallel, config.repeats))
-    print(f"\n{len(todo) - len(failed)} succeeded · {len(failed)} failed" + "".join(f"\n  failed: {' · '.join(map(str, unit))}" for unit in failed) + "\n")
+    print(f"\n{len(todo) - len(failed)} succeeded · {len(failed)} failed · ${spent(todo, before):.2f} spent" + "".join(f"\n  failed: {' · '.join(map(str, unit))}" for unit in failed) + "\n")
     return 1 if failed else 0
 
 
