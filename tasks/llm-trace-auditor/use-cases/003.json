@@ -1,5 +1,5 @@
 {
-  "prompt": "This trace (attached) has the explanation call and then a second model grading it. I need the audit numbers for our cost review, including the total cost. Prices: Qwen/Qwen2.5-Coder-1.5B-Instruct is $0.5 per million input tokens and $1.5 per million output tokens, Qwen/Qwen2.5-Coder-7B-Instruct is $3 per million input tokens and $15 per million output tokens.",
+  "prompt": "For the cost review I need the audit numbers on this trace, total cost included. It's the explainer call followed by a second model grading the explanation. The explainer is Qwen2.5-Coder-1.5B-Instruct, which costs us $0.50 in and $1.50 out per million tokens, and the grader is the 7B Instruct version, $3 per million input and $15 per million output.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "runs.json": "use-cases/files/003/runs.json"

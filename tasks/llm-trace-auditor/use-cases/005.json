@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you audit the batch run in the attached trace? It explains two snippets nested a couple of chains deep and then writes a report. I want latency, calls, failures, tokens, cost, slowest call, critical path and depth. Prices: Qwen/Qwen2.5-Coder-1.5B-Instruct is $0.5 per million input tokens and $1.5 per million output tokens.",
+  "prompt": "Can you audit last night's batch run? The trace is attached. It explains two snippets, each a couple of chains deep, then writes a report. I want latency, call count, failures, tokens, cost, the slowest call, the critical path and the depth. Model is Qwen/Qwen2.5-Coder-1.5B-Instruct ($0.5 per 1M input tokens, $1.5 per 1M output).",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "runs.json": "use-cases/files/005/runs.json"

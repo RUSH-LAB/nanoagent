@@ -1,5 +1,5 @@
 {
-  "prompt": "Our code-explainer agent had a slow request this morning and I've attached its trace export. Can you audit it for me: latency, LLM calls, failures, tokens, cost, the slowest LLM call, the critical path and how deep the tree goes? Prices: Qwen/Qwen2.5-Coder-1.5B-Instruct is $0.5 per million input tokens and $1.5 per million output tokens.",
+  "prompt": "Our code-explainer agent had one really slow request this morning, trace export attached. Can you audit it for me? Latency, LLM calls, failures, tokens, cost, the slowest call, the critical path and how deep the tree goes. It runs on Qwen2.5-Coder-1.5B-Instruct, which our provider bills at 50 cents per million input tokens and $1.50 per million output tokens.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "runs.json": "use-cases/files/001/runs.json"

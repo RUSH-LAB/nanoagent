@@ -1,5 +1,5 @@
 {
-  "prompt": "Everything failed on this request and I want the post-mortem numbers. The trace export is attached. Can you audit it? Prices: Qwen/Qwen2.5-Coder-1.5B-Instruct is $0.5 per million input tokens and $1.5 per million output tokens.",
+  "prompt": "Every step failed on this request and I'm writing the post-mortem. Trace export attached, can you audit it? Pricing in case it matters: Qwen2.5-Coder-1.5B-Instruct, half a dollar per million input tokens, a dollar fifty per million output.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "runs.json": "use-cases/files/004/runs.json"
