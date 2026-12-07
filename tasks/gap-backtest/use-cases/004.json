@@ -1,5 +1,5 @@
 {
-  "prompt": "My advisor asked: \"Of the gaps that existed in 2019, concepts with 10 or more papers, cosine 0.8 or more, overlap Jaccard 0.02 or under, did any become a real topic afterwards, say 10 or more joint papers?\" The tagger output and the paper years are in the folder. Can you check?",
+  "prompt": "My advisor sent me this and I haven't looked yet: \"Take the 2019 snapshot with looser filters, concepts with just 10 papers, cosine 0.8, overlap up to a Jaccard of 0.02. Did any of those gaps turn into an actual topic afterwards? I'd say that means 10 or more joint papers.\" The tagger output and the years are in the folder.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "concepts.jsonl": "use-cases/files/004/concepts.jsonl",

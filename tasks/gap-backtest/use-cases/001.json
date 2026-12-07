@@ -1,5 +1,5 @@
 {
-  "prompt": "I'm trying to show that our gap finder would have predicted where the field went. Our tagger output and the paper years are attached. Looking only at papers up to 2019, take concept pairs with at least 20 papers each, cosine of 0.7 or more and a Jaccard of 0.01 or less. How many such gaps were there, and which of them then got written about together in at least 5 papers afterwards?",
+  "prompt": "Reviewer 2 says we never showed our gap finder can predict anything, so I want to backtest it. Pretend it's the end of 2019 and look only at papers up to then: each concept needs 20 or more papers, a pair needs a cosine of at least 0.7, and their papers can overlap by a Jaccard of 0.01 at most. How many gaps does that give, and which of them did people go on to write about together, in 5 or more papers after 2019? The tagger output and paper years are attached.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "concepts.jsonl": "use-cases/files/001/concepts.jsonl",

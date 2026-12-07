@@ -1,5 +1,5 @@
 {
-  "prompt": "Quick backtest please. Cutoff 2018, at least 20 papers per concept by then, cosine 0.7 or more, Jaccard 0.02 or less. How many gaps, and which went on to share at least 3 papers later? Tagger output and paper years attached.",
+  "prompt": "backtest from 2018 please. 20 papers per concept minimum, cosine 0.7 or more, jaccard up to 0.02, and closed means 3 joint papers later. how many gaps and which closed? files attached",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "concepts.jsonl": "use-cases/files/005/concepts.jsonl",
