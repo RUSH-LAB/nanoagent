@@ -1,0 +1,4 @@
+{
+  "prompt": "Fantasy tribal for our group chat. Six left: Ava, Ben, Cara, Dan, Eve and Finn, and my alliance is me (Ava), Cara and Eve. Nobody won immunity. Votes: I vote Ben, Ben votes Cara, Cara votes Dan, Dan votes Cara, Eve votes Ben, Finn votes Ben. Then the plays: Eve uses her idol on Ben (long story), I play my extra vote on Dan, and Dan blocks Eve's vote. If there's a revote, it goes: me, Ben and Eve on Cara, Finn on Dan. Who goes home?",
+  "verifier": "verifiers/verifier_001.py"
+}

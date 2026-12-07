@@ -1,0 +1,4 @@
+{
+  "prompt": "Thought experiment: Xan, Yara, Zed, Abe and Bea at tribal. My alliance is Yara and Bea, and I'm Bea. Bea has immunity. Votes: Xan and Zed vote Yara, Yara and Bea vote Zed, Abe votes Yara. Zed blocks Abe's vote. We haven't decided the revote yet. What's the situation?",
+  "verifier": "verifiers/verifier_005.py"
+}
