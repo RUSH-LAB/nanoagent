@@ -1,0 +1,6 @@
+[project]
+name = "degree-audit-checker"
+version = "0.1.0"
+description = "The Python environment of every run of the degree-audit-checker task."
+requires-python = ">=3.13"
+dependencies = []

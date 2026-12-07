@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm a senior in computer science and I want to make sure I'm actually done before I apply to graduate. I've put my unofficial transcript and the degree requirements page in two text files. Can you audit me?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "transcript.txt": "use-cases/files/001/transcript.txt",
+    "requirements.txt": "use-cases/files/001/requirements.txt"
+  }
+}

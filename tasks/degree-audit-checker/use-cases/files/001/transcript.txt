@@ -1,0 +1,61 @@
+Unofficial Transcript
+Name: Maya Okonkwo
+Program: B.S. in Computer Science
+
+Fall 2022
+  COMP 321  Computer Systems                      4   B-
+  COMP 487  Computer Vision                       3   A-
+
+Spring 2023
+  AFAM 101  African American Studies              3   A
+  ANTH 201  Cultural Anthropology                 3   A
+  ESCI 101  Earth Systems                         3   C+
+  FREN 101  Elementary French                     3   D+
+
+Fall 2023
+  ARCH 101  Architecture and Society              3   F
+  COMP 340  Human-Computer Interaction            3   B+
+  COMP 409  Logic in Computer Science             3   C
+  LING 200  Introduction to Linguistics           3   P
+  PHYS 101  Mechanics                             4   B
+
+Spring 2024
+  COMP 440  Artificial Intelligence               3   B-
+  COMP 481  Automata and Formal Languages         3   C+
+  KINE 105  Fitness                               1   B+
+  MATH 102  Calculus II                           3   B+
+  PHIL 205  Ethics                                3   C+
+  SPAN 101  Elementary Spanish                    3   B
+  SPAN 102  Elementary Spanish II                 3   A
+  WGSS 101  Gender Studies                        3   B-
+
+Fall 2024
+  ARTS 160  Photography                           3   C-
+  CHEM 122  General Chemistry II                  4   A-
+  COMP 182  Algorithmic Thinking                  4   A
+  COMP 215  Program Design                        4   A
+  ELEC 303  Random Signals                        3   C
+  MUSI 110  Music Theory                          3   C-
+  SOCI 101  Introduction to Sociology             3   P
+  SOCI 230  Urban Sociology                       3   B+
+  STAT 310  Probability and Statistics            3   B+
+
+Spring 2025
+  ARTS 150  Drawing                               3   A
+  COMP 140  Computational Thinking                4   A
+  HIST 101  World History                         3   B-
+  HIST 230  History of Science                    3   P
+  MATH 101  Calculus I                            3   B-
+  RELI 101  World Religions                       3   B+
+
+Fall 2025
+  BIOS 201  Cell Biology                          3   D
+  COMP 222  Computer Organization                 4   A
+  ENGL 210  American Literature                   3   B-
+
+Spring 2026
+  BIOS 201  Cell Biology                          3   A-
+  COMP 421  Distributed Systems                   3   B-
+  MATH 354  Linear Algebra                        3   A-
+  MUSI 120  Music History                         3   A-
+  PHIL 210  Philosophy of Mind                    3   C+

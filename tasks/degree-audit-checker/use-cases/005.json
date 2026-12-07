@@ -1,0 +1,8 @@
+{
+  "prompt": "Pretty sure I've finished every requirement for the CS major. Can you confirm from my transcript and the requirements page that I can graduate in May?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "transcript.txt": "use-cases/files/005/transcript.txt",
+    "requirements.txt": "use-cases/files/005/requirements.txt"
+  }
+}

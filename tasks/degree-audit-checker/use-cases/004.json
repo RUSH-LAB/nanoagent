@@ -1,0 +1,8 @@
+{
+  "prompt": "I retook a couple of classes along the way and I'm not sure how they count. Could you go through my transcript against the data science requirements and tell me where I stand?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "transcript.txt": "use-cases/files/004/transcript.txt",
+    "requirements.txt": "use-cases/files/004/requirements.txt"
+  }
+}

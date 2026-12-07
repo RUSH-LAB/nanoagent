@@ -1,0 +1,64 @@
+Unofficial Transcript
+Name: Lena Park
+Program: B.S. in Computer Science
+
+Fall 2022
+  CHEM 121  General Chemistry I                   4   D
+  COMP 321  Computer Systems                      4   D-
+  COMP 330  Tools and Models for Data Science     3   D+
+  GEOG 101  World Geography                       3   C+
+  MATH 354  Linear Algebra                        3   P
+  THEA 101  Acting                                3   A
+
+Spring 2023
+  AFAM 101  African American Studies              3   B+
+  COMP 182  Algorithmic Thinking                  4   B-
+  COMP 222  Computer Organization                 4   B
+  COMP 340  Human-Computer Interaction            3   A
+  ENGL 210  American Literature                   3   B+
+  PHIL 101  Introduction to Philosophy            3   F
+  WGSS 101  Gender Studies                        3   B
+
+Fall 2023
+  COMP 481  Automata and Formal Languages         3   B-
+  ENGL 103  Academic Writing                      3   F
+  ENGL 220  Creative Writing                      3   B-
+  HIST 102  Modern History                        3   A-
+  MATH 101  Calculus I                            3   A-
+  MATH 102  Calculus II                           3   A-
+  MATH 354  Linear Algebra                        3   A-
+  SPAN 101  Elementary Spanish                    3   B-
+
+Spring 2024
+  COMP 421  Distributed Systems                   3   A
+  COMP 447  Cryptography                          3   A
+  ESCI 101  Earth Systems                         3   B+
+  HIST 101  World History                         3   W
+  KINE 105  Fitness                               1   A-
+
+Fall 2024
+  CHEM 122  General Chemistry II                  4   A
+  COMP 140  Computational Thinking                4   A
+
+Spring 2025
+  CHEM 121  General Chemistry I                   4   B
+  COMP 441  Large-Scale Machine Learning          3   B-
+  PHIL 210  Philosophy of Mind                    3   B-
+  STAT 315  Statistics for Data Science           4   B-
+
+Fall 2025
+  ARTS 160  Photography                           3   B+
+  COMP 215  Program Design                        4   C-
+  COMP 330  Tools and Models for Data Science     3   B
+
+Spring 2026
+  ARCH 101  Architecture and Society              3   B+
+  COMP 382  Reasoning about Algorithms            3   B-
+  COMP 412  Compiler Construction                 4   B-
+  HIST 230  History of Science                    3   C
+  LING 200  Introduction to Linguistics           3   A
+  STAT 310  Probability and Statistics            3   F
+
+Fall 2026
+  COMP 321  Computer Systems                      4   B+
+  STAT 310  Probability and Statistics            3   B

@@ -1,0 +1,70 @@
+Unofficial Transcript
+Name: Tom Becker
+Program: B.A. in Data Science
+
+Fall 2022
+  BIOS 325  Genomics                              3   B-
+  CLAS 110  Greek Myth                            3   C-
+  FILM 220  Film History                          3   F
+  HIST 102  Modern History                        3   A
+  PHIL 101  Introduction to Philosophy            3   A
+  PHIL 210  Philosophy of Mind                    3   B-
+  STAT 315  Statistics for Data Science           4   B+
+  STAT 413  Statistical Learning                  3   B+
+
+Spring 2023
+  ARTS 160  Photography                           3   B
+  ENGL 210  American Literature                   3   A
+  HIST 230  History of Science                    3   A-
+  LING 200  Introduction to Linguistics           3   B
+  RELI 101  World Religions                       3   B-
+  SOCI 230  Urban Sociology                       3   B+
+  SPAN 102  Elementary Spanish II                 3   B
+  STAT 310  Probability and Statistics            3   A
+
+Fall 2023
+  ENGL 103  Academic Writing                      3   C-
+  ENGL 220  Creative Writing                      3   B+
+  HIST 101  World History                         3   A
+  KINE 105  Fitness                               1   A
+  WGSS 101  Gender Studies                        3   A-
+
+Spring 2024
+  COMP 182  Algorithmic Thinking                  4   B-
+  COMP 441  Large-Scale Machine Learning          3   B+
+
+Fall 2024
+  AFAM 101  African American Studies              3   C-
+  COMP 487  Computer Vision                       3   F
+  MUSI 110  Music Theory                          3   B-
+  PSYC 101  Introduction to Psychology            3   B
+  SOCI 101  Introduction to Sociology             3   B
+
+Spring 2025
+  COMP 140  Computational Thinking                4   D
+  FREN 101  Elementary French                     3   B
+
+Fall 2025
+  ARCH 101  Architecture and Society              3   A-
+  ASIA 101  Asian Civilizations                   3   P
+  COMP 140  Computational Thinking                4   W
+  DSCI 435  Data Science Capstone                 4   D+
+  GEOG 101  World Geography                       3   P
+  MUSI 120  Music History                         3   A
+  PHIL 205  Ethics                                3   F
+  SPAN 101  Elementary Spanish                    3   F
+
+Spring 2026
+  ANTH 201  Cultural Anthropology                 3   B-
+  ARTS 150  Drawing                               3   F
+  BIOS 201  Cell Biology                          3   A-
+  COMP 215  Program Design                        4   B+
+  DSCI 301  Data Science Tools                    3   C
+  DSCI 435  Data Science Capstone                 4   C+
+  MATH 355  Matrix Analysis                       3   B
+  POLI 209  Political Methods                     3   P
+  THEA 101  Acting                                3   B-
+
+Fall 2026
+  COMP 487  Computer Vision                       3   B-
+  POLI 209  Political Methods                     3   B-

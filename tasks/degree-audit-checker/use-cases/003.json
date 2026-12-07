@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! My advisor is away and I'm planning my last semester. Here's my transcript and the data science degree requirements. What's left for me, and could I graduate as things stand?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "transcript.txt": "use-cases/files/003/transcript.txt",
+    "requirements.txt": "use-cases/files/003/requirements.txt"
+  }
+}

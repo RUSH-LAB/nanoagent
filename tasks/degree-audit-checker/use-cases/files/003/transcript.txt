@@ -1,0 +1,57 @@
+Unofficial Transcript
+Name: Priya Natarajan
+Program: B.A. in Data Science
+
+Fall 2022
+  AFAM 101  African American Studies              3   P
+  ENGL 103  Academic Writing                      3   B
+  FILM 220  Film History                          3   A-
+  FREN 101  Elementary French                     3   B
+  WGSS 101  Gender Studies                        3   B+
+
+Spring 2023
+  PHIL 101  Introduction to Philosophy            3   P
+  SOCI 101  Introduction to Sociology             3   C-
+  SPAN 101  Elementary Spanish                    3   A-
+
+Fall 2023
+  ARTS 150  Drawing                               3   A
+  GEOG 101  World Geography                       3   B-
+  HIST 230  History of Science                    3   B+
+  MATH 355  Matrix Analysis                       3   A-
+  MUSI 110  Music Theory                          3   A-
+  PHIL 210  Philosophy of Mind                    3   C-
+  SPAN 102  Elementary Spanish II                 3   D-
+  STAT 413  Statistical Learning                  3   A
+
+Spring 2024
+  ENGL 210  American Literature                   3   P
+  HIST 101  World History                         3   B-
+  KINE 105  Fitness                               1   W
+
+Fall 2024
+  COMP 140  Computational Thinking                4   B
+  COMP 182  Algorithmic Thinking                  4   B
+  LING 200  Introduction to Linguistics           3   B
+  RELI 101  World Religions                       3   F
+  STAT 405  Statistical Computing                 3   D-
+
+Spring 2025
+  ANTH 201  Cultural Anthropology                 3   P
+  ARTS 160  Photography                           3   C-
+  ENGL 220  Creative Writing                      3   P
+  HIST 102  Modern History                        3   B
+  PSYC 101  Introduction to Psychology            3   B
+  STAT 405  Statistical Computing                 3   F
+
+Fall 2025
+  CLAS 110  Greek Myth                            3   B
+  DSCI 435  Data Science Capstone                 4   B
+  SOCI 230  Urban Sociology                       3   B-
+  THEA 101  Acting                                3   A
+
+Spring 2026
+  ARCH 101  Architecture and Society              3   C-
+  ASIA 101  Asian Civilizations                   3   A-
+  MUSI 120  Music History                         3   D-
+  PHIL 205  Ethics                                3   A-
