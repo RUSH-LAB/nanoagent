@@ -5,7 +5,7 @@ description: Work out a company's year-over-year revenue growth as of a date fro
 
 # Revenue growth from filings
 
-You get the filings as `filings.csv`, one row per filing: `source_id`, `company`, `fiscal_year`, `published_date`, `filing_kind` (`original` or `amended`), `value`, `currency` and `unit_scale` (`units`, `thousand` or `million`). The person names a company, an earlier and a later fiscal year, and the date to work as of.
+You get the filings as `filings.csv`, one row per filing: `source_id` (its accession number), `company`, `fiscal_year`, `published_date`, `filing_kind` (`original` or `amended`), `value`, `currency` and `unit_scale` (`units`, `thousand` or `million`). The person names a company, an earlier and a later fiscal year, and the date to work as of.
 
 ## Picking a filing for each year
 
@@ -32,8 +32,8 @@ End your reply with `<answer>` on a line of its own, then these lines, then `</a
 
 ```
 Status: calculated
-Earlier: QRVX-10KA-FY22 48250000
-Later: QRVX-10K-FY23 53075000
+Earlier: 0001234567-24-000311 48250000
+Later: 0001234567-25-000087 53075000
 Currency: USD
 Growth: 10.00%
 ```

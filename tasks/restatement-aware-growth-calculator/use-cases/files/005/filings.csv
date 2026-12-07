@@ -1,7 +1,9 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-CBLT-10K-FY22,Cobalt Foods,FY2022,2023-03-22,original,78415,USD,thousand
-CBLT-10K-FY23,Cobalt Foods,FY2023,2024-03-20,original,80000,USD,thousand
-CBLT-10K-FY24,Cobalt Foods,FY2024,2025-03-18,original,80996,USD,thousand
-MRWN-10K-FY23,Marlow Nutrition,FY2023,2024-03-06,original,33120,USD,thousand
-MRWN-10K-FY24,Marlow Nutrition,FY2024,2025-03-05,original,35874,USD,thousand
-MRWN-10KA-FY24,Marlow Nutrition,FY2024,2025-05-21,amended,35402,USD,thousand
+0001773751-23-000029,Hims & Hers Health,FY2022,2023-02-27,original,526916,USD,thousand
+0001773751-24-000025,Hims & Hers Health,FY2023,2024-02-26,original,872000,USD,thousand
+0001773751-25-000062,Hims & Hers Health,FY2024,2025-02-24,original,1476514,USD,thousand
+0001773751-26-000022,Hims & Hers Health,FY2025,2026-02-23,original,2347637,USD,thousand
+0001437749-23-004928,Freshpet,FY2022,2023-02-28,original,595344,USD,thousand
+0001437749-24-005542,Freshpet,FY2023,2024-02-26,original,766895,USD,thousand
+0001611647-25-000007,Freshpet,FY2024,2025-02-20,original,975177,USD,thousand
+0001611647-26-000006,Freshpet,FY2025,2026-02-23,original,1102015,USD,thousand

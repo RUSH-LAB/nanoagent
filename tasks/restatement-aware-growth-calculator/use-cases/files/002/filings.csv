@@ -1,9 +1,11 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-PLLM-10K-FY23,Pellham Logistics,FY2023,2024-03-07,original,412.6,USD,million
-PLLM-10KA-FY23,Pellham Logistics,FY2023,2024-11-14,amended,405.9,USD,million
-PLLM-10K-FY24,Pellham Logistics,FY2024,2025-02-27,original,438.2,USD,million
-PLLM-10KA-FY24,Pellham Logistics,FY2024,2025-05-09,amended,431.0,USD,million
-ORSN-10K-FY23,Orson Medical Devices,FY2023,2024-02-22,original,96.35,USD,million
-ORSN-10K-FY24,Orson Medical Devices,FY2024,2025-02-20,original,104.80,USD,million
-TRVL-10K-FY23,Travalia Hotels,FY2023,2024-03-01,original,731.0,USD,million
-TRVL-10K-FY24,Travalia Hotels,FY2024,2025-04-02,original,802.4,USD,million
+0001213900-23-024610,Stran & Company,FY2022,2023-03-30,original,58953467,USD,units
+0001213900-24-027282,Stran & Company,FY2023,2024-03-28,original,75893871,USD,units
+0001213900-25-005516,Stran & Company,FY2023,2025-01-22,amended,76000,USD,thousand
+0001213900-25-031596,Stran & Company,FY2024,2025-04-14,original,82654,USD,thousand
+0001213900-26-034104,Stran & Company,FY2025,2026-03-25,original,116191,USD,thousand
+0001558370-23-002855,Quanterix,FY2022,2023-03-06,original,105522,USD,thousand
+0001558370-24-002205,Quanterix,FY2023,2024-02-29,original,122368,USD,thousand
+0001503274-24-000025,Quanterix,FY2023,2024-12-26,amended,122368,USD,thousand
+0001503274-25-000031,Quanterix,FY2024,2025-03-17,original,137421,USD,thousand
+0001503274-26-000013,Quanterix,FY2025,2026-03-02,original,138897,USD,thousand

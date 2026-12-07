@@ -1,11 +1,17 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-NSTA-10K-FY22,Northstar Analytics,FY2022,2023-02-16,original,86.40,USD,million
-NSTA-10K-FY23,Northstar Analytics,FY2023,2024-02-15,original,100.00,USD,million
-NSTA-10KA-FY23,Northstar Analytics,FY2023,2025-04-01,amended,110000,USD,thousand
-NSTA-10K-FY24,Northstar Analytics,FY2024,2025-02-20,original,132.00,USD,million
-NSTA-10KA-FY24,Northstar Analytics,FY2024,2025-06-15,amended,121.00,USD,million
-CLDR-10K-FY23,Calder Robotics,FY2023,2024-03-12,original,244.7,USD,million
-CLDR-10K-FY24,Calder Robotics,FY2024,2025-03-11,original,268.1,USD,million
-BWTR-10K-FY23,Brightwater Utilities,FY2023,2024-02-28,original,1312.5,USD,million
-BWTR-10K-FY24,Brightwater Utilities,FY2024,2025-02-26,original,1388.9,USD,million
-BWTR-10KA-FY24,Brightwater Utilities,FY2024,2025-08-12,amended,1371.4,USD,million
+0000950170-23-008177,Spire Global,FY2022,2023-03-15,original,80268,USD,thousand
+0000950170-24-027164,Spire Global,FY2023,2024-03-06,original,105703,USD,thousand
+0000950170-25-030856,Spire Global,FY2023,2025-03-03,amended,97612,USD,thousand
+0000950170-25-047695,Spire Global,FY2024,2025-03-31,original,110451,USD,thousand
+0000950170-25-051157,Spire Global,FY2024,2025-04-04,amended,110451,USD,thousand
+0001193125-26-116169,Spire Global,FY2025,2026-03-19,original,71553,USD,thousand
+0001558370-23-002855,Quanterix,FY2022,2023-03-06,original,105522,USD,thousand
+0001558370-24-002205,Quanterix,FY2023,2024-02-29,original,122368,USD,thousand
+0001503274-24-000025,Quanterix,FY2023,2024-12-26,amended,122368,USD,thousand
+0001503274-25-000031,Quanterix,FY2024,2025-03-17,original,137421,USD,thousand
+0001503274-26-000013,Quanterix,FY2025,2026-03-02,original,138897,USD,thousand
+0001493152-23-010283,Iveda Solutions,FY2022,2023-03-31,original,4468279,USD,units
+0001493152-24-012417,Iveda Solutions,FY2023,2024-04-01,original,6495865,USD,units
+0001641172-25-004833,Iveda Solutions,FY2024,2025-04-15,original,6020639,USD,units
+0001641172-25-015284,Iveda Solutions,FY2024,2025-06-16,amended,6020639,USD,units
+0001493152-26-014179,Iveda Solutions,FY2025,2026-03-31,original,5280312,USD,units

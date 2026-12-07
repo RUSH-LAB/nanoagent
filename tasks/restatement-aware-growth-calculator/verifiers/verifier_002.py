@@ -1,9 +1,9 @@
-"""Use case 002 of restatement-aware-growth-calculator: a cutoff after one restatement and before the other."""
+"""Use case 002 of restatement-aware-growth-calculator: a cutoff before the restatement was published, so the originals stand."""
 
 from growth import check_answer, expected
 
 # The company, the years and the as-of date, as the message gives them.
-EXPECTED = expected("002", "Pellham Logistics", "FY2023", "FY2024", "2025-03-01")
+EXPECTED = expected("002", "Stran & Company", "FY2022", "FY2023", "2024-12-31")
 
 
 def check(run):

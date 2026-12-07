@@ -3,7 +3,7 @@
 from growth import check_answer, expected
 
 # The company, the years and the as-of date, as the message gives them.
-EXPECTED = expected("004", "Lumen Transit", "FY2023", "FY2024", "2025-07-01")
+EXPECTED = expected("004", "Madrigal Pharmaceuticals", "FY2023", "FY2024", "2025-07-01")
 
 
 def check(run):

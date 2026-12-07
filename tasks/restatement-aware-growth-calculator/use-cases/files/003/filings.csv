@@ -1,8 +1,9 @@
 source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
-HRBT-AR-FY22,Harbor Textiles,FY2022,2023-03-02,original,188,EUR,million
-HRBT-AR-FY23,Harbor Textiles,FY2023,2024-03-01,original,200,EUR,million
-HRBT-AR-FY24,Harbor Textiles,FY2024,2025-03-01,original,150000,EUR,thousand
-VLDM-AR-FY23,Veldmann Chemie,FY2023,2024-03-14,original,2140,EUR,million
-VLDM-AR-FY24,Veldmann Chemie,FY2024,2025-03-13,original,2077,EUR,million
-ASHG-AR-FY23,Ashgrove Retail,FY2023,2024-04-18,original,512.3,GBP,million
-ASHG-AR-FY24,Ashgrove Retail,FY2024,2025-04-17,original,540.9,GBP,million
+0001558370-23-001498,Advanced Energy Industries,FY2022,2023-02-17,original,1845422,USD,thousand
+0000927003-24-000003,Advanced Energy Industries,FY2023,2024-02-20,original,1655810,USD,thousand
+0001558370-25-001038,Advanced Energy Industries,FY2024,2025-02-18,original,1482042,USD,thousand
+0001104659-26-014731,Advanced Energy Industries,FY2025,2026-02-13,original,1798.8,USD,million
+0000893538-23-000014,SM Energy,FY2022,2023-02-23,original,3358647,USD,thousand
+0000893538-24-000009,SM Energy,FY2023,2024-02-22,original,2373886,USD,thousand
+0000893538-25-000008,SM Energy,FY2024,2025-02-20,original,2690259,USD,thousand
+0000893538-26-000032,SM Energy,FY2025,2026-02-26,original,3154,USD,million

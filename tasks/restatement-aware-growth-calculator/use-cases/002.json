@@ -1,5 +1,5 @@
 {
-  "prompt": "For our backtest I need Pellham Logistics' FY2023 to FY2024 revenue growth as it would have looked on March 1, 2025, using only what had been published by that date. The filings are attached.",
+  "prompt": "I'm backtesting a screen and need Stran & Company's FY2022 to FY2023 revenue growth exactly as an investor could have worked it out on December 31, 2024, so nothing filed after that date. Tracker export attached.",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "filings.csv": "use-cases/files/002/filings.csv"

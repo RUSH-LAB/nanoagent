@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you work out Harbor Textiles' revenue growth FY2023 to FY2024 as of July 1, 2025? Filings attached.",
+  "prompt": "What was Advanced Energy's revenue growth from FY2024 to FY2025? Work it as of June 30, 2026, from the attached CSV.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "filings.csv": "use-cases/files/003/filings.csv"
