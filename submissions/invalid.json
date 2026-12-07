@@ -24,6 +24,11 @@
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier trusts judgement.json, which only the plugin's judge writes after installing the upgraded dependency, building the project and running its test suite (submissions/dep-upgrade/verifier/task.py, judge.py); a fair agent-side check would have to reproduce that whole install/build/test run"
   },
+  "duplicate-question-triage": {
+    "valid": false,
+    "category": "not made fair",
+    "reason": "the answer is which Cross Validated question a new one duplicates, a judgement no rule in a skill can decide; the key is the site's duplicate links, and its 'none' cases only mean the real original was left out of the five candidates (picked by MinHash), not that no candidate duplicates the question, so a right answer needs a guess at the moderators' call"
+  },
   "file-organizer": {
     "valid": false,
     "category": "not made fair",
