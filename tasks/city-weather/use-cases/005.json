@@ -1,5 +1,5 @@
 {
-  "prompt": "Which of these cities had a wet day on 3 March 2025, meaning 5 mm or more of precipitation? Buenos Aires, Tokyo, Jakarta, Madrid, Shanghai, Seoul, Lagos, Istanbul, Sydney and Singapore.",
+  "prompt": "I'm testing a hunch for my thesis chapter on rainy-day commuting. On 3 March 2025, which of these cities had what I'm calling a wet day, 5 mm of precipitation or more? Buenos Aires, Tokyo, Jakarta, Madrid, Shanghai, Seoul, Lagos, Istanbul, Sydney and Singapore.",
   "verifier": "verifiers/verifier_005.py",
   "hosts": [
     "geocoding-api.open-meteo.com",
