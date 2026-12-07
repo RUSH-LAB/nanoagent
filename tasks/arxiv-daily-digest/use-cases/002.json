@@ -1,9 +1,6 @@
 {
-  "prompt": "Forwarding this from my advisor: \"Before group meeting, could someone check what the people on our watchlist posted to arXiv on 12 March 2024 and grab the PDFs?\" The list is in watchlist.csv in this folder. Could you take care of it?",
+  "prompt": "Forwarding this from my advisor: \"Before group meeting, could someone check what our usual people posted to arXiv on 12 March 2024 and grab the PDFs? That's Christopher D. Manning for computational linguistics, Yang Liu for computational linguistics and machine learning, Shuoyao Wang's electrical engineering papers, Michael I. Jordan in computer science or statistics, and Diyi Yang's computer science work.\" Could you take care of it?",
   "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "watchlist.csv": "use-cases/files/002/watchlist.csv"
-  },
   "hosts": [
     "export.arxiv.org",
     "arxiv.org"

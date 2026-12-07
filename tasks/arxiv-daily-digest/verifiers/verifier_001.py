@@ -1,9 +1,19 @@
-"""Use case 001 of arxiv-daily-digest: the watchlist's papers first submitted on 2024-03-19."""
+"""Use case 001 of arxiv-daily-digest: the papers first submitted on 2024-03-19 by the people its prompt names, each in the
+fields the prompt gives for them."""
 
 from digest import check as check_digest
 from digest import solve
 
-EXPECTED = solve("001", "2024-03-19")
+PEOPLE = [
+    ("Sergey Levine", ["computer science"]),
+    ("Chelsea Finn", ["computer science"]),
+    ("Noah A. Smith", ["computer science"]),
+    ("Wei Wang", ["computer science"]),
+    ("Jun Zhu", ["computer science", "statistical machine learning"]),
+    ("Percy Liang", ["computer science"]),
+    ("Weiyao Wang", ["computer science"]),
+]
+EXPECTED = solve("001", "2024-03-19", PEOPLE)
 
 
 def check(run):

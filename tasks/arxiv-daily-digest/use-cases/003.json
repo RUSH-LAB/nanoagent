@@ -1,9 +1,6 @@
 {
-  "prompt": "arXiv digest for 2024-05-28 please, the names are in watchlist.csv.",
+  "prompt": "arXiv digest for May 28, 2024 please. Hao Chen, Jie Zhang and Ivor W. Tsang in computer science, only the computational linguistics papers of Wei Wang and Yang Liu, and Hongwei B. Li for computer vision and image and video processing.",
   "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "watchlist.csv": "use-cases/files/003/watchlist.csv"
-  },
   "hosts": [
     "export.arxiv.org",
     "arxiv.org"

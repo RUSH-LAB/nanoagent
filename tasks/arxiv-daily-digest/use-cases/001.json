@@ -1,9 +1,6 @@
 {
-  "prompt": "Can you put together my arXiv digest for March 19, 2024? The people I keep tabs on are in watchlist.csv. Please save the papers too.",
+  "prompt": "Can you put together my arXiv digest for March 19, 2024? I follow Sergey Levine, Chelsea Finn, Noah A. Smith, Wei Wang, Percy Liang and Weiyao Wang for their computer science papers, and Jun Zhu for his computer science and statistical machine learning ones. Please save the papers too.",
   "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "watchlist.csv": "use-cases/files/001/watchlist.csv"
-  },
   "hosts": [
     "export.arxiv.org",
     "arxiv.org"

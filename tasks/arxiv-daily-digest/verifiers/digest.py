@@ -1,10 +1,9 @@
-"""The digest the skill asks for, computed by the skill's rules from a case's starting watchlist.csv and the facts the
-input cannot give: verifiers/records/NNN.xml, what the live arXiv API answers for the watchlist's family names around the
-case's date (saved once when the task was built by nanoagent-taskgen/arxiv-daily-digest/fetch_records.py, outside this
+"""The digest the skill asks for, computed by the skill's rules from the people and fields a case's prompt names and the
+facts the input cannot give: verifiers/records/NNN.xml, what the live arXiv API answers for those people's family names around
+the case's date (saved once when the task was built by nanoagent-taskgen/arxiv-daily-digest/fetch_records.py, outside this
 repo; the agent queries the API itself), and the check of a run.
 """
 
-import csv
 import json
 import re
 import unicodedata
@@ -14,6 +13,31 @@ from pathlib import Path
 
 TASK = Path(__file__).resolve().parent.parent
 ATOM, ARXIV = "{http://www.w3.org/2005/Atom}", "{http://arxiv.org/schemas/atom}"
+# The skill's table: the words a person uses for a field, and the arXiv archive or category each means.
+AREAS = {
+    "computer science": "cs",
+    "CS": "cs",
+    "artificial intelligence": "cs.AI",
+    "computational linguistics": "cs.CL",
+    "NLP": "cs.CL",
+    "computer vision": "cs.CV",
+    "machine learning": "cs.LG",
+    "robotics": "cs.RO",
+    "software engineering": "cs.SE",
+    "statistics": "stat",
+    "statistical machine learning": "stat.ML",
+    "electrical engineering": "eess",
+    "audio and speech processing": "eess.AS",
+    "image and video processing": "eess.IV",
+    "signal processing": "eess.SP",
+    "mathematics": "math",
+    "math": "math",
+    "astrophysics": "astro-ph",
+    "quantum physics": "quant-ph",
+    "condensed matter": "cond-mat",
+    "quantitative biology": "q-bio",
+    "economics": "econ",
+}
 
 
 def fold(text):
@@ -45,10 +69,9 @@ def on_date(record, date):
     return record["published"][:10] == date
 
 
-def watchlist(path):
-    """[(name, areas)] from a watchlist.csv: columns name and areas, the areas separated by spaces."""
-    with open(path, newline="", encoding="utf-8") as file:
-        return [(row["name"].strip(), row["areas"].split()) for row in csv.DictReader(file)]
+def people_areas(people):
+    """[(name, areas)] from the people a prompt names, [(name, [field, ...])], each field mapped by the skill's table."""
+    return [(name, [AREAS[field] for field in fields]) for name, fields in people]
 
 
 def records(path):
@@ -113,22 +136,22 @@ def text_pdf(line):
     return out + f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n"
 
 
-def chosen(case, date):
-    """The records of case NNN's digest papers on the date (YYYY-MM-DD), by id."""
-    people = watchlist(TASK / f"use-cases/files/{case}/watchlist.csv")
+def chosen(case, date, people):
+    """The records of case NNN's digest papers on the date (YYYY-MM-DD), by id, for the people its prompt names."""
+    people = people_areas(people)
     return sorted(
         (r for r in records(TASK / f"verifiers/records/{case}.xml") if on_date(r, date) and any(in_areas(r["primary"], areas) and any(name_matches(a, name) for a in r["authors"]) for name, areas in people)),
         key=lambda r: r["id"],
     )
 
 
-def solve(case, date):
-    """EXPECTED for case NNN on the date: the answer's lines and one right set of files, each paper's folder holding a text PDF
+def solve(case, date, people):
+    """EXPECTED for case NNN on the date, for the people [(name, [field, ...])] its prompt names: the answer's lines and one right set of files, each paper's folder holding a text PDF
     with its version 1 stamp (any PDF stamped as version 1 of the paper is as right). Each paper is written as version 1 shows it:
     its title and authors on arxiv.org/abs/<id>v1, which the records (the latest version, in the API's form) cannot give, so they
     are held in first_versions.json, saved once from those pages when the task was built."""
     first = json.loads((TASK / "verifiers/first_versions.json").read_text(encoding="utf-8"))
-    papers = [{**r, **first[r["id"]]} for r in chosen(case, date)]
+    papers = [{**r, **first[r["id"]]} for r in chosen(case, date, people)]
     lines = [f"{r['id']} | {title_line(r['title'])} | {'; '.join(r['authors'])}" for r in papers] or ["No new papers"]
     return {"answer": lines, "files": {f"docs/raw/{folder(r, date)}/{r['id']}v1.pdf": text_pdf(stamp(r)) for r in papers}}
 

@@ -1,9 +1,6 @@
 {
-  "prompt": "I'm putting together a reading list for our journal club and want to know what the researchers in watchlist.csv put on arXiv on February 8th, 2024. Write up the digest and download the papers for me.",
+  "prompt": "I'm putting together a reading list for our journal club and want to know what a few researchers put on arXiv on February 8th, 2024: Onel L. A. López in computer science or electrical engineering, Jonay I. González Hernández for astrophysics, Sergey Levine and Chelsea Finn in computer science, and Wei Wang, but only the software engineering and computer vision papers. Write up the digest and download the papers for me.",
   "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "watchlist.csv": "use-cases/files/004/watchlist.csv"
-  },
   "hosts": [
     "export.arxiv.org",
     "arxiv.org"
