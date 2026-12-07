@@ -1,5 +1,5 @@
 {
-  "prompt": "Carlos Benitez, Senior Specialist in the Department of Effective Public Management, is going to Santiago for the Inter-American Development Bank's conference, and the IDB has already bought his round trip from Dulles, out {{+49d|%B %-d}} and back {{+54d|%B %-d}}. We've asked him to present at our own public-management workshop in Santiago on {{+53d|%B %-d}}, while he's there, and his director Ruth Kagame-Silva approved the travel request on {{-5d|%B %-d}}. I ran a search for Dulles to Santiago on {{+49d|%B %-d}} (attached). What should the OAS buy for him?",
+  "prompt": "Question about Carlos Benitez, Senior Specialist in Effective Public Management. The IDB has already bought him a round trip from Dulles to Santiago for their conference, out {{+49d|%B %-d}} and back {{+54d|%B %-d}}. While he's there, we've asked him to present at our own public-management workshop in Santiago on {{+53d|%B %-d}}, and his director, Ruth Kagame-Silva, approved the travel request on {{-5d|%B %-d}}. I searched Dulles to Santiago for the {{+49d|%o}}, results attached. What should the OAS buy him?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

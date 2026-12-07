@@ -1,5 +1,5 @@
 {
-  "prompt": "Gabriel Monteiro, Director of the Department of Economic Development, is flying Dulles to Sao Paulo on {{+49d|%A, %B %-d}}, overnight, for the trade-facilitation workshop that starts at 2 pm the next day. His travel request was approved by Secretary Kim Osei-Barrow on {{-3d|%B %-d}}. He wrote: \"I'd like business class for the overnight flight if the policy allows it, and if not, book what it allows.\" There's no Premium Fare Authorization Form. The agency's search results are attached. Which one should I book?",
+  "prompt": "Gabriel Monteiro, our Director of Economic Development, is taking the overnight from Dulles to Sao Paulo on {{+49d|%A, %B %-d}} for the trade-facilitation workshop, which opens at 2 pm the following afternoon. Secretary Kim Osei-Barrow approved his travel request on {{-3d|%B %-d}}. He's hoping for business on the overnight, but told me to go with whatever the rules allow. There's no Premium Fare Authorization Form for this trip. The search results are attached.",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
