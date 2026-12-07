@@ -1,8 +1,0 @@
-{
-  "prompt": "Marcus Bell from Research Computing wants Miami to Denver on May 17 for the workshop that starts the morning after. He's asking for premium economy if the policy allows it, otherwise whatever it does allow. Trip record is trip.json, fares are in offers.json. Which ticket do I buy?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}

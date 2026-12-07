@@ -1,8 +1,0 @@
-{
-  "prompt": "Owen Pruitt (Institute for Data Science) emailed:\n\n> Miami to Denver on June 21st for the data science summer school, which starts the next morning. Premium economy please, if the policy allows it; otherwise book what it allows. I have to be there.\n\nHis record and the search results are attached (trip.json, offers.json). What do we do with this one?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
-  }
-}

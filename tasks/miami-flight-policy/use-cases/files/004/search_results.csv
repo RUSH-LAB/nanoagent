@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+BTNQ-RWSM,American Airlines,Economy,318.00,Available,No,Outbound,AA 2300,MIA,2027-05-17 07:10,DEN,2027-05-17 09:10,4h 00m
+56MT-MN3S,American Airlines,Premium Economy,468.00,Available,No,Outbound,AA 2300,MIA,2027-05-17 07:10,DEN,2027-05-17 09:10,4h 00m
+NS33-K3ZU,United Airlines,Economy,305.00,Available,No,Outbound,UA 337,MIA,2027-05-17 09:25,DEN,2027-05-17 11:25,4h 00m
+E35V-AJFC,United Airlines,Premium Economy,462.00,Available,No,Outbound,UA 337,MIA,2027-05-17 09:25,DEN,2027-05-17 11:25,4h 00m

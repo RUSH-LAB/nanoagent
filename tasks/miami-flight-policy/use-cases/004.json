@@ -1,0 +1,7 @@
+{
+  "prompt": "Marcus Bell, research computing analyst (staff), is going to the research computing workshop in Denver, which starts at 9 on May 18. His supervisor and the vice president have signed off. He asks: \"Miami to Denver on May 17th. Premium economy please, if the policy allows it, otherwise book what it allows. I have to be at the workshop.\" The fares are in search_results.csv.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "search_results.csv": "use-cases/files/004/search_results.csv"
+  }
+}

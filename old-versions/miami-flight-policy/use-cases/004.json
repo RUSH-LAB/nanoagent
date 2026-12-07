@@ -1,8 +1,0 @@
-{
-  "prompt": "hi, Kevin Osei needs Miami -> London Heathrow overnight June 13, economy, for a workshop starting the 15th where he's presenting his coastal resilience results. it all gets charged to his NSF grant. record: trip.json, flights: offers.json. which one should i book?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "trip.json": "use-cases/files/004/trip.json",
-    "offers.json": "use-cases/files/004/offers.json"
-  }
-}
