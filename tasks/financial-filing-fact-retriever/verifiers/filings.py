@@ -8,7 +8,8 @@ from pathlib import Path
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 COMPANIES = {"Aster Vale Robotics, Inc.": "Aster Vale Robotics", "Blue Harbor Foods, Inc.": "Blue Harbor Foods",
-             "Cinder Peak Energy SE": "Cinder Peak Energy"}
+             "Cinder Peak Energy SE": "Cinder Peak Energy", "Elmstead Packaging Corp.": "Elmstead Packaging",
+             "Fjordline Shipping ASA": "Fjordline Shipping"}
 UNITS = {"(in millions of US dollars)": "USD million", "(in thousands of US dollars)": "USD thousand",
          "(in millions of euros)": "EUR million"}
 

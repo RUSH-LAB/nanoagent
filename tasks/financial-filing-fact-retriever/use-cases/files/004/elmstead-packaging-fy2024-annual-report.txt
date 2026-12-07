@@ -1,4 +1,4 @@
-Blue Harbor Foods, Inc.
+Elmstead Packaging Corp.
 Annual Report, Fiscal Year 2024
 
 Excerpt: financial statements
@@ -6,15 +6,16 @@ Excerpt: financial statements
 Consolidated Statement of Operations
 (in thousands of US dollars)
                                                       FY2024
-Revenue                                              845,000
-Operating income                                   52,100.00
+Revenue                                              418,220
+Operating income                                    31,075.5
 
 Consolidated Balance Sheet
 (in thousands of US dollars)
                                                End of FY2024
-Total assets                                      612,345.67
+Total assets                                      502,900.00
 
 Note 14. Segment information: revenue by reportable segment
 (in thousands of US dollars)
                                                       FY2024
-Frozen Foods segment revenue                       312,000.0
+Folding Cartons segment revenue                      251,300
+Flexible Films segment revenue                       166,920

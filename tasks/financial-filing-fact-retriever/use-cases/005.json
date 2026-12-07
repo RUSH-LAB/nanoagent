@@ -1,10 +1,9 @@
 {
-  "prompt": "Did Aster Vale Robotics make or lose money at the operating level in fiscal 2024, and how much? I saved the financial statement pages from their reports.",
+  "prompt": "Fjordline Shipping: what was operating income in FY2025? I've saved the statement pages from their annual and quarterly reports.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "aster-vale-robotics-fy2024-annual-report.txt": "use-cases/files/005/aster-vale-robotics-fy2024-annual-report.txt",
-    "aster-vale-robotics-fy2024-q4-quarterly-report.txt": "use-cases/files/005/aster-vale-robotics-fy2024-q4-quarterly-report.txt",
-    "aster-vale-robotics-fy2025-annual-report.txt": "use-cases/files/005/aster-vale-robotics-fy2025-annual-report.txt",
-    "aster-vale-robotics-fy2025-q2-quarterly-report.txt": "use-cases/files/005/aster-vale-robotics-fy2025-q2-quarterly-report.txt"
+    "fjordline-shipping-fy2024-annual-report.txt": "use-cases/files/005/fjordline-shipping-fy2024-annual-report.txt",
+    "fjordline-shipping-fy2025-annual-report.txt": "use-cases/files/005/fjordline-shipping-fy2025-annual-report.txt",
+    "fjordline-shipping-fy2025-q2-quarterly-report.txt": "use-cases/files/005/fjordline-shipping-fy2025-q2-quarterly-report.txt"
   }
 }

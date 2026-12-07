@@ -1,10 +1,9 @@
 {
-  "prompt": "How big was Blue Harbor's Frozen Foods business in FY2024, in revenue? Their filings excerpts are here.",
+  "prompt": "How big is Elmstead's films business now? I need Flexible Films revenue for fiscal 2025. The report pages are attached.",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "blue-harbor-foods-fy2024-annual-report.txt": "use-cases/files/004/blue-harbor-foods-fy2024-annual-report.txt",
-    "blue-harbor-foods-fy2024-q4-quarterly-report.txt": "use-cases/files/004/blue-harbor-foods-fy2024-q4-quarterly-report.txt",
-    "blue-harbor-foods-fy2025-annual-report.txt": "use-cases/files/004/blue-harbor-foods-fy2025-annual-report.txt",
-    "blue-harbor-foods-fy2025-q2-quarterly-report.txt": "use-cases/files/004/blue-harbor-foods-fy2025-q2-quarterly-report.txt"
+    "elmstead-packaging-fy2024-annual-report.txt": "use-cases/files/004/elmstead-packaging-fy2024-annual-report.txt",
+    "elmstead-packaging-fy2025-annual-report.txt": "use-cases/files/004/elmstead-packaging-fy2025-annual-report.txt",
+    "elmstead-packaging-fy2025-q2-quarterly-report.txt": "use-cases/files/004/elmstead-packaging-fy2025-q2-quarterly-report.txt"
   }
 }
