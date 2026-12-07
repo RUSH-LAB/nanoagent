@@ -140,6 +140,7 @@ Use cases
 - [ ] (code) No prompt contains code or machine syntax: no braces, `=`, `;`, `|`, `>`, tables, code blocks or bullet lists.
 - [ ] Each prompt is one clear request in plain human language, with small data in words and attachments as starting files, and restates no rule the skill decides.
 - [ ] Each case passes the real-chat test: the starting files are what the person actually has, in the form they have it, and no sentence exists only to make the task work.
+- [ ] What the person would just say (names, dates, choices) is in the message in plain words, with no file made for the task and no file names, ids, query syntax or machine formats the person wouldn't type.
 - [ ] The five differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
 - [ ] No answer changes over time; a live service it queries gives a fixed answer and is listed in `hosts`.
 
