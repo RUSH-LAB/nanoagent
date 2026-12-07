@@ -8,7 +8,7 @@
 
 **Every task follows the rule in README.md.**
 
-**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root.
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root. A report's script lives beside its report and runs with `uv run`: the paper's, the report template's (`announcement/report-template/`) and each student's copy of it (`reports/<NetID>/`).
 
 ## Paper
 
