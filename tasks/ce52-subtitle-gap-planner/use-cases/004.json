@@ -1,0 +1,7 @@
+{
+  "prompt": "interview_raw.srt is in sync, but the cues are crammed together and our player needs at least 200 ms between them. Can you space them out? The video is 8:05.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "interview_raw.srt": "use-cases/files/004/interview_raw.srt"
+  }
+}

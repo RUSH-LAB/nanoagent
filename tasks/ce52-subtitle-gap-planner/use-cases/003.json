@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you clean up lecture-04-en.srt? It runs 0.4 s behind the video, and the uploader rejects files with subtitles closer than 120 milliseconds apart. The video is 1:02:10 long.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lecture-04-en.srt": "use-cases/files/003/lecture-04-en.srt"
+  }
+}

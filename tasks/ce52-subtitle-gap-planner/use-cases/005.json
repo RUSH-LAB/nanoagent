@@ -1,0 +1,7 @@
+{
+  "prompt": "pilot_cold_open.srt is 2.5 seconds late. Episode length is 47:30. Keep at least a tenth of a second between subtitles please.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "pilot_cold_open.srt": "use-cases/files/005/pilot_cold_open.srt"
+  }
+}

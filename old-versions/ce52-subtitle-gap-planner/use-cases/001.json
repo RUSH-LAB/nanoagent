@@ -1,4 +1,0 @@
-{
-  "prompt": "Can you repair the overlap fixture? It’s the overlap case with offset -700, duration 3800, and a gap of 200. The original cues, in processing order, are: a, 0 to 900, “Open the door.”; b, 400 to 800, “Too brief.”; c, 700 to 1800, “We made it.”; d, 1800 to 1900, “Wait.”; e, 2100 to 3100, “Keep going.”; f, 3000 to 4500, “The end.” After shifting each by -700 and clipping both ends to 0 and 3800, the candidates are: a, 0 to 200, “Open the door.”; b, 0 to 100, “Too brief.”; c, 0 to 1100, “We made it.”; d, 1100 to 1200, “Wait.”; e, 1400 to 2400, “Keep going.”; f, 2300 to 3800, “The end.” They are only shifted and clipped, not yet adjusted for overlaps or the gap. Use the repair-timeline skill and put the result in answer.json.",
-  "verifier": "verifiers/verifier_001.py"
-}

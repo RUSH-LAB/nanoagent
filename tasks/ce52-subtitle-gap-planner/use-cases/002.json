@@ -1,0 +1,7 @@
+{
+  "prompt": "harbour_lights_final.srt is 2.3 seconds early all the way through. Please shift it so it lines up with the picture. The film is 11:48 long and the festival wants at least 80 ms between subtitles.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "harbour_lights_final.srt": "use-cases/files/002/harbour_lights_final.srt"
+  }
+}

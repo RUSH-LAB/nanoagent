@@ -1,0 +1,6 @@
+[project]
+name = "ce52-subtitle-gap-planner"
+version = "0.1.0"
+description = "The Python environment of every run of the ce52-subtitle-gap-planner task."
+requires-python = ">=3.13"
+dependencies = []
