@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+UZBY-PQ8Y,Qatar Airways,Economy,512.00,Available,No,Outbound,QR 2441,FCO,2027-03-02 09:05,DOH,2027-03-02 16:00,4h 55m
+XQMD-JKB3,Qatar Airways,Business,2240.00,Available,No,Outbound,QR 2441,FCO,2027-03-02 09:05,DOH,2027-03-02 16:00,4h 55m
+BSD2-QDDZ,Qatar Airways,Economy,498.00,Available,No,Outbound,QR 1669,FCO,2027-03-02 13:40,DOH,2027-03-02 20:35,4h 55m
+2ABR-YA63,Qatar Airways,Business,2390.00,Available,No,Outbound,QR 1669,FCO,2027-03-02 13:40,DOH,2027-03-02 20:35,4h 55m

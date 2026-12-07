@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+HAC4-NE5G,Air France,Economy,134.00,Available,No,Outbound,AF 2380,FCO,2027-02-17 09:40,CDG,2027-02-17 11:45,2h 05m
+N4TP-FREM,Air France,Economy,128.00,Available,No,Outbound,AF 1965,FCO,2027-02-17 13:15,CDG,2027-02-17 15:20,2h 05m
+RRRB-T7PT,Air France,Economy,146.00,Available,No,Outbound,AF 2685,FCO,2027-02-17 17:50,CDG,2027-02-17 19:55,2h 05m

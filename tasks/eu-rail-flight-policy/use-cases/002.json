@@ -1,8 +1,7 @@
 {
-  "prompt": "Request from Marco Bellini, mission record and fares attached: \"I need to get to Doha for the Gulf railway conference, which opens the morning after I arrive. Business class if I'm entitled to it on this flight, otherwise economy is fine.\"",
+  "prompt": "Marco Bellini, adviser in international cooperation, is on mission to the Gulf railway conference in Doha, opening at 9:00 on 3 March. Head of unit and authorising officer have both signed his mission order. He says: \"I need to fly from Rome to Doha on 2 March. Business class if I'm entitled to it on this flight, otherwise economy is fine.\" Fares are in search_results.csv. Which ticket?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    "trip.json": "use-cases/files/002/trip.json",
-    "offers.json": "use-cases/files/002/offers.json"
+    "search_results.csv": "use-cases/files/002/search_results.csv"
   }
 }

@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+M3K3-C9RL,Iberia,Economy,182.00,Available,No,Outbound,IB 2485,MAD,2026-12-11 16:50,CDG,2026-12-11 18:40,1h 50m
+DTB5-EAMZ,Air France,Economy,176.00,Available,No,Outbound,AF 2110,MAD,2026-12-11 17:25,CDG,2026-12-11 19:10,1h 45m
+9NRY-2ULC,Iberia,Economy,128.00,Available,No,Outbound,IB 2972,MAD,2026-12-11 18:35,CDG,2026-12-11 20:25,1h 50m
+VULQ-7H2N,Air France,Economy,139.00,Available,No,Outbound,AF 2673,MAD,2026-12-11 20:05,CDG,2026-12-11 21:50,1h 45m

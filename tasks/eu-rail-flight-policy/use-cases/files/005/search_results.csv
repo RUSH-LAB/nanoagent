@@ -1,0 +1,6 @@
+Option,Airline,Cabin,Fare (EUR),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+5S8F-8KBN,KLM,Economy,154.00,Available,No,Outbound,KL 2600,CDG,2027-01-14 09:05,AMS,2027-01-14 10:05,1h 00m
+5S8F-8KBN,KLM,Economy,154.00,Available,No,Outbound,KL 2483,AMS,2027-01-14 11:15,CPH,2027-01-14 12:30,1h 15m
+U5QS-PZYP,Air France,Economy,182.00,Available,No,Outbound,AF 799,CDG,2027-01-14 10:10,CPH,2027-01-14 11:50,1h 40m
+49UY-8KPV,Lufthansa,Economy,161.00,Available,No,Outbound,LH 2929,CDG,2027-01-14 11:20,FRA,2027-01-14 12:20,1h 00m
+49UY-8KPV,Lufthansa,Economy,161.00,Available,No,Outbound,LH 1417,FRA,2027-01-14 13:35,CPH,2027-01-14 14:55,1h 20m
