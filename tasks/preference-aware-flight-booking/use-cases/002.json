@@ -1,5 +1,5 @@
 {
-  "prompt": "Please book Tomás Reyes, Seattle to Boston, {{+58d|%A, %B %-d}}. From his profile: aisle seat 45 points, daytime departure 40, nonstop 15. I've attached what the search returned. Which flight and seat?",
+  "prompt": "Tomás Reyes, Seattle to Boston, {{+58d|%A, %B %-d}}. His profile has aisle seat at 45 points, daytime departure 40, nonstop 15. What do I put him on, and which seat?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

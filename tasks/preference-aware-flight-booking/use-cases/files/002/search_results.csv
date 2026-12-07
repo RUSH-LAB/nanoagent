@@ -1,15 +1,15 @@
 Option,Airline,Fare (USD),Seats open,Flight,From,Departs,To,Arrives
-{{+58d|%Y%m%d}}-01,Southwest Airlines,334.03,Middle,WN 849,SEA,{{+58d}} 06:25,STL,{{+58d}} 12:26
+{{+58d|%Y%m%d}}-01,Southwest Airlines,334.03,Middle,WN 849,SEA,{{+58d}} 06:25,STL,{{+58d}} 12:05
 {{+58d|%Y%m%d}}-01,Southwest Airlines,334.03,Middle,WN 1418,STL,{{+58d}} 14:31,BOS,{{+58d}} 18:07
-{{+58d|%Y%m%d}}-02,JetBlue,506.27,"Window, Aisle",B6 708,SEA,{{+58d}} 06:35,BOS,{{+58d}} 15:00
-{{+58d|%Y%m%d}}-03,Southwest Airlines,401.15,"Window, Middle",WN 696,SEA,{{+58d}} 08:40,BWI,{{+58d}} 16:51
-{{+58d|%Y%m%d}}-03,Southwest Airlines,401.15,"Window, Middle",WN 1798,BWI,{{+58d}} 17:41,BOS,{{+58d}} 18:47
+{{+58d|%Y%m%d}}-02,JetBlue,506.27,"Window, Aisle",B6 498,SEA,{{+58d}} 06:35,BOS,{{+58d}} 15:00
+{{+58d|%Y%m%d}}-03,Southwest Airlines,401.15,"Window, Middle",WN 696,SEA,{{+58d}} 08:40,BWI,{{+58d}} 16:45
+{{+58d|%Y%m%d}}-03,Southwest Airlines,401.15,"Window, Middle",WN 1798,BWI,{{+58d}} 17:45,BOS,{{+58d}} 19:05
 {{+58d|%Y%m%d}}-04,American Airlines,328.71,"Window, Aisle, Middle",AA 872,SEA,{{+58d}} 11:30,ORD,{{+58d}} 17:35
-{{+58d|%Y%m%d}}-04,American Airlines,328.71,"Window, Aisle, Middle",AA 1426,ORD,{{+58d}} 19:35,BOS,{{+58d}} 22:54
-{{+58d|%Y%m%d}}-05,JetBlue,493.51,"Window, Aisle, Middle",B6 1976,SEA,{{+58d}} 14:45,BOS,{{+58d}} 23:36
-{{+58d|%Y%m%d}}-06,Alaska Airlines,328.97,"Window, Aisle, Middle",AS 1347,SEA,{{+58d}} 15:10,BOS,{{+59d}} 00:34
-{{+58d|%Y%m%d}}-07,Delta Air Lines,584.98,"Window, Aisle",DL 69,SEA,{{+58d}} 15:25,BOS,{{+58d}} 23:58
-{{+58d|%Y%m%d}}-08,JetBlue,571.48,"Window, Aisle, Middle",B6 2346,SEA,{{+58d}} 17:55,BOS,{{+59d}} 02:22
-{{+58d|%Y%m%d}}-09,Alaska Airlines,354.20,"Window, Aisle, Middle",AS 178,SEA,{{+58d}} 22:50,BOS,{{+59d}} 07:09
-{{+58d|%Y%m%d}}-10,Southwest Airlines,218.60,Aisle,WN 2699,SEA,{{+58d}} 23:05,BWI,{{+59d}} 07:01
+{{+58d|%Y%m%d}}-04,American Airlines,328.71,"Window, Aisle, Middle",AA 1426,ORD,{{+58d}} 19:35,BOS,{{+58d}} 22:55
+{{+58d|%Y%m%d}}-05,JetBlue,493.51,"Window, Aisle, Middle",B6 1076,SEA,{{+58d}} 14:45,BOS,{{+58d}} 23:10
+{{+58d|%Y%m%d}}-06,Alaska Airlines,328.97,"Window, Aisle, Middle",AS 12,SEA,{{+58d}} 15:10,BOS,{{+58d}} 23:40
+{{+58d|%Y%m%d}}-07,Delta Air Lines,584.98,"Window, Aisle",DL 1283,SEA,{{+58d}} 15:25,BOS,{{+58d}} 23:50
+{{+58d|%Y%m%d}}-08,JetBlue,571.48,"Window, Aisle, Middle",B6 1298,SEA,{{+58d}} 17:55,BOS,{{+59d}} 02:20
+{{+58d|%Y%m%d}}-09,Alaska Airlines,354.20,"Window, Aisle, Middle",AS 18,SEA,{{+58d}} 22:50,BOS,{{+59d}} 07:10
+{{+58d|%Y%m%d}}-10,Southwest Airlines,218.60,Aisle,WN 2699,SEA,{{+58d}} 23:05,BWI,{{+59d}} 07:05
 {{+58d|%Y%m%d}}-10,Southwest Airlines,218.60,Aisle,WN 2221,BWI,{{+59d}} 08:51,BOS,{{+59d}} 09:56

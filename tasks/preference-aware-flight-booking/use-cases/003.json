@@ -1,5 +1,5 @@
 {
-  "prompt": "Booking for Priya Natarajan, JFK to Paris Charles de Gaulle on {{+92d|%A, %B %-d}}. She actually prefers a connection to break up the trip, and her profile weights it 40, a window seat 50 and a daytime departure 10, out of 100. Search results attached. What should I book?",
+  "prompt": "Priya Natarajan is flying JFK to Paris CDG on {{+92d|%A, %B %-d}}. She's the rare one who actually wants a stop on the way, to break up the trip, so her profile gives a connection 40 points, a window seat 50 and a daytime departure 10. Results attached. What should I book?",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

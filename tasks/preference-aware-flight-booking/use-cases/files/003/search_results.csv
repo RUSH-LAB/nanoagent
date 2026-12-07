@@ -1,17 +1,17 @@
 Option,Airline,Fare (USD),Seats open,Flight,From,Departs,To,Arrives
-{{+92d|%Y%m%d}}-01,Delta Air Lines,709.06,"Window, Aisle",DL 2272,JFK,{{+92d}} 06:15,CDG,{{+92d}} 20:07
-{{+92d|%Y%m%d}}-02,American Airlines,930.94,Middle,AA 727,JFK,{{+92d}} 08:20,CDG,{{+92d}} 21:38
-{{+92d|%Y%m%d}}-03,Delta Air Lines,445.90,Aisle,DL 316,JFK,{{+92d}} 09:10,BOS,{{+92d}} 10:11
-{{+92d|%Y%m%d}}-03,Delta Air Lines,445.90,Aisle,DL 2140,BOS,{{+92d}} 12:46,CDG,{{+93d}} 02:21
-{{+92d|%Y%m%d}}-04,United Airlines,528.16,Middle,UA 2598,JFK,{{+92d}} 09:30,ORD,{{+92d}} 10:27
-{{+92d|%Y%m%d}}-04,United Airlines,528.16,Middle,UA 1499,ORD,{{+92d}} 11:17,CDG,{{+93d}} 03:18
-{{+92d|%Y%m%d}}-05,Delta Air Lines,540.64,"Window, Middle",DL 502,JFK,{{+92d}} 13:55,CDG,{{+93d}} 03:22
-{{+92d|%Y%m%d}}-06,American Airlines,466.12,Middle,AA 1350,JFK,{{+92d}} 18:45,CLT,{{+92d}} 20:21
-{{+92d|%Y%m%d}}-06,American Airlines,466.12,Middle,AA 2260,CLT,{{+92d}} 22:01,CDG,{{+93d}} 12:08
-{{+92d|%Y%m%d}}-07,Iberia,449.28,Window,IB 1681,JFK,{{+92d}} 21:05,MAD,{{+93d}} 10:47
-{{+92d|%Y%m%d}}-07,Iberia,449.28,Window,IB 31,MAD,{{+93d}} 11:47,CDG,{{+93d}} 13:29
-{{+92d|%Y%m%d}}-08,KLM,310.21,"Window, Aisle",KL 222,JFK,{{+92d}} 22:25,AMS,{{+93d}} 11:45
-{{+92d|%Y%m%d}}-08,KLM,310.21,"Window, Aisle",KL 1360,AMS,{{+93d}} 14:20,CDG,{{+93d}} 15:10
-{{+92d|%Y%m%d}}-09,British Airways,614.17,"Window, Aisle",BA 1170,JFK,{{+92d}} 22:35,LHR,{{+93d}} 11:01
-{{+92d|%Y%m%d}}-09,British Airways,614.17,"Window, Aisle",BA 2192,LHR,{{+93d}} 13:36,CDG,{{+93d}} 15:35
-{{+92d|%Y%m%d}}-10,Air France,550.25,Aisle,AF 1750,JFK,{{+92d}} 23:40,CDG,{{+93d}} 15:17
+{{+92d|%Y%m%d}}-01,Delta Air Lines,709.06,"Window, Aisle",DL 404,JFK,{{+92d}} 06:15,CDG,{{+92d}} 19:35
+{{+92d|%Y%m%d}}-02,American Airlines,930.94,Middle,AA 44,JFK,{{+92d}} 08:20,CDG,{{+92d}} 21:35
+{{+92d|%Y%m%d}}-03,Delta Air Lines,445.90,Aisle,DL 316,JFK,{{+92d}} 09:10,BOS,{{+92d}} 10:25
+{{+92d|%Y%m%d}}-03,Delta Air Lines,445.90,Aisle,DL 224,BOS,{{+92d}} 18:30,CDG,{{+93d}} 07:50
+{{+92d|%Y%m%d}}-04,United Airlines,528.16,Middle,UA 2598,JFK,{{+92d}} 09:30,ORD,{{+92d}} 11:10
+{{+92d|%Y%m%d}}-04,United Airlines,528.16,Middle,UA 986,ORD,{{+92d}} 17:45,CDG,{{+93d}} 09:05
+{{+92d|%Y%m%d}}-05,Delta Air Lines,540.64,"Window, Middle",DL 264,JFK,{{+92d}} 17:55,CDG,{{+93d}} 07:10
+{{+92d|%Y%m%d}}-06,American Airlines,466.12,Middle,AA 1350,JFK,{{+92d}} 18:45,CLT,{{+92d}} 20:50
+{{+92d|%Y%m%d}}-06,American Airlines,466.12,Middle,AA 786,CLT,{{+92d}} 22:01,CDG,{{+93d}} 12:20
+{{+92d|%Y%m%d}}-07,Iberia,449.28,Window,IB 6252,JFK,{{+92d}} 21:05,MAD,{{+93d}} 10:05
+{{+92d|%Y%m%d}}-07,Iberia,449.28,Window,IB 3436,MAD,{{+93d}} 12:05,CDG,{{+93d}} 14:10
+{{+92d|%Y%m%d}}-08,KLM,310.21,"Window, Aisle",KL 642,JFK,{{+92d}} 22:25,AMS,{{+93d}} 11:35
+{{+92d|%Y%m%d}}-08,KLM,310.21,"Window, Aisle",KL 1229,AMS,{{+93d}} 14:20,CDG,{{+93d}} 15:35
+{{+92d|%Y%m%d}}-09,British Airways,614.17,"Window, Aisle",BA 112,JFK,{{+92d}} 22:35,LHR,{{+93d}} 10:35
+{{+92d|%Y%m%d}}-09,British Airways,614.17,"Window, Aisle",BA 306,LHR,{{+93d}} 13:36,CDG,{{+93d}} 15:50
+{{+92d|%Y%m%d}}-10,Air France,550.25,Aisle,AF 23,JFK,{{+92d}} 23:40,CDG,{{+93d}} 12:55
