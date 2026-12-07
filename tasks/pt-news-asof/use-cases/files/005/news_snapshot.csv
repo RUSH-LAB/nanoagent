@@ -1,0 +1,8 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+e-402,oil-79,CVX,2026-10-05T07:29:59Z,2026-10-05T07:30:01Z,Bloomberg,Chevron restarts Gulf platform after storm
+e-410,oil-81,XOM,2026-10-05T07:30:00Z,2026-10-05T07:30:30Z,Reuters,Exxon to sell Nigerian onshore assets
+e-411,oil-81,XOM,2026-10-05T07:31:00Z,2026-10-05T07:31:05Z,Rigzone,Exxon to sell Nigerian onshore assets
+e-421,oil-83,XOM CVX,2026-10-05T10:58:00Z,2026-10-05T11:00:12Z,FT,Oil majors face new methane fee
+e-420,oil-83,XOM CVX,2026-10-05T11:00:00Z,2026-10-05T11:00:10Z,WSJ,Oil majors face new methane fee
+e-431,oil-86,SHEL,2026-10-05T12:00:00Z,2026-10-05T12:00:05Z,Reuters,Shell finalizes LNG contract
+e-430,oil-85,CVX,2026-10-05T13:30:00Z,2026-10-05T13:30:00Z,Dow Jones,Chevron declares quarterly dividend

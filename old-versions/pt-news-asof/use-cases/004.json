@@ -1,4 +1,0 @@
-{
-  "prompt": "KO news as of 2026-04-20T12:00:00Z, 24h lookback. Only two articles in the snapshot: k1 (group ko-div, tagged KO, published 2026-04-20T12:00:00Z, available 2026-04-20T12:30:00Z) and k2 (group pep-earn, tagged PEP and KO, published 2026-04-20T11:58:00Z, available 2026-04-20T12:00:30Z). What can we use?",
-  "verifier": "verifiers/verifier_004.py"
-}

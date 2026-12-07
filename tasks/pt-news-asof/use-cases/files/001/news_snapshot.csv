@@ -1,0 +1,12 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+n-48309,st-781f,BAC,2026-11-16T15:59:59Z,2026-11-16T16:05:00Z,Barron's,Bank of America card delinquencies tick up
+n-48311,st-7820,JPM WFC,2026-11-16T16:00:00Z,2026-11-16T16:00:20Z,Reuters,Big banks brace for new capital rules
+n-48502,st-7950,WFC,2026-11-17T08:00:00Z,2026-11-17T08:00:10Z,Reuters,Wells Fargo exits mortgage servicing deal
+n-48506,st-7950,WFC BAC,2026-11-17T08:00:00Z,2026-11-17T08:01:00Z,CNBC,"Wells Fargo exits mortgage servicing deal, Bank of America takes portfolio"
+n-48570,st-7966,BAC,2026-11-17T11:58:00Z,2026-11-17T12:00:40Z,MarketWatch,Bank of America to cut overdraft fees again
+n-48571,st-7966,BAC,2026-11-17T12:00:00Z,2026-11-17T12:00:05Z,AP,Bank of America to cut overdraft fees again
+n-48812,st-7a91,JPM,2026-11-18T09:00:00Z,2026-11-18T09:00:30Z,Reuters,JPMorgan raises full-year net interest income outlook
+n-48819,st-7a91,JPM,2026-11-18T09:00:00Z,2026-11-18T09:02:10Z,Yahoo Finance,JPMorgan raises full-year net interest income outlook
+n-48850,st-7a99,WFC,2026-11-18T11:00:00Z,2026-11-18T11:00:20Z,Reuters,Wells Fargo cleared to lift asset cap review
+n-48903,st-7b05,JPM,2026-11-18T15:55:00Z,2026-11-18T16:00:01Z,Dow Jones,JPMorgan said to weigh sale of payments unit stake
+n-48907,st-7b02,BAC,2026-11-18T15:58:00Z,2026-11-18T16:00:00Z,Bloomberg,Bank of America names new head of consumer banking

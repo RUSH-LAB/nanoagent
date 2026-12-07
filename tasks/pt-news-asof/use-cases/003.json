@@ -1,0 +1,7 @@
+{
+  "prompt": "Did our model see any Netflix news in the 12 hours before 8pm UTC on 2 December 2026? Here's the vendor snapshot, list whatever it could actually have had at that time.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/003/news_snapshot.csv"
+  }
+}

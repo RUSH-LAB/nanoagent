@@ -1,7 +1,0 @@
-{
-  "prompt": "Trading desk asks for the bank-news feed as of 2026-11-18T16:00:00Z. Tickers JPM and BAC, 48-hour lookback. The raw snapshot is in news_snapshot.json. Which articles should the model actually see? We can't leak anything that wasn't out yet.",
-  "files": {
-    "news_snapshot.json": "use-cases/files/001/news_snapshot.json"
-  },
-  "verifier": "verifiers/verifier_001.py"
-}

@@ -1,0 +1,7 @@
+{
+  "prompt": "For the energy backtest, which XOM or CVX articles would the model have had at 13:30 UTC on 5 October 2026, looking back 6 hours? Snapshot from the vendor attached. Count each story once.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/005/news_snapshot.csv"
+  }
+}

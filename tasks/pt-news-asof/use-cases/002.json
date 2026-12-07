@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one for the TSLA backtest: decision time is 14:30 UTC on 7 January 2027 and we look back 24 hours. Which articles in the attached snapshot would the model have seen at that moment, once each? Mind the duplicates.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/002/news_snapshot.csv"
+  }
+}

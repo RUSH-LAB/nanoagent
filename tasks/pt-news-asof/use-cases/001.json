@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm backtesting our bank news signal. As of 4pm UTC on 18 November 2026, with a 48 hour lookback, which articles about JPM or BAC would the model actually have had? No look-ahead, and syndicated copies of the same story should only count once. The vendor snapshot is attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/001/news_snapshot.csv"
+  }
+}
