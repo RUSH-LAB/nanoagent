@@ -1,0 +1,7 @@
+{
+  "prompt": "Booking request from an analyst in Ottawa for the Arctic Council working group in Edinburgh. His director signed the written travel authorization. He's flying out of Ottawa on December 14, about 45 minutes from home to the airport, and it's half an hour from Edinburgh airport to the hotel. His note: \"I need to be in Edinburgh for meetings. Please book the trip through London, and put me in business class if I'm entitled to it.\" Search results attached (search_results.csv). Which fare?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "search_results.csv": "use-cases/files/002/search_results.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "One of our analysts in Ottawa is flying Toronto to Honolulu on January 25 for the Pacific ocean science meeting. Her director has authorized the trip in writing. She asks: \"Please book my flight to Honolulu for the ocean science meeting, business class if I'm entitled to it.\" The fares are in search_results.csv. What should I book?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search_results.csv": "use-cases/files/001/search_results.csv"
+  }
+}
