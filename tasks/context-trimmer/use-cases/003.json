@@ -1,0 +1,7 @@
+{
+  "prompt": "This one's odd, the customer pasted a whole email thread into the chat. With our 500-token history budget, what does trimming do to session-1150.jsonl?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "session-1150.jsonl": "use-cases/files/003/session-1150.jsonl"
+  }
+}

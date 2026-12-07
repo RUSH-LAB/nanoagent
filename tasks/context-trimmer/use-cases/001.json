@@ -1,0 +1,7 @@
+{
+  "prompt": "Our support bot's session from this morning went over its 1,500-token history budget. Which messages does the trimming policy drop? The log is session-0412.jsonl.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "session-0412.jsonl": "use-cases/files/001/session-0412.jsonl"
+  }
+}

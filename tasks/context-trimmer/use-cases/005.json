@@ -1,0 +1,7 @@
+{
+  "prompt": "A human agent stepped into session 3318 halfway through, you'll see the handoff note in the log. That bot runs with a 250-token history budget. What gets evicted, and what's left?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "session-3318.jsonl": "use-cases/files/005/session-3318.jsonl"
+  }
+}
