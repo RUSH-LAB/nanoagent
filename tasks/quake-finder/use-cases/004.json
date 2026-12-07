@@ -1,0 +1,7 @@
+{
+  "prompt": "My company is reviewing seismic risk for our Jakarta office. Using the USGS catalog, how many earthquakes of magnitude 5.0 or greater happened within 200 km of Jakarta in 2017, local time, which ones, and which was the largest and the closest?",
+  "verifier": "verifiers/verifier_004.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

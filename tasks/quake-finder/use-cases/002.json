@@ -1,0 +1,7 @@
+{
+  "prompt": "Which earthquakes of magnitude 6.0 or above hit within 300 km of Kathmandu in 2015 (Nepal time)? Please go by the USGS earthquake catalog and tell me the largest and the closest one.",
+  "verifier": "verifiers/verifier_002.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

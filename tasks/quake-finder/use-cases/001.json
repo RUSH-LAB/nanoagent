@@ -1,0 +1,7 @@
+{
+  "prompt": "For a talk on Tokyo's earthquake history I want every quake of magnitude 5.0 or more within 200 km of the city during 1995, by the Japanese calendar year, so Tokyo time. Use the USGS catalog. Which was the largest and which was the closest?",
+  "verifier": "verifiers/verifier_001.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}
