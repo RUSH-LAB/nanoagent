@@ -2,13 +2,12 @@
 
 Hi everyone,
 
-Since our last announcement we have rebuilt the student benchmark, and this message replaces that one. The goal is the same: a common, verifiable benchmark on which you can evaluate your agent or harness. What changed is how strict the tasks are. Every task now reads like a request a real person would send, with the files they would really have, and every answer is checked by code. To get there, some submissions were rewritten, some were dropped, and where several tasks were look-alikes we kept only the unique ones.
+Following Anshu’s announcement and our discussion in last Thursday’s class, we have rebuilt the student benchmark. The goal is the same: a common, verifiable benchmark on which you can evaluate your agent or harness. What changed is how strict the tasks are. Every task now reads like a request a real person would send, with the files they would really have, and every answer is checked by code. To get there, some submissions were rewritten, some were dropped, and where several tasks were look-alikes we kept only the unique ones.
 
 A few things to know up front:
 
 - Task contributions are now due December 15, 11:59 p.m. CT, the same day as the final report.
 - Codex baseline results, one run of every case at the current benchmark version, are ready to download (about 500 MB), as shown below. An updated paper will follow soon.
-- The `outputs.zip` we shared earlier no longer matches the benchmark, so please don't compare against it.
 
 To download the Codex baseline runs, run this at the top of your checkout (Step 1). It makes the `outputs/` folder, and `./run.sh view` shows the runs:
 
@@ -72,7 +71,10 @@ What you need to do:
 
 - **Add 5 more use cases to each of your tasks** (`006` to `010`), so each task has 10. Your 5 differ in substance from ours and from each other, and follow the checklist below.
 - **Have 5 tasks of your own, each at least medium.** Your submissions that we kept in `tasks/` count toward the 5. If fewer than 5 were kept, write new tasks, each with 10 use cases.
-- **At least medium** means what it means in the paper: Codex makes more than 2 tool calls per case on average over the task's cases, on the default model (easy is 2 or fewer, medium up to 4, hard more than 4).
+- **Task difficulty:** Measure the average number of tool calls across the task's 10 use cases using the reference Codex harness on the default model and settings:
+  - **Easy:** Average ≤ 2 — revise.
+  - **Medium:** 2 < average ≤ 4 — acceptable.
+  - **Hard:** Average > 4 — acceptable.
 
 Open the repo in Claude Code and type `/write-task <name>`, with your task's name (a new name for a new task). It explains every rule a task must follow and checks your task as you go. In short:
 
