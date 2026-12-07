@@ -1,10 +1,11 @@
-"""The shared solver and check of meal-plan-grocery: the household's recipes (recipes.json, the submission's, which
-each case's recipe book prints), the week's plan and the pantry (from the message) turned into the submission's
-types, the shopping list and flags computed by its rules.shopping."""
+"""The shared solver and check of meal-plan-grocery: the household's recipe book (the case's recipes.txt), the week's
+plan and the pantry (from the message) turned into the submission's types, the shopping list and flags computed by its
+rules.shopping."""
 
 import csv
 import json
 import re
+from fractions import Fraction
 from pathlib import Path
 
 from contract import Family, Line, Meal, Recipe, Stock, UnitRow
@@ -23,14 +24,30 @@ def units() -> dict[str, UnitRow]:
             for row in rows(TASK / "skill/plan-groceries/units.csv")}
 
 
-def recipes() -> dict[str, Recipe]:
-    return {r["name"]: Recipe(r["name"], r["serves"], [Line(x["ingredient"], x["amount"], x["unit"]) for x in r["lines"]])
-            for r in json.loads((Path(__file__).resolve().parent / "recipes.json").read_text(encoding="utf-8"))}
+# How the recipe book writes a unit, and the unit in units.csv it is.
+UNIT_WORDS = {"cup": "cup", "cups": "cup", "tbsp": "tbsp", "tsp": "tsp", "g": "g", "kg": "kg", "oz": "oz", "lb": "lb",
+              "ml": "ml", "l": "l", "litre": "l", "litres": "l"}
+TITLE = re.compile(r"(.+?) \(serves (\d+)\)")
+LINE = re.compile(r"- (.+?), (\d+(?: \d+/\d+|/\d+)?)(?: (\S+))?")
 
 
-def expected(plan: list[tuple[str, int]], pantry: list[tuple[str, str, str]]) -> list[str]:
+def recipes(case: str) -> dict[str, Recipe]:
+    """The case's recipe book, recipes.txt: each "Name (serves N)" heading and its "- ingredient, amount [unit]" lines
+    (a bare number is a count; "1 1/2" is one and a half), keyed by the recipe's name in lower case."""
+    book, current = {}, None
+    for text in (TASK / f"use-cases/files/{case}/recipes.txt").read_text(encoding="utf-8").splitlines():
+        if title := TITLE.fullmatch(text.strip()):
+            current = Recipe(title[1].lower(), title[2], [])
+            book[current.name] = current
+        elif line := LINE.fullmatch(text.strip()):
+            amount = sum(Fraction(part) for part in line[2].split())
+            current.lines.append(Line(line[1], str(amount), UNIT_WORDS[line[3]] if line[3] else "count"))
+    return book
+
+
+def expected(case: str, plan: list[tuple[str, int]], pantry: list[tuple[str, str, str]]) -> list[str]:
     stock = [Stock(*item) for item in pantry]
-    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], stock, recipes(), units())
+    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], stock, recipes(case), units())
     return ([f"Buy: {item.ingredient} {item.amount} {item.unit.value}" for item in items] or ["Buy: nothing"]) + [
         f"Flag: {flag.ingredient}" for flag in flags]
 
