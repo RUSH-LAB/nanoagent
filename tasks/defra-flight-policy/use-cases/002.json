@@ -1,5 +1,5 @@
 {
-  "prompt": "Alison Whitfield, our chief soil scientist, emailed about her trip to the UK-China soil science dialogue in Beijing: \"Heathrow to Beijing on 23 February. The dialogue starts at 9am on the 25th. My line manager has said yes to business class if the policy allows it. If it doesn't, economy.\" Gareth Pryce, her line manager, approved the flight, and his note on the class says yes to business if the policy allows it on this flight. I've saved the search results here. What do I book for her?",
+  "prompt": "Alison Whitfield, our chief soil scientist, emailed about her trip to the UK-China soil science dialogue in Beijing: \"Heathrow to Beijing on 23 February. The dialogue starts at 9am on the 25th. My line manager has said yes to business class if the policy allows it. If it doesn't, economy.\" Gareth Pryce, her line manager, approved the flight. I've saved the search results here. What do I book for her?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"
