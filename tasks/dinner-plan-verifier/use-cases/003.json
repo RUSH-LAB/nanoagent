@@ -1,0 +1,4 @@
+{
+  "prompt": "Dinner's at 7 tonight and I'm off work at 5. I have a double oven, both cold to start. Salmon marinates 10 minutes, then bakes 15 minutes at 400°F, and I want it on the table within 5 minutes of coming out. Rolls are 15 minutes of shaping and 20 minutes at 450°F, and they're fine sitting for up to 20 minutes. Rice is a 5 minute rinse, then 20 minutes simmering on the stove by itself, and it's good for 10 minutes off the heat. Asparagus gets blanched on the stove for 6 minutes with me standing there, right before serving (within 5 minutes). Two burners. An oven takes 15 minutes to reach 400 and 20 minutes to reach 450. What time do I need to start?",
+  "verifier": "verifiers/verifier_003.py"
+}

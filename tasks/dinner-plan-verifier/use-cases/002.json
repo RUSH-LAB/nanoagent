@@ -1,0 +1,4 @@
+{
+  "prompt": "I get home at 5:15 and promised everyone dinner at 6:30. The lasagna takes 25 minutes to assemble, bakes 45 minutes at 375°F, and has to rest 10 to 20 minutes before I cut it. There's also a salad, 10 minutes to make, and it can be made up to half an hour ahead. My oven takes 13 minutes to get to 375. Can I pull this off, and when would I have to start?",
+  "verifier": "verifiers/verifier_002.py"
+}

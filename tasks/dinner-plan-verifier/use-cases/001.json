@@ -1,0 +1,4 @@
+{
+  "prompt": "We're having people over for a roast chicken dinner at 6:30 on Sunday. The chicken needs 15 minutes of prep, then roasts for 70 minutes at 425°F, then rests 10 to 30 minutes before carving. Mashed potatoes are 15 minutes of peeling, 20 minutes boiling on the stove (I don't have to watch them), then 5 minutes of mashing, and they can sit up to 15 minutes. The gravy is 10 minutes of stirring on a burner and has to be done no more than 5 minutes before we eat. My oven takes 17 minutes to heat up to 425 from cold. I have two burners and I'm home all afternoon from 2. What's the latest I can start?",
+  "verifier": "verifiers/verifier_001.py"
+}
