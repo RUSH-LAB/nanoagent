@@ -1,5 +1,5 @@
 {
-  "prompt": "checkout is hanging and a bunch of sessions are waiting on each other, see lock_monitor.csv from the lock monitor. is this a deadlock? what do I need to kill? never kill checkout-api",
+  "prompt": "checkout is hanging and a bunch of sessions are waiting on each other, see the lock monitor export attached. is this a deadlock? what do I need to kill? never kill checkout-api",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "lock_monitor.csv": "use-cases/files/002/lock_monitor.csv"

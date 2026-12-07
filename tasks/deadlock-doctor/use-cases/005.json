@@ -1,5 +1,5 @@
 {
-  "prompt": "Payroll is stuck tonight. lock_monitor.csv is what the monitor shows right now. Do not kill the payroll run itself, it has to finish. What can I kill to unblock it?",
+  "prompt": "Payroll is stuck tonight. Attached is what the monitor shows right now. Do not kill the payroll run itself, it has to finish. What can I kill to unblock it?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "lock_monitor.csv": "use-cases/files/005/lock_monitor.csv"
