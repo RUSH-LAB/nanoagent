@@ -6,6 +6,8 @@ import csv
 import json
 import math
 import re
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from pathlib import Path
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
@@ -23,31 +25,35 @@ def read(case, name):
 
 
 def answer(case, name):
-    """EXPECTED: the nine lines, rates to 4 decimals, latencies as written."""
+    """EXPECTED: the nine lines, rates exact and rounded half up to 4 decimals, latencies as written."""
     rows = read(case, name)
     evaluated = [row for row in rows if row["relevant"]]
     recalls, precisions, ranks, hits = [], [], [], 0
     for row in evaluated:
         top, relevant = row["retrieved"][:K], set(row["relevant"])
         found = len(set(top) & relevant)
-        recalls.append(found / len(relevant))
-        precisions.append(found / K)
+        recalls.append(Fraction(found, len(relevant)))
+        precisions.append(Fraction(found, K))
         rank = next((i for i, example in enumerate(top, 1) if example in relevant), None)
-        ranks.append(1 / rank if rank else 0.0)
+        ranks.append(Fraction(1, rank) if rank else Fraction(0))
         hits += rank is not None
 
+    def rate(exact):
+        """An exact rate rounded half up to 4 decimals, written with all 4."""
+        return str((Decimal(exact.numerator) / Decimal(exact.denominator)).quantize(Decimal("0.0001"), ROUND_HALF_UP))
+
     def mean(values):
-        return round(sum(values) / len(values), 4) if values else 0.0
+        return rate(sum(values) / len(values)) if values else rate(Fraction(0))
 
     latencies = sorted(row["latency_ms"] for row in rows)
 
     def nearest_rank(percentile):
         return latencies[max(1, math.ceil(percentile / 100 * len(latencies))) - 1]
 
-    return [f"Queries: {len(rows)}", f"Evaluated: {len(evaluated)}", f"Recall@5: {mean(recalls):.4f}",
-            f"Precision@5: {mean(precisions):.4f}", f"MRR: {mean(ranks):.4f}",
-            f"Hit rate: {round(hits / len(evaluated), 4) if evaluated else 0.0:.4f}",
-            f"Empty rate: {round(sum(1 for row in rows if not row['retrieved']) / len(rows), 4):.4f}",
+    return [f"Queries: {len(rows)}", f"Evaluated: {len(evaluated)}", f"Recall@5: {mean(recalls)}",
+            f"Precision@5: {mean(precisions)}", f"MRR: {mean(ranks)}",
+            f"Hit rate: {rate(Fraction(hits, len(evaluated)) if evaluated else Fraction(0))}",
+            f"Empty rate: {rate(Fraction(sum(1 for row in rows if not row['retrieved']), len(rows)))}",
             f"Latency p50 ms: {nearest_rank(50)}", f"Latency p95 ms: {nearest_rank(95)}"]
 
 

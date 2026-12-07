@@ -37,7 +37,7 @@ Then:
 ## Output format
 
 Explain briefly, then end your reply with `<answer>` on a line of its own, these nine lines in this order, and
-`</answer>` on a line of its own. Rates are rounded to 4 decimals and written with all 4; latencies are written as
+`</answer>` on a line of its own. Rates are worked out exactly, then rounded to 4 decimals, a 5 in the fifth decimal rounding up (0.90625 is 0.9063), and written with all 4; latencies are written as
 in the file:
 
 ```
