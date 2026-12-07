@@ -3,7 +3,7 @@
 from audit import check_answer, dated, expected, scenario
 
 # What the message says, as the facts the rules read.
-FACTS = scenario("staff_below_asg", "official_business", "ADD", "GVA", dated("+26d"), dated("-2d"), dated("+6d"), ["T6 702", "T6 1919"], "business")
+FACTS = scenario("staff_below_asg", "official_business", "ADD", "GVA", dated("+26d"), dated("-2d"), dated("+6d"), ["TK 677", "TK 1917"], "business")
 EXPECTED = expected("001", FACTS)
 
 

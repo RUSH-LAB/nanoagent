@@ -1,29 +1,29 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-CADH-BINO,Highland Rift Airways,Economy,804.00,H3 3200,ADD,{{+26d}} 00:40,FRA,{{+26d}} 06:00,7h 20m
-CADH-BINO,Highland Rift Airways,Economy,804.00,H3 3201,FRA,{{+26d}} 08:20,GVA,{{+26d}} 09:20,1h 00m
-NNAI-BLMG,Highland Rift Airways,Business,2940.00,H3 3200,ADD,{{+26d}} 00:40,FRA,{{+26d}} 06:00,7h 20m
-NNAI-BLMG,Highland Rift Airways,Business,2940.00,H3 3201,FRA,{{+26d}} 08:20,GVA,{{+26d}} 09:20,1h 00m
-LKJM-KAPG,Taurus Anatolia,Economy,715.00,T6 702,ADD,{{+26d}} 01:30,IST,{{+26d}} 06:29,4h 59m
-LKJM-KAPG,Taurus Anatolia,Economy,715.00,T6 1919,IST,{{+26d}} 08:30,GVA,{{+26d}} 10:30,4h 00m
-AEEF-DIDC,Taurus Anatolia,Business,2620.00,T6 702,ADD,{{+26d}} 01:30,IST,{{+26d}} 06:29,4h 59m
-AEEF-DIDC,Taurus Anatolia,Business,2620.00,T6 1919,IST,{{+26d}} 08:30,GVA,{{+26d}} 10:30,4h 00m
-AOBG-MFNG,Nilegate Air,Economy,768.00,N7 870,ADD,{{+26d}} 02:15,CAI,{{+26d}} 05:15,4h 00m
-AOBG-MFNG,Nilegate Air,Economy,768.00,N7 765,CAI,{{+26d}} 07:45,GVA,{{+26d}} 10:50,4h 05m
-LEHH-FFLL,Nilegate Air,Business,2810.00,N7 870,ADD,{{+26d}} 02:15,CAI,{{+26d}} 05:15,4h 00m
-LEHH-FFLL,Nilegate Air,Business,2810.00,N7 765,CAI,{{+26d}} 07:45,GVA,{{+26d}} 10:50,4h 05m
-FJFF-NCFF,Meridian Gulf,Economy,849.00,M8 3202,ADD,{{+26d}} 03:50,DXB,{{+26d}} 08:30,3h 40m
-FJFF-NCFF,Meridian Gulf,Economy,849.00,M8 3203,DXB,{{+26d}} 10:40,GVA,{{+26d}} 14:30,6h 50m
-FFDA-MCOL,Meridian Gulf,Business,3090.00,M8 3202,ADD,{{+26d}} 03:50,DXB,{{+26d}} 08:30,3h 40m
-FFDA-MCOL,Meridian Gulf,Business,3090.00,M8 3203,DXB,{{+26d}} 10:40,GVA,{{+26d}} 14:30,6h 50m
-PHLN-NCAJ,Dune Pearl Airways,Economy,642.00,D5 3204,ADD,{{+26d}} 06:15,DOH,{{+26d}} 10:05,3h 50m
-PHLN-NCAJ,Dune Pearl Airways,Economy,642.00,D5 3205,DOH,{{+26d}} 16:45,GVA,{{+26d}} 21:15,6h 30m
-LIML-JHII,Dune Pearl Airways,Business,2360.00,D5 3204,ADD,{{+26d}} 06:15,DOH,{{+26d}} 10:05,3h 50m
-LIML-JHII,Dune Pearl Airways,Business,2360.00,D5 3205,DOH,{{+26d}} 16:45,GVA,{{+26d}} 21:15,6h 30m
-EICL-BHJE,Kestrel Airways,Economy,679.00,K2 3206,ADD,{{+26d}} 08:30,NBO,{{+26d}} 10:25,1h 55m
-EICL-BHJE,Kestrel Airways,Economy,679.00,K2 3207,NBO,{{+26d}} 15:25,GVA,{{+26d}} 22:25,9h 00m
-AOJE-CIJC,Kestrel Airways,Business,2490.00,K2 3206,ADD,{{+26d}} 08:30,NBO,{{+26d}} 10:25,1h 55m
-AOJE-CIJC,Kestrel Airways,Business,2490.00,K2 3207,NBO,{{+26d}} 15:25,GVA,{{+26d}} 22:25,9h 00m
-JKKP-KNJB,Boreal Wings,Economy,893.00,B7 3208,ADD,{{+26d}} 23:55,LHR,{{+27d}} 04:45,7h 50m
-JKKP-KNJB,Boreal Wings,Economy,893.00,B7 3209,LHR,{{+27d}} 06:35,GVA,{{+27d}} 09:15,1h 40m
-JHCO-APBG,Boreal Wings,Business,3260.00,B7 3208,ADD,{{+26d}} 23:55,LHR,{{+27d}} 04:45,7h 50m
-JHCO-APBG,Boreal Wings,Business,3260.00,B7 3209,LHR,{{+27d}} 06:35,GVA,{{+27d}} 09:15,1h 40m
+CADH-BINO,Ethiopian Airlines,Economy,804.00,ET 706,ADD,{{+26d}} 00:40,FRA,{{+26d}} 06:00,7h 20m
+CADH-BINO,Lufthansa,Economy,804.00,LH 1216,FRA,{{+26d}} 08:20,GVA,{{+26d}} 09:20,1h 00m
+NNAI-BLMG,Ethiopian Airlines,Business,2940.00,ET 706,ADD,{{+26d}} 00:40,FRA,{{+26d}} 06:00,7h 20m
+NNAI-BLMG,Lufthansa,Business,2940.00,LH 1216,FRA,{{+26d}} 08:20,GVA,{{+26d}} 09:20,1h 00m
+LKJM-KAPG,Turkish Airlines,Economy,715.00,TK 677,ADD,{{+26d}} 01:30,IST,{{+26d}} 06:29,4h 59m
+LKJM-KAPG,Turkish Airlines,Economy,715.00,TK 1917,IST,{{+26d}} 08:30,GVA,{{+26d}} 10:30,4h 00m
+AEEF-DIDC,Turkish Airlines,Business,2620.00,TK 677,ADD,{{+26d}} 01:30,IST,{{+26d}} 06:29,4h 59m
+AEEF-DIDC,Turkish Airlines,Business,2620.00,TK 1917,IST,{{+26d}} 08:30,GVA,{{+26d}} 10:30,4h 00m
+AOBG-MFNG,EgyptAir,Economy,768.00,MS 852,ADD,{{+26d}} 02:15,CAI,{{+26d}} 05:15,4h 00m
+AOBG-MFNG,EgyptAir,Economy,768.00,MS 773,CAI,{{+26d}} 07:45,GVA,{{+26d}} 10:50,4h 05m
+LEHH-FFLL,EgyptAir,Business,2810.00,MS 852,ADD,{{+26d}} 02:15,CAI,{{+26d}} 05:15,4h 00m
+LEHH-FFLL,EgyptAir,Business,2810.00,MS 773,CAI,{{+26d}} 07:45,GVA,{{+26d}} 10:50,4h 05m
+FJFF-NCFF,Emirates,Economy,849.00,EK 724,ADD,{{+26d}} 03:50,DXB,{{+26d}} 08:30,3h 40m
+FJFF-NCFF,Emirates,Economy,849.00,EK 83,DXB,{{+26d}} 10:40,GVA,{{+26d}} 14:30,6h 50m
+FFDA-MCOL,Emirates,Business,3090.00,EK 724,ADD,{{+26d}} 03:50,DXB,{{+26d}} 08:30,3h 40m
+FFDA-MCOL,Emirates,Business,3090.00,EK 83,DXB,{{+26d}} 10:40,GVA,{{+26d}} 14:30,6h 50m
+PHLN-NCAJ,Qatar Airways,Economy,642.00,QR 1428,ADD,{{+26d}} 06:15,DOH,{{+26d}} 10:05,3h 50m
+PHLN-NCAJ,Qatar Airways,Economy,642.00,QR 97,DOH,{{+26d}} 16:45,GVA,{{+26d}} 21:15,6h 30m
+LIML-JHII,Qatar Airways,Business,2360.00,QR 1428,ADD,{{+26d}} 06:15,DOH,{{+26d}} 10:05,3h 50m
+LIML-JHII,Qatar Airways,Business,2360.00,QR 97,DOH,{{+26d}} 16:45,GVA,{{+26d}} 21:15,6h 30m
+EICL-BHJE,Kenya Airways,Economy,679.00,KQ 309,ADD,{{+26d}} 08:30,NBO,{{+26d}} 10:25,1h 55m
+EICL-BHJE,Kenya Airways,Economy,679.00,KQ 118,NBO,{{+26d}} 15:25,GVA,{{+26d}} 22:25,9h 00m
+AOJE-CIJC,Kenya Airways,Business,2490.00,KQ 309,ADD,{{+26d}} 08:30,NBO,{{+26d}} 10:25,1h 55m
+AOJE-CIJC,Kenya Airways,Business,2490.00,KQ 118,NBO,{{+26d}} 15:25,GVA,{{+26d}} 22:25,9h 00m
+JKKP-KNJB,Ethiopian Airlines,Economy,893.00,ET 700,ADD,{{+26d}} 23:55,LHR,{{+27d}} 04:45,7h 50m
+JKKP-KNJB,British Airways,Economy,893.00,BA 728,LHR,{{+27d}} 06:35,GVA,{{+27d}} 09:15,1h 40m
+JHCO-APBG,Ethiopian Airlines,Business,3260.00,ET 700,ADD,{{+26d}} 23:55,LHR,{{+27d}} 04:45,7h 50m
+JHCO-APBG,British Airways,Business,3260.00,BA 728,LHR,{{+27d}} 06:35,GVA,{{+27d}} 09:15,1h 40m

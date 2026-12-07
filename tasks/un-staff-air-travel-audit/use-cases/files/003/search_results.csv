@@ -1,27 +1,27 @@
 Option,Airline,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Duration
-FBHI-NBEH,Meridian Gulf,Economy,1342.00,M8 3140,NBO,{{+17d}} 04:10,DXB,{{+17d}} 10:10,5h 00m
-FBHI-NBEH,Meridian Gulf,Economy,1342.00,M8 3141,DXB,{{+17d}} 13:10,JFK,{{+17d}} 19:20,14h 10m
-NEDD-BHBN,Meridian Gulf,Business,4760.00,M8 3140,NBO,{{+17d}} 04:10,DXB,{{+17d}} 10:10,5h 00m
-NEDD-BHBN,Meridian Gulf,Business,4760.00,M8 3141,DXB,{{+17d}} 13:10,JFK,{{+17d}} 19:20,14h 10m
-ILCP-FGOD,Elbe Express,Economy,1446.00,E9 3144,NBO,{{+17d}} 06:00,FRA,{{+17d}} 13:50,8h 50m
-ILCP-FGOD,Elbe Express,Economy,1446.00,E9 3145,FRA,{{+17d}} 18:50,JFK,{{+17d}} 21:20,8h 30m
-AKJL-IBIP,Elbe Express,Business,5110.00,E9 3144,NBO,{{+17d}} 06:00,FRA,{{+17d}} 13:50,8h 50m
-AKJL-IBIP,Elbe Express,Business,5110.00,E9 3145,FRA,{{+17d}} 18:50,JFK,{{+17d}} 21:20,8h 30m
-PDHC-DCOD,Elbe Express,Economy,1397.00,E9 3138,NBO,{{+17d}} 07:45,CDG,{{+17d}} 15:25,8h 40m
-PDHC-DCOD,Elbe Express,Economy,1397.00,E9 3139,CDG,{{+17d}} 18:45,JFK,{{+17d}} 21:05,8h 20m
-CMAG-ICBF,Elbe Express,Business,4940.00,E9 3138,NBO,{{+17d}} 07:45,CDG,{{+17d}} 15:25,8h 40m
-CMAG-ICBF,Elbe Express,Business,4940.00,E9 3139,CDG,{{+17d}} 18:45,JFK,{{+17d}} 21:05,8h 20m
-JMKK-DGAM,Boreal Wings,Economy,1629.00,B7 3136,NBO,{{+17d}} 08:30,LHR,{{+17d}} 15:15,8h 45m
-JMKK-DGAM,Boreal Wings,Economy,1629.00,B7 3137,LHR,{{+17d}} 17:25,JFK,{{+17d}} 20:25,8h 00m
-EIKI-FIOB,Boreal Wings,Business,5710.00,B7 3136,NBO,{{+17d}} 08:30,LHR,{{+17d}} 15:15,8h 45m
-EIKI-FIOB,Boreal Wings,Business,5710.00,B7 3137,LHR,{{+17d}} 17:25,JFK,{{+17d}} 20:25,8h 00m
-CJFJ-GPDH,Boreal Wings,Economy,1548.00,B7 3142,NBO,{{+17d}} 09:20,AMS,{{+17d}} 17:00,8h 40m
-CJFJ-GPDH,Boreal Wings,Economy,1548.00,B7 3143,AMS,{{+17d}} 19:20,JFK,{{+17d}} 21:30,8h 10m
-MLLL-NBHP,Boreal Wings,Business,5450.00,B7 3142,NBO,{{+17d}} 09:20,AMS,{{+17d}} 17:00,8h 40m
-MLLL-NBHP,Boreal Wings,Business,5450.00,B7 3143,AMS,{{+17d}} 19:20,JFK,{{+17d}} 21:30,8h 10m
-PIME-MLIE,Highland Rift Airways,Economy,1584.00,H3 307,NBO,{{+17d}} 21:15,ADD,{{+17d}} 23:10,1h 55m
-PIME-MLIE,Highland Rift Airways,Economy,1584.00,H3 504,ADD,{{+18d}} 00:55,JFK,{{+18d}} 08:55,15h 00m
-JJPG-DINJ,Highland Rift Airways,Business,5560.00,H3 307,NBO,{{+17d}} 21:15,ADD,{{+17d}} 23:10,1h 55m
-JJPG-DINJ,Highland Rift Airways,Business,5560.00,H3 504,ADD,{{+18d}} 00:55,JFK,{{+18d}} 08:55,15h 00m
-GLMD-ONBO,Aurora Atlantic,Economy,1510.00,A4 52,NBO,{{+17d}} 23:30,JFK,{{+18d}} 08:10,15h 40m
-BDNP-AFJB,Aurora Atlantic,Business,5340.00,A4 52,NBO,{{+17d}} 23:30,JFK,{{+18d}} 08:10,15h 40m
+FBHI-NBEH,Emirates,Economy,1342.00,EK 720,NBO,{{+17d}} 04:10,DXB,{{+17d}} 10:10,5h 00m
+FBHI-NBEH,Emirates,Economy,1342.00,EK 203,DXB,{{+17d}} 13:10,JFK,{{+17d}} 19:20,14h 10m
+NEDD-BHBN,Emirates,Business,4760.00,EK 720,NBO,{{+17d}} 04:10,DXB,{{+17d}} 10:10,5h 00m
+NEDD-BHBN,Emirates,Business,4760.00,EK 203,DXB,{{+17d}} 13:10,JFK,{{+17d}} 19:20,14h 10m
+ILCP-FGOD,Lufthansa,Economy,1446.00,LH 591,NBO,{{+17d}} 06:00,FRA,{{+17d}} 13:50,8h 50m
+ILCP-FGOD,Lufthansa,Economy,1446.00,LH 400,FRA,{{+17d}} 18:50,JFK,{{+17d}} 21:20,8h 30m
+AKJL-IBIP,Lufthansa,Business,5110.00,LH 591,NBO,{{+17d}} 06:00,FRA,{{+17d}} 13:50,8h 50m
+AKJL-IBIP,Lufthansa,Business,5110.00,LH 400,FRA,{{+17d}} 18:50,JFK,{{+17d}} 21:20,8h 30m
+PDHC-DCOD,Air France,Economy,1397.00,AF 815,NBO,{{+17d}} 07:45,CDG,{{+17d}} 15:25,8h 40m
+PDHC-DCOD,Air France,Economy,1397.00,AF 22,CDG,{{+17d}} 18:45,JFK,{{+17d}} 21:05,8h 20m
+CMAG-ICBF,Air France,Business,4940.00,AF 815,NBO,{{+17d}} 07:45,CDG,{{+17d}} 15:25,8h 40m
+CMAG-ICBF,Air France,Business,4940.00,AF 22,CDG,{{+17d}} 18:45,JFK,{{+17d}} 21:05,8h 20m
+JMKK-DGAM,Kenya Airways,Economy,1629.00,KQ 100,NBO,{{+17d}} 08:30,LHR,{{+17d}} 15:15,8h 45m
+JMKK-DGAM,British Airways,Economy,1629.00,BA 177,LHR,{{+17d}} 17:25,JFK,{{+17d}} 20:25,8h 00m
+EIKI-FIOB,Kenya Airways,Business,5710.00,KQ 100,NBO,{{+17d}} 08:30,LHR,{{+17d}} 15:15,8h 45m
+EIKI-FIOB,British Airways,Business,5710.00,BA 177,LHR,{{+17d}} 17:25,JFK,{{+17d}} 20:25,8h 00m
+CJFJ-GPDH,KLM,Economy,1548.00,KL 566,NBO,{{+17d}} 09:20,AMS,{{+17d}} 17:00,8h 40m
+CJFJ-GPDH,KLM,Economy,1548.00,KL 643,AMS,{{+17d}} 19:20,JFK,{{+17d}} 21:30,8h 10m
+MLLL-NBHP,KLM,Business,5450.00,KL 566,NBO,{{+17d}} 09:20,AMS,{{+17d}} 17:00,8h 40m
+MLLL-NBHP,KLM,Business,5450.00,KL 643,AMS,{{+17d}} 19:20,JFK,{{+17d}} 21:30,8h 10m
+PIME-MLIE,Ethiopian Airlines,Economy,1584.00,ET 307,NBO,{{+17d}} 21:15,ADD,{{+17d}} 23:10,1h 55m
+PIME-MLIE,Ethiopian Airlines,Economy,1584.00,ET 504,ADD,{{+18d}} 00:55,JFK,{{+18d}} 08:55,15h 00m
+JJPG-DINJ,Ethiopian Airlines,Business,5560.00,ET 307,NBO,{{+17d}} 21:15,ADD,{{+17d}} 23:10,1h 55m
+JJPG-DINJ,Ethiopian Airlines,Business,5560.00,ET 504,ADD,{{+18d}} 00:55,JFK,{{+18d}} 08:55,15h 00m
+GLMD-ONBO,Kenya Airways,Economy,1510.00,KQ 2,NBO,{{+17d}} 23:30,JFK,{{+18d}} 08:10,15h 40m
+BDNP-AFJB,Kenya Airways,Business,5340.00,KQ 2,NBO,{{+17d}} 23:30,JFK,{{+18d}} 08:10,15h 40m
