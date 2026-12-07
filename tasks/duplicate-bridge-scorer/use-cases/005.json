@@ -1,5 +1,5 @@
 {
-  "prompt": "and board 6 from the same Tuesday export please, scores and matchpoints for each table",
+  "prompt": "Our scorer is away this week, so I'm checking the travellers myself. Board 5 from Tuesday's session: what should each table's N-S score be, and the matchpoints for both sides? The results export is attached.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "riverside-2026-10-06.csv": "use-cases/files/005/riverside-2026-10-06.csv"
