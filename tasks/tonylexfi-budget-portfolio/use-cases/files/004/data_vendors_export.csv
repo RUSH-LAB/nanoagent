@@ -1,13 +1,11 @@
-Vendor,Annual cost (USD),Team score,Covers,Legal approved,Contact
-Beacon Labor Stats,"4,500",11,demand; freight,Pending,beacon@example.com
-Dockside Metrics,"6,500",11,weather,Yes,dockside@example.com
-Ember Analytics,"2,500",7,weather,Yes,ember@example.com
-Granary Signals,"7,000",2,weather,Yes,granary@example.com
-Harbor & Rail Data,"6,500",11,freight; weather,Yes,harbor@example.com
-Juniper Panels,"1,500",9,demand; freight,Yes,juniper@example.com
-Keel Logistics Data,"7,500",5,demand; freight; weather,Yes,keel@example.com
-Lumen Retail,"8,000",11,weather; demand; freight,Pending,lumen@example.com
-Nimbus Weather Feed,"3,000",5,weather; demand,Yes,nimbus@example.com
-Pallet Analytics,"9,000",11,freight; weather,Yes,pallet@example.com
-Quarry Indices,"1,500",9,freight; demand; weather,Yes,quarry@example.com
-Ridgeway Demand,"4,500",8,weather; freight,Yes,ridgeway@example.com
+Vendor,Annual cost (USD),Team score,Covers,Legal approved,Account manager
+Basket Insights,"3,800",6,demand,Yes,Hana Kobayashi
+Clearsky Forecast API,"2,600",5,weather,Yes,Dev Patel
+FreightPulse,"4,200",7,freight,Yes,Lucia Moreno
+Harbor & Rail Data,"6,800",9,freight; demand,Yes,Grace Lindqvist
+Keel Logistics Data,"7,500",9,freight; weather,Pending,Owen Hart
+Nimbus Weather Feed,"5,200",8,weather; demand,Yes,Priscila Gomes
+Quarry Indices,"5,800",7,freight; demand,Yes,Felix Braun
+Ridgeway Demand,"4,400",6,demand,Yes,Amara Nwosu
+StormGrid Weather,"6,000",7,weather,Yes,Jonas Berg
+TerraCast Climate,"6,800",9,weather; freight,Yes,Mei Tanaka

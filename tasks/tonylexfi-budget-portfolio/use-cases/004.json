@@ -1,5 +1,5 @@
 {
-  "prompt": "Can you pick our data vendors for next year? The export from the vendor tracker is attached. We need demand, freight and weather data, the budget is $12,000 and finance only wants 2 contracts.",
+  "prompt": "can you pick next year's data vendors from the tracker export? attached. we need demand, freight and weather, budget's $12,000 and finance only wants 2 contracts",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "data_vendors_export.csv": "use-cases/files/004/data_vendors_export.csv"

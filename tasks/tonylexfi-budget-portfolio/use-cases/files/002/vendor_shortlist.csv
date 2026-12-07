@@ -1,15 +1,13 @@
-Vendor,Annual cost (USD),Team score,Covers,Legal approved,Contact
-Atlas Freight Data,"8,500",6,demand; freight,Yes,atlas@example.com
-Beacon Labor Stats,"6,500",2,demand,Pending,beacon@example.com
-Cargo Lens,"8,000",2,demand; labor; prices,Yes,cargo@example.com
-Dockside Metrics,"5,000",7,prices; freight,Yes,dockside@example.com
-Ember Analytics,"6,000",2,prices,Yes,ember@example.com
-Granary Signals,"3,000",7,demand; prices; labor,Yes,granary@example.com
-Harbor & Rail Data,"6,000",6,prices; freight; demand,Yes,harbor@example.com
-Ironclad Trade,"2,000",9,prices; freight,Yes,ironclad@example.com
-Juniper Panels,"4,000",7,prices; freight,Yes,juniper@example.com
-Lumen Retail,"3,000",4,demand; labor,Yes,lumen@example.com
-Meridian Prices,"1,500",9,freight; labor,Pending,meridian@example.com
-Nimbus Weather Feed,"4,000",10,prices; freight; demand,Yes,nimbus@example.com
-Orchard Insights,"5,000",8,labor,Yes,orchard@example.com
-Pallet Analytics,"1,500",8,freight; labor; prices,Yes,pallet@example.com
+Vendor,Annual cost (USD),Team score,Covers,Legal approved,Account manager
+Beacon Labor Stats,"3,500",6,labor,Pending,Marcus Feld
+Cargo Lens,"6,200",6,freight; labor,Yes,Ines Albrecht
+Granary Signals,"5,200",7,demand; prices,Yes,Tom Okafor
+Harbor & Rail Data,"6,800",8,freight; demand,Yes,Grace Lindqvist
+Ironclad Trade Flows,"4,800",7,freight; prices,Yes,Ravi Menon
+Lumen Retail POS,"7,400",9,demand; prices,Yes,Sofia Marchetti
+Meridian Freight Rates,"5,500",8,freight; prices,Pending,Ken Watanabe
+Orchard Wage Survey,"1,800",3,labor,Yes,Alma Ruiz
+Pallet Analytics,"3,900",6,freight,Yes,Joel Brandt
+PriceTrack Commodities,"3,000",5,prices,Yes,Nadia Haddad
+ShiftLine Labor Index,"4,600",7,labor; demand,Yes,Ellen Price
+WageWatch,"2,200",5,labor,Yes,Chris Duval
