@@ -2,7 +2,7 @@
 
 from watch import alert_times, check_alerts
 
-TARGET = 150  # the target price the person says they set, in dollars
+TARGET = 180  # the target price the person says they set, in dollars
 EXPECTED = alert_times("004", "fare_history.csv", TARGET)
 
 
