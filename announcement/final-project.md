@@ -7,7 +7,7 @@ Since our last announcement we have rebuilt the student benchmark, and this mess
 A few things to know up front:
 
 - Task contributions are now due December 15, 11:59 p.m. CT, the same day as the final report.
-- We will share Codex baseline results and an updated paper soon.
+- Codex baseline results, one run of every case at the current benchmark version, are ready to download (about 500 MB): https://www.dropbox.com/scl/fi/o7y9zivbzpni3cnvhpf9e/student-benchmark-codex-outputs-v0.6.2.zip?rlkey=zbcwc1c6muw952qjjtfasf5pn&dl=1. Unzip it at the top of your checkout to get the `outputs/` folder, and `./run.sh view` shows the runs. An updated paper will follow soon.
 - The `outputs.zip` we shared earlier no longer matches the benchmark, so please don't compare against it.
 
 The fastest way: let a coding agent do it end to end and you verify very carefully
