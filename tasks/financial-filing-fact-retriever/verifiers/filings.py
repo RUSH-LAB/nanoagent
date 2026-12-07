@@ -1,6 +1,6 @@
-"""What every financial-filing-fact-retriever verifier shares: the case's report pages read into the student's records
-(company, period, scope, metric, value, unit), the student's exact four-part match (verifier/fixtures.py's
-matching_record) for the fact the prompt asks for, and the reply's Value and Unit lines checked."""
+"""What every financial-filing-fact-retriever verifier shares: the case's report pages read into one fact per printed
+amount (company, period, scope, metric, value, unit), the one fact matching the prompt's four parts, and the reply's
+Value and Unit lines checked."""
 
 import json
 import re
@@ -12,53 +12,71 @@ COMPANIES = {"Aster Vale Robotics, Inc.": "Aster Vale Robotics", "Blue Harbor Fo
              "Fjordline Shipping ASA": "Fjordline Shipping"}
 UNITS = {"(in millions of US dollars)": "USD million", "(in thousands of US dollars)": "USD thousand",
          "(in millions of euros)": "EUR million"}
+QUARTERS = {"March 31": "Q1", "June 30": "Q2"}
 
 
 def amount(printed):
-    """A statement's amount as the student's record keeps it: no separators, a negative with a minus sign."""
+    """An amount as copied: no separators, a negative with a minus sign."""
     plain = printed.replace(",", "")
     return "-" + plain[1:-1] if plain.startswith("(") else plain
 
 
-def records(case):
-    """Every fact the case's reports print, one record per statement line."""
-    found = []
-    for path in sorted((FILES / case).glob("*.txt")):
-        lines = path.read_text(encoding="utf-8").splitlines()
-        company = COMPANIES[lines[0]]
-        unit = column = None
-        for line in lines[1:]:
-            if line in UNITS:
-                unit = UNITS[line]
-            elif unit and not column:
-                column = line.strip()
-            elif unit and line.strip():
-                label, value = re.fullmatch(r"(.+?)\s{2,}(\S+)", line).groups()
-                segment = label.removesuffix(" segment revenue")
-                found.append({"company": company, "period": column.removeprefix("End of "),
-                              "scope": "Consolidated" if segment == label else f"Segment: {segment}",
-                              "metric": "Revenue" if segment != label else label, "value": amount(value), "unit": unit})
-            else:
-                unit = column = None
-    return found
-
-
-def matching_record(records, company, period, scope, metric):
-    """The student's matching_record, over the case's records."""
-    for record in records:
-        if (
-            record["company"] == company
-            and record["period"] == period
-            and record["scope"] == scope
-            and record["metric"] == metric
-        ):
-            return record
+def period(caption, year, quarterly):
+    """The period a column reports, or None for a year to date. Calendar fiscal years: FY2025 ends December 31, 2025."""
+    if caption in ("Year ended December 31", "December 31"):
+        return f"FY{year}"
+    if caption.startswith("Three months ended "):
+        return f"FY{year} {QUARTERS[caption.removeprefix('Three months ended ')]}"
+    if quarterly and caption in QUARTERS:
+        return f"FY{year} {QUARTERS[caption]}"
     return None
 
 
+def columns(captions, years):
+    """Each column's period: a caption is printed right-aligned over its columns, so a column belongs to the first
+    caption ending at or after it."""
+    ends = [(m.end(), m.group()) for m in re.finditer(r"\S+(?: \S+)*", captions)]
+    return [(next(text for end, text in ends if end >= m.end()), m.group()) for m in re.finditer(r"\d{4}", years)]
+
+
+def records(case):
+    """Every amount the case's reports print, one record per line and column."""
+    found = []
+    for path in sorted((FILES / case).glob("*.txt")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        company, quarterly = COMPANIES[lines[0]], lines[1].startswith("QUARTERLY")
+        i = 0
+        while i < len(lines):
+            if lines[i] not in UNITS:
+                i += 1
+                continue
+            title, unit = lines[i - 1], UNITS[lines[i]]
+            cols = [period(caption, year, quarterly) for caption, year in columns(lines[i + 1], lines[i + 2])]
+            section, i = None, i + 3
+            while i < len(lines) and lines[i]:
+                label, values = lines[i][:46].strip(), lines[i][46:].split()
+                if not values:
+                    section = label
+                elif "SEGMENT INFORMATION" in title:
+                    if section == "Revenue" and label != "Total revenue":
+                        found += [{"company": company, "period": p, "scope": f"Segment: {label}", "metric": "Revenue",
+                                   "value": amount(v), "unit": unit} for p, v in zip(cols, values) if p]
+                else:
+                    found += [{"company": company, "period": p, "scope": "Consolidated", "metric": label,
+                               "value": amount(v), "unit": unit} for p, v in zip(cols, values) if p]
+                i += 1
+    return found
+
+
 def answer(case, company, period, scope, metric):
-    record = matching_record(records(case), company, period, scope, metric)
-    return ["Value: not reported"] if record is None else [f"Value: {record['value']}", f"Unit: {record['unit']}"]
+    """The answer lines for the one figure the pages print for all four parts; every page printing it agrees."""
+    values = {(r["value"], r["unit"]) for r in records(case)
+              if (r["company"], r["period"], r["scope"], r["metric"]) == (company, period, scope, metric)}
+    assert len(values) <= 1, values
+    if not values:
+        return ["Value: not reported"]
+    value, unit = values.pop()
+    return [f"Value: {value}", f"Unit: {unit}"]
 
 
 def check_answer(run, expected):

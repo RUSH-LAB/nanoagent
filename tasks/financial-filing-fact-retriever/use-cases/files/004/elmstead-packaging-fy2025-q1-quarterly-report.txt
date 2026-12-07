@@ -1,0 +1,58 @@
+Elmstead Packaging Corp.
+QUARTERLY REPORT FOR THE FIRST QUARTER OF 2025
+(unaudited)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions of US dollars)
+                                               Three months ended March 31
+                                                        2025          2024
+Revenue                                                363.7         345.2
+Cost of revenue                                        270.0         257.3
+Gross profit                                            93.7          87.9
+Selling, general and administrative                     47.2          45.5
+Research and development                                 5.2           4.9
+Operating income                                        41.3          37.5
+Interest expense, net                                    4.8           5.0
+Income before income taxes                              36.5          32.5
+Provision for income taxes                               8.3           7.3
+Net income                                              28.2          25.2
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions of US dollars)
+                                                    March 31   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                               66.1          64.4
+Accounts receivable, net                               189.6         187.0
+Inventories                                            144.8         143.1
+Other current assets                                    24.4          24.1
+Total current assets                                   424.9         418.6
+Property, plant and equipment, net                     534.5         529.0
+Goodwill                                               204.0         204.0
+Other non-current assets                                51.4          51.2
+Total assets                                         1,214.8       1,202.8
+Liabilities and equity
+Accounts payable                                       129.8         128.4
+Accrued liabilities                                     74.0          73.0
+Current portion of long-term debt                       21.4          21.0
+Total current liabilities                              225.2         222.4
+Long-term debt                                         360.0         364.0
+Other non-current liabilities                           63.2          62.8
+Total liabilities                                      648.4         649.2
+Total stockholders' equity                             566.4         553.6
+Total liabilities and stockholders' equity           1,214.8       1,202.8
+
+NOTE 9. SEGMENT INFORMATION
+(in millions of US dollars)
+                                               Three months ended March 31
+                                                        2025          2024
+Revenue
+  Folding Cartons                                      156.7         153.3
+  Flexible Films                                       123.3         118.7
+  Labels                                                83.7          73.2
+  Total revenue                                        363.7         345.2
+Operating income
+  Folding Cartons                                       19.1          18.0
+  Flexible Films                                        15.0          13.9
+  Labels                                                10.2           8.6
+  Corporate and other                                  (3.0)         (3.0)

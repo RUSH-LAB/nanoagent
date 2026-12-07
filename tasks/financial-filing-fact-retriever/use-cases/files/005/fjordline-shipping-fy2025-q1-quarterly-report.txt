@@ -1,0 +1,43 @@
+Fjordline Shipping ASA
+QUARTERLY REPORT FOR THE FIRST QUARTER OF 2025
+(unaudited)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions of euros)
+                                               Three months ended March 31
+                                                        2025          2024
+Revenue                                                197.3         206.2
+Cost of revenue                                        158.5         149.4
+Gross profit                                            38.8          56.8
+Selling, general and administrative                     37.8          34.8
+Research and development                                10.5           9.1
+Operating income                                       (9.5)          12.9
+Interest expense, net                                    5.5           5.1
+Income before income taxes                            (15.0)           7.8
+Provision for income taxes                               0.0           2.2
+Net income                                            (15.0)           5.6
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions of euros)
+                                                    March 31   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                              141.8         151.5
+Accounts receivable, net                               114.4         116.4
+Inventories                                             22.4          22.2
+Other current assets                                    34.4          34.1
+Total current assets                                   313.0         324.2
+Property, plant and equipment, net                   1,728.8       1,720.6
+Goodwill                                               112.0         112.0
+Other non-current assets                               109.6         110.4
+Total assets                                         2,263.4       2,267.2
+Liabilities and equity
+Accounts payable                                       136.9         135.5
+Accrued liabilities                                     96.1          94.8
+Current portion of long-term debt                       75.9          74.0
+Total current liabilities                              308.9         304.3
+Long-term debt                                         945.8         935.0
+Other non-current liabilities                          131.2         130.1
+Total liabilities                                    1,385.9       1,369.4
+Total equity                                           877.5         897.8
+Total liabilities and equity                         2,263.4       2,267.2

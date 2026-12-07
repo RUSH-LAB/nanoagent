@@ -1,20 +1,57 @@
 Blue Harbor Foods, Inc.
-Annual Report, Fiscal Year 2024
+ANNUAL REPORT 2024
 
-Excerpt: financial statements
-
-Consolidated Statement of Operations
+CONSOLIDATED STATEMENTS OF OPERATIONS
 (in thousands of US dollars)
-                                                      FY2024
-Revenue                                              845,000
-Operating income                                   52,100.00
+                                                    Year ended December 31
+                                                        2024          2023
+Revenue                                              845,067       801,932
+Cost of revenue                                      577,301       549,220
+Gross profit                                         267,766       252,712
+Selling, general and administrative                  186,215       176,405
+Research and development                              28,422        26,910
+Operating income                                      53,129        49,397
+Interest expense, net                                  8,930         9,140
+Income before income taxes                            44,199        40,257
+Provision for income taxes                            10,166         8,960
+Net income                                            34,033        31,297
 
-Consolidated Balance Sheet
+CONSOLIDATED BALANCE SHEETS
 (in thousands of US dollars)
-                                               End of FY2024
-Total assets                                      612,345.67
+                                                               December 31
+                                                        2024          2023
+Assets
+Cash and cash equivalents                             52,406        48,120
+Accounts receivable, net                              96,118        91,400
+Inventories                                          121,870       118,230
+Other current assets                                  15,034        14,210
+Total current assets                                 285,428       271,960
+Property, plant and equipment, net                   239,552       228,900
+Goodwill                                              64,500        64,500
+Other non-current assets                              22,866        22,880
+Total assets                                         612,346       588,240
+Liabilities and equity
+Accounts payable                                      73,905        70,310
+Accrued liabilities                                   43,610        41,220
+Current portion of long-term debt                     12,000        12,000
+Total current liabilities                            129,515       123,530
+Long-term debt                                       156,000       168,000
+Other non-current liabilities                         27,115        26,400
+Total liabilities                                    312,630       317,930
+Total stockholders' equity                           299,716       270,310
+Total liabilities and stockholders' equity           612,346       588,240
 
-Note 14. Segment information: revenue by reportable segment
+NOTE 14. SEGMENT INFORMATION
 (in thousands of US dollars)
-                                                      FY2024
-Frozen Foods segment revenue                       312,000.0
+                                                    Year ended December 31
+                                                        2024          2023
+Revenue
+  Frozen Foods                                       311,829       288,695
+  Fresh Prepared                                     318,590       304,734
+  Foodservice                                        214,648       208,503
+  Total revenue                                      845,067       801,932
+Operating income
+  Frozen Foods                                        28,043        25,486
+  Fresh Prepared                                      28,651        26,902
+  Foodservice                                         19,305        18,409
+  Corporate and other                               (22,870)      (21,400)

@@ -1,9 +1,58 @@
 Elmstead Packaging Corp.
-Quarterly Report, Q2 of Fiscal Year 2025
+QUARTERLY REPORT FOR THE SECOND QUARTER OF 2025
+(unaudited)
 
-Excerpt: condensed financial statements (unaudited)
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions of US dollars)
+                                                Three months ended June 30    Six months ended June 30
+                                                        2025          2024          2025          2024
+Revenue                                                384.9         357.9         748.6         703.1
+Cost of revenue                                        285.7         266.8         555.7         524.1
+Gross profit                                            99.2          91.1         192.9         179.0
+Selling, general and administrative                     50.0          47.2          97.2          92.7
+Research and development                                 5.5           5.1          10.7          10.0
+Operating income                                        43.7          38.8          85.0          76.3
+Interest expense, net                                    5.0           5.2           9.8          10.2
+Income before income taxes                              38.7          33.6          75.2          66.1
+Provision for income taxes                               8.8           7.6          17.1          14.9
+Net income                                              29.9          26.0          58.1          51.2
 
-Condensed Consolidated Statement of Operations
-(in thousands of US dollars)
-                                                   FY2025 Q2
-Revenue                                              110,905
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions of US dollars)
+                                                     June 30   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                               67.9          64.4
+Accounts receivable, net                               192.3         187.0
+Inventories                                            146.4         143.1
+Other current assets                                    24.8          24.1
+Total current assets                                   431.4         418.6
+Property, plant and equipment, net                     539.9         529.0
+Goodwill                                               204.0         204.0
+Other non-current assets                                51.7          51.2
+Total assets                                         1,227.0       1,202.8
+Liabilities and equity
+Accounts payable                                       131.2         128.4
+Accrued liabilities                                     75.1          73.0
+Current portion of long-term debt                       21.9          21.0
+Total current liabilities                              228.2         222.4
+Long-term debt                                         355.9         364.0
+Other non-current liabilities                           63.6          62.8
+Total liabilities                                      647.7         649.2
+Total stockholders' equity                             579.3         553.6
+Total liabilities and stockholders' equity           1,227.0       1,202.8
+
+NOTE 9. SEGMENT INFORMATION
+(in millions of US dollars)
+                                                Three months ended June 30    Six months ended June 30
+                                                        2025          2024          2025          2024
+Revenue
+  Folding Cartons                                      165.9         158.9         322.6         312.2
+  Flexible Films                                       130.5         123.1         253.8         241.8
+  Labels                                                88.5          75.9         172.2         149.1
+  Total revenue                                        384.9         357.9         748.6         703.1
+Operating income
+  Folding Cartons                                       20.2          18.6          39.3          36.6
+  Flexible Films                                        15.9          14.4          30.9          28.3
+  Labels                                                10.8           8.9          21.0          17.5
+  Corporate and other                                  (3.2)         (3.1)         (6.2)         (6.1)

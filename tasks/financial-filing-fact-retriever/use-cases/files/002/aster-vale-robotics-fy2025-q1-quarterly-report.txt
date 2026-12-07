@@ -1,0 +1,43 @@
+Aster Vale Robotics, Inc.
+QUARTERLY REPORT FOR THE FIRST QUARTER OF 2025
+(unaudited)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions of US dollars)
+                                               Three months ended March 31
+                                                        2025          2024
+Revenue                                                385.9         350.0
+Cost of revenue                                        228.8         208.7
+Gross profit                                           157.1         141.3
+Selling, general and administrative                     65.9          60.9
+Research and development                                40.6          37.2
+Operating income                                        50.6          43.2
+Interest expense, net                                    1.7           2.1
+Income before income taxes                              48.9          41.1
+Provision for income taxes                              11.6           9.6
+Net income                                              37.3          31.5
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions of US dollars)
+                                                    March 31   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                              254.7         238.8
+Accounts receivable, net                               278.6         270.1
+Inventories                                            205.2         201.5
+Other current assets                                    45.8          45.2
+Total current assets                                   784.3         755.6
+Property, plant and equipment, net                     420.8         410.2
+Goodwill                                               121.5         121.5
+Other non-current assets                                69.2          68.8
+Total assets                                         1,395.8       1,356.1
+Liabilities and equity
+Accounts payable                                       150.3         146.6
+Accrued liabilities                                    106.4         104.1
+Current portion of long-term debt                       15.8          15.0
+Total current liabilities                              272.5         265.7
+Long-term debt                                         219.8         225.0
+Other non-current liabilities                           55.3          54.8
+Total liabilities                                      547.6         545.5
+Total stockholders' equity                             848.2         810.6
+Total liabilities and stockholders' equity           1,395.8       1,356.1

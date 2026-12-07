@@ -1,9 +1,45 @@
 Cinder Peak Energy SE
-Quarterly Report, Q2 of Fiscal Year 2025
+QUARTERLY REPORT FOR THE SECOND QUARTER OF 2025
+(unaudited)
 
-Excerpt: condensed financial statements (unaudited)
-
-Condensed Consolidated Statement of Operations
+CONDENSED CONSOLIDATED INCOME STATEMENT
 (in millions of euros)
-                                                   FY2025 Q2
-Revenue                                               165.75
+                                                Three months ended June 30    Six months ended June 30
+                                                        2025          2024          2025          2024
+Revenue                                                167.9         183.3         328.3         357.0
+Cost of sales                                        (120.0)       (128.5)       (234.7)       (250.4)
+Gross profit                                            47.9          54.8          93.6         106.6
+Distribution costs                                    (12.9)        (13.3)        (25.3)        (26.0)
+Administrative expenses                               (13.0)        (13.4)        (25.4)        (26.0)
+Other operating income                                   1.2           0.8           2.3           1.5
+Other operating expenses                               (4.2)         (3.7)         (8.2)         (7.2)
+Finance income                                           1.5           1.4           3.0           2.8
+Finance costs                                          (7.7)         (7.3)        (15.1)        (14.3)
+Profit before tax                                       12.8          19.3          24.9          37.4
+Income tax expense                                     (1.6)         (3.0)         (3.1)         (5.8)
+Profit for the period                                   11.2          16.3          21.8          31.6
+
+CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION
+(in millions of euros)
+                                                     June 30   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                              100.2         103.5
+Accounts receivable, net                               108.0         110.2
+Inventories                                             38.7          40.1
+Other current assets                                    23.5          22.8
+Total current assets                                   270.4         276.6
+Property, plant and equipment, net                     746.4         724.4
+Goodwill                                               131.0         131.0
+Other non-current assets                                69.7          69.0
+Total assets                                         1,217.5       1,201.0
+Liabilities and equity
+Accounts payable                                        91.2          90.2
+Accrued liabilities                                     55.6          54.0
+Current portion of long-term debt                       31.2          30.0
+Total current liabilities                              178.0         174.2
+Long-term debt                                         450.6         438.0
+Other non-current liabilities                           96.3          94.1
+Total liabilities                                      724.9         706.3
+Total equity                                           492.6         494.7
+Total liabilities and equity                         1,217.5       1,201.0

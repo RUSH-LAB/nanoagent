@@ -9,7 +9,7 @@ Someone asks for one figure from a company's reports: which company, which perio
 
 ## Matching
 
-- **Period.** A fiscal year (FY2025) is the annual report's figure for the full year; a quarter (Q2 of FY2025, FY2025 Q2) is that quarterly report's figure. Never answer a quarter with the year's figure or the year with a quarter's. Total assets are measured at the end of the year; "total assets for FY2025" and "at the end of FY2025" are the same figure.
+- **Period.** A fiscal year (FY2025) is the annual report's figure for the full year; a quarter (Q2 of FY2025, FY2025 Q2) is that quarterly report's figure. Never answer a quarter with the year's figure or the year with a quarter's. A quarterly report prints the quarter ("Three months ended") beside the year to date ("Six months ended"); the quarter's figure is the three-month column. Reports also print the prior year beside the current one: take the column headed with the year asked for. Total assets are measured at the end of the year; "total assets for FY2025" and "at the end of FY2025" are the same figure.
 - **Scope.** "The company", "whole company", "consolidated" or no scope at all means the consolidated statements. A named segment ("their Frozen Foods business") means that segment's line in the segment note. Never answer one with the other.
 - **Line.** Revenue, operating income and total assets are the lines with those names. Do not compute a figure the report does not print, and do not take a neighbouring year, quarter or segment instead.
 - **Not printed.** If no line in the pages matches all four, the figure is not reported. A near match is not a match.

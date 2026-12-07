@@ -1,21 +1,57 @@
 Elmstead Packaging Corp.
-Annual Report, Fiscal Year 2025
+ANNUAL REPORT 2025
 
-Excerpt: financial statements
+CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions of US dollars)
+                                                    Year ended December 31
+                                                        2025          2024
+Revenue                                              1,509.2       1,420.6
+Cost of revenue                                      1,120.4       1,058.8
+Gross profit                                           388.8         361.8
+Selling, general and administrative                    196.0         187.4
+Research and development                                21.6          20.2
+Operating income                                       171.2         154.2
+Interest expense, net                                   19.8          20.5
+Income before income taxes                             151.4         133.7
+Provision for income taxes                              34.4          30.2
+Net income                                             117.0         103.5
 
-Consolidated Statement of Operations
-(in thousands of US dollars)
-                                                      FY2025
-Revenue                                              447,610
-Operating income                                    35,880.0
+CONSOLIDATED BALANCE SHEETS
+(in millions of US dollars)
+                                                               December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                               70.2          64.4
+Accounts receivable, net                               195.8         187.0
+Inventories                                            148.6         143.1
+Other current assets                                    25.2          24.1
+Total current assets                                   439.8         418.6
+Property, plant and equipment, net                     547.2         529.0
+Goodwill                                               204.0         204.0
+Other non-current assets                                52.0          51.2
+Total assets                                         1,243.0       1,202.8
+Liabilities and equity
+Accounts payable                                       133.0         128.4
+Accrued liabilities                                     76.5          73.0
+Current portion of long-term debt                       22.5          21.0
+Total current liabilities                              232.0         222.4
+Long-term debt                                         350.5         364.0
+Other non-current liabilities                           64.1          62.8
+Total liabilities                                      646.6         649.2
+Total stockholders' equity                             596.4         553.6
+Total liabilities and stockholders' equity           1,243.0       1,202.8
 
-Consolidated Balance Sheet
-(in thousands of US dollars)
-                                               End of FY2025
-Total assets                                      529,450.00
-
-Note 14. Segment information: revenue by reportable segment
-(in thousands of US dollars)
-                                                      FY2025
-Folding Cartons segment revenue                      258,040
-Flexible Films segment revenue                       189,570
+NOTE 17. SEGMENT INFORMATION
+(in millions of US dollars)
+                                                    Year ended December 31
+                                                        2025          2024
+Revenue
+  Folding Cartons                                      650.4         630.7
+  Flexible Films                                       511.6         488.6
+  Labels                                               347.2         301.3
+  Total revenue                                      1,509.2       1,420.6
+Operating income
+  Folding Cartons                                       79.4          73.9
+  Flexible Films                                        62.4          57.3
+  Labels                                                42.5          35.4
+  Corporate and other                                 (13.1)        (12.4)

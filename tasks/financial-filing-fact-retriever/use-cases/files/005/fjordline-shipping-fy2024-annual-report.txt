@@ -1,20 +1,57 @@
 Fjordline Shipping ASA
-Annual Report, Fiscal Year 2024
+ANNUAL REPORT 2024
 
-Excerpt: financial statements
-
-Consolidated Statement of Operations
+CONSOLIDATED STATEMENTS OF OPERATIONS
 (in millions of euros)
-                                                      FY2024
-Revenue                                                912.4
-Operating income                                       57.10
+                                                    Year ended December 31
+                                                        2024          2023
+Revenue                                                912.4         889.0
+Cost of revenue                                        661.0         640.5
+Gross profit                                           251.4         248.5
+Selling, general and administrative                    154.2         147.2
+Research and development                                40.1          38.0
+Operating income                                        57.1          63.3
+Interest expense, net                                   22.6          21.5
+Income before income taxes                              34.5          41.8
+Provision for income taxes                               9.8          10.4
+Net income                                              24.7          31.4
 
-Consolidated Balance Sheet
+CONSOLIDATED BALANCE SHEETS
 (in millions of euros)
-                                               End of FY2024
-Total assets                                         2,210.0
+                                                               December 31
+                                                        2024          2023
+Assets
+Cash and cash equivalents                              151.5         140.2
+Accounts receivable, net                               116.4         111.8
+Inventories                                             22.2          21.4
+Other current assets                                    34.1          33.0
+Total current assets                                   324.2         306.4
+Property, plant and equipment, net                   1,720.6       1,684.0
+Goodwill                                               112.0         112.0
+Other non-current assets                               110.4         106.6
+Total assets                                         2,267.2       2,209.0
+Liabilities and equity
+Accounts payable                                       135.5         131.0
+Accrued liabilities                                     94.8          90.5
+Current portion of long-term debt                       74.0          71.0
+Total current liabilities                              304.3         292.5
+Long-term debt                                         935.0         912.0
+Other non-current liabilities                          130.1         126.0
+Total liabilities                                    1,369.4       1,330.5
+Total equity                                           897.8         878.5
+Total liabilities and equity                         2,267.2       2,209.0
 
-Note 14. Segment information: revenue by reportable segment
+NOTE 4. SEGMENT INFORMATION
 (in millions of euros)
-                                                      FY2024
-Ferries segment revenue                                388.9
+                                                    Year ended December 31
+                                                        2024          2023
+Revenue
+  Ferries                                              388.6         374.2
+  Cargo                                                406.9         401.8
+  Port Services                                        116.9         113.0
+  Total revenue                                        912.4         889.0
+Operating income
+  Ferries                                               28.4          30.5
+  Cargo                                                 29.7          32.7
+  Port Services                                          8.7           9.3
+  Corporate and other                                  (9.7)         (9.2)

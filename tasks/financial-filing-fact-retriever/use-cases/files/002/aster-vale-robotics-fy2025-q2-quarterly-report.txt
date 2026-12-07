@@ -1,9 +1,43 @@
 Aster Vale Robotics, Inc.
-Quarterly Report, Q2 of Fiscal Year 2025
+QUARTERLY REPORT FOR THE SECOND QUARTER OF 2025
+(unaudited)
 
-Excerpt: condensed financial statements (unaudited)
-
-Condensed Consolidated Statement of Operations
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS
 (in millions of US dollars)
-                                                   FY2025 Q2
-Revenue                                               351.25
+                                                Three months ended June 30    Six months ended June 30
+                                                        2025          2024          2025          2024
+Revenue                                                412.5         360.6         798.4         710.6
+Cost of revenue                                        244.6         214.9         473.4         423.6
+Gross profit                                           167.9         145.7         325.0         287.0
+Selling, general and administrative                     70.4          62.7         136.3         123.6
+Research and development                                43.4          38.3          84.0          75.5
+Operating income                                        54.1          44.7         104.7          87.9
+Interest expense, net                                    1.9           2.1           3.6           4.2
+Income before income taxes                              52.2          42.6         101.1          83.7
+Provision for income taxes                              12.4           9.9          24.0          19.5
+Net income                                              39.8          32.7          77.1          64.2
+
+CONDENSED CONSOLIDATED BALANCE SHEETS
+(in millions of US dollars)
+                                                     June 30   December 31
+                                                        2025          2024
+Assets
+Cash and cash equivalents                              270.5         238.8
+Accounts receivable, net                               287.2         270.1
+Inventories                                            209.0         201.5
+Other current assets                                    46.3          45.2
+Total current assets                                   813.0         755.6
+Property, plant and equipment, net                     431.4         410.2
+Goodwill                                               121.5         121.5
+Other non-current assets                                69.6          68.8
+Total assets                                         1,435.5       1,356.1
+Liabilities and equity
+Accounts payable                                       154.0         146.6
+Accrued liabilities                                    108.7         104.1
+Current portion of long-term debt                       16.5          15.0
+Total current liabilities                              279.2         265.7
+Long-term debt                                         214.5         225.0
+Other non-current liabilities                           55.9          54.8
+Total liabilities                                      549.6         545.5
+Total stockholders' equity                             885.9         810.6
+Total liabilities and stockholders' equity           1,435.5       1,356.1

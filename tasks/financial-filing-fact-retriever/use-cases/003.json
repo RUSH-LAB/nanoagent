@@ -3,8 +3,8 @@
   "verifier": "verifiers/verifier_003.py",
   "files": {
     "cinder-peak-energy-fy2024-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2024-annual-report.txt",
-    "cinder-peak-energy-fy2024-q4-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2024-q4-quarterly-report.txt",
     "cinder-peak-energy-fy2025-annual-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-annual-report.txt",
+    "cinder-peak-energy-fy2025-q1-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-q1-quarterly-report.txt",
     "cinder-peak-energy-fy2025-q2-quarterly-report.txt": "use-cases/files/003/cinder-peak-energy-fy2025-q2-quarterly-report.txt"
   }
 }
