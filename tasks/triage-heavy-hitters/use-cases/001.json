@@ -1,5 +1,5 @@
 {
-  "prompt": "Error rate alarm went off. I've attached the access log export from the load balancer. Which endpoint are the 5xx errors coming from, and is it one of our high-traffic endpoints (10% or more of all requests)?",
+  "prompt": "Our error rate alarm went off this afternoon and the checkout team swears it isn't them. I've attached the load balancer's access log export from 1pm to 5pm UTC. Which endpoint are the 5xx errors coming from, and is it one of our high-traffic endpoints (10% or more of all requests)?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
     "access_log.csv": "use-cases/files/001/access_log.csv"

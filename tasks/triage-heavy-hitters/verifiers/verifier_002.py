@@ -1,4 +1,4 @@
-"""Use case 002 of triage-heavy-hitters: the student's log for seed 16, 8000 requests."""
+"""Use case 002 of triage-heavy-hitters: 8089 requests to 7 routes, high traffic from 10% of them."""
 
 from triage import check_hotspot, hotspot_lines
 

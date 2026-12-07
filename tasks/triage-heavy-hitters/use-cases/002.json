@@ -1,5 +1,5 @@
 {
-  "prompt": "We got paged for a spike in server errors overnight. Here's the access log for the day. Can you find the endpoint behind most of the 5xx responses, how many it served, and whether it's a big-traffic endpoint for us, meaning at least a tenth of all requests?",
+  "prompt": "We got paged for a spike in server errors on the news site overnight. Here's the access log from 10pm to 8am. Can you find the endpoint behind most of the 5xx responses, how many it served, and whether it's a big-traffic endpoint for us, meaning at least a tenth of all requests?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
     "access_log.csv": "use-cases/files/002/access_log.csv"
