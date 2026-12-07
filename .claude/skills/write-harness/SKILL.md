@@ -60,6 +60,8 @@ mcp_servers:
 
 A server that fails to start fails the run, whatever the base.
 
+On claude and codex a variant with MCP tools pays for them on every run: a tool_search call before the model can use a tool, and the extra tool definitions in every model call, even when the tool is never called. Weigh an efficiency idea built as an MCP tool against that cost, or build it on pi, hermes or dsh, which don't defer.
+
 **Run it.** The variant's version is its base's release and the code hash of its folder's git-tracked files, e.g. `1.8.0+e080b5ce`. So `git add harnesses/<name>` before running (an untracked folder fails, naming the reason), and every edit to it makes a new version:
 
 ```bash
