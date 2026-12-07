@@ -1,5 +1,5 @@
 {
-  "prompt": "Here's a bigger batch, 20 calls in api_log.jsonl, with references.json holding the reference outputs of the four models we know. I need the full audit as audit.csv, one row per call in log order.",
+  "prompt": "Here's a bigger batch, 20 calls in api_log.jsonl, with references.json holding the reference outputs of the four models we know. I need the full audit as audit.csv.",
   "verifier": "verifiers/verifier_005.py",
   "files": {
     "references.json": "use-cases/files/005/references.json",
