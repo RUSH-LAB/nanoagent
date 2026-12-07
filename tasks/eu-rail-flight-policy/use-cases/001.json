@@ -1,0 +1,8 @@
+{
+  "prompt": "Camille Bernard wrote in: \"Could you book me a flight from Paris to Amsterdam on 19 January for the users' group the next morning? I simply prefer flying.\" For what it's worth, the train for that trip is 505 km, €109 in first class and about 3 hours 20. Her mission record and the flight search are attached. What do we do?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip.json": "use-cases/files/001/trip.json",
+    "offers.json": "use-cases/files/001/offers.json"
+  }
+}

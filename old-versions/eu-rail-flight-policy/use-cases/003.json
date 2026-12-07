@@ -1,8 +1,0 @@
-{
-  "prompt": "Elodie's last workshop session in Madrid ends 15:00 on 11 December and she wants to fly back to Paris that evening. Record: trip.json. Flights: offers.json. Pick the ticket please.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "trip.json": "use-cases/files/003/trip.json",
-    "offers.json": "use-cases/files/003/offers.json"
-  }
-}

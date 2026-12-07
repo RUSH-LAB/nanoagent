@@ -1,8 +1,0 @@
-{
-  "prompt": "pablo navarro wants his seat to Rome on 3 March for the rail safety conference on the 4th (five people from his DG are going). trip.json + offers.json attached",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "trip.json": "use-cases/files/004/trip.json",
-    "offers.json": "use-cases/files/004/offers.json"
-  }
-}

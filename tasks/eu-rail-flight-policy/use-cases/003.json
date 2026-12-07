@@ -1,0 +1,8 @@
+{
+  "prompt": "roberto conti just pinged me: \"My head of unit has signed my mission order for the Paris meeting on 18 February. Please book the cheapest ticket on the 17th now, before prices go up.\" trip.json and offers.json are his record and the search. ok to go ahead?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip.json": "use-cases/files/003/trip.json",
+    "offers.json": "use-cases/files/003/offers.json"
+  }
+}

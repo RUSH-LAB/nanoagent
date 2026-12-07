@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you sort out Elodie Martin's flight home? She says: \"My last meeting at the Madrid workshop ends at 15:00 on 11 December. Please book my flight back to Paris that day.\" Mission record and search results are in the folder.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip.json": "use-cases/files/004/trip.json",
+    "offers.json": "use-cases/files/004/offers.json"
+  }
+}

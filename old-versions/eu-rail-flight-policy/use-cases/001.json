@@ -1,8 +1,0 @@
-{
-  "prompt": "Camille Bernard asks: \"Could you book me a flight from Paris to Amsterdam on 19 January for the users' group the next morning? I simply prefer flying. If the guide says I should take the train, tell me and I'll arrange the train myself.\" Her trip record is trip.json, the search is offers.json.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "trip.json": "use-cases/files/001/trip.json",
-    "offers.json": "use-cases/files/001/offers.json"
-  }
-}

@@ -1,0 +1,95 @@
+[
+  {
+    "offer_id": "HAC4-NE5G",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 13400,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 2380",
+        "origin": "FCO",
+        "destination": "CDG",
+        "depart_local": "2027-02-17 09:40",
+        "arrive_local": "2027-02-17 11:45",
+        "depart_utc": "2027-02-17 08:40",
+        "arrive_utc": "2027-02-17 10:45",
+        "scheduled_minutes": 125
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 125,
+    "elapsed_minutes": 125,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "N4TP-FREM",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 12800,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 1965",
+        "origin": "FCO",
+        "destination": "CDG",
+        "depart_local": "2027-02-17 13:15",
+        "arrive_local": "2027-02-17 15:20",
+        "depart_utc": "2027-02-17 12:15",
+        "arrive_utc": "2027-02-17 14:20",
+        "scheduled_minutes": 125
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 125,
+    "elapsed_minutes": 125,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  },
+  {
+    "offer_id": "RRRB-T7PT",
+    "carrier": "Air France",
+    "trip_type": "ONE_WAY",
+    "cabin": "ECONOMY",
+    "fare_cents": 14600,
+    "seats_available": true,
+    "refundable": false,
+    "stops": 0,
+    "segments": [
+      {
+        "flight_number": "AF 2685",
+        "origin": "FCO",
+        "destination": "CDG",
+        "depart_local": "2027-02-17 17:50",
+        "arrive_local": "2027-02-17 19:55",
+        "depart_utc": "2027-02-17 16:50",
+        "arrive_utc": "2027-02-17 18:55",
+        "scheduled_minutes": 125
+      }
+    ],
+    "layover_minutes": [],
+    "stopover_nights": [],
+    "flying_minutes": 125,
+    "elapsed_minutes": 125,
+    "return_segments": [],
+    "return_layover_minutes": [],
+    "return_stopover_nights": [],
+    "return_flying_minutes": 0,
+    "return_elapsed_minutes": 0
+  }
+]
