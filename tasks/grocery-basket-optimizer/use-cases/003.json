@@ -1,0 +1,7 @@
+{
+  "prompt": "For Saturday's party we need 12 litres of sparkling water and 5 kg of ice. Can I get it all in one delivery order, and if so what's cheapest? Listings attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "delivery-app.txt": "use-cases/files/003/delivery-app.txt"
+  }
+}

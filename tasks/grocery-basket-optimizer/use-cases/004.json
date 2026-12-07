@@ -1,0 +1,7 @@
+{
+  "prompt": "Restocking the office kitchen. We need 3 kg of Fairtrade coffee beans (company policy) and 6 litres of semi-skimmed milk. Cheapest way to do it from these results?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "office-order.txt": "use-cases/files/004/office-order.txt"
+  }
+}

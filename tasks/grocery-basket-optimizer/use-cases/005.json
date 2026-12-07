@@ -1,0 +1,7 @@
+{
+  "prompt": "My mum's staying for a week and she only eats eggs that are both organic and free range, and her oats have to be gluten free. So I need 18 eggs and 1 kg of oats. I saved the search results, what should I order?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "results.txt": "use-cases/files/005/results.txt"
+  }
+}

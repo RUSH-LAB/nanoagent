@@ -1,0 +1,7 @@
+{
+  "prompt": "Doing the grocery order for this weekend's baking. I need 10 free-range eggs, 1.5 litres of lactose-free milk and 2 kg of flour. I copied what the app shows into the attached file, they've got per-order limits on a lot of things this week. What's the cheapest way to get it all?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "search-results.txt": "use-cases/files/001/search-results.txt"
+  }
+}
