@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm moving to Tokyo next month and my parents are nervous. My dad worked there in 2005, so could you pull every magnitude 5.0 or above quake within 200 km of the city during that year from USGS, and tell me the strongest one and the one closest to the city?",
+  "verifier": "verifiers/verifier_008.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

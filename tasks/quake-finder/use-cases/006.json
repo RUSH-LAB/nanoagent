@@ -1,0 +1,7 @@
+{
+  "prompt": "My grandmother lived through the Chi-Chi earthquake in 1999 and says the shaking went on for weeks afterwards. For my school project about her story I want the real numbers: every quake of magnitude 6.0 or more within 200 km of Taipei that year, from the USGS catalogue, and which one was the biggest and which the nearest.",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

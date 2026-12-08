@@ -1,0 +1,7 @@
+{
+  "prompt": "Cabin weekend expenses are in the attached sheet. Can you work out who owes whom? As few transfers as possible please, half of us only met that weekend and nobody wants a chain of payments.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "expenses.csv": "use-cases/files/007/expenses.csv"
+  }
+}

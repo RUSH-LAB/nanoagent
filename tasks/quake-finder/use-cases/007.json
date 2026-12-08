@@ -1,0 +1,7 @@
+{
+  "prompt": "With Eyjafjallajökull erupting in 2010, did Reykjavik itself get any earthquakes of magnitude 5 or more within 100 km that year? Going by USGS, and tell me the biggest and the closest if there were any.",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

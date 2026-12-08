@@ -1,0 +1,4 @@
+{
+  "prompt": "I need a validation pattern for the discount percentage in our pricing admin. It's a number from 0 to 100 with at most two decimal places, like 15, 12.5 or 7.25. No leading zeros except a lone 0 before the decimal point, so 0.5 is fine but 05 and .5 aren't, and no dot without digits after it. Nothing over 100: 100, 100.0 and 100.00 are fine, 100.01 is not.",
+  "verifier": "verifiers/verifier_009.py"
+}

@@ -1,0 +1,41 @@
+Date,Time,Mode,From,To,Zones,Status
+Mon 21 Sep 2026,10:20,Train,Quayside,Northgate,2,Completed
+Mon 21 Sep 2026,12:28,Bus,Dock Street,Riverbend,2,Completed
+Mon 21 Sep 2026,12:54,Train,Riverbend,Civic Centre,2,Completed
+Tue 22 Sep 2026,08:11,Bus,Birch Lane,Market Square,2,Completed
+Tue 22 Sep 2026,08:34,Train,Market Square,Copper Bay,3,Completed
+Wed 23 Sep 2026,09:31,Bus,Orchard Way,Civic Centre,2,Completed
+Wed 23 Sep 2026,09:39,Train,Civic Centre,Copper Bay,3,Completed
+Wed 23 Sep 2026,12:44,Train,Saltmarsh,Riverbend,2,Completed
+Wed 23 Sep 2026,14:46,Train,Copper Bay,Civic Centre,3,Completed
+Thu 24 Sep 2026,09:11,Train,Quayside,Saltmarsh,3,Completed
+Thu 24 Sep 2026,09:12,Train,Saltmarsh,Quayside,3,Completed
+Thu 24 Sep 2026,13:27,Train,Elm Park,Northgate,1,Completed
+Thu 24 Sep 2026,17:24,Bus,Orchard Way,Civic Centre,2,Completed
+Thu 24 Sep 2026,17:37,Train,Civic Centre,Market Square,1,Completed
+Fri 25 Sep 2026,08:49,Bus,Dock Street,Elm Park,2,Completed
+Sat 26 Sep 2026,09:57,Bus,Birch Lane,Saltmarsh,2,Completed
+Sat 26 Sep 2026,10:24,Train,Saltmarsh,Elm Park,2,Completed
+Mon 28 Sep 2026,08:13,Train,Fernhill,Saltmarsh,1,Completed
+Mon 28 Sep 2026,10:09,Bus,Bell Row,Elm Park,2,Completed
+Mon 28 Sep 2026,13:05,Bus,Kiln Street,Quayside,3,Completed
+Mon 28 Sep 2026,14:05,Train,Quayside,Riverbend,2,Completed
+Tue 29 Sep 2026,08:57,Bus,Dock Street,Saltmarsh,3,Completed
+Tue 29 Sep 2026,10:13,Train,Northgate,Elm Park,1,Completed
+Wed 30 Sep 2026,07:43,Bus,Dock Street,Saltmarsh,3,Completed
+Wed 30 Sep 2026,07:51,Train,Saltmarsh,Civic Centre,3,Completed
+Wed 30 Sep 2026,09:49,Bus,Kiln Street,Market Square,3,Completed
+Wed 30 Sep 2026,10:05,Train,Market Square,Fernhill,3,Completed
+Wed 30 Sep 2026,12:59,Bus,Bell Row,Fernhill,3,Completed
+Wed 30 Sep 2026,14:55,Bus,Kiln Street,Civic Centre,3,Completed
+Wed 30 Sep 2026,15:32,Train,Civic Centre,Saltmarsh,3,Completed
+Wed 30 Sep 2026,16:10,Train,Riverbend,Copper Bay,2,Completed
+Thu 1 Oct 2026,07:13,Train,Quayside,Market Square,1,Completed
+Fri 2 Oct 2026,08:29,Bus,Mill Road,Riverbend,2,Completed
+Fri 2 Oct 2026,18:30,Train,Quayside,Saltmarsh,3,Completed
+Sat 3 Oct 2026,07:41,Bus,Dock Street,Quayside,1,Completed
+Sat 3 Oct 2026,11:12,Bus,Kiln Street,Civic Centre,3,Completed
+Sat 3 Oct 2026,11:18,Train,Civic Centre,Riverbend,2,Completed
+Sun 4 Oct 2026,08:24,Train,Copper Bay,Northgate,2,Completed
+Sun 4 Oct 2026,09:50,Bus,Dock Street,Fernhill,3,Completed
+Sun 4 Oct 2026,10:51,Train,Fernhill,Quayside,3,Completed

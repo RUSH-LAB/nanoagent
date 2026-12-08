@@ -1,0 +1,8 @@
+{
+  "prompt": "Three weeks of travel on Kestrel Ridge Lines are in the export I attached, along with their fares page. What should each travel day have cost, and what's the total?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "kestrel-ridge-trip-history.csv": "use-cases/files/009/kestrel-ridge-trip-history.csv",
+    "kestrel-ridge-fares.html": "use-cases/files/009/kestrel-ridge-fares.html"
+  }
+}

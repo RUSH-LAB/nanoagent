@@ -1,0 +1,8 @@
+{
+  "prompt": "Valemont Metro took $151.00 from my bank account for these three weeks of trips, which seems like a lot. I've attached my trip history and their fares page. What should I have been charged each day, and in total?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "valemont-metro-trip-history.csv": "use-cases/files/010/valemont-metro-trip-history.csv",
+    "valemont-metro-fares.html": "use-cases/files/010/valemont-metro-fares.html"
+  }
+}
