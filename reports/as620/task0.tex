@@ -1,0 +1,139 @@
+\paragraph{vc-data-normalizer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 28,147 & 43,711 & 2,376 & 9/10 & 9.9 \\
+deepseek-v4.1-flash-1017 & codex & 20,493 & 24,766 & 2,246 & 9/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & hermes & 39,795 & 50,362 & 1,839 & 10/10 & 8.8 \\
+deepseek-v4.1-flash-1017 & pi & 6,511 & 10,467 & 1,461 & 29/30 & 5.2 \\
+deepseek-v4.1-flash-1017 & dsh & 23,603 & 30,379 & 1,444 & 9/10 & 7.5 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,188 & 9,607 & 1,482 & 29/30 & 5.2 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 10,534 & 15,219 & 2,079 & 30/30 & 6.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, claude, case 008: got 'Fernway: USD,750,000, pre-seed, Fall 2023', expected 'Fernway: \$750,000, pre-seed, Fall 2023'; deepseek-v4.1-flash-1017, codex, case 002: got 'Brightloom: \$1,200,000, seed, Spring 2024', expected 'Brightloom: \$1,200,000, seed, Spring 2025'; deepseek-v4.1-flash-1017, pi, case 004: got 'Total: \$56,008,000', expected 'Total: \$56,908,000'; deepseek-v4.1-flash-1017, dsh, case 001: got 'Aurora Health: \$21,600,000, seed, Spring 2013', expected 'Aurora Health: \$21,600,000, seed, Summer 2013'; deepseek-v4.1-flash-1017, pi-sketch, case 002: got 'Mosaic Legal: undisclosed, seed, Summer 2024', expected 'Mosaic Legal: undisclosed, round unknown, Summer 2024'.
+
+\paragraph{vc-yc-extractor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 62,592 & 80,823 & 2,559 & 10/10 & 13.0 \\
+deepseek-v4.1-flash-1017 & codex & 48,358 & 57,284 & 2,096 & 9/10 & 11.0 \\
+deepseek-v4.1-flash-1017 & hermes & 107,469 & 121,816 & 2,472 & 10/10 & 14.6 \\
+deepseek-v4.1-flash-1017 & pi & 22,959 & 32,047 & 2,261 & 30/30 & 9.8 \\
+deepseek-v4.1-flash-1017 & dsh & 51,635 & 59,705 & 1,818 & 10/10 & 10.8 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 30,665 & 40,784 & 2,327 & 30/30 & 9.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 32,836 & 42,931 & 2,419 & 30/30 & 9.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{vc-graph-builder.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 11,674 & 27,108 & 1,091 & 10/10 & 6.8 \\
+deepseek-v4.1-flash-1017 & codex & 15,437 & 19,428 & 1,146 & 10/10 & 4.7 \\
+deepseek-v4.1-flash-1017 & hermes & 39,795 & 51,182 & 1,131 & 10/10 & 8.0 \\
+deepseek-v4.1-flash-1017 & pi & 2,658 & 8,493 & 1,009 & 30/30 & 3.9 \\
+deepseek-v4.1-flash-1017 & dsh & 15,744 & 20,339 & 862 & 10/10 & 5.4 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,491 & 10,747 & 1,138 & 30/30 & 4.3 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 6,528 & 11,525 & 1,214 & 30/30 & 4.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{vc-query-evaluator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 21,171 & 37,538 & 1,485 & 10/10 & 7.4 \\
+deepseek-v4.1-flash-1017 & codex & 19,430 & 23,723 & 1,134 & 10/10 & 6.1 \\
+deepseek-v4.1-flash-1017 & hermes & 40,026 & 51,200 & 780 & 10/10 & 8.8 \\
+deepseek-v4.1-flash-1017 & pi & 4,659 & 11,376 & 972 & 30/30 & 4.6 \\
+deepseek-v4.1-flash-1017 & dsh & 29,261 & 33,076 & 1,196 & 10/10 & 7.4 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,397 & 11,946 & 1,023 & 28/30 & 4.4 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 9,604 & 14,530 & 1,299 & 30/30 & 5.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi-sketch, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; deepseek-v4.1-flash-1017, pi-sketch, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{vc-report-generator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 13,478 & 28,978 & 906 & 10/10 & 5.7 \\
+deepseek-v4.1-flash-1017 & codex & 19,226 & 23,452 & 1,091 & 10/10 & 6.5 \\
+deepseek-v4.1-flash-1017 & hermes & 41,101 & 52,149 & 1,043 & 10/10 & 9.0 \\
+deepseek-v4.1-flash-1017 & pi & 5,039 & 11,237 & 980 & 30/30 & 4.3 \\
+deepseek-v4.1-flash-1017 & dsh & 15,859 & 19,317 & 584 & 10/10 & 4.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 6,396 & 12,136 & 1,081 & 30/30 & 4.2 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 8,555 & 13,884 & 1,211 & 30/30 & 5.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{web-log-parser.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 15,910 & 31,894 & 1,349 & 10/10 & 7.1 \\
+deepseek-v4.1-flash-1017 & codex & 17,997 & 22,270 & 1,390 & 10/10 & 7.1 \\
+deepseek-v4.1-flash-1017 & hermes & 29,261 & 40,343 & 911 & 10/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & pi & 5,124 & 9,964 & 995 & 27/30 & 4.2 \\
+deepseek-v4.1-flash-1017 & dsh & 15,526 & 18,646 & 894 & 10/10 & 5.0 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,487 & 10,820 & 1,122 & 30/30 & 4.4 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 6,955 & 12,060 & 1,168 & 29/30 & 5.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 005: the answer has 'upstream error: 3' where 'upstream error: 4' belongs; deepseek-v4.1-flash-1017, pi, case 005: the answer has 'upstream error: 3' where 'upstream error: 4' belongs; deepseek-v4.1-flash-1017, pi, case 005: the answer has 'upstream error: 3' where 'upstream error: 4' belongs; deepseek-v4.1-flash-1017, pi-sketch-v2, case 005: the answer has 'upstream error: 3' where 'upstream error: 4' belongs.
+
+\paragraph{identifier-validator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 30,080 & 44,844 & 2,226 & 10/10 & 10.2 \\
+deepseek-v4.1-flash-1017 & codex & 18,150 & 22,198 & 1,736 & 10/10 & 7.3 \\
+deepseek-v4.1-flash-1017 & hermes & 28,493 & 38,919 & 1,058 & 10/10 & 7.9 \\
+deepseek-v4.1-flash-1017 & pi & 6,161 & 10,085 & 1,468 & 29/30 & 6.3 \\
+deepseek-v4.1-flash-1017 & dsh & 23,488 & 26,329 & 1,464 & 9/10 & 7.6 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 6,622 & 11,426 & 1,530 & 30/30 & 6.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 7,782 & 12,232 & 1,513 & 27/30 & 6.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 009: results.csv has 'MT84MALT011000012345MTLCAST001S,yes,none,97' where 'MT84MALT011000012345MTLCAST001S,yes,none,84' belongs; deepseek-v4.1-flash-1017, dsh, case 010: the answer has 'Normalized: IE29AIBK93115221345678' where 'Normalized: IE29AIBK93115212345678' belongs; deepseek-v4.1-flash-1017, pi-sketch-v2, case 010: the answer has 'Normalized: IE29AIBK93115221345678' where 'Normalized: IE29AIBK93115212345678' belongs; deepseek-v4.1-flash-1017, pi-sketch-v2, case 010: the answer has 'Normalized: IE29AIBK93115221345678' where 'Normalized: IE29AIBK93115212345678' belongs; deepseek-v4.1-flash-1017, pi-sketch-v2, case 010: the answer has 'Normalized: IE29AIBK93115221345678' where 'Normalized: IE29AIBK93115212345678' belongs.
+
+\paragraph{rrule-expander.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 17,600 & 32,616 & 851 & 10/10 & 5.9 \\
+deepseek-v4.1-flash-1017 & codex & 16,077 & 19,186 & 763 & 10/10 & 4.8 \\
+deepseek-v4.1-flash-1017 & hermes & 33,075 & 43,378 & 618 & 10/10 & 6.4 \\
+deepseek-v4.1-flash-1017 & pi & 1,779 & 7,260 & 682 & 30/30 & 3.6 \\
+deepseek-v4.1-flash-1017 & dsh & 14,630 & 20,421 & 582 & 10/10 & 4.8 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 3,443 & 7,989 & 693 & 30/30 & 3.6 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 3,635 & 8,088 & 742 & 30/30 & 3.5 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{sqlite-query-writer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 23,437 & 38,571 & 654 & 10/10 & 5.7 \\
+deepseek-v4.1-flash-1017 & codex & 20,557 & 23,771 & 791 & 10/10 & 5.0 \\
+deepseek-v4.1-flash-1017 & hermes & 41,011 & 51,166 & 536 & 10/10 & 6.4 \\
+deepseek-v4.1-flash-1017 & pi & 3,486 & 10,188 & 609 & 30/30 & 3.9 \\
+deepseek-v4.1-flash-1017 & dsh & 21,939 & 24,249 & 470 & 10/10 & 4.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,060 & 9,684 & 587 & 30/30 & 3.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 4,548 & 8,953 & 600 & 30/30 & 3.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{contact-deduplicator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 26,662 & 41,777 & 2,257 & 10/10 & 9.4 \\
+deepseek-v4.1-flash-1017 & codex & 20,518 & 25,223 & 2,413 & 10/10 & 9.3 \\
+deepseek-v4.1-flash-1017 & hermes & 37,850 & 48,587 & 1,566 & 10/10 & 9.2 \\
+deepseek-v4.1-flash-1017 & pi & 5,167 & 9,395 & 1,523 & 30/30 & 5.7 \\
+deepseek-v4.1-flash-1017 & dsh & 18,906 & 21,490 & 1,392 & 10/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & pi-sketch & 5,675 & 10,545 & 1,531 & 30/30 & 5.7 \\
+deepseek-v4.1-flash-1017 & pi-sketch-v2 & 7,339 & 12,204 & 1,650 & 30/30 & 6.1 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
