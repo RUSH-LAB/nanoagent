@@ -1,0 +1,7 @@
+{
+  "prompt": "We gave an LRU cache as the take-home for our backend opening, and two candidates sent in solutions that look awfully alike once you ignore the variable names. I'd like to compare them structurally. Could you do Jordan's first and write the 4-shingles of its syntax tree to shingles.csv? I'll send the other one afterwards.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "jordan_lru.py": "use-cases/files/007/jordan_lru.py"
+  }
+}

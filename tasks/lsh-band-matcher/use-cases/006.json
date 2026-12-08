@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I run the web desk at a small paper in eastern Kentucky and I'm trying to get our duplicate checker to stop us from publishing the same wire story three times. I exported the MinHash signatures for everything from this morning's storm coverage, it's the file in this folder. Each one has 100 values and the checker cuts them into 20 bands of 5 rows. Before I push the 10:18 AP update, ap-kyw-0611-storm-1018, can you tell me which of our stories would come up as candidates against it, and in which bands?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/006/signatures.jsonl"
+  }
+}

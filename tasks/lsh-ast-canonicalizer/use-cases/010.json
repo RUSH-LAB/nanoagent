@@ -1,0 +1,7 @@
+{
+  "prompt": "One of the volunteers at our library wrote loans.py, and the community college course she's taking wants every final project handed in along with a canonicalized copy for their similarity checker. She asked me to help. Can you make that copy for her?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "loans.py": "use-cases/files/010/loans.py"
+  }
+}

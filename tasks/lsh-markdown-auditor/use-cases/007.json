@@ -1,0 +1,7 @@
+{
+  "prompt": "My manager sent this over: \"New hires keep copying the examples from the dataclasses onboarding page and getting errors. Can someone sanity check the code on that page?\" I've attached the page. Which of its Python blocks are fine, which are broken, and where?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "dataclasses.md": "use-cases/files/007/dataclasses.md"
+  }
+}
