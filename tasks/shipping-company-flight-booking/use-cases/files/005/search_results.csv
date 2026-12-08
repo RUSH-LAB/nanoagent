@@ -1,10 +1,10 @@
-Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+12d>work|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1180.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m,0.00
-{{+12d>work|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4480.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m,0.00
-{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
-{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
-{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
-{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
-{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
-{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
-{{+12d>work|%Y%m%d}}-06,ANA,Scheduled,Business,4920.00,NH 177,SEA,{{+12d>work}} 12:15,NRT,{{+12d>work+1d}} 14:20,10h 05m,0.00
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+12d>work|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1180.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m
+{{+12d>work|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4480.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m
+{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m
+{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m
+{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m
+{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m
+{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m
+{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m
+{{+12d>work|%Y%m%d}}-06,ANA,Scheduled,Business,4920.00,NH 177,SEA,{{+12d>work}} 12:15,NRT,{{+12d>work+1d}} 14:20,10h 05m

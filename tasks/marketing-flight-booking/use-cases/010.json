@@ -1,5 +1,5 @@
 {
-  "prompt": "For the agency summit in Orlando: 21 of our people from four agencies want to fly O'Hare to Orlando together on {{+28d>work|%B %-d}}, around 8 in the morning. No more than six come from any one agency, and every agency has well over a hundred staff. Fares attached. Which flight should we put the group on?",
+  "prompt": "For the agency summit in Orlando: 21 people from our agency's Chicago office want to fly O'Hare to Orlando together on {{+28d>work|%B %-d}}, around 8 in the morning. They come from five departments, no more than six from any one, and every department has more than 60 staff. Fares attached. Which flight should we put the group on?",
   "verifier": "verifiers/verifier_010.py",
   "dates": "relative",
   "files": {

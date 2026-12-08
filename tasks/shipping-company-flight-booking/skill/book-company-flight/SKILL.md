@@ -19,9 +19,9 @@ Explain briefly what in the policy decided it, then end your reply with `<answer
 - `FREQUENCY`: the trip comes too soon after a previous trip of the same kind;
 - `DISTANCE`: the trip is too short for the policy to pay for a flight;
 - `ADVANCE_PURCHASE`: the booking is too close to departure, which the policy does not allow;
-- `APPROVAL`: an approval the policy requires is not given;
+- `APPROVAL`: an approval the policy requires is not given, other than one for the destination;
 - `GROUP_TRAVEL`: too many travellers of a kind would be on the same flight;
-- `DESTINATION`: the policy does not allow travel to the destination;
+- `DESTINATION`: the policy does not allow travel to the destination, or allows it only with an approval that is not given;
 - `NO_COMPLIANT_FLIGHT`: none of the above, but no option in the search results meets the policy.
 
 ```

@@ -1,7 +1,7 @@
-Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+18d>work|%Y%m%d}}-01,KLM,Scheduled,Economy,690.00,KL 642,EWR,{{+18d>work}} 18:10,AMS,{{+18d>work+1d}} 07:25,7h 15m,0.00
-{{+18d>work|%Y%m%d}}-02,KLM,Scheduled,Business,3100.00,KL 642,EWR,{{+18d>work}} 18:10,AMS,{{+18d>work+1d}} 07:25,7h 15m,0.00
-{{+18d>work|%Y%m%d}}-03,United Airlines,Scheduled,Economy,655.00,UA 70,EWR,{{+18d>work}} 21:00,AMS,{{+18d>work+1d}} 10:20,7h 20m,0.00
-{{+18d>work|%Y%m%d}}-04,United Airlines,Scheduled,Business,2890.00,UA 70,EWR,{{+18d>work}} 21:00,AMS,{{+18d>work+1d}} 10:20,7h 20m,0.00
-{{+18d>work|%Y%m%d}}-05,Icelandair,Scheduled,Business,1650.00,FI 622,EWR,{{+18d>work}} 20:00,KEF,{{+18d>work+1d}} 05:35,5h 35m,0.00
-{{+18d>work|%Y%m%d}}-05,Icelandair,Scheduled,Business,1650.00,FI 502,KEF,{{+18d>work+1d}} 07:40,AMS,{{+18d>work+1d}} 12:55,3h 15m,0.00
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+18d>work|%Y%m%d}}-01,KLM,Scheduled,Economy,690.00,KL 642,EWR,{{+18d>work}} 18:10,AMS,{{+18d>work+1d}} 07:25,7h 15m
+{{+18d>work|%Y%m%d}}-02,KLM,Scheduled,Business,3100.00,KL 642,EWR,{{+18d>work}} 18:10,AMS,{{+18d>work+1d}} 07:25,7h 15m
+{{+18d>work|%Y%m%d}}-03,United Airlines,Scheduled,Economy,655.00,UA 70,EWR,{{+18d>work}} 21:00,AMS,{{+18d>work+1d}} 10:20,7h 20m
+{{+18d>work|%Y%m%d}}-04,United Airlines,Scheduled,Business,2890.00,UA 70,EWR,{{+18d>work}} 21:00,AMS,{{+18d>work+1d}} 10:20,7h 20m
+{{+18d>work|%Y%m%d}}-05,Icelandair,Scheduled,Business,1650.00,FI 622,EWR,{{+18d>work}} 20:00,KEF,{{+18d>work+1d}} 05:35,5h 35m
+{{+18d>work|%Y%m%d}}-05,Icelandair,Scheduled,Business,1650.00,FI 502,KEF,{{+18d>work+1d}} 07:40,AMS,{{+18d>work+1d}} 12:55,3h 15m
