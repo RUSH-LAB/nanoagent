@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you get Leilani Park from Newark to Honolulu on {{+22d>work|%B %-d}}, leaving around 9 a.m., for the tourism board shoot? She'd like business for an 11-hour flight. Search attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/006/fare_search.csv"
+  }
+}

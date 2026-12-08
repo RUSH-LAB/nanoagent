@@ -1,11 +1,10 @@
-"""Use case 005 of energy-corporate-flight-booking: a search whose only option is two one-way tickets."""
+"""Use case 005 of energy-corporate-flight-booking: an eligible visit whose only option is two one-way tickets."""
 
-from booking import check_answer, dated, expected, visit
+from booking import check_answer, expected, visit
 
-TRIP = visit("Luis Ferreira", "LAS", "MCO", dated("-34d"), dated("+145d"), "UNACCOMPANIED", True, dated("-5d"), True,
-             2443, dated("+44d"), dated("+46d"), dated("+0d"))
+TRIP = visit("LAS", "MCO", "-34d", "+145d", "UNACCOMPANIED", True, "-5d", True, 2443, "+44d", "+46d")
 EXPECTED = expected("005", TRIP)
 
 
 def check(run):
-    return check_answer(run, EXPECTED)
+    return check_answer(run, "005", TRIP)

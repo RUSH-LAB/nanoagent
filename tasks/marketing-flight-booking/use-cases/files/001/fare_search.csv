@@ -1,0 +1,6 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+12d>work|%Y%m%d}}-01,American Airlines,Scheduled,Economy,3,Corporate,241.00,AA 1,JFK,{{+12d>work}} 07:00,ORD,{{+12d>work}} 08:45,2h 45m
+{{+12d>work|%Y%m%d}}-02,United Airlines,Scheduled,Economy,3,Web fare,168.00,UA 1580,JFK,{{+12d>work}} 08:30,ORD,{{+12d>work}} 10:05,2h 35m
+{{+12d>work|%Y%m%d}}-03,Spirit Airlines,Scheduled,Economy,2,Published,119.00,NK 33,JFK,{{+12d>work}} 11:15,ORD,{{+12d>work}} 12:50,2h 35m
+{{+12d>work|%Y%m%d}}-04,Delta Air Lines,Scheduled,Economy,3,Published,226.00,DL 1530,JFK,{{+12d>work}} 09:20,ORD,{{+12d>work}} 10:55,2h 35m
+{{+12d>work|%Y%m%d}}-05,United Airlines,Scheduled,Economy,3,Upgraded fare,205.00,UA 1580,JFK,{{+12d>work}} 08:30,ORD,{{+12d>work}} 10:05,2h 35m

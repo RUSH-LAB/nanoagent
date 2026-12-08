@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+20d>work|%Y%m%d}}-01,Delta Air Lines,Economy,"Non-refundable, changes for a fee",412.00,DL 1890,ATL,{{+20d>work}} 10:15,SFO,{{+20d>work}} 12:20,5h 05m
+{{+20d>work|%Y%m%d}}-02,Delta Air Lines,First,"Non-refundable, changes for a fee",389.00,DL 1890,ATL,{{+20d>work}} 10:15,SFO,{{+20d>work}} 12:20,5h 05m
+{{+20d>work|%Y%m%d}}-03,United Airlines,Economy,"Non-refundable, changes for a fee",398.00,UA 1726,ATL,{{+20d>work}} 09:30,SFO,{{+20d>work}} 11:45,5h 15m
+{{+20d>work|%Y%m%d}}-04,Frontier Airlines,Economy,"Non-refundable, no changes",211.00,F9 1301,ATL,{{+20d>work}} 15:00,SFO,{{+20d>work}} 17:10,5h 10m

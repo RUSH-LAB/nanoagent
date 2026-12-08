@@ -1,25 +1,10 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+4d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,1020.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
-{{+4d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,1020.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
-{{+4d|%Y%m%d}}-02,Korean Air,Scheduled,Business,3880.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
-{{+4d|%Y%m%d}}-02,Korean Air,Scheduled,Business,3880.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
-{{+4d|%Y%m%d}}-03,Korean Air,Scheduled,First,9800.00,KE 20,SEA,{{+4d}} 12:20,ICN,{{+5d}} 16:30,11h 10m,0.00
-{{+4d|%Y%m%d}}-03,Korean Air,Scheduled,First,9800.00,KE 705,ICN,{{+5d}} 19:10,NRT,{{+5d}} 21:35,2h 25m,0.00
-{{+5d|%Y%m%d}}-01,Alaska Airlines,Scheduled,Economy,1150.00,AS 37,SEA,{{+5d}} 11:35,NRT,{{+6d}} 14:45,10h 10m,0.00
-{{+5d|%Y%m%d}}-02,Alaska Airlines,Scheduled,Business,3980.00,AS 37,SEA,{{+5d}} 11:35,NRT,{{+6d}} 14:45,10h 10m,0.00
-{{+6d|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1210.00,JL 67,SEA,{{+6d}} 13:00,NRT,{{+7d}} 16:35,10h 35m,0.00
-{{+6d|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4640.00,JL 67,SEA,{{+6d}} 13:00,NRT,{{+7d}} 16:35,10h 35m,0.00
-{{+7d|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1180.00,JL 67,SEA,{{+7d}} 13:00,NRT,{{+8d}} 16:35,10h 35m,0.00
-{{+7d|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4480.00,JL 67,SEA,{{+7d}} 13:00,NRT,{{+8d}} 16:35,10h 35m,0.00
-{{+8d|%Y%m%d}}-01,ANA,Scheduled,Economy,1240.00,NH 177,SEA,{{+8d}} 12:15,NRT,{{+9d}} 15:20,10h 05m,0.00
-{{+8d|%Y%m%d}}-02,ANA,Scheduled,Business,4920.00,NH 177,SEA,{{+8d}} 12:15,NRT,{{+9d}} 15:20,10h 05m,0.00
-{{+9d|%Y%m%d}}-01,United Airlines,Scheduled,Economy,1090.00,UA 2413,SEA,{{+9d}} 08:05,SFO,{{+9d}} 10:15,2h 10m,0.00
-{{+9d|%Y%m%d}}-01,United Airlines,Scheduled,Economy,1090.00,UA 837,SFO,{{+9d}} 11:30,NRT,{{+10d}} 16:00,11h 30m,0.00
-{{+9d|%Y%m%d}}-02,United Airlines,Scheduled,Business,4410.00,UA 2413,SEA,{{+9d}} 08:05,SFO,{{+9d}} 10:15,2h 10m,0.00
-{{+9d|%Y%m%d}}-02,United Airlines,Scheduled,Business,4410.00,UA 837,SFO,{{+9d}} 11:30,NRT,{{+10d}} 16:00,11h 30m,0.00
-{{+10d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,990.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
-{{+10d|%Y%m%d}}-01,Korean Air,Scheduled,Economy,990.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00
-{{+10d|%Y%m%d}}-02,Korean Air,Scheduled,Business,4050.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
-{{+10d|%Y%m%d}}-02,Korean Air,Scheduled,Business,4050.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00
-{{+10d|%Y%m%d}}-03,Korean Air,Scheduled,First,9450.00,KE 20,SEA,{{+10d}} 12:20,ICN,{{+11d}} 16:30,11h 10m,0.00
-{{+10d|%Y%m%d}}-03,Korean Air,Scheduled,First,9450.00,KE 705,ICN,{{+11d}} 19:10,NRT,{{+11d}} 21:35,2h 25m,0.00
+{{+12d>work|%Y%m%d}}-01,Japan Airlines,Scheduled,Economy,1180.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m,0.00
+{{+12d>work|%Y%m%d}}-02,Japan Airlines,Scheduled,Business,4480.00,JL 67,SEA,{{+12d>work}} 13:00,NRT,{{+12d>work+1d}} 15:35,10h 35m,0.00
+{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
+{{+12d>work|%Y%m%d}}-03,Korean Air,Scheduled,Economy,1020.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
+{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
+{{+12d>work|%Y%m%d}}-04,Korean Air,Scheduled,Business,3880.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
+{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 20,SEA,{{+12d>work}} 12:20,ICN,{{+12d>work+1d}} 16:30,11h 10m,0.00
+{{+12d>work|%Y%m%d}}-05,Korean Air,Scheduled,First,9800.00,KE 705,ICN,{{+12d>work+1d}} 19:10,NRT,{{+12d>work+1d}} 21:35,2h 25m,0.00
+{{+12d>work|%Y%m%d}}-06,ANA,Scheduled,Business,4920.00,NH 177,SEA,{{+12d>work}} 12:15,NRT,{{+12d>work+1d}} 14:20,10h 05m,0.00

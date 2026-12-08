@@ -1,0 +1,4 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+21d>work|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,3,Corporate,1240.00,DL 55,JFK,{{+21d>work}} 22:00,LOS,{{+21d>work+1d}} 14:40,11h 40m
+{{+21d>work|%Y%m%d}}-02,Air Peace,Scheduled,Economy,2,Published,980.00,P4 7100,JFK,{{+21d>work}} 22:30,LOS,{{+21d>work+1d}} 15:05,11h 35m
+{{+21d>work|%Y%m%d}}-03,Arik Air,Scheduled,Economy,2,Web fare,890.00,W3 108,JFK,{{+21d>work}} 20:15,LOS,{{+21d>work+1d}} 12:55,11h 40m

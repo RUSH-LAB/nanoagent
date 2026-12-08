@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+14d>work|%Y%m%d}}-01,Southwest Airlines,Economy,"Non-refundable, changes for a fee",142.00,WN 1550,LAX,{{+14d>work}} 09:10,PHX,{{+14d>work}} 10:35,1h 25m
+{{+14d>work|%Y%m%d}}-02,American Airlines,Economy,"Non-refundable, changes for a fee",119.00,AA 2290,LAX,{{+14d>work}} 12:05,PHX,{{+14d>work}} 13:35,1h 30m
+{{+14d>work|%Y%m%d}}-03,American Airlines,Economy,"Non-refundable, changes for a fee",176.00,AA 2216,LAX,{{+14d>work}} 10:40,PHX,{{+14d>work}} 12:10,1h 30m

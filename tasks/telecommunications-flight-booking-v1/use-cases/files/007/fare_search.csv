@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+24d>work|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",642.00,AA 2240,DFW,{{+24d>work}} 08:00,LAX,{{+24d>work}} 09:20,3h 20m
+{{+24d>work|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",642.00,AA 31,LAX,{{+24d>work}} 11:00,HNL,{{+24d>work}} 13:45,5h 45m
+{{+24d>work|%Y%m%d}}-02,American Airlines,Business,"Non-refundable, changes for a fee",1980.00,AA 2240,DFW,{{+24d>work}} 08:00,LAX,{{+24d>work}} 09:20,3h 20m
+{{+24d>work|%Y%m%d}}-02,American Airlines,Business,"Non-refundable, changes for a fee",1980.00,AA 31,LAX,{{+24d>work}} 11:00,HNL,{{+24d>work}} 13:45,5h 45m
+{{+24d>work|%Y%m%d}}-03,Hawaiian Airlines,Economy,"Non-refundable, changes for a fee",598.00,HA 1712,DFW,{{+24d>work}} 07:30,PHX,{{+24d>work}} 08:45,2h 15m
+{{+24d>work|%Y%m%d}}-03,Hawaiian Airlines,Economy,"Non-refundable, changes for a fee",598.00,HA 37,PHX,{{+24d>work}} 10:10,HNL,{{+24d>work}} 13:05,6h 55m

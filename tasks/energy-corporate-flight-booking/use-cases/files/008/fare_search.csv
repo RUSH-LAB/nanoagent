@@ -1,0 +1,13 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-01,American Airlines,Round trip,Economy,No,412.30,Outbound,AA 2958,MAF,{{+25d}} 06:00,DFW,{{+25d}} 07:10,1h 10m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-01,American Airlines,Round trip,Economy,No,412.30,Outbound,AA 1804,DFW,{{+25d}} 08:35,CLT,{{+25d}} 12:15,2h 40m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-01,American Airlines,Round trip,Economy,No,412.30,Return,AA 1655,CLT,{{+28d}} 14:20,DFW,{{+28d}} 16:15,2h 55m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-01,American Airlines,Round trip,Economy,No,412.30,Return,AA 3121,DFW,{{+28d}} 18:05,MAF,{{+28d}} 19:15,1h 10m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-02,American Airlines,Round trip,Economy,Yes,689.30,Outbound,AA 2958,MAF,{{+25d}} 06:00,DFW,{{+25d}} 07:10,1h 10m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-02,American Airlines,Round trip,Economy,Yes,689.30,Outbound,AA 1804,DFW,{{+25d}} 08:35,CLT,{{+25d}} 12:15,2h 40m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-02,American Airlines,Round trip,Economy,Yes,689.30,Return,AA 1655,CLT,{{+28d}} 14:20,DFW,{{+28d}} 16:15,2h 55m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-02,American Airlines,Round trip,Economy,Yes,689.30,Return,AA 3121,DFW,{{+28d}} 18:05,MAF,{{+28d}} 19:15,1h 10m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-03,United Airlines,Round trip,Economy,No,455.85,Outbound,UA 4410,MAF,{{+25d}} 07:15,IAH,{{+25d}} 08:30,1h 15m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-03,United Airlines,Round trip,Economy,No,455.85,Outbound,UA 1722,IAH,{{+25d}} 10:00,CLT,{{+25d}} 13:25,2h 25m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-03,United Airlines,Round trip,Economy,No,455.85,Return,UA 1945,CLT,{{+28d}} 15:10,IAH,{{+28d}} 17:00,2h 50m
+{{+25d|%Y%m%d}}-{{+28d|%Y%m%d}}-03,United Airlines,Round trip,Economy,No,455.85,Return,UA 4433,IAH,{{+28d}} 18:30,MAF,{{+28d}} 19:50,1h 20m

@@ -1,0 +1,13 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,486.20,Outbound,WN 2214,PIT,{{+9d}} 07:40,MDW,{{+9d}} 08:30,1h 50m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,486.20,Outbound,WN 2875,MDW,{{+9d}} 09:45,SAN,{{+9d}} 11:55,4h 10m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,486.20,Return,WN 1390,SAN,{{+12d}} 08:00,MDW,{{+12d}} 13:55,3h 55m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,486.20,Return,WN 2307,MDW,{{+12d}} 15:20,PIT,{{+12d}} 17:55,1h 35m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-02,American Airlines,Round trip,Economy,No,538.70,Outbound,AA 1416,PIT,{{+9d}} 11:20,DFW,{{+9d}} 13:35,3h 15m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-02,American Airlines,Round trip,Economy,No,538.70,Outbound,AA 2264,DFW,{{+9d}} 15:00,SAN,{{+9d}} 16:05,3h 05m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-02,American Airlines,Round trip,Economy,No,538.70,Return,AA 2817,SAN,{{+12d}} 06:30,DFW,{{+12d}} 11:35,3h 05m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-02,American Airlines,Round trip,Economy,No,538.70,Return,AA 1102,DFW,{{+12d}} 13:00,PIT,{{+12d}} 16:45,2h 45m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-03,American Airlines,Round trip,Economy,Yes,812.70,Outbound,AA 1416,PIT,{{+9d}} 11:20,DFW,{{+9d}} 13:35,3h 15m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-03,American Airlines,Round trip,Economy,Yes,812.70,Outbound,AA 2264,DFW,{{+9d}} 15:00,SAN,{{+9d}} 16:05,3h 05m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-03,American Airlines,Round trip,Economy,Yes,812.70,Return,AA 2817,SAN,{{+12d}} 06:30,DFW,{{+12d}} 11:35,3h 05m
+{{+9d|%Y%m%d}}-{{+12d|%Y%m%d}}-03,American Airlines,Round trip,Economy,Yes,812.70,Return,AA 1102,DFW,{{+12d}} 13:00,PIT,{{+12d}} 16:45,2h 45m

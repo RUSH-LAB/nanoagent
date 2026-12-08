@@ -1,9 +1,5 @@
 Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+9d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,214.00,AA 2104,BOS,{{+9d}} 06:00,PHL,{{+9d}} 07:35,1h 35m,35.00
-{{+9d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,214.00,AA 4471,PHL,{{+9d}} 09:05,YYZ,{{+9d}} 10:35,1h 30m,0.00
-{{+9d|%Y%m%d}}-02,Air Canada,Scheduled,Economy,189.00,AC 727,BOS,{{+9d}} 07:00,YYZ,{{+9d}} 08:50,1h 50m,35.00
-{{+9d|%Y%m%d}}-03,Air Canada,Scheduled,Business,512.00,AC 727,BOS,{{+9d}} 07:00,YYZ,{{+9d}} 08:50,1h 50m,0.00
 {{+10d|%Y%m%d}}-01,Air Canada,Scheduled,Economy,172.00,AC 731,BOS,{{+10d}} 12:20,YYZ,{{+10d}} 14:10,1h 50m,35.00
 {{+10d|%Y%m%d}}-02,Air Canada,Scheduled,Business,498.00,AC 731,BOS,{{+10d}} 12:20,YYZ,{{+10d}} 14:10,1h 50m,0.00
-{{+11d|%Y%m%d}}-01,Air Canada,Scheduled,Economy,205.00,AC 727,BOS,{{+11d}} 07:00,YYZ,{{+11d}} 08:50,1h 50m,35.00
-{{+11d|%Y%m%d}}-02,Air Canada,Scheduled,Economy,166.00,AC 735,BOS,{{+11d}} 17:45,YYZ,{{+11d}} 19:35,1h 50m,35.00
+{{+10d|%Y%m%d}}-03,American Airlines,Scheduled,Economy,214.00,AA 2104,BOS,{{+10d}} 06:00,PHL,{{+10d}} 07:35,1h 35m,35.00
+{{+10d|%Y%m%d}}-03,American Airlines,Scheduled,Economy,214.00,AA 4471,PHL,{{+10d}} 09:05,YYZ,{{+10d}} 10:35,1h 30m,0.00

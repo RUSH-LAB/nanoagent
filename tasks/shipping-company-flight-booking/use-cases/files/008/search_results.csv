@@ -1,0 +1,5 @@
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
+{{+8d>work|%Y%m%d}}-01,JSX,Charter,Economy,129.00,XE 220,IAH,{{+8d>work}} 07:45,MSY,{{+8d>work}} 08:55,1h 10m,0.00
+{{+8d>work|%Y%m%d}}-02,United Airlines,Scheduled,Economy,189.00,UA 1871,IAH,{{+8d>work}} 08:30,MSY,{{+8d>work}} 09:50,1h 20m,35.00
+{{+8d>work|%Y%m%d}}-03,Spirit Airlines,Scheduled,Economy,164.00,NK 610,IAH,{{+8d>work}} 11:05,MSY,{{+8d>work}} 12:20,1h 15m,48.00
+{{+8d>work|%Y%m%d}}-04,United Airlines,Scheduled,First,412.00,UA 1871,IAH,{{+8d>work}} 08:30,MSY,{{+8d>work}} 09:50,1h 20m,0.00

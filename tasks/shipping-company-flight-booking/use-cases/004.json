@@ -1,5 +1,5 @@
 {
-  "prompt": "Re: Toronto project travel\n\nIngrid Larsen, the customs consultant we brought in for the Toronto project, needs to get from Boston to Toronto any day from {{+9d|%B %-d}} to {{+11d|%B %-d}}. Economy is fine, with one checked bag. The search is attached. Which flight should I put her on?",
+  "prompt": "Re: Toronto project travel\n\nIngrid Larsen, the customs consultant we brought in for the Toronto project, needs to get from Boston to Toronto on {{+10d|%B %-d}}. Economy is fine, with one checked bag. Her consulting agreement doesn't bring her under our travel policy. It just says her travel is hers to arrange. The search is attached. Which flight should I put her on?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

@@ -1,0 +1,8 @@
+{
+  "prompt": "Jamal Wright needs Charlotte to Dallas on {{+15d>work|%B %-d}} for an AT&T planning session, two nights. The AT&T manager sponsoring our contract hasn't approved the trip yet, but said he probably will next week. Jamal wants American 1932 at 10:15. Can we book it now? Search attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/009/fare_search.csv"
+  }
+}

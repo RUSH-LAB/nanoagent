@@ -1,0 +1,8 @@
+{
+  "prompt": "Renee Castillo (Denver assignment, {{-100d|%B %-d}} through {{+150d|%B %-d}}) wants to fly home to Tulsa {{+15d|%B %-d}} to {{+18d|%B %-d}}. She's divorced and lives on her own, and she kept her condo in Tulsa, about 680 miles away. Her manager approved it. Her last trip home left on {{-5d|%B %-d}}. The fare search is attached. Can we book it?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/007/fare_search.csv"
+  }
+}

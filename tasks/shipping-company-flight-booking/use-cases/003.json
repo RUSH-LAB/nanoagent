@@ -1,5 +1,5 @@
 {
-  "prompt": "Grant Kowalski (our VP of logistics) wants business or better, O'Hare to LAX on {{+7d>work|%A, %B %-d}} for the Long Beach customer review, and he's checking a bag. What do I book for him and what's his share of the bag fee? Search attached.",
+  "prompt": "Grant Kowalski (our VP of logistics) wants business or better, O'Hare to LAX on {{+7d>work|%A, %B %-d}} for the Long Beach customer review, and he's checking a bag. What do I book for him? Search attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

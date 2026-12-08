@@ -1,0 +1,8 @@
+{
+  "prompt": "Priya Raman from our Brazil sales team needs Newark to São Paulo on {{+20d>work|%B %-d}}. She'd like business for the overnight. Results are attached. What do we book?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/007/search_results.csv"
+  }
+}

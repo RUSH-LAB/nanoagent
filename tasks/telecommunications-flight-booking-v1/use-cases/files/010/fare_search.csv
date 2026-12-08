@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+14d>work|%Y%m%d}}-01,Delta Air Lines,Economy,"Non-refundable, changes for a fee",412.00,DL 1105,ATL,{{+14d>work}} 08:00,SLC,{{+14d>work}} 10:05,4h 05m
+{{+14d>work|%Y%m%d}}-01,Delta Air Lines,Economy,"Non-refundable, changes for a fee",412.00,DL 2390,SLC,{{+14d>work}} 11:00,SAN,{{+14d>work}} 12:15,2h 15m
+{{+14d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",259.00,WN 1402,ATL,{{+14d>work}} 07:10,BNA,{{+14d>work}} 07:35,1h 25m
+{{+14d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",259.00,WN 2288,BNA,{{+14d>work}} 08:30,DEN,{{+14d>work}} 09:55,2h 25m
+{{+14d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",259.00,WN 3310,DEN,{{+14d>work}} 10:45,SAN,{{+14d>work}} 12:05,2h 20m
+{{+14d>work|%Y%m%d}}-03,Delta Air Lines,Economy,"Refundable",690.00,DL 1105,ATL,{{+14d>work}} 08:00,SLC,{{+14d>work}} 10:05,4h 05m
+{{+14d>work|%Y%m%d}}-03,Delta Air Lines,Economy,"Refundable",690.00,DL 2390,SLC,{{+14d>work}} 11:00,SAN,{{+14d>work}} 12:15,2h 15m

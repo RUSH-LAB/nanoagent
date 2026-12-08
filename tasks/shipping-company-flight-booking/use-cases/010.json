@@ -1,0 +1,8 @@
+{
+  "prompt": "Hendrik Visser is one of our contract naval architects, and his contractor agreement covers his travel under our T&E policy. He's flying Newark to Amsterdam on {{+18d>work|%B %-d}} for the yard visit and wants business. Search attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/010/search_results.csv"
+  }
+}

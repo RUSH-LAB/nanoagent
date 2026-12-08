@@ -1,0 +1,8 @@
+{
+  "prompt": "Kai Akana is going Dallas to Honolulu on {{+24d>work|%B %-d}} for the AT&T undersea cable landing site visit. The AT&T sponsor approved the trip and said business is fine with her. Kai picked American 2240 at 8:00, connecting in Los Angeles and landing in Honolulu at 1:45 p.m. Search attached. What do we book?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/007/fare_search.csv"
+  }
+}

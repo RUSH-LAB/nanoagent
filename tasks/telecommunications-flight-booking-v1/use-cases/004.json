@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you book Carla Jimenez, Phoenix to Seattle on {{+17d>work|%A the %o}}, for the AT&T tower audit? The AT&T sponsor signed off on the trip. She found United 1120 at 8:00 a.m. connecting in San Francisco, landing 12:50. Results are attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/004/fare_search.csv"
+  }
+}

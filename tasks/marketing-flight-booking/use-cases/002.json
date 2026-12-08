@@ -1,0 +1,8 @@
+{
+  "prompt": "We're sending the Creative division's on-site team to the Austin shoot: 12 of the division's 20 people, all on the same flight out of LAX around 7 a.m. on {{+15d>work|%B %-d}}. Fares attached. Which flight gets everyone there?",
+  "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/002/fare_search.csv"
+  }
+}

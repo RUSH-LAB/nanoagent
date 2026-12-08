@@ -1,0 +1,8 @@
+{
+  "prompt": "Book Dr. Anita Shah from Atlanta to San Francisco on {{+20d>work|%A the %o}} for the West Coast pharmacy partners meeting. She wants to arrive around 1 p.m. Fare search attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/003/fare_search.csv"
+  }
+}
