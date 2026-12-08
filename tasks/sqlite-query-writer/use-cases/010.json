@@ -1,0 +1,7 @@
+{
+  "prompt": "query for our cancelled orders worth at least 75 dollars: order number, date and total, largest total first",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "bookstore.db": "use-cases/files/010/bookstore.db"
+  }
+}

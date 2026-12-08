@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the contacts export from my iPhone. Danielle seems to be saved in there several times over. Can you work out which contacts are really the same people?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "iPhone Contacts.vcf": "use-cases/files/006/iPhone Contacts.vcf"
+  }
+}

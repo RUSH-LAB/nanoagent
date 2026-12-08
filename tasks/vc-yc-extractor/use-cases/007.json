@@ -1,0 +1,7 @@
+{
+  "prompt": "Does the saved YC directory page I attached have any education companies from a winter batch? I'd like to reach out to a few of them.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

@@ -1,0 +1,298 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/as620/make_numbers.py    (writes numbers.tex, task0.tex, compare.tex, main_plot.pdf)
+%   cd reports/as620 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text that a run measured is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{A Streaming File Profile for a Coding Agent:\\ Fewer Look-Around Calls, Not Fewer Tokens}
+\author{Angie Song (NetID: as620) \and YinHsuan (Sam) Hsu (NetID: yh207)}
+\date{COMP 480/580, December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran the five reference harnesses (\code{claude}, \code{codex}, \code{hermes}, \code{pi}, \code{dsh}) on our ten tasks,
+each with ten use cases, through the benchmark's own runner:
+\begin{verbatim}
+./run.sh sweep 'tasks=[vc-data-normalizer,vc-yc-extractor,vc-graph-builder,vc-query-evaluator,
+  vc-report-generator,web-log-parser,identifier-validator,rrule-expander,sqlite-query-writer,
+  contact-deduplicator]' 'harnesses=[claude,codex,hermes,pi,dsh]' max_parallel=4
+\end{verbatim}
+All runs use the benchmark's default model, \code{deepseek/deepseek-v4.1-flash-1017}, on one provider with the default
+settings (\code{benchmark/config.yaml}, reasoning effort \code{medium}). We ran one model only: the course's OpenRouter key
+we used has a fixed credit limit, and we kept the credit for the repeated runs that the comparison in Sections 5--8 needs.
+Before the benchmark update we also explored the NanoAgent harness in the Rush Lab app on the earlier plugin versions of
+our tasks; those runs used other task definitions and another model, so we do not mix them into these tables.
+
+Over the ten tasks the reference harnesses get almost every case right: \code{claude}
+\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight/\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns, \code{codex}
+\CodexDeepseekVFourOneFlashOneZeroOneSevenRight/\CodexDeepseekVFourOneFlashOneZeroOneSevenRuns, \code{hermes}
+\HermesDeepseekVFourOneFlashOneZeroOneSevenRight/\HermesDeepseekVFourOneFlashOneZeroOneSevenRuns, \code{pi}
+\PiDeepseekVFourOneFlashOneZeroOneSevenRight/\PiDeepseekVFourOneFlashOneZeroOneSevenRuns{} and \code{dsh}
+\DshDeepseekVFourOneFlashOneZeroOneSevenRight/\DshDeepseekVFourOneFlashOneZeroOneSevenRuns{} (every run of \code{pi}
+counts, including the repeats of Section 8). They differ much more in what they spend: per run, \code{hermes} reads
+\HermesDeepseekVFourOneFlashOneZeroOneSevenInput{} input tokens and \code{pi}
+\PiDeepseekVFourOneFlashOneZeroOneSevenInput{}, because every model call resends the harness's system prompt and tool
+definitions, whose size differs several-fold between harnesses. The failures are of four kinds, each listed below its
+task's table with the verifier's reason: a miscount (\code{pi} counts one upstream error in \code{web-log-parser} case 005
+as something else), a misread value or slip in the arithmetic (a batch code read as the wrong season or year, a total off
+by one digit, a check digit computed wrongly, two similar IBANs swapped), a formatting slip (\code{USD,750,000} for
+\code{\$750,000}), and a final reply without the \code{<answer>} block. No run failed because a harness crashed or hit a
+limit.
+
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency,
+and the runs right. Below it, every failed run with the verifier's reason or the harness's error. The tables also hold
+our two variants of \code{pi}, \code{pi-sketch} and \code{pi-sketch-v2} (Sections 6 and 8). These \TotalRuns{} runs cost
+\$\TotalCost{} in all.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+Our ten tasks are each member's five tasks as the benchmark now holds them (Step 3 of the announcement). Angie's five
+(as620) are a small venture-capital pipeline over a 40-company export of the Y~Combinator directory:
+\code{vc-yc-extractor} lists the companies on a saved directory web page that match an industry, a batch season and a
+range of years; \code{vc-data-normalizer} turns messy funding text (\code{\$5.5M Series A}, amounts in yuan written with
+Chinese units) and batch codes (\code{W24}, \code{Summer '21}) into dollars at fixed rates, a round and a batch, with
+totals; \code{vc-graph-builder} writes the edges of a knowledge graph (batch, location, industries, competitors) for named
+companies; \code{vc-query-evaluator} lists a company's peers by batch, location or industry, optionally kept to one tag;
+and \code{vc-report-generator} gives a screening memo's competitors, risk score and recommendation as of a year. Sam's five
+(yh207) are everyday data chores: \code{web-log-parser} counts an nginx error log's entries by kind, optionally in a time
+window; \code{identifier-validator} checks IBANs and ISBN-13s and gives the check digits they should carry;
+\code{rrule-expander} lists the occurrences of a recurring calendar invite in a span of days; \code{sqlite-query-writer}
+writes a read-only query against a bookstore database; and \code{contact-deduplicator} groups duplicate contacts in a
+vCard or CSV export by email and phone.
+
+Every task has the same shape: the agent reads the task's skill, looks at what the person attached, writes a little code
+and answers in a fixed format. That is the shape our idea targets (Section 3), and the tasks span it widely. The
+attached files range from none (most \code{identifier-validator} cases give the identifiers in the message) through small
+text files (a calendar invite, a vCard, a short log) and CSV exports to a binary SQLite database and a 1.5~MB saved web
+page, so how much work it takes just to see the input differs from task to task, and so should the benefit of seeing it
+in one call.
+
+\section*{2. Task Validation}
+Each use case has its own verifier, a Python program that never calls a model: it computes the expected answer
+(\code{EXPECTED}) with code from the case's own starting files, or from the small data its prompt states in words, and
+compares the agent's answer with it. Course staff built each task's shared solver from our original submissions'
+verifier rules (for example \code{tasks/vc-data-normalizer/verifiers/rules.py}, our parser and fixed-rate converter with
+exact decimal rounding, and \code{tasks/vc-report-generator/verifiers/rules.py}, our risk rubric), so the cases of a task
+share one rule implementation and differ only in their inputs. A verifier parses the final reply's last \code{<answer>}
+block strictly and compares exactly what the skill's \code{\#\# Output format} states, ignoring only whitespace (and, where
+the skill leaves it free, order); a task whose answer is a file (\code{identifier-validator}'s \code{results.csv}) is
+checked line by line. The query task runs the agent's SQL read-only, under an authorizer and a step budget, and compares
+the rows it returns, so every query that returns exactly the rows asked for is accepted.
+
+For Step 3 we added cases 006 to 010 to all ten tasks (pull request
+\href{https://github.com/RUSH-LAB/nanoagent/pull/49}{RUSH-LAB/nanoagent\#49}). Each new case reuses its task's solver, so
+its verifier only names its inputs. Each set of five differs in substance from the staff's cases and from each other, and
+at least one case per task turns on a rule that is easy to overlook: Emeryville is not San Francisco
+(\code{vc-query-evaluator} 006, no peers), an amount that converts to exactly half a dollar rounds away from zero
+(\code{vc-data-normalizer} 007), an \code{UNTIL} earlier in the day drops that day's occurrence (\code{rrule-expander}
+008), phone numbers with and without the country code do not match (\code{contact-deduplicator} 009), ``more than 100''
+leaves out stock of exactly 100 (\code{sqlite-query-writer} 006), and a permission error on a FastCGI socket is a
+permission error, not an upstream error (\code{web-log-parser} 006). The starting files are hand-written in the formats
+people actually have: nginx logs, Outlook, Google and iPhone contact exports, and Outlook, Google and Apple calendar
+invites.
+
+We checked the verifiers with the benchmark's own \code{benchmark/check.py}, run with its list of cases widened from
+001--005 to 001--010 and nothing else changed: for every case it computes \code{EXPECTED}, accepts a made-up run that gives
+it literally and with free text around the answer, and rejects the same run with any one value changed; a case whose dates
+move with the run (\code{rrule-expander} 007) is checked on every day of a year and on February~29. All ten tasks pass. The
+check caught one weak case, which we fixed: a query threshold that no row of the database lay next to, so a query off by
+one dollar still passed. Reading the skills against the verifiers caught another: two identifiers in one message, whose
+order the skill leaves free but the first verifier fixed; it now accepts either order. Both of us then read every new
+prompt and expected answer in the benchmark's review site (\code{./run.sh review}).
+
+\paragraph{Prompts used.} The new cases and their verifiers were written with Claude Code (model Claude Opus~5.5) in our
+fork of the benchmark, which followed \code{.claude/skills/write-task/SKILL.md} after reading the announcement. It proposed
+adding cases 006--010 to every task; our instruction was to go ahead and to do Sam's five tasks as well (in Chinese, ``do
+Sam's together''). It wrote each prompt, file and verifier, ran the widened check and a Codex pilot, and we reviewed the
+results as above.
+
+\section*{3. Our Idea and Hypothesis}
+Our Task 0 runs show where a coding agent's tokens go on these tasks, and it is not where redundancy-removal ideas such as
+Bloom filters or minwise hashing would look: no run repeated an identical tool call, and a long tool output almost never
+came back twice, so there is nothing to deduplicate. Instead, every model call resends the whole context, and many calls
+exist only to look at the input. Before writing any code, \code{pi} spends \PiLookCalls{} of its \PiMeanTools{} tool calls
+per run listing or printing files (\code{ls}, \code{cat}, \code{head}), besides reading the skill; each such look is one
+more round trip that resends the system prompt, the skill and everything read so far.
+
+\textbf{Hypothesis.} Giving the agent one tool that returns a short, bounded profile of every attached file, built in one
+streaming pass with sketches from the course, replaces those look-around calls with a single call. With fewer model
+calls, the run resends its context fewer times, so it uses fewer input tokens and less time, and it stays as accurate
+because the answer is still computed with code over the full files. The profile uses reservoir sampling for a uniform
+sample of rows or lines, K-minimum-values estimates of each column's number of distinct values, and a Count-Min sketch
+with heavy-hitter candidates for each column's most frequent values; each sketch keeps a fixed amount of memory, so the
+profile of a file has a fixed size however long the file is. We test this by running \code{pi} with and without the tool
+on the same model and cases and comparing model calls, input tokens and correctness per case.
+
+\section*{4. Dataset Design and Variation}
+Our dataset is 100 use cases, ten per task, each run three times on each harness we compare. It is small, but it varies
+along the axis that matters to the idea, how costly it is to see the input: cases with no file at all, where the tool can
+only add overhead; small text files that a single \code{cat} shows whole; CSV exports; a binary SQLite database that
+cannot be printed and has to be explored with queries; and a 1.5~MB web page whose profile cannot show the companies.
+Within a task the ten cases also differ in data, phrasing and the rule they turn on (Section 2). If the profile helped
+only because of one kind of file, the per-task results in Section 8 would show it, and they do.
+
+The comparison isolates the tool. Both harnesses are \code{pi} at the same release, on the same model, provider,
+reasoning effort, sandbox, system prompt, skills and cases; the variant only adds one MCP tool and two sentences to the
+system prompt (Section 6). The prompts, starting files and verifiers are the benchmark's, unchanged by the comparison. The
+tool never sees the verifiers or the expected answers, and it says its counts are estimates and never the answer; the
+verifiers check only the final answer, so a run cannot pass by copying the profile.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the benchmark's reference \code{pi} harness, as it ships on the \code{student-benchmark} branch of
+\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{RUSH-LAB/nanoagent} (its runner is in
+\code{benchmark/pi-runner}). We chose \code{pi} because it is the leanest reference harness, so its context is mostly the
+task itself, and because it offers an MCP tool to the model directly; \code{claude} and \code{codex} defer MCP tools behind
+a search call, which would add a call to every run. Both \code{pi} and our variants ran every case three times, with
+\begin{verbatim}
+./run.sh sweep 'tasks=[<the ten tasks>]' 'harnesses=[pi,pi-sketch]' repeats=3 max_parallel=3
+./run.sh sweep 'tasks=[<the ten tasks>]' 'harnesses=[pi-sketch-v2]' repeats=3 max_parallel=2
+\end{verbatim}
+and no change to \code{benchmark/config.yaml}. Over its \PiRunCount{} runs the baseline gets
+\PiDeepseekVFourOneFlashOneZeroOneSevenRight{} right and averages \PiMeanCalls{} model calls, \PiMeanInput{} input
+tokens, \PiMeanOutput{} output tokens and \$\PiMeanCost{} per run.
+
+\section*{6. Harness Modifications}
+We added two variants of \code{pi} by the benchmark's Path~B (a variant adds tools and system-prompt text, and nothing in
+\code{benchmark/} changes): \code{harnesses/pi-sketch/} and \code{harnesses/pi-sketch-v2/}. Each holds a
+\code{harness.yaml} naming \code{pi} as its base, a system-prompt addition, and one MCP server, \code{sketch\_server.py},
+which \code{pi} starts in the run's workspace and which offers one tool, \code{profile\_files}. The server uses Python's
+standard library only and reads the workspace once per call. For a CSV it streams every row through a reservoir sample, a
+K-minimum-values sketch per column and a Count-Min sketch per column with heavy-hitter candidates; for a SQLite database it
+does the same per table, read-only; for other text it gives the line count, the first lines, a reservoir sample of lines
+and the most frequent line prefixes (which show a log's or a vCard's structure); a short text file is shown whole, since a
+sketch of it would be no shorter. The system-prompt addition asks the agent to call \code{profile\_files} once before
+looking at any file, to use the summary instead of listing or printing files, and to compute the answer with code over
+the full files.
+
+\code{pi-sketch} caps the profile at 6,000 characters and shows text files of up to 3,000 characters whole. After its
+results (Section 8) showed that the profile stayed in the context and raised every later call's input, and that two runs
+answered without reading the skill, we made \code{pi-sketch-v2}: the profile is capped at 1,500 characters, files of up to
+1,200 characters are shown whole, a long text file that is not a table (the saved web page) gets only its size and first
+lines, columns without a repeated value share one line, and the prompt asks for the skill to be read first. We report
+both versions.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics are, per run, the number of \textbf{model calls} (what the tool is meant to reduce), the
+\textbf{input tokens} (the cost the hypothesis says follows from it), and \textbf{correctness} (which must not drop). We
+also report output tokens, cost and latency, and the number of tool calls that only look at files (\code{ls}, \code{cat},
+\code{head} and the like, without running code), which shows whether the tool did its job. Each case runs three times on
+each harness; we average a case's three runs, take the per-case difference between variant and baseline, and report its
+mean over the 100 cases with a 95\% paired bootstrap interval (5,000 resamples). Pairing by case removes the large
+differences between cases and tasks. Latency also depends on the provider's load and on how many runs went at once, which
+differed between the sweeps (\code{pi-sketch-v2} ran two at a time, the others three), so we draw no conclusion from
+latency. Cached input is part of the input count, and we report every task separately so that a gain in one task cannot
+hide a loss in another.
+
+\section*{8. Experimental Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\paragraph{Overall.} The tool was used and did replace looking at files: every run of both variants called it
+(\PiSketchProfileRuns{} and \PiSketchVTwoProfileRuns{} of \PiSketchRunCount{} runs each), and the calls that only look at
+files fell from \PiLookCalls{} per run to \PiSketchLookCalls{} (\code{pi-sketch}) and \PiSketchVTwoLookCalls{}
+(\code{pi-sketch-v2}). But it did not make the runs cheaper. Per case, \code{pi-sketch} changed model calls per run by
+\PiSketchVsPiCallsDiff{} (\PiSketchVsPiCallsPct\%, 95\% interval \PiSketchVsPiCallsLow{} to \PiSketchVsPiCallsHigh), yet
+input tokens by \PiSketchVsPiInputDiff{} (\PiSketchVsPiInputPct\%, interval \PiSketchVsPiInputLow{} to
+\PiSketchVsPiInputHigh), with no clear change in cost (\PiSketchVsPiCostPct\%, interval \PiSketchVsPiCostLow{} to
+\PiSketchVsPiCostHigh{} dollars) or in the share of runs right (\PiSketchVsPiRightDiff{} points, interval
+\PiSketchVsPiRightLow{} to \PiSketchVsPiRightHigh). \code{pi-sketch-v2} did worse: model calls \PiSketchVTwoVsPiCallsDiff{}
+(\PiSketchVTwoVsPiCallsPct\%, interval \PiSketchVTwoVsPiCallsLow{} to \PiSketchVTwoVsPiCallsHigh), input
+\PiSketchVTwoVsPiInputPct\% (interval \PiSketchVTwoVsPiInputLow{} to \PiSketchVTwoVsPiInputHigh), cost
+\PiSketchVTwoVsPiCostPct\% (interval \PiSketchVTwoVsPiCostLow{} to \PiSketchVTwoVsPiCostHigh), runs right
+\PiSketchVTwoVsPiRightDiff{} points.
+
+The mechanism we assumed breaks at its second step. The profile is itself a call, and once returned it stays in the
+context, so every later call resends it; on these tasks the looks it replaces are small (a \code{cat} of a short file), so
+what a removed call saves is less than what the profile adds to the calls that remain. Shrinking the profile in
+\code{pi-sketch-v2} did not help, and we cannot separate its two changes (the shorter profile and the ``read the skill
+first'' instruction), which came together: it ended with more calls that run code and more output tokens. It did remove
+\code{pi-sketch}'s one new failure mode, answering without reading the skill (runs without a skill read: \PiNoSkillRuns{}
+for \code{pi}, \PiSketchNoSkillRuns{} for \code{pi-sketch}, \PiSketchVTwoNoSkillRuns{} for \code{pi-sketch-v2}). Per task,
+over three runs of each case:
+
+\input{compare.tex}
+
+\paragraph{vc-data-normalizer.} Half of its cases give the data in the message, where the profile has nothing to show.
+\code{pi-sketch} still cut model calls from \VcDataNormalizerPiCalls{} to \VcDataNormalizerPiSketchCalls{} and input from
+\VcDataNormalizerPiInput{} to \VcDataNormalizerPiSketchInput, with the same \VcDataNormalizerPiSketchRight\% of runs right.
+\code{pi-sketch-v2} made \VcDataNormalizerPiSketchVTwoCalls{} calls and \VcDataNormalizerPiSketchVTwoOutput{} output
+tokens, the largest rise of any task: its runs spent more steps writing and rerunning the conversion code.
+
+\paragraph{vc-yc-extractor.} The input is a 1.5~MB saved web page, and the companies are only in its markup. The profile
+cut the look-around calls from \VcYcExtractorPiLook{} to \VcYcExtractorPiSketchLook{} and \VcYcExtractorPiSketchVTwoLook,
+but the agent still had to parse the page with code, so model calls barely moved (\VcYcExtractorPiCalls,
+\VcYcExtractorPiSketchCalls, \VcYcExtractorPiSketchVTwoCalls) and input rose from \VcYcExtractorPiInput{} to
+\VcYcExtractorPiSketchInput{} and \VcYcExtractorPiSketchVTwoInput. A profile of a document whose content is markup, not
+rows, gives the agent nothing to act on.
+
+\paragraph{vc-graph-builder.} One small CSV. Look-around calls fell from \VcGraphBuilderPiLook{} to
+\VcGraphBuilderPiSketchLook, but model calls did not (\VcGraphBuilderPiCalls{} to \VcGraphBuilderPiSketchCalls{} and
+\VcGraphBuilderPiSketchVTwoCalls) and input rose (\VcGraphBuilderPiInput{} to \VcGraphBuilderPiSketchInput). Cost was about
+the same (\$\VcGraphBuilderPiCost{} and \$\VcGraphBuilderPiSketchCost), since most of the extra input was cached.
+
+\paragraph{vc-query-evaluator.} The same CSV. Here \code{pi-sketch} answered twice without reading the skill: the profile
+showed the companies, the model answered from it in prose, and the verifier found no \code{<answer>} block, so
+\VcQueryEvaluatorPiSketchRight\% of its runs were right against \VcQueryEvaluatorPiRight\% for \code{pi}.
+\code{pi-sketch-v2}'s instruction to read the skill first restored \VcQueryEvaluatorPiSketchVTwoRight\%, at more calls
+(\VcQueryEvaluatorPiSketchVTwoCalls{} against \VcQueryEvaluatorPiCalls).
+
+\paragraph{vc-report-generator.} \code{pi-sketch} made fewer calls (\VcReportGeneratorPiSketchCalls{} against
+\VcReportGeneratorPiCalls) at slightly more input (\VcReportGeneratorPiSketchInput{} against \VcReportGeneratorPiInput) and
+the same cost; \code{pi-sketch-v2} made more (\VcReportGeneratorPiSketchVTwoCalls). Every run of all three was right.
+
+\paragraph{web-log-parser.} A log has to be read line by line to be classified, so the profile replaced few looks
+(\WebLogParserPiLook{} to \WebLogParserPiSketchLook). \code{pi} missed case 005 (an upstream error counted wrongly) in some
+runs and got \WebLogParserPiRight\% right; \code{pi-sketch} got \WebLogParserPiSketchRight\% and \code{pi-sketch-v2}
+\WebLogParserPiSketchVTwoRight\%. With one hard case, we read this as noise rather than an effect of the tool.
+
+\paragraph{identifier-validator.} Eight of its ten cases have no file, so the tool can only add a call. Model calls rose
+(\IdentifierValidatorPiCalls{} to \IdentifierValidatorPiSketchCalls{} and \IdentifierValidatorPiSketchVTwoCalls) and so did
+cost (\$\IdentifierValidatorPiCost{} to \$\IdentifierValidatorPiSketchCost). \code{pi-sketch-v2} got
+\IdentifierValidatorPiSketchVTwoRight\% right against \IdentifierValidatorPiRight\%: it mixed up two similar IBANs in case
+010 in all three runs, a mistake \code{dsh} also made in Task~0, so we do not attribute it to the tool.
+
+\paragraph{rrule-expander.} The invite is short and shown whole, so the profile replaced the one look \code{pi} makes
+(\RruleExpanderPiLook{} to \RruleExpanderPiSketchLook). Calls were about the same (\RruleExpanderPiCalls{} and
+\RruleExpanderPiSketchCalls), input rose slightly and cost fell slightly (\$\RruleExpanderPiCost{} to
+\$\RruleExpanderPiSketchCost), with every run right.
+
+\paragraph{sqlite-query-writer.} This is the one task where the hypothesis holds clearly, for both versions. The database
+is binary and cannot be printed, so \code{pi} explores it with several \code{sqlite3} calls before writing the query. The
+profile gives every table's columns, row counts, a sample and the frequent values in one call. The look-around calls
+disappeared (\SqliteQueryWriterPiLook{} to \SqliteQueryWriterPiSketchLook{} and \SqliteQueryWriterPiSketchVTwoLook), model
+calls fell from \SqliteQueryWriterPiCalls{} to \SqliteQueryWriterPiSketchCalls{} and \SqliteQueryWriterPiSketchVTwoCalls,
+input from \SqliteQueryWriterPiInput{} to \SqliteQueryWriterPiSketchInput{} and \SqliteQueryWriterPiSketchVTwoInput, and
+cost from \$\SqliteQueryWriterPiCost{} to \$\SqliteQueryWriterPiSketchCost{} and \$\SqliteQueryWriterPiSketchVTwoCost, with
+every run right.
+
+\paragraph{contact-deduplicator.} Small vCard and CSV exports. Look-around calls fell (\ContactDeduplicatorPiLook{} to
+\ContactDeduplicatorPiSketchLook), but model calls did not (\ContactDeduplicatorPiCalls{} to
+\ContactDeduplicatorPiSketchCalls{} and \ContactDeduplicatorPiSketchVTwoCalls), and cost rose (\$\ContactDeduplicatorPiCost{}
+to \$\ContactDeduplicatorPiSketchCost). Every run was right.
+
+\section*{9. Conclusion}
+A bounded streaming profile of the attached files, built with reservoir sampling, K-minimum-values and a Count-Min
+sketch, does what it is meant to do inside the agent: it replaces most of the calls a coding agent spends looking at
+files. But on our ten tasks that does not make the agent more efficient overall. Paired over 100 cases with three runs
+each, \code{pi-sketch} changed model calls by \PiSketchVsPiCallsPct\% and input tokens by \PiSketchVsPiInputPct\%, and
+\code{pi-sketch-v2} by \PiSketchVTwoVsPiCallsPct\% and \PiSketchVTwoVsPiInputPct\%, with no clear change in correctness,
+because the profile is one more call that every later call resends, and the looks it replaces are cheap when files are
+small. The idea pays off only where seeing the input is itself expensive: on the binary database of
+\code{sqlite-query-writer}, both versions cut model calls and cost by about a quarter with every run right. Our evidence
+supports a narrower claim than our hypothesis: an up-front file profile helps a coding agent when its input cannot be read
+cheaply, and should be offered for such inputs only, not for every file.
+
+\end{document}

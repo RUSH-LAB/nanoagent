@@ -1,0 +1,7 @@
+{
+  "prompt": "did anything get logged during our maintenance window, 2 to 4 this morning? nginx error log attached, count by type please",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "error.log": "use-cases/files/010/error.log"
+  }
+}

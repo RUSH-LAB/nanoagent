@@ -1,0 +1,7 @@
+{
+  "prompt": "Our London office sent over their pipeline export, attached. Everything's in pounds, written however each person felt like it. Can you get it into dollars at the fund's rates with round and batch for each, and the totals?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "uk_pipeline.csv": "use-cases/files/007/uk_pipeline.csv"
+  }
+}

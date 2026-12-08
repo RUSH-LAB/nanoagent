@@ -1,0 +1,7 @@
+{
+  "prompt": "Our storeroom is overflowing. Could you write a query on the bookstore database for the title and stock of every book we have more than 100 copies of? Most copies first, and alphabetical by title if two are tied.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "bookstore.db": "use-cases/files/006/bookstore.db"
+  }
+}

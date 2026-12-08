@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the vCard export from my Mac's Contacts app. I want to merge duplicates before syncing it to my new phone. Which contacts belong together?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Contacts.vcf": "use-cases/files/009/Contacts.vcf"
+  }
+}

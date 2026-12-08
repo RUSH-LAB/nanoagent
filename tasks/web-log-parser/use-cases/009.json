@@ -1,0 +1,7 @@
+{
+  "prompt": "Our clinic's patient portal log is attached. My colleague says there's nothing to worry about since hardly anything is marked as an error, but I'd like the full count by kind of problem.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "error.log": "use-cases/files/009/error.log"
+  }
+}
