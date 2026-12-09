@@ -1,7 +1,11 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-HZXS-DYSU,American Airlines,Economy,696.40,Available,No,Outbound,AA 2371,AUS,{{+23d>work}} 08:05,DFW,{{+23d>work}} 08:55,0h 50m
-HZXS-DYSU,American Airlines,Economy,696.40,Available,No,Outbound,AA 134,DFW,{{+23d>work}} 11:05,ORD,{{+23d>work}} 13:05,2h 00m
-HRG3-BGHG,United Airlines,Economy,264.00,Available,No,Outbound,UA 1983,AUS,{{+23d>work}} 10:15,ORD,{{+23d>work}} 12:35,2h 20m
-3RXN-JH9F,American Airlines,Economy,279.00,Available,No,Outbound,AA 2626,AUS,{{+23d>work}} 18:40,ORD,{{+23d>work}} 21:00,2h 20m
-CXGY-B74R,Southwest Airlines,Economy,807.82,Available,No,Outbound,WN 630,AUS,{{+23d>work}} 19:10,ORD,{{+23d>work}} 21:30,2h 20m
-487G-JYEP,United Airlines,Economy,807.82,Available,No,Outbound,UA 2676,AUS,{{+23d>work}} 19:35,ORD,{{+23d>work}} 21:55,2h 20m
+T6QW-9HXD,American Airlines,Economy,365.00,Sold out,No,Outbound,AA 2719,AUS,{{+26d>work}} 06:20,DFW,{{+26d>work}} 07:25,1h 05m
+T6QW-9HXD,American Airlines,Economy,365.00,Sold out,No,Outbound,AA 1081,DFW,{{+26d>work}} 08:40,MEX,{{+26d>work}} 11:20,2h 40m
+K4MD-7PLE,Aeromexico,Economy,412.00,Available,No,Outbound,AM 687,AUS,{{+26d>work}} 09:10,MEX,{{+26d>work}} 11:35,2h 25m
+X8RN-3VGA,United Airlines,Economy,388.00,Available,No,Outbound,UA 2203,AUS,{{+26d>work}} 07:30,IAH,{{+26d>work}} 08:28,0h 58m
+X8RN-3VGA,United Airlines,Economy,388.00,Available,No,Outbound,UA 1071,IAH,{{+26d>work}} 09:45,MEX,{{+26d>work}} 12:05,2h 20m
+B2YF-6SJU,Aeromexico,Economy,521.00,Available,Yes,Outbound,AM 687,AUS,{{+26d>work}} 09:10,MEX,{{+26d>work}} 11:35,2h 25m
+H9CE-4WTK,United Airlines,Business,1136.00,Available,No,Outbound,UA 2203,AUS,{{+26d>work}} 07:30,IAH,{{+26d>work}} 08:28,0h 58m
+H9CE-4WTK,United Airlines,Business,1136.00,Available,No,Outbound,UA 1071,IAH,{{+26d>work}} 09:45,MEX,{{+26d>work}} 12:05,2h 20m
+N3ZP-8DQM,Delta Air Lines,Economy,447.00,Available,No,Outbound,DL 1594,AUS,{{+26d>work}} 12:15,ATL,{{+26d>work}} 15:20,2h 05m
+N3ZP-8DQM,Delta Air Lines,Economy,447.00,Available,No,Outbound,DL 361,ATL,{{+26d>work}} 16:35,MEX,{{+26d>work}} 19:10,3h 35m

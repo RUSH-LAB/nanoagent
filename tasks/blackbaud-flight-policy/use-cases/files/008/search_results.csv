@@ -1,0 +1,17 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+6TPL-HV2Q,Delta Air Lines,Economy,798.00,Available,No,Outbound,DL 1802,CHS,{{+33d>work}} 14:00,JFK,{{+33d>work}} 16:05,2h 05m
+6TPL-HV2Q,Delta Air Lines,Economy,798.00,Available,No,Outbound,DL 1,JFK,{{+33d>work}} 18:00,LHR,{{+33d>work+1d}} 05:55,6h 55m
+M5JW-8YAG,JetBlue,Business,3890.00,Available,No,Outbound,B6 274,CHS,{{+33d>work}} 12:05,BOS,{{+33d>work}} 14:30,2h 25m
+M5JW-8YAG,JetBlue,Business,3890.00,Available,No,Outbound,B6 1620,BOS,{{+33d>work}} 16:15,LHR,{{+33d>work+1d}} 03:35,6h 20m
+QZ7A-3LMB,United Airlines,Economy,689.00,Available,No,Outbound,UA 3610,CHS,{{+33d>work}} 13:20,IAD,{{+33d>work}} 14:55,1h 35m
+QZ7A-3LMB,United Airlines,Economy,689.00,Available,No,Outbound,UA 918,IAD,{{+33d>work}} 16:30,LHR,{{+33d>work+1d}} 04:30,7h 00m
+W2GU-5MBT,American Airlines,Business,4180.00,Available,No,Outbound,AA 4411,CHS,{{+33d>work}} 15:10,PHL,{{+33d>work}} 17:05,1h 55m
+W2GU-5MBT,American Airlines,Business,4180.00,Available,No,Outbound,AA 734,PHL,{{+33d>work}} 18:30,LHR,{{+33d>work+1d}} 06:25,6h 55m
+9FHE-T2KC,United Airlines,Business,3720.00,Sold out,No,Outbound,UA 3610,CHS,{{+33d>work}} 13:20,IAD,{{+33d>work}} 14:55,1h 35m
+9FHE-T2KC,United Airlines,Business,3720.00,Sold out,No,Outbound,UA 918,IAD,{{+33d>work}} 16:30,LHR,{{+33d>work+1d}} 04:30,7h 00m
+XB4N-7RDU,JetBlue,Economy,715.00,Available,No,Outbound,B6 274,CHS,{{+33d>work}} 12:05,BOS,{{+33d>work}} 14:30,2h 25m
+XB4N-7RDU,JetBlue,Economy,715.00,Available,No,Outbound,B6 1620,BOS,{{+33d>work}} 16:15,LHR,{{+33d>work+1d}} 03:35,6h 20m
+C3RZ-KN9E,Delta Air Lines,Business,3960.00,Available,No,Outbound,DL 1802,CHS,{{+33d>work}} 14:00,JFK,{{+33d>work}} 16:05,2h 05m
+C3RZ-KN9E,Delta Air Lines,Business,3960.00,Available,No,Outbound,DL 1,JFK,{{+33d>work}} 18:00,LHR,{{+33d>work+1d}} 05:55,6h 55m
+F8DA-Q4XS,American Airlines,Economy,742.00,Available,No,Outbound,AA 4411,CHS,{{+33d>work}} 15:10,PHL,{{+33d>work}} 17:05,1h 55m
+F8DA-Q4XS,American Airlines,Economy,742.00,Available,No,Outbound,AA 734,PHL,{{+33d>work}} 18:30,LHR,{{+33d>work+1d}} 06:25,6h 55m

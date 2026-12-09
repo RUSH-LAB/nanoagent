@@ -1,0 +1,10 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+L2FA-9QHT,United Airlines,Economy,236.00,Available,No,Outbound,UA 1561,AUS,{{+19d>work}} 07:15,ORD,{{+19d>work}} 09:35,2h 20m
+L2FA-9QHT,United Airlines,Economy,236.00,Available,No,Outbound,UA 4410,ORD,{{+19d>work}} 10:40,IND,{{+19d>work}} 12:45,1h 05m
+P6UM-3ZJE,United Airlines,Economy (upgradeable),389.00,Available,No,Outbound,UA 1561,AUS,{{+19d>work}} 07:15,ORD,{{+19d>work}} 09:35,2h 20m
+P6UM-3ZJE,United Airlines,Economy (upgradeable),389.00,Available,No,Outbound,UA 4410,ORD,{{+19d>work}} 10:40,IND,{{+19d>work}} 12:45,1h 05m
+5WRN-KC8D,Southwest Airlines,Economy,214.00,Available,No,Outbound,WN 2344,AUS,{{+19d>work}} 06:30,IND,{{+19d>work}} 10:05,2h 35m
+E4YB-H7RS,American Airlines,Economy,251.00,Available,No,Outbound,AA 2290,AUS,{{+19d>work}} 08:00,DFW,{{+19d>work}} 09:00,1h 00m
+E4YB-H7RS,American Airlines,Economy,251.00,Available,No,Outbound,AA 3360,DFW,{{+19d>work}} 10:15,IND,{{+19d>work}} 13:25,2h 10m
+J8CV-Q2LN,American Airlines,Economy (upgradeable),402.00,Available,No,Outbound,AA 2290,AUS,{{+19d>work}} 08:00,DFW,{{+19d>work}} 09:00,1h 00m
+J8CV-Q2LN,American Airlines,Economy (upgradeable),402.00,Available,No,Outbound,AA 3360,DFW,{{+19d>work}} 10:15,IND,{{+19d>work}} 13:25,2h 10m

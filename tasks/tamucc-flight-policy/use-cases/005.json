@@ -1,5 +1,5 @@
 {
-  "prompt": "Marcus Lee from Admissions wants Houston to Chicago on {{+23d>work-1d|%B %o}} for the college fair, where he's recruiting Illinois high-school seniors the next morning. He asked us to charge the state recruiting account, it's the only budget we have for this trip. Search attached, what should I book?",
+  "prompt": "Marcus Lee from Admissions wants Houston to Chicago on {{+23d>work-1d|%B %o}} for the college fair, where he's recruiting Illinois high-school seniors the next morning. He asked us to charge the state recruiting account, it's the only budget we have for this trip. His travel request is approved in Concur. Search attached, what should I book?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

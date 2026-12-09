@@ -1,0 +1,8 @@
+{
+  "prompt": "Quick one before my next session. I'll be in El Paso that week for the regional higher-ed meeting, and from there I need to get to Austin on {{+19d>work|%A, %B %o}} for a 1:00 with Legislative Budget Board staff about our appropriations request, so I have to be on the ground by 11:30. Put the ticket on the development office's gift account. My travel request is already approved in Concur. Does Austin need anything else from me before you book? Concur results attached. Renata",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

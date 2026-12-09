@@ -1,0 +1,8 @@
+{
+  "prompt": "Jason Whitley, product, Austin office. Need Austin to Indianapolis on {{+19d>work|%B %-d}} for planning week at the Indy office. I'm United 1K and I'm allowed to upgrade on my own miles, so book me the United upgradeable fare and I'll clear the upgrade myself. Fares attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/010/search_results.csv"
+  }
+}

@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
+4VJH-T6NP,United Airlines,Economy,291.00,Non-refundable,Available,,UA 1720,DEN,{{+16d>work-1d}} 07:20,IAH,{{+16d>work-1d}} 10:40,2h 20m
+4VJH-T6NP,United Airlines,Economy,291.00,Non-refundable,Available,,UA 4562,IAH,{{+16d>work-1d}} 11:50,CRP,{{+16d>work-1d}} 12:55,1h 05m
+R2XG-8MKA,American Airlines,Economy,274.00,Non-refundable,Available,STMP contract,AA 2381,DEN,{{+16d>work-1d}} 06:05,DFW,{{+16d>work-1d}} 09:10,2h 05m
+R2XG-8MKA,American Airlines,Economy,274.00,Non-refundable,Available,STMP contract,AA 3519,DFW,{{+16d>work-1d}} 10:25,CRP,{{+16d>work-1d}} 11:35,1h 10m
+DQ9C-3LWF,Southwest Airlines,Economy,268.00,Non-refundable,Sold out,,WN 1488,DEN,{{+16d>work-1d}} 08:15,HOU,{{+16d>work-1d}} 11:35,2h 20m
+DQ9C-3LWF,Southwest Airlines,Economy,268.00,Non-refundable,Sold out,,WN 3016,HOU,{{+16d>work-1d}} 12:40,CRP,{{+16d>work-1d}} 13:40,1h 00m
+9NAZ-K4GS,United Airlines,Economy,305.00,Non-refundable,Available,,UA 1934,DEN,{{+16d>work-1d}} 13:10,IAH,{{+16d>work-1d}} 16:30,2h 20m
+9NAZ-K4GS,United Airlines,Economy,305.00,Non-refundable,Available,,UA 4219,IAH,{{+16d>work-1d}} 17:45,CRP,{{+16d>work-1d}} 18:50,1h 05m
+UB5E-H7RX,American Airlines,Business,712.00,Non-refundable,Available,STMP contract,AA 2381,DEN,{{+16d>work-1d}} 06:05,DFW,{{+16d>work-1d}} 09:10,2h 05m
+UB5E-H7RX,American Airlines,Business,712.00,Non-refundable,Available,STMP contract,AA 3519,DFW,{{+16d>work-1d}} 10:25,CRP,{{+16d>work-1d}} 11:35,1h 10m

@@ -1,5 +1,5 @@
 {
-  "prompt": "Dr. Isabel Fuentes (Associate Professor, Fisheries Science) wrote: \"Please book me Houston to Mexico City on {{+36d>work-1d|%B %o}} for the Gulf fisheries congress, my talk is the next morning. Economy, cheapest that the rules allow.\" This one is charged to her federal research grant. The search results are attached.",
+  "prompt": "Dr. Isabel Fuentes (Associate Professor, Fisheries Science) wrote: \"Please book me Houston to Mexico City on {{+36d>work-1d|%B %o}} for the Gulf fisheries congress, my talk is the next morning. Economy, cheapest that the rules allow.\" This one is charged to her federal research grant, and her travel request and foreign travel checklist are approved in Concur. Sponsored programs told her no Open Skies agreement covers Mexico. The search results are attached.",
   "verifier": "verifiers/verifier_003.py",
   "dates": "relative",
   "files": {

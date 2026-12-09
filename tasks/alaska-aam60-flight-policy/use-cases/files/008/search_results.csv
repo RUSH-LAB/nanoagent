@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+MQVU-77HJ,United Airlines,Economy,1268.00,Available,No,Outbound,UA 1593,ANC,{{+40d>mon>work}} 06:00,ORD,{{+40d>mon>work}} 14:40,5h 40m
+MQVU-77HJ,United Airlines,Economy,1268.00,Available,No,Outbound,UA 944,ORD,{{+40d>mon>work}} 17:50,FRA,{{+40d>mon>work+1d}} 09:05,8h 15m
+GWJF-G2UZ,Condor,Business,2140.00,Available,No,Outbound,DE 2051,ANC,{{+40d>mon>work}} 17:40,FRA,{{+40d>mon>work+1d}} 13:30,9h 50m
+JNNW-E3FJ,Air Canada,Economy,744.00,Available,No,Outbound,AC 576,ANC,{{+40d>mon>work}} 10:05,YVR,{{+40d>mon>work}} 14:05,3h 00m
+JNNW-E3FJ,Air Canada,Economy,744.00,Available,No,Outbound,AC 844,YVR,{{+40d>mon>work}} 17:30,FRA,{{+40d>mon>work+1d}} 11:55,9h 25m
+PZWG-Y3G4,Condor,Economy,812.00,Available,No,Outbound,DE 2051,ANC,{{+40d>mon>work}} 17:40,FRA,{{+40d>mon>work+1d}} 13:30,9h 50m
+2YM2-9D6T,United Airlines,Economy,1342.00,Available,No,Outbound,UA 1617,ANC,{{+40d>mon>work}} 12:30,DEN,{{+40d>mon>work}} 19:35,5h 05m
+2YM2-9D6T,United Airlines,Economy,1342.00,Available,No,Outbound,UA 140,DEN,{{+40d>mon>work}} 21:05,FRA,{{+40d>mon>work+1d}} 14:10,9h 05m

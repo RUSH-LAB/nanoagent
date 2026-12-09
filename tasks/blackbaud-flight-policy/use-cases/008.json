@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi there,\n\nI'm speaking at a fundraising convention in London and need to get over there from Charleston, flying out on {{+33d>work|%A, %B %-d}} and getting in the next morning. Tom Gallagher, my VP, approved the trip and business class before I'd even asked, so business please! Nothing from Charleston goes nonstop, so it's a connection whichever way I go. The options are attached. Which one should I take?\n\nThanks so much,\nPriya Raman\nDirector of Partnerships",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/008/search_results.csv"
+  }
+}

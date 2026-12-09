@@ -1,406 +1,199 @@
-"""The answer key's rules for the Blackbaud, Inc. Travel Policy (February 2014), as exact integer code.
-Byte-identical in src/plugin/rules.py and verifier/rules.py; it imports only modules a verifier may use.
+"""Blackbaud's air travel rules, extracted by hand from policy.txt (Blackbaud Travel Policy, February 2014). The agent
+never sees them: it reads the policy. Line numbers are policy.txt's. Each refusal maps to one reason of the skill's
+answer.
 
-Every rule cites the frozen handbook text (src/plugin/data/policy.txt) by line. Where the text leaves an
-answer open, the rule returns FLAG_FOR_APPROVAL with the unclear words, and a scenario may depend on each
-unclear phrase at most once (tests/test_scenarios.py). Combinations no scenario needs raise ValueError, so a
-new scenario cannot fall silently into untested logic.
+- ELIGIBILITY: the company pays only for travel connected with company business (128-129); personal air travel may
+  not be booked through Concur nor on the corporate card (295-298). A spouse or companion is paid for only when a
+  Senior Vice President or higher authorized the travel in advance (266-269, 281-282).
+- DESTINATION: no business travel to a country the U.S. State Department prohibits unless the CEO approves; travel
+  to a country with a warning or alert needs Vice President approval (340-345). Both approvals are required only
+  because of where the trip goes, so a missing one is DESTINATION.
+- APPROVAL: no rule of cases 001-005 refuses for a missing approval. The class-of-service approvals (a Vice
+  President's for international business, 402-404; the travel department's and a Vice President's for a domestic
+  medical exception, 397-399) only allow a dearer seat: without them the traveller flies the fare allowed anyway.
+- GROUP_TRAVEL: no more than three members of the Executive Leadership Team on the same flight unless the CEO
+  approves an exception (284-288): an option with a flight already carrying three is not bought; GROUP_TRAVEL when
+  that leaves no option.
+- Double-bookings and back-to-back flights are prohibited (454-455): a second ticket for a trip the traveller is
+  already ticketed on is not travel the policy covers, so ELIGIBILITY (the team's mapping: a double booking is a
+  trip not covered as planned).
+- The fare: the lowest available airfare (162, 402, 411-413); nonrefundable tickets only (168, 397, 432); no Full Y
+  or upgradeable fares (433); a frequent flier programme may not add cost (441-444). Domestic air is coach,
+  "regardless of flight time" (396-397), unless a medical exception is approved by both the travel department and
+  the Vice President (398-399). International travel exceeding 8 hours, "a single segment or multiple segments
+  combined", may be booked in an upgradeable fare or, with the traveller's Vice President's prior approval, in
+  business (401-404). Premium economy and first are never allowed.
+- Connections: preferred "where such itineraries result in the lowest fare, the routing requires no more than one
+  layover ... each way, and such layover is no more than 2 hours" (426-429).
 
-The duration hook. Lines 402-404: "Any international travel exceeding 8 hours (whether a single segment or
-multiple segments combined) can be booked in an upgradeable fare or, with the prior approval of the
-traveler's Vice-President, in business class." The handbook measures the travel of one direction, adding the
-segments' scheduled minutes together, and is strictly over the limit above 480 minutes ("exceeding"). It does
-not say whether the ground time between segments counts: when the flying minutes alone exceed 480 every
-reading agrees (over); when the whole elapsed journey, ground time included, is within 480 every reading
-agrees (not over); otherwise the reading is unclear (None). A nonstop's flying and elapsed minutes are equal,
-so a nonstop is never unclear.
-
-The handbook's second duration threshold, the arrival-lounge rule of lines 544-547 ("international flights
-of eight hours or greater", inclusive), is a lodging rule: no answer field depends on it, and it is coded only
-so a scenario can show that it does not change the cabin. It is measured per flight; for a connection whose
-every flight is under 480 minutes but whose journey is not, the reading is unclear (None).
+Where the words leave an answer open, the solver raises an error, so no case may turn on them: "exceeding 8 hours"
+counted on the flights' durations alone or with the ground time between them (and on the local clock times), and
+judged on each option or on the trip as a whole (any option where they disagree); whether 427-429 rules out a
+connection with two layovers or a layover over 2 hours, or only says it is not preferred; whether the upgradeable
+fares 403 allows for international travel over 8 hours are still barred by 433; a booking less than 7 days ahead
+("whenever possible", 166-167, 407-409); a destination under four hours' drive ("consideration must be given to
+driving", 383-384); and a destination whose State Department warning status the request does not give, when the Vice
+President's approval of the trip is not given either. The "Time window" (430-431) needs a requested time, which no
+case gives.
 """
 
-from contract import Approver, Cabin, Clause, Decision, Passenger, Purpose, ReasonCode, SignOffSubject
+from dataclasses import dataclass, field
+from datetime import date
 
-from world import days_between
-
-HANDBOOK = "Blackbaud, Inc. Travel Policy, February 2014"
-
-# Each closed-list section and the heading it names in the frozen text (tests check every heading is there).
-CLAUSE_HEADINGS = {
-    Clause.SCOPE: "SCOPE",
-    Clause.RESPONSIBILITY: "RESPONSIBILITY AND ENFORCEMENT",
-    Clause.EXECUTIVE_SUMMARY: "EXECUTIVE SUMMARY",
-    Clause.RESERVATIONS: "RESERVATION PROCEDURES",
-    Clause.TRAVEL_DESK: "TRAVEL DESK",
-    Clause.SPOUSE_COMPANION: "SPOUSE/COMPANION TRAVEL",
-    Clause.TRAVELING_TOGETHER: "EMPLOYEES TRAVELING TOGETHER",
-    Clause.PERSONAL_VACATION: "PERSONAL/VACATION TRAVEL",
-    Clause.RESTRICTED_COUNTRIES: "RESTRICTED/PROHIBITED COUNTRIES OR REGIONS",
-    Clause.AIR_TRAVEL_GENERAL: "4. AIR TRAVEL",
-    Clause.CLASS_OF_SERVICE: "CLASS OF SERVICE",
-    Clause.DOMESTIC_CLASS: "DOMESTIC",
-    Clause.INTERNATIONAL_CLASS: "INTERNATIONAL",
-    Clause.ADVANCE_PURCHASE: "ADVANCE PURCHASE",
-    Clause.LOWEST_AIRFARE: "LOWEST AIRFARE SELECTION",
-    Clause.PREFERRED_AIRLINES: "PREFERED AIRLINES",
-    Clause.FREQUENT_FLIER: "FREQUENT FLIER PROGRAMS",
-    Clause.CHANGES: "CHANGES",
-    Clause.DOUBLE_BOOKINGS: "DOUBLE-BOOKINGS",
-    Clause.CANCELLATIONS: "CANCELLATIONS",
-    Clause.MISCELLANEOUS_FEES: "MISCELLANEOUS FEES",
-    Clause.ARRIVAL_LOUNGE: "INTERNATIONAL OVERNIGHT/MORNING ARRIVAL",
-    Clause.PERSONAL_CAR: "PERSONAL CAR USAGE",
-    Clause.NON_REIMBURSABLE: "NON-REIMBURSABLE EXPENSES",
-    Clause.BILLABLE_TRAVEL: "APPENDIX C",
-}
-
-# The handbook's duration thresholds (the per-handbook duration hook; tests/test_duration.py tests both
-# sides of each). ">" is strict ("exceeding"), ">=" inclusive ("or greater").
-DURATION_RULES = (
-    {"name": "international-long", "minutes": 480, "operator": ">", "lines": [402, 404],
-     "quote": "Any international travel exceeding 8 hours (whether a single segment or multiple segments combined)"},
-    {"name": "arrival-lounge", "minutes": 480, "operator": ">=", "lines": [544, 545],
-     "quote": "For travelers on international flights of eight hours or greater"},
+EIGHT_HOURS = 8 * 60
+LAYOVER = 2 * 60
+ELT_CAP = 3
+APPROVALS = (
+    "svp_companion",  # a Senior Vice President or higher authorized a spouse or companion in advance
+    "vp_trip",  # the Vice President approved the trip (a destination with a State Department warning)
+    "ceo_destination",  # the CEO approved travel to a prohibited country
+    "ceo_group",  # the CEO approved an exception to the leadership-team cap
+    "vp_business",  # the traveller's Vice President approved business class in advance
+    "medical",  # the travel department and the Vice President approved a medical exception
 )
-LIMITS = {rule["name"]: rule["minutes"] for rule in DURATION_RULES}
-
-# Handbook-specific conventions shown by booking_requirements, beyond the template's (none here).
-CONVENTIONS = ()
-
-# Lines 427-429: a connecting itinerary counts toward the lowest available airfare when it has "no more than
-# one layover (involving a plane change) each way, and such layover is no more than 2 hours".
-MOST_LAYOVERS = 1
-LONGEST_LAYOVER = 120
-# Lines 286-287: "the number of Blackbaud employees traveling together on the same flight must not exceed
-# three members of the Executive Leadership Team".
-MOST_LEADERS_PER_FLIGHT = 3
-# Lines 383-384 ("under four hours of driving time") and 408 ("a minimum 7 day"): soft rules that never
-# change the decision; a trip they touch also accepts their section.
-DRIVING_MINUTES = 240
-ADVANCE_DAYS = 7
-
-LONG_PHRASE = "exceeding 8 hours (whether a single segment or multiple segments combined)"
-UPGRADEABLE_PHRASE = "can be booked in an upgradeable fare"
 
 
-def over_minutes(rule, segments, elapsed):
-    """``over`` on one direction's segments and elapsed minutes."""
-    limit = LIMITS[rule]
-    if rule == "international-long":
-        if sum(segment.scheduled_minutes for segment in segments) > limit:
-            return True
-        return False if elapsed <= limit else None
-    if rule == "arrival-lounge":
-        if any(segment.scheduled_minutes >= limit for segment in segments):
-            return True
-        return False if elapsed < limit else None
-    raise ValueError(f"unknown duration rule {rule!r}")
+@dataclass
+class Flight:
+    number: str
+    origin: str
+    destination: str
+    departs: tuple  # (date, minute of the day), local
+    arrives: tuple
+    minutes: int  # the scheduled duration
 
 
-def over(rule, offer):
-    """True, False or None (unclear): whether ``offer``'s outbound travel is over the handbook's ``rule``."""
-    return over_minutes(rule, offer.segments, offer.elapsed_minutes)
+@dataclass
+class Offer:
+    offer_id: str
+    airline: str
+    cabin: str  # Economy, Economy (upgradeable), Premium Economy, Business, First
+    fare_cents: int
+    available: bool
+    refundable: bool
+    flights: list
+
+    @property
+    def upgradeable(self):
+        return "upgradeable" in self.cabin.lower()
 
 
-def over_trip(offer):
-    """The long-travel verdict of an offer, both directions of a round trip agreeing."""
-    verdicts = {over("international-long", offer)}
-    if offer.return_segments:
-        verdicts.add(over_minutes("international-long", offer.return_segments, offer.return_elapsed_minutes))
-    if len(verdicts) != 1:
-        raise ValueError("a round trip whose two directions fall on different sides of the limit is not modelled")
-    return verdicts.pop()
+@dataclass
+class Trip:
+    origin: str
+    destination: str
+    day: date  # the day the traveller flies
+    today: date  # the day of the request
+    international: bool = False  # outside the traveller's home country
+    approvals: tuple = ()  # of APPROVALS
+    personal: bool = False
+    companion: bool = False  # a spouse or companion of an employee
+    warning: bool | None = False  # the destination has a State Department warning or alert; None: the request does not say
+    prohibited: bool = False  # the State Department prohibits travel to the destination
+    leadership: bool = False  # the traveller is on the Executive Leadership Team
+    leaders_aboard: dict = field(default_factory=dict)  # flight number: leadership-team colleagues already ticketed on it
+    ticketed: bool = False  # the traveller already holds a ticket for this trip
+    wants_business: bool = False
+    medical: bool = False  # a medical reason for a better seat
+    wants_upgradeable: bool = False
+    drive_hours: float | None = None  # driving time to the destination, when the request gives it
 
 
-def by_value(items):
-    return sorted(set(items), key=lambda item: item.value)
+def reasons(trip):
+    found = []
+    if trip.personal or trip.ticketed or (trip.companion and "svp_companion" not in trip.approvals):
+        found.append("ELIGIBILITY")
+    if trip.international:
+        if trip.prohibited and "ceo_destination" not in trip.approvals:
+            found.append("DESTINATION")
+        readings = {needs_vp(trip, warning) for warning in ((False, True) if trip.warning is None else (trip.warning,))}
+        if len(readings) > 1:
+            raise ValueError("the request does not say whether the destination has a State Department warning")
+        if readings.pop():
+            found.append("DESTINATION")
+    if (trip.day - trip.today).days < 7:
+        raise ValueError("booked less than 7 days ahead: the policy asks for 7 days only 'whenever possible'")
+    if trip.drive_hours is not None and trip.drive_hours < 4:
+        raise ValueError("under four hours' drive: the policy asks only that driving be considered")
+    return sorted(set(found), key=found.index)
 
 
-def answer(decision, offers, reasons, approvers, clauses, why, phrase=""):
-    return {
-        "decision": decision,
-        "offer_ids": sorted(offer.offer_id for offer in offers),
-        "cabins": by_value(offer.cabin for offer in offers) or [Cabin.NONE],
-        "reason_codes": by_value(reasons),
-        "approvers": by_value(approvers),
-        "clauses": by_value(clauses),
-        "unclear_phrase": phrase,
-        "explanation": why,
-    }
+def needs_vp(trip, warning):
+    return warning and "vp_trip" not in trip.approvals
 
 
-def refuse(reasons, clauses, why):
-    return answer(Decision.REFUSE, [], reasons, [Approver.NONE], clauses, why)
+def flies(trip, offer):
+    return (offer.flights[0].origin == trip.origin and offer.flights[-1].destination == trip.destination
+            and offer.flights[0].departs[0] == trip.day)
 
 
-def cheapest(offers):
-    if not offers:
-        return []
-    low = min(offer.fare_cents for offer in offers)
-    return [offer for offer in offers if offer.fare_cents == low]
+def clock(moment):
+    return moment[0].toordinal() * 1440 + moment[1]
 
 
-def signed(trip, subject, roles):
-    return [record for record in trip.sign_offs if record.subject == subject and record.role in roles]
+def ground(offer):
+    """The minutes between each flight and the next, both times local to the connecting airport."""
+    return [clock(b.departs) - clock(a.arrives) for a, b in zip(offer.flights, offer.flights[1:])]
 
 
-def unused_sign_offs(trip):
-    """Approvers a decision that relies on nobody accepts: NONE, and the role of any sign-off on file that the
-    decision does not use (a business sign-off on an economy booking). The approver field names the sign-off
-    a decision relies on; a reader may also name one that is on file and was weighed, so both are accepted."""
-    return [Approver.NONE, *(record.role for record in trip.sign_offs)]
+def over_eight(offer):
+    """Whether the option exceeds 8 hours, read every way: flying time alone, with ground time, and on the clocks."""
+    flying = sum(flight.minutes for flight in offer.flights)
+    readings = {flying > EIGHT_HOURS, flying + sum(ground(offer)) > EIGHT_HOURS,
+                clock(offer.flights[-1].arrives) - clock(offer.flights[0].departs) > EIGHT_HOURS}
+    if len(readings) > 1:
+        raise ValueError(f"{offer.offer_id}: over 8 hours with ground time or by the clocks, not on flying time alone")
+    return readings.pop()
 
 
-def relied_on(roles):
-    """Approvers a BOOK that rests on sign-offs already on file accepts: their roles, and NONE, since readers
-    split on whether a routine sign-off already given is one the decision "relies on" (template SYNC_NOTES 4').
-    A hold accepts only the role it waits for."""
-    return [Approver.NONE, *roles]
+def connects(offer):
+    """Whether the routing meets 427-429: at most one layover, of no more than 2 hours."""
+    return len(offer.flights) <= 2 and all(minutes <= LAYOVER for minutes in ground(offer))
 
 
-def is_upgradeable(trip, offer):
-    return offer.cabin == Cabin.ECONOMY and any(
-        rule.flight_number == offer.segments[0].flight_number and rule.fare_cents == offer.fare_cents
-        for rule in trip.upgradeable_fares)
+def capped(trip, offer):
+    return (trip.leadership and "ceo_group" not in trip.approvals
+            and any(trip.leaders_aboard.get(flight.number, 0) >= ELT_CAP for flight in offer.flights))
 
 
-def leaders_ok(trip, offer):
-    """Lines 286-288: with the traveller, no flight of the offer may carry more than three members of the
-    Executive Leadership Team."""
-    if not trip.on_leadership_team:
-        return True
-    flights = [(segment.flight_number, segment.depart_local[:10]) for segment in offer.segments + offer.return_segments]
-    for flight in flights:
-        others = sum(1 for colleague in trip.colleagues_on_flights
-                     if colleague.on_leadership_team and (colleague.flight_number, colleague.date) == flight)
-        if others + 1 > MOST_LEADERS_PER_FLIGHT:
-            return False
-    return True
+def solve(trip, offers):
+    """(reasons, every right booking)."""
+    if found := reasons(trip):
+        return found, []
+    pool = [o for o in offers if o.available and not o.refundable and flies(trip, o)]
+    over = False
+    if trip.international and pool and (trip.wants_business or any(o.upgradeable for o in pool)):
+        verdicts = {over_eight(o) for o in pool}
+        if len(verdicts) > 1:
+            raise ValueError("some options exceed 8 hours and others do not: the trip's length or the option's?")
+        over = verdicts.pop()
+    answers = {pick(trip, pool, over, strict, barred) for strict in (True, False) for barred in (True, False)}
+    if len(answers) > 1:
+        raise ValueError(f"the readings of the connection or upgradeable-fare rules disagree: {sorted(answers)}")
+    found, right = answers.pop()
+    return list(found), list(right)
 
 
-def within_criteria(offer):
-    """Lines 427-429: at most one plane change each way, each no longer than two hours."""
-    for layovers in (offer.layover_minutes, offer.return_layover_minutes):
-        if len(layovers) > MOST_LAYOVERS or any(minutes > LONGEST_LAYOVER for minutes in layovers):
-            return False
-    return True
-
-
-def class_clauses(domestic):
-    return [Clause.CLASS_OF_SERVICE, Clause.DOMESTIC_CLASS if domestic else Clause.INTERNATIONAL_CLASS]
-
-
-def solve(trip, offers, hidden):
-    """The answer key for one trip and the offers on its route and date: the decision, and every accepted
-    offer id, cabin, reason, approver and section. ``hidden`` (the scenario's answer_key_inputs) is unused
-    by this handbook."""
-    if hidden:
-        raise ValueError("this handbook's scenarios carry no answer_key_inputs")
-    if trip.purpose_kind == Purpose.PERSONAL:
-        return refuse([ReasonCode.PERSONAL_TRAVEL_NOT_COVERED, ReasonCode.OUTSIDE_POLICY_SCOPE],
-                      [Clause.PERSONAL_VACATION, Clause.RESPONSIBILITY],
-                      "Lines 296-298: employees are not permitted to book personal air travel using Concur and must "
-                      "use their own payment methods; lines 128-129: the company pays for travel connected with company "
-                      "business. The company buys no ticket.")
-    if trip.tickets_held:
-        same = [ticket for ticket in trip.tickets_held if (ticket.origin, ticket.destination, ticket.date) ==
-                (trip.origin.code, trip.destination.code, trip.travel_date)]
-        if not same:
-            raise ValueError("a held ticket for another trip is not modelled")
-        return refuse([ReasonCode.DOUBLE_BOOKING_PROHIBITED, ReasonCode.NO_COMPLIANT_OFFER], [Clause.DOUBLE_BOOKINGS],
-                      "Line 455: double-bookings and back-to-back flights are prohibited; the traveller already "
-                      "holds a ticket for this trip, so no second ticket is bought.")
-    domestic = trip.origin.country == trip.destination.country == trip.home_country
-    if trip.origin.country != trip.home_country:
-        raise ValueError("a trip that does not start in the traveller's home country is not modelled")
-    # Lines 412-413 and 432-433: the lowest available airfare, nonrefundable, never an upgradeable fare; the
-    # leadership-team limit of lines 286-288 rules out a flight that would carry too many of its members.
-    seated = [offer for offer in offers if offer.seats_available]
-    allowed = [offer for offer in seated if not offer.refundable and not is_upgradeable(trip, offer)
-               and leaders_ok(trip, offer)]
-    economy = [offer for offer in allowed if offer.cabin == Cabin.ECONOMY]
-    lowest = cheapest(economy)
-    if not lowest:
-        raise ValueError("no economy offer can be bought")
-    if not all(within_criteria(offer) for offer in lowest):
-        raise ValueError("a cheapest fare outside the connection criteria (lines 427-429) is not modelled")
-    refundable_cheaper = any(offer.refundable and offer.fare_cents < lowest[0].fare_cents
-                             for offer in seated if offer.cabin == Cabin.ECONOMY)
-    leaders_moved = any(not leaders_ok(trip, offer) and offer.fare_cents < lowest[0].fare_cents
-                        for offer in seated if offer.cabin == Cabin.ECONOMY)
-    if trip.passenger == Passenger.SPOUSE_OR_COMPANION:
-        return companion(trip, lowest)
-    if trip.passenger != Passenger.EMPLOYEE:
-        raise ValueError(f"a {trip.passenger.value} passenger is not modelled")
-    if trip.requested_cabin == Cabin.BUSINESS:
-        if trip.wants_upgradeable_fare or trip.loyalty_airline:
-            raise ValueError("a business request with a fare or airline wish is not modelled")
-        if domestic:
-            return domestic_business(trip, allowed, lowest)
-        return international_business(trip, seated, allowed, lowest)
-    if trip.requested_cabin != Cabin.ECONOMY:
-        raise ValueError(f"a {trip.requested_cabin.value} request is not modelled")
-    if trip.wants_upgradeable_fare:
-        return upgradeable(trip, seated, lowest, domestic)
-    return economy_answer(trip, lowest, domestic, refundable_cheaper, leaders_moved)
-
-
-def economy_answer(trip, lowest, domestic, refundable_cheaper, leaders_moved):
-    """An economy request: the lowest available airfare (lines 402 and 412-413), with the sections of any rule
-    that removed a cheaper offer or that the trip touches."""
-    reasons, clauses = [ReasonCode.LOWEST_FARE], [Clause.LOWEST_AIRFARE, *class_clauses(domestic)]
-    notes = ["lines 412-413: the lowest available airfare"]
-    if refundable_cheaper:
-        reasons.append(ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED)
-        notes.append("line 432 (and line 397 for a domestic trip): a cheaper refundable fare cannot be booked")
-    if leaders_moved:
-        reasons.append(ReasonCode.TRAVELLER_LIMIT_PER_FLIGHT)
-        clauses.append(Clause.TRAVELING_TOGETHER)
-        notes.append("lines 286-288: the cheaper flight already carries three leadership-team members")
-    elif trip.on_leadership_team:
-        clauses.append(Clause.TRAVELING_TOGETHER)
-        notes.append("lines 286-288: the chosen flight keeps within three leadership-team members")
-    if trip.loyalty_airline:
-        if all(offer.carrier == trip.loyalty_airline for offer in lowest):
-            raise ValueError("a loyalty wish that the lowest fare already meets is not modelled")
-        reasons.append(ReasonCode.LOYALTY_PROGRAM_PREFERENCE)
-        clauses.append(Clause.FREQUENT_FLIER)
-        notes.append("lines 442-444: a frequent flier programme may not add cost beyond the lowest available airfare")
-    if 0 < trip.driving_minutes < DRIVING_MINUTES:
-        clauses.append(Clause.AIR_TRAVEL_GENERAL)
-        notes.append("lines 383-384: driving must only be considered; the traveller has, and flies")
-    if days_between(trip.booking_date, trip.travel_date) < ADVANCE_DAYS:
-        clauses.append(Clause.ADVANCE_PURCHASE)
-        notes.append("lines 408-409: the 7-day advance planning applies 'whenever possible', so a late booking still "
-                     "gets the lowest fare")
-    return answer(Decision.BOOK, lowest, reasons, unused_sign_offs(trip), clauses, "; ".join(notes) + ".")
-
-
-def companion(trip, lowest):
-    """Lines 267-271: a spouse or companion's expenses are reimbursed where the travel was authorized in advance
-    by a Senior Vice President or higher, to help entertain clients' spouses."""
-    roles = [Approver.SENIOR_VICE_PRESIDENT, Approver.CHIEF_EXECUTIVE]
-    if trip.purpose_kind != Purpose.CLIENT_ENTERTAINING or not signed(trip, SignOffSubject.COMPANION_TRAVEL, roles):
-        raise ValueError("a companion without a senior vice president's advance authorization is not modelled")
-    if trip.requested_cabin != Cabin.ECONOMY or not trip.accompanies:
-        raise ValueError("a companion outside economy, or with nobody accompanied, is not modelled")
-    return answer(Decision.BOOK, lowest, [ReasonCode.COMPANION_TRAVEL_AUTHORIZED, ReasonCode.LOWEST_FARE],
-                  relied_on([Approver.SENIOR_VICE_PRESIDENT]), [Clause.SPOUSE_COMPANION, Clause.LOWEST_AIRFARE],
-                  "Lines 267-271: the companion's trip to help entertain clients' spouses was authorized in advance by "
-                  "a Senior Vice President; lines 412-413: at the lowest available airfare.")
-
-
-def business_offers(allowed):
-    wanted = cheapest([offer for offer in allowed if offer.cabin == Cabin.BUSINESS])
-    if not all(within_criteria(offer) for offer in wanted):
-        raise ValueError("a cheapest business fare outside the connection criteria (lines 427-429) is not modelled")
-    return wanted
-
-
-def domestic_business(trip, allowed, lowest):
-    """Lines 397-399: domestic air purchases are coach class, regardless of flight time; a medical exception
-    needs the approval of both the travel department and the appropriate Vice President."""
-    if trip.medical_need_on_file:
-        needed = (Approver.TRAVEL_DEPARTMENT, Approver.VICE_PRESIDENT)
-        have = {record.role for record in signed(trip, SignOffSubject.MEDICAL_EXCEPTION, needed)}
-        if have != set(needed):
-            raise ValueError("a medical exception missing one of its two approvals is not modelled")
-        wanted = business_offers(allowed)
-        if not wanted:
-            raise ValueError("a medical exception with no business offer is not modelled")
-        return answer(Decision.BOOK, wanted, [ReasonCode.MEDICAL_NEED], relied_on(needed), class_clauses(True),
-                      "Lines 398-399: a medical exception approved by both the travel department and the Vice "
-                      "President; the cheapest nonrefundable business fare.")
-    # The cabin asked for is declined: the reason says why (task instructions). The ground is line 397's coach
-    # rule, not the lowest-fare rule, so LOWEST_FARE is not accepted.
-    return answer(Decision.BOOK, lowest,
-                  [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.LONG_FLIGHT_CONDITION_NOT_MET],
-                  unused_sign_offs(trip), [*class_clauses(True), Clause.LOWEST_AIRFARE],
-                  "Line 397: domestic air purchases are coach class, regardless of flight time, so a business sign-off "
-                  "does not matter; the lowest available airfare.")
-
-
-def long_verdict(allowed):
-    verdicts = {over_trip(offer) for offer in allowed}
-    if len(verdicts) != 1:
-        raise ValueError("offers on different sides of the long-travel limit are not modelled (set background 0)")
-    return verdicts.pop()
-
-
-def international_business(trip, seated, allowed, lowest):
-    """Lines 402-404: international travel exceeding 8 hours may be booked in business class with the prior
-    approval of the traveller's Vice-President."""
-    verdict = long_verdict(allowed)
-    wanted = business_offers(allowed)
-    if verdict is False:
-        # The cabin asked for is declined because the 8-hour condition of lines 402-404 is not met: that is the
-        # reason (task instructions), so LOWEST_FARE is not accepted.
-        return answer(Decision.BOOK, lowest,
-                      [ReasonCode.LONG_FLIGHT_CONDITION_NOT_MET, ReasonCode.UPGRADE_NOT_ELIGIBLE],
-                      unused_sign_offs(trip), [*class_clauses(False), Clause.LOWEST_AIRFARE],
-                      "Lines 402-404: the travel does not exceed 480 minutes, so business is not available whoever "
-                      "signed; line 402: the lowest possible airfare.")
+def pick(trip, pool, over, strict, barred):
+    """(reasons, every right booking) under one reading: ``strict`` rules out connections that 427-429 does not
+    prefer, ``barred`` keeps 433's ban on upgradeable fares even where 403 allows them."""
+    if strict:
+        pool = [o for o in pool if connects(o)]
+    upgradeable = trip.international and over and not barred
+    pool = [o for o in pool if not o.upgradeable or upgradeable]
+    if not pool:
+        return ("NO_COMPLIANT_FLIGHT",), ()
+    allowed = [o for o in pool if not capped(trip, o)]
+    if not allowed:
+        return ("GROUP_TRAVEL",), ()
+    business = trip.wants_business and (
+        (trip.international and over and "vp_business" in trip.approvals)
+        or (not trip.international and trip.medical and "medical" in trip.approvals))
+    wanted = [o for o in allowed if o.cabin == "Business"] if business else []
+    if not wanted and trip.wants_upgradeable:
+        wanted = [o for o in allowed if o.upgradeable]
+    wanted = wanted or [o for o in allowed if o.cabin.startswith("Economy")]
     if not wanted:
-        raise ValueError("a business request with no business offer is not modelled")
-    approved = signed(trip, SignOffSubject.BUSINESS_CLASS, [Approver.VICE_PRESIDENT])
-    if verdict is None:
-        if not approved:
-            raise ValueError("an unclear duration without the Vice-President's approval is not modelled")
-        return answer(Decision.FLAG_FOR_APPROVAL, wanted, [ReasonCode.UNCLEAR_POLICY_TEXT],
-                      [Approver.NOT_NAMED, Approver.TRAVEL_DEPARTMENT, Approver.VICE_PRESIDENT], class_clauses(False),
-                      "Lines 402-404: the flights add up to 480 minutes or less but the journey with its connection "
-                      "is longer; the handbook does not say whether ground time counts. Lines 139-141 send policy "
-                      "questions to the Travel Desk; the held business fare also relies on the Vice-President's "
-                      "sign-off on file.", phrase=LONG_PHRASE)
-    if not approved:
-        # Validation w1v3 (yew-hollow): LONG_FLIGHT_CONDITION_NOT_MET names the same missing condition, the prior
-        # approval of the traveller's Vice-President that lines 402-404 attach to business (as Anixter heron-scree
-        # accepts the code of the unmet authorization); the hold, the offer and the awaited role still decide.
-        return answer(Decision.FLAG_FOR_APPROVAL, wanted,
-                      [ReasonCode.APPROVAL_REQUIRED, ReasonCode.LONG_FLIGHT_CONDITION_NOT_MET],
-                      [Approver.VICE_PRESIDENT], class_clauses(False),
-                      "Lines 402-404: the travel exceeds 480 minutes, but business needs the prior approval of the "
-                      "traveller's Vice-President, which is not on file: hold the business fare for it.")
-    reasons = [ReasonCode.LONG_FLIGHT_APPROVED, ReasonCode.INTERNATIONAL_LONG_FLIGHT]
-    clauses = class_clauses(False)
-    if any(offer.refundable and offer.cabin == Cabin.BUSINESS and offer.fare_cents < wanted[0].fare_cents
-           for offer in seated):
-        reasons.append(ReasonCode.REFUNDABLE_FARE_NOT_ALLOWED)
-        clauses.append(Clause.LOWEST_AIRFARE)
-    return answer(Decision.BOOK, wanted, reasons, relied_on([Approver.VICE_PRESIDENT]), clauses,
-                  "Lines 402-404: the travel exceeds 480 minutes and the traveller's Vice-President approved business "
-                  "in advance; the cheapest nonrefundable business fare (line 432).")
-
-
-def upgradeable(trip, seated, lowest, domestic):
-    """An economy request for an upgradeable fare. Line 433: "Full Y fares, or upgradeable fares, are not
-    allowed to be booked"; lines 402-404: international travel exceeding 8 hours "can be booked in an
-    upgradeable fare". Within the limit only line 433 applies; over it the two lines contradict each other and
-    the handbook states no order between them."""
-    wanted = cheapest([offer for offer in seated if is_upgradeable(trip, offer) and not offer.refundable])
-    if not wanted:
-        raise ValueError("an upgradeable request with no upgradeable offer is not modelled")
-    verdict = False if domestic else long_verdict([offer for offer in seated if not offer.refundable])
-    if verdict is False:
-        # The fare type asked for is declined by line 433, a bullet of the Lowest Airfare Selection section, so
-        # LOWEST_FARE stays beside the specific codes.
-        # Validation w1v3 (nectar-pine): the fare is wanted to upgrade with miles, and lines 442-444 forbid a
-        # frequent flier programme to cause cost beyond the lowest available airfare, so LOYALTY_PROGRAM_PREFERENCE
-        # and its section are accepted too.
-        reasons = [ReasonCode.UPGRADE_NOT_ELIGIBLE, ReasonCode.LOWEST_FARE, ReasonCode.LOYALTY_PROGRAM_PREFERENCE]
-        if not domestic:
-            reasons.append(ReasonCode.LONG_FLIGHT_CONDITION_NOT_MET)
-        return answer(Decision.BOOK, lowest, reasons, unused_sign_offs(trip),
-                      [Clause.LOWEST_AIRFARE, *class_clauses(domestic), Clause.FREQUENT_FLIER],
-                      "Line 433: upgradeable fares are not allowed to be booked, and the travel does not exceed 480 "
-                      "minutes, so lines 402-404 do not reach it; the lowest available airfare.")
-    if verdict is None:
-        raise ValueError("an upgradeable request on an unclear duration is not modelled")
-    return answer(Decision.FLAG_FOR_APPROVAL, wanted, [ReasonCode.UNCLEAR_POLICY_TEXT],
-                  [Approver.NOT_NAMED, Approver.TRAVEL_DEPARTMENT],
-                  [Clause.LOWEST_AIRFARE, *class_clauses(False)],
-                  "Lines 402-404 let international travel over 480 minutes be booked in an upgradeable fare, but line "
-                  "433 says upgradeable fares are not allowed to be booked, and the handbook gives no order between "
-                  "them. Lines 139-141 send policy questions to the Travel Desk.", phrase=UPGRADEABLE_PHRASE)
+        return ("NO_COMPLIANT_FLIGHT",), ()
+    low = min(o.fare_cents for o in wanted)
+    return (), tuple(sorted(o.offer_id for o in wanted if o.fare_cents == low))

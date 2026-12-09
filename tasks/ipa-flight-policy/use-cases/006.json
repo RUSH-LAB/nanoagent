@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm on the Global Team here in New York and need to get to Manila for the enumerator training at our Philippines office. It kicks off {{+24d>mon>work|%A %B %-d}} at 9 in the morning, and then it's five full days. Rather than doing JFK to Manila in one long haul I'd like to break it up with a night in Seoul on the way out, sleep in a real bed and take the last leg fresh. My supervisor and Rachel, our Global Team Director, both approved the trip, and it's charged to overhead, no grant money. Which option should I go with?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

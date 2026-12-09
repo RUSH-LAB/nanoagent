@@ -1,16 +1,10 @@
-"""Use case 002 of nebraska-flight-policy: Denver to London for a conference, without the Vice Chancellor's approval."""
+"""Use case 002 of nebraska-flight-policy: a conference in London approved by the Financial Approver and the Vice Chancellor of Business and Finance, but not yet by the Supervisor Approver, whom every Pre-Trip Request needs."""
 
-from booking import check_answer, dated, expected, trip
+from booking import check_answer, expected, trip
 
-# What the message says: Raj Patel, associate professor at Kearney, presenting at a conference in London, flying out of Denver 43
-# days after the booking day; his trip request is approved by his chair, Susan Mott, and the business office, Gary Lind.
-APPROVED = [("SUPERVISOR_APPROVER", "Susan Mott", "TRIP_REQUEST", "The trip request, approved"),
-          ("FINANCIAL_APPROVER", "Gary Lind", "TRIP_REQUEST", "The trip request, approved; the funding is budgeted")]
-RECORD = trip("Raj Patel", "Associate Professor of Biology", "University of Nebraska at Kearney (drives to Denver to fly)",
-              "LHR", dated('+44d>work-1d'), "Presenting at a conference in London", "CONFERENCE",
-              "Conference in London, " + dated('+44d>work') + " to " + dated('+44d>work+3d'), APPROVED)
-EXPECTED = expected("002", RECORD)
+TRIP = trip("DEN", "LHR", "+44d>work-1d", international=True, approvals=("financial", "vice_chancellor"))
+EXPECTED = expected("002", TRIP)
 
 
 def check(run):
-    return check_answer(run, "002", RECORD)
+    return check_answer(run, "002", TRIP)

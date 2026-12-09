@@ -1,5 +1,5 @@
 {
-  "prompt": "Robert is flying Boston to San Francisco on {{+32d>work-1d|%B %o}} for the evidence conference (starts 9am on the {{+32d>work|%o}}). He's asked for premium economy because of his back and has a signed letter from his doctor dated {{-208d|%B %-d, %Y}}, which I have on file. His supervisor Amy approved the trip. Nothing from the CFO about the seat yet. What should I book?",
+  "prompt": "Robert is flying Boston to San Francisco on {{+32d>work-1d|%B %o}} for the evidence conference (starts 9am on the {{+32d>work|%o}}). He's asked for premium economy because of his back and has a signed letter from his doctor dated {{-208d|%B %-d, %Y}}, which I have on file. His supervisor Amy approved the trip. Nothing from the CFO about the seat yet, and Robert doesn't want to wait on that to get ticketed. He's not going to pay for an upgrade himself either, so if premium economy can't be done as things stand he'll sit in regular economy. What should I book?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

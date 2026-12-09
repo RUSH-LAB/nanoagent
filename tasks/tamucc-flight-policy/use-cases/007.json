@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! I'm booking for Dr. Tomás Abreu, one of our postdocs at the Harte Research Institute. He's going to the coral reef monitoring workshop in Panama City, Panama, which starts the morning after he flies, so he's leaving Houston on {{+40d>work-1d|%A %B %o}}. It's all on the institute's NOAA grant, and his foreign travel request has cleared every approval in Concur. Now, the PI would really like him on the Copa morning nonstop, or honestly on the Avianca connection through San Salvador since that's even cheaper, and I see her point, it saves the grant money and he gets in early. I did ask sponsored programs and they said neither Copa nor Avianca is covered by an Open Skies agreement, but surely that counts for something? Search results are attached, let me know what you end up booking.",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/007/search_results.csv"
+  }
+}

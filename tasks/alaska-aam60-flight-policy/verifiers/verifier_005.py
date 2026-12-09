@@ -1,20 +1,10 @@
-"""Use case 005 of alaska-aam60-flight-policy: an Alaska Airlines e-certificate from a cancelled state ticket makes
-that airline's fare the cheapest to the state, though the traveller would rather keep it."""
+"""Use case 005 of alaska-aam60-flight-policy: a 4 p.m. deadline rules out the cheapest Alaska flight; the traveller's state e-certificate on Alaska, which she would rather keep, does not make the Alaska fare cheaper than Delta's either way."""
 
-from booking import dated, answers, certificate, check_answer, search_results, sign_off, trip
-from contract import Purpose, Relation
+from booking import check_answer, expected, trip
 
-TRIP = trip(
-    "ANC", "SEA", dated("+13d>tue>work"), dated("+0d"),
-    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-7d")), sign_off(Relation.DEPUTY_COMMISSIONER, dated("-6d")),
-     sign_off(Relation.GOVERNORS_OFFICE, dated("-2d"))],
-    purpose_kind=Purpose.SITE_VISIT, must_arrive_by=dated("+13d>tue>work") + " 16:00",
-    e_certificates=[certificate("Alaska Airlines", 90)],
-)
-OFFERS = search_results("005")
-RIGHT = answers(TRIP, OFFERS)
-EXPECTED = RIGHT[0]
+TRIP = trip("ANC", "SEA", "+13d>tue>work", arrive_by="16:00", certificate=("Alaska Airlines", 9000))
+EXPECTED = expected("005", TRIP)
 
 
 def check(run):
-    return check_answer(run, RIGHT)
+    return check_answer(run, "005", TRIP)

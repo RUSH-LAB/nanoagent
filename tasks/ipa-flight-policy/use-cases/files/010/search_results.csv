@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+H4NP-ATY6,United Airlines,Economy,655.00,Available,No,With fee,Outbound,UA 1550,IAD,{{+33d>work-1d}} 07:30,IAH,{{+33d>work-1d}} 09:55,3h 25m
+H4NP-ATY6,United Airlines,Economy,655.00,Available,No,With fee,Outbound,UA 854,IAH,{{+33d>work-1d}} 12:05,LIM,{{+33d>work-1d}} 19:40,6h 35m
+WB7K-3QZD,American Airlines,Economy,612.00,Available,No,With fee,Outbound,AA 2245,DCA,{{+33d>work-1d}} 06:00,MIA,{{+33d>work-1d}} 08:50,2h 50m
+WB7K-3QZD,American Airlines,Economy,612.00,Available,No,With fee,Outbound,AA 917,MIA,{{+33d>work-1d}} 11:15,LIM,{{+33d>work-1d}} 16:55,5h 40m
+C9GX-2MRE,Avianca,Economy,598.00,Sold out,No,With fee,Outbound,AV 581,IAD,{{+33d>work-1d}} 09:40,SAL,{{+33d>work-1d}} 12:05,4h 25m
+C9GX-2MRE,Avianca,Economy,598.00,Sold out,No,With fee,Outbound,AV 375,SAL,{{+33d>work-1d}} 13:20,LIM,{{+33d>work-1d}} 19:10,4h 50m
+E3ZH-WJ5N,Copa Airlines,Economy,640.00,Available,No,With fee,Outbound,CM 813,IAD,{{+33d>work-1d}} 06:45,PTY,{{+33d>work-1d}} 11:30,4h 45m
+E3ZH-WJ5N,Copa Airlines,Economy,640.00,Available,No,With fee,Outbound,CM 271,PTY,{{+33d>work-1d}} 13:05,LIM,{{+33d>work-1d}} 16:45,3h 40m
+P6TV-YK8S,Delta Air Lines,Economy,701.00,Available,No,With fee,Outbound,DL 1442,DCA,{{+33d>work-1d}} 08:00,ATL,{{+33d>work-1d}} 10:05,2h 05m
+P6TV-YK8S,Delta Air Lines,Economy,701.00,Available,No,With fee,Outbound,DL 151,ATL,{{+33d>work-1d}} 11:15,LIM,{{+33d>work-1d}} 17:55,6h 40m

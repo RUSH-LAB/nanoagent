@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! I'm pulling together travel for our research week here in DC, which starts {{+31d>mon>work|%A, %B %-d}} at 9am. One of the people coming is Wanjiru Kamau, a research manager with IPA Kenya, flying Nairobi to Dulles. The ticket comes out of the Global Team's unrestricted budget. Her assignment supervisor and the Kenya Country Director have both approved her travel request. Dr. Feldman, the Global Team research director who is hosting the week, hasn't signed anything, though, and I honestly don't know if we're supposed to wait for him too? If not, which flight should I put her on?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/008/search_results.csv"
+  }
+}
