@@ -1,0 +1,15 @@
+CS 150: Introduction to Programming
+
+Grading
+
+Your final grade is weighted as follows:
+
+Labs: 15% (your lowest 3 scores are dropped)
+Programming Assignments: 30% (your lowest score is dropped)
+Quizzes: 10% (your lowest 2 scores are dropped)
+Midterm: 20%
+Final Exam: 25%
+
+Late work loses 15 percentage points for each day it is late, up to a maximum of 45 points.
+
+Letter grades: A for 93 and above, B for 83 and above, C for 73 and above, D for 63 and above, and F below 63.

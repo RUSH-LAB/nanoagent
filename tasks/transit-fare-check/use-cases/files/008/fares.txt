@@ -1,0 +1,10 @@
+Northgate Transit District
+Fare policy summary
+
+Bus: $2.00
+Rail: $2.50
+Transfers: up to 1 within 75 minutes of your first tap
+Daily cap: $5.00
+Weekly cap: $20.00 (Monday through Sunday)
+
+Fares are subject to change with 30 days' notice.

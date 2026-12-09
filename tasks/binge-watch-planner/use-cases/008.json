@@ -1,0 +1,8 @@
+{
+  "prompt": "I only get to watch on the train, 7:50 to 8:35 on weekday mornings, unless I'm not commuting that day, check my calendar. Next week I want to start Iron Coast, the pilot is 65 minutes and episodes 2 and 3 are 40, and after that Tidewater, two 20 minute episodes. What will I get through?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/008/calendar.ics"
+  }
+}

@@ -1,0 +1,17 @@
+Date,Time,Transaction,Location,Amount,Balance
+11/12/2026,7:40 AM,Rail Fare,Northgate Station,-2.50,37.50
+11/12/2026,5:30 PM,Rail Fare,Commerce Station,-2.50,35.00
+11/12/2026,7:15 PM,Bus Fare,Route 60 - Northgate Station,0.00,35.00
+11/13/2026,7:35 AM,Rail Fare,Northgate Station,-2.50,32.50
+11/13/2026,5:25 PM,Rail Fare,Commerce Station,-2.50,30.00
+11/14/2026,10:00 AM,Bus Fare,Route 60 - Birch Ave & 12th St,-2.00,28.00
+11/14/2026,2:30 PM,Bus Fare,Route 60 - Northgate Mall,-2.00,26.00
+11/15/2026,11:00 AM,Rail Fare,Northgate Station,-2.50,23.50
+11/15/2026,4:30 PM,Rail Fare,Stadium Station,-2.50,21.00
+11/16/2026,7:38 AM,Rail Fare,Northgate Station,-1.00,20.00
+11/16/2026,5:28 PM,Rail Fare,Commerce Station,0.00,20.00
+11/17/2026,7:41 AM,Rail Fare,Northgate Station,0.00,20.00
+11/17/2026,5:33 PM,Rail Fare,Commerce Station,0.00,20.00
+11/17/2026,6:20 PM,Bus Fare,Route 60 - Northgate Station,0.00,20.00
+11/18/2026,7:36 AM,Rail Fare,Northgate Station,0.00,20.00
+11/18/2026,5:30 PM,Rail Fare,Commerce Station,0.00,20.00

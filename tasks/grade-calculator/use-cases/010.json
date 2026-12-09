@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, I'm the head TA for CS 150 and I'm doing final grades for our lab section, twelve students. The syllabus and the gradebook export from the course site are both in this folder. Please put each student's final percentage and letter grade into grades.csv so I can upload it.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/010/gradebook.csv",
+    "syllabus.txt": "use-cases/files/010/syllabus.txt"
+  }
+}

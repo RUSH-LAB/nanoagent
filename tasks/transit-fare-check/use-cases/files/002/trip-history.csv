@@ -1,0 +1,18 @@
+Date,Time,Transaction,Location,Amount,Balance
+11/15/2026,2:40 PM,Bus Fare,Route 8 - Harbor Rd & Pine St,-1.75,15.75
+11/15/2026,2:02 AM,Bus Fare,Route 22 - Pine Street Station,0.00,17.50
+11/15/2026,1:35 AM,Rail Fare,Navy Point Station,-2.50,17.50
+11/14/2026,4:58 PM,Rail Fare,Pine Street Station,0.00,20.00
+11/14/2026,4:30 PM,Bus Fare,Route 22 - Harbor Rd & Pine St,0.00,20.00
+11/14/2026,1:15 PM,Rail Fare,Pine Street Station,-2.50,20.00
+11/14/2026,11:05 AM,Autoload,Card ending 4417,20.00,22.50
+11/14/2026,2:44 AM,Bus Fare,Route 22 - Pine Street Station,0.00,2.50
+11/14/2026,2:20 AM,Rail Fare,Navy Point Station,-2.50,2.50
+11/13/2026,4:49 PM,Rail Fare,Pine Street Station,0.00,5.00
+11/13/2026,4:20 PM,Bus Fare,Route 22 - Harbor Rd & Pine St,0.00,5.00
+11/13/2026,2:45 PM,Bus Fare,Route 8 - Lakeview Market,-0.75,5.00
+11/13/2026,12:30 PM,Bus Fare,Route 8 - Harbor Rd & Pine St,-1.75,5.75
+11/13/2026,2:14 AM,Bus Fare,Route 22 - Pine Street Station,0.00,7.50
+11/13/2026,1:48 AM,Rail Fare,Navy Point Station,-2.50,7.50
+11/12/2026,4:52 PM,Rail Fare,Pine Street Station,-0.75,10.00
+11/12/2026,4:25 PM,Bus Fare,Route 22 - Harbor Rd & Pine St,-1.75,10.75

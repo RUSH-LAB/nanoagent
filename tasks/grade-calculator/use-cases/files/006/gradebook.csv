@@ -1,0 +1,76 @@
+Student,Category,Assignment,Score,Out of,Days late
+Hana Okafor,Reading Responses,Response 1,5,5,0
+Hana Okafor,Reading Responses,Response 2,4,5,0
+Hana Okafor,Reading Responses,Response 3,5,5,0
+Hana Okafor,Reading Responses,Response 4,5,5,0
+Hana Okafor,Reading Responses,Response 5,3,5,0
+Hana Okafor,Reading Responses,Response 6,5,5,0
+Hana Okafor,Labs,Lab 1: Survey Design,19,20,0
+Hana Okafor,Labs,Lab 2: Sampling,18,20,0
+Hana Okafor,Labs,Lab 3: Observation,20,20,0
+Hana Okafor,Labs,Lab 4: Experiments,17,20,0
+Hana Okafor,Research Proposal,Research Proposal,46,50,0
+Hana Okafor,Exams,Midterm,88,100,0
+Hana Okafor,Exams,Final Exam,109,120,0
+Diego Ferreira,Reading Responses,Response 1,4,5,0
+Diego Ferreira,Reading Responses,Response 2,4,5,0
+Diego Ferreira,Reading Responses,Response 3,3,5,0
+Diego Ferreira,Reading Responses,Response 4,,5,0
+Diego Ferreira,Reading Responses,Response 5,4,5,0
+Diego Ferreira,Reading Responses,Response 6,5,5,0
+Diego Ferreira,Labs,Lab 1: Survey Design,16,20,0
+Diego Ferreira,Labs,Lab 2: Sampling,15,20,0
+Diego Ferreira,Labs,Lab 3: Observation,17,20,2
+Diego Ferreira,Labs,Lab 4: Experiments,18,20,0
+Diego Ferreira,Research Proposal,Research Proposal,40,50,0
+Diego Ferreira,Exams,Midterm,76,100,0
+Diego Ferreira,Exams,Final Exam,96,120,0
+Mei Tanaka,Reading Responses,Response 1,5,5,0
+Mei Tanaka,Reading Responses,Response 2,5,5,0
+Mei Tanaka,Reading Responses,Response 3,5,5,0
+Mei Tanaka,Reading Responses,Response 4,4,5,0
+Mei Tanaka,Reading Responses,Response 5,5,5,0
+Mei Tanaka,Reading Responses,Response 6,5,5,0
+Mei Tanaka,Labs,Lab 1: Survey Design,20,20,0
+Mei Tanaka,Labs,Lab 2: Sampling,19,20,0
+Mei Tanaka,Labs,Lab 3: Observation,18,20,0
+Mei Tanaka,Labs,Lab 4: Experiments,19,20,0
+Mei Tanaka,Research Proposal,Research Proposal,45,50,0
+Mei Tanaka,Exams,Midterm,87,100,0
+Mei Tanaka,Exams,Final Exam,108.5,120,0
+Samuel Osei,Reading Responses,Response 1,3,5,0
+Samuel Osei,Reading Responses,Response 2,2,5,0
+Samuel Osei,Reading Responses,Response 3,4,5,0
+Samuel Osei,Reading Responses,Response 4,3,5,0
+Samuel Osei,Reading Responses,Response 5,,5,0
+Samuel Osei,Reading Responses,Response 6,3,5,0
+Samuel Osei,Labs,Lab 1: Survey Design,14,20,0
+Samuel Osei,Labs,Lab 2: Sampling,12,20,0
+Samuel Osei,Labs,Lab 3: Observation,15,20,0
+Samuel Osei,Labs,Lab 4: Experiments,13,20,0
+Samuel Osei,Research Proposal,Research Proposal,35,50,0
+Samuel Osei,Exams,Midterm,65,100,0
+Samuel Osei,Exams,Final Exam,85,120,0
+Clara Novak,Reading Responses,Response 1,5,5,0
+Clara Novak,Reading Responses,Response 2,5,5,0
+Clara Novak,Reading Responses,Response 3,4,5,0
+Clara Novak,Reading Responses,Response 4,5,5,0
+Clara Novak,Reading Responses,Response 5,5,5,0
+Clara Novak,Reading Responses,Response 6,4,5,0
+Clara Novak,Labs,Lab 4: Experiments,18,20,0
+Clara Novak,Research Proposal,Research Proposal,44,50,0
+Clara Novak,Exams,Midterm,82,100,0
+Clara Novak,Exams,Final Exam,102,120,0
+Arjun Mehta,Reading Responses,Response 1,4,5,0
+Arjun Mehta,Reading Responses,Response 2,5,5,0
+Arjun Mehta,Reading Responses,Response 3,5,5,0
+Arjun Mehta,Reading Responses,Response 4,4,5,0
+Arjun Mehta,Reading Responses,Response 5,4,5,0
+Arjun Mehta,Reading Responses,Response 6,5,5,0
+Arjun Mehta,Labs,Lab 1: Survey Design,18,20,0
+Arjun Mehta,Labs,Lab 2: Sampling,16,20,0
+Arjun Mehta,Labs,Lab 3: Observation,18,20,0
+Arjun Mehta,Labs,Lab 4: Experiments,19,20,0
+Arjun Mehta,Research Proposal,Research Proposal,47,50,1
+Arjun Mehta,Exams,Midterm,86,100,0
+Arjun Mehta,Exams,Final Exam,107,120,0

@@ -1,0 +1,19 @@
+Date,Time,Transaction,Location,Amount,Balance
+11/23/2026,6:55 AM,Add Value,Quarry St Station machine,40.00,43.00
+11/23/2026,7:05 AM,Rail Fare,Quarry Street Station,-4.00,39.00
+11/23/2026,7:52 AM,Bus Fare,Route 40 - Civic Center Station,0.00,39.00
+11/23/2026,5:10 PM,Bus Fare,Route 40 - State St & 9th,-2.25,36.75
+11/23/2026,5:34 PM,Rail Fare,Civic Center Station,-1.75,35.00
+11/24/2026,7:02 AM,Rail Fare,Quarry Street Station,-4.00,31.00
+11/24/2026,7:49 AM,Bus Fare,Route 40 - Civic Center Station,0.00,31.00
+11/24/2026,4:55 PM,Bus Fare,Route 40 - State St & 9th,-2.25,28.75
+11/24/2026,5:20 PM,Rail Fare,Civic Center Station,-1.75,27.00
+11/25/2026,7:10 AM,Rail Fare,Quarry Street Station,-4.00,23.00
+11/25/2026,12:40 PM,Rail Fare,Civic Center Station,-3.00,20.00
+11/26/2026,8:15 AM,Rail Fare,Quarry Street Station,-4.00,16.00
+11/26/2026,9:05 AM,Bus Fare,Route 52 - Eastfield Station,0.00,16.00
+11/26/2026,7:45 PM,Bus Fare,Route 52 - Maple Ridge Dr,-2.25,13.75
+11/26/2026,8:20 PM,Rail Fare,Eastfield Station,-0.75,13.00
+11/27/2026,10:30 AM,Rail Fare,Quarry Street Station,-3.00,10.00
+11/27/2026,4:10 PM,Rail Fare,Granite Commons Station,-4.00,6.00
+11/28/2026,1:15 PM,Bus Fare,Route 18 - Quarry St & Bell Ave,-2.25,3.75

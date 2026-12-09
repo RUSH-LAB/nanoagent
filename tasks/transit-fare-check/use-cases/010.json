@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from my son: \"mom the card keeps double charging me at linden ave when the reader doesnt beep the first time\". I downloaded his Tri-County card history and their fare rules. Can you figure out what he should have been charged each day and how much we should ask them to give back?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/010/trip-history.csv",
+    "fares.txt": "use-cases/files/010/fares.txt"
+  }
+}

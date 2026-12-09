@@ -1,0 +1,8 @@
+{
+  "prompt": "Weekend plan help? I'm finishing Lantern Street, episodes 4, 5 and 6 are left and they're 40 minutes each, and it leaves the service Saturday at 9pm. After that I want to start Copperfield Kids, episodes 1 to 3, 35 minutes each. I get Friday and Saturday 7 to 9:30pm and Sunday 3 to 4pm, minus whatever the family calendar says. I've attached it. This is for next weekend.",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/006/calendar.ics"
+  }
+}

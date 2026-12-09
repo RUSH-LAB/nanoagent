@@ -1,0 +1,8 @@
+{
+  "prompt": "grading ECON 110 for the professor. the gradebook export came out sorted by assignment instead of by student, sorry about that. syllabus is there too. need grades.csv",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/009/gradebook.csv",
+    "syllabus.txt": "use-cases/files/009/syllabus.txt"
+  }
+}

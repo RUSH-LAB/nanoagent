@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! Purple is our colour this week, though I'm not sure we've actually got any purple tags out yet. Could you work out today's price for everything in the attached export and tell me if anything should be pulled?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "tagged_items.csv": "use-cases/files/006/tagged_items.csv"
+  }
+}

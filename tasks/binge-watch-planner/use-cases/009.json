@@ -1,0 +1,8 @@
+{
+  "prompt": "Ashfall is leaving next Wednesday at 10pm and I still have episodes 5, 6 and 7, which are 55, 55 and 48 minutes. Once that's done I'm moving on to Gardeners' Hour, episodes 1 to 3 at half an hour each. I watch between 8 and 10:30 every evening but my calendar's pretty packed, I've attached it. Can you work out what I'll watch each day next week and where each show ends up?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/009/calendar.ics"
+  }
+}

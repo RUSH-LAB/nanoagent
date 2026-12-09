@@ -1,0 +1,13 @@
+Date,Time,Transaction,Location,Amount,Balance
+11/20/2026,8:50 AM,Bus Fare,Route 3 - Cedar Ln & Mill Rd,-2.25,17.75
+11/20/2026,5:35 PM,Bus Fare,Route 3 - County Hospital,-2.25,15.50
+11/21/2026,9:05 AM,Bus Fare,Route 3 - Cedar Ln & Mill Rd,-2.25,13.25
+11/21/2026,9:38 AM,Bus Fare,Route 11 - Pinecrest Transit Center,0.00,13.25
+11/21/2026,10:12 AM,Bus Fare,Route 6 - Westgate Plaza,0.00,13.25
+11/21/2026,10:44 AM,Bus Fare,Route 6 - Public Library,-2.25,11.00
+11/21/2026,11:20 AM,Bus Fare,Route 11 - Westgate Plaza,0.00,11.00
+11/21/2026,12:05 PM,Bus Fare,Route 3 - Pinecrest Transit Center,0.00,11.00
+11/22/2026,10:30 AM,Bus Fare,Route 3 - Cedar Ln & Mill Rd,-2.25,8.75
+11/22/2026,11:15 AM,Bus Fare,Route 7 - Pinecrest Transit Center,0.00,8.75
+11/22/2026,11:58 AM,Bus Fare,Route 7 - Riverbend Park,0.00,8.75
+11/22/2026,1:40 PM,Bus Fare,Route 7 - Riverbend Park,-2.25,6.50

@@ -1,0 +1,18 @@
+Date,Time,Transaction,Location,Amount,Balance
+12/01/2026,8:02 AM,Rail Fare,Bayfront Station,-2.50,32.50
+12/01/2026,8:04 AM,Rail Fare,Bayfront Station,-2.50,30.00
+12/01/2026,8:31 AM,Bus Fare,Route 5 - Ferry Terminal,0.00,30.00
+12/01/2026,6:10 PM,Bus Fare,Route 5 - Dock St & Water St,-2.50,27.50
+12/01/2026,6:13 PM,Bus Fare,Route 5 - Dock St & Water St,0.00,27.50
+12/01/2026,6:44 PM,Rail Fare,Ferry Terminal Station,0.00,27.50
+12/02/2026,8:00 AM,Rail Fare,Bayfront Station,-2.50,25.00
+12/02/2026,8:03 AM,Rail Fare,Bayfront Station,-2.50,22.50
+12/02/2026,8:07 AM,Rail Fare,Bayfront Station,0.00,22.50
+12/02/2026,8:35 AM,Bus Fare,Route 5 - Ferry Terminal,0.00,22.50
+12/02/2026,12:15 PM,Bus Fare,Route 12 - Dock St & Water St,-2.50,20.00
+12/02/2026,1:50 PM,Bus Fare,Route 12 - Harbor Hospital,0.00,20.00
+12/02/2026,6:05 PM,Bus Fare,Route 5 - Dock St & Water St,0.00,20.00
+12/02/2026,6:41 PM,Rail Fare,Ferry Terminal Station,0.00,20.00
+12/02/2026,6:44 PM,Rail Fare,Ferry Terminal Station,0.00,20.00
+12/03/2026,8:05 AM,Rail Fare,Bayfront Station,-2.50,17.50
+12/03/2026,8:33 AM,Bus Fare,Route 5 - Ferry Terminal,0.00,17.50

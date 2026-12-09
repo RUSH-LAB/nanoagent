@@ -1,0 +1,8 @@
+{
+  "prompt": "I took the train out to my sister's for Thanksgiving and did some shopping on Friday, and the charges that week look high to me. I don't think Granite City gave me the holiday fares. Here's my card history and their fare guide. What should that week have cost me?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/004/trip-history.csv",
+    "fares.txt": "use-cases/files/004/fares.txt"
+  }
+}

@@ -1,0 +1,15 @@
+Date,Time,Transaction,Location,Amount,Balance
+12/09/2026,4:33 PM,Rail Fare,University Station,-2.00,19.00
+12/09/2026,4:05 PM,Bus Fare,Route 2 - Capitol Station,-2.00,21.00
+12/09/2026,9:12 AM,Rail Fare,Hillcrest Station,-3.00,23.00
+12/09/2026,8:55 AM,Bus Fare,Route 31 - Hillcrest Dr & Vine St,-2.00,26.00
+12/08/2026,6:58 PM,Bus Fare,Route 31 - Hillcrest Station,0.00,28.00
+12/08/2026,6:20 PM,Rail Fare,Capitol Station,0.00,28.00
+12/08/2026,1:05 PM,Rail Fare,University Station,-0.75,28.00
+12/08/2026,12:20 PM,Bus Fare,Route 2 - Capitol Station,-2.00,28.75
+12/08/2026,7:10 AM,Rail Fare,Hillcrest Station,-4.25,30.75
+12/08/2026,6:52 AM,Bus Fare,Route 31 - Hillcrest Dr & Vine St,-2.00,35.00
+12/07/2026,5:15 PM,Bus Fare,Route 31 - Hillcrest Station,0.00,37.00
+12/07/2026,4:40 PM,Rail Fare,Capitol Station,-2.75,37.00
+12/07/2026,7:06 AM,Rail Fare,Hillcrest Station,-4.25,39.75
+12/07/2026,6:48 AM,Bus Fare,Route 31 - Hillcrest Dr & Vine St,-2.00,44.00

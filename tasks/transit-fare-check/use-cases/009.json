@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm a nurse on early shifts and I picked up an overnight on the Sunday. Metro Coast charged me a full fare for my ride home in the middle of the night even though I'd already hit the weekly cap. Can you check the whole stretch against their fare rules and tell me what each day should have cost and what I'm owed?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/009/trip-history.csv",
+    "fares.txt": "use-cases/files/009/fares.txt"
+  }
+}

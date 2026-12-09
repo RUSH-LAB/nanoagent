@@ -1,0 +1,8 @@
+{
+  "prompt": "My commute is a bus to Hillcrest and then the train downtown, and CART says you only pay the difference when you transfer up to the train. Looking at this week's history that doesn't seem to be happening. Can you work out what I should have paid using their fare sheet? Both files are here.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/007/trip-history.csv",
+    "fares.txt": "use-cases/files/007/fares.txt"
+  }
+}

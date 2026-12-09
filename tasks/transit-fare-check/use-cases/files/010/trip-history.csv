@@ -1,0 +1,32 @@
+Date,Time,Transaction,Location,Amount,Balance
+11/30/2026,7:05 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,32.00
+11/30/2026,7:07 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,30.50
+11/30/2026,7:31 AM,Rail Fare,Linden Station,-1.25,29.25
+11/30/2026,3:20 PM,Bus Fare,Route 15 - Westview High School,-1.25,28.00
+11/30/2026,3:50 PM,Bus Fare,Route 22 - Linden Station,0.00,28.00
+11/30/2026,4:15 PM,Bus Fare,Route 22 - Riverside Mall,0.00,28.00
+12/01/2026,7:02 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,26.50
+12/01/2026,7:30 AM,Rail Fare,Linden Station,-1.25,25.25
+12/01/2026,3:25 PM,Bus Fare,Route 15 - Westview High School,-1.50,23.75
+12/02/2026,7:04 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,22.25
+12/02/2026,7:33 AM,Rail Fare,Linden Station,-1.25,21.00
+12/02/2026,7:35 AM,Rail Fare,Linden Station,-2.00,19.00
+12/02/2026,4:30 PM,Rail Fare,Civic Plaza Station,-0.75,18.25
+12/02/2026,5:10 PM,Bus Fare,Route 22 - Linden Station,0.00,18.25
+12/02/2026,5:45 PM,Bus Fare,Route 15 - Riverside Mall,0.00,18.25
+12/03/2026,7:06 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,16.75
+12/03/2026,7:29 AM,Rail Fare,Linden Station,-1.25,15.50
+12/03/2026,3:22 PM,Bus Fare,Route 15 - Westview High School,-1.50,14.00
+12/04/2026,7:03 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,12.50
+12/04/2026,7:32 AM,Rail Fare,Linden Station,-1.25,11.25
+12/04/2026,9:40 PM,Rail Fare,Civic Plaza Station,-2.00,9.25
+12/04/2026,10:20 PM,Bus Fare,Route 22 - Linden Station,0.00,9.25
+12/05/2026,4:30 PM,Add Value,Tri-County app,20.00,29.25
+12/05/2026,5:10 PM,Bus Fare,Route 22 - Linden Ave & Park St,-1.50,27.75
+12/05/2026,5:40 PM,Rail Fare,Linden Station,-0.50,27.25
+12/05/2026,6:25 PM,Bus Fare,Route 9 - Civic Plaza Station,-1.50,25.75
+12/06/2026,1:10 AM,Rail Fare,Civic Plaza Station,-2.00,23.75
+12/06/2026,1:40 AM,Bus Fare,Route 22 - Linden Station,0.00,23.75
+12/07/2026,7:05 AM,Bus Fare,Route 15 - Linden Ave & Park St,-1.50,22.25
+12/07/2026,7:30 AM,Rail Fare,Linden Station,-1.25,21.00
+12/07/2026,3:21 PM,Bus Fare,Route 15 - Westview High School,-1.50,19.50

@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you check my bus card? I do a big errand loop on Saturdays and it feels like Pinecrest charges me a new fare every other stop. My card history and the fare rules are attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/003/trip-history.csv",
+    "fares.txt": "use-cases/files/003/fares.txt"
+  }
+}

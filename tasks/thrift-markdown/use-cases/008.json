@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm on the book and bits table today and yellow is the colour of the week. Most of this is pocket-money stuff, so I want to get the small prices right. What does each thing in the attached list sell for today, and does anything need to come off?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "tagged_items.csv": "use-cases/files/008/tagged_items.csv"
+  }
+}

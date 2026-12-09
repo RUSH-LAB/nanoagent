@@ -1,0 +1,10 @@
+Harbor Bay Transit
+Fares (all modes)
+
+Bus: $2.50
+Rail: $2.50
+Transfers: up to 2 within 90 minutes of your first tap
+Daily cap: $7.50
+Repeat taps: a second tap at the same stop within 5 minutes is free
+
+Ferry fares are not included in the daily cap.

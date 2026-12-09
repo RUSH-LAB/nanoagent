@@ -1,0 +1,7 @@
+{
+  "prompt": "Testing a tighter 280-token budget on the billing bot. Here's a real session from today, a late fee dispute. What would the trimming policy evict, in what order, and what's left in context?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "session-5122.jsonl": "use-cases/files/007/session-5122.jsonl"
+  }
+}

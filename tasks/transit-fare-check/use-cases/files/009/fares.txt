@@ -1,0 +1,11 @@
+Metro Coast Transit
+Fares
+
+Bus: $2.50
+Rail: $3.00
+Transfers: up to 1 within 120 minutes of your first tap
+Daily cap: $10.00
+Weekly cap: $30.00 (Monday through Sunday)
+Service day: a tap before 4:00 AM counts toward the day before
+
+Night owl buses run every 30 minutes between 1:00 AM and 5:00 AM on Routes N1 and N4.

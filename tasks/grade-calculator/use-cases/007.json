@@ -1,0 +1,8 @@
+{
+  "prompt": "Hey, studio's wrapped for the semester. Our late policy in ARCH 101 is brutal, 20 points a day, and a few projects came in really late, so please be careful with those. Syllabus and gradebook attached. I need grades.csv with each student's final percentage and letter.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/007/gradebook.csv",
+    "syllabus.txt": "use-cases/files/007/syllabus.txt"
+  }
+}
