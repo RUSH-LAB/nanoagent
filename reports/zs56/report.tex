@@ -23,7 +23,7 @@
   \cmp{Hermes}{\gm}{#1#2} & \cmp{HermesLean}{\gm}{#1#2} & \cmp{}{\gm}{#1#2Change}\% \\}
 \newcommand{\difftable}[2]{\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrrr}\toprule
- & \multicolumn{3}{c}{deepseek-v4.1-flash-1017} & \multicolumn{3}{c}{gemini-3.5-flash-lite} \\
+ & \multicolumn{3}{c}{DeepSeek} & \multicolumn{3}{c}{Gemini} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
  & hermes & \textbf{hermes-lean} & Change & hermes & \textbf{hermes-lean} & Change \\\midrule
 Runs right & \cmp{Hermes}{\ds}{#1Right}/\cmp{Hermes}{\ds}{#1Runs} & \cmp{HermesLean}{\ds}{#1Right}/\cmp{HermesLean}{\ds}{#1Runs} & \cmp{}{\ds}{#1RightChange} &
@@ -63,13 +63,13 @@ harnesses for comparison.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{lp{0.68\linewidth}}\toprule
-Tasks & holiday-deadline, expense-settler, quake-finder, regex-from-examples, transit-fare-check (10 cases each) \\
-Models & DeepSeek V4.1 Flash (\texttt{deepseek/deepseek-v4.1-flash-1017}); Gemini 3.5 Flash Lite (\texttt{google/gemini-3.5-flash-lite}) \\
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.76\linewidth}}\toprule
+Tasks & \textit{holiday-deadline}, \textit{expense-settler}, \textit{quake-finder}, \textit{regex-from-examples}, \textit{transit-fare-check} (10 cases each) \\
+Models & \textbf{DeepSeek}: DeepSeek V4.1 Flash (\texttt{deepseek/deepseek-v4.1-flash-1017}) \newline \textbf{Gemini}: Gemini 3.5 Flash Lite (\texttt{google/gemini-3.5-flash-lite}) \\
 Reference harnesses & claude, codex, pi, dsh (one run per case); hermes (three runs per case) \\
 Proposed harness & \textbf{hermes-lean}, release \texttt{0.19.0+lean.2} (three runs per case) \\
 \bottomrule\end{tabular}
-\caption{Task 0 configuration. hermes has three runs per case because it is the baseline of the comparison (section 5).}
+\caption{Task 0 configuration; hermes has three runs per case as the baseline of section 5.}
 \label{tab:setup}
 \end{table}
 
@@ -91,15 +91,15 @@ missing \texttt{<answer>} blocks.
 Each task has a skill whose output format ends in an \texttt{<answer>} block, and ten cases. The number after each
 task is the mean of tool calls per run by codex on DeepSeek, which exceeds the course's difficulty bar of two for all five.
 \begin{description}\setlength{\itemsep}{2pt}
-\item[holiday-deadline] (\DifficultyHolidayDeadline{} tool calls) asks for the date of the Nth business day after a start
+\item[\textit{holiday-deadline}] (\DifficultyHolidayDeadline{} tool calls) asks for the date of the Nth business day after a start
 date in a country or region, skipping weekends and the public holidays the agent fetches from the Nager.Date API.
-\item[expense-settler] (\DifficultyExpenseSettler{} tool calls) turns a group's expense sheet (a CSV file, or a message) into the
+\item[\textit{expense-settler}] (\DifficultyExpenseSettler{} tool calls) turns a group's expense sheet (a CSV file, or a message) into the
 fewest payments that settle everyone, with shares, refunds and a leftover-cents rule.
-\item[quake-finder] (\DifficultyQuakeFinder{} tool calls) lists the earthquakes from the USGS catalog within a radius of a city, at
+\item[\textit{quake-finder}] (\DifficultyQuakeFinder{} tool calls) lists the earthquakes from the USGS catalog within a radius of a city, at
 or above a magnitude, in one calendar year of the city's local time, and names the largest and the closest.
-\item[regex-from-examples] (\DifficultyRegexFromExamples{} tool calls) writes a pattern that accepts exactly the strings a described
+\item[\textit{regex-from-examples}] (\DifficultyRegexFromExamples{} tool calls) writes a pattern that accepts exactly the strings a described
 field format allows.
-\item[transit-fare-check] (\DifficultyTransitFareCheck{} tool calls), new in this project, recomputes what a transit card should have
+\item[\textit{transit-fare-check}] (\DifficultyTransitFareCheck{} tool calls), new in this project, recomputes what a transit card should have
 been charged from the network's fares page (HTML) and the card's trip history (CSV), with peak windows, transfers,
 refunds and daily and weekly caps.
 \end{description}
@@ -117,28 +117,28 @@ another lies in its skill rather than in the harness, so a future task with the 
 Every verifier is deterministic code. It computes the case's expected answer from the case's own inputs before the run,
 then reads the \texttt{<answer>} block of the final reply. No model judges anything.
 \begin{itemize}
-\item \textbf{holiday-deadline}: \texttt{days.py} counts business days on whole-day numbers (no \texttt{datetime}). A holiday
+\item \textbf{\textit{holiday-deadline}}: \texttt{days.py} counts business days on whole-day numbers (no \texttt{datetime}). A holiday
 applies when it is of type Public and is nationwide or lists the case's region. The holidays come from
 \texttt{holidays.json}, saved once from Nager.Date for the start's year and the next, so a deadline crossing New Year is
 covered. It checks the deadline and the list of weekday holidays skipped.
-\item \textbf{expense-settler}: it recomputes every balance in cents, splitting each amount by shares with leftover cents
+\item \textbf{\textit{expense-settler}}: it recomputes every balance in cents, splitting each amount by shares with leftover cents
 going one each in order. Then it computes the fewest payments possible: the non-zero balances minus the most groups that
 each sum to zero. The reply is right when its payments bring every balance to exactly zero, in exactly that many payments.
 Any correct plan passes, not only one particular plan.
-\item \textbf{quake-finder}: each verifier holds the USGS events of a wider query (a day more each side, 25~km more,
+\item \textbf{\textit{quake-finder}}: each verifier holds the USGS events of a wider query (a day more each side, 25~km more,
 0.1 less magnitude). It applies the rules: the city's local year in its fixed UTC offset, haversine distance at most the
 radius, magnitude compared as exact decimals, and ties going to the earliest. It checks the count, the ids oldest first,
 the largest and the closest.
-\item \textbf{regex-from-examples}: a small regex engine decides whether the reply's pattern and the target accept exactly
+\item \textbf{\textit{regex-from-examples}}: a small regex engine decides whether the reply's pattern and the target accept exactly
 the same strings, by comparing their whole-string automata. It reports the shortest string they disagree on. It also
 enforces the case's length limit and a safe dialect, so no test list can be gamed.
-\item \textbf{transit-fare-check} (written for this project): it parses the fares page with patterns that must each match
+\item \textbf{\textit{transit-fare-check}} (written for this project): it parses the fares page with patterns that must each match
 once (the fare table, peak windows, the transfer time, and the daily and weekly caps) and the trip history. It then
 charges each day: off-peak at weekends and outside the peak windows (start inclusive, end exclusive), refunded legs
 ignored, legs starting within the transfer time of a journey's first leg charged once at the dearest fare, a journey
 belonging to its first leg's day, then the daily cap, then the Monday-to-Sunday weekly cap.
 \end{itemize}
-I wrote cases 006--010 of the first four tasks and all ten of transit-fare-check. Their cases pass \texttt{./run.sh check}.
+I wrote cases 006--010 of the first four tasks and all ten of \textit{transit-fare-check}. Their cases pass \texttt{./run.sh check}.
 I also checked them offline: a correct reply passes, and every reply with one value changed fails. Their prompts are in
 each task's \texttt{use-cases/} folder.
 
@@ -161,12 +161,24 @@ model call (cached input is cheaper than uncached but not free), so a smaller se
 \section*{4. Dataset Design and Variation}
 % Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
 The five tasks vary in the work they need (web fetches, file parsing, pure reasoning), in difficulty (from
-\DifficultyRegexFromExamples{} to \DifficultyTransitFareCheck{} Codex tool calls) and inside each task: \textbf{holiday-deadline}, holidays that fall in the
-count or just outside it, regions, and years that cross New Year; \textbf{expense-settler}, groups already even, sheets told in words, refunds
-and leftover cents; \textbf{quake-finder}, empty years, a quake in the next year in local time and one exactly at the minimum magnitude; \textbf{regex-from-examples}, field
-formats from octets to plate numbers; \textbf{transit-fare-check}, caps that bind on some days and not others, refunded legs and transfers across
-peak boundaries. Two models of different strength show whether an effect holds when the model is weaker: Gemini 3.5
-Flash Lite makes more model calls than DeepSeek on the same cases (hermes: \cmp{Hermes}{\gm}{AllModelCalls} per run against \cmp{Hermes}{\ds}{AllModelCalls}).
+\DifficultyRegexFromExamples{} to \DifficultyTransitFareCheck{} Codex tool calls) and inside each task, as Table~\ref{tab:variation} lists.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lp{0.66\linewidth}}\toprule
+Task & Variation across its cases \\\midrule
+\textit{holiday-deadline} & holidays that fall in the count or just outside it, regions, and years that cross New Year \\
+\textit{expense-settler} & groups already even, sheets told in words, refunds and leftover cents \\
+\textit{quake-finder} & empty years, a quake in the next year in local time, and one exactly at the minimum magnitude \\
+\textit{regex-from-examples} & field formats from octets to plate numbers \\
+\textit{transit-fare-check} & caps that bind on some days and not others, refunded legs, and transfers across peak boundaries \\
+\bottomrule\end{tabular}
+\caption{What varies inside each task.}
+\label{tab:variation}
+\end{table}
+
+Two models of different strength show whether an effect holds when the model is weaker: Gemini
+makes more model calls than DeepSeek on the same cases (hermes: \cmp{Hermes}{\gm}{AllModelCalls} per run against \cmp{Hermes}{\ds}{AllModelCalls}).
 
 The evaluation measures the harness alone. Both sides run the same cases, task code (fixed hashes), model, provider,
 reasoning effort, sandbox and system prompt, and a run's folder names its harness's exact release, so no run of one
@@ -218,8 +230,8 @@ in \texttt{execute\_code}'s scripts, so they reach the case's hosts like the she
 \textbf{Changes 3 and 4 came after I saw results.} The first release, \texttt{lean.1}, had the other changes and a
 shorter note. It got \tz{EarlierHermesLean}{\ds}{Right}/\tz{EarlierHermesLean}{\ds}{Runs} on DeepSeek at
 \$\tz{EarlierHermesLean}{\ds}{CostPerRun} per run, and \tz{EarlierHermesLean}{\gm}{Right}/\tz{EarlierHermesLean}{\gm}{Runs}
-on Gemini with one run per case, where quake-finder got \tz{EarlierHermesLean}{\gm}{QuakeFinderRight}. In four of those
-quake-finder misses the reply held exactly the expected four lines, but Gemini had left off the \texttt{<answer>} tags.
+on Gemini with one run per case, where \textit{quake-finder} got \tz{EarlierHermesLean}{\gm}{QuakeFinderRight}. In four of those
+\textit{quake-finder} misses the reply held exactly the expected four lines, but Gemini had left off the \texttt{<answer>} tags.
 \texttt{lean.2} added the line about tags and the answer check. As a new release, it was rerun from scratch on every
 case, so every hermes-lean number in sections 5, 7 and 8 is \texttt{lean.2}'s. This was a change made after seeing test
 cases, and it should be weighed as one.
@@ -232,8 +244,8 @@ output tokens as a user pays for them) and \textbf{model calls per run} (the rou
 tokens and seconds per run are secondary. Stability comes from three repeats. On DeepSeek, hermes-lean's mean cost per run
 was below hermes's in \cmp{}{\ds}{CheaperPairs} of \cmp{}{\ds}{Pairs} task-and-repeat pairs, and the spread between repeats
 (the standard deviations in section 5) is far smaller than the gap on every task. On Gemini it was below in
-\cmp{}{\gm}{CheaperPairs} of \cmp{}{\gm}{Pairs}, and both harnesses spread more. Gemini's repeats move expense-settler's
-cost by more than the gap between the harnesses, so only the totals and quake-finder are clear there.
+\cmp{}{\gm}{CheaperPairs} of \cmp{}{\gm}{Pairs}, and both harnesses spread more. Gemini's repeats move \textit{expense-settler}'s
+cost by more than the gap between the harnesses, so only the totals and \textit{quake-finder} are clear there.
 
 \section*{8. Experimental Results}
 % 1--2 paragraphs per task: your method against the baseline on the same model.
@@ -249,7 +261,7 @@ also smaller. The tasks below show which mechanism drives the gain on each.
 
 \medskip\noindent\difftable{All}{All five tasks.}
 
-\bigskip\noindent\textbf{holiday-deadline.} hermes-lean needs about half the calls of hermes on DeepSeek: model calls fall from
+\bigskip\noindent\textbf{\textit{holiday-deadline}.} hermes-lean needs about half the calls of hermes on DeepSeek: model calls fall from
 \cmp{Hermes}{\ds}{HolidayDeadlineModelCalls} to \cmp{HermesLean}{\ds}{HolidayDeadlineModelCalls}, input tokens by \cmp{}{\ds}{HolidayDeadlineInputChange}\% and the cost per run by
 \cmp{}{\ds}{HolidayDeadlineCostChange}\%, with \cmp{HermesLean}{\ds}{HolidayDeadlineRight}/\cmp{HermesLean}{\ds}{HolidayDeadlineRuns} right on both sides. On Gemini the cost falls by
 \cmp{}{\gm}{HolidayDeadlineCostChange}\% and runs right rise from \cmp{Hermes}{\gm}{HolidayDeadlineRight} to \cmp{HermesLean}{\gm}{HolidayDeadlineRight} of
@@ -260,9 +272,9 @@ the holiday API to the \texttt{execute\_code} bug, then retried (M3). hermes-lea
 reaches the API on the first try, so it needs fewer calls, and each call carries a smaller prompt (M1). Fewer and
 cheaper calls together make up the saving on both models.
 
-\medskip\noindent\difftable{HolidayDeadline}{holiday-deadline.}
+\medskip\noindent\difftable{HolidayDeadline}{\textit{holiday-deadline}.}
 
-\bigskip\noindent\textbf{expense-settler.} hermes-lean makes the same number of calls on DeepSeek
+\bigskip\noindent\textbf{\textit{expense-settler}.} hermes-lean makes the same number of calls on DeepSeek
 (\cmp{Hermes}{\ds}{ExpenseSettlerModelCalls} and \cmp{HermesLean}{\ds}{ExpenseSettlerModelCalls}), yet input falls by \cmp{}{\ds}{ExpenseSettlerInputChange}\% and the cost per run
 by \cmp{}{\ds}{ExpenseSettlerCostChange}\%, with \cmp{Hermes}{\ds}{ExpenseSettlerRight}/\cmp{Hermes}{\ds}{ExpenseSettlerRuns} right on both sides. On Gemini the cost falls by
 \cmp{}{\gm}{ExpenseSettlerCostChange}\%, with fewer calls and \cmp{}{\gm}{ExpenseSettlerOutputChange}\% output tokens.
@@ -272,9 +284,9 @@ unchanged, so the whole saving comes from what each call carries: no memory, ses
 skill-management tools, and a shorter system prompt. It shows that trimming alone, without any change in the model's
 behaviour, makes the harness cheaper. On Gemini the direction is the same, though its repeats vary more.
 
-\medskip\noindent\difftable{ExpenseSettler}{expense-settler.}
+\medskip\noindent\difftable{ExpenseSettler}{\textit{expense-settler}.}
 
-\bigskip\noindent\textbf{quake-finder.} The improvement is largest here. On DeepSeek, model calls fall from
+\bigskip\noindent\textbf{\textit{quake-finder}.} The improvement is largest here. On DeepSeek, model calls fall from
 \cmp{Hermes}{\ds}{QuakeFinderModelCalls} to \cmp{HermesLean}{\ds}{QuakeFinderModelCalls} and the cost per run by \cmp{}{\ds}{QuakeFinderCostChange}\%, with
 \cmp{HermesLean}{\ds}{QuakeFinderRight}/\cmp{HermesLean}{\ds}{QuakeFinderRuns} right on both sides. On Gemini, runs right rise from \cmp{Hermes}{\gm}{QuakeFinderRight}/\cmp{Hermes}{\gm}{QuakeFinderRuns} to
 \cmp{HermesLean}{\gm}{QuakeFinderRight}/\cmp{HermesLean}{\gm}{QuakeFinderRuns}, model calls fall from \cmp{Hermes}{\gm}{QuakeFinderModelCalls} to \cmp{HermesLean}{\gm}{QuakeFinderModelCalls}, input
@@ -286,9 +298,9 @@ ended without an answer. With the network fix, hermes-lean's first script succee
 turns Gemini's failures into right answers. This gain comes mostly from fixing a defect rather than from trimming, so
 it is larger than trimming alone would bring.
 
-\medskip\noindent\difftable{QuakeFinder}{quake-finder.}
+\medskip\noindent\difftable{QuakeFinder}{\textit{quake-finder}.}
 
-\bigskip\noindent\textbf{regex-from-examples.} On DeepSeek, hermes-lean gets \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns} against
+\bigskip\noindent\textbf{\textit{regex-from-examples}.} On DeepSeek, hermes-lean gets \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns} against
 \cmp{Hermes}{\ds}{RegexFromExamplesRight}/\cmp{Hermes}{\ds}{RegexFromExamplesRuns}, with model calls \cmp{}{\ds}{RegexFromExamplesModelCallsChange}\%, input tokens \cmp{}{\ds}{RegexFromExamplesInputChange}\% and
 the cost per run \cmp{}{\ds}{RegexFromExamplesCostChange}\%. On Gemini runs right rise from \cmp{Hermes}{\gm}{RegexFromExamplesRight} to
 \cmp{HermesLean}{\gm}{RegexFromExamplesRight}, but the cost per run rises by \cmp{}{\gm}{RegexFromExamplesCostChange}\%, with
@@ -299,20 +311,20 @@ input on each remaining call. On Gemini the result goes against the hypothesis o
 which outweighed the smaller prompt. One possible cause, which I have not checked, is that the working-style note's push
 to compute in a script leads Gemini to test its patterns more.
 
-\medskip\noindent\difftable{RegexFromExamples}{regex-from-examples.}
+\medskip\noindent\difftable{RegexFromExamples}{\textit{regex-from-examples}.}
 
-\bigskip\noindent\textbf{transit-fare-check.} On DeepSeek, hermes-lean makes the same number of calls
+\bigskip\noindent\textbf{\textit{transit-fare-check}.} On DeepSeek, hermes-lean makes the same number of calls
 (\cmp{Hermes}{\ds}{TransitFareCheckModelCalls} and \cmp{HermesLean}{\ds}{TransitFareCheckModelCalls}), with input \cmp{}{\ds}{TransitFareCheckInputChange}\%, seconds
 \cmp{}{\ds}{TransitFareCheckSecondsChange}\% and the cost per run \cmp{}{\ds}{TransitFareCheckCostChange}\%. Both harnesses get every run right on both models.
 On Gemini input falls by \cmp{}{\gm}{TransitFareCheckInputChange}\%, but calls rise from \cmp{Hermes}{\gm}{TransitFareCheckModelCalls} to
 \cmp{HermesLean}{\gm}{TransitFareCheckModelCalls}, and the cost changes by \cmp{}{\gm}{TransitFareCheckCostChange}\%, within the spread of its repeats.
 
-Like expense-settler, this task shows M1 on its own: on DeepSeek the calls are unchanged and the saving comes from a
+Like \textit{expense-settler}, this task shows M1 on its own: on DeepSeek the calls are unchanged and the saving comes from a
 smaller prompt on each. It is the smallest saving of the five because the task needs the most work per run, reading
 two files and applying several fare rules, and trimming the harness removes none of that work. On Gemini the smaller
 prompt did not lower the cost, since the extra calls offset it.
 
-\medskip\noindent\difftable{TransitFareCheck}{transit-fare-check.}
+\medskip\noindent\difftable{TransitFareCheck}{\textit{transit-fare-check}.}
 
 \section*{9. Conclusion}
 % 1 paragraph: what the experiments show and why the evidence supports it.

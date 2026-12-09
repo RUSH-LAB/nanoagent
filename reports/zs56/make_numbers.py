@@ -51,6 +51,17 @@ class ReportConfig(Config):
     earlier: list[str] = field(default_factory=list)
     smoke_models: list[str] = field(default_factory=list)
     smoke_harness: str = "codex"
+    # <model>=<name>: the short name a model has in the tables.
+    model_names: list[str] = field(default_factory=list)
+
+
+def display(config: ReportConfig, model: str) -> str:
+    """A model's short name in the tables, or its id's last part when it has none."""
+    return pairs(config.model_names, "=").get(model, short(model))
+
+
+def italic(task: str) -> str:
+    return f"\\textit{{{tex(task)}}}"
 
 
 def macro(*parts: str) -> str:
@@ -280,16 +291,16 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             for harness in config.harnesses:
                 made = grouped[task, harness, model]
                 s = stats(made)
-                rows.append(f"{tex(short(model))} & {name(config, harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
+                rows.append(f"{tex(display(config, model))} & {name(config, harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
                 causes: dict[str, list[str]] = {}
                 for r in made:
                     if not right(r):
                         causes.setdefault(cause(r), []).append(str(r["run"]["case"]))
-                failures += [f"{tex(short(model))} & {name(config, harness)} & {cause_} & {cases(numbers)} \\\\" for cause_, numbers in causes.items()]
+                failures += [f"{tex(display(config, model))} & {name(config, harness)} & {cause_} & {cases(numbers)} \\\\" for cause_, numbers in causes.items()]
         parts += [
             # The heading and its table in one box, so a page never ends between them.
             "\\bigskip\\noindent\\begin{minipage}{\\linewidth}",
-            f"\\textbf{{{tex(task)}.}}\\par\\medskip",
+            f"\\textbf{{{italic(task)}.}}\\par\\medskip",
             "\\centering\\small\\setlength{\\tabcolsep}{5pt}",
             "\\begin{tabular}{llrrrcr}\\toprule",
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
@@ -317,17 +328,19 @@ def comparison(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
                 if task:
                     by = [mean(r["efficiency"]["cost_usd"] for r in group) for group in repeats(made)]
                     spread = " / ".join(f"{1000 * x:.2f}" for x in by) + f" ({1000 * pstdev(by):.2f})"
-                label = tex(task) if task else "\\textbf{all}"
+                label = italic(task) if task else "\\textbf{all}"
                 rows.append(f"{label if side == config.baseline else ''} & {name(config, side)} & {s['right']}/{s['runs']} & {s['model_calls']:.2f} & {s['input']:,.0f} & "
                             f"{s['output']:,.0f} & {s['seconds']:.1f} & {1000 * s['cost_per_run']:.2f} & {spread} \\\\")
             rows.append("\\midrule" if task else "")
         parts += [
-            f"\\paragraph{{{tex(short(model))}.}}",
-            "\\begin{center}\\scriptsize\\setlength{\\tabcolsep}{3.5pt}",
+            # The heading and its table in one box, so a page never ends between them.
+            "\\bigskip\\noindent\\begin{minipage}{\\linewidth}",
+            f"\\textbf{{{tex(display(config, model))}.}}\\par\\medskip",
+            "\\centering\\scriptsize\\setlength{\\tabcolsep}{3.5pt}",
             "\\begin{tabular}{llcrrrrrl}\\toprule",
             "Task & Harness & Right & Calls & Input & Output & s & m\\$/run & m\\$/run by repeat (sd) \\\\\\midrule",
             *[row for row in rows if row],
-            "\\bottomrule\\end{tabular}\\end{center}\n",
+            "\\bottomrule\\end{tabular}\\end{minipage}\n",
         ]
     return "\n".join(parts)
 

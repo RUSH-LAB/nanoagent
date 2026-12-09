@@ -13,3 +13,5 @@ baseline: hermes
 harness: hermes-lean
 # hermes-lean's earlier release, reported as such (section 6).
 earlier: [hermes-lean@0.19.0+lean.1]
+# The short name of each model in the tables.
+model_names: [deepseek/deepseek-v4.1-flash-1017=DeepSeek, google/gemini-3.5-flash-lite=Gemini]
