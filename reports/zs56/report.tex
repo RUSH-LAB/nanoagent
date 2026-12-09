@@ -68,22 +68,35 @@ missing \texttt{<answer>} blocks.
 
 \section*{1. Task Selection}
 % 1--2 paragraphs: your tasks (5 per team member), what each involves, and why they test your hypothesis.
-\textbf{holiday-deadline} asks for the date of the Nth business day after a start date in a country or region, skipping
-weekends and the public holidays the agent fetches from the Nager.Date API. \textbf{expense-settler} turns a group's expense
-sheet (a CSV file, or a message) into the fewest payments that settle everyone, with shares, refunds and a leftover-cents
-rule. \textbf{quake-finder} lists the earthquakes from the USGS catalog within a radius of a city, at or above a magnitude,
-in one calendar year of the city's local time, and names the largest and the closest. \textbf{regex-from-examples} writes a
-pattern that accepts exactly the strings a described field format allows. \textbf{transit-fare-check}, new in this
-project, recomputes what a transit card should have been charged from the network's fares page (HTML) and the card's trip
-history (CSV), with peak windows, transfers, refunds and daily and weekly caps. Each has a skill with an output format
-ending in an \texttt{<answer>} block, and ten cases.
+Each task has a skill whose output format ends in an \texttt{<answer>} block, and ten cases. The number after each
+task is the mean of tool calls per run by codex on DeepSeek, which exceeds the course's difficulty bar of two for all five.
+\begin{description}\setlength{\itemsep}{2pt}
+\item[holiday-deadline] (\DifficultyHolidayDeadline{} tool calls) asks for the date of the Nth business day after a start
+date in a country or region, skipping weekends and the public holidays the agent fetches from the Nager.Date API.
+\item[expense-settler] (\DifficultyExpenseSettler{} tool calls) turns a group's expense sheet (a CSV file, or a message) into the
+fewest payments that settle everyone, with shares, refunds and a leftover-cents rule.
+\item[quake-finder] (\DifficultyQuakeFinder{} tool calls) lists the earthquakes from the USGS catalog within a radius of a city, at
+or above a magnitude, in one calendar year of the city's local time, and names the largest and the closest.
+\item[regex-from-examples] (\DifficultyRegexFromExamples{} tool calls) writes a pattern that accepts exactly the strings a described
+field format allows.
+\item[transit-fare-check] (\DifficultyTransitFareCheck{} tool calls), new in this project, recomputes what a transit card should have
+been charged from the network's fares page (HTML) and the card's trip history (CSV), with peak windows, transfers,
+refunds and daily and weekly caps.
+\end{description}
 
-They suit a hypothesis about harness overhead because each needs several tool calls but little else. Codex made
-\DifficultyHolidayDeadline, \DifficultyExpenseSettler, \DifficultyQuakeFinder, \DifficultyRegexFromExamples{} and
-\DifficultyTransitFareCheck{} tool calls per run on DeepSeek, so each meets the course's difficulty bar of more than two.
-That puts the cost of every model call, and of the prompt and tools resent with it, in the measurement. Two of the
-tasks fetch from the web (holiday-deadline, quake-finder), two read files (expense-settler, transit-fare-check) and
-one is pure reasoning (regex-from-examples), so a change that only helps one kind of work shows as uneven.
+The five tasks share four properties. Each is a one-shot request: the prompt states everything needed, and no later
+turn, clarification or earlier session matters. Each needs a small set of generic tools, fetching a page, reading a
+file or running a short script, together with one task skill that defines the procedure and the output format. Each
+ends in a single answer that a verifier checks exactly. And each takes several tool calls, so the prompt and tool
+schemas resent with every model call make up much of the cost. A general-purpose harness carries features these tasks
+never use, such as memory, session search, clarifying questions, to-do lists, speech and skill creation, and pays for
+them in prompt tokens and extra calls on every run. A harness trimmed to the shared needs (the generic tools, the task
+skill loaded up front, and a check that the answer is in its required format) therefore applies to all five without
+task-specific code. The same holds for any future task with these characteristics: a self-contained request, a few
+generic tools, a skill that fixes the procedure, and a verifiable final answer. Such a task needs only its skill, not a
+change to the harness. The five tasks also differ in the kind of work, as two fetch from the web (holiday-deadline,
+quake-finder), two read files (expense-settler, transit-fare-check) and one is pure reasoning (regex-from-examples), so
+a change that helps only one kind of work shows as uneven.
 
 \section*{2. Task Validation}
 % How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
