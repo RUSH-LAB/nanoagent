@@ -1,0 +1,7 @@
+{
+  "prompt": "just moved in and the kitchen is basically empty, all I have is a 500 ml bottle of oil and a kilo of salt. cooking for 6 this week: chana masala, aloo gobi, roti and raita, all for 6, plus chai for 2. recipes attached, what do I need to buy?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "recipes.txt": "use-cases/files/010/recipes.txt"
+  }
+}

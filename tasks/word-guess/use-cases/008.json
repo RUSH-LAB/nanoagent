@@ -1,0 +1,8 @@
+{
+  "prompt": "Got an in-app bug report from someone playing on a French keyboard, it's attached with our word list. Can you referee the game they reported, every guess in order, plus whether it was solved and the attempt count?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "bug-report.json": "use-cases/files/008/bug-report.json",
+    "words.txt": "use-cases/files/008/words.txt"
+  }
+}

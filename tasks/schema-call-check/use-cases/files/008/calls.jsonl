@@ -1,0 +1,30 @@
+{"id": "fc_001", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\", \"conversions\"], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\"}"}
+{"id": "fc_002", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\", \"conversions\"], \"dimensions\": [\"channel\"], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\", \"segment_ids\": [12, 40]}"}
+{"id": "fc_003", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\", \"conversions\"], \"dimensions\": [\"channel\"], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\", \"segment_ids\": [12, 40.0]}"}
+{"id": "fc_004", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\", \"conversions\"], \"dimensions\": [\"channel\"], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\", \"segment_ids\": [\"12\", \"40\", 7.5]}"}
+{"id": "fc_005", "name": "run_report", "arguments": "{\"metrics\": \"revenue\", \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\", \"limit\": 25}"}
+{"id": "fc_006", "name": "run_report", "arguments": "{\"metrics\": [[\"revenue\"]], \"dimensions\": [], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\"}"}
+{"id": "fc_007", "name": "run_report", "arguments": "{\"metrics\": [\"revenue\"], \"dimensions\": [], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\"}"}
+{"id": "fc_008", "name": "run_report", "arguments": "{\"metrics\": [{\"name\": \"revenue\"}], \"dimensions\": [\"country\", null], \"start_date\": \"2025-04-01\", \"end_date\": \"2025-04-30\", \"limit\": 10}"}
+{"id": "fc_009", "name": "compare_periods", "arguments": "{\"metric\": \"revenue\", \"periods\": [\"2025-03\", \"2025-04\"], \"as_percent\": true}"}
+{"id": "fc_010", "name": "compare_periods", "arguments": "{\"metric\": \"revenue\", \"periods\": [], \"as_percent\": false}"}
+{"id": "fc_011", "name": "compare_periods", "arguments": "{\"metric\": \"revenue\", \"periods\": [\"2025-03\", 202504]}"}
+{"id": "fc_012", "name": "compare_periods", "arguments": "{\"metric\": \"revenue\", \"periods\": null, \"as_percent\": \"true\"}"}
+{"id": "fc_013", "name": "set_alert", "arguments": "{\"metric\": \"conversion_rate\", \"threshold\": 0.025, \"emails\": [\"ana.ruiz@northwind.io\"], \"severity\": \"warning\"}"}
+{"id": "fc_014", "name": "set_alert", "arguments": "{\"metric\": \"conversion_rate\", \"threshold\": \"0.025\", \"emails\": \"ana.ruiz@northwind.io\"}"}
+{"id": "fc_015", "name": "set_alert", "arguments": "{\"metric\": \"conversion_rate\", \"threshold\": 1, \"emails\": [\"ana.ruiz@northwind.io\", \"ops@northwind.io\"], \"weekdays\": [1, 2, 3, 4, 5]}"}
+{"id": "fc_016", "name": "set_alert", "arguments": "{\"metric\": \"conversion_rate\", \"threshold\": 1, \"emails\": [], \"weekdays\": [1, 2, 3, 4, 5.0], \"severity\": \"high\"}"}
+{"id": "fc_017", "name": "set_alert", "arguments": "{\"metric\": \"error_rate\", \"threshold\": true, \"emails\": [\"oncall@northwind.io\"], \"weekdays\": [true, false]}"}
+{"id": "fc_018", "name": "set_alert", "arguments": "{\"metric\": \"error_rate\", \"threshold\": 5e-2, \"emails\": [\"oncall@northwind.io\"], \"severity\": \"critical\", \"weekdays\": []}"}
+{"id": "fc_019", "name": "tag_rows", "arguments": "{\"report_id\": \"rpt_7f31\", \"row_ids\": [3, 8, 21], \"tag\": \"outlier\"}"}
+{"id": "fc_020", "name": "tag_rows", "arguments": "{\"report_id\": \"rpt_7f31\", \"row_ids\": [3, 8, 21], \"tag\": \"outlier\", \"flags\": [1, 0, 1]}"}
+{"id": "fc_021", "name": "tag_rows", "arguments": "{\"report_id\": \"rpt_7f31\", \"row_ids\": [true, 8], \"tag\": \"outlier\", \"flags\": [true, false, true]}"}
+{"id": "fc_022", "name": "tag_rows", "arguments": "{\"report_id\": \"rpt_7f31\", \"row_ids\": {\"0\": 3, \"1\": 8}, \"tag\": \"outlier\"}"}
+{"id": "fc_023", "name": "tag_rows", "arguments": "{\"report_id\": \"rpt_7f31\", \"row_ids\": [], \"tag\": \"\", \"flags\": []}"}
+{"id": "fc_024", "name": "export_csv", "arguments": "{\"report_id\": \"rpt_7f31\"}"}
+{"id": "fc_025", "name": "export_csv", "arguments": "{\"report_id\": \"rpt_7f31\", \"columns\": [\"date\", \"channel\", \"revenue\"], \"include_header\": true, \"weights\": [1, 0.5, 2.25]}"}
+{"id": "fc_026", "name": "export_csv", "arguments": "{\"report_id\": \"rpt_7f31\", \"columns\": [\"date\", \"channel\", 3], \"weights\": [1, \"0.5\"]}"}
+{"id": "fc_027", "name": "export_csv", "arguments": "{\"report_id\": \"rpt_7f31\", \"columns\": null, \"include_header\": null, \"weights\": [1e0, -2, 0]}"}
+{"id": "fc_028", "name": "export_csv", "arguments": "{\"report_id\": [\"rpt_7f31\"], \"Columns\": [\"date\"]}"}
+{"id": "fc_029", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\"], \"start_date\": \"2025-05-01\", \"end_date\": \"2025-05-31\", \"segment_ids\": [], \"limit\": 0}"}
+{"id": "fc_030", "name": "run_report", "arguments": "{\"metrics\": [\"sessions\"], \"start_date\": \"2025-05-01\", \"segment_ids\": [-3, 0, 99999999999], \"limit\": 10.5}"}

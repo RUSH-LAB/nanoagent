@@ -59,9 +59,10 @@ def index(tools):
     return True, [], [f"{name}: {summary(description)}" for name, description in ordered]
 
 
-def expected(case):
-    """The index lines, or for a list with a repeated name, one Duplicate line per repeated name."""
-    tools = json.loads((CASES / case / "tools.json").read_text(encoding="utf-8"))
+def expected(case, lists=("tools.json",)):
+    """The index lines, or for a list with a repeated name, one Duplicate line per repeated name, of every tool in the
+    case's tool lists (the starting files ``lists``) together."""
+    tools = [tool for name in lists for tool in json.loads((CASES / case / name).read_text(encoding="utf-8"))]
     valid, twice, entries = index([(item["name"], item.get("description")) for item in tools])
     return entries if valid else [f"Duplicate: {name}" for name in twice]
 

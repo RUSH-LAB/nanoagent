@@ -1,0 +1,333 @@
+[
+  {
+    "name": "k8s_get_pods",
+    "description": "List pods in a namespace with their status, restarts and age.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace"
+      ]
+    }
+  },
+  {
+    "name": "k8s-logs",
+    "description": "Stream or fetch a pod's logs. Use previous to read the last crashed container.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pod": {
+          "type": "string"
+        },
+        "previous": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pod"
+      ]
+    }
+  },
+  {
+    "name": "K8s_rollout_restart",
+    "description": "Restart a deployment's pods one at a time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "deployment"
+      ]
+    }
+  },
+  {
+    "name": "k8s_describe",
+    "description": "Describe any resource, events included.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "k8s_apply",
+    "description": "Apply a manifest to the cluster with server-side apply, reporting which fields changed and which did not",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest"
+      ]
+    }
+  },
+  {
+    "name": "k8s2_get_pods",
+    "description": "List pods on the staging cluster, which runs the newer control plane.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace"
+      ]
+    }
+  },
+  {
+    "name": "helm_list",
+    "description": "List releases in a namespace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "helm-install",
+    "description": "Install or upgrade a chart. Values are merged over the chart's defaults.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "type": "string"
+        },
+        "chart": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "release",
+        "chart"
+      ]
+    }
+  },
+  {
+    "name": "Helm_rollback",
+    "description": "Roll a release back to an earlier revision.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "release",
+        "revision"
+      ]
+    }
+  },
+  {
+    "name": "s3_ls",
+    "description": "List objects under a prefix.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bucket"
+      ]
+    }
+  },
+  {
+    "name": "s3-cp",
+    "description": "Copy an object between buckets or prefixes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ]
+    }
+  },
+  {
+    "name": "s3_presign",
+    "description": "Create a time-limited download link for an object.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bucket",
+        "key"
+      ]
+    }
+  },
+  {
+    "name": "dns_lookup",
+    "description": "Résout un nom d'hôte et renvoie ses enregistrements A, AAAA et CNAME, avec la durée de vie (TTL) de chacun.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hostname": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hostname"
+      ]
+    }
+  },
+  {
+    "name": "cert_expiry",
+    "description": "Vérifie la date d'expiration du certificat TLS d'un hôte et donne le nombre de jours qu'il lui reste.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "host"
+      ]
+    }
+  },
+  {
+    "name": "pagerduty_ack",
+    "description": "Acknowledge an incident so it stops paging. Résolution is a separate step.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "incident_id"
+      ]
+    }
+  },
+  {
+    "name": "status-page-update",
+    "description": "Post an update to the public status page.\n\nKeep it short. Customers read it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "state"
+      ]
+    }
+  },
+  {
+    "name": "db_backup_now",
+    "description": null,
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "database": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "database"
+      ]
+    }
+  },
+  {
+    "name": "db-restore",
+    "description": "Restore a database from a backup into a new instance; the original is left untouched.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "backup_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "backup_id"
+      ]
+    }
+  },
+  {
+    "name": "cost_report",
+    "description": "Spend per team and service for a month, in USD.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "month"
+      ]
+    }
+  },
+  {
+    "name": "cost_report_v2",
+    "description": "Spend per team, service and environment for a month, in USD, with the month before for comparison.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "month"
+      ]
+    }
+  }
+]

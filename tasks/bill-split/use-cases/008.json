@@ -1,0 +1,7 @@
+{
+  "prompt": "hot pot receipt is in here. there were four of us, me, Zhou, Mateo and Ines, and we shared literally everything so it's an even split. 18% tip. how much does each person send me? I'm Abby",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Your Red Lantern Hot Pot receipt.eml": "use-cases/files/008/Your Red Lantern Hot Pot receipt.eml"
+  }
+}

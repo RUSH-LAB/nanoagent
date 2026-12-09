@@ -1,0 +1,8 @@
+{
+  "prompt": "One of our beta testers exported a debug replay of a practice game and thinks the game ended too early. The replay and the word list are attached. What should each guess show, and how should the game have ended?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "replay.txt": "use-cases/files/009/replay.txt",
+    "words.txt": "use-cases/files/009/words.txt"
+  }
+}

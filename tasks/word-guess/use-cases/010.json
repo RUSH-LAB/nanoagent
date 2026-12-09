@@ -1,0 +1,9 @@
+{
+  "prompt": "Player jun.park wrote in saying puzzle 308 didn't count their win. I exported every guess from that day for all players, it's attached with the puzzle schedule and the allowed words. Can you replay just their game for that puzzle and tell me what each guess should show, if they solved it, and in how many attempts?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "guesses-export.csv": "use-cases/files/010/guesses-export.csv",
+    "puzzles.csv": "use-cases/files/010/puzzles.csv",
+    "words.txt": "use-cases/files/010/words.txt"
+  }
+}
