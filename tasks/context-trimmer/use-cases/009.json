@@ -1,0 +1,9 @@
+{
+  "prompt": "We're trialling a 240-token history budget. I dropped three sessions from this morning into the logs folder, can you trim each one and give me the results?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "logs/session-0987.jsonl": "use-cases/files/009/logs/session-0987.jsonl",
+    "logs/session-1150.jsonl": "use-cases/files/009/logs/session-1150.jsonl",
+    "logs/session-1203.jsonl": "use-cases/files/009/logs/session-1203.jsonl"
+  }
+}

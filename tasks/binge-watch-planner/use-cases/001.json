@@ -1,4 +1,8 @@
 {
-  "prompt": "Can you plan my TV for this week? I want to get through Glass Harbour first, then The Ninth Kitchen, then Saltmarsh. Glass Harbour has episodes 7 to 10 left, 45, 60, 50 and 40 minutes long, and it leaves the service on Tuesday at 9pm. The Ninth Kitchen is three episodes of 30, 30 and 60 minutes, and Saltmarsh is two, 25 and 50 minutes. I'm free Monday from 7 to 7:45pm and again from 8 to 9pm, Tuesday 8 to 9pm at my sister's and then 9 to 10pm once I'm home, Wednesday night from 11pm until 12:40am, Friday 7 to 8pm and Saturday 10 to 11am. What do I end up watching each day?",
-  "verifier": "verifiers/verifier_001.py"
+  "prompt": "Can you plan my TV for next week? I want to get through Glass Harbour first, then The Ninth Kitchen, then Saltmarsh. Glass Harbour has episodes 7 to 10 left, 45, 60, 50 and 40 minutes long, and it leaves the service on Tuesday at 9pm. The Ninth Kitchen is three episodes of 30, 30 and 60 minutes, and Saltmarsh is two, 25 and 50 minutes. I watch every evening from 7 to 10, plus Saturday mornings 10 to 11, whenever I don't have something on. My calendar's attached. What do I end up watching each day?",
+  "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/001/calendar.ics"
+  }
 }

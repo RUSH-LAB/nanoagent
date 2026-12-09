@@ -1,0 +1,289 @@
+Student,Category,Assignment,Score,Out of,Days late
+Aaliyah Brooks,Labs,Lab 1,8,10,0
+Aaliyah Brooks,Labs,Lab 2,7,10,0
+Aaliyah Brooks,Labs,Lab 3,7,10,0
+Aaliyah Brooks,Labs,Lab 4,6,10,0
+Aaliyah Brooks,Labs,Lab 5,9,10,0
+Aaliyah Brooks,Labs,Lab 6,8,10,0
+Aaliyah Brooks,Labs,Lab 7,7,10,0
+Aaliyah Brooks,Labs,Lab 8,6,10,0
+Aaliyah Brooks,Labs,Lab 9,7,10,0
+Aaliyah Brooks,Labs,Lab 10,8,10,0
+Aaliyah Brooks,Programming Assignments,"PA1: Hello, Turtle",73,100,0
+Aaliyah Brooks,Programming Assignments,PA2: Loops,69,100,1
+Aaliyah Brooks,Programming Assignments,PA3: Word Count,69,100,2
+Aaliyah Brooks,Programming Assignments,PA4: Hangman,78,100,0
+Aaliyah Brooks,Programming Assignments,PA5: Bank Account,67,100,0
+Aaliyah Brooks,Programming Assignments,PA6: Image Filters,64,100,0
+Aaliyah Brooks,Quizzes,Quiz 1,14,20,0
+Aaliyah Brooks,Quizzes,Quiz 2,14,20,0
+Aaliyah Brooks,Quizzes,Quiz 3,11,20,0
+Aaliyah Brooks,Quizzes,Quiz 4,10,20,0
+Aaliyah Brooks,Quizzes,Quiz 5,15,20,0
+Aaliyah Brooks,Quizzes,Quiz 6,12,20,0
+Aaliyah Brooks,Midterm,Midterm,72,100,0
+Aaliyah Brooks,Final Exam,Final Exam,110,150,0
+Ethan Park,Labs,Lab 1,8,10,0
+Ethan Park,Labs,Lab 2,7,10,0
+Ethan Park,Labs,Lab 3,8,10,0
+Ethan Park,Labs,Lab 4,7,10,0
+Ethan Park,Labs,Lab 5,8,10,0
+Ethan Park,Labs,Lab 6,6,10,0
+Ethan Park,Labs,Lab 7,6,10,0
+Ethan Park,Labs,Lab 8,5,10,0
+Ethan Park,Labs,Lab 9,7,10,0
+Ethan Park,Labs,Lab 10,,10,0
+Ethan Park,Programming Assignments,"PA1: Hello, Turtle",62,100,0
+Ethan Park,Programming Assignments,PA2: Loops,68,100,0
+Ethan Park,Programming Assignments,PA3: Word Count,71,100,0
+Ethan Park,Programming Assignments,PA4: Hangman,80,100,1
+Ethan Park,Programming Assignments,PA5: Bank Account,82,100,0
+Ethan Park,Programming Assignments,PA6: Image Filters,77,100,0
+Ethan Park,Quizzes,Quiz 1,18,20,0
+Ethan Park,Quizzes,Quiz 2,16,20,0
+Ethan Park,Quizzes,Quiz 3,12,20,0
+Ethan Park,Quizzes,Quiz 4,16,20,0
+Ethan Park,Quizzes,Quiz 5,15,20,0
+Ethan Park,Quizzes,Quiz 6,16,20,0
+Ethan Park,Midterm,Midterm,78,100,0
+Ethan Park,Final Exam,Final Exam,94,150,0
+Gabriela Soto,Labs,Lab 1,8,10,0
+Gabriela Soto,Labs,Lab 2,7,10,0
+Gabriela Soto,Labs,Lab 3,8,10,0
+Gabriela Soto,Labs,Lab 4,6,10,0
+Gabriela Soto,Labs,Lab 5,6,10,0
+Gabriela Soto,Labs,Lab 6,7,10,0
+Gabriela Soto,Labs,Lab 7,5,10,0
+Gabriela Soto,Labs,Lab 8,8,10,0
+Gabriela Soto,Labs,Lab 9,7,10,0
+Gabriela Soto,Labs,Lab 10,7,10,0
+Gabriela Soto,Programming Assignments,"PA1: Hello, Turtle",63,100,0
+Gabriela Soto,Programming Assignments,PA2: Loops,84,100,0
+Gabriela Soto,Programming Assignments,PA3: Word Count,79,100,0
+Gabriela Soto,Programming Assignments,PA4: Hangman,70,100,0
+Gabriela Soto,Programming Assignments,PA5: Bank Account,63,100,0
+Gabriela Soto,Programming Assignments,PA6: Image Filters,67,100,0
+Gabriela Soto,Quizzes,Quiz 1,13,20,0
+Gabriela Soto,Quizzes,Quiz 2,16,20,0
+Gabriela Soto,Quizzes,Quiz 3,16,20,0
+Gabriela Soto,Quizzes,Quiz 4,14,20,0
+Gabriela Soto,Quizzes,Quiz 5,14,20,0
+Gabriela Soto,Quizzes,Quiz 6,14,20,0
+Gabriela Soto,Midterm,Midterm,54,100,0
+Gabriela Soto,Final Exam,Final Exam,102,150,0
+Isaac Levin,Labs,Lab 1,7,10,0
+Isaac Levin,Labs,Lab 2,5,10,0
+Isaac Levin,Labs,Lab 3,7,10,0
+Isaac Levin,Labs,Lab 4,6,10,0
+Isaac Levin,Labs,Lab 5,8,10,0
+Isaac Levin,Labs,Lab 6,7,10,0
+Isaac Levin,Labs,Lab 7,6,10,0
+Isaac Levin,Labs,Lab 8,8,10,0
+Isaac Levin,Labs,Lab 9,6,10,0
+Isaac Levin,Labs,Lab 10,6,10,0
+Isaac Levin,Programming Assignments,"PA1: Hello, Turtle",76,100,2
+Isaac Levin,Programming Assignments,PA2: Loops,63,100,0
+Isaac Levin,Programming Assignments,PA3: Word Count,67,100,0
+Isaac Levin,Programming Assignments,PA4: Hangman,86,100,0
+Isaac Levin,Programming Assignments,PA5: Bank Account,79,100,0
+Isaac Levin,Programming Assignments,PA6: Image Filters,68,100,0
+Isaac Levin,Quizzes,Quiz 1,14,20,0
+Isaac Levin,Quizzes,Quiz 2,15,20,0
+Isaac Levin,Quizzes,Quiz 3,17,20,0
+Isaac Levin,Quizzes,Quiz 4,19,20,0
+Isaac Levin,Quizzes,Quiz 5,15,20,0
+Isaac Levin,Quizzes,Quiz 6,10,20,0
+Isaac Levin,Midterm,Midterm,76,100,0
+Isaac Levin,Final Exam,Final Exam,124,150,0
+Jasmine Wu,Labs,Lab 1,8,10,0
+Jasmine Wu,Labs,Lab 2,7,10,0
+Jasmine Wu,Labs,Lab 3,7,10,0
+Jasmine Wu,Labs,Lab 4,7,10,0
+Jasmine Wu,Labs,Lab 5,7,10,0
+Jasmine Wu,Labs,Lab 6,9,10,0
+Jasmine Wu,Labs,Lab 7,7,10,0
+Jasmine Wu,Labs,Lab 8,8,10,0
+Jasmine Wu,Labs,Lab 9,7,10,0
+Jasmine Wu,Labs,Lab 10,8,10,0
+Jasmine Wu,Programming Assignments,"PA1: Hello, Turtle",100,100,0
+Jasmine Wu,Programming Assignments,PA2: Loops,71,100,0
+Jasmine Wu,Programming Assignments,PA3: Word Count,76,100,0
+Jasmine Wu,Programming Assignments,PA4: Hangman,81,100,0
+Jasmine Wu,Programming Assignments,PA5: Bank Account,86,100,0
+Jasmine Wu,Programming Assignments,PA6: Image Filters,87,100,0
+Jasmine Wu,Quizzes,Quiz 1,20,20,0
+Jasmine Wu,Quizzes,Quiz 2,18,20,0
+Jasmine Wu,Quizzes,Quiz 3,15,20,0
+Jasmine Wu,Quizzes,Quiz 4,15,20,0
+Jasmine Wu,Quizzes,Quiz 5,14,20,0
+Jasmine Wu,Quizzes,Quiz 6,16,20,0
+Jasmine Wu,Midterm,Midterm,95,100,0
+Jasmine Wu,Final Exam,Final Exam,112,150,0
+Kai Nakamura,Labs,Lab 1,8,10,0
+Kai Nakamura,Labs,Lab 2,7,10,0
+Kai Nakamura,Labs,Lab 3,8,10,0
+Kai Nakamura,Labs,Lab 4,9,10,0
+Kai Nakamura,Labs,Lab 5,8,10,0
+Kai Nakamura,Labs,Lab 6,9,10,0
+Kai Nakamura,Labs,Lab 7,10,10,0
+Kai Nakamura,Labs,Lab 8,9,10,0
+Kai Nakamura,Labs,Lab 9,10,10,0
+Kai Nakamura,Labs,Lab 10,9,10,0
+Kai Nakamura,Programming Assignments,"PA1: Hello, Turtle",80,100,0
+Kai Nakamura,Programming Assignments,PA2: Loops,76,100,0
+Kai Nakamura,Programming Assignments,PA3: Word Count,59,100,0
+Kai Nakamura,Programming Assignments,PA4: Hangman,85,100,1
+Kai Nakamura,Programming Assignments,PA5: Bank Account,74,100,0
+Kai Nakamura,Programming Assignments,PA6: Image Filters,78,100,0
+Kai Nakamura,Quizzes,Quiz 1,13,20,0
+Kai Nakamura,Quizzes,Quiz 2,13,20,0
+Kai Nakamura,Quizzes,Quiz 3,16,20,0
+Kai Nakamura,Quizzes,Quiz 4,18,20,0
+Kai Nakamura,Quizzes,Quiz 5,15,20,0
+Kai Nakamura,Quizzes,Quiz 6,17,20,0
+Kai Nakamura,Midterm,Midterm,91,100,0
+Kai Nakamura,Final Exam,Final Exam,72,150,0
+Lucia Moreno,Labs,Lab 1,9,10,0
+Lucia Moreno,Labs,Lab 2,8,10,0
+Lucia Moreno,Labs,Lab 3,8,10,0
+Lucia Moreno,Labs,Lab 4,10,10,0
+Lucia Moreno,Labs,Lab 5,6,10,0
+Lucia Moreno,Labs,Lab 6,9,10,0
+Lucia Moreno,Labs,Lab 7,10,10,0
+Lucia Moreno,Labs,Lab 8,8,10,0
+Lucia Moreno,Labs,Lab 9,8,10,0
+Lucia Moreno,Labs,Lab 10,9,10,0
+Lucia Moreno,Programming Assignments,"PA1: Hello, Turtle",93,100,0
+Lucia Moreno,Programming Assignments,PA2: Loops,76,100,0
+Lucia Moreno,Programming Assignments,PA3: Word Count,74,100,0
+Lucia Moreno,Programming Assignments,PA4: Hangman,85,100,1
+Lucia Moreno,Programming Assignments,PA5: Bank Account,78,100,0
+Lucia Moreno,Programming Assignments,PA6: Image Filters,99,100,0
+Lucia Moreno,Quizzes,Quiz 1,15,20,0
+Lucia Moreno,Quizzes,Quiz 2,19,20,0
+Lucia Moreno,Quizzes,Quiz 3,19,20,0
+Lucia Moreno,Quizzes,Quiz 4,20,20,0
+Lucia Moreno,Quizzes,Quiz 5,16,20,0
+Lucia Moreno,Quizzes,Quiz 6,,20,0
+Lucia Moreno,Midterm,Midterm,100,100,0
+Lucia Moreno,Final Exam,Final Exam,119,150,0
+Marcus Bell,Labs,Lab 1,8,10,0
+Marcus Bell,Labs,Lab 2,9,10,0
+Marcus Bell,Labs,Lab 3,9,10,0
+Marcus Bell,Labs,Lab 4,10,10,0
+Marcus Bell,Labs,Lab 5,9,10,0
+Marcus Bell,Labs,Lab 6,6,10,0
+Marcus Bell,Labs,Lab 7,10,10,0
+Marcus Bell,Labs,Lab 8,9,10,0
+Marcus Bell,Labs,Lab 9,9,10,0
+Marcus Bell,Labs,Lab 10,9,10,0
+Marcus Bell,Programming Assignments,"PA1: Hello, Turtle",91,100,0
+Marcus Bell,Programming Assignments,PA2: Loops,100,100,0
+Marcus Bell,Programming Assignments,PA3: Word Count,97,100,0
+Marcus Bell,Programming Assignments,PA4: Hangman,90,100,0
+Marcus Bell,Programming Assignments,PA5: Bank Account,85,100,0
+Marcus Bell,Programming Assignments,PA6: Image Filters,97,100,0
+Marcus Bell,Quizzes,Quiz 1,19,20,0
+Marcus Bell,Quizzes,Quiz 2,19,20,0
+Marcus Bell,Quizzes,Quiz 3,,20,0
+Marcus Bell,Quizzes,Quiz 4,20,20,0
+Marcus Bell,Quizzes,Quiz 5,20,20,0
+Marcus Bell,Quizzes,Quiz 6,17,20,0
+Marcus Bell,Midterm,Midterm,90,100,0
+Marcus Bell,Final Exam,Final Exam,122,150,0
+Nora Haddad,Labs,Lab 1,8,10,0
+Nora Haddad,Labs,Lab 2,10,10,0
+Nora Haddad,Labs,Lab 3,10,10,0
+Nora Haddad,Labs,Lab 4,10,10,0
+Nora Haddad,Labs,Lab 5,8,10,0
+Nora Haddad,Labs,Lab 6,6,10,0
+Nora Haddad,Labs,Lab 7,10,10,0
+Nora Haddad,Labs,Lab 8,8,10,0
+Nora Haddad,Labs,Lab 9,10,10,0
+Nora Haddad,Labs,Lab 10,10,10,0
+Nora Haddad,Programming Assignments,"PA1: Hello, Turtle",93,100,0
+Nora Haddad,Programming Assignments,PA2: Loops,100,100,0
+Nora Haddad,Programming Assignments,PA3: Word Count,95,100,0
+Nora Haddad,Programming Assignments,PA4: Hangman,100,100,0
+Nora Haddad,Programming Assignments,PA5: Bank Account,99,100,0
+Nora Haddad,Programming Assignments,PA6: Image Filters,73,100,1
+Nora Haddad,Quizzes,Quiz 1,18,20,0
+Nora Haddad,Quizzes,Quiz 2,18,20,0
+Nora Haddad,Quizzes,Quiz 3,17,20,0
+Nora Haddad,Quizzes,Quiz 4,16,20,0
+Nora Haddad,Quizzes,Quiz 5,17,20,0
+Nora Haddad,Quizzes,Quiz 6,16,20,0
+Nora Haddad,Midterm,Midterm,81,100,0
+Nora Haddad,Final Exam,Final Exam,86,150,0
+Omar Siddiqui,Labs,Lab 1,10,10,0
+Omar Siddiqui,Labs,Lab 2,9,10,0
+Omar Siddiqui,Labs,Lab 3,10,10,0
+Omar Siddiqui,Labs,Lab 4,8,10,0
+Omar Siddiqui,Labs,Lab 5,9,10,0
+Omar Siddiqui,Labs,Lab 6,8,10,0
+Omar Siddiqui,Labs,Lab 7,10,10,0
+Omar Siddiqui,Labs,Lab 8,10,10,0
+Omar Siddiqui,Labs,Lab 9,10,10,0
+Omar Siddiqui,Labs,Lab 10,9,10,0
+Omar Siddiqui,Programming Assignments,"PA1: Hello, Turtle",100,100,1
+Omar Siddiqui,Programming Assignments,PA2: Loops,83,100,0
+Omar Siddiqui,Programming Assignments,PA3: Word Count,100,100,0
+Omar Siddiqui,Programming Assignments,PA4: Hangman,98,100,0
+Omar Siddiqui,Programming Assignments,PA5: Bank Account,100,100,1
+Omar Siddiqui,Programming Assignments,PA6: Image Filters,82,100,0
+Omar Siddiqui,Quizzes,Quiz 1,19,20,0
+Omar Siddiqui,Quizzes,Quiz 2,18,20,0
+Omar Siddiqui,Quizzes,Quiz 3,16,20,0
+Omar Siddiqui,Quizzes,Quiz 4,20,20,0
+Omar Siddiqui,Quizzes,Quiz 5,16,20,0
+Omar Siddiqui,Quizzes,Quiz 6,18,20,0
+Omar Siddiqui,Midterm,Midterm,97,100,0
+Omar Siddiqui,Final Exam,Final Exam,150,150,0
+Paige Sullivan,Labs,Lab 1,9,10,0
+Paige Sullivan,Labs,Lab 2,10,10,0
+Paige Sullivan,Labs,Lab 3,10,10,0
+Paige Sullivan,Labs,Lab 4,9,10,0
+Paige Sullivan,Labs,Lab 5,10,10,0
+Paige Sullivan,Labs,Lab 6,9,10,0
+Paige Sullivan,Labs,Lab 7,8,10,0
+Paige Sullivan,Labs,Lab 8,10,10,0
+Paige Sullivan,Labs,Lab 9,9,10,0
+Paige Sullivan,Labs,Lab 10,10,10,0
+Paige Sullivan,Programming Assignments,"PA1: Hello, Turtle",91,100,0
+Paige Sullivan,Programming Assignments,PA2: Loops,92,100,0
+Paige Sullivan,Programming Assignments,PA3: Word Count,100,100,1
+Paige Sullivan,Programming Assignments,PA4: Hangman,97,100,0
+Paige Sullivan,Programming Assignments,PA5: Bank Account,94,100,0
+Paige Sullivan,Programming Assignments,PA6: Image Filters,100,100,0
+Paige Sullivan,Quizzes,Quiz 1,20,20,0
+Paige Sullivan,Quizzes,Quiz 2,18,20,0
+Paige Sullivan,Quizzes,Quiz 3,16,20,0
+Paige Sullivan,Quizzes,Quiz 4,20,20,0
+Paige Sullivan,Quizzes,Quiz 5,20,20,0
+Paige Sullivan,Quizzes,Quiz 6,20,20,0
+Paige Sullivan,Midterm,Midterm,100,100,0
+Paige Sullivan,Final Exam,Final Exam,122,150,0
+Theo Andersson,Labs,Lab 1,8,10,0
+Theo Andersson,Labs,Lab 2,8,10,0
+Theo Andersson,Labs,Lab 3,10,10,0
+Theo Andersson,Labs,Lab 4,10,10,0
+Theo Andersson,Labs,Lab 5,9,10,0
+Theo Andersson,Labs,Lab 6,8,10,0
+Theo Andersson,Labs,Lab 7,10,10,0
+Theo Andersson,Labs,Lab 8,8,10,0
+Theo Andersson,Labs,Lab 9,9,10,0
+Theo Andersson,Labs,Lab 10,10,10,0
+Theo Andersson,Programming Assignments,"PA1: Hello, Turtle",91,100,0
+Theo Andersson,Programming Assignments,PA2: Loops,100,100,0
+Theo Andersson,Programming Assignments,PA3: Word Count,84,100,0
+Theo Andersson,Programming Assignments,PA4: Hangman,83,100,1
+Theo Andersson,Programming Assignments,PA5: Bank Account,100,100,0
+Theo Andersson,Programming Assignments,PA6: Image Filters,91,100,0
+Theo Andersson,Quizzes,Quiz 1,19,20,0
+Theo Andersson,Quizzes,Quiz 2,17,20,0
+Theo Andersson,Quizzes,Quiz 3,18,20,0
+Theo Andersson,Quizzes,Quiz 4,14,20,0
+Theo Andersson,Quizzes,Quiz 5,20,20,0
+Theo Andersson,Quizzes,Quiz 6,18,20,0
+Theo Andersson,Midterm,Midterm,82,100,0
+Theo Andersson,Final Exam,Final Exam,135,150,0

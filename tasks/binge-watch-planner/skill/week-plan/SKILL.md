@@ -1,11 +1,18 @@
 ---
 name: week-plan
-description: Plan a week of watching from a list of shows and free-time slots, giving the episodes finished each day and how each show ends up.
+description: Plan next week's TV from a list of shows, watching hours and a calendar export, giving the episodes finished each day and how each show ends up.
 ---
 
 # Plan a week of watching
 
-The person gives the shows they want to watch, in order, with each episode's number and length, when a show leaves its streaming service (if it does), and their free-time slots for the week, Monday to Sunday. Work out what gets watched by going through the slots one at a time; a total of free time against a total of runtime decides nothing.
+The person gives the shows they want to watch, in order, with each episode's number and length, when a show leaves its streaming service (if it does), and the hours they watch TV. Their calendar, exported from their calendar app (`calendar.ics`), says when they are busy. The plan is for next week: the Monday to Sunday after today. Work out what gets watched by going through the free slots one at a time; a total of free time against a total of runtime decides nothing.
+
+## Free time
+
+- **Watching hours.** The person says when they watch, such as "7 to 10pm on weeknights". Hours that run past midnight belong to the evening they start on: "Friday 10pm to 1am" ends at 1am on Saturday.
+- **Busy time.** Each event in the calendar with a start and an end time makes them busy from its start up to its end. Overlapping events are busy for as long as any of them lasts. Three kinds of event don't make them busy: an all-day event (one with a date but no times), an event shown as free (`TRANSP:TRANSPARENT`), and a cancelled event (`STATUS:CANCELLED`). The calendar holds other weeks' events too: only next week matters.
+- **Free slots.** A free slot is a stretch of watching hours with no busy time in it, from where the free time starts to where it stops: an event's start, an event's end, or the watching hours' start or end. Ignore everything outside the watching hours.
+- The calendar's times are local times; use them as they are written. A long line in the file may be folded onto the next line, which then starts with a space: join them before reading it.
 
 ## Order
 
@@ -16,7 +23,7 @@ The person gives the shows they want to watch, in order, with each episode's num
 
 - An episode must fit whole inside one slot: it starts no earlier than the slot's start and ends at or before its end. Within a slot, episodes run back to back from the slot's start.
 - If the next episode does not fit in the time left, the rest of the slot is wasted and watching resumes at the next slot.
-- Slots never merge, even when one ends exactly when the next begins. An episode cannot span two slots.
+- An episode cannot span two slots.
 
 ## Leaving times
 

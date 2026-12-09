@@ -1,0 +1,8 @@
+{
+  "prompt": "Grades for PSYC 220 are due Friday and I'm doing them tonight. Syllabus and the gradebook export are in here. Can you make me a grades.csv with everyone's final percent and letter? One student switched into my section late, so she's missing most of the labs.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/006/gradebook.csv",
+    "syllabus.txt": "use-cases/files/006/syllabus.txt"
+  }
+}
