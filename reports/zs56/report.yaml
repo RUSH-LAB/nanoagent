@@ -13,5 +13,3 @@ baseline: hermes
 harness: hermes-lean
 # hermes-lean's earlier release, reported as such (section 6).
 earlier: [hermes-lean@0.19.0+lean.1]
-# The cases whose verifiers this report's author wrote, whose prompts section 2 lists.
-own_cases: [holiday-deadline:6-10, expense-settler:6-10, quake-finder:6-10, regex-from-examples:6-10, transit-fare-check:1-10]

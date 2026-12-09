@@ -1,17 +1,16 @@
-"""The report's numbers, Task 0 tables, comparison tables, prompts and figures, from the current runs in outputs/.
+"""The report's numbers, Task 0 tables, comparison tables and figures, from the current runs in outputs/.
 
     uv run --with matplotlib reports/zs56/make_numbers.py
 
 It reads report.yaml beside it (overrides as key=value after the script) and writes, beside it, numbers.tex (a macro for
 every number the report states), task0.tex (one table per task), comparison.tex (the baseline against the harness built
-on it, per model and task), prompts.tex (the prompts of the cases whose verifiers the author wrote), main_plot.pdf and
-comparison_plot.pdf. A run counts when it is of its task's current code and the benchmark's current version, as in
+on it, per model and task), main_plot.pdf and comparison_plot.pdf. A run counts when it is of its task's current code and the benchmark's current version, as in
 ./run.sh view, and, for a harness named in ``versions``, of that release. Every case of every task needs at least one
 such run on every harness and model listed, or the script fails naming the first missing one. A run that ended in an
 error (a 429 from the provider, say) is a failure, with its error as the reason.
 
 This copy extends the course template (announcement/report-template/make_numbers.py) with ``versions``, the comparison,
-the earlier release, the smoke tests and the prompts; its Task 0 tables and main figure are the template's.
+the earlier release and the smoke tests; its Task 0 tables and main figure are the template's.
 """
 
 import json
@@ -52,8 +51,6 @@ class ReportConfig(Config):
     earlier: list[str] = field(default_factory=list)
     smoke_models: list[str] = field(default_factory=list)
     smoke_harness: str = "codex"
-    # <task>:<first>-<last>: the cases whose verifiers the author wrote.
-    own_cases: list[str] = field(default_factory=list)
 
 
 def macro(*parts: str) -> str:
@@ -335,16 +332,6 @@ def comparison(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
     return "\n".join(parts)
 
 
-def prompts(config: ReportConfig) -> str:
-    """The prompt of each case whose verifier the author wrote, by task."""
-    parts = []
-    for task, span in pairs(config.own_cases, ":").items():
-        first, last = map(int, span.split("-"))
-        parts.append(f"\\paragraph{{{tex(task)}.}}")
-        parts += [f"\\noindent\\textbf{{{case.id}.}} {tex(case.prompt)}\n" for case in plugins.use_cases(task) if first <= int(case.id) <= last]
-    return "\n".join(parts)
-
-
 def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
     """The share of runs right and the mean input tokens per run, by task, a bar per harness, on the first model."""
     model = config.models[0]
@@ -392,10 +379,9 @@ def main(config: ReportConfig) -> None:
     (HERE / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (HERE / "task0.tex").write_text(task0(config, grouped), encoding="utf-8")
     (HERE / "comparison.tex").write_text(comparison(config, grouped), encoding="utf-8")
-    (HERE / "prompts.tex").write_text(prompts(config), encoding="utf-8")
     figure(config, grouped)
     comparison_figure(config, grouped)
-    print(f"wrote numbers.tex, task0.tex, comparison.tex, prompts.tex, main_plot.pdf and comparison_plot.pdf in {HERE}")
+    print(f"wrote numbers.tex, task0.tex, comparison.tex, main_plot.pdf and comparison_plot.pdf in {HERE}")
 
 
 if __name__ == "__main__":

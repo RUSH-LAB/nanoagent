@@ -2,11 +2,12 @@
 %   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
 %   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
 % Every number in the text is a macro from numbers.tex: never type one by hand.
-% This copy's make_numbers.py also writes comparison.tex, prompts.tex and comparison_plot.pdf.
+% This copy's make_numbers.py also writes comparison.tex and comparison_plot.pdf.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{placeins}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \input{numbers.tex}
@@ -120,7 +121,7 @@ belonging to its first leg's day, then the daily cap, then the Monday-to-Sunday 
 \end{itemize}
 I wrote cases 006--010 of the first four tasks and all ten of transit-fare-check. Their cases pass \texttt{./run.sh check}.
 I also checked them offline: a correct reply passes, and every reply with one value changed fails. Their prompts are in
-the appendix.
+each task's \texttt{use-cases/} folder.
 
 \section*{3. Your Idea and Hypothesis}
 % 1--2 paragraphs: the idea, a concrete hypothesis, and the mechanism behind the expected improvement.
@@ -217,15 +218,26 @@ cost by more than the gap between the harnesses, so only the totals and quake-fi
 
 \section*{8. Experimental Results}
 % 1--2 paragraphs per task: your method against the baseline on the same model.
-\textbf{Overall.} On DeepSeek, hermes-lean got \cmp{HermesLean}{\ds}{AllRight}/\cmp{HermesLean}{\ds}{AllRuns} right against
-\cmp{Hermes}{\ds}{AllRight}/\cmp{Hermes}{\ds}{AllRuns}. Its cost per run was \cmp{}{\ds}{AllCostChange}\% (\$\cmp{HermesLean}{\ds}{AllCostPerRun}
-against \$\cmp{Hermes}{\ds}{AllCostPerRun}), with model calls \cmp{}{\ds}{AllModelCallsChange}\%, input tokens
-\cmp{}{\ds}{AllInputChange}\% and seconds \cmp{}{\ds}{AllSecondsChange}\%. On Gemini it got
-\cmp{HermesLean}{\gm}{AllRight}/\cmp{HermesLean}{\gm}{AllRuns} against \cmp{Hermes}{\gm}{AllRight}/\cmp{Hermes}{\gm}{AllRuns}
-(\cmp{}{\gm}{AllRightChange}), with cost per run \cmp{}{\gm}{AllCostChange}\%, model calls \cmp{}{\gm}{AllModelCallsChange}\%
-and input tokens \cmp{}{\gm}{AllInputChange}\%.
+\textbf{Overall.} Table~\ref{tab:overall} compares the two harnesses over all five tasks, with the mean per run over
+each side's \cmp{Hermes}{\ds}{AllRuns} runs on each model.
 
-\begin{figure}[ht]
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{deepseek-v4.1-flash-1017} & \multicolumn{3}{c}{gemini-3.5-flash-lite} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & hermes & \textbf{hermes-lean} & Change & hermes & \textbf{hermes-lean} & Change \\\midrule
+Runs right & \cmp{Hermes}{\ds}{AllRight}/\cmp{Hermes}{\ds}{AllRuns} & \cmp{HermesLean}{\ds}{AllRight}/\cmp{HermesLean}{\ds}{AllRuns} & \cmp{}{\ds}{AllRightChange} & \cmp{Hermes}{\gm}{AllRight}/\cmp{Hermes}{\gm}{AllRuns} & \cmp{HermesLean}{\gm}{AllRight}/\cmp{HermesLean}{\gm}{AllRuns} & \cmp{}{\gm}{AllRightChange} \\
+Cost per run (\$) & \cmp{Hermes}{\ds}{AllCostPerRun} & \cmp{HermesLean}{\ds}{AllCostPerRun} & \cmp{}{\ds}{AllCostChange}\% & \cmp{Hermes}{\gm}{AllCostPerRun} & \cmp{HermesLean}{\gm}{AllCostPerRun} & \cmp{}{\gm}{AllCostChange}\% \\
+Model calls per run & \cmp{Hermes}{\ds}{AllModelCalls} & \cmp{HermesLean}{\ds}{AllModelCalls} & \cmp{}{\ds}{AllModelCallsChange}\% & \cmp{Hermes}{\gm}{AllModelCalls} & \cmp{HermesLean}{\gm}{AllModelCalls} & \cmp{}{\gm}{AllModelCallsChange}\% \\
+Input tokens per run & \cmp{Hermes}{\ds}{AllInput} & \cmp{HermesLean}{\ds}{AllInput} & \cmp{}{\ds}{AllInputChange}\% & \cmp{Hermes}{\gm}{AllInput} & \cmp{HermesLean}{\gm}{AllInput} & \cmp{}{\gm}{AllInputChange}\% \\
+Seconds per run & \cmp{Hermes}{\ds}{AllSeconds} & \cmp{HermesLean}{\ds}{AllSeconds} & \cmp{}{\ds}{AllSecondsChange}\% & \cmp{Hermes}{\gm}{AllSeconds} & \cmp{HermesLean}{\gm}{AllSeconds} & \cmp{}{\gm}{AllSecondsChange}\% \\
+\bottomrule\end{tabular}
+\caption{hermes against hermes-lean over all five tasks, three repeats per case.}
+\label{tab:overall}
+\end{table}
+
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{comparison_plot.pdf}
   \caption{Mean cost per run by task, hermes against hermes-lean, on each model. Error bars are the standard deviation of
@@ -269,12 +281,13 @@ cost changed by \cmp{}{\gm}{TransitFareCheckCostChange}\%, with \cmp{HermesLean}
 against \cmp{Hermes}{\gm}{TransitFareCheckModelCalls}. Both sides got every transit run right on both models.
 
 Figure~\ref{fig:template} is the template's figure, every harness on DeepSeek.
-\begin{figure}[ht]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \includegraphics[width=0.8\linewidth]{main_plot.pdf}
   \caption{Runs right and mean input tokens per run, by task and harness, on DeepSeek (\texttt{make\_numbers.py}).}\label{fig:template}
 \end{figure}
 
+\FloatBarrier
 \section*{9. Conclusion}
 % 1 paragraph: what the experiments show and why the evidence supports it.
 Trimming Hermes for one-shot tasks cut its cost per run by \cmp{}{\ds}{AllCostChange}\% on DeepSeek and
@@ -286,10 +299,5 @@ the stronger model worked around and the weaker one could not. Not every result 
 more on regex-from-examples and transit-fare-check, and its answer-format changes were made after seeing test cases. The
 evidence supports the narrower claim: removing what a one-shot run cannot use, and the bug that cost it retries, makes
 Hermes cheaper on these tasks without losing accuracy.
-
-\appendix
-\section*{Appendix: prompts of the cases whose verifiers I wrote}
-\small
-\input{prompts.tex}
 
 \end{document}
