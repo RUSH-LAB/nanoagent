@@ -84,19 +84,12 @@ been charged from the network's fares page (HTML) and the card's trip history (C
 refunds and daily and weekly caps.
 \end{description}
 
-The five tasks share four properties. Each is a one-shot request: the prompt states everything needed, and no later
-turn, clarification or earlier session matters. Each needs a small set of generic tools, fetching a page, reading a
-file or running a short script, together with one task skill that defines the procedure and the output format. Each
-ends in a single answer that a verifier checks exactly. And each takes several tool calls, so the prompt and tool
-schemas resent with every model call make up much of the cost. A general-purpose harness carries features these tasks
-never use, such as memory, session search, clarifying questions, to-do lists, speech and skill creation, and pays for
-them in prompt tokens and extra calls on every run. A harness trimmed to the shared needs (the generic tools, the task
-skill loaded up front, and a check that the answer is in its required format) therefore applies to all five without
-task-specific code. The same holds for any future task with these characteristics: a self-contained request, a few
-generic tools, a skill that fixes the procedure, and a verifiable final answer. Such a task needs only its skill, not a
-change to the harness. The five tasks also differ in the kind of work, as two fetch from the web (holiday-deadline,
-quake-finder), two read files (expense-settler, transit-fare-check) and one is pure reasoning (regex-from-examples), so
-a change that helps only one kind of work shows as uneven.
+The five tasks share four properties: a self-contained one-shot request, a few generic tools (fetching a page, reading
+a file, running a short script) guided by one task skill, a single exactly verifiable answer, and several tool calls,
+so the prompt and tool schemas resent with every model call make up much of the cost. A harness trimmed to these needs,
+without memory, session search, clarification, to-do lists, speech or skill creation, therefore serves all five
+without task-specific code, and any future task with the same properties needs only its skill. Since two tasks fetch
+from the web, two read files and one is pure reasoning, a change that helps only one kind of work shows as uneven.
 
 \section*{2. Task Validation}
 % How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
