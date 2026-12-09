@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! A teacher at another school sent me her grading script, and apart from the names it's nearly line for line the same as mine. I'd like to see how close they really are before I say anything to her. Could you make a name-neutral copy of my gradebook.py to start? Hers comes next.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gradebook.py": "use-cases/files/006/gradebook.py"
+  }
+}

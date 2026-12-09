@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from Priya on the help desk docs team, she's out today so I'm picking it up.\n\n\"The overnight re-index of the knowledge base got interrupted partway through, so I'm not sure every article got the new signatures. Before I publish the rewritten Duo article, kb-draft-duo-new-phone-rewrite, can someone check which existing articles are LSH candidates for it with our usual 32 bands of 4 rows? Signature dump attached.\"\n\nCan you run that for me?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/008/signatures.jsonl"
+  }
+}

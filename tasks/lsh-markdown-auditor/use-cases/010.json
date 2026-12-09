@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you check the Python examples in our contributing guide for syntax problems before I merge the docs change?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "CONTRIBUTING.md": "use-cases/files/010/CONTRIBUTING.md"
+  }
+}

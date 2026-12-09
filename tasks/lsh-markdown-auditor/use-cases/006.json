@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick favour before I hit publish on my pathlib post tonight. Could you go over the Python snippets in it and tell me whether any of them are broken? I rewrote a couple of them late last night, so I wouldn't be surprised if something slipped through.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "pathlib-post.md": "use-cases/files/006/pathlib-post.md"
+  }
+}
