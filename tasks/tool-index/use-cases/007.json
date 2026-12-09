@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm about to load the calendar, mail and contacts servers into one assistant, and I've put their tool exports in the folder. Before that, can you build the one-line index across all three?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "calendar.json": "use-cases/files/007/calendar.json",
+    "mail.json": "use-cases/files/007/mail.json",
+    "contacts.json": "use-cases/files/007/contacts.json"
+  }
+}

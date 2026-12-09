@@ -1,0 +1,156 @@
+[
+  {
+    "name": "post-message",
+    "description": "Posts a message to a channel or a DM! Use thread_ts to reply inside a thread instead of the channel.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "thread_ts": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "list-channels",
+    "description": "Lists public channels in the workspace. Archived channels are left out unless include_archived is true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_archived": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get-thread",
+    "description": "Gets every reply in a thread, oldest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "thread_ts": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "thread_ts"
+      ]
+    }
+  },
+  {
+    "name": "add-reaction",
+    "description": "Adds an emoji reaction to a message.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "timestamp",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "search-messages",
+    "description": "Who said what, and where? Searches messages you can see, with from:, in: and before: filters. Sorted by relevance.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "get-user-profile",
+    "description": "Gets a user's display name, title, time zone and status.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "user"
+      ]
+    }
+  },
+  {
+    "name": "set-status",
+    "description": "",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "expiration": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "upload-file",
+    "description": "Uploads a file to one or more channels, with an optional comment shown above it in the channel's history.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "array"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "initial_comment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channels",
+        "filename"
+      ]
+    }
+  }
+]

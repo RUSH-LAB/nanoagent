@@ -1,0 +1,90 @@
+[
+  {
+    "name": "list_contacts",
+    "description": "List contacts, sorted by last name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get_contact",
+    "description": "Get a contact's emails, phone numbers and notes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "contact_id"
+      ]
+    }
+  },
+  {
+    "name": "create_contact",
+    "description": "Create a contact.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "search",
+    "description": "Search contacts by name, email or company.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "List_Folders",
+    "description": "List contact groups.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "merge_contacts",
+    "description": "Merge duplicate contacts into one.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "contact_ids": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "contact_ids"
+      ]
+    }
+  }
+]

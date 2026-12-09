@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I'm sorting out the team dinner from Wednesday since I paid, the receipt is in this folder. It was Delphine's welcome dinner so she's not paying, the six of us cover her.\n\nAll seven of us shared the pretzels. Kwame, Tobias and Ravi split the wings. Ingrid had the caesar salad, Tobias the brisket sandwich, I had the veggie burger, Ravi the steak salad and Kwame the mac and cheese. Yuki and Delphine each got fish and chips and then shared the brownie sundae. The three pitchers were for Kwame, Tobias, Ravi, Delphine and me, and Ingrid and Yuki had a glass of rosé each. We tipped 22%.\n\nCan you tell me what each person owes? I'm Marisol.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Foundry Ale House receipt.eml": "use-cases/files/010/Foundry Ale House receipt.eml"
+  }
+}

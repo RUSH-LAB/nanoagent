@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out what everyone owes me for Friday's dinner at Osteria Lucca? I put the whole thing on my card and the receipt email is in this folder. Hana and I split the burrata, and all five of us shared the focaccia and the calamari. Jonas and Leila both got the cacio e pepe, Sam had the short rib, Hana had the risotto and I had the branzino. Jonas had both negronis, and Hana, Sam and I finished the bottle of Montepulciano. Leila was driving so no drinks for her. We tipped 20%, and they took their appetizer promo off too. I'm Dev.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Your receipt from Osteria Lucca.eml": "use-cases/files/006/Your receipt from Osteria Lucca.eml"
+  }
+}

@@ -1,0 +1,401 @@
+[
+  {
+    "name": "census_lookup",
+    "description": "Look up U.S. Census Bureau figures for a county or state by its FIPS code.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fips": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fips"
+      ]
+    }
+  },
+  {
+    "name": "fetch_report",
+    "description": "Fetch a saved report by id. Reports older than 90 days are archived and load more slowly.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id"
+      ]
+    }
+  },
+  {
+    "name": "export_dashboard",
+    "description": "Export a dashboard as PDF or PNG.\n\nThe export runs in the background and is emailed to you.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboard_id": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dashboard_id"
+      ]
+    }
+  },
+  {
+    "name": "schedule_report",
+    "description": "Schedule a report to be emailed daily, weekly or monthly, e.g. every Monday at 9:00. Times are in the workspace's time zone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string"
+        },
+        "cadence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "cadence"
+      ]
+    }
+  },
+  {
+    "name": "get_metric",
+    "description": "What was revenue last quarter? Returns a metric's value for any date range. Comparisons are supported.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric"
+      ]
+    }
+  },
+  {
+    "name": "create_chart",
+    "description": "Create a chart from a query result!\tBar, line, area, pie and scatter charts are supported. Colors follow the workspace theme.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query_id",
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "list_datasets",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "list_dashboards",
+    "description": "   ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "folder": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "describe_dataset",
+    "description": "Describe a dataset: its columns, their types, row count, its source and the time of its last refresh",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id"
+      ]
+    }
+  },
+  {
+    "name": "describe_column",
+    "description": "Describe a column with its type, null share, distinct count, min, max and its five most common values",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "column"
+      ]
+    }
+  },
+  {
+    "name": "import_csv",
+    "description": "https://help.example-analytics.com/hc/en-us/articles/360061234567-Importing-a-CSV-file-into-a-dataset-with-type-detection",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "dataset"
+      ]
+    }
+  },
+  {
+    "name": "refresh_dataset",
+    "description": "Refresh a dataset from its source now. Large datasets can take several minutes. Status: see get_refresh_status.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id"
+      ]
+    }
+  },
+  {
+    "name": "get_refresh_status",
+    "description": "Returns the status of a refresh: queued, running, done or failed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "refresh_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "refresh_id"
+      ]
+    }
+  },
+  {
+    "name": "share_dashboard",
+    "description": "Share a dashboard with people or groups by email. Viewers can't edit. Editors can.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboard_id": {
+          "type": "string"
+        },
+        "emails": {
+          "type": "array"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dashboard_id",
+        "emails"
+      ]
+    }
+  },
+  {
+    "name": "delete_dashboard",
+    "description": "Deletes a dashboard. (This can't be undone.) Use with care.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboard_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dashboard_id"
+      ]
+    }
+  },
+  {
+    "name": "Annotate_chart",
+    "description": "Add a note to a point of a chart (legacy, v1 charts only).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chart_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chart_id",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "annotate_chart",
+    "description": "Add a note to a point or a range of a chart.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chart_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chart_id",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "run_sql",
+    "description": "Run SQL against the warehouse and return at most 10,000 rows. For more, use export_query_results.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    }
+  },
+  {
+    "name": "export_query_results",
+    "description": "Export a query's full results to a CSV file in cloud storage and return a signed link that expires in 24 hours.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query_id"
+      ]
+    }
+  },
+  {
+    "name": "list_alerts",
+    "description": "List alerts.\nAn alert fires when a metric crosses its threshold.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "create_alert",
+    "description": "Create an alert on a metric. When the metric crosses the threshold, everyone on the alert gets an email.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "threshold"
+      ]
+    }
+  },
+  {
+    "name": "get_usage",
+    "description": "How many queries did we run this month, and what did they cost? Returns query counts and compute credits used per user, per day.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "set_default_currency",
+    "description": "Sets the currency used to format money in charts and reports, e.g. USD, EUR or JPY.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "currency"
+      ]
+    }
+  },
+  {
+    "name": "list_users",
+    "description": "",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "invite_user",
+    "description": "Invite someone to the workspace by email as a viewer, editor or admin. Invitations expire after 7 days.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    }
+  }
+]

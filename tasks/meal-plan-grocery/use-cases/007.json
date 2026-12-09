@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm hosting the whole family on Sunday and cooking out of two books, ours and my grandma June's, both in the folder. From ours I'm doing minestrone for 6 and the banana bread for 10. From Grandma's, the apple pie for 8, the sweet potato casserole for 12 and dinner rolls for 24. I already have about 6 cups of flour, 2 cups of sugar, 6 eggs, a litre of milk, a pound of butter, a tablespoon of cinnamon and 3 apples. What's my shopping list?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Hart family recipes.txt": "use-cases/files/007/Hart family recipes.txt",
+    "Grandma June's recipes.txt": "use-cases/files/007/Grandma June's recipes.txt"
+  }
+}

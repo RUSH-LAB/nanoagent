@@ -1,0 +1,8 @@
+{
+  "prompt": "We wired our ops agent up to the cloud tools and a bunch of its calls are getting rejected. The tool definitions and its call log are in the folder. Could you check each call against its tool's schema and list everything wrong with it? Our validator is strict about types.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "tools.json": "use-cases/files/007/tools.json",
+    "calls.jsonl": "use-cases/files/007/calls.jsonl"
+  }
+}

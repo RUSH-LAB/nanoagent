@@ -1,0 +1,8 @@
+{
+  "prompt": "Noor's birthday dinner was Saturday and I covered everything, so now I have to collect. Both receipts are in the folder, one from the bar while we waited for our table and one from dinner. At the bar Noor and Priyanka each had an espresso martini, Callum had a pilsner, I had a glass of albariño, and the four of us shared the olives. Theo only met us when we sat down. At dinner all five of us shared the octopus, the bottle of prosecco and the chocolate torte, and for mains Callum had the burger, Noor the scallops, Theo the chicken, Priyanka the gnocchi and me the steak frites. Noor doesn't pay a thing since it's her birthday, the four of us are covering her. I tipped 20% both times. What does everyone owe me? I'm Beatriz.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Receipt from Halyard - bar.eml": "use-cases/files/007/Receipt from Halyard - bar.eml",
+    "Receipt from Halyard - dinner.eml": "use-cases/files/007/Receipt from Halyard - dinner.eml"
+  }
+}

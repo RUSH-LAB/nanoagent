@@ -1,0 +1,22 @@
+{
+  "report_id": "br_20250918_7731",
+  "app_version": "2.3.1",
+  "locale": "fr-CA",
+  "keyboard": "AZERTY (Canadian French)",
+  "device": "Pixel 7",
+  "puzzle": {
+    "id": 214,
+    "answer": "sauce"
+  },
+  "typed": [
+    "crème",
+    "café!",
+    "Pause",
+    "cause",
+    "sauté",
+    "SAUCE ",
+    "Sauce",
+    "salad"
+  ],
+  "player_comment": "Le jeu refuse mes mots avec des accents, et SAUCE ne marchait pas la première fois."
+}

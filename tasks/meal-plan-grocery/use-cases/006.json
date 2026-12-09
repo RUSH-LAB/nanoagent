@@ -1,0 +1,7 @@
+{
+  "prompt": "Planning next week's food. Monday is turkey chili for the six of us with cornbread for 8 so there's leftovers, and Wednesday is chicken stir fry for 4. My husband and I also want overnight oats every weekday morning, one each. Pantry check: a 5 lb bag of flour, about 4 cups of milk, 3 onions, a dozen eggs, a 2 lb bag of rice, one stick of butter, a pound of carrots and a cup of honey. Our recipe book is attached. What do I need to buy?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "recipes.txt": "use-cases/files/006/recipes.txt"
+  }
+}
