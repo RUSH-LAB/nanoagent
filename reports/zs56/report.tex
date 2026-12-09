@@ -249,67 +249,67 @@ Gemini, and gets more runs right on both (\cmp{}{\ds}{AllRightChange} and \cmp{}
 \cmp{}{\gm}{AllInputChange}\%, more than model calls (\cmp{}{\ds}{AllModelCallsChange}\% and \cmp{}{\gm}{AllModelCallsChange}\%), which is what M1 predicts: each remaining call is
 also smaller. The tasks below show which mechanism drives the gain on each.
 
-\bigskip\noindent\difftable{HolidayDeadline}{holiday-deadline.}
-
-\medskip\noindent\textbf{holiday-deadline.} hermes-lean needs about half the calls of hermes on DeepSeek: model calls fall from
+\bigskip\noindent\textbf{holiday-deadline.} hermes-lean needs about half the calls of hermes on DeepSeek: model calls fall from
 \cmp{Hermes}{\ds}{HolidayDeadlineModelCalls} to \cmp{HermesLean}{\ds}{HolidayDeadlineModelCalls}, input tokens by \cmp{}{\ds}{HolidayDeadlineInputChange}\% and the cost per run by
 \cmp{}{\ds}{HolidayDeadlineCostChange}\%, with \cmp{HermesLean}{\ds}{HolidayDeadlineRight}/\cmp{HermesLean}{\ds}{HolidayDeadlineRuns} right on both sides. On Gemini the cost falls by
 \cmp{}{\gm}{HolidayDeadlineCostChange}\% and runs right rise from \cmp{Hermes}{\gm}{HolidayDeadlineRight} to \cmp{HermesLean}{\gm}{HolidayDeadlineRight} of
 \cmp{Hermes}{\gm}{HolidayDeadlineRuns}.
 
-All three mechanisms act here. hermes opened every run with a \texttt{skill\_view} call (M2) and often lost its fetch of
+\medskip\noindent\difftable{HolidayDeadline}{holiday-deadline.}
+
+\medskip\noindent All three mechanisms act here. hermes opened every run with a \texttt{skill\_view} call (M2) and often lost its fetch of
 the holiday API to the \texttt{execute\_code} bug, then retried (M3). hermes-lean starts with the skill in its prompt and
 reaches the API on the first try, so it needs fewer calls, and each call carries a smaller prompt (M1). Fewer and
 cheaper calls together make up the saving on both models.
 
-\bigskip\noindent\difftable{ExpenseSettler}{expense-settler.}
-
-\medskip\noindent\textbf{expense-settler.} hermes-lean makes the same number of calls on DeepSeek
+\bigskip\noindent\textbf{expense-settler.} hermes-lean makes the same number of calls on DeepSeek
 (\cmp{Hermes}{\ds}{ExpenseSettlerModelCalls} and \cmp{HermesLean}{\ds}{ExpenseSettlerModelCalls}), yet input falls by \cmp{}{\ds}{ExpenseSettlerInputChange}\% and the cost per run
 by \cmp{}{\ds}{ExpenseSettlerCostChange}\%, with \cmp{Hermes}{\ds}{ExpenseSettlerRight}/\cmp{Hermes}{\ds}{ExpenseSettlerRuns} right on both sides. On Gemini the cost falls by
 \cmp{}{\gm}{ExpenseSettlerCostChange}\%, with fewer calls and \cmp{}{\gm}{ExpenseSettlerOutputChange}\% output tokens.
 
-This task isolates M1. It fetches nothing, so the network fix cannot help, and on DeepSeek the call count is
+\medskip\noindent\difftable{ExpenseSettler}{expense-settler.}
+
+\medskip\noindent This task isolates M1. It fetches nothing, so the network fix cannot help, and on DeepSeek the call count is
 unchanged, so the whole saving comes from what each call carries: no memory, session-search, clarify, to-do, speech or
 skill-management tools, and a shorter system prompt. It shows that trimming alone, without any change in the model's
 behaviour, makes the harness cheaper. On Gemini the direction is the same, though its repeats vary more.
 
-\bigskip\noindent\difftable{QuakeFinder}{quake-finder.}
-
-\medskip\noindent\textbf{quake-finder.} The improvement is largest here. On DeepSeek, model calls fall from
+\bigskip\noindent\textbf{quake-finder.} The improvement is largest here. On DeepSeek, model calls fall from
 \cmp{Hermes}{\ds}{QuakeFinderModelCalls} to \cmp{HermesLean}{\ds}{QuakeFinderModelCalls} and the cost per run by \cmp{}{\ds}{QuakeFinderCostChange}\%, with
 \cmp{HermesLean}{\ds}{QuakeFinderRight}/\cmp{HermesLean}{\ds}{QuakeFinderRuns} right on both sides. On Gemini, runs right rise from \cmp{Hermes}{\gm}{QuakeFinderRight}/\cmp{Hermes}{\gm}{QuakeFinderRuns} to
 \cmp{HermesLean}{\gm}{QuakeFinderRight}/\cmp{HermesLean}{\gm}{QuakeFinderRuns}, model calls fall from \cmp{Hermes}{\gm}{QuakeFinderModelCalls} to \cmp{HermesLean}{\gm}{QuakeFinderModelCalls}, input
 tokens from \cmp{Hermes}{\gm}{QuakeFinderInput} to \cmp{HermesLean}{\gm}{QuakeFinderInput} and the cost by \cmp{}{\gm}{QuakeFinderCostChange}\%.
 
-M3 drives this result. The USGS query runs from a script, which is where hermes's \texttt{execute\_code} lost its
+\medskip\noindent\difftable{QuakeFinder}{quake-finder.}
+
+\medskip\noindent M3 drives this result. The USGS query runs from a script, which is where hermes's \texttt{execute\_code} lost its
 network. DeepSeek retried until it switched to the \texttt{terminal} tool, and Gemini kept retrying, often until it
 ended without an answer. With the network fix, hermes-lean's first script succeeds, which removes the retries and
 turns Gemini's failures into right answers. This gain comes mostly from fixing a defect rather than from trimming, so
 it is larger than trimming alone would bring.
 
-\bigskip\noindent\difftable{RegexFromExamples}{regex-from-examples.}
-
-\medskip\noindent\textbf{regex-from-examples.} On DeepSeek, hermes-lean gets \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns} against
+\bigskip\noindent\textbf{regex-from-examples.} On DeepSeek, hermes-lean gets \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns} against
 \cmp{Hermes}{\ds}{RegexFromExamplesRight}/\cmp{Hermes}{\ds}{RegexFromExamplesRuns}, with model calls \cmp{}{\ds}{RegexFromExamplesModelCallsChange}\%, input tokens \cmp{}{\ds}{RegexFromExamplesInputChange}\% and
 the cost per run \cmp{}{\ds}{RegexFromExamplesCostChange}\%. On Gemini runs right rise from \cmp{Hermes}{\gm}{RegexFromExamplesRight} to
 \cmp{HermesLean}{\gm}{RegexFromExamplesRight}, but the cost per run rises by \cmp{}{\gm}{RegexFromExamplesCostChange}\%, with
 \cmp{HermesLean}{\gm}{RegexFromExamplesModelCalls} model calls against \cmp{Hermes}{\gm}{RegexFromExamplesModelCalls}.
 
-The task is pure reasoning, so on DeepSeek the saving comes from M2 and M1: no \texttt{skill\_view} call, and less
+\medskip\noindent\difftable{RegexFromExamples}{regex-from-examples.}
+
+\medskip\noindent The task is pure reasoning, so on DeepSeek the saving comes from M2 and M1: no \texttt{skill\_view} call, and less
 input on each remaining call. On Gemini the result goes against the hypothesis on cost: hermes-lean made more calls,
 which outweighed the smaller prompt. One possible cause, which I have not checked, is that the working-style note's push
 to compute in a script leads Gemini to test its patterns more.
 
-\bigskip\noindent\difftable{TransitFareCheck}{transit-fare-check.}
-
-\medskip\noindent\textbf{transit-fare-check.} On DeepSeek, hermes-lean makes the same number of calls
+\bigskip\noindent\textbf{transit-fare-check.} On DeepSeek, hermes-lean makes the same number of calls
 (\cmp{Hermes}{\ds}{TransitFareCheckModelCalls} and \cmp{HermesLean}{\ds}{TransitFareCheckModelCalls}), with input \cmp{}{\ds}{TransitFareCheckInputChange}\%, seconds
 \cmp{}{\ds}{TransitFareCheckSecondsChange}\% and the cost per run \cmp{}{\ds}{TransitFareCheckCostChange}\%. Both harnesses get every run right on both models.
 On Gemini input falls by \cmp{}{\gm}{TransitFareCheckInputChange}\%, but calls rise from \cmp{Hermes}{\gm}{TransitFareCheckModelCalls} to
 \cmp{HermesLean}{\gm}{TransitFareCheckModelCalls}, and the cost changes by \cmp{}{\gm}{TransitFareCheckCostChange}\%, within the spread of its repeats.
 
-Like expense-settler, this task shows M1 on its own: on DeepSeek the calls are unchanged and the saving comes from a
+\medskip\noindent\difftable{TransitFareCheck}{transit-fare-check.}
+
+\medskip\noindent Like expense-settler, this task shows M1 on its own: on DeepSeek the calls are unchanged and the saving comes from a
 smaller prompt on each. It is the smallest saving of the five because the task needs the most work per run, reading
 two files and applying several fare rules, and trimming the harness removes none of that work. On Gemini the smaller
 prompt did not lower the cost, since the extra calls offset it.
