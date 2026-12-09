@@ -1,0 +1,283 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+% This copy's make_numbers.py also writes comparison.tex, prompts.tex and comparison_plot.pdf.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+% Shorthands for the generated macros: \cmp{Side}{Model}{What} is \Cmp<Side><Model><What> (Side empty for a change),
+% \tz{Harness}{Model}{What} is the Task 0 macro \<Harness><Model><What>.
+\newcommand{\ds}{DeepseekVFourOneFlashOneZeroOneSeven}
+\newcommand{\gm}{GeminiThreeFiveFlashLite}
+\newcommand{\cmp}[3]{\csname Cmp#1#2#3\endcsname}
+\newcommand{\tz}[3]{\csname #1#2#3\endcsname}
+\newcommand{\pct}[1]{#1\%}
+
+\title{hermes-lean: Hermes Agent Trimmed for One-Shot Tasks}
+\author{Zheshao Sun (NetID: zs56)}
+\date{}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+% The reference harnesses on your tasks (5 per team member) on two or more models, with the sweep commands; what succeeds, what fails and why.
+I ran my five tasks (section 1) on the five reference harnesses (claude, codex, hermes, pi, dsh) on two models,
+DeepSeek V4.1 Flash (\texttt{deepseek/deepseek-v4.1-flash-1017}, the benchmark's default) and Gemini 3.5 Flash Lite
+(\texttt{google/gemini-3.5-flash-lite}), benchmark 0.6.2, one run per case:
+{\small\begin{verbatim}
+./run.sh sweep 'tasks=[holiday-deadline,expense-settler,quake-finder,regex-from-examples,
+  transit-fare-check]' 'models=[deepseek/deepseek-v4.1-flash-1017]'
+./run.sh sweep 'tasks=[...same five...]' 'harnesses=[claude,hermes,pi,dsh]'
+  'models=[google/gemini-3.5-flash-lite]'
+\end{verbatim}}
+Codex's Gemini runs came from the smoke test that picked the second model. On Codex,
+GPT-6 Luna got \SmokeGptSixLunaRight/\SmokeGptSixLunaRuns{} right, but \SmokeGptSixLunaErrors{} of its runs crashed: with an
+OpenAI model, Codex uses OpenAI's hosted web search, whose records the benchmark's relay refuses. Gemini 3.1 Flash Lite got
+\SmokeGeminiThreeOneFlashLiteRight/\SmokeGeminiThreeOneFlashLiteRuns, too weak to tell harnesses apart, and Gemini 3.5 Flash
+Lite was chosen. The hermes rows below hold three runs per case and hermes-lean's rows hold my harness
+(release \texttt{0.19.0+lean.2}), both from the comparison (section 5).
+
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+\input{task0.tex}
+
+\paragraph{What succeeds and what fails.} On DeepSeek every reference harness got all or nearly all runs right, so the
+harnesses differ mostly in what they spend. pi sent the least input per run (\tz{Pi}{\ds}{Input} tokens), codex
+\tz{Codex}{\ds}{Input}, and hermes the most (\tz{Hermes}{\ds}{Input}). On Gemini the differences show up in
+accuracy as well: hermes got \tz{Hermes}{\gm}{Right}/\tz{Hermes}{\gm}{Runs}, against \tz{Pi}{\gm}{Right}/\tz{Pi}{\gm}{Runs} for pi.
+Most of hermes's misses are on quake-finder, and the transcripts show why. Hermes's \texttt{execute\_code} tool removes
+\texttt{HTTPS\_PROXY} from its scripts' environment, so every web request a script makes fails with ``nodename nor
+servname provided''. That happened in \cmp{Hermes}{\ds}{NoDnsRuns} of hermes's DeepSeek runs and
+\cmp{Hermes}{\gm}{NoDnsRuns} of its Gemini runs, and in no other harness. DeepSeek recovers by switching to the
+\texttt{terminal} tool. Gemini retries the broken tool, then gives up without an \texttt{<answer>} block or answers from
+partial data. The other failures are mostly missing \texttt{<answer>} blocks, deadlines off by a day, and the leftover-cents
+rule of expense-settler. Two runs ended in a recording error of the benchmark's proxy, not of the harness: a stalled API
+call answered late (dsh), and a tool result the proxy could not match (hermes). A third run (claude) was cut off when I
+stopped a sweep to change models. Each was rerun, and the reruns are what the tables count.
+
+\section*{1. Task Selection}
+% 1--2 paragraphs: your tasks (5 per team member), what each involves, and why they test your hypothesis.
+\textbf{holiday-deadline} asks for the date of the Nth business day after a start date in a country or region, skipping
+weekends and the public holidays the agent fetches from the Nager.Date API. \textbf{expense-settler} turns a group's expense
+sheet (a CSV file, or a message) into the fewest payments that settle everyone, with shares, refunds and a leftover-cents
+rule. \textbf{quake-finder} lists the earthquakes from the USGS catalog within a radius of a city, at or above a magnitude,
+in one calendar year of the city's local time, and names the largest and the closest. \textbf{regex-from-examples} writes a
+pattern that accepts exactly the strings a described field format allows. \textbf{transit-fare-check}, new in this
+project, recomputes what a transit card should have been charged from the network's fares page (HTML) and the card's trip
+history (CSV), with peak windows, transfers, refunds and daily and weekly caps. Each has a skill with an output format
+ending in an \texttt{<answer>} block, and ten cases.
+
+They suit a hypothesis about harness overhead because each needs several tool calls but little else. Codex made
+\DifficultyHolidayDeadline, \DifficultyExpenseSettler, \DifficultyQuakeFinder, \DifficultyRegexFromExamples{} and
+\DifficultyTransitFareCheck{} tool calls per run on DeepSeek, so each meets the course's difficulty bar of more than two.
+That puts the cost of every model call, and of the prompt and tools resent with it, in the measurement. Two of the
+tasks fetch from the web (holiday-deadline, quake-finder), two read files (expense-settler, transit-fare-check) and
+one is pure reasoning (regex-from-examples), so a change that only helps one kind of work shows as uneven.
+
+\section*{2. Task Validation}
+% How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
+Every verifier is deterministic code. It computes the case's expected answer from the case's own inputs before the run,
+then reads the \texttt{<answer>} block of the final reply. No model judges anything.
+\begin{itemize}
+\item \textbf{holiday-deadline}: \texttt{days.py} counts business days on whole-day numbers (no \texttt{datetime}). A holiday
+applies when it is of type Public and is nationwide or lists the case's region. The holidays come from
+\texttt{holidays.json}, saved once from Nager.Date for the start's year and the next, so a deadline crossing New Year is
+covered. It checks the deadline and the list of weekday holidays skipped.
+\item \textbf{expense-settler}: it recomputes every balance in cents, splitting each amount by shares with leftover cents
+going one each in order. Then it computes the fewest payments possible: the non-zero balances minus the most groups that
+each sum to zero. The reply is right when its payments bring every balance to exactly zero, in exactly that many payments.
+Any correct plan passes, not only one particular plan.
+\item \textbf{quake-finder}: each verifier holds the USGS events of a wider query (a day more each side, 25~km more,
+0.1 less magnitude). It applies the rules: the city's local year in its fixed UTC offset, haversine distance at most the
+radius, magnitude compared as exact decimals, and ties going to the earliest. It checks the count, the ids oldest first,
+the largest and the closest.
+\item \textbf{regex-from-examples}: a small regex engine decides whether the reply's pattern and the target accept exactly
+the same strings, by comparing their whole-string automata. It reports the shortest string they disagree on. It also
+enforces the case's length limit and a safe dialect, so no test list can be gamed.
+\item \textbf{transit-fare-check} (written for this project): it parses the fares page with patterns that must each match
+once (the fare table, peak windows, the transfer time, and the daily and weekly caps) and the trip history. It then
+charges each day: off-peak at weekends and outside the peak windows (start inclusive, end exclusive), refunded legs
+ignored, legs starting within the transfer time of a journey's first leg charged once at the dearest fare, a journey
+belonging to its first leg's day, then the daily cap, then the Monday-to-Sunday weekly cap.
+\end{itemize}
+I wrote cases 006--010 of the first four tasks and all ten of transit-fare-check. Their cases pass \texttt{./run.sh check}.
+I also checked them offline: a correct reply passes, and every reply with one value changed fails. Their prompts are in
+the appendix.
+
+\section*{3. Your Idea and Hypothesis}
+% 1--2 paragraphs: the idea, a concrete hypothesis, and the mechanism behind the expected improvement.
+Hermes Agent is built for long-lived assistant sessions. Every model call carries tools for memory across sessions,
+searching past sessions, asking the user, a todo list, text to speech and managing skills: \cmp{Hermes}{}{Tools} tools
+whose schemas take \cmp{Hermes}{}{Schema} characters. It also carries a \cmp{Hermes}{}{Prompt}-character system prompt
+whose sections tell the model how to use them. That prompt makes loading the skill mandatory, so every hermes run spent a
+model call on \texttt{skill\_view} (\pct{\cmp{Hermes}{\ds}{SkillViewShare}} of DeepSeek runs). In a one-shot benchmark
+task none of this can help: no one answers a question, and nothing carries over to a next session. Add the
+\texttt{execute\_code} proxy bug of section 0, and hermes was the most expensive reference harness on input.
+
+\textbf{Hypothesis:} removing what a one-shot task cannot use, putting the skill in the prompt from the start, and letting
+\texttt{execute\_code} reach the network will cut hermes's input tokens, model calls and cost per run on the same model
+and cases, without losing runs right. The mechanism is that the whole prompt and every tool definition are resent on each
+model call (cached input is cheaper than uncached but not free), so a smaller setup saves on every call. Fewer detours (no
+\texttt{skill\_view}, no failed fetches) save whole calls.
+
+\section*{4. Dataset Design and Variation}
+% Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
+The five tasks vary in the work they need (web fetches, file parsing, pure reasoning), in difficulty (from
+\DifficultyRegexFromExamples{} to \DifficultyTransitFareCheck{} Codex tool calls) and inside each task: holidays that fall in the
+count or just outside it, regions, and years that cross New Year; groups already even, sheets told in words, refunds
+and leftover cents; empty years, a quake in the next year in local time and one exactly at the minimum magnitude; field
+formats from octets to plate numbers; caps that bind on some days and not others, refunded legs and transfers across
+peak boundaries. Two models of different strength show whether an effect holds when the model is weaker: Gemini 3.5
+Flash Lite makes more model calls than DeepSeek on the same cases (hermes: \cmp{Hermes}{\gm}{AllModelCalls} per run against \cmp{Hermes}{\ds}{AllModelCalls}).
+
+The evaluation measures the harness alone. Both sides run the same cases, task code (fixed hashes), model, provider,
+reasoning effort, sandbox and system prompt, and a run's folder names its harness's exact release, so no run of one
+release mixes with another's. Each side has three runs per case. The transcripts show what changed: hermes-lean never
+called \texttt{skill\_view} (\pct{\cmp{HermesLean}{\ds}{SkillViewShare}} of runs), no run of it hit a DNS error
+(\cmp{HermesLean}{\ds}{NoDnsRuns} on DeepSeek, \cmp{HermesLean}{\gm}{NoDnsRuns} on Gemini), and its answer check fired in
+\cmp{}{\ds}{Rechecks} DeepSeek runs and \cmp{}{\gm}{Rechecks} Gemini runs, all recorded as turns the harness injected.
+
+\section*{5. Baseline and Fair Comparisons}
+% The baseline (with links), its numbers, and the same model, cases and settings for both.
+The baseline is the benchmark's reference \textbf{hermes}: Hermes Agent
+(\url{https://github.com/NousResearch/hermes-agent}) at the \texttt{hermes-agent} 0.19.0 release that the benchmark's
+\texttt{pyproject.toml} pins, run in process by \texttt{run\_hermes} in \texttt{benchmark/harnesses.py}. hermes-lean runs
+the same package through the same runner (\texttt{run\_hermes\_lean} calls it with \texttt{lean=True}), so every
+difference is one of the changes in section 6. hermes itself runs exactly as before. Both ran on both models with three
+runs per case. hermes's one run per case from Task 0 counts as its first, and every hermes-lean run is of release
+\texttt{0.19.0+lean.2}:
+{\small\begin{verbatim}
+./run.sh sweep 'tasks=[holiday-deadline,expense-settler,quake-finder,regex-from-examples,
+  transit-fare-check]' 'harnesses=[hermes,hermes-lean]'
+  'models=[deepseek/deepseek-v4.1-flash-1017,google/gemini-3.5-flash-lite]' repeats=3
+\end{verbatim}}
+Each row below is the mean per run over its task's runs (thirty per task, \cmp{Hermes}{\ds}{AllRuns} in all), and the
+last column the mean cost per run in each repeat with their standard deviation, in thousandths of a dollar:
+
+\input{comparison.tex}
+
+\section*{6. Harness Modifications}
+% Exactly what you changed in the harness and where it fits.
+hermes-lean is a new harness rather than a variant, because it changes Hermes's settings, not only its prompt and tools.
+It uses no fork: the pin is the benchmark's, and the code is \texttt{run\_hermes\_lean}, its registration in
+\texttt{benchmark/run.py} and an entry in \texttt{benchmark/config.yaml}. It makes five changes:
+\begin{enumerate}
+\item \textbf{Toolsets off}: memory, session\_search, clarify, todo, tts and skills (\texttt{agent.disabled\_toolsets}).
+Hermes builds its prompt from the tools it has, so their prompt sections go too: \cmp{HermesLean}{}{Tools} tools
+offered (\cmp{HermesLean}{}{Schema} characters of schema) instead of \cmp{Hermes}{}{Tools} (\cmp{Hermes}{}{Schema}).
+\item \textbf{The skill preloaded}: the installed \texttt{SKILL.md} is appended to \texttt{SOUL.md}, Hermes's identity
+file, with its folder's path for any file it names. The system prompt is \cmp{HermesLean}{}{Prompt} characters with the
+skill inside, against \cmp{Hermes}{}{Prompt} without it. Skill review after long runs is off
+(\texttt{skills.creation\_nudge\_interval: 0}).
+\item \textbf{A working-style note}: work in few turns, batch independent tool calls, do a whole computation in one
+script, and end in the output format with its tags, even in a terminal.
+\item \textbf{An answer check before stopping}: when the skill's output-format section names one tag and the final reply
+holds no such block, hermes-lean sends one more user turn asking for the answer again in that format. It never sees the
+expected answer.
+\item \textbf{The network fix}: \texttt{terminal.env\_passthrough} keeps \texttt{HTTPS\_PROXY} and \texttt{NO\_PROXY}
+in \texttt{execute\_code}'s scripts, so they reach the case's hosts like the shell does.
+\end{enumerate}
+\textbf{Changes 3 and 4 came after I saw results.} The first release, \texttt{lean.1}, had the other changes and a
+shorter note. It got \tz{EarlierHermesLean}{\ds}{Right}/\tz{EarlierHermesLean}{\ds}{Runs} on DeepSeek at
+\$\tz{EarlierHermesLean}{\ds}{CostPerRun} per run, and \tz{EarlierHermesLean}{\gm}{Right}/\tz{EarlierHermesLean}{\gm}{Runs}
+on Gemini with one run per case, where quake-finder got \tz{EarlierHermesLean}{\gm}{QuakeFinderRight}. In four of those
+quake-finder misses the reply held exactly the expected four lines, but Gemini had left off the \texttt{<answer>} tags.
+\texttt{lean.2} added the line about tags and the answer check. As a new release, it was rerun from scratch on every
+case, so every hermes-lean number in sections 5, 7 and 8 is \texttt{lean.2}'s. This was a change made after seeing test
+cases, and it should be weighed as one.
+
+\section*{7. Evaluation Metrics}
+% Your 2--3 primary metrics, why, and how stable they are across repeats.
+The three primary metrics are \textbf{runs right} (the verifier's verdict, so a cheaper harness cannot pass by doing less),
+\textbf{cost per run} (USD from the proxy's token counts at the model's listed prices, which weighs uncached, cached and
+output tokens as a user pays for them) and \textbf{model calls per run} (the round trips the idea aims to remove). Input
+tokens and seconds per run are secondary. Stability comes from three repeats. On DeepSeek, hermes-lean's mean cost per run
+was below hermes's in \cmp{}{\ds}{CheaperPairs} of \cmp{}{\ds}{Pairs} task-and-repeat pairs, and the spread between repeats
+(the standard deviations in section 5) is far smaller than the gap on every task. On Gemini it was below in
+\cmp{}{\gm}{CheaperPairs} of \cmp{}{\gm}{Pairs}, and both harnesses spread more. Gemini's repeats move expense-settler's
+cost by more than the gap between the harnesses, so only the totals and quake-finder are clear there.
+
+\section*{8. Experimental Results}
+% 1--2 paragraphs per task: your method against the baseline on the same model.
+\textbf{Overall.} On DeepSeek, hermes-lean got \cmp{HermesLean}{\ds}{AllRight}/\cmp{HermesLean}{\ds}{AllRuns} right against
+\cmp{Hermes}{\ds}{AllRight}/\cmp{Hermes}{\ds}{AllRuns}. Its cost per run was \cmp{}{\ds}{AllCostChange}\% (\$\cmp{HermesLean}{\ds}{AllCostPerRun}
+against \$\cmp{Hermes}{\ds}{AllCostPerRun}), with model calls \cmp{}{\ds}{AllModelCallsChange}\%, input tokens
+\cmp{}{\ds}{AllInputChange}\% and seconds \cmp{}{\ds}{AllSecondsChange}\%. On Gemini it got
+\cmp{HermesLean}{\gm}{AllRight}/\cmp{HermesLean}{\gm}{AllRuns} against \cmp{Hermes}{\gm}{AllRight}/\cmp{Hermes}{\gm}{AllRuns}
+(\cmp{}{\gm}{AllRightChange}), with cost per run \cmp{}{\gm}{AllCostChange}\%, model calls \cmp{}{\gm}{AllModelCallsChange}\%
+and input tokens \cmp{}{\gm}{AllInputChange}\%.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{comparison_plot.pdf}
+  \caption{Mean cost per run by task, hermes against hermes-lean, on each model. Error bars are the standard deviation of
+  the three repeats' means, and the labels are runs right (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\textbf{holiday-deadline.} The skill's preloading and the network fix both apply: hermes spent a call on \texttt{skill\_view}
+and often a failed fetch from \texttt{execute\_code}. On DeepSeek, model calls fell from \cmp{Hermes}{\ds}{HolidayDeadlineModelCalls}
+to \cmp{HermesLean}{\ds}{HolidayDeadlineModelCalls} and cost per run by \cmp{}{\ds}{HolidayDeadlineCostChange}\%, both
+\cmp{Hermes}{\ds}{HolidayDeadlineRight}/\cmp{Hermes}{\ds}{HolidayDeadlineRuns} right. On Gemini, runs right rose from
+\cmp{Hermes}{\gm}{HolidayDeadlineRight} to \cmp{HermesLean}{\gm}{HolidayDeadlineRight} of \cmp{Hermes}{\gm}{HolidayDeadlineRuns},
+at \cmp{}{\gm}{HolidayDeadlineCostChange}\% cost.
+
+\textbf{expense-settler.} No fetch is involved, so only the smaller setup helps. On DeepSeek, model calls stayed about the same
+(\cmp{Hermes}{\ds}{ExpenseSettlerModelCalls} and \cmp{HermesLean}{\ds}{ExpenseSettlerModelCalls}), but input fell from
+\cmp{Hermes}{\ds}{ExpenseSettlerInput} to \cmp{HermesLean}{\ds}{ExpenseSettlerInput} tokens and cost per run by
+\cmp{}{\ds}{ExpenseSettlerCostChange}\%. Both got \cmp{Hermes}{\ds}{ExpenseSettlerRight}/\cmp{Hermes}{\ds}{ExpenseSettlerRuns}.
+On Gemini the cost changed by \cmp{}{\gm}{ExpenseSettlerCostChange}\%, within the spread of its repeats.
+
+\textbf{quake-finder.} This is where hermes lost the most, and the network fix shows most clearly. On DeepSeek, hermes made
+\cmp{Hermes}{\ds}{QuakeFinderModelCalls} model calls per run, retrying its broken fetches, against
+\cmp{HermesLean}{\ds}{QuakeFinderModelCalls}, at \cmp{}{\ds}{QuakeFinderCostChange}\% cost, with
+\cmp{HermesLean}{\ds}{QuakeFinderRight} of \cmp{HermesLean}{\ds}{QuakeFinderRuns} right on each side. On Gemini, hermes got
+\cmp{Hermes}{\gm}{QuakeFinderRight}/\cmp{Hermes}{\gm}{QuakeFinderRuns} with \cmp{Hermes}{\gm}{QuakeFinderModelCalls} model calls
+and \cmp{Hermes}{\gm}{QuakeFinderInput} input tokens per run. hermes-lean got \cmp{HermesLean}{\gm}{QuakeFinderRight}/\cmp{HermesLean}{\gm}{QuakeFinderRuns}
+with \cmp{HermesLean}{\gm}{QuakeFinderModelCalls} and \cmp{HermesLean}{\gm}{QuakeFinderInput}, at
+\cmp{}{\gm}{QuakeFinderCostChange}\% cost.
+
+\textbf{regex-from-examples.} On DeepSeek, hermes-lean got \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns}
+against \cmp{Hermes}{\ds}{RegexFromExamplesRight}, at \cmp{}{\ds}{RegexFromExamplesCostChange}\% cost. \textbf{On Gemini the
+result goes against the hypothesis:} hermes-lean's cost per run changed by \cmp{}{\gm}{RegexFromExamplesCostChange}\%, with
+\cmp{HermesLean}{\gm}{RegexFromExamplesModelCalls} model calls against \cmp{Hermes}{\gm}{RegexFromExamplesModelCalls}, and got
+\cmp{HermesLean}{\gm}{RegexFromExamplesRight} right against \cmp{Hermes}{\gm}{RegexFromExamplesRight}. One possible cause,
+which I have not checked, is that the working-style note's push to compute in a script leads Gemini to test its patterns
+more, which costs calls on this task and still leaves some patterns too loose or too strict.
+
+\textbf{transit-fare-check.} The task with the most work per run gains least, since its calls are the model's own work. On
+DeepSeek, model calls were \cmp{Hermes}{\ds}{TransitFareCheckModelCalls} and \cmp{HermesLean}{\ds}{TransitFareCheckModelCalls},
+and the cost changed by \cmp{}{\ds}{TransitFareCheckCostChange}\%, all from the smaller prompt. On Gemini, hermes-lean's
+cost changed by \cmp{}{\gm}{TransitFareCheckCostChange}\%, with \cmp{HermesLean}{\gm}{TransitFareCheckModelCalls} model calls
+against \cmp{Hermes}{\gm}{TransitFareCheckModelCalls}. Both sides got every transit run right on both models.
+
+Figure~\ref{fig:template} is the template's figure, every harness on DeepSeek.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness, on DeepSeek (\texttt{make\_numbers.py}).}\label{fig:template}
+\end{figure}
+
+\section*{9. Conclusion}
+% 1 paragraph: what the experiments show and why the evidence supports it.
+Trimming Hermes for one-shot tasks cut its cost per run by \cmp{}{\ds}{AllCostChange}\% on DeepSeek and
+\cmp{}{\gm}{AllCostChange}\% on Gemini, and its input tokens by \cmp{}{\ds}{AllInputChange}\% and \cmp{}{\gm}{AllInputChange}\%,
+on the same cases and models, with runs right \cmp{}{\ds}{AllRightChange} and \cmp{}{\gm}{AllRightChange}. On DeepSeek the
+saving holds on every task in every repeat. The transcripts tie it to the mechanism: no \texttt{skill\_view} call, half the
+tools, and no failed fetches. Most of Gemini's accuracy gain comes from one fix, \texttt{execute\_code}'s network, which
+the stronger model worked around and the weaker one could not. Not every result agreed. On Gemini, hermes-lean cost
+more on regex-from-examples and transit-fare-check, and its answer-format changes were made after seeing test cases. The
+evidence supports the narrower claim: removing what a one-shot run cannot use, and the bug that cost it retries, makes
+Hermes cheaper on these tasks without losing accuracy.
+
+\appendix
+\section*{Appendix: prompts of the cases whose verifiers I wrote}
+\small
+\input{prompts.tex}
+
+\end{document}

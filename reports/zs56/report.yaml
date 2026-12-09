@@ -1,0 +1,20 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [holiday-deadline, expense-settler, quake-finder, regex-from-examples, transit-fare-check]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, google/gemini-3.5-flash-lite]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh, hermes-lean]
+# The release counted for a harness with more than one (the others are earlier versions, reported apart).
+versions: [hermes-lean@0.19.0+lean.2]
+# The comparison (report sections 5, 7 and 8): the baseline, then the harness built on it.
+baseline: hermes
+harness: hermes-lean
+# hermes-lean's earlier release, reported as such (section 6).
+earlier: [hermes-lean@0.19.0+lean.1]
+# Models smoke-tested on one harness before choosing Task 0's second model (section 0).
+smoke_models: [openai/gpt-6-luna, google/gemini-3.1-flash-lite]
+smoke_harness: codex
+# The cases whose verifiers this report's author wrote, whose prompts section 2 lists.
+own_cases: [holiday-deadline:6-10, expense-settler:6-10, quake-finder:6-10, regex-from-examples:6-10, transit-fare-check:1-10]
