@@ -66,6 +66,11 @@ def tex(text: str) -> str:
     return re.sub(r"([&%$#_{}])", r"\\\1", text).replace("<", r"\textless{}").replace(">", r"\textgreater{}")
 
 
+def name(config: ReportConfig, harness: str) -> str:
+    """A harness's name for a table, in bold for the report's own harness."""
+    return f"\\textbf{{{tex(harness)}}}" if harness == config.harness else tex(harness)
+
+
 def short(model: str) -> str:
     return model.split("/")[-1]
 
@@ -255,7 +260,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             for harness in config.harnesses:
                 made = grouped[task, harness, model]
                 s = stats(made)
-                rows.append(f"{tex(short(model))} & {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
+                rows.append(f"{tex(short(model))} & {name(config, harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
                 failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {tex(why(r))}" for r in made if not right(r)]
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
@@ -284,7 +289,7 @@ def comparison(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
                     by = [mean(r["efficiency"]["cost_usd"] for r in group) for group in repeats(made)]
                     spread = " / ".join(f"{1000 * x:.2f}" for x in by) + f" ({1000 * pstdev(by):.2f})"
                 label = tex(task) if task else "\\textbf{all}"
-                rows.append(f"{label if side == config.baseline else ''} & {tex(side)} & {s['right']}/{s['runs']} & {s['model_calls']:.2f} & {s['input']:,.0f} & "
+                rows.append(f"{label if side == config.baseline else ''} & {name(config, side)} & {s['right']}/{s['runs']} & {s['model_calls']:.2f} & {s['input']:,.0f} & "
                             f"{s['output']:,.0f} & {s['seconds']:.1f} & {1000 * s['cost_per_run']:.2f} & {spread} \\\\")
             rows.append("\\midrule" if task else "")
         parts += [
