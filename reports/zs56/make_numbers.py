@@ -1,16 +1,17 @@
-"""The report's numbers, Task 0 tables, comparison tables and figures, from the current runs in outputs/.
+"""The report's numbers, Task 0 tables and comparison tables, from the current runs in outputs/.
 
-    uv run --with matplotlib reports/zs56/make_numbers.py
+    uv run reports/zs56/make_numbers.py
 
 It reads report.yaml beside it (overrides as key=value after the script) and writes, beside it, numbers.tex (a macro for
 every number the report states), task0.tex (one table per task), comparison.tex (the baseline against the harness built
-on it, per model and task), main_plot.pdf and comparison_plot.pdf. A run counts when it is of its task's current code and the benchmark's current version, as in
+on it, per model and task). A run counts when it is of its task's current code and the benchmark's current version, as in
 ./run.sh view, and, for a harness named in ``versions``, of that release. Every case of every task needs at least one
 such run on every harness and model listed, or the script fails naming the first missing one. A run that ended in an
 error (a 429 from the provider, say) is a failure, with its error as the reason.
 
 This copy extends the course template (announcement/report-template/make_numbers.py) with ``versions``, the comparison,
-the earlier release and the smoke tests; its Task 0 tables and main figure are the template's.
+the earlier release and the smoke tests, and drops the template's main figure, which the report does not use; its
+Task 0 tables are the template's.
 """
 
 import json
@@ -20,7 +21,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from statistics import mean, pstdev
 
-import matplotlib.pyplot as plt
 from omegaconf import MISSING
 from slimconfig import Config, load_config
 
@@ -345,46 +345,6 @@ def comparison(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
     return "\n".join(parts)
 
 
-def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
-    """The share of runs right and the mean input tokens per run, by task, a bar per harness, on the first model."""
-    model = config.models[0]
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7, 5), sharex=True)
-    width = 0.8 / len(config.harnesses)
-    for i, harness in enumerate(config.harnesses):
-        xs = [t + (i - (len(config.harnesses) - 1) / 2) * width for t in range(len(config.tasks))]
-        s = [stats(grouped[task, harness, model]) for task in config.tasks]
-        top.bar(xs, [100 * x["right"] / x["runs"] for x in s], width, label=harness)
-        bottom.bar(xs, [x["input"] for x in s], width)
-    top.set_ylabel("Runs right (%)")
-    bottom.set_ylabel("Input tokens per run")
-    bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=20, ha="right", fontsize=8)
-    top.legend(fontsize=8, ncol=len(config.harnesses))
-    top.set_title(model, fontsize=9)
-    fig.tight_layout()
-    fig.savefig(HERE / "main_plot.pdf")
-
-
-def comparison_figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
-    """Per model, the baseline's and the harness's mean cost per run by task, with the standard deviation over repeats
-    of the repeats' means as error bars, and the share of runs right above each bar."""
-    fig, axes = plt.subplots(1, len(config.models), figsize=(7, 3.2))
-    for ax, model in zip(axes, config.models, strict=True):
-        for i, side in enumerate((config.baseline, config.harness)):
-            xs = [t + (i - 0.5) * 0.38 for t in range(len(config.tasks))]
-            by = [[mean(r["efficiency"]["cost_usd"] for r in group) for group in repeats(grouped[task, side, model])] for task in config.tasks]
-            bars = ax.bar(xs, [1000 * mean(b) for b in by], 0.38, yerr=[1000 * pstdev(b) for b in by], capsize=2, label=side)
-            for bar, task in zip(bars, config.tasks, strict=True):
-                s = stats(grouped[task, side, model])
-                ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(), f"{s['right']}/{s['runs']}", ha="center", va="bottom", fontsize=5.5)
-        ax.set_xticks(range(len(config.tasks)), config.tasks, rotation=25, ha="right", fontsize=7)
-        ax.set_title(short(model), fontsize=8)
-        ax.tick_params(axis="y", labelsize=7)
-    axes[0].set_ylabel("Cost per run (m$)", fontsize=8)
-    axes[0].legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(HERE / "comparison_plot.pdf")
-
-
 def main(config: ReportConfig) -> None:
     results = load()
     grouped = runs(config, results, config.harnesses, config.models, pairs(config.versions, "@"))
@@ -392,9 +352,7 @@ def main(config: ReportConfig) -> None:
     (HERE / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (HERE / "task0.tex").write_text(task0(config, grouped), encoding="utf-8")
     (HERE / "comparison.tex").write_text(comparison(config, grouped), encoding="utf-8")
-    figure(config, grouped)
-    comparison_figure(config, grouped)
-    print(f"wrote numbers.tex, task0.tex, comparison.tex, main_plot.pdf and comparison_plot.pdf in {HERE}")
+    print(f"wrote numbers.tex, task0.tex and comparison.tex in {HERE}")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,12 @@
 % The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
-%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   uv run reports/zs56/make_numbers.py                         (writes numbers.tex, task0.tex, comparison.tex)
 %   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
 % Every number in the text is a macro from numbers.tex: never type one by hand.
-% This copy's make_numbers.py also writes comparison.tex and comparison_plot.pdf.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{caption}
-\usepackage{graphicx}
 \usepackage{hyperref}
 \input{numbers.tex}
 % Shorthands for the generated macros: \cmp{Side}{Model}{What} is \Cmp<Side><Model><What> (Side empty for a change),
