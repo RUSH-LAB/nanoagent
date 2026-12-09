@@ -86,10 +86,11 @@ refunds and daily and weekly caps.
 
 The five tasks share four properties: a self-contained one-shot request, a few generic tools (fetching a page, reading
 a file, running a short script) guided by one task skill, a single exactly verifiable answer, and several tool calls,
-so the prompt and tool schemas resent with every model call make up much of the cost. A harness trimmed to these needs,
-without memory, session search, clarification, to-do lists, speech or skill creation, therefore serves all five
-without task-specific code, and any future task with the same properties needs only its skill. Since two tasks fetch
-from the web, two read files and one is pure reasoning, a change that helps only one kind of work shows as uneven.
+so the prompt and tool schemas resent with every model call make up much of the cost. Because these needs are the same across all five tasks, a
+single harness built around them can handle every one: it keeps the generic tools, loads the task's skill at the
+start and checks that the answer follows the required format, while leaving out what none of the tasks uses, such as
+memory, session search, clarifying questions, to-do lists, speech and skill creation. What differs from one task to
+another lies in its skill rather than in the harness, so a future task with the same properties needs only a new skill.
 
 \section*{2. Task Validation}
 % How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
