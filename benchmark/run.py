@@ -65,7 +65,7 @@ from slimconfig import Config, Layout, Output, Workspace, load_config, write_out
 from slimconfig.layouts import close_layout, open_layout
 
 import plugins
-from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
+from harnesses import NANOAGENT_HANDBOOK, RunnerResult, SubprocessRunner, coding_environment, nanoagent_version, npm_version
 from profiler import accumulate_usage
 from proxy import Proxy, spent
 
@@ -97,6 +97,11 @@ class Harness(Enum):
     HERMES = "hermes"
     PI = "pi"
     DSH = "dsh"
+    # NanoAgent with a skill's policy.txt in its system prompt: whole, shortened two ways, or left out (harnesses.NANOAGENT_HANDBOOK).
+    NANOAGENT = "nanoagent"
+    NANOAGENT_BLOOM = "nanoagent-bloom"
+    NANOAGENT_AIR = "nanoagent-air"
+    NANOAGENT_NOHANDBOOK = "nanoagent-nohandbook"
 
 
 def variant(harness: str) -> dict[str, Any] | None:
@@ -322,13 +327,16 @@ def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: s
 
 def harness_version(harness: str) -> str:
     """The release of the harness a run uses, known before it starts: the npm release benchmark/harnesses-npm
-    installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
-    bundles. A run's runner reports the same release (record checks it). A variant's is its base's and the code hash
+    installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, the PI release benchmark/pi-runner
+    bundles, and NanoAgent's release with the commit pyproject.toml pins (harnesses.nanoagent_version), the same for
+    its four harnesses. A run's runner reports the same release (record checks it). A variant's is its base's and the code hash
     of harnesses/<harness>/ (plugins.code_hash), <release>+<8 hex>, so a changed variant starts its runs afresh."""
     if variant(harness) is not None:
         return f"{harness_version(base(harness))}+{plugins.code_hash(HARNESSES / harness)}"
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
+    if harness in NANOAGENT_HANDBOOK:
+        return nanoagent_version()
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
     return npm_version(harness)

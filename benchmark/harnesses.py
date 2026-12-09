@@ -1,5 +1,5 @@
-"""The coding harnesses: how the benchmark runs one, and the runners of claude, codex, hermes and dsh
-(pi's is pi-runner/, in JavaScript).
+"""The coding harnesses: how the benchmark runs one, and the runners of claude, codex, hermes, dsh and
+nanoagent (pi's is pi-runner/, in JavaScript).
 
 A runner is a process speaking one JSONL protocol: it reads one request line, ``{"protocol":
 "taskbench.runner.v1", "request": {"input", "workspace", ...}, "options": {...}}``, prints progress
@@ -25,8 +25,8 @@ reports it after the fact from the harness's own record. A runner keeps the harn
 byte: its stdout, and its session files.
 
 Every runner reaches its model through OpenRouter: Claude Code through its Anthropic-compatible API,
-Codex through its Responses API (the only one Codex speaks), Hermes and dsh (pi-ai's OpenRouter
-route) through its chat completions. Each harness runs in a sandbox of its own (macOS's seatbelt, Linux's bubblewrap)
+Codex through its Responses API (the only one Codex speaks), Hermes, dsh (pi-ai's OpenRouter
+route) and NanoAgent through its chat completions. Each harness runs in a sandbox of its own (macOS's seatbelt, Linux's bubblewrap)
 (:func:`coding_environment`): its workspace, a private home, the runtimes it needs, and nothing of
 other runs or the caller's home, no other process; no network but its model proxy and, through plugins.egress, its case's hosts.
 """
@@ -36,6 +36,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import filecmp
+import functools
 import inspect
 import json
 import logging
@@ -56,12 +57,13 @@ from collections.abc import Callable, Sequence
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from datetime import datetime
+from importlib.metadata import distribution
 from importlib.metadata import version as installed_version
 from pathlib import Path
 from typing import Any, TextIO
 from urllib.parse import urlsplit
 
-from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage
+from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage, normalize_usage
 
 HERE = Path(__file__).resolve().parent
 # The npm harnesses, as install.sh installs them from harnesses-npm/package-lock.json: each one's package, by its bin.
@@ -1948,7 +1950,97 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     return done(version, final["text"], relay.profiler.finish(), "; ".join(problems) or None, None)
 
 
-RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh}
+# ---------------------------------------------------------------------------------------------------
+# nanoagent: NanoAgent's benchmark CLI, nanoagent-bench, of the fork commit pyproject.toml pins, in the
+# benchmark's Python environment. One agent loop with the tools read and bash. Before its first model call the CLI
+# puts the installed skill's instructions in the system prompt and, with them, the skill's policy.txt when it
+# has one, then removes that file from the run's copy of the skill: the agent reads the handbook in its prompt, not
+# through tools. The four harness names differ only in how the handbook is sent (NANOAGENT_HANDBOOK), each with
+# its own runs: a handbook of 3,500 words or more is shortened by nanoagent.handbook.compress in nanoagent-bloom
+# and nanoagent-air, and the CLI records how it was sent in raw/<harness>/handbook.json. A model call runs from its
+# call_start to its call_end, its first token at its first delta. The CLI writes no date into its prompt.
+
+# Every kind of event nanoagent-bench prints: EVENTS in nanoagent/src/nanoagent/cli/bench.py at the pinned commit.
+# On a new pin, list them again.
+NANOAGENT_EVENTS = {"start", "call_start", "delta", "call_end", "tool_call", "tool_result", "error", "final"}
+# Each nanoagent harness's --handbook: the skill's policy.txt whole, shortened by Bloom filters of travel-policy
+# terms and a Count-Min Sketch, shortened to its air-travel passages, or left out.
+NANOAGENT_HANDBOOK = {"nanoagent": "full", "nanoagent-bloom": "bloom", "nanoagent-air": "air", "nanoagent-nohandbook": "none"}
+
+
+def nanoagent_version() -> str:
+    """The pinned NanoAgent: its release and the first 8 characters of its commit, <release>+<8 hex>, since the
+    fork's commits share one release. The commit is the one the package was installed from (its direct_url.json)."""
+    package = distribution("nanoagent")
+    return f"{package.version}+{json.loads(package.read_text('direct_url.json'))['vcs_info']['commit_id'][:8]}"
+
+
+class NanoagentRelay:
+    def __init__(self) -> None:
+        self.profiler = StreamProfiler()
+        self.release: str | None = None
+        self.final: dict[str, Any] | None = None
+        self.failure: str | None = None
+        self.arguments: dict[str, str] = {}
+
+    def __call__(self, event: dict[str, Any]) -> None:
+        kind = event.get("type")
+        if kind not in NANOAGENT_EVENTS:
+            raise RuntimeError(f"nanoagent-bench printed an event of a kind the relay does not know: {json.dumps(event)[:500]}")
+        if kind == "start":
+            self.release = event["version"]
+        elif kind == "call_start":
+            emit_step(self.profiler.model_start())
+            emit({"type": "call"})
+        elif kind == "delta":
+            self.profiler.first_token()
+            emit({"type": "delta", "kind": event["kind"], "text": event["text"]})
+        elif kind == "call_end":
+            self.profiler.model_end(normalize_usage(event["usage"]), error=event.get("error"))
+        elif kind == "tool_call":
+            self.arguments[event["id"]] = event["arguments"]
+            self.profiler.tool_start(event["id"], event["name"])
+            emit({"type": "tool_start", "id": event["id"], "name": event["name"]})
+        elif kind == "tool_result":
+            # A discarded result (its reply's calls all malformed, so NanoAgent asked the model again) is reported
+            # too, with the CLI's note as its output: the model never got it.
+            self.profiler.tool_end(event["id"], is_error=event["is_error"])
+            emit({"type": "tool", "id": event["id"], "name": event["name"], "arguments": self.arguments[event["id"]], "output": event["output"], "is_error": event["is_error"]})
+        elif kind == "error":
+            self.failure = event["message"]
+            emit({"type": "note", "kind": "error", "text": event["message"]})
+        elif kind == "final":
+            self.final = event
+
+
+def run_nanoagent(workspace: Path, prompt: str, options: dict[str, Any], handbook: str) -> dict[str, Any]:
+    version = nanoagent_version()
+    raw = Path(required(options, "raw"))
+    command = [
+        str(Path(sys.executable).parent / "nanoagent-bench"),
+        "--model", required(options, "model"), "--base-url", required(options, "base_url"),
+        "--api-key-env", required(options, "api_key_env"), "--system-prompt", required(options, "system_prompt"),
+        "--skills-dir", str(Path.home() / required(options, "skills")), "--context-window", required(options, "context_window"),
+        "--handbook", handbook, "--record", str(raw),
+    ]  # fmt: skip
+    relay = NanoagentRelay()
+    emit({"type": "prompt", "text": prompt})
+    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={}, tee=raw / "stdout")
+    if relay.release != installed_version("nanoagent"):
+        raise HarnessFailure(f"nanoagent {relay.release} ran, not the installed {installed_version('nanoagent')}: {diagnostics}", relay.release)
+    emit_step(relay.profiler.close())
+    error = None
+    if status != 0 or relay.final is None:
+        error = f"nanoagent-bench failed with status {status}: {relay.failure or diagnostics}"
+    elif relay.final["stop_reason"] != "answer":
+        error = f"nanoagent stopped without an answer ({relay.final['stop_reason']}) after {relay.final['steps']} model turns"
+    return done(version, relay.final["text"] if relay.final else "", relay.profiler.finish(), error, None)
+
+
+RUNNERS = {
+    "claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh,
+    **{name: functools.partial(run_nanoagent, handbook=handbook) for name, handbook in NANOAGENT_HANDBOOK.items()},
+}  # fmt: skip
 
 
 def main(name: str) -> int:

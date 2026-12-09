@@ -55,7 +55,8 @@ system_prompt: You are a helpful assistant.
 # isolates each run, so codex and dsh do not start a second one. `skills` is the folder of the harness's
 # private home it reads skills from (claude, codex and pi's as SkillsBench installs them; hermes and dsh,
 # which SkillsBench does not run, user skill folders each reads: dsh keeps its DSH_HOME elsewhere and also
-# reads ~/.agents/skills).
+# reads ~/.agents/skills). The nanoagent harnesses are one CLI, nanoagent-bench, of the fork commit pyproject.toml
+# pins, differing in how it sends a skill's policy.txt (harnesses.NANOAGENT_HANDBOOK).
 harness_options > dict[run.Harness, run.HarnessOptions]:
   claude: {skills: .claude/skills}
   codex: {sandbox: danger-full-access, skills: .agents/skills}
@@ -63,3 +64,7 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
+  nanoagent: {skills: .nanoagent/skills}
+  nanoagent-bloom: {skills: .nanoagent/skills}
+  nanoagent-air: {skills: .nanoagent/skills}
+  nanoagent-nohandbook: {skills: .nanoagent/skills}
