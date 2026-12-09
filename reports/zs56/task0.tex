@@ -15,8 +15,15 @@ gemini-3.5-flash-lite & pi & 8,478 & 24,803 & 2,776 & 10/10 & 9.9 \\
 gemini-3.5-flash-lite & dsh & 28,488 & 51,796 & 3,323 & 10/10 & 20.9 \\
 gemini-3.5-flash-lite & \textbf{hermes-lean} & 13,389 & 26,890 & 1,806 & 29/30 & 8.9 \\
 \bottomrule\end{tabular}\end{center}
-\noindent Failures: gemini-3.5-flash-lite, hermes, case 004: 'Deadline: 2025-01-08' should be 'Deadline: 2025-01-07'; gemini-3.5-flash-lite, hermes, case 004: 'Deadline: 2025-01-09' should be 'Deadline: 2025-01-07'; gemini-3.5-flash-lite, hermes, case 004: 'Deadline: 2025-01-09' should be 'Deadline: 2025-01-07'; gemini-3.5-flash-lite, hermes, case 005: 'Deadline: 2026-10-15' should be 'Deadline: 2026-10-14'; gemini-3.5-flash-lite, hermes, case 005: 'Deadline: 2026-10-15' should be 'Deadline: 2026-10-14'; gemini-3.5-flash-lite, hermes-lean, case 005: 'Deadline: 2020-10-14' should be 'Deadline: 2026-10-14'.
-
+\begin{center}\footnotesize
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}\toprule
+\multicolumn{4}{l}{\textit{Failed runs}} \\
+Model & Harness & Cause & Cases \\\midrule
+gemini-3.5-flash-lite & hermes & wrong answer: 2025-01-08, expected 2025-01-07 & 004 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 2025-01-09, expected 2025-01-07 & 004 ($\times$2) \\
+gemini-3.5-flash-lite & hermes & wrong answer: 2026-10-15, expected 2026-10-14 & 005 ($\times$2) \\
+gemini-3.5-flash-lite & \textbf{hermes-lean} & wrong answer: 2020-10-14, expected 2026-10-14 & 005 \\
+\bottomrule\end{tabular}\end{center}
 \paragraph{expense-settler.}
 \begin{center}\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrcr}\toprule
@@ -34,8 +41,17 @@ gemini-3.5-flash-lite & pi & 37,659 & 70,478 & 6,867 & 10/10 & 27.3 \\
 gemini-3.5-flash-lite & dsh & 28,887 & 55,810 & 5,327 & 10/10 & 17.7 \\
 gemini-3.5-flash-lite & \textbf{hermes-lean} & 30,970 & 54,812 & 7,305 & 29/30 & 23.2 \\
 \bottomrule\end{tabular}\end{center}
-\noindent Failures: deepseek-v4.1-flash-1017, codex, case 009: the payments ['Grace pays Camila 230.11', 'Sofia pays Camila 191.43', 'Aiko pays Camila 175.81', 'Rachel pays Camila 119.21', 'Danielle pays Camila 95.70'] leave Camila +0.01, Rachel +0.01, Sofia -0.01, Grace -0.01; deepseek-v4.1-flash-1017, hermes, case 010: the payments ['Lund pays Okafor 425.23', 'Brennan pays Okafor 258.18'] leave Okafor +0.01, Brennan -0.01; deepseek-v4.1-flash-1017, hermes-lean, case 008: the payments ['Owen pays Jess 19.98', 'Dev pays Jess 1.40', 'Dev pays Priya 5.60'] leave Owen +53.46, Jess -17.82, Priya -17.82, Dev -17.82; gemini-3.5-flash-lite, codex, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gemini-3.5-flash-lite, hermes, case 009: the payments ['Grace pays Camila 230.11', 'Sofia pays Camila 191.43', 'Aiko pays Camila 175.81', 'Rachel pays Camila 119.21', 'Danielle pays Camila 95.70'] leave Camila +0.01, Rachel +0.01, Sofia -0.01, Grace -0.01; gemini-3.5-flash-lite, hermes-lean, case 009: the payments ['Grace pays Camila 230.11', 'Sofia pays Camila 191.43', 'Aiko pays Camila 175.81', 'Rachel pays Camila 119.21', 'Danielle pays Camila 95.70'] leave Camila +0.01, Rachel +0.01, Sofia -0.01, Grace -0.01.
-
+\begin{center}\footnotesize
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}\toprule
+\multicolumn{4}{l}{\textit{Failed runs}} \\
+Model & Harness & Cause & Cases \\\midrule
+deepseek-v4.1-flash-1017 & codex & payments leave balances off by up to 0.01 & 009 \\
+deepseek-v4.1-flash-1017 & hermes & payments leave balances off by up to 0.01 & 010 \\
+deepseek-v4.1-flash-1017 & \textbf{hermes-lean} & payments leave balances off by up to 53.46 & 008 \\
+gemini-3.5-flash-lite & codex & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 001 \\
+gemini-3.5-flash-lite & hermes & payments leave balances off by up to 0.01 & 009 \\
+gemini-3.5-flash-lite & \textbf{hermes-lean} & payments leave balances off by up to 0.01 & 009 \\
+\bottomrule\end{tabular}\end{center}
 \paragraph{quake-finder.}
 \begin{center}\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrcr}\toprule
@@ -53,8 +69,22 @@ gemini-3.5-flash-lite & pi & 10,686 & 30,591 & 4,727 & 10/10 & 14.8 \\
 gemini-3.5-flash-lite & dsh & 27,962 & 52,405 & 4,697 & 10/10 & 16.2 \\
 gemini-3.5-flash-lite & \textbf{hermes-lean} & 16,302 & 30,416 & 3,210 & 30/30 & 11.1 \\
 \bottomrule\end{tabular}\end{center}
-\noindent Failures: deepseek-v4.1-flash-1017, hermes, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; deepseek-v4.1-flash-1017, hermes-lean, case 008: got 'Count: 10', expected 'Count: 11'; gemini-3.5-flash-lite, hermes, case 001: got 'Count: 0', expected 'Count: 8'; gemini-3.5-flash-lite, hermes, case 001: got 'Count: none', expected 'Count: 8'; gemini-3.5-flash-lite, hermes, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 002: got 'Count: 4', expected 'Count: 6'; gemini-3.5-flash-lite, hermes, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 003: got 'Count: 1', expected 'Count: 4'; gemini-3.5-flash-lite, hermes, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 004: got 'Count: 1', expected 'Count: 7'; gemini-3.5-flash-lite, hermes, case 004: got 'Count: 0', expected 'Count: 7'; gemini-3.5-flash-lite, hermes, case 004: got 'Count: 0', expected 'Count: 7'; gemini-3.5-flash-lite, hermes, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 008: got 'Count: 0', expected 'Count: 11'; gemini-3.5-flash-lite, hermes, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; gemini-3.5-flash-lite, hermes, case 010: got 'Count: 2', expected 'Count: 3'; gemini-3.5-flash-lite, hermes, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}.
-
+\begin{center}\footnotesize
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}\toprule
+\multicolumn{4}{l}{\textit{Failed runs}} \\
+Model & Harness & Cause & Cases \\\midrule
+deepseek-v4.1-flash-1017 & hermes & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 006 \\
+deepseek-v4.1-flash-1017 & \textbf{hermes-lean} & wrong answer: 10, expected 11 & 008 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 0, expected 8 & 001 \\
+gemini-3.5-flash-lite & hermes & wrong answer: none, expected 8 & 001 \\
+gemini-3.5-flash-lite & hermes & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 002, 003 ($\times$2), 005 ($\times$2), 006 ($\times$3), 007, 008 ($\times$2), 009 ($\times$3), 010 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 4, expected 6 & 002 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 1, expected 4 & 003 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 1, expected 7 & 004 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 0, expected 7 & 004 ($\times$2) \\
+gemini-3.5-flash-lite & hermes & wrong answer: 0, expected 11 & 008 \\
+gemini-3.5-flash-lite & hermes & wrong answer: 2, expected 3 & 010 \\
+\bottomrule\end{tabular}\end{center}
 \paragraph{regex-from-examples.}
 \begin{center}\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrcr}\toprule
@@ -72,8 +102,19 @@ gemini-3.5-flash-lite & pi & 3,804 & 18,284 & 3,388 & 10/10 & 11.2 \\
 gemini-3.5-flash-lite & dsh & 6,809 & 19,913 & 2,553 & 10/10 & 9.3 \\
 gemini-3.5-flash-lite & \textbf{hermes-lean} & 35,782 & 54,505 & 9,763 & 27/30 & 25.8 \\
 \bottomrule\end{tabular}\end{center}
-\noindent Failures: deepseek-v4.1-flash-1017, hermes, case 010: no \textless{}answer\textgreater{} block in the final reply; gemini-3.5-flash-lite, claude, case 010: 'Pattern: [A-HJ-NP-RT]-(?:0[1-9]|[1-3][0-9]|4[0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'S-01-A-1', which the format allows; gemini-3.5-flash-lite, hermes, case 006: 'Pattern: [A-CE-GH-J-NPR-TVXY]\d[A-CE-GH-J-NPR-TV-Z] \d[A-CE-GH-J-NPR-TV-Z]\d' allows '-0- 0-0', which the format does not; gemini-3.5-flash-lite, hermes, case 007: 'Pattern: 0[1-9]/[0-1]\d|[1-2]\d/[0-1]\d|30/0[13-9]|30/1[0-2]|31/(?:0[13578]|1[02])' allows '01/00', which the format does not; gemini-3.5-flash-lite, hermes, case 010: 'Pattern: [ABCDEFGHJKLMNPRST]-(?:0[1-9]|[1-3]\d|4[0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'Q-01-A-1', which the format allows; gemini-3.5-flash-lite, hermes, case 010: 'Pattern: [A-HJ-NP-RT]-(?:0[1-9]|[1-3]\d|4[0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'S-01-A-1', which the format allows; gemini-3.5-flash-lite, hermes, case 010: 'Pattern: [A-HJ-NP-RT]-(?:0[1-9]|[1-3][0-9]|4[0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'S-01-A-1', which the format allows; gemini-3.5-flash-lite, hermes-lean, case 007: 'Pattern: (?:(?:0[1-9]|[12]\d)/(?:0[1-9]|1\d)|3(?:0/0[13-9]|1/0[13578]|0/1\d|1/1[02]))' allows '01/13', which the format does not; gemini-3.5-flash-lite, hermes-lean, case 010: 'Pattern: [A-HJ-NP-T]-(?:0[1-9]|[1-4][0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'A-19-A-1', which the format allows; gemini-3.5-flash-lite, hermes-lean, case 010: 'Pattern: [ABCDEFGHJKLMNPQRST]-(?:0[1-9]|[1-4][0-8])-[A-F]-(?:[1-9]|1[0-2])' rejects 'A-19-A-1', which the format allows.
-
+\begin{center}\footnotesize
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}\toprule
+\multicolumn{4}{l}{\textit{Failed runs}} \\
+Model & Harness & Cause & Cases \\\midrule
+deepseek-v4.1-flash-1017 & hermes & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 010 \\
+gemini-3.5-flash-lite & claude & pattern too narrow: rejects \texttt{S-01-A-1} & 010 \\
+gemini-3.5-flash-lite & hermes & pattern too broad: allows \texttt{-0- 0-0} & 006 \\
+gemini-3.5-flash-lite & hermes & pattern too broad: allows \texttt{01/00} & 007 \\
+gemini-3.5-flash-lite & hermes & pattern too narrow: rejects \texttt{Q-01-A-1} & 010 \\
+gemini-3.5-flash-lite & hermes & pattern too narrow: rejects \texttt{S-01-A-1} & 010 ($\times$2) \\
+gemini-3.5-flash-lite & \textbf{hermes-lean} & pattern too broad: allows \texttt{01/13} & 007 \\
+gemini-3.5-flash-lite & \textbf{hermes-lean} & pattern too narrow: rejects \texttt{A-19-A-1} & 010 ($\times$2) \\
+\bottomrule\end{tabular}\end{center}
 \paragraph{transit-fare-check.}
 \begin{center}\small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrcr}\toprule
@@ -91,4 +132,11 @@ gemini-3.5-flash-lite & pi & 30,756 & 59,507 & 8,971 & 10/10 & 27.4 \\
 gemini-3.5-flash-lite & dsh & 60,941 & 95,306 & 8,408 & 10/10 & 27.1 \\
 gemini-3.5-flash-lite & \textbf{hermes-lean} & 53,102 & 79,757 & 8,076 & 30/30 & 23.8 \\
 \bottomrule\end{tabular}\end{center}
-\noindent Failures: gemini-3.5-flash-lite, claude, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gemini-3.5-flash-lite, codex, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gemini-3.5-flash-lite, codex, case 008: got 'Total: 132.50', expected 'Total: 133.00'.
+\begin{center}\footnotesize
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}\toprule
+\multicolumn{4}{l}{\textit{Failed runs}} \\
+Model & Harness & Cause & Cases \\\midrule
+gemini-3.5-flash-lite & claude & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 010 \\
+gemini-3.5-flash-lite & codex & no \texttt{\textless{}answer\textgreater{}} block in the final reply & 004 \\
+gemini-3.5-flash-lite & codex & wrong answer: 132.50, expected 133.00 & 008 \\
+\bottomrule\end{tabular}\end{center}

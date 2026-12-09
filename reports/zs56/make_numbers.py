@@ -119,6 +119,29 @@ def why(result: dict) -> str:
     return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
 
 
+def cause(result: dict) -> str:
+    """The failure's cause in a few words, in TeX: the verifier's reason shortened, or the harness's error."""
+    if result["result"]["error"] is not None:
+        return "harness error: " + tex(result["result"]["error"].splitlines()[0][:80])
+    reason = result["result"]["check"]["reason"].rstrip(".")
+    if "answer>" in reason:
+        return "no \\texttt{\\textless{}answer\\textgreater{}} block in the final reply"
+    if m := re.fullmatch(r"got '(.*)', expected '(.*)'", reason) or re.fullmatch(r"'(.*)' should be '(.*)'", reason):
+        got, expected = (re.sub(r"^\w+: ", "", x) for x in (m[1], m[2]))
+        return f"wrong answer: {tex(got)}, expected {tex(expected)}"
+    if m := re.search(r" (rejects|allows) '(.*)', which the format", reason):
+        return f"pattern too {'narrow' if m[1] == 'rejects' else 'broad'}: {m[1]} \\texttt{{{tex(m[2])}}}"
+    if m := re.search(r"\] leave (.*)", reason):
+        worst = max(abs(float(x)) for x in re.findall(r"[+-][0-9.]+", m[1]))
+        return f"payments leave balances off by up to {worst:.2f}"
+    return tex(reason)
+
+
+def cases(numbers: list[str]) -> str:
+    """Case numbers in order, a repeated case once with its count."""
+    return ", ".join(f"{c} ($\\times${numbers.count(c)})" if numbers.count(c) > 1 else c for c in sorted(set(numbers)))
+
+
 def stats(results: list[dict]) -> dict[str, float]:
     """Runs, runs right, mean tokens, calls and seconds per run, and total and mean cost."""
     tokens = [r["efficiency"]["tokens"] for r in results]
@@ -252,7 +275,7 @@ def comparison_numbers(config: ReportConfig, grouped: dict[tuple[str, str, str],
 
 def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
     """One table per task: a row per model and harness with the mean of each measurement over its runs and the runs right,
-    then every failed run with the verifier's reason or the harness's error."""
+    then a table of the failed runs, one row per model, harness and cause with the cases it hit."""
     parts = []
     for task in config.tasks:
         rows, failures = [], []
@@ -261,7 +284,11 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                 made = grouped[task, harness, model]
                 s = stats(made)
                 rows.append(f"{tex(short(model))} & {name(config, harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
-                failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {tex(why(r))}" for r in made if not right(r)]
+                causes: dict[str, list[str]] = {}
+                for r in made:
+                    if not right(r):
+                        causes.setdefault(cause(r), []).append(str(r["run"]["case"]))
+                failures += [f"{tex(short(model))} & {name(config, harness)} & {cause_} & {cases(numbers)} \\\\" for cause_, numbers in causes.items()]
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small\\setlength{\\tabcolsep}{5pt}",
@@ -269,7 +296,9 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
             "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
+            *(["\\begin{center}\\footnotesize", "\\begin{tabular}{ll>{\\raggedright\\arraybackslash}p{0.36\\linewidth}>{\\raggedright\\arraybackslash}p{0.16\\linewidth}}\\toprule",
+                "\\multicolumn{4}{l}{\\textit{Failed runs}} \\\\", "Model & Harness & Cause & Cases \\\\\\midrule", *failures,
+                "\\bottomrule\\end{tabular}\\end{center}"] if failures else ["\\noindent No failed runs.\n"]),
         ]
     return "\n".join(parts)
 

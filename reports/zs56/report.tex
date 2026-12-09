@@ -6,6 +6,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \input{numbers.tex}
@@ -45,14 +46,14 @@ Proposed harness & \textbf{hermes-lean}, release \texttt{0.19.0+lean.2} (three r
 \label{tab:setup}
 \end{table}
 
-\noindent The reference runs are reproduced by the following command, which makes every run still missing:
+\noindent The reference runs come from the following sweep:
 {\small\begin{verbatim}
 ./run.sh sweep 'tasks=[holiday-deadline,expense-settler,quake-finder,regex-from-examples,
   transit-fare-check]'
   'models=[deepseek/deepseek-v4.1-flash-1017,google/gemini-3.5-flash-lite]'
 \end{verbatim}}
 
-Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error.
+The tables below report, for each task, the mean tokens, latency and accuracy of every model and harness, followed by the causes of its failed runs.
 
 \input{task0.tex}
 
