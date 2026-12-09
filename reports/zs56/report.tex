@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{placeins}
+\usepackage{caption}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \input{numbers.tex}
@@ -18,6 +19,25 @@
 \newcommand{\cmp}[3]{\csname Cmp#1#2#3\endcsname}
 \newcommand{\tz}[3]{\csname #1#2#3\endcsname}
 \newcommand{\pct}[1]{#1\%}
+% One row of a comparison table: hermes, hermes-lean and the change, on each model, for the totals or a task (#1).
+\newcommand{\drow}[3]{#3 & \cmp{Hermes}{\ds}{#1#2} & \cmp{HermesLean}{\ds}{#1#2} & \cmp{}{\ds}{#1#2Change}\% &
+  \cmp{Hermes}{\gm}{#1#2} & \cmp{HermesLean}{\gm}{#1#2} & \cmp{}{\gm}{#1#2Change}\% \\}
+\newcommand{\difftable}[2]{\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{deepseek-v4.1-flash-1017} & \multicolumn{3}{c}{gemini-3.5-flash-lite} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & hermes & \textbf{hermes-lean} & Change & hermes & \textbf{hermes-lean} & Change \\\midrule
+Runs right & \cmp{Hermes}{\ds}{#1Right}/\cmp{Hermes}{\ds}{#1Runs} & \cmp{HermesLean}{\ds}{#1Right}/\cmp{HermesLean}{\ds}{#1Runs} & \cmp{}{\ds}{#1RightChange} &
+  \cmp{Hermes}{\gm}{#1Right}/\cmp{Hermes}{\gm}{#1Runs} & \cmp{HermesLean}{\gm}{#1Right}/\cmp{HermesLean}{\gm}{#1Runs} & \cmp{}{\gm}{#1RightChange} \\
+Cost per run (\$) & \cmp{Hermes}{\ds}{#1CostPerRun} & \cmp{HermesLean}{\ds}{#1CostPerRun} & \cmp{}{\ds}{#1CostChange}\% &
+  \cmp{Hermes}{\gm}{#1CostPerRun} & \cmp{HermesLean}{\gm}{#1CostPerRun} & \cmp{}{\gm}{#1CostChange}\% \\
+\drow{#1}{ModelCalls}{Model calls per run}
+\drow{#1}{Input}{Input tokens per run}
+\drow{#1}{Output}{Output tokens per run}
+\drow{#1}{Seconds}{Seconds per run}
+\bottomrule\end{tabular}
+\captionof{table}{#2}
+\end{minipage}}
 
 \title{COMP 580 Final Project Report\\[0.4em]\large hermes-lean: Hermes Agent Trimmed for One-Shot Tasks}
 \author{Zheshao Sun (NetID: zs56)}
@@ -218,69 +238,93 @@ cost by more than the gap between the harnesses, so only the totals and quake-fi
 
 \section*{8. Experimental Results}
 % 1--2 paragraphs per task: your method against the baseline on the same model.
-\textbf{Overall.} Table~\ref{tab:overall} compares the two harnesses over all five tasks, with the mean per run over
-each side's \cmp{Hermes}{\ds}{AllRuns} runs on each model.
+Each table below gives the mean per run of hermes and hermes-lean on the same cases and model, three runs per case, and
+the change from hermes. Figure~\ref{fig:cost} shows the cost per run of every task with the spread of its repeats.
 
-\begin{table}[!htbp]
-\centering\small\setlength{\tabcolsep}{5pt}
-\begin{tabular}{lrrrrrr}\toprule
- & \multicolumn{3}{c}{deepseek-v4.1-flash-1017} & \multicolumn{3}{c}{gemini-3.5-flash-lite} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & hermes & \textbf{hermes-lean} & Change & hermes & \textbf{hermes-lean} & Change \\\midrule
-Runs right & \cmp{Hermes}{\ds}{AllRight}/\cmp{Hermes}{\ds}{AllRuns} & \cmp{HermesLean}{\ds}{AllRight}/\cmp{HermesLean}{\ds}{AllRuns} & \cmp{}{\ds}{AllRightChange} & \cmp{Hermes}{\gm}{AllRight}/\cmp{Hermes}{\gm}{AllRuns} & \cmp{HermesLean}{\gm}{AllRight}/\cmp{HermesLean}{\gm}{AllRuns} & \cmp{}{\gm}{AllRightChange} \\
-Cost per run (\$) & \cmp{Hermes}{\ds}{AllCostPerRun} & \cmp{HermesLean}{\ds}{AllCostPerRun} & \cmp{}{\ds}{AllCostChange}\% & \cmp{Hermes}{\gm}{AllCostPerRun} & \cmp{HermesLean}{\gm}{AllCostPerRun} & \cmp{}{\gm}{AllCostChange}\% \\
-Model calls per run & \cmp{Hermes}{\ds}{AllModelCalls} & \cmp{HermesLean}{\ds}{AllModelCalls} & \cmp{}{\ds}{AllModelCallsChange}\% & \cmp{Hermes}{\gm}{AllModelCalls} & \cmp{HermesLean}{\gm}{AllModelCalls} & \cmp{}{\gm}{AllModelCallsChange}\% \\
-Input tokens per run & \cmp{Hermes}{\ds}{AllInput} & \cmp{HermesLean}{\ds}{AllInput} & \cmp{}{\ds}{AllInputChange}\% & \cmp{Hermes}{\gm}{AllInput} & \cmp{HermesLean}{\gm}{AllInput} & \cmp{}{\gm}{AllInputChange}\% \\
-Seconds per run & \cmp{Hermes}{\ds}{AllSeconds} & \cmp{HermesLean}{\ds}{AllSeconds} & \cmp{}{\ds}{AllSecondsChange}\% & \cmp{Hermes}{\gm}{AllSeconds} & \cmp{HermesLean}{\gm}{AllSeconds} & \cmp{}{\gm}{AllSecondsChange}\% \\
-\bottomrule\end{tabular}
-\caption{hermes against hermes-lean over all five tasks, three repeats per case.}
-\label{tab:overall}
-\end{table}
+\medskip\noindent\difftable{All}{All five tasks.}
+
+\medskip\noindent\textbf{Overall.} Over all five tasks hermes-lean costs \cmp{}{\ds}{AllCostChange}\% per run on DeepSeek and
+\cmp{}{\gm}{AllCostChange}\% on Gemini, with fewer model calls and input tokens and no loss of runs right. This is the outcome
+the hypothesis predicts. The tables that follow show that the saving does not come evenly from every task: it is
+largest where hermes made detours that hermes-lean removes, and smallest, or reversed, where the model's own work
+dominates the run.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{comparison_plot.pdf}
   \caption{Mean cost per run by task, hermes against hermes-lean, on each model. Error bars are the standard deviation of
   the three repeats' means, and the labels are runs right (\texttt{make\_numbers.py}).}
+\label{fig:cost}
 \end{figure}
 
-\textbf{holiday-deadline.} The skill's preloading and the network fix both apply: hermes spent a call on \texttt{skill\_view}
-and often a failed fetch from \texttt{execute\_code}. On DeepSeek, model calls fell from \cmp{Hermes}{\ds}{HolidayDeadlineModelCalls}
-to \cmp{HermesLean}{\ds}{HolidayDeadlineModelCalls} and cost per run by \cmp{}{\ds}{HolidayDeadlineCostChange}\%, both
-\cmp{Hermes}{\ds}{HolidayDeadlineRight}/\cmp{Hermes}{\ds}{HolidayDeadlineRuns} right. On Gemini, runs right rose from
-\cmp{Hermes}{\gm}{HolidayDeadlineRight} to \cmp{HermesLean}{\gm}{HolidayDeadlineRight} of \cmp{Hermes}{\gm}{HolidayDeadlineRuns},
-at \cmp{}{\gm}{HolidayDeadlineCostChange}\% cost.
+\bigskip\noindent\difftable{HolidayDeadline}{holiday-deadline.}
 
-\textbf{expense-settler.} No fetch is involved, so only the smaller setup helps. On DeepSeek, model calls stayed about the same
-(\cmp{Hermes}{\ds}{ExpenseSettlerModelCalls} and \cmp{HermesLean}{\ds}{ExpenseSettlerModelCalls}), but input fell from
-\cmp{Hermes}{\ds}{ExpenseSettlerInput} to \cmp{HermesLean}{\ds}{ExpenseSettlerInput} tokens and cost per run by
-\cmp{}{\ds}{ExpenseSettlerCostChange}\%. Both got \cmp{Hermes}{\ds}{ExpenseSettlerRight}/\cmp{Hermes}{\ds}{ExpenseSettlerRuns}.
-On Gemini the cost changed by \cmp{}{\gm}{ExpenseSettlerCostChange}\%, within the spread of its repeats.
+\medskip\noindent\textbf{holiday-deadline.} On DeepSeek, hermes-lean cut model calls from \cmp{Hermes}{\ds}{HolidayDeadlineModelCalls} to
+\cmp{HermesLean}{\ds}{HolidayDeadlineModelCalls} and input tokens by \cmp{}{\ds}{HolidayDeadlineInputChange}\%, lowering the cost per run by
+\cmp{}{\ds}{HolidayDeadlineCostChange}\%, with \cmp{HermesLean}{\ds}{HolidayDeadlineRight}/\cmp{HermesLean}{\ds}{HolidayDeadlineRuns} right on both sides. On Gemini
+the cost fell by \cmp{}{\gm}{HolidayDeadlineCostChange}\% and runs right rose from \cmp{Hermes}{\gm}{HolidayDeadlineRight} to
+\cmp{HermesLean}{\gm}{HolidayDeadlineRight} of \cmp{Hermes}{\gm}{HolidayDeadlineRuns}.
 
-\textbf{quake-finder.} This is where hermes lost the most, and the network fix shows most clearly. On DeepSeek, hermes made
-\cmp{Hermes}{\ds}{QuakeFinderModelCalls} model calls per run, retrying its broken fetches, against
-\cmp{HermesLean}{\ds}{QuakeFinderModelCalls}, at \cmp{}{\ds}{QuakeFinderCostChange}\% cost, with
-\cmp{HermesLean}{\ds}{QuakeFinderRight} of \cmp{HermesLean}{\ds}{QuakeFinderRuns} right on each side. On Gemini, hermes got
-\cmp{Hermes}{\gm}{QuakeFinderRight}/\cmp{Hermes}{\gm}{QuakeFinderRuns} with \cmp{Hermes}{\gm}{QuakeFinderModelCalls} model calls
-and \cmp{Hermes}{\gm}{QuakeFinderInput} input tokens per run. hermes-lean got \cmp{HermesLean}{\gm}{QuakeFinderRight}/\cmp{HermesLean}{\gm}{QuakeFinderRuns}
-with \cmp{HermesLean}{\gm}{QuakeFinderModelCalls} and \cmp{HermesLean}{\gm}{QuakeFinderInput}, at
-\cmp{}{\gm}{QuakeFinderCostChange}\% cost.
+All three mechanisms of the hypothesis apply to this task. hermes loaded the skill with \texttt{skill\_view} and often lost
+a fetch of the holiday API to the \texttt{execute\_code} bug, while hermes-lean starts with the skill in its prompt and
+reaches the network on the first try. Fewer calls per run, each with a smaller prompt, account for the
+saving, and the result supports the hypothesis on both models.
 
-\textbf{regex-from-examples.} On DeepSeek, hermes-lean got \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns}
-against \cmp{Hermes}{\ds}{RegexFromExamplesRight}, at \cmp{}{\ds}{RegexFromExamplesCostChange}\% cost. \textbf{On Gemini the
-result goes against the hypothesis:} hermes-lean's cost per run changed by \cmp{}{\gm}{RegexFromExamplesCostChange}\%, with
-\cmp{HermesLean}{\gm}{RegexFromExamplesModelCalls} model calls against \cmp{Hermes}{\gm}{RegexFromExamplesModelCalls}, and got
-\cmp{HermesLean}{\gm}{RegexFromExamplesRight} right against \cmp{Hermes}{\gm}{RegexFromExamplesRight}. One possible cause,
-which I have not checked, is that the working-style note's push to compute in a script leads Gemini to test its patterns
-more, which costs calls on this task and still leaves some patterns too loose or too strict.
+\bigskip\noindent\difftable{ExpenseSettler}{expense-settler.}
 
-\textbf{transit-fare-check.} The task with the most work per run gains least, since its calls are the model's own work. On
-DeepSeek, model calls were \cmp{Hermes}{\ds}{TransitFareCheckModelCalls} and \cmp{HermesLean}{\ds}{TransitFareCheckModelCalls},
-and the cost changed by \cmp{}{\ds}{TransitFareCheckCostChange}\%, all from the smaller prompt. On Gemini, hermes-lean's
-cost changed by \cmp{}{\gm}{TransitFareCheckCostChange}\%, with \cmp{HermesLean}{\gm}{TransitFareCheckModelCalls} model calls
-against \cmp{Hermes}{\gm}{TransitFareCheckModelCalls}. Both sides got every transit run right on both models.
+\medskip\noindent\textbf{expense-settler.} On DeepSeek, model calls stayed about the same (\cmp{Hermes}{\ds}{ExpenseSettlerModelCalls} and
+\cmp{HermesLean}{\ds}{ExpenseSettlerModelCalls}), but input fell by \cmp{}{\ds}{ExpenseSettlerInputChange}\% and the cost per run by
+\cmp{}{\ds}{ExpenseSettlerCostChange}\%, with \cmp{Hermes}{\ds}{ExpenseSettlerRight}/\cmp{Hermes}{\ds}{ExpenseSettlerRuns} right on both sides. On Gemini the
+cost changed by \cmp{}{\gm}{ExpenseSettlerCostChange}\%, which is within the spread of its repeats.
 
-Figure~\ref{fig:template} is the template's figure, every harness on DeepSeek.
+The task fetches nothing, so the network fix plays no part, and on DeepSeek the number of calls did not fall. The saving
+therefore isolates one mechanism of the hypothesis: each call is cheaper because it carries a smaller prompt and fewer
+tool definitions. The task supports that part of the hypothesis on DeepSeek; on Gemini the direction agrees, but the
+repeats vary too much for the difference to be clear.
+
+\bigskip\noindent\difftable{QuakeFinder}{quake-finder.}
+
+\medskip\noindent\textbf{quake-finder.} The difference is largest here. On DeepSeek, hermes made \cmp{Hermes}{\ds}{QuakeFinderModelCalls} model calls per
+run against \cmp{HermesLean}{\ds}{QuakeFinderModelCalls}, and the cost per run fell by \cmp{}{\ds}{QuakeFinderCostChange}\%, with
+\cmp{HermesLean}{\ds}{QuakeFinderRight}/\cmp{HermesLean}{\ds}{QuakeFinderRuns} right on both sides. On Gemini, hermes got
+\cmp{Hermes}{\gm}{QuakeFinderRight}/\cmp{Hermes}{\gm}{QuakeFinderRuns} with \cmp{Hermes}{\gm}{QuakeFinderModelCalls} calls and
+\cmp{Hermes}{\gm}{QuakeFinderInput} input tokens per run; hermes-lean got \cmp{HermesLean}{\gm}{QuakeFinderRight}/\cmp{HermesLean}{\gm}{QuakeFinderRuns} with
+\cmp{HermesLean}{\gm}{QuakeFinderModelCalls} calls and \cmp{HermesLean}{\gm}{QuakeFinderInput} tokens, at \cmp{}{\gm}{QuakeFinderCostChange}\% cost.
+
+The USGS query is made from a script, which is where hermes's \texttt{execute\_code} lost its network. DeepSeek retried
+until it switched to the \texttt{terminal} tool, which cost calls; Gemini kept retrying and often ended without an answer.
+The task therefore tests the network fix more than the trimming, and it supports the hypothesis strongly on both cost and
+accuracy. Since most of this gain comes from fixing a defect rather than from removing unused features, it should not be
+read as the size of the saving that trimming alone brings.
+
+\bigskip\noindent\difftable{RegexFromExamples}{regex-from-examples.}
+
+\medskip\noindent\textbf{regex-from-examples.} On DeepSeek, hermes-lean got \cmp{HermesLean}{\ds}{RegexFromExamplesRight}/\cmp{HermesLean}{\ds}{RegexFromExamplesRuns}
+against \cmp{Hermes}{\ds}{RegexFromExamplesRight}, at \cmp{}{\ds}{RegexFromExamplesCostChange}\% cost. On Gemini the result goes the other way:
+the cost per run changed by \cmp{}{\gm}{RegexFromExamplesCostChange}\%, with \cmp{HermesLean}{\gm}{RegexFromExamplesModelCalls} model calls against
+\cmp{Hermes}{\gm}{RegexFromExamplesModelCalls} and output tokens \cmp{}{\gm}{RegexFromExamplesOutputChange}\%, while runs right went from
+\cmp{Hermes}{\gm}{RegexFromExamplesRight} to \cmp{HermesLean}{\gm}{RegexFromExamplesRight}.
+
+\textbf{On Gemini this task goes against the hypothesis.} It needs no fetch and few calls, so the per-call saving is small,
+and Gemini made more calls under hermes-lean, which outweighed it. One possible cause, which I have not checked, is that
+the working-style note's push to compute in a script leads Gemini to test its patterns more. The result shows that a
+change to the prompt can change how the model works as well as how much each call costs, and on a weaker model that
+effect can reverse the saving.
+
+\bigskip\noindent\difftable{TransitFareCheck}{transit-fare-check.}
+
+\medskip\noindent\textbf{transit-fare-check.} On DeepSeek, model calls were \cmp{Hermes}{\ds}{TransitFareCheckModelCalls} and
+\cmp{HermesLean}{\ds}{TransitFareCheckModelCalls}, input fell by \cmp{}{\ds}{TransitFareCheckInputChange}\% and the cost per run by
+\cmp{}{\ds}{TransitFareCheckCostChange}\%. On Gemini, input fell by \cmp{}{\gm}{TransitFareCheckInputChange}\%, but model calls rose from
+\cmp{Hermes}{\gm}{TransitFareCheckModelCalls} to \cmp{HermesLean}{\gm}{TransitFareCheckModelCalls} and output tokens by
+\cmp{}{\gm}{TransitFareCheckOutputChange}\%, and the cost changed by \cmp{}{\gm}{TransitFareCheckCostChange}\%, within the spread of its repeats.
+Both sides got every run right on both models.
+
+This task needs the most work per run, reading two files and applying several fare rules, and none of that work is
+removed by trimming the harness. Only the per-call saving remains, so the gain is the smallest of the five on
+DeepSeek and absent on Gemini. The result agrees with the mechanism of the hypothesis, whose saving shrinks as the
+model's own work grows, but on Gemini it does not support the claim of a lower cost.
+
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{main_plot.pdf}
