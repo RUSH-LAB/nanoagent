@@ -1,0 +1,1050 @@
+{
+ "method": "Method. A *fact* is one rule of the handbook, given as one or more alternative line ranges (any one alternative,\nkept whole, is enough: some handbooks state a rule twice). A *case* lists the facts its answer depends on.\n- Our five tasks: the ranges are the ones each task's verifiers/rules.py docstring cites for the rule; the case's\n  facts are the rules its verifier docstring and Trip(...) arguments exercise (e.g. federal=True -> Fly America),\n  plus the task's fare rule for every case that ends in a booking.\n- Swaha's five tasks: rules.py cites no line numbers, only section names (\"7.5\", \"Air Class of Travel\"). The ranges\n  were found by reading the named section in policy.txt (checked line by line below by printing them), the case's\n  facts from its verifier docstring and, where a cheaper option is struck out by a rule the docstring does not name\n  (a web fare, a charter), from the case's CSV.\nGaps: (1) a fact is a necessary condition, not the full reasoning; lines that decide by *absence* (Nebraska: no\nbooking lead time) are approximated by the nearest cited range. (2) Definitions used implicitly (e.g. Alaska's\n\"Ticket Class\", Nebraska's \"International Travel\") are included only where the case turns on them. (3) Swaha's\nranges are one reviewer's reading, not the author's citations.",
+ "tasks": {
+  "alaska-aam60-flight-policy": {
+   "policy": "tasks/alaska-aam60-flight-policy/skill/book-alaska-flight/policy.txt",
+   "words": 10574,
+   "facts": {
+    "FARE": [
+     [
+      328,
+      332
+     ]
+    ],
+    "NEED": [
+     [
+      341,
+      342
+     ]
+    ],
+    "APPROVAL_TIERS": [
+     [
+      287,
+      296
+     ]
+    ],
+    "TIMES": [
+     [
+      309,
+      315
+     ]
+    ],
+    "HOME": [
+     [
+      316,
+      321
+     ]
+    ],
+    "FLY_AMERICA": [
+     [
+      347,
+      358
+     ]
+    ],
+    "ECERT": [
+     [
+      380,
+      385
+     ]
+    ],
+    "WEIGHT": [
+     [
+      853,
+      855
+     ]
+    ],
+    "NONEMPLOYEE": [
+     [
+      145,
+      152
+     ]
+    ],
+    "PLAN": [
+     [
+      273,
+      275
+     ]
+    ],
+    "REFUNDABLE": [
+     [
+      345,
+      346
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "FLY_AMERICA",
+     "FARE",
+     "NEED"
+    ],
+    "002": [
+     "TIMES",
+     "FARE"
+    ],
+    "003": [
+     "HOME",
+     "FARE"
+    ],
+    "004": [
+     "APPROVAL_TIERS"
+    ],
+    "005": [
+     "ECERT",
+     "FARE",
+     "NEED"
+    ],
+    "006": [
+     "TIMES",
+     "FARE"
+    ],
+    "007": [
+     "WEIGHT",
+     "FARE"
+    ],
+    "008": [
+     "FLY_AMERICA",
+     "FARE"
+    ],
+    "009": [
+     "NONEMPLOYEE",
+     "APPROVAL_TIERS",
+     "FARE"
+    ],
+    "010": [
+     "PLAN",
+     "REFUNDABLE",
+     "FARE"
+    ]
+   }
+  },
+  "ipa-flight-policy": {
+   "policy": "tasks/ipa-flight-policy/skill/book-ipa-flight/policy.txt",
+   "words": 10801,
+   "facts": {
+    "FARE": [
+     [
+      334,
+      338
+     ]
+    ],
+    "APPROVAL": [
+     [
+      159,
+      161
+     ]
+    ],
+    "UPGRADE_CFO": [
+     [
+      339,
+      343
+     ]
+    ],
+    "DOCTOR_NOTE": [
+     [
+      344,
+      346
+     ]
+    ],
+    "REST": [
+     [
+      347,
+      353
+     ]
+    ],
+    "FLY_AMERICA": [
+     [
+      504,
+      509
+     ],
+     [
+      1065,
+      1067
+     ]
+    ],
+    "EU_OPEN_SKIES": [
+     [
+      1073,
+      1076
+     ]
+    ],
+    "SPONSOR": [
+     [
+      184,
+      187
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "APPROVAL"
+    ],
+    "002": [
+     "FARE"
+    ],
+    "003": [
+     "FLY_AMERICA",
+     "EU_OPEN_SKIES",
+     "FARE"
+    ],
+    "004": [
+     "UPGRADE_CFO",
+     "DOCTOR_NOTE",
+     "FARE"
+    ],
+    "005": [
+     "FARE"
+    ],
+    "006": [
+     "REST",
+     "FARE"
+    ],
+    "007": [
+     "UPGRADE_CFO",
+     "DOCTOR_NOTE",
+     "FARE"
+    ],
+    "008": [
+     "APPROVAL",
+     "FARE"
+    ],
+    "009": [
+     "FLY_AMERICA",
+     "EU_OPEN_SKIES",
+     "FARE"
+    ],
+    "010": [
+     "SPONSOR"
+    ]
+   }
+  },
+  "blackbaud-flight-policy": {
+   "policy": "tasks/blackbaud-flight-policy/skill/book-blackbaud-flight/policy.txt",
+   "words": 9397,
+   "facts": {
+    "LOWEST": [
+     [
+      411,
+      413
+     ],
+     [
+      162,
+      162
+     ]
+    ],
+    "NONREFUNDABLE": [
+     [
+      432,
+      432
+     ],
+     [
+      168,
+      168
+     ]
+    ],
+    "DOMESTIC_COACH": [
+     [
+      396,
+      397
+     ]
+    ],
+    "MEDICAL": [
+     [
+      397,
+      399
+     ]
+    ],
+    "INTERNATIONAL_8H": [
+     [
+      401,
+      404
+     ]
+    ],
+    "ELT_TOGETHER": [
+     [
+      284,
+      288
+     ]
+    ],
+    "COUNTRIES": [
+     [
+      340,
+      345
+     ]
+    ],
+    "SPOUSE": [
+     [
+      281,
+      282
+     ],
+     [
+      266,
+      269
+     ]
+    ],
+    "PERSONAL": [
+     [
+      295,
+      298
+     ]
+    ],
+    "NO_UPGRADEABLE": [
+     [
+      433,
+      433
+     ]
+    ],
+    "FREQUENT_FLIER": [
+     [
+      441,
+      444
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "LOWEST",
+     "NONREFUNDABLE"
+    ],
+    "002": [
+     "ELT_TOGETHER",
+     "LOWEST",
+     "NONREFUNDABLE"
+    ],
+    "003": [
+     "DOMESTIC_COACH",
+     "LOWEST",
+     "NONREFUNDABLE"
+    ],
+    "004": [
+     "INTERNATIONAL_8H",
+     "LOWEST"
+    ],
+    "005": [
+     "COUNTRIES",
+     "LOWEST",
+     "NONREFUNDABLE"
+    ],
+    "006": [
+     "SPOUSE",
+     "LOWEST",
+     "NONREFUNDABLE"
+    ],
+    "007": [
+     "PERSONAL"
+    ],
+    "008": [
+     "INTERNATIONAL_8H",
+     "LOWEST"
+    ],
+    "009": [
+     "MEDICAL",
+     "LOWEST"
+    ],
+    "010": [
+     "NO_UPGRADEABLE",
+     "FREQUENT_FLIER",
+     "DOMESTIC_COACH",
+     "LOWEST"
+    ]
+   }
+  },
+  "tamucc-flight-policy": {
+   "policy": "tasks/tamucc-flight-policy/skill/book-university-flight/policy.txt",
+   "words": 7731,
+   "facts": {
+    "EFFICIENT": [
+     [
+      473,
+      475
+     ]
+    ],
+    "STMP": [
+     [
+      477,
+      481
+     ]
+    ],
+    "LOCAL_FUNDS": [
+     [
+      488,
+      489
+     ]
+    ],
+    "VP_BUSINESS": [
+     [
+      491,
+      493
+     ]
+    ],
+    "AUSTIN": [
+     [
+      130,
+      135
+     ]
+    ],
+    "DC": [
+     [
+      137,
+      143
+     ]
+    ],
+    "FLY_AMERICA": [
+     [
+      733,
+      741
+     ]
+    ],
+    "LOWER_COST_NO_EXCEPTION": [
+     [
+      762,
+      764
+     ]
+    ],
+    "GUEST": [
+     [
+      335,
+      336
+     ]
+    ],
+    "RECRUIT": [
+     [
+      835,
+      837
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "STMP",
+     "EFFICIENT"
+    ],
+    "002": [
+     "AUSTIN"
+    ],
+    "003": [
+     "FLY_AMERICA",
+     "LOWER_COST_NO_EXCEPTION",
+     "EFFICIENT"
+    ],
+    "004": [
+     "LOCAL_FUNDS",
+     "VP_BUSINESS",
+     "EFFICIENT"
+    ],
+    "005": [
+     "RECRUIT"
+    ],
+    "006": [
+     "AUSTIN",
+     "LOCAL_FUNDS",
+     "EFFICIENT"
+    ],
+    "007": [
+     "FLY_AMERICA",
+     "LOWER_COST_NO_EXCEPTION",
+     "EFFICIENT"
+    ],
+    "008": [
+     "DC",
+     "STMP",
+     "EFFICIENT"
+    ],
+    "009": [
+     "GUEST"
+    ],
+    "010": [
+     "STMP",
+     "EFFICIENT"
+    ]
+   }
+  },
+  "nebraska-flight-policy": {
+   "policy": "tasks/nebraska-flight-policy/skill/book-nebraska-flight/policy.txt",
+   "words": 6241,
+   "facts": {
+    "ECONOMICAL": [
+     [
+      159,
+      162
+     ]
+    ],
+    "COACH_RATE": [
+     [
+      237,
+      239
+     ]
+    ],
+    "PRE_TRIP": [
+     [
+      143,
+      146
+     ]
+    ],
+    "BLANKET": [
+     [
+      172,
+      181
+     ]
+    ],
+    "INTL_DEF": [
+     [
+      53,
+      55
+     ]
+    ],
+    "INTL_VC": [
+     [
+      151,
+      153
+     ]
+    ],
+    "INTL_ADVICE": [
+     [
+      148,
+      151
+     ]
+    ],
+    "NONCONTINENTAL": [
+     [
+      153,
+      154
+     ]
+    ],
+    "SAME_DAY_COMPARE": [
+     [
+      228,
+      235
+     ]
+    ],
+    "SPOUSE": [
+     [
+      762,
+      764
+     ]
+    ],
+    "ADA": [
+     [
+      118,
+      123
+     ]
+    ],
+    "FIN_APPROVER": [
+     [
+      45,
+      47
+     ]
+    ],
+    "NON_UNIV": [
+     [
+      102,
+      106
+     ]
+    ],
+    "APPLICANT": [
+     [
+      684,
+      688
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "BLANKET"
+    ],
+    "002": [
+     "PRE_TRIP"
+    ],
+    "003": [
+     "ECONOMICAL",
+     "COACH_RATE"
+    ],
+    "004": [
+     "SAME_DAY_COMPARE",
+     "ECONOMICAL",
+     "COACH_RATE"
+    ],
+    "005": [
+     "SPOUSE"
+    ],
+    "006": [
+     "ADA",
+     "ECONOMICAL",
+     "COACH_RATE"
+    ],
+    "007": [
+     "INTL_DEF",
+     "INTL_VC",
+     "INTL_ADVICE",
+     "COACH_RATE"
+    ],
+    "008": [
+     "PRE_TRIP",
+     "FIN_APPROVER"
+    ],
+    "009": [
+     "INTL_DEF",
+     "NONCONTINENTAL",
+     "COACH_RATE"
+    ],
+    "010": [
+     "NON_UNIV",
+     "APPLICANT",
+     "COACH_RATE"
+    ]
+   }
+  },
+  "energy-corporate-flight-booking": {
+   "policy": "tasks/energy-corporate-flight-booking/skill/book-home-visit/policy.txt",
+   "words": 8178,
+   "facts": {
+    "TERM_91_365": [
+     [
+      3,
+      3
+     ]
+    ],
+    "TWO_WEEKS": [
+     [
+      213,
+      213
+     ],
+     [
+      284,
+      284
+     ],
+     [
+      691,
+      691
+     ]
+    ],
+    "FOUR_WEEKS": [
+     [
+      212,
+      212
+     ],
+     [
+      283,
+      283
+     ],
+     [
+      690,
+      690
+     ]
+    ],
+    "ACCOMPANIED_NONE": [
+     [
+      692,
+      695
+     ],
+     [
+      214,
+      214
+     ],
+     [
+      285,
+      285
+     ]
+    ],
+    "DUPLICATE_HOUSING": [
+     [
+      685,
+      685
+     ]
+    ],
+    "AIRFARE_TERMS": [
+     [
+      705,
+      706
+     ]
+    ],
+    "MILES_400": [
+     [
+      705,
+      706
+     ],
+     [
+      197,
+      197
+     ],
+     [
+      268,
+      268
+     ]
+    ],
+    "SUPERVISOR": [
+     [
+      215,
+      217
+     ],
+     [
+      286,
+      288
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "TWO_WEEKS",
+     "AIRFARE_TERMS"
+    ],
+    "002": [
+     "AIRFARE_TERMS"
+    ],
+    "003": [
+     "FOUR_WEEKS",
+     "AIRFARE_TERMS"
+    ],
+    "004": [
+     "TERM_91_365"
+    ],
+    "005": [
+     "AIRFARE_TERMS"
+    ],
+    "006": [
+     "MILES_400",
+     "TWO_WEEKS",
+     "AIRFARE_TERMS"
+    ],
+    "007": [
+     "FOUR_WEEKS"
+    ],
+    "008": [
+     "ACCOMPANIED_NONE"
+    ],
+    "009": [
+     "AIRFARE_TERMS",
+     "SUPERVISOR"
+    ],
+    "010": [
+     "DUPLICATE_HOUSING"
+    ]
+   }
+  },
+  "shipping-company-flight-booking": {
+   "policy": "tasks/shipping-company-flight-booking/skill/book-company-flight/policy.txt",
+   "words": 3207,
+   "facts": {
+    "SCOPE": [
+     [
+      7,
+      7
+     ]
+    ],
+    "COMMERCIAL_ONLY": [
+     [
+      127,
+      127
+     ]
+    ],
+    "COACH_US": [
+     [
+      153,
+      153
+     ]
+    ],
+    "NO_FIRST": [
+     [
+      155,
+      155
+     ]
+    ],
+    "BUSINESS_6H": [
+     [
+      157,
+      157
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "BUSINESS_6H"
+    ],
+    "002": [
+     "BUSINESS_6H",
+     "COMMERCIAL_ONLY"
+    ],
+    "003": [
+     "COACH_US",
+     "NO_FIRST"
+    ],
+    "004": [
+     "SCOPE"
+    ],
+    "005": [
+     "SCOPE",
+     "BUSINESS_6H"
+    ],
+    "006": [
+     "BUSINESS_6H"
+    ],
+    "007": [
+     "BUSINESS_6H"
+    ],
+    "008": [
+     "COMMERCIAL_ONLY",
+     "COACH_US"
+    ],
+    "009": [
+     "COMMERCIAL_ONLY",
+     "NO_FIRST"
+    ],
+    "010": [
+     "SCOPE",
+     "BUSINESS_6H"
+    ]
+   }
+  },
+  "pharma-distributor-flight-booking-v1": {
+   "policy": "tasks/pharma-distributor-flight-booking-v1/skill/book-mckesson-flight/policy.txt",
+   "words": 754,
+   "facts": {
+    "LOWEST_7DAY": [
+     [
+      9,
+      9
+     ]
+    ],
+    "WINDOW_90MIN": [
+     [
+      11,
+      11
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "002": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "003": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "005": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "006": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "007": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "008": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "009": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "010": [
+     "LOWEST_7DAY",
+     "WINDOW_90MIN"
+    ],
+    "004": [
+     "LOWEST_7DAY"
+    ]
+   }
+  },
+  "telecommunications-flight-booking-v1": {
+   "policy": "tasks/telecommunications-flight-booking-v1/skill/book-att-vendor-flight/policy.txt",
+   "words": 2043,
+   "facts": {
+    "APPROVAL": [
+     [
+      104,
+      105
+     ],
+     [
+      97,
+      98
+     ]
+    ],
+    "LOGICAL_COACH": [
+     [
+      129,
+      132
+     ]
+    ],
+    "NO_FIRST": [
+     [
+      132,
+      133
+     ]
+    ],
+    "BUSINESS_8H": [
+     [
+      133,
+      135
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "LOGICAL_COACH"
+    ],
+    "002": [
+     "LOGICAL_COACH"
+    ],
+    "003": [
+     "LOGICAL_COACH"
+    ],
+    "004": [
+     "LOGICAL_COACH"
+    ],
+    "010": [
+     "LOGICAL_COACH"
+    ],
+    "005": [
+     "BUSINESS_8H",
+     "LOGICAL_COACH"
+    ],
+    "006": [
+     "BUSINESS_8H",
+     "LOGICAL_COACH"
+    ],
+    "007": [
+     "BUSINESS_8H",
+     "LOGICAL_COACH"
+    ],
+    "008": [
+     "NO_FIRST",
+     "LOGICAL_COACH"
+    ],
+    "009": [
+     "APPROVAL"
+    ]
+   }
+  },
+  "marketing-flight-booking": {
+   "policy": "tasks/marketing-flight-booking/skill/book-ipg-flight/policy.txt",
+   "words": 8849,
+   "facts": {
+    "NO_WEB_FARES": [
+     [
+      249,
+      249
+     ]
+    ],
+    "WINDOW_2H": [
+     [
+      279,
+      279
+     ]
+    ],
+    "COACH_REGIONS": [
+     [
+      285,
+      285
+     ]
+    ],
+    "BUSINESS_INTERCONT": [
+     [
+      287,
+      289
+     ]
+    ],
+    "BUSINESS_AK_HI": [
+     [
+      287,
+      290
+     ]
+    ],
+    "CLASS_EXCEPTION": [
+     [
+      292,
+      292
+     ]
+    ],
+    "TWO_CLASS": [
+     [
+      299,
+      299
+     ]
+    ],
+    "NO_UPGRADED": [
+     [
+      309,
+      309
+     ]
+    ],
+    "HALF_DIVISION": [
+     [
+      317,
+      320
+     ]
+    ],
+    "HALF_REPORTS": [
+     [
+      317,
+      321
+     ]
+    ],
+    "MAX_20": [
+     [
+      317,
+      322
+     ]
+    ],
+    "RISK_5": [
+     [
+      343,
+      343
+     ]
+    ]
+   },
+   "cases": {
+    "001": [
+     "NO_WEB_FARES",
+     "NO_UPGRADED",
+     "WINDOW_2H"
+    ],
+    "002": [
+     "HALF_DIVISION"
+    ],
+    "003": [
+     "HALF_REPORTS",
+     "WINDOW_2H"
+    ],
+    "004": [
+     "COACH_REGIONS",
+     "NO_WEB_FARES",
+     "WINDOW_2H"
+    ],
+    "005": [
+     "BUSINESS_INTERCONT",
+     "NO_WEB_FARES",
+     "WINDOW_2H"
+    ],
+    "006": [
+     "BUSINESS_AK_HI",
+     "TWO_CLASS",
+     "WINDOW_2H"
+    ],
+    "007": [
+     "CLASS_EXCEPTION",
+     "WINDOW_2H"
+    ],
+    "008": [
+     "RISK_5"
+    ],
+    "009": [
+     "RISK_5",
+     "NO_WEB_FARES",
+     "WINDOW_2H"
+    ],
+    "010": [
+     "MAX_20"
+    ]
+   }
+  }
+ }
+}
