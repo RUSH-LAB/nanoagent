@@ -46,6 +46,14 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # DeepInfra (bf16): on 2026-12-10 OpenRouter listed it for gpt-oss-120b with tools and implicit caching, the
+  # model's whole context (131072) and 117964 output tokens, at flat list prices (cache writes at the input price).
+  openai/gpt-oss-120b:
+    provider: deepinfra/bf16
+    max_output_tokens: 117964
+    context_window: 131072
+    input_modalities: [text]
+    prices > run.Prices: {input: 0.037, cached_input: 0.0185, cache_write: 0.037, output: 0.17}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
