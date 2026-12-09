@@ -1,0 +1,12 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks, each team member's own 5: an127's, then od20's.
+tasks: [mbpp-concept-tagger, prompt-context-packer, retrieval-metrics-auditor, llm-trace-auditor, harness-run-comparison,
+        lsh-ast-canonicalizer, lsh-ast-shingler, lsh-band-matcher, lsh-markdown-auditor, lsh-minhash-signer]
+# The models of our runs, as named in benchmark/config.yaml; the figure and the comparison use the first.
+models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3-coder-next]
+# The reference harnesses for Task 0, then our own.
+harnesses: [codex, pi, codex-few-calls]
+# The comparison of section 8: our harness against the one it builds on, on the first model.
+baseline: codex
+ours: codex-few-calls

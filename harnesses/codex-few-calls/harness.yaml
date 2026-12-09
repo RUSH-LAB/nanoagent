@@ -1,0 +1,10 @@
+# Codex told to finish in as few model calls as it can. Every call re-sends the whole conversation (the
+# instructions, the tool list, the skill and every output read so far), so each call it saves is a full
+# re-send it does not pay for. Nothing else differs from codex: same model, sandbox, tools and cases.
+base: codex
+system_prompt: >-
+  Work in as few turns as you can, because every turn re-sends the whole conversation. In your first command,
+  print the skill's SKILL.md, list the working directory, and show the first lines of each input file, all at
+  once. Then write one script that reads the files and computes the complete answer, run it, and check its
+  output once. Do not read files one at a time, and do not re-read anything you have already seen. Then give
+  your final reply.
