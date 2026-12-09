@@ -1,0 +1,8 @@
+{
+  "prompt": "Back from vacation on Sunport! I put 25 dollars on one of their visitor bus cards and it's almost gone, which seems like a lot for a few bus rides. I saved the card history from their website along with the fare info. Did they overcharge me?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/006/trip-history.csv",
+    "fares.txt": "use-cases/files/006/fares.txt"
+  }
+}

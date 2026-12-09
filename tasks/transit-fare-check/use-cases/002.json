@@ -1,0 +1,8 @@
+{
+  "prompt": "hey so I bartend downtown and get home way after midnight most nights. pretty sure lakeshore metro is counting my ride home as the next day and messing up the daily cap. my card history and their fare rules are in the folder, can you check what each day should have cost and whether I'm owed anything",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/002/trip-history.csv",
+    "fares.txt": "use-cases/files/002/fares.txt"
+  }
+}

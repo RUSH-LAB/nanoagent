@@ -1,0 +1,8 @@
+{
+  "prompt": "The card reader at Bayfront has been acting up all week, I keep having to tap twice before it beeps green. Could you go through my Harbor Bay card history with their fare rules and tell me if I got charged for those double taps and what I'm owed?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/005/trip-history.csv",
+    "fares.txt": "use-cases/files/005/fares.txt"
+  }
+}

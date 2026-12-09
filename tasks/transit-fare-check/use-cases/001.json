@@ -1,0 +1,8 @@
+{
+  "prompt": "I take Riverside Regional Transit to work every day and I swear the fare cap never kicked in last week. I downloaded my card history and their fares page, they're both here. What should I actually have paid, and how much do they owe me?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/001/trip-history.csv",
+    "fares.txt": "use-cases/files/001/fares.txt"
+  }
+}

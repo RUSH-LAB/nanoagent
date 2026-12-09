@@ -1,0 +1,8 @@
+{
+  "prompt": "Weird one. My Northgate card basically stopped charging me partway through this week. Before I call them I want to know what I really should have paid over these two weeks and whether they overcharged me at all. The history and their fare policy are in this folder.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "trip-history.csv": "use-cases/files/008/trip-history.csv",
+    "fares.txt": "use-cases/files/008/fares.txt"
+  }
+}
