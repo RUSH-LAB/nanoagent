@@ -290,12 +290,15 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                         causes.setdefault(cause(r), []).append(str(r["run"]["case"]))
                 failures += [f"{tex(short(model))} & {name(config, harness)} & {cause_} & {cases(numbers)} \\\\" for cause_, numbers in causes.items()]
         parts += [
-            f"\\paragraph{{{tex(task)}.}}",
-            "\\begin{center}\\small\\setlength{\\tabcolsep}{5pt}",
+            # The heading and its table in one box, so a page never ends between them.
+            "\\bigskip\\noindent\\begin{minipage}{\\linewidth}",
+            f"\\textbf{{{tex(task)}.}}\\par\\medskip",
+            "\\centering\\small\\setlength{\\tabcolsep}{5pt}",
             "\\begin{tabular}{llrrrcr}\\toprule",
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
-            "\\bottomrule\\end{tabular}\\end{center}",
+            "\\bottomrule\\end{tabular}",
+            "\\end{minipage}",
             *(["\\begin{center}\\footnotesize", "\\begin{tabular}{ll>{\\raggedright\\arraybackslash}p{0.36\\linewidth}>{\\raggedright\\arraybackslash}p{0.16\\linewidth}}\\toprule",
                 "\\multicolumn{4}{l}{\\textit{Failed runs}} \\\\", "Model & Harness & Cause & Cases \\\\\\midrule", *failures,
                 "\\bottomrule\\end{tabular}\\end{center}"] if failures else ["\\noindent No failed runs.\n"]),
