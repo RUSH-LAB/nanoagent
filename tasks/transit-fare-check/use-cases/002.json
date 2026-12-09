@@ -1,0 +1,8 @@
+{
+  "prompt": "Kestrel Ridge refunded one of my trips after I complained that a gate charged me for a ride I never took, you'll see it in the trip history I exported. Could you work out what I should have paid on each day of that week, and the total? I've attached their fares page too.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "kestrel-ridge-trip-history.csv": "use-cases/files/002/kestrel-ridge-trip-history.csv",
+    "kestrel-ridge-fares.html": "use-cases/files/002/kestrel-ridge-fares.html"
+  }
+}

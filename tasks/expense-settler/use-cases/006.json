@@ -1,0 +1,7 @@
+{
+  "prompt": "My roommates and I think we're square for October, but Tomas swears he's still owed a few cents. Our shared sheet is attached. Who's right? If anybody does owe something, tell me who pays whom.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "expenses.csv": "use-cases/files/006/expenses.csv"
+  }
+}

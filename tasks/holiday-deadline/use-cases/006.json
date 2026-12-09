@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Our landlord in Montreal sent us a notice about the balcony repairs on June 17, 2025, and the lease gives us 10 business days to answer in writing. We mailed our reply on July 2. Did we make it in time, and what was the actual last day?",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

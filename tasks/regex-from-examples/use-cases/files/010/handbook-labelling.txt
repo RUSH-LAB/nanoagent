@@ -1,0 +1,19 @@
+Northfield Distribution Centre: Operations Handbook
+
+Section 4. Labelling
+
+4.1 Pallet labels
+Inbound pallets keep the supplier's label. Receiving adds a yellow dock sticker with the date and door number; it is removed at put-away.
+
+4.2 Bin location labels
+Every pick location carries a label of four parts separated by hyphens: aisle, rack, level and bin, for example C-07-B-11.
+
+Aisle: one capital letter from A to T. The letters I and O are never used for aisles, so that they can't be mistaken for 1 and 0 on the floor.
+Rack: two digits from 01 to 48, always with the leading zero below 10.
+Level: one capital letter, from A (the floor) to F (the top beam).
+Bin: a number from 1 to 12, written without a leading zero.
+
+Labels are printed in capitals, with no spaces and nothing before or after the four parts.
+
+4.3 Damaged labels
+Report a torn or unreadable label to the shift lead. Never write a location by hand.

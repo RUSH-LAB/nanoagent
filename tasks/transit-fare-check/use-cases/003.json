@@ -1,0 +1,8 @@
+{
+  "prompt": "kestrel ridge trip history and fares page attached. what should each day have cost and whats the total for the week",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "kestrel-ridge-trip-history.csv": "use-cases/files/003/kestrel-ridge-trip-history.csv",
+    "kestrel-ridge-fares.html": "use-cases/files/003/kestrel-ridge-fares.html"
+  }
+}

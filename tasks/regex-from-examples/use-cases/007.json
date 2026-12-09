@@ -1,0 +1,4 @@
+{
+  "prompt": "Pattern for a birthday field, day then month as DD/MM, both two digits with a slash between. Only days that actually exist in that month should get through, and let 29/02 pass since we never ask for the year.",
+  "verifier": "verifiers/verifier_007.py"
+}

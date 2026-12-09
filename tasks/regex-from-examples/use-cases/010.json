@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving bin locations into the new inventory system and it wants a validation pattern for the location field. The labelling rules are in the handbook section I've attached. Can you write the pattern so it takes exactly the labels the handbook allows and nothing else?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "handbook-labelling.txt": "use-cases/files/010/handbook-labelling.txt"
+  }
+}

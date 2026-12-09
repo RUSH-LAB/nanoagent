@@ -1,0 +1,8 @@
+{
+  "prompt": "I need to claim my transit for the two weeks I was on site for the Ridge project, and accounts wants the cost per day plus the total. My card's trip export and the Kestrel Ridge fares page are attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "kestrel-ridge-trip-history.csv": "use-cases/files/008/kestrel-ridge-trip-history.csv",
+    "kestrel-ridge-fares.html": "use-cases/files/008/kestrel-ridge-fares.html"
+  }
+}

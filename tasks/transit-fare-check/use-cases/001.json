@@ -1,0 +1,8 @@
+{
+  "prompt": "Just finished my first week commuting into Market Square on Harbour Bay Transit. I downloaded my card's trip history and saved their fares page, both attached. What should each day have cost me, and what does the week come to?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "harbour-bay-trip-history.csv": "use-cases/files/001/harbour-bay-trip-history.csv",
+    "harbour-bay-fares.html": "use-cases/files/001/harbour-bay-fares.html"
+  }
+}

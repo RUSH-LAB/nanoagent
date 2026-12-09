@@ -1,0 +1,8 @@
+{
+  "prompt": "Same commute every weekday for two weeks, plus my usual weekend trips. What should my Kestrel Ridge card have charged on each day? History and the fares page are attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "kestrel-ridge-trip-history.csv": "use-cases/files/007/kestrel-ridge-trip-history.csv",
+    "kestrel-ridge-fares.html": "use-cases/files/007/kestrel-ridge-fares.html"
+  }
+}
