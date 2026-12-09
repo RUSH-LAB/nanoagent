@@ -57,13 +57,13 @@ The tables below report, for each task, the mean tokens, latency and accuracy of
 
 \input{task0.tex}
 
-\paragraph{Causes of failure.} Most of hermes's failures, concentrated in quake-finder, come from a defect in its
+\paragraph{Causes of failure.} Most of hermes's failures, concentrated in \textit{quake-finder}, come from a defect in its
 \texttt{execute\_code} tool: it removes \texttt{HTTPS\_PROXY} from the environment of the scripts it runs, so their web
 requests fail at name resolution. This occurs in \cmp{Hermes}{\ds}{NoDnsRuns} of hermes's DeepSeek runs and
 \cmp{Hermes}{\gm}{NoDnsRuns} of its Gemini runs, and in no other harness. DeepSeek recovers by switching to the
 \texttt{terminal} tool, whereas Gemini repeats the failing call and ends without an \texttt{<answer>} block or with an
 answer drawn from incomplete data. The remaining failures, listed in the tables above, are wrong answers (deadlines
-off by one day, earthquake counts, patterns too narrow or too broad, and the leftover-cents rule of expense-settler) and
+off by one day, earthquake counts, patterns too narrow or too broad, and the leftover-cents rule of \textit{expense-settler}) and
 missing \texttt{<answer>} blocks.
 
 \section*{1. Task Selection}
