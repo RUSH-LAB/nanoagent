@@ -141,10 +141,10 @@ model call (cached input is cheaper than uncached but not free), so a smaller se
 \section*{4. Dataset Design and Variation}
 % Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
 The five tasks vary in the work they need (web fetches, file parsing, pure reasoning), in difficulty (from
-\DifficultyRegexFromExamples{} to \DifficultyTransitFareCheck{} Codex tool calls) and inside each task: holidays that fall in the
-count or just outside it, regions, and years that cross New Year; groups already even, sheets told in words, refunds
-and leftover cents; empty years, a quake in the next year in local time and one exactly at the minimum magnitude; field
-formats from octets to plate numbers; caps that bind on some days and not others, refunded legs and transfers across
+\DifficultyRegexFromExamples{} to \DifficultyTransitFareCheck{} Codex tool calls) and inside each task: \textbf{holiday-deadline}, holidays that fall in the
+count or just outside it, regions, and years that cross New Year; \textbf{expense-settler}, groups already even, sheets told in words, refunds
+and leftover cents; \textbf{quake-finder}, empty years, a quake in the next year in local time and one exactly at the minimum magnitude; \textbf{regex-from-examples}, field
+formats from octets to plate numbers; \textbf{transit-fare-check}, caps that bind on some days and not others, refunded legs and transfers across
 peak boundaries. Two models of different strength show whether an effect holds when the model is weaker: Gemini 3.5
 Flash Lite makes more model calls than DeepSeek on the same cases (hermes: \cmp{Hermes}{\gm}{AllModelCalls} per run against \cmp{Hermes}{\ds}{AllModelCalls}).
 
