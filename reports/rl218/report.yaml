@@ -8,6 +8,6 @@ models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
 harnesses: [claude, codex, hermes, pi, dsh]
 # The comparison (Sections 5 and 8): the strongest reference harness, and our variants of it.
 baseline: pi
-variants: [pi-onepass, pi-terse, pi-lean, pi-sketch, pi-lean2]
+variants: [pi-onepass, pi-terse, pi-lean, pi-sketch, pi-lean2, pi-onepass-sketch]
 references: [claude, codex, hermes, pi, dsh]
 rivals: [dsh]

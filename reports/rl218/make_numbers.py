@@ -406,13 +406,26 @@ def toolmix(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
             for scope in [*config.tasks, None]:
                 made = [r for t in ([scope] if scope else config.tasks) for r in grouped[t, harness, model]]
                 counts = dict.fromkeys(["Skill", "Look", "Script", "Write", "Sketch", "Other"], 0)
+                # Tool output that repeats, character for character, an earlier tool output of the same run: what a
+                # deduplicating context (Bloom filter, MinHash) could at most remove.
+                repeated = total = 0
                 for r in made:
                     entries = json.loads((r["folder"] / "transcript.json").read_text(encoding="utf-8"))["entries"]
+                    seen = set()
                     for e in entries:
                         if e["type"] == "assistant_tool_call" and isinstance(e["content"], dict):
                             counts[kind(e["content"])] += 1
+                        elif e["type"] == "tool_result":
+                            text = e["content"] if isinstance(e["content"], str) else json.dumps(e["content"])
+                            total += len(text)
+                            repeated += len(text) if text in seen else 0
+                            seen.add(text)
                 name = macro(harness, tag(model), scope or "")
                 lines += [f"\\newcommand{{\\{name}{k}s}}{{{v / len(made):.1f}}}" for k, v in counts.items()]
+                lines.append(f"\\newcommand{{\\{name}RepeatedOutput}}{{{100 * repeated / max(total, 1):.1f}}}")
+                # Runs that failed for want of the skill's <answer> block.
+                bare = sum(r["result"]["error"] is None and "no <answer>" in (r["result"]["check"] or {}).get("reason", "") for r in made)
+                lines.append(f"\\newcommand{{\\{name}NoAnswer}}{{{bare}}}")
     return "\n".join(lines) + "\n"
 
 
