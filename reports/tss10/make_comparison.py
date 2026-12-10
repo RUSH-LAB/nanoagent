@@ -5,8 +5,10 @@
 
 It reads report.yaml (the tasks) and comparison.yaml beside it (overrides as key=value after the script; outputs=<folder>
 reads another outputs folder) and writes, beside it, comparison.tex (a \\Cmp... macro for every number the report cites,
-and its tables as the macros \\CmpArmTable, \\CmpTaskTable and \\CmpFormalTable), comparison.json (the same numbers) and
-comparison_plot.pdf. The statistics are the ones PREREGISTRATION.md declares.
+and its tables as the macros \\CmpArmTable, \\CmpTaskTable, \\CmpFormalTable and, per task and harness, \\CmpByTaskRightTable,
+\\CmpByTaskInputTable, \\CmpByTaskBilledTable and \\CmpByTaskSecondsTable), comparison.json (the same numbers) and
+comparison_plot.pdf. The statistics are the ones PREREGISTRATION.md declares. A second model is compared with, say,
+model=openai/gpt-oss-120b prefix=Gpt: the macros are then \\Gpt... and the files comparison_gpt.tex, .json and _plot.pdf.
 
 A run counts when it is of the model compared, its task's current code and the benchmark's current version, as in
 make_numbers.py. Each harness must have current runs of one harness version only, or the script fails naming them, so
@@ -14,12 +16,14 @@ runs of an older build are never pooled. The two main arms need a run of every c
 each other; a control or the reference is left out when it has no run and otherwise needs a run of every case. A run
 that ended in an error is a failure (make_numbers.right), and each arm's errors are counted. Every run of a NanoAgent arm
 records its handbook in raw/<harness>/handbook.json, which must name the task's policy.txt, and all the runs of a task
-in an arm must have sent the same bytes.
+in an arm must have sent the same bytes. offline/gate.json (see make_offline.py) says which cases a control's text
+lacks a deciding line of.
 """
 
 import json
 import math
 import random
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -46,6 +50,9 @@ class ComparisonConfig(ReportConfig):
     flag_on: str = MISSING
     controls: list[str] = MISSING
     reference: str = MISSING
+    more_references: list[str] = MISSING
+    first_repeats: int = MISSING
+    prefix: str = MISSING
     outputs: str = MISSING
     large_words: int = MISSING
     margin: float = MISSING
@@ -54,14 +61,14 @@ class ComparisonConfig(ReportConfig):
 
 
 def current(config: ComparisonConfig) -> tuple[dict[str, Arm], dict[str, str]]:
-    """Each harness's current runs of each case, oldest first, each result given its run folder as "folder"; and each
-    harness's version. Fails when a harness has current runs of two versions."""
+    """Each harness's current runs of each case, oldest first (only the first ``config.first_repeats`` of them when
+    that is not 0), each result given its run folder as "folder"; and each harness's version. Fails when a harness has current runs of two versions."""
     folder = ROOT / config.outputs
     if not folder.is_dir():
         raise SystemExit(f"{folder} is not a folder")
     version = plugins.benchmark_version()
     hashes = {task: plugins.task_code_hash(task) for task in config.tasks}
-    arms: dict[str, Arm] = {name: {} for name in (config.flag_off, config.flag_on, *config.controls, config.reference)}
+    arms: dict[str, Arm] = {name: {} for name in (config.flag_off, config.flag_on, *config.controls, *references(config))}
     versions: dict[str, dict[str, int]] = {name: {} for name in arms}
     for path in sorted(folder.glob("*/result.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
@@ -77,7 +84,14 @@ def current(config: ComparisonConfig) -> tuple[dict[str, Arm], dict[str, str]]:
     for made in arms.values():
         for runs in made.values():
             runs.sort(key=lambda r: r["run"]["started_at"])
+            if config.first_repeats:
+                del runs[config.first_repeats:]
     return arms, {name: next(iter(seen)) for name, seen in versions.items() if seen}
+
+
+def references(config: ComparisonConfig) -> list[str]:
+    """The reference harnesses: the one the figure draws, then the others."""
+    return [config.reference, *config.more_references]
 
 
 def complete(config: ComparisonConfig, arms: dict[str, Arm], cases: list[Case]) -> dict[str, Arm]:
@@ -108,7 +122,7 @@ def formalization(config: ComparisonConfig, arms: dict[str, Arm]) -> dict[str, d
     found a handbook (file, null when the skill has none), every run of a task in an arm sent the same bytes, every run
     of an arm used one mode, and every arm read the same words of a task's handbook."""
     formal: dict[str, dict[str, dict]] = {}
-    for name in [name for name in arms if name != config.reference]:
+    for name in [name for name in arms if name not in references(config)]:
         formal[name] = {}
         for task in config.tasks:
             books = []
@@ -129,6 +143,21 @@ def formalization(config: ComparisonConfig, arms: dict[str, Arm]) -> dict[str, d
         if len(words := {formal[name][task]["words_in"] for name in formal}) != 1:
             raise SystemExit(f"the arms read {task}'s handbook as {', '.join(map(str, sorted(words)))} words: they must read the same policy.txt")
     return formal
+
+
+def prompt(runs: list[dict]) -> float:
+    """The mean prompt tokens of the runs' first model call, as the provider counted them (the last usage of
+    raw/model/001.response): the system prompt with the handbook, the tool definitions and the request, before any
+    tool output. A run that ended in an error may have none and is left out; any other run without one fails."""
+    counts = []
+    for r in runs:
+        file = r["folder"] / "raw" / "model" / "001.response"
+        found = re.findall(r'"prompt_tokens":(\d+)', file.read_text(encoding="utf-8")) if file.is_file() else []
+        if found:
+            counts.append(int(found[-1]))
+        elif r["result"]["error"] is None:
+            raise SystemExit(f"{file} has no usage: every run without an error records its first call's prompt tokens")
+    return mean(counts)
 
 
 def rate(runs: list[dict]) -> float:
@@ -175,7 +204,7 @@ def change(values: list[float]) -> float:
 def compare(config: ComparisonConfig, arms: dict[str, Arm], scopes: dict[str, list[str]], prices: dict) -> dict[str, float | int | str]:
     """Flag on against flag off over each scope of tasks: the accuracy difference in points (mean of the per-case
     differences, its interval, the sign test and the margin), the input tokens' paired geometric-mean ratio as a percent
-    change with its interval, and the change in mean billed, billed repeat-1 and cold-equivalent dollars per run."""
+    change with its interval, the change in the first model call's prompt tokens, and the change in mean billed, billed repeat-1 and cold-equivalent dollars per run."""
     off, on = arms[config.flag_off], arms[config.flag_on]
     out: dict[str, float | int | str] = {}
     for scope, tasks in scopes.items():
@@ -191,7 +220,11 @@ def compare(config: ComparisonConfig, arms: dict[str, Arm], scopes: dict[str, li
         out |= {f"{scope}InputChange": change(flat(logs)), f"{scope}InputChangeLow": low, f"{scope}InputChangeHigh": high}
         for key, dollars in {"Billed": lambda arm: mean(r["efficiency"]["cost_usd"] for c in cases for r in arm[c]),
                              "BilledFirst": lambda arm: mean(arm[c][0]["efficiency"]["cost_usd"] for c in cases),
-                             "Cold": lambda arm: mean(cold(r, prices) for c in cases for r in arm[c])}.items():
+                             "Cold": lambda arm: mean(cold(r, prices) for c in cases for r in arm[c]),
+                             "Seconds": lambda arm: mean(r["efficiency"]["seconds"]["total"] for c in cases for r in arm[c]),
+                             "Output": lambda arm: mean(r["efficiency"]["tokens"]["output"] for c in cases for r in arm[c]),
+                             "ModelCalls": lambda arm: mean(r["efficiency"]["model_calls"] for c in cases for r in arm[c]),
+                             "Prompt": lambda arm: prompt([r for c in cases for r in arm[c]])}.items():
             out[f"{scope}{key}Change"] = 100 * (dollars(on) / dollars(off) - 1)
     low = out["AllDiffLow"]
     if low > config.margin:
@@ -203,19 +236,72 @@ def compare(config: ComparisonConfig, arms: dict[str, Arm], scopes: dict[str, li
     return out | {"MarginMet": "yes" if low > config.margin else "no", "Verdict": verdict}
 
 
+def versus(config: ComparisonConfig, numbers: dict, arms: dict[str, Arm]) -> dict[str, float]:
+    """Each main arm against each reference harness found, over all tasks: the percent change of its mean input tokens,
+    billed and cold-equivalent dollars and seconds per run from the reference's (a ratio of means, not paired), and its
+    accuracy minus the reference's in points."""
+    out = {}
+    for name in (config.flag_off, config.flag_on):
+        for other in [r for r in references(config) if r in arms]:
+            pair = f"{macro(name)}Vs{macro(other)}"
+            out |= {f"{pair}{key}Change": 100 * (numbers[f"{macro(name)}{key}"] / numbers[f"{macro(other)}{key}"] - 1) for key in ("Input", "Billed", "Cold", "Seconds")}
+            out[f"{pair}Points"] = numbers[f"{macro(name)}Accuracy"] - numbers[f"{macro(other)}Accuracy"]
+    return out
+
+
+def by_task(config: ComparisonConfig, arms: dict[str, Arm]) -> dict[str, float | int]:
+    """Each arm's runs, runs right, mean input tokens, billed dollars, seconds and model calls per run on each task; and, for
+    a NanoAgent arm, the prompt tokens of the first model call."""
+    out: dict[str, float | int] = {}
+    for name, made in arms.items():
+        for task in config.tasks:
+            runs = [r for (t, _), rs in made.items() if t == task for r in rs]
+            s = stats(runs)
+            out |= {f"{macro(task, name)}Runs": s["runs"], f"{macro(task, name)}Right": s["right"], f"{macro(task, name)}Input": s["input"],
+                    f"{macro(task, name)}Billed": s["cost"] / s["runs"], f"{macro(task, name)}Seconds": s["seconds"],
+                    f"{macro(task, name)}ModelCalls": float(mean(r["efficiency"]["model_calls"] for r in runs))}
+            if name not in references(config):
+                out[f"{macro(task, name)}Prompt"] = prompt(runs)
+    return out
+
+
+def gate_split(arms: dict[str, Arm], formal: dict[str, dict[str, dict]]) -> dict[str, int]:
+    """For each control mode the offline gate judged (offline/gate.json, e.g. air): every NanoAgent arm's runs right
+    and runs on the cases where that mode's text lacks a line the answer depends on (missed) and on the others (kept)."""
+    out: dict[str, int] = {}
+    modes = {next(iter(books.values()))["mode"] for books in formal.values()}
+    for gate in json.loads((HERE / "offline" / "gate.json").read_text(encoding="utf-8")):
+        if gate["mode"] not in modes or gate["cases_kept"] in (0, gate["cases"]):
+            continue
+        missed = {(task, case) for task, found in gate["tasks"].items() for case in found["missed"]}
+        for name in formal:
+            for key, cases in {"Missed": [c for c in arms[name] if c in missed], "Kept": [c for c in arms[name] if c not in missed]}.items():
+                runs = [r for c in cases for r in arms[name][c]]
+                out |= {f"{macro(name)}Gate{macro(gate['mode'])}{key}Right": sum(map(right, runs)), f"{macro(name)}Gate{macro(gate['mode'])}{key}Runs": len(runs),
+                        f"Gate{macro(gate['mode'])}{key}Cases": len(cases)}
+    return out
+
+
 def per_arm(config: ComparisonConfig, made: Arm, large: list[str], prices: dict) -> dict[str, float | int | str]:
     """An arm's runs, runs right and accuracy (with its interval, over all tasks and over the large ones), errors, the
     guards (mean output and reasoning tokens, model and tool calls, seconds; runs with a tool call naming policy.txt), its
-    mean input tokens, and its dollars: billed per run, in all and on repeat 1, cold-equivalent per run, billed per right."""
+    mean input tokens, its dollars: billed per run, in all and on repeat 1, cold-equivalent per run, billed per right, the runs
+    right on each repeat, the cases whose repeats disagree (flips), and the accuracy over the runs that did not end in an error."""
     runs = [r for rs in made.values() for r in rs]
     s = stats(runs)
     out: dict[str, float | int | str] = {
         "Runs": s["runs"], "Right": s["right"], "Errors": sum(r["result"]["error"] is not None for r in runs), "Accuracy": 100 * s["right"] / s["runs"],
-        "Input": s["input"], "Output": s["output"], "Reasoning": mean(r["efficiency"]["tokens"]["reasoning"] for r in runs),
+        "Input": s["input"], "CachedShare": 100 * s["cached"] / s["input"], 
+        "OutputDollarShare": 100 * s["output"] * prices["output"] / 1e6 / (s["cost"] / s["runs"]), "Output": s["output"], "Reasoning": mean(r["efficiency"]["tokens"]["reasoning"] for r in runs),
         "ModelCalls": mean(r["efficiency"]["model_calls"] for r in runs), "ToolCalls": mean(r["efficiency"]["tool_calls"] for r in runs), "Seconds": s["seconds"],
         "Billed": s["cost"] / s["runs"], "BilledTotal": s["cost"], "BilledFirst": mean(rs[0]["efficiency"]["cost_usd"] for rs in made.values()),
         "Cold": mean(cold(r, prices) for r in runs), "PerRight": s["cost"] / s["right"] if s["right"] else "n/a", "PolicyReads": sum(map(reads_policy, runs)),
     }
+    for k in range(max(map(len, made.values()))):
+        out[f"Right{macro(f'repeat {k + 1}')}"] = sum(right(rs[k]) for rs in made.values() if len(rs) > k)
+    out["Flips"] = sum(len({right(r) for r in rs}) > 1 for rs in made.values())
+    finished = [r for r in runs if r["result"]["error"] is None]
+    out["AccuracyFinished"] = 100 * sum(map(right, finished)) / len(finished)
     for scope, tasks in {"": config.tasks, "Large": large}.items():
         rates = {task: [100 * rate(rs) for (t, _), rs in made.items() if t == task] for task in tasks}
         low, high = interval(rates, mean, config)
@@ -237,7 +323,7 @@ def text(name: str, value: float | int | str) -> str:
         return f"{value:.2f}"
     if any(key in name for key in ("Billed", "Cold", "PerRight")):
         return f"{value:.4f}"
-    if name.endswith(("Input", "Output", "Reasoning")):
+    if name.endswith(("Input", "Output", "Reasoning", "Prompt")):
         return f"{value:,.0f}"
     return f"{value:.1f}"
 
@@ -260,20 +346,25 @@ def tables(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal
         row = {"task": task, "words_in": book["words_in"], "sent_percent": 100 * book["words_sent"] / book["words_in"], "right": [sum(map(right, runs)) for runs in pair], "runs": [len(runs) for runs in pair],
                "input": [mean(r["efficiency"]["tokens"]["input"] for r in runs) for runs in pair],
                "input_change": change([math.log(mean(r["efficiency"]["tokens"]["input"] for r in on[c]) / mean(r["efficiency"]["tokens"]["input"] for r in off[c])) for c in cases]),
-               "billed": [mean(r["efficiency"]["cost_usd"] for r in runs) for runs in pair]}
+               "billed": [mean(r["efficiency"]["cost_usd"] for r in runs) for runs in pair], "prompt": [prompt(runs) for runs in pair]}
         task_rows.append(row)
-        lines.append(f"{tex(task)} & {row['words_in']:,} & {row['sent_percent']:.1f} & {row['right'][0]}/{row['runs'][0]} & {row['right'][1]}/{row['runs'][1]} & {row['input'][0]:,.0f} & {row['input'][1]:,.0f} & {row['input_change']:.1f} & {row['billed'][0]:.4f} & {row['billed'][1]:.4f} \\\\")
-    task_table = ["\\begin{tabular}{lrrccrrrrr}\\toprule",
-                  "Task & Words & Sent (\\%) & Right off & Right on & Input off & Input on & Change (\\%) & \\$/run off & \\$/run on \\\\\\midrule", *lines, "\\bottomrule\\end{tabular}"]
+        lines.append(f"{tex(task)} & {row['words_in']:,} & {row['sent_percent']:.1f} & {row['right'][0]}/{row['runs'][0]} & {row['right'][1]}/{row['runs'][1]} & {row['prompt'][0]:,.0f} & {row['prompt'][1]:,.0f} & {row['input'][0]:,.0f} & {row['input'][1]:,.0f} & {row['input_change']:.1f} & {row['billed'][0]:.4f} & {row['billed'][1]:.4f} \\\\")
+    task_table = ["\\begin{tabular}{lrrccrrrrrrr}\\toprule",
+                  "Task & Words & Sent (\\%) & Right off & Right on & Prompt off & Prompt on & Input off & Input on & Change (\\%) & \\$/run off & \\$/run on \\\\\\midrule", *lines, "\\bottomrule\\end{tabular}"]
     heads = " & ".join(f"\\multicolumn{{2}}{{c}}{{{tex(name)}}}" for name in formal)
     lines = [f"{tex(task)} & {formal[config.flag_off][task]['words_in']:,} & " + " & ".join(f"{formal[name][task]['words_sent']:,} ({formal[name][task]['markers']}) & {formal[name][task]['milliseconds']:.1f}" for name in formal) + " \\\\"
              for task in config.tasks]
     formal_table = [f"\\begin{{tabular}}{{lr{'rr' * len(formal)}}}\\toprule", f" & & {heads} \\\\",
                     "Task & Words in & " + " & ".join("Sent (markers) & ms" for _ in formal) + " \\\\\\midrule", *lines, "\\bottomrule\\end{tabular}"]
-    return [f"\\newcommand{{\\Cmp{name}Table}}{{\\noindent\\resizebox{{\\linewidth}}{{!}}{{\n" + "\n".join(body) + "}}" for name, body in (("Arm", arm_table), ("Task", task_table), ("Formal", formal_table))], task_rows
+    named = [("Arm", arm_table), ("Task", task_table), ("Formal", formal_table)]
+    for key in ("Right", "Input", "Billed", "Seconds"):
+        rows = [f"{tex(task)} & " + " & ".join(text(f"{macro(task, name)}{key}", numbers[f"{macro(task, name)}{key}"]) + (f"/{numbers[f'{macro(task, name)}Runs']}" if key == "Right" else "") for name in arms) + " \\\\"
+                for task in config.tasks]
+        named.append((f"ByTask{key}", [f"\\begin{{tabular}}{{l{'r' * len(arms)}}}\\toprule", "Task & " + " & ".join(map(tex, arms)) + " \\\\\\midrule", *rows, "\\bottomrule\\end{tabular}"]))
+    return [f"\\newcommand{{\\{config.prefix}{name}Table}}{{\\noindent\\resizebox{{\\linewidth}}{{!}}{{\n" + "\n".join(body) + "}}" for name, body in named], task_rows
 
 
-def figure(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal: dict[str, dict[str, dict]], large: list[str]) -> None:
+def figure(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal: dict[str, dict[str, dict]], large: list[str], file: Path) -> None:
     """Left, per task and over all tasks, the runs right (the overall bars with their intervals) and the mean input
     tokens per run, flag off against on; right, the dose-response: the share of handbook words each NanoAgent arm sent
     on the large tasks against its runs right there, with the reference's runs right as a line."""
@@ -308,7 +399,7 @@ def figure(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal
     dose.set_xlabel(f"Handbook words sent (%), {len(large)} large tasks")
     dose.set_ylabel("Runs right (%), same tasks")
     fig.tight_layout()
-    fig.savefig(HERE / "comparison_plot.pdf")
+    fig.savefig(file)
 
 
 def main(config: ComparisonConfig) -> None:
@@ -326,25 +417,28 @@ def main(config: ComparisonConfig) -> None:
         raise SystemExit(f"benchmark/config.yaml has no prices for {config.model}")
     prices = models[config.model]["prices > run.Prices"]
     numbers: dict[str, float | int | str] = {"Model": short(config.model), "LargeWords": config.large_words, "LargeTasks": len(large), "SmallTasks": len(small),
-                                             "Margin": config.margin, "Resamples": config.resamples, "Seed": config.seed}
+                                             "Margin": config.margin, "Resamples": config.resamples, "Seed": config.seed,
+                                             "CachedRatio": prices["input"] / prices["cached_input"]}
     numbers |= compare(config, arms, {"All": config.tasks, "Large": large, "Small": small}, prices)
     for name, made in arms.items():
         numbers |= {f"{macro(name)}{key}": value for key, value in per_arm(config, made, large, prices).items()}
         numbers |= {f"{macro(name)}Version": versions[name], f"{macro(name)}Repeats": len(repeats(made))}
+    numbers |= versus(config, numbers, arms) | by_task(config, arms) | gate_split(arms, formal)
     for name, books in formal.items():
         numbers[f"{macro(name)}LargeShare"] = 100 * sum(books[t]["words_sent"] for t in large) / sum(books[t]["words_in"] for t in large)
         numbers[f"{macro(name)}FormalMs"] = mean(book["milliseconds"] for book in books.values())
         for task, book in books.items():
             numbers |= {f"{macro(task, name)}WordsIn": book["words_in"], f"{macro(task, name)}WordsSent": book["words_sent"], f"{macro(task, name)}Markers": book["markers"], f"{macro(task, name)}Ms": book["milliseconds"]}
     macros, task_rows = tables(config, arms, numbers, formal)
-    lines = [f"\\newcommand{{\\Cmp{name}}}{{{text(name, value)}}}" for name, value in numbers.items()]
-    (HERE / "comparison.tex").write_text("\n".join(lines + macros) + "\n", encoding="utf-8")
+    stem = "comparison" if config.prefix == "Cmp" else f"comparison_{config.prefix.lower()}"
+    lines = [f"\\newcommand{{\\{config.prefix}{name}}}{{{text(name, value)}}}" for name, value in numbers.items()]
+    (HERE / f"{stem}.tex").write_text("\n".join(lines + macros) + "\n", encoding="utf-8")
     found_report = {name: {"version": versions[name], "runs_per_repeat": repeats(made)} for name, made in arms.items()}
-    (HERE / "comparison.json").write_text(json.dumps({"found": found_report, "large_tasks": large, "small_tasks": small, "numbers": numbers, "tasks": task_rows, "formalization": formal}, indent=1) + "\n", encoding="utf-8")
-    figure(config, arms, numbers, formal, large)
+    (HERE / f"{stem}.json").write_text(json.dumps({"found": found_report, "large_tasks": large, "small_tasks": small, "numbers": numbers, "tasks": task_rows, "formalization": formal}, indent=1) + "\n", encoding="utf-8")
+    figure(config, arms, numbers, formal, large, HERE / f"{stem}_plot.pdf")
     for name, seen in found_report.items():
         print(f"{name} {seen['version']}: runs per repeat {seen['runs_per_repeat']}, {numbers[f'{macro(name)}Errors']} with an error")
-    print(f"wrote comparison.tex, comparison.json and comparison_plot.pdf in {HERE}")
+    print(f"wrote {stem}.tex, {stem}.json and {stem}_plot.pdf in {HERE}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,515 @@
+{
+ "mode": "bloom",
+ "p": 0.0001,
+ "variants": {
+  "bloom+cms (shipped)": {
+   "cases_kept": 100,
+   "cases": 100,
+   "share_sent_large": 0.7937381619206424,
+   "share_sent_all": 0.8120103282921431,
+   "units_differing": 0,
+   "differences": [],
+   "per_task": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "words_sent": 9332,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "words_sent": 9142,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "words_sent": 6840,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "words_sent": 5681,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "words_sent": 4533,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "words_sent": 6675,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "words_sent": 3207,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "words_sent": 754,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "words_sent": 2043,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "words_sent": 6827,
+     "cases_kept": 10,
+     "sent": "compressed"
+    }
+   }
+  },
+  "bloom+exact counts": {
+   "cases_kept": 100,
+   "cases": 100,
+   "share_sent_large": 0.7937381619206424,
+   "share_sent_all": 0.8120103282921431,
+   "units_differing": 0,
+   "differences": [],
+   "per_task": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "words_sent": 9332,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "words_sent": 9142,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "words_sent": 6840,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "words_sent": 5681,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "words_sent": 4533,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "words_sent": 6675,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "words_sent": 3207,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "words_sent": 754,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "words_sent": 2043,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "words_sent": 6827,
+     "cases_kept": 10,
+     "sent": "compressed"
+    }
+   }
+  },
+  "exact sets+cms": {
+   "cases_kept": 100,
+   "cases": 100,
+   "share_sent_large": 0.7922002234058053,
+   "share_sent_all": 0.810608631501291,
+   "units_differing": 3,
+   "differences": [
+    {
+     "task": "ipa-flight-policy",
+     "unit": 143,
+     "lines": [
+      637,
+      642
+     ],
+     "words": 53,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    },
+    {
+     "task": "ipa-flight-policy",
+     "unit": 224,
+     "lines": [
+      1011,
+      1015
+     ],
+     "words": 24,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    },
+    {
+     "task": "blackbaud-flight-policy",
+     "unit": 49,
+     "lines": [
+      261,
+      264
+     ],
+     "words": 42,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    }
+   ],
+   "per_task": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "words_sent": 9332,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "words_sent": 9077,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "words_sent": 6810,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "words_sent": 5681,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "words_sent": 4533,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "words_sent": 6675,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "words_sent": 3207,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "words_sent": 754,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "words_sent": 2043,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "words_sent": 6827,
+     "cases_kept": 10,
+     "sent": "compressed"
+    }
+   }
+  },
+  "exact sets+exact counts": {
+   "cases_kept": 100,
+   "cases": 100,
+   "share_sent_large": 0.7922002234058053,
+   "share_sent_all": 0.810608631501291,
+   "units_differing": 3,
+   "differences": [
+    {
+     "task": "ipa-flight-policy",
+     "unit": 143,
+     "lines": [
+      637,
+      642
+     ],
+     "words": 53,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    },
+    {
+     "task": "ipa-flight-policy",
+     "unit": 224,
+     "lines": [
+      1011,
+      1015
+     ],
+     "words": 24,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    },
+    {
+     "task": "blackbaud-flight-policy",
+     "unit": 49,
+     "lines": [
+      261,
+      264
+     ],
+     "words": 42,
+     "shipped_keeps": true,
+     "variant_keeps": false,
+     "bloom_false_positives": {
+      "air_price": [
+       "portal"
+      ]
+     },
+     "cms_overcounts(exact,sketch)": {}
+    }
+   ],
+   "per_task": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "words_sent": 9332,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "words_sent": 9077,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "words_sent": 6810,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "words_sent": 5681,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "words_sent": 4533,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "words_sent": 6675,
+     "cases_kept": 10,
+     "sent": "compressed"
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "words_sent": 3207,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "words_sent": 754,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "words_sent": 2043,
+     "cases_kept": 10,
+     "sent": "small"
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "words_sent": 6827,
+     "cases_kept": 10,
+     "sent": "compressed"
+    }
+   }
+  }
+ },
+ "filter_sizes": {
+  "air": {
+   "stems": 31,
+   "bits_m": 595,
+   "hashes_k": 13,
+   "bytes": 75
+  },
+  "air_price": {
+   "stems": 37,
+   "bits_m": 710,
+   "hashes_k": 13,
+   "bytes": 89
+  },
+  "veto": {
+   "stems": 20,
+   "bits_m": 384,
+   "hashes_k": 13,
+   "bytes": 48
+  },
+  "reasons": {
+   "stems": 70,
+   "bits_m": 1342,
+   "hashes_k": 13,
+   "bytes": 168
+  },
+  "nonair": {
+   "stems": 57,
+   "bits_m": 1093,
+   "hashes_k": 13,
+   "bytes": 137
+  }
+ },
+ "count_min": {
+  "width": 2719,
+  "depth": 5,
+  "eps": 0.001,
+  "delta": 0.01,
+  "counters": 13595,
+  "overcounts": {
+   "alaska-aam60-flight-policy": {
+    "distinct_terms": 1292,
+    "additions": 7457,
+    "overcounted": [
+     "give"
+    ]
+   },
+   "ipa-flight-policy": {
+    "distinct_terms": 1221,
+    "additions": 7974,
+    "overcounted": [
+     "noting"
+    ]
+   },
+   "blackbaud-flight-policy": {
+    "distinct_terms": 1444,
+    "additions": 7108,
+    "overcounted": [
+     "acknowledg",
+     "declin",
+     "fall",
+     "responibilit",
+     "ses",
+     "several"
+    ]
+   },
+   "tamucc-flight-policy": {
+    "distinct_terms": 1079,
+    "additions": 5388,
+    "overcounted": []
+   },
+   "nebraska-flight-policy": {
+    "distinct_terms": 947,
+    "additions": 4326,
+    "overcounted": []
+   },
+   "energy-corporate-flight-booking": {
+    "distinct_terms": 1007,
+    "additions": 6059,
+    "overcounted": []
+   },
+   "shipping-company-flight-booking": {
+    "distinct_terms": 786,
+    "additions": 2574,
+    "overcounted": []
+   },
+   "pharma-distributor-flight-booking-v1": {
+    "distinct_terms": 271,
+    "additions": 555,
+    "overcounted": []
+   },
+   "telecommunications-flight-booking-v1": {
+    "distinct_terms": 573,
+    "additions": 1636,
+    "overcounted": []
+   },
+   "marketing-flight-booking": {
+    "distinct_terms": 1372,
+    "additions": 6674,
+    "overcounted": [
+     "alone",
+     "convenienc",
+     "golf"
+    ]
+   }
+  }
+ },
+ "vocabulary_ours": 3467,
+ "false_positives_ours": {
+  "air": [],
+  "air_price": [
+   "portal"
+  ],
+  "veto": [
+   "relation"
+  ],
+  "reasons": [],
+  "nonair": []
+ },
+ "false_positive_side": {
+  "air": "keeps text (mode air)",
+  "air_price": "keeps text",
+  "veto": "keeps text",
+  "reasons": "keeps text (adds keep weight)",
+  "nonair": "can drop text (adds drop weight)"
+ }
+}

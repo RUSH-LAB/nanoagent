@@ -77,7 +77,11 @@ def right(result: dict) -> bool:
 
 
 def why(result: dict) -> str:
-    return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+    """The verifier's reason, or the harness's error without its links (a provider's error can name the key's page), cut to 220 characters."""
+    if (error := result["result"]["error"]) is None:
+        return result["result"]["check"]["reason"]
+    error = re.sub(r"https?://[^\s\"',]+", "[link]", error)
+    return error if len(error) <= 220 else error[:220] + " ..."
 
 
 def stats(results: list[dict]) -> dict[str, float]:
@@ -96,12 +100,14 @@ def stats(results: list[dict]) -> dict[str, float]:
 
 def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
     """For each harness and model over all the tasks, e.g. \\CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy, its
-    stats; then \\TotalRuns and \\TotalCost of every run counted."""
+    stats, with the runs that ended in an error and those whose reply had no answer block; then \\TotalRuns and \\TotalCost of every run counted."""
     lines = []
     for harness in config.harnesses:
         for model in config.models:
-            s = stats([r for task in config.tasks for r in grouped[task, harness, model]])
-            values = {"Runs": s["runs"], "Right": s["right"], "Accuracy": f"{100 * s['right'] / s['runs']:.0f}", "Input": f"{s['input']:,.0f}",
+            made = [r for task in config.tasks for r in grouped[task, harness, model]]
+            s = stats(made)
+            values = {"Runs": s["runs"], "Right": s["right"], "Errors": sum(r["result"]["error"] is not None for r in made),
+                      "NoAnswer": sum(r["result"]["error"] is None and "no <answer> block" in r["result"]["check"]["reason"] for r in made), "Accuracy": f"{100 * s['right'] / s['runs']:.0f}", "Input": f"{s['input']:,.0f}",
                       "Output": f"{s['output']:,.0f}", "Seconds": f"{s['seconds']:.1f}", "Cost": f"{s['cost']:.2f}"}
             lines += [f"\\newcommand{{\\{macro(harness, short(model))}{key}}}{{{value}}}" for key, value in values.items()]
     every = [r for made in grouped.values() for r in made]

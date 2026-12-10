@@ -1,6 +1,6 @@
 # Pre-registration: Bloom-compressed handbook on NanoAgent
 
-Date: ____________ (filled in and committed before the main sweep starts)
+Date: 2026-12-10, committed in fa43db7b0 at 01:15 +0530, before the main sweep started. This date line was added afterwards; nothing else in the file changed.
 
 **Hypothesis.** Sending NanoAgent a policy handbook shortened by Bloom filters, instead of the whole handbook, cuts the
 input tokens per run on the large handbooks without a loss of accuracy beyond 5 points.

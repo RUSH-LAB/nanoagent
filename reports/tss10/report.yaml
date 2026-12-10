@@ -6,7 +6,7 @@ tasks: [alaska-aam60-flight-policy, ipa-flight-policy, blackbaud-flight-policy, 
         telecommunications-flight-booking-v1, marketing-flight-booking]
 # The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
 # A second model is added here once it is in benchmark/config.yaml (and run.Model).
-models: [deepseek/deepseek-v4.1-flash-1017]
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
 # The harnesses of your runs: the reference harnesses for Task 0, then your own (flag off, flag on). The controls
-# (nanoagent-air, nanoagent-nohandbook) run on the first model only, so make_comparison.py reports them, not this list.
+# (nanoagent-air, nanoagent-nohandbook) are reported by make_comparison.py, per model, not by this list.
 harnesses: [codex, pi, nanoagent, nanoagent-bloom]

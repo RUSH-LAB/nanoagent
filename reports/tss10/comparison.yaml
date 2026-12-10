@@ -10,6 +10,12 @@ flag_on: nanoagent-bloom
 # The controls (air-only Bloom filter, no handbook) and the reference harness: each reported when it has runs.
 controls: [nanoagent-air, nanoagent-nohandbook]
 reference: codex
+# Other reference harnesses, each given a row when it has runs.
+more_references: [pi]
+# 0 compares every run of each case; n compares only each case's first n runs on each harness (its first n repeats).
+first_repeats: 0
+# The macros' prefix. Cmp writes comparison.tex, .json and _plot.pdf; another, say Gpt, writes comparison_gpt.*.
+prefix: Cmp
 # The outputs folder read: relative to the repo's top, or absolute.
 outputs: outputs
 # A handbook of at least this many words is a large task; the others are the A/A check (sent whole in both arms).

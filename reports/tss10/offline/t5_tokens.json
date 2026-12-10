@@ -1,0 +1,332 @@
+{
+ "tokenizer": "PROXY: tiktoken o200k_base and cl100k_base (target model DeepSeek V4.1 Flash; its tokenizer is not local)",
+ "tiktoken_version": "0.14.0",
+ "tasks": {
+  "alaska-aam60-flight-policy": {
+   "words": 10574,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 10574,
+    "bloom": 9332,
+    "air": 4690
+   },
+   "o200k_base": {
+    "full": 13983,
+    "bloom": 12357,
+    "air": 6234,
+    "bloom/full": 0.8837159407852392,
+    "air/full": 0.44582707573482083
+   },
+   "cl100k_base": {
+    "full": 14316,
+    "bloom": 12675,
+    "air": 6404,
+    "bloom/full": 0.8853730092204526,
+    "air/full": 0.44733165688739873
+   },
+   "tokens_per_word_full_o200k": 1.322394552676376
+  },
+  "ipa-flight-policy": {
+   "words": 10801,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 10801,
+    "bloom": 9142,
+    "air": 4455
+   },
+   "o200k_base": {
+    "full": 13979,
+    "bloom": 11909,
+    "air": 5891,
+    "bloom/full": 0.8519207382502325,
+    "air/full": 0.4214178410472852
+   },
+   "cl100k_base": {
+    "full": 14096,
+    "bloom": 12030,
+    "air": 5974,
+    "bloom/full": 0.853433598183882,
+    "air/full": 0.42380817253121456
+   },
+   "tokens_per_word_full_o200k": 1.2942320155541154
+  },
+  "blackbaud-flight-policy": {
+   "words": 9397,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 9397,
+    "bloom": 6840,
+    "air": 3437
+   },
+   "o200k_base": {
+    "full": 12559,
+    "bloom": 9284,
+    "air": 4794,
+    "bloom/full": 0.7392308304801337,
+    "air/full": 0.3817182896727446
+   },
+   "cl100k_base": {
+    "full": 12778,
+    "bloom": 9502,
+    "air": 4908,
+    "bloom/full": 0.7436218500547817,
+    "air/full": 0.3840976678666458
+   },
+   "tokens_per_word_full_o200k": 1.3364903692667873
+  },
+  "tamucc-flight-policy": {
+   "words": 7731,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 7731,
+    "bloom": 5681,
+    "air": 2335
+   },
+   "o200k_base": {
+    "full": 11009,
+    "bloom": 8231,
+    "air": 3306,
+    "bloom/full": 0.7476610046325733,
+    "air/full": 0.3002997547461168
+   },
+   "cl100k_base": {
+    "full": 11165,
+    "bloom": 8371,
+    "air": 3402,
+    "bloom/full": 0.7497536945812808,
+    "air/full": 0.3047021943573668
+   },
+   "tokens_per_word_full_o200k": 1.4240072435648687
+  },
+  "nebraska-flight-policy": {
+   "words": 6241,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 6241,
+    "bloom": 4533,
+    "air": 1273
+   },
+   "o200k_base": {
+    "full": 8361,
+    "bloom": 6107,
+    "air": 1807,
+    "bloom/full": 0.7304150221265399,
+    "air/full": 0.21612247338835067
+   },
+   "cl100k_base": {
+    "full": 8554,
+    "bloom": 6256,
+    "air": 1855,
+    "bloom/full": 0.7313537526303484,
+    "air/full": 0.21685761047463176
+   },
+   "tokens_per_word_full_o200k": 1.3396891523794263
+  },
+  "energy-corporate-flight-booking": {
+   "words": 8178,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 8178,
+    "bloom": 6675,
+    "air": 1122
+   },
+   "o200k_base": {
+    "full": 10516,
+    "bloom": 8616,
+    "air": 1504,
+    "bloom/full": 0.8193229364777482,
+    "air/full": 0.14302015975656143
+   },
+   "cl100k_base": {
+    "full": 10640,
+    "bloom": 8750,
+    "air": 1551,
+    "bloom/full": 0.8223684210526315,
+    "air/full": 0.14577067669172933
+   },
+   "tokens_per_word_full_o200k": 1.2858889704084129
+  },
+  "shipping-company-flight-booking": {
+   "words": 3207,
+   "sent": {
+    "full": "full",
+    "bloom": "small",
+    "air": "small"
+   },
+   "words_sent": {
+    "full": 3207,
+    "bloom": 3207,
+    "air": 3207
+   },
+   "o200k_base": {
+    "full": 4143,
+    "bloom": 4143,
+    "air": 4143,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "cl100k_base": {
+    "full": 4224,
+    "bloom": 4224,
+    "air": 4224,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "tokens_per_word_full_o200k": 1.2918615528531339
+  },
+  "pharma-distributor-flight-booking-v1": {
+   "words": 754,
+   "sent": {
+    "full": "full",
+    "bloom": "small",
+    "air": "small"
+   },
+   "words_sent": {
+    "full": 754,
+    "bloom": 754,
+    "air": 754
+   },
+   "o200k_base": {
+    "full": 959,
+    "bloom": 959,
+    "air": 959,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "cl100k_base": {
+    "full": 971,
+    "bloom": 971,
+    "air": 971,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "tokens_per_word_full_o200k": 1.2718832891246685
+  },
+  "telecommunications-flight-booking-v1": {
+   "words": 2043,
+   "sent": {
+    "full": "full",
+    "bloom": "small",
+    "air": "small"
+   },
+   "words_sent": {
+    "full": 2043,
+    "bloom": 2043,
+    "air": 2043
+   },
+   "o200k_base": {
+    "full": 2740,
+    "bloom": 2740,
+    "air": 2740,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "cl100k_base": {
+    "full": 2777,
+    "bloom": 2777,
+    "air": 2777,
+    "bloom/full": 1.0,
+    "air/full": 1.0
+   },
+   "tokens_per_word_full_o200k": 1.3411649534997552
+  },
+  "marketing-flight-booking": {
+   "words": 8849,
+   "sent": {
+    "full": "full",
+    "bloom": "compressed",
+    "air": "compressed"
+   },
+   "words_sent": {
+    "full": 8849,
+    "bloom": 6827,
+    "air": 3341
+   },
+   "o200k_base": {
+    "full": 11312,
+    "bloom": 8850,
+    "air": 4471,
+    "bloom/full": 0.7823550212164073,
+    "air/full": 0.39524398868458277
+   },
+   "cl100k_base": {
+    "full": 11457,
+    "bloom": 9009,
+    "air": 4576,
+    "bloom/full": 0.786331500392773,
+    "air/full": 0.39940647638997995
+   },
+   "tokens_per_word_full_o200k": 1.2783365352017177
+  }
+ },
+ "totals_large": {
+  "tasks": 7,
+  "words": 61771,
+  "o200k_base": {
+   "full": 81719,
+   "bloom": 65354,
+   "air": 28007,
+   "bloom/full": 0.7997405744074205,
+   "air/full": 0.342723234498709
+  },
+  "cl100k_base": {
+   "full": 83006,
+   "bloom": 66593,
+   "air": 28670,
+   "bloom/full": 0.8022673059778811,
+   "air/full": 0.3453967183095198
+  },
+  "words_sent": {
+   "full": 61771,
+   "bloom": 49030,
+   "air": 20653
+  }
+ },
+ "totals_all": {
+  "tasks": 10,
+  "words": 67775,
+  "o200k_base": {
+   "full": 89561,
+   "bloom": 73196,
+   "air": 35849,
+   "bloom/full": 0.8172753765589933,
+   "air/full": 0.40027467312781234
+  },
+  "cl100k_base": {
+   "full": 90978,
+   "bloom": 74565,
+   "air": 36642,
+   "bloom/full": 0.8195937479390621,
+   "air/full": 0.4027567104135066
+  },
+  "words_sent": {
+   "full": 67775,
+   "bloom": 55034,
+   "air": 26657
+  }
+ }
+}
