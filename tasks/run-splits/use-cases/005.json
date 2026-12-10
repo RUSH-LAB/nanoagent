@@ -1,0 +1,7 @@
+{
+  "prompt": "Trail run in Boulder yesterday, took a few breaks at the viewpoints. Mile splits please, and how far I actually went.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Mesa_Trail.gpx": "use-cases/files/005/Mesa_Trail.gpx"
+  }
+}

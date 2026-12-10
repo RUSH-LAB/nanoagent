@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from Julien at our partner in Lyon: \"Voilà le fichier clients comme promis, désolé pour les numéros de téléphone manquants.\" Before I start the import, can you tell me which of our customer fields each of their columns maps to?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "export_clients.csv": "use-cases/files/010/export_clients.csv"
+  }
+}

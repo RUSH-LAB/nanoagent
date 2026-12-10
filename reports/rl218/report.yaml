@@ -1,0 +1,13 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [schema-mapper, meeting-scheduler, listening-recap, timesheet-invoice, run-splits]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh]
+# The comparison (Sections 5 and 8): the strongest reference harness, and our variants of it.
+baseline: pi
+variants: [pi-onepass, pi-terse, pi-lean, pi-sketch, pi-lean2, pi-onepass-sketch]
+references: [claude, codex, hermes, pi, dsh]
+rivals: [dsh]

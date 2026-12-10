@@ -1,0 +1,8 @@
+{
+  "prompt": "Spotify Wrapped came out and honestly it feels off, like it stopped counting sometime in the fall. I requested my full data export, it's attached. Can you work out my real 2025, total minutes plus my top 5 artists and top 5 songs?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "Streaming_History_Audio_2024-2025_0.json": "use-cases/files/001/Streaming_History_Audio_2024-2025_0.json",
+    "Streaming_History_Audio_2025_1.json": "use-cases/files/001/Streaming_History_Audio_2025_1.json"
+  }
+}

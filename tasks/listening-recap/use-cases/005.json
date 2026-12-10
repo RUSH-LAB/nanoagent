@@ -1,0 +1,7 @@
+{
+  "prompt": "We did a road trip from July 3rd to the 9th and I swear we only listened to podcasts and like two Tyler songs. Could you check my Spotify history and give me the music recap for that week?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/005/Streaming_History_Audio_2025_0.json"
+  }
+}

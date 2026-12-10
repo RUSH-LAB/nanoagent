@@ -1,0 +1,7 @@
+{
+  "prompt": "Short night run, nothing special. Just give me my km splits and total moving time from the GPX.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Night_Run.gpx": "use-cases/files/010/Night_Run.gpx"
+  }
+}

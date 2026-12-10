@@ -1,4 +1,4 @@
-"""The generator's vocabularies: header names, by what they can mean, and the words sample values are made of.
+"""The vocabularies a careful reader knows: header names, by what they can mean, and words values are made of.
 
 Every list here is written for one property a careful reader can rely on:
 
@@ -40,6 +40,9 @@ CLEAR: dict[Field, tuple[str, ...]] = {
         "acct_id",
         "Member ID",
         "crm_id",
+        "Contact ID",
+        "Nº socio",
+        "Member No.",
     ),
     F.FULL_NAME: (
         "Full Name",
@@ -188,6 +191,7 @@ CLEAR: dict[Field, tuple[str, ...]] = {
         "Province",
         "state_cd",
         "MailingState",
+        "Mailing State/Province",
         "REGIO",
         "Bundesstaat",
         "Estado",
@@ -204,6 +208,7 @@ CLEAR: dict[Field, tuple[str, ...]] = {
         "Postcode",
         "zip_cd",
         "MailingPostalCode",
+        "Mailing Zip/Postal Code",
         "PLZ",
         "PSTLZ",
         "Postleitzahl",
@@ -258,6 +263,7 @@ CLEAR: dict[Field, tuple[str, ...]] = {
         "Kundenwert",
         "Valor de vida",
         "Gasto total",
+        "Total pagado",
         "Valeur vie client",
         "CA total",
     ),
@@ -303,6 +309,8 @@ NOISE_HEADERS: dict[str, tuple[str, ...]] = {
         "Last Login",
         "last_login_dt",
         "LastActivityDate",
+        "Last Activity",
+        "Dernière activité",
         "Last Seen",
         "last_visit",
         "Letzte Anmeldung",
@@ -333,6 +341,8 @@ NOISE_HEADERS: dict[str, tuple[str, ...]] = {
         "Conseiller",
     ),
     "loyalty_points": ("Loyalty Points", "Reward Points", "pts_bal", "Bonuspunkte", "Puntos", "Points fidélité"),
+    "membership_fee": ("Cuota mensual", "Monthly Fee", "Monatsbeitrag", "Cotisation mensuelle"),
+    "national_id": ("DNI", "NIF", "SSN", "Steuer-ID", "N° de sécurité sociale"),
     "order_count": ("# Orders", "Order Count", "order_cnt", "Anzahl Bestellungen", "Núm. pedidos", "Nb commandes"),
     "ref_code": ("ref_cd", "Internal Ref", "legacy_ref", "batch_ref", "Interne Ref.", "Ref. interna", "Réf. interne"),
     "promo_code": ("Promo Code", "Coupon", "voucher_cd", "Gutscheincode", "Código promo", "Code promo"),
@@ -359,6 +369,10 @@ NOISE_HEADERS: dict[str, tuple[str, ...]] = {
         "Channel",
         "Status",
         "lead_src",
+        "Lead Source",
+        "Salutation",
+        "Anrede",
+        "Tratamiento",
         "Kundengruppe",
         "Quelle",
         "Categoría",

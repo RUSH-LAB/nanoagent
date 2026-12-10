@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you make me a little recap of October and November from my Spotify export? Minutes, top artists and top songs.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/010/Streaming_History_Audio_2025_0.json"
+  }
+}
