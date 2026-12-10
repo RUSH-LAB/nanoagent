@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm learning piano and mostly listen to classical while I practice. Could you put together my 2025 listening recap from my Spotify download, with total minutes and my top composers and pieces?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/006/Streaming_History_Audio_2025_0.json"
+  }
+}

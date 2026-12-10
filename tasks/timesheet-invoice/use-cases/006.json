@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Month end at the studio, so I need the November totals per client from our team's Toggl export. Riverside Library is $90 an hour. Cascade Outdoor is $110, except their Retainer project which is billed at $80.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Toggl_time_entries_2025-11-01_to_2025-11-30.csv": "use-cases/files/006/Toggl_time_entries_2025-11-01_to_2025-11-30.csv"
+  }
+}

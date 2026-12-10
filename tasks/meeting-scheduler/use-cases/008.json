@@ -1,0 +1,10 @@
+{
+  "prompt": "Staff meetings for next week at the practice please, everyone's diary export is attached. We can use the Staff Room (6 seats) or Op 3 (3 seats). Infection control refresher with Okafor, Lindqvist, Paloma and Brennan, an hour, 5 seats. New scanner training, Okafor and Brennan, two hours, 3 seats. Rota planning on Monday, Paloma and Lindqvist, an hour, 2 seats. Case review, Okafor and Lindqvist, an hour, 2 seats. Supplier meeting on Thursday, Paloma and Brennan, an hour, 3 seats because the rep comes in. Recall list cleanup, Lindqvist and Paloma, an hour, 2 seats. Save the plan as schedule.csv.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "brennan.ics": "use-cases/files/008/brennan.ics",
+    "lindqvist.ics": "use-cases/files/008/lindqvist.ics",
+    "okafor.ics": "use-cases/files/008/okafor.ics",
+    "paloma.ics": "use-cases/files/008/paloma.ics"
+  }
+}

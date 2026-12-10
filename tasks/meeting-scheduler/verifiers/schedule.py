@@ -19,12 +19,14 @@ TIME = re.compile(r"(\d{1,2}):00")
 
 def read_busy(case, person):
     """{day code: [busy hours]} from the person's calendar export, <name>.ics, for the week of Monday 7 December
-    2026: each event blocks the whole hours from its start to its end."""
+    2026: each event blocks every whole hour it touches, from the hour it starts in to the hour it ends in (an event
+    from 12:00 to 12:30 blocks 12:00 to 13:00, since meetings start on the hour)."""
     text = (CASES / case / f"{person.lower()}.ics").read_text(encoding="utf-8")
     busy = {}
     for start, end in re.findall(r"DTSTART:(\d{8}T\d{6})\s+DTEND:(\d{8}T\d{6})", text):
         day = DATES[start[:8]]
-        busy.setdefault(day, []).extend(range(int(start[9:11]), int(end[9:11])))
+        last = int(end[9:11]) + (end[11:15] != "0000")  # an event ending at 12:30 still blocks the hour from 12
+        busy.setdefault(day, []).extend(range(int(start[9:11]), last))
     return busy
 
 
@@ -36,14 +38,12 @@ def read_week(case, rooms, meetings_given):
     busy = {person: read_busy(case, person) for person in sorted(people)}
     meetings, titles = [], {}
     for number, (title, attendees, hours, seats, day) in enumerate(meetings_given, start=1):
-        meeting = {"meeting": f"m{number}", "attendees": list(attendees), "hours": hours, "min_capacity": seats,
-                   "day": DAY[day] if day else None}
+        meeting = {"meeting": f"m{number}", "attendees": list(attendees), "hours": hours, "min_capacity": seats, "day": DAY[day] if day else None}
         meeting["open"] = starts(meeting, busy)
         meeting["rooms"] = fitting(meeting, capacities)
         meetings.append(meeting)
         titles[meeting["meeting"]] = title
-    week = {"rooms": [{"room": room, "capacity": seats} for room, seats in capacities.items()], "meetings": meetings,
-            "busy": busy}
+    week = {"rooms": [{"room": room, "capacity": seats} for room, seats in capacities.items()], "meetings": meetings, "busy": busy}
     return week, titles
 
 
@@ -57,8 +57,7 @@ def expected(case, rooms, meetings):
     writer.writerow(["meeting", "day", "start", "end", "room"])
     for placement in schedule:
         start = placement["start"]
-        writer.writerow([titles[placement["meeting"]], NAME[placement["day"]], f"{start}:00",
-                         f"{start + hours[placement['meeting']]}:00", placement["room"]])
+        writer.writerow([titles[placement["meeting"]], NAME[placement["day"]], f"{start}:00", f"{start + hours[placement['meeting']]}:00", placement["room"]])
     return {"schedule.csv": out.getvalue()}
 
 

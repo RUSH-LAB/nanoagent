@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you work out my September invoices from the attached Toggl report? Greenleaf Dental pays $70 an hour, Northside Gym $65 and Atlas Realty $60.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "Toggl_time_entries_2025-09-01_to_2025-09-30.csv": "use-cases/files/003/Toggl_time_entries_2025-09-01_to_2025-09-30.csv"
+  }
+}

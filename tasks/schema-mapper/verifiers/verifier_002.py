@@ -1,10 +1,8 @@
-"""Use case 002 of schema-mapper: crm_dump.csv, the submission's customer export 117."""
+"""Use case 002 of schema-mapper: crm_dump.csv, mapped from its own headers and values."""
 
 from mapping import check_mapping, expected
 
-# The export in the file: the submission's case with this number.
-CASE = 117
-EXPECTED = expected(CASE)
+EXPECTED = expected("002/crm_dump.csv")
 
 
 def check(run):

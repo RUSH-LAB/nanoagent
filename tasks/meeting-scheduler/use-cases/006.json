@@ -1,0 +1,11 @@
+{
+  "prompt": "Can you sort out next week for the studio? Calendars for all five of us are attached. We have the Loft, which seats 6, and Studio B, which seats 3. Brand workshop is Ava, Liam, Noah and Mia for two hours, 4 seats. Client check-in is Ava and Ella, an hour on Tuesday, 2 seats. Portfolio review is Liam, Ella and Mia, an hour, 3 seats. Copy edit is Noah and Ella, an hour, 2 seats. Pitch rehearsal has to be on Thursday, all five of us for two hours, so 5 seats. And Mia wants an hour to herself on Friday for the Invoice run, 1 seat. Save it as schedule.csv.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "ava.ics": "use-cases/files/006/ava.ics",
+    "ella.ics": "use-cases/files/006/ella.ics",
+    "liam.ics": "use-cases/files/006/liam.ics",
+    "mia.ics": "use-cases/files/006/mia.ics",
+    "noah.ics": "use-cases/files/006/noah.ics"
+  }
+}

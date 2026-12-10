@@ -1,0 +1,7 @@
+{
+  "prompt": "I got really into audiobooks this summer and I'm curious what my music looked like from June through the end of August. My Spotify export is attached, can you do a recap with minutes, top artists and top songs?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/009/Streaming_History_Audio_2025_0.json"
+  }
+}
