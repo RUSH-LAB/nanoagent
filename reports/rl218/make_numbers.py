@@ -372,6 +372,28 @@ def comparison(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
     return "\n".join(parts) + "\n", "\n".join(macros) + "\n"
 
 
+def versus(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
+    """Each variant against each rival on the same cases, over all tasks, paired as against the baseline: e.g.
+    \\PiOnepassDeepseekVsDshAccDelta, \\PiOnepassGptVsDshCostLo."""
+    lines = []
+    for model in config.models:
+        for rival in config.rivals:
+            base = [r for t in config.tasks for r in grouped[t, rival, model]]
+            for variant in config.variants:
+                d = paired(base, [r for t in config.tasks for r in grouped[t, variant, model]])
+                name = macro(variant, tag(model), "Vs", rival)
+                values = {
+                    "AccDelta": signed(d["acc"], 1),
+                    "AccLo": signed(d["acc_lo"], 1),
+                    "AccHi": signed(d["acc_hi"], 1),
+                    "CostDelta": signed(d["cost"]),
+                    "CostLo": signed(d["cost_lo"]),
+                    "CostHi": signed(d["cost_hi"]),
+                }
+                lines += [f"\\newcommand{{\\{name}{key}}}{{{value}}}" for key, value in values.items()]
+    return "\n".join(lines) + "\n"
+
+
 def pareto(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
     """pareto.pdf: accuracy against mean cost per run over all tasks, a panel per model: the reference harnesses (their
     Task 0 runs) in grey, the baseline and the variants in colour."""
@@ -451,7 +473,7 @@ def main(config: ReportConfig) -> None:
     tables, macros = comparison(config, whole)
     (HERE / "compare.tex").write_text(tables, encoding="utf-8")
     with (HERE / "numbers.tex").open("a", encoding="utf-8") as out:
-        out.write(macros + anatomy(config, whole) + toolmix(config, whole))
+        out.write(macros + versus(config, whole) + anatomy(config, whole) + toolmix(config, whole))
     pareto(config, whole)
     print(f"wrote numbers.tex, task0.tex, compare.tex, main_plot.pdf and pareto.pdf in {HERE}")
 
