@@ -287,6 +287,10 @@ def anatomy(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
             "FreshShare": f"{100 * money['fresh'] / whole:.0f}",
             "CachedShare": f"{100 * money['cached'] / whole:.0f}",
             "ReasoningShare": f"{100 * reasoning / out:.0f}",
+            # Reasoning is billed as output: the share of the whole cost that is reasoning.
+            "ReasoningCostShare": f"{100 * reasoning * p['output'] / whole:.0f}",
+            # The share of the cost that is input (cached or not), all of which scales with the calls made.
+            "InputShare": f"{100 * (money['fresh'] + money['cached']) / whole:.0f}",
             "CacheHit": f"{100 * cached / (cached + fresh):.0f}",
             "CallsInputCorr": f"{corr:.2f}",
             "Runs": len(made),
