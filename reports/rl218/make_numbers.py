@@ -142,20 +142,32 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
     for task in config.tasks:
         rows, failures = [], []
         for model in config.models:
+            # rl218: every failed run is still listed, but grouped by model and reason (the same reason recurs across
+            # harnesses and repeats), with the harness and case of each; a case that failed in several repeats shows
+            # the count, e.g. 001 (x2).
+            reasons: dict[str, dict[str, list[str]]] = {}
             for harness in config.harnesses:
                 made = grouped[task, harness, model]
                 s = stats(made)
                 rows.append(f"{tex(short(model))} & {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
-                # rl218: a reason may quote a CSV line, with no space to break at: allow a break after each comma.
-                failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {tex(why(r)).replace(',', ',\\allowbreak{}')}" for r in made if not right(r)]
+                for r in made:
+                    if not right(r):
+                        reasons.setdefault(why(r), {}).setdefault(harness, []).append(str(r["run"]["case"]))
+            for reason, harnesses in reasons.items():
+                cases = "; ".join(f"\\texttt{{{tex(h)}}} " + ", ".join(c if n == 1 else f"{c} ($\\times${n})" for c in sorted(set(cs)) for n in [cs.count(c)]) for h, cs in harnesses.items())
+                # A reason may quote a CSV line, with no space to break at: allow a break after each comma.
+                text = tex(reason).replace(",", ",\\allowbreak{}")
+                failures.append(f"\\item {tex(short(model))}: {text} --- {cases}.")
         parts += [
+            # rl218: keep the task's heading on the page of its table.
+            "\\needspace{16\\baselineskip}",
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
             "\\begin{tabular}{llrrrcr}\\toprule",
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
             "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
+            "\\noindent Failures" + (":\n\\begin{itemize}\\small\n" + "\n".join(failures) + "\n\\end{itemize}\n" if failures else ": none.\n"),
         ]
     return "\n".join(parts)
 
