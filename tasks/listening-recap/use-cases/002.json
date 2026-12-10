@@ -1,0 +1,7 @@
+{
+  "prompt": "I feel like all I did in March was listen to podcasts. Can you give me a music recap for March from my Spotify history? Minutes, top artists and top songs.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/002/Streaming_History_Audio_2025_0.json"
+  }
+}

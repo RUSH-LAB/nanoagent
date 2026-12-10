@@ -1,0 +1,79 @@
+﻿User,Email,Client,Project,Task,Description,Billable,Start date,Start time,End date,End time,Duration,Tags
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-01,08:50:00,2025-09-01,10:39:48,01:49:48,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-01,11:07:48,2025-09-01,11:52:11,00:44:23,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-01,12:06:11,2025-09-01,12:41:18,00:35:07,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-01,13:11:18,2025-09-01,15:43:27,02:32:09,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-01,16:21:27,2025-09-01,18:23:01,02:01:34,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-01,18:25:01,2025-09-01,21:22:15,02:57:14,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-02,08:15:00,2025-09-02,09:01:02,00:46:02,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-02,09:28:02,2025-09-02,11:42:49,02:14:47,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-03,08:29:00,2025-09-03,08:48:24,00:19:24,research
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-03,09:19:24,2025-09-03,11:42:39,02:23:15,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-04,08:56:00,2025-09-04,09:21:44,00:25:44,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-04,09:43:44,2025-09-04,10:56:14,01:12:30,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-04,11:30:14,2025-09-04,13:08:48,01:38:34,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-04,13:40:48,2025-09-04,14:56:52,01:16:04,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-04,15:14:52,2025-09-04,16:58:25,01:43:33,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-05,10:26:00,2025-09-05,12:07:33,01:41:33,email
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-05,12:14:33,2025-09-05,13:16:04,01:01:31,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-05,13:23:04,2025-09-05,13:50:48,00:27:44,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-05,13:54:48,2025-09-05,14:00:44,00:05:56,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-05,14:37:44,2025-09-05,15:20:56,00:43:12,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-05,15:57:56,2025-09-05,18:52:12,02:54:16,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-08,09:28:00,2025-09-08,09:32:50,00:04:50,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-08,09:42:50,2025-09-08,12:02:46,02:19:56,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-09,08:36:00,2025-09-09,09:13:55,00:37:55,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,No,2025-09-09,09:42:55,2025-09-09,09:46:51,00:03:56,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,No,2025-09-10,09:15:00,2025-09-10,09:21:00,00:06:00,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-10,09:57:00,2025-09-10,10:37:34,00:40:34,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-10,10:48:34,2025-09-10,11:15:28,00:26:54,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-10,12:02:28,2025-09-10,12:14:28,00:12:00,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-11,10:51:00,2025-09-11,13:18:32,02:27:32,research
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-11,14:05:32,2025-09-11,15:11:44,01:06:12,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-12,08:38:00,2025-09-12,10:19:40,01:41:40,meeting
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-12,11:05:40,2025-09-12,13:16:53,02:11:13,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-12,13:58:53,2025-09-12,16:49:11,02:50:18,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-12,17:27:11,2025-09-12,19:28:09,02:00:58,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-12,20:04:09,2025-09-12,20:11:50,00:07:41,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-12,20:55:50,2025-09-12,21:40:29,00:44:39,meeting
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-15,10:09:00,2025-09-15,11:53:44,01:44:44,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-15,12:19:44,2025-09-15,15:05:08,02:45:24,revisions
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-15,15:46:08,2025-09-15,16:21:24,00:35:16,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-15,16:48:24,2025-09-15,17:22:09,00:33:45,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-16,09:58:00,2025-09-16,11:55:44,01:57:44,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-16,12:24:44,2025-09-16,14:59:38,02:34:54,research
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-16,15:34:38,2025-09-16,16:47:43,01:13:05,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-16,17:32:43,2025-09-16,20:13:59,02:41:16,research
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-17,09:56:00,2025-09-17,10:26:00,00:30:00,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-17,11:11:00,2025-09-17,13:26:43,02:15:43,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-17,13:44:43,2025-09-17,15:39:17,01:54:34,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-17,15:59:17,2025-09-17,17:16:12,01:16:55,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,No,2025-09-18,10:54:00,2025-09-18,13:52:06,02:58:06,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-18,14:21:06,2025-09-18,16:34:41,02:13:35,email
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-19,09:39:00,2025-09-19,11:15:29,01:36:29,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-19,11:58:29,2025-09-19,14:40:01,02:41:32,research
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,No,2025-09-19,15:08:01,2025-09-19,15:10:34,00:02:33,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-19,15:47:34,2025-09-19,18:44:36,02:57:02,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-19,18:58:36,2025-09-19,21:13:04,02:14:28,research
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-22,10:06:00,2025-09-22,12:44:34,02:38:34,email
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-22,13:16:34,2025-09-22,15:36:29,02:19:55,revisions
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-23,10:22:00,2025-09-23,10:25:05,00:03:05,revisions
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-23,10:52:05,2025-09-23,10:56:13,00:04:08,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-23,11:35:13,2025-09-23,14:08:15,02:33:02,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Data checks,Yes,2025-09-23,14:53:15,2025-09-23,15:36:57,00:43:42,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-24,09:47:00,2025-09-24,11:22:06,01:35:06,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-24,11:55:06,2025-09-24,12:40:19,00:45:13,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-25,10:44:00,2025-09-25,11:03:11,00:19:11,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-25,11:28:11,2025-09-25,12:56:29,01:28:18,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,No,2025-09-26,09:05:00,2025-09-26,10:13:06,01:08:06,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-26,10:39:06,2025-09-26,10:45:14,00:06:08,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-26,10:55:14,2025-09-26,12:03:36,01:08:22,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-29,09:59:00,2025-09-29,11:45:06,01:46:06,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Model training,Yes,2025-09-29,11:59:06,2025-09-29,12:43:52,00:44:46,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Write-up,Yes,2025-09-29,12:55:52,2025-09-29,13:00:27,00:04:35,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-29,13:47:27,2025-09-29,15:30:57,01:43:30,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,Chart tweaks,Yes,2025-09-29,15:45:57,2025-09-29,16:37:19,00:51:22,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-30,09:37:00,2025-09-30,11:26:43,01:49:43,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-30,11:45:43,2025-09-30,14:44:15,02:58:32,
+Grace Liu,grace@liudata.co,Tidewater Credit Union,Churn model,,Feature work,Yes,2025-09-30,14:49:15,2025-09-30,16:36:53,01:47:38,
+Grace Liu,grace@liudata.co,Meridian Health,Dashboard,,SQL views,Yes,2025-09-30,16:55:53,2025-09-30,17:39:55,00:44:02,

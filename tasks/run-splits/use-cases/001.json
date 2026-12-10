@@ -1,0 +1,7 @@
+{
+  "prompt": "Did parkrun this morning! Can you give me my km splits from the GPX? My watch says I went out too fast and I want to see it.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "Brockwell_parkrun.gpx": "use-cases/files/001/Brockwell_parkrun.gpx"
+  }
+}

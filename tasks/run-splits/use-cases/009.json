@@ -1,0 +1,7 @@
+{
+  "prompt": "Tempo run in Golden Gate Park. Mile splits please, I want to see if I held pace in the middle section.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Golden_Gate_Park_Tempo.gpx": "use-cases/files/009/Golden_Gate_Park_Tempo.gpx"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "My watch died around 16k into my long run so I finished it on my phone. Both files are attached. Can you put them together and give me the km splits for the whole thing?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Long_run_part_1.gpx": "use-cases/files/006/Long_run_part_1.gpx",
+    "Long_run_part_2.gpx": "use-cases/files/006/Long_run_part_2.gpx"
+  }
+}

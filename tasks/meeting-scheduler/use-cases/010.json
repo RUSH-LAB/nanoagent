@@ -1,0 +1,11 @@
+{
+  "prompt": "New week, new chaos. Jules only started on Monday so there's nothing in their calendar yet, but I've attached everyone's export anyway. Rooms are Fishtank, which seats 4, and Big Table, which seats 8. Onboarding workshop for Jules with Mateo and Wren, three hours, 3 seats. The Customer demo has to be Friday, Sofia, Tariq and Jules, an hour, 3 seats. Roadmap is Sofia, Mateo, Wren and Tariq for two hours, 4 seats. Pricing, Sofia and Tariq, an hour, 2 seats. Design handoff, Wren, Mateo and Jules, an hour, 3 seats. All hands, all five of us, an hour, 5 seats. Hiring debrief on Wednesday, Sofia and Mateo, an hour, 2 seats. schedule.csv please, as many as we can fit.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "jules.ics": "use-cases/files/010/jules.ics",
+    "mateo.ics": "use-cases/files/010/mateo.ics",
+    "sofia.ics": "use-cases/files/010/sofia.ics",
+    "tariq.ics": "use-cases/files/010/tariq.ics",
+    "wren.ics": "use-cases/files/010/wren.ics"
+  }
+}

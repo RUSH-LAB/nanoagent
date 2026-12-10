@@ -1,0 +1,7 @@
+{
+  "prompt": "Interval day on the track. Can you give me per km splits and moving time from my watch file? I paused the watch for every recovery.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Track_Intervals.gpx": "use-cases/files/004/Track_Intervals.gpx"
+  }
+}

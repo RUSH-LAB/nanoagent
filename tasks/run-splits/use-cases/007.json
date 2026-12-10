@@ -1,0 +1,7 @@
+{
+  "prompt": "Chicago Marathon GPX attached! I'd love the full km by km splits, moving time, and which km was my fastest.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Chicago_Marathon.gpx": "use-cases/files/007/Chicago_Marathon.gpx"
+  }
+}
