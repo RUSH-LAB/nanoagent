@@ -1,0 +1,7 @@
+{
+  "prompt": "The lab machine lost power twice yesterday, once during a normal run and again while the database was in the middle of recovering from the first crash. Attached is the log dump from after the second one. When we bring it back up, what will recovery do this time, and what will each page hold once it's done?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "logdump.txt": "use-cases/files/004/logdump.txt"
+  }
+}

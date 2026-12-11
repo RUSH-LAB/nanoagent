@@ -1,0 +1,8 @@
+{
+  "prompt": "Accounting can't reach our partner's API at 198.51.100.20 over HTTPS from the accounting PC, 10.30.1.37. We added an allow rule for that PC on the edge router last week. Configs for both of our routers are attached. Is the allow rule doing its job?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "office-core.txt": "use-cases/files/006/office-core.txt",
+    "office-edge.txt": "use-cases/files/006/office-edge.txt"
+  }
+}

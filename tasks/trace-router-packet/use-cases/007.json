@@ -1,0 +1,9 @@
+{
+  "prompt": "Customers say our website doesn't load. It's published at 203.0.113.10 on HTTPS. Can you trace a request from an outside address, say 198.51.100.77, through our edge and DMZ routers and tell me whether it should reach the server? Configs attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "configs/core-1.cfg": "use-cases/files/007/core-1.cfg",
+    "configs/dmz-1.cfg": "use-cases/files/007/dmz-1.cfg",
+    "configs/inet-edge.cfg": "use-cases/files/007/inet-edge.cfg"
+  }
+}

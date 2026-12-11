@@ -1,0 +1,19 @@
+minidb logdump 0.9 -- wal.0002 (crash image)
+------------------------------------------------------------------------
+   LSN  PREV  XID  TYPE        PAGE  BEFORE  AFTER  UNDONXT
+    10     -  T1   UPDATE      P1        12     13
+    20     -  T2   UPDATE      P2        24     25
+    30    10  T1   UPDATE      P3        36     37
+    40    30  T1   COMMIT
+    50    40  T1   END
+    60     -  T3   UPDATE      P4        48     47
+    70    20  T2   UPDATE      P2        25     26
+    80    60  T3   COMMIT
+    90     -  -    CKPT_BEGIN
+   100     -  -    CKPT_END
+                                xact: T2 running last=70; T3 committed last=80
+                                dpt:  none
+   110    80  T3   END
+   120    70  T2   ABORT
+------------------------------------------------------------------------
+-- 12 records, tail at LSN 120

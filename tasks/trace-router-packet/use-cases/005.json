@@ -1,0 +1,10 @@
+{
+  "prompt": "The carrier shut down their side of our MPLS circuit for maintenance about an hour ago. Can HQ still get to the web tier in the data center, say 10.10.3.25 to 10.80.5.40 over HTTPS? Current configs from all four routers are attached. Which way does it go now?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "router-configs/DC-2.cfg": "use-cases/files/005/DC-2.cfg",
+    "router-configs/HQ-1.cfg": "use-cases/files/005/HQ-1.cfg",
+    "router-configs/MPLS-1.cfg": "use-cases/files/005/MPLS-1.cfg",
+    "router-configs/VPN-1.cfg": "use-cases/files/005/VPN-1.cfg"
+  }
+}

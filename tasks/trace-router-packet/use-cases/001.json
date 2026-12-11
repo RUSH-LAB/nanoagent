@@ -1,0 +1,10 @@
+{
+  "prompt": "One of our branch users at 10.20.4.37 says she can't open the file share on 172.16.8.10. Before I hand this to the server team I want to rule out the network. The running configs of every router between the branch and the data center are attached. Which way does her traffic go, and does it actually get there?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "configs/BR-1.txt": "use-cases/files/001/BR-1.txt",
+    "configs/CORE-1.txt": "use-cases/files/001/CORE-1.txt",
+    "configs/DC-1.txt": "use-cases/files/001/DC-1.txt",
+    "configs/WAN-1.txt": "use-cases/files/001/WAN-1.txt"
+  }
+}

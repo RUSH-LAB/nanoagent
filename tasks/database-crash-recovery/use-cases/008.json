@@ -1,0 +1,7 @@
+{
+  "prompt": "This is the write ahead log from a longer stress run of our storage engine, right before I pulled the plug on it. What should restart recovery end up doing, and what should every page read once it finishes?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "wal.jsonl": "use-cases/files/008/wal.jsonl"
+  }
+}

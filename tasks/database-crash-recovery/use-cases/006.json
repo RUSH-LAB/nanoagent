@@ -1,0 +1,7 @@
+{
+  "prompt": "pset 7 question 3 is attached. I'm pretty sure T3 gets rolled back but I don't trust my analysis pass. can you go through recovery for it and give me the losers, the redo LSN, what gets undone and the final page values",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "pset7-q3.txt": "use-cases/files/006/pset7-q3.txt"
+  }
+}

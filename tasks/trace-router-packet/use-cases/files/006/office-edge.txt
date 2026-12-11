@@ -1,0 +1,68 @@
+Building configuration...
+
+Current configuration : 1296 bytes
+!
+! Last configuration change at 14:02:11 CST Tue Dec 8 2026 by netadmin
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname OFFICE-EDGE
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description to OFFICE-CORE
+ ip address 10.30.255.2 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description ISP fiber
+ ip address 203.0.113.2 255.255.255.248
+ ip nat outside
+ ip access-group PARTNER-OUT out
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip nat inside source static 10.30.1.37 203.0.113.37
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 10.30.0.0 255.255.0.0 10.30.255.1
+!
+ip access-list extended PARTNER-OUT
+ remark partner API allowlisted for accounting PC only
+ 10 permit tcp host 10.30.1.37 host 198.51.100.20 eq 443
+ 20 permit tcp 203.0.113.0 0.0.0.7 any eq www
+ 30 deny ip any host 198.51.100.20
+ 40 permit ip any any
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

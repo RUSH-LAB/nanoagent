@@ -1,0 +1,7 @@
+{
+  "prompt": "Our recovery code finishes instantly on the attached dump and leaves every page exactly as it was on disk. Is that right? What should recovery actually do with this log?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "logdump.txt": "use-cases/files/010/logdump.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Message from my teammate: our crash test with periodic checkpoints fails on this dump and the reference solution isn't posted until Monday. Could you work out what recovery should actually do with it, so we can tell whether our analysis pass or our undo pass is the broken one?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "logdump.txt": "use-cases/files/007/logdump.txt"
+  }
+}

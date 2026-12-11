@@ -1,0 +1,7 @@
+{
+  "prompt": "we wrote a little key value store with a write ahead log for our databases class and i killed the process mid run to test recovery. the log is in the folder. what should restart recovery do with it? my implementation rolls back everything T3 ever did and i'm not convinced that's right",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "wal.jsonl": "use-cases/files/002/wal.jsonl"
+  }
+}

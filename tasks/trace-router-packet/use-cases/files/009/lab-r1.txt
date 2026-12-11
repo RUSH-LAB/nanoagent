@@ -1,0 +1,66 @@
+Building configuration...
+
+Current configuration : 1147 bytes
+!
+! Last configuration change at 21:40:03 CST Thu Dec 10 2026 by me
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname LAB-R1
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name home.arpa
+!
+interface GigabitEthernet0/0
+ description trunk to lab switch
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ description VLAN 10 workstations
+ encapsulation dot1Q 10
+ ip address 10.0.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description VLAN 20 servers
+ encapsulation dot1Q 20
+ ip address 10.0.20.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description to LAB-R2
+ ip address 10.0.99.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 10.0.32.0 255.255.240.0 10.0.99.2
+ip route 10.0.40.0 255.255.255.0 10.0.99.2
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

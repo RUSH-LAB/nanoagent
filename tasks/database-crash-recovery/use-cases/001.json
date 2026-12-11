@@ -1,0 +1,7 @@
+{
+  "prompt": "Our minidb project crashed during the recovery test and the grader only gives us the log dump, which is attached. Before I touch our recovery code I want to know what correct ARIES recovery does with this log: who gets rolled back, where redo starts, which updates get undone and in what order, and what every page ends up holding.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "logdump.txt": "use-cases/files/001/logdump.txt"
+  }
+}

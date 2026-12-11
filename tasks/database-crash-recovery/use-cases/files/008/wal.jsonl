@@ -1,0 +1,44 @@
+{"lsn": 1001, "type": "update", "txn": "T1", "prev_lsn": null, "page": "P1", "old": 100, "new": 101}
+{"lsn": 1002, "type": "update", "txn": "T2", "prev_lsn": null, "page": "P2", "old": 200, "new": 210}
+{"lsn": 1003, "type": "update", "txn": "T3", "prev_lsn": null, "page": "P3", "old": 300, "new": 290}
+{"lsn": 1004, "type": "update", "txn": "T1", "prev_lsn": 1001, "page": "P4", "old": 400, "new": 404}
+{"lsn": 1005, "type": "commit", "txn": "T1", "prev_lsn": 1004}
+{"lsn": 1006, "type": "end", "txn": "T1", "prev_lsn": 1005}
+{"lsn": 1007, "type": "update", "txn": "T4", "prev_lsn": null, "page": "P5", "old": 500, "new": 520}
+{"lsn": 1008, "type": "update", "txn": "T2", "prev_lsn": 1002, "page": "P6", "old": 600, "new": 590}
+{"lsn": 1009, "type": "update", "txn": "T5", "prev_lsn": null, "page": "P7", "old": 700, "new": 707}
+{"lsn": 1010, "type": "update", "txn": "T3", "prev_lsn": 1003, "page": "P8", "old": 800, "new": 808}
+{"lsn": 1011, "type": "commit", "txn": "T2", "prev_lsn": 1008}
+{"lsn": 1012, "type": "end", "txn": "T2", "prev_lsn": 1011}
+{"lsn": 1013, "type": "update", "txn": "T6", "prev_lsn": null, "page": "P1", "old": 101, "new": 111}
+{"lsn": 1014, "type": "update", "txn": "T4", "prev_lsn": 1007, "page": "P9", "old": 900, "new": 950}
+{"lsn": 1015, "type": "update", "txn": "T5", "prev_lsn": 1009, "page": "P10", "old": 1000, "new": 1010}
+{"lsn": 1016, "type": "commit", "txn": "T5", "prev_lsn": 1015}
+{"lsn": 1017, "type": "end", "txn": "T5", "prev_lsn": 1016}
+{"lsn": 1018, "type": "begin_checkpoint"}
+{"lsn": 1019, "type": "update", "txn": "T3", "prev_lsn": 1010, "page": "P11", "old": 1100, "new": 1100}
+{"lsn": 1020, "type": "update", "txn": "T6", "prev_lsn": 1013, "page": "P2", "old": 210, "new": 222}
+{"lsn": 1021, "type": "end_checkpoint", "txn_table": [{"txn": "T3", "status": "running", "last_lsn": 1010}, {"txn": "T4", "status": "running", "last_lsn": 1014}, {"txn": "T6", "status": "running", "last_lsn": 1013}], "dirty_pages": [{"page": "P3", "rec_lsn": 1003}, {"page": "P5", "rec_lsn": 1007}, {"page": "P6", "rec_lsn": 1008}, {"page": "P7", "rec_lsn": 1009}, {"page": "P8", "rec_lsn": 1010}, {"page": "P1", "rec_lsn": 1013}, {"page": "P9", "rec_lsn": 1014}, {"page": "P10", "rec_lsn": 1015}]}
+{"lsn": 1022, "type": "update", "txn": "T7", "prev_lsn": null, "page": "P4", "old": 404, "new": 444}
+{"lsn": 1023, "type": "update", "txn": "T4", "prev_lsn": 1014, "page": "P5", "old": 520, "new": 530}
+{"lsn": 1024, "type": "abort", "txn": "T3", "prev_lsn": 1019}
+{"lsn": 1025, "type": "clr", "txn": "T3", "prev_lsn": 1024, "page": "P11", "new": 1100, "undo_next_lsn": 1010}
+{"lsn": 1026, "type": "update", "txn": "T8", "prev_lsn": null, "page": "P12", "old": 1200, "new": 1212}
+{"lsn": 1027, "type": "update", "txn": "T6", "prev_lsn": 1020, "page": "P6", "old": 590, "new": 600}
+{"lsn": 1028, "type": "commit", "txn": "T6", "prev_lsn": 1027}
+{"lsn": 1029, "type": "end", "txn": "T6", "prev_lsn": 1028}
+{"lsn": 1030, "type": "update", "txn": "T9", "prev_lsn": null, "page": "P6", "old": 600, "new": 606}
+{"lsn": 1031, "type": "update", "txn": "T7", "prev_lsn": 1022, "page": "P7", "old": 707, "new": 777}
+{"lsn": 1032, "type": "update", "txn": "T4", "prev_lsn": 1023, "page": "P10", "old": 1010, "new": 1020}
+{"lsn": 1033, "type": "update", "txn": "T8", "prev_lsn": 1026, "page": "P2", "old": 222, "new": 230}
+{"lsn": 1034, "type": "commit", "txn": "T8", "prev_lsn": 1033}
+{"lsn": 1035, "type": "update", "txn": "T9", "prev_lsn": 1030, "page": "P1", "old": 111, "new": 115}
+{"lsn": 1036, "type": "clr", "txn": "T3", "prev_lsn": 1025, "page": "P8", "new": 800, "undo_next_lsn": 1003}
+{"lsn": 1037, "type": "update", "txn": "T10", "prev_lsn": null, "page": "P2", "old": 230, "new": 225}
+{"lsn": 1038, "type": "update", "txn": "T7", "prev_lsn": 1031, "page": "P4", "old": 444, "new": 449}
+{"lsn": 1039, "type": "commit", "txn": "T7", "prev_lsn": 1038}
+{"lsn": 1040, "type": "end", "txn": "T7", "prev_lsn": 1039}
+{"lsn": 1041, "type": "update", "txn": "T10", "prev_lsn": 1037, "page": "P12", "old": 1212, "new": 1220}
+{"lsn": 1042, "type": "update", "txn": "T9", "prev_lsn": 1035, "page": "P6", "old": 606, "new": 611}
+{"lsn": 1043, "type": "update", "txn": "T4", "prev_lsn": 1032, "page": "P10", "old": 1020, "new": 1030}
+{"lsn": 1044, "type": "update", "txn": "T10", "prev_lsn": 1041, "page": "P7", "old": 777, "new": 780}
