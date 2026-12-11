@@ -1,9 +1,7 @@
 {
-  "prompt": "My tracker only lets me export one month at a time, so here are October, November and December for my Seattle to Tokyo watch, target $780. Over the whole three months, which checks should have sent an alert?",
+  "prompt": "Tracking Seattle to Tokyo for a trip next spring with a $780 target. The tracker log runs from December through the end of February and is attached. Which checks should have sent an alert?",
   "verifier": "verifiers/verifier_010.py",
   "files": {
-    "export_october.csv": "use-cases/files/010/export_october.csv",
-    "export_november.csv": "use-cases/files/010/export_november.csv",
-    "export_december.csv": "use-cases/files/010/export_december.csv"
+    "fare_history.csv": "use-cases/files/010/fare_history.csv"
   }
 }
