@@ -4,12 +4,14 @@
    "version": "0.7.0+5bc0399e",
    "runs_per_repeat": [
     100,
+    100,
     100
    ]
   },
   "nanoagent-bloom": {
    "version": "0.7.0+5bc0399e",
    "runs_per_repeat": [
+    100,
     100,
     100
    ]
@@ -63,130 +65,132 @@
   "Seed": 580,
   "CachedRatio": 2.0,
   "AllCases": 100,
-  "AllOffAccuracy": 53.0,
+  "AllOffAccuracy": 52.0,
   "AllOnAccuracy": 46.0,
-  "AllDiff": -7.0,
-  "AllDiffLow": -11.5,
-  "AllDiffHigh": -2.5,
-  "AllSignBetter": 6,
-  "AllSignWorse": 19,
-  "AllSignP": 0.01463329792022705,
-  "AllInputChange": -24.397521597428216,
-  "AllInputChangeLow": -29.250905507412806,
-  "AllInputChangeHigh": -19.17125729467548,
-  "AllBilledChange": -21.512855548820774,
+  "AllDiff": -5.999999999999999,
+  "AllDiffLow": -10.666666666666666,
+  "AllDiffHigh": -1.6666666666666663,
+  "AllSignBetter": 12,
+  "AllSignWorse": 27,
+  "AllSignP": 0.023702702470473014,
+  "AllInputChange": -21.605865292891522,
+  "AllInputChangeLow": -25.210431509466012,
+  "AllInputChangeHigh": -17.98290379222569,
+  "AllBilledChange": -19.240837591293015,
   "AllBilledFirstChange": -21.55909749409115,
-  "AllColdChange": -20.927499665784943,
-  "AllSecondsChange": -13.2593519057575,
-  "AllOutputChange": -2.619356738452483,
-  "AllModelCallsChange": -7.910750507099385,
+  "AllColdChange": -19.31373860949662,
+  "AllSecondsChange": -11.622349536117937,
+  "AllOutputChange": -3.0063369529480077,
+  "AllModelCallsChange": -5.593451568894958,
   "AllPromptChange": -17.953718574846754,
   "LargeCases": 70,
-  "LargeOffAccuracy": 57.14285714285714,
-  "LargeOnAccuracy": 47.14285714285714,
-  "LargeDiff": -10.0,
-  "LargeDiffLow": -15.714285714285714,
-  "LargeDiffHigh": -4.285714285714286,
-  "LargeSignBetter": 3,
-  "LargeSignWorse": 16,
-  "LargeSignP": 0.004425048828125,
-  "LargeInputChange": -26.118114717074548,
-  "LargeInputChangeLow": -31.837936125620068,
-  "LargeInputChangeHigh": -20.02508532180658,
-  "LargeBilledChange": -23.20969703433191,
+  "LargeOffAccuracy": 54.761904761904766,
+  "LargeOnAccuracy": 47.61904761904761,
+  "LargeDiff": -7.142857142857142,
+  "LargeDiffLow": -12.857142857142856,
+  "LargeDiffHigh": -1.4285714285714286,
+  "LargeSignBetter": 7,
+  "LargeSignWorse": 19,
+  "LargeSignP": 0.028959274291992188,
+  "LargeInputChange": -23.949147542430026,
+  "LargeInputChangeLow": -28.184583151475596,
+  "LargeInputChangeHigh": -19.68221379797166,
+  "LargeBilledChange": -21.138900979114638,
   "LargeBilledFirstChange": -23.487120463423985,
-  "LargeColdChange": -22.39396297107129,
-  "LargeSecondsChange": 0.19535182923551275,
-  "LargeOutputChange": -3.692724737452835,
-  "LargeModelCallsChange": -7.692307692307687,
+  "LargeColdChange": -20.904626016109606,
+  "LargeSecondsChange": -6.112855996091682,
+  "LargeOutputChange": -3.747767622649434,
+  "LargeModelCallsChange": -5.999999999999995,
   "LargePromptChange": -18.53811380434136,
   "SmallCases": 30,
-  "SmallOffAccuracy": 43.333333333333336,
-  "SmallOnAccuracy": 43.333333333333336,
-  "SmallDiff": 0.0,
-  "SmallDiffLow": -6.666666666666667,
-  "SmallDiffHigh": 6.666666666666667,
-  "SmallSignBetter": 3,
-  "SmallSignWorse": 3,
-  "SmallSignP": 1.0,
-  "SmallInputChange": -20.225360881648246,
-  "SmallInputChangeLow": -29.527607913036256,
-  "SmallInputChangeHigh": -10.24596126455567,
-  "SmallBilledChange": -11.13134326146018,
+  "SmallOffAccuracy": 45.55555555555556,
+  "SmallOnAccuracy": 42.22222222222222,
+  "SmallDiff": -3.3333333333333326,
+  "SmallDiffLow": -9.999999999999998,
+  "SmallDiffHigh": 3.3333333333333344,
+  "SmallSignBetter": 5,
+  "SmallSignWorse": 8,
+  "SmallSignP": 0.5810546875,
+  "SmallInputChange": -15.85356886974283,
+  "SmallInputChangeLow": -21.939132161286988,
+  "SmallInputChangeHigh": -9.306643751955212,
+  "SmallBilledChange": -7.837232801417848,
   "SmallBilledFirstChange": -9.53227181904145,
-  "SmallColdChange": -11.486518450771788,
-  "SmallSecondsChange": -44.565920826290906,
-  "SmallOutputChange": -0.2709448936487946,
-  "SmallModelCallsChange": -8.387096774193548,
+  "SmallColdChange": -9.249656289237462,
+  "SmallSecondsChange": -24.86653534456741,
+  "SmallOutputChange": -1.3868372366515058,
+  "SmallModelCallsChange": -4.72103004291845,
   "SmallPromptChange": -12.898825762068554,
   "MarginMet": "no",
   "Verdict": "a loss is detected, and one above 5 points is not ruled out",
-  "NanoagentRuns": 200,
-  "NanoagentRight": 106,
+  "NanoagentRuns": 300,
+  "NanoagentRight": 156,
   "NanoagentErrors": 0,
-  "NanoagentAccuracy": 53.0,
-  "NanoagentInput": 24591.76,
-  "NanoagentCachedShare": 38.96199377352414,
-  "NanoagentOutputDollarShare": 14.774851893893914,
-  "NanoagentOutput": 747.13,
-  "NanoagentReasoning": 641.745,
-  "NanoagentModelCalls": 2.465,
-  "NanoagentToolCalls": 1.465,
-  "NanoagentSeconds": 32.76467067377758,
-  "NanoagentBilled": 0.00085965058,
-  "NanoagentBilledTotal": 0.171930116,
+  "NanoagentAccuracy": 52.0,
+  "NanoagentInput": 24251.946666666667,
+  "NanoagentCachedShare": 39.18552792463121,
+  "NanoagentOutputDollarShare": 14.848719479903805,
+  "NanoagentOutput": 740.1033333333334,
+  "NanoagentReasoning": 634.2033333333334,
+  "NanoagentModelCalls": 2.4433333333333334,
+  "NanoagentToolCalls": 1.4433333333333334,
+  "NanoagentSeconds": 29.276778125582496,
+  "NanoagentBilled": 0.0008473294066666667,
+  "NanoagentBilledTotal": 0.254198822,
   "NanoagentBilledFirst": 0.00087335539,
-  "NanoagentCold": 0.0010369072199999999,
-  "NanoagentPerRight": 0.0016219822264150942,
+  "NanoagentCold": 0.0010231395933333334,
+  "NanoagentPerRight": 0.0016294796282051282,
   "NanoagentPolicyReads": 0,
   "NanoagentRightRepeatOne": 51,
   "NanoagentRightRepeatTwo": 55,
-  "NanoagentFlips": 22,
-  "NanoagentAccuracyFinished": 53.0,
-  "NanoagentAccuracyCase": 53.0,
-  "NanoagentAccuracyLow": 45.0,
-  "NanoagentAccuracyHigh": 61.0,
-  "NanoagentLargeAccuracyCase": 57.142857142857146,
-  "NanoagentLargeAccuracyLow": 47.857142857142854,
-  "NanoagentLargeAccuracyHigh": 66.42857142857143,
-  "NanoagentSmallAccuracyCase": 43.333333333333336,
-  "NanoagentSmallAccuracyLow": 28.333333333333332,
-  "NanoagentSmallAccuracyHigh": 58.333333333333336,
+  "NanoagentRightRepeatThree": 50,
+  "NanoagentFlips": 35,
+  "NanoagentAccuracyFinished": 52.0,
+  "NanoagentAccuracyCase": 52.0,
+  "NanoagentAccuracyLow": 44.33333333333333,
+  "NanoagentAccuracyHigh": 59.666666666666664,
+  "NanoagentLargeAccuracyCase": 54.76190476190476,
+  "NanoagentLargeAccuracyLow": 45.714285714285715,
+  "NanoagentLargeAccuracyHigh": 63.80952380952381,
+  "NanoagentSmallAccuracyCase": 45.55555555555555,
+  "NanoagentSmallAccuracyLow": 32.22222222222222,
+  "NanoagentSmallAccuracyHigh": 58.888888888888886,
   "NanoagentVersion": "0.7.0+5bc0399e",
-  "NanoagentRepeats": 2,
-  "NanoagentBloomRuns": 200,
-  "NanoagentBloomRight": 92,
+  "NanoagentRepeats": 3,
+  "NanoagentBloomRuns": 300,
+  "NanoagentBloomRight": 138,
   "NanoagentBloomErrors": 0,
   "NanoagentBloomAccuracy": 46.0,
-  "NanoagentBloomInput": 18816.845,
-  "NanoagentBloomCachedShare": 41.70882525736913,
-  "NanoagentBloomOutputDollarShare": 18.33146805865054,
-  "NanoagentBloomOutput": 727.56,
-  "NanoagentBloomReasoning": 620.755,
-  "NanoagentBloomModelCalls": 2.27,
-  "NanoagentBloomToolCalls": 1.27,
-  "NanoagentBloomSeconds": 28.420287688378885,
-  "NanoagentBloomBilled": 0.0006747151925,
-  "NanoagentBloomBilledTotal": 0.1349430385,
+  "NanoagentBloomInput": 19013.46,
+  "NanoagentBloomCachedShare": 40.15276546194117,
+  "NanoagentBloomOutputDollarShare": 17.83366309107125,
+  "NanoagentBloomOutput": 717.8533333333334,
+  "NanoagentBloomReasoning": 610.65,
+  "NanoagentBloomModelCalls": 2.3066666666666666,
+  "NanoagentBloomToolCalls": 1.3066666666666666,
+  "NanoagentBloomSeconds": 25.874128638913582,
+  "NanoagentBloomBilled": 0.0006842961316666666,
+  "NanoagentBloomBilledTotal": 0.2052888395,
   "NanoagentBloomBilledFirst": 0.00068506785,
-  "NanoagentBloomCold": 0.0008199084649999999,
-  "NanoagentBloomPerRight": 0.0014667721576086957,
-  "NanoagentBloomPolicyReads": 0,
+  "NanoagentBloomCold": 0.0008255330866666666,
+  "NanoagentBloomPerRight": 0.001487600286231884,
+  "NanoagentBloomPolicyReads": 1,
   "NanoagentBloomRightRepeatOne": 45,
   "NanoagentBloomRightRepeatTwo": 47,
-  "NanoagentBloomFlips": 16,
+  "NanoagentBloomRightRepeatThree": 46,
+  "NanoagentBloomFlips": 26,
   "NanoagentBloomAccuracyFinished": 46.0,
   "NanoagentBloomAccuracyCase": 46.0,
-  "NanoagentBloomAccuracyLow": 37.5,
-  "NanoagentBloomAccuracyHigh": 54.5,
-  "NanoagentBloomLargeAccuracyCase": 47.142857142857146,
-  "NanoagentBloomLargeAccuracyLow": 37.142857142857146,
-  "NanoagentBloomLargeAccuracyHigh": 57.142857142857146,
-  "NanoagentBloomSmallAccuracyCase": 43.333333333333336,
-  "NanoagentBloomSmallAccuracyLow": 28.333333333333332,
-  "NanoagentBloomSmallAccuracyHigh": 58.333333333333336,
+  "NanoagentBloomAccuracyLow": 38.0,
+  "NanoagentBloomAccuracyHigh": 54.33333333333333,
+  "NanoagentBloomLargeAccuracyCase": 47.61904761904762,
+  "NanoagentBloomLargeAccuracyLow": 38.095238095238095,
+  "NanoagentBloomLargeAccuracyHigh": 57.14285714285714,
+  "NanoagentBloomSmallAccuracyCase": 42.22222222222222,
+  "NanoagentBloomSmallAccuracyLow": 26.666666666666664,
+  "NanoagentBloomSmallAccuracyHigh": 57.77777777777778,
   "NanoagentBloomVersion": "0.7.0+5bc0399e",
-  "NanoagentBloomRepeats": 2,
+  "NanoagentBloomRepeats": 3,
   "NanoagentAirRuns": 100,
   "NanoagentAirRight": 47,
   "NanoagentAirErrors": 0,
@@ -315,165 +319,165 @@
   "PiSmallAccuracyHigh": 50.0,
   "PiVersion": "1.8.0",
   "PiRepeats": 1,
-  "NanoagentVsCodexInputChange": -26.41967108146965,
-  "NanoagentVsCodexBilledChange": -37.95138693479618,
-  "NanoagentVsCodexColdChange": -30.15276660378394,
-  "NanoagentVsCodexSecondsChange": -42.121312880893,
-  "NanoagentVsCodexPoints": 16.0,
-  "NanoagentVsPiInputChange": -4.0491557788395856,
-  "NanoagentVsPiBilledChange": -14.167599408410325,
-  "NanoagentVsPiColdChange": -5.056723016743614,
-  "NanoagentVsPiSecondsChange": 14.928050567100426,
-  "NanoagentVsPiPoints": 18.0,
-  "NanoagentBloomVsCodexInputChange": -43.69863546533459,
-  "NanoagentBloomVsCodexBilledChange": -51.29981543356021,
-  "NanoagentBloomVsCodexColdChange": -44.7700461393371,
-  "NanoagentBloomVsCodexSecondsChange": -49.79565168444774,
+  "NanoagentVsCodexInputChange": -27.43641721259523,
+  "NanoagentVsCodexBilledChange": -38.84071538341923,
+  "NanoagentVsCodexColdChange": -31.080169378642264,
+  "NanoagentVsCodexSecondsChange": -48.28266403598377,
+  "NanoagentVsCodexPoints": 15.0,
+  "NanoagentVsPiInputChange": -5.375021687214576,
+  "NanoagentVsPiBilledChange": -15.397815393729708,
+  "NanoagentVsPiColdChange": -6.317340714067965,
+  "NanoagentVsPiSecondsChange": 2.6936321246653128,
+  "NanoagentVsPiPoints": 17.0,
+  "NanoagentBloomVsCodexInputChange": -43.11034912998012,
+  "NanoagentBloomVsCodexBilledChange": -50.608274008492195,
+  "NanoagentBloomVsCodexColdChange": -44.39116531495911,
+  "NanoagentBloomVsCodexSecondsChange": -54.29343359249017,
   "NanoagentBloomVsCodexPoints": 9.0,
-  "NanoagentBloomVsPiInputChange": -26.581417380101236,
-  "NanoagentBloomVsPiBilledChange": -32.632599761764205,
-  "NanoagentBloomVsPiColdChange": -24.925976990099873,
-  "NanoagentBloomVsPiSecondsChange": -0.31066409601835376,
+  "NanoagentBloomVsPiInputChange": -25.8142752464539,
+  "NanoagentBloomVsPiBilledChange": -31.675984332508065,
+  "NanoagentBloomVsPiColdChange": -24.410964650978194,
+  "NanoagentBloomVsPiSecondsChange": -9.241780752198391,
   "NanoagentBloomVsPiPoints": 11.0,
-  "AlaskaAamSixZeroFlightPolicyNanoagentRuns": 20,
-  "AlaskaAamSixZeroFlightPolicyNanoagentRight": 13,
-  "AlaskaAamSixZeroFlightPolicyNanoagentInput": 43146.95,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBilled": 0.00144279335,
-  "AlaskaAamSixZeroFlightPolicyNanoagentSeconds": 28.384551070834277,
-  "AlaskaAamSixZeroFlightPolicyNanoagentModelCalls": 2.85,
+  "AlaskaAamSixZeroFlightPolicyNanoagentRuns": 30,
+  "AlaskaAamSixZeroFlightPolicyNanoagentRight": 20,
+  "AlaskaAamSixZeroFlightPolicyNanoagentInput": 40372.26666666667,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBilled": 0.0013403610000000002,
+  "AlaskaAamSixZeroFlightPolicyNanoagentSeconds": 29.624013099992105,
+  "AlaskaAamSixZeroFlightPolicyNanoagentModelCalls": 2.6666666666666665,
   "AlaskaAamSixZeroFlightPolicyNanoagentPrompt": 14828.8,
-  "IpaFlightPolicyNanoagentRuns": 20,
-  "IpaFlightPolicyNanoagentRight": 13,
-  "IpaFlightPolicyNanoagentInput": 34866.85,
-  "IpaFlightPolicyNanoagentBilled": 0.00116416525,
-  "IpaFlightPolicyNanoagentSeconds": 54.04775970204791,
-  "IpaFlightPolicyNanoagentModelCalls": 2.3,
+  "IpaFlightPolicyNanoagentRuns": 30,
+  "IpaFlightPolicyNanoagentRight": 19,
+  "IpaFlightPolicyNanoagentInput": 34349.53333333333,
+  "IpaFlightPolicyNanoagentBilled": 0.0011354592,
+  "IpaFlightPolicyNanoagentSeconds": 43.31089449436792,
+  "IpaFlightPolicyNanoagentModelCalls": 2.2666666666666666,
   "IpaFlightPolicyNanoagentPrompt": 14817.4,
-  "BlackbaudFlightPolicyNanoagentRuns": 20,
-  "BlackbaudFlightPolicyNanoagentRight": 15,
-  "BlackbaudFlightPolicyNanoagentInput": 41421.15,
-  "BlackbaudFlightPolicyNanoagentBilled": 0.00143603055,
-  "BlackbaudFlightPolicyNanoagentSeconds": 35.48822675429983,
-  "BlackbaudFlightPolicyNanoagentModelCalls": 3.0,
+  "BlackbaudFlightPolicyNanoagentRuns": 30,
+  "BlackbaudFlightPolicyNanoagentRight": 21,
+  "BlackbaudFlightPolicyNanoagentInput": 40980.066666666666,
+  "BlackbaudFlightPolicyNanoagentBilled": 0.0014141167333333335,
+  "BlackbaudFlightPolicyNanoagentSeconds": 32.73767763490129,
+  "BlackbaudFlightPolicyNanoagentModelCalls": 2.966666666666667,
   "BlackbaudFlightPolicyNanoagentPrompt": 13400,
-  "TamuccFlightPolicyNanoagentRuns": 20,
-  "TamuccFlightPolicyNanoagentRight": 8,
-  "TamuccFlightPolicyNanoagentInput": 27920.85,
-  "TamuccFlightPolicyNanoagentBilled": 0.0009373046499999999,
-  "TamuccFlightPolicyNanoagentSeconds": 30.69248788759869,
-  "TamuccFlightPolicyNanoagentModelCalls": 2.3,
+  "TamuccFlightPolicyNanoagentRuns": 30,
+  "TamuccFlightPolicyNanoagentRight": 12,
+  "TamuccFlightPolicyNanoagentInput": 28730.3,
+  "TamuccFlightPolicyNanoagentBilled": 0.0009716671,
+  "TamuccFlightPolicyNanoagentSeconds": 27.389064237599573,
+  "TamuccFlightPolicyNanoagentModelCalls": 2.3666666666666667,
   "TamuccFlightPolicyNanoagentPrompt": 11875.8,
-  "NebraskaFlightPolicyNanoagentRuns": 20,
-  "NebraskaFlightPolicyNanoagentRight": 15,
-  "NebraskaFlightPolicyNanoagentInput": 23224.65,
-  "NebraskaFlightPolicyNanoagentBilled": 0.0007985267500000001,
-  "NebraskaFlightPolicyNanoagentSeconds": 24.49581756659318,
-  "NebraskaFlightPolicyNanoagentModelCalls": 2.45,
+  "NebraskaFlightPolicyNanoagentRuns": 30,
+  "NebraskaFlightPolicyNanoagentRight": 22,
+  "NebraskaFlightPolicyNanoagentInput": 23406.533333333333,
+  "NebraskaFlightPolicyNanoagentBilled": 0.0008092134666666667,
+  "NebraskaFlightPolicyNanoagentSeconds": 25.53647905826025,
+  "NebraskaFlightPolicyNanoagentModelCalls": 2.466666666666667,
   "NebraskaFlightPolicyNanoagentPrompt": 9203.5,
-  "EnergyCorporateFlightBookingNanoagentRuns": 20,
-  "EnergyCorporateFlightBookingNanoagentRight": 7,
-  "EnergyCorporateFlightBookingNanoagentInput": 20107,
-  "EnergyCorporateFlightBookingNanoagentBilled": 0.0006780568,
-  "EnergyCorporateFlightBookingNanoagentSeconds": 25.673973152055986,
-  "EnergyCorporateFlightBookingNanoagentModelCalls": 1.7,
+  "EnergyCorporateFlightBookingNanoagentRuns": 30,
+  "EnergyCorporateFlightBookingNanoagentRight": 8,
+  "EnergyCorporateFlightBookingNanoagentInput": 19690.766666666666,
+  "EnergyCorporateFlightBookingNanoagentBilled": 0.0006718480333333333,
+  "EnergyCorporateFlightBookingNanoagentSeconds": 22.98053897510399,
+  "EnergyCorporateFlightBookingNanoagentModelCalls": 1.6666666666666667,
   "EnergyCorporateFlightBookingNanoagentPrompt": 11309.9,
-  "ShippingCompanyFlightBookingNanoagentRuns": 20,
-  "ShippingCompanyFlightBookingNanoagentRight": 9,
-  "ShippingCompanyFlightBookingNanoagentInput": 10902.4,
-  "ShippingCompanyFlightBookingNanoagentBilled": 0.0004544595,
-  "ShippingCompanyFlightBookingNanoagentSeconds": 34.398338158353,
-  "ShippingCompanyFlightBookingNanoagentModelCalls": 2.1,
+  "ShippingCompanyFlightBookingNanoagentRuns": 30,
+  "ShippingCompanyFlightBookingNanoagentRight": 16,
+  "ShippingCompanyFlightBookingNanoagentInput": 11296.5,
+  "ShippingCompanyFlightBookingNanoagentBilled": 0.0004625913,
+  "ShippingCompanyFlightBookingNanoagentSeconds": 30.869690073568684,
+  "ShippingCompanyFlightBookingNanoagentModelCalls": 2.1666666666666665,
   "ShippingCompanyFlightBookingNanoagentPrompt": 4892.8,
-  "PharmaDistributorFlightBookingVOneNanoagentRuns": 20,
-  "PharmaDistributorFlightBookingVOneNanoagentRight": 10,
-  "PharmaDistributorFlightBookingVOneNanoagentInput": 6237.8,
-  "PharmaDistributorFlightBookingVOneNanoagentBilled": 0.0003495657,
-  "PharmaDistributorFlightBookingVOneNanoagentSeconds": 36.524603456349,
-  "PharmaDistributorFlightBookingVOneNanoagentModelCalls": 3.05,
+  "PharmaDistributorFlightBookingVOneNanoagentRuns": 30,
+  "PharmaDistributorFlightBookingVOneNanoagentRight": 13,
+  "PharmaDistributorFlightBookingVOneNanoagentInput": 6251.533333333334,
+  "PharmaDistributorFlightBookingVOneNanoagentBilled": 0.0003525984,
+  "PharmaDistributorFlightBookingVOneNanoagentSeconds": 31.389452554231198,
+  "PharmaDistributorFlightBookingVOneNanoagentModelCalls": 3.066666666666667,
   "PharmaDistributorFlightBookingVOneNanoagentPrompt": 1707.9,
-  "TelecommunicationsFlightBookingVOneNanoagentRuns": 20,
-  "TelecommunicationsFlightBookingVOneNanoagentRight": 7,
-  "TelecommunicationsFlightBookingVOneNanoagentInput": 9769.55,
-  "TelecommunicationsFlightBookingVOneNanoagentBilled": 0.00040366485,
-  "TelecommunicationsFlightBookingVOneNanoagentSeconds": 27.563743579192668,
-  "TelecommunicationsFlightBookingVOneNanoagentModelCalls": 2.6,
+  "TelecommunicationsFlightBookingVOneNanoagentRuns": 30,
+  "TelecommunicationsFlightBookingVOneNanoagentRight": 12,
+  "TelecommunicationsFlightBookingVOneNanoagentInput": 9518.233333333334,
+  "TelecommunicationsFlightBookingVOneNanoagentBilled": 0.00039389543333333336,
+  "TelecommunicationsFlightBookingVOneNanoagentSeconds": 23.750763459662753,
+  "TelecommunicationsFlightBookingVOneNanoagentModelCalls": 2.533333333333333,
   "TelecommunicationsFlightBookingVOneNanoagentPrompt": 3516.5,
-  "MarketingFlightBookingNanoagentRuns": 20,
-  "MarketingFlightBookingNanoagentRight": 9,
-  "MarketingFlightBookingNanoagentInput": 28320.4,
-  "MarketingFlightBookingNanoagentBilled": 0.0009319384,
-  "MarketingFlightBookingNanoagentSeconds": 30.37720541045128,
-  "MarketingFlightBookingNanoagentModelCalls": 2.3,
+  "MarketingFlightBookingNanoagentRuns": 30,
+  "MarketingFlightBookingNanoagentRight": 13,
+  "MarketingFlightBookingNanoagentInput": 27923.733333333334,
+  "MarketingFlightBookingNanoagentBilled": 0.0009215434000000001,
+  "MarketingFlightBookingNanoagentSeconds": 25.17920766813719,
+  "MarketingFlightBookingNanoagentModelCalls": 2.2666666666666666,
   "MarketingFlightBookingNanoagentPrompt": 12076.2,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomRuns": 20,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomRight": 9,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomInput": 31193.35,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomBilled": 0.00103007035,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomSeconds": 30.586361674952787,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomModelCalls": 2.3,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomRuns": 30,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomRight": 15,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomInput": 32493,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomBilled": 0.0010829568666666665,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomSeconds": 25.97279162913522,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomModelCalls": 2.4,
   "AlaskaAamSixZeroFlightPolicyNanoagentBloomPrompt": 13222.8,
-  "IpaFlightPolicyNanoagentBloomRuns": 20,
-  "IpaFlightPolicyNanoagentBloomRight": 10,
-  "IpaFlightPolicyNanoagentBloomInput": 34167.5,
-  "IpaFlightPolicyNanoagentBloomBilled": 0.0011554752,
-  "IpaFlightPolicyNanoagentBloomSeconds": 53.21281964174413,
+  "IpaFlightPolicyNanoagentBloomRuns": 30,
+  "IpaFlightPolicyNanoagentBloomRight": 17,
+  "IpaFlightPolicyNanoagentBloomInput": 34135.96666666667,
+  "IpaFlightPolicyNanoagentBloomBilled": 0.0011674796333333334,
+  "IpaFlightPolicyNanoagentBloomSeconds": 40.73927750983275,
   "IpaFlightPolicyNanoagentBloomModelCalls": 2.6,
   "IpaFlightPolicyNanoagentBloomPrompt": 12767.4,
-  "BlackbaudFlightPolicyNanoagentBloomRuns": 20,
-  "BlackbaudFlightPolicyNanoagentBloomRight": 14,
-  "BlackbaudFlightPolicyNanoagentBloomInput": 21707.75,
-  "BlackbaudFlightPolicyNanoagentBloomBilled": 0.0007562133500000001,
-  "BlackbaudFlightPolicyNanoagentBloomSeconds": 34.31671753344417,
-  "BlackbaudFlightPolicyNanoagentBloomModelCalls": 2.05,
+  "BlackbaudFlightPolicyNanoagentBloomRuns": 30,
+  "BlackbaudFlightPolicyNanoagentBloomRight": 20,
+  "BlackbaudFlightPolicyNanoagentBloomInput": 21528.766666666666,
+  "BlackbaudFlightPolicyNanoagentBloomBilled": 0.0007568523,
+  "BlackbaudFlightPolicyNanoagentBloomSeconds": 29.02874362223277,
+  "BlackbaudFlightPolicyNanoagentBloomModelCalls": 2.033333333333333,
   "BlackbaudFlightPolicyNanoagentBloomPrompt": 10145,
-  "TamuccFlightPolicyNanoagentBloomRuns": 20,
-  "TamuccFlightPolicyNanoagentBloomRight": 6,
-  "TamuccFlightPolicyNanoagentBloomInput": 17789.25,
-  "TamuccFlightPolicyNanoagentBloomBilled": 0.00061061335,
-  "TamuccFlightPolicyNanoagentBloomSeconds": 29.284977343911304,
-  "TamuccFlightPolicyNanoagentBloomModelCalls": 1.9,
+  "TamuccFlightPolicyNanoagentBloomRuns": 30,
+  "TamuccFlightPolicyNanoagentBloomRight": 10,
+  "TamuccFlightPolicyNanoagentBloomInput": 18116.433333333334,
+  "TamuccFlightPolicyNanoagentBloomBilled": 0.0006190898333333333,
+  "TamuccFlightPolicyNanoagentBloomSeconds": 24.759078683442205,
+  "TamuccFlightPolicyNanoagentBloomModelCalls": 1.9333333333333333,
   "TamuccFlightPolicyNanoagentBloomPrompt": 9117.8,
-  "NebraskaFlightPolicyNanoagentBloomRuns": 20,
-  "NebraskaFlightPolicyNanoagentBloomRight": 14,
-  "NebraskaFlightPolicyNanoagentBloomInput": 16714.35,
-  "NebraskaFlightPolicyNanoagentBloomBilled": 0.0006058126500000001,
-  "NebraskaFlightPolicyNanoagentBloomSeconds": 25.746374020859367,
-  "NebraskaFlightPolicyNanoagentBloomModelCalls": 2.3,
+  "NebraskaFlightPolicyNanoagentBloomRuns": 30,
+  "NebraskaFlightPolicyNanoagentBloomRight": 20,
+  "NebraskaFlightPolicyNanoagentBloomInput": 16966.8,
+  "NebraskaFlightPolicyNanoagentBloomBilled": 0.0006124569333333333,
+  "NebraskaFlightPolicyNanoagentBloomSeconds": 23.804132272173106,
+  "NebraskaFlightPolicyNanoagentBloomModelCalls": 2.3333333333333335,
   "NebraskaFlightPolicyNanoagentBloomPrompt": 6970.5,
-  "EnergyCorporateFlightBookingNanoagentBloomRuns": 20,
-  "EnergyCorporateFlightBookingNanoagentBloomRight": 5,
-  "EnergyCorporateFlightBookingNanoagentBloomInput": 16758.65,
-  "EnergyCorporateFlightBookingNanoagentBloomBilled": 0.0005855444500000001,
-  "EnergyCorporateFlightBookingNanoagentBloomSeconds": 24.61611507514026,
-  "EnergyCorporateFlightBookingNanoagentBloomModelCalls": 1.7,
+  "EnergyCorporateFlightBookingNanoagentBloomRuns": 30,
+  "EnergyCorporateFlightBookingNanoagentBloomRight": 7,
+  "EnergyCorporateFlightBookingNanoagentBloomInput": 18141.866666666665,
+  "EnergyCorporateFlightBookingNanoagentBloomBilled": 0.0006417479999999999,
+  "EnergyCorporateFlightBookingNanoagentBloomSeconds": 22.521496581994384,
+  "EnergyCorporateFlightBookingNanoagentBloomModelCalls": 1.8333333333333333,
   "EnergyCorporateFlightBookingNanoagentBloomPrompt": 9429.9,
-  "ShippingCompanyFlightBookingNanoagentBloomRuns": 20,
-  "ShippingCompanyFlightBookingNanoagentBloomRight": 9,
-  "ShippingCompanyFlightBookingNanoagentBloomInput": 10278.25,
-  "ShippingCompanyFlightBookingNanoagentBloomBilled": 0.00042914584999999994,
-  "ShippingCompanyFlightBookingNanoagentBloomSeconds": 18.136025947949385,
-  "ShippingCompanyFlightBookingNanoagentBloomModelCalls": 2.2,
+  "ShippingCompanyFlightBookingNanoagentBloomRuns": 30,
+  "ShippingCompanyFlightBookingNanoagentBloomRight": 14,
+  "ShippingCompanyFlightBookingNanoagentBloomInput": 11102.833333333334,
+  "ShippingCompanyFlightBookingNanoagentBloomBilled": 0.0004637949666666667,
+  "ShippingCompanyFlightBookingNanoagentBloomSeconds": 21.971227162496266,
+  "ShippingCompanyFlightBookingNanoagentBloomModelCalls": 2.3666666666666667,
   "ShippingCompanyFlightBookingNanoagentBloomPrompt": 4388.8,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomRuns": 20,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomRight": 7,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomInput": 4096.2,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomBilled": 0.00027789967500000003,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomSeconds": 20.79165775439469,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomModelCalls": 2.3,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomRuns": 30,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomRight": 10,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomInput": 4514.533333333334,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomBilled": 0.00029150191666666667,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomSeconds": 24.975595969629165,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomModelCalls": 2.466666666666667,
   "PharmaDistributorFlightBookingVOneNanoagentBloomPrompt": 1518.9,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomRuns": 20,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomRight": 10,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomInput": 8236.6,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomBilled": 0.0003662124,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomSeconds": 15.66750334360113,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomModelCalls": 2.6,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomRuns": 30,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomRight": 14,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomInput": 8105.7,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomBilled": 0.0003590294333333333,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomSeconds": 17.675399258269074,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomModelCalls": 2.566666666666667,
   "TelecommunicationsFlightBookingVOneNanoagentBloomPrompt": 2904.5,
-  "MarketingFlightBookingNanoagentBloomRuns": 20,
-  "MarketingFlightBookingNanoagentBloomRight": 8,
-  "MarketingFlightBookingNanoagentBloomInput": 27226.55,
-  "MarketingFlightBookingNanoagentBloomBilled": 0.00093016465,
-  "MarketingFlightBookingNanoagentBloomSeconds": 31.844324547791622,
-  "MarketingFlightBookingNanoagentBloomModelCalls": 2.75,
+  "MarketingFlightBookingNanoagentBloomRuns": 30,
+  "MarketingFlightBookingNanoagentBloomRight": 11,
+  "MarketingFlightBookingNanoagentBloomInput": 25028.7,
+  "MarketingFlightBookingNanoagentBloomBilled": 0.0008480514333333334,
+  "MarketingFlightBookingNanoagentBloomSeconds": 27.293543699930886,
+  "MarketingFlightBookingNanoagentBloomModelCalls": 2.533333333333333,
   "MarketingFlightBookingNanoagentBloomPrompt": 9635.2,
   "AlaskaAamSixZeroFlightPolicyNanoagentAirRuns": 10,
   "AlaskaAamSixZeroFlightPolicyNanoagentAirRight": 6,
@@ -735,16 +739,16 @@
   "MarketingFlightBookingPiBilled": 0.0007812276,
   "MarketingFlightBookingPiSeconds": 24.64081367509789,
   "MarketingFlightBookingPiModelCalls": 5.1,
-  "NanoagentGateAirMissedRight": 42,
-  "NanoagentGateAirMissedRuns": 72,
+  "NanoagentGateAirMissedRight": 61,
+  "NanoagentGateAirMissedRuns": 108,
   "GateAirMissedCases": 36,
-  "NanoagentGateAirKeptRight": 64,
-  "NanoagentGateAirKeptRuns": 128,
+  "NanoagentGateAirKeptRight": 95,
+  "NanoagentGateAirKeptRuns": 192,
   "GateAirKeptCases": 64,
-  "NanoagentBloomGateAirMissedRight": 34,
-  "NanoagentBloomGateAirMissedRuns": 72,
-  "NanoagentBloomGateAirKeptRight": 58,
-  "NanoagentBloomGateAirKeptRuns": 128,
+  "NanoagentBloomGateAirMissedRight": 53,
+  "NanoagentBloomGateAirMissedRuns": 108,
+  "NanoagentBloomGateAirKeptRight": 85,
+  "NanoagentBloomGateAirKeptRuns": 192,
   "NanoagentAirGateAirMissedRight": 14,
   "NanoagentAirGateAirMissedRuns": 36,
   "NanoagentAirGateAirKeptRight": 33,
@@ -756,91 +760,91 @@
   "NanoagentAllShare": 100.0,
   "NanoagentLargeShare": 100.0,
   "NanoagentSmallShare": 100.0,
-  "NanoagentFormalMs": 1.78544,
+  "NanoagentFormalMs": 1.5017533333333333,
   "AlaskaAamSixZeroFlightPolicyNanoagentWordsIn": 10574,
   "AlaskaAamSixZeroFlightPolicyNanoagentWordsSent": 10574,
   "AlaskaAamSixZeroFlightPolicyNanoagentMarkers": 0,
-  "AlaskaAamSixZeroFlightPolicyNanoagentMs": 1.8611,
+  "AlaskaAamSixZeroFlightPolicyNanoagentMs": 1.7234666666666667,
   "IpaFlightPolicyNanoagentWordsIn": 10801,
   "IpaFlightPolicyNanoagentWordsSent": 10801,
   "IpaFlightPolicyNanoagentMarkers": 0,
-  "IpaFlightPolicyNanoagentMs": 1.95985,
+  "IpaFlightPolicyNanoagentMs": 1.6627666666666667,
   "BlackbaudFlightPolicyNanoagentWordsIn": 9397,
   "BlackbaudFlightPolicyNanoagentWordsSent": 9397,
   "BlackbaudFlightPolicyNanoagentMarkers": 0,
-  "BlackbaudFlightPolicyNanoagentMs": 1.8870500000000001,
+  "BlackbaudFlightPolicyNanoagentMs": 1.5820666666666667,
   "TamuccFlightPolicyNanoagentWordsIn": 7731,
   "TamuccFlightPolicyNanoagentWordsSent": 7731,
   "TamuccFlightPolicyNanoagentMarkers": 0,
-  "TamuccFlightPolicyNanoagentMs": 1.8127,
+  "TamuccFlightPolicyNanoagentMs": 1.5070333333333332,
   "NebraskaFlightPolicyNanoagentWordsIn": 6241,
   "NebraskaFlightPolicyNanoagentWordsSent": 6241,
   "NebraskaFlightPolicyNanoagentMarkers": 0,
-  "NebraskaFlightPolicyNanoagentMs": 1.81775,
+  "NebraskaFlightPolicyNanoagentMs": 1.4972,
   "EnergyCorporateFlightBookingNanoagentWordsIn": 8178,
   "EnergyCorporateFlightBookingNanoagentWordsSent": 8178,
   "EnergyCorporateFlightBookingNanoagentMarkers": 0,
-  "EnergyCorporateFlightBookingNanoagentMs": 1.598,
+  "EnergyCorporateFlightBookingNanoagentMs": 1.3812,
   "ShippingCompanyFlightBookingNanoagentWordsIn": 3207,
   "ShippingCompanyFlightBookingNanoagentWordsSent": 3207,
   "ShippingCompanyFlightBookingNanoagentMarkers": 0,
-  "ShippingCompanyFlightBookingNanoagentMs": 2.14605,
+  "ShippingCompanyFlightBookingNanoagentMs": 1.6992,
   "PharmaDistributorFlightBookingVOneNanoagentWordsIn": 754,
   "PharmaDistributorFlightBookingVOneNanoagentWordsSent": 754,
   "PharmaDistributorFlightBookingVOneNanoagentMarkers": 0,
-  "PharmaDistributorFlightBookingVOneNanoagentMs": 1.52555,
+  "PharmaDistributorFlightBookingVOneNanoagentMs": 1.2194333333333334,
   "TelecommunicationsFlightBookingVOneNanoagentWordsIn": 2043,
   "TelecommunicationsFlightBookingVOneNanoagentWordsSent": 2043,
   "TelecommunicationsFlightBookingVOneNanoagentMarkers": 0,
-  "TelecommunicationsFlightBookingVOneNanoagentMs": 1.4568,
+  "TelecommunicationsFlightBookingVOneNanoagentMs": 1.2205,
   "MarketingFlightBookingNanoagentWordsIn": 8849,
   "MarketingFlightBookingNanoagentWordsSent": 8849,
   "MarketingFlightBookingNanoagentMarkers": 0,
-  "MarketingFlightBookingNanoagentMs": 1.78955,
+  "MarketingFlightBookingNanoagentMs": 1.5246666666666666,
   "NanoagentBloomAllShare": 79.60309848764294,
   "NanoagentBloomLargeShare": 79.37381619206424,
   "NanoagentBloomSmallShare": 81.9620253164557,
-  "NanoagentBloomFormalMs": 52.48083,
+  "NanoagentBloomFormalMs": 51.08656,
   "AlaskaAamSixZeroFlightPolicyNanoagentBloomWordsIn": 10574,
   "AlaskaAamSixZeroFlightPolicyNanoagentBloomWordsSent": 9332,
   "AlaskaAamSixZeroFlightPolicyNanoagentBloomMarkers": 27,
-  "AlaskaAamSixZeroFlightPolicyNanoagentBloomMs": 70.56455,
+  "AlaskaAamSixZeroFlightPolicyNanoagentBloomMs": 68.84016666666666,
   "IpaFlightPolicyNanoagentBloomWordsIn": 10801,
   "IpaFlightPolicyNanoagentBloomWordsSent": 9142,
   "IpaFlightPolicyNanoagentBloomMarkers": 31,
-  "IpaFlightPolicyNanoagentBloomMs": 79.81705,
+  "IpaFlightPolicyNanoagentBloomMs": 77.0718,
   "BlackbaudFlightPolicyNanoagentBloomWordsIn": 9397,
   "BlackbaudFlightPolicyNanoagentBloomWordsSent": 6840,
   "BlackbaudFlightPolicyNanoagentBloomMarkers": 40,
-  "BlackbaudFlightPolicyNanoagentBloomMs": 82.45635,
+  "BlackbaudFlightPolicyNanoagentBloomMs": 79.60756666666667,
   "TamuccFlightPolicyNanoagentBloomWordsIn": 7731,
   "TamuccFlightPolicyNanoagentBloomWordsSent": 5681,
   "TamuccFlightPolicyNanoagentBloomMarkers": 29,
-  "TamuccFlightPolicyNanoagentBloomMs": 59.2161,
+  "TamuccFlightPolicyNanoagentBloomMs": 57.615766666666666,
   "NebraskaFlightPolicyNanoagentBloomWordsIn": 6241,
   "NebraskaFlightPolicyNanoagentBloomWordsSent": 4533,
   "NebraskaFlightPolicyNanoagentBloomMarkers": 23,
-  "NebraskaFlightPolicyNanoagentBloomMs": 44.7791,
+  "NebraskaFlightPolicyNanoagentBloomMs": 44.06446666666667,
   "EnergyCorporateFlightBookingNanoagentBloomWordsIn": 8178,
   "EnergyCorporateFlightBookingNanoagentBloomWordsSent": 6675,
   "EnergyCorporateFlightBookingNanoagentBloomMarkers": 31,
-  "EnergyCorporateFlightBookingNanoagentBloomMs": 63.8209,
+  "EnergyCorporateFlightBookingNanoagentBloomMs": 63.178066666666666,
   "ShippingCompanyFlightBookingNanoagentBloomWordsIn": 3207,
   "ShippingCompanyFlightBookingNanoagentBloomWordsSent": 2805,
   "ShippingCompanyFlightBookingNanoagentBloomMarkers": 15,
-  "ShippingCompanyFlightBookingNanoagentBloomMs": 27.925,
+  "ShippingCompanyFlightBookingNanoagentBloomMs": 26.549233333333333,
   "PharmaDistributorFlightBookingVOneNanoagentBloomWordsIn": 754,
   "PharmaDistributorFlightBookingVOneNanoagentBloomWordsSent": 574,
   "PharmaDistributorFlightBookingVOneNanoagentBloomMarkers": 3,
-  "PharmaDistributorFlightBookingVOneNanoagentBloomMs": 7.26225,
+  "PharmaDistributorFlightBookingVOneNanoagentBloomMs": 6.7933,
   "TelecommunicationsFlightBookingVOneNanoagentBloomWordsIn": 2043,
   "TelecommunicationsFlightBookingVOneNanoagentBloomWordsSent": 1542,
   "TelecommunicationsFlightBookingVOneNanoagentBloomMarkers": 10,
-  "TelecommunicationsFlightBookingVOneNanoagentBloomMs": 22.46205,
+  "TelecommunicationsFlightBookingVOneNanoagentBloomMs": 21.189833333333333,
   "MarketingFlightBookingNanoagentBloomWordsIn": 8849,
   "MarketingFlightBookingNanoagentBloomWordsSent": 6827,
   "MarketingFlightBookingNanoagentBloomMarkers": 38,
-  "MarketingFlightBookingNanoagentBloomMs": 66.50495,
+  "MarketingFlightBookingNanoagentBloomMs": 65.9554,
   "NanoagentAirAllShare": 34.229435632607895,
   "NanoagentAirLargeShare": 33.43478331255767,
   "NanoagentAirSmallShare": 42.40506329113924,
@@ -936,310 +940,310 @@
    "words_in": 10574,
    "sent_percent": 88.25420843578588,
    "right": [
-    13,
-    9
+    20,
+    15
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    43146.95,
-    31193.35
+    40372.26666666667,
+    32493
    ],
-   "input_change": -27.870704207408913,
+   "input_change": -19.567988383642543,
    "billed": [
-    0.00144279335,
-    0.00103007035
+    0.001340361,
+    0.0010829568666666668
    ],
    "prompt": [
     14828.8,
     13222.8
    ],
    "seconds": [
-    28.384551070834277,
-    30.586361674952787
+    29.624013099992105,
+    25.97279162913522
    ],
-   "points": -20.0
+   "points": -16.666666666666668
   },
   {
    "task": "ipa-flight-policy",
    "words_in": 10801,
    "sent_percent": 84.64031108230719,
    "right": [
-    13,
-    10
+    19,
+    17
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    34866.85,
-    34167.5
+    34349.53333333333,
+    34135.96666666667
    ],
-   "input_change": -1.4192376513562532,
+   "input_change": -0.05963352519825493,
    "billed": [
-    0.00116416525,
-    0.0011554752
+    0.0011354592,
+    0.0011674796333333334
    ],
    "prompt": [
     14817.4,
     12767.4
    ],
    "seconds": [
-    54.04775970204791,
-    53.21281964174413
+    43.31089449436792,
+    40.73927750983275
    ],
-   "points": -15.0
+   "points": -6.666666666666667
   },
   {
    "task": "blackbaud-flight-policy",
    "words_in": 9397,
    "sent_percent": 72.78918803873577,
    "right": [
-    15,
-    14
-   ],
-   "runs": [
-    20,
+    21,
     20
    ],
-   "input": [
-    41421.15,
-    21707.75
+   "runs": [
+    30,
+    30
    ],
-   "input_change": -47.57717099149562,
+   "input": [
+    40980.066666666666,
+    21528.766666666666
+   ],
+   "input_change": -47.268785582440366,
    "billed": [
-    0.00143603055,
-    0.00075621335
+    0.0014141167333333333,
+    0.0007568523
    ],
    "prompt": [
     13400,
     10145
    ],
    "seconds": [
-    35.48822675429983,
-    34.31671753344417
+    32.73767763490129,
+    29.02874362223277
    ],
-   "points": -5.0
+   "points": -3.3333333333333335
   },
   {
    "task": "tamucc-flight-policy",
    "words_in": 7731,
    "sent_percent": 73.48337860561377,
    "right": [
-    8,
-    6
+    12,
+    10
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    27920.85,
-    17789.25
+    28730.3,
+    18116.433333333334
    ],
-   "input_change": -36.390123478776594,
+   "input_change": -38.233496086886106,
    "billed": [
-    0.00093730465,
-    0.00061061335
+    0.0009716671,
+    0.0006190898333333333
    ],
    "prompt": [
     11875.8,
     9117.8
    ],
    "seconds": [
-    30.69248788759869,
-    29.284977343911304
+    27.389064237599573,
+    24.759078683442205
    ],
-   "points": -10.0
+   "points": -6.666666666666666
   },
   {
    "task": "nebraska-flight-policy",
    "words_in": 6241,
    "sent_percent": 72.63259093094055,
    "right": [
-    15,
-    14
-   ],
-   "runs": [
-    20,
+    22,
     20
    ],
-   "input": [
-    23224.65,
-    16714.35
+   "runs": [
+    30,
+    30
    ],
-   "input_change": -32.791559579077834,
+   "input": [
+    23406.533333333333,
+    16966.8
+   ],
+   "input_change": -27.239421427742794,
    "billed": [
-    0.00079852675,
-    0.00060581265
+    0.0008092134666666667,
+    0.0006124569333333333
    ],
    "prompt": [
     9203.5,
     6970.5
    ],
    "seconds": [
-    24.49581756659318,
-    25.746374020859367
+    25.53647905826025,
+    23.804132272173106
    ],
-   "points": -5.0
+   "points": -6.666666666666665
   },
   {
    "task": "energy-corporate-flight-booking",
    "words_in": 8178,
    "sent_percent": 81.62142333088775,
    "right": [
-    7,
-    5
+    8,
+    7
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    20107,
-    16758.65
+    19690.766666666666,
+    18141.866666666665
    ],
-   "input_change": -22.423500010695207,
+   "input_change": -13.38069595121032,
    "billed": [
-    0.0006780568,
-    0.0005855444500000001
+    0.0006718480333333333,
+    0.000641748
    ],
    "prompt": [
     11309.9,
     9429.9
    ],
    "seconds": [
-    25.673973152055986,
-    24.61611507514026
+    22.98053897510399,
+    22.521496581994384
    ],
-   "points": -10.0
+   "points": -3.333333333333333
   },
   {
    "task": "shipping-company-flight-booking",
    "words_in": 3207,
    "sent_percent": 87.46492048643591,
    "right": [
-    9,
-    9
+    16,
+    14
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    10902.4,
-    10278.25
+    11296.5,
+    11102.833333333334
    ],
-   "input_change": -5.4498834796462114,
+   "input_change": -1.9610192292992767,
    "billed": [
-    0.0004544595,
-    0.00042914585
+    0.00046259130000000004,
+    0.00046379496666666665
    ],
    "prompt": [
     4892.8,
     4388.8
    ],
    "seconds": [
-    34.398338158353,
-    18.136025947949385
+    30.869690073568684,
+    21.971227162496266
    ],
-   "points": 0.0
+   "points": -6.666666666666666
   },
   {
    "task": "pharma-distributor-flight-booking-v1",
    "words_in": 754,
    "sent_percent": 76.12732095490716,
    "right": [
-    10,
-    7
+    13,
+    10
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    6237.8,
-    4096.2
+    6251.533333333334,
+    4514.533333333334
    ],
-   "input_change": -33.28766654487578,
+   "input_change": -27.44966315129812,
    "billed": [
-    0.0003495657,
-    0.000277899675
+    0.0003525984,
+    0.00029150191666666667
    ],
    "prompt": [
     1707.9,
     1518.9
    ],
    "seconds": [
-    36.524603456349,
-    20.79165775439469
+    31.389452554231198,
+    24.975595969629165
    ],
-   "points": -15.0
+   "points": -9.999999999999998
   },
   {
    "task": "telecommunications-flight-booking-v1",
    "words_in": 2043,
    "sent_percent": 75.47723935389133,
    "right": [
-    7,
-    10
+    12,
+    14
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    9769.55,
-    8236.6
+    9518.233333333334,
+    8105.7
    ],
-   "input_change": -19.512887973313287,
+   "input_change": -16.23378684136445,
    "billed": [
-    0.00040366485,
-    0.0003662124
+    0.0003938954333333333,
+    0.0003590294333333333
    ],
    "prompt": [
     3516.5,
     2904.5
    ],
    "seconds": [
-    27.563743579192668,
-    15.66750334360113
+    23.750763459662753,
+    17.675399258269074
    ],
-   "points": 15.0
+   "points": 6.666666666666667
   },
   {
    "task": "marketing-flight-booking",
    "words_in": 8849,
    "sent_percent": 77.14996044750819,
    "right": [
-    9,
-    8
+    13,
+    11
    ],
    "runs": [
-    20,
-    20
+    30,
+    30
    ],
    "input": [
-    28320.4,
-    27226.55
+    27923.733333333334,
+    25028.7
    ],
-   "input_change": -2.800750236093441,
+   "input_change": -10.828287036161477,
    "billed": [
-    0.0009319384,
-    0.00093016465
+    0.0009215434,
+    0.0008480514333333334
    ],
    "prompt": [
     12076.2,
     9635.2
    ],
    "seconds": [
-    30.37720541045128,
-    31.844324547791622
+    25.17920766813719,
+    27.293543699930886
    ],
-   "points": -5.0
+   "points": -6.666666666666666
   }
  ],
  "formalization": {
@@ -1251,7 +1255,7 @@
     "words_sent": 10574,
     "markers": 0,
     "sha256": "fc061bd4d184cb291a47b4e79bc8887901650dbd9712134bfa5f7836a81ad4a5",
-    "milliseconds": 1.8611
+    "milliseconds": 1.7234666666666667
    },
    "ipa-flight-policy": {
     "mode": "full",
@@ -1260,7 +1264,7 @@
     "words_sent": 10801,
     "markers": 0,
     "sha256": "593624301807b362c872fbd2333558f8aa3e28f0a07f3cb53cb2435f3fdffac8",
-    "milliseconds": 1.95985
+    "milliseconds": 1.6627666666666667
    },
    "blackbaud-flight-policy": {
     "mode": "full",
@@ -1269,7 +1273,7 @@
     "words_sent": 9397,
     "markers": 0,
     "sha256": "9425eef747a01231b9adff16c3958eee75d95b69f81f62c5bdb7bee03df1b87c",
-    "milliseconds": 1.8870500000000001
+    "milliseconds": 1.5820666666666667
    },
    "tamucc-flight-policy": {
     "mode": "full",
@@ -1278,7 +1282,7 @@
     "words_sent": 7731,
     "markers": 0,
     "sha256": "50b43c0cbfc989a9457bfe6a2359bd2d2f87450fe966332c9f3ea78755f5f09e",
-    "milliseconds": 1.8127
+    "milliseconds": 1.5070333333333332
    },
    "nebraska-flight-policy": {
     "mode": "full",
@@ -1287,7 +1291,7 @@
     "words_sent": 6241,
     "markers": 0,
     "sha256": "fe3ec93cc08de53aba9327e424a4fc0c75528bd0943773338808ddf4ffe5431d",
-    "milliseconds": 1.81775
+    "milliseconds": 1.4972
    },
    "energy-corporate-flight-booking": {
     "mode": "full",
@@ -1296,7 +1300,7 @@
     "words_sent": 8178,
     "markers": 0,
     "sha256": "9d37910a2b1ed50420fb3ebb74173bc7aa18e5a977ed091ecf7965f57d14500e",
-    "milliseconds": 1.598
+    "milliseconds": 1.3812
    },
    "shipping-company-flight-booking": {
     "mode": "full",
@@ -1305,7 +1309,7 @@
     "words_sent": 3207,
     "markers": 0,
     "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8",
-    "milliseconds": 2.14605
+    "milliseconds": 1.6992
    },
    "pharma-distributor-flight-booking-v1": {
     "mode": "full",
@@ -1314,7 +1318,7 @@
     "words_sent": 754,
     "markers": 0,
     "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169",
-    "milliseconds": 1.52555
+    "milliseconds": 1.2194333333333334
    },
    "telecommunications-flight-booking-v1": {
     "mode": "full",
@@ -1323,7 +1327,7 @@
     "words_sent": 2043,
     "markers": 0,
     "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a",
-    "milliseconds": 1.4568
+    "milliseconds": 1.2205
    },
    "marketing-flight-booking": {
     "mode": "full",
@@ -1332,7 +1336,7 @@
     "words_sent": 8849,
     "markers": 0,
     "sha256": "82dbe9fd7f71dc5205f8ac9f8a5512b4a6bdb0a0358825abdbbc47ac354a67d1",
-    "milliseconds": 1.78955
+    "milliseconds": 1.5246666666666666
    }
   },
   "nanoagent-bloom": {
@@ -1343,7 +1347,7 @@
     "words_sent": 9332,
     "markers": 27,
     "sha256": "4a117561cae157092632e1c96603453f2d3836b099a50f7f0255480c9809ae27",
-    "milliseconds": 70.56455
+    "milliseconds": 68.84016666666666
    },
    "ipa-flight-policy": {
     "mode": "bloom",
@@ -1352,7 +1356,7 @@
     "words_sent": 9142,
     "markers": 31,
     "sha256": "7d5408c30ad17307383953e9af5c21cde0e5fed02458f0e284d2e403eb14e326",
-    "milliseconds": 79.81705
+    "milliseconds": 77.0718
    },
    "blackbaud-flight-policy": {
     "mode": "bloom",
@@ -1361,7 +1365,7 @@
     "words_sent": 6840,
     "markers": 40,
     "sha256": "eae604945ccebf3dbaf0bb791186ba4f5c90db5b2c36d3f32038b3fe93d224f0",
-    "milliseconds": 82.45635
+    "milliseconds": 79.60756666666667
    },
    "tamucc-flight-policy": {
     "mode": "bloom",
@@ -1370,7 +1374,7 @@
     "words_sent": 5681,
     "markers": 29,
     "sha256": "edbbb28dbfe6660949a8f085f28fcbd3da5a595b9e732acfe572f7948f9cb647",
-    "milliseconds": 59.2161
+    "milliseconds": 57.615766666666666
    },
    "nebraska-flight-policy": {
     "mode": "bloom",
@@ -1379,7 +1383,7 @@
     "words_sent": 4533,
     "markers": 23,
     "sha256": "1457c06e3e0ed0e8cfb9697b855e1c1801d6246f4d9f17a61b993103ae4b1db3",
-    "milliseconds": 44.7791
+    "milliseconds": 44.06446666666667
    },
    "energy-corporate-flight-booking": {
     "mode": "bloom",
@@ -1388,7 +1392,7 @@
     "words_sent": 6675,
     "markers": 31,
     "sha256": "e79b4369b7a7d152bc845c743f26b0b7cf6e628de45a6737b9897a4c87995b0f",
-    "milliseconds": 63.8209
+    "milliseconds": 63.178066666666666
    },
    "shipping-company-flight-booking": {
     "mode": "bloom",
@@ -1397,7 +1401,7 @@
     "words_sent": 2805,
     "markers": 15,
     "sha256": "a2d6afb808e7fd9712046db8a4e51f5b7ca67b5fd8e05198a120dbb06747cc32",
-    "milliseconds": 27.925
+    "milliseconds": 26.549233333333333
    },
    "pharma-distributor-flight-booking-v1": {
     "mode": "bloom",
@@ -1406,7 +1410,7 @@
     "words_sent": 574,
     "markers": 3,
     "sha256": "7a012332abcefd2d2e9d48bce9106bfe98296eeb86da8c5ef6efb3dae0e2f0bc",
-    "milliseconds": 7.26225
+    "milliseconds": 6.7933
    },
    "telecommunications-flight-booking-v1": {
     "mode": "bloom",
@@ -1415,7 +1419,7 @@
     "words_sent": 1542,
     "markers": 10,
     "sha256": "1c373c98b94aed202b916178f2d08be5301e88ee92463a380fe5de66d54e2926",
-    "milliseconds": 22.46205
+    "milliseconds": 21.189833333333333
    },
    "marketing-flight-booking": {
     "mode": "bloom",
@@ -1424,7 +1428,7 @@
     "words_sent": 6827,
     "markers": 38,
     "sha256": "a855dc24c4322eb4762fbaf4487d4f96b668d211445583b564f4a3859d8dd296",
-    "milliseconds": 66.50495
+    "milliseconds": 65.9554
    }
   },
   "nanoagent-air": {

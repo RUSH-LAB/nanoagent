@@ -54,6 +54,30 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 131072
     input_modalities: [text]
     prices > run.Prices: {input: 0.037, cached_input: 0.0185, cache_write: 0.037, output: 0.17}
+  # DeepInfra (bf16): on 2026-12-11 OpenRouter listed it for qwen4-35b-a3b with tools and caching, the model's whole
+  # context (1048576) and 943718 output tokens, at full precision and flat list prices (cache writes at the input price).
+  qwen/qwen4-35b-a3b:
+    provider: deepinfra/bf16
+    max_output_tokens: 943718
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.06, cached_input: 0.003, cache_write: 0.06, output: 0.36}
+  # OpenAI (standard tier, not flex): on 2026-12-11 OpenRouter listed it for gpt-6-luna with tools and reasoning
+  # effort, the model's whole context (1050000) and output (128000), at flat list prices with a cache write price.
+  openai/gpt-6-luna:
+    provider: openai
+    max_output_tokens: 128000
+    context_window: 1050000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50}
+  # Z.ai (fp8), the model's maker: on 2026-12-11 OpenRouter listed it for glm-5.3-flash with tools and reasoning effort,
+  # the model's whole context (1048576) and 131072 output tokens, at flat list prices (cache writes at the input price).
+  z-ai/glm-5.3-flash:
+    provider: z-ai/fp8
+    max_output_tokens: 131072
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.15, cached_input: 0.03, cache_write: 0.15, output: 0.50}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.

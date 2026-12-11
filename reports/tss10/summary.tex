@@ -3,6 +3,7 @@
 % Build: latexmk -pdf summary.tex (after the generators in report.tex's header have run).
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{amsmath}
@@ -15,6 +16,9 @@
 \input{numbers.tex}
 \input{comparison.tex}
 \input{comparison_gpt.tex}
+\input{comparison_qwen.tex}
+\input{comparison_luna.tex}
+\input{comparison_glm.tex}
 \input{offline.tex}
 
 \title{A Cheaper, Faster Corporate Travel Agent:\\Sketch-Based Handbook Compression in NanoAgent\\[4pt]\large Summary of the COMP 580 final project}
@@ -29,11 +33,11 @@ A corporate travel agent has to book the right flight, or refuse for the right r
 On 100 cases over 10 real company handbooks and on the course's default model (DeepSeek V4.1 Flash), our agent matches the accuracy of the reference Codex harness (\CmpNanoagentAccuracy\% against \CmpCodexAccuracy\%) at \less{\CmpNanoagentVsCodexBilledChange}\% lower cost per run and \less{\CmpNanoagentVsCodexSecondsChange}\% less time.
 On the seven long handbooks, which are the realistic, hard case, it ties the most accurate reference harness, pi (\CmpNanoagentLargeAccuracyCase\% each), at about 40\% of pi's cost and about a third of its time.
 A randomized-sketch compressor, Bloom filters plus a Count-Min Sketch, then cuts a further \less{\CmpLargeInputChange}\% of input tokens on those handbooks without a model call and without rewording a word of policy. It applies to a handbook of any length; on the three short handbooks the cut in the prompt is smaller and no saving per run was detected.
+We repeated the comparison on four more models. The compressor cut input tokens on all five; accuracy held within the 5-point margin on DeepSeek, Qwen4 35B A3B and GPT-6 Luna, was level but too uncertain to meet the margin on GLM-5.3 Flash, and fell \less{\GptAllDiff} points on gpt-oss-120b.
 
 \section*{1. The problem and why it is costly}
 Reference agents such as Codex and pi read the handbook with tool calls (\texttt{cat}, \texttt{grep}) and resend the growing conversation on every model call.
 A run on DeepSeek therefore used \CmpCodexInput{} input tokens under Codex and \CmpPiInput{} under pi.
-Tokens are the cost of an agent: every model call pays for everything in the context again.
 
 \section*{2. Our two ideas}
 \paragraph{Idea 1: the handbook belongs in the prompt, once, byte-identical.}
@@ -75,7 +79,6 @@ A Bloom filter can only err by saying ``yes'' to a word that is not in its set.
 In AP, V and R that keeps an extra paragraph, which costs a few tokens and never removes a rule.
 A Count-Min Sketch can only overcount, which lowers a word's weight and so can only weaken a vote.
 Only a false positive in N can push toward dropping, at a rate of $10^{-4}$.
-The structures use fixed memory whatever the size of the vocabularies or the handbook, and exact sets select nearly the same paragraphs, so the savings come from the rule and the sketches carry it at constant memory.
 
 \paragraph{The rule is what makes it work, and a naive cut shows why.}
 Checked offline, before any paid run, the sketch rule kept every line that decides a case in \OffGateBloomKept{} of \OffGateCases{} cases while sending \OffGateBloomSentAll\% of the words of the ten handbooks (\CmpNanoagentBloomSmallShare\% of the three short ones, \CmpNanoagentBloomLargeShare\% of the seven long ones).
@@ -101,29 +104,48 @@ Our arms ran three times (\CmpNanoagentRuns{} runs each); the references and con
 \item \textbf{Against Codex:} the same accuracy (\sg{\CmpNanoagentVsCodexPoints} point) with \less{\CmpNanoagentVsCodexInputChange}\% fewer input tokens, \less{\CmpNanoagentVsCodexBilledChange}\% fewer dollars and \less{\CmpNanoagentVsCodexSecondsChange}\% less time.
 \item \textbf{Against pi:} on the seven long handbooks both reach \CmpNanoagentLargeAccuracyCase\%, and ours costs \less{\CmpNanoagentVsPiBilledChange}\% less and takes \less{\CmpNanoagentVsPiSecondsChange}\% less time. Pi is \less{\CmpNanoagentVsPiPoints} points ahead overall, all of it on the three short handbooks, while our input per run is \less{\CmpNanoagentVsPiInputChange}\% smaller than pi's.
 \item \textbf{Bloom + CMS against our whole handbook:} input \sg{\CmpAllInputChange}\% per run and first-call prompt \sg{\CmpAllPromptChange}\%. Accuracy \sg{\CmpAllDiff} points (95\% CI [\sg{\CmpAllDiffLow}, \sg{\CmpAllDiffHigh}]), inside the 5-point margin fixed in advance.
-\item \textbf{A caution on that margin:} the pre-registered design sent the three short handbooks whole, and its result was \sg{\OffThrAllDiff} points [\sg{\OffThrAllDiffLow}, \sg{\OffThrAllDiffHigh}], which did not exclude a 5-point loss. We removed the minimum size after seeing it, to test every length, and re-ran only the short handbooks; the change of verdict comes from those re-runs and is within run-to-run noise. No loss was detected in either design.
+\item \textbf{A caution on that margin:} the pre-registered design sent the three short handbooks whole, and its result was \sg{\OffThrAllDiff} points [\sg{\OffThrAllDiffLow}, \sg{\OffThrAllDiffHigh}], which did not exclude a 5-point loss. We removed the minimum size after seeing it, to test every length, and re-ran only the short handbooks; the change of verdict comes from those re-runs and is within run-to-run noise.
 \item \textbf{By handbook length:} on the seven long handbooks, prompt \sg{\CmpLargePromptChange}\%, input per run \sg{\CmpLargeInputChange}\% [\sg{\CmpLargeInputChangeLow}, \sg{\CmpLargeInputChangeHigh}], accuracy \sg{\CmpLargeDiff} points [\sg{\CmpLargeDiffLow}, \sg{\CmpLargeDiffHigh}]. On the three short ones, prompt \sg{\CmpSmallPromptChange}\%, input per run \sg{\CmpSmallInputChange}\% [\sg{\CmpSmallInputChangeLow}, \sg{\CmpSmallInputChangeHigh}], accuracy \sg{\CmpSmallDiff} points [\sg{\CmpSmallDiffLow}, \sg{\CmpSmallDiffHigh}].
-\item \textbf{Cutting too much costs more, not less:} the air-only cut loses accuracy (\CmpNanoagentAirAccuracy\%) and uses \emph{more} tokens than the whole handbook, because the agent goes hunting for the rules it was not given; with no handbook it is \CmpNanoagentNohandbookAccuracy\% at \CmpNanoagentNohandbookInput{} tokens.
+\item \textbf{Cutting too much costs more, not less (DeepSeek):} the air-only cut loses accuracy (\CmpNanoagentAirAccuracy\%) and uses \emph{more} tokens than the whole handbook, because the agent goes hunting for the rules it was not given; with no handbook it is \CmpNanoagentNohandbookAccuracy\% at \CmpNanoagentNohandbookInput{} tokens.
+\end{itemize}
+
+\paragraph{Five models.} DeepSeek is the model we pre-registered; the other four were added afterwards and are exploratory. Same 100 cases; our arms ran three times, the references and the air-only control once.
+\begin{center}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrlrrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Ours, accuracy \%} & & Short & \multicolumn{2}{c}{Change \%} & Air- & \multicolumn{2}{c}{Accuracy \%} & \multicolumn{3}{c}{\$ per run} \\
+Model & Whole & Bloom & Bloom $-$ whole [95\% CI] & points & Input & \$ & only & Codex & pi & Ours & Codex & pi \\
+\midrule
+DeepSeek V4.1 Flash & \CmpNanoagentAccuracy & \CmpNanoagentBloomAccuracy & \sg{\CmpAllDiff} [\sg{\CmpAllDiffLow}, \sg{\CmpAllDiffHigh}] & \sg{\CmpSmallDiff} & \sg{\CmpAllInputChange} & \sg{\CmpAllBilledChange} & \CmpNanoagentAirAccuracy & \CmpCodexAccuracy & \CmpPiAccuracy & \CmpNanoagentBilled & \CmpCodexBilled & \CmpPiBilled \\
+gpt-oss-120b & \GptNanoagentAccuracy & \GptNanoagentBloomAccuracy & \sg{\GptAllDiff} [\sg{\GptAllDiffLow}, \sg{\GptAllDiffHigh}] & \sg{\GptSmallDiff} & \sg{\GptAllInputChange} & \sg{\GptAllBilledChange} & \GptNanoagentAirAccuracy & \GptCodexAccuracy & \GptPiAccuracy & \GptNanoagentBilled & \GptCodexBilled & \GptPiBilled \\
+Qwen4 35B A3B & \QwenNanoagentAccuracy & \QwenNanoagentBloomAccuracy & \sg{\QwenAllDiff} [\sg{\QwenAllDiffLow}, \sg{\QwenAllDiffHigh}] & \sg{\QwenSmallDiff} & \sg{\QwenAllInputChange} & \sg{\QwenAllBilledChange} & \QwenNanoagentAirAccuracy & \QwenCodexAccuracy & \QwenPiAccuracy & \QwenNanoagentBilled & \QwenCodexBilled & \QwenPiBilled \\
+GPT-6 Luna & \LunaNanoagentAccuracy & \LunaNanoagentBloomAccuracy & \sg{\LunaAllDiff} [\sg{\LunaAllDiffLow}, \sg{\LunaAllDiffHigh}] & \sg{\LunaSmallDiff} & \sg{\LunaAllInputChange} & \sg{\LunaAllBilledChange} & \LunaNanoagentAirAccuracy & \LunaCodexAccuracy & \LunaPiAccuracy & \LunaNanoagentBilled & \LunaCodexBilled & \LunaPiBilled \\
+GLM-5.3 Flash & \GlmNanoagentAccuracy & \GlmNanoagentBloomAccuracy & \sg{\GlmAllDiff} [\sg{\GlmAllDiffLow}, \sg{\GlmAllDiffHigh}] & \sg{\GlmSmallDiff} & \sg{\GlmAllInputChange} & \sg{\GlmAllBilledChange} & \GlmNanoagentAirAccuracy & \GlmCodexAccuracy & \GlmPiAccuracy & \GlmNanoagentBilled & \GlmCodexBilled & \GlmPiBilled \\
+\bottomrule
+\end{tabular}}
+\end{center}
+``Short'' is Bloom $-$ whole on the three short handbooks; ``Ours'' \$ is the whole-handbook arm.
+\begin{itemize}
+\item \textbf{Tokens} fall on every model, by \less{\CmpAllInputChange}\% to \less{\GptAllInputChange}\% per run. \textbf{Dollars} fall on gpt-oss, GLM and Qwen4, are flat on Luna and rise on DeepSeek, the two with the most heavily cached input.
+\item \textbf{Accuracy} meets the margin on three of five models. On GLM the point estimate is level (\sg{\GlmAllDiff}) but the interval is too wide; that is uncertainty, not a measured loss. Short handbooks are where the models disagree most, from \sg{\GlmSmallDiff} points on GLM to \sg{\LunaSmallDiff} on Luna, each on three tasks. We would not turn the flag on for a weak model like gpt-oss. The air-only cut is below Bloom on four models (level on gpt-oss), and no handbook is far below on all five.
+\item \textbf{Our harness} costs less per run than Codex and pi on every model, three to five times less than Codex on Qwen4, Luna and GLM. Its accuracy is close to theirs on DeepSeek, Qwen4 and Luna, \less{\GlmNanoagentVsPiPoints}--\less{\GlmNanoagentVsCodexPoints} points behind on GLM, and ahead on gpt-oss.
 \end{itemize}
 
 \section*{5. When the sketch compression pays off, and when it does not}
 \begin{itemize}
-\item \textbf{It pays when input tokens are billed at full price.} With the cache warm, \CmpNanoagentCachedShare\% of input is billed at about a fiftieth of the price, so on DeepSeek the bill did not fall (\sg{\CmpAllBilledChange}\%; \sg{\CmpLargeBilledChange}\% on the long handbooks). Priced without the cache, the change would be \sg{\CmpAllColdChange}\%. On gpt-oss-120b the flag changed dollars by \GptAllBilledChange\%.
-\item \textbf{It pays on long handbooks.} The compressor drops about the same share of a short handbook (under \CmpLargeWords{} words) as of a long one and keeps every deciding line in both, but a short handbook is a smaller part of its prompt: the first-call prompt shrinks \less{\CmpSmallPromptChange}\% against \less{\CmpLargePromptChange}\%, and on DeepSeek no per-run token saving was detected on the short ones, where dollars and seconds were higher with the flag on (\sg{\CmpSmallBilledChange}\% and \sg{\CmpSmallSecondsChange}\%, in runs made on a later day). Accuracy on the short handbooks did not suffer on DeepSeek.
-\item \textbf{It needs a capable model.} On DeepSeek no accuracy loss was detected. On the weaker gpt-oss-120b the shortened handbook cost \less{\GptAllDiff} points ([\GptAllDiffLow, \GptAllDiffHigh]), all of it on the long handbooks, so we would not turn the flag on for a weak model.
-\item \textbf{It never costs a model call}, and the cache keeps working, because the compressed text is fixed per handbook rather than per request.
+\item \textbf{It pays when input tokens are billed at full price.} With the cache warm, \CmpNanoagentCachedShare\% of input is billed at about a fiftieth of the price, so on DeepSeek the bill did not fall (\sg{\CmpAllBilledChange}\%; \sg{\CmpLargeBilledChange}\% on the long handbooks). Priced without the cache, the change would be \sg{\CmpAllColdChange}\%. Luna behaves the same way (\sg{\LunaAllBilledChange}\% billed, \sg{\LunaAllColdChange}\% without the cache). Where less is cached or the discount is smaller, the bill falls: \GptAllBilledChange\% on gpt-oss, \GlmAllBilledChange\% on GLM, \QwenAllBilledChange\% on Qwen4.
+\item \textbf{It pays on long handbooks.} The compressor drops about the same share of a short handbook (under \CmpLargeWords{} words) as of a long one and keeps every deciding line in both, but a short handbook is a smaller part of its prompt: the first-call prompt shrinks \less{\CmpSmallPromptChange}\% against \less{\CmpLargePromptChange}\%, and on DeepSeek no per-run token saving was detected on the short ones.
 \end{itemize}
 
 \section*{6. How this relates to existing work}
 \begin{itemize}
 \item \textbf{Prompt compression.} Selective Context (\href{https://arxiv.org/abs/2310.06201}{arXiv:2310.06201}), LLMLingua and LongLLMLingua (\href{https://arxiv.org/abs/2310.05736}{2310.05736}, \href{https://arxiv.org/abs/2310.06839}{2310.06839}), LLMLingua-2 (\href{https://arxiv.org/abs/2403.12968}{2403.12968}) and RECOMP (\href{https://arxiv.org/abs/2310.04408}{2310.04408}) delete or rewrite tokens using a language model, and the query-aware ones change the prompt on every request, which defeats the prompt cache. Ours keeps whole paragraphs verbatim, so no policy wording is altered, uses no model, and fixes the text per handbook, so the cache keeps working. We did not run these methods on our benchmark, so we claim a different design point, not a better score.
 \item \textbf{Sketches in LLM systems.} Bloom filters are used widely to deduplicate training data. We found no prior use of Bloom filters or Count-Min Sketches to choose what part of a document enters an agent's prompt; we present the combination as an engineering contribution built from classical parts, not a new algorithm.
-\item \textbf{Travel and policy-following agents, and the gap our benchmark fills.} TravelPlanner (\href{https://arxiv.org/abs/2402.01622}{2402.01622}) measures multi-day trip planning under stated constraints, with no policy document; $\tau$-bench's airline domain (\href{https://arxiv.org/abs/2406.12045}{2406.12045}) measures a tool-using agent following an airline policy written for it, with a simulated customer; RuleArena (\href{https://arxiv.org/abs/2412.08972}{2412.08972}) asks a model to apply airline fee rules. None asks an agent to book under a real organization's handbook, written for employees and mostly about other expenses, and none reports cost or latency at equal accuracy; commercial corporate-travel assistants publish no accuracy benchmark. That is the setting a company deploying a booking agent faces, and the one our ten tasks cover, with handbooks of up to 11,000 words. It is also where both of our ideas act: on a short policy written for the agent, where nearly every paragraph bears on the task, our compressor would have little to drop, so a public benchmark would test our accuracy but hardly our efficiency. Running $\tau^2$-bench's airline domain with our harness is the natural next check of accuracy on a public benchmark, and we leave it to future work. Until then our results are comparable only within our benchmark, where every harness ran on the same model and the same cases.
+\item \textbf{Travel and policy-following agents, and the gap our benchmark fills.} TravelPlanner (\href{https://arxiv.org/abs/2402.01622}{2402.01622}) measures multi-day trip planning under stated constraints, with no policy document; $\tau$-bench's airline domain (\href{https://arxiv.org/abs/2406.12045}{2406.12045}) measures a tool-using agent following an airline policy written for it, with a simulated customer; RuleArena (\href{https://arxiv.org/abs/2412.08972}{2412.08972}) asks a model to apply airline fee rules. None asks an agent to book under a real organization's handbook, written for employees and mostly about other expenses, and none reports cost or latency at equal accuracy; commercial corporate-travel assistants publish no accuracy benchmark. Our ten tasks cover that setting. On a short policy written for the agent, where nearly every paragraph bears on the task, our compressor would have little to drop, so a public benchmark would test our accuracy but hardly our efficiency.
 \end{itemize}
 
 \section*{7. The claim, stated precisely}
-On this benchmark of real corporate handbooks, with the same model and the same 100 cases, our agent is the most efficient one tested: it matches Codex's accuracy and pi's accuracy on long handbooks at about 40\% of the cost and a third to a half of the time, and on the weaker model it is the most accurate harness tested (\GptNanoagentAccuracy\% against \GptCodexAccuracy\% for Codex and \GptPiAccuracy\% for pi).
-The Bloom + CMS flag is a further, cache-friendly, model-free cut of input tokens on a capable model, applied at every handbook length and worth most on long handbooks; its dollar saving is real when input is not served from cache.
-The full report gives every table, the pre-registered test and its limitations.
+On this benchmark of real corporate handbooks, with the same model and the same 100 cases, our agent is the most efficient one tested: it matches Codex's accuracy and pi's accuracy on long handbooks at about 40\% of the cost and a third to a half of the time, on the weaker gpt-oss-120b it is the most accurate harness tested (\GptNanoagentAccuracy\% against \GptCodexAccuracy\% for Codex and \GptPiAccuracy\% for pi), and on the other three models it costs two to five times less per run than either, within a few points of their accuracy on Qwen4 and Luna and behind on GLM.
+The Bloom + CMS flag is a further, cache-friendly, model-free cut of input tokens on all five models, worth most on long handbooks; it lowered the bill on three and kept accuracy within the margin on three.
 
 \end{document}
