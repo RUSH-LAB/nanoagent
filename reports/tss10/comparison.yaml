@@ -18,7 +18,8 @@ first_repeats: 0
 prefix: Cmp
 # The outputs folder read: relative to the repo's top, or absolute.
 outputs: outputs
-# A handbook of at least this many words is a large task; the others are the A/A check (sent whole in both arms).
+# For grouping only: a handbook of at least this many words is a long one (the Large macros), the others short (Small).
+# The compressor has no minimum size; under the pre-registered design the short ones were sent whole in both arms.
 large_words: 3500
 # The margin, in points of accuracy, the 95% interval's lower end is held against.
 margin: -5.0

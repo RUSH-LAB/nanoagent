@@ -5,14 +5,20 @@
 
 It reads report.yaml (the tasks) and comparison.yaml beside it (overrides as key=value after the script; outputs=<folder>
 reads another outputs folder) and writes, beside it, comparison.tex (a \\Cmp... macro for every number the report cites,
-and its tables as the macros \\CmpArmTable, \\CmpTaskTable, \\CmpFormalTable and, per task and harness, \\CmpByTaskRightTable,
+and its tables as the macros \\CmpArmTable, \\CmpTaskTable, \\CmpLengthTable (the tasks by handbook length), \\CmpFormalTable and, per task and harness, \\CmpByTaskRightTable,
 \\CmpByTaskInputTable, \\CmpByTaskBilledTable and \\CmpByTaskSecondsTable), comparison.json (the same numbers) and
-comparison_plot.pdf. The statistics are the ones PREREGISTRATION.md declares. A second model is compared with, say,
+comparison_plot.pdf and comparison_length_plot.pdf (the results against handbook length). Every mode compresses a
+handbook of any length; large_words only groups the tasks into long and short handbooks (the Large and Small macros).
+The statistics are the ones PREREGISTRATION.md declares. A second model is compared with, say,
 model=openai/gpt-oss-120b prefix=Gpt: the macros are then \\Gpt... and the files comparison_gpt.tex, .json and _plot.pdf.
 
 A run counts when it is of the model compared, its task's current code and the benchmark's current version, as in
-make_numbers.py. Each harness must have current runs of one harness version only, or the script fails naming them, so
-runs of an older build are never pooled. The two main arms need a run of every case, and as many runs of each case as
+make_numbers.py. A NanoAgent arm's runs are of the installed harness version, or of an older one only where the run sent
+the very handbook text the installed version sends: its raw/<harness>/handbook.json gives the same mode, "sent" and
+SHA-256 as formal/index.json (written by make_formal.py from the installed build, whose commit it must name). The
+NanoAgent builds differ only in nanoagent.handbook.compress, so such a run had the same system prompt. Any other run of
+an older version fails the script, naming it, so runs of a build that sent other text are never pooled; a harness that
+is not NanoAgent must have runs of one version only. The two main arms need a run of every case, and as many runs of each case as
 each other; a control or the reference is left out when it has no run and otherwise needs a run of every case. A run
 that ended in an error is a failure (make_numbers.right), and each arm's errors are counted. Every run of a NanoAgent arm
 records its handbook in raw/<harness>/handbook.json, which must name the task's policy.txt, and all the runs of a task
@@ -60,13 +66,35 @@ class ComparisonConfig(ReportConfig):
     seed: int = MISSING
 
 
+def installed() -> tuple[str, dict]:
+    """The installed NanoAgent build's harness version, and formal/index.json, which must be of that build."""
+    sys.path.insert(0, str(ROOT / "benchmark"))
+    import run as benchmark_run  # noqa: PLC0415
+
+    version = benchmark_run.harness_version("nanoagent")
+    index = json.loads((HERE / "formal" / "index.json").read_text(encoding="utf-8"))
+    if not version.endswith("+" + index["nanoagent_commit"][:8]):
+        raise SystemExit(f"formal/index.json is of nanoagent {index['nanoagent_commit'][:8]}, not the installed {version}: run make_formal.py first")
+    return version, index
+
+
+def equivalent(result: dict, folder: Path, index: dict) -> bool:
+    """Whether a NanoAgent run sent the handbook text the installed build sends for its task."""
+    run = result["run"]
+    record = json.loads((folder / "raw" / run["harness"] / "handbook.json").read_text(encoding="utf-8"))
+    now = index["tasks"][run["task"]]["handbook"][record["mode"]]
+    return (record["sent"], record["sha256"]) == (now["sent"], now["sha256"])
+
+
 def current(config: ComparisonConfig) -> tuple[dict[str, Arm], dict[str, str]]:
     """Each harness's current runs of each case, oldest first (only the first ``config.first_repeats`` of them when
-    that is not 0), each result given its run folder as "folder"; and each harness's version. Fails when a harness has current runs of two versions."""
+    that is not 0), each result given its run folder as "folder"; and each harness's version. A NanoAgent run of an
+    older version counts only when it sent the text the installed build sends, and fails the script otherwise."""
     folder = ROOT / config.outputs
     if not folder.is_dir():
         raise SystemExit(f"{folder} is not a folder")
     version = plugins.benchmark_version()
+    nanoagent_version, index = installed()
     hashes = {task: plugins.task_code_hash(task) for task in config.tasks}
     arms: dict[str, Arm] = {name: {} for name in (config.flag_off, config.flag_on, *config.controls, *references(config))}
     versions: dict[str, dict[str, int]] = {name: {} for name in arms}
@@ -74,11 +102,13 @@ def current(config: ComparisonConfig) -> tuple[dict[str, Arm], dict[str, str]]:
         result = json.loads(path.read_text(encoding="utf-8"))
         run = result["run"]
         if run["harness"] in arms and run["model"] == config.model and run["benchmark_version"] == version and hashes.get(run["task"]) == run["task_code_hash"]:
+            if run["harness"].startswith("nanoagent") and run["harness_version"] != nanoagent_version and not equivalent(result, path.parent, index):
+                raise SystemExit(f"{path.parent.name} is of {run['harness_version']} and sent other text than {nanoagent_version}: move it out of {folder}")
             result["folder"] = path.parent
             arms[run["harness"]].setdefault((run["task"], run["case"]), []).append(result)
             versions[run["harness"]][run["harness_version"]] = versions[run["harness"]].get(run["harness_version"], 0) + 1
     for name, seen in versions.items():
-        if len(seen) > 1:
+        if len(seen) > 1 and not name.startswith("nanoagent"):
             listed = ", ".join(f"{v} ({n} runs)" for v, n in sorted(seen.items()))
             raise SystemExit(f"{name} has current runs of {len(seen)} harness versions, {listed}: move the stale ones out of {folder} first")
     for made in arms.values():
@@ -86,7 +116,8 @@ def current(config: ComparisonConfig) -> tuple[dict[str, Arm], dict[str, str]]:
             runs.sort(key=lambda r: r["run"]["started_at"])
             if config.first_repeats:
                 del runs[config.first_repeats:]
-    return arms, {name: next(iter(seen)) for name, seen in versions.items() if seen}
+    shown = {name: (nanoagent_version if name.startswith("nanoagent") else next(iter(seen))) for name, seen in versions.items() if seen}
+    return arms, shown
 
 
 def references(config: ComparisonConfig) -> list[str]:
@@ -282,8 +313,8 @@ def gate_split(arms: dict[str, Arm], formal: dict[str, dict[str, dict]]) -> dict
     return out
 
 
-def per_arm(config: ComparisonConfig, made: Arm, large: list[str], prices: dict) -> dict[str, float | int | str]:
-    """An arm's runs, runs right and accuracy (with its interval, over all tasks and over the large ones), errors, the
+def per_arm(config: ComparisonConfig, made: Arm, large: list[str], small: list[str], prices: dict) -> dict[str, float | int | str]:
+    """An arm's runs, runs right and accuracy (with its interval, over all tasks, the long ones and the short ones), errors, the
     guards (mean output and reasoning tokens, model and tool calls, seconds; runs with a tool call naming policy.txt), its
     mean input tokens, its dollars: billed per run, in all and on repeat 1, cold-equivalent per run, billed per right, the runs
     right on each repeat, the cases whose repeats disagree (flips), and the accuracy over the runs that did not end in an error."""
@@ -302,7 +333,7 @@ def per_arm(config: ComparisonConfig, made: Arm, large: list[str], prices: dict)
     out["Flips"] = sum(len({right(r) for r in rs}) > 1 for rs in made.values())
     finished = [r for r in runs if r["result"]["error"] is None]
     out["AccuracyFinished"] = 100 * sum(map(right, finished)) / len(finished)
-    for scope, tasks in {"": config.tasks, "Large": large}.items():
+    for scope, tasks in {"": config.tasks, "Large": large, "Small": small}.items():
         rates = {task: [100 * rate(rs) for (t, _), rs in made.items() if t == task] for task in tasks}
         low, high = interval(rates, mean, config)
         out |= {f"{scope}AccuracyCase": mean(flat(rates)), f"{scope}AccuracyLow": low, f"{scope}AccuracyHigh": high}
@@ -346,17 +377,25 @@ def tables(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal
         row = {"task": task, "words_in": book["words_in"], "sent_percent": 100 * book["words_sent"] / book["words_in"], "right": [sum(map(right, runs)) for runs in pair], "runs": [len(runs) for runs in pair],
                "input": [mean(r["efficiency"]["tokens"]["input"] for r in runs) for runs in pair],
                "input_change": change([math.log(mean(r["efficiency"]["tokens"]["input"] for r in on[c]) / mean(r["efficiency"]["tokens"]["input"] for r in off[c])) for c in cases]),
-               "billed": [mean(r["efficiency"]["cost_usd"] for r in runs) for runs in pair], "prompt": [prompt(runs) for runs in pair]}
+               "billed": [mean(r["efficiency"]["cost_usd"] for r in runs) for runs in pair], "prompt": [prompt(runs) for runs in pair],
+               "seconds": [mean(r["efficiency"]["seconds"]["total"] for r in runs) for runs in pair],
+               "points": mean(100 * (rate(on[c]) - rate(off[c])) for c in cases)}
         task_rows.append(row)
         lines.append(f"{tex(task)} & {row['words_in']:,} & {row['sent_percent']:.1f} & {row['right'][0]}/{row['runs'][0]} & {row['right'][1]}/{row['runs'][1]} & {row['prompt'][0]:,.0f} & {row['prompt'][1]:,.0f} & {row['input'][0]:,.0f} & {row['input'][1]:,.0f} & {row['input_change']:.1f} & {row['billed'][0]:.4f} & {row['billed'][1]:.4f} \\\\")
     task_table = ["\\begin{tabular}{lrrccrrrrrrr}\\toprule",
                   "Task & Words & Sent (\\%) & Right off & Right on & Prompt off & Prompt on & Input off & Input on & Change (\\%) & \\$/run off & \\$/run on \\\\\\midrule", *lines, "\\bottomrule\\end{tabular}"]
+    by_length = sorted(task_rows, key=lambda row: -row["words_in"])
+    length_table = ["\\begin{tabular}{lrrccrrrrr}\\toprule",
+                    "Task & Words & Sent (\\%) & Right off & Right on & Points & Prompt (\\%) & Input (\\%) & \\$/run (\\%) & Seconds (\\%) \\\\\\midrule",
+                    *[f"{tex(row['task'])} & {row['words_in']:,} & {row['sent_percent']:.1f} & {row['right'][0]}/{row['runs'][0]} & {row['right'][1]}/{row['runs'][1]} & {row['points']:+.1f} & "
+                      f"{100 * (row['prompt'][1] / row['prompt'][0] - 1):+.1f} & {row['input_change']:+.1f} & {100 * (row['billed'][1] / row['billed'][0] - 1):+.1f} & {100 * (row['seconds'][1] / row['seconds'][0] - 1):+.1f} \\\\"
+                      for row in by_length], "\\bottomrule\\end{tabular}"]
     heads = " & ".join(f"\\multicolumn{{2}}{{c}}{{{tex(name)}}}" for name in formal)
     lines = [f"{tex(task)} & {formal[config.flag_off][task]['words_in']:,} & " + " & ".join(f"{formal[name][task]['words_sent']:,} ({formal[name][task]['markers']}) & {formal[name][task]['milliseconds']:.1f}" for name in formal) + " \\\\"
              for task in config.tasks]
     formal_table = [f"\\begin{{tabular}}{{lr{'rr' * len(formal)}}}\\toprule", f" & & {heads} \\\\",
                     "Task & Words in & " + " & ".join("Sent (markers) & ms" for _ in formal) + " \\\\\\midrule", *lines, "\\bottomrule\\end{tabular}"]
-    named = [("Arm", arm_table), ("Task", task_table), ("Formal", formal_table)]
+    named = [("Arm", arm_table), ("Task", task_table), ("Length", length_table), ("Formal", formal_table)]
     for key in ("Right", "Input", "Billed", "Seconds"):
         rows = [f"{tex(task)} & " + " & ".join(text(f"{macro(task, name)}{key}", numbers[f"{macro(task, name)}{key}"]) + (f"/{numbers[f'{macro(task, name)}Runs']}" if key == "Right" else "") for name in arms) + " \\\\"
                 for task in config.tasks]
@@ -367,7 +406,7 @@ def tables(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal
 def figure(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal: dict[str, dict[str, dict]], large: list[str], file: Path) -> None:
     """Left, per task and over all tasks, the runs right (the overall bars with their intervals) and the mean input
     tokens per run, flag off against on; right, the dose-response: the share of handbook words each NanoAgent arm sent
-    on the large tasks against its runs right there, with the reference's runs right as a line."""
+    over all tasks against its runs right, with the reference's runs right as a line."""
     fig = plt.figure(figsize=(11, 5.5))
     grid = fig.add_gridspec(2, 2, width_ratios=(2.3, 1))
     top, bottom, dose = fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[1, 0]), fig.add_subplot(grid[:, 1])
@@ -386,18 +425,49 @@ def figure(config: ComparisonConfig, arms: dict[str, Arm], numbers: dict, formal
     top.set_title(f"{config.flag_on} - {config.flag_off}: {numbers['AllDiff']:+.1f} points, 95% CI [{numbers['AllDiffLow']:+.1f}, {numbers['AllDiffHigh']:+.1f}], {numbers['AllCases']} cases, {short(config.model)}", fontsize=9)
     bottom.set_ylabel("Input tokens per run")
     bottom.set_xticks(range(len(labels)), labels, rotation=25, ha="right", fontsize=7)
-    points = sorted((numbers[f"{macro(name)}LargeShare"], name) for name in formal)
-    dose.plot([share for share, _ in points], [numbers[f"{macro(name)}LargeAccuracyCase"] for _, name in points], color="grey", lw=1, zorder=1)
+    points = sorted((numbers[f"{macro(name)}AllShare"], name) for name in formal)
+    dose.plot([share for share, _ in points], [numbers[f"{macro(name)}AccuracyCase"] for _, name in points], color="grey", lw=1, zorder=1)
     for share, name in points:
         m = macro(name)
-        dose.errorbar(share, numbers[f"{m}LargeAccuracyCase"], yerr=[[numbers[f"{m}LargeAccuracyCase"] - numbers[f"{m}LargeAccuracyLow"]], [numbers[f"{m}LargeAccuracyHigh"] - numbers[f"{m}LargeAccuracyCase"]]], fmt="o", capsize=3)
-        dose.annotate(name, (share, numbers[f"{m}LargeAccuracyCase"]), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8)
+        dose.errorbar(share, numbers[f"{m}AccuracyCase"], yerr=[[numbers[f"{m}AccuracyCase"] - numbers[f"{m}AccuracyLow"]], [numbers[f"{m}AccuracyHigh"] - numbers[f"{m}AccuracyCase"]]], fmt="o", capsize=3)
+        dose.annotate(name, (share, numbers[f"{m}AccuracyCase"]), textcoords="offset points", xytext=(-6, 6), ha="right", fontsize=8)
     if config.reference in arms:
-        dose.axhline(numbers[f"{macro(config.reference)}LargeAccuracyCase"], ls="--", color="grey", lw=1, label=f"{config.reference} (reads policy.txt itself)")
+        dose.axhline(numbers[f"{macro(config.reference)}AccuracyCase"], ls="--", color="grey", lw=1, label=f"{config.reference} (reads policy.txt itself)")
         dose.legend(fontsize=8, loc="lower right")
     dose.set_xlim(-5, 105)
-    dose.set_xlabel(f"Handbook words sent (%), {len(large)} large tasks")
+    dose.set_xlabel(f"Handbook words sent (%), all {len(config.tasks)} tasks")
     dose.set_ylabel("Runs right (%), same tasks")
+    fig.tight_layout()
+    fig.savefig(file)
+
+
+def length_figure(config: ComparisonConfig, task_rows: list[dict], formal: dict[str, dict[str, dict]], file: Path) -> None:
+    """By handbook length (words, a point per task): the share of words each compressing arm sends; the flag-on arm's
+    accuracy minus the flag-off arm's, in points; and the change in the first call's prompt tokens and in the input
+    tokens per run (paired geometric mean), flag on against off."""
+    fig, (sent, points, tokens) = plt.subplots(1, 3, figsize=(11, 3.4))
+    rows = sorted(task_rows, key=lambda row: row["words_in"])
+    words = [row["words_in"] for row in rows]
+    for name, books in formal.items():
+        if any(book["sent"] == "compressed" for book in books.values()):
+            sent.plot(words, [100 * books[row["task"]]["words_sent"] / row["words_in"] for row in rows], "o-", ms=4, lw=1, label=name)
+    sent.set_ylabel("Handbook words sent (%)")
+    sent.set_ylim(0, 125)
+    sent.legend(fontsize=8, loc="upper center", ncol=2)
+    points.axhline(0, color="grey", lw=1)
+    points.axhline(config.margin, color="grey", lw=1, ls="--")
+    points.plot(words, [row["points"] for row in rows], "o", ms=5)
+    points.set_ylabel("Accuracy, flag on - off (points)")
+    tokens.axhline(0, color="grey", lw=1)
+    tokens.plot(words, [100 * (row["prompt"][1] / row["prompt"][0] - 1) for row in rows], "s-", ms=4, lw=1, label="first-call prompt")
+    tokens.plot(words, [row["input_change"] for row in rows], "o", ms=5, label="input per run")
+    tokens.set_ylabel("Tokens, flag on against off (%)")
+    tokens.set_ylim(top=14)
+    tokens.legend(fontsize=8, loc="upper center", ncol=2)
+    for axis in (sent, points, tokens):
+        axis.set_xlabel("Handbook length (words)")
+        axis.axvline(config.large_words, color="lightgrey", lw=1, ls=":")
+    fig.suptitle(short(config.model), fontsize=9)
     fig.tight_layout()
     fig.savefig(file)
 
@@ -409,9 +479,6 @@ def main(config: ComparisonConfig) -> None:
     formal = formalization(config, arms)
     large = [task for task in config.tasks if formal[config.flag_off][task]["words_in"] >= config.large_words]
     small = [task for task in config.tasks if task not in large]
-    for task in small:
-        if formal[config.flag_on][task]["sha256"] != formal[config.flag_off][task]["sha256"]:
-            raise SystemExit(f"{task}'s handbook is under {config.large_words} words, yet {config.flag_on} sent other text than {config.flag_off}: the A/A check needs the same text in both arms")
     models = yaml.safe_load((ROOT / "benchmark/config.yaml").read_text(encoding="utf-8"))["models > dict[run.Model, run.ModelSettings]"]
     if config.model not in models:
         raise SystemExit(f"benchmark/config.yaml has no prices for {config.model}")
@@ -421,11 +488,12 @@ def main(config: ComparisonConfig) -> None:
                                              "CachedRatio": prices["input"] / prices["cached_input"]}
     numbers |= compare(config, arms, {"All": config.tasks, "Large": large, "Small": small}, prices)
     for name, made in arms.items():
-        numbers |= {f"{macro(name)}{key}": value for key, value in per_arm(config, made, large, prices).items()}
+        numbers |= {f"{macro(name)}{key}": value for key, value in per_arm(config, made, large, small, prices).items()}
         numbers |= {f"{macro(name)}Version": versions[name], f"{macro(name)}Repeats": len(repeats(made))}
     numbers |= versus(config, numbers, arms) | by_task(config, arms) | gate_split(arms, formal)
     for name, books in formal.items():
-        numbers[f"{macro(name)}LargeShare"] = 100 * sum(books[t]["words_sent"] for t in large) / sum(books[t]["words_in"] for t in large)
+        for scope, tasks in {"All": config.tasks, "Large": large, "Small": small}.items():
+            numbers[f"{macro(name)}{scope}Share"] = 100 * sum(books[t]["words_sent"] for t in tasks) / sum(books[t]["words_in"] for t in tasks)
         numbers[f"{macro(name)}FormalMs"] = mean(book["milliseconds"] for book in books.values())
         for task, book in books.items():
             numbers |= {f"{macro(task, name)}WordsIn": book["words_in"], f"{macro(task, name)}WordsSent": book["words_sent"], f"{macro(task, name)}Markers": book["markers"], f"{macro(task, name)}Ms": book["milliseconds"]}
@@ -436,9 +504,10 @@ def main(config: ComparisonConfig) -> None:
     found_report = {name: {"version": versions[name], "runs_per_repeat": repeats(made)} for name, made in arms.items()}
     (HERE / f"{stem}.json").write_text(json.dumps({"found": found_report, "large_tasks": large, "small_tasks": small, "numbers": numbers, "tasks": task_rows, "formalization": formal}, indent=1) + "\n", encoding="utf-8")
     figure(config, arms, numbers, formal, large, HERE / f"{stem}_plot.pdf")
+    length_figure(config, task_rows, formal, HERE / f"{stem}_length_plot.pdf")
     for name, seen in found_report.items():
         print(f"{name} {seen['version']}: runs per repeat {seen['runs_per_repeat']}, {numbers[f'{macro(name)}Errors']} with an error")
-    print(f"wrote {stem}.tex, {stem}.json and {stem}_plot.pdf in {HERE}")
+    print(f"wrote {stem}.tex, {stem}.json, {stem}_plot.pdf and {stem}_length_plot.pdf in {HERE}")
 
 
 if __name__ == "__main__":

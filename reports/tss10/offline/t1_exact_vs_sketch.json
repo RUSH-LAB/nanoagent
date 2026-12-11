@@ -6,7 +6,7 @@
    "cases_kept": 100,
    "cases": 100,
    "share_sent_large": 0.7937381619206424,
-   "share_sent_all": 0.8120103282921431,
+   "share_sent_all": 0.7960309848764293,
    "units_differing": 0,
    "differences": [],
    "per_task": {
@@ -48,21 +48,21 @@
     },
     "shipping-company-flight-booking": {
      "words": 3207,
-     "words_sent": 3207,
+     "words_sent": 2805,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "pharma-distributor-flight-booking-v1": {
      "words": 754,
-     "words_sent": 754,
+     "words_sent": 574,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "telecommunications-flight-booking-v1": {
      "words": 2043,
-     "words_sent": 2043,
+     "words_sent": 1542,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "marketing-flight-booking": {
      "words": 8849,
@@ -76,7 +76,7 @@
    "cases_kept": 100,
    "cases": 100,
    "share_sent_large": 0.7937381619206424,
-   "share_sent_all": 0.8120103282921431,
+   "share_sent_all": 0.7960309848764293,
    "units_differing": 0,
    "differences": [],
    "per_task": {
@@ -118,21 +118,21 @@
     },
     "shipping-company-flight-booking": {
      "words": 3207,
-     "words_sent": 3207,
+     "words_sent": 2805,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "pharma-distributor-flight-booking-v1": {
      "words": 754,
-     "words_sent": 754,
+     "words_sent": 574,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "telecommunications-flight-booking-v1": {
      "words": 2043,
-     "words_sent": 2043,
+     "words_sent": 1542,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "marketing-flight-booking": {
      "words": 8849,
@@ -146,7 +146,7 @@
    "cases_kept": 100,
    "cases": 100,
    "share_sent_large": 0.7922002234058053,
-   "share_sent_all": 0.810608631501291,
+   "share_sent_all": 0.7946292880855773,
    "units_differing": 3,
    "differences": [
     {
@@ -240,21 +240,21 @@
     },
     "shipping-company-flight-booking": {
      "words": 3207,
-     "words_sent": 3207,
+     "words_sent": 2805,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "pharma-distributor-flight-booking-v1": {
      "words": 754,
-     "words_sent": 754,
+     "words_sent": 574,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "telecommunications-flight-booking-v1": {
      "words": 2043,
-     "words_sent": 2043,
+     "words_sent": 1542,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "marketing-flight-booking": {
      "words": 8849,
@@ -268,7 +268,7 @@
    "cases_kept": 100,
    "cases": 100,
    "share_sent_large": 0.7922002234058053,
-   "share_sent_all": 0.810608631501291,
+   "share_sent_all": 0.7946292880855773,
    "units_differing": 3,
    "differences": [
     {
@@ -362,21 +362,21 @@
     },
     "shipping-company-flight-booking": {
      "words": 3207,
-     "words_sent": 3207,
+     "words_sent": 2805,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "pharma-distributor-flight-booking-v1": {
      "words": 754,
-     "words_sent": 754,
+     "words_sent": 574,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "telecommunications-flight-booking-v1": {
      "words": 2043,
-     "words_sent": 2043,
+     "words_sent": 1542,
      "cases_kept": 10,
-     "sent": "small"
+     "sent": "compressed"
     },
     "marketing-flight-booking": {
      "words": 8849,

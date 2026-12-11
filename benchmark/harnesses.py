@@ -1956,7 +1956,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
 # puts the installed skill's instructions in the system prompt and, with them, the skill's policy.txt when it
 # has one, then removes that file from the run's copy of the skill: the agent reads the handbook in its prompt, not
 # through tools. The four harness names differ only in how the handbook is sent (NANOAGENT_HANDBOOK), each with
-# its own runs: a handbook of 3,500 words or more is shortened by nanoagent.handbook.compress in nanoagent-bloom
+# its own runs: a handbook of any length is shortened by nanoagent.handbook.compress in nanoagent-bloom
 # and nanoagent-air, and the CLI records how it was sent in raw/<harness>/handbook.json. A model call runs from its
 # call_start to its call_end, its first token at its first delta. The CLI writes no date into its prompt.
 

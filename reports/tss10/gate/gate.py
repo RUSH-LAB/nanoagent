@@ -17,6 +17,8 @@ from nanoagent.handbook import compress
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
+# For grouping only (the compressor has no minimum size): a handbook of at least this many words is a long one.
+LONG_WORDS = 3500
 GATE = json.loads((HERE / "deciding_lines.json").read_text(encoding="utf-8"))
 
 
@@ -56,7 +58,7 @@ def measure(mode: str) -> dict:
             "cases": len(task["cases"]), "missed": missed_facts(text, sent_lines(text, mode), task),
             "words": made.words_in, "words_sent": made.words_sent, "sent": made.sent, "markers": made.markers, "sha256": made.sha256,
         }
-    large = [task for task in tasks.values() if task["words"] >= compress.SMALL_HANDBOOK_WORDS]
+    large = [task for task in tasks.values() if task["words"] >= LONG_WORDS]
     return {
         "mode": mode,
         "cases": sum(task["cases"] for task in tasks.values()),
@@ -70,7 +72,7 @@ def measure(mode: str) -> dict:
 def main() -> None:
     results = [measure(mode) for mode in compress.MODES]
     for result in results:
-        print(f"{result['mode']:5s} keeps {result['cases_kept']:3d} of {result['cases']} cases, sends {result['share_sent']:.3f} of the words ({result['share_sent_large']:.3f} of the large handbooks')")
+        print(f"{result['mode']:5s} keeps {result['cases_kept']:3d} of {result['cases']} cases, sends {result['share_sent']:.3f} of the words ({result['share_sent_large']:.3f} of the long handbooks')")
         for name, task in result["tasks"].items():
             if result["mode"] in ("bloom", "air"):
                 print(f"      {name:42s} {task['words_sent']:6d} of {task['words']:6d} words ({task['sent']}), {len(task['missed'])} cases lose a fact")

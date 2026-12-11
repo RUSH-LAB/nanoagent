@@ -842,7 +842,7 @@ wheels = [
 [[package]]
 name = "nanoagent"
 version = "0.7.0"
-source = { git = "https://github.com/tejassaboo/nanoagent?subdirectory=nanoagent&rev=0574897b88165de4f70b5709dbe924b63b6aa065#0574897b88165de4f70b5709dbe924b63b6aa065" }
+source = { git = "https://github.com/tejassaboo/nanoagent?subdirectory=nanoagent&rev=5bc0399e696498fceec3ee5a42a6fa1712cfc0b2#5bc0399e696498fceec3ee5a42a6fa1712cfc0b2" }
 dependencies = [
     { name = "anyio" },
     { name = "boto3" },
@@ -1609,7 +1609,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "hermes-agent", extras = ["mcp"], specifier = "==0.19.0" },
-    { name = "nanoagent", git = "https://github.com/tejassaboo/nanoagent?subdirectory=nanoagent&rev=0574897b88165de4f70b5709dbe924b63b6aa065" },
+    { name = "nanoagent", git = "https://github.com/tejassaboo/nanoagent?subdirectory=nanoagent&rev=5bc0399e696498fceec3ee5a42a6fa1712cfc0b2" },
     { name = "omegaconf", specifier = ">=2.2" },
     { name = "pyyaml" },
     { name = "slimconfig", git = "https://github.com/zeyuyang8/slimconfig.git?rev=master" },

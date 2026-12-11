@@ -188,6 +188,83 @@
       "10": 421
      }
     },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "units": 126,
+     "mode_units": 98,
+     "target_words": 2625,
+     "target_share": 0.8185219831618334,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 7.346,
+     "random_p_all_kept": 0.46,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 2624.862,
+     "random_words_min_max": [
+      2581,
+      2670
+     ],
+     "random_cases_kept_histogram": {
+      "0": 9,
+      "1": 83,
+      "2": 85,
+      "3": 2,
+      "4": 21,
+      "5": 23,
+      "6": 22,
+      "7": 204,
+      "8": 91,
+      "10": 460
+     }
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "units": 17,
+     "mode_units": 11,
+     "target_words": 538,
+     "target_share": 0.713527851458886,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 5.218,
+     "random_p_all_kept": 0.5,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 537.83,
+     "random_words_min_max": [
+      496,
+      580
+     ],
+     "random_cases_kept_histogram": {
+      "0": 282,
+      "1": 218,
+      "10": 500
+     }
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "units": 59,
+     "mode_units": 46,
+     "target_words": 1422,
+     "target_share": 0.6960352422907489,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 7.11,
+     "random_p_all_kept": 0.617,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 1421.977,
+     "random_words_min_max": [
+      1377,
+      1469
+     ],
+     "random_cases_kept_histogram": {
+      "0": 19,
+      "1": 292,
+      "9": 72,
+      "10": 617
+     }
+    },
     "marketing-flight-booking": {
      "words": 8849,
      "units": 214,
@@ -220,17 +297,17 @@
      }
     }
    },
-   "cases": 70,
-   "mode_cases_kept": 70,
-   "random_mean_cases_kept": 38.58,
+   "cases": 100,
+   "mode_cases_kept": 100,
+   "random_mean_cases_kept": 58.254,
    "random_p_all_kept": 0.0,
-   "random_p_all_kept_product": 3.64181139456e-10,
+   "random_p_all_kept_product": 5.1680945500200956e-11,
    "random_min_max_cases_kept": [
-    16,
-    56
+    27,
+    85
    ],
-   "random_target_words": 46402,
-   "random_mean_words": 46402.851
+   "random_target_words": 50987,
+   "random_mean_words": 50987.520000000004
   },
   "air": {
    "tasks": {
@@ -403,6 +480,83 @@
       "9": 3
      }
     },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "units": 126,
+     "mode_units": 36,
+     "target_words": 999,
+     "target_share": 0.3115060804490178,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 1.725,
+     "random_p_all_kept": 0.011,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 999.493,
+     "random_words_min_max": [
+      957,
+      1043
+     ],
+     "random_cases_kept_histogram": {
+      "0": 418,
+      "1": 277,
+      "2": 24,
+      "3": 87,
+      "4": 39,
+      "5": 58,
+      "6": 35,
+      "7": 35,
+      "8": 16,
+      "10": 11
+     }
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "units": 17,
+     "mode_units": 8,
+     "target_words": 396,
+     "target_share": 0.5251989389920424,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 2.829,
+     "random_p_all_kept": 0.256,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 396.636,
+     "random_words_min_max": [
+      355,
+      439
+     ],
+     "random_cases_kept_histogram": {
+      "0": 475,
+      "1": 269,
+      "10": 256
+     }
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "units": 59,
+     "mode_units": 30,
+     "target_words": 923,
+     "target_share": 0.451786588350465,
+     "mode_cases_kept": 9,
+     "cases": 10,
+     "random_mean_cases_kept": 4.684,
+     "random_p_all_kept": 0.296,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 923.347,
+     "random_words_min_max": [
+      878,
+      972
+     ],
+     "random_cases_kept_histogram": {
+      "0": 148,
+      "1": 410,
+      "9": 146,
+      "10": 296
+     }
+    },
     "marketing-flight-booking": {
      "words": 8849,
      "units": 214,
@@ -432,17 +586,17 @@
      }
     }
    },
-   "cases": 70,
-   "mode_cases_kept": 35,
-   "random_mean_cases_kept": 7.071,
+   "cases": 100,
+   "mode_cases_kept": 64,
+   "random_mean_cases_kept": 16.309,
    "random_p_all_kept": 0.0,
    "random_p_all_kept_product": 0.0,
    "random_min_max_cases_kept": [
-    0,
-    21
+    1,
+    40
    ],
-   "random_target_words": 18625,
-   "random_mean_words": 18623.556
+   "random_target_words": 20943,
+   "random_mean_words": 20943.032
   }
  }
 }

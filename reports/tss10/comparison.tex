@@ -8,23 +8,23 @@
 \newcommand{\CmpCachedRatio}{50.0}
 \newcommand{\CmpAllCases}{100}
 \newcommand{\CmpAllOffAccuracy}{95.0}
-\newcommand{\CmpAllOnAccuracy}{93.0}
-\newcommand{\CmpAllDiff}{-2.0}
-\newcommand{\CmpAllDiffLow}{-5.0}
-\newcommand{\CmpAllDiffHigh}{1.0}
-\newcommand{\CmpAllSignBetter}{4}
-\newcommand{\CmpAllSignWorse}{9}
-\newcommand{\CmpAllSignP}{0.267}
-\newcommand{\CmpAllInputChange}{-12.6}
-\newcommand{\CmpAllInputChangeLow}{-20.7}
-\newcommand{\CmpAllInputChangeHigh}{-4.5}
-\newcommand{\CmpAllBilledChange}{-4.7}
-\newcommand{\CmpAllBilledFirstChange}{2.3}
-\newcommand{\CmpAllColdChange}{-12.4}
-\newcommand{\CmpAllSecondsChange}{-4.6}
-\newcommand{\CmpAllOutputChange}{-3.0}
-\newcommand{\CmpAllModelCallsChange}{0.1}
-\newcommand{\CmpAllPromptChange}{-16.3}
+\newcommand{\CmpAllOnAccuracy}{94.7}
+\newcommand{\CmpAllDiff}{-0.3}
+\newcommand{\CmpAllDiffLow}{-3.0}
+\newcommand{\CmpAllDiffHigh}{2.3}
+\newcommand{\CmpAllSignBetter}{6}
+\newcommand{\CmpAllSignWorse}{7}
+\newcommand{\CmpAllSignP}{1}
+\newcommand{\CmpAllInputChange}{-12.9}
+\newcommand{\CmpAllInputChangeLow}{-20.8}
+\newcommand{\CmpAllInputChangeHigh}{-4.7}
+\newcommand{\CmpAllBilledChange}{5.9}
+\newcommand{\CmpAllBilledFirstChange}{16.3}
+\newcommand{\CmpAllColdChange}{-8.1}
+\newcommand{\CmpAllSecondsChange}{9.2}
+\newcommand{\CmpAllOutputChange}{8.8}
+\newcommand{\CmpAllModelCallsChange}{2.7}
+\newcommand{\CmpAllPromptChange}{-17.6}
 \newcommand{\CmpLargeCases}{70}
 \newcommand{\CmpLargeOffAccuracy}{98.6}
 \newcommand{\CmpLargeOnAccuracy}{97.1}
@@ -46,25 +46,25 @@
 \newcommand{\CmpLargePromptChange}{-18.3}
 \newcommand{\CmpSmallCases}{30}
 \newcommand{\CmpSmallOffAccuracy}{86.7}
-\newcommand{\CmpSmallOnAccuracy}{83.3}
-\newcommand{\CmpSmallDiff}{-3.3}
-\newcommand{\CmpSmallDiffLow}{-11.1}
-\newcommand{\CmpSmallDiffHigh}{4.4}
-\newcommand{\CmpSmallSignBetter}{3}
-\newcommand{\CmpSmallSignWorse}{6}
-\newcommand{\CmpSmallSignP}{0.508}
-\newcommand{\CmpSmallInputChange}{-6.6}
-\newcommand{\CmpSmallInputChangeLow}{-28.2}
-\newcommand{\CmpSmallInputChangeHigh}{18.4}
-\newcommand{\CmpSmallBilledChange}{-12.4}
-\newcommand{\CmpSmallBilledFirstChange}{-22.3}
-\newcommand{\CmpSmallColdChange}{-10.4}
-\newcommand{\CmpSmallSecondsChange}{-13.9}
-\newcommand{\CmpSmallOutputChange}{-11.0}
-\newcommand{\CmpSmallModelCallsChange}{-3.9}
-\newcommand{\CmpSmallPromptChange}{0.0}
-\newcommand{\CmpMarginMet}{no}
-\newcommand{\CmpVerdict}{no loss detected; a loss above 5 points is not ruled out}
+\newcommand{\CmpSmallOnAccuracy}{88.9}
+\newcommand{\CmpSmallDiff}{2.2}
+\newcommand{\CmpSmallDiffLow}{-4.4}
+\newcommand{\CmpSmallDiffHigh}{10.0}
+\newcommand{\CmpSmallSignBetter}{5}
+\newcommand{\CmpSmallSignWorse}{4}
+\newcommand{\CmpSmallSignP}{1}
+\newcommand{\CmpSmallInputChange}{-7.6}
+\newcommand{\CmpSmallInputChangeLow}{-28.9}
+\newcommand{\CmpSmallInputChangeHigh}{18.5}
+\newcommand{\CmpSmallBilledChange}{21.2}
+\newcommand{\CmpSmallBilledFirstChange}{18.0}
+\newcommand{\CmpSmallColdChange}{7.6}
+\newcommand{\CmpSmallSecondsChange}{24.7}
+\newcommand{\CmpSmallOutputChange}{24.3}
+\newcommand{\CmpSmallModelCallsChange}{3.9}
+\newcommand{\CmpSmallPromptChange}{-12.2}
+\newcommand{\CmpMarginMet}{yes}
+\newcommand{\CmpVerdict}{the loss is smaller than 5 points (the interval's lower end is above -5)}
 \newcommand{\CmpNanoagentRuns}{300}
 \newcommand{\CmpNanoagentRight}{285}
 \newcommand{\CmpNanoagentErrors}{0}
@@ -94,67 +94,76 @@
 \newcommand{\CmpNanoagentLargeAccuracyCase}{98.6}
 \newcommand{\CmpNanoagentLargeAccuracyLow}{96.2}
 \newcommand{\CmpNanoagentLargeAccuracyHigh}{100.0}
-\newcommand{\CmpNanoagentVersion}{0.7.0+0574897b}
+\newcommand{\CmpNanoagentSmallAccuracyCase}{86.7}
+\newcommand{\CmpNanoagentSmallAccuracyLow}{76.7}
+\newcommand{\CmpNanoagentSmallAccuracyHigh}{94.4}
+\newcommand{\CmpNanoagentVersion}{0.7.0+5bc0399e}
 \newcommand{\CmpNanoagentRepeats}{3}
 \newcommand{\CmpNanoagentBloomRuns}{300}
-\newcommand{\CmpNanoagentBloomRight}{279}
+\newcommand{\CmpNanoagentBloomRight}{284}
 \newcommand{\CmpNanoagentBloomErrors}{0}
-\newcommand{\CmpNanoagentBloomAccuracy}{93.0}
-\newcommand{\CmpNanoagentBloomInput}{36,086}
-\newcommand{\CmpNanoagentBloomCachedShare}{94.9}
-\newcommand{\CmpNanoagentBloomOutputDollarShare}{88.6}
-\newcommand{\CmpNanoagentBloomOutput}{4,885}
-\newcommand{\CmpNanoagentBloomReasoning}{4,448}
-\newcommand{\CmpNanoagentBloomModelCalls}{3.5}
-\newcommand{\CmpNanoagentBloomToolCalls}{3}
-\newcommand{\CmpNanoagentBloomSeconds}{18.8}
-\newcommand{\CmpNanoagentBloomBilled}{0.0066}
-\newcommand{\CmpNanoagentBloomBilledTotal}{1.98}
-\newcommand{\CmpNanoagentBloomBilledFirst}{0.0069}
-\newcommand{\CmpNanoagentBloomCold}{0.0167}
-\newcommand{\CmpNanoagentBloomPerRight}{0.0071}
-\newcommand{\CmpNanoagentBloomPolicyReads}{29}
-\newcommand{\CmpNanoagentBloomRightRepeatOne}{94}
+\newcommand{\CmpNanoagentBloomAccuracy}{94.7}
+\newcommand{\CmpNanoagentBloomInput}{36,442}
+\newcommand{\CmpNanoagentBloomCachedShare}{94.8}
+\newcommand{\CmpNanoagentBloomOutputDollarShare}{89.4}
+\newcommand{\CmpNanoagentBloomOutput}{5,478}
+\newcommand{\CmpNanoagentBloomReasoning}{5,049}
+\newcommand{\CmpNanoagentBloomModelCalls}{3.6}
+\newcommand{\CmpNanoagentBloomToolCalls}{3.1}
+\newcommand{\CmpNanoagentBloomSeconds}{21.6}
+\newcommand{\CmpNanoagentBloomBilled}{0.0074}
+\newcommand{\CmpNanoagentBloomBilledTotal}{2.21}
+\newcommand{\CmpNanoagentBloomBilledFirst}{0.0079}
+\newcommand{\CmpNanoagentBloomCold}{0.0175}
+\newcommand{\CmpNanoagentBloomPerRight}{0.0078}
+\newcommand{\CmpNanoagentBloomPolicyReads}{27}
+\newcommand{\CmpNanoagentBloomRightRepeatOne}{97}
 \newcommand{\CmpNanoagentBloomRightRepeatTwo}{94}
-\newcommand{\CmpNanoagentBloomRightRepeatThree}{91}
-\newcommand{\CmpNanoagentBloomFlips}{7}
-\newcommand{\CmpNanoagentBloomAccuracyFinished}{93.0}
-\newcommand{\CmpNanoagentBloomAccuracyCase}{93.0}
-\newcommand{\CmpNanoagentBloomAccuracyLow}{89.0}
-\newcommand{\CmpNanoagentBloomAccuracyHigh}{96.7}
+\newcommand{\CmpNanoagentBloomRightRepeatThree}{93}
+\newcommand{\CmpNanoagentBloomFlips}{13}
+\newcommand{\CmpNanoagentBloomAccuracyFinished}{94.7}
+\newcommand{\CmpNanoagentBloomAccuracyCase}{94.7}
+\newcommand{\CmpNanoagentBloomAccuracyLow}{92.0}
+\newcommand{\CmpNanoagentBloomAccuracyHigh}{97.0}
 \newcommand{\CmpNanoagentBloomLargeAccuracyCase}{97.1}
 \newcommand{\CmpNanoagentBloomLargeAccuracyLow}{94.3}
 \newcommand{\CmpNanoagentBloomLargeAccuracyHigh}{99.5}
-\newcommand{\CmpNanoagentBloomVersion}{0.7.0+0574897b}
+\newcommand{\CmpNanoagentBloomSmallAccuracyCase}{88.9}
+\newcommand{\CmpNanoagentBloomSmallAccuracyLow}{83.3}
+\newcommand{\CmpNanoagentBloomSmallAccuracyHigh}{94.4}
+\newcommand{\CmpNanoagentBloomVersion}{0.7.0+5bc0399e}
 \newcommand{\CmpNanoagentBloomRepeats}{3}
 \newcommand{\CmpNanoagentAirRuns}{100}
-\newcommand{\CmpNanoagentAirRight}{79}
+\newcommand{\CmpNanoagentAirRight}{80}
 \newcommand{\CmpNanoagentAirErrors}{0}
-\newcommand{\CmpNanoagentAirAccuracy}{79.0}
-\newcommand{\CmpNanoagentAirInput}{50,352}
-\newcommand{\CmpNanoagentAirCachedShare}{94.7}
-\newcommand{\CmpNanoagentAirOutputDollarShare}{90.3}
-\newcommand{\CmpNanoagentAirOutput}{8,345}
-\newcommand{\CmpNanoagentAirReasoning}{7,802}
-\newcommand{\CmpNanoagentAirModelCalls}{4.8}
-\newcommand{\CmpNanoagentAirToolCalls}{4.5}
-\newcommand{\CmpNanoagentAirSeconds}{29.3}
-\newcommand{\CmpNanoagentAirBilled}{0.0111}
-\newcommand{\CmpNanoagentAirBilledTotal}{1.11}
-\newcommand{\CmpNanoagentAirBilledFirst}{0.0111}
-\newcommand{\CmpNanoagentAirCold}{0.0251}
+\newcommand{\CmpNanoagentAirAccuracy}{80.0}
+\newcommand{\CmpNanoagentAirInput}{49,313}
+\newcommand{\CmpNanoagentAirCachedShare}{94.4}
+\newcommand{\CmpNanoagentAirOutputDollarShare}{90.1}
+\newcommand{\CmpNanoagentAirOutput}{8,409}
+\newcommand{\CmpNanoagentAirReasoning}{7,864}
+\newcommand{\CmpNanoagentAirModelCalls}{4.9}
+\newcommand{\CmpNanoagentAirToolCalls}{4.6}
+\newcommand{\CmpNanoagentAirSeconds}{30.2}
+\newcommand{\CmpNanoagentAirBilled}{0.0112}
+\newcommand{\CmpNanoagentAirBilledTotal}{1.12}
+\newcommand{\CmpNanoagentAirBilledFirst}{0.0112}
+\newcommand{\CmpNanoagentAirCold}{0.0249}
 \newcommand{\CmpNanoagentAirPerRight}{0.0140}
-\newcommand{\CmpNanoagentAirPolicyReads}{15}
-\newcommand{\CmpNanoagentAirRightRepeatOne}{79}
+\newcommand{\CmpNanoagentAirPolicyReads}{13}
+\newcommand{\CmpNanoagentAirRightRepeatOne}{80}
 \newcommand{\CmpNanoagentAirFlips}{0}
-\newcommand{\CmpNanoagentAirAccuracyFinished}{79.0}
-\newcommand{\CmpNanoagentAirAccuracyCase}{79.0}
-\newcommand{\CmpNanoagentAirAccuracyLow}{72.0}
-\newcommand{\CmpNanoagentAirAccuracyHigh}{86.0}
+\newcommand{\CmpNanoagentAirAccuracyFinished}{80.0}
+\newcommand{\CmpNanoagentAirAccuracyCase}{80.0}
+\newcommand{\CmpNanoagentAirAccuracyLow}{73.0}
+\newcommand{\CmpNanoagentAirAccuracyHigh}{87.0}
 \newcommand{\CmpNanoagentAirLargeAccuracyCase}{77.1}
 \newcommand{\CmpNanoagentAirLargeAccuracyLow}{68.6}
 \newcommand{\CmpNanoagentAirLargeAccuracyHigh}{85.7}
-\newcommand{\CmpNanoagentAirVersion}{0.7.0+0574897b}
+\newcommand{\CmpNanoagentAirSmallAccuracyCase}{86.7}
+\newcommand{\CmpNanoagentAirSmallAccuracyLow}{73.3}
+\newcommand{\CmpNanoagentAirSmallAccuracyHigh}{96.7}
+\newcommand{\CmpNanoagentAirVersion}{0.7.0+5bc0399e}
 \newcommand{\CmpNanoagentAirRepeats}{1}
 \newcommand{\CmpNanoagentNohandbookRuns}{100}
 \newcommand{\CmpNanoagentNohandbookRight}{41}
@@ -183,7 +192,10 @@
 \newcommand{\CmpNanoagentNohandbookLargeAccuracyCase}{51.4}
 \newcommand{\CmpNanoagentNohandbookLargeAccuracyLow}{40.0}
 \newcommand{\CmpNanoagentNohandbookLargeAccuracyHigh}{62.9}
-\newcommand{\CmpNanoagentNohandbookVersion}{0.7.0+0574897b}
+\newcommand{\CmpNanoagentNohandbookSmallAccuracyCase}{16.7}
+\newcommand{\CmpNanoagentNohandbookSmallAccuracyLow}{3.3}
+\newcommand{\CmpNanoagentNohandbookSmallAccuracyHigh}{30.0}
+\newcommand{\CmpNanoagentNohandbookVersion}{0.7.0+5bc0399e}
 \newcommand{\CmpNanoagentNohandbookRepeats}{1}
 \newcommand{\CmpCodexRuns}{100}
 \newcommand{\CmpCodexRight}{94}
@@ -212,6 +224,9 @@
 \newcommand{\CmpCodexLargeAccuracyCase}{97.1}
 \newcommand{\CmpCodexLargeAccuracyLow}{92.9}
 \newcommand{\CmpCodexLargeAccuracyHigh}{100.0}
+\newcommand{\CmpCodexSmallAccuracyCase}{86.7}
+\newcommand{\CmpCodexSmallAccuracyLow}{73.3}
+\newcommand{\CmpCodexSmallAccuracyHigh}{96.7}
 \newcommand{\CmpCodexVersion}{0.167.0}
 \newcommand{\CmpCodexRepeats}{1}
 \newcommand{\CmpPiRuns}{100}
@@ -241,6 +256,9 @@
 \newcommand{\CmpPiLargeAccuracyCase}{98.6}
 \newcommand{\CmpPiLargeAccuracyLow}{95.7}
 \newcommand{\CmpPiLargeAccuracyHigh}{100.0}
+\newcommand{\CmpPiSmallAccuracyCase}{100.0}
+\newcommand{\CmpPiSmallAccuracyLow}{100.0}
+\newcommand{\CmpPiSmallAccuracyHigh}{100.0}
 \newcommand{\CmpPiVersion}{1.8.0}
 \newcommand{\CmpPiRepeats}{1}
 \newcommand{\CmpNanoagentVsCodexInputChange}{-65.1}
@@ -253,16 +271,16 @@
 \newcommand{\CmpNanoagentVsPiColdChange}{-82.4}
 \newcommand{\CmpNanoagentVsPiSecondsChange}{-64.2}
 \newcommand{\CmpNanoagentVsPiPoints}{-4.0}
-\newcommand{\CmpNanoagentBloomVsCodexInputChange}{-71.0}
-\newcommand{\CmpNanoagentBloomVsCodexBilledChange}{-63.5}
-\newcommand{\CmpNanoagentBloomVsCodexColdChange}{-65.8}
-\newcommand{\CmpNanoagentBloomVsCodexSecondsChange}{-48.3}
-\newcommand{\CmpNanoagentBloomVsCodexPoints}{-1.0}
-\newcommand{\CmpNanoagentBloomVsPiInputChange}{-89.0}
-\newcommand{\CmpNanoagentBloomVsPiBilledChange}{-64.2}
-\newcommand{\CmpNanoagentBloomVsPiColdChange}{-84.6}
-\newcommand{\CmpNanoagentBloomVsPiSecondsChange}{-65.8}
-\newcommand{\CmpNanoagentBloomVsPiPoints}{-6.0}
+\newcommand{\CmpNanoagentBloomVsCodexInputChange}{-70.7}
+\newcommand{\CmpNanoagentBloomVsCodexBilledChange}{-59.4}
+\newcommand{\CmpNanoagentBloomVsCodexColdChange}{-64.2}
+\newcommand{\CmpNanoagentBloomVsCodexSecondsChange}{-40.8}
+\newcommand{\CmpNanoagentBloomVsCodexPoints}{0.7}
+\newcommand{\CmpNanoagentBloomVsPiInputChange}{-88.8}
+\newcommand{\CmpNanoagentBloomVsPiBilledChange}{-60.2}
+\newcommand{\CmpNanoagentBloomVsPiColdChange}{-83.8}
+\newcommand{\CmpNanoagentBloomVsPiSecondsChange}{-60.9}
+\newcommand{\CmpNanoagentBloomVsPiPoints}{-4.3}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentRuns}{30}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentRight}{30}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentInput}{58,444}
@@ -376,26 +394,26 @@
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentBloomModelCalls}{3.3}
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentBloomPrompt}{9,883}
 \newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomRuns}{30}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomRight}{22}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomInput}{43,521}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomBilled}{0.0069}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomSeconds}{21.7}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomModelCalls}{4.1}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomPrompt}{5,236}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomRight}{25}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomInput}{27,178}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomBilled}{0.0106}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomSeconds}{33.9}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomModelCalls}{3.7}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomPrompt}{4,715}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomRuns}{30}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomRight}{30}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomInput}{11,431}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomBilled}{0.0050}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomSeconds}{15.7}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomModelCalls}{3.8}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomPrompt}{1,970}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomInput}{10,034}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomBilled}{0.0055}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomSeconds}{18.3}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomModelCalls}{3.7}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomPrompt}{1,777}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomRuns}{30}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomRight}{23}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomInput}{21,758}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomBilled}{0.0073}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomSeconds}{23.1}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomModelCalls}{3.7}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomPrompt}{3,802}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomRight}{25}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomInput}{43,059}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomBilled}{0.0105}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomSeconds}{35.5}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomModelCalls}{5.1}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomPrompt}{3,172}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomRuns}{30}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomRight}{28}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomInput}{39,015}
@@ -446,26 +464,26 @@
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentAirModelCalls}{8.8}
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentAirPrompt}{2,619}
 \newcommand{\CmpShippingCompanyFlightBookingNanoagentAirRuns}{10}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirRight}{7}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirInput}{19,881}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirBilled}{0.0098}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirSeconds}{21.2}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirModelCalls}{2.8}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirPrompt}{5,236}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirRight}{8}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirInput}{15,558}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirBilled}{0.0089}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirSeconds}{21.0}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirModelCalls}{3.4}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirPrompt}{2,471}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirRuns}{10}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirRight}{10}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirInput}{9,077}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirBilled}{0.0049}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirSeconds}{10.5}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirModelCalls}{3.2}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirPrompt}{1,970}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirInput}{9,534}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirBilled}{0.0054}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirSeconds}{14.6}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirModelCalls}{3.5}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirPrompt}{1,574}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirRuns}{10}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirRight}{8}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirInput}{18,183}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirBilled}{0.0088}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirSeconds}{22.7}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirInput}{11,661}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirBilled}{0.0103}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirSeconds}{28.1}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirModelCalls}{3.3}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirPrompt}{3,802}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirPrompt}{2,448}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirRuns}{10}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirRight}{7}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirInput}{26,832}
@@ -663,25 +681,27 @@
 \newcommand{\CmpMarketingFlightBookingPiBilled}{0.0209}
 \newcommand{\CmpMarketingFlightBookingPiSeconds}{71.3}
 \newcommand{\CmpMarketingFlightBookingPiModelCalls}{14.7}
-\newcommand{\CmpNanoagentGateAirMissedRight}{105}
-\newcommand{\CmpNanoagentGateAirMissedRuns}{105}
-\newcommand{\CmpGateAirMissedCases}{35}
-\newcommand{\CmpNanoagentGateAirKeptRight}{180}
-\newcommand{\CmpNanoagentGateAirKeptRuns}{195}
-\newcommand{\CmpGateAirKeptCases}{65}
-\newcommand{\CmpNanoagentBloomGateAirMissedRight}{105}
-\newcommand{\CmpNanoagentBloomGateAirMissedRuns}{105}
-\newcommand{\CmpNanoagentBloomGateAirKeptRight}{174}
-\newcommand{\CmpNanoagentBloomGateAirKeptRuns}{195}
-\newcommand{\CmpNanoagentAirGateAirMissedRight}{20}
-\newcommand{\CmpNanoagentAirGateAirMissedRuns}{35}
+\newcommand{\CmpNanoagentGateAirMissedRight}{108}
+\newcommand{\CmpNanoagentGateAirMissedRuns}{108}
+\newcommand{\CmpGateAirMissedCases}{36}
+\newcommand{\CmpNanoagentGateAirKeptRight}{177}
+\newcommand{\CmpNanoagentGateAirKeptRuns}{192}
+\newcommand{\CmpGateAirKeptCases}{64}
+\newcommand{\CmpNanoagentBloomGateAirMissedRight}{108}
+\newcommand{\CmpNanoagentBloomGateAirMissedRuns}{108}
+\newcommand{\CmpNanoagentBloomGateAirKeptRight}{176}
+\newcommand{\CmpNanoagentBloomGateAirKeptRuns}{192}
+\newcommand{\CmpNanoagentAirGateAirMissedRight}{21}
+\newcommand{\CmpNanoagentAirGateAirMissedRuns}{36}
 \newcommand{\CmpNanoagentAirGateAirKeptRight}{59}
-\newcommand{\CmpNanoagentAirGateAirKeptRuns}{65}
-\newcommand{\CmpNanoagentNohandbookGateAirMissedRight}{16}
-\newcommand{\CmpNanoagentNohandbookGateAirMissedRuns}{35}
-\newcommand{\CmpNanoagentNohandbookGateAirKeptRight}{25}
-\newcommand{\CmpNanoagentNohandbookGateAirKeptRuns}{65}
+\newcommand{\CmpNanoagentAirGateAirKeptRuns}{64}
+\newcommand{\CmpNanoagentNohandbookGateAirMissedRight}{17}
+\newcommand{\CmpNanoagentNohandbookGateAirMissedRuns}{36}
+\newcommand{\CmpNanoagentNohandbookGateAirKeptRight}{24}
+\newcommand{\CmpNanoagentNohandbookGateAirKeptRuns}{64}
+\newcommand{\CmpNanoagentAllShare}{100.0}
 \newcommand{\CmpNanoagentLargeShare}{100.0}
+\newcommand{\CmpNanoagentSmallShare}{100.0}
 \newcommand{\CmpNanoagentFormalMs}{1.6}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentWordsIn}{10,574}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentWordsSent}{10,574}
@@ -723,8 +743,10 @@
 \newcommand{\CmpMarketingFlightBookingNanoagentWordsSent}{8,849}
 \newcommand{\CmpMarketingFlightBookingNanoagentMarkers}{0}
 \newcommand{\CmpMarketingFlightBookingNanoagentMs}{1.6}
+\newcommand{\CmpNanoagentBloomAllShare}{79.6}
 \newcommand{\CmpNanoagentBloomLargeShare}{79.4}
-\newcommand{\CmpNanoagentBloomFormalMs}{47.8}
+\newcommand{\CmpNanoagentBloomSmallShare}{82.0}
+\newcommand{\CmpNanoagentBloomFormalMs}{53.1}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentBloomWordsIn}{10,574}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentBloomWordsSent}{9,332}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentBloomMarkers}{27}
@@ -750,23 +772,25 @@
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentBloomMarkers}{31}
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentBloomMs}{67.7}
 \newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomWordsIn}{3,207}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomWordsSent}{3,207}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomMarkers}{0}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomMs}{1.4}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomWordsSent}{2,805}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomMarkers}{15}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentBloomMs}{28.0}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomWordsIn}{754}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomWordsSent}{754}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomMarkers}{0}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomMs}{1.3}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomWordsSent}{574}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomMarkers}{3}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentBloomMs}{6.7}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomWordsIn}{2,043}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomWordsSent}{2,043}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomMarkers}{0}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomMs}{1.4}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomWordsSent}{1,542}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomMarkers}{10}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentBloomMs}{22.4}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomWordsIn}{8,849}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomWordsSent}{6,827}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomMarkers}{38}
 \newcommand{\CmpMarketingFlightBookingNanoagentBloomMs}{70.0}
+\newcommand{\CmpNanoagentAirAllShare}{34.2}
 \newcommand{\CmpNanoagentAirLargeShare}{33.4}
-\newcommand{\CmpNanoagentAirFormalMs}{12.8}
+\newcommand{\CmpNanoagentAirSmallShare}{42.4}
+\newcommand{\CmpNanoagentAirFormalMs}{14.0}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentAirWordsIn}{10,574}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentAirWordsSent}{4,690}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentAirMarkers}{26}
@@ -792,22 +816,24 @@
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentAirMarkers}{14}
 \newcommand{\CmpEnergyCorporateFlightBookingNanoagentAirMs}{17.2}
 \newcommand{\CmpShippingCompanyFlightBookingNanoagentAirWordsIn}{3,207}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirWordsSent}{3,207}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirMarkers}{0}
-\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirMs}{1.5}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirWordsSent}{1,119}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirMarkers}{10}
+\newcommand{\CmpShippingCompanyFlightBookingNanoagentAirMs}{8.6}
 \newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirWordsIn}{754}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirWordsSent}{754}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirMarkers}{0}
-\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirMs}{1.5}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirWordsSent}{420}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirMarkers}{2}
+\newcommand{\CmpPharmaDistributorFlightBookingVOneNanoagentAirMs}{2.2}
 \newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirWordsIn}{2,043}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirWordsSent}{2,043}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirMarkers}{0}
-\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirMs}{1.5}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirWordsSent}{1,007}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirMarkers}{7}
+\newcommand{\CmpTelecommunicationsFlightBookingVOneNanoagentAirMs}{5.3}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirWordsIn}{8,849}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirWordsSent}{3,341}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirMarkers}{28}
 \newcommand{\CmpMarketingFlightBookingNanoagentAirMs}{17.5}
+\newcommand{\CmpNanoagentNohandbookAllShare}{0.0}
 \newcommand{\CmpNanoagentNohandbookLargeShare}{0.0}
+\newcommand{\CmpNanoagentNohandbookSmallShare}{0.0}
 \newcommand{\CmpNanoagentNohandbookFormalMs}{1.7}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentNohandbookWordsIn}{10,574}
 \newcommand{\CmpAlaskaAamSixZeroFlightPolicyNanoagentNohandbookWordsSent}{0}
@@ -853,8 +879,8 @@
 \begin{tabular}{lrrrrrrrrrrrr}\toprule
 Harness & Right & Errors & Input & Output & Reasoning & Calls & Tools & Latency (s) & \$/run & Cold \$/run & \$/right & policy.txt \\\midrule
 nanoagent & 285/300 & 0 & 43,343 & 5,037 & 4,573 & 3.5 & 3.0 & 19.7 & 0.0069 & 0.0190 & 0.0073 & 38 \\
-nanoagent-bloom & 279/300 & 0 & 36,086 & 4,885 & 4,448 & 3.5 & 3 & 18.8 & 0.0066 & 0.0167 & 0.0071 & 29 \\
-nanoagent-air & 79/100 & 0 & 50,352 & 8,345 & 7,802 & 4.8 & 4.5 & 29.3 & 0.0111 & 0.0251 & 0.0140 & 15 \\
+nanoagent-bloom & 284/300 & 0 & 36,442 & 5,478 & 5,049 & 3.6 & 3.1 & 21.6 & 0.0074 & 0.0175 & 0.0078 & 27 \\
+nanoagent-air & 80/100 & 0 & 49,313 & 8,409 & 7,864 & 4.9 & 4.6 & 30.2 & 0.0112 & 0.0249 & 0.0140 & 13 \\
 nanoagent-nohandbook & 41/100 & 0 & 184,362 & 16,050 & 14,482 & 15.8 & 15.3 & 72.9 & 0.0230 & 0.0746 & 0.0560 & 27 \\
 codex & 94/100 & 0 & 124,361 & 9,626 & 7,987 & 9.0 & 10.1 & 36.4 & 0.0181 & 0.0489 & 0.0193 & 100 \\
 pi & 99/100 & 0 & 326,820 & 8,492 & 6,173 & 12.9 & 15.5 & 55.1 & 0.0185 & 0.1082 & 0.0187 & 100 \\
@@ -868,10 +894,24 @@ blackbaud-flight-policy & 9,397 & 72.8 & 30/30 & 30/30 & 13,943 & 10,652 & 46,53
 tamucc-flight-policy & 7,731 & 73.5 & 30/30 & 30/30 & 12,391 & 9,550 & 38,749 & 41,254 & -1.4 & 0.0060 & 0.0060 \\
 nebraska-flight-policy & 6,241 & 72.6 & 30/30 & 30/30 & 9,724 & 7,392 & 32,577 & 30,504 & -7.0 & 0.0046 & 0.0053 \\
 energy-corporate-flight-booking & 8,178 & 81.6 & 28/30 & 29/30 & 11,840 & 9,883 & 66,460 & 37,868 & -29.8 & 0.0096 & 0.0077 \\
-shipping-company-flight-booking & 3,207 & 100.0 & 25/30 & 22/30 & 5,236 & 5,236 & 31,896 & 43,521 & 6.4 & 0.0074 & 0.0069 \\
-pharma-distributor-flight-booking-v1 & 754 & 100.0 & 29/30 & 30/30 & 1,970 & 1,970 & 11,738 & 11,431 & 4.8 & 0.0051 & 0.0050 \\
-telecommunications-flight-booking-v1 & 2,043 & 100.0 & 24/30 & 23/30 & 3,802 & 3,802 & 41,460 & 21,758 & -26.9 & 0.0094 & 0.0073 \\
+shipping-company-flight-booking & 3,207 & 87.5 & 25/30 & 25/30 & 5,236 & 4,715 & 31,896 & 27,178 & -3.5 & 0.0074 & 0.0106 \\
+pharma-distributor-flight-booking-v1 & 754 & 76.1 & 29/30 & 30/30 & 1,970 & 1,777 & 11,738 & 10,034 & -6.0 & 0.0051 & 0.0055 \\
+telecommunications-flight-booking-v1 & 2,043 & 75.5 & 24/30 & 25/30 & 3,802 & 3,172 & 41,460 & 43,059 & -13.1 & 0.0094 & 0.0105 \\
 marketing-flight-booking & 8,849 & 77.1 & 30/30 & 28/30 & 12,460 & 9,983 & 47,939 & 39,015 & -18.8 & 0.0067 & 0.0071 \\
+\bottomrule\end{tabular}}}
+\newcommand{\CmpLengthTable}{\noindent\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrccrrrrr}\toprule
+Task & Words & Sent (\%) & Right off & Right on & Points & Prompt (\%) & Input (\%) & \$/run (\%) & Seconds (\%) \\\midrule
+ipa-flight-policy & 10,801 & 84.6 & 29/30 & 27/30 & -6.7 & -13.9 & -17.4 & +0.3 & +11.0 \\
+alaska-aam60-flight-policy & 10,574 & 88.3 & 30/30 & 30/30 & +0.0 & -10.7 & -8.0 & +7.6 & +0.6 \\
+blackbaud-flight-policy & 9,397 & 72.8 & 30/30 & 30/30 & +0.0 & -23.6 & -19.9 & -2.1 & -1.0 \\
+marketing-flight-booking & 8,849 & 77.1 & 30/30 & 28/30 & -6.7 & -19.9 & -18.8 & +5.6 & +6.1 \\
+energy-corporate-flight-booking & 8,178 & 81.6 & 28/30 & 29/30 & +3.3 & -16.5 & -29.8 & -20.1 & -23.8 \\
+tamucc-flight-policy & 7,731 & 73.5 & 30/30 & 30/30 & +0.0 & -22.9 & -1.4 & -1.1 & +17.7 \\
+nebraska-flight-policy & 6,241 & 72.6 & 30/30 & 30/30 & +0.0 & -24.0 & -7.0 & +13.4 & +1.6 \\
+shipping-company-flight-booking & 3,207 & 87.5 & 25/30 & 25/30 & -0.0 & -9.9 & -3.5 & +42.8 & +48.2 \\
+telecommunications-flight-booking-v1 & 2,043 & 75.5 & 24/30 & 25/30 & +3.3 & -16.6 & -13.1 & +11.2 & +7.3 \\
+pharma-distributor-flight-booking-v1 & 754 & 76.1 & 29/30 & 30/30 & +3.3 & -9.8 & -6.0 & +8.3 & +27.4 \\
 \bottomrule\end{tabular}}}
 \newcommand{\CmpFormalTable}{\noindent\resizebox{\linewidth}{!}{
 \begin{tabular}{lrrrrrrrrr}\toprule
@@ -883,9 +923,9 @@ blackbaud-flight-policy & 9,397 & 9,397 (0) & 1.6 & 6,840 (40) & 80.4 & 3,437 (2
 tamucc-flight-policy & 7,731 & 7,731 (0) & 1.6 & 5,681 (29) & 59.7 & 2,335 (22) & 15.5 & 0 (0) & 1.7 \\
 nebraska-flight-policy & 6,241 & 6,241 (0) & 1.5 & 4,533 (23) & 47.5 & 1,273 (14) & 12.8 & 0 (0) & 1.7 \\
 energy-corporate-flight-booking & 8,178 & 8,178 (0) & 1.6 & 6,675 (31) & 67.7 & 1,122 (14) & 17.2 & 0 (0) & 1.8 \\
-shipping-company-flight-booking & 3,207 & 3,207 (0) & 1.3 & 3,207 (0) & 1.4 & 3,207 (0) & 1.5 & 0 (0) & 1.5 \\
-pharma-distributor-flight-booking-v1 & 754 & 754 (0) & 1.3 & 754 (0) & 1.3 & 754 (0) & 1.5 & 0 (0) & 1.3 \\
-telecommunications-flight-booking-v1 & 2,043 & 2,043 (0) & 1.4 & 2,043 (0) & 1.4 & 2,043 (0) & 1.5 & 0 (0) & 1.6 \\
+shipping-company-flight-booking & 3,207 & 3,207 (0) & 1.3 & 2,805 (15) & 28.0 & 1,119 (10) & 8.6 & 0 (0) & 1.5 \\
+pharma-distributor-flight-booking-v1 & 754 & 754 (0) & 1.3 & 574 (3) & 6.7 & 420 (2) & 2.2 & 0 (0) & 1.3 \\
+telecommunications-flight-booking-v1 & 2,043 & 2,043 (0) & 1.4 & 1,542 (10) & 22.4 & 1,007 (7) & 5.3 & 0 (0) & 1.6 \\
 marketing-flight-booking & 8,849 & 8,849 (0) & 1.6 & 6,827 (38) & 70.0 & 3,341 (28) & 17.5 & 0 (0) & 1.8 \\
 \bottomrule\end{tabular}}}
 \newcommand{\CmpByTaskRightTable}{\noindent\resizebox{\linewidth}{!}{
@@ -897,9 +937,9 @@ blackbaud-flight-policy & 30/30 & 30/30 & 8/10 & 5/10 & 10/10 & 10/10 \\
 tamucc-flight-policy & 30/30 & 30/30 & 6/10 & 5/10 & 9/10 & 10/10 \\
 nebraska-flight-policy & 30/30 & 30/30 & 9/10 & 6/10 & 10/10 & 10/10 \\
 energy-corporate-flight-booking & 28/30 & 29/30 & 4/10 & 4/10 & 10/10 & 9/10 \\
-shipping-company-flight-booking & 25/30 & 22/30 & 7/10 & 1/10 & 8/10 & 10/10 \\
+shipping-company-flight-booking & 25/30 & 25/30 & 8/10 & 1/10 & 8/10 & 10/10 \\
 pharma-distributor-flight-booking-v1 & 29/30 & 30/30 & 10/10 & 2/10 & 10/10 & 10/10 \\
-telecommunications-flight-booking-v1 & 24/30 & 23/30 & 8/10 & 2/10 & 8/10 & 10/10 \\
+telecommunications-flight-booking-v1 & 24/30 & 25/30 & 8/10 & 2/10 & 8/10 & 10/10 \\
 marketing-flight-booking & 30/30 & 28/30 & 7/10 & 2/10 & 10/10 & 10/10 \\
 \bottomrule\end{tabular}}}
 \newcommand{\CmpByTaskInputTable}{\noindent\resizebox{\linewidth}{!}{
@@ -911,9 +951,9 @@ blackbaud-flight-policy & 46,536 & 38,023 & 50,743 & 113,439 & 90,726 & 110,580 
 tamucc-flight-policy & 38,749 & 41,254 & 25,770 & 133,070 & 166,634 & 353,899 \\
 nebraska-flight-policy & 32,577 & 30,504 & 73,244 & 46,580 & 145,982 & 88,352 \\
 energy-corporate-flight-booking & 66,460 & 37,868 & 123,963 & 350,092 & 59,669 & 1,067,691 \\
-shipping-company-flight-booking & 31,896 & 43,521 & 19,881 & 302,684 & 58,380 & 677,189 \\
-pharma-distributor-flight-booking-v1 & 11,738 & 11,431 & 9,077 & 73,880 & 60,431 & 64,366 \\
-telecommunications-flight-booking-v1 & 41,460 & 21,758 & 18,183 & 279,635 & 78,131 & 74,943 \\
+shipping-company-flight-booking & 31,896 & 27,178 & 15,558 & 302,684 & 58,380 & 677,189 \\
+pharma-distributor-flight-booking-v1 & 11,738 & 10,034 & 9,534 & 73,880 & 60,431 & 64,366 \\
+telecommunications-flight-booking-v1 & 41,460 & 43,059 & 11,661 & 279,635 & 78,131 & 74,943 \\
 marketing-flight-booking & 47,939 & 39,015 & 26,832 & 206,323 & 153,889 & 303,662 \\
 \bottomrule\end{tabular}}}
 \newcommand{\CmpByTaskBilledTable}{\noindent\resizebox{\linewidth}{!}{
@@ -925,9 +965,9 @@ blackbaud-flight-policy & 0.0054 & 0.0053 & 0.0077 & 0.0182 & 0.0150 & 0.0132 \\
 tamucc-flight-policy & 0.0060 & 0.0060 & 0.0078 & 0.0205 & 0.0208 & 0.0197 \\
 nebraska-flight-policy & 0.0046 & 0.0053 & 0.0108 & 0.0154 & 0.0193 & 0.0121 \\
 energy-corporate-flight-booking & 0.0096 & 0.0077 & 0.0263 & 0.0299 & 0.0131 & 0.0300 \\
-shipping-company-flight-booking & 0.0074 & 0.0069 & 0.0098 & 0.0295 & 0.0139 & 0.0261 \\
-pharma-distributor-flight-booking-v1 & 0.0051 & 0.0050 & 0.0049 & 0.0161 & 0.0088 & 0.0102 \\
-telecommunications-flight-booking-v1 & 0.0094 & 0.0073 & 0.0088 & 0.0308 & 0.0138 & 0.0123 \\
+shipping-company-flight-booking & 0.0074 & 0.0106 & 0.0089 & 0.0295 & 0.0139 & 0.0261 \\
+pharma-distributor-flight-booking-v1 & 0.0051 & 0.0055 & 0.0054 & 0.0161 & 0.0088 & 0.0102 \\
+telecommunications-flight-booking-v1 & 0.0094 & 0.0105 & 0.0103 & 0.0308 & 0.0138 & 0.0123 \\
 marketing-flight-booking & 0.0067 & 0.0071 & 0.0121 & 0.0229 & 0.0248 & 0.0209 \\
 \bottomrule\end{tabular}}}
 \newcommand{\CmpByTaskSecondsTable}{\noindent\resizebox{\linewidth}{!}{
@@ -939,8 +979,8 @@ blackbaud-flight-policy & 14.0 & 13.8 & 19.8 & 62.7 & 24.9 & 25.3 \\
 tamucc-flight-policy & 15.9 & 18.7 & 23.3 & 64.6 & 41.8 & 75.9 \\
 nebraska-flight-policy & 13.8 & 14.0 & 32.3 & 31.9 & 36.8 & 32.5 \\
 energy-corporate-flight-booking & 23.0 & 17.5 & 73.9 & 97.0 & 22.8 & 73.0 \\
-shipping-company-flight-booking & 22.9 & 21.7 & 21.2 & 99.4 & 28.8 & 89.6 \\
-pharma-distributor-flight-booking-v1 & 14.4 & 15.7 & 10.5 & 45.4 & 39.3 & 52.4 \\
-telecommunications-flight-booking-v1 & 33.0 & 23.1 & 22.7 & 98.4 & 38.6 & 41.6 \\
+shipping-company-flight-booking & 22.9 & 33.9 & 21.0 & 99.4 & 28.8 & 89.6 \\
+pharma-distributor-flight-booking-v1 & 14.4 & 18.3 & 14.6 & 45.4 & 39.3 & 52.4 \\
+telecommunications-flight-booking-v1 & 33.0 & 35.5 & 28.1 & 98.4 & 38.6 & 41.6 \\
 marketing-flight-booking & 16.6 & 17.6 & 29.8 & 86.3 & 42.2 & 71.3 \\
 \bottomrule\end{tabular}}}

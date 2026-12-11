@@ -174,27 +174,27 @@
    "words": 3207,
    "sent": {
     "full": "full",
-    "bloom": "small",
-    "air": "small"
+    "bloom": "compressed",
+    "air": "compressed"
    },
    "words_sent": {
     "full": 3207,
-    "bloom": 3207,
-    "air": 3207
+    "bloom": 2805,
+    "air": 1119
    },
    "o200k_base": {
     "full": 4143,
-    "bloom": 4143,
-    "air": 4143,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 3618,
+    "air": 1429,
+    "bloom/full": 0.8732802317161478,
+    "air/full": 0.34491914071928553
    },
    "cl100k_base": {
     "full": 4224,
-    "bloom": 4224,
-    "air": 4224,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 3700,
+    "air": 1460,
+    "bloom/full": 0.8759469696969697,
+    "air/full": 0.3456439393939394
    },
    "tokens_per_word_full_o200k": 1.2918615528531339
   },
@@ -202,27 +202,27 @@
    "words": 754,
    "sent": {
     "full": "full",
-    "bloom": "small",
-    "air": "small"
+    "bloom": "compressed",
+    "air": "compressed"
    },
    "words_sent": {
     "full": 754,
-    "bloom": 754,
-    "air": 754
+    "bloom": 574,
+    "air": 420
    },
    "o200k_base": {
     "full": 959,
-    "bloom": 959,
-    "air": 959,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 750,
+    "air": 552,
+    "bloom/full": 0.7820646506777894,
+    "air/full": 0.5755995828988529
    },
    "cl100k_base": {
     "full": 971,
-    "bloom": 971,
-    "air": 971,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 762,
+    "air": 562,
+    "bloom/full": 0.7847579814624099,
+    "air/full": 0.5787847579814624
    },
    "tokens_per_word_full_o200k": 1.2718832891246685
   },
@@ -230,27 +230,27 @@
    "words": 2043,
    "sent": {
     "full": "full",
-    "bloom": "small",
-    "air": "small"
+    "bloom": "compressed",
+    "air": "compressed"
    },
    "words_sent": {
     "full": 2043,
-    "bloom": 2043,
-    "air": 2043
+    "bloom": 1542,
+    "air": 1007
    },
    "o200k_base": {
     "full": 2740,
-    "bloom": 2740,
-    "air": 2740,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 2107,
+    "air": 1392,
+    "bloom/full": 0.768978102189781,
+    "air/full": 0.5080291970802919
    },
    "cl100k_base": {
     "full": 2777,
-    "bloom": 2777,
-    "air": 2777,
-    "bloom/full": 1.0,
-    "air/full": 1.0
+    "bloom": 2145,
+    "air": 1419,
+    "bloom/full": 0.772416276557436,
+    "air/full": 0.5109830752610731
    },
    "tokens_per_word_full_o200k": 1.3411649534997552
   },
@@ -311,22 +311,22 @@
   "words": 67775,
   "o200k_base": {
    "full": 89561,
-   "bloom": 73196,
-   "air": 35849,
-   "bloom/full": 0.8172753765589933,
-   "air/full": 0.40027467312781234
+   "bloom": 71829,
+   "air": 31380,
+   "bloom/full": 0.8020120364890968,
+   "air/full": 0.3503757215752392
   },
   "cl100k_base": {
    "full": 90978,
-   "bloom": 74565,
-   "air": 36642,
-   "bloom/full": 0.8195937479390621,
-   "air/full": 0.4027567104135066
+   "bloom": 73200,
+   "air": 32111,
+   "bloom/full": 0.8045901206885181,
+   "air/full": 0.3529534612763525
   },
   "words_sent": {
    "full": 67775,
-   "bloom": 55034,
-   "air": 26657
+   "bloom": 53951,
+   "air": 23199
   }
  }
 }

@@ -6,7 +6,10 @@ It reads offline/*.json beside it (copies of the files report_tables/make_tables
 sketched structures, the held-out handbooks, random selection at equal size, and the proxy token counts; and
 quarantine_429.json and quarantine_err2.json, the folder names of the runs that ended in a provider error and were
 moved out of outputs/ and re-run: the first batch of gpt-oss 429s, then the later 429s and three 402s of pi) and
-gate/deciding_lines.json. A share is printed as a percent to 1 place, a count whole.
+gate/deciding_lines.json. offline/comparison_threshold.json and comparison_gpt_threshold.json are the comparison.json and
+comparison_gpt.json of the pre-registered design, in which a handbook under 3,500 words was sent whole (saved before the
+rule was removed and those runs were moved out); their overall and group numbers become \\OffThr... and \\OffThrGpt...
+macros. A share is printed as a percent to 1 place, a count whole.
 """
 
 import json
@@ -54,7 +57,24 @@ def numbers() -> dict[str, str]:
         out[name] = str(len(moved))
         for harness in ("codex", "pi", "nanoagent", "nanoagent-bloom", "nanoagent-air", "nanoagent-nohandbook"):
             out[f"{name}{''.join(word.capitalize() for word in harness.split('-'))}"] = str(sum(f"--harness-{harness}--harness-version-" in run for run in moved))
+    for file, name in {"comparison_threshold": "Thr", "comparison_gpt_threshold": "ThrGpt"}.items():
+        old = load(f"offline/{file}.json")["numbers"]
+        for key, value in old.items():
+            if key.startswith(("All", "Large", "Small", "Verdict", "MarginMet")) or any(key == f"{arm}{end}" for arm in ("Nanoagent", "NanoagentBloom", "NanoagentAir", "NanoagentNohandbook")
+                                                                                          for end in ("Right", "Runs", "Version", "LargeShare", "LargeAccuracyCase")):
+                out[f"{name}{key}"] = shown(key, value)
     return out
+
+
+def shown(name: str, value) -> str:
+    """A number of a saved comparison as make_comparison.text prints it."""
+    if isinstance(value, str):
+        return value.replace("_", "\\_")
+    if isinstance(value, int):
+        return f"{value:,}"
+    if name.endswith("SignP"):
+        return f"{value:.3g}"
+    return f"{value:.1f}"
 
 
 def main() -> None:

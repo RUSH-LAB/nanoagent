@@ -30,6 +30,7 @@
  "task-marketing-flight-booking--task-code-hash-a2166e21--benchmark-version-0.6.2--case-006--harness-nanoagent-nohandbook--harness-version-0.7.0+0574897b--model-openai_gpt-oss-120b--started-at-20261210T045942109937",
  "task-marketing-flight-booking--task-code-hash-a2166e21--benchmark-version-0.6.2--case-009--harness-pi--harness-version-1.8.0--model-deepseek_deepseek-v4.1-flash-1017--started-at-20261210T042445225602",
  "task-marketing-flight-booking--task-code-hash-a2166e21--benchmark-version-0.6.2--case-010--harness-pi--harness-version-1.8.0--model-deepseek_deepseek-v4.1-flash-1017--started-at-20261210T042505314328",
+ "task-shipping-company-flight-booking--task-code-hash-d0ecd492--benchmark-version-0.6.2--case-001--harness-nanoagent-bloom--harness-version-0.7.0+5bc0399e--model-openai_gpt-oss-120b--started-at-20261211T102128732131",
  "task-telecommunications-flight-booking-v1--task-code-hash-a4ce4363--benchmark-version-0.6.2--case-009--harness-nanoagent-bloom--harness-version-0.7.0+0574897b--model-openai_gpt-oss-120b--started-at-20261210T054546672138",
  "task-telecommunications-flight-booking-v1--task-code-hash-a4ce4363--benchmark-version-0.6.2--case-010--harness-nanoagent--harness-version-0.7.0+0574897b--model-openai_gpt-oss-120b--started-at-20261210T054549011140",
  "task-telecommunications-flight-booking-v1--task-code-hash-a4ce4363--benchmark-version-0.6.2--case-010--harness-nanoagent-bloom--harness-version-0.7.0+0574897b--model-openai_gpt-oss-120b--started-at-20261210T054552020288"

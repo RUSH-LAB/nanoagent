@@ -102,7 +102,7 @@
   "mode": "bloom",
   "cases": 100,
   "cases_kept": 100,
-  "share_sent": 0.8120103282921431,
+  "share_sent": 0.7960309848764293,
   "share_sent_large": 0.7937381619206424,
   "tasks": {
    "alaska-aam60-flight-policy": {
@@ -163,28 +163,28 @@
     "cases": 10,
     "missed": {},
     "words": 3207,
-    "words_sent": 3207,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8"
+    "words_sent": 2805,
+    "sent": "compressed",
+    "markers": 15,
+    "sha256": "a2d6afb808e7fd9712046db8a4e51f5b7ca67b5fd8e05198a120dbb06747cc32"
    },
    "pharma-distributor-flight-booking-v1": {
     "cases": 10,
     "missed": {},
     "words": 754,
-    "words_sent": 754,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169"
+    "words_sent": 574,
+    "sent": "compressed",
+    "markers": 3,
+    "sha256": "7a012332abcefd2d2e9d48bce9106bfe98296eeb86da8c5ef6efb3dae0e2f0bc"
    },
    "telecommunications-flight-booking-v1": {
     "cases": 10,
     "missed": {},
     "words": 2043,
-    "words_sent": 2043,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a"
+    "words_sent": 1542,
+    "sent": "compressed",
+    "markers": 10,
+    "sha256": "1c373c98b94aed202b916178f2d08be5301e88ee92463a380fe5de66d54e2926"
    },
    "marketing-flight-booking": {
     "cases": 10,
@@ -200,8 +200,8 @@
  {
   "mode": "air",
   "cases": 100,
-  "cases_kept": 65,
-  "share_sent": 0.3933161195130948,
+  "cases_kept": 64,
+  "share_sent": 0.34229435632607896,
   "share_sent_large": 0.33434783312557675,
   "tasks": {
    "alaska-aam60-flight-policy": {
@@ -363,28 +363,32 @@
     "cases": 10,
     "missed": {},
     "words": 3207,
-    "words_sent": 3207,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8"
+    "words_sent": 1119,
+    "sent": "compressed",
+    "markers": 10,
+    "sha256": "de878648ca2db7f94cf1d1d2e3a478bea103a248fc38dbbdca7f1463680ada78"
    },
    "pharma-distributor-flight-booking-v1": {
     "cases": 10,
     "missed": {},
     "words": 754,
-    "words_sent": 754,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169"
+    "words_sent": 420,
+    "sent": "compressed",
+    "markers": 2,
+    "sha256": "e5466ef68ffcd92eddacbc3b21b2394de1fdee833b66d415fc2f2347883626f0"
    },
    "telecommunications-flight-booking-v1": {
     "cases": 10,
-    "missed": {},
+    "missed": {
+     "009": [
+      "APPROVAL"
+     ]
+    },
     "words": 2043,
-    "words_sent": 2043,
-    "sent": "small",
-    "markers": 0,
-    "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a"
+    "words_sent": 1007,
+    "sent": "compressed",
+    "markers": 7,
+    "sha256": "010a3e9b278be51a1ab316518e9db831cf8d0abe25ea990b26ce90921c11a3ea"
    },
    "marketing-flight-booking": {
     "cases": 10,

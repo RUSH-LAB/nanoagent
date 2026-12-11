@@ -1,416 +1,416 @@
 {
-  "benchmark_version": "0.6.2",
-  "nanoagent_commit": "0574897b88165de4f70b5709dbe924b63b6aa065",
-  "tasks": {
-    "alaska-aam60-flight-policy": {
-      "task_code_hash": "68a38c74",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 10574,
-          "words_sent": 10574,
-          "markers": 0,
-          "sha256": "fc061bd4d184cb291a47b4e79bc8887901650dbd9712134bfa5f7836a81ad4a5",
-          "milliseconds": 0.945,
-          "system_prompt_chars": 70514
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 10574,
-          "words_sent": 9332,
-          "markers": 27,
-          "sha256": "4a117561cae157092632e1c96603453f2d3836b099a50f7f0255480c9809ae27",
-          "milliseconds": 63.171,
-          "system_prompt_chars": 62868
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 10574,
-          "words_sent": 4690,
-          "markers": 26,
-          "sha256": "c2289b07c1be9f19608e50b1c2a327dc5e750eeb995ae5c7f88e79f2ec51706c",
-          "milliseconds": 18.071,
-          "system_prompt_chars": 32649
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 10574,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.875,
-          "system_prompt_chars": 2212
-        }
-      }
+ "benchmark_version": "0.6.2",
+ "nanoagent_commit": "5bc0399e696498fceec3ee5a42a6fa1712cfc0b2",
+ "tasks": {
+  "alaska-aam60-flight-policy": {
+   "task_code_hash": "68a38c74",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 2.677,
+     "sent": "full",
+     "sha256": "fc061bd4d184cb291a47b4e79bc8887901650dbd9712134bfa5f7836a81ad4a5",
+     "system_prompt_chars": 70514,
+     "words_in": 10574,
+     "words_sent": 10574
     },
-    "ipa-flight-policy": {
-      "task_code_hash": "ee48ba97",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 10801,
-          "words_sent": 10801,
-          "markers": 0,
-          "sha256": "593624301807b362c872fbd2333558f8aa3e28f0a07f3cb53cb2435f3fdffac8",
-          "milliseconds": 1.594,
-          "system_prompt_chars": 74440
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 10801,
-          "words_sent": 9142,
-          "markers": 31,
-          "sha256": "7d5408c30ad17307383953e9af5c21cde0e5fed02458f0e284d2e403eb14e326",
-          "milliseconds": 70.953,
-          "system_prompt_chars": 62969
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 10801,
-          "words_sent": 4455,
-          "markers": 37,
-          "sha256": "663f5f151f07645d4c5931dc3ef3cf598d8df4924e40005e25e7021de271746d",
-          "milliseconds": 19.513,
-          "system_prompt_chars": 31771
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 10801,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.896,
-          "system_prompt_chars": 2336
-        }
-      }
+    "bloom": {
+     "markers": 27,
+     "milliseconds": 75.71,
+     "sent": "compressed",
+     "sha256": "4a117561cae157092632e1c96603453f2d3836b099a50f7f0255480c9809ae27",
+     "system_prompt_chars": 62868,
+     "words_in": 10574,
+     "words_sent": 9332
     },
-    "blackbaud-flight-policy": {
-      "task_code_hash": "e3ecfb12",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 9397,
-          "words_sent": 9397,
-          "markers": 0,
-          "sha256": "9425eef747a01231b9adff16c3958eee75d95b69f81f62c5bdb7bee03df1b87c",
-          "milliseconds": 1.599,
-          "system_prompt_chars": 65453
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 9397,
-          "words_sent": 6840,
-          "markers": 40,
-          "sha256": "eae604945ccebf3dbaf0bb791186ba4f5c90db5b2c36d3f32038b3fe93d224f0",
-          "milliseconds": 73.106,
-          "system_prompt_chars": 47584
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 9397,
-          "words_sent": 3437,
-          "markers": 28,
-          "sha256": "c73c46666ea87e60c82dba6cc571080fc134ecaba6daf31245ffb0d8f30767b0",
-          "milliseconds": 17.932,
-          "system_prompt_chars": 24990
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 9397,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.817,
-          "system_prompt_chars": 2392
-        }
-      }
+    "air": {
+     "markers": 26,
+     "milliseconds": 21.817,
+     "sent": "compressed",
+     "sha256": "c2289b07c1be9f19608e50b1c2a327dc5e750eeb995ae5c7f88e79f2ec51706c",
+     "system_prompt_chars": 32649,
+     "words_in": 10574,
+     "words_sent": 4690
     },
-    "tamucc-flight-policy": {
-      "task_code_hash": "23794c56",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 7731,
-          "words_sent": 7731,
-          "markers": 0,
-          "sha256": "50b43c0cbfc989a9457bfe6a2359bd2d2f87450fe966332c9f3ea78755f5f09e",
-          "milliseconds": 1.28,
-          "system_prompt_chars": 62389
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 7731,
-          "words_sent": 5681,
-          "markers": 29,
-          "sha256": "edbbb28dbfe6660949a8f085f28fcbd3da5a595b9e732acfe572f7948f9cb647",
-          "milliseconds": 54.555,
-          "system_prompt_chars": 45945
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 7731,
-          "words_sent": 2335,
-          "markers": 22,
-          "sha256": "5509c25af4876d3ff7cb4153bc150c92c49f4fe50d2bd5c3854a730f982e0351",
-          "milliseconds": 14.137,
-          "system_prompt_chars": 19349
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 7731,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.782,
-          "system_prompt_chars": 2389
-        }
-      }
-    },
-    "nebraska-flight-policy": {
-      "task_code_hash": "2bb22f15",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 6241,
-          "words_sent": 6241,
-          "markers": 0,
-          "sha256": "fe3ec93cc08de53aba9327e424a4fc0c75528bd0943773338808ddf4ffe5431d",
-          "milliseconds": 0.748,
-          "system_prompt_chars": 44482
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 6241,
-          "words_sent": 4533,
-          "markers": 23,
-          "sha256": "1457c06e3e0ed0e8cfb9697b855e1c1801d6246f4d9f17a61b993103ae4b1db3",
-          "milliseconds": 42.064,
-          "system_prompt_chars": 33407
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 6241,
-          "words_sent": 1273,
-          "markers": 14,
-          "sha256": "213159567150568f7255d8ae7342b7337234c4dbe2ce4a3d39e3f225dd759ce4",
-          "milliseconds": 11.503,
-          "system_prompt_chars": 11098
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 6241,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.719,
-          "system_prompt_chars": 2370
-        }
-      }
-    },
-    "energy-corporate-flight-booking": {
-      "task_code_hash": "23886158",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 8178,
-          "words_sent": 8178,
-          "markers": 0,
-          "sha256": "9d37910a2b1ed50420fb3ebb74173bc7aa18e5a977ed091ecf7965f57d14500e",
-          "milliseconds": 1.198,
-          "system_prompt_chars": 53997
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 8178,
-          "words_sent": 6675,
-          "markers": 31,
-          "sha256": "e79b4369b7a7d152bc845c743f26b0b7cf6e628de45a6737b9897a4c87995b0f",
-          "milliseconds": 61.236,
-          "system_prompt_chars": 44470
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 8178,
-          "words_sent": 1122,
-          "markers": 14,
-          "sha256": "2be79801bdedb94ffdf63eb35bd26836ff101dbaaf529e89baf7a8ec3b5c8ab2",
-          "milliseconds": 16.03,
-          "system_prompt_chars": 9432
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 8178,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.789,
-          "system_prompt_chars": 2138
-        }
-      }
-    },
-    "shipping-company-flight-booking": {
-      "task_code_hash": "d0ecd492",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 3207,
-          "words_sent": 3207,
-          "markers": 0,
-          "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8",
-          "milliseconds": 1.124,
-          "system_prompt_chars": 23423
-        },
-        "bloom": {
-          "sent": "small",
-          "words_in": 3207,
-          "words_sent": 3207,
-          "markers": 0,
-          "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8",
-          "milliseconds": 0.597,
-          "system_prompt_chars": 23423
-        },
-        "air": {
-          "sent": "small",
-          "words_in": 3207,
-          "words_sent": 3207,
-          "markers": 0,
-          "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8",
-          "milliseconds": 0.585,
-          "system_prompt_chars": 23423
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 3207,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.595,
-          "system_prompt_chars": 2149
-        }
-      }
-    },
-    "pharma-distributor-flight-booking-v1": {
-      "task_code_hash": "95d66f5c",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 754,
-          "words_sent": 754,
-          "markers": 0,
-          "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169",
-          "milliseconds": 1.028,
-          "system_prompt_chars": 6999
-        },
-        "bloom": {
-          "sent": "small",
-          "words_in": 754,
-          "words_sent": 754,
-          "markers": 0,
-          "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169",
-          "milliseconds": 0.492,
-          "system_prompt_chars": 6999
-        },
-        "air": {
-          "sent": "small",
-          "words_in": 754,
-          "words_sent": 754,
-          "markers": 0,
-          "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169",
-          "milliseconds": 0.632,
-          "system_prompt_chars": 6999
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 754,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.519,
-          "system_prompt_chars": 2151
-        }
-      }
-    },
-    "telecommunications-flight-booking-v1": {
-      "task_code_hash": "a4ce4363",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 2043,
-          "words_sent": 2043,
-          "markers": 0,
-          "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a",
-          "milliseconds": 0.998,
-          "system_prompt_chars": 15586
-        },
-        "bloom": {
-          "sent": "small",
-          "words_in": 2043,
-          "words_sent": 2043,
-          "markers": 0,
-          "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a",
-          "milliseconds": 0.564,
-          "system_prompt_chars": 15586
-        },
-        "air": {
-          "sent": "small",
-          "words_in": 2043,
-          "words_sent": 2043,
-          "markers": 0,
-          "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a",
-          "milliseconds": 0.624,
-          "system_prompt_chars": 15586
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 2043,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.642,
-          "system_prompt_chars": 2161
-        }
-      }
-    },
-    "marketing-flight-booking": {
-      "task_code_hash": "a2166e21",
-      "handbook": {
-        "full": {
-          "sent": "full",
-          "words_in": 8849,
-          "words_sent": 8849,
-          "markers": 0,
-          "sha256": "82dbe9fd7f71dc5205f8ac9f8a5512b4a6bdb0a0358825abdbbc47ac354a67d1",
-          "milliseconds": 1.272,
-          "system_prompt_chars": 61395
-        },
-        "bloom": {
-          "sent": "compressed",
-          "words_in": 8849,
-          "words_sent": 6827,
-          "markers": 38,
-          "sha256": "a855dc24c4322eb4762fbaf4487d4f96b668d211445583b564f4a3859d8dd296",
-          "milliseconds": 64.769,
-          "system_prompt_chars": 48462
-        },
-        "air": {
-          "sent": "compressed",
-          "words_in": 8849,
-          "words_sent": 3341,
-          "markers": 28,
-          "sha256": "20e9fa11f15cc05b91a59bf1ce18e3b06c0590ef4c114e3374dd0071cee0d56d",
-          "milliseconds": 16.706,
-          "system_prompt_chars": 25390
-        },
-        "none": {
-          "sent": "none",
-          "words_in": 8849,
-          "words_sent": 0,
-          "markers": 0,
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "milliseconds": 0.826,
-          "system_prompt_chars": 2185
-        }
-      }
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.865,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2212,
+     "words_in": 10574,
+     "words_sent": 0
     }
+   }
+  },
+  "ipa-flight-policy": {
+   "task_code_hash": "ee48ba97",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.783,
+     "sent": "full",
+     "sha256": "593624301807b362c872fbd2333558f8aa3e28f0a07f3cb53cb2435f3fdffac8",
+     "system_prompt_chars": 74440,
+     "words_in": 10801,
+     "words_sent": 10801
+    },
+    "bloom": {
+     "markers": 31,
+     "milliseconds": 84.746,
+     "sent": "compressed",
+     "sha256": "7d5408c30ad17307383953e9af5c21cde0e5fed02458f0e284d2e403eb14e326",
+     "system_prompt_chars": 62969,
+     "words_in": 10801,
+     "words_sent": 9142
+    },
+    "air": {
+     "markers": 37,
+     "milliseconds": 22.645,
+     "sent": "compressed",
+     "sha256": "663f5f151f07645d4c5931dc3ef3cf598d8df4924e40005e25e7021de271746d",
+     "system_prompt_chars": 31771,
+     "words_in": 10801,
+     "words_sent": 4455
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.797,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2336,
+     "words_in": 10801,
+     "words_sent": 0
+    }
+   }
+  },
+  "blackbaud-flight-policy": {
+   "task_code_hash": "e3ecfb12",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.72,
+     "sent": "full",
+     "sha256": "9425eef747a01231b9adff16c3958eee75d95b69f81f62c5bdb7bee03df1b87c",
+     "system_prompt_chars": 65453,
+     "words_in": 9397,
+     "words_sent": 9397
+    },
+    "bloom": {
+     "markers": 40,
+     "milliseconds": 87.948,
+     "sent": "compressed",
+     "sha256": "eae604945ccebf3dbaf0bb791186ba4f5c90db5b2c36d3f32038b3fe93d224f0",
+     "system_prompt_chars": 47584,
+     "words_in": 9397,
+     "words_sent": 6840
+    },
+    "air": {
+     "markers": 28,
+     "milliseconds": 21.27,
+     "sent": "compressed",
+     "sha256": "c73c46666ea87e60c82dba6cc571080fc134ecaba6daf31245ffb0d8f30767b0",
+     "system_prompt_chars": 24990,
+     "words_in": 9397,
+     "words_sent": 3437
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.828,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2392,
+     "words_in": 9397,
+     "words_sent": 0
+    }
+   }
+  },
+  "tamucc-flight-policy": {
+   "task_code_hash": "23794c56",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.767,
+     "sent": "full",
+     "sha256": "50b43c0cbfc989a9457bfe6a2359bd2d2f87450fe966332c9f3ea78755f5f09e",
+     "system_prompt_chars": 62389,
+     "words_in": 7731,
+     "words_sent": 7731
+    },
+    "bloom": {
+     "markers": 29,
+     "milliseconds": 64.451,
+     "sent": "compressed",
+     "sha256": "edbbb28dbfe6660949a8f085f28fcbd3da5a595b9e732acfe572f7948f9cb647",
+     "system_prompt_chars": 45945,
+     "words_in": 7731,
+     "words_sent": 5681
+    },
+    "air": {
+     "markers": 22,
+     "milliseconds": 16.511,
+     "sent": "compressed",
+     "sha256": "5509c25af4876d3ff7cb4153bc150c92c49f4fe50d2bd5c3854a730f982e0351",
+     "system_prompt_chars": 19349,
+     "words_in": 7731,
+     "words_sent": 2335
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.596,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2389,
+     "words_in": 7731,
+     "words_sent": 0
+    }
+   }
+  },
+  "nebraska-flight-policy": {
+   "task_code_hash": "2bb22f15",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.803,
+     "sent": "full",
+     "sha256": "fe3ec93cc08de53aba9327e424a4fc0c75528bd0943773338808ddf4ffe5431d",
+     "system_prompt_chars": 44482,
+     "words_in": 6241,
+     "words_sent": 6241
+    },
+    "bloom": {
+     "markers": 23,
+     "milliseconds": 52.194,
+     "sent": "compressed",
+     "sha256": "1457c06e3e0ed0e8cfb9697b855e1c1801d6246f4d9f17a61b993103ae4b1db3",
+     "system_prompt_chars": 33407,
+     "words_in": 6241,
+     "words_sent": 4533
+    },
+    "air": {
+     "markers": 14,
+     "milliseconds": 13.699,
+     "sent": "compressed",
+     "sha256": "213159567150568f7255d8ae7342b7337234c4dbe2ce4a3d39e3f225dd759ce4",
+     "system_prompt_chars": 11098,
+     "words_in": 6241,
+     "words_sent": 1273
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.518,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2370,
+     "words_in": 6241,
+     "words_sent": 0
+    }
+   }
+  },
+  "energy-corporate-flight-booking": {
+   "task_code_hash": "23886158",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.636,
+     "sent": "full",
+     "sha256": "9d37910a2b1ed50420fb3ebb74173bc7aa18e5a977ed091ecf7965f57d14500e",
+     "system_prompt_chars": 53997,
+     "words_in": 8178,
+     "words_sent": 8178
+    },
+    "bloom": {
+     "markers": 31,
+     "milliseconds": 74.315,
+     "sent": "compressed",
+     "sha256": "e79b4369b7a7d152bc845c743f26b0b7cf6e628de45a6737b9897a4c87995b0f",
+     "system_prompt_chars": 44470,
+     "words_in": 8178,
+     "words_sent": 6675
+    },
+    "air": {
+     "markers": 14,
+     "milliseconds": 18.463,
+     "sent": "compressed",
+     "sha256": "2be79801bdedb94ffdf63eb35bd26836ff101dbaaf529e89baf7a8ec3b5c8ab2",
+     "system_prompt_chars": 9432,
+     "words_in": 8178,
+     "words_sent": 1122
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.725,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2138,
+     "words_in": 8178,
+     "words_sent": 0
+    }
+   }
+  },
+  "shipping-company-flight-booking": {
+   "task_code_hash": "d0ecd492",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.492,
+     "sent": "full",
+     "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8",
+     "system_prompt_chars": 23423,
+     "words_in": 3207,
+     "words_sent": 3207
+    },
+    "bloom": {
+     "markers": 15,
+     "milliseconds": 26.822,
+     "sent": "compressed",
+     "sha256": "a2d6afb808e7fd9712046db8a4e51f5b7ca67b5fd8e05198a120dbb06747cc32",
+     "system_prompt_chars": 20857,
+     "words_in": 3207,
+     "words_sent": 2805
+    },
+    "air": {
+     "markers": 10,
+     "milliseconds": 7.612,
+     "sent": "compressed",
+     "sha256": "de878648ca2db7f94cf1d1d2e3a478bea103a248fc38dbbdca7f1463680ada78",
+     "system_prompt_chars": 9549,
+     "words_in": 3207,
+     "words_sent": 1119
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.382,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2149,
+     "words_in": 3207,
+     "words_sent": 0
+    }
+   }
+  },
+  "pharma-distributor-flight-booking-v1": {
+   "task_code_hash": "95d66f5c",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.258,
+     "sent": "full",
+     "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169",
+     "system_prompt_chars": 6999,
+     "words_in": 754,
+     "words_sent": 754
+    },
+    "bloom": {
+     "markers": 3,
+     "milliseconds": 5.914,
+     "sent": "compressed",
+     "sha256": "7a012332abcefd2d2e9d48bce9106bfe98296eeb86da8c5ef6efb3dae0e2f0bc",
+     "system_prompt_chars": 5986,
+     "words_in": 754,
+     "words_sent": 574
+    },
+    "air": {
+     "markers": 2,
+     "milliseconds": 1.717,
+     "sent": "compressed",
+     "sha256": "e5466ef68ffcd92eddacbc3b21b2394de1fdee833b66d415fc2f2347883626f0",
+     "system_prompt_chars": 5003,
+     "words_in": 754,
+     "words_sent": 420
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.26,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2151,
+     "words_in": 754,
+     "words_sent": 0
+    }
+   }
+  },
+  "telecommunications-flight-booking-v1": {
+   "task_code_hash": "a4ce4363",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.334,
+     "sent": "full",
+     "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a",
+     "system_prompt_chars": 15586,
+     "words_in": 2043,
+     "words_sent": 2043
+    },
+    "bloom": {
+     "markers": 10,
+     "milliseconds": 20.985,
+     "sent": "compressed",
+     "sha256": "1c373c98b94aed202b916178f2d08be5301e88ee92463a380fe5de66d54e2926",
+     "system_prompt_chars": 12439,
+     "words_in": 2043,
+     "words_sent": 1542
+    },
+    "air": {
+     "markers": 7,
+     "milliseconds": 4.967,
+     "sent": "compressed",
+     "sha256": "010a3e9b278be51a1ab316518e9db831cf8d0abe25ea990b26ce90921c11a3ea",
+     "system_prompt_chars": 8865,
+     "words_in": 2043,
+     "words_sent": 1007
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.36,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2161,
+     "words_in": 2043,
+     "words_sent": 0
+    }
+   }
+  },
+  "marketing-flight-booking": {
+   "task_code_hash": "a2166e21",
+   "handbook": {
+    "full": {
+     "markers": 0,
+     "milliseconds": 0.712,
+     "sent": "full",
+     "sha256": "82dbe9fd7f71dc5205f8ac9f8a5512b4a6bdb0a0358825abdbbc47ac354a67d1",
+     "system_prompt_chars": 61395,
+     "words_in": 8849,
+     "words_sent": 8849
+    },
+    "bloom": {
+     "markers": 38,
+     "milliseconds": 76.451,
+     "sent": "compressed",
+     "sha256": "a855dc24c4322eb4762fbaf4487d4f96b668d211445583b564f4a3859d8dd296",
+     "system_prompt_chars": 48462,
+     "words_in": 8849,
+     "words_sent": 6827
+    },
+    "air": {
+     "markers": 28,
+     "milliseconds": 19.139,
+     "sent": "compressed",
+     "sha256": "20e9fa11f15cc05b91a59bf1ce18e3b06c0590ef4c114e3374dd0071cee0d56d",
+     "system_prompt_chars": 25390,
+     "words_in": 8849,
+     "words_sent": 3341
+    },
+    "none": {
+     "markers": 0,
+     "milliseconds": 0.608,
+     "sent": "none",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "system_prompt_chars": 2185,
+     "words_in": 8849,
+     "words_sent": 0
+    }
+   }
   }
+ }
 }
