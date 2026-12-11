@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been on this one for over an hour and every time I get halfway I hit a dead end and have to undo everything. Is it me or is the puzzle broken? If it does work, what's the solution?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "screenshot.png": "use-cases/files/007/screenshot.png"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm doing the exercise book order for the whole school for next term and we need 1001 of the A4 ruled ones, one per pupil. I've saved the supplier's product page. The office wants as few packs as possible so the delivery is easy to sort, but it has to be exactly 1001. How many packs of each should I order?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Exercise_books_Brightline_Education.html": "use-cases/files/009/Exercise_books_Brightline_Education.html"
+  }
+}

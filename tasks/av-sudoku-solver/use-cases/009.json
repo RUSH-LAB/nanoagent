@@ -1,0 +1,7 @@
+{
+  "prompt": "So close! Only a handful of squares left and I can't see the last step. What's the whole finished grid?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "screenshot.png": "use-cases/files/009/screenshot.png"
+  }
+}

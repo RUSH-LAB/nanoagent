@@ -1,0 +1,7 @@
+{
+  "prompt": "The app keeps telling me I've made a mistake somewhere but it won't say where, and I've used all my hints for today. Can you give me the full correct solution so I can see which one I got wrong?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "screenshot.png": "use-cases/files/006/screenshot.png"
+  }
+}

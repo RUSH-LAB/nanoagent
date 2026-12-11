@@ -1,0 +1,4 @@
+{
+  "prompt": "Our drama society treasurer is pulling her hair out and asked me to get a second opinion. Tickets were adult, child and concession, and she's lost the price sheet. Friday night we sold 40 adult, 25 child and 15 concession and took $890. Saturday was 35 adult, 30 child and 20 concession for $860. Sunday's matinee was 75 adult, 55 child and 35 concession and she has $1,700 written down for it. What were the three prices?",
+  "verifier": "verifiers/verifier_008.py"
+}

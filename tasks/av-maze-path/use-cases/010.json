@@ -1,0 +1,7 @@
+{
+  "prompt": "I redid the arena with pillars and a pool in the middle, it's arena_v2.txt. Shortest path from spawn to exit please, I'm setting the par time off it.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "arena_v2.txt": "use-cases/files/010/arena_v2.txt"
+  }
+}
