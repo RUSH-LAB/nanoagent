@@ -1,0 +1,21 @@
+{
+  "prompt": "Finance flagged the international orders from the old store before we import them. A lot of these were typed in by customers abroad, so prices, countries and dates are written all sorts of ways. They're in the orders folder. Please repair what can be repaired into the import format and leave the rest blank.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "orders/ticket-8301.txt": "use-cases/files/008/orders/ticket-8301.txt",
+    "orders/ticket-8306.txt": "use-cases/files/008/orders/ticket-8306.txt",
+    "orders/ticket-8312.txt": "use-cases/files/008/orders/ticket-8312.txt",
+    "orders/ticket-8317.txt": "use-cases/files/008/orders/ticket-8317.txt",
+    "orders/ticket-8321.txt": "use-cases/files/008/orders/ticket-8321.txt",
+    "orders/ticket-8327.txt": "use-cases/files/008/orders/ticket-8327.txt",
+    "orders/ticket-8332.txt": "use-cases/files/008/orders/ticket-8332.txt",
+    "orders/ticket-8338.txt": "use-cases/files/008/orders/ticket-8338.txt",
+    "orders/ticket-8343.txt": "use-cases/files/008/orders/ticket-8343.txt",
+    "orders/ticket-8349.txt": "use-cases/files/008/orders/ticket-8349.txt",
+    "orders/ticket-8354.txt": "use-cases/files/008/orders/ticket-8354.txt",
+    "orders/ticket-8360.txt": "use-cases/files/008/orders/ticket-8360.txt",
+    "orders/ticket-8365.txt": "use-cases/files/008/orders/ticket-8365.txt",
+    "orders/ticket-8371.txt": "use-cases/files/008/orders/ticket-8371.txt",
+    "orders/ticket-8376.txt": "use-cases/files/008/orders/ticket-8376.txt"
+  }
+}

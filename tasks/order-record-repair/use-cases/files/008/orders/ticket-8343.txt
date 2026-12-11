@@ -1,0 +1,7 @@
+order_id: ORD-10721
+email: rafael.santos@casasantos.mx
+quantity: 5
+unit_price: USD 0.50
+country: M.X.
+ship_date: Feb 28, 2027
+express: t

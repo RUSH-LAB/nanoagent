@@ -1,0 +1,7 @@
+order_id: ORD-10549
+email: abby.morgan@morgansupply.com
+quantity: 100
+unit_price: $3.999
+country: United States of America
+ship_date: 2027-04-31
+express: no

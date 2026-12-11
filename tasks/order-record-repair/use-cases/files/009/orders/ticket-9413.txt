@@ -1,0 +1,7 @@
+Order_ID: ORD-10806
+Email: jade.wong@wongbotanica.ca
+quantity: 3
+unit_price: $14.00
+country: Canada
+ship_date: 12/22/2027
+express: no

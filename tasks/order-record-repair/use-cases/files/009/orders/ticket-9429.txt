@@ -1,0 +1,7 @@
+order_id: ORD-10813
+email: kai.nakamura@nakamura-woodworks.jp
+qty: 2
+price: $210.00
+country: Japan
+ship_date: 2027-12-28
+express: no
