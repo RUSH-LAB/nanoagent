@@ -1,0 +1,7 @@
+order_id: ORD-10541
+email: pete.okafor@lagosbloom
+quantity: 99
+unit_price: $0.75
+country: U.K.
+ship_date: Apr 1, 2027
+express: TRUE

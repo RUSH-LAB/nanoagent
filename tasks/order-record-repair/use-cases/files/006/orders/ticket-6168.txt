@@ -1,0 +1,1 @@
+{"order_id": "ORD-105470", "email": "nina.rossi@rossi-ceramiche.it", "quantity": "2", "unit_price": "-14.00", "country": "Italy", "ship_date": "2027-04-06", "express": "no"}

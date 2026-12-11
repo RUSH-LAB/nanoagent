@@ -1,0 +1,1 @@
+{"order_id": "ORD-10708", "email": "camille.bernard@maison-bernard.fr", "quantity": "1", "unit_price": "€ 340", "country": "France", "ship_date": "Sept 3, 2027", "express": "n"}

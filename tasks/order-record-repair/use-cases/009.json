@@ -1,0 +1,20 @@
+{
+  "prompt": "These came in by email over the holidays and the team just pasted the details into text files, one per order. Some people wrote them up properly, some didn't. Everything's in the orders folder. Can you get them into the new shop's import format and leave anything you can't repair blank?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "orders/ticket-9402.txt": "use-cases/files/009/orders/ticket-9402.txt",
+    "orders/ticket-9407.txt": "use-cases/files/009/orders/ticket-9407.txt",
+    "orders/ticket-9413.txt": "use-cases/files/009/orders/ticket-9413.txt",
+    "orders/ticket-9418.txt": "use-cases/files/009/orders/ticket-9418.txt",
+    "orders/ticket-9424.txt": "use-cases/files/009/orders/ticket-9424.txt",
+    "orders/ticket-9429.txt": "use-cases/files/009/orders/ticket-9429.txt",
+    "orders/ticket-9435.txt": "use-cases/files/009/orders/ticket-9435.txt",
+    "orders/ticket-9440.txt": "use-cases/files/009/orders/ticket-9440.txt",
+    "orders/ticket-9446.txt": "use-cases/files/009/orders/ticket-9446.txt",
+    "orders/ticket-9451.txt": "use-cases/files/009/orders/ticket-9451.txt",
+    "orders/ticket-9457.txt": "use-cases/files/009/orders/ticket-9457.txt",
+    "orders/ticket-9462.txt": "use-cases/files/009/orders/ticket-9462.txt",
+    "orders/ticket-9468.txt": "use-cases/files/009/orders/ticket-9468.txt",
+    "orders/ticket-9473.txt": "use-cases/files/009/orders/ticket-9473.txt"
+  }
+}

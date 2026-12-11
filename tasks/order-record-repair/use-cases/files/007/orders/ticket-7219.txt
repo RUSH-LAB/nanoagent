@@ -1,0 +1,9 @@
+{
+  order_id: "ORD-10608",
+  email: "carlos.vega@vegahermanos.mx",
+  quantity: 10,
+  unit_price: 3.2,
+  country: "mexico",
+  ship_date: "2027-05-07",
+  express: false,
+}
