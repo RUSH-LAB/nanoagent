@@ -1,0 +1,7 @@
+{
+  "prompt": "On river_crossing.txt, what's the fastest way from the spawn to the exit? It looks like you could go straight down across the river but I honestly can't remember what I decided the player can do in water.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "river_crossing.txt": "use-cases/files/007/river_crossing.txt"
+  }
+}

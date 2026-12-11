@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick sanity check on the tutorial room I just drew, tutorial.txt. How many moves does it take to get from the start to the exit, and what are they?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "tutorial.txt": "use-cases/files/008/tutorial.txt"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Trying to figure out the prices at the Saturday fruit stall because the guy just tells you a total. Last week I got 3 kilos of apples, 2 of pears and 1 of plums for $14.50. My neighbour got a kilo of apples, a kilo of pears and 2 of plums for $9.20, and my sister bought 4 kilos of apples, 3 of pears and 3 of plums and paid $23.70. So what's the price per kilo of apples, pears and plums?",
+  "verifier": "verifiers/verifier_007.py"
+}

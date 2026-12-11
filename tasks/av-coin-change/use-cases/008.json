@@ -1,0 +1,4 @@
+{
+  "prompt": "We're replacing the fence along the side of the garden, which is 13.5 metres long. The panels come in 90, 120, 180 and 240 cm widths and we can't cut them because of the frames. Fewer panels means fewer posts to sink, so what's the smallest number of panels that covers it exactly, and which widths?",
+  "verifier": "verifiers/verifier_008.py"
+}

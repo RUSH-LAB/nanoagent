@@ -1,0 +1,7 @@
+{
+  "prompt": "I run the kitchen at a small restaurant and I'm putting together next year's budget, but payroll only gives me the weekly total, not the rate per role. The attached sheet has the hours each role worked for three weeks in September and what the wage bill came to. What's the hourly rate for the kitchen porters, the line cooks and the sous chef?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "wages_summary_Q3.csv": "use-cases/files/010/wages_summary_Q3.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "The final boss level is finally done and it's huge. Before I tune the timer I need to know the absolute minimum number of moves from the spawn to the exit, plus the actual route so I can record a ghost run of it. File's attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "boss_level.txt": "use-cases/files/006/boss_level.txt"
+  }
+}
