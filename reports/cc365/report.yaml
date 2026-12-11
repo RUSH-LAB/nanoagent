@@ -1,7 +1,7 @@
 _ > make_numbers.ReportConfig:
 
 # Our tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/. cl330's five go here too.
-tasks: [bloom-memory-auditor, browsing-retry-auditor, dead-end-escape-route, navigation-trap-mapper, simhash-state-dedup]
+tasks: [bloom-memory-auditor, browsing-retry-auditor, dead-end-escape-route, navigation-trap-mapper, simhash-state-dedup, flight-watch-alerts, order-record-repair, course-schedule-builder, metro-route-planner, houston-crash-qa]
 # The models of our runs, as named in benchmark/config.yaml; the figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
 # The harnesses of our runs: the reference harnesses for Task 0, then our own.

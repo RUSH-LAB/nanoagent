@@ -204,3 +204,220 @@ gpt-oss-120b & pi-already-tried & 2,188 & 14,099 & 1,088 & 28/30 & 28.9 \\
 \item gpt-oss-120b, pi-already-tried, case 007: the answer is ['cap-001, cap-002, cap-003, cap-004, cap-005'], not ['cap-001', 'cap-002', 'cap-003', 'cap-004', 'cap-005']
 \item gpt-oss-120b, pi-already-tried, case 009: the answer is ['cap-001, cap-005, cap-007', 'cap-002, cap-004, cap-008', 'cap-03, cap-006'], not ['cap-001, cap-005, cap-007', 'cap-002, cap-004, c...
 \end{itemize}}
+
+\paragraph{flight-watch-alerts.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 31,270 & 47,919 & 2,450 & 10/10 & 8.4 \\
+deepseek-v4.1-flash-1017 & codex & 23,347 & 29,435 & 2,365 & 10/10 & 8.9 \\
+deepseek-v4.1-flash-1017 & hermes & 40,294 & 52,792 & 1,537 & 10/10 & 9.0 \\
+deepseek-v4.1-flash-1017 & pi & 6,042 & 13,604 & 1,624 & 30/30 & 5.7 \\
+deepseek-v4.1-flash-1017 & dsh & 17,741 & 27,765 & 1,541 & 10/10 & 6.3 \\
+deepseek-v4.1-flash-1017 & pi-already-tried & 8,986 & 15,983 & 1,832 & 30/30 & 6.1 \\
+gpt-oss-120b & claude & 7,901 & 29,590 & 1,379 & 0/10 & 36.6 \\
+gpt-oss-120b & codex & 4,246 & 28,209 & 1,477 & 4/10 & 40.2 \\
+gpt-oss-120b & hermes & 13,248 & 116,054 & 4,237 & 1/10 & 106.5 \\
+gpt-oss-120b & pi & 2,446 & 9,087 & 1,456 & 19/30 & 40.6 \\
+gpt-oss-120b & dsh & 4,813 & 21,823 & 1,517 & 6/10 & 36.8 \\
+gpt-oss-120b & pi-already-tried & 2,645 & 10,532 & 1,066 & 12/30 & 29.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures:
+{\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 001, 004, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi, cases 001, 002, 004 ($\times$3), 005, 006, 009 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi, case 008: the answer is ['2027-05-21 08:00', '2027-05-23 08:00', '2027-05-25 08:00', '2027-05-26 20:00', '2027-05-28 08:00'], not ['2027-05-21 08:00', '2027-...
+\item gpt-oss-120b, dsh, cases 002, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, dsh, case 007: the answer is ['2028-02-28 22:30', '2028-02-29 10:30'], not ['2028-02-28 22:30', '2028-02-29 10:30', '2028-03-01 10:30', '2028-03-01 22:30']
+\item gpt-oss-120b, dsh, case 009: the answer is ['2027-08-13 00:00', '2027-08-13 18:00', '2027-08-16 12:00'], not ['2027-08-12 12:00', '2027-08-13 00:00', '2027-08-13 12:00', '2027-...
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$2), 003 ($\times$2), 004 ($\times$3), 006, 007 ($\times$2), 008 ($\times$3), 009, 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\end{itemize}}
+
+\paragraph{order-record-repair.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 46,835 & 64,470 & 6,574 & 10/10 & 14.8 \\
+deepseek-v4.1-flash-1017 & codex & 86,451 & 94,227 & 10,324 & 9/10 & 26.5 \\
+deepseek-v4.1-flash-1017 & hermes & 43,661 & 55,626 & 4,164 & 9/10 & 14.5 \\
+deepseek-v4.1-flash-1017 & pi & 258,835 & 267,937 & 7,521 & 30/34 & 28.1 \\
+deepseek-v4.1-flash-1017 & dsh & 89,165 & 97,324 & 6,369 & 8/10 & 16.9 \\
+deepseek-v4.1-flash-1017 & pi-already-tried & 63,770 & 70,952 & 5,789 & 26/30 & 16.9 \\
+gpt-oss-120b & claude & 11,078 & 194,656 & 4,237 & 0/10 & 126.4 \\
+gpt-oss-120b & codex & 7,171 & 96,004 & 4,732 & 5/10 & 137.0 \\
+gpt-oss-120b & hermes & 11,533 & 441,016 & 10,296 & 1/10 & 295.7 \\
+gpt-oss-120b & pi & 3,480 & 38,794 & 3,114 & 16/34 & 99.5 \\
+gpt-oss-120b & dsh & 5,222 & 69,742 & 2,590 & 4/10 & 74.2 \\
+gpt-oss-120b & pi-already-tried & 4,500 & 40,319 & 3,294 & 14/30 & 115.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures:
+{\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
+\item deepseek-v4.1-flash-1017, codex, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item deepseek-v4.1-flash-1017, hermes, case 006: answer line 17 is 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupply.com,,,,US,,false', expected 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupp...
+\item deepseek-v4.1-flash-1017, pi, case 006: answer line 5 is 'ticket-6118.txt,,,,,,', expected 'ticket-6118.txt,,,,,,,'
+\item deepseek-v4.1-flash-1017, pi, cases 007 ($\times$2): answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
+\item deepseek-v4.1-flash-1017, pi, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item deepseek-v4.1-flash-1017, dsh, case 003: answer line 6 is 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-claire.fr,2,,FR,,', expected 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-clair...
+\item deepseek-v4.1-flash-1017, dsh, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item deepseek-v4.1-flash-1017, pi-already-tried, case 003: answer line 6 is 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-claire.fr,2,,FR,,', expected 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-clair...
+\item deepseek-v4.1-flash-1017, pi-already-tried, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
+\item deepseek-v4.1-flash-1017, pi-already-tried, cases 009 ($\times$2): answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, codex, case 001: answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, codex, case 006: answer line 5 is 'ticket-6118.txt,,,,,,,,', expected 'ticket-6118.txt,,,,,,,'
+\item gpt-oss-120b, codex, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
+\item gpt-oss-120b, codex, case 009: answer line 3 is 'ticket-9407.txt,ORD-10803,sam.taylor@taylorandfinch.com,1,12000,US,2027-12-21,false', expected 'ticket-9407.txt,,,,,,,'
+\item gpt-oss-120b, codex, case 010: answer line 8 is 'ticket-1134.txt,,hello@saltandsage.co.uk,6,1299,GB,2027-08-09,true', expected 'ticket-1134.txt,ORD-10916,hello@saltandsage.co.uk,...
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 009: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, hermes, case 010: answer line 10 is 'ticket-1145.txt,ORD-10921,team@lotusroom.tw,1,1234,TW,2027-08-11,false', expected 'ticket-1145.txt,ORD-10921,team@lotusroom.tw,1...
+\item gpt-oss-120b, pi, case 001: answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, pi, case 003: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, pi, cases 005 ($\times$2): answer line 2 is 'ticket-5449.txt,, ,2,3600,US,,false', expected 'ticket-5449.txt,,,2,3600,US,,false'
+\item gpt-oss-120b, pi, cases 006 ($\times$2): answer line 16 is 'ticket-6168.txt,ORD-10547,nina.rossi@rossi-ceramiche.it,2,,,2027-04-06,false', expected 'ticket-6168.txt,,nina.rossi@rossi-ceram...
+\item gpt-oss-120b, pi, case 006: answer line 6 is 'ticket-6122.txt,,,,,,,', expected 'ticket-6122.txt,ORD-10522,kenji.mori@mori-tea.jp,12,650,JP,2027-03-16,true'
+\item gpt-oss-120b, pi, cases 007 ($\times$3): answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
+\item gpt-oss-120b, pi, case 008: answer line 15 is 'ticket-8371.txt,ORD-10733,ethan.brooks@brooksoutdoor.com,1,,US,,false', expected 'ticket-8371.txt,ORD-10733,ethan.brooks@brookso...
+\item gpt-oss-120b, pi, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
+\item gpt-oss-120b, pi, case 008: answer line 5 is 'ticket-8317.txt,ORD-10708,camille.bernard@maison-bernard.fr,1,,FR,2027-09-03,false', expected 'ticket-8317.txt,ORD-10708,camille....
+\item gpt-oss-120b, pi, case 009: answer line 4 is 'ticket-9413.txt,,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22,false'
+\item gpt-oss-120b, pi, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item gpt-oss-120b, pi, case 009: answer line 8 is 'ticket-9435.txt,ORD-10816,priya.shah@shahspice.co.uk,6,450,GB,2027-12-29,true', expected 'ticket-9435.txt,,,,,,,'
+\item gpt-oss-120b, pi, case 010: answer line 8 is 'ticket-1134.txt,,hello@saltandsage.co.uk,6,1299,GB,2027-08-09,true', expected 'ticket-1134.txt,ORD-10916,hello@saltandsage.co.uk,...
+\item gpt-oss-120b, pi, case 010: answer line 13 is None, expected 'ticket-1161.txt,ORD-10928,orders@cedarandcloth.ca,5,,CA,2027-08-16,false'
+\item gpt-oss-120b, dsh, case 001: answer line 5 is 'ticket-4867.txt,,oscar@hughesbakery.co.uk,1,8900,,2026-12-02,', expected 'ticket-4867.txt,ORD-10247,oscar@hughesbakery.co.uk,1,89...
+\item gpt-oss-120b, dsh, case 006: answer line 2 is 'ticket-6102.txt,ORD-10511,hannah.becker@lindenhof-cafe.de,4,2990,de,2027-03-02,false', expected 'ticket-6102.txt,ORD-10511,hannah...
+\item gpt-oss-120b, dsh, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
+\item gpt-oss-120b, dsh, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
+\item gpt-oss-120b, dsh, case 009: answer line 3 is 'ticket-9407.txt,ORD-10803,sam.taylor@taylorandfinch.com,1,12000,US,2027-12-21,false', expected 'ticket-9407.txt,,,,,,,'
+\item gpt-oss-120b, dsh, case 010: answer line 7 is 'ticket-1128.txt,ORD-10913,,8,440,,,,', expected 'ticket-1128.txt,ORD-10913,,8,440,,,'
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2): answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, pi-already-tried, case 002: answer line 2 is 'ticket-4945.txt,,,,,,,', expected 'ticket-4945.txt,ORD-10302,jules@marchand-fleurs.fr,6,750,FR,2027-01-15,false'
+\item gpt-oss-120b, pi-already-tried, case 003: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, pi-already-tried, case 004: answer line 6 is 'ticket-5360.txt,ORD-10420,tom.ashby@ashbyandsons.co.uk,,GB,2026-12-18,true', expected 'ticket-5360.txt,ORD-10420,tom.ashby@ashbya...
+\item gpt-oss-120b, pi-already-tried, cases 005 ($\times$2): answer line 2 is 'ticket-5449.txt,, ,2,3600,US,,false', expected 'ticket-5449.txt,,,2,3600,US,,false'
+\item gpt-oss-120b, pi-already-tried, case 006: answer line 16 is 'ticket-6168.txt,ORD-10547,nina.rossi@rossi-ceramiche.it,2,,,2027-04-06,false', expected 'ticket-6168.txt,,nina.rossi@rossi-ceram...
+\item gpt-oss-120b, pi-already-tried, case 006: answer line 2 is 'ticket-6102.txt,ORD-10511,,4,2990,de,2027-03-02,false', expected 'ticket-6102.txt,ORD-10511,hannah.becker@lindenhof-cafe.de,4,299...
+\item gpt-oss-120b, pi-already-tried, case 006: answer line 6 is 'ticket-6122.txt,,,,,,,', expected 'ticket-6122.txt,ORD-10522,kenji.mori@mori-tea.jp,12,650,JP,2027-03-16,true'
+\item gpt-oss-120b, pi-already-tried, cases 007 ($\times$2): answer line 4 is 'ticket-7214.txt,,,,,,,', expected 'ticket-7214.txt,ORD-10606,mei.huang@jadebrush.tw,3,1550,TW,2027-05-06,false'
+\item gpt-oss-120b, pi-already-tried, case 007: answer line 2 is 'ticket-7203.txt,ORD-10601,ruth.abernathy@thistledown.co.uk,2,2400,gb,2027-05-03,false', expected 'ticket-7203.txt,ORD-10601,ruth....
+\item gpt-oss-120b, pi-already-tried, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
+\item gpt-oss-120b, pi-already-tried, case 009: answer line 2 is 'ticket-9402.txt,ORD-10801,lena.vogt@vogt-keramik.de,2,3600,de,2027-12-20,true', expected 'ticket-9402.txt,ORD-10801,lena.vogt@vog...
+\item gpt-oss-120b, pi-already-tried, case 010: answer line 7 is 'ticket-1128.txt,ORD-10913,,8,440,,,,', expected 'ticket-1128.txt,ORD-10913,,8,440,,,'
+\end{itemize}}
+
+\paragraph{course-schedule-builder.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 22,797 & 39,695 & 2,005 & 10/10 & 7.3 \\
+deepseek-v4.1-flash-1017 & codex & 22,106 & 27,906 & 2,693 & 10/10 & 8.5 \\
+deepseek-v4.1-flash-1017 & hermes & 45,120 & 58,101 & 1,664 & 10/10 & 9.3 \\
+deepseek-v4.1-flash-1017 & pi & 6,466 & 13,436 & 1,904 & 37/37 & 5.8 \\
+deepseek-v4.1-flash-1017 & dsh & 24,896 & 31,263 & 2,035 & 10/10 & 7.6 \\
+deepseek-v4.1-flash-1017 & pi-already-tried & 8,922 & 15,542 & 1,985 & 30/30 & 6.9 \\
+gpt-oss-120b & claude & 4,720 & 19,581 & 2,141 & 0/10 & 76.5 \\
+gpt-oss-120b & codex & 3,760 & 30,847 & 2,385 & 3/10 & 80.2 \\
+gpt-oss-120b & hermes & 8,919 & 79,887 & 4,366 & 0/10 & 142.9 \\
+gpt-oss-120b & pi & 1,225 & 7,106 & 1,978 & 12/40 & 82.2 \\
+gpt-oss-120b & dsh & 4,006 & 37,679 & 1,957 & 7/10 & 66.5 \\
+gpt-oss-120b & pi-already-tried & 1,779 & 9,721 & 1,730 & 10/30 & 77.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures:
+{\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 001, 002, 003, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi, cases 001 ($\times$3), 002 ($\times$3), 003 ($\times$3), 004 ($\times$2), 005 ($\times$2), 006 ($\times$3), 007, 008 ($\times$3), 009, 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi, case 006: the answer is ['No schedule'], not ['CAAM 334-003', 'COMP 301-001', 'ECON 200-001', 'LING 200-001', 'MATH 355-001', 'STAT 310-003']
+\item gpt-oss-120b, pi, cases 007 ($\times$2): the schedule ['COMP 440-001', 'DSCI 301-001', 'PHIL 101-002', 'STAT 405-001'] breaks a rule: COMP 440-001 and DSCI 301-001 meet at the same time
+\item gpt-oss-120b, dsh, cases 005, 006, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002, 003 ($\times$3), 005 ($\times$3), 006 ($\times$2), 007 ($\times$2), 008 ($\times$3), 010 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, case 009: the answer's courses are ['COMP 321', 'DSCI 301', 'MATH 355', 'ENGL 272'], not one section each of ['COMP 321', 'DSCI 301', 'ENGL 272', 'MATH 355']...
+\end{itemize}}
+
+\paragraph{metro-route-planner.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 242,675 & 265,504 & 10,801 & 9/10 & 39.2 \\
+deepseek-v4.1-flash-1017 & codex & 193,306 & 205,885 & 11,258 & 9/10 & 37.6 \\
+deepseek-v4.1-flash-1017 & hermes & 236,006 & 255,509 & 8,128 & 9/10 & 31.0 \\
+deepseek-v4.1-flash-1017 & pi & 273,073 & 290,430 & 11,084 & 35/39 & 42.8 \\
+deepseek-v4.1-flash-1017 & dsh & 236,147 & 252,836 & 10,841 & 9/10 & 39.5 \\
+deepseek-v4.1-flash-1017 & pi-already-tried & 311,155 & 327,073 & 10,374 & 27/30 & 41.8 \\
+gpt-oss-120b & claude & 15,043 & 282,429 & 5,110 & 0/10 & 231.8 \\
+gpt-oss-120b & codex & 7,152 & 122,223 & 4,772 & 6/10 & 211.1 \\
+gpt-oss-120b & hermes & 7,686 & 627,583 & 11,282 & 0/10 & 508.0 \\
+gpt-oss-120b & pi & 6,784 & 89,180 & 3,515 & 25/40 & 172.5 \\
+gpt-oss-120b & dsh & 17,613 & 198,402 & 3,521 & 3/10 & 154.9 \\
+gpt-oss-120b & pi-already-tried & 5,199 & 55,509 & 3,597 & 17/30 & 142.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures:
+{\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
+\item deepseek-v4.1-flash-1017, claude, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, codex, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, hermes, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, pi, cases 006 ($\times$4): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, dsh, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, codex, cases 004, 008: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, codex, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, codex, case 009: OpenRouter answered POST /api/v1/responses with 429
+\item gpt-oss-120b, hermes, cases 001, 003, 005, 006, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, hermes, cases 002, 004, 007: timed out after 900 s
+\item gpt-oss-120b, pi, case 001: the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
+\item gpt-oss-120b, pi, case 002: the answer is ['Minutes: 13', 'Route: 12th Street / Oakland City Center \textgreater{} West Oakland \textgreater{} Embarcadero \textgreater{} Montgomery Street \textgreater{} Powell Street']; the fas...
+\item gpt-oss-120b, pi, case 003: OpenRouter answered POST /api/v1/chat/completions with 429
+\item gpt-oss-120b, pi, cases 004 ($\times$2), 008 ($\times$4): no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, pi, case 005: timed out after 900 s
+\item gpt-oss-120b, pi, cases 006 ($\times$4): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, pi, case 007: the answer is ['Minutes: N/A', 'Route: none']; the fastest route takes 'Minutes: 46'
+\item gpt-oss-120b, dsh, case 002: the answer is ['Minutes: 20', 'Route: Oakland International Airport \textgreater{} Coliseum \textgreater{} West Oakland \textgreater{} Embarcadero \textgreater{} Montgomery Street \textgreater{} Powell Street']; ...
+\item gpt-oss-120b, dsh, case 004: the answer is ['Minutes: 95', 'Route: Antioch \textgreater{} Pittsburg Center \textgreater{} Pittsburg / Bay Point \textgreater{} North Concord / Martinez \textgreater{} Concord \textgreater{} Pleasant Hill / Con...
+\item gpt-oss-120b, dsh, case 005: dsh ended with status 1, reason \{"kind": "error", "error"
+\item gpt-oss-120b, dsh, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, dsh, case 008: no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, dsh, case 009: the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
+\item gpt-oss-120b, dsh, case 010: the answer is ['Minutes: 78', 'Route: Dublin / Pleasanton \textgreater{} West Dublin / Pleasanton \textgreater{} Castro Valley \textgreater{} Bay Fair \textgreater{} San Leandro \textgreater{} Coliseum \textgreater{} Fruitval...
+\item gpt-oss-120b, pi-already-tried, case 001: the answer is ['Minutes: 0', 'Route: none'], not ['Route: none']
+\item gpt-oss-120b, pi-already-tried, case 001: the answer is ['Minutes: N/A', 'Route: none'], not ['Route: none']
+\item gpt-oss-120b, pi-already-tried, case 002: the answer is ['Minutes: 26', 'Route: Oakland International Airport \textgreater{} Coliseum \textgreater{} Fruitvale \textgreater{} Lake Merritt \textgreater{} 12th Street / Oakland City Center \textgreater{} Wes...
+\item gpt-oss-120b, pi-already-tried, case 005: the answer is ['Minutes: 18', 'Route: Union City \textgreater{} Fremont \textgreater{} Warm Springs/South Fremont \textgreater{} Milpitas']; the fastest route takes 'Minutes: 17'
+\item gpt-oss-120b, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, pi-already-tried, case 007: the answer is ['Minutes: 47', 'Route: Hayward \textgreater{} South Hayward \textgreater{} Union City \textgreater{} Warm Springs / South Fremont \textgreater{} Milpitas']; the fastest route takes 'Mi...
+\item gpt-oss-120b, pi-already-tried, cases 008 ($\times$3): no \textless{}answer\textgreater{} block in the final reply
+\item gpt-oss-120b, pi-already-tried, cases 009 ($\times$2): the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
+\end{itemize}}
+
+\paragraph{houston-crash-qa.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 25,357 & 39,896 & 945 & 10/10 & 6.2 \\
+deepseek-v4.1-flash-1017 & codex & 19,661 & 22,571 & 874 & 10/10 & 4.8 \\
+deepseek-v4.1-flash-1017 & hermes & 28,480 & 38,478 & 408 & 10/10 & 6.1 \\
+deepseek-v4.1-flash-1017 & pi & 3,705 & 7,875 & 709 & 39/39 & 3.4 \\
+deepseek-v4.1-flash-1017 & dsh & 21,594 & 23,717 & 619 & 10/10 & 5.5 \\
+deepseek-v4.1-flash-1017 & pi-already-tried & 5,547 & 9,498 & 697 & 30/30 & 3.5 \\
+gpt-oss-120b & claude & 27,907 & 151,554 & 1,216 & 0/10 & 71.7 \\
+gpt-oss-120b & codex & 3,664 & 17,662 & 760 & 6/10 & 43.0 \\
+gpt-oss-120b & hermes & 18,480 & 236,790 & 5,329 & 0/10 & 220.4 \\
+gpt-oss-120b & pi & 15,057 & 63,798 & 649 & 3/40 & 20.5 \\
+gpt-oss-120b & dsh & 7,530 & 58,751 & 1,072 & 2/10 & 148.8 \\
+gpt-oss-120b & pi-already-tried & 11,604 & 37,418 & 569 & 6/30 & 12.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures:
+{\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
+\item gpt-oss-120b, claude, case 001: OpenRouter answered POST /api/v1/messages?beta=true with 429
+\item gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, codex, cases 001, 005, 007, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, hermes, case 004: timed out after 900 s
+\item gpt-oss-120b, pi, cases 001 ($\times$4), 002 ($\times$4), 003 ($\times$4), 004 ($\times$3), 005 ($\times$3), 006 ($\times$4), 007 ($\times$4), 008 ($\times$4), 009 ($\times$3), 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, dsh, cases 001, 002, 004, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, dsh, case 007: timed out after 900 s
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$3), 003 ($\times$3), 004, 005 ($\times$3), 006 ($\times$2), 007 ($\times$3), 008 ($\times$3), 009 ($\times$2), 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\end{itemize}}
