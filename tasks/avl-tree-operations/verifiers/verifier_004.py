@@ -1,16 +1,35 @@
-"""Use case 004 of avl-tree-operations: the review packet problem the prompt quotes, on an AVL tree, since it names
-no type."""
+"""Use case 004 of avl-tree-operations: a left-leaning red-black tree with undo whose insertion flips colors before
+its rotations; the fix rotates first, then flips."""
 
-from tree import check_tree, replay, the_root, the_smallest
+from tree import check_fix, fixed, log, replay
 
-EXPECTED = replay(
-    "avl",
-    [("insert", key) for key in [50, 25, 75, 10, 30, 60, 90, 5, 15, 27, 35, 55, 65, 80, 95, 1, 12]]
-    + [("insert", 30), ("delete all", lambda key: key > 70), ("undo",)]
-    + [("delete", 25), ("delete", the_smallest(20)), ("undo",), ("undo",)]
-    + [("delete", the_root), ("delete", the_root)],
-)
+FILE = "llrb.py"
+INTERFACE = {"class": "RedBlackBST", "insert": "put", "delete": "delete", "undo": "undo", "root": "root", "rotations": "rotations", "key": "key", "left": "left", "right": "right", "red": ["color", True]}
+# The reference fix: the one fact the person's file cannot give.
+FIXES = [(
+    """        if is_red(h.left) and is_red(h.right):
+            self.flip_colors(h)
+        if is_red(h.right) and not is_red(h.left):
+            h = self.rotate_left(h)
+        if is_red(h.left) and is_red(h.left.left):
+            h = self.rotate_right(h)
+        return h
+
+    # ----- deletion -----
+""",
+    """        if is_red(h.right) and not is_red(h.left):
+            h = self.rotate_left(h)
+        if is_red(h.left) and is_red(h.left.left):
+            h = self.rotate_right(h)
+        if is_red(h.left) and is_red(h.right):
+            self.flip_colors(h)
+        return h
+
+    # ----- deletion -----
+""",
+)]
+EXPECTED = {"answer": replay("red-black", log("004/tree-log.txt")), "files": {FILE: fixed(f"004/{FILE}", FIXES)}}
 
 
 def check(run):
-    return check_tree(run, EXPECTED)
+    return check_fix(run, EXPECTED["answer"], FILE, INTERFACE, "red-black", log("004/tree-log.txt"))

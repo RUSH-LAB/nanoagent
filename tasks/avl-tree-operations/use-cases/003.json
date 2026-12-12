@@ -1,7 +1,8 @@
 {
-  "prompt": "what's the final tree after running operations.txt on a plain bst (no balancing)? it's the test input for part 1 of our tree assignment and my recursive version crashes on it",
+  "prompt": "my avl tree is broken somehow, my partner's tree and mine stop matching partway through test2.txt. fix it and tell me what the tree should look like at the end",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "operations.txt": "use-cases/files/003/operations.txt"
+    "avl.py": "use-cases/files/003/avl.py",
+    "test2.txt": "use-cases/files/003/test2.txt"
   }
 }

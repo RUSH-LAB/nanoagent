@@ -1,4 +1,8 @@
 {
-  "prompt": "Our study group is split on this one from the exam review packet: \"Starting from an empty tree, insert 50, 25, 75, 10, 30, 60, 90, 5, 15, 27, 35, 55, 65, 80, 95, 1 and 12 in that order, then insert 30 a second time. Delete every key greater than 70, then undo once. Next delete 25, then delete the 20th smallest key, then undo twice. Finish by deleting the root two times. Show the final tree and the total number of rotations.\" Three of us got three different trees. What's the right one?",
-  "verifier": "verifiers/verifier_004.py"
+  "prompt": "We're implementing a left-leaning red-black tree with undo for algorithms class, following the Sedgewick book. My partner and I both ran the TA's tree log and we end up with different trees, different roots even. Could you find the bug in my llrb.py and fix it? I'd also like the final tree with the color of every node, so we can check against each other.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "llrb.py": "use-cases/files/004/llrb.py",
+    "tree-log.txt": "use-cases/files/004/tree-log.txt"
+  }
 }

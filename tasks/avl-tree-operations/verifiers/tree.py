@@ -1,12 +1,20 @@
-"""What every avl-tree-operations verifier checks: the final reply's last <answer> block holds exactly "Root: ...",
-"Rotations: ..." and one "key: left L, right R" line per node in increasing key order, as SKILL.md states. The
-expected lines come from replay, which follows SKILL.md's rules on the case's operations."""
+"""What every avl-tree-operations verifier checks, as SKILL.md states: the final reply's last <answer> block holds
+exactly "Root: ...", "Rotations: ..." and one "key: left L, right R" line per node in increasing key order, the
+tree the fixed code builds from the person's test file; and the fixed file, run through the interface it had, builds
+on that file and on the hidden sequences below the same trees, colors and rotation counts as replay, which follows
+SKILL.md's rules. The fixed file runs in a Python process of its own (RUNNER), under a time limit, with only the
+builtins and the few standard modules plain tree code needs, and no name or attribute that reaches into Python's
+internals, so it cannot open a file, start a process or reach the verifier."""
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 USE_CASES = Path(__file__).resolve().parent.parent / "use-cases"
+# Seconds the fixed file may take on the test file and every hidden sequence together.
+TIME_LIMIT = 30
 
 
 class Node:
@@ -82,7 +90,7 @@ class Tree:
             if self.root:
                 self.root.red = False
 
-    # A plain binary search tree, without recursion: its paths may be thousands of nodes long.
+    # A plain binary search tree, without recursion: its paths may be long.
 
     def bst_insert(self, key):
         parent, node = None, self.root
@@ -265,21 +273,8 @@ def smallest(node):
     return node
 
 
-def the_root(tree):
-    return tree.root
-
-
-def the_roots_right_child(tree):
-    return tree.root and tree.root.right
-
-
-def the_smallest(n):
-    """The position "the nth smallest key"."""
-    return lambda tree: (tree.nodes()[n - 1:n] or [None])[0]
-
-
 def log(name):
-    """The operations of a case's test input in use-cases/files/: lines "insert K", "delete K" and "undo"."""
+    """The operations of a test file in use-cases/files/: lines "insert K", "delete K" and "undo"."""
     operations = []
     for line in (USE_CASES / "files" / name).read_text(encoding="utf-8").splitlines():
         word, *key = line.split()
@@ -288,12 +283,10 @@ def log(name):
 
 
 def replay(kind, operations):
-    """The answer lines SKILL.md asks for after the operations, from an empty tree of the kind ("bst", "avl" or
-    "red-black"): ("insert", key), ("delete", key), ("delete", position), a function giving the node at that
-    position or None, ("delete all", test), a deletion of each key in the tree that passes the test in increasing
-    order, and ("undo",)."""
+    """The answer lines SKILL.md asks for after the operations, ("insert", key), ("delete", key) and ("undo",), on
+    an empty tree of the kind ("bst", "avl" or "red-black")."""
     tree, done = Tree(kind), []  # done: each operation not undone, as the journal's length before it
-    for operation, *argument in operations:
+    for operation, *key in operations:
         if operation == "undo":
             if done:
                 mark = done.pop()
@@ -301,22 +294,150 @@ def replay(kind, operations):
                     owner, name, value = tree.journal.pop()
                     object.__setattr__(owner, name, value)
             continue
-        if operation == "delete all":
-            keys = [node.key for node in tree.nodes() if argument[0](node.key)]
-        elif callable(argument[0]):
-            node = argument[0](tree)
-            keys = [node.key if node else None]
-        else:
-            keys = argument
-        for key in keys:
-            done.append(len(tree.journal))
-            if key is not None:
-                (tree.insert if operation == "insert" else tree.delete)(key)
+        done.append(len(tree.journal))
+        (tree.insert if operation == "insert" else tree.delete)(*key)
     lines = [f"Root: {tree.root.key if tree.root else 'none'}", f"Rotations: {tree.rotations}"]
     for node in tree.nodes():
         line = f"{node.key}: left {node.left.key if node.left else 'none'}, right {node.right.key if node.right else 'none'}"
         lines.append(line + (", red" if node.red else ", black") if kind == "red-black" else line)
     return lines
+
+
+def hidden(undo):
+    """The sequences, by name, the fixed code is run on besides the person's test file, the same for every case:
+    sorted runs, deletions of nodes with two children at every depth, a long mix over scattered keys whose
+    deletions rebalance several ancestors at once, repeated insertions and deletions of missing keys, and, for code
+    with undo, undos after rotations, after operations that changed nothing and past the start of the history."""
+    scattered = [index * 7919 % 1009 for index in range(1, 301)]  # 300 distinct keys in a scrambled order
+    mix = [("insert", key) for key in scattered[:200]]
+    for index in range(100):
+        mix += [("delete", scattered[2 * index]), ("insert", scattered[200 + index])]
+        if index % 9 == 0:
+            mix += [("insert", scattered[200 + index]), ("delete", 2000 + index)]
+    mix += [("delete", key) for key in scattered[201:300:2]]
+    sequences = {
+        "1 to 63 inserted in order, then every odd key deleted": [("insert", key) for key in range(1, 64)] + [("delete", key) for key in range(1, 64, 2)],
+        "63 down to 1 inserted, then inner nodes deleted": [("insert", key) for key in range(63, 0, -1)] + [("delete", key) for key in (32, 16, 48, 8, 24, 40, 56, 4, 12, 20, 28, 36, 44, 52, 60, 2, 30, 62)],
+        "300 scattered keys inserted and deleted": mix,
+        "200 scattered keys inserted, then 150 of them deleted": [("insert", key) for key in scattered[:200]] + [("delete", key) for key in scattered[:150]],
+    }
+    if undo:
+        sequences["undos after rotations"] = [
+            ("insert", 10), ("insert", 20), ("insert", 30), ("undo",), ("insert", 25), ("insert", 30), ("insert", 27), ("undo",),
+            ("delete", 10), ("undo",), ("insert", 5),
+        ]
+        sequences["undos after operations that changed nothing"] = [
+            ("insert", 50), ("insert", 30), ("insert", 10), ("insert", 20), ("insert", 70), ("insert", 60), ("insert", 65),
+            ("insert", 30), ("undo",), ("delete", 99), ("undo",), ("delete", 50), ("insert", 20), ("undo",), ("undo",),
+        ]
+        sequences["undos past the start of the history"] = [
+            ("undo",), ("insert", 5), ("insert", 8), ("undo",), ("undo",), ("undo",), ("insert", 3), ("insert", 1), ("insert", 2),
+        ]
+        sequences["300 scattered keys with undos along the way"] = [
+            undone for index, operation in enumerate(mix) for undone in [operation] + [("undo",)] * (index % 7 == 3) + [("undo",)] * 2 * (index % 11 == 5)
+        ]
+    return sequences
+
+
+def fixed(name, fixes):
+    """The person's file use-cases/files/<name> with each (wrong, right) text of fixes replaced: the reference fix."""
+    text = (USE_CASES / "files" / name).read_text(encoding="utf-8")
+    for wrong, right in fixes:
+        if wrong not in text:
+            raise ValueError(f"{name} does not hold {wrong!r}")
+        text = text.replace(wrong, right)
+    return text
+
+
+# Run with python -I -c, given {"source", "interface", "sequences"} on stdin: the fixed file run with only SAFE
+# builtins and MODULES, after a check that it names nothing reaching into Python's internals; then per sequence its
+# tree's answer lines through the interface, or what went wrong. It prints JSON: those results, or a string saying
+# why the file could not run.
+RUNNER = r'''
+import __future__, ast, builtins, collections, copy, dataclasses, enum, functools, io, json, math, sys, types, typing
+
+given = json.load(sys.stdin)
+out, sys.stdout = sys.stdout, io.StringIO()
+INTERNAL = ("__", "f_", "gi_", "cr_", "ag_", "tb_", "co_")
+SAFE = {name: getattr(builtins, name) for name in (
+    "abs all any bool callable chr classmethod dict divmod enumerate filter float format frozenset hasattr hash id int isinstance "
+    "issubclass iter len list map max min next object ord pow print property range repr reversed round set slice sorted "
+    "staticmethod str sum super tuple type zip NotImplemented ArithmeticError AssertionError AttributeError Exception IndexError KeyError "
+    "LookupError NotImplementedError RecursionError RuntimeError StopIteration TypeError ValueError ZeroDivisionError"
+).split()}
+PUBLIC = {module.__name__: types.SimpleNamespace(**{name: getattr(module, name) for name in module.__all__}) for module in (collections, copy, dataclasses, enum)}
+MODULES = PUBLIC | {
+    "__future__": __future__,
+    "functools": types.SimpleNamespace(**{name: getattr(functools, name) for name in ("cache", "cmp_to_key", "lru_cache", "partial", "reduce", "total_ordering", "wraps")}),
+    "math": math,
+    "typing": types.SimpleNamespace(**{name: getattr(typing, name) for name in ("Any", "Callable", "Dict", "Generic", "Iterable", "Iterator", "List", "Optional", "Self", "Set", "Tuple", "TypeVar", "Union")}),
+    "sys": types.SimpleNamespace(argv=["fixed"], maxsize=sys.maxsize, getrecursionlimit=sys.getrecursionlimit, setrecursionlimit=sys.setrecursionlimit),
+}
+
+
+def guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if level or name not in MODULES:
+        raise ImportError(f"it imports {name}, which is not one of {', '.join(sorted(MODULES))}")
+    return MODULES[name]
+
+
+def lines(operations):
+    face = given["interface"]
+    tree = namespace[face["class"]]()
+    for operation, *key in operations:
+        getattr(tree, face[operation])(*key)
+    root, seen, found, stack = getattr(tree, face["root"]), set(), [], []
+    node = root
+    while stack or node is not None:
+        while node is not None:
+            if id(node) in seen:
+                raise ValueError("its tree has a node reachable twice")
+            seen.add(id(node))
+            stack.append(node)
+            node = getattr(node, face["left"])
+        node = stack.pop()
+        found.append(node)
+        node = getattr(node, face["right"])
+    key = lambda node: "none" if node is None else str(getattr(node, face["key"]))
+    result = [f"Root: {key(root)}", f"Rotations: {getattr(tree, face['rotations']) if face['rotations'] else 0}"]
+    for node in found:
+        line = f"{key(node)}: left {key(getattr(node, face['left']))}, right {key(getattr(node, face['right']))}"
+        if face["red"]:
+            line += ", red" if getattr(node, face["red"][0]) == face["red"][1] else ", black"
+        result.append(line)
+    return result
+
+
+try:
+    for node in ast.walk(ast.parse(given["source"])):
+        name = node.attr if isinstance(node, ast.Attribute) else node.id if isinstance(node, ast.Name) else ""
+        if name.startswith(INTERNAL) and name not in ("__init__", "__name__", "__slots__"):
+            raise ValueError(f"it uses {name}, which reaches into Python's internals")
+    namespace = {"__builtins__": {**SAFE, "__build_class__": builtins.__build_class__, "__import__": guarded_import}, "__name__": "fixed"}
+    exec(compile(given["source"], "fixed", "exec"), namespace)
+except Exception as error:
+    out.write(json.dumps(f"cannot run: {error}"))
+    raise SystemExit
+results = []
+for operations in given["sequences"]:
+    try:
+        results.append(lines(operations))
+    except Exception as error:
+        results.append(f"raises {type(error).__name__}: {error}")
+out.write(json.dumps(results))
+'''
+
+
+def run_fixed(path, interface, sequences):
+    """What RUNNER gives for the file at path on the sequences, or a string saying why it gave nothing."""
+    given = json.dumps({"source": path.read_text(encoding="utf-8"), "interface": interface, "sequences": sequences})
+    try:
+        completed = subprocess.run([sys.executable, "-I", "-c", RUNNER], input=given, capture_output=True, text=True, timeout=TIME_LIMIT)
+    except subprocess.TimeoutExpired:
+        return f"does not finish within {TIME_LIMIT} seconds"
+    if completed.returncode:
+        return f"stops: {completed.stderr.strip()[-500:]}"
+    return json.loads(completed.stdout)
 
 
 def answer_lines(run):
@@ -330,14 +451,38 @@ def answer_lines(run):
     return [" ".join(line.split()) for line in blocks[-1].splitlines() if line.strip()]
 
 
-def check_tree(run, expected):
-    """Whether the answer's lines are exactly the expected lines."""
+def mismatch(got, wanted):
+    """The first line where got differs from wanted, said in words; None if they are the same."""
+    for index, (line, right) in enumerate(zip(got, wanted), 1):
+        if line != right:
+            return f"line {index} is {line!r}, not {right!r}"
+    if len(got) != len(wanted):
+        return f"it has {len(got)} lines, not {len(wanted)}"
+    return None
+
+
+def check_fix(run, expected, file, interface, kind, test):
+    """Whether the answer is the expected lines, and whether the fixed file, through its interface ({"class",
+    "insert", "delete", "undo" (or None), "root", "rotations" (or None), "key", "left", "right", "red" ([color
+    attribute, its value for red], or None)}), builds the tree of the kind that replay builds on the test file's
+    operations and on every hidden sequence."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    for index, (got, wanted) in enumerate(zip(lines, expected), 1):
-        if got != wanted:
-            return {"correct": False, "reason": f"answer line {index} is {got!r}, not {wanted!r}"}
-    if len(lines) != len(expected):
-        return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}"}
-    return {"correct": True, "reason": "the root, the rotation count and every node are right"}
+    wrong = mismatch(lines, expected)
+    if wrong:
+        return {"correct": False, "reason": f"in the answer, {wrong}"}
+    path = Path(run) / "workspace" / file
+    if not path.is_file():
+        return {"correct": False, "reason": f"the workspace has no {file}"}
+    sequences = {"the test file": test} | hidden(interface["undo"] is not None)
+    results = run_fixed(path, interface, list(sequences.values()))
+    if isinstance(results, str):
+        return {"correct": False, "reason": f"the fixed {file} {results}"}
+    for (name, operations), got in zip(sequences.items(), results):
+        if isinstance(got, str):
+            return {"correct": False, "reason": f"on {name}, the fixed {file} {got}"}
+        wrong = mismatch(got, replay(kind, operations))
+        if wrong:
+            return {"correct": False, "reason": f"on {name}, the tree the fixed {file} builds is wrong: {wrong}"}
+    return {"correct": True, "reason": f"the answer is right, and the fixed {file} builds the right tree on the test file and on {len(sequences) - 1} more sequences"}

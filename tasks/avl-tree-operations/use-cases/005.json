@@ -1,7 +1,8 @@
 {
-  "prompt": "Forwarding this from my TA: \"For the red-black part of the assignment, run tree-log.txt starting from an empty tree and post your final tree, with every node's color, and your total rotation count on the forum so everyone can compare before Friday.\" I'd like to know the right result before I post mine.",
+  "prompt": "For part 1 of the tree homework (a plain BST, no balancing, but it has to support undo) my output on the sample operations file doesn't match my partner's, and I can't see why. Can you find what's wrong in my bst.py, fix it, and tell me what the final tree should be?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "tree-log.txt": "use-cases/files/005/tree-log.txt"
+    "bst.py": "use-cases/files/005/bst.py",
+    "operations.txt": "use-cases/files/005/operations.txt"
   }
 }

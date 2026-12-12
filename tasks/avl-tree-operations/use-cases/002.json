@@ -1,4 +1,8 @@
 {
-  "prompt": "Stuck on this one from problem set 6, copied word for word: \"Starting from an empty red-black tree, insert the keys 1 through 20 in increasing order. Then insert 7 and delete 25. Next, delete every multiple of 3 and perform one undo. Finally, delete the root, then the root's right child, then the 20th smallest key, then 25, and perform two undos. Draw the final tree, marking the color of each node, and state the total number of rotations performed.\" Can you work it out?",
-  "verifier": "verifiers/verifier_002.py"
+  "prompt": "ok so my lab partner and I each wrote our own AVL tree and we're supposed to compare before we merge. On the commands file the TA posted our trees come out different, even the root. She's pretty sure hers is right and honestly she usually is. Can you look at my avl_tree.py, find what I got wrong and fix it? And what tree should we both be getting at the end?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "avl_tree.py": "use-cases/files/002/avl_tree.py",
+    "commands.txt": "use-cases/files/002/commands.txt"
+  }
 }
