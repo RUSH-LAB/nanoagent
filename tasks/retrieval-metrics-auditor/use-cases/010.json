@@ -1,0 +1,7 @@
+{
+  "prompt": "small pilot run, 12 queries, text TF-IDF with no cutoff. output attached. numbers please",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "results.jsonl": "use-cases/files/010/results.jsonl"
+  }
+}

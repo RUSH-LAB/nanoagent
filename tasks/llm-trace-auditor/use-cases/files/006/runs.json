@@ -1,0 +1,67 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-04",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T09:41:12.385Z",
+    "end_time": "2026-11-20T09:41:12.389Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-04",
+    "name": "StrOutputParser",
+    "run_type": "parser",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T09:41:16.016Z",
+    "end_time": "2026-11-20T09:41:16.017Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": "run-04",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 647,
+    "completion_tokens": 387,
+    "start_time": "2026-11-20T09:41:12.393Z",
+    "end_time": "2026-11-20T09:41:16.015Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": null,
+    "name": "CodeExplainerAgent",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T09:41:12.384Z",
+    "end_time": "2026-11-20T09:41:16.017Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-04",
+    "name": "ChatPromptTemplate",
+    "run_type": "prompt",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-20T09:41:12.390Z",
+    "end_time": "2026-11-20T09:41:12.392Z"
+  }
+]

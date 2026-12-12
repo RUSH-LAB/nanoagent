@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the export from the first trial of our trace-auditor benchmark: three harness variants, three cases each. Base is the baseline. Can you give me passes, mean tokens and time per case for each variant, and how the input tokens compare with base?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "runs.json": "use-cases/files/001/runs.json"
+  }
+}

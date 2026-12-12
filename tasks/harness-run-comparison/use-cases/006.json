@@ -1,0 +1,7 @@
+{
+  "prompt": "I finally reran the solver cases that crashed, and this is the trial 1 export after the rerun. Could you give me the comparison table for it with base as the baseline? I want to put it in the report.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "runs.json": "use-cases/files/006/runs.json"
+  }
+}

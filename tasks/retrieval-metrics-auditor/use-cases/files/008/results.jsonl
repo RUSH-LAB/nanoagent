@@ -1,0 +1,25 @@
+{"query_id": "mbpp-391", "retrieved": [], "relevant": [], "latency_ms": 1.34}
+{"query_id": "mbpp-504", "retrieved": ["mbpp-837", "mbpp-555", "mbpp-599", "mbpp-634", "mbpp-549"], "relevant": ["mbpp-655", "mbpp-634"], "latency_ms": 1.56}
+{"query_id": "mbpp-438", "retrieved": [], "relevant": [], "latency_ms": 1.25}
+{"query_id": "mbpp-370", "retrieved": ["mbpp-894", "mbpp-940"], "relevant": [], "latency_ms": 1.3}
+{"query_id": "mbpp-381", "retrieved": ["mbpp-705", "mbpp-940"], "relevant": ["mbpp-943"], "latency_ms": 1.46}
+{"query_id": "mbpp-62", "retrieved": ["mbpp-755", "mbpp-627", "mbpp-681", "mbpp-901", "mbpp-739"], "relevant": ["mbpp-792", "mbpp-805"], "latency_ms": 1.32}
+{"query_id": "mbpp-128", "retrieved": ["mbpp-604"], "relevant": [], "latency_ms": 1.55}
+{"query_id": "mbpp-492", "retrieved": [], "relevant": [], "latency_ms": 1.42}
+{"query_id": "mbpp-152", "retrieved": ["mbpp-940", "mbpp-877", "mbpp-516", "mbpp-662", "mbpp-705"], "relevant": [], "latency_ms": 1.3}
+{"query_id": "mbpp-236", "retrieved": [], "relevant": [], "latency_ms": 1.67}
+{"query_id": "mbpp-357", "retrieved": ["mbpp-753"], "relevant": ["mbpp-562", "mbpp-553"], "latency_ms": 1.38}
+{"query_id": "mbpp-374", "retrieved": [], "relevant": [], "latency_ms": 3.47}
+{"query_id": "mbpp-280", "retrieved": [], "relevant": [], "latency_ms": 2.28}
+{"query_id": "mbpp-279", "retrieved": ["mbpp-752"], "relevant": [], "latency_ms": 1.23}
+{"query_id": "mbpp-201", "retrieved": ["mbpp-741", "mbpp-891", "mbpp-650", "mbpp-884", "mbpp-871"], "relevant": [], "latency_ms": 2.37}
+{"query_id": "mbpp-372", "retrieved": ["mbpp-4", "mbpp-940", "mbpp-854", "mbpp-911", "mbpp-585"], "relevant": [], "latency_ms": 2.5}
+{"query_id": "mbpp-261", "retrieved": [], "relevant": ["mbpp-616", "mbpp-695", "mbpp-809", "mbpp-888", "mbpp-726"], "latency_ms": 1.44}
+{"query_id": "mbpp-433", "retrieved": ["mbpp-695"], "relevant": [], "latency_ms": 1.58}
+{"query_id": "mbpp-129", "retrieved": [], "relevant": [], "latency_ms": 1.15}
+{"query_id": "mbpp-148", "retrieved": [], "relevant": [], "latency_ms": 1.79}
+{"query_id": "mbpp-26", "retrieved": ["mbpp-878", "mbpp-744", "mbpp-808"], "relevant": [], "latency_ms": 1.58}
+{"query_id": "mbpp-499", "retrieved": [], "relevant": ["mbpp-716", "mbpp-535"], "latency_ms": 1.16}
+{"query_id": "mbpp-247", "retrieved": ["mbpp-522", "mbpp-747", "mbpp-548"], "relevant": [], "latency_ms": 1.43}
+{"query_id": "mbpp-41", "retrieved": ["mbpp-697", "mbpp-870"], "relevant": ["mbpp-697", "mbpp-744", "mbpp-864", "mbpp-8", "mbpp-514"], "latency_ms": 1.19}
+{"query_id": "mbpp-239", "retrieved": ["mbpp-603"], "relevant": ["mbpp-747"], "latency_ms": 2.03}

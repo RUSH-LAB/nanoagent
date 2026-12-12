@@ -5,6 +5,8 @@ audit), run on the case's runs.json, its ISO times read as milliseconds, with th
 import json
 import re
 from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from pathlib import Path
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
@@ -21,9 +23,11 @@ def audit(t):
             children.setdefault(r["parent_id"], []).append(r)
     prices = {p["model"]: p for p in t["prices"]}
     llm = [r for r in runs.values() if r["run_type"] == "llm"]
+    # Exact, in fractions of a dollar, so that a cost ending in a 5 at the seventh decimal rounds up, as SKILL.md says
+    # (the student's float sum and round() could round such a half down).
     cost = sum(
-        r["prompt_tokens"] * prices[r["model"]]["input_per_million"] / 1e6
-        + r["completion_tokens"] * prices[r["model"]]["output_per_million"] / 1e6
+        r["prompt_tokens"] * Fraction(str(prices[r["model"]]["input_per_million"])) / 10**6
+        + r["completion_tokens"] * Fraction(str(prices[r["model"]]["output_per_million"])) / 10**6
         for r in llm
     )
     slowest = min(llm, key=lambda r: (-(r["end_ms"] - r["start_ms"]), r["id"]))["id"] if llm else ""
@@ -44,7 +48,7 @@ def audit(t):
         failed_run_ids=sorted(r["id"] for r in runs.values() if r["status"] == "error"),
         prompt_tokens=sum(r["prompt_tokens"] for r in llm),
         completion_tokens=sum(r["completion_tokens"] for r in llm),
-        cost_usd=round(cost, 6),
+        cost_usd=(Decimal(cost.numerator) / Decimal(cost.denominator)).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP),
         slowest_llm_run_id=slowest,
         critical_path=path,
         max_depth=max(depth(r) for r in runs.values()),

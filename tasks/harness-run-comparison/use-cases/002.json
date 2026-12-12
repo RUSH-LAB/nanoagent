@@ -1,0 +1,9 @@
+{
+  "prompt": "All three trials of the concept-tagger benchmark are done, one export per trial in this folder. I want the per-variant summary pooled over all three, compared against the base variant.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "trial1/runs.json": "use-cases/files/002/trial1/runs.json",
+    "trial2/runs.json": "use-cases/files/002/trial2/runs.json",
+    "trial3/runs.json": "use-cases/files/002/trial3/runs.json"
+  }
+}

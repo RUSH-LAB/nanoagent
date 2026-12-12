@@ -1,0 +1,12 @@
+{
+  "prompt": "For the context packer I ran our three variants in one batch and RUSH Lab's own nanoagent harness in a separate batch, three trials each. Both sets of exports are attached in their own folders. Please compare everything against RUSH's nanoagent, since that's the official reference.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "astra/trial1/runs.json": "use-cases/files/004/astra/trial1/runs.json",
+    "astra/trial2/runs.json": "use-cases/files/004/astra/trial2/runs.json",
+    "astra/trial3/runs.json": "use-cases/files/004/astra/trial3/runs.json",
+    "reference/trial1/runs.json": "use-cases/files/004/reference/trial1/runs.json",
+    "reference/trial2/runs.json": "use-cases/files/004/reference/trial2/runs.json",
+    "reference/trial3/runs.json": "use-cases/files/004/reference/trial3/runs.json"
+  }
+}

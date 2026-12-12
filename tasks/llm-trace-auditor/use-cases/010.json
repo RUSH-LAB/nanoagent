@@ -1,0 +1,7 @@
+{
+  "prompt": "We moved the grading step to gpt-4o-mini to save money and now some requests show an error at the end. Here's one of those traces. I need the complete audit, cost included. The explainer is still Qwen2.5-Coder-1.5B-Instruct at 50 cents per million input and $1.50 per million output, and gpt-4o-mini is 15 cents per million input and 60 cents per million output.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "runs.json": "use-cases/files/010/runs.json"
+  }
+}

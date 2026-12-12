@@ -1,0 +1,13 @@
+{
+  "prompt": "My students' homework 4 solutions are in this folder (the assignment sheet is in there too). The assignment said to use recursion in at least three of them, so I mostly care whether they actually did, but please tag every solution with all its concepts so I can log it.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "README.txt": "use-cases/files/006/README.txt",
+    "count_digits.py": "use-cases/files/006/count_digits.py",
+    "emails.py": "use-cases/files/006/emails.py",
+    "flatten.py": "use-cases/files/006/flatten.py",
+    "reverse_string.py": "use-cases/files/006/reverse_string.py",
+    "stack.py": "use-cases/files/006/stack.py",
+    "sum_nested.py": "use-cases/files/006/sum_nested.py"
+  }
+}
