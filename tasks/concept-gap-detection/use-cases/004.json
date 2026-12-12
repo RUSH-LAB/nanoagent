@@ -1,7 +1,7 @@
 {
-  "prompt": "A reviewer wants us to back up the claim that some closely related topics in the Anthology are never studied together. Using the attached tagger output for the whole Anthology: among concepts with 80 or more papers each, which pairs at embedding cosine 0.7 or above don't share a single paper?",
+  "prompt": "Reviewer 2 thinks our gap analysis is cherry-picked, so I'm rerunning it on ACL 2023 alone, stricter this time: only keywords on 15 or more papers, cosine 0.7 and up, and a Jaccard of at most 0.02. The OpenAlex export with keywords is attached. What's left?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "concepts.jsonl": "use-cases/files/004/concepts.jsonl"
+    "openalex-acl-2023.jsonl": "use-cases/files/004/openalex-acl-2023.jsonl"
   }
 }

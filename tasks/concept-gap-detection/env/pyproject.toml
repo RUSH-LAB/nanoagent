@@ -3,4 +3,4 @@ name = "concept-gap-detection"
 version = "0.1.0"
 description = "The Python environment of every run of the concept-gap-detection task."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["wordllama==0.4.0.post1"]

@@ -1,7 +1,7 @@
 {
-  "prompt": "I'm writing the related work for a survey and want to point at some gaps. I ran our concept tagger over a sample of ACL Anthology papers, output attached. What I have in mind: both concepts in at least 10 papers, embeddings at cosine 0.8 or more, and a Jaccard over their papers of 0.03 at most. Which pairs does that give?",
+  "prompt": "I'm drafting a short position paper on what EMNLP 2024 left unexplored. I pulled every EMNLP 2024 paper from OpenAlex with its keywords, file attached. Count a keyword only if at least 12 papers carry it, call two keywords close at an embedding cosine of 0.75 or more, and treat them as a gap when the Jaccard over their papers is 0.03 or less. Which pairs come out?",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "concepts.jsonl": "use-cases/files/001/concepts.jsonl"
+    "openalex-emnlp-2024.jsonl": "use-cases/files/001/openalex-emnlp-2024.jsonl"
   }
 }
