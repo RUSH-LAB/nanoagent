@@ -1,0 +1,6 @@
+_ > sweep.SweepConfig:
+tasks: [shipping-company-flight-booking, pharma-distributor-flight-booking-v1, telecommunications-flight-booking-v1]
+harnesses: [nanoagent, nanoagent-bloom]
+models: [deepseek/deepseek-v4.1-flash-1017]
+repeats: 3
+max_parallel: 2
