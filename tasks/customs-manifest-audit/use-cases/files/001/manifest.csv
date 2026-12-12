@@ -1,8 +1,8 @@
-Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Merino wool yarn, cones",textile,wool,5107.10,3480.00,212.400,TUR,IL-2025-4471
-L2,"Silk scarves, printed",textile,silk,6214.10,2140.00,41.600,PRK,
-L3,"Cotton poplin fabric, bolts",textile,cotton,5107.10,1890.00,380.250,VNM,IL-2025-4502
-L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,96.00,61.500,TUR,
-L5,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,1108.80,1008.000,MEX,
-L6,Polymer catheter sets,medical,polymer,9018.39,1320.00,22.450,IND,
-L7,"Merino wool yarn, cones",textile,wool,5107.10,410.00,58.300,CHN,
+Line,Description,HTS number,Country of origin,SPI,Quantity,Unit,Net weight (kg),Value (USD)
+1,"Women's tote handbags, full-grain cowhide",4202.21.9000,CN,,1200,No.,960.000,38400.00
+2,"Spinner suitcases, polycarbonate hard shell, 24 in",4202.12.2120,CN,,600,No.,2640.000,22800.00
+3,"Bifold wallets, laminated PVC",4202.32.1000,CN,,3000,No.,285.600,7350.00
+4,"Backpacks, nylon, 20 L",4202.92.3120,VN,,2400,No.,1488.000,21600.00
+5,"Crossbody bags, polyester",4202.22.8100,KH,,1800,No.,702.000,9900.00
+6,"Leather belts with zinc-alloy buckles",4203.30.0000,CN,,1500,No.,450.000,6380.00
+7,"Backpacks, nylon, 30 L, laptop sleeve",4202.92.3100,VN,,1200,No.,936.000,14400.00

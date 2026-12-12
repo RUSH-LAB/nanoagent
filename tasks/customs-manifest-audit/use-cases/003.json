@@ -1,9 +1,7 @@
 {
-  "prompt": "Hi, I'm covering for Dana while she's out and I have to sign off on this shipment today. I've attached the manifest, our tariff schedule and the notice that's in force. Which lines have problems, and what duty is due?",
+  "prompt": "Hello, I run a small Persian and Turkish homeware shop in Glendale, and in January 2025 my supplier sent me a box of samples by DHL. Their invoice is attached. A friend told me I might not owe any duty on something this small. Is that right? And is there anything in the box that would be a problem with customs?",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "manifest.csv": "use-cases/files/003/manifest.csv",
-    "tariff_schedule.csv": "use-cases/files/003/tariff_schedule.csv",
-    "trade_measures.txt": "use-cases/files/003/trade_measures.txt"
+    "invoice.csv": "use-cases/files/003/manifest.csv"
   }
 }

@@ -1,8 +1,7 @@
-Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,Steel gear assemblies,machinery,steel,8483.40,6240.00,812.000,CHN,
-L2,Aluminium pump housings,machinery,aluminum,8413.91,2980.50,286.400,DEU,
-L3,Polymer catheter sets,medical,polymer,9018.39,2450.00,30.800,MYS,IL-2025-1187
-L4,Borosilicate glass vials,medical,glass,7010.90,1240.00,214.500,CHN,
-L5,"Industrial solvent, 200 l drums",chemical,solvent,3907.30,840.00,1640.000,IND,IL-2025-1203
-L6,"Epoxy resin, two-part kits",chemical,resin,3814.00,3410.00,418.250,IRN,IL-2025-1215
-L7,Steel gear assemblies,machinery,steel,8483.40,1503.00,250.500,DEU,
+Line,Description,HTS number,Country of origin,SPI,Quantity,Unit,Net weight (kg),Value (USD)
+1,"Talavera dinner plates, hand-painted earthenware",6912004810,MX,S,40,Dz Pcs,310.000,4800.00
+2,"Stoneware mugs, reactive glaze, 14 oz",6912004400,CN,,250,Dz Pcs,1320.000,6250.00
+3,"Porcelain serving bowls, white",6911108010,CN,,120,Dz Pcs,880.000,5400.00
+4,"Porcelain dinner plates, 10.5 in, white",6911108010,TH,A,300,Dz Pcs,2160.000,9600.00
+5,"Glazed ceramic cachepots",6914908000,PT,,90,Dz Pcs,1150.000,3200.00
+6,"Porcelain rice bowls, celadon",6911108010,KR,KR,60,Dz Pcs,290.000,2100.00
