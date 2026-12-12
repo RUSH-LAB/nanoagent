@@ -1,0 +1,23 @@
+Kundennummer;Vorname;Name;Straße;PLZ;Ort;Land;Geburtsdatum;Kunde seit;Umsatz gesamt;Newsletter;Bonuspunkte
+10402;Lukas;Schwarz;Gartenweg 56;79951;Freiburg;Deutschland;12.06.1977;10.05.2019;444,01 €;ja;774
+10410;Anna;Schulz;Lindenallee 23;79615;Freiburg;Deutschland;30.03.1998;18.10.2020;1.819,80 €;nein;1424
+10417;Felix;Hoffmann;Bahnhofstraße 75;8461;Graz;Österreich;07.09.2001;10.01.2017;4.704,34 €;nein;738
+10424;Lena;Hoffmann;Lindenallee 27;1793;Wien;Österreich;12.08.1996;24.07.2019;3.714,40 €;nein;2023
+10428;Jonas;Krüger;Bahnhofstraße 117;80922;München;Deutschland;28.11.1985;18.10.2017;1.458,54 €;nein;516
+10439;Laura;Becker;Kirchweg 36;20609;Hamburg;Deutschland;14.07.1993;18.05.2024;2.260,93 €;nein;1694
+10445;Leon;Schulz;Am Markt 101;1330;Wien;Österreich;30.11.1967;16.06.2023;4.402,60 €;nein;1802
+10449;Sophie;Neumann;Kirchweg 10;01896;Dresden;Deutschland;11.08.1963;25.08.2023;2.214,71 €;nein;1843
+10459;Paul;Becker;Kirchweg 68;01422;Dresden;Deutschland;01.12.1953;07.11.2018;4.363,72 €;nein;533
+10467;Marie;Müller;Schillerstraße 50;1667;Wien;Österreich;25.12.1997;23.02.2025;4.464,44 €;nein;1316
+10473;Tobias;Wagner;Schillerstraße 78;04562;Leipzig;Deutschland;03.01.1988;29.05.2024;34,92 €;ja;64
+10481;Katharina;Koch;Hauptstraße 89;50900;Köln;Deutschland;10.06.1994;02.03.2021;1.575,39 €;nein;2255
+10487;Moritz;Schneider;Gartenweg 95;20810;Hamburg;Deutschland;20.09.1981;25.05.2025;2.295,87 €;nein;1975
+10494;Julia;Becker;Am Markt 99;20171;Hamburg;Deutschland;22.11.1955;10.06.2017;2.239,50 €;nein;1054
+10498;Florian;Schulz;Schillerstraße 82;50920;Köln;Deutschland;04.12.1968;06.09.2019;2.757,91 €;ja;324
+10508;Hannah;Becker;Schillerstraße 77;50280;Köln;Deutschland;09.04.1979;19.06.2024;4.733,86 €;ja;1469
+10515;Sebastian;Schneider;Hauptstraße 24;80227;München;Deutschland;11.08.1998;23.02.2016;2.180,40 €;ja;881
+10523;Lea;Schmidt;Goethestraße 66;8336;Graz;Österreich;23.10.1988;21.12.2018;598,27 €;ja;1096
+10529;Maximilian;Richter;Schillerstraße 117;1216;Wien;Österreich;03.03.1986;14.02.2016;768,51 €;ja;1378
+10536;Clara;Koch;Gartenweg 50;04951;Leipzig;Deutschland;16.08.1991;07.02.2022;2.249,60 €;ja;1369
+10540;Lukas;Müller;Bahnhofstraße 99;80977;München;Deutschland;10.01.1961;04.03.2023;1.535,85 €;nein;581
+10549;Anna;Neumann;Am Markt 24;50960;Köln;Deutschland;11.11.1980;22.06.2019;4.582,60 €;nein;1188

@@ -1,0 +1,9 @@
+{
+  "prompt": "Doing a little end of year post about 2024 and I want the real numbers from my Spotify export, not Wrapped. Minutes, top five artists, top five songs please.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "Streaming_History_Audio_2023-2024_0.json": "use-cases/files/003/Streaming_History_Audio_2023-2024_0.json",
+    "Streaming_History_Audio_2024-2025_2.json": "use-cases/files/003/Streaming_History_Audio_2024-2025_2.json",
+    "Streaming_History_Audio_2024_1.json": "use-cases/files/003/Streaming_History_Audio_2024_1.json"
+  }
+}

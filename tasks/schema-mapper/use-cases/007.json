@@ -1,0 +1,7 @@
+{
+  "prompt": "Marketing pulled this contacts report out of Salesforce for the migration. Need the column to field mapping for the new customer table, and flag anything that shouldn't come over.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "report1765.csv": "use-cases/files/007/report1765.csv"
+  }
+}

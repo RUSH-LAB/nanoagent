@@ -1,0 +1,7 @@
+{
+  "prompt": "I need to send November invoices. The Toggl export I pulled runs from mid October, so only November should be billed. Cobalt Logistics is $140 an hour and Pine & Pixel is $110.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Toggl_time_entries_2025-10-15_to_2025-11-30.csv": "use-cases/files/002/Toggl_time_entries_2025-10-15_to_2025-11-30.csv"
+  }
+}
