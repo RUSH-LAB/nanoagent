@@ -1,7 +1,0 @@
-{
-  "prompt": "My mum has moved and I'm changing her mailing address on her home insurance site for her, it's open now. She says the One-Click Update button on the home page has never worked, the Look Up Address button on the Edit Address page gives an error, and once she hit Start a Claim on the Claims page by mistake and got stuck in a claim form with no way out. Can you get it to Address Updated, and tell me the quickest clicks so she can do it herself next time?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    ".portal/session.bin": "use-cases/files/004/.portal/session.bin"
-  }
-}

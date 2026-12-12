@@ -94,10 +94,45 @@
     "category": "general coding exercise",
     "reason": "applying the trimming rule is a general coding exercise any model can do without the skill, and the rule and the log format are invented for one made-up support bot, so only its own engineers would ask"
   },
+  "crossword-grid-numbering": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "crosswords are not a common puzzle, and the task does not solve one: it only puts the clue numbers on an empty grid, a step every crossword-making tool does automatically, so no one would ask for it"
+  },
+  "dead-end-escape-route": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "the account website is a made-up program that exists only in this task, so the job is a maze search (explore the pages, avoid the traps, find the shortest path), a general coding exercise; a real version would need live company websites that code cannot check"
+  },
+  "deadlock-doctor": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "finding the waiting loops is a textbook coding exercise any model can do without the skill; real databases detect and break deadlocks by themselves within about a second, so no one picks sessions to kill by hand, and the lock-monitor file is invented"
+  },
   "dep-upgrade": {
     "valid": false,
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier trusts judgement.json, which only the plugin's judge writes after installing the upgraded dependency, building the project and running its test suite (submissions/dep-upgrade/verifier/task.py, judge.py); a fair agent-side check would have to reproduce that whole install/build/test run"
+  },
+  "dependency-order-analyzer": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "ordering services by their dependencies is a textbook coding exercise (a topological sort) any model can do without the skill, and Docker Compose already works out the start-up order and reports any loop by itself"
+  },
+  "dependency-ordering": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "same job as dependency-order-analyzer, which is dropped: the same textbook ordering (a topological sort) on a GitHub Actions workflow instead of a Docker Compose file, which any model can do without the skill, and GitHub Actions already runs the jobs in the right order by itself"
+  },
+  "dns-zone-resolution-simulator": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "following the forwarding entries in a DNS settings file is a lookup-table coding exercise any model can do without the skill; it is a technical job only for IT admins, not an everyday need, and DNS server software already comes with tools that answer these lookups exactly"
+  },
+  "duplicate-bridge-scorer": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "bridge is not a common game for most people, and clubs score and rank every hand with their scoring software, so few people would ask for it"
   },
   "duplicate-question-triage": {
     "valid": false,

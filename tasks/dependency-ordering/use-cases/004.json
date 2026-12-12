@@ -1,7 +1,0 @@
-{
-  "prompt": "Our data pipeline workflow got complicated. If we ran it with everything one after the other instead of in parallel, what would a valid order be?",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    ".github/workflows/pipeline.yml": "use-cases/files/004/.github/workflows/pipeline.yml"
-  }
-}
