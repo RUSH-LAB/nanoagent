@@ -1,7 +1,6 @@
-Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Epoxy resin, two-part kits",chemical,resin,3907.30,412.80,96.000,CHN,
-L2,Polymer catheter sets,medical,polymer,9018.39,380.00,9.200,VNM,
-L3,"Silk scarves, printed",textile,silk,6214.10,615.00,14.800,IRN,
-L4,Borosilicate glass vials,medical,glass,9018.39,298.00,61.400,MEX,IL-2025-3307
-L5,"Cotton poplin fabric, bolts",textile,cotton,5208.32,520.80,124.000,TUR,
-L6,Steel gear assemblies,machinery,steel,8483.40,345.00,48.200,DEU,
+Line,Description,HTS number,Country of origin,SPI,Quantity,Unit,Net weight (kg),Value (USD)
+1,"Christmas ornaments, hand-painted birch wood",9505.10.1500,RU,,2400,No.,264.000,3360.00
+2,"Nesting dolls, painted linden wood, 5-piece",9503.00.0090,RU,,600,No.,690.000,7200.00
+3,"Porcelain tea cups with saucers, cobalt net pattern",6911.10.8010,BY,,150,Dz Pcs,630.000,4500.00
+4,"Hand-painted ceramic mugs",6912.00.4400,LV,,80,Dz Pcs,410.000,1920.00
+5,"Mouth-blown glass Christmas baubles",9505.10.1000,PL,,1400,No.,98.000,2800.00

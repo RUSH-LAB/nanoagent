@@ -1,8 +1,5 @@
-Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Cotton poplin fabric, bolts",textile,cotton,5208.32,4725.00,1050.000,BGD,IL-2025-8831
-L2,"Silk scarves, printed",textile,silk,6214.10,960.00,31.200,CHN,IL-2025-8840
-L3,"Merino wool yarn, cones",textile,wool,5107.10,2612.50,209.000,TUR,IL-2025-8852
-L4,Aluminium pump housings,machinery,aluminum,8483.40,1870.00,140.600,VNM,
-L5,"Silk scarves, printed",textile,silk,6214.10,640.00,28.000,CUB,IL-2025-8861
-L6,"Cotton poplin fabric, bolts",textile,cotton,5208.32,2300.00,498.700,PAK,
-L7,Polymer catheter sets,medical,polymer,9018.39,3960.00,61.000,IND,
+Line,Description,HTS number,Country of origin,SPI,Quantity,Unit,Net weight (kg),Value (USD)
+1,"Hand-painted ceramic wall tiles, 20 x 20 cm",6907.23.90.51,IR,,2,m2,38.000,180.00
+2,"Porcelain teapot with infuser",6911.10.80.10,CN,,1,Dz Pcs,9.600,220.00
+3,"Ceramic tile coasters, set of 6",6912.00.50.00,TR,,2,Dz Pcs,4.800,150.00
+4,"Leather card holders",4202.31.60.00,TR,,40,No.,2.400,250.00

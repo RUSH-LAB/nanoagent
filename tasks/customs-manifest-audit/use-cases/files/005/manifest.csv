@@ -1,8 +1,8 @@
-Line,Description,Category,Material,HS code (declared),Declared value (USD),Net weight (kg),Origin,Import licence no.
-L1,"Industrial solvent, 200 l drums",chemical,solvent,3814.00,2750.00,2080.000,IND,IL-2025-5521
-L2,"Merino wool yarn, cones",textile,wool,5107.10,1980.00,186.750,CHN,
-L3,Steel gear assemblies,machinery,steel,8413.91,2210.00,301.300,CHN,
-L4,"Epoxy resin, two-part kits",chemical,resin,3907.30,1320.00,480.000,SYR,IL-2025-5530
-L5,Borosilicate glass vials,medical,glass,7010.90,1090.00,286.840,TUR,
-L6,Polymer catheter sets,medical,polymer,9018.39,610.00,18.350,KOR,
-L7,"Cotton poplin fabric, bolts",textile,cotton,5208.32,3200.00,702.400,PAK,IL-2025-5536
+Line,Description,HTS number,Country of origin,SPI,Quantity,Unit,Net weight (kg),Value (USD)
+1,"Basketballs, composite leather, size 7",9506.62.8020,CN,,3000,No.,1860.000,13500.00
+2,"Soccer balls, machine-stitched, size 5",9506.62.4080,PK,,4000,No.,1720.000,26000.00
+3,"Golf drivers, complete, titanium head",9506.31.0000,KR,KR,500,No.,170.000,47500.00
+4,"Golf iron sets, complete clubs",9506.31.0000,CN,KR,1200,No.,1150.000,54000.00
+5,"Spinning fishing reels, size 3000",9507.30.4000,CN,,1800,No.,522.000,10980.00
+6,"Building block sets, ABS plastic, ages 6+",9503.00.0090,CN,,1500,No.,1275.000,18000.00
+7,"Adjustable dumbbells, 25 kg pair",9506.91.0030,TW,,800,No.,20800.000,31200.00

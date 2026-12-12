@@ -1,8 +1,8 @@
-"""Use case 003 of customs-manifest-audit: a shipment's manifest, tariff schedule and trade measures."""
+"""Use case 003 of customs-manifest-audit: a January 2025 import manifest audited under the HTSUS 2025 Basic Edition."""
 
 import customs
 
-EXPECTED = customs.solve(customs.CASES / "files/003")
+EXPECTED = customs.audit(customs.CASES / "files/003/manifest.csv")
 
 
 def check(run):

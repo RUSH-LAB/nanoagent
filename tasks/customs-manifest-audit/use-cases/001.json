@@ -1,9 +1,7 @@
 {
-  "prompt": "The forwarder just sent the manifest for our next container. Before I file the entry, can you check it against our tariff reference and the trade measures notice that's in force? I need every problem on it and the duty we'll actually owe.",
+  "prompt": "Hi! Our January container of handbags, luggage and belts from Ningbo and Ho Chi Minh City arrived at Long Beach on January 21, 2025, and the forwarder's manifest is attached. Before we file the entry, could you go through it line by line, tell me about anything that can't go in as declared, and work out the duty we'll owe? Our CFO wants the number before we pay.",
   "verifier": "verifiers/verifier_001.py",
   "files": {
-    "manifest.csv": "use-cases/files/001/manifest.csv",
-    "tariff_schedule.csv": "use-cases/files/001/tariff_schedule.csv",
-    "trade_measures.txt": "use-cases/files/001/trade_measures.txt"
+    "manifest.csv": "use-cases/files/001/manifest.csv"
   }
 }
