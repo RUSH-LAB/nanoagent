@@ -1,8 +1,8 @@
 {
-  "prompt": "Our group is finishing a big survey on efficient language models and one of the students used a chatbot to produce the citations for the whole background section, close to ninety of them. They're in survey_citations.bib. We keep a verified bibliography for the group, exported this morning as group_verified.bib, and anything we cite has to be in there. Some of the generated ones look perfectly plausible but I've already caught a couple with the wrong year or a co-author who has nothing to do with the paper. Can you sort out which entries are genuine and which are hallucinated?",
+  "prompt": "My Overleaf project for the dissertation lost its bibliography file, but the chapters still cite the keys from the department library, library.bib in this folder. Rather than re-export everything I had an AI tool write the entries back out for the keys I cite and saved them as bibliography.bib. It looks right at a glance but I don't trust it. Which of those entries actually match the department library and which did it get wrong?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    "group_verified.bib": "use-cases/files/004/reference.bib",
-    "survey_citations.bib": "use-cases/files/004/raw.bib"
+    "library.bib": "use-cases/files/004/library.bib",
+    "bibliography.bib": "use-cases/files/004/bibliography.bib"
   }
 }

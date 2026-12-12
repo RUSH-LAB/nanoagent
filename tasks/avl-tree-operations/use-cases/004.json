@@ -1,4 +1,0 @@
-{
-  "prompt": "Our study group is split on this one from the exam review packet: \"Starting from an empty tree, insert 50, 25, 75, 10, 30, 60, 90, 5, 15, 27, 35, 55, 65, 80, 95, 1 and 12 in that order, then insert 30 a second time. Delete every key greater than 70, then undo once. Next delete 25, then delete the 20th smallest key, then undo twice. Finish by deleting the root two times. Show the final tree and the total number of rotations.\" Three of us got three different trees. What's the right one?",
-  "verifier": "verifiers/verifier_004.py"
-}
