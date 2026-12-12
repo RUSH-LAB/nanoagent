@@ -310,7 +310,8 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
 
 def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
     """One table per task: a row per model and reference harness with the mean of each measurement over its runs and the
-    runs right, then every failed run with the verifier's reason or the harness's error (a reason once, with its cases)."""
+    runs right. Below it, every failed run: one line per model and harness, its cases grouped by the verifier's reason
+    or the harness's error."""
     parts = []
     for task in config.tasks:
         rows, failures = [], []
@@ -322,10 +323,15 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                 reasons: dict[str, list[str]] = {}
                 for r in made:
                     if not right(r):
-                        reasons.setdefault(why(r) if len(why(r)) <= 150 else why(r)[:150] + " ...", []).append(r["run"]["case"])
+                        # The verifiers word a reply with no answer block in two ways: one line for both.
+                        reason = "the final reply has no <answer> block" if r["result"]["error"] is None and "<answer>" in why(r) else why(r)
+                        reasons.setdefault(reason if len(reason) <= 150 else reason[:150] + " ...", []).append(r["run"]["case"])
+                listed = []
                 for reason, cases in reasons.items():
                     named = [case + (f" ({cases.count(case)} runs)" if cases.count(case) > 1 else "") for case in sorted(set(cases))]
-                    failures.append(f"{tex(short(model))}, {tex(harness)}, case{'s' if len(named) > 1 else ''} {', '.join(named)}: {tex(reason)}")
+                    listed.append(f"case{'s' if len(named) > 1 else ''} {', '.join(named)}: {tex(reason)}")
+                if listed:
+                    failures.append(f"\\item \\textbf{{{tex(short(model))}, {tex(harness)}}} ({s['runs'] - s['right']} of {s['runs']} runs failed). " + "; ".join(listed) + ".")
             rows.append("\\midrule")
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
@@ -334,7 +340,8 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows[:-1],
             "\\bottomrule\\end{tabular}\\end{center}",
-            "{\\footnotesize\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\\par}\n",
+            *(["{\\footnotesize\\noindent Failed runs, by model and harness:", "\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}\\setlength{\\topsep}{2pt}", *failures, "\\end{itemize}}\n"]
+              if failures else ["{\\footnotesize\\noindent Failed runs: none.\\par}\n"]),
         ]
     return "\n".join(parts)
 

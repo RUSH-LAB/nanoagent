@@ -32,7 +32,7 @@
 \end{quote}
 and the same sweep with \texttt{'harnesses=[pi,pi-oneread,pi-prefetch]' repeats=3} for Sections 5 to 8, which is why \texttt{pi} has three runs of each case below and the other harnesses one.
 
-Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TaskZeroRuns{} runs cost \$\TaskZeroCost{} in all.
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run: one line per model and harness, with its cases grouped by the verifier's reason or the harness's error. These \TaskZeroRuns{} runs cost \$\TaskZeroCost{} in all.
 
 \input{task0.tex}
 
