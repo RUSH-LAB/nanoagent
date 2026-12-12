@@ -52,7 +52,7 @@ If your submission was kept, it is in `tasks/` under the same name. It may look 
 If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `submissions/invalid.json`.
 
 - No code computes the answer: `gitignore-decision-explainer`, `json-repairer`, `log-triage`, `mcq-grading`, `open-ended-rubric-grading`, `paraphrase-check`, `product-match`, `stat-pick`, `tool-index-selector`
-- Not a real request: `bloom-memory-auditor`, `bpe-tokenize`, `browsing-retry-auditor`, `caption-writer`, `catalog-every-source`, `crossword-grid-numbering`, `duplicate-bridge-scorer`, `semver-lock-solver`, `sportsbrief-changes`
+- Not a real request: `bloom-memory-auditor`, `bpe-tokenize`, `browsing-retry-auditor`, `caption-writer`, `catalog-every-source`, `crossword-grid-numbering`, `duplicate-bridge-scorer`, `gap-backtest`, `semver-lock-solver`, `sportsbrief-changes`
 - General coding exercise: `ce52-byte-fragment-rebuilder`, `ce52-dungeon-replay-checker`, `ce52-fragmented-file-reconstructor`, `ce52-grid-game-replay-validator`, `ce52-pixel-layer-compositor`, `concept-cooccurrence-query`, `container-stow-planner`, `context-trimmer`, `dead-end-escape-route`, `deadlock-doctor`, `dependency-order-analyzer`, `dependency-ordering`, `dns-zone-resolution-simulator`
 - Not made fair: `duplicate-question-triage`, `file-organizer`, `ledger-reconcile`, `lsh-similar-pairs`, `regex-infer`, `telecommunications-flight-booking`
 - The answer changes over time: `citibike-nearby`, `etf-finder`, `houston-concerts`, `nasdaq-drops`, `pubmed-related-paper`, `top-ncbi-cite`
