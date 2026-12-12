@@ -1,0 +1,33 @@
+[Event "Rated rapid game"]
+[Site "?"]
+[Date "2023.05.29"]
+[Round "-"]
+[White "Scamp_2148"]
+[Black "andrei_b"]
+[Result "1/2-1/2"]
+[WhiteElo "2148"]
+[BlackElo "2056"]
+[Annotator "Coach Ilie"]
+[TimeControl "600+5"]
+[ECO "C67"]
+[Opening "Ruy Lopez: Berlin Defense, Rio Gambit Accepted"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Nxc6 dxc6
+8. Bf1 O-O 9. d4 Be6 10. c3 Qd7 11. Nd2 Rfe8 12. Nb3 b6 13. g3 Bf5 14. Bg2 Bf6
+15. Be3 Be4 16. Qd2 Bxg2
+{ After this trade the light squares around your king are fine and your queen gets active. }
+17. Kxg2 Qg4 18. f3 Qh5 19. Nc1 Nf5 20. Nd3 Nxe3+ ( 20... Nxd4
+{ wins a pawn and keeps the knight } ) 21. Rxe3 Bg5 22. f4 Bf6 23. Rae1 Rxe3
+{ Fine, trading rooks eases the pressure on the e-file. } 24. Rxe3 Qd5+ 25. Kf2
+Qxa2 ( 25... Qc4 { centralised, eyeing the d-pawn } ) 26. Nb4 Qc4 27. Qe1 g6
+28. Re8+ Rxe8 29. Qxe8+ Kg7 30. Qxc6 Qb3 31. Nd5 Qxb2+ 32. Kf3 Bd8 33. Qe8 c6
+34. Qe5+ Kh6 35. Ne3 Qxc3 36. g4 Qa3 37. g5+ Kh5 38. Qg7 Bxg5
+{ Nice trick, the g5-pawn falls. } 39. fxg5 Kxg5 40. Qxf7 Qd6 41. h4+ Kxh4 42.
+Qxh7+ Kg5 43. Qf7 Qxd4 44. Qxa7 Qf4+ 45. Ke2 b5 46. Qc5+ Kh6 47. Qxc6 Qe5 48.
+Kd3 Kg7 49. Qd7+ Kf8 50. Qd8+ Kf7 51. Nd5 Ke6 52. Nc7+ Kf5 53. Qd7+ Kf4 54.
+Nd5+ Kg3 55. Qxb5 g5 56. Qb3 g4 { Right, push the passed pawn. } 57. Kc4+ Kh4
+58. Qd3 g3 59. Qh7+ Kg4 60. Qg6+ Kf3 61. Qd3+ Kf2 62. Qc2+ Kg1 63. Qd1+ Kh2 64.
+Qf3 g2 65. Ne3 Qe6+ 66. Kd3 Qg6+ 67. Ke2 g1=Q 68. Nf1+ Qxf1+ 69. Kxf1 Qb1+ 70.
+Kf2 Qc2+ 71. Qe2 Qxe2+ 72. Kxe2 1/2-1/2
+

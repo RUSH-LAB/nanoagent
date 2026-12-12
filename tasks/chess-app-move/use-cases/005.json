@@ -1,7 +1,7 @@
 {
-  "prompt": "Quick one, it's my turn in the chess game on my screen. Have a look and make the move for me.",
+  "prompt": "Sofia Iturra here, the game from round 2 of our team match is attached. Knight endgame, move 62, I pushed my f-pawn and it was a draw. Was there a better move?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    ".chess-app/session.bin": "use-cases/files/005/.chess-app/session.bin"
+    "match-round-2.pgn": "use-cases/files/005/match-round-2.pgn"
   }
 }

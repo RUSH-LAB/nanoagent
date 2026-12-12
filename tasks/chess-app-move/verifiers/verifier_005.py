@@ -1,9 +1,10 @@
-"""Use case 005 of chess-app-move: the move SKILL.md's rules choose in the case's starting session, played by clicks."""
+"""Use case 005 of chess-app-move: Sofia Iturra's 62nd move, as Black, after White's 62nd, in the club match game, where she played f5."""
 
-from move import check_move, expected_answer, right_workspace as right_workspace
+import chess
+from move import best_move, check_move
 
-EXPECTED = expected_answer("005")
+EXPECTED = best_move("005/match-round-2.pgn", game=0, move=62, side=chess.BLACK, played="f5")
 
 
 def check(run):
-    return check_move(run, "005", EXPECTED)
+    return check_move(run, EXPECTED)

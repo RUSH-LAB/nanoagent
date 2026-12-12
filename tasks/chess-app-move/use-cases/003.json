@@ -1,7 +1,7 @@
 {
-  "prompt": "I'm White against the computer in the chess app and it's just made its move. Take a look at the position, play my move and tell me what you played.",
+  "prompt": "Could you look at my game? I had Black. On move 26 I took on g2 with my h-pawn, with check, and it worked out fine in the end, but I keep wondering whether there was something stronger right there.",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    ".chess-app/session.bin": "use-cases/files/003/.chess-app/session.bin"
+    "game.pgn": "use-cases/files/003/game.pgn"
   }
 }

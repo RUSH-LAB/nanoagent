@@ -1,7 +1,7 @@
 {
-  "prompt": "I'm Black in this one and it's my turn. Please play my move in the app.",
+  "prompt": "Here are all my games from Wednesday's blitz arena, I'm lena_v. In the one I lost to the FM, what was the best move for me on move 20?",
   "verifier": "verifiers/verifier_002.py",
   "files": {
-    ".chess-app/session.bin": "use-cases/files/002/.chess-app/session.bin"
+    "wednesday-arena.pgn": "use-cases/files/002/wednesday-arena.pgn"
   }
 }
