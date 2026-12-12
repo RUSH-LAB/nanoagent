@@ -1,0 +1,47 @@
+Date,Invoice,Customer,Method,Amount
+2026-05-23,004823,Priya Raman,Card,649.00
+2026-05-29,004821,Lakeside Animal Hospital,Check,1425.00
+2026-06-05,004812,Renee Castellano,Card,365.00
+2026-06-11,004835,Shauna Whitfield,Card,227.50
+2026-06-12,004815,Tomasz Wieczorek,ACH,472.50
+2026-06-30,004821,Lakeside Animal Hospital,ACH,1000.00
+2026-07-05,004812,Renee Castellano,Card,365.00
+2026-07-06,004830,Gordon Achterberg,Check,189.00
+2026-07-10,004834,Mount Olive AME Church,Check,860.00
+2026-07-11,004835,Shauna Whitfield,Card,227.50
+2026-07-13,004815,Tomasz Wieczorek,ACH,472.50
+2026-07-20,004846,Miguel Ontiveros,Card,240.00
+2026-07-31,004821,Lakeside Animal Hospital,ACH,1000.00
+2026-08-04,004830,Gordon Achterberg,Check,189.00
+2026-08-05,004812,Renee Castellano,Card,365.00
+2026-08-10,004834,Mount Olive AME Church,Check,860.00
+2026-08-11,004835,Shauna Whitfield,Card,227.50
+2026-08-12,004815,Tomasz Wieczorek,ACH,472.50
+2026-08-20,004846,Miguel Ontiveros,Card,240.00
+2026-08-21,004858,Beacon Street Daycare,ACH,500.00
+2026-08-31,004821,Lakeside Animal Hospital,ACH,1000.00
+2026-09-02,004866,Joanne Pruitt,Card,206.00
+2026-09-04,004857,Harold Nakagawa,ACH,128.70
+2026-09-05,004812,Renee Castellano,Card,365.00
+2026-09-10,004834,Mount Olive AME Church,Check,860.00
+2026-09-11,004835,Shauna Whitfield,Card,227.50
+2026-09-14,004815,Tomasz Wieczorek,ACH,472.50
+2026-09-16,004866,Joanne Pruitt,Card,206.00
+2026-09-20,004846,Miguel Ontiveros,Card,240.00
+2026-09-25,004858,Beacon Street Daycare,ACH,750.00
+2026-09-30,004821,Lakeside Animal Hospital,ACH,1000.00
+2026-10-03,004871,Andre Baptiste,Card,170.75
+2026-10-05,004812,Renee Castellano,Card,365.00
+2026-10-05,004830,Gordon Achterberg,Check,189.00
+2026-10-05,004857,Harold Nakagawa,ACH,128.70
+2026-10-09,004834,Mount Olive AME Church,Check,860.00
+2026-10-11,004835,Shauna Whitfield,Card,227.50
+2026-10-20,004846,Miguel Ontiveros,Card,240.00
+2026-10-22,004879,Corrine Haddad,Card,196.40
+2026-11-04,004830,Gordon Achterberg,Check,189.00
+2026-11-04,004857,Harold Nakagawa,ACH,128.70
+2026-11-05,004812,Renee Castellano,Card,365.00
+2026-11-06,004871,Andre Baptiste,Card,170.75
+2026-11-06,004871,Andre Baptiste,Card,170.75
+2026-11-09,004883,Oak Hollow Condominiums,ACH,2410.00
+2026-11-10,004890,Wendell Fitch,Check,350.00

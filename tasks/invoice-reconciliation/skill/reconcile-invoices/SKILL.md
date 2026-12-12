@@ -9,9 +9,13 @@ The person gives you two exports from their accounting or billing system: `invoi
 (`Invoice`, `Customer`, `Date`, `Amount`, the amount billed), and `payments.csv`, one row per payment received
 (`Date`, `Invoice`, `Customer`, `Method`, `Amount`). Work out what is left to pay on every invoice.
 
+Sometimes the payments come in more than one file, such as an export per quarter or a later file of corrections, and
+some systems give each payment a `Reference` of its own. Use all the files the person gives you.
+
 ## The rules
 
 1. **Balance**: an invoice's balance is its billed amount minus the sum of the amounts of all its payment rows.
+   Without references, every row is a payment of its own, even when two rows look the same.
 2. **Refunds**: a payment row with a negative amount is money sent back to the customer. Subtracting it raises the
    balance again; never treat it as another payment.
 3. **Overpayments**: when a customer paid more than the invoice, the balance is negative (a credit the customer
@@ -20,6 +24,11 @@ The person gives you two exports from their accounting or billing system: `invoi
    with no payment at all, and those billed at 0.00.
 5. **Exact money**: work in whole cents, never in floating-point dollars, so the sums come out exact.
 6. **Invoice numbers**: copy each invoice number exactly as `invoices.csv` writes it, leading zeros included.
+7. **References**: when payments have a `Reference`, it says which payment a row is. The same reference in two exports
+   is one payment, counted once. Different references are different payments, even when everything else matches.
+8. **Corrections**: a row in a file of corrections replaces the whole payment with the same reference: its date,
+   invoice and amount. Never add the two together.
+9. **Other invoices**: leave out payments for invoices that aren't in `invoices.csv`.
 
 ## Output format
 

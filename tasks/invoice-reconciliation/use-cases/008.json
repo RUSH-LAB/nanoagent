@@ -1,0 +1,9 @@
+{
+  "prompt": "Our accounting system generated two payment exports with overlapping date ranges. I'm concerned that some payments are being counted twice when we calculate outstanding balances. Could you reconcile the attached invoices using both exports? Each transaction has a unique payment reference. If the same reference appears in both files, count it only once. Payments with different references should count separately, even when their amounts and payment dates are identical.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "invoices.csv": "use-cases/files/008/invoices.csv",
+    "payments_jul15_to_sep15.csv": "use-cases/files/008/payments_jul15_to_sep15.csv",
+    "payments_sep01_to_oct31.csv": "use-cases/files/008/payments_sep01_to_oct31.csv"
+  }
+}

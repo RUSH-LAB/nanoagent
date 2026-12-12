@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm preparing our midyear financial review and need the remaining balance for every invoice on the attached invoice list. Our accounting software exported the first and second quarters of payments separately, so I've included both files. Some payments belong to older invoices outside this list. Please reconcile the listed invoices using both payment exports and disregard payments associated with any other invoice.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "invoices.csv": "use-cases/files/007/invoices.csv",
+    "payments_q1_2026.csv": "use-cases/files/007/payments_q1_2026.csv",
+    "payments_q2_2026.csv": "use-cases/files/007/payments_q2_2026.csv"
+  }
+}
