@@ -1,0 +1,7 @@
+{
+  "prompt": "Council tender in Melbourne, bidders had 5 business days from Tuesday 23 September 2025 to lodge questions. What was the cutoff date?",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

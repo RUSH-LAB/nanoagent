@@ -1,0 +1,7 @@
+{
+  "prompt": "Reykjanes swarm 2021: the USGS quakes of magnitude 5 and up within 100 km of Reykjavik that year, plus the largest and the nearest.",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I run a small guesthouse on Oahu and a guest asked me about the big Hawaii Island earthquake in October 2006. Looking at the whole of 2006, which USGS earthquakes of magnitude 5.0 or more were within 300 km of Honolulu? Which was the largest, and which came closest?",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "earthquake.usgs.gov"
+  ]
+}

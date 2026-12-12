@@ -1,0 +1,7 @@
+{
+  "prompt": "We shared a lake house with the Brennans and our friend Lund this summer, and the costs are in the attached sheet. How do we settle up?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "expenses.csv": "use-cases/files/010/expenses.csv"
+  }
+}

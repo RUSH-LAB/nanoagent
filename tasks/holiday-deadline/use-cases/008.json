@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from our subcontractor in Wellington: \"Invoice dated 22 December 2025. Any dispute must be raised in writing within 7 working days of the invoice date.\" We only got to it on January 7. Were we still inside the window? What was the last day?",
+  "verifier": "verifiers/verifier_008.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

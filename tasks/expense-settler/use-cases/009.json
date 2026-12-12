@@ -1,0 +1,7 @@
+{
+  "prompt": "I organised Camila's bachelorette weekend and everything we spent is in the attached sheet, including the couple of refunds we got back. Who owes whom? Fewest payments possible please, I'm the one sending out the requests.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "expenses.csv": "use-cases/files/009/expenses.csv"
+  }
+}

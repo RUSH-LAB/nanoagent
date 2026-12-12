@@ -1,0 +1,8 @@
+{
+  "prompt": "My partner asked me to check this, can you help? \"Can you go over my transit charges for the first two weeks of November? I saved the trip history from the Harbour Bay app and their fares page. I'd like the amount for each day and the total.\"",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "harbour-bay-trip-history.csv": "use-cases/files/006/harbour-bay-trip-history.csv",
+    "harbour-bay-fares.html": "use-cases/files/006/harbour-bay-fares.html"
+  }
+}

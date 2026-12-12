@@ -1,0 +1,7 @@
+{
+  "prompt": "Our warehouse in Houston logged a damage claim on Tuesday March 31, 2026. Company policy is a written response within 4 business days. When was ours due? A few people took Good Friday off, if that changes anything.",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}
