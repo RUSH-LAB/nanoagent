@@ -1,0 +1,6 @@
+_ > sweep.SweepConfig:
+tasks: [alaska-aam60-flight-policy, ipa-flight-policy, blackbaud-flight-policy, tamucc-flight-policy, nebraska-flight-policy, energy-corporate-flight-booking, shipping-company-flight-booking, pharma-distributor-flight-booking-v1, telecommunications-flight-booking-v1, marketing-flight-booking]
+harnesses: [codex, nanoagent, nanoagent-bloom]
+models: [openai/gpt-oss-120b]
+repeats: 1
+max_parallel: 4

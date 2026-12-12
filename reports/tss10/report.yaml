@@ -1,0 +1,12 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [alaska-aam60-flight-policy, ipa-flight-policy, blackbaud-flight-policy, tamucc-flight-policy, nebraska-flight-policy,
+        energy-corporate-flight-booking, shipping-company-flight-booking, pharma-distributor-flight-booking-v1,
+        telecommunications-flight-booking-v1, marketing-flight-booking]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+# Another model is added here once it is in benchmark/config.yaml (and run.Model).
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b, qwen/qwen4-35b-a3b, openai/gpt-6-luna, z-ai/glm-5.3-flash]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own (flag off, flag on). The controls
+# (nanoagent-air, nanoagent-nohandbook) are reported by make_comparison.py, per model, not by this list.
+harnesses: [codex, pi, nanoagent, nanoagent-bloom]

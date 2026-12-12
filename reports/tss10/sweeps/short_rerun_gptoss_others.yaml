@@ -1,0 +1,6 @@
+_ > sweep.SweepConfig:
+tasks: [shipping-company-flight-booking, pharma-distributor-flight-booking-v1, telecommunications-flight-booking-v1]
+harnesses: [nanoagent-air, nanoagent-nohandbook, codex, pi]
+models: [openai/gpt-oss-120b]
+repeats: 1
+max_parallel: 1
