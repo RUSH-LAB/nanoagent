@@ -8,7 +8,7 @@ from pathlib import Path
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 HEAD = re.compile(r"@([A-Za-z]+)\s*\{\s*([^\s,{}]+)\s*,")
 NAME = re.compile(r"([A-Za-z][A-Za-z0-9_-]*)\s*=\s*")
-BARE = re.compile(r"[A-Za-z0-9]+")
+BARE = re.compile(r"[0-9]+")
 
 
 def skip(text, i):
@@ -90,8 +90,8 @@ def case_verdicts(case, generated):
 
 def answer_lines(run):
     """The nonblank lines, stripped, of the last <answer> ... </answer> block of the final reply; None if there is none."""
-    entries_ = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
-    replies = [entry["content"] for entry in entries_ if entry["type"] == "assistant_message"]
+    logged = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    replies = [entry["content"] for entry in logged if entry["type"] == "assistant_message"]
     blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
     if not blocks:
         return None
