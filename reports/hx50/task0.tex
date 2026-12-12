@@ -56,19 +56,19 @@ gpt-oss-120b & dsh & 3,744 & 26,483 & 1,125 & 4/10 & 32.5 \\
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
 Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
-deepseek-v4.1-flash-1017 & claude & 74,394 & 97,513 & 4,504 & 10/10 & 12.2 \\
-deepseek-v4.1-flash-1017 & codex & 37,594 & 48,266 & 3,977 & 10/10 & 10.7 \\
-deepseek-v4.1-flash-1017 & hermes & 75,430 & 92,795 & 3,218 & 10/10 & 15.8 \\
-deepseek-v4.1-flash-1017 & pi & 24,102 & 35,122 & 3,261 & 30/30 & 10.6 \\
-deepseek-v4.1-flash-1017 & dsh & 38,093 & 48,726 & 2,763 & 10/10 & 9.7 \\
+deepseek-v4.1-flash-1017 & claude & 74,394 & 95,523 & 4,557 & 10/10 & 12.4 \\
+deepseek-v4.1-flash-1017 & codex & 39,386 & 50,059 & 4,523 & 10/10 & 10.9 \\
+deepseek-v4.1-flash-1017 & hermes & 77,568 & 95,142 & 3,450 & 10/10 & 14.7 \\
+deepseek-v4.1-flash-1017 & pi & 22,054 & 32,981 & 3,170 & 30/30 & 9.0 \\
+deepseek-v4.1-flash-1017 & dsh & 35,571 & 51,370 & 3,033 & 10/10 & 9.8 \\
 \midrule
-gpt-oss-120b & claude & 7,626 & 48,188 & 2,363 & 0/10 & 61.3 \\
-gpt-oss-120b & codex & 6,493 & 41,721 & 2,223 & 0/10 & 62.5 \\
-gpt-oss-120b & hermes & 19,328 & 264,825 & 13,217 & 0/10 & 344.8 \\
-gpt-oss-120b & pi & 2,913 & 17,580 & 2,115 & 4/30 & 43.7 \\
-gpt-oss-120b & dsh & 8,045 & 52,914 & 2,247 & 1/10 & 58.1 \\
+gpt-oss-120b & claude & 9,043 & 42,982 & 2,346 & 0/10 & 60.7 \\
+gpt-oss-120b & codex & 8,054 & 39,441 & 2,548 & 0/10 & 66.2 \\
+gpt-oss-120b & hermes & 14,819 & 157,242 & 6,980 & 0/10 & 183.5 \\
+gpt-oss-120b & pi & 3,245 & 20,336 & 2,201 & 3/30 & 56.7 \\
+gpt-oss-120b & dsh & 7,891 & 46,452 & 2,201 & 1/10 & 59.4 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failures: gpt-oss-120b, claude, case 001: POST /api/v1/messages?beta=true failed in the proxy: ConnectionResetError: [Errno 104] Connection reset by peer; gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, claude, case 009: the answer has 'Games: 15 (7 home, 8 away)' where 'Games: 15 (8 home, 7 away)' belongs; gpt-oss-120b, codex, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, hermes, cases 001, 002, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, hermes, case 004: OpenRouter answered POST /api/v1/chat/completions with 502: \{"error":\{"message":"Provider returned error","code":502,"metadata":\{"raw":"\{\"error\":\{\" ...; gpt-oss-120b, pi, cases 001 (2 runs), 002 (2 runs), 003 (2 runs), 004 (3 runs), 005 (2 runs), 006 (3 runs), 007 (3 runs), 008 (2 runs), 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, pi, case 002: the answer has 'Games: 10 (4 home, 6 away)' where 'Games: 11 (5 home, 6 away)' belongs; gpt-oss-120b, pi, case 003: the answer has 'Games: 12 (5 home, 7 away)' where 'Games: 14 (6 home, 8 away)' belongs; gpt-oss-120b, pi, case 009: the answer has 'Games: 14 (7 home, 7 away)' where 'Games: 15 (8 home, 7 away)' belongs; gpt-oss-120b, pi, case 009 (2 runs): the answer has 'Games: 15 (7 home, 8 away)' where 'Games: 15 (8 home, 7 away)' belongs; gpt-oss-120b, pi, case 010: the answer has 'Games: 14 (5 home, 9 away)' where 'Games: 13 (4 home, 9 away)' belongs; gpt-oss-120b, dsh, cases 001, 002, 003, 004, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, dsh, case 006: the answer has 'Games: 14 (7 home, 7 away)' where 'Games: 14 (6 home, 8 away)' belongs.\par}
+{\footnotesize\noindent Failures: gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, codex, cases 001, 002, 003, 004, 005, 007, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, codex, case 006: the answer has 'Games: 13 (6 home, 7 away)' where 'Games: 14 (6 home, 8 away)' belongs; gpt-oss-120b, codex, case 009: the answer has 'Games: 14 (7 home, 7 away)' where 'Games: 15 (8 home, 7 away)' belongs; gpt-oss-120b, codex, case 010: the answer has 'Games: 14 (5 home, 9 away)' where 'Games: 13 (4 home, 9 away)' belongs; gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, pi, cases 001 (3 runs), 002 (3 runs), 003 (2 runs), 004 (3 runs), 005, 007 (3 runs), 008 (3 runs), 009, 010 (2 runs): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; gpt-oss-120b, pi, case 003: the answer has 'Games: 13 (5 home, 8 away)' where 'Games: 14 (6 home, 8 away)' belongs; gpt-oss-120b, pi, case 005: the answer has 'Back-to-backs: 3' where 'Back-to-backs: 5' belongs; gpt-oss-120b, pi, case 006 (3 runs): the answer has 'Games: 14 (7 home, 7 away)' where 'Games: 14 (6 home, 8 away)' belongs; gpt-oss-120b, pi, case 009: the answer has 'Games: 15 (7 home, 8 away)' where 'Games: 15 (8 home, 7 away)' belongs; gpt-oss-120b, dsh, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.\par}
 
 \paragraph{sportsbrief-standings.}
 \begin{center}\small
