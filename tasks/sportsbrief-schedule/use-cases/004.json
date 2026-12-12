@@ -1,5 +1,5 @@
 {
-  "prompt": "I cover the Lynx and have to budget travel for the holiday stretch, December 26 through January 10. From the attached schedule, how many games is that, home and away, are there back-to-backs, and what are the longest run on the road and the longest at home inside those dates?",
+  "prompt": "I cover the Lynx and have to budget travel for the holiday stretch, December 26, 2026 through January 10, 2027. From the attached schedule, how many games is that, home and away, are there back-to-backs, and what are the longest run on the road and the longest at home inside those dates?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
     "lynx.ics": "use-cases/files/004/lynx.ics"
