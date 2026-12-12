@@ -1,64 +1,72 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Johnson;Alice;;;
-FN:Alice Johnson
-EMAIL;type=INTERNET;type=HOME;type=pref:Alice@Example.COM 
-TEL;type=CELL;type=VOICE;type=pref:+1 (555) 123-4567
+N:Kim;Rachel;;;
+FN:Rachel Kim
+EMAIL;type=INTERNET;type=HOME;type=pref:rachel.kim@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:+1 720-555-0143
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:Johnson;A.;;;
-FN:A. Johnson
-EMAIL;type=INTERNET;type=HOME;type=pref:alice@example.com
+N:;Rach;;;
+FN:Rach
+TEL;type=CELL;type=VOICE;type=pref:(720) 555-0143
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:Smith;Bob;;;
-FN:Bob Smith
-EMAIL;type=INTERNET;type=HOME;type=pref:bob.smith@example.com
-TEL;type=CELL;type=VOICE;type=pref:1-555-123-4567
+N:Patel;Anil;;;
+FN:Anil Patel
+EMAIL;type=INTERNET;type=HOME;type=pref:anil.patel@frontrangeortho.com
+TEL;type=CELL;type=VOICE;type=pref:+1 303 555 0177
+TEL;type=WORK;type=VOICE:303.555.0188
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:;Bobby;;;
-FN:Bobby
-EMAIL;type=INTERNET;type=HOME;type=pref:BOB.SMITH@example.com
+N:;Dr. Patel's office;;;
+FN:Dr. Patel's office
+TEL;type=WORK;type=VOICE;type=pref:(303) 555-0188
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:White;Carol;;;
-FN:Carol White
-EMAIL;type=INTERNET;type=HOME;type=pref:carol@example.com
-TEL;type=CELL;type=VOICE;type=pref:(444) 555-6666
+N:;Grandma;;;
+FN:Grandma
+TEL;type=HOME;type=VOICE;type=pref:1 303 555 0102
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:W.;Carol;;;
-FN:Carol W.
-EMAIL;type=INTERNET;type=HOME;type=pref: Carol@Example.com
-TEL;type=CELL;type=VOICE;type=pref:+44 (0) 20 7946 0958
+N:;Grandma & Grandpa;;;
+FN:Grandma & Grandpa
+TEL;type=HOME;type=VOICE;type=pref:(303) 555-0102
+TEL;type=CELL;type=VOICE:(303) 555-0156
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:White Jr.;Carol;;;
-FN:Carol White Jr.
-EMAIL;type=INTERNET;type=HOME;type=pref:cwhite@example.com
-TEL;type=CELL;type=VOICE;type=pref:44 (0) 20 7946 0958
+N:;Grandpa cell;;;
+FN:Grandpa cell
+TEL;type=CELL;type=VOICE;type=pref:+1 303-555-0156
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:Johnson;Alice;;;
-FN:Alice Johnson
-EMAIL;type=INTERNET;type=HOME;type=pref:alice.private@example.com
-TEL;type=CELL;type=VOICE;type=pref:999-999-9999
+N:Brown;Dave;;;
+FN:Dave Brown
+EMAIL;type=INTERNET;type=HOME;type=pref:Dave.Brown@Outlook.com
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:Brown;David;;;
 FN:David Brown
+EMAIL;type=INTERNET;type=HOME;type=pref:dave.brown@outlook.com 
+TEL;type=CELL;type=VOICE;type=pref:+1 720 555 0161
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:Example;Eve;;;
-FN:Eve Example
+N:Kim;Rachel;;;
+FN:Rachel Kim
+EMAIL;type=INTERNET;type=HOME;type=pref:rkim@sagebrushdesign.com
+TEL;type=WORK;type=VOICE;type=pref:(720) 555-0199
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Landlord;;;
+FN:Landlord
+TEL;type=CELL;type=VOICE;type=pref:720-555-0161
 END:VCARD

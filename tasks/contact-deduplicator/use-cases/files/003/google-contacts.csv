@@ -1,9 +1,12 @@
-Name,Given Name,Family Name,Nickname,Birthday,Notes,E-mail 1 - Type,E-mail 1 - Value,Phone 1 - Type,Phone 1 - Value
-Tom Reyes,Tom,Reyes,,,,* Home,tom.reyes@gmail.com,Mobile,+1 312-555-0101
-Tommy,Tommy,,,,,* Home,tom.reyes@gmail.com,Mobile,+1 312-555-0177
-T Reyes (work),T,Reyes (work),,,,* Home,treyes@harlow.com,Mobile,+1 (312) 555-0177
-Thomas Reyes,Thomas,Reyes,,,,* Home,TReyes@Harlow.com,,
-Grace Liu,Grace,Liu,,,,* Home,grace.liu@gmail.com,Mobile,+1 646-555-0190
-Gym,Gym,,,,,,,Mobile,+1 312-555-0101
-Grace L,Grace,L,,,,* Home,grace.liu@gmail.con,Mobile,6465550190 
-Ana Souza,Ana,Souza,,,,* Home,ana@souza.br,,
+Name,Given Name,Additional Name,Family Name,Yomi Name,Given Name Yomi,Additional Name Yomi,Family Name Yomi,Name Prefix,Name Suffix,Initials,Nickname,Short Name,Maiden Name,Birthday,Gender,Location,Billing Information,Directory Server,Mileage,Occupation,Hobby,Sensitivity,Priority,Subject,Notes,Language,Photo,Group Membership,E-mail 1 - Type,E-mail 1 - Value,E-mail 2 - Type,E-mail 2 - Value,Phone 1 - Type,Phone 1 - Value,Phone 2 - Type,Phone 2 - Value,Organization 1 - Type,Organization 1 - Name,Organization 1 - Title
+Tom Reyes,Tom,,Reyes,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,tom.reyes@gmail.com,,,Mobile,+1 312-555-0101 ::: +1 312-555-0164,,,,,
+Tommy,Tommy,,,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,tom.reyes@gmail.com,,,,,,,,,
+T Reyes (work),T,,Reyes (work),,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,Work,treyes@harlow.com,,,Work,(312) 555-0177,,,,Harlow & Pike,
+Thomas Reyes,Thomas,,Reyes,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,Work,TReyes@Harlow.com,,,Mobile,312.555.0164,,,,,
+Grace Liu,Grace,,Liu,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,grace.liu@gmail.com,,,Mobile,+1 646-555-0190,,,,,
+Grace (old number),Grace,,(old number),,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,,,,,Mobile,(646) 555-0190,,,,,
+Grace L,Grace,,L,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,grace.liu@gmail.con,,,Mobile,646-555-0119,,,,,
+Ana Souza,Ana,,Souza,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,ana@souza.com.br ::: ana.souza@gmail.com,,,Mobile,+55 11 98765-4321,,,,,
+Ana,Ana,,,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,,,,,Mobile,011 55 11 98765 4321,,,,,
+Ana S,Ana,,S,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,* Home,ana.souza@gmail.com,,,,,,,,,
+Mom,Mom,,,,,,,,,,,,,,,,,,,,,,,,,,,* myContacts,,,,,Mobile,312-555-0123,Home,(708) 555-0148,,,

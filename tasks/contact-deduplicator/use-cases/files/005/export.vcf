@@ -2,14 +2,14 @@ BEGIN:VCARD
 VERSION:3.0
 N:;Mum;;;
 FN:Mum
-TEL;type=CELL;type=VOICE;type=pref:07700 900123
+TEL;type=CELL;type=VOICE;type=pref:07911 123456
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:;Mom;;;
 FN:Mom
 EMAIL;type=INTERNET;type=HOME;type=pref:jane.doe@btinternet.com
-TEL;type=CELL;type=VOICE;type=pref:+44 7700 900123
+TEL;type=CELL;type=VOICE;type=pref:+44 7911 123456
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -21,33 +21,21 @@ BEGIN:VCARD
 VERSION:3.0
 N:;Dad;;;
 FN:Dad
-TEL;type=CELL;type=VOICE;type=pref:07700 900456
-END:VCARD
-BEGIN:VCARD
-VERSION:3.0
-N:;Plumber;;;
-FN:Plumber
-TEL;type=CELL;type=VOICE;type=pref:07700 900456
+TEL;type=CELL;type=VOICE;type=pref:07462 118355
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:Plumbing;Kev;;;
 FN:Kev Plumbing
 EMAIL;type=INTERNET;type=HOME;type=pref:kev@kevplumbing.co.uk
-TEL;type=CELL;type=VOICE;type=pref:01632 960 001
+TEL;type=WORK;type=VOICE;type=pref:0113 496 0001
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:Shaw;Kevin;;;
 FN:Kevin Shaw
 EMAIL;type=INTERNET;type=HOME;type=pref:KEV@kevplumbing.co.uk 
-TEL;type=CELL;type=VOICE;type=pref:(01632) 960001
-END:VCARD
-BEGIN:VCARD
-VERSION:3.0
-N:;Dentist;;;
-FN:Dentist
-TEL;type=CELL;type=VOICE;type=pref:01632 960 222
+TEL;type=WORK;type=VOICE;type=pref:(0113) 496 0001
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -60,13 +48,26 @@ VERSION:3.0
 N:Walsh;Elizabeth;;;
 FN:Elizabeth Walsh
 EMAIL;type=INTERNET;type=HOME;type=pref:lizwalsh@gmail.com
-TEL;type=CELL;type=VOICE;type=pref:07700 900789
+TEL;type=CELL;type=VOICE;type=pref:07523 448190
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:Walsh;Liz;;;
 FN:Liz Walsh
-TEL;type=CELL;type=VOICE;type=pref:07700-900-789
+TEL;type=CELL;type=VOICE;type=pref:+44 (0)7523 448190
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Josh (NYC);;;
+FN:Josh (NYC)
+TEL;type=CELL;type=VOICE;type=pref:+1 917 555 0134
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Carter;Josh;;;
+FN:Josh Carter
+EMAIL;type=INTERNET;type=HOME;type=pref:josh.carter@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:001 917 555 0134
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
