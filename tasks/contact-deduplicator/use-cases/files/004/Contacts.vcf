@@ -3,14 +3,14 @@ VERSION:3.0
 N:Lee;Sam;;;
 FN:Sam Lee
 EMAIL;type=INTERNET;type=HOME;type=pref:sam.lee@outlook.com
-TEL;type=CELL;type=VOICE;type=pref:+1 415 555 0142
+TEL;type=CELL;type=VOICE;type=pref:+61 491 570 156
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
 N:Lee;Sam;;;
 FN:Sam Lee
 EMAIL;type=INTERNET;type=HOME;type=pref:samlee88@gmail.com
-TEL;type=CELL;type=VOICE;type=pref:415-555-0142
+TEL;type=CELL;type=VOICE;type=pref:0491 570 156
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -26,13 +26,27 @@ EMAIL;type=INTERNET;type=HOME;type=pref:nina.park@icloud.co
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:;Office;;;
-FN:Office
-TEL;type=CELL;type=VOICE;type=pref:+1 (415) 555-0100 ext 2
+N:Wong;Dr;;;
+FN:Dr Wong
+TEL;type=WORK;type=VOICE;type=pref:(07) 3123 4567
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
-N:;Front Desk;;;
-FN:Front Desk
-TEL;type=CELL;type=VOICE;type=pref:+1 (415) 555-0100
+N:;Taringa Medical Centre;;;
+FN:Taringa Medical Centre
+TEL;type=WORK;type=VOICE;type=pref:+61 7 3123 4567
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:;Bev (bridge club);;;
+FN:Bev (bridge club)
+EMAIL;type=INTERNET;type=HOME;type=pref:bev.collins@bigpond.com
+TEL;type=CELL;type=VOICE;type=pref:0412 555 019
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Collins;Beverley;;;
+FN:Beverley Collins
+EMAIL;type=INTERNET;type=HOME;type=pref:Bev.Collins@bigpond.com
+TEL;type=HOME;type=VOICE;type=pref:(07) 3378 1290
 END:VCARD

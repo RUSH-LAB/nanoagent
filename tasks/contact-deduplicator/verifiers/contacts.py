@@ -1,7 +1,7 @@
-"""Duplicate contacts in a contacts export, found with the student's deduplicate_contacts, and the check of an answer.
+"""Duplicate contacts in a contacts export, by the skill's rules, and the check of an answer.
 
-An export is a vCard file (.vcf) or a CSV with a name, an email and a phone column. Each contact holds at most one
-email and one phone, as the student's input does; a contact's position counts from 1 in file order.
+An export is a vCard file, an Outlook CSV or a Google CSV. A contact has a name and any number of emails and phones;
+two contacts match when they share a normalized email or phone, and matches chain into groups.
 """
 
 import csv
@@ -9,41 +9,97 @@ import json
 import re
 from pathlib import Path
 
-from contract import ContactInput, DeduplicateContactsInput
-from deduplicate_contacts import deduplicate_contacts
+import phonenumbers
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
+OUTLOOK_EMAILS = ["E-mail Address", "E-mail 2 Address", "E-mail 3 Address"]
+OUTLOOK_PHONES = ["Primary Phone", "Home Phone", "Home Phone 2", "Mobile Phone", "Business Phone", "Business Phone 2", "Car Phone", "Other Phone"]
 
 
-def vcards(text: str) -> list[ContactInput]:
+def vcards(text: str) -> list[tuple[str, list[str], list[str]]]:
     made = []
     for card in re.findall(r"BEGIN:VCARD\n(.*?)END:VCARD", text.replace("\r\n", "\n"), re.S):
         fields = {}
         for line in card.splitlines():
             key, _, value = line.partition(":")
             fields.setdefault(key.split(";")[0], []).append(value)
-        assert len(fields.get("EMAIL", [])) <= 1 and len(fields.get("TEL", [])) <= 1, fields
-        made.append(ContactInput(fields["FN"][0], (fields.get("EMAIL") or [None])[0], (fields.get("TEL") or [None])[0]))
+        made.append((fields["FN"][0], fields.get("EMAIL", []), fields.get("TEL", [])))
     return made
 
 
-def table(text: str, name: str, email: str, phone: str) -> list[ContactInput]:
-    rows = list(csv.DictReader(text.splitlines()))
-    return [ContactInput(" ".join(row[part] for part in name.split("+") if row[part]), row[email] or None, row[phone] or None) for row in rows]
+def outlook(rows: list[dict]) -> list[tuple[str, list[str], list[str]]]:
+    return [
+        (
+            " ".join(row[part] for part in ("First Name", "Middle Name", "Last Name") if row[part]),
+            [row[column] for column in OUTLOOK_EMAILS],
+            [row[column] for column in OUTLOOK_PHONES],
+        )
+        for row in rows
+    ]
 
 
-def contacts(case: str, file: str, columns: tuple[str, str, str] | None = None) -> list[ContactInput]:
-    """The export's contacts; ``columns`` names a CSV's name (parts joined by +), email and phone columns."""
+def google(rows: list[dict]) -> list[tuple[str, list[str], list[str]]]:
+    def values(row, kind):
+        return [value for column, cell in row.items() if re.fullmatch(rf"{kind} \d+ - Value", column) for value in cell.split(" ::: ")]
+
+    return [(row["Name"], values(row, "E-mail"), values(row, "Phone")) for row in rows]
+
+
+def contacts(case: str, file: str) -> list[tuple[str, list[str], list[str]]]:
+    """The export's contacts, each its name, its emails and its phones as written."""
     text = (CASES / case / file).read_text(encoding="utf-8-sig")
-    return vcards(text) if columns is None else table(text, *columns)
+    if file.endswith(".vcf"):
+        return vcards(text)
+    rows = list(csv.DictReader(text.splitlines()))
+    return outlook(rows) if "E-mail Address" in rows[0] else google(rows)
 
 
-def expected(case: str, file: str, columns: tuple[str, str, str] | None = None) -> list[str]:
+def email_key(value: str) -> str | None:
+    return value.strip().lower() or None
+
+
+def phone_key(value: str, region: str) -> str | None:
+    """The number in E.164 form, read with ``region`` as its default; None when it is empty, unreadable or invalid."""
+    if not value.strip():
+        return None
+    try:
+        number = phonenumbers.parse(value, region)
+    except phonenumbers.NumberParseException:
+        return None
+    return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164) if phonenumbers.is_valid_number(number) else None
+
+
+def groups(people: list[tuple[str, list[str], list[str]]], region: str) -> list[list[int]]:
+    """The groups of two or more contacts joined, directly or in a chain, by a shared email or phone, as 0-based positions."""
+    parent = list(range(len(people)))
+
+    def root(index: int) -> int:
+        while parent[index] != index:
+            index = parent[index]
+        return index
+
+    owner: dict[tuple[str, str], int] = {}
+    for index, (_, emails, phones) in enumerate(people):
+        keys = [("email", email_key(value)) for value in emails] + [("phone", phone_key(value, region)) for value in phones]
+        for key in keys:
+            if key[1] is None:
+                continue
+            if key in owner:
+                parent[root(index)] = root(owner[key])
+            else:
+                owner[key] = index
+    members: dict[int, list[int]] = {}
+    for index in range(len(people)):
+        members.setdefault(root(index), []).append(index)
+    return sorted((group for group in members.values() if len(group) >= 2), key=lambda group: group[0])
+
+
+def expected(case: str, file: str, region: str) -> list[str]:
     """One "Group:" line per group of duplicates, each contact as its position and name, then "Total:"."""
-    people = contacts(case, file, columns)
-    result = deduplicate_contacts(DeduplicateContactsInput(people))
-    lines = [f"Group: {', '.join(f'{index + 1} {people[index].name}' for index in group)}" for group in result.duplicate_groups]
-    return lines + [f"Total: {result.duplicate_count}"]
+    people = contacts(case, file)
+    found = groups(people, region)
+    lines = [f"Group: {', '.join(f'{index + 1} {people[index][0]}' for index in group)}" for group in found]
+    return lines + [f"Total: {sum(len(group) for group in found)}"]
 
 
 def answer_lines(run):
