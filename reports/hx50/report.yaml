@@ -1,0 +1,16 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks, as named in tasks/.
+tasks: [sportsbrief-budget, sportsbrief-dedup, sportsbrief-factcheck, sportsbrief-schedule, sportsbrief-standings]
+# The models of our runs, as named in benchmark/config.yaml; the main figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
+# The reference harnesses of Task 0.
+harnesses: [claude, codex, hermes, pi, dsh]
+# The reference harness our variants build on, and the variants.
+baseline: pi
+variants: [pi-oneread, pi-prefetch]
+# A short name for each model, in the models' order, used in macro names only.
+nicknames: [deepseek, oss]
+# Runs the benchmark could not record (its runner failed twice, leaving setup_error.txt and no result.json): failures.
+unrecorded:
+  - "sportsbrief-factcheck 010 hermes openai/gpt-oss-120b :: no result recorded: on two attempts the benchmark's proxy stopped the run with `the harness sent a result of tool call ..., which it never reported' (benchmark/proxy.py)"
