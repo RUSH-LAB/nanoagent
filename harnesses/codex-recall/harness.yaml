@@ -1,0 +1,7 @@
+# Codex with workflow memory: a recall tool (recall_server.py, over library.json built by build_library.py from
+# verified runs of earlier cases) that returns the skill's instructions and the verified program written for the most
+# similar earlier request, to adapt instead of writing from scratch.
+base: codex
+system_prompt: Instead of reading a skill's SKILL.md, call the recall tool first, with the skill's name and the user's message copied exactly as they wrote it. It returns the skill's full instructions and the verified program that answered the most similar earlier request; adapt that program to this request instead of writing one from scratch. The skill's rules and output format decide the answer.
+mcp_servers:
+  recall: {command: python3, args: [./recall_server.py, ./library.json, --always]}

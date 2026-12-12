@@ -1,0 +1,200 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   uv run --with matplotlib reports/<NetID>/analysis.py        (writes results.tex, results_tasks.tex, curve.pdf, change.pdf, lsh.pdf)
+%   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex or results.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[round]{natbib}
+\usepackage{listings}
+\lstset{basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,frame=single}
+\input{numbers.tex}
+\input{results.tex}
+
+\title{Recall, Don't Rewrite: Workflow Memory for a Coding Agent with MinHash and LSH}
+\author{NetIDs: ah315, ib38}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran each of our ten tasks (Section 1) with the benchmark's five reference harnesses, Claude Code~\citep{claudecode}, Codex~\citep{codexcli}, Hermes~\citep{hermesagent}, pi~\citep{pi} and dsh~\citep{deepseekharness}, on two models, DeepSeek V4.1 Flash and Qwen 3.7 Flash, every case once. Each table below has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all; Figure~\ref{fig:task0} in Section 8 summarizes them.
+
+On DeepSeek V4.1 Flash every harness is right on almost every run: Claude Code on \ClaudeDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, Codex \CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, Hermes \HermesDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, pi \PiDeepseekVFourOneFlashOneZeroOneSevenAccuracy\% and dsh \DshDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%. Its \TaskDeepseekVFourOneFlashOneZeroOneSevenAllWrong{} wrong answers are misreadings of an image (a handwritten digit dropped from a long number on \texttt{mnist-math}; ``320Z'' for ``32OZ'' on the receipt of \texttt{receipt-top-item} case 001, where the till's O and 0 look alike) and the odd reasoning slip (a tour 3\,m too long, a seat block in the wrong row, a clue also true of the decoy); one dsh run ended in an error because dsh reported no token usage for some steps. Hermes is the slowest, Codex and Claude Code the most verbose (tables below).
+
+On Qwen 3.7 Flash accuracy falls to between \HermesQwenThreeSevenFlashAccuracy\% (Hermes) and \CodexQwenThreeSevenFlashAccuracy\% (Codex), and mostly not because of wrong answers: of the failures, \TaskQwenThreeSevenFlashAllNoAnswer{} runs ended with a final reply that has no \texttt{<answer>} block, the output format the skill states, against \TaskQwenThreeSevenFlashAllWrong{} wrong answers. How often depends on the harness: \TaskQwenThreeSevenFlashHermesNoAnswer{} of Hermes's 100 runs, \TaskQwenThreeSevenFlashClaudeNoAnswer{} of Claude Code's, \TaskQwenThreeSevenFlashPiNoAnswer{} of pi's, \TaskQwenThreeSevenFlashCodexNoAnswer{} of Codex's and \TaskQwenThreeSevenFlashDshNoAnswer{} of dsh's, so the harness's prompting decides how well a weaker model keeps to a format. Another \TaskQwenThreeSevenFlashAllSmall{} runs failed before an answer because Qwen's only provider rejects images smaller than 10 pixels a side, and \texttt{photo-editor}'s sprites are 6 by 6: every harness that showed the model a sprite failed there. Two runs hit the provider's shared rate limit.
+
+The runs were made with, from the repository's top:
+\begin{lstlisting}[frame=none]
+./run.sh sweep 'tasks=[<our ten tasks>]' 'harnesses=[claude,codex,hermes,pi,dsh]'
+./run.sh sweep 'tasks=[<our ten tasks>]' 'harnesses=[claude,codex,hermes,pi,dsh]' 'models=[qwen/qwen3.7-flash]'
+\end{lstlisting}
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+Our ten tasks are each team member's five. ah315's are \texttt{mnist-math} (read handwritten numbers off scanned squared paper and add, subtract, multiply, divide or average them), \texttt{shape-scene-qa} (answer a question about the colored shapes in a picture), \texttt{tic-tac-toe-best-move} (the best move in a 3 by 3 or 4 by 4 game told in words, by searching the whole game), \texttt{tsp-map} (the shortest round trip through a handful of places given in metres) and \texttt{cinema-seat-map}, new for this project, which picks the seats to book for a group from a screenshot of a cinema's seat map by house rules (side by side, never across an aisle or on a wheelchair space, never stranding a lone seat, the row two thirds back, the most central block, no row I). ib38's are \texttt{receipt-top-item} (the item a shopper spent most on, from a photo of a till receipt), \texttt{photo-editor} (the rotations, flips and palette swaps that turn one pixel-art sprite into another), \texttt{caption-writer} (a clue in a game's clue language true of one sprite and false of another), \texttt{svg-chart-qa} (a value read off an SVG bar chart's geometry) and \texttt{puzzle-solver} (which pieces fill a block puzzle's gap, never turned or mirrored).
+
+Every one is a job that comes back again and again with new data: the same skill, ten different requests. That repetition is what our hypothesis is about: an agent asked for the same kind of job again writes its program from scratch, and our harness hands back the verified program of the most similar earlier request to adapt instead. Each task tests a different part of that claim:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{cinema-seat-map}: the longest program of our tasks, a screenshot reader and six seating rules, the same for every seat map; the hypothesis predicts its largest saving here.
+\item \texttt{tic-tac-toe-best-move}: a full-game minimax that is identical for every board but the position; the cleanest case of a solver that can be reused as it is.
+\item \texttt{puzzle-solver}: a level parser and a fit test that carry over between levels, while each level's traps (turned or mirrored pieces) still need care; it tests reuse when adapting matters.
+\item \texttt{photo-editor}: a search over turns, flips and recolors that is the same for any two sprites, in an environment without an image library, so the program must also decode the PNG files by hand; it tests reuse of hard-won plumbing.
+\item \texttt{shape-scene-qa}: one color-segmentation detector serves every picture while only the question changes; it tests reuse of a perception program.
+\item \texttt{mnist-math}: the code that finds the digit boxes on a scanned sheet is the same every time, but each digit must still be read by eye; it tests whether memory saves the work around perception when the perception itself must be redone.
+\item \texttt{svg-chart-qa} and \texttt{caption-writer}: the parser or sprite reader is reusable but short, and \texttt{caption-writer}'s clue must be reasoned anew for each pair; they test the middle ground, where only a little of the work is reusable.
+\item \texttt{tsp-map}: the solver is a dozen-line brute force; it tests whether memory still pays when the program is cheap to write, where the hypothesis predicts little or no gain.
+\item \texttt{receipt-top-item}: answered by reading the photo, not by code, so memory has almost nothing to offer; it is the control, where the hypothesis predicts no gain.
+\end{itemize}
+
+\section*{2. Task Validation}
+Every case has its own verifier, \texttt{verifiers/verifier\_NNN.py}, which computes the expected answer with code from the case's own input and checks only what the skill's \texttt{\#\# Output format} states: the lines between \texttt{<answer>} and \texttt{</answer>} in the final reply. No verifier calls a model. Each task's cases share one solver written from the skill's rules:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{tsp-map}: \texttt{route.py} computes every leg rounded to the metre and the optimum by Held--Karp, and accepts any route that is a shortest round trip from the start (either direction, any tie), with its length.
+\item \texttt{tic-tac-toe-best-move}: \texttt{ttt.py} searches the whole game tree (minimax, a win better the sooner, a loss the later), and every case is chosen to have exactly one best move (asserted).
+\item \texttt{mnist-math}: \texttt{answer.py} applies the arithmetic to the digits each sheet was drawn from; each box is an MNIST test image~\citep{lecun1998gradient} whose label is the ground truth, and division and half-up rounding follow the skill exactly.
+\item \texttt{shape-scene-qa}: runs the submission's deterministic detector on the picture, then its question rules (anchor never a target, ties ill-posed).
+\item \texttt{cinema-seat-map}: \texttt{seats.py} reads the screenshot itself (seat colors, rows by position, aisles by gaps), then applies the six rules.
+\item \texttt{receipt-top-item}: the receipt as printed (\texttt{receipts.py}), with each item's cost after its own discount; a tie raises.
+\item \texttt{photo-editor}: replays the agent's operations on the sprite and compares every pixel, so every correct list is accepted.
+\item \texttt{caption-writer}: parses the clue in the game's language and checks every fact against both sprites.
+\item \texttt{svg-chart-qa}: reads each bar's value from the SVG's geometry against the axis.
+\item \texttt{puzzle-solver}: tests each piece as drawn against the gap, as sets of cells.
+\end{itemize}
+The benchmark's checker (\texttt{./run.sh check}) proves each verifier: it computes the expected answer in under 30 seconds, accepts a run that gives it (also with free text around it) and rejects the same run with one value changed, naming it. We ran those checks on all ten cases of every task (the checker accepts only five, so we called its \texttt{check()} with the case list widened). We also checked each case's intended trap by recomputing the answer with the rule it turns on removed: for example \texttt{tsp-map} 007 gives 229\,m instead of 228\,m if the exact legs are added and rounded at the end, and \texttt{cinema-seat-map} 007 gives row I instead of J if the letter I is not skipped. Two models giving the same wrong answer on \texttt{tsp-map} 006 (``Dentist'' for ``the dentist's'') showed our wording, not the agent, was at fault; we renamed the place before the final runs.
+
+\textbf{Why the validators catch every corner case within scope.} No verifier compares against a stored answer: each recomputes the answer from the case's own input with a solver that implements the skill's rules exactly (Held--Karp over rounded legs, minimax over the whole game, the arithmetic with half-up rounding, the six seating rules, the fit of each piece as drawn), so any input inside the task's scope is solved correctly, not just the inputs we thought of. Where the skill allows more than one answer, the verifier checks the answer's properties rather than one string: any shortest tour in either direction, any list of operations that reproduces the sprite pixel for pixel, any clue whose facts hold of one sprite and fail of the other, piece names in any order; so a correct agent is never failed. Where it allows one, it compares exactly the lines the skill's output format states, so a wrong value cannot pass, and the benchmark's checker confirms both directions on every case: the expected run passes, also wrapped in free text, and the same run with any one value changed fails. The cases sit on the corners of each scope: ties (\texttt{tsp-map} 003), empty results (\texttt{cinema-seat-map} 006, \texttt{puzzle-solver} 007 and 009, \texttt{shape-scene-qa} 009), a negative result (\texttt{mnist-math} 007), an exact half in rounding (\texttt{mnist-math} 008) and a value exactly on a threshold (\texttt{svg-chart-qa} 008); and for every new case we confirmed that the rule it turns on decides it, by recomputing the answer without that rule and seeing it change. What lies outside a skill's scope, such as a receipt printed in another layout, the verifier is not meant to judge.
+
+\textbf{Prompts.} ah315's cases were written in one Claude Code session that ran the repository's \texttt{/write-task} skill for each task (for example \texttt{/write-task tsp-map}) and drafted each situation, checked its trap with the task's solver, then wrote the prompt by hand. ib38's five tasks were each given to one Claude Code sub-agent with the brief below (here the one for \texttt{puzzle-solver}; the others differ only in the task's name, scratch folder and the paragraph on what to vary, which named that task's own traps: a discount that changes the top item, a simultaneous colour swap, a ``no colour'' clue, a bar exactly on a threshold). Every case the sub-agents wrote was then read by us and run through the checks of Section 2.
+\begin{lstlisting}
+You are adding use cases 006-010 to ONE existing benchmark task: `tasks/puzzle-solver/` in the repo at /Users/andy/Desktop/classes/algorithms/nanoagent (branch student-benchmark). Cases 001-005 were written by course staff; do not change them, the skill (skill/*/SKILL.md), env/, or existing verifier helpers (only add to helpers if strictly needed, without changing behaviour for 001-005).
+
+Read first, fully: `.claude/skills/write-task/SKILL.md` (the rules every case must follow: natural hand-written prompts, realistic starting files, no template prompts, no machine syntax in prompts, verifier computes EXPECTED with code from the case's own input files, at least one new case turns on an easy-to-overlook rule of the skill, the five differ in substance). Then read the whole task: SKILL.md, all of use-cases/001-005.json, use-cases/files/, and every file in verifiers/. New level files in exactly the existing level-file format, hand-designed boards and trays (bigger boards and more pieces than 001-005 are welcome, e.g. 5-8 pieces). Vary substance: a level where a piece fits only rotated (so it does NOT fit), one where a piece fits only mirrored, one where several pieces fit, one where none fits though a piece has the same cell count, one where a piece is drawn inside a larger blank box. The verifier must compute the answer from the level file itself (study the existing verifier helpers) and accept any order of piece names. Prompts are written by hand, each its own person and situation, varied in length and tone.
+
+Layout: use-cases/NNN.json holds {"prompt", "verifier": "verifiers/verifier_NNN.py", "files": {...}} formatted like 001.json (indent 2, trailing newline); files in use-cases/files/NNN/; verifiers/verifier_NNN.py following the existing verifier style.
+
+Check your work with: `.venv/bin/python check10.py "$PWD" puzzle-solver` (it runs the benchmark's own checks over all 10 cases) and `uv run ruff check tasks/puzzle-solver`. Both must pass. [...] Do NOT run ./run.sh sweep or anything that calls a model; do not commit; do not touch other tasks.
+
+Report back: for each new case, the prompt, the level file contents, the expected answer, and which skill rule it turns on; plus the check output's final line.
+\end{lstlisting}
+
+\section*{3. Your Idea and Hypothesis}
+\textbf{Hypothesis.} A coding agent asked for a kind of job it has done before writes the program for it from scratch again: it reads the instructions, writes the parsing and the search, and debugs them. Skill libraries and workflow memories let agents reuse what worked before~\citep{wang2023voyager,wang2024agent}. We hypothesize that a harness which remembers the programs it has had verified, and hands the agent the one written for the most similar earlier request, lets the agent adapt that program instead of writing a new one, on a \emph{new} request with new data. The agent should then write fewer output tokens and finish sooner at the same accuracy, most where the program is long to write, and the memory should grow with use: the $k$-th request of a kind can draw on every verified answer before it.
+
+\textbf{Mechanism.} After each verified run we keep its program: the Python its tool calls ran without error, in order. Many runs write near-duplicate programs, so the memory groups them with MinHash~\citep{broder1997resemblance}: a program, its literals blanked, is a set of 5-token shingles, and $k=\KHashes$ hash functions estimate the Jaccard similarity of two programs from the share of their minima that agree. Comparing every pair would cost $O(N^2)$; LSH banding~\citep{indyk1998approximate,leskovec2014mining} with $b=\DedupBands$ bands of $r=\DedupRows$ rows makes two programs a candidate pair with probability $1-(1-s^{r})^{b}$ for similarity $s$, so only candidates are compared, and a candidate pair estimated at least \DedupThreshold{} similar is merged (union-find). Each group keeps its shortest program, the most concise verified solution. At run time a \texttt{recall} tool takes the skill's name and the user's message, word for word, and returns the skill's instructions (in place of the read of \texttt{SKILL.md} the agent makes anyway) and the program written for the most similar earlier message of that skill, by MinHash similarity of their word 2-shingles.
+
+\textbf{How we test it.} We run codex-recall and unmodified Codex on the same model, DeepSeek V4.1 Flash, on the same new cases 006--010 of all ten tasks, \Repeats{} times each, and compare them per run: output tokens and latency are the primary measures, tool calls, cost and uncached input are reported alongside, and accuracy is the guard. The hypothesis is supported if output tokens and latency fall at equal accuracy, most on the tasks with long programs, little on the short ones and not at all on the control, \texttt{receipt-top-item}; we also check, case by case, whether the saving grows as the memory grows from case 006 to 010.
+
+\section*{4. Dataset Design and Variation}
+Ten tasks of ten cases give 100 requests. Cases 001--005, written by the course staff, seed the memory: it starts with every verified run of them from Task 0 and our pilots, on any harness or model. Cases 006--010, written by us afterwards, are the new requests we measure on, each differing in substance from the first five (new data, and at least one case turning on a rule that is easy to overlook). They run in order: before case $k$ the memory is rebuilt from every verified run of the cases before it, so case 006 draws on cases 001--005 and case 010 on 001--009, and it never holds a program from case $k$ itself or a later one. We audited this after the runs: each step's memory, recovered from git, reproduces the exact harness version its runs recorded, and the latest case any of its programs came from is $k-1$.
+
+The tasks vary in input (words in the message, PNG scans and screenshots, a JPEG photo, SVG, ASCII level files), in how much of the work is code (none for reading a receipt photo, a long search for seats or game moves), and in effort: the reference Codex harness averages from \CodexAvgCallsMin{} to \CodexAvgCallsMax{} tool calls per run across them. \texttt{receipt-top-item} is a natural control: agents read the photo by eye rather than with code, so the memory holds only \LibraryReceiptTopItemEntries{} programs for it, which crop a region of an earlier receipt and do not carry over to a new one; our harness can only add overhead there, and a gain that came from something other than reused programs would show up on it.
+
+\textbf{Why the variety gives confidence.} The ten tasks share no input format, data or program, so a gain caused by something particular to one task, a quirk of its files, a lucky prompt or a solver the model happens to know, would not repeat across them. The effect we measure does repeat: output tokens fall on all ten tasks, and in every one of the three repeats on \MainTasksLowerOutputEveryRepeat{} of them. Its size also varies the way the mechanism predicts and not at random: largest where the program is long (\texttt{cinema-seat-map}, \texttt{mnist-math}, \texttt{photo-editor}), small where it is a few lines (\texttt{tsp-map}), and absent on the control. A selection artifact would not track how long the reusable program is; reuse of programs does. And because the new cases were written after the seed cases and never enter the memory before they run, the gain cannot come from having seen their answers.
+
+The comparison changes nothing but the harness, on the same model, cases and settings, with every case run \Repeats{} times on each.
+
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is Codex CLI~\citep{codexcli} (\url{https://github.com/openai/codex}, release 0.167.0, as \texttt{benchmark/harnesses-npm} pins it), run unchanged; our harness, codex-recall, is the same Codex with one MCP tool and one sentence of system prompt (Section 6). Both run on DeepSeek V4.1 Flash through the benchmark's proxy, pinned to one provider (Nebius) with the same output limit and reasoning effort, in the same sandbox, with the same skill installed and each case's prompt word for word. On the new requests (cases 006--010), Codex takes \MainCodexCalls{} tool calls, \MainCodexOutput{} output tokens, \MainCodexSeconds\,s and \$\MainCodexCost{} per run and is right on \MainCodexRight{} of \MainCodexRuns{} runs. \autoref{tab:baseline} gives the baseline's numbers per task next to codex-recall's, \autoref{tab:results} the change per task, and Section 0 the baseline and the other reference harnesses on all 100 cases of both models.
+
+\begin{table}[!ht]
+  \caption{The baseline, Codex, and codex-recall on the new requests (cases 006--010, \Repeats{} runs each), per task: mean tool calls, output tokens, latency and cost per run.}
+  \label{tab:baseline}
+  \input{results_baseline.tex}
+\end{table} We ran the comparison on DeepSeek only: on Qwen 3.7 Flash, its only provider rejects images smaller than 10 pixels, which fails \texttt{photo-editor} on every harness (Section 0), and rate-limits under load, which would confound a comparison of harnesses.
+
+\section*{6. Harness Modifications}
+We changed nothing inside Codex. Our harness is a benchmark variant, \texttt{harnesses/codex-recall/}: its \texttt{harness.yaml} names Codex as its base, adds one MCP server, \texttt{recall\_server.py}, and one sentence to the system prompt: \emph{``Instead of reading a skill's SKILL.md, call the recall tool first, with the skill's name and the user's message copied exactly as they wrote it. It returns the skill's full instructions and the verified program that answered the most similar earlier request; adapt that program to this request instead of writing one from scratch. The skill's rules and output format decide the answer.''} Codex starts the server in the run's sandbox. Codex 0.167.0 defers MCP tools, so the agent first finds \texttt{recall} with its tool search: one call more per run, which the reused program has to earn back. The memory, \texttt{library.json}, is built offline by \texttt{build\_library.py} (deterministic, no model; \texttt{before=$k$} selects the cases) with the MinHash code in \texttt{minhash.py}, which the server shares and which needs only Python's standard library, since the server runs on the task's Python. The final memory holds \LibraryEntries{} programs.
+
+\textbf{A first attempt on pi.} We built the same memory on pi~\citep{pi} first. pi is lean on our tasks, and handing it a verified program for a different request barely helped on new requests (cost \PiHeldPiRecallAlwaysCostChange\%, output tokens \PiHeldPiRecallAlwaysOutputChange\%), while on a request answered before it saved a lot (cost \PiSeenPiRecallAlwaysCostChange\%). A variant that returned a program only when LSH ($b=\GateBands$, $r=\GateRows$, similarity at least \GateThreshold) found the message to be a near-duplicate of one answered before kept that saving on repeated requests (cost \PiSeenPiRecallCostChange\%, cheaper on \PiSeenTasksCheaper{} of 10 tasks) and cost nothing on new ones (\PiHeldPiRecallCostChange\%), but that is a cache of identical requests, not reuse on new work. We therefore moved to Codex, which spends more effort per request (Section 0), so a reused program has more to save. Three pilot findings shaped the design: telling the agent to call recall ``before writing code'' made it skip the skill and miss the output format, so recall returns the skill itself; returning three programs added about 20{,}000 characters re-sent with every later call, so it returns one, the shortest of its group; and the model paraphrased the message about half the time, so the tool asks for it word for word.
+
+\section*{7. Evaluation Metrics}
+We report every Task 0 measurement, and judge the hypothesis on three: \textbf{output tokens} per run, the code and reasoning the agent writes, which a reused program should replace; \textbf{latency}, which follows from it; and \textbf{accuracy}, the runs right, as the guard: a saving that costs right answers does not count. We also report tool calls, cost, and uncached input tokens, since the recalled program enlarges the context of every later call; that is the method's price, and cost weighs it against the saving.
+
+Each harness ran every case \Repeats{} times. Taken one repeat at a time, codex-recall's change in output tokens lies between \MainOutputChangeMin\% and \MainOutputChangeMax\% (\MainOutputChange\% pooled), in latency between \MainSecondsChangeMin\% and \MainSecondsChangeMax\%, and in cost between \MainCostChangeMin\% and \MainCostChangeMax\%. One provider per model with no fallback, the same reasoning effort and output limit, and runs made within the same afternoon hold the model's side fixed. Because pooled means can hide a loss on some tasks behind a gain on others, we report every task separately (\autoref{tab:results}) and every case (\autoref{fig:curve}).
+
+\textbf{Stability per task.} We also checked each task on its own: output tokens fall in every one of the three repeats on \MainTasksLowerOutputEveryRepeat{} of 10 tasks, latency on \MainTasksLowerSecondsEveryRepeat{} and cost on \MainTasksLowerCostEveryRepeat. The pooled savings in output tokens are therefore stable; the cost and latency gains on the tasks with short programs are within run-to-run noise, and we do not claim them.
+
+\textbf{Other sources of variation.} The model samples, so the same case can produce different programs and numbers of calls; three repeats per case average this out, and the repeat ranges above bound it. Provider load moves latency; both harnesses ran on the same provider within the same afternoon. Prompt caching lowers the price of repeated input, which would let cost understate the context added; we report uncached input tokens separately. The order of the cases is fixed by the protocol, so case difficulty and memory size change together; \autoref{fig:curve} shows the change case by case so the two can be told apart, and we do not attribute differences between cases to the memory alone.
+
+\textbf{Metrics that could hide an effect.} A pooled mean could hide losses on some tasks behind gains on others, so every task is reported (\autoref{tab:baseline}, \autoref{tab:results}). Output tokens alone would hide the context the recalled program adds, so we report uncached input (\MainUncachedChange\%) and cost, which weighs both. Tool calls barely move (\MainCallsChange\%), and we report that rather than leave it out.
+
+\section*{8. Experimental Results}
+On the new requests, codex-recall writes \MainOutputDrop\% fewer output tokens than Codex, fewer on all \MainTasksLowerOutput{} tasks, and finishes \MainSecondsDrop\% sooner, sooner on \MainTasksLowerSeconds{} of 10 tasks. Cost falls \MainCostDrop\%, on \MainTasksLowerCost{} tasks: the saved output is partly paid back in context, as uncached input changes by \MainUncachedChange\%, and tool calls barely move (\MainCallsChange\%), since the tool search adds one. Accuracy is unchanged: \MainRecallRight{} of \MainRecallRuns{} runs right, against \MainCodexRight{} of \MainCodexRuns{} for Codex. The memory grows from \CaseZeroZeroSixEntries{} groups (\CaseZeroZeroSixPrograms{} verified programs) before case 006 to \CaseZeroOneZeroEntries{} (\CaseZeroOneZeroPrograms) before case 010; LSH checked \CaseZeroOneZeroCandidates{} candidate pairs of the \CaseZeroOneZeroPairs{} a pairwise comparison would. \autoref{fig:curve} shows the change case by case: cost \CaseZeroZeroSixCostChange\%, \CaseZeroZeroSevenCostChange\%, \CaseZeroZeroEightCostChange\%, \CaseZeroZeroNineCostChange\% and \CaseZeroOneZeroCostChange\% on cases 006 to 010. The last case, with the largest memory, gains most (output \CaseZeroOneZeroOutputChange\%, latency \CaseZeroOneZeroSecondsChange\%), but the change does not fall steadily with the case number, so the data do not show efficiency improving with every case added; each case is different work, and five steps are too few to separate a trend from the cases' own difficulty.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+  \label{fig:task0}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.6\linewidth]{curve.pdf}
+  \caption{codex-recall against Codex on each new case, the memory holding the verified runs of every earlier case.}
+  \label{fig:curve}
+\end{figure}
+
+\begin{table}[!ht]
+  \caption{codex-recall against Codex on the new requests (cases 006--010, \Repeats{} runs each), per task: the change in mean tool calls, output tokens, latency and cost per run, and the runs right of each.}
+  \label{tab:results}
+  \input{results_tasks.tex}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.85\linewidth]{change.pdf}
+  \caption{The change in output tokens and cost of codex-recall against Codex on the new requests, per task.}
+  \label{fig:change}
+\end{figure}
+
+\textbf{\texttt{mnist-math}.} Codex spends more here than on any other task: \MainMnistMathCodexCalls{} tool calls, \MainMnistMathCodexOutput{} output tokens and \MainMnistMathCodexSeconds\,s per run, much of it writing and rewriting code that measures the ink in each 28-pixel box to find where the digits are. codex-recall gets that code back and goes on to reading the digits: \MainMnistMathRecallCalls{} calls, \MainMnistMathRecallOutput{} output tokens and \MainMnistMathRecallSeconds\,s (output \MainMnistMathOutputChange\%, latency \MainMnistMathSecondsChange\%, cost \MainMnistMathCostChange\%), and it was right on \MainMnistMathRecallRight{} runs against \MainMnistMathCodexRight.
+
+This supports the hypothesis where it is strongest: the program around the perception is long and the same on every sheet, so reusing it saves the most, even though the digits themselves still have to be read anew each time.
+
+\textbf{\texttt{cinema-seat-map}.} This task has the longest program of all: the recalled one parses the screenshot into rows and seats and applies the rules (it defines functions such as \texttt{parse} and \texttt{stranded}). Codex takes \MainCinemaSeatMapCodexCalls{} calls, \MainCinemaSeatMapCodexOutput{} output tokens and \MainCinemaSeatMapCodexSeconds\,s; codex-recall \MainCinemaSeatMapRecallCalls{}, \MainCinemaSeatMapRecallOutput{} and \MainCinemaSeatMapRecallSeconds\,s (output \MainCinemaSeatMapOutputChange\%, latency \MainCinemaSeatMapSecondsChange\%, cost \MainCinemaSeatMapCostChange\%).
+
+As the hypothesis predicts, a long, rule-heavy program is where reuse pays. One codex-recall run missed (\MainCinemaSeatMapRecallRight{} against \MainCinemaSeatMapCodexRight), which is within run-to-run variation, but it is a reminder that an adapted program still has to be checked against the new map.
+
+\textbf{\texttt{photo-editor}.} This task's environment has no image library, so without memory Codex first has to work out how to decode the PNG sprites by hand, often through failed attempts. The recalled program already decodes them. Codex takes \MainPhotoEditorCodexCalls{} calls and \MainPhotoEditorCodexOutput{} output tokens; codex-recall \MainPhotoEditorRecallCalls{} and \MainPhotoEditorRecallOutput{} (output \MainPhotoEditorOutputChange\%, latency \MainPhotoEditorSecondsChange\%, cost \MainPhotoEditorCostChange\%), right on every run.
+
+This is the hypothesis's clearest mechanism: the saving is not in the search itself but in plumbing a previous run already paid for.
+
+\textbf{\texttt{shape-scene-qa}.} The recalled program groups the picture's pixels by color into shapes, the detector every question needs. Output falls \MainShapeSceneQaOutputChange\%, latency \MainShapeSceneQaSecondsChange\% and cost \MainShapeSceneQaCostChange\%, and accuracy rises from \MainShapeSceneQaCodexRight{} to \MainShapeSceneQaRecallRight. A perception program that does not depend on the question carries over well, as predicted.
+
+\textbf{\texttt{puzzle-solver}.} The recalled program parses the level file into the board and its pieces. Output falls \MainPuzzleSolverOutputChange\%, latency \MainPuzzleSolverSecondsChange\% and cost \MainPuzzleSolverCostChange\%, but tool calls rise \MainPuzzleSolverCallsChange\%: the agent reuses the parser and then spends a call or two checking the new level's pieces, since each level hides a different trap. Reuse saves writing here but not checking, which is the right behavior when adapting a program to new data.
+
+\textbf{\texttt{tic-tac-toe-best-move}.} The recalled program is a complete minimax with the board written into it; the agent replaces the board and runs it. Output falls \MainTicTacToeBestMoveOutputChange\% and latency \MainTicTacToeBestMoveSecondsChange\%, but cost changes by \MainTicTacToeBestMoveCostChange\%. Minimax for a small board is short enough that the tool search and the longer context cost about what the saved writing saves: the hypothesis holds for output, but the margin is too thin to show in cost.
+
+\textbf{\texttt{svg-chart-qa}.} Output falls \MainSvgChartQaOutputChange\% but latency changes by \MainSvgChartQaSecondsChange\% and cost by \MainSvgChartQaCostChange\%. Reading the bars off the SVG takes a few lines, so there is little to save, and here the memory's rule of keeping each group's shortest program works against it: the program it returned was a six-line listing of the chart's elements, the first step of a run rather than its whole solution. A memory that kept the program which actually produced the answer would serve this task better.
+
+\textbf{\texttt{caption-writer}.} Output falls \MainCaptionWriterOutputChange\%, latency changes by \MainCaptionWriterSecondsChange\% and cost by \MainCaptionWriterCostChange\%. The recalled program reads the two sprites into color grids, which is short, while the clue itself has to be worked out for each new pair of sprites, which no earlier program can do. Only a small part of the work is reusable, and the result is accordingly small, as the hypothesis predicts.
+
+\textbf{\texttt{tsp-map}.} The recalled program is a brute-force search over orders with the earlier request's places written into it, a dozen lines. Output falls \MainTspMapOutputChange\%, but latency rises \MainTspMapSecondsChange\% and cost \MainTspMapCostChange\%. When the program is this cheap to write, the tool search and the recalled code in context cost more than they save, the limit the hypothesis itself draws.
+
+\textbf{\texttt{receipt-top-item} (control).} The memory holds only \LibraryReceiptTopItemEntries{} programs for this task, which crop a region of an earlier receipt photo and do not apply to a new one; the agent still reads the receipt by eye. Recall can only add its overhead, and it does: output \MainReceiptTopItemOutputChange\%, latency \MainReceiptTopItemSecondsChange\%, cost \MainReceiptTopItemCostChange\%, at equal accuracy. That the gains on the other tasks come where there are programs to reuse, and not here, supports the mechanism rather than some other effect of the harness.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.85\linewidth]{lsh.pdf}
+  \caption{Left: the probability that two programs of Jaccard similarity $s$ become a candidate pair under LSH banding, with the merge threshold dotted. Right: MinHash's estimate against the exact Jaccard similarity, for every pair of verified programs of a skill.}
+  \label{fig:lsh}
+\end{figure}
+
+\textbf{The probabilistic core.} Over the \MinHashPairs{} pairs of the \VerifiedPrograms{} verified programs that share a skill, before deduplication, MinHash's estimate differs from the exact Jaccard similarity by \MinHashMeanError{} on average (\autoref{fig:lsh}), and \MinHashBelowHalf\% of the pairs share less than half their structure: agents rarely write the same program twice, which is the waste memory removes.
+
+\section*{9. Conclusion}
+We set out to test whether a coding agent asked for a kind of job it has done before saves effort when its harness remembers the programs that earlier runs had verified. We built that memory into Codex as one MCP tool: verified programs, grouped into near-duplicates with MinHash and LSH, and the one for the most similar earlier request handed back to adapt. On 50 new requests across ten tasks (cases 006--010, which the memory never held before they ran), each run \Repeats{} times against unmodified Codex on the same model, the agent wrote \MainOutputDrop\% fewer output tokens, fewer on all ten tasks and in every repeat on \MainTasksLowerOutputEveryRepeat, finished \MainSecondsDrop\% sooner and cost \MainCostDrop\% less, at equal accuracy (\MainRecallRight/\MainRecallRuns{} correct against \MainCodexRight/\MainCodexRuns). This demonstrates the hypothesis's central claim: given a verified program for a similar job, the agent adapts it instead of writing anew, and the saving holds on requests it has never seen.
+
+The evidence supports that claim, and not a side effect of our tasks, because the saving falls where the mechanism says it should: largest where the reusable program is long (\texttt{mnist-math}, \texttt{cinema-seat-map}, \texttt{photo-editor}), small or negative where it is a few lines (\texttt{tsp-map}), and absent on the control, \texttt{receipt-top-item}, where the memory has nothing useful to give. Two parts of what we hoped for were not supported: the gain did not grow steadily as the memory grew from case 006 to 010, and on the leaner pi harness the same memory paid only for repeated requests. The method's price is context (uncached input \MainUncachedChange\%), which is why cost falls less than output tokens. A natural next step, which we did not test, is to recall a program only when it is long enough to repay the context it adds, and to keep the program that produced each answer rather than the shortest of its group.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,169 @@
+\paragraph{mnist-math.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 208,576 & 233,514 & 8,277 & 9/10 & 30.6 \\
+deepseek-v4.1-flash-1017 & codex & 121,862 & 131,440 & 6,689 & 19/20 & 23.5 \\
+deepseek-v4.1-flash-1017 & hermes & 250,406 & 270,222 & 6,895 & 10/10 & 35.8 \\
+deepseek-v4.1-flash-1017 & pi & 91,563 & 103,183 & 6,493 & 27/30 & 26.9 \\
+deepseek-v4.1-flash-1017 & dsh & 290,176 & 328,576 & 8,220 & 9/10 & 34.2 \\
+qwen3.7-flash & claude & 85,737 & 111,529 & 6,464 & 3/10 & 52.2 \\
+qwen3.7-flash & codex & 45,760 & 123,468 & 11,018 & 5/10 & 77.8 \\
+qwen3.7-flash & hermes & 60,192 & 83,964 & 5,702 & 2/10 & 53.1 \\
+qwen3.7-flash & pi & 3,808 & 20,469 & 3,518 & 5/10 & 28.5 \\
+qwen3.7-flash & dsh & 34,432 & 96,236 & 7,110 & 7/10 & 55.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, claude, case 005: the answer has 'Number 33: 60' where 'Number 33: 605' belongs; deepseek-v4.1-flash-1017, codex, case 008: the answer has 'Number 2: 14' where 'Number 2: 20' belongs; deepseek-v4.1-flash-1017, pi, case 004: the answer has 'Number 1: 3190004' where 'Number 1: 31900044' belongs; deepseek-v4.1-flash-1017, pi, case 008: the answer has 'Number 4: 16' where 'Number 4: 19' belongs; deepseek-v4.1-flash-1017, pi, case 010: the answer has 'Number 4: 847' where 'Number 4: 947' belongs; deepseek-v4.1-flash-1017, dsh, case 003: dsh reported no usage for step(s) [12, 13, 14, 31], so the tokens are incomplete; qwen3.7-flash, claude, cases 001, 003, 004, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 003: the answer has 'Number 1: 2940' where 'Number 1: 53' belongs; qwen3.7-flash, codex, case 004: the answer has 'Number 2: 751' where 'Number 2: 754' belongs; qwen3.7-flash, codex, cases 006, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 007: the answer has 'Number 5: 189' where 'Number 5: 199' belongs; qwen3.7-flash, hermes, cases 002, 003, 004, 006, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, case 007: the answer has 'Number 5: 189' where 'Number 5: 199' belongs; qwen3.7-flash, pi, cases 003, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, case 007: the answer has 'Number 5: 189' where 'Number 5: 199' belongs; qwen3.7-flash, pi, case 008: the answer has 'Number 4: 18' where 'Number 4: 19' belongs; qwen3.7-flash, pi, case 010: the answer has 'Number 4: 847' where 'Number 4: 947' belongs; qwen3.7-flash, dsh, case 002: dsh reported no usage for step(s) [14], so the tokens are incomplete; qwen3.7-flash, dsh, case 003: the answer has 'Number 62: 88' where 'Number 62: 68' belongs; qwen3.7-flash, dsh, case 008: the answer has 'Number 4: 18' where 'Number 4: 19' belongs.
+
+\paragraph{shape-scene-qa.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 22,042 & 35,944 & 1,404 & 10/10 & 5.7 \\
+deepseek-v4.1-flash-1017 & codex & 30,810 & 34,276 & 2,251 & 19/20 & 8.3 \\
+deepseek-v4.1-flash-1017 & hermes & 50,458 & 61,295 & 1,444 & 10/10 & 18.3 \\
+deepseek-v4.1-flash-1017 & pi & 2,573 & 9,087 & 946 & 30/30 & 4.2 \\
+deepseek-v4.1-flash-1017 & dsh & 17,677 & 21,648 & 937 & 10/10 & 4.7 \\
+qwen3.7-flash & claude & 9,180 & 22,776 & 958 & 4/10 & 11.9 \\
+qwen3.7-flash & codex & 4,768 & 16,372 & 1,344 & 6/10 & 13.7 \\
+qwen3.7-flash & hermes & 23,648 & 28,773 & 607 & 1/10 & 19.5 \\
+qwen3.7-flash & pi & 1,216 & 6,490 & 1,247 & 8/10 & 11.8 \\
+qwen3.7-flash & dsh & 5,088 & 18,733 & 1,122 & 8/10 & 12.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 008: the answer is ['Answer: big'], not ['Answer: large']; qwen3.7-flash, claude, cases 001, 003, 004, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, claude, case 005: the model sent a tool call with an empty name (HTTP 400); qwen3.7-flash, codex, cases 001, 004, 006, 008: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, hermes, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, pi, case 006: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, pi, case 008: the answer is ['Answer: big'], not ['Answer: large']; qwen3.7-flash, dsh, case 001: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, dsh, case 008: the answer is ['Answer: big'], not ['Answer: large'].
+
+\paragraph{tic-tac-toe-best-move.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 38,157 & 51,734 & 3,926 & 10/10 & 11.6 \\
+deepseek-v4.1-flash-1017 & codex & 29,197 & 32,131 & 3,763 & 20/20 & 10.0 \\
+deepseek-v4.1-flash-1017 & hermes & 54,438 & 64,812 & 3,492 & 10/10 & 50.7 \\
+deepseek-v4.1-flash-1017 & pi & 9,139 & 15,227 & 2,847 & 30/30 & 8.6 \\
+deepseek-v4.1-flash-1017 & dsh & 28,390 & 31,390 & 3,302 & 10/10 & 12.9 \\
+qwen3.7-flash & claude & 54,008 & 66,710 & 6,033 & 4/10 & 71.1 \\
+qwen3.7-flash & codex & 29,408 & 48,659 & 6,237 & 8/10 & 73.8 \\
+qwen3.7-flash & hermes & 42,240 & 59,010 & 4,571 & 3/10 & 55.1 \\
+qwen3.7-flash & pi & 16,864 & 23,533 & 4,654 & 5/10 & 45.0 \\
+qwen3.7-flash & dsh & 36,864 & 55,214 & 6,414 & 8/10 & 61.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3.7-flash, claude, cases 001, 003, 004, 006, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, cases 004, 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, cases 001, 002, 004, 006, 007, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, cases 002, 004, 005, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, dsh, cases 001, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{tsp-map.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 16,576 & 31,723 & 1,369 & 10/10 & 5.3 \\
+deepseek-v4.1-flash-1017 & codex & 14,138 & 16,760 & 1,141 & 20/20 & 3.9 \\
+deepseek-v4.1-flash-1017 & hermes & 25,523 & 35,479 & 862 & 10/10 & 14.8 \\
+deepseek-v4.1-flash-1017 & pi & 1,749 & 6,813 & 906 & 29/30 & 3.5 \\
+deepseek-v4.1-flash-1017 & dsh & 14,374 & 17,038 & 1,025 & 10/10 & 4.5 \\
+qwen3.7-flash & claude & 18,384 & 27,211 & 1,459 & 8/10 & 18.6 \\
+qwen3.7-flash & codex & 10,656 & 19,177 & 1,783 & 9/10 & 18.8 \\
+qwen3.7-flash & hermes & 22,336 & 29,631 & 1,406 & 2/10 & 25.5 \\
+qwen3.7-flash & pi & 1,344 & 5,179 & 2,134 & 7/10 & 19.4 \\
+qwen3.7-flash & dsh & 12,448 & 23,816 & 2,780 & 7/10 & 26.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 005: the route is 714 m, not a shortest one (711 m); qwen3.7-flash, claude, cases 002, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, cases 002, 003, 004, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, cases 001, 003, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, dsh, case 003: the answer is not a Route line and a Length line: ['**', 'Route: North Gate, West Bed, East Bed, Fountain, South Gate, North Gate', 'Length: 682 m']; qwen3.7-flash, dsh, cases 007, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{cinema-seat-map.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 94,579 & 112,427 & 8,467 & 10/10 & 23.5 \\
+deepseek-v4.1-flash-1017 & codex & 102,970 & 111,443 & 10,928 & 20/20 & 30.6 \\
+deepseek-v4.1-flash-1017 & hermes & 148,890 & 163,373 & 7,535 & 10/10 & 36.4 \\
+deepseek-v4.1-flash-1017 & pi & 46,788 & 55,685 & 7,392 & 29/30 & 22.5 \\
+deepseek-v4.1-flash-1017 & dsh & 84,467 & 91,825 & 6,220 & 10/10 & 18.8 \\
+qwen3.7-flash & claude & 120,394 & 154,338 & 8,255 & 2/10 & 92.3 \\
+qwen3.7-flash & codex & 17,280 & 59,470 & 9,304 & 8/10 & 70.3 \\
+qwen3.7-flash & hermes & 28,416 & 36,043 & 1,152 & 0/10 & 22.4 \\
+qwen3.7-flash & pi & 10,688 & 31,484 & 7,738 & 6/10 & 58.8 \\
+qwen3.7-flash & dsh & 41,030 & 85,692 & 9,707 & 7/10 & 76.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 009: the answer is ['Seats: J10, J11'], not ['Seats: H7, H8']; qwen3.7-flash, claude, cases 002, 005, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, claude, case 003: the answer is ['Seats: F5, F6, F7'], not ['Seats: F12, F13, F14']; qwen3.7-flash, claude, case 004: the answer is ['Seats: C5, C6'], not ['Seats: D6, D7']; qwen3.7-flash, claude, case 006: the answer is ['Seats: H8, H9, H10, H11, H12, H13'], not ['Seats: none']; qwen3.7-flash, codex, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 008: the provider's shared rate limit (HTTP 429); qwen3.7-flash, hermes, cases 001, 002, 003, 004, 005, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, case 008: the answer is ['Seats: C5'], not ['Seats: E7']; qwen3.7-flash, pi, case 003: the answer is ['Seats: G1, G2, G3'], not ['Seats: F12, F13, F14']; qwen3.7-flash, pi, case 004: the answer is ['Seats: D5, D6'], not ['Seats: D6, D7']; qwen3.7-flash, pi, case 008: the answer is ['Seats: D4'], not ['Seats: E7']; qwen3.7-flash, pi, case 010: the answer is ['Seats: H5, H6, H7, H8'], not ['Seats: E5, E6, E7, E8']; qwen3.7-flash, dsh, case 005: the answer is ['Seats: F4, F5, F6, F7, F8'], not ['Seats: E4, E5, E6, E7, E8']; qwen3.7-flash, dsh, case 006: the provider's shared rate limit (HTTP 429); qwen3.7-flash, dsh, case 008: the answer is ['Seats: E5'], not ['Seats: E7'].
+
+\paragraph{receipt-top-item.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 4,749 & 26,627 & 830 & 10/10 & 5.4 \\
+deepseek-v4.1-flash-1017 & codex & 11,533 & 17,429 & 967 & 19/20 & 4.8 \\
+deepseek-v4.1-flash-1017 & hermes & 15,373 & 35,757 & 986 & 10/10 & 16.2 \\
+deepseek-v4.1-flash-1017 & pi & 759 & 8,059 & 785 & 27/30 & 4.2 \\
+deepseek-v4.1-flash-1017 & dsh & 13,184 & 16,773 & 668 & 10/10 & 4.8 \\
+qwen3.7-flash & claude & 10,359 & 26,406 & 1,093 & 3/10 & 14.1 \\
+qwen3.7-flash & codex & 6,368 & 17,815 & 1,291 & 10/10 & 13.5 \\
+qwen3.7-flash & hermes & 18,592 & 23,274 & 428 & 0/10 & 16.4 \\
+qwen3.7-flash & pi & 1,856 & 9,144 & 1,051 & 10/10 & 12.7 \\
+qwen3.7-flash & dsh & 6,432 & 19,062 & 874 & 9/10 & 12.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 001: the answer is ['Item: GREEK YOGURT 320Z', 'Cost: 12.87'], not ['Item: GREEK YOGURT 32OZ', 'Cost: 12.87']; deepseek-v4.1-flash-1017, pi, cases 001 (2 runs): the answer is ['Item: GREEK YOGURT 320Z', 'Cost: 12.87'], not ['Item: GREEK YOGURT 32OZ', 'Cost: 12.87']; deepseek-v4.1-flash-1017, pi, case 009: the answer is ['Item: LASAGNA FAMILY SIZE', 'Cost: 16.99'], not ['Item: ATL SALMON FILLET', 'Cost: 20.62']; qwen3.7-flash, claude, cases 001, 002, 004, 006, 007, 008, 009: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, dsh, case 001: the answer is ['Item: GREEK YOGURT 320Z', 'Cost: 12.87'], not ['Item: GREEK YOGURT 32OZ', 'Cost: 12.87'].
+
+\paragraph{photo-editor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 73,178 & 90,095 & 5,105 & 10/10 & 13.7 \\
+deepseek-v4.1-flash-1017 & codex & 54,189 & 58,632 & 5,022 & 20/20 & 13.9 \\
+deepseek-v4.1-flash-1017 & hermes & 101,862 & 113,579 & 3,457 & 10/10 & 25.6 \\
+deepseek-v4.1-flash-1017 & pi & 19,187 & 25,854 & 3,581 & 30/30 & 11.1 \\
+deepseek-v4.1-flash-1017 & dsh & 43,981 & 47,053 & 3,585 & 10/10 & 10.6 \\
+qwen3.7-flash & claude & 46,350 & 55,886 & 2,912 & 1/10 & 39.7 \\
+qwen3.7-flash & codex & 95,546 & 124,718 & 8,433 & 4/10 & 86.7 \\
+qwen3.7-flash & hermes & 27,744 & 34,515 & 860 & 0/10 & 23.6 \\
+qwen3.7-flash & pi & 992 & 3,740 & 480 & 0/10 & 6.0 \\
+qwen3.7-flash & dsh & 5,664 & 15,454 & 787 & 0/10 & 11.1 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3.7-flash, claude, cases 001, 002, 003, 004, 005, 006, 008, 009: the provider rejected an image smaller than 10 pixels (HTTP 400); qwen3.7-flash, claude, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 004: the answer's edits cannot be applied: there may be at most 4 edits, not 5; qwen3.7-flash, codex, cases 005, 006, 007, 010: the provider rejected an image smaller than 10 pixels (HTTP 400); qwen3.7-flash, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, cases 001, 002, 003, 004, 005, 008, 009, 010: the provider rejected an image smaller than 10 pixels (HTTP 400); qwen3.7-flash, hermes, cases 006, 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the provider rejected an image smaller than 10 pixels (HTTP 400); qwen3.7-flash, dsh, cases 001, 002, 003, 004, 005, 006, 008, 009, 010: the provider rejected an image smaller than 10 pixels (HTTP 400); qwen3.7-flash, dsh, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{caption-writer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 22,387 & 37,292 & 1,620 & 10/10 & 6.3 \\
+deepseek-v4.1-flash-1017 & codex & 21,408 & 24,825 & 2,038 & 20/20 & 6.2 \\
+deepseek-v4.1-flash-1017 & hermes & 38,502 & 49,184 & 1,131 & 9/10 & 15.0 \\
+deepseek-v4.1-flash-1017 & pi & 5,239 & 9,097 & 1,191 & 30/30 & 4.2 \\
+deepseek-v4.1-flash-1017 & dsh & 19,546 & 21,772 & 1,095 & 10/10 & 6.0 \\
+qwen3.7-flash & claude & 45,664 & 66,390 & 4,512 & 9/10 & 44.3 \\
+qwen3.7-flash & codex & 21,696 & 38,052 & 3,764 & 9/10 & 39.8 \\
+qwen3.7-flash & hermes & 34,944 & 46,676 & 2,064 & 10/10 & 32.2 \\
+qwen3.7-flash & pi & 3,680 & 16,287 & 4,214 & 9/10 & 33.5 \\
+qwen3.7-flash & dsh & 11,520 & 29,348 & 3,142 & 10/10 & 30.5 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, hermes, case 004: the clue 'white in row 1' is also true of heart\_whole.png; qwen3.7-flash, claude, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, case 010: the clue 'yellow anywhere' is also true of tree\_plain.png; qwen3.7-flash, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+
+\paragraph{svg-chart-qa.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 19,840 & 35,941 & 1,094 & 9/10 & 5.2 \\
+deepseek-v4.1-flash-1017 & codex & 19,750 & 23,821 & 1,108 & 20/20 & 4.8 \\
+deepseek-v4.1-flash-1017 & hermes & 30,221 & 41,302 & 676 & 10/10 & 15.3 \\
+deepseek-v4.1-flash-1017 & pi & 3,925 & 9,612 & 772 & 30/30 & 3.7 \\
+deepseek-v4.1-flash-1017 & dsh & 20,979 & 24,143 & 767 & 10/10 & 4.5 \\
+qwen3.7-flash & claude & 42,344 & 52,678 & 2,328 & 3/10 & 27.0 \\
+qwen3.7-flash & codex & 28,800 & 42,165 & 3,109 & 7/10 & 32.1 \\
+qwen3.7-flash & hermes & 20,064 & 24,542 & 534 & 1/10 & 18.4 \\
+qwen3.7-flash & pi & 2,688 & 8,409 & 1,364 & 0/10 & 14.4 \\
+qwen3.7-flash & dsh & 14,592 & 25,187 & 1,802 & 7/10 & 19.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, claude, case 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, claude, cases 001, 002, 003, 006, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, codex, cases 002, 003: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, codex, case 008: RunnerError: codex failed: Expecting ',' delimiter: line 1 column 1111 (char 1110); qwen3.7-flash, hermes, cases 001, 002, 003, 004, 005, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, pi, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply; qwen3.7-flash, dsh, cases 003, 004, 010: no \textless{}answer\textgreater{} block in the final reply.
+
+\paragraph{puzzle-solver.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 31,155 & 45,231 & 2,555 & 9/10 & 8.3 \\
+deepseek-v4.1-flash-1017 & codex & 27,283 & 30,989 & 2,836 & 19/20 & 8.1 \\
+deepseek-v4.1-flash-1017 & hermes & 47,066 & 57,448 & 1,724 & 10/10 & 16.4 \\
+deepseek-v4.1-flash-1017 & pi & 4,745 & 10,151 & 1,650 & 29/30 & 5.5 \\
+deepseek-v4.1-flash-1017 & dsh & 22,925 & 25,125 & 1,724 & 10/10 & 6.2 \\
+qwen3.7-flash & claude & 29,220 & 39,129 & 4,076 & 6/10 & 43.6 \\
+qwen3.7-flash & codex & 28,864 & 44,660 & 4,959 & 6/10 & 46.7 \\
+qwen3.7-flash & hermes & 52,736 & 67,781 & 3,967 & 8/10 & 54.8 \\
+qwen3.7-flash & pi & 14,016 & 23,919 & 5,937 & 5/10 & 55.7 \\
+qwen3.7-flash & dsh & 8,576 & 16,847 & 3,092 & 8/10 & 30.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, claude, case 005: the pieces that fill the gap are ['A'], not ['none']; deepseek-v4.1-flash-1017, codex, case 001: the pieces that fill the gap are ['B'], not ['none']; deepseek-v4.1-flash-1017, pi, case 009: the pieces that fill the gap are ['none'], not ['D']; qwen3.7-flash, claude, cases 002, 007, 008, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, codex, cases 002, 004, 006, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, hermes, cases 002, 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, case 001: the pieces that fill the gap are ['B'], not ['none']; qwen3.7-flash, pi, cases 002, 004, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3.7-flash, pi, case 005: the pieces that fill the gap are ['A'], not ['none']; qwen3.7-flash, dsh, cases 007, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.

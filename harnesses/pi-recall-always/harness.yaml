@@ -1,0 +1,6 @@
+# pi-recall's ablation without the LSH gate: the same recall tool and library (copies of harnesses/pi-recall/), but
+# recall always returns the program of the most similar past message of the skill, however different it is.
+base: pi
+system_prompt: Instead of reading a skill's SKILL.md, call the recall tool first, with the skill's name and the user's message copied exactly as they wrote it. It returns the skill's full instructions and, if the same request was answered correctly before, the verified program that answered it, to check against this request and reuse. The skill's rules and output format decide the answer.
+mcp_servers:
+  recall: {command: python3, args: [./recall_server.py, ./library.json, --always]}

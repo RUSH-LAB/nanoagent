@@ -1,0 +1,48 @@
+{
+ "versions": {
+  "006": "0.167.0+8963e7b9",
+  "007": "0.167.0+ec6d32b5",
+  "008": "0.167.0+0ad083dd",
+  "009": "0.167.0+370a75e7",
+  "010": "0.167.0+073f7c8d"
+ },
+ "memory": {
+  "006": {
+   "programs": 639,
+   "entries": 333,
+   "candidates": 2681,
+   "pairs": 203841
+  },
+  "007": {
+   "programs": 808,
+   "entries": 436,
+   "candidates": 4182,
+   "pairs": 326028
+  },
+  "008": {
+   "programs": 981,
+   "entries": 547,
+   "candidates": 6031,
+   "pairs": 480690
+  },
+  "009": {
+   "programs": 1161,
+   "entries": 674,
+   "candidates": 7853,
+   "pairs": 673380
+  },
+  "010": {
+   "programs": 1330,
+   "entries": 793,
+   "candidates": 9698,
+   "pairs": 883785
+  }
+ },
+ "audit": {
+  "006": true,
+  "007": true,
+  "008": true,
+  "009": true,
+  "010": true
+ }
+}
