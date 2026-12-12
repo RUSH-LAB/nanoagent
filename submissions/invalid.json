@@ -149,6 +149,11 @@
     "category": "not made fair",
     "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
   },
+  "gap-backtest": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "it repeats concept-gap-detection by the same author with only a year filter added (find the gaps up to one year, then count the papers after it), so it is no new request, and it reads the same invented tagger data that no real source publishes"
+  },
   "git-bisect-forensics": {
     "valid": false,
     "category": "not natural without a repository",
