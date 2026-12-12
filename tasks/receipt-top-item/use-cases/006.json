@@ -1,0 +1,7 @@
+{
+  "prompt": "Hosted a wine and cheese night for my book club and I'm trying to work out what to ask people to chip in on next time. Here's the receipt from the specialty shop. What was the priciest thing I bought?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/006/receipt.jpg"
+  }
+}

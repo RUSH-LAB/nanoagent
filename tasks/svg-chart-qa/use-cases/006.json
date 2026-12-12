@@ -1,0 +1,7 @@
+{
+  "prompt": "My brother-in-law swears the Leafs have won fourteen Stanley Cups and won't let it go. I dug up this chart of the most successful franchises but whoever made it left the numbers off the bars, there's just the axis. How many Cups does it actually give Toronto?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "chart.svg": "use-cases/files/006/chart.svg"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My son is stuck on his maths homework. The question under the picture is \"How many triangles are below the big green square?\" I've taken a photo of the page. What's the answer?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "homework.png": "use-cases/files/006/homework.png"
+  }
+}

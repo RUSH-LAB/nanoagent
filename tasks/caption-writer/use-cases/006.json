@@ -1,0 +1,8 @@
+{
+  "prompt": "Working on the orchard stage tonight. Players are supposed to pick the apple that doesn't have a worm in it, that's good_apple.png, and wormy_apple.png sits next to it. What should the clue say?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "good_apple.png": "use-cases/files/006/good_apple.png",
+    "wormy_apple.png": "use-cases/files/006/wormy_apple.png"
+  }
+}

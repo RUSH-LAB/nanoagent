@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from our QA lead: \"Level 47 looks unwinnable on the latest build. Everything I tried either left a hole or stuck out.\" I counted, and a few of the pieces have exactly as many blocks as the gap has empty squares, so I think she just missed one. Which piece fills it? Level attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "level_47.txt": "use-cases/files/009/level_47.txt"
+  }
+}

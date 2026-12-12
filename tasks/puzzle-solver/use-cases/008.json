@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm rebalancing the early levels. Level 9 is meant to be a gentle one where you have a few options, but I redrew some of the pieces last week and I'm no longer sure which of them still work. Could you list every piece that completes the board? I've attached the level.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "level_09.txt": "use-cases/files/008/level_09.txt"
+  }
+}

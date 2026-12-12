@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, it's Mia from art. For the aquarium level I just flipped the fish, so now there's fish_left.png and fish_right.png and honestly they look the same apart from which way they're swimming. The answer is the one swimming left. Is there even a clue that can tell them apart? If there is, what would you put?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "fish_left.png": "use-cases/files/009/fish_left.png",
+    "fish_right.png": "use-cases/files/009/fish_right.png"
+  }
+}

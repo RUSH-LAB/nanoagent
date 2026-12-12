@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm O in a game of 4 by 4 tic tac toe, four in a row to win, and I think I'm in trouble. From the top, the first row is X, two blanks, then O. Second row is O, X, a blank, O. Third row is X, X and two blanks. Bottom row is O, X and two blanks. It's my turn. What's my best move?",
+  "verifier": "verifiers/verifier_009.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "We adopted a second dog a couple of months ago and honestly the pet store runs are getting out of hand. I took a picture of the receipt from my last trip. What's the one thing I spent the most on?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/008/receipt.jpg"
+  }
+}
