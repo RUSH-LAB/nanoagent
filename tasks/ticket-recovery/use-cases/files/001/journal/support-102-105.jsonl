@@ -1,0 +1,4 @@
+{"sequence":102,"state":"committed","changes":[{"op":"upsert","ticket_id":"INC-48217","subject":"Mailbox handoff request","status":"open","assignee":""}]}
+{"sequence":103,"state":"committed","changes":[{"op":"delete","ticket_id":"INC-48214"}]}
+{"sequence":104,"state":"committed","changes":[{"op":"upsert","ticket_id":"INC-48213","subject":"Invoice PDF fails to render","status":"open","assignee":"Tori Blair"}]}
+{"sequence":105,"state":"committed","changes":[{"op":"delete","ticket_id":"INC-48217"}]}

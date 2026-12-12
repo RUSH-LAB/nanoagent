@@ -1,0 +1,7 @@
+{
+  "prompt": "We got this export back from a kiosk after a power cut. See if it can go into the new ordering system. If the file is blocked, give me the record we need to pull from the backup.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/007/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_007.py"
+}

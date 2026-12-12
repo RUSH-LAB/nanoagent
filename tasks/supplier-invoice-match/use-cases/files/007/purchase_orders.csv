@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-59035,10,PRAIRIE-SAFETY,50,2595
+PO-59035,20,PRAIRIE-SAFETY,6,18900

@@ -1,0 +1,9 @@
+{
+  "prompt": "Could you see if anyone needs follow-up from the Richmond tracking batch? I attached the carrier handoff, the customer export and the adapter events.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/001/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/001/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/001/adapter_events.jsonl"
+  }
+}

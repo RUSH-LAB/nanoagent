@@ -1,0 +1,2 @@
+{"sequence":2,"state":"committed","changes":[{"op":"upsert","ticket_id":"ONB-144","subject":"Request welcome packet","status":"closed","assignee":"Ren Wong"}]}
+{"sequence":1,"state":"committed","changes":[{"op":"upsert","ticket_id":"ONB-144","subject":"Request welcome packet","status":"open","assignee":"Ren Wong"}]}

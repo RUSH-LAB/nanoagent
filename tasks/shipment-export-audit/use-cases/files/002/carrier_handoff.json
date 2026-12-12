@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "BAY-0723",
+    "shipments": [
+      {
+        "shipment_id": "PCL-314017",
+        "carrier_status": "created"
+      },
+      {
+        "shipment_id": "PCL-314114",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-314962",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

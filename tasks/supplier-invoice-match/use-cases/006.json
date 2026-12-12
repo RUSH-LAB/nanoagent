@@ -1,0 +1,10 @@
+{
+  "prompt": "We voided the first bill when the supplier sent the wrong paperwork. Here is the replacement and the exports for the close. Please tell me which lines we can release.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/006/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/006/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/006/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/006/pending_invoice_lines.csv"
+  }
+}

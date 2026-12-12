@@ -1,0 +1,5 @@
+movement_id,po_id,po_line,movement,quantity,status
+GR-91152,PO-59144,10,receipt,20,posted
+RT-1341,PO-59144,10,return,6,pending
+GR-91152,PO-59144,20,receipt,16,posted
+RT-1334,PO-59144,20,return,5,posted

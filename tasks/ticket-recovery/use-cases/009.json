@@ -1,0 +1,11 @@
+{
+  "prompt": "Both scheduling mirrors exported their backups and the archive spans overlap. Please restore the queue through commit 612 and leave the manifest so we can trace which copy you used.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/009/backup_catalog.csv",
+    "snapshots/scheduling-west-610.csv": "use-cases/files/009/snapshots/scheduling-west-610.csv",
+    "snapshots/scheduling-east-610.csv": "use-cases/files/009/snapshots/scheduling-east-610.csv",
+    "journal/mirror-west.jsonl": "use-cases/files/009/journal/mirror-west.jsonl",
+    "journal/mirror-east.jsonl": "use-cases/files/009/journal/mirror-east.jsonl"
+  }
+}

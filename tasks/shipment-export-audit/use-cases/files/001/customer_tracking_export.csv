@@ -1,0 +1,4 @@
+batch_id,shipment_id,tracking_status
+RIC-0617,PCL-208174,pending
+RIC-0617,PCL-208492,moving
+RIC-0617,PCL-209131,delivered

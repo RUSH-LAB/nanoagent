@@ -1,0 +1,2 @@
+{"sequence":3131,"state":"committed","changes":[{"op":"delete","ticket_id":"HD-6281"},{"op":"upsert","ticket_id":"HD-6281","subject":"Scanner profile keeps resetting after reboot","status":"open","assignee":""},{"op":"delete","ticket_id":"HD-6290"}]}
+{"sequence":3132,"state":"committed","changes":[{"op":"upsert","ticket_id":"HD-6308","subject":"Badge reader stalls on second tap","status":"pending","assignee":"Ada Ramos"}]}

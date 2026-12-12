@@ -1,0 +1,6 @@
+batch_id,shipment_id,tracking_status
+OMA-0924A,PCL-634071,moving
+OMA-0924A,PCL-634970,pending
+OMA-0924B,PCL-634071,delivered
+OMA-0924B,PCL-634970,pending
+OMA-0923Z,PCL-634552,moving

@@ -1,0 +1,2 @@
+{"event_id":"ev-p19a","timestamp_utc":"2026-08-19T15:00:02Z","batch_id":"PHX-0819","shipment_id":"PCL-517050","event":"status_fallback","reason_code":"stale_status_cache"}
+{"event_id":"ev-p19b","timestamp_utc":"2026-08-19T15:00:33Z","batch_id":"PHX-0819","shipment_id":"PCL-517050","event":"status_fallback","reason_code":"unknown_carrier_status"}

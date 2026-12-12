@@ -1,0 +1,14 @@
+{
+  "prompt": "Billing CI hit a lockfile error after the workflow rewrite. Please put the setup and checks back into the supported sequence so builds use the committed dependency versions.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/007/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/007/CONTRIBUTING.md",
+    "apps/billing/README.md": "use-cases/files/007/apps/billing/README.md",
+    "apps/billing/pyproject.toml": "use-cases/files/007/apps/billing/pyproject.toml",
+    "apps/billing/src/billing_cli/__init__.py": "use-cases/files/007/apps/billing/src/billing_cli/__init__.py",
+    "apps/billing/tests/test_billing_cli.py": "use-cases/files/007/apps/billing/tests/test_billing_cli.py",
+    "apps/billing/uv.lock": "use-cases/files/007/apps/billing/uv.lock",
+    "ci-failure.log": "use-cases/files/007/ci-failure.log"
+  }
+}

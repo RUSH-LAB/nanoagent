@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-58104,10,LONESTAR-ELEC,24,1845
+PO-58104,20,LONESTAR-ELEC,12,2370

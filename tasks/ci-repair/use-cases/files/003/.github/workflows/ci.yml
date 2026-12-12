@@ -1,0 +1,19 @@
+name: CI checks
+on:
+- push
+- pull_request
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ingest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: astral-sh/setup-uv@main
+    - run: uv sync --frozen --extra dev
+    - run: uv run --frozen pytest tests -q
+    - run: uv run --frozen ruff check src
+    - run: uv build --offline --no-build-isolation

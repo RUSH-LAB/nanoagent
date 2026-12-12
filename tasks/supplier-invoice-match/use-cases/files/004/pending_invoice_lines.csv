@@ -1,0 +1,3 @@
+invoice_id,invoice_line,supplier_id,po_id,po_line,quantity,unit_price_cents
+GP-71264,1,GULF-PAPER,PO-58565,10,50,2150
+GP-71264,2,GULF-PAPER,PO-58565,20,15,3575

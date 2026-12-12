@@ -1,0 +1,2 @@
+{"event_id":"ev-n04a","timestamp_utc":"2026-08-04T13:42:02Z","batch_id":"NSH-0804","shipment_id":"PCL-462756","event":"duplicate_insert","reason_code":"publish_ack_lost"}
+{"event_id":"ev-n04b","timestamp_utc":"2026-08-04T13:42:07Z","batch_id":"NSH-0804","shipment_id":"PCL-463661","event":"publish_retry","reason_code":"publish_ack_lost"}

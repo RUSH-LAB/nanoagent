@@ -1,0 +1,11 @@
+{
+  "prompt": "Could you prepare a copy of the hardware queue at sequence 8932? We need the restored ticket CSV and backup manifest for the incident review.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/006/backup_catalog.csv",
+    "snapshots/hardware-8932.csv": "use-cases/files/006/snapshots/hardware-8932.csv",
+    "snapshots/hardware-8934.csv": "use-cases/files/006/snapshots/hardware-8934.csv",
+    "journal/hardware-old.jsonl": "use-cases/files/006/journal/hardware-old.jsonl",
+    "journal/hardware-new.jsonl": "use-cases/files/006/journal/hardware-new.jsonl"
+  }
+}

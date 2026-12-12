@@ -1,0 +1,6 @@
+Run uv run --frozen pytest tests/unit -q
+18 passed in 0.21s
+Post-run summary
+Unit suite: success
+Integration suite: no step found in job
+The board requires both suites for export changes.

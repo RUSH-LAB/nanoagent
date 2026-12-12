@@ -1,0 +1,10 @@
+{
+  "prompt": "Could you review the warehouse invoices in this close? One came over from a different supplier account and I want to make sure we hold anything that does not match.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/005/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/005/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/005/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/005/pending_invoice_lines.csv"
+  }
+}

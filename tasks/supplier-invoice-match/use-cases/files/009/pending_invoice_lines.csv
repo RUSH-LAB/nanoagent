@@ -1,0 +1,4 @@
+invoice_id,invoice_line,supplier_id,po_id,po_line,quantity,unit_price_cents
+RR-7921,1,RED-RIVER-MRO,PO-59328,10,0,1470
+RR-7921,2,RED-RIVER-MRO,PO-59328,20,-2,4250
+RR-7921,3,RED-RIVER-MRO,PO-59328,30,4,6500

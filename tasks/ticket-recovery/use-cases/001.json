@@ -1,0 +1,11 @@
+{
+  "prompt": "The ticket import went wrong after commit 104. Can you use the attached backups and journal exports to restore the support queue through that commit and leave the recovery manifest for the incident record?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/001/backup_catalog.csv",
+    "snapshots/support-105.csv": "use-cases/files/001/snapshots/support-105.csv",
+    "snapshots/support-100.csv": "use-cases/files/001/snapshots/support-100.csv",
+    "journal/support-101-102.jsonl": "use-cases/files/001/journal/support-101-102.jsonl",
+    "journal/support-102-105.jsonl": "use-cases/files/001/journal/support-102-105.jsonl"
+  }
+}

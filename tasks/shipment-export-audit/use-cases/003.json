@@ -1,0 +1,9 @@
+{
+  "prompt": "Two agents flagged tracking entries that appear twice. I need a clean follow-up list for the Nashville batch before we contact anyone.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/003/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/003/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/003/adapter_events.jsonl"
+  }
+}

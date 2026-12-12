@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-58210,10,BAYLAB,100,425
+PO-58210,20,BAYLAB,40,575

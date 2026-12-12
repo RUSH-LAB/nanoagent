@@ -1,0 +1,2 @@
+{"sequence":14788,"state":"committed","changes":[{"op":"upsert","ticket_id":"FLD-5509","subject":"Replacement badge request","status":"open","assignee":"Meg Roy"}]}
+{"sequence":14789,"state":"committed","changes":[{"op":"upsert","ticket_id":"FLD-5501","subject":"Tech unable to open job","status":"closed","assignee":"Miro Santos"}]}

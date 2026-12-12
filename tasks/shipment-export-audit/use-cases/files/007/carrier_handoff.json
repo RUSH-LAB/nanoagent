@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "ALB-1008",
+    "shipments": [
+      {
+        "shipment_id": "PCL-751104",
+        "carrier_status": "delivered"
+      },
+      {
+        "shipment_id": "PCL-751772",
+        "carrier_status": "created"
+      },
+      {
+        "shipment_id": "PCL-752081",
+        "carrier_status": "in_transit"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "prompt": "I suspect the Omaha export pulled in a parcel from a different batch. Please review the affected handoffs and say which tracking entries Support should follow up on.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/006/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/006/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/006/adapter_events.jsonl"
+  }
+}

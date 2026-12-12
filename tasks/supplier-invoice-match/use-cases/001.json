@@ -1,0 +1,10 @@
+{
+  "prompt": "Can you check the pending bills from the electrical supplier before we release the payment batch? The purchasing and warehouse exports are attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/001/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/001/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/001/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/001/pending_invoice_lines.csv"
+  }
+}

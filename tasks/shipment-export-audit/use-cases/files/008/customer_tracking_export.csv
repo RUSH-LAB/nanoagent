@@ -1,0 +1,4 @@
+batch_id,shipment_id,tracking_status
+BWI-1016O,PCL-786124,pending
+BWI-1016O,PCL-786541,moving
+BWI-1016R,PCL-787336,delivered

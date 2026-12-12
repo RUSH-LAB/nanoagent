@@ -1,0 +1,7 @@
+{
+  "prompt": "We've attached the Montréal distributor export for onboarding. Could you prepare the import database? There are a few complimentary samples and their warehouse labels use the local spelling.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/004/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_004.py"
+}
