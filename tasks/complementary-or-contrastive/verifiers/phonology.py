@@ -87,18 +87,20 @@ def fits(environment, special, elsewhere, words):
 
 
 def rules(words, a, b):
-    """{(special, environment): S, or None for a position} of every rule that fits all the words."""
+    """{(special, environment): (the sounds every S holds, the sounds no S holds), or None for a position} of every
+    family of rules that fits all the words."""
     found = {}
     for environment in ENVIRONMENTS:
         for special, elsewhere in ((a, b), (b, a)):
             fit = fits(environment, special, elsewhere, words)
             if fit is not None:
-                found[special, environment] = None if fit is True else frozenset(fit[0])
+                found[special, environment] = None if fit is True else fit
     return found
 
 
 def predictions(words, a, b, blank):
-    """Every sound some rule fitting all the words gives the blank, over every environment, direction and S."""
+    """Every sound some rule fitting all the words gives the blank, over every environment, direction and S: an S that
+    fits holds every context of special and none of elsewhere, and may or may not hold a context the words never show."""
     predicted = set()
     slot = blank.index(BLANK)
     for environment in ENVIRONMENTS:
@@ -118,8 +120,8 @@ def predictions(words, a, b, blank):
     return predicted
 
 
-def environment_line(special, environment, sounds_):
-    return " ".join(["Environment:", special, environment, *sorted(sounds_ or ())])
+def environment_line(special, environment, fit):
+    return " ".join(["Environment:", special, environment, *sorted(fit[0] if fit else ())])
 
 
 def solve(shown, blanks, a, b):
@@ -130,7 +132,7 @@ def solve(shown, blanks, a, b):
     fitting = rules(shown, a, b)
     if not fitting:
         raise ValueError(f"no minimal pair and no environment fits {a} and {b}")
-    special, environment = min(fitting, key=lambda rule: (len(fitting[rule] or ()), rule))
+    special, environment = min(fitting, key=lambda rule: (len(fitting[rule][0]) if fitting[rule] else 0, rule))
     lines = ["Distribution: complementary", environment_line(special, environment, fitting[special, environment])]
     for blank in blanks:
         predicted = predictions(shown, a, b, blank)
@@ -148,15 +150,16 @@ def answer_lines(run):
 
 
 def environment_fits(line, fitting):
-    """Whether an Environment line states a rule that fits: its sound, environment and, for before and after, S exactly."""
+    """Whether an Environment line states a rule that fits: its sound and environment, and for before and after an S
+    that holds every sound found next to that target and none found next to the other."""
     words = line.removeprefix("Environment: ").split()
     if not line.startswith("Environment: ") or len(words) < 2:
         return False
     special, environment, listed = words[0], words[1], words[2:]
     if (special, environment) not in fitting:
         return False
-    stated = fitting[special, environment]
-    return not listed if stated is None else len(listed) == len(set(listed)) and set(listed) == stated
+    fit = fitting[special, environment]
+    return not listed if fit is None else bool(listed) and fit[0] <= set(listed) and not fit[1] & set(listed)
 
 
 def check(run, expected, pairs, fitting):
@@ -177,8 +180,8 @@ def check(run, expected, pairs, fitting):
     if len(lines) != len(expected):
         return {"correct": False, "reason": f"the answer has {len(lines)} lines, not {len(expected)}: {lines!r}"}
     if not environment_fits(lines[1], fitting):
-        stated = sorted(environment_line(special, environment, s) for (special, environment), s in fitting.items())
-        return {"correct": False, "reason": f"{lines[1]!r} states no environment that fits the shown words: {stated!r}"}
+        stated = sorted(environment_line(special, environment, fit) for (special, environment), fit in fitting.items())
+        return {"correct": False, "reason": f"{lines[1]!r} states no environment that fits the shown words, such as {stated!r}"}
     wrong = [(got, want) for got, want in zip(lines[2:], expected[2:]) if got != want]
     if wrong:
         return {"correct": False, "reason": f"the filled-in word {wrong[0][0]!r} should be {wrong[0][1]!r}"}

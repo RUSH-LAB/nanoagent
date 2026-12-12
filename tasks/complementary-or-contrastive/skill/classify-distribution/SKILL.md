@@ -24,7 +24,7 @@ With no minimal pair, A and B are in **complementary distribution**: one of them
 - word-initially;
 - word-finally.
 
-The environment must hold for every occurrence of one target in the shown words and for no occurrence of the other. For "before", S is exactly the sounds that come right after that target in the shown words, and for "after", exactly the sounds right before it: list them all and nothing else, never a class name like "vowels". A target found at the end of a shown word can't be the one that is "before" S, and one found at the start of a shown word can't be the one that is "after" S.
+The environment must hold for every occurrence of one target in the shown words and for no occurrence of the other. For "before", S must hold every sound that comes right after that target in the shown words and none that comes right after the other target; for "after", likewise with the sounds right before them. Beyond that S is yours to choose: S may name all the vowels a e i o u even if no shown word has the target before o, as long as no shown word has the other target before o. Write S out sound by sound, never as a class name like "vowels". A target found at the end of a shown word can't be the one that is "before" S, and one found at the start of a shown word can't be the one that is "after" S.
 
 ## 3. Fill in the held-out words
 
@@ -35,7 +35,7 @@ Put the target that has the environment in every blank that is in it, and the ot
 End your reply with `<answer>` on a line of its own, then the lines below, then `</answer>` on a line of its own. Write the sounds and words exactly as the problem writes them.
 
 - Contrastive: `Distribution: contrastive`, then `Minimal pair: <word> <word>` with one minimal pair of shown words.
-- Complementary: `Distribution: complementary`, then `Environment: <target> <environment>`, then one line per held-out word, in the order the problem gives them, each the whole word with its blank filled in. `<environment>` is `before` or `after` followed by every sound of S, separated by spaces, in any order, or `word-initially` or `word-finally`. If more than one environment fits the shown words, give any one of them.
+- Complementary: `Distribution: complementary`, then `Environment: <target> <environment>`, then one line per held-out word, in the order the problem gives them, each the whole word with its blank filled in. `<environment>` is `before` or `after` followed by the sounds of S, separated by spaces, in any order, or `word-initially` or `word-finally`. If more than one environment fits the shown words, give any one of them.
 
 For example:
 
