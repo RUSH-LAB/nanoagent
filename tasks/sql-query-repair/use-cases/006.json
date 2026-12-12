@@ -1,0 +1,8 @@
+{
+  "prompt": "Our student council election has three positions, each with two candidates. The attached query is supposed to retrieve the completed ballot for voter 1042, but it leaves out positions where the voter did not select a candidate. Could you fix the query using the attached SQLite database? The report should include one row for each position, with the columns position_id, position_name, and selected_candidate_id. Leave the selected candidate ID as NULL for unanswered positions. If the voter's registration is unconfirmed, the query should return no rows.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "student_council_election.db": "use-cases/files/006/student_council_election.db",
+    "voter_ballot.sql": "use-cases/files/006/voter_ballot.sql"
+  }
+}

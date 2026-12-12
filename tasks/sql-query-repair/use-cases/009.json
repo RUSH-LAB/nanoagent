@@ -1,0 +1,9 @@
+{
+  "prompt": "Our monthly visitor report stopped working correctly after a database update. The older database stores visit dates without times, while the newer version includes the time of each visit. The current query misses some visits on the last day of the month. I've attached the query and both SQLite database versions. Could you provide one corrected query that works when run independently against either database? The report should count every visit from September 1 through September 30, 2026, inclusive, grouped by location. Include locations with no visits during that period, showing a count of zero. The required columns are location_id, location_name, and visit_count.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "visits_before_update.db": "use-cases/files/009/visits_before_update.db",
+    "visits_after_update.db": "use-cases/files/009/visits_after_update.db",
+    "monthly_visits.sql": "use-cases/files/009/monthly_visits.sql"
+  }
+}
