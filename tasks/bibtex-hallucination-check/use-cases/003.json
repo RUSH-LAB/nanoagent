@@ -1,8 +1,8 @@
 {
-  "prompt": "check llm_output.bib against reference.bib, real or hallucinated for each key please",
+  "prompt": "check llm_output.bib against library.bib, real or hallucinated for each entry please",
   "verifier": "verifiers/verifier_003.py",
   "files": {
-    "reference.bib": "use-cases/files/003/reference.bib",
-    "llm_output.bib": "use-cases/files/003/raw.bib"
+    "library.bib": "use-cases/files/003/library.bib",
+    "llm_output.bib": "use-cases/files/003/llm_output.bib"
   }
 }
