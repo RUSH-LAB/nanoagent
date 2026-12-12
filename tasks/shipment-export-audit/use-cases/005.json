@@ -1,0 +1,9 @@
+{
+  "prompt": "There was a problem in the Spokane export and the trace we got back is patchy. Could you put together the shipment follow-up list from what we have?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/005/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/005/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/005/adapter_events.jsonl"
+  }
+}

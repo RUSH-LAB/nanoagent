@@ -1,0 +1,2 @@
+{"sequence":8933,"state":"committed","changes":[{"op":"upsert","ticket_id":"HW-2907","subject":"Loaner display cable missing","status":"closed","assignee":"Gabe Long"}]}
+{"sequence":8934,"state":"committed","changes":[{"op":"delete","ticket_id":"HW-2899"}]}

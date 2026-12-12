@@ -1,0 +1,14 @@
+{
+  "prompt": "CI for telemetry has been red since we moved the package. Please fix the workflow in this checkout so we can merge the move. I saved the failed run log.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/001/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/001/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/001/ci-failure.log",
+    "services/metrics/README.md": "use-cases/files/001/services/metrics/README.md",
+    "services/metrics/pyproject.toml": "use-cases/files/001/services/metrics/pyproject.toml",
+    "services/metrics/src/telemetry_rollups/__init__.py": "use-cases/files/001/services/metrics/src/telemetry_rollups/__init__.py",
+    "services/metrics/tests/test_telemetry_rollups.py": "use-cases/files/001/services/metrics/tests/test_telemetry_rollups.py",
+    "services/metrics/uv.lock": "use-cases/files/001/services/metrics/uv.lock"
+  }
+}

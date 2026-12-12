@@ -1,0 +1,10 @@
+{
+  "prompt": "The pending invoice export might be empty after we moved the last batch. Would you run the review anyway so I have the close file?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/010/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/010/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/010/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/010/pending_invoice_lines.csv"
+  }
+}

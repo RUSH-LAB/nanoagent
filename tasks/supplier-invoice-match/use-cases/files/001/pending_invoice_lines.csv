@@ -1,0 +1,3 @@
+invoice_id,invoice_line,supplier_id,po_id,po_line,quantity,unit_price_cents
+LS-60471,1,LONESTAR-ELEC,PO-58104,10,24,1845
+LS-60471,2,LONESTAR-ELEC,PO-58104,20,12,2370

@@ -1,0 +1,10 @@
+{
+  "prompt": "The on-call note says commit 4098 was the requested handoff for the account queue. Can you confirm it is recoverable from the snapshots and export the result and manifest?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/005/backup_catalog.csv",
+    "snapshots/accounts-4095.csv": "use-cases/files/005/snapshots/accounts-4095.csv",
+    "journal/accounts-4096-4097.jsonl": "use-cases/files/005/journal/accounts-4096-4097.jsonl",
+    "journal/accounts-tail.jsonl": "use-cases/files/005/journal/accounts-tail.jsonl"
+  }
+}

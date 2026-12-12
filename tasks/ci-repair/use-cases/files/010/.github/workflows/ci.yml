@@ -1,0 +1,28 @@
+name: CI checks
+on:
+- push
+- pull_request
+permissions:
+  contents: read
+jobs:
+  test_and_lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reports
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+    - run: uv sync --frozen --extra dev
+    - run: uv run --frozen pytest tests -q
+    - run: uv run --frozen ruff check src
+  wheel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: exports
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+    - run: uv sync --frozen --extra dev
+    - run: uv build --offline --no-build-isolation

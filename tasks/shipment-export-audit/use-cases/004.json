@@ -1,0 +1,9 @@
+{
+  "prompt": "The Phoenix team says delivered parcels still showed as moving in the customer export. Please tell Support which shipments to check.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/004/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/004/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/004/adapter_events.jsonl"
+  }
+}

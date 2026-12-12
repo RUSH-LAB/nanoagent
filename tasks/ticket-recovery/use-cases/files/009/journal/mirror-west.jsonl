@@ -1,0 +1,2 @@
+{"sequence":612,"state":"committed","changes":[{"op":"upsert","ticket_id":"SCH-3881","subject":"Calendar not showing weekend rota","status":"closed","assignee":"Em Avila"}]}
+{"sequence":611,"state":"committed","changes":[{"op":"upsert","ticket_id":"SCH-3886","subject":"Swap Saturday opening coverage","status":"open","assignee":"Leo Webb"}]}

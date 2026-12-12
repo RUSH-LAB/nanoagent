@@ -1,0 +1,2 @@
+{"sequence":2200,"state":"committed","changes":[{"op":"upsert","ticket_id":"BIL-6715","subject":"Credit memo not in statement","status":"open","assignee":"Veronica Lam"}]}
+{"sequence":2201,"state":"committed","changes":[{"op":"upsert","ticket_id":"BIL-6712","subject":"Incorrect billing contact","status":"closed","assignee":"Noel Park"}]}

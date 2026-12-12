@@ -1,0 +1,15 @@
+[
+  {
+    "batch_id": "TCM-1103",
+    "shipments": [
+      {
+        "shipment_id": "PCL-843168",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-843739",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

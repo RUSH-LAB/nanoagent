@@ -1,0 +1,14 @@
+{
+  "prompt": "The expense import workflow was blocked by our action pinning policy. Can you repair it using the pins in the contribution guide? I attached the annotation from the failed run.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/003/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/003/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/003/ci-failure.log",
+    "ingest/README.md": "use-cases/files/003/ingest/README.md",
+    "ingest/pyproject.toml": "use-cases/files/003/ingest/pyproject.toml",
+    "ingest/src/expense_ingest/__init__.py": "use-cases/files/003/ingest/src/expense_ingest/__init__.py",
+    "ingest/tests/test_expense_ingest.py": "use-cases/files/003/ingest/tests/test_expense_ingest.py",
+    "ingest/uv.lock": "use-cases/files/003/ingest/uv.lock"
+  }
+}

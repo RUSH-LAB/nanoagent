@@ -1,0 +1,7 @@
+{
+  "prompt": "A few accounts were merged after the dealer close. Can you get the attached orders moved to the new format and let me know if anything still needs chasing down in the old system?",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/008/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_008.py"
+}

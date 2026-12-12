@@ -1,0 +1,11 @@
+{
+  "prompt": "A desk agent reopened a ticket during the queue cleanup. Could you use the saved bundle to recover through sequence 3132 and send the restored queue and manifest?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/010/backup_catalog.csv",
+    "snapshots/desk-3130.csv": "use-cases/files/010/snapshots/desk-3130.csv",
+    "snapshots/desk-3128.csv": "use-cases/files/010/snapshots/desk-3128.csv",
+    "journal/desk-active.jsonl": "use-cases/files/010/journal/desk-active.jsonl",
+    "journal/desk-committed.jsonl": "use-cases/files/010/journal/desk-committed.jsonl"
+  }
+}

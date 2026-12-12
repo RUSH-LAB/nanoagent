@@ -1,0 +1,7 @@
+{
+  "prompt": "Please migrate the wholesale snapshot attached here. Customer service still uses the empty orders as quote numbers, so they need to make the move with the completed orders.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/003/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_003.py"
+}

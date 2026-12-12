@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "RIC-0617",
+    "shipments": [
+      {
+        "shipment_id": "PCL-208174",
+        "carrier_status": "created"
+      },
+      {
+        "shipment_id": "PCL-208492",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-209131",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

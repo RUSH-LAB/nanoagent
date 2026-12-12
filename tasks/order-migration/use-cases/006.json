@@ -1,0 +1,7 @@
+{
+  "prompt": "Please bring the attached store database forward for a new location. They've loaded their customer accounts already but haven't entered their first purchase.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/006/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_006.py"
+}

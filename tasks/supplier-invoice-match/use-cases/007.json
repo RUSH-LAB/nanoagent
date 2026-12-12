@@ -1,0 +1,10 @@
+{
+  "prompt": "We accepted an extra box on the dock and Purchasing has not amended the order. Please do the invoice review before I send this batch to AP.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/007/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/007/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/007/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/007/pending_invoice_lines.csv"
+  }
+}

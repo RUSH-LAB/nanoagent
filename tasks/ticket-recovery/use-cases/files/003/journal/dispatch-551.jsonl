@@ -1,0 +1,1 @@
+{"sequence":551,"state":"committed","changes":[{"op":"upsert","ticket_id":"DSP-8091","subject":"Signature image missing","status":"pending","assignee":"Iris Wu"}]}

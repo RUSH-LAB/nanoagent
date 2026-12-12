@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-59602,10,CYPRESS-FASTENERS,50,295
+PO-59644,10,GULF-CAST,12,4325

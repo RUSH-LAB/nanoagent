@@ -1,0 +1,2 @@
+{"event_id":"ev-g07a","timestamp_utc":"2026-09-07T11:00:12Z","batch_id":"GEG-0907","event":"request_failed","reason_code":"retry_budget_exhausted"}
+{"event_id":"ev-g07b","timestamp_utc":"2026-09-07T11:00:15Z","batch_id":"GEG-0907","shipment_id":"PCL-601190","event":"record_dropped","reason_code":"malformed_payload"}
