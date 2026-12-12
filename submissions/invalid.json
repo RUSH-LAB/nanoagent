@@ -154,6 +154,11 @@
     "category": "not a real request",
     "reason": "it repeats concept-gap-detection by the same author with only a year filter added (find the gaps up to one year, then count the papers after it), so it is no new request, and it reads the same invented tagger data that no real source publishes"
   },
+  "gapmap-benchmark-report": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "dropping crashed runs, taking middle values and dividing is a general coding exercise any model can do without the skill, and the report is on one project's own benchmark log (GapMap), so only that project's developers would ask for it"
+  },
   "git-bisect-forensics": {
     "valid": false,
     "category": "not natural without a repository",

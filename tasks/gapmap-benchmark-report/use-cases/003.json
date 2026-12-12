@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you summarize this benchmark log? I pushed it to bigger corpora this time and a bunch of runs crashed, the naive ones mostly timed out or got OOM-killed. Need at least 3 ok runs per method before a number counts.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "results.csv": "use-cases/files/003/results.csv"
-  }
-}
