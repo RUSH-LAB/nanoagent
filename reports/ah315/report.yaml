@@ -1,0 +1,10 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+# ah315: mnist-math, shape-scene-qa, tic-tac-toe-best-move, tsp-map, cinema-seat-map.
+# ib38: receipt-top-item, photo-editor, caption-writer, svg-chart-qa, puzzle-solver.
+tasks: [mnist-math, shape-scene-qa, tic-tac-toe-best-move, tsp-map, cinema-seat-map, receipt-top-item, photo-editor, caption-writer, svg-chart-qa, puzzle-solver]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3.7-flash]
+# The harnesses of Task 0: the reference harnesses. Our own (pi-recall, pi-recall-always) are compared with pi in analysis.py.
+harnesses: [claude, codex, hermes, pi, dsh]

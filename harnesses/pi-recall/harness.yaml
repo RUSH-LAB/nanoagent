@@ -1,0 +1,7 @@
+# pi with workflow memory: a recall tool that hands back the skill and, when LSH finds the user's message is a
+# near-duplicate of one answered correctly before, the verified program that answered it (recall_server.py, over
+# library.json built by build_library.py from runs of cases 001-005).
+base: pi
+system_prompt: Instead of reading a skill's SKILL.md, call the recall tool first, with the skill's name and the user's message copied exactly as they wrote it. It returns the skill's full instructions and, if the same request was answered correctly before, the verified program that answered it, to check against this request and reuse. The skill's rules and output format decide the answer.
+mcp_servers:
+  recall: {command: python3, args: [./recall_server.py, ./library.json]}

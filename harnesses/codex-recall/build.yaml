@@ -1,0 +1,4 @@
+_ > build_library.BuildConfig:
+
+# The number of the first use case the memory must not hold: memory for case k is built with before=k.
+before: 6
