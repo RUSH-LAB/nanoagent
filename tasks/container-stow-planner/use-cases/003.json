@@ -1,8 +1,0 @@
-{
-  "prompt": "I'm filling in on the Marianas feeder while our planner is on leave, and the last draft she left won't pass. Her draft and the loading list are attached. We discharge at Apra first, then Saipan, then Tinian, and finish at Rota. There are three reefer sockets, two in stack 2 (bottom and middle tier) and one at the top of stack 3. Stacks can take 59 tonnes, and the master wants port and starboard within 35 tonnes. Can this be fixed just by swapping two containers, and if so, which two?",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "loading_list.csv": "use-cases/files/003/loading_list.csv",
-    "draft_plan.csv": "use-cases/files/003/draft_plan.csv"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "prompt": "The terminal in Suva bounced our deck plan and wants a corrected one before cutoff. I'd rather not redo it from scratch. Is there a single swap that fixes it? Draft and loading list attached. Calls are Suva, Lautoka, Levuka, Savusavu, in that order. Reefer power is at the middle tier of stack 1 and the bottom and top tiers of stack 3. Each stack is rated 63 t, and the stability sheet allows at most 27 t difference between the two sides.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "loading_list.csv": "use-cases/files/004/loading_list.csv",
-    "draft_plan.csv": "use-cases/files/004/draft_plan.csv"
-  }
-}
