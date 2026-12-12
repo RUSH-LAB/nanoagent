@@ -1,6 +1,0 @@
-[project]
-name = "avl-tree-operations"
-version = "0.1.0"
-description = "The Python environment of every run of the avl-tree-operations task."
-requires-python = ">=3.13"
-dependencies = []

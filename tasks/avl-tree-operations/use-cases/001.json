@@ -1,8 +1,0 @@
-{
-  "prompt": "Here's my AVL tree code from the project, the version with undo. On ops.txt, the test file the instructors gave us, it ends up with a different tree than my partner's. What's wrong with mine? Please fix it, and tell me what the final tree should be.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "avl.py": "use-cases/files/001/avl.py",
-    "ops.txt": "use-cases/files/001/ops.txt"
-  }
-}

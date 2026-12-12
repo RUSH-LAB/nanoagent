@@ -1,8 +1,0 @@
-{
-  "prompt": "my avl tree is broken somehow, my partner's tree and mine stop matching partway through test2.txt. fix it and tell me what the tree should look like at the end",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {
-    "avl.py": "use-cases/files/003/avl.py",
-    "test2.txt": "use-cases/files/003/test2.txt"
-  }
-}

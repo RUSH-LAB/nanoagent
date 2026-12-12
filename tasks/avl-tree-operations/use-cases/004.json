@@ -1,8 +1,0 @@
-{
-  "prompt": "We're implementing a left-leaning red-black tree with undo for algorithms class, following the Sedgewick book. My partner and I both ran the TA's tree log and we end up with different trees, different roots even. Could you find the bug in my llrb.py and fix it? I'd also like the final tree with the color of every node, so we can check against each other.",
-  "verifier": "verifiers/verifier_004.py",
-  "files": {
-    "llrb.py": "use-cases/files/004/llrb.py",
-    "tree-log.txt": "use-cases/files/004/tree-log.txt"
-  }
-}
