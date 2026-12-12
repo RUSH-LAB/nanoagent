@@ -6,6 +6,7 @@
 It reads report.yaml beside it for the tasks, models and reference harnesses (Task 0's failures are counted on every
 model, the comparisons use the first), and writes beside it
 results.tex (a macro for every number sections 3-9 state), results_tasks.tex (codex-recall against codex per task),
+results_baseline.tex (both harnesses' own numbers per task),
 curve.pdf (the change by case as the memory grows), change.pdf (the change per task) and lsh.pdf (LSH's S-curves and
 MinHash's estimates). A run counts when it is of its task's current code and the benchmark's current version, and of its
 harness's current version; a codex-recall run counts only with the version incremental.json names for its case, whose
@@ -143,7 +144,7 @@ def main(config):
         macros[f"Main{metric}Drop"] = f"{-value:.0f}"
         per = by_repeat(found, config.tasks, HELD, RECALL, CODEX, metric)
         macros[f"Main{metric}ChangeMin"], macros[f"Main{metric}ChangeMax"] = signed(min(per)), signed(max(per))
-    rows, per_task = [], {}
+    rows, per_task, baseline_rows, stable = [], {}, {}, {"Output": 0, "Seconds": 0, "Cost": 0}
     for task in config.tasks:
         changes = compare(found, [task], HELD, RECALL, CODEX)
         per_task[task] = changes
@@ -152,10 +153,19 @@ def main(config):
         made = {h: pooled(found, [task], HELD, h) for h in (CODEX, RECALL)}
         for label, harness in (("Codex", CODEX), ("Recall", RECALL)):
             macros[f"Main{name(task)}{label}Right"] = f"{sum(map(right, made[harness]))}/{len(made[harness])}"
-            macros[f"Main{name(task)}{label}Calls"] = f"{mean(r['efficiency']['tool_calls'] for r in made[harness]):.1f}"
+            for metric, get in METRICS.items():
+                value = mean(map(get, made[harness]))
+                macros[f"Main{name(task)}{label}{metric}"] = f"{value:.4f}" if metric == "Cost" else f"{value:.1f}" if metric in ("Calls", "Seconds") else f"{value:,.0f}"
+            baseline_rows.setdefault(task, []).append(made[harness])
+        # Whether every repeat moves the same way: the change of each repeat on its own, for this task.
+        for metric in ("Output", "Seconds", "Cost"):
+            per = by_repeat(found, [task], HELD, RECALL, CODEX, metric)
+            stable[metric] += all(v < 0 for v in per)
         rows.append((task, [changes[m] for m in ("Calls", "Output", "Seconds", "Cost")], macros[f"Main{name(task)}CodexRight"], macros[f"Main{name(task)}RecallRight"]))
     for metric in ("Calls", "Output", "Seconds", "Cost"):
         macros[f"MainTasksLower{metric}"] = sum(per_task[t][metric] < 0 for t in config.tasks)
+    for metric, count in stable.items():
+        macros[f"MainTasksLower{metric}EveryRepeat"] = count
 
     # The learning curve: the change on each case k, with the memory built from the cases before it.
     curve = {}
@@ -189,6 +199,8 @@ def main(config):
     # The memory: MinHash's estimates on the final library, and the LSH settings.
     book = json.loads((ROOT / "harnesses" / RECALL / "library.json").read_text(encoding="utf-8"))
     entries = book["entries"]
+    for task in config.tasks:
+        macros[f"Library{name(task)}Entries"] = sum(e["task"] == task for e in entries)
     macros.update({"KHashes": book["k"], "LibraryEntries": len(entries), "DedupBands": build_library.BANDS,
                    "DedupRows": build_library.ROWS, "DedupThreshold": build_library.SAME})
     # Over every verified program before deduplication (the memory's entries are near-duplicate-free by construction).
@@ -208,6 +220,16 @@ def main(config):
     table += [f"\\texttt{{{task}}} & " + " & ".join(f"{signed(v)}\\%" for v in values) + f" & {a} & {b} \\\\" for task, values, a, b in rows]
     table += ["\\bottomrule\\end{tabular}\\end{center}"]
     (HERE / "results_tasks.tex").write_text("\n".join(table) + "\n", encoding="utf-8")
+    # The baseline's own numbers and codex-recall's, per task: means per run over cases 006-010.
+    table = ["\\begin{center}\\small", "\\begin{tabular}{l rrrr rrrr}\\toprule",
+             " & \\multicolumn{4}{c}{codex (baseline)} & \\multicolumn{4}{c}{codex-recall} \\\\",
+             "Task & Calls & Output & Latency (s) & Cost (\\$) & Calls & Output & Latency (s) & Cost (\\$) \\\\\\midrule"]
+    for task, (base, new) in baseline_rows.items():
+        cells = [f"{mean(r['efficiency']['tool_calls'] for r in xs):.1f} & {mean(r['efficiency']['tokens']['output'] for r in xs):,.0f} & "
+                 f"{mean(r['efficiency']['seconds']['total'] for r in xs):.1f} & {mean(r['efficiency']['cost_usd'] for r in xs):.4f}" for xs in (base, new)]
+        table.append(f"\\texttt{{{task}}} & " + " & ".join(cells) + " \\\\")
+    table += ["\\bottomrule\\end{tabular}\\end{center}"]
+    (HERE / "results_baseline.tex").write_text("\n".join(table) + "\n", encoding="utf-8")
 
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     xs = [int(case) for case in HELD]
