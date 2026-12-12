@@ -84,6 +84,16 @@
     "category": "needs an account",
     "reason": "its natural input is live data sources reached with credential refs (set, revoked or retired keys, connections and pages that fail once and serve on retry); the benchmark cannot hold live authenticated sources, and a transcript or JSON export of the attempts would be a stand-in"
   },
+  "container-stow-planner": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "trying every swap of containers against the deck's rules is a general coding puzzle any model can do without the skill; the ship is an invented 12-container toy deck, and a realistic version would need ship data and dangerous-goods rules that are not public"
+  },
+  "context-trimmer": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "applying the trimming rule is a general coding exercise any model can do without the skill, and the rule and the log format are invented for one made-up support bot, so only its own engineers would ask"
+  },
   "dep-upgrade": {
     "valid": false,
     "category": "not verifiable by design",
