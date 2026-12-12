@@ -1,8 +1,0 @@
-gap_id,concept_a,concept_b,R1,R2,R3
-G01,bert,text classification,not_novel,not_novel,not_novel
-G02,word2vec,document similarity,not_novel,not_novel,not_novel
-G03,lstm,speech recognition,not_novel,not_novel,not_novel
-G04,neural ode,legal reasoning,novel,not_novel,
-G05,cnn,image captioning,not_novel,not_novel,not_novel
-G06,graph attention,archival records,novel,,
-G07,gpt,question answering,not_novel,not_novel,not_novel
