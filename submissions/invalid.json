@@ -159,11 +159,6 @@
     "category": "general coding exercise",
     "reason": "dropping crashed runs, taking middle values and dividing is a general coding exercise any model can do without the skill, and the report is on one project's own benchmark log (GapMap), so only that project's developers would ask for it"
   },
-  "gapmap-concept-clusters": {
-    "valid": false,
-    "category": "general coding exercise",
-    "reason": "grouping concepts by linked pairs above a cutoff is a textbook coding exercise any model can do without the skill, and the similarity scores come from one project's own tool (GapMap), so only its users would ask"
-  },
   "git-bisect-forensics": {
     "valid": false,
     "category": "not natural without a repository",
