@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm building the back deck this weekend and worked out I need 1002 of the 4.5 by 50 stainless decking screws. Harbour Fixings sent over their trade price list, it's attached. They won't split packs and I don't want a pile of spares lying around, so I need exactly 1002. What's the least number of packs I can order to get that?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Harbour_Fixings_trade_prices_Dec.txt": "use-cases/files/006/Harbour_Fixings_trade_prices_Dec.txt"
+  }
+}

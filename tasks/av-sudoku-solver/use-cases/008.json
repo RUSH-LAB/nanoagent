@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been pencilling in the possibilities for half an hour on this expert one and I still can't find a single cell I'm sure of. Please put me out of my misery and solve it.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "screenshot.png": "use-cases/files/008/screenshot.png"
+  }
+}

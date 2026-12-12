@@ -1,0 +1,7 @@
+{
+  "prompt": "Something's off with the vault map. A tester swears the exit chamber is reachable because you can see a gap into it on the map, but nobody has managed to actually get in. Can you look at vault.txt and tell me the shortest route from the spawn to the exit, if there is one?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "vault.txt": "use-cases/files/009/vault.txt"
+  }
+}
