@@ -1,0 +1,7 @@
+{
+  "prompt": "On our food bank’s export script, I accidentally converted some US postal codes into numbers without their leading zeros. Can you migrate the user records into users_v2.json while correcting this issue? Normalize each country, defaulting blank countries to the US, and convert numeric US postal codes into five-digit text by restoring any missing leading zeros. Postal codes already stored as text should retain their original characters, even if they are fewer than 5 characters, after trimming the whitespace. Some ID’s are unusually large, preserve their exact numerical values as integers without rounding or converting to text. Keep records in their original order.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "food_bank_users.json": "use-cases/files/009/food_bank_users.json"
+  }
+}

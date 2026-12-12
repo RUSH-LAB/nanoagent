@@ -1,0 +1,7 @@
+{
+  "prompt": "Our workspace program exports participants grouped under employers. We need an individual user record for every participant before exporting the data into a new system. Convert the attached export into users_v2.json. Each employer contains a list of members along with the employer's postal code and country. If either value is missing, null, or blank, use the corresponding employer value instead. Handle these fields independently so a member may provide one without the other. If neither has the postal code, leave it empty. If neither has the country, default to US. Preserve the order of employers and the order of members within each employer. Employers themselves should not become user records, and employers without members should contribute no records.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "workspace_export.json": "use-cases/files/010/workspace_export.json"
+  }
+}
