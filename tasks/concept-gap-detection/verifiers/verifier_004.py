@@ -1,9 +1,9 @@
-"""Use case 004 of concept-gap-detection: ACL 2023, at least 15 papers, cosine 0.7, Jaccard 0.02: one gap; machine translation and neural machine translation are nested."""
+"""Use case 004 of concept-gap-detection: ACL 2023, at least 12 papers, cosine 0.65, Jaccard 0.05: four gaps, among them domain adaptation and domain generalization."""
 
 from gaps import CASES, answer, check_answer
 
 WORKS = [CASES / "files/004/openalex-acl-2023.jsonl"]
-SETTINGS = (15, "0.7", "0.02")
+SETTINGS = (12, "0.65", "0.05")
 EXPECTED = answer(WORKS, *SETTINGS)
 
 

@@ -1,9 +1,9 @@
-"""Use case 001 of concept-gap-detection: EMNLP 2024, at least 12 papers, cosine 0.75, Jaccard 0.03: model names such as GPT-4 sort before lower case."""
+"""Use case 001 of concept-gap-detection: ACL 2024, at least 12 papers, cosine 0.65, Jaccard 0.02: four gaps, with keywords on exactly 12 papers, and LLM agents sorting before lower case."""
 
 from gaps import CASES, answer, check_answer
 
-WORKS = [CASES / "files/001/openalex-emnlp-2024.jsonl"]
-SETTINGS = (12, "0.75", "0.03")
+WORKS = [CASES / "files/001/openalex-acl-2024.jsonl"]
+SETTINGS = (12, "0.65", "0.02")
 EXPECTED = answer(WORKS, *SETTINGS)
 
 
