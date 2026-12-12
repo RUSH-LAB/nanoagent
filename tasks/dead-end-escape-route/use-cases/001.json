@@ -1,7 +1,0 @@
-{
-  "prompt": "Can you get our analytics plan upgraded to Business? The account portal is open on my machine. I tried on Friday and it was a mess: the Express Upgrade button on the Current Plan page just errored, Apply Promo Code on the Review Upgrade page errored too, and when I clicked Talk to Sales on Compare Plans it dumped me into a demo booking screen I couldn't get out of. Once it says Upgrade Confirmed, write down the quickest way there so finance can do it themselves next year.",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    ".portal/session.bin": "use-cases/files/001/.portal/session.bin"
-  }
-}
