@@ -1,0 +1,8 @@
+{
+  "prompt": "My scorecard app stopped calculating my handicap when I cancelled the subscription, so I exported everything. Could you tell me what my index is now and which rounds it's based on?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "rounds.csv": "use-cases/files/010/rounds.csv",
+    "courses.csv": "use-cases/files/010/courses.csv"
+  }
+}

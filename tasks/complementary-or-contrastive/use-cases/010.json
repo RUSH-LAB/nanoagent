@@ -1,0 +1,7 @@
+{
+  "prompt": "Our study group is doing problem set 6 and we can't agree on the last problem. What's the answer?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "PS6.txt": "use-cases/files/010/PS6.txt"
+  }
+}

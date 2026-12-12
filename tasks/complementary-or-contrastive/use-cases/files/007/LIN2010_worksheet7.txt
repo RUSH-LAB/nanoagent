@@ -1,0 +1,52 @@
+LIN 2010 Worksheet 7: Allophones
+Name: ______________
+
+Problem 1: Vasheti
+
+The following data are from Vasheti, a hypothetical language. Transcriptions are in IPA.
+
+  1. tesone          'wall'
+  2. haqbekbi        'root'
+  3. tutokiʃden      'sun'
+  4. tilliʃestin     'water'
+  5. hoto            'boat'
+  6. ʃekutohok       'tree'
+  7. taselta         'song'
+  8. tibute          'bone'
+  9. tikenonqos      'hair'
+ 10. tilubukbus      'belt'
+ 11. qadukbe         'skin'
+ 12. toʃoltebe       'door'
+ 13. tosaʔ           'garden'
+ 14. luʃehʃenus      'foot'
+ 15. kinhutuke       'mother'
+ 16. tuqabo          'fish'
+ 17. dodiʔ           'valley'
+ 18. tequqaʔ         'bridge'
+ 19. kuʃne           'horse'
+ 20. qisbahaʔ        'debt'
+ 21. salbelolhiʔ     'shadow'
+ 22. tano            'roof'
+ 23. sosdelo         'blood'
+ 24. bukodqa         'story'
+ 25. saʃin           'tooth'
+ 26. tuso            'milk'
+ 27. tulohi          'knee'
+ 28. qulolun         'flower'
+ 29. nukseleqta      'stone'
+ 30. buʃeʔ           'rope'
+
+(a) Are [t] and [ʔ] in contrastive or complementary distribution in Vasheti? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [t] or [ʔ].
+
+ 31. kihul_ed        'fence'
+ 32. su_edboʃ        'ear'
+ 33. bo_o            'hill'
+ 34. ʃunlodakle_     'salt'
+ 35. huli_           'belly'
+ 36. hibqe_          'bird'
+ 37. _idkiqab        'field'
+ 38. _ehsakdohi      'star'

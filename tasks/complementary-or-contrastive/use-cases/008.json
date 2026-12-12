@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the practice quiz from lecture. I keep going back and forth on it, so can you work it out and tell me what you get?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "quiz3.txt": "use-cases/files/008/quiz3.txt"
+  }
+}

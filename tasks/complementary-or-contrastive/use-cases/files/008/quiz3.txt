@@ -1,0 +1,52 @@
+Phonology Practice Quiz 3
+Not graded. Answers will be posted after Thursday's lecture.
+
+Question: Orelan
+
+The following data are from Orelan, a hypothetical language. Transcriptions are in IPA.
+
+  1. gegleyu         'sand'
+  2. nisayu          'grass'
+  3. nasoy           'mat'
+  4. ludip           'fish'
+  5. degna           'song'
+  6. qiladnelsen     'bird'
+  7. qulid           'horse'
+  8. rolpal          'ring'
+  9. peratpiyu       'hill'
+ 10. noysi           'heart'
+ 11. nidelqasli      'boat'
+ 12. satyeryey       'hair'
+ 13. payusi          'fence'
+ 14. gigir           'leaf'
+ 15. taqdigsuqen     'egg'
+ 16. qaggeta         'chief'
+ 17. rirulaq         'snow'
+ 18. rilupu          'root'
+ 19. nilyu           'debt'
+ 20. gonret          'stone'
+ 21. sesid           'basket'
+ 22. qidoryudig      'dream'
+ 23. qingiyu         'milk'
+ 24. dutaytirrat     'story'
+ 25. rutel           'name'
+ 26. sapayip         'forest'
+ 27. qisyitu         'flower'
+ 28. sonnayon        'mouth'
+ 29. talutiyte       'drum'
+ 30. poyyuqeg        'guest'
+
+(a) Are [o] and [u] in contrastive or complementary distribution in Orelan? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [o] or [u].
+
+ 31. p_rsili         'star'
+ 32. g_rridlepa      'belt'
+ 33. s_le            'price'
+ 34. tesd_ne         'rope'
+ 35. d_ldilrat       'tongue'
+ 36. p_lpiy          'bridge'
+ 37. d_yit           'market'
+ 38. s_lergiqga      'tree'

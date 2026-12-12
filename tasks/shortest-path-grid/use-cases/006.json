@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm prototyping a strategy game and this is the terrain cost map for one level. What's the cheapest route for a unit from the top-left tile to the bottom-right tile, and what does it cost?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "grid.txt": "use-cases/files/006/grid.txt"
+  }
+}
