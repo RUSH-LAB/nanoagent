@@ -1,0 +1,8 @@
+{
+  "prompt": "My students and I are building a fairy tale level for our class game. The two pictures are frog_prince.png and frog_plain.png. The twist is that the prince is the decoy this time, and players only win if they tap the ordinary frog. Could you come up with the clue for that level? The kids want to check it against the pictures themselves, so a short explanation would help too.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "frog_prince.png": "use-cases/files/008/frog_prince.png",
+    "frog_plain.png": "use-cases/files/008/frog_plain.png"
+  }
+}

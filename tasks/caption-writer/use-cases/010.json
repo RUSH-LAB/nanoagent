@@ -1,0 +1,8 @@
+{
+  "prompt": "We ship the holiday update on Friday and the last level still has a placeholder clue. tree_star.png is the right answer and tree_plain.png is the wrong one. What should the clue be?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "tree_star.png": "use-cases/files/010/tree_star.png",
+    "tree_plain.png": "use-cases/files/010/tree_plain.png"
+  }
+}

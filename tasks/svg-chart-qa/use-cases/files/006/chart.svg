@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="410" viewBox="0 0 500 410" font-family="sans-serif" font-size="12">
+<text x="60" y="22" text-anchor="start" font-size="14" font-weight="bold">Stanley Cup wins by franchise</text>
+<line x1="60" y1="370" x2="480" y2="370" stroke="#dddddd"/>
+<text x="52" y="374" text-anchor="end">0</text>
+<line x1="60" y1="304" x2="480" y2="304" stroke="#dddddd"/>
+<text x="52" y="308" text-anchor="end">5</text>
+<line x1="60" y1="238" x2="480" y2="238" stroke="#dddddd"/>
+<text x="52" y="242" text-anchor="end">10</text>
+<line x1="60" y1="172" x2="480" y2="172" stroke="#dddddd"/>
+<text x="52" y="176" text-anchor="end">15</text>
+<line x1="60" y1="106" x2="480" y2="106" stroke="#dddddd"/>
+<text x="52" y="110" text-anchor="end">20</text>
+<line x1="60" y1="40" x2="480" y2="40" stroke="#dddddd"/>
+<text x="52" y="44" text-anchor="end">25</text>
+<line x1="60" y1="40" x2="60" y2="370" stroke="#333333"/>
+<line x1="60" y1="370" x2="480" y2="370" stroke="#333333"/>
+<rect class="bar" x="72" y="53.2" width="36" height="316.8" fill="#4e79a7"/>
+<text x="90" y="388" text-anchor="middle">Montreal</text>
+<rect class="bar" x="132" y="198.4" width="36" height="171.6" fill="#4e79a7"/>
+<text x="150" y="388" text-anchor="middle">Toronto</text>
+<rect class="bar" x="192" y="224.8" width="36" height="145.2" fill="#4e79a7"/>
+<text x="210" y="388" text-anchor="middle">Detroit</text>
+<rect class="bar" x="252" y="290.8" width="36" height="79.2" fill="#4e79a7"/>
+<text x="270" y="388" text-anchor="middle">Boston</text>
+<rect class="bar" x="312" y="290.8" width="36" height="79.2" fill="#4e79a7"/>
+<text x="330" y="388" text-anchor="middle">Chicago</text>
+<rect class="bar" x="372" y="304" width="36" height="66" fill="#4e79a7"/>
+<text x="390" y="388" text-anchor="middle">Edmonton</text>
+<rect class="bar" x="432" y="304" width="36" height="66" fill="#4e79a7"/>
+<text x="450" y="388" text-anchor="middle">Pittsburgh</text>
+</svg>

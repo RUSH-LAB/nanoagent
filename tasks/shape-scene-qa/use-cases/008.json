@@ -1,0 +1,7 @@
+{
+  "prompt": "From a puzzle book I'm doing with my niece: \"Look at the circle nearest the red triangle. Is it big or small?\" We disagree. Picture attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "puzzle.png": "use-cases/files/008/puzzle.png"
+  }
+}

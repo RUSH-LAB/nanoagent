@@ -1,0 +1,7 @@
+{
+  "prompt": "This is from my politics homework: \"Using the chart of the 2024 general election results, how many parties won more than five seats?\" We're supposed to get it from the chart alone, and the small parties are barely slivers at the bottom. Could you work it out?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "chart.svg": "use-cases/files/008/chart.svg"
+  }
+}

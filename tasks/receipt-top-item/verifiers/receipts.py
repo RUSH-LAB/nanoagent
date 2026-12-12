@@ -1,8 +1,9 @@
-"""The five receipts the photos show, as the till printed them: each item line's name, what it was rung up as (a single
+"""The receipts the photos show, as the till printed them: each item line's name, what it was rung up as (a single
 price, a quantity at a unit price, or a weight at a price per pound) and any discount printed under it.
 
 An item is (name, how, discount): how is ("each", cents), ("qty", count, cents) or ("lb", pounds, cents a pound);
-discount is None or (label, cents). A taxable item's amount is followed by " T" on the receipt (its "taxable").
+discount is None or (label, cents). A taxable item's amount is followed by " T" on the receipt (its "taxable"). A
+receipt's "cashback", when it has one, is the cash back the payment lines print under the total, in cents.
 """
 
 from decimal import ROUND_HALF_UP, Decimal
@@ -102,6 +103,96 @@ RECEIPTS = {
         ],
         "taxable": {"PAPER TOWEL 12RL", "WATER 40PK", "LAUNDRY PODS 152"},
         "tender": "VISA",
+    },
+    # A deli run: the dearest price per pound is a small weighed item, and the winner is a quantity line.
+    "006": {
+        "header": ["LA DESPENSA FINE FOODS", "1418 W Armitage Ave", "Chicago IL 60614", "(773) 555-0192"],
+        "when": "10/17/2026 5:26 PM", "till": "Reg 1  Op 06  Trn 2271",
+        "items": [
+            ("BAGUETTE", ("each", 399), None),
+            ("JAMON IBERICO", ("lb", "0.25", 3499), None),
+            ("MANCHEGO 12MO", ("lb", "0.86", 2199), None),
+            ("MARCONA ALMONDS", ("each", 899), None),
+            ("CASTELVETRANO OLIVES", ("lb", "0.64", 1099), None),
+            ("FIG PRESERVES", ("each", 749), None),
+            ("PROSECCO DOC", ("qty", 2, 1199), None),
+            ("OLIVE OIL 500ML", ("each", 1949), None),
+            ("CRACKERS ROSEMARY", ("qty", 3, 549), None),
+            ("BURRATA 8OZ", ("each", 799), None),
+        ],
+        "taxable": {"PROSECCO DOC"},
+        "tender": "AMEX",
+    },
+    # A general store: a taxed item would come out on top with its tax added, but tax is no part of its cost.
+    "007": {
+        "header": ["HOLLOWAY GENERAL STORE", "905 Laurens Rd", "Greenville SC 29607", "Open 7am-10pm Daily"],
+        "when": "08/08/2026 4:12 PM", "till": "Reg 3  Op 219  Trn 61408",
+        "items": [
+            ("BATH TOWEL 2PK", ("each", 2499), None),
+            ("LAUNDRY DETERGENT", ("each", 1799), None),
+            ("COFFEE PODS 48CT", ("each", 2549), None),
+            ("PEANUT BUTTER 40OZ", ("each", 749), None),
+            ("APPLES GALA", ("lb", "2.84", 149), None),
+            ("SPARKLING WATER 8PK", ("qty", 2, 549), None),
+            ("FROZEN PIZZA", ("qty", 3, 499), None),
+            ("PHONE CHARGER", ("each", 1999), ("CARD SAVINGS", 200)),
+            ("TRASH BAGS 40CT", ("each", 1349), None),
+        ],
+        "taxable": {"BATH TOWEL 2PK", "LAUNDRY DETERGENT", "SPARKLING WATER 8PK", "PHONE CHARGER", "TRASH BAGS 40CT"},
+        "tender": "VISA",
+    },
+    # A pet store: the dearest item keeps the lead after its reward comes off, so its cost is the amount less it.
+    "008": {
+        "header": ["PAWS AND CLAWS PET SUPPLY", "2301 S Lamar Blvd", "Austin TX 78704", "Rewards # ****6630"],
+        "when": "09/05/2026 10:47 AM", "till": "Reg 2  Assoc 0584  Trn 7731",
+        "items": [
+            ("DOG FOOD LG BREED 30LB", ("each", 5899), ("LOYALTY REWARD", 1000)),
+            ("CAT LITTER 40LB", ("qty", 2, 1899), None),
+            ("WET CAT FOOD 3OZ", ("qty", 24, 139), None),
+            ("FLEA COLLAR LG DOG", ("each", 4499), ("INSTANT SAVINGS", 1500)),
+            ("DOG TREATS 24OZ", ("each", 1299), None),
+            ("ROPE TUG TOY", ("each", 899), None),
+            ("WASTE BAGS 120CT", ("each", 1149), None),
+            ("GOLDFISH FLAKES", ("each", 649), None),
+        ],
+        "taxable": {"DOG FOOD LG BREED 30LB", "CAT LITTER 40LB", "WET CAT FOOD 3OZ", "FLEA COLLAR LG DOG",
+                    "DOG TREATS 24OZ", "ROPE TUG TOY", "WASTE BAGS 120CT", "GOLDFISH FLAKES"},
+        "tender": "MASTERCARD",
+    },
+    # Buy-one-get-one under a quantity line: it belongs to the steaks above it, not the salmon printed just below it.
+    "009": {
+        "header": ["SUNNYSIDE MARKET", "4120 Six Forks Rd", "Raleigh NC 27609", "sunnysidemarket.example.com"],
+        "when": "07/23/2026 6:58 PM", "till": "Lane 5  Op 33  Trn 14862",
+        "items": [
+            ("MILK 2% GAL", ("each", 419), None),
+            ("RIBEYE STEAK", ("qty", 2, 1349), ("BOGO FREE", 1349)),
+            ("ATL SALMON FILLET", ("lb", "1.72", 1199), None),
+            ("STRAWBERRIES 2LB", ("qty", 2, 599), ("BOGO FREE", 599)),
+            ("LASAGNA FAMILY SIZE", ("each", 1699), None),
+            ("CABERNET 750ML", ("each", 1999), ("CARD SAVINGS", 400)),
+            ("CEREAL HONEY OAT", ("qty", 2, 529), None),
+            ("WHEAT BREAD", ("each", 349), None),
+        ],
+        "taxable": {"CABERNET 750ML"},
+        "tender": "DEBIT",
+    },
+    # A quick shop with cash back at the register: the cash back, printed under the total, is no item.
+    "010": {
+        "header": ["CORNER STOP MARKET", "77 Willoughby Ave", "Brooklyn NY 11205", "(718) 555-0136"],
+        "when": "11/03/2026 8:21 PM", "till": "Reg 1  Op 12  Trn 3307",
+        "items": [
+            ("FROZEN DUMPLINGS", ("qty", 2, 649), None),
+            ("ORANGE JUICE 52OZ", ("each", 449), None),
+            ("EGGS LARGE 12CT", ("each", 389), None),
+            ("CHICKEN BREAST", ("lb", "1.46", 499), None),
+            ("LAUNDRY PODS 42CT", ("each", 1349), ("CARD SAVINGS", 200)),
+            ("BANANAS", ("lb", "2.10", 69), None),
+            ("COLD BREW 4PK", ("each", 799), None),
+            ("TORTILLA CHIPS", ("each", 449), None),
+        ],
+        "taxable": {"LAUNDRY PODS 42CT", "COLD BREW 4PK", "TORTILLA CHIPS"},
+        "tender": "DEBIT",
+        "cashback": 4000,
     },
 }
 

@@ -1,0 +1,8 @@
+{
+  "prompt": "Dice level: die_five.png is the answer, die_four.png is the decoy. Clue please.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "die_five.png": "use-cases/files/007/die_five.png",
+    "die_four.png": "use-cases/files/007/die_four.png"
+  }
+}

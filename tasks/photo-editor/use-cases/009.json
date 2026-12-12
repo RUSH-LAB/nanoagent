@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm doing item drops for my roguelike. When you find the golden hammer it lies on the floor sideways, and I drew that as hammer_gold_floor.png starting from my normal hammer.png. I've got dozens of weapon variants like this and I'm tired of exporting a png for every one, so I'm moving them all to runtime transforms using the engine's rotate, mirror and palette swap. Could you work out the steps for this one? It has to come out identical to what I drew.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "hammer.png": "use-cases/files/009/hammer.png",
+    "hammer_gold_floor.png": "use-cases/files/009/hammer_gold_floor.png"
+  }
+}

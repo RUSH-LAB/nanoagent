@@ -1,0 +1,7 @@
+{
+  "prompt": "Hey, quick sanity check before tonight's build goes out. Level 36 has that crooked little gap in the middle and six pieces in the tray, and two of our testers each swear a different piece solves it. I'd like a straight answer on which piece, or pieces, actually complete the board. The level file is attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "level_36.txt": "use-cases/files/006/level_36.txt"
+  }
+}
